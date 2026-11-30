@@ -14,6 +14,7 @@ import { noteUserIntent, onUserIntent, resetUserIntent, takeChangeOrigin, takeEd
 import { InputHold } from "services/inputHold";
 import { afterPaint, hideLoadPreview, PREVIEW_FROM_CHARS, ScrollAnchor, showLoadPreview } from "services/loadPreview";
 import { sha256Hex } from "services/sha256";
+import { visualCaretTop } from "services/caretTop";
 import { classifierVersion } from "services/normalization";
 import { applyHostBackground } from "services/theme";
 import { absoluteImageUrls, svgImagesAsPng } from "services/localPaths";
@@ -53,18 +54,7 @@ const caretWindowTop = (source: boolean): number | null => {
         const cm = (document.querySelector('.CodeMirror') as any)?.CodeMirror
         return cm ? cm.cursorCoords(null, 'window').top : null
     }
-    const root = document.getElementById('ag-editor-id')
-    const selection = window.getSelection()
-    if (!root || !selection || !selection.rangeCount || !root.contains(selection.anchorNode)) return null
-    const range = selection.getRangeAt(0).cloneRange()
-    range.collapse(true)
-    let box = range.getBoundingClientRect()
-    // A caret in an empty paragraph has no box of its own: its paragraph's.
-    if (!box.height) {
-        const node = range.startContainer
-        box = (node.nodeType === Node.ELEMENT_NODE ? node as Element : node.parentElement!).getBoundingClientRect()
-    }
-    return box.top
+    return visualCaretTop()
 }
 
 /** Scrolls the editor shown so that its caret is at that height in the window (as far as the document lets it). */
@@ -415,6 +405,10 @@ const Editor: React.FC = () => {
     const scrollFromHostRef = useRef(false)
     // The text an undo or a redo put back: its caret brought into view by the least scroll, if it is out of view (SetMarkdown).
     const revealCaretRef = useRef(false)
+    // Where in the window the caret was when an undo or a redo came, with it in view (the visual editor): its line is put
+    // back at that height, not at the old scroll offset - a long document is drawn anew a part at a time, the part above
+    // the caret only guessed at first, and the offset put the caret's line elsewhere until the rest came (SetMarkdown).
+    const undoCaretTopRef = useRef<number | null>(null)
 
     const setContentFromHost = useCallback((markdown: string, cursor?: any, scrollTop?: number | null, local = false, scrollAnchor: ScrollAnchor | null = null) => {
         localChangeRef.current = local
@@ -661,6 +655,8 @@ const Editor: React.FC = () => {
         // a third of the way down (or, in the source editor, left at the top) - the caret out of sight (a reader).
         const codeMirror = optionsRef.current?.sourceCode || optionsRef.current?.plainTextShown
         revealCaretRef.current = true
+        const top = codeMirror ? null : visualCaretTop()
+        undoCaretTopRef.current = top !== null && top >= 0 && top < window.innerHeight ? top : null
         setContentFromHost(text, cursor, codeMirror ? codeMirrorScrollRef.current : window.scrollY)
         scrollFromHostRef.current = false
     }), [setContentFromHost]);
@@ -784,6 +780,7 @@ const Editor: React.FC = () => {
                 scrollTopRef={muyaScrollTopRef}
                 scrollFromHostRef={scrollFromHostRef}
                 revealCaretRef={revealCaretRef}
+                undoCaretTopRef={undoCaretTopRef}
                 scrollAnchorRef={scrollAnchorRef}
                 localChangeRef={localChangeRef}
                 scrollToChangeRef={scrollToChangeRef}

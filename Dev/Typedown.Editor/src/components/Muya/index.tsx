@@ -80,7 +80,8 @@ import 'components/Muya/themes/default.css'
 import { noteScroll, recentScrolls } from 'services/scrollWriters'
 import { FIND_EDIT_REFRESH_MS, findResultsOpen, noteFindChange, setFindProvider } from 'services/findResults'
 import { previewOf } from 'services/findPreview'
-import { setHideDone } from 'services/hideDone'
+import { setHideDone, setHideDoneLoad } from 'services/hideDone'
+import { visualCaretTop } from 'services/caretTop'
 import { markStartup } from 'services/startupMarks'
 import { actOnRevision, registerReviewView, reviewActive, reviewAtTarget, reviewLabels, reviewReadingChanged } from 'services/reviewSession'
 import { ghostsOf, leafMarks, leafPointOf, LeafMap, mapLeaves, markdownOffsetOf } from 'services/reviewMap'
@@ -101,6 +102,8 @@ interface IMuyaEditor {
     scrollFromHostRef?: React.MutableRefObject<boolean>
     /** Set for the text an undo or a redo put back: its caret into view by the least scroll, only if out of view. */
     revealCaretRef?: React.MutableRefObject<boolean>
+    // An undo or a redo: where in the window the caret was (Editor's SetMarkdown), its line put back there.
+    undoCaretTopRef?: React.MutableRefObject<number | null>
     /** The block that was at the top of the window when the document was left: put back there rather than by offset. */
     scrollAnchorRef?: React.MutableRefObject<ScrollAnchor | null>
     /** True when the new markdown is an edit of the text shown (automation): only the changed blocks are replaced. */
@@ -1778,7 +1781,11 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
     // Reading mode hides what is done when the reader asks (services/hideDone.ts): after the effect above has drawn the
     // document for reading.
     useEffect(() => {
-        if (editor) setHideDone(props.options?.hideDone === true, props.options?.hideDoneLabel)
+        if (!editor) return
+        // A document being loaded is placed by the load, not kept in place by the folds (applyHideDone).
+        const muya = editor as any
+        setHideDoneLoad(() => muya.loadCursorPending ? 'placing' : muya.renderPending ? 'drawing' : null)
+        setHideDone(props.options?.hideDone === true, props.options?.hideDoneLabel)
     }, [editor, props.options?.readOnly, props.options?.hideDone, props.options?.hideDoneLabel])
 
     // A paste the browser does itself (Ctrl+V reaching the page while the host's shortcut did not take it) put the
@@ -2078,6 +2085,8 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         if (props.localChangeRef) props.localChangeRef.current = false
         const scrollToChange = !!props.scrollToChangeRef?.current
         if (props.scrollToChangeRef) props.scrollToChangeRef.current = false
+        const undoCaretTop = props.undoCaretTopRef?.current ?? null
+        if (props.undoCaretTopRef) props.undoCaretTopRef.current = null
         // A load whose caret is still to be placed reports itself applied once it is (see below), not before.
         if (importedRef.current && markdownRef.current === props.markdown) { if (!editor.loadCursorPending) props.onContentApplied?.(); return }
         // After an actual edit the host may hand the exported text back. Reuse the
@@ -2152,6 +2161,14 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             if (keepScroll && at && leaf) settleScroll(() => {
                 const element = document.getElementById(leaf)
                 return element ? Math.max(0, window.scrollY + element.getBoundingClientRect().top - at.top) : null
+            }, keepScroll)
+            // An undo or a redo with the caret in view: its line back at the height it was in the window, measured on the
+            // page drawn (the second go too, a tenth of a second on). The old offset meant something only with the page
+            // above the caret as tall as before, and a long document drawn anew a part at a time has the part above it
+            // guessed at first: the caret's line was 150 px off for some frames, and ended a few pixels off.
+            else if (!keepScroll && undoCaretTop !== null) settleScroll(() => {
+                const now = visualCaretTop()
+                return now === null ? scrollTop : Math.max(0, window.scrollY + now - undoCaretTop)
             }, keepScroll)
             else settleScroll(keepScroll ? scrollForAnchor(anchor) ?? scrollTop : scrollTop, keepScroll)
             if (reportShown !== null) {

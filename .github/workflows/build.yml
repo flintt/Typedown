@@ -201,6 +201,7 @@ jobs:
           node structure-c01-check.js
           node inline-math-align-check.js
           node hide-done-edit-check.js
+          node hide-done-undo-check.js
           node triple-click-marks-check.js
           node heading-click-check.js
           node fold-check.js

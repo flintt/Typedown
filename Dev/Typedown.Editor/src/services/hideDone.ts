@@ -109,12 +109,34 @@ export function applyHideDone() {
     // drawn a block anew and taken the marks off, it was the place with the done items showing, and putting the marks
     // back then scrolled the page by their height - a click jumped (the user, trial 1.4.3.4).
     const before = kept
+    // A document being loaded (an undo or a redo reloads the whole text, a long one drawn a part at a time): its place
+    // in the document says nothing - the loader puts the page where it belongs and holds what is in the window still as
+    // each part goes in above it, by scrolling. Taken from the page's last marking, the line was one of the half-drawn
+    // page (its first part, before the caret was placed: the first line on the screen), and as the rest came and its done
+    // items folded, the page was scrolled thousands of pixels to put that line back where it had been in the half-drawn
+    // page - every Ctrl+Z jumped to the same place (the user, trial 1.4.3.28). While the caret is still to be placed,
+    // nothing is kept (the loader places the page after); while the rest is drawn (and for the marking just after, the
+    // last part's), only what this marking does moves the page back: the line in the window measured right before it and
+    // after, as the loader left it.
+    const load = loadState()
+    const partly = load === 'drawing' || (load === null && !!before?.partly)
+    const held = partly ? lineToKeep(editor) : null
+    const heldTop = held ? held.getBoundingClientRect().top : 0
     mark(editor)
     const folds = foldsOf(editor)
     if (folds !== lastFolds) {
         say(`folds: ${editor.querySelectorAll(`.${FIRST}`).length} folded, opened ${shownRun ?? 'none'}, caret's run ${caretRun ?? 'none'}`)
-        const line = before ? keptNow(before) : null
-        if (before && line) {
+        const line = before && !partly ? keptNow(before) : null
+        if (load === 'placing') say('not kept: a load still to place its caret places the page')
+        else if (partly) {
+            const now = held?.isConnected ? held.getBoundingClientRect() : null
+            const moved = now ? Math.round(now.top - heldTop) : 0
+            if (now && now.height > 0 && Math.abs(moved) >= 1) {
+                window.scrollBy(0, moved)
+                say(`kept "${(held!.textContent || '').slice(0, 24)}" where the load has it: scrolled ${moved} px (to ${Math.round(window.scrollY)})`)
+            } else if (!held) say('not kept: no line on the screen (being loaded)')
+        }
+        else if (before && line) {
             const now = line.getBoundingClientRect()
             const moved = Math.round(now.top + window.scrollY - before.top)
             if (now.height > 0 && Math.abs(moved) >= 1) {
@@ -128,11 +150,21 @@ export function applyHideDone() {
 }
 
 // The line kept in its place, where it is in the document after the last marking; and the folds then.
-let kept: { element: Element, top: number, block: string | null } | null = null
+// `partly`: taken while a document was being loaded, its place in the document not to be trusted.
+let kept: { element: Element, top: number, block: string | null, partly: boolean } | null = null
 let lastFolds = ''
 
 function remember(element: Element | null) {
-    kept = element ? { element, top: element.getBoundingClientRect().top + window.scrollY, block: element.closest('[id]')?.id ?? null } : null
+    kept = element ? { element, top: element.getBoundingClientRect().top + window.scrollY, block: element.closest('[id]')?.id ?? null, partly: loadState() !== null } : null
+}
+
+// Whether the editor is loading a document: 'placing' its caret and the page (the frame after it is built), 'drawing'
+// the rest of it a part at a time; null when it is all there. Told by the editor (setHideDoneLoad).
+let loadState: () => 'placing' | 'drawing' | null = () => null
+
+/** How the editor tells whether a document is being loaded (applyHideDone: the loader places the page meanwhile). */
+export function setHideDoneLoad(state: () => 'placing' | 'drawing' | null) {
+    loadState = state
 }
 
 // The line kept, or the one drawn in its place: a format redraws the block, and the line kept was gone - nothing was kept
