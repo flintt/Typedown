@@ -28,5 +28,7 @@
     <!-- HJ01: the long mixed documents of EditorBench's height-jump-check (gzipped). -->
     <EmbeddedResource Include="..\..\EditorBench\fixtures\mixed\*.gz" LogicalName="hj/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\EditorBench\heading-jump-page.js" LogicalName="hj/heading-jump-page.js" />
+    <!-- UN03: the stand-in of the user's notes (EditorBench's undo-steady-check). -->
+    <EmbeddedResource Include="..\..\EditorBench\fixtures\undo-steady-notes.md" LogicalName="undo-steady-notes.md" />
   </ItemGroup>
 </Project>
