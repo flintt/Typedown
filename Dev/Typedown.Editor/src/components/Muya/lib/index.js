@@ -582,6 +582,122 @@ class Muya {
     return true
   }
 
+  /**
+   * An undo or a redo (the whole text from the host's history, and its caret) put into the document shown as an edit:
+   * the top-level blocks it did not change keep their objects and their DOM, only the changed ones are drawn, the caret
+   * goes where it says. As a new document, a long one was drawn anew a part at a time - the page changing under the
+   * reader for most of a second, what is drawn from the text (folds, pictures) coming in part by part and the text
+   * moving with them (the user: "Ctrl+Y / Ctrl+Z make the page jump"). Returns false and changes nothing when that
+   * cannot be shown to give what setMarkdown would (as replaceMarkdownLocally: references changed, the assembled blocks
+   * not the new text's), when no caret is given, or while a document is still being drawn or placed; the caller then
+   * uses setMarkdown.
+   */
+  setMarkdownInPlace(markdown, cursor) {
+    const { contentState } = this
+    const { stateRender } = contentState
+    if (stateRender.progressive || this.loadCursorPending || !stateRender.container) return false
+    if (!cursor || !cursor.anchor || !cursor.focus) return false
+    let marked = null
+    try {
+      const info = contentState.addCursorToMarkdown(markdown, cursor)
+      if (info.isValid) marked = info.markdown
+    } catch (err) {
+      console.log(err)
+    }
+    if (marked === null) return false
+    const oldBlocks = contentState.blocks
+    const oldCursor = contentState.currentCursor
+    const oldPrev = contentState.prevCursor
+    // The caret's marks taken out of the new blocks' text (importCursor), and where they were.
+    const newBlocks = contentState.markdownToState(marked)
+    contentState.blocks = newBlocks
+    contentState.blockCache = null
+    contentState.importCursor(true)
+    const found = contentState.currentCursor !== oldCursor ? contentState.currentCursor : null
+    contentState.blocks = oldBlocks
+    contentState.blockCache = null
+    contentState.currentCursor = oldCursor
+    contentState.prevCursor = oldPrev
+    if (!found || !found.anchor || !found.focus) return false
+
+    const { head, tail } = unchangedEnds(oldBlocks, newBlocks)
+    if (head === 0 && tail === 0) return false
+    const removed = oldBlocks.slice(head, oldBlocks.length - tail)
+    const inserted = newBlocks.slice(head, newBlocks.length - tail)
+    // The caret in a block kept: the old block at the same place (same signature, so the same shape and text).
+    const pathOf = (blocks, key) => {
+      for (let i = 0; i < blocks.length; i++) {
+        if (blocks[i].key === key) return [i]
+        const rest = blocks[i].children && blocks[i].children.length ? pathOf(blocks[i].children, key) : null
+        if (rest) return [i, ...rest]
+      }
+      return null
+    }
+    const mapEnd = end => {
+      const path = pathOf(newBlocks, end.key)
+      if (!path) return null
+      const top = path[0]
+      if (top >= head && top < newBlocks.length - tail) return { key: end.key, offset: end.offset }
+      let block = oldBlocks[top < head ? top : top - (newBlocks.length - oldBlocks.length)]
+      for (const i of path.slice(1)) block = block && block.children ? block.children[i] : null
+      return block ? { key: block.key, offset: end.offset } : null
+    }
+    const anchor = mapEnd(found.anchor)
+    const focus = mapEnd(found.focus)
+    if (!anchor || !focus) return false
+
+    const labelsOf = blocks => {
+      stateRender.collectLabels(blocks)
+      return JSON.stringify([...stateRender.labels.entries()])
+    }
+    const oldLabels = labelsOf(oldBlocks)
+    const newLabels = labelsOf(newBlocks)
+    if (oldLabels !== newLabels) {
+      stateRender.collectLabels(oldBlocks)
+      return false
+    }
+    const assembled = [...oldBlocks.slice(0, head), ...inserted, ...oldBlocks.slice(oldBlocks.length - tail)]
+    const link = blocks => blocks.forEach((block, i) => {
+      block.preSibling = i > 0 ? blocks[i - 1].key : null
+      block.nextSibling = i < blocks.length - 1 ? blocks[i + 1].key : null
+    })
+    const exportOf = blocks => {
+      const { isGitlabCompatibilityEnabled, listIndentation } = contentState
+      return new ExportMarkdown(blocks, listIndentation, isGitlabCompatibilityEnabled, { alignTableColumns: this.options.tableAlignColumns !== false, tableColumnWidths: !!this.options.tableColumnWidths }).generate()
+    }
+    link(assembled)
+    if (assembled.length !== newBlocks.length || exportOf(assembled) !== exportOf(newBlocks)) {
+      link(oldBlocks)
+      stateRender.collectLabels(oldBlocks)
+      return false
+    }
+
+    contentState.blocks = assembled
+    contentState.blockCache = null
+    stateRender.collectLabels(assembled)
+    contentState.cursor = { anchor, focus }
+    const { matches } = contentState.searchMatches
+    stateRender.replaceBlocks(removed.map(b => b.key), inserted, tail > 0 ? assembled[assembled.length - tail].key : null,
+      contentState.getActiveBlocks(), matches)
+    // The kept blocks that showed the caret before, or show it now (the active block, its marks), drawn again.
+    const tops = new Set()
+    for (const c of [oldCursor, contentState.cursor]) {
+      for (const end of c ? [c.start, c.end, c.anchor, c.focus] : []) {
+        const block = end && contentState.getBlock(end.key)
+        const top = block && contentState.findOutMostBlock(block)
+        if (top && !inserted.includes(top)) tops.add(top)
+      }
+    }
+    stateRender.redrawNow([...tops])
+    contentState.setNextRenderRange()
+    contentState.setCursor()
+    contentState.postRender()
+    setTimeout(() => {
+      this.dispatchLoadChange()
+    }, 0)
+    return true
+  }
+
   setCursor(cursor) {
     try {
       const markdown = this.getMarkdown()

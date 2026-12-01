@@ -104,6 +104,8 @@ interface IMuyaEditor {
     revealCaretRef?: React.MutableRefObject<boolean>
     // An undo or a redo: where in the window the caret was (Editor's SetMarkdown), its line put back there.
     undoCaretTopRef?: React.MutableRefObject<number | null>
+    // An undo or a redo (Editor's SetMarkdown): put into the document shown as an edit where it can be (setMarkdownInPlace).
+    fromHistoryRef?: React.MutableRefObject<boolean>
     /** The block that was at the top of the window when the document was left: put back there rather than by offset. */
     scrollAnchorRef?: React.MutableRefObject<ScrollAnchor | null>
     /** True when the new markdown is an edit of the text shown (automation): only the changed blocks are replaced. */
@@ -2087,6 +2089,8 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         if (props.scrollToChangeRef) props.scrollToChangeRef.current = false
         const undoCaretTop = props.undoCaretTopRef?.current ?? null
         if (props.undoCaretTopRef) props.undoCaretTopRef.current = null
+        const fromHistory = !!props.fromHistoryRef?.current
+        if (props.fromHistoryRef) props.fromHistoryRef.current = false
         // A load whose caret is still to be placed reports itself applied once it is (see below), not before.
         if (importedRef.current && markdownRef.current === props.markdown) { if (!editor.loadCursorPending) props.onContentApplied?.(); return }
         // After an actual edit the host may hand the exported text back. Reuse the
@@ -2097,6 +2101,25 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             shownRef.current = null
             showFirstEditWarning(false)
             if (!editor.loadCursorPending) props.onContentApplied?.()
+            return
+        }
+        // An undo or a redo: into the document shown as an edit - the blocks it did not change stay as they are drawn, the
+        // page where the reader has it, the caret where the history says (brought into view by the least scroll if it is
+        // out of view). As a new document a long one was drawn anew a part at a time, and the page changed under the
+        // reader for most of a second: what is drawn from the text (folded done items, pictures) came in part by part and
+        // the text moved with it (the user: "Ctrl+Y / Ctrl+Z make the page jump"). Where that cannot be done
+        // (setMarkdownInPlace says why), a new document as before.
+        if (fromHistory && !local && !props.options?.readOnly && editor.setMarkdownInPlace(props.markdown, cursorRef.current)) {
+            shownRef.current = null
+            markdownRef.current = props.markdown
+            markLongDocument(props.markdown)
+            lastEditRef.current = null
+            ;(window as any).__typedownLastApply = 'in place'
+            importedRef.current = { source: props.markdown, normalized: editor.getMarkdown() }
+            if (props.revealCaretRef) props.revealCaretRef.current = false
+            revealCaretMinimally()
+            setTimeout(() => search(searchArgRef.current), 100)
+            props.onContentApplied?.()
             return
         }
         // A whole new document: the one shown may be kept for a switch back (keepShown), and the one coming may be one

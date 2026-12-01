@@ -203,6 +203,7 @@ jobs:
           node hide-done-edit-check.js
           node hide-done-undo-check.js
           node hide-done-select-perf-check.js
+          node undo-steady-check.js
           node triple-click-marks-check.js
           node heading-click-check.js
           node fold-check.js

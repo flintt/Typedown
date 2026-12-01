@@ -409,9 +409,13 @@ const Editor: React.FC = () => {
     // back at that height, not at the old scroll offset - a long document is drawn anew a part at a time, the part above
     // the caret only guessed at first, and the offset put the caret's line elsewhere until the rest came (SetMarkdown).
     const undoCaretTopRef = useRef<number | null>(null)
+    // The text came from the host's history (SetMarkdown): the visual editor puts it into the document shown as an edit,
+    // not as a new document drawn anew.
+    const fromHistoryRef = useRef(false)
 
     const setContentFromHost = useCallback((markdown: string, cursor?: any, scrollTop?: number | null, local = false, scrollAnchor: ScrollAnchor | null = null) => {
         localChangeRef.current = local
+        fromHistoryRef.current = false
         scrollAnchorRef.current = scrollAnchor
         if (!local) leftTextRef.current = markdownRef.current
         markdownRef.current = markdown
@@ -658,6 +662,7 @@ const Editor: React.FC = () => {
         const top = codeMirror ? null : visualCaretTop()
         undoCaretTopRef.current = top !== null && top >= 0 && top < window.innerHeight ? top : null
         setContentFromHost(text, cursor, codeMirror ? codeMirrorScrollRef.current : window.scrollY)
+        fromHistoryRef.current = !codeMirror
         scrollFromHostRef.current = false
     }), [setContentFromHost]);
 
@@ -781,6 +786,7 @@ const Editor: React.FC = () => {
                 scrollFromHostRef={scrollFromHostRef}
                 revealCaretRef={revealCaretRef}
                 undoCaretTopRef={undoCaretTopRef}
+                fromHistoryRef={fromHistoryRef}
                 scrollAnchorRef={scrollAnchorRef}
                 localChangeRef={localChangeRef}
                 scrollToChangeRef={scrollToChangeRef}
