@@ -103,7 +103,8 @@ internal static partial class Program
             await Task.Delay(1500);
             var away = await Frames();
             var steps = away.Select(f => (int)f[0]!).Distinct().ToList();
-            var noteTop = away.Count > 0 && away[^1][1]!.Type == JTokenType.Integer ? (int)away[^1][1]! : -9999;
+            var last = away.Count > 0 ? away[away.Count - 1] : null;
+            var noteTop = last != null && last[1]!.Type == JTokenType.Integer ? (int)last[1]! : -9999;
             notes.Add($"Ctrl+Z, the window 1500 px below the note: scroll {string.Join(" ", steps.Take(10))}, the note at {noteTop}");
             Check(steps.Count <= 2, $"the window away from the note: Ctrl+Z takes the page to it in one step (it went {string.Join(" ", steps.Take(10))})");
             Check(noteTop is >= 0 and <= 800, $"and the note is in the window ({noteTop})");
