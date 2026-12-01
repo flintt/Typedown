@@ -401,6 +401,40 @@ class ContentState {
   }
 
   /**
+   * Only the caret or the selection moved, the text as it was (`before`: the cursor last drawn): what is drawn again is
+   * what shows where they are - the top-level blocks with the selection's ends, before and now (the marks shown at an end,
+   * the active block and those around it). Nothing between the ends depends on the selection. Ctrl+A drew the whole
+   * document again (every element made anew, the page styled and laid out whole: 160 ms of a 750 ms select-all on a
+   * document of 200 blocks with the CPU slowed 4x, the user: "Ctrl+A is laggy"), and the click after it did too (its
+   * range was the whole document). A document still being drawn a part at a time is drawn whole, as before.
+   */
+  cursorRender(before, isRenderCursor = true) {
+    const tops = new Set()
+    for (const cursor of [before, this.cursor]) {
+      if (!cursor) continue
+      for (const end of [cursor.start, cursor.end, cursor.anchor, cursor.focus]) {
+        const block = end && this.getBlock(end.key)
+        if (block) tops.add(this.findOutMostBlock(block))
+      }
+    }
+    if (this.stateRender.progressive || !tops.size || !this.stateRender.container) return this.render(isRenderCursor)
+    this.revealCaret()
+    const { matches, index } = this.searchMatches
+    matches.forEach((m, i) => {
+      m.active = i === index
+    })
+    this.setNextRenderRange()
+    this.stateRender.collectLabels(this.blocks)
+    this.stateRender.redrawNow([...tops])
+    if (isRenderCursor) {
+      this.setCursor()
+    } else {
+      this.muya.blur()
+    }
+    this.postRender()
+  }
+
+  /**
    * A block in MarkText present a paragraph(block syntax in GFM) or a line in paragraph.
    * a `span` block must in a `p block` or `pre block` and `p block`'s children must be `span` blocks.
    */

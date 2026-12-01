@@ -55,9 +55,11 @@ function struck(el: Element): boolean {
 let doneOf = new WeakMap<Element, boolean>()
 let doneReading = false
 
-// The blocks a change was in (and those they are in) looked at again.
+// The blocks a change was in (and those they are in) looked at again. A block's own class (the editor's active block,
+// the folds' own) says nothing of whether it is done: not a change in it - the checkbox's class and the marks' are.
 function forget(records: MutationRecord[]) {
     for (const r of records) {
+        if (r.type === 'attributes' && (r.target as Element).matches?.('li, p')) continue
         const node: Element | null = r.target.nodeType === 1 ? r.target as Element : r.target.parentElement
         for (let block = node?.closest('li, p') ?? null; block; block = block.parentElement?.closest('li, p') ?? null) doneOf.delete(block)
     }

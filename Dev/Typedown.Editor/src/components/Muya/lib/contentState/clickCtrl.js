@@ -192,6 +192,8 @@ const clickCtrl = ContentState => {
         needRender = needRender || this.codeBlockUpdate(oldBlock)
       }
     }
+    // The text changed (a fence made a code block): drawn from the range as before; else only the caret moved.
+    const textChanged = needRender
 
     // change active status when paragraph changed
     if (
@@ -204,7 +206,15 @@ const clickCtrl = ContentState => {
     const needMarkedUpdate = this.checkNeedRender(this.cursor) || this.checkNeedRender({ start, end })
 
     if (needRender) {
+      const before = this.cursor
       this.cursor = { start, end }
+      // A selection over several top-level blocks left (after Ctrl+A, the whole document): the range drawn again was all
+      // of it; only the blocks at its ends and the caret's show where they are (cursorRender).
+      const outer = key => {
+        const b = key && this.getBlock(key)
+        return b ? this.findOutMostBlock(b) : null
+      }
+      if (!textChanged && before && before.start && before.end && outer(before.start.key) !== outer(before.end.key)) return this.cursorRender(before)
       return this.partialRender()
     } else if (needMarkedUpdate) {
       // Fix: whole select can not be canceled #613

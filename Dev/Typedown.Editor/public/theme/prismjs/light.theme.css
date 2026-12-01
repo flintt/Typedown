@@ -47,17 +47,21 @@ pre[class*="language-"] {
 	hyphens: none;
 }
 
-/* Selection */
+/* Selection. Not "[class*=language-] *::selection": a class attribute selector with any element under it had every class
+   change anywhere (the editor's active block, a fold, a key held) style the whole document again - 50 ms a change on a
+   document of 200 blocks with the CPU slowed 4x. The tokens and the code itself, by their own names. */
 code[class*="language-"]::-moz-selection,
-code[class*="language-"] *::-moz-selection,
-pre[class*="language-"] *::-moz-selection {
+code[class*="language-"] .token::-moz-selection,
+pre[class*="language-"] code::-moz-selection,
+pre[class*="language-"] .token::-moz-selection {
 	background: hsl(230, 1%, 90%);
 	color: inherit;
 }
 
 code[class*="language-"]::selection,
-code[class*="language-"] *::selection,
-pre[class*="language-"] *::selection {
+code[class*="language-"] .token::selection,
+pre[class*="language-"] code::selection,
+pre[class*="language-"] .token::selection {
 	background: hsl(230, 1%, 90%);
 	color: inherit;
 }

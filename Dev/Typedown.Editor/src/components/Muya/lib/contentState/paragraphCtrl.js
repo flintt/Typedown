@@ -900,6 +900,7 @@ const paragraphCtrl = ContentState => {
   ContentState.prototype.selectAllContent = function () {
     const firstTextBlock = this.getFirstBlock()
     const lastTextBlock = this.getLastBlock()
+    const before = this.cursor
     this.cursor = {
       start: {
         key: firstTextBlock.key,
@@ -911,7 +912,8 @@ const paragraphCtrl = ContentState => {
       }
     }
 
-    return this.render()
+    // Only the blocks at the selection's ends, before and now, drawn again (cursorRender), not the whole document.
+    return this.cursorRender(before)
   }
 
   // The range from the start of a block's first text to the end of its last.
@@ -951,8 +953,9 @@ const paragraphCtrl = ContentState => {
       if (!range || same(range, { start, end })) continue
       if (order(range.start, start) > 0 || order(range.end, end) < 0) continue
       if (range.start.key === this.getFirstBlock().key && range.end.key === lastBlock.key && range.end.offset === lastBlock.text.length) return false
+      const before = this.cursor
       this.cursor = range
-      this.render()
+      this.cursorRender(before)
       return true
     }
     return false
