@@ -80,7 +80,7 @@ import 'components/Muya/themes/default.css'
 import { noteScroll, recentScrolls } from 'services/scrollWriters'
 import { FIND_EDIT_REFRESH_MS, findResultsOpen, noteFindChange, setFindProvider } from 'services/findResults'
 import { previewOf } from 'services/findPreview'
-import { setHideDone, setHideDoneLoad } from 'services/hideDone'
+import { applyHideDone, setHideDone, setHideDoneLoad } from 'services/hideDone'
 import { visualCaretTop } from 'services/caretTop'
 import { markStartup } from 'services/startupMarks'
 import { actOnRevision, registerReviewView, reviewActive, reviewAtTarget, reviewLabels, reviewReadingChanged } from 'services/reviewSession'
@@ -143,6 +143,20 @@ function selectDocument(container: HTMLElement | undefined) {
     range.selectNodeContents(container)
     selection.removeAllRanges()
     selection.addRange(range)
+}
+
+/** The editor's lines on the screen, top first, by id, with their heights in the window. */
+function linesOnScreen(): { id: string, top: number }[] {
+    const root = document.getElementById('ag-editor-id')
+    if (!root) return []
+    const lines: { id: string, top: number }[] = []
+    for (const line of root.querySelectorAll('.ag-paragraph-content[id]')) {
+        const box = line.getBoundingClientRect()
+        if (box.top > window.innerHeight) break
+        if (box.height > 0 && box.bottom > 0) lines.push({ id: line.id, top: box.top })
+        if (lines.length >= 40) break
+    }
+    return lines
 }
 
 Muya.use(LinkTools, { jumpClick: (linkInfo: { href: string }) => { transport.postMessage('OpenURI', { uri: linkInfo.href }) } })
@@ -2109,7 +2123,23 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         // reader for most of a second: what is drawn from the text (folded done items, pictures) came in part by part and
         // the text moved with it (the user: "Ctrl+Y / Ctrl+Z make the page jump"). Where that cannot be done
         // (setMarkdownInPlace says why), a new document as before.
+        // Where the reader is: the lines on the screen and their heights in the window, the first of them still there after
+        // the change put back at its height.
+        const onScreen = fromHistory && !local ? linesOnScreen() : []
         if (fromHistory && !local && !props.options?.readOnly && editor.setMarkdownInPlace(props.markdown, cursorRef.current)) {
+            // Done items folded at once in the blocks drawn again (Hide Done Items' observer would come after this task):
+            // measured before, a list drawn again was all unfolded, the caret far below where it would be, and the page
+            // was taken there - then the folds came back and the caret was above the window, and the key's release took
+            // the page back up to it (the user's 1.4.4.2: 415 -> 1905 -> 990 on each Ctrl+Z).
+            applyHideDone()
+            for (const { id, top } of onScreen) {
+                const line = document.getElementById(id)
+                const box = line?.getBoundingClientRect()
+                if (!box || box.height <= 0) continue
+                const moved = Math.round(box.top - top)
+                if (moved) window.scrollBy(0, moved)
+                break
+            }
             shownRef.current = null
             markdownRef.current = props.markdown
             markLongDocument(props.markdown)
@@ -2117,7 +2147,22 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             ;(window as any).__typedownLastApply = 'in place'
             importedRef.current = { source: props.markdown, normalized: editor.getMarkdown() }
             if (props.revealCaretRef) props.revealCaretRef.current = false
-            revealCaretMinimally()
+            // The caret where the history put it is where the editor has it now: the keys' release (Ctrl, Z) reports the
+            // selection again, and a caret taken for one just moved within 100 px of the window's edge took the page
+            // there a second time (the selectionChange handler below).
+            const at = (editor as any).contentState?.cursor
+            if (at?.start && at?.end) lastSelectionRef.current = `${at.start.key}:${at.start.offset}:${at.end.key}:${at.end.offset}`
+            // On the screen nothing moves; out of it, the caret brought in once, as far from the edge as a key moving it.
+            try {
+                const coords = editor.getSelection().cursorCoords
+                const height = coords?.height || 24
+                if (coords && (coords.y < 0 || coords.y + height > window.innerHeight)) {
+                    const delta = leastToShow(coords.y, height, window.innerHeight, 100)
+                    if (delta) relativeScroll(delta)
+                }
+            } catch (err) {
+                console.log(err)
+            }
             setTimeout(() => search(searchArgRef.current), 100)
             props.onContentApplied?.()
             return
