@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>ಹಳೆಯ ಆವೃತ್ತಿ ಬಳಸಿ</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>ಫೈಲ್ ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಅಳಿಸಲಾಗಿದೆ ಅಥವಾ ಸರಿಸಲಾಗಿದೆ; ಪಠ್ಯ ಉಳಿಸದೆ ಎಡಿಟರ್‌ನಲ್ಲೇ ಇದೆ.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಬದಲಾವಣೆಗಳ ಬದಲು ಡಿಸ್ಕ್‌ನ ಆವೃತ್ತಿಯನ್ನು ಮರುಲೋಡ್ ಮಾಡಲಾಗಿದೆ; Ctrl+Z ಅವುಗಳನ್ನು ಮರಳಿ ತರುತ್ತದೆ.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>ಡಿಸ್ಕ್‌ನ ಆವೃತ್ತಿಯನ್ನು ಮರುಲೋಡ್ ಮಾಡಲಾಗಿದೆ.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>ಹಳೆಯ ಆವೃತ್ತಿಗೆ ಮರಳಲಾಗಿದೆ; Ctrl+Z ಹೊಸ ಪಠ್ಯವನ್ನು ಮರಳಿ ತರುತ್ತದೆ.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>ಫೈಲ್ ಹಳೆಯ ಆವೃತ್ತಿಗೆ ಮರಳಿತ್ತು (ಸಿಂಕ್ ಫೋಲ್ಡರ್?); ಎಡಿಟರ್‌ನ ಪಠ್ಯವನ್ನು ಇರಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>ಡಿಸ್ಕ್‌ನ ಆವೃತ್ತಿಯ ಬದಲು ಎಡಿಟರ್‌ನ ಪಠ್ಯವನ್ನು ಇರಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>ಇನ್ನೊಂದು ಆವೃತ್ತಿಯನ್ನು {0} ಆಗಿ ಉಳಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>ಇನ್ನೊಂದು ಆವೃತ್ತಿಯನ್ನು ಪ್ರತಿಯಾಗಿ ಉಳಿಸಲಾಗಲಿಲ್ಲ.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 ಆಗಿ ಉಳಿಸಲಾಗಿದೆ; � ಎಂದು ತೋರಿದ ಅಕ್ಷರಗಳು ಫೈಲ್‌ನಿಂದ ಹೋಗಿವೆ.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>ಉಳಿಸದ ಬದಲಾವಣೆಗಳನ್ನು ಬ್ಯಾಕಪ್‌ನಿಂದ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>ಬ್ಯಾಕಪ್‌ನಲ್ಲಿನ ಉಳಿಸದ ಬದಲಾವಣೆಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>ಉಳಿಸದೆ ಮುಚ್ಚಲಾಗಿದೆ; ಉಳಿಸದ ಬದಲಾವಣೆಗಳನ್ನು ತ್ಯಜಿಸಲಾಗಿದೆ.</value>
+  </data>
 </root>

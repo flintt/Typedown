@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>पुराना संस्करण उपयोग करें</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>फ़ाइल डिस्क पर हटा दी गई या कहीं और ले जाई गई; टेक्स्ट एडिटर में बिना सहेजे बना है।</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>आपके बदलावों की जगह डिस्क वाला संस्करण फिर से लोड किया गया; Ctrl+Z उन्हें वापस लाता है।</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>डिस्क वाला संस्करण फिर से लोड किया गया।</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>पुराने संस्करण पर लौटे; Ctrl+Z नया टेक्स्ट वापस लाता है।</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>फ़ाइल पुराने संस्करण पर लौट गई थी (सिंक फ़ोल्डर?); एडिटर का टेक्स्ट रखा गया।</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>डिस्क वाले संस्करण की जगह एडिटर का टेक्स्ट रखा गया।</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>दूसरा संस्करण {0} के रूप में सहेजा गया।</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>दूसरा संस्करण कॉपी के रूप में सहेजा नहीं जा सका।</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 के रूप में सहेजा गया; � के रूप में दिखे वर्ण फ़ाइल से चले गए।</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>बिना सहेजे बदलाव बैकअप से बहाल किए गए।</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>बैकअप में बिना सहेजे बदलाव हटा दिए गए।</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>बिना सहेजे बंद किया गया; बिना सहेजे बदलाव छोड़ दिए गए।</value>
+  </data>
 </root>

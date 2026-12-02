@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Nota eldri útgáfuna</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Skránni var eytt eða hún færð á diskinum; textinn er áfram óvistaður í ritlinum.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Útgáfan á diskinum var hlaðin í stað breytinganna þinna; Ctrl+Z sækir þær aftur.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Útgáfan á diskinum var hlaðin aftur.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Farið aftur í eldri útgáfuna; Ctrl+Z sækir nýrri textann aftur.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Skráin hafði farið aftur í eldri útgáfu (samstillingarmappa?); textanum í ritlinum var haldið.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Textanum í ritlinum var haldið í stað útgáfunnar á diskinum.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Hin útgáfan var vistuð sem {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Ekki tókst að vista hina útgáfuna sem afrit.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Vistað sem UTF-8; stafirnir sem birtust sem � eru horfnir úr skránni.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Óvistaðar breytingar endurheimtar úr öryggisafritinu.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Óvistuðum breytingum í öryggisafritinu var eytt.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Lokað án þess að vista; óvistuðum breytingum var hent.</value>
+  </data>
 </root>

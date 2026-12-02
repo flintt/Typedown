@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Defnyddio'r fersiwn hŷn</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Cafodd y ffeil ei dileu neu ei symud ar y ddisg; mae'r testun yn aros yn y golygydd, heb ei gadw.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Ail-lwythwyd y fersiwn ar y ddisg yn lle eich newidiadau; mae Ctrl+Z yn dod â nhw'n ôl.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Ail-lwythwyd y fersiwn ar y ddisg.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Aethpwyd yn ôl i'r fersiwn hŷn; mae Ctrl+Z yn dod â'r testun mwy newydd yn ôl.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Roedd y ffeil wedi mynd yn ôl i fersiwn hŷn (ffolder cysoni?); cadwyd y testun yn y golygydd.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Cadwyd y testun yn y golygydd yn lle'r fersiwn ar y ddisg.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Cadwyd y fersiwn arall fel {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Nid oedd modd cadw'r fersiwn arall fel copi.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Wedi'i gadw fel UTF-8; mae'r nodau a ddangoswyd fel � wedi mynd o'r ffeil.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Adferwyd newidiadau heb eu cadw o'r copi wrth gefn.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Dilëwyd y newidiadau heb eu cadw yn y copi wrth gefn.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Caewyd heb gadw; taflwyd y newidiadau heb eu cadw.</value>
+  </data>
 </root>

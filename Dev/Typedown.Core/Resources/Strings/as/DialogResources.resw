@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>পুৰণি সংস্কৰণ ব্যৱহাৰ কৰক</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>ফাইলটো ডিস্কত মচি পেলোৱা বা স্থানান্তৰ কৰা হৈছে; পাঠ্য সম্পাদকত সংৰক্ষণ নকৰাকৈ আছে।</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>আপোনাৰ সলনিৰ সলনি ডিস্কৰ সংস্কৰণ পুনৰ লোড কৰা হ'ল; Ctrl+Z এ সেইবোৰ ঘূৰাই আনে।</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>ডিস্কৰ সংস্কৰণ পুনৰ লোড কৰা হ'ল।</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>পুৰণি সংস্কৰণলৈ উভতি যোৱা হ'ল; Ctrl+Z এ নতুন পাঠ্য ঘূৰাই আনে।</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>ফাইলটো পুৰণি সংস্কৰণলৈ উভতি গৈছিল (ছিংক ফ'ল্ডাৰ?); সম্পাদকৰ পাঠ্য ৰখা হ'ল।</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>ডিস্কৰ সংস্কৰণৰ সলনি সম্পাদকৰ পাঠ্য ৰখা হ'ল।</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>আনটো সংস্কৰণ {0} হিচাপে সংৰক্ষণ কৰা হ'ল।</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>আনটো সংস্কৰণ প্ৰতিলিপি হিচাপে সংৰক্ষণ কৰিব পৰা নগ'ল।</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 হিচাপে সংৰক্ষণ কৰা হ'ল; � হিচাপে দেখুওৱা আখৰবোৰ ফাইলৰ পৰা গুচি গ'ল।</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>সংৰক্ষণ নকৰা সলনিবোৰ বেকআপৰ পৰা পুনৰুদ্ধাৰ কৰা হ'ল।</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>বেকআপত থকা সংৰক্ষণ নকৰা সলনিবোৰ মচি পেলোৱা হ'ল।</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>সংৰক্ষণ নকৰাকৈ বন্ধ কৰা হ'ল; সংৰক্ষণ নকৰা সলনিবোৰ বাদ দিয়া হ'ল।</value>
+  </data>
 </root>

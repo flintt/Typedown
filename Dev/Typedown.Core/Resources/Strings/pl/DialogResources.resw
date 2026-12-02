@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Użyj starszej wersji</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Plik został usunięty lub przeniesiony na dysku; tekst pozostaje w edytorze, niezapisany.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Wczytano wersję z dysku w miejsce Twoich zmian; Ctrl+Z je przywraca.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Ponownie wczytano wersję z dysku.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Przywrócono starszą wersję; Ctrl+Z przywraca nowszy tekst.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Plik wrócił do starszej wersji (folder synchronizowany?); zachowano tekst z edytora.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Zachowano tekst z edytora zamiast wersji z dysku.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Druga wersja została zapisana jako {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Nie udało się zapisać drugiej wersji jako kopii.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Zapisano jako UTF-8; znaki wyświetlane jako � zniknęły z pliku.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Przywrócono niezapisane zmiany z kopii zapasowej.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Niezapisane zmiany w kopii zapasowej zostały usunięte.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Zamknięto bez zapisywania; niezapisane zmiany zostały odrzucone.</value>
+  </data>
 </root>

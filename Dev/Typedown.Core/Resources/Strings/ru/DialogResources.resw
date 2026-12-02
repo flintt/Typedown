@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Использовать старую версию</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Файл удалён или перемещён на диске; текст остаётся в редакторе несохранённым.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Версия с диска загружена вместо ваших изменений; Ctrl+Z вернёт их.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Версия с диска загружена заново.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Возвращена более старая версия; Ctrl+Z вернёт более новый текст.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Файл вернулся к более старой версии (папка синхронизации?); текст в редакторе сохранён.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Оставлен текст из редактора, а не версия с диска.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Другая версия сохранена как {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Не удалось сохранить другую версию как копию.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Сохранено в UTF-8; символы, показанные как �, из файла пропали.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Несохранённые изменения восстановлены из резервной копии.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Несохранённые изменения в резервной копии удалены.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Закрыто без сохранения; несохранённые изменения отброшены.</value>
+  </data>
 </root>

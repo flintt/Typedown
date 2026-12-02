@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>استفاده از نسخهٔ قدیمی‌تر</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>فایل روی دیسک حذف یا جابه‌جا شد؛ متن ذخیره‌ناشده در ویرایشگر می‌ماند.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>نسخهٔ روی دیسک به‌جای تغییرات شما دوباره بارگذاری شد؛ Ctrl+Z آن‌ها را برمی‌گرداند.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>نسخهٔ روی دیسک دوباره بارگذاری شد.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>به نسخهٔ قدیمی‌تر برگشت؛ Ctrl+Z متن جدیدتر را برمی‌گرداند.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>فایل به نسخهٔ قدیمی‌تری برگشته بود (فولدر همگام‌سازی؟)؛ متن ویرایشگر نگه داشته شد.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>متن ویرایشگر به‌جای نسخهٔ روی دیسک نگه داشته شد.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>نسخهٔ دیگر به نام {0} ذخیره شد.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>نسخهٔ دیگر به‌صورت کاپی ذخیره نشد.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>با UTF-8 ذخیره شد؛ حروفی که به‌صورت � نمایش داده می‌شدند از فایل رفتند.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>تغییرات ذخیره‌ناشده از پشتیبان بازیابی شد.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>تغییرات ذخیره‌ناشده در پشتیبان حذف شد.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>بدون ذخیره بسته شد؛ تغییرات ذخیره‌ناشده کنار گذاشته شد.</value>
+  </data>
 </root>

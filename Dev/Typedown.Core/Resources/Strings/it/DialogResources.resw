@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Usa la versione precedente</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Il file è stato eliminato o spostato sul disco; il testo resta nell’editor, non salvato.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>La versione su disco è stata ricaricata al posto delle tue modifiche; Ctrl+Z le riporta indietro.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>La versione su disco è stata ricaricata.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Tornato alla versione precedente; Ctrl+Z riporta il testo più recente.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Il file era tornato a una versione precedente (una cartella sincronizzata?); il testo nell’editor è stato mantenuto.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Il testo nell’editor è stato mantenuto al posto della versione su disco.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>L’altra versione è stata salvata come {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Non è stato possibile salvare l’altra versione come copia.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Salvato come UTF-8; i caratteri mostrati come � non sono più nel file.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Modifiche non salvate ripristinate dal backup.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Le modifiche non salvate nel backup sono state eliminate.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Chiuso senza salvare; le modifiche non salvate sono state scartate.</value>
+  </data>
 </root>

@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Usar a versão anterior</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>O arquivo foi excluído ou movido no disco; o texto continua no editor, sem salvar.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>A versão do disco foi recarregada no lugar das suas alterações; Ctrl+Z as traz de volta.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>A versão do disco foi recarregada.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Voltou para a versão mais antiga; Ctrl+Z traz de volta o texto mais recente.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>O arquivo tinha voltado a uma versão mais antiga (uma pasta sincronizada?); o texto do editor foi mantido.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>O texto do editor foi mantido no lugar da versão do disco.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>A outra versão foi salva como {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Não foi possível salvar a outra versão como cópia.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Salvo como UTF-8; os caracteres exibidos como � sumiram do arquivo.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Alterações não salvas restauradas do backup.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>As alterações não salvas do backup foram excluídas.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Fechado sem salvar; as alterações não salvas foram descartadas.</value>
+  </data>
 </root>

@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Kasuta vanemat versiooni</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Fail on kettal kustutatud või teisaldatud; tekst jääb redaktorisse salvestamata.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Kettal olev versioon laaditi sinu muudatuste asemele; Ctrl+Z toob need tagasi.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Kettal olev versioon laaditi uuesti.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Mindi tagasi vanemale versioonile; Ctrl+Z toob uuema teksti tagasi.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Fail oli läinud tagasi vanemale versioonile (sünkroonkaust?); redaktoris olev tekst jäeti alles.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Redaktoris olev tekst jäeti alles kettal oleva versiooni asemel.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Teine versioon salvestati nimega {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Teist versiooni ei õnnestunud koopiana salvestada.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Salvestatud UTF-8-na; märgina � näidatud märgid on failist kadunud.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Salvestamata muudatused taastati varukoopiast.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Varukoopias olevad salvestamata muudatused kustutati.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Suleti salvestamata; salvestamata muudatused loobuti.</value>
+  </data>
 </root>

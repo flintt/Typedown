@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Dùng phiên bản cũ</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Tệp đã bị xóa hoặc di chuyển trên đĩa; văn bản vẫn ở trong trình soạn thảo, chưa lưu.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Đã tải lại phiên bản trên đĩa thay cho thay đổi của bạn; Ctrl+Z sẽ khôi phục chúng.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Đã tải lại phiên bản trên đĩa.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Đã quay về phiên bản cũ; Ctrl+Z sẽ khôi phục văn bản mới hơn.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Tệp đã bị đổi về phiên bản cũ (thư mục đồng bộ?); đã giữ văn bản trong trình soạn thảo.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Đã giữ văn bản trong trình soạn thảo thay vì phiên bản trên đĩa.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Phiên bản còn lại đã được lưu thành {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Không thể lưu phiên bản còn lại thành bản sao.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Đã lưu dưới dạng UTF-8; các ký tự hiển thị là � đã mất khỏi tệp.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Đã khôi phục các thay đổi chưa lưu từ bản sao lưu.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Đã xóa các thay đổi chưa lưu trong bản sao lưu.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Đã đóng mà không lưu; các thay đổi chưa lưu đã bị bỏ.</value>
+  </data>
 </root>

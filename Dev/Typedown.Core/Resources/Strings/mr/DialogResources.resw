@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>जुनी आवृत्ती वापरा</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>फाइल डिस्कवर हटवली किंवा दुसरीकडे नेली गेली; मजकूर संपादकात जतन न करता तसाच आहे.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>तुमच्या बदलांऐवजी डिस्कवरील आवृत्ती पुन्हा लोड केली; Ctrl+Z ते परत आणते.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>डिस्कवरील आवृत्ती पुन्हा लोड केली.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>जुन्या आवृत्तीवर परत गेलो; Ctrl+Z नवीन मजकूर परत आणते.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>फाइल जुन्या आवृत्तीवर परत गेली होती (सिंक फोल्डर?); संपादकातील मजकूर ठेवला.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>डिस्कवरील आवृत्तीऐवजी संपादकातील मजकूर ठेवला.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>दुसरी आवृत्ती {0} म्हणून जतन केली.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>दुसरी आवृत्ती प्रत म्हणून जतन करता आली नाही.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 म्हणून जतन केले; � म्हणून दिसणारी अक्षरे फाइलमधून गेली.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>जतन न केलेले बदल बॅकअपमधून पुनर्संचयित केले.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>बॅकअपमधील जतन न केलेले बदल हटवले.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>जतन न करता बंद केले; जतन न केलेले बदल टाकून दिले.</value>
+  </data>
 </root>

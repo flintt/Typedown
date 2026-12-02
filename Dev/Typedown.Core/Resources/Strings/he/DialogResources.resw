@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>שימוש בגרסה הישנה</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>הקובץ נמחק או הועבר בדיסק; הטקסט נשאר בעורך, לא שמור.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>הגרסה שבדיסק נטענה מחדש במקום השינויים שלך; Ctrl+Z מחזיר אותם.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>הגרסה שבדיסק נטענה מחדש.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>חזרה לגרסה הישנה; Ctrl+Z מחזיר את הטקסט החדש יותר.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>הקובץ חזר לגרסה ישנה יותר (תיקיית סנכרון?); הטקסט שבעורך נשמר.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>הטקסט שבעורך נשמר במקום הגרסה שבדיסק.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>הגרסה האחרת נשמרה בשם {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>לא ניתן היה לשמור את הגרסה האחרת כעותק.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>נשמר כ-UTF-8; התווים שהוצגו כ-� אבדו מהקובץ.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>שינויים שלא נשמרו שוחזרו מהגיבוי.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>השינויים שלא נשמרו בגיבוי נמחקו.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>נסגר ללא שמירה; השינויים שלא נשמרו נזרקו.</value>
+  </data>
 </root>

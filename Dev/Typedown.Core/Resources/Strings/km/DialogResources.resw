@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>ប្រើកំណែចាស់</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>ឯកសារត្រូវបានលុប ឬផ្លាស់ទីនៅលើថាស; អត្ថបទនៅតែក្នុងកម្មវិធីកែ ដោយមិនទាន់រក្សាទុក។</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>បានផ្ទុកកំណែលើថាសឡើងវិញជំនួសការផ្លាស់ប្ដូររបស់អ្នក; Ctrl+Z នាំវាត្រឡប់មកវិញ។</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>បានផ្ទុកកំណែលើថាសឡើងវិញ។</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>បានត្រឡប់ទៅកំណែចាស់; Ctrl+Z នាំអត្ថបទថ្មីជាងត្រឡប់មកវិញ។</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>ឯកសារបានត្រឡប់ទៅកំណែចាស់ (ថតសមកាលកម្ម?); អត្ថបទក្នុងកម្មវិធីកែត្រូវបានរក្សាទុក។</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>បានរក្សាអត្ថបទក្នុងកម្មវិធីកែ ជំនួសកំណែលើថាស។</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>កំណែផ្សេងទៀតត្រូវបានរក្សាទុកជា {0}។</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>មិនអាចរក្សាទុកកំណែផ្សេងទៀតជាច្បាប់ចម្លងបានទេ។</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>បានរក្សាទុកជា UTF-8; តួអក្សរដែលបង្ហាញជា � បានបាត់ពីឯកសារ។</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>បានស្ដារការផ្លាស់ប្ដូរដែលមិនទាន់រក្សាទុកពីការបម្រុងទុក។</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>ការផ្លាស់ប្ដូរដែលមិនទាន់រក្សាទុកក្នុងការបម្រុងទុកត្រូវបានលុប។</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>បានបិទដោយមិនរក្សាទុក; ការផ្លាស់ប្ដូរដែលមិនទាន់រក្សាទុកត្រូវបានបោះបង់។</value>
+  </data>
 </root>

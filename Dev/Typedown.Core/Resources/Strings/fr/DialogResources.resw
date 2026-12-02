@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Utiliser l'ancienne version</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Le fichier a été supprimé ou déplacé sur le disque ; le texte reste dans l’éditeur, non enregistré.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>La version du disque a été rechargée à la place de vos modifications ; Ctrl+Z les rétablit.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>La version du disque a été rechargée.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Retour à l’ancienne version ; Ctrl+Z rétablit le texte plus récent.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Le fichier était revenu à une ancienne version (un dossier synchronisé ?) ; le texte de l’éditeur a été conservé.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Le texte de l’éditeur a été conservé à la place de la version du disque.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>L’autre version a été enregistrée sous {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>L’autre version n’a pas pu être enregistrée comme copie.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Enregistré en UTF-8 ; les caractères affichés comme � ont disparu du fichier.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Modifications non enregistrées restaurées depuis la sauvegarde.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Les modifications non enregistrées de la sauvegarde ont été supprimées.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Fermé sans enregistrer ; les modifications non enregistrées ont été abandonnées.</value>
+  </data>
 </root>

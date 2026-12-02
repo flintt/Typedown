@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>이전 버전 사용</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>파일이 디스크에서 삭제되었거나 이동되었습니다. 텍스트는 저장되지 않은 채 편집기에 남아 있습니다.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>디스크의 버전으로 변경 내용을 대체했습니다. Ctrl+Z로 되돌릴 수 있습니다.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>디스크의 버전을 다시 불러왔습니다.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>이전 버전으로 돌아갔습니다. Ctrl+Z로 최신 텍스트를 되돌릴 수 있습니다.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>파일이 이전 버전으로 돌아가 있었습니다(동기화 폴더?). 편집기의 텍스트를 유지했습니다.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>디스크의 버전 대신 편집기의 텍스트를 유지했습니다.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>다른 버전은 {0}(으)로 저장되었습니다.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>다른 버전을 사본으로 저장하지 못했습니다.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8로 저장했습니다. �로 표시된 문자는 파일에서 사라졌습니다.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>백업에서 저장되지 않은 변경 내용을 복원했습니다.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>백업의 저장되지 않은 변경 내용을 삭제했습니다.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>저장하지 않고 닫았습니다. 저장되지 않은 변경 내용은 삭제되었습니다.</value>
+  </data>
 </root>

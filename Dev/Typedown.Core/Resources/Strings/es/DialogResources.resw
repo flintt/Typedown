@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Usar la versión anterior</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>El archivo se eliminó o se movió en el disco; el texto sigue en el editor, sin guardar.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Se recargó la versión del disco en lugar de tus cambios; Ctrl+Z los recupera.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Se recargó la versión del disco.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Se volvió a la versión anterior; Ctrl+Z recupera el texto más reciente.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>El archivo había vuelto a una versión anterior (¿una carpeta sincronizada?); se conservó el texto del editor.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Se conservó el texto del editor en lugar de la versión del disco.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>La otra versión se guardó como {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>La otra versión no se pudo guardar como copia.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Guardado como UTF-8; los caracteres mostrados como � ya no están en el archivo.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Cambios sin guardar restaurados desde la copia de seguridad.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Se eliminaron los cambios sin guardar de la copia de seguridad.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Cerrado sin guardar; se descartaron los cambios sin guardar.</value>
+  </data>
 </root>

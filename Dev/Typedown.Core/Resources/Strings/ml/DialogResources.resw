@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>പഴയ പതിപ്പ് ഉപയോഗിക്കുക</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>ഫയൽ ഡിസ്കിൽ ഇല്ലാതാക്കുകയോ നീക്കുകയോ ചെയ്തു; വാചകം സംരക്ഷിക്കാതെ എഡിറ്ററിൽ തന്നെയുണ്ട്.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>നിങ്ങളുടെ മാറ്റങ്ങൾക്കു പകരം ഡിസ്കിലെ പതിപ്പ് വീണ്ടും ലോഡ് ചെയ്തു; Ctrl+Z അവ തിരികെ കൊണ്ടുവരും.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>ഡിസ്കിലെ പതിപ്പ് വീണ്ടും ലോഡ് ചെയ്തു.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>പഴയ പതിപ്പിലേക്ക് മടങ്ങി; Ctrl+Z പുതിയ വാചകം തിരികെ കൊണ്ടുവരും.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>ഫയൽ പഴയ പതിപ്പിലേക്ക് മടങ്ങിയിരുന്നു (സിങ്ക് ഫോൾഡർ?); എഡിറ്ററിലെ വാചകം നിലനിർത്തി.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>ഡിസ്കിലെ പതിപ്പിനു പകരം എഡിറ്ററിലെ വാചകം നിലനിർത്തി.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>മറ്റേ പതിപ്പ് {0} ആയി സംരക്ഷിച്ചു.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>മറ്റേ പതിപ്പ് പകർപ്പായി സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 ആയി സംരക്ഷിച്ചു; � ആയി കാണിച്ച അക്ഷരങ്ങൾ ഫയലിൽ നിന്ന് പോയി.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ ബാക്കപ്പിൽ നിന്ന് പുനഃസ്ഥാപിച്ചു.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>ബാക്കപ്പിലെ സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ ഇല്ലാതാക്കി.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>സംരക്ഷിക്കാതെ അടച്ചു; സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ ഉപേക്ഷിച്ചു.</value>
+  </data>
 </root>

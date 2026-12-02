@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Ältere Version verwenden</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Die Datei wurde auf dem Datenträger gelöscht oder verschoben; der Text bleibt ungespeichert im Editor.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Die Version auf dem Datenträger wurde über Ihre Änderungen geladen; Strg+Z holt sie zurück.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Die Version auf dem Datenträger wurde neu geladen.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Zur älteren Version zurückgekehrt; Strg+Z holt den neueren Text zurück.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Die Datei war auf eine ältere Version zurückgegangen (ein Sync-Ordner?); der Text im Editor wurde behalten.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Der Text im Editor wurde statt der Version auf dem Datenträger behalten.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Die andere Version wurde als {0} gespeichert.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Die andere Version konnte nicht als Kopie gespeichert werden.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Als UTF-8 gespeichert; die als � angezeigten Zeichen fehlen nun in der Datei.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Ungespeicherte Änderungen aus der Sicherung wiederhergestellt.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Die ungespeicherten Änderungen in der Sicherung wurden gelöscht.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Ohne Speichern geschlossen; die ungespeicherten Änderungen wurden verworfen.</value>
+  </data>
 </root>

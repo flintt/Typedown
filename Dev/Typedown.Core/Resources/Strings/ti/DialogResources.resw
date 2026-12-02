@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>ነቲ ዝቐደመ ስሪት ተጠቐም</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>እቲ ፋይል ኣብ ዲስክ ተሰሪዙ ወይ ተሰጋጊሩ፤ እቲ ጽሑፍ ከይተዓቀበ ኣብ ኣራሚ ይጸንሕ።</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>ኣብ ክንዲ ለውጥታትካ እቲ ኣብ ዲስክ ዘሎ ስሪት እንደገና ተጻዒኑ፤ Ctrl+Z ይመልሶም።</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>እቲ ኣብ ዲስክ ዘሎ ስሪት እንደገና ተጻዒኑ።</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>ናብቲ ዝኣረገ ስሪት ተመሊሱ፤ Ctrl+Z ነቲ ሓድሽ ጽሑፍ ይመልሶ።</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>እቲ ፋይል ናብ ዝኣረገ ስሪት ተመሊሱ ነይሩ (ናይ ምስምማዕ ማህደር?)፤ እቲ ኣብ ኣራሚ ዘሎ ጽሑፍ ተዓቂቡ።</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>ኣብ ክንዲ እቲ ኣብ ዲስክ ዘሎ ስሪት፣ እቲ ኣብ ኣራሚ ዘሎ ጽሑፍ ተዓቂቡ።</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>እቲ ካልእ ስሪት ከም {0} ተዓቂቡ።</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>እቲ ካልእ ስሪት ከም ቅዳሕ ክዕቀብ ኣይከኣለን።</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>ከም UTF-8 ተዓቂቡ፤ እቶም ከም � ዝተራእዩ ፊደላት ካብቲ ፋይል ጠፊኦም።</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>ዘይተዓቀቡ ለውጥታት ካብ ምትኬ ተመሊሶም።</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>ኣብ ምትኬ ዝነበሩ ዘይተዓቀቡ ለውጥታት ተሰሪዞም።</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>ከይተዓቀበ ተዓጽዩ፤ ዘይተዓቀቡ ለውጥታት ተደርብዮም።</value>
+  </data>
 </root>

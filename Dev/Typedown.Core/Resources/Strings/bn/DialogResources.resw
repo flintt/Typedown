@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>পুরোনো সংস্করণ ব্যবহার করুন</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>ফাইলটি ডিস্কে মুছে ফেলা বা সরানো হয়েছে; লেখাটি সম্পাদকে অসংরক্ষিত অবস্থায় আছে।</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>আপনার পরিবর্তনের বদলে ডিস্কের সংস্করণ আবার লোড করা হয়েছে; Ctrl+Z সেগুলো ফিরিয়ে আনে।</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>ডিস্কের সংস্করণ আবার লোড করা হয়েছে।</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>পুরোনো সংস্করণে ফিরে যাওয়া হয়েছে; Ctrl+Z নতুন লেখা ফিরিয়ে আনে।</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>ফাইলটি পুরোনো সংস্করণে ফিরে গিয়েছিল (সিঙ্ক ফোল্ডার?); সম্পাদকের লেখা রাখা হয়েছে।</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>ডিস্কের সংস্করণের বদলে সম্পাদকের লেখা রাখা হয়েছে।</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>অন্য সংস্করণটি {0} নামে সংরক্ষিত হয়েছে।</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>অন্য সংস্করণটি কপি হিসেবে সংরক্ষণ করা যায়নি।</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 হিসেবে সংরক্ষিত; � হিসেবে দেখানো অক্ষরগুলো ফাইল থেকে চলে গেছে।</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>অসংরক্ষিত পরিবর্তন ব্যাকআপ থেকে পুনরুদ্ধার করা হয়েছে।</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>ব্যাকআপের অসংরক্ষিত পরিবর্তন মুছে ফেলা হয়েছে।</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>সংরক্ষণ না করে বন্ধ করা হয়েছে; অসংরক্ষিত পরিবর্তন বাদ দেওয়া হয়েছে।</value>
+  </data>
 </root>

@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>پرانا ورژن استعمال کریں</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>فائل ڈسک پر حذف یا منتقل کر دی گئی؛ متن ایڈیٹر میں بغیر محفوظ کیے موجود ہے۔</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>آپ کی تبدیلیوں کی جگہ ڈسک والا ورژن دوبارہ لوڈ کیا گیا؛ Ctrl+Z انہیں واپس لاتا ہے۔</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>ڈسک والا ورژن دوبارہ لوڈ کیا گیا۔</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>پرانے ورژن پر واپس گئے؛ Ctrl+Z نیا متن واپس لاتا ہے۔</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>فائل پرانے ورژن پر واپس چلی گئی تھی (سنک فولڈر؟)؛ ایڈیٹر کا متن رکھا گیا۔</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>ڈسک والے ورژن کی جگہ ایڈیٹر کا متن رکھا گیا۔</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>دوسرا ورژن {0} کے طور پر محفوظ کیا گیا۔</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>دوسرا ورژن کاپی کے طور پر محفوظ نہیں ہو سکا۔</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 کے طور پر محفوظ کیا گیا؛ � کے طور پر دکھنے والے حروف فائل سے چلے گئے۔</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>غیر محفوظ تبدیلیاں بیک اپ سے بحال کی گئیں۔</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>بیک اپ میں غیر محفوظ تبدیلیاں حذف کر دی گئیں۔</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>محفوظ کیے بغیر بند کیا گیا؛ غیر محفوظ تبدیلیاں ترک کر دی گئیں۔</value>
+  </data>
 </root>

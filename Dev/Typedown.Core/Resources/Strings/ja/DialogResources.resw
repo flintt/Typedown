@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>古いバージョンを使う</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>ファイルはディスク上で削除または移動されました。テキストはエディターに残っています（未保存）。</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>ディスク上のバージョンを読み込み直し、変更を置き換えました。Ctrl+Z で元に戻せます。</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>ディスク上のバージョンを読み込み直しました。</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>古いバージョンに戻しました。Ctrl+Z で新しいテキストに戻せます。</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>ファイルが古いバージョンに戻っていました（同期フォルダー？）。エディターのテキストを残しました。</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>ディスク上のバージョンではなく、エディターのテキストを残しました。</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>もう一方のバージョンは {0} として保存されました。</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>もう一方のバージョンをコピーとして保存できませんでした。</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 で保存しました。� と表示されていた文字はファイルから失われました。</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>バックアップから未保存の変更を復元しました。</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>バックアップ内の未保存の変更を削除しました。</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>保存せずに閉じました。未保存の変更は破棄されました。</value>
+  </data>
 </root>

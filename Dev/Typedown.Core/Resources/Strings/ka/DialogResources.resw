@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>ძველი ვერსიის გამოყენება</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>ფაილი დისკზე წაიშალა ან გადაიტანეს; ტექსტი რედაქტორში რჩება, შეუნახავი.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>დისკზე არსებული ვერსია ჩაიტვირთა თქვენი ცვლილებების ნაცვლად; Ctrl+Z მათ აბრუნებს.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>დისკზე არსებული ვერსია ხელახლა ჩაიტვირთა.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>დაბრუნდა ძველ ვერსიაზე; Ctrl+Z აბრუნებს უფრო ახალ ტექსტს.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>ფაილი ძველ ვერსიაზე იყო დაბრუნებული (სინქრონიზაციის საქაღალდე?); რედაქტორის ტექსტი შენარჩუნდა.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>შენარჩუნდა რედაქტორის ტექსტი დისკზე არსებული ვერსიის ნაცვლად.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>მეორე ვერსია შეინახა როგორც {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>მეორე ვერსიის ასლად შენახვა ვერ მოხერხდა.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>შენახულია UTF-8-ად; � სახით ნაჩვენები სიმბოლოები ფაილიდან გაქრა.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>შეუნახავი ცვლილებები აღდგა სარეზერვო ასლიდან.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>სარეზერვო ასლში შეუნახავი ცვლილებები წაიშალა.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>დაიხურა შენახვის გარეშე; შეუნახავი ცვლილებები უარყოფილია.</value>
+  </data>
 </root>

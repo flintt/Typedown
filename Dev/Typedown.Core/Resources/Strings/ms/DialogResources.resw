@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Guna versi lama</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Fail telah dipadam atau dialihkan pada cakera; teks kekal dalam editor, belum disimpan.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Versi pada cakera dimuat semula menggantikan perubahan anda; Ctrl+Z membawanya kembali.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Versi pada cakera dimuat semula.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Kembali ke versi lama; Ctrl+Z membawa kembali teks yang lebih baharu.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Fail telah kembali ke versi lama (folder penyegerakan?); teks dalam editor dikekalkan.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Teks dalam editor dikekalkan, bukan versi pada cakera.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Versi lain disimpan sebagai {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Versi lain tidak dapat disimpan sebagai salinan.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Disimpan sebagai UTF-8; aksara yang dipaparkan sebagai � telah hilang daripada fail.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Perubahan yang belum disimpan dipulihkan daripada sandaran.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Perubahan yang belum disimpan dalam sandaran telah dipadam.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Ditutup tanpa menyimpan; perubahan yang belum disimpan dibuang.</value>
+  </data>
 </root>

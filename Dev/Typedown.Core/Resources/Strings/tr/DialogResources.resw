@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Eski sürümü kullan</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Dosya diskte silindi veya taşındı; metin kaydedilmemiş olarak düzenleyicide duruyor.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Diskteki sürüm değişikliklerinizin yerine yüklendi; Ctrl+Z onları geri getirir.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Diskteki sürüm yeniden yüklendi.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Eski sürüme dönüldü; Ctrl+Z yeni metni geri getirir.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Dosya eski bir sürüme dönmüştü (eşitleme klasörü mü?); düzenleyicideki metin korundu.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Diskteki sürüm yerine düzenleyicideki metin korundu.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Diğer sürüm {0} olarak kaydedildi.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Diğer sürüm kopya olarak kaydedilemedi.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 olarak kaydedildi; � olarak gösterilen karakterler dosyadan gitti.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Kaydedilmemiş değişiklikler yedekten geri yüklendi.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Yedekteki kaydedilmemiş değişiklikler silindi.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Kaydedilmeden kapatıldı; kaydedilmemiş değişiklikler atıldı.</value>
+  </data>
 </root>

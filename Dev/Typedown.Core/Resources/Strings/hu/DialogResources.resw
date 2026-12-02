@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Régebbi verzió használata</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>A fájlt törölték vagy áthelyezték a lemezen; a szöveg mentetlenül a szerkesztőben marad.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>A lemezen lévő változat betöltve a módosításaid helyett; a Ctrl+Z visszahozza őket.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>A lemezen lévő változat újra betöltve.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Visszaállt a régebbi változat; a Ctrl+Z visszahozza az újabb szöveget.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>A fájl visszaállt egy régebbi változatra (szinkronizált mappa?); a szerkesztőben lévő szöveg megmaradt.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>A szerkesztőben lévő szöveg maradt meg a lemezen lévő változat helyett.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>A másik változat mentve: {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>A másik változatot nem sikerült másolatként menteni.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Mentve UTF-8-ként; a �-ként megjelenített karakterek eltűntek a fájlból.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>A nem mentett módosítások visszaállítva a biztonsági mentésből.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>A biztonsági mentésben lévő nem mentett módosítások törölve.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Bezárva mentés nélkül; a nem mentett módosítások elvetve.</value>
+  </data>
 </root>

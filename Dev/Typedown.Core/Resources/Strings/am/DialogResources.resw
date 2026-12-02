@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>የቀድሞውን ስሪት ተጠቀም</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>ፋይሉ በዲስኩ ላይ ተሰርዟል ወይም ተዛውሯል፤ ጽሑፉ ሳይቀመጥ በአርታዒው ውስጥ ይቆያል።</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>በለውጦችዎ ምትክ በዲስኩ ላይ ያለው ስሪት እንደገና ተጭኗል፤ Ctrl+Z መልሶ ያመጣቸዋል።</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>በዲስኩ ላይ ያለው ስሪት እንደገና ተጭኗል።</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>ወደ ቀድሞው ስሪት ተመልሷል፤ Ctrl+Z አዲሱን ጽሑፍ መልሶ ያመጣል።</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>ፋይሉ ወደ ቀድሞ ስሪት ተመልሶ ነበር (የማመሳሰያ አቃፊ?)፤ በአርታዒው ያለው ጽሑፍ ተይዟል።</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>በዲስኩ ላይ ባለው ስሪት ምትክ በአርታዒው ያለው ጽሑፍ ተይዟል።</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>ሌላው ስሪት እንደ {0} ተቀምጧል።</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>ሌላውን ስሪት እንደ ቅጂ ማስቀመጥ አልተቻለም።</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>እንደ UTF-8 ተቀምጧል፤ እንደ � የታዩት ቁምፊዎች ከፋይሉ ጠፍተዋል።</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>ያልተቀመጡ ለውጦች ከምትኬው ተመልሰዋል።</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>በምትኬው ውስጥ ያሉ ያልተቀመጡ ለውጦች ተሰርዘዋል።</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>ሳይቀመጥ ተዘግቷል፤ ያልተቀመጡ ለውጦች ተጥለዋል።</value>
+  </data>
 </root>

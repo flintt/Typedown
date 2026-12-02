@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Použít starší verzi</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Soubor byl na disku smazán nebo přesunut; text zůstává v editoru neuložený.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Verze z disku byla načtena místo vašich změn; Ctrl+Z je vrátí.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Verze z disku byla znovu načtena.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Vráceno ke starší verzi; Ctrl+Z vrátí novější text.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Soubor se vrátil ke starší verzi (synchronizovaná složka?); text v editoru byl ponechán.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Byl ponechán text v editoru místo verze na disku.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Druhá verze byla uložena jako {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Druhou verzi se nepodařilo uložit jako kopii.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Uloženo jako UTF-8; znaky zobrazené jako � ze souboru zmizely.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Neuložené změny obnoveny ze zálohy.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Neuložené změny v záloze byly smazány.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Zavřeno bez uložení; neuložené změny byly zahozeny.</value>
+  </data>
 </root>

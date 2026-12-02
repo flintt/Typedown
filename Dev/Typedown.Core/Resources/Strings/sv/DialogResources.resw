@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Använd den äldre versionen</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Filen har tagits bort eller flyttats på disken; texten finns kvar osparad i redigeraren.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Versionen på disken lästes in i stället för dina ändringar; Ctrl+Z tar tillbaka dem.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Versionen på disken lästes in igen.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Tillbaka till den äldre versionen; Ctrl+Z tar tillbaka den nyare texten.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Filen hade gått tillbaka till en äldre version (en synkmapp?); texten i redigeraren behölls.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Texten i redigeraren behölls i stället för versionen på disken.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Den andra versionen sparades som {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Den andra versionen kunde inte sparas som en kopia.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Sparad som UTF-8; tecknen som visades som � finns inte längre i filen.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Osparade ändringar återställda från säkerhetskopian.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Osparade ändringar i säkerhetskopian togs bort.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Stängd utan att spara; de osparade ändringarna kastades.</value>
+  </data>
 </root>

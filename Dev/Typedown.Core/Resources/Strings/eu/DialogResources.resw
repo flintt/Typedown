@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Erabili bertsio zaharragoa</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Fitxategia diskoan ezabatu edo lekuz aldatu da; testua editorean geratzen da, gorde gabe.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Diskoko bertsioa kargatu da zure aldaketen ordez; Ctrl+Z sakatuta berreskuratzen dira.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Diskoko bertsioa berriro kargatu da.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Bertsio zaharragora itzuli da; Ctrl+Z sakatuta testu berriagoa berreskuratzen da.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Fitxategia bertsio zaharrago batera itzuli zen (karpeta sinkronizatu bat?); editoreko testua gorde da.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Editoreko testua gorde da, diskoko bertsioaren ordez.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Beste bertsioa {0} gisa gorde da.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Ezin izan da beste bertsioa kopia gisa gorde.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 gisa gorde da; � gisa erakusten ziren karaktereak fitxategitik desagertu dira.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Gorde gabeko aldaketak babeskopiatik leheneratu dira.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Babeskopiako gorde gabeko aldaketak ezabatu dira.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Gorde gabe itxi da; gorde gabeko aldaketak baztertu dira.</value>
+  </data>
 </root>

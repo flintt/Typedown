@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>استخدام الإصدار الأقدم</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>حُذف الملف أو نُقل على القرص؛ يبقى النص في المحرر دون حفظ.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>أُعيد تحميل النسخة الموجودة على القرص بدلًا من تغييراتك؛ يعيدها Ctrl+Z.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>أُعيد تحميل النسخة الموجودة على القرص.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>تمت العودة إلى النسخة الأقدم؛ يعيد Ctrl+Z النص الأحدث.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>كان الملف قد عاد إلى نسخة أقدم (مجلد مزامنة؟)؛ احتُفظ بالنص الموجود في المحرر.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>احتُفظ بالنص الموجود في المحرر بدلًا من النسخة الموجودة على القرص.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>حُفظت النسخة الأخرى باسم {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>تعذّر حفظ النسخة الأخرى في ملف منفصل.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>حُفظ بترميز UTF-8؛ اختفت من الملف الأحرف المعروضة كـ �.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>استُعيدت التغييرات غير المحفوظة من النسخة الاحتياطية.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>حُذفت التغييرات غير المحفوظة في النسخة الاحتياطية.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>أُغلق دون حفظ؛ تم تجاهل التغييرات غير المحفوظة.</value>
+  </data>
 </root>

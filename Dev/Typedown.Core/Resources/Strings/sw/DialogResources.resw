@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Tumia toleo la zamani</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Faili imefutwa au kuhamishwa kwenye diski; maandishi yanabaki kwenye kihariri bila kuhifadhiwa.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Toleo lililo kwenye diski limepakiwa upya badala ya mabadiliko yako; Ctrl+Z huyarudisha.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Toleo lililo kwenye diski limepakiwa upya.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Umerudi kwenye toleo la zamani; Ctrl+Z hurudisha maandishi mapya zaidi.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Faili lilikuwa limerudi kwenye toleo la zamani (folda ya kusawazisha?); maandishi kwenye kihariri yamebaki.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Maandishi kwenye kihariri yamebaki badala ya toleo lililo kwenye diski.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Toleo lingine limehifadhiwa kama {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Toleo lingine halikuweza kuhifadhiwa kama nakala.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Imehifadhiwa kama UTF-8; herufi zilizoonyeshwa kama � zimetoweka kwenye faili.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Mabadiliko ambayo hayajahifadhiwa yamerejeshwa kutoka kwenye nakala rudufu.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Mabadiliko ambayo hayajahifadhiwa kwenye nakala rudufu yamefutwa.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Imefungwa bila kuhifadhi; mabadiliko ambayo hayajahifadhiwa yametupwa.</value>
+  </data>
 </root>

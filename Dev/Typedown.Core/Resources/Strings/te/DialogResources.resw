@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>పాత సంస్కరణను ఉపయోగించు</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>ఫైల్ డిస్క్‌లో తొలగించబడింది లేదా తరలించబడింది; వచనం సేవ్ కాకుండా ఎడిటర్‌లోనే ఉంది.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>మీ మార్పుల బదులు డిస్క్‌లోని వెర్షన్ మళ్లీ లోడ్ చేయబడింది; Ctrl+Z వాటిని తిరిగి తెస్తుంది.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>డిస్క్‌లోని వెర్షన్ మళ్లీ లోడ్ చేయబడింది.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>పాత వెర్షన్‌కు తిరిగి వెళ్లింది; Ctrl+Z కొత్త వచనాన్ని తిరిగి తెస్తుంది.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>ఫైల్ పాత వెర్షన్‌కు తిరిగి వెళ్లింది (సింక్ ఫోల్డర్?); ఎడిటర్‌లోని వచనం ఉంచబడింది.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>డిస్క్‌లోని వెర్షన్ బదులు ఎడిటర్‌లోని వచనం ఉంచబడింది.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>మరొక వెర్షన్ {0}గా సేవ్ చేయబడింది.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>మరొక వెర్షన్‌ను కాపీగా సేవ్ చేయలేకపోయింది.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8గా సేవ్ చేయబడింది; �గా చూపిన అక్షరాలు ఫైల్ నుండి పోయాయి.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>సేవ్ చేయని మార్పులు బ్యాకప్ నుండి పునరుద్ధరించబడ్డాయి.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>బ్యాకప్‌లోని సేవ్ చేయని మార్పులు తొలగించబడ్డాయి.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>సేవ్ చేయకుండా మూసివేయబడింది; సేవ్ చేయని మార్పులు విస్మరించబడ్డాయి.</value>
+  </data>
 </root>

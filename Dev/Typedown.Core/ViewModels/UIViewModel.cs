@@ -71,6 +71,7 @@ namespace Typedown.Core.ViewModels
                     Where = FileViewModel?.FileName,
                     Actions = notice.HistoryActions ?? notice.Actions.Where(a => !a.CardOnly && !a.Link).ToList(),
                     Quiet = !popUp,
+                    Repeats = notice.Repeats,
                 });
             }
             if (!popUp) return;
@@ -115,8 +116,8 @@ namespace Typedown.Core.ViewModels
                 Text = string.Format(Locale.GetString("ExportedTo"), path),
                 Actions = new[]
                 {
-                    new NoticeAction { Text = Locale.GetString("Open"), AutomationId = "ExportNoticeOpen", Run = () => OpenExported(path, Common.OpenFile) },
-                    new NoticeAction { Text = Locale.GetString("OpenFileLocation"), AutomationId = "ExportNoticeFolder", Run = () => OpenExported(path, Common.OpenFileLocation) },
+                    new NoticeAction { Text = Locale.GetString("Open"), AutomationId = "ExportNoticeOpen", Run = () => OpenPath(path, Common.OpenFile) },
+                    new NoticeAction { Text = Locale.GetString("OpenFileLocation"), AutomationId = "ExportNoticeFolder", Run = () => OpenPath(path, Common.OpenFileLocation) },
                 },
                 Timeout = TimeSpan.FromSeconds(10),
                 InHistory = true,
@@ -127,12 +128,13 @@ namespace Typedown.Core.ViewModels
 
         public void HideExported() => HideNotice("export");
 
-        private async void OpenExported(string path, Action<string> open)
+        /// <summary>A notice's file opened (or its folder): an export, a kept copy. Not opened: said in a dialog.</summary>
+        public async void OpenPath(string path, Action<string> open)
         {
             try { open(path); }
             catch (Exception ex)
             {
-                Log.Debug($"export notice: could not open {path}: {ex.Message}");
+                Log.Debug($"notice: could not open {path}: {ex.Message}");
                 try { await Controls.AppContentDialog.Create(Locale.GetString("Error"), ex.Message, Locale.GetString("Ok")).ShowAsync(AppViewModel?.XamlRoot); } catch { }
             }
         }

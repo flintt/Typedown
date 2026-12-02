@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Fes servir la versió anterior</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>El fitxer s’ha suprimit o mogut al disc; el text continua a l’editor, sense desar.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>S’ha recarregat la versió del disc en lloc dels teus canvis; Ctrl+Z els recupera.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>S’ha recarregat la versió del disc.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>S’ha tornat a la versió anterior; Ctrl+Z recupera el text més recent.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>El fitxer havia tornat a una versió anterior (una carpeta sincronitzada?); s’ha conservat el text de l’editor.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>S’ha conservat el text de l’editor en lloc de la versió del disc.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>L’altra versió s’ha desat com a {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>L’altra versió no s’ha pogut desar com a còpia.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Desat com a UTF-8; els caràcters mostrats com a � han desaparegut del fitxer.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Canvis sense desar restaurats des de la còpia de seguretat.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>S’han suprimit els canvis sense desar de la còpia de seguretat.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Tancat sense desar; s’han descartat els canvis sense desar.</value>
+  </data>
 </root>

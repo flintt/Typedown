@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Използвай по-старата версия</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Файлът е изтрит или преместен на диска; текстът остава в редактора, незапазен.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Версията от диска е заредена вместо вашите промени; Ctrl+Z ги връща.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Версията от диска е заредена отново.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Върнато към по-старата версия; Ctrl+Z връща по-новия текст.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Файлът се беше върнал към по-стара версия (синхронизирана папка?); текстът в редактора е запазен.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Запазен е текстът в редактора вместо версията от диска.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Другата версия е запазена като {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Другата версия не можа да се запази като копие.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Запазено като UTF-8; знаците, показани като �, изчезнаха от файла.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Незапазените промени са възстановени от резервното копие.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Незапазените промени в резервното копие са изтрити.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Затворено без запазване; незапазените промени са отхвърлени.</value>
+  </data>
 </root>

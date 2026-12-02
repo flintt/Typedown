@@ -56,6 +56,12 @@ namespace Typedown.Core.Services
         /// <summary>Its buttons in the list when not its card's (less those that only make sense on the card).</summary>
         public IReadOnlyList<NoticeAction> HistoryActions { get; init; }
 
+        /// <summary>
+        /// Something that happened each time (a decision about a file: kept mine, reloaded), not a state said again: its
+        /// line is added even when the same one is in the list - "kept mine" twice on one file is two decisions.
+        /// </summary>
+        public bool Repeats { get; init; }
+
         /// <summary>The card gone: closed, timed out, taken away or replaced.</summary>
         public Action Closed { get; init; }
     }
@@ -76,13 +82,17 @@ namespace Typedown.Core.Services
 
         /// <summary>Added without a card (a notice the reader turned off: only here now).</summary>
         public bool Quiet { get; init; }
+
+        /// <summary>Added even when the same line is there (<see cref="Notice.Repeats"/>).</summary>
+        public bool Repeats { get; init; }
     }
 
     /// <summary>
     /// The notices of this run, newest first, the app's (every window's): the status bar's bell shows how many are unread
     /// and lists them. Not kept after the app ends (an export's place or "a newer release" would be stale; the user's
     /// call, 2026-11-23). At most <see cref="Max"/>. The same notice again (key, text and document) is not added twice -
-    /// a document whose first-edit notice was turned off would add one at every load. <see cref="Changed"/> is raised on
+    /// a document whose first-edit notice was turned off would add one at every load - unless it is one that happens each
+    /// time (<see cref="NoticeEntry.Repeats"/>: a decision about a file). <see cref="Changed"/> is raised on
     /// the thread that made the change.
     /// </summary>
     public static class NoticeHistory
@@ -110,7 +120,7 @@ namespace Typedown.Core.Services
             if (entry == null || string.IsNullOrEmpty(entry.Text)) return;
             lock (gate)
             {
-                if (entries.Any(e => e.Key == entry.Key && e.Text == entry.Text && e.Where == entry.Where)) return;
+                if (!entry.Repeats && entries.Any(e => e.Key == entry.Key && e.Text == entry.Text && e.Where == entry.Where)) return;
                 entries.Insert(0, entry);
                 if (entries.Count > Max) entries.RemoveRange(Max, entries.Count - Max);
                 unread = Math.Min(unread + 1, entries.Count);

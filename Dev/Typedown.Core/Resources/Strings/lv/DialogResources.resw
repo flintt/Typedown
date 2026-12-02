@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Izmantot vecāko versiju</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Fails diskā ir izdzēsts vai pārvietots; teksts paliek redaktorā nesaglabāts.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Diskā esošā versija ielādēta jūsu izmaiņu vietā; Ctrl+Z tās atgriež.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Diskā esošā versija ielādēta no jauna.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Atgriezta vecākā versija; Ctrl+Z atgriež jaunāko tekstu.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Fails bija atgriezies pie vecākas versijas (sinhronizētā mape?); redaktorā esošais teksts saglabāts.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Saglabāts redaktorā esošais teksts, nevis diskā esošā versija.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Otra versija saglabāta kā {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Otru versiju neizdevās saglabāt kā kopiju.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Saglabāts kā UTF-8; rakstzīmes, kas tika rādītas kā �, no faila ir zudušas.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Nesaglabātās izmaiņas atjaunotas no dublējuma.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Nesaglabātās izmaiņas dublējumā ir izdzēstas.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Aizvērts bez saglabāšanas; nesaglabātās izmaiņas atmestas.</value>
+  </data>
 </root>

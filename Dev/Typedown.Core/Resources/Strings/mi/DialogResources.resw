@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Whakamahia te putanga tawhito</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Kua mukua, kua nekehia rānei te kōnae i te kōpae; ka noho tonu te kuputuhi ki te ētita, kāore anō kia tiakina.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>I utaina anōtia te putanga i te kōpae hei whakakapi i ō panoni; mā Ctrl+Z ēnei e whakahoki mai.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>I utaina anōtia te putanga i te kōpae.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Kua hoki ki te putanga tawhito; mā Ctrl+Z te kuputuhi hōu ake e whakahoki mai.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>I hoki te kōnae ki tētahi putanga tawhito (he kōpaki tukutahi?); i puritia te kuputuhi i te ētita.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>I puritia te kuputuhi i te ētita, kaua ko te putanga i te kōpae.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>I tiakina te putanga kē hei {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Kāore i taea te tiaki i te putanga kē hei tārua.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>I tiakina hei UTF-8; kua ngaro i te kōnae ngā pūāhua i whakaaturia hei �.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>I whakahokia mai ngā panoni kāore anō kia tiakina i te tārua whakamuri.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>I mukua ngā panoni kāore anō kia tiakina i te tārua whakamuri.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>I katia me te kore tiaki; i whakarērea ngā panoni kāore anō kia tiakina.</value>
+  </data>
 </root>

@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Bruk den eldre versjonen</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Filen er slettet eller flyttet på disken; teksten blir i redigeringsprogrammet, ikke lagret.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Versjonen på disken ble lastet inn i stedet for endringene dine; Ctrl+Z henter dem tilbake.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Versjonen på disken ble lastet inn på nytt.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Tilbake til den eldre versjonen; Ctrl+Z henter den nyere teksten tilbake.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Filen hadde gått tilbake til en eldre versjon (en synkronisert mappe?); teksten i redigeringsprogrammet ble beholdt.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Teksten i redigeringsprogrammet ble beholdt i stedet for versjonen på disken.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Den andre versjonen ble lagret som {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Den andre versjonen kunne ikke lagres som en kopi.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Lagret som UTF-8; tegnene vist som � er borte fra filen.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Ulagrede endringer gjenopprettet fra sikkerhetskopien.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Ulagrede endringer i sikkerhetskopien ble slettet.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Lukket uten å lagre; de ulagrede endringene ble forkastet.</value>
+  </data>
 </root>

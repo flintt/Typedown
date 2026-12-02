@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Gamitin ang mas lumang bersyon</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Nabura o nailipat ang file sa disk; nananatili ang teksto sa editor, hindi naka-save.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Ni-reload ang bersyon sa disk kapalit ng iyong mga pagbabago; ibinabalik ng Ctrl+Z ang mga ito.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Ni-reload ang bersyon sa disk.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Bumalik sa mas lumang bersyon; ibinabalik ng Ctrl+Z ang mas bagong teksto.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Bumalik ang file sa mas lumang bersyon (sync folder?); pinanatili ang teksto sa editor.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Pinanatili ang teksto sa editor sa halip na ang bersyon sa disk.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Na-save ang isa pang bersyon bilang {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Hindi na-save bilang kopya ang isa pang bersyon.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Na-save bilang UTF-8; nawala na sa file ang mga character na ipinakita bilang �.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Naibalik mula sa backup ang mga hindi na-save na pagbabago.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Binura ang mga hindi na-save na pagbabago sa backup.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Isinara nang hindi sine-save; itinapon ang mga hindi na-save na pagbabago.</value>
+  </data>
 </root>

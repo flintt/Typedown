@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Gebruik die ouer weergawe</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Die lêer is op die skyf geskrap of geskuif; die teks bly ongestoor in die redigeerder.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Die weergawe op die skyf is in die plek van jou veranderinge herlaai; Ctrl+Z bring hulle terug.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Die weergawe op die skyf is herlaai.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Terug na die ouer weergawe; Ctrl+Z bring die nuwer teks terug.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Die lêer het na ’n ouer weergawe teruggegaan (’n sinkroniseervouer?); die teks in die redigeerder is behou.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Die teks in die redigeerder is behou in plaas van die weergawe op die skyf.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Die ander weergawe is gestoor as {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Die ander weergawe kon nie as ’n kopie gestoor word nie.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>As UTF-8 gestoor; die karakters wat as � gewys is, is uit die lêer weg.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Ongestoorde veranderinge uit die rugsteun herstel.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Die ongestoorde veranderinge in die rugsteun is geskrap.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Gesluit sonder om te stoor; die ongestoorde veranderinge is weggegooi.</value>
+  </data>
 </root>

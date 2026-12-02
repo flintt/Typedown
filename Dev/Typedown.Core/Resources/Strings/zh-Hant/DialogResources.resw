@@ -392,4 +392,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>使用舊版本</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>檔案已在磁碟上被刪除或移走；文字仍在編輯器中，尚未儲存。</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>已用磁碟上的版本取代你的修改；按 Ctrl+Z 可找回。</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>已重新載入磁碟上的版本。</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>已改用舊版本；按 Ctrl+Z 可找回較新的內容。</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>檔案曾被換回舊版本（同步資料夾？）；已保留編輯器中的內容。</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>已保留編輯器中的內容，未採用磁碟上的版本。</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>另一份已存為 {0}。</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>另一份未能存成副本。</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>已以 UTF-8 儲存；顯示為 � 的字元已從檔案中遺失。</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>已從備份還原未儲存的修改。</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>備份中未儲存的修改已刪除。</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>已關閉且未儲存；未儲存的修改已捨棄。</value>
+  </data>
 </root>

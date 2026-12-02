@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Uporabi starejšo različico</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Datoteka je bila na disku izbrisana ali premaknjena; besedilo ostaja v urejevalniku neshranjeno.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Različica z diska je bila naložena namesto vaših sprememb; Ctrl+Z jih vrne.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Različica z diska je bila znova naložena.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Vrnjeno na starejšo različico; Ctrl+Z vrne novejše besedilo.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Datoteka se je vrnila na starejšo različico (sinhronizirana mapa?); besedilo v urejevalniku je ohranjeno.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Ohranjeno je besedilo v urejevalniku namesto različice z diska.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Druga različica je shranjena kot {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Druge različice ni bilo mogoče shraniti kot kopijo.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Shranjeno kot UTF-8; znaki, prikazani kot �, so iz datoteke izginili.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Neshranjene spremembe so obnovljene iz varnostne kopije.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Neshranjene spremembe v varnostni kopiji so izbrisane.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Zaprto brez shranjevanja; neshranjene spremembe so zavržene.</value>
+  </data>
 </root>

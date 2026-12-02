@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Úsáid an leagan níos sine</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Scriosadh nó bogadh an comhad ar an diosca; fanann an téacs san eagarthóir, gan sábháil.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Athlódáladh an leagan ar an diosca in áit d’athruithe; tugann Ctrl+Z ar ais iad.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Athlódáladh an leagan ar an diosca.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Filleadh ar an leagan níos sine; tugann Ctrl+Z an téacs níos nuaí ar ais.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Bhí an comhad tar éis filleadh ar leagan níos sine (fillteán sioncronaithe?); coinníodh an téacs san eagarthóir.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Coinníodh an téacs san eagarthóir in áit an leagain ar an diosca.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Sábháladh an leagan eile mar {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Níorbh fhéidir an leagan eile a shábháil mar chóip.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Sábháilte mar UTF-8; tá na carachtair a taispeánadh mar � imithe as an gcomhad.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Athchóiríodh athruithe gan sábháil ón gcúltaca.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Scriosadh na hathruithe gan sábháil sa chúltaca.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Dúnadh gan sábháil; caitheadh amach na hathruithe gan sábháil.</value>
+  </data>
 </root>

@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Oudere versie gebruiken</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Het bestand is op de schijf verwijderd of verplaatst; de tekst blijft onopgeslagen in de editor.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>De versie op schijf is opnieuw geladen over je wijzigingen; Ctrl+Z haalt ze terug.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>De versie op schijf is opnieuw geladen.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Teruggegaan naar de oudere versie; Ctrl+Z haalt de nieuwere tekst terug.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Het bestand was teruggezet naar een oudere versie (een synchronisatiemap?); de tekst in de editor is behouden.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>De tekst in de editor is behouden in plaats van de versie op schijf.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>De andere versie is opgeslagen als {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>De andere versie kon niet als kopie worden opgeslagen.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Opgeslagen als UTF-8; de tekens die als � werden getoond, zijn uit het bestand verdwenen.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Niet-opgeslagen wijzigingen hersteld uit de back-up.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>De niet-opgeslagen wijzigingen in de back-up zijn verwijderd.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Gesloten zonder opslaan; de niet-opgeslagen wijzigingen zijn verworpen.</value>
+  </data>
 </root>

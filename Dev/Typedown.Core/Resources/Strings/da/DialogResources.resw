@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Brug den ældre version</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Filen er slettet eller flyttet på disken; teksten bliver i editoren, ikke gemt.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Versionen på disken blev indlæst i stedet for dine ændringer; Ctrl+Z henter dem tilbage.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Versionen på disken blev indlæst igen.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Tilbage til den ældre version; Ctrl+Z henter den nyere tekst tilbage.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Filen var gået tilbage til en ældre version (en synkroniseret mappe?); teksten i editoren blev beholdt.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Teksten i editoren blev beholdt i stedet for versionen på disken.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Den anden version blev gemt som {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Den anden version kunne ikke gemmes som en kopi.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Gemt som UTF-8; tegnene vist som � er væk fra filen.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Ikke-gemte ændringer gendannet fra sikkerhedskopien.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Ikke-gemte ændringer i sikkerhedskopien blev slettet.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Lukket uden at gemme; de ikke-gemte ændringer blev kasseret.</value>
+  </data>
 </root>

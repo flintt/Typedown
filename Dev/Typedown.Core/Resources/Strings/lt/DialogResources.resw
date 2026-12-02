@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Naudoti senesnę versiją</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Failas diske ištrintas arba perkeltas; tekstas lieka redaktoriuje neįrašytas.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Disko versija įkelta vietoj jūsų pakeitimų; Ctrl+Z juos grąžina.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Disko versija įkelta iš naujo.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Grįžta prie senesnės versijos; Ctrl+Z grąžina naujesnį tekstą.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Failas buvo grįžęs prie senesnės versijos (sinchronizuojamas aplankas?); redaktoriaus tekstas paliktas.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Paliktas redaktoriaus tekstas vietoj disko versijos.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Kita versija įrašyta kaip {0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Kitos versijos nepavyko įrašyti kaip kopijos.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Įrašyta kaip UTF-8; simboliai, rodyti kaip �, iš failo dingo.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Neįrašyti pakeitimai atkurti iš atsarginės kopijos.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Neįrašyti pakeitimai atsarginėje kopijoje ištrinti.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Uždaryta neįrašius; neįrašyti pakeitimai atmesti.</value>
+  </data>
 </root>

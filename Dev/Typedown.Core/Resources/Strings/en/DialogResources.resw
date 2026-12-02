@@ -405,4 +405,52 @@
     <value>Use the older version</value>
     <comment>同上：用磁盘上的旧版本</comment>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>The file was deleted or moved on disk; the text stays in the editor, unsaved.</value>
+    <comment>通知中心的一行/文件在磁盘上被删除或移走：文字还在编辑器里，未保存</comment>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Reloaded the version on disk over your changes; Ctrl+Z brings them back.</value>
+    <comment>通知中心的一行/外部修改：用磁盘上的版本替换了自己未保存的修改，Ctrl+Z 可找回</comment>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Reloaded the version on disk.</value>
+    <comment>通知中心的一行/外部修改：重新加载了磁盘上的版本（没有未保存的修改）</comment>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Went back to the older version; Ctrl+Z brings the newer text back.</value>
+    <comment>通知中心的一行/文件被同步盘换回旧版本：选了用旧版本，Ctrl+Z 可找回新的</comment>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>The file had gone back to an older version (a sync folder?); the text in the editor was kept.</value>
+    <comment>通知中心的一行/文件被同步盘换回旧版本：保留了编辑器里的内容（并重新保存）</comment>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Kept the text in the editor over the version on disk.</value>
+    <comment>通知中心的一行/外部修改：保留我的（编辑器里的），磁盘上的版本另存副本</comment>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>The other version was saved as {0}.</value>
+    <comment>通知中心的一行，接在上面几句后/没保留的那份存成了副本，{0} 副本文件名</comment>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>The other version could not be saved as a copy.</value>
+    <comment>通知中心的一行，接在上面几句后/没保留的那份没能存成副本</comment>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Saved as UTF-8; the characters shown as � are gone from the file.</value>
+    <comment>通知中心的一行/编码没读准的文件按 UTF-8 保存了，显示为 � 的字符从文件里没了</comment>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Unsaved changes restored from the backup.</value>
+    <comment>通知中心的一行/恢复文件对话框：从备份恢复了未保存的修改</comment>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Unsaved changes in the backup were deleted.</value>
+    <comment>通知中心的一行/恢复文件对话框：删除了备份里未保存的修改</comment>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Closed without saving; the unsaved changes were discarded.</value>
+    <comment>通知中心的一行/关闭时选了不保存：未保存的修改被丢弃</comment>
+  </data>
 </root>

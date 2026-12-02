@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>ପୁରୁଣା ସଂସ୍କରଣ ବ୍ୟବହାର କରନ୍ତୁ</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>ଫାଇଲଟି ଡିସ୍କରେ ଡିଲିଟ୍ କିମ୍ବା ସ୍ଥାନାନ୍ତର କରାଯାଇଛି; ଲେଖା ଏଡିଟରରେ ସେଭ୍ ନ ହୋଇ ରହିଛି।</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ବଦଳରେ ଡିସ୍କର ସଂସ୍କରଣ ପୁଣି ଲୋଡ୍ ହେଲା; Ctrl+Z ସେଗୁଡ଼ିକୁ ଫେରାଇ ଆଣେ।</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>ଡିସ୍କର ସଂସ୍କରଣ ପୁଣି ଲୋଡ୍ ହେଲା।</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>ପୁରୁଣା ସଂସ୍କରଣକୁ ଫେରିଗଲା; Ctrl+Z ନୂଆ ଲେଖା ଫେରାଇ ଆଣେ।</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>ଫାଇଲଟି ପୁରୁଣା ସଂସ୍କରଣକୁ ଫେରି ଯାଇଥିଲା (ସିଙ୍କ ଫୋଲ୍ଡର?); ଏଡିଟରର ଲେଖା ରଖାଗଲା।</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>ଡିସ୍କର ସଂସ୍କରଣ ବଦଳରେ ଏଡିଟରର ଲେଖା ରଖାଗଲା।</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>ଅନ୍ୟ ସଂସ୍କରଣଟି {0} ଭାବେ ସେଭ୍ ହେଲା।</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>ଅନ୍ୟ ସଂସ୍କରଣଟି କପି ଭାବେ ସେଭ୍ କରାଯାଇପାରିଲା ନାହିଁ।</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 ଭାବେ ସେଭ୍ ହେଲା; � ଭାବେ ଦେଖାଯାଉଥିବା ଅକ୍ଷରଗୁଡ଼ିକ ଫାଇଲରୁ ଚାଲିଗଲା।</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>ସେଭ୍ ହୋଇନଥିବା ପରିବର୍ତ୍ତନ ବ୍ୟାକଅପରୁ ପୁନଃସ୍ଥାପିତ ହେଲା।</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>ବ୍ୟାକଅପରେ ଥିବା ସେଭ୍ ହୋଇନଥିବା ପରିବର୍ତ୍ତନ ଡିଲିଟ୍ ହେଲା।</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>ସେଭ୍ ନ କରି ବନ୍ଦ ହେଲା; ସେଭ୍ ହୋଇନଥିବା ପରିବର୍ତ୍ତନ ବାଦ୍ ଦିଆଗଲା।</value>
+  </data>
 </root>

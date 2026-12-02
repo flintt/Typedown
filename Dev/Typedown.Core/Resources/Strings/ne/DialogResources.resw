@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>पुरानो संस्करण प्रयोग गर्नुहोस्</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>फाइल डिस्कमा मेटाइयो वा सारियो; पाठ सम्पादकमा सेभ नगरिकनै रहन्छ।</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>तपाईंका परिवर्तनको सट्टा डिस्कको संस्करण पुनः लोड गरियो; Ctrl+Z ले तिनलाई फर्काउँछ।</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>डिस्कको संस्करण पुनः लोड गरियो।</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>पुरानो संस्करणमा फर्कियो; Ctrl+Z ले नयाँ पाठ फर्काउँछ।</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>फाइल पुरानो संस्करणमा फर्किएको थियो (सिंक फोल्डर?); सम्पादकको पाठ राखियो।</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>डिस्कको संस्करणको सट्टा सम्पादकको पाठ राखियो।</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>अर्को संस्करण {0} को रूपमा सेभ गरियो।</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>अर्को संस्करण प्रतिलिपिको रूपमा सेभ गर्न सकिएन।</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 को रूपमा सेभ गरियो; � को रूपमा देखिएका अक्षरहरू फाइलबाट गए।</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>सेभ नगरिएका परिवर्तनहरू ब्याकअपबाट पुनर्स्थापित गरियो।</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>ब्याकअपमा भएका सेभ नगरिएका परिवर्तनहरू मेटाइए।</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>सेभ नगरी बन्द गरियो; सेभ नगरिएका परिवर्तनहरू खारेज गरिए।</value>
+  </data>
 </root>

@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>જૂનું સંસ્કરણ વાપરો</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>ફાઇલ ડિસ્ક પર કાઢી નાખવામાં આવી અથવા ખસેડવામાં આવી; લખાણ એડિટરમાં સાચવ્યા વગર રહે છે.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>તમારા ફેરફારોની જગ્યાએ ડિસ્ક પરનું સંસ્કરણ ફરી લોડ કર્યું; Ctrl+Z તેમને પાછા લાવે છે.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>ડિસ્ક પરનું સંસ્કરણ ફરી લોડ કર્યું.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>જૂના સંસ્કરણ પર પાછા ગયા; Ctrl+Z નવું લખાણ પાછું લાવે છે.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>ફાઇલ જૂના સંસ્કરણ પર પાછી ગઈ હતી (સિંક ફોલ્ડર?); એડિટરનું લખાણ રાખ્યું.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>ડિસ્ક પરના સંસ્કરણને બદલે એડિટરનું લખાણ રાખ્યું.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>બીજું સંસ્કરણ {0} તરીકે સાચવ્યું.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>બીજું સંસ્કરણ નકલ તરીકે સાચવી શકાયું નહીં.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 તરીકે સાચવ્યું; � તરીકે દેખાતા અક્ષરો ફાઇલમાંથી ગયા.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>સાચવ્યા વગરના ફેરફારો બેકઅપમાંથી પુનઃસ્થાપિત કર્યા.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>બેકઅપમાંના સાચવ્યા વગરના ફેરફારો કાઢી નાખ્યા.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>સાચવ્યા વગર બંધ કર્યું; સાચવ્યા વગરના ફેરફારો કાઢી નાખ્યા.</value>
+  </data>
 </root>

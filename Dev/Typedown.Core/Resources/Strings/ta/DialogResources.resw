@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>பழைய பதிப்பைப் பயன்படுத்து</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>கோப்பு வட்டில் நீக்கப்பட்டது அல்லது நகர்த்தப்பட்டது; உரை சேமிக்கப்படாமல் திருத்தியில் உள்ளது.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>உங்கள் மாற்றங்களுக்குப் பதிலாக வட்டில் உள்ள பதிப்பு மீண்டும் ஏற்றப்பட்டது; Ctrl+Z அவற்றைத் திரும்பக் கொண்டுவரும்.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>வட்டில் உள்ள பதிப்பு மீண்டும் ஏற்றப்பட்டது.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>பழைய பதிப்புக்குத் திரும்பியது; Ctrl+Z புதிய உரையைத் திரும்பக் கொண்டுவரும்.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>கோப்பு பழைய பதிப்புக்குத் திரும்பியிருந்தது (ஒத்திசைவு கோப்புறை?); திருத்தியில் உள்ள உரை வைக்கப்பட்டது.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>வட்டில் உள்ள பதிப்புக்குப் பதிலாக திருத்தியில் உள்ள உரை வைக்கப்பட்டது.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>மற்ற பதிப்பு {0} ஆகச் சேமிக்கப்பட்டது.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>மற்ற பதிப்பை நகலாகச் சேமிக்க முடியவில்லை.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>UTF-8 ஆகச் சேமிக்கப்பட்டது; � எனக் காட்டப்பட்ட எழுத்துகள் கோப்பிலிருந்து போய்விட்டன.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>சேமிக்கப்படாத மாற்றங்கள் காப்புப்பிரதியிலிருந்து மீட்டெடுக்கப்பட்டன.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>காப்புப்பிரதியில் இருந்த சேமிக்கப்படாத மாற்றங்கள் நீக்கப்பட்டன.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>சேமிக்காமல் மூடப்பட்டது; சேமிக்கப்படாத மாற்றங்கள் கைவிடப்பட்டன.</value>
+  </data>
 </root>

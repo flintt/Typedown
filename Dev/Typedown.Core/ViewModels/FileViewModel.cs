@@ -571,11 +571,14 @@ namespace Typedown.Core.ViewModels
             var result = await dialog.ShowAsync(AppViewModel.XamlRoot);
             if (result == ContentDialogResult.Primary)
             {
+                NoteFileDecision("restored", path, "FileNotice.Restored", "Unsaved changes restored from the backup.");
                 return text;
             }
             else
             {
                 AutoBackup.DeleteBackup(path);
+                // Gone for good: the list keeps that it was the reader's choice, and for which file.
+                NoteFileDecision("backupDeleted", path, "FileNotice.BackupDeleted", "Unsaved changes in the backup were deleted.");
                 return null;
             }
         }
@@ -632,6 +635,8 @@ namespace Typedown.Core.ViewModels
                 if (!alert) EditorViewModel.AutoSaveHeldBack = string.Format(Locale.GetString("SaveState.WriteFailed"), ex.Message);
                 if (alert)
                 {
+                    // In the list too: the dialog goes, and nothing else said the file was not written.
+                    NoteFileLine("saveFailed", Path.GetFileName(path ?? "") ?? "", $"{Locale.GetDialogString("SaveErrorTitle") ?? "Save failed"}: {ex.Message}");
                     await AppContentDialog.Create(Locale.GetDialogString("SaveErrorTitle"), ex.Message, Locale.GetDialogString("Ok")).ShowAsync(AppViewModel.XamlRoot);
                 }
                 return false;
@@ -793,6 +798,43 @@ namespace Typedown.Core.ViewModels
             return file;
         }
 
+        /// <summary>
+        /// A decision about a file's text - a question about it answered, or a copy kept without one - as a line in the
+        /// notices list (the status bar's bell), with no card: once the dialog had closed nothing showed what was chosen
+        /// and where the other version went (the user, 2026-12-02). <paramref name="where"/> names the file, as the window
+        /// may show another by then ("" for none: an untitled document). With the kept copy (<paramref name="copied"/>),
+        /// the line says where it went and offers to open it and its folder; <paramref name="copyFailed"/> says none was
+        /// written.
+        /// </summary>
+        private void NoteFileLine(string key, string where, string text, string copied = null, bool copyFailed = false)
+        {
+            var ui = AppViewModel?.UIViewModel;
+            if (ui == null || string.IsNullOrEmpty(text)) return;
+            var also = copied != null
+                ? string.Format(Locale.GetDialogString("FileNotice.CopyKept") ?? "The other version was saved as {0}.", Path.GetFileName(copied))
+                : copyFailed ? Locale.GetDialogString("FileNotice.CopyFailed") ?? "The other version could not be saved as a copy." : null;
+            // Sentences in Chinese and Japanese end in a full stop of their own and go on without a space.
+            if (also != null) text += (text.EndsWith("。") ? "" : " ") + also;
+            ui.ShowNotice(new Notice
+            {
+                Key = "file:" + key,
+                AutomationId = "FileNotice",
+                Text = text,
+                Where = where,
+                Actions = copied == null ? Array.Empty<NoticeAction>() : new[]
+                {
+                    new NoticeAction { Text = Locale.GetString("Open"), AutomationId = "FileNoticeOpenCopy", Run = () => ui.OpenPath(copied, Common.OpenFile) },
+                    new NoticeAction { Text = Locale.GetString("OpenFileLocation"), AutomationId = "FileNoticeCopyFolder", Run = () => ui.OpenPath(copied, Common.OpenFileLocation) },
+                },
+                InHistory = true,
+                Repeats = true,
+            }, popUp: false);
+        }
+
+        // A line of NoteFileLine for the file at `path`, its text that resource of the dialog file's (English if missing).
+        private void NoteFileDecision(string key, string path, string textKey, string fallback, string copied = null, bool copyFailed = false)
+            => NoteFileLine(key, Path.GetFileName(path ?? "") ?? "", Locale.GetDialogString(textKey) ?? fallback, copied, copyFailed);
+
         // The question's text when the reader has changes the disk does not: neither version is lost, and where the other goes.
         private string ConflictContent() => string.Format(
             Locale.GetDialogString("ReloadFromDiskConflict") ?? "The file has been changed on disk, and you have unsaved changes. Neither is lost: the version you don't keep is saved as a copy in {0}, and after Reload, Ctrl+Z brings yours back.",
@@ -847,6 +889,7 @@ namespace Typedown.Core.ViewModels
                 if (Gone())
                     return false;
                 // Saved by hand over a file not read exactly: asked first; the answer may come after a tab switch.
+                var asUtf8 = false;
                 if (alert && SaveNeedsEncodingConsent)
                 {
                     if (!await AskToOverwriteLossy())
@@ -857,6 +900,7 @@ namespace Typedown.Core.ViewModels
                     if (Gone())
                         return false;
                     FileFormat = FileFormat.AsUtf8();
+                    asUtf8 = true;
                 }
                 var markdown = EditorViewModel.Markdown;
                 var hash = Common.SimpleHash(markdown);
@@ -881,11 +925,12 @@ namespace Typedown.Core.ViewModels
                         return false;
                     if (choice == ContentDialogResult.Secondary)
                     {
-                        await KeepVersion(path, EditorViewModel.Markdown, KeptUnsaved);
+                        var mineCopy = await KeepVersion(path, EditorViewModel.Markdown, KeptUnsaved);
                         // Kept; the disk's text goes into this document only if it is still the one shown.
                         if (Gone()) return false;
                         FileFormat = onDisk.Value.Format;
                         ApplyDiskText(onDisk.Value.Text, keepHistory: true);
+                        NoteFileDecision("reloaded", path, "FileNotice.ReloadedOverMine", "Reloaded the version on disk over your changes; Ctrl+Z brings them back.", mineCopy, copyFailed: mineCopy == null);
                         return false;
                     }
                     if (choice != ContentDialogResult.Primary)
@@ -893,8 +938,10 @@ namespace Typedown.Core.ViewModels
                         Log.Debug($"save: '{path}' was changed on disk; the reader cancelled, nothing written");
                         return false;
                     }
-                    await KeepVersion(path, onDisk.Value.Text, KeptOnDisk);
+                    var diskCopy = await KeepVersion(path, onDisk.Value.Text, KeptOnDisk);
                     EditionHooks.ReportDocumentOnDisk(path, onDisk.Value.Text, written: false);
+                    // Said whatever the write does next (a failed one says so in a line of its own).
+                    NoteFileDecision("keptMine", path, "FileNotice.KeptMine", "Kept the text in the editor over the version on disk.", diskCopy, copyFailed: diskCopy == null);
                     if (Gone())
                         return false;
                     markdown = EditorViewModel.Markdown;
@@ -905,6 +952,9 @@ namespace Typedown.Core.ViewModels
                 // tab's document for it, when that tab had been given this path's file again meanwhile.
                 if (result && !Gone())
                     CommitWritten(path, hash, path, null);
+                // The file rewritten as UTF-8 with the reader's consent: what its undecodable bytes were is gone for good.
+                if (result && asUtf8)
+                    NoteFileDecision("savedAsUtf8", path, "FileNotice.SavedAsUtf8", "Saved as UTF-8; the characters shown as � are gone from the file.");
                 return result && !Gone() && EditorViewModel.Saved;
             }
         }
@@ -993,7 +1043,11 @@ namespace Typedown.Core.ViewModels
             if (flushed) return true;
             Log.Debug($"save: the editor did not hand over its text (load {EditorViewModel.LoadId}); {target} not written");
             var reason = new TimeoutException("the editor did not hand over its latest text in time; nothing was written").Message;
-            if (byHand) await AppContentDialog.Create(Locale.GetDialogString("SaveErrorTitle"), reason, Locale.GetDialogString("Ok")).ShowAsync(AppViewModel.XamlRoot);
+            if (byHand)
+            {
+                NoteFileLine("saveFailed", Path.GetFileName(target ?? "") ?? "", $"{Locale.GetDialogString("SaveErrorTitle") ?? "Save failed"}: {reason}");
+                await AppContentDialog.Create(Locale.GetDialogString("SaveErrorTitle"), reason, Locale.GetDialogString("Ok")).ShowAsync(AppViewModel.XamlRoot);
+            }
             else EditorViewModel.AutoSaveHeldBack = string.Format(Locale.GetString("SaveState.WriteFailed"), reason);
             return false;
         }
@@ -1269,6 +1323,8 @@ namespace Typedown.Core.ViewModels
                     return saveResult;
                 case ContentDialogResult.Secondary:
                     AutoBackup.DeleteBackup(FilePath, TabsViewModel?.ActiveTab?.DocumentId);
+                    // The changes let go, their backup too: the list says it was chosen, in case they are looked for later.
+                    NoteFileDecision("closedUnsaved", FilePath ?? TabsViewModel?.ActiveTab?.Title, "FileNotice.ClosedUnsaved", "Closed without saving; the unsaved changes were discarded.");
                     return true;
                 case ContentDialogResult.None:
                     return false;
@@ -1511,11 +1567,14 @@ namespace Typedown.Core.ViewModels
             untitledRecoveryDone = true;
             var backups = AutoBackup.UntitledBackups();
             if (backups.Count == 0) return;
-            if (!SettingsViewModel.KeepUnsavedOnClose && !await AskToRecover())
+            var asked = !SettingsViewModel.KeepUnsavedOnClose;
+            if (asked && !await AskToRecover())
             {
                 foreach (var (documentId, _) in backups) AutoBackup.DeleteBackup(null, documentId);
+                NoteFileDecision("backupDeleted", null, "FileNotice.BackupDeleted", "Unsaved changes in the backup were deleted.");
                 return;
             }
+            if (asked) NoteFileDecision("restored", null, "FileNotice.Restored", "Unsaved changes restored from the backup.");
             var intoEditor = false;
             foreach (var (documentId, file) in backups)
             {
@@ -2011,6 +2070,8 @@ namespace Typedown.Core.ViewModels
                         {
                             EditorViewModel.FileHash = EditorViewModel.CurrentHash == 0 ? 1UL : 0UL;
                             EditorViewModel.Saved = false;
+                            // Taken without a question: the text stays, unsaved - said in the list, once.
+                            NoteFileDecision("missing", path, "FileNotice.Missing", "The file was deleted or moved on disk; the text stays in the editor, unsaved.");
                         }
                         return;
                     }
@@ -2076,15 +2137,18 @@ namespace Typedown.Core.ViewModels
             if (!SettingsViewModel.AskBeforeReload && SettingsViewModel.ReloadUnsavedWithoutAsking && !asked && putBack == null)
             {
                 var mine = EditorViewModel.Markdown;
+                string copied = null;
                 if (mine != null)
                 {
                     Log.Debug($"external change: '{Path.GetFileName(path)}' reloaded without a question; the reader's changes kept as a copy and one undo step back");
-                    await KeepVersion(path, mine, KeptUnsaved);
+                    copied = await KeepVersion(path, mine, KeptUnsaved);
                     if (disposables.IsDisposed || FilePath != path || !op.Shown)
                         return;
                 }
                 EditionHooks.ReportDocumentOnDisk(path, text, written: false);
                 ApplyDiskText(text, keepHistory: true);
+                // Decided by the setting, with no question: the list is the only place that says so, and where theirs went.
+                NoteFileDecision("reloaded", path, "FileNotice.ReloadedOverMine", "Reloaded the version on disk over your changes; Ctrl+Z brings them back.", copied, copyFailed: mine != null && copied == null);
                 return;
             }
 
@@ -2116,19 +2180,31 @@ namespace Typedown.Core.ViewModels
                     return;
                 if (result == ContentDialogResult.Primary)
                 {
-                    if (unsaved) await KeepVersion(path, EditorViewModel.Markdown ?? mine, KeptUnsaved);
+                    var copied = unsaved ? await KeepVersion(path, EditorViewModel.Markdown ?? mine, KeptUnsaved) : null;
                     if (disposables.IsDisposed || FilePath != path || !op.Shown)
                         return;
                     EditionHooks.ReportDocumentOnDisk(path, text, written: false);
                     // Put back: the newer text one Ctrl+Z away too.
                     ApplyDiskText(text, keepHistory: unsaved || putBack != null);
+                    // What was chosen, in the list (the dialog is gone): the reader's changes kept as a copy and one undo back.
+                    if (putBack != null)
+                        NoteFileDecision("putBackOlder", path, "FileNotice.PutBackUsedOlder", "Went back to the older version; Ctrl+Z brings the newer text back.", copied, copyFailed: unsaved && copied == null);
+                    else if (unsaved)
+                        NoteFileDecision("reloaded", path, "FileNotice.ReloadedOverMine", "Reloaded the version on disk over your changes; Ctrl+Z brings them back.", copied, copyFailed: copied == null);
+                    else
+                        NoteFileDecision("reloaded", path, "FileNotice.Reloaded", "Reloaded the version on disk.");
                 }
                 else
                 {
                     // Kept: the disk's version would be written over by the next save - it is kept as a copy first (and
                     // in the version history, Pro). Not one put back: it is an older text of this window's own.
-                    if (putBack == null) await KeepVersion(path, text, KeptOnDisk);
+                    var copied = putBack == null ? await KeepVersion(path, text, KeptOnDisk) : null;
                     EditionHooks.ReportDocumentOnDisk(path, text, written: false);
+                    // Kept, and the disk's version (when not one put back) gone to a copy: in the list whatever follows.
+                    if (putBack != null)
+                        NoteFileDecision("putBackKept", path, "FileNotice.PutBackKept", "The file had gone back to an older version (a sync folder?); the text in the editor was kept.");
+                    else
+                        NoteFileDecision("keptMine", path, "FileNotice.KeptMine", "Kept the text in the editor over the version on disk.", copied, copyFailed: copied == null);
                     if (disposables.IsDisposed || FilePath != path || !op.Shown)
                         return;
                     EditorViewModel.FileHash = diskHash;

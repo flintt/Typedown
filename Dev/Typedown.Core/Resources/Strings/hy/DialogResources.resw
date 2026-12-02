@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Օգտագործել հին տարբերակը</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Ֆայլը ջնջվել կամ տեղափոխվել է սկավառակի վրա. տեքստը մնում է խմբագրիչում՝ չպահված։</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Սկավառակի տարբերակը վերաբեռնվեց ձեր փոփոխությունների փոխարեն. Ctrl+Z-ը վերադարձնում է դրանք։</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Սկավառակի տարբերակը վերաբեռնվեց։</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Վերադարձ ավելի հին տարբերակին. Ctrl+Z-ը վերադարձնում է ավելի նոր տեքստը։</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Ֆայլը վերադարձել էր ավելի հին տարբերակի (համաժամեցման պանակ՞). խմբագրիչի տեքստը պահպանվեց։</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Պահպանվեց խմբագրիչի տեքստը՝ սկավառակի տարբերակի փոխարեն։</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Մյուս տարբերակը պահվեց որպես {0}։</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Մյուս տարբերակը հնարավոր չեղավ պահել որպես պատճեն։</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Պահվեց որպես UTF-8. � ցուցադրված նիշերն այլևս ֆայլում չեն։</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Չպահված փոփոխությունները վերականգնվեցին պահուստից։</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Պահուստում եղած չպահված փոփոխությունները ջնջվեցին։</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Փակվեց առանց պահելու. չպահված փոփոխությունները մերժվեցին։</value>
+  </data>
 </root>

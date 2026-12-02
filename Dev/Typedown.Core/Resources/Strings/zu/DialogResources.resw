@@ -387,4 +387,40 @@
   <data name="UseOlderVersion" xml:space="preserve">
     <value>Sebenzisa inguqulo endala</value>
   </data>
+  <data name="FileNotice.Missing" xml:space="preserve">
+    <value>Ifayela lisusiwe noma lahanjiswa kudiski; umbhalo uhlala kusihleli, ungalondolozwanga.</value>
+  </data>
+  <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
+    <value>Inguqulo esediski ilayishwe kabusha esikhundleni sezinguquko zakho; u-Ctrl+Z uyazibuyisa.</value>
+  </data>
+  <data name="FileNotice.Reloaded" xml:space="preserve">
+    <value>Inguqulo esediski ilayishwe kabusha.</value>
+  </data>
+  <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
+    <value>Kubuyelwe enguqulweni endala; u-Ctrl+Z ubuyisa umbhalo omusha.</value>
+  </data>
+  <data name="FileNotice.PutBackKept" xml:space="preserve">
+    <value>Ifayela lalibuyele enguqulweni endala (ifolda yokuvumelanisa?); umbhalo osesihlelini ugciniwe.</value>
+  </data>
+  <data name="FileNotice.KeptMine" xml:space="preserve">
+    <value>Kugcinwe umbhalo osesihlelini esikhundleni senguqulo esediski.</value>
+  </data>
+  <data name="FileNotice.CopyKept" xml:space="preserve">
+    <value>Enye inguqulo ilondolozwe njenge-{0}.</value>
+  </data>
+  <data name="FileNotice.CopyFailed" xml:space="preserve">
+    <value>Enye inguqulo ayikwazanga ukulondolozwa njengekhophi.</value>
+  </data>
+  <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
+    <value>Kulondolozwe njenge-UTF-8; izinhlamvu ezaboniswa njenge-� azisekho efayeleni.</value>
+  </data>
+  <data name="FileNotice.Restored" xml:space="preserve">
+    <value>Izinguquko ezingalondolozwanga zibuyiselwe kusipele.</value>
+  </data>
+  <data name="FileNotice.BackupDeleted" xml:space="preserve">
+    <value>Izinguquko ezingalondolozwanga kusipele zisusiwe.</value>
+  </data>
+  <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
+    <value>Kuvalwe ngaphandle kokulondoloza; izinguquko ezingalondolozwanga zilahliwe.</value>
+  </data>
 </root>
