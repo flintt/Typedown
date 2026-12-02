@@ -118,11 +118,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AsKToSaveContent" xml:space="preserve">
-    <value>Você tem alterações não salvas</value>
+    <value>Tem alterações não guardadas</value>
     <comment>未保存对话框/您有未保存的更改</comment>
   </data>
   <data name="AsKToSaveTitle" xml:space="preserve">
-    <value>Deseja salvar as alterações?</value>
+    <value>Pretende guardar as alterações?</value>
     <comment>未保存对话框/是否要保存更改？</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -142,11 +142,11 @@
     <comment>创建文件夹对话框/新建文件夹失败</comment>
   </data>
   <data name="Delete" xml:space="preserve">
-    <value>Excluir</value>
+    <value>Eliminar</value>
     <comment>恢复文件对话框/删除</comment>
   </data>
   <data name="Don'tSave" xml:space="preserve">
-    <value>Não salvar</value>
+    <value>Não guardar</value>
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -170,7 +170,7 @@
     <comment>环境检查对话框/立即安装</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>OKEY</value>
+    <value>OK</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="NoClipboardText" xml:space="preserve">
@@ -178,11 +178,11 @@
     <comment>对话框/剪贴板里没有文字</comment>
   </data>
   <data name="GlobalShortcutTaken" xml:space="preserve">
-    <value>{0} já é usado por outro programa. Escolha outra tecla para «Novo da área de transferência» em Configurações &gt; Atalhos.</value>
+    <value>{0} já é utilizado por outro programa. Escolha outra tecla para «Novo da área de transferência» em Definições &gt; Atalhos.</value>
     <comment>对话框/快捷键已被其他程序占用，{0} 是按键</comment>
   </data>
   <data name="PleasePressTheKeyCombination" xml:space="preserve">
-    <value>Pressione a combinação de teclas</value>
+    <value>Prima a combinação de teclas</value>
     <comment>请按下组合键</comment>
   </data>
   <data name="ReadErrorTitle" xml:space="preserve">
@@ -194,11 +194,11 @@
     <comment>恢复文件对话框/恢复</comment>
   </data>
   <data name="RecoverContent" xml:space="preserve">
-    <value>Você não salvou este arquivo</value>
+    <value>Não guardou este ficheiro</value>
     <comment>恢复文件对话框/您尚未保存此文件</comment>
   </data>
   <data name="RecoverTitle" xml:space="preserve">
-    <value>Deseja restaurar o arquivo?</value>
+    <value>Pretende restaurar o ficheiro?</value>
     <comment>恢复文件对话框/是否要恢复文件？</comment>
   </data>
   <data name="ResizeTableTitle" xml:space="preserve">
@@ -206,15 +206,15 @@
     <comment>表格对话框/调整表格</comment>
   </data>
   <data name="RestoreSettingsContent" xml:space="preserve">
-    <value>OK para restaurar as configurações padrão do aplicativo</value>
+    <value>OK para repor as predefinições da aplicação</value>
     <comment>确定恢复应用默认设置？</comment>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>Salvar</value>
+    <value>Guardar</value>
     <comment>文件保存对话框/保存</comment>
   </data>
   <data name="SaveErrorTitle" xml:space="preserve">
-    <value>Falha ao salvar</value>
+    <value>Falha ao guardar</value>
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
@@ -222,7 +222,7 @@
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
-    <value>A tecla de atalho está ocupada</value>
+    <value>A tecla de atalho já está em uso</value>
     <comment>快捷键已被占用</comment>
   </data>
   <data name="UploadFailedTitle" xml:space="preserve">
@@ -230,73 +230,73 @@
     <comment>上传失败</comment>
   </data>
   <data name="UploadSuccessfulTitle" xml:space="preserve">
-    <value>Upload bem-sucedido</value>
+    <value>Carregamento concluído</value>
     <comment>上传成功</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledContent" xml:space="preserve">
-    <value>Você precisa instalar o tempo de execução do WebView2 para executar este software corretamente.</value>
+    <value>Tem de instalar o WebView2 Runtime para executar corretamente este software.</value>
     <comment>环境检查对话框/您需要安装 WebView2 运行时才能正常运行该软件。</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledTitle" xml:space="preserve">
-    <value>Tempo de execução do WebView2 não instalado</value>
+    <value>WebView2 Runtime não instalado</value>
     <comment>环境检查对话框/WebView2 运行时未安装</comment>
   </data>
   <data name="Reload" xml:space="preserve">
     <value>Recarregar</value>
   </data>
   <data name="ReloadFromDiskContent" xml:space="preserve">
-    <value>O arquivo foi alterado no disco. Recarregar descartará as alterações não salvas.</value>
+    <value>O ficheiro foi alterado no disco. Recarregar descartará as alterações não guardadas.</value>
   </data>
   <data name="ReloadFromDiskContentClean" xml:space="preserve">
-    <value>O arquivo foi alterado no disco. Recarregar?</value>
+    <value>O ficheiro foi alterado no disco. Recarregar?</value>
   </data>
   <data name="ReloadFromDiskTitle" xml:space="preserve">
-    <value>O arquivo foi alterado no disco</value>
+    <value>O ficheiro foi alterado no disco</value>
   </data>
   <data name="Keep" xml:space="preserve">
     <value>Manter</value>
   </data>
   <data name="HedgeDocShare.ResultTitle" xml:space="preserve">
-    <value>Compartilhado no HedgeDoc</value>
+    <value>Partilhado no HedgeDoc</value>
   </data>
   <data name="HedgeDocShare.ReadOnlyLink" xml:space="preserve">
-    <value>Link somente leitura</value>
+    <value>Ligação só de leitura</value>
   </data>
   <data name="HedgeDocShare.EditLink" xml:space="preserve">
-    <value>Link editável</value>
+    <value>Ligação editável</value>
   </data>
   <data name="HedgeDocShare.EditableWarning" xml:space="preserve">
-    <value>Qualquer pessoa com este link pode editar a nota.</value>
+    <value>Qualquer pessoa com esta ligação pode editar a nota.</value>
   </data>
   <data name="HedgeDocShare.CopyLink" xml:space="preserve">
-    <value>Copiar link</value>
+    <value>Copiar ligação</value>
   </data>
   <data name="HedgeDocShare.OpenInBrowser" xml:space="preserve">
     <value>Abrir no navegador</value>
   </data>
   <data name="HedgeDocShare.NotConfigured" xml:space="preserve">
-    <value>Primeiro defina o endereço do servidor HedgeDoc em Configurações → Exportar.</value>
+    <value>Defina primeiro o endereço do servidor HedgeDoc em Definições → Exportar.</value>
   </data>
   <data name="HedgeDocShare.Unchanged" xml:space="preserve">
-    <value>O documento não mudou desde o último compartilhamento; estes são os links existentes.</value>
+    <value>O documento não mudou desde a última partilha; estas são as ligações existentes.</value>
   </data>
   <data name="HedgeDocShare.ChangedPrompt" xml:space="preserve">
-    <value>Este documento já foi compartilhado, mas mudou desde então. O HedgeDoc 1.x não consegue atualizar uma nota existente, então enviar de novo cria uma nota nova com um link novo.</value>
+    <value>Este documento já foi partilhado, mas mudou desde então. O HedgeDoc 1.x não consegue atualizar uma nota existente, por isso enviar de novo cria uma nota nova com uma ligação nova.</value>
   </data>
   <data name="HedgeDocShare.ReUpload" xml:space="preserve">
-    <value>Enviar novamente (novo link)</value>
+    <value>Enviar novamente (nova ligação)</value>
   </data>
   <data name="HedgeDocShare.UseOldLink" xml:space="preserve">
-    <value>Usar o link anterior</value>
+    <value>Usar a ligação anterior</value>
   </data>
   <data name="UploadImages.Title" xml:space="preserve">
     <value>Carregar imagens locais</value>
   </data>
   <data name="UploadImages.Progress" xml:space="preserve">
-    <value>Carregando imagem {0} de {1}…</value>
+    <value>A carregar a imagem {0} de {1}…</value>
   </data>
   <data name="UploadImages.Done" xml:space="preserve">
-    <value>{0} de {1} imagens carregadas. Os endereços delas no documento agora apontam para as cópias carregadas; Desfazer restaura os caminhos locais.</value>
+    <value>{0} de {1} imagens carregadas. Os endereços delas no documento apontam agora para as cópias carregadas; Anular repõe os caminhos locais.</value>
   </data>
   <data name="UploadImages.Cancelled" xml:space="preserve">
     <value>Cancelado. {0} de {1} imagens foram carregadas, e os endereços delas no documento foram alterados.</value>
@@ -308,78 +308,78 @@
     <value>Este documento não tem imagens locais.</value>
   </data>
   <data name="UploadImages.NoConfig" xml:space="preserve">
-    <value>Nenhuma configuração de upload foi escolhida. Escolha uma em Configurações &gt; Imagem &gt; Carregar com.</value>
+    <value>Não foi escolhida nenhuma configuração de carregamento. Escolha uma em Definições &gt; Imagem &gt; Carregar com.</value>
   </data>
   <data name="UploadImages.OpenSettings" xml:space="preserve">
-    <value>Abrir configurações</value>
+    <value>Abrir definições</value>
   </data>
   <data name="UploadImages.FileNotFound" xml:space="preserve">
-    <value>O arquivo não foi encontrado.</value>
+    <value>O ficheiro não foi encontrado.</value>
   </data>
   <data name="UploadImages.NoAddress" xml:space="preserve">
-    <value>O upload não retornou um endereço.</value>
+    <value>O carregamento não devolveu um endereço.</value>
   </data>
   <data name="UploadImages.DocumentClosed" xml:space="preserve">
-    <value>O documento foi fechado durante o upload.</value>
+    <value>O documento foi fechado durante o carregamento.</value>
   </data>
   <data name="UploadImages.ApplyFailed" xml:space="preserve">
     <value>Não foi possível alterar o documento. A imagem está online em</value>
   </data>
   <data name="UploadImages.HedgeDocPrompt" xml:space="preserve">
-    <value>Este documento tem {0} imagens locais. Elas são arquivos deste computador, então os leitores da nota não as verão. Carregá-las primeiro?</value>
+    <value>Este documento tem {0} imagens locais. São ficheiros deste computador, por isso os leitores da nota não as verão. Carregá-las primeiro?</value>
   </data>
   <data name="UploadImages.UploadFirst" xml:space="preserve">
     <value>Carregar primeiro</value>
   </data>
   <data name="UploadImages.ShareAnyway" xml:space="preserve">
-    <value>Compartilhar mesmo assim</value>
+    <value>Partilhar mesmo assim</value>
   </data>
   <data name="UploadImages.Reused" xml:space="preserve">
-    <value>{0} delas já tinham sido carregadas antes com esta configuração, então seus endereços anteriores foram usados.</value>
+    <value>{0} delas já tinham sido carregadas antes com esta configuração, por isso foram usados os endereços anteriores.</value>
   </data>
   <data name="WebView2DownloadLink" xml:space="preserve">
-    <value>Baixar o WebView2 Runtime da Microsoft</value>
+    <value>Transferir o WebView2 Runtime da Microsoft</value>
   </data>
   <data name="WebView2InstallFailed" xml:space="preserve">
-    <value>O runtime não foi instalado. O instalador precisa de conexão com a Internet; você também pode baixar o runtime da Microsoft (há um instalador offline), instalá-lo e iniciar o aplicativo novamente.</value>
+    <value>O runtime não foi instalado. O instalador precisa de ligação à Internet; também pode transferir o runtime da Microsoft (há um instalador offline), instalá-lo e iniciar novamente a aplicação.</value>
   </data>
   <data name="WebView2Installing" xml:space="preserve">
-    <value>Instalando o WebView2 Runtime...</value>
+    <value>A instalar o WebView2 Runtime...</value>
   </data>
   <data name="LossySaveTitle" xml:space="preserve">
-    <value>Salvar como UTF-8?</value>
+    <value>Guardar como UTF-8?</value>
   </data>
   <data name="LossySaveContent" xml:space="preserve">
-    <value>Não foi possível ler com exatidão a codificação deste arquivo. Ao salvar, ele será gravado como UTF-8, e os caracteres mostrados como � serão perdidos para sempre. Para tentar outra codificação, use o menu de codificação na barra de status.</value>
+    <value>Não foi possível ler com exatidão a codificação deste ficheiro. Ao guardar, será gravado como UTF-8, e os caracteres mostrados como � perder-se-ão para sempre. Para tentar outra codificação, use o menu de codificação na barra de estado.</value>
   </data>
   <data name="LossySaveAsUtf8" xml:space="preserve">
-    <value>Salvar como UTF-8</value>
+    <value>Guardar como UTF-8</value>
   </data>
   <data name="KeepMine" xml:space="preserve">
     <value>Manter a minha</value>
   </data>
   <data name="ReloadFromDiskConflict" xml:space="preserve">
-    <value>O arquivo foi alterado no disco e você tem alterações não salvas. Nenhuma versão se perde: a que você não mantiver é salva como cópia em {0} e, depois de recarregar, Ctrl+Z traz a sua de volta.</value>
+    <value>O ficheiro foi alterado no disco e tem alterações não guardadas. Nenhuma versão se perde: a que não mantiver é guardada como cópia em {0} e, depois de recarregar, Ctrl+Z repõe a sua.</value>
   </data>
   <data name="SaveAsTargetOpen" xml:space="preserve">
-    <value>Este arquivo está aberto em outra guia ou janela. Feche-o lá primeiro ou salve com outro nome.</value>
+    <value>Este ficheiro está aberto noutro separador ou janela. Feche-o lá primeiro ou guarde com outro nome.</value>
     <comment>另存为选中的文件已在另一个标签或窗口里打开时的提示：没有写入</comment>
   </data>
   <data name="CloseTabNotShown" xml:space="preserve">
-    <value>“{0}” tem alterações não salvas, mas não foi possível mostrá-lo para perguntar se deve ser salvo. A janela não foi fechada; tente novamente em instantes.</value>
+    <value>“{0}” tem alterações não guardadas, mas não foi possível mostrá-lo para perguntar se deve ser guardado. A janela não foi fechada; tente novamente dentro de momentos.</value>
     <comment>关窗口时，有未保存修改的标签切不过去（编辑页没有交出上一个文档的内容），没法问是否保存；窗口不关。{0} 是标签名</comment>
   </data>
   <data name="Image.Base64.TooLarge" xml:space="preserve">
-    <value>Esta imagem tem {0} KB, mais que os {1} KB definidos para incorporar (Configurações &gt; Imagem), por isso foi inserida sem incorporar.</value>
+    <value>Esta imagem tem {0} KB, mais do que os {1} KB definidos para incorporar (Definições &gt; Imagem), por isso foi inserida sem incorporar.</value>
   </data>
   <data name="DeleteConfigConfirm" xml:space="preserve">
-    <value>Excluir "{0}"? Isso não pode ser desfeito.</value>
+    <value>Eliminar "{0}"? Esta ação não pode ser anulada.</value>
   </data>
   <data name="ReloadPutBackTitle" xml:space="preserve">
-    <value>O arquivo voltou a uma versão anterior</value>
+    <value>O ficheiro voltou a uma versão anterior</value>
   </data>
   <data name="ReloadPutBackContent" xml:space="preserve">
-    <value>“{0}” no disco voltou ao que foi salvo às {1}, mais antigo que o texto no editor. Pastas sincronizadas às vezes fazem isso. Mantenha o texto atual para salvá-lo novamente no arquivo.</value>
+    <value>“{0}” no disco voltou ao que foi guardado às {1}, mais antigo do que o texto no editor. As pastas sincronizadas fazem isto por vezes. Mantenha o texto atual para o guardar novamente no ficheiro.</value>
   </data>
   <data name="KeepCurrentAndSave" xml:space="preserve">
     <value>Manter o texto atual</value>
@@ -388,39 +388,39 @@
     <value>Usar a versão anterior</value>
   </data>
   <data name="FileNotice.Missing" xml:space="preserve">
-    <value>O arquivo foi excluído ou movido no disco; o texto continua no editor, sem salvar.</value>
+    <value>O ficheiro foi eliminado ou movido no disco; o texto continua no editor, por guardar.</value>
   </data>
   <data name="FileNotice.ReloadedOverMine" xml:space="preserve">
-    <value>A versão do disco foi recarregada no lugar das suas alterações; Ctrl+Z as traz de volta.</value>
+    <value>A versão do disco foi recarregada em vez das suas alterações; Ctrl+Z repõe-nas.</value>
   </data>
   <data name="FileNotice.Reloaded" xml:space="preserve">
     <value>A versão do disco foi recarregada.</value>
   </data>
   <data name="FileNotice.PutBackUsedOlder" xml:space="preserve">
-    <value>Voltou para a versão mais antiga; Ctrl+Z traz de volta o texto mais recente.</value>
+    <value>Voltou à versão mais antiga; Ctrl+Z repõe o texto mais recente.</value>
   </data>
   <data name="FileNotice.PutBackKept" xml:space="preserve">
-    <value>O arquivo tinha voltado a uma versão mais antiga (uma pasta sincronizada?); o texto do editor foi mantido.</value>
+    <value>O ficheiro tinha voltado a uma versão mais antiga (uma pasta sincronizada?); o texto do editor foi mantido.</value>
   </data>
   <data name="FileNotice.KeptMine" xml:space="preserve">
-    <value>O texto do editor foi mantido no lugar da versão do disco.</value>
+    <value>O texto do editor foi mantido em vez da versão do disco.</value>
   </data>
   <data name="FileNotice.CopyKept" xml:space="preserve">
-    <value>A outra versão foi salva como {0}.</value>
+    <value>A outra versão foi guardada como {0}.</value>
   </data>
   <data name="FileNotice.CopyFailed" xml:space="preserve">
-    <value>Não foi possível salvar a outra versão como cópia.</value>
+    <value>Não foi possível guardar a outra versão como cópia.</value>
   </data>
   <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
-    <value>Salvo como UTF-8; os caracteres exibidos como � sumiram do arquivo.</value>
+    <value>Guardado como UTF-8; os caracteres apresentados como � desapareceram do ficheiro.</value>
   </data>
   <data name="FileNotice.Restored" xml:space="preserve">
-    <value>Alterações não salvas restauradas do backup.</value>
+    <value>Alterações não guardadas restauradas a partir da cópia de segurança.</value>
   </data>
   <data name="FileNotice.BackupDeleted" xml:space="preserve">
-    <value>As alterações não salvas do backup foram excluídas.</value>
+    <value>As alterações não guardadas da cópia de segurança foram eliminadas.</value>
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
-    <value>Fechado sem salvar; as alterações não salvas foram descartadas.</value>
+    <value>Fechado sem guardar; as alterações não guardadas foram descartadas.</value>
   </data>
 </root>

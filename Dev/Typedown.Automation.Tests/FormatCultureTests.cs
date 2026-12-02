@@ -24,7 +24,7 @@ namespace Typedown.Automation.Tests
             // Windows and Linux: Windows wrote Hong Kong's 24/10/2026 for zh-Hant. The region is chosen, not left to it.
             Assert.Equal("zh-TW", FormatCulture.For("zh-Hant").Name);
             Assert.Equal("zh-CN", FormatCulture.For("zh-Hans").Name);
-            Assert.Equal("pt-BR", FormatCulture.For("pt").Name);
+            Assert.Equal("pt-PT", FormatCulture.For("pt").Name);
             Assert.False(FormatCulture.For("de").IsNeutralCulture);
         }
 

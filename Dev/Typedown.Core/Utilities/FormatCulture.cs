@@ -17,7 +17,7 @@ namespace Typedown.Core.Utilities
         {
             ["zh-Hant"] = "zh-TW",
             ["zh-Hans"] = "zh-CN",
-            ["pt"] = "pt-BR",
+            ["pt"] = "pt-PT",
         };
 
         public static CultureInfo For(string language)

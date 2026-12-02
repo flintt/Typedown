@@ -88,7 +88,7 @@ namespace Typedown.Core.Utilities
             {"pa","ਪੰਜਾਬੀ"},
             {"pl","Polski"},
             {"prs","دری"},
-            {"pt","Português (Brasil)"},
+            {"pt","Português (Portugal)"},
             {"ro","Română"},
             {"ru","Русский"},
             {"sk","Slovenčina"},
