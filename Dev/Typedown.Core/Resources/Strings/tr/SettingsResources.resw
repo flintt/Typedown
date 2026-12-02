@@ -1023,7 +1023,7 @@
     <value>Pele daha fazla diyagram türü çizer ve bunları Mermaid'den farklı yerleştirir</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Okuma modunda paragraf satırlarını birleştir</value>
+    <value>Paragraf satırlarını birleştir</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>$ ve $$ yanında LaTeX'in \( … \) ve \[ … \] gösterimleri de düzenleyicide ve dışa aktarımda formül olarak okunur; dosyadaki yazım değişmez.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Okuma modunda paragraf içindeki tek bir satır sonu, Markdown'ın belirttiği ve dışa aktarmaların zaten yaptığı gibi boşluk olarak gösterilir (Çince veya Japonca karakterler arasına boşluk konmaz). Bir satır sonunu korumak için satırı iki boşluk veya ters eğik çizgiyle bitirin</value>
+    <value>Açıkken, paragraf içindeki tek bir satır sonu okuma modunda ve dışa aktarmalarda Markdown'ın belirttiği gibi boşluk olarak gösterilir (Çince veya Japonca karakterler arasına boşluk konmaz). Kapalıyken (varsayılan), düzenleme sırasında olduğu gibi satır sonu olarak kalır. Bir satır sonunu her iki durumda da korumak için satırı iki boşluk veya ters eğik çizgiyle bitirin</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Kod bloklarında satır numaraları</value>

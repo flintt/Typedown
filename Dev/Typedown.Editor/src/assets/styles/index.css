@@ -1529,15 +1529,26 @@ body.read-only li.ag-list-item > p.ag-paragraph > span.ag-paragraph-content:empt
   display: inline !important;
 }
 
-/* Settings > Editor > Join the lines of a paragraph in reading mode: a single line ending inside a paragraph shows as a
-   space, as Markdown has it (the exports do so already), and as nothing between two CJK characters
-   (softLineBreak.js). A hard break (two spaces or a backslash) stays a break. */
+/* Settings > Editor > Join the lines of a paragraph: in reading mode, and on a printed page (the print command prints
+   this page, while editing too) as in the exports, a single line ending inside a paragraph shows as a space, as
+   Markdown has it, and as nothing between two CJK characters (softLineBreak.js). A hard break (two spaces or a
+   backslash) stays a break. Off, the lines stay lines everywhere. */
 body.read-only.join-soft-breaks span.ag-soft-line-break:not(.ag-soft-line-break-keep) {
   white-space: normal;
 }
 
 body.read-only.join-soft-breaks span.ag-soft-line-break.ag-soft-line-break-cjk {
   display: none;
+}
+
+@media print {
+  body.join-soft-breaks span.ag-soft-line-break:not(.ag-soft-line-break-keep) {
+    white-space: normal;
+  }
+
+  body.join-soft-breaks span.ag-soft-line-break.ag-soft-line-break-cjk {
+    display: none;
+  }
 }
 
 body.read-only img,

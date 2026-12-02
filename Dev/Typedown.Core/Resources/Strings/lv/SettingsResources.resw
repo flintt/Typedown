@@ -1023,7 +1023,7 @@
     <value>Pele zīmē vairāk diagrammu veidu un izkārto tās citādi nekā Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Apvienot rindkopas rindas lasīšanas režīmā</value>
+    <value>Apvienot rindkopas rindas</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Papildus $ un $$ arī LaTeX \( … \) un \[ … \] tiek lasīti kā formulas redaktorā un eksportā; fails saglabā savu pierakstu.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Lasīšanas režīmā viena rindiņas pāreja rindkopā tiek rādīta kā atstarpe, kā to nosaka Markdown un kā to jau dara eksports (starp ķīniešu vai japāņu rakstzīmēm atstarpe netiek likta). Lai saglabātu pāreju, beidziet rindu ar divām atstarpēm vai apgriezto slīpsvītru</value>
+    <value>Ja ieslēgts, viena rindiņas pāreja rindkopā lasīšanas režīmā un eksportā tiek rādīta kā atstarpe, kā to nosaka Markdown (starp ķīniešu vai japāņu rakstzīmēm atstarpe netiek likta). Ja izslēgts (noklusējums), tā paliek rindiņas pāreja, kā rediģējot. Lai saglabātu pāreju abos gadījumos, beidziet rindu ar divām atstarpēm vai apgriezto slīpsvītru</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Rindu numuri koda blokos</value>

@@ -360,6 +360,9 @@ class ExportHtml {
       details: this.options?.detailsBlocks !== false,
       baseUrl: this.options?.baseUrl,
       showBlankLines: !!this.options?.showBlankLines,
+      // Settings > Editor > Join the lines of a paragraph: off (the default), a single line ending inside a paragraph is
+      // a line break in every export, as the editor and reading mode show it; on, the lines join as in reading mode.
+      softBreaks: this.options?.joinSoftBreaks ? 'join' : 'br',
       // Settings > Editor > Table column widths: the delimiter rows' widths kept in the export (HTML, PDF, Word).
       tableColumnWidths: !!this.options?.tableColumnWidths,
       highlight(code, lang) {

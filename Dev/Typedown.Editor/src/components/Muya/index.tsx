@@ -1772,10 +1772,13 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         document.body.classList.toggle('show-blank-lines', props.options?.showBlankLines === true)
     }, [props.options?.showBlankLines])
 
-    // Settings > Editor > Join the lines of a paragraph in reading mode (assets/styles/index.css): no block drawn again.
+    // Settings > Editor > Join the lines of a paragraph, in reading mode (assets/styles/index.css): no block drawn again.
+    // The editor's own options get it too, for Copy as HTML (the exports read it from the page's options).
     useEffect(() => {
-        document.body.classList.toggle('join-soft-breaks', props.options?.joinSoftBreaks === true)
-    }, [props.options?.joinSoftBreaks])
+        const on = props.options?.joinSoftBreaks === true
+        document.body.classList.toggle('join-soft-breaks', on)
+        editor?.setOptions({ joinSoftBreaks: on })
+    }, [editor, props.options?.joinSoftBreaks])
 
     // Settings > Editor > Always show Markdown marks: the marks shown everywhere as they are in the block with the caret
     // (assets/styles/index.css), no block drawn again.

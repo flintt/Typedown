@@ -1023,7 +1023,7 @@
     <value>Pele rysuje więcej rodzajów diagramów i układa je inaczej niż Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Łącz wiersze akapitu w trybie czytania</value>
+    <value>Łącz wiersze akapitu</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Oprócz $ i $$ jako wzory czytane są też \( … \) i \[ … \] z LaTeX-a, w edytorze i przy eksporcie; plik zachowuje swój zapis.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>W trybie czytania pojedynczy znak nowego wiersza w akapicie jest wyświetlany jako spacja, tak jak określa Markdown i jak już robią eksporty (bez spacji między znakami chińskimi lub japońskimi). Aby zachować podział, zakończ wiersz dwiema spacjami lub ukośnikiem odwrotnym</value>
+    <value>Po włączeniu pojedynczy znak nowego wiersza w akapicie jest wyświetlany jako spacja w trybie czytania i w eksportach, tak jak określa Markdown (bez spacji między znakami chińskimi lub japońskimi). Po wyłączeniu (domyślnie) pozostaje podziałem wiersza, jak podczas edycji. Aby zachować podział w obu przypadkach, zakończ wiersz dwiema spacjami lub ukośnikiem odwrotnym</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Numery wierszy w blokach kodu</value>

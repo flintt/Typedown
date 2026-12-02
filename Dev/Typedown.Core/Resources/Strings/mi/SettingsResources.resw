@@ -1023,7 +1023,7 @@
     <value>He maha ake ngā momo hoahoa ka tuhia e Pele, ā, he rerekē te whakatakotoranga i tā Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Hono ngā rārangi o te kōwae i te aratau pānui</value>
+    <value>Hono ngā rārangi o te kōwae</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>I tua atu i te $ me te $$, ka pānuitia anō ngā \( … \) me \[ … \] a LaTeX hei tātai, i te ētita me ngā kaweake; ka mau tonu te tuhinga o te kōnae.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>I te aratau pānui, ka whakaaturia he whatinga rārangi kotahi i roto i te kōwae hei mokowā, pērā i tā Markdown e whakarite ana, ā, pērā i tā ngā kaweake e mahi kē ana (kāore he mokowā i waenga i ngā pūāhua Hainamana, Hapanihi rānei). Hei pupuri i te whatinga, whakamutua te rārangi ki ngā mokowā e rua, ki tētahi rītaha whakamuri rānei</value>
+    <value>Ina whakakāngia, ka whakaaturia he whatinga rārangi kotahi i roto i te kōwae hei mokowā i te aratau pānui me ngā kaweake, pērā i tā Markdown e whakarite ana (kāore he mokowā i waenga i ngā pūāhua Hainamana, Hapanihi rānei). Ina whakawetohia (te taunoa), ka noho tonu hei whatinga rārangi, pērā i te wā whakatika. Hei pupuri i te whatinga i ngā āhuatanga e rua, whakamutua te rārangi ki ngā mokowā e rua, ki tētahi rītaha whakamuri rānei</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Ngā tau rārangi i ngā paraka waehere</value>

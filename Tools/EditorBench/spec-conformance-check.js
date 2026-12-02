@@ -1,6 +1,7 @@
 // Measures how far the editor's HTML follows CommonMark 0.31.2: every spec example's Markdown is rendered the way
-// HTML export, PDF export and RenderXhtml render it (Muya.exportHtml -> services/exportHtml.js renderHtml: the
-// marked fork in Muya/lib/parser/marked, DOMPurify, mermaid/diagram passes) and compared with the spec's HTML.
+// HTML export, PDF export and RenderXhtml render it with Settings > Editor > Join the lines of a paragraph on
+// (Muya.exportHtml -> services/exportHtml.js renderHtml: the marked fork in Muya/lib/parser/marked, DOMPurify,
+// mermaid/diagram passes) and compared with the spec's HTML.
 // spec-check.js locks round trips; this one is about the spec's expected output.
 //
 // Comparison. Both strings are parsed by the browser (a <template>; the export's own output has already been through
@@ -119,6 +120,11 @@ function pageNormalize(html, editor) {
   const started = Date.now();
   const ed = await openEditor();
   await ed.mode(false, false); // visual mode: Muya, and with it window.__typedownMuya
+  // Settings > Editor > Join the lines of a paragraph on: the exports then write a soft line break as CommonMark does (a
+  // line ending). Off, the default, each is a <br> (the lines as the editor shows them), which the spec's HTML is not;
+  // softbreaks-join-check.js checks that side.
+  await ed.page.evaluate(() => window.__deliver('SettingsChanged', { joinSoftBreaks: true }));
+  await ed.page.waitForFunction(() => window.__typedownMuya.options.joinSoftBreaks === true, { timeout: 10000 });
   await ed.page.evaluate(`window.__normalize = ${pageNormalize.toString()}`);
 
   const results = {};

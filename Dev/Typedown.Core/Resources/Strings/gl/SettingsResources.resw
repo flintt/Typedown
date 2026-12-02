@@ -1023,7 +1023,7 @@
     <value>Pele debuxa máis tipos de diagrama e dispóns de forma distinta a Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Unir as liñas dun parágrafo no modo de lectura</value>
+    <value>Unir as liñas dun parágrafo</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Ademais de $ e $$, os \( … \) e \[ … \] de LaTeX tamén se len como fórmulas, no editor e nas exportacións; o ficheiro conserva a súa escrita.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>No modo de lectura, un salto de liña simple dentro dun parágrafo móstrase como un espazo, tal como indica Markdown e como xa fan as exportacións (sen espazo entre caracteres chineses ou xaponeses). Para conservar un salto, remate a liña con dous espazos ou unha barra invertida</value>
+    <value>Se está activado, un salto de liña simple dentro dun parágrafo móstrase como un espazo no modo de lectura e nas exportacións, tal como indica Markdown (sen espazo entre caracteres chineses ou xaponeses). Se está desactivado (predeterminado), mantense como salto de liña, como ao editar. Para conservar un salto nos dous casos, remate a liña con dous espazos ou unha barra invertida</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Números de liña nos bloques de código</value>

@@ -822,8 +822,8 @@
     <comment>编辑器/保留多余空行说明：段落之间多出的空行在阅读模式和 HTML、PDF 导出中也留出空白，与编辑时一致，文件内容不变</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Join the lines of a paragraph in reading mode</value>
-    <comment>编辑器/阅读模式下合并段内换行</comment>
+    <value>Join the lines of a paragraph</value>
+    <comment>编辑器/合并段内换行（阅读模式和导出）</comment>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Besides $ and $$, LaTeX's \( … \) and \[ … \] are read as formulas too, in the editor and in exports; the file keeps the delimiters it has.</value>
@@ -834,8 +834,8 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>In reading mode, a single line break inside a paragraph shows as a space, as Markdown specifies and exports already do (no space between Chinese or Japanese characters). To keep a break, end the line with two spaces or a backslash</value>
-    <comment>编辑器/合并段内换行说明：阅读模式下段落中的单个换行显示为空格，与 Markdown 规范和导出一致（中日文字符之间不加空格）；要保留换行，在行尾加两个空格或反斜杠</comment>
+    <value>On: a single line break in a paragraph shows as a space in reading mode and in every export, as Markdown has it (no space between Chinese or Japanese characters). Off (the default): it stays a line break, as while editing. To keep a break either way, end the line with two spaces or a backslash</value>
+    <comment>编辑器/合并段内换行说明：开启后段落中的单个换行在阅读模式和所有导出中显示为空格（中日文字符之间不加空格）；关闭（默认）时保留为换行，与编辑时一致；要始终保留换行，在行尾加两个空格或反斜杠</comment>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Line numbers in code blocks</value>

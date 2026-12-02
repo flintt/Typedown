@@ -1023,7 +1023,7 @@
     <value>Pele huchora aina nyingi zaidi za michoro na kuipanga tofauti na Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Unganisha mistari ya aya katika hali ya kusoma</value>
+    <value>Unganisha mistari ya aya</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Mbali na $ na $$, \( … \) na \[ … \] za LaTeX pia husomwa kama fomula, katika kihariri na katika uhamishaji; faili huhifadhi uandishi wake.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Katika hali ya kusoma, kikatizo kimoja cha mstari ndani ya aya kinaonyeshwa kama nafasi, kama Markdown inavyoeleza na kama uhamishaji tayari unavyofanya (hakuna nafasi kati ya herufi za Kichina au Kijapani). Ili kubakiza kikatizo, maliza mstari kwa nafasi mbili au mkwaju wa nyuma</value>
+    <value>Ikiwa imewashwa, kikatizo kimoja cha mstari ndani ya aya kinaonyeshwa kama nafasi katika hali ya kusoma na katika uhamishaji, kama Markdown inavyoeleza (hakuna nafasi kati ya herufi za Kichina au Kijapani). Ikiwa imezimwa (chaguo-msingi), kinabaki kikatizo cha mstari, kama wakati wa kuhariri. Ili kubakiza kikatizo katika hali zote mbili, maliza mstari kwa nafasi mbili au mkwaju wa nyuma</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Namba za mistari katika vizuizi vya msimbo</value>

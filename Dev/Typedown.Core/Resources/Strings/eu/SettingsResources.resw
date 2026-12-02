@@ -1023,7 +1023,7 @@
     <value>Pele-k diagrama mota gehiago marrazten ditu eta Mermaid-ek ez bezala antolatzen ditu</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Elkartu paragrafo baten lerroak irakurtzeko moduan</value>
+    <value>Elkartu paragrafo baten lerroak</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>$ eta $$ ez ezik, LaTeX-en \( … \) eta \[ … \] ere formula gisa irakurtzen dira, editorean eta esportazioetan; fitxategiak bere idazkera gordetzen du.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Irakurtzeko moduan, paragrafo bateko lerro-jauzi bakuna zuriune gisa erakusten da, Markdown-ek dioen bezala eta esportazioek dagoeneko egiten duten bezala (ez da zuriunerik jartzen txinerazko edo japonierazko karaktereen artean). Jauzia mantentzeko, amaitu lerroa bi zuriunerekin edo alderantzizko barra batekin</value>
+    <value>Aktibatuta dagoenean, paragrafo bateko lerro-jauzi bakuna zuriune gisa erakusten da irakurtzeko moduan eta esportazioetan, Markdown-ek dioen bezala (ez da zuriunerik jartzen txinerazko edo japonierazko karaktereen artean). Desaktibatuta dagoenean (lehenetsia), lerro-jauzi gisa geratzen da, editatzean bezala. Jauzia bi kasuetan mantentzeko, amaitu lerroa bi zuriunerekin edo alderantzizko barra batekin</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Lerro-zenbakiak kode-blokeetan</value>

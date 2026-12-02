@@ -1023,7 +1023,7 @@
     <value>Mas maraming uri ng diagram ang iginuguhit ng Pele at iba ang pagkakaayos nito kaysa sa Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Pagsamahin ang mga linya ng talata sa reading mode</value>
+    <value>Pagsamahin ang mga linya ng talata</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Bukod sa $ at $$, binabasa ring formula ang \( … \) at \[ … \] ng LaTeX, sa editor at sa mga export; nananatili ang pagkakasulat sa file.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Sa reading mode, ang iisang line break sa loob ng talata ay ipinapakita bilang espasyo, ayon sa itinakda ng Markdown at gaya ng ginagawa na ng mga export (walang espasyo sa pagitan ng mga karakter na Chinese o Japanese). Para mapanatili ang line break, tapusin ang linya sa dalawang espasyo o isang backslash</value>
+    <value>Kapag naka-on, ang iisang line break sa loob ng talata ay ipinapakita bilang espasyo sa reading mode at sa mga export, ayon sa itinakda ng Markdown (walang espasyo sa pagitan ng mga karakter na Chinese o Japanese). Kapag naka-off (ang default), nananatili itong line break, gaya habang nag-e-edit. Para mapanatili ang line break sa alinmang kaso, tapusin ang linya sa dalawang espasyo o isang backslash</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Mga numero ng linya sa mga code block</value>

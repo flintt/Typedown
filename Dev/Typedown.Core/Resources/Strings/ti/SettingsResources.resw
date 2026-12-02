@@ -1023,7 +1023,7 @@
     <value>Pele ዝበዝሑ ዓይነታት ስእላዊ መግለጺ ይስእል፣ ካብ Mermaid ብዝተፈልየ ድማ የቐምጦም</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>ኣብ ኣገባብ ንባብ መስመራት ናይ ሓደ ኣንቀጽ ኣላግብ</value>
+    <value>መስመራት ናይ ሓደ ኣንቀጽ ኣላግብ</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>ብዘይካ $ ን $$ ን፡ \( … \) ን \[ … \] ን ናይ LaTeX እውን ኣብ ኣርታዒን ኣብ ምውጻእን ከም ቀመር ይንበቡ፤ ፋይል ኣጸሓሕፋኡ ይሕሉ።</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>ኣብ ኣገባብ ንባብ፡ ኣብ ውሽጢ ኣንቀጽ ዘሎ ሓደ ምብታኽ መስመር ከምቲ Markdown ዝእዝዞን ምውጻእ ድሮ ዝገብሮን ከም ባዶ ቦታ ይርአ (ኣብ መንጎ ፊደላት ቻይንኛ ወይ ጃፓንኛ ባዶ ቦታ ኣይኣቱን)። ምብታኽ ንምዕቃብ፡ ነቲ መስመር ብክልተ ባዶ ቦታታት ወይ ብድሕሪት ዘንበል ዛዝሞ</value>
+    <value>ክውላዕ እንከሎ፡ ኣብ ውሽጢ ኣንቀጽ ዘሎ ሓደ ምብታኽ መስመር ኣብ ኣገባብ ንባብን ኣብ ምውጻእን ከምቲ Markdown ዝእዝዞ ከም ባዶ ቦታ ይርአ (ኣብ መንጎ ፊደላት ቻይንኛ ወይ ጃፓንኛ ባዶ ቦታ ኣይኣቱን)። ክጠፍእ እንከሎ (ነባሪ)፡ ከምቲ ኣብ እዋን ምእራም ምብታኽ መስመር ኮይኑ ይጸንሕ። ኣብ ክልቲኡ ኩነታት ምብታኽ ንምዕቃብ፡ ነቲ መስመር ብክልተ ባዶ ቦታታት ወይ ብድሕሪት ዘንበል ዛዝሞ</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>ቁጽሪ መስመራት ኣብ ብሎካት ኮድ</value>

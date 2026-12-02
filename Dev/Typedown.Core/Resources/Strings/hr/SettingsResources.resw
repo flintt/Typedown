@@ -1023,7 +1023,7 @@
     <value>Pele crta više vrsta dijagrama i raspoređuje ih drukčije od Mermaida</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Spoji retke odlomka u načinu čitanja</value>
+    <value>Spoji retke odlomka</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Osim $ i $$, LaTeX-ovi \( … \) i \[ … \] također se čitaju kao formule, u uređivaču i pri izvozu; datoteka zadržava svoj zapis.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>U načinu čitanja jedan prijelom retka unutar odlomka prikazuje se kao razmak, kako propisuje Markdown i kako to već čine izvozi (bez razmaka između kineskih ili japanskih znakova). Da biste zadržali prijelom, završite redak s dva razmaka ili obrnutom kosom crtom</value>
+    <value>Kada je uključeno, jedan prijelom retka unutar odlomka prikazuje se kao razmak u načinu čitanja i u izvozima, kako propisuje Markdown (bez razmaka između kineskih ili japanskih znakova). Kada je isključeno (zadano), ostaje prijelom retka, kao pri uređivanju. Da biste zadržali prijelom u oba slučaja, završite redak s dva razmaka ili obrnutom kosom crtom</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Brojevi redaka u blokovima koda</value>

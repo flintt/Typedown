@@ -1023,7 +1023,7 @@
     <value>Pele joonistab rohkem diagrammitüüpe ja paigutab need teisiti kui Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Ühenda lõigu read lugemisrežiimis</value>
+    <value>Ühenda lõigu read</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Lisaks $ ja $$ loetakse valemiteks ka LaTeXi \( … \) ja \[ … \], nii redaktoris kui ka ekspordis; fail säilitab oma kirjapildi.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Lugemisrežiimis kuvatakse lõigusisene üksik reavahetus tühikuna, nagu Markdown ette näeb ja nagu eksport juba teeb (hiina või jaapani märkide vahele tühikut ei panda). Reavahetuse säilitamiseks lõpetage rida kahe tühiku või kurakaldkriipsuga</value>
+    <value>Kui see on sees, kuvatakse lõigusisene üksik reavahetus lugemisrežiimis ja ekspordis tühikuna, nagu Markdown ette näeb (hiina või jaapani märkide vahele tühikut ei panda). Kui see on väljas (vaikimisi), jääb see reavahetuseks nagu redigeerimisel. Reavahetuse säilitamiseks mõlemal juhul lõpetage rida kahe tühiku või kurakaldkriipsuga</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Reanumbrid koodiplokkides</value>

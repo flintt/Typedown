@@ -1023,7 +1023,7 @@
     <value>Pele는 더 많은 종류의 다이어그램을 그리며 배치가 Mermaid와 다릅니다</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>읽기 모드에서 단락 안의 줄 합치기</value>
+    <value>단락 안의 줄 합치기</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>$와 $$ 외에 LaTeX의 \( … \)와 \[ … \]도 편집기와 내보내기에서 수식으로 읽습니다. 파일의 표기는 그대로 유지됩니다.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>읽기 모드에서 단락 안의 단일 줄바꿈을 Markdown 규격과 내보내기 결과처럼 공백으로 표시합니다(중국어·일본어 문자 사이에는 공백을 넣지 않음). 줄바꿈을 유지하려면 줄 끝에 공백 두 개나 백슬래시를 넣으세요</value>
+    <value>켜면 단락 안의 단일 줄바꿈을 읽기 모드와 내보내기에서 Markdown 규격처럼 공백으로 표시합니다(중국어·일본어 문자 사이에는 공백을 넣지 않음). 끄면(기본값) 편집할 때처럼 줄바꿈으로 유지됩니다. 어느 경우든 줄바꿈을 유지하려면 줄 끝에 공백 두 개나 백슬래시를 넣으세요</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>코드 블록에 줄 번호 표시</value>

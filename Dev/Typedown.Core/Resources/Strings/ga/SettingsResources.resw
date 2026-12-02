@@ -1023,7 +1023,7 @@
     <value>Tarraingíonn Pele níos mó cineálacha léaráidí agus leagann sé amach iad ar bhealach difriúil ó Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Ceangail línte míre sa mhód léitheoireachta</value>
+    <value>Ceangail línte míre</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Chomh maith le $ agus $$, léitear \( … \) agus \[ … \] LaTeX mar fhoirmlí freisin, san eagarthóir agus in easpórtálacha; coinníonn an comhad a scríbhneoireacht.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Sa mhód léitheoireachta, taispeántar briseadh líne aonair laistigh de mhír mar spás, mar a shonraíonn Markdown agus mar a dhéanann na heaspórtálacha cheana (gan spás idir carachtair Shíneacha nó Sheapánacha). Chun briseadh a choinneáil, críochnaigh an líne le dhá spás nó le cúlslais</value>
+    <value>Nuair atá sé ar siúl, taispeántar briseadh líne aonair laistigh de mhír mar spás sa mhód léitheoireachta agus in easpórtálacha, mar a shonraíonn Markdown (gan spás idir carachtair Shíneacha nó Sheapánacha). Nuair atá sé as (an réamhshocrú), fanann sé ina bhriseadh líne, mar a bhíonn le linn eagarthóireachta. Chun briseadh a choinneáil sa dá chás, críochnaigh an líne le dhá spás nó le cúlslais</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Uimhreacha líne i mbloic chóid</value>

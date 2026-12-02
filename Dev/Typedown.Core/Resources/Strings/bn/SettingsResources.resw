@@ -1023,7 +1023,7 @@
     <value>Pele আরও বেশি ধরনের ডায়াগ্রাম আঁকে এবং Mermaid থেকে ভিন্নভাবে সাজায়</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>পড়ার মোডে অনুচ্ছেদের লাইন জোড়া দিন</value>
+    <value>অনুচ্ছেদের লাইন জোড়া দিন</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>$ ও $$ ছাড়াও LaTeX-এর \( … \) ও \[ … \] সম্পাদকে ও রপ্তানিতে সূত্র হিসেবে পড়া হয়; ফাইলের লেখা অপরিবর্তিত থাকে।</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>পড়ার মোডে অনুচ্ছেদের ভেতরের একক লাইন বিরতি স্পেস হিসেবে দেখায়, যেমন Markdown নির্ধারণ করে এবং রপ্তানি আগে থেকেই করে (চীনা বা জাপানি অক্ষরের মাঝে স্পেস নয়)। লাইন বিরতি রাখতে লাইনের শেষে দুটি স্পেস বা ব্যাকস্ল্যাশ দিন</value>
+    <value>চালু থাকলে, অনুচ্ছেদের ভেতরের একক লাইন বিরতি পড়ার মোডে এবং রপ্তানিতে স্পেস হিসেবে দেখায়, যেমন Markdown নির্ধারণ করে (চীনা বা জাপানি অক্ষরের মাঝে স্পেস নয়)। বন্ধ থাকলে (ডিফল্ট), সম্পাদনার সময়ের মতো লাইন বিরতিই থাকে। দুই ক্ষেত্রেই লাইন বিরতি রাখতে লাইনের শেষে দুটি স্পেস বা ব্যাকস্ল্যাশ দিন</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>কোড ব্লকে লাইন নম্বর</value>

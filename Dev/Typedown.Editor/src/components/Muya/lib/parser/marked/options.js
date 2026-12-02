@@ -1,6 +1,9 @@
 export default {
   baseUrl: null,
   breaks: false,
+  // A soft line break: null leaves it a line ending (a space in a browser); 'br' and 'join' are the exports' two ways,
+  // after Settings > Editor > Join the lines of a paragraph (InlineLexer.softBreaksIn).
+  softBreaks: null,
   gfm: true,
   headerIds: true,
   headerPrefix: '',

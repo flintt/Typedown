@@ -1023,7 +1023,7 @@
     <value>Pele tegner flere typer diagrammer og plasserer dem annerledes enn Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Slå sammen linjene i et avsnitt i lesemodus</value>
+    <value>Slå sammen linjene i et avsnitt</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>I tillegg til $ og $$ leses også LaTeX' \( … \) og \[ … \] som formler, i redigeringsprogrammet og ved eksport; filen beholder skrivemåten sin.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>I lesemodus vises et enkelt linjeskift i et avsnitt som et mellomrom, slik Markdown angir og eksportene allerede gjør (ingen mellomrom mellom kinesiske eller japanske tegn). Avslutt linjen med to mellomrom eller en omvendt skråstrek for å beholde et linjeskift</value>
+    <value>Når det er på, vises et enkelt linjeskift i et avsnitt som et mellomrom i lesemodus og i eksporter, slik Markdown angir (ingen mellomrom mellom kinesiske eller japanske tegn). Når det er av (standard), forblir det et linjeskift, som under redigering. Avslutt linjen med to mellomrom eller en omvendt skråstrek for å beholde et linjeskift i begge tilfeller</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Linjenumre i kodeblokker</value>

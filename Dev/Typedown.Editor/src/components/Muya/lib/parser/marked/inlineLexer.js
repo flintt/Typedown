@@ -3,6 +3,7 @@ import { normal, breaks, gfm, pedantic } from './inlineRules'
 import defaultOptions from './options'
 import { escape, findClosingBracket, getUniqueId, rtrim } from './utils'
 import { validateEmphasize, lowerPriority } from '../utils'
+import { joinsWithoutSpace } from '../../utils/cjkSoftBreak'
 
 /**
  * Inline Lexer & Compiler
@@ -63,6 +64,7 @@ InlineLexer.prototype.output = function (src) {
   let cap
   let prevCapZero
   let lastChar = ''
+  const whole = src
 
   while (src) {
     // \( ... \) (Settings > Editor): before the escape, which would take \( for a bracket.
@@ -356,6 +358,8 @@ InlineLexer.prototype.output = function (src) {
       lastChar = cap[0].charAt(cap[0].length - 1)
       if (this.inRawBlock) {
         out += this.renderer.text(this.options.sanitize ? (this.options.sanitizer ? this.options.sanitizer(cap[0]) : escape(cap[0])) : cap[0])
+      } else if (this.options.softBreaks && cap[0].includes('\n')) {
+        out += this.renderer.text(this.softBreaksIn(cap[0], whole, whole.length - src.length - cap[0].length))
       } else {
         out += this.renderer.text(escape(this.smartypants(cap[0])))
       }
@@ -368,6 +372,42 @@ InlineLexer.prototype.output = function (src) {
   }
 
   return out
+}
+
+/**
+ * A text's soft line breaks (a single line ending inside a paragraph, a quote, a list item...) as the softBreaks option
+ * says - Settings > Editor > Join the lines of a paragraph, which reading mode follows too. 'br': each one a line break,
+ * as the editor shows the lines (a browser would show the bare line ending as a space, and the reader's lines were gone
+ * in every export). 'join': a line ending, a space in a browser, as CommonMark has it - or nothing between two CJK
+ * characters, as reading mode joins them (utils/cjkSoftBreak.js). Hard breaks are the br rule's, before the text; code
+ * and math never come here. A line ending with nothing but white space after it ends the block and stays as it is.
+ * `start` is where the text begins in `whole`, the source of this output, for the characters either side of a break.
+ */
+InlineLexer.prototype.softBreaksIn = function (raw, whole, start) {
+  const mode = this.options.softBreaks
+  const pieces = raw.split('\n')
+  const more = /\S/g
+  const parts = []
+  let at = start + pieces[0].length
+  for (let i = 1; i < pieces.length; i++) {
+    const length = pieces[i].length
+    more.lastIndex = at + 1
+    if (!more.test(whole)) {
+      parts.push('\n')
+    } else if (mode === 'br') {
+      // The spaces either side go, as CommonMark strips them at a line's end and start: a word processor kept them.
+      pieces[i - 1] = pieces[i - 1].replace(/[ \t]+$/, '')
+      pieces[i] = pieces[i].replace(/^[ \t]+/, '')
+      parts.push(this.renderer.br())
+    } else {
+      // The characters either side as reading mode takes them: the source's, marks included (**中**\n文 keeps a space).
+      const before = Array.from(whole.slice(Math.max(0, at - 2), at)).pop()
+      const after = Array.from(whole.slice(at + 1, at + 3))[0]
+      parts.push(joinsWithoutSpace(before, after) ? '' : '\n')
+    }
+    at += 1 + length
+  }
+  return pieces.map((piece, i) => (i ? parts[i - 1] : '') + escape(this.smartypants(piece))).join('')
 }
 
 InlineLexer.prototype.escapes = function (text) {

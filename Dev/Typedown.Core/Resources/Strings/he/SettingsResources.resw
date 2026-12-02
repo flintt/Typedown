@@ -1023,7 +1023,7 @@
     <value>Pele מצייר יותר סוגי דיאגרמות ומסדר אותן אחרת מ-Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>חיבור שורות הפסקה במצב קריאה</value>
+    <value>חיבור שורות הפסקה</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>מלבד $ ו־$$, גם \( … \) ו־\[ … \] של LaTeX נקראים כנוסחאות, בעורך ובייצוא; הקובץ שומר על הכתיבה שלו.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>במצב קריאה, מעבר שורה בודד בתוך פסקה מוצג כרווח, כפי ש-Markdown קובע וכפי שהייצוא כבר עושה (ללא רווח בין תווים סיניים או יפניים). כדי לשמור על מעבר שורה, סיימו את השורה בשני רווחים או בלוכסן הפוך</value>
+    <value>כשהאפשרות פעילה, מעבר שורה בודד בתוך פסקה מוצג כרווח במצב קריאה ובייצוא, כפי ש-Markdown קובע (ללא רווח בין תווים סיניים או יפניים). כשהיא כבויה (ברירת המחדל), הוא נשאר מעבר שורה, כמו בזמן העריכה. כדי לשמור על מעבר שורה בשני המקרים, סיימו את השורה בשני רווחים או בלוכסן הפוך</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>מספרי שורות בבלוקי קוד</value>

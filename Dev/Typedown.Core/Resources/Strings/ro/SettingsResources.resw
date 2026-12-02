@@ -1023,7 +1023,7 @@
     <value>Pele desenează mai multe tipuri de diagrame și le aranjează altfel decât Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Unește rândurile unui paragraf în modul de citire</value>
+    <value>Unește rândurile unui paragraf</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Pe lângă $ și $$, și \( … \) și \[ … \] din LaTeX sunt citite ca formule, în editor și la export; fișierul își păstrează scrierea.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>În modul de citire, o singură trecere la rând nou într-un paragraf apare ca spațiu, așa cum prevede Markdown și cum fac deja exporturile (fără spațiu între caractere chinezești sau japoneze). Pentru a păstra trecerea la rând nou, încheiați rândul cu două spații sau o bară oblică inversă</value>
+    <value>Când este activat, o singură trecere la rând nou într-un paragraf apare ca spațiu în modul de citire și în exporturi, așa cum prevede Markdown (fără spațiu între caractere chinezești sau japoneze). Când este dezactivat (implicit), rămâne o trecere la rând nou, ca în timpul editării. Pentru a păstra trecerea la rând nou în ambele cazuri, încheiați rândul cu două spații sau o bară oblică inversă</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Numere de rând în blocurile de cod</value>

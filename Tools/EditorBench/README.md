@@ -102,11 +102,13 @@ Other checks (all take `STATICS=<dir>` or default to the built editor):
 - `new-from-clipboard-check.js` — File > New from Clipboard's paste (`Paste` with `intoNew`) fills the new document in
   reading mode as in editing (text as it is, a web page's HTML as Markdown); reading mode takes no other paste. Before,
   the new tab stayed empty in reading mode.
-- `softbreaks-join-check.js` — the "join the lines of a paragraph in reading mode" setting (Settings > Editor,
-  `joinSoftBreaks`, off by default; markdown-linewrap's samples). With it, reading mode shows a single line ending inside
-  a paragraph or quotation as a space, and as nothing between two Chinese or Japanese characters (Korean keeps its
-  space); lines ended with two spaces or a backslash, and list items, stay lines. Off, and while editing either way, the
-  lines are as in the file; the text handed back is the file's.
+- `softbreaks-join-check.js` — the "join the lines of a paragraph" setting (Settings > Editor, `joinSoftBreaks`, off by
+  default; markdown-linewrap's samples). With it, reading mode and the exports (RenderXhtml for Word and the phone,
+  exportHtml for HTML, PDF and pictures) show a single line ending inside a paragraph or quotation as a space, and as
+  nothing between two Chinese or Japanese characters (Korean keeps its space); lines ended with two spaces or a
+  backslash, and list items, stay lines. Off, the lines are as in the file in reading mode, and each is a `<br>` in the
+  exports; while editing they show as in the file either way, code blocks are untouched, and the text handed back is
+  the file's. `spec-conformance-check.js` turns the setting on (CommonMark's output).
 - `style-check.js` — lays out `style-fixture.md` (headings, lists, tables, code, quote, maths, footnote, raw
   html) and measures every element: position, size, font, weight, colour, background. A block passes if it is
   within 2px of where it was and within 1px of its size; fonts and colours must match exactly. `--update`

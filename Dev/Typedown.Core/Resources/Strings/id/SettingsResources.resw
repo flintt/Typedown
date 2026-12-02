@@ -1023,7 +1023,7 @@
     <value>Pele menggambar lebih banyak jenis diagram dan menatanya berbeda dari Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Gabungkan baris paragraf dalam mode baca</value>
+    <value>Gabungkan baris paragraf</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Selain $ dan $$, \( … \) dan \[ … \] milik LaTeX juga dibaca sebagai rumus, di editor dan saat ekspor; penulisan di berkas tetap.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Dalam mode baca, satu jeda baris di dalam paragraf ditampilkan sebagai spasi, sebagaimana ditetapkan Markdown dan sebagaimana sudah dilakukan ekspor (tanpa spasi di antara karakter Tionghoa atau Jepang). Untuk mempertahankan jeda baris, akhiri baris dengan dua spasi atau garis miring terbalik</value>
+    <value>Jika aktif, satu jeda baris di dalam paragraf ditampilkan sebagai spasi dalam mode baca dan dalam ekspor, sebagaimana ditetapkan Markdown (tanpa spasi di antara karakter Tionghoa atau Jepang). Jika nonaktif (bawaan), tetap menjadi jeda baris, seperti saat menyunting. Untuk mempertahankan jeda baris dalam kedua kasus, akhiri baris dengan dua spasi atau garis miring terbalik</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Nomor baris di blok kode</value>

@@ -1023,7 +1023,7 @@
     <value>Pele braižo daugiau diagramų rūšių ir išdėsto jas kitaip nei Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Sujungti pastraipos eilutes skaitymo režimu</value>
+    <value>Sujungti pastraipos eilutes</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Be $ ir $$, LaTeX \( … \) ir \[ … \] taip pat skaitomi kaip formulės rengyklėje ir eksportuojant; failas išlaiko savo užrašą.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Skaitymo režimu pavienis eilutės lūžis pastraipoje rodomas kaip tarpas, kaip nustato Markdown ir kaip jau daro eksportas (tarp kinų ar japonų rašmenų tarpas nededamas). Norėdami išlaikyti lūžį, eilutę užbaikite dviem tarpais arba atvirkštiniu pasviruoju brūkšniu</value>
+    <value>Kai įjungta, pavienis eilutės lūžis pastraipoje skaitymo režimu ir eksportuojant rodomas kaip tarpas, kaip nustato Markdown (tarp kinų ar japonų rašmenų tarpas nededamas). Kai išjungta (numatytoji), lieka eilutės lūžis, kaip redaguojant. Norėdami išlaikyti lūžį abiem atvejais, eilutę užbaikite dviem tarpais arba atvirkštiniu pasviruoju brūkšniu</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Eilučių numeriai kodo blokuose</value>

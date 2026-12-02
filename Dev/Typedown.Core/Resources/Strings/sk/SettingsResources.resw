@@ -1023,7 +1023,7 @@
     <value>Pele kreslí viac druhov diagramov a rozmiestňuje ich inak ako Mermaid</value>
   </data>
   <data name="Editor.JoinSoftBreaks.Title" xml:space="preserve">
-    <value>Spájať riadky odseku v režime čítania</value>
+    <value>Spájať riadky odseku</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
     <value>Okrem $ a $$ sa ako vzorce čítajú aj LaTeXové \( … \) a \[ … \], v editore aj pri exporte; súbor si ponechá svoj zápis.</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>V režime čítania sa jednoduché zalomenie riadka v odseku zobrazí ako medzera, ako určuje Markdown a ako to už robia exporty (medzi čínskymi či japonskými znakmi bez medzery). Ak chcete zalomenie zachovať, ukončite riadok dvoma medzerami alebo spätnou lomkou</value>
+    <value>Keď je zapnuté, jednoduché zalomenie riadka v odseku sa v režime čítania a v exportoch zobrazí ako medzera, ako určuje Markdown (medzi čínskymi či japonskými znakmi bez medzery). Keď je vypnuté (predvolené), zostane zalomením riadka ako pri úpravách. Ak chcete zalomenie zachovať v oboch prípadoch, ukončite riadok dvoma medzerami alebo spätnou lomkou</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Čísla riadkov v blokoch kódu</value>

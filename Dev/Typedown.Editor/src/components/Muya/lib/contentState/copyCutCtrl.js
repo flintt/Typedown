@@ -358,7 +358,9 @@ const copyCutCtrl = ContentState => {
             footnote: this.muya.options.footnote,
             isGitlabCompatibilityEnabled: this.muya.options.isGitlabCompatibilityEnabled,
             bracketMath: this.muya.options.bracketMath,
-            details: this.muya.options.detailsBlocks !== false
+            details: this.muya.options.detailsBlocks !== false,
+            // As the exports have the lines of a paragraph (Settings > Editor > Join the lines of a paragraph).
+            softBreaks: this.muya.options.joinSoftBreaks ? 'join' : 'br'
           })
         })
         break
