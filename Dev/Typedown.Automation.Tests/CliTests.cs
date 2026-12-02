@@ -239,17 +239,40 @@ namespace Typedown.Automation.Tests
         }
 
         // The CLI talks only to a pipe the current user's process made (the audit of 2026-11-24, F3): with the app not
-        // running, another account's process could take the name, and documents' text would go to it. The host's pipe
-        // names only the current user (SecurePipeListener); the client checks the other end too.
+        // running, another account's process could take the name, and documents' text would go to it. On Windows it
+        // checks the pipe's owner itself: .NET's CurrentUserOnly compared it with the token's default owner, which for an
+        // elevated administrator (OpenSSH) is Administrators, and refused the user's own app (2026-12-02).
         [Fact]
         public void The_pipe_is_one_the_current_user_made()
         {
-            Assert.True(Cli.Cli.ClientPipeOptions.HasFlag(PipeOptions.CurrentUserOnly));
+            const string user = "S-1-5-21-1-2-3-1001", other = "S-1-5-21-1-2-3-1002", admins = "S-1-5-32-544";
+            Assert.True(Cli.Cli.IsOwnPipe(user, user, user)); // both ends as usual
+            Assert.True(Cli.Cli.IsOwnPipe(user, user, admins)); // the app as usual, the CLI elevated: the regression
+            Assert.True(Cli.Cli.IsOwnPipe(admins, user, admins)); // both elevated, as .NET accepted
+            Assert.True(Cli.Cli.IsOwnPipe(user.ToLowerInvariant(), user, user));
+            Assert.False(Cli.Cli.IsOwnPipe(other, user, user)); // another account's squatter
+            Assert.False(Cli.Cli.IsOwnPipe(other, user, admins));
+            Assert.False(Cli.Cli.IsOwnPipe(admins, user, user)); // an elevated process's pipe, the CLI not elevated
+            Assert.False(Cli.Cli.IsOwnPipe("", user, user));
             Assert.True(Cli.Cli.ClientPipeOptions.HasFlag(PipeOptions.Asynchronous));
+            // Off Windows the socket's peer is checked by uid, which has no elevated case.
+            Assert.Equal(!OperatingSystem.IsWindows(), Cli.Cli.ClientPipeOptions.HasFlag(PipeOptions.CurrentUserOnly));
         }
 
-        // On Windows, the way that must stay open: a pipe of the current user's, reached with those options. (Another
-        // account's pipe refused needs a second account; .NET makes that check, by the pipe's owner.)
+        // On Windows, the owner read the way ConnectPipeAsync reads it: a pipe the current user's process made is owned
+        // by the token's default owner (the user, or Administrators when elevated), and is accepted.
+        [Fact]
+        public void A_pipe_the_process_made_is_owned_as_its_token_says()
+        {
+            if (!OperatingSystem.IsWindows()) return;
+            using var server = new NamedPipeServerStream("td-cli-test-" + Guid.NewGuid().ToString("N"), PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
+            var owner = WindowsUser.ObjectOwnerSid(server.SafePipeHandle);
+            Assert.Equal(WindowsUser.CurrentOwnerSid(), owner, ignoreCase: true);
+            Assert.True(Cli.Cli.IsOwnPipe(owner, WindowsUser.CurrentSid(), WindowsUser.CurrentOwnerSid()));
+        }
+
+        // On Windows, the way that must stay open: a pipe of the current user's, reached and its owner checked. (Another
+        // account's pipe refused needs a second account: IsOwnPipe's cases above stand for it.)
         [Fact]
         public async Task A_pipe_of_the_current_users_is_reached()
         {

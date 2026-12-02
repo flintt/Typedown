@@ -478,11 +478,29 @@ Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5
 
         /// <summary>A pipe name, or a socket path (anything with a '/') on Linux and macOS.</summary>
         /// <summary>
-        /// The pipe is reached only if the current user's process made it (CurrentUserOnly: .NET checks the pipe's owner):
-        /// with the app not running, another account's process could take its name and be sent documents' text (the
-        /// audit of 2026-11-24, F3). The host's own pipe names only the current user (SecurePipeListener).
+        /// The pipe is reached only if the current user's process made it: with the app not running, another account's
+        /// process could take its name and be sent documents' text (the audit of 2026-11-24, F3). The host's own pipe
+        /// names only the current user (SecurePipeListener). On Windows the CLI checks the pipe's owner itself (see
+        /// IsOwnPipe), not with CurrentUserOnly: .NET compares the owner with the token's default owner, which for an
+        /// elevated administrator (an OpenSSH session, say) is BUILTIN\Administrators, so the user's own app was refused.
+        /// Elsewhere CurrentUserOnly checks the socket's peer by its uid, which has no such case.
         /// </summary>
-        public const PipeOptions ClientPipeOptions = PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly;
+        public static PipeOptions ClientPipeOptions =>
+            RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? PipeOptions.Asynchronous : PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly;
+
+        /// <summary>The message .NET's own check gave, kept so that logs and scripts read the same.</summary>
+        public const string NotOwnPipeMessage = "Could not connect to the pipe because it was not owned by the current user.";
+
+        /// <summary>
+        /// Whether a pipe whose owner is <paramref name="pipeOwner"/> is the current user's: owned by the user's SID
+        /// (what the app, run as usual, gives its pipe; an elevated client of the same user passes the pipe's DACL by it
+        /// too), or by the token's default owner (what .NET accepted before: the user's SID, or Administrators when both
+        /// ends are elevated - an administrator could take over the user's processes anyway). Another account's process
+        /// cannot make a pipe owned by this user's SID.
+        /// </summary>
+        public static bool IsOwnPipe(string pipeOwner, string userSid, string tokenOwnerSid) =>
+            pipeOwner.Length > 0
+            && (string.Equals(pipeOwner, userSid, StringComparison.OrdinalIgnoreCase) || string.Equals(pipeOwner, tokenOwnerSid, StringComparison.OrdinalIgnoreCase));
 
         public static async Task<Stream> ConnectPipeAsync(string endpoint, CancellationToken ct)
         {
@@ -499,6 +517,10 @@ Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5
             try
             {
                 await pipe.ConnectAsync(3000, ct).ConfigureAwait(false);
+                // Checked before a byte is sent: a pipe that is not the user's gets nothing, not even the initialize.
+                if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
+                    && !IsOwnPipe(WindowsUser.ObjectOwnerSid(pipe.SafePipeHandle), WindowsUser.CurrentSid(), WindowsUser.CurrentOwnerSid()))
+                    throw new UnauthorizedAccessException(NotOwnPipeMessage);
                 return pipe;
             }
             catch
