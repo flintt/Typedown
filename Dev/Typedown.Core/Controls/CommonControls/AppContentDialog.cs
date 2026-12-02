@@ -356,10 +356,15 @@ namespace Typedown.Core.Controls
 
         private bool closeRequested;
 
+        /// <summary>Closed from code (a link in the dialog that opens something else): ShowAsync returns None, as with
+        /// the close button. Taking it off the screen alone left ShowAsync waiting for good - the caller never saw the
+        /// dialog close (Phone reading's watcher asked the relay every 3 seconds for hours, 2026-12-02) and the window's
+        /// next dialog never showed (ShowAsync holds one dialog at a time).</summary>
         public void Hide()
         {
-            if (XamlRoot.Content is Grid grid && IsLoaded)
+            if (XamlRoot?.Content is Grid grid && IsLoaded)
                 grid.Children.Remove(this);
+            result?.TrySetResult(ContentDialogResult.None);
         }
 
         private readonly ConditionalWeakTable<XamlRoot, SemaphoreSlim> showSemaphores = new();
