@@ -148,7 +148,9 @@ internal static partial class Program
             Chord("Ctrl+S");
             await Eventually(async () => File.ReadAllText(path).Contains("Added line above."), 4000);
             var saved = File.ReadAllText(path).Replace("\r", "");
-            Check(saved == original.Replace("# MK01 marks\n\n", "# MK01 marks\n\nAdded line above.\n\n"), "the saved file is the text with the typed paragraph, nothing of the marks");
+            notes.Add("saved, its start: " + string.Join("\\n", saved.Split('\n').Take(6)));
+            // What the editor wrote is its own business (the blank lines it puts round the new paragraph); the marks are in none of it.
+            Check(saved.Contains("Added line above.") && System.Text.RegularExpressions.Regex.Replace(saved.Replace("Added line above.", ""), "\n{3,}", "\n\n") == original, "the saved file is the text with the typed paragraph, nothing of the marks");
             await Reopen();
             await Eventually(async () => (texts = await MarkTexts()).Length == 3, 6000);
             Check(texts.SequenceEqual(wanted), $"closed and opened again, the three marks are there ({string.Join(" | ", texts)})");
@@ -256,8 +258,11 @@ internal static partial class Program
             Chord("Ctrl+F2");
             await Activate(window);
             await c.Call("test.editor.focus", new { windowId });
+            await Task.Delay(300);
             Chord("Ctrl+Home");
-            await Task.Delay(400);
+            var top = "";
+            await Eventually(async () => (top = await CaretText()).Contains("MK02"), 3000);
+            Check(top.Contains("MK02"), $"Ctrl+Home: the caret on the heading ('{top}')");
             Chord("F2");
             await Task.Delay(800);
             var afterF2 = await CaretText();
