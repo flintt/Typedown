@@ -271,7 +271,7 @@ internal static partial class Program
             await Case("TI01 the window carries the app's icon (Alt+Tab, taskbar, system menu)", TI01);
             await Case("TE01 the restored window resizes from its top edge and top corners", TE01);
             await Case("MN01 a minimized window's document is written and saved through the automation API", MN01);
-            await Case("LK01 a link to another Markdown file opens it as a tab of the same window when files open in tabs", LK01);
+            await Case("LK01 local links reach the Windows shell in visual, reading and source modes", LK01);
             await Case("FL01 the settings' font family box suggests the installed fonts", FL01);
             await Case("FL02 the font picker beside Settings > Editor > Font: every installed font listed without typing, narrowed by its box; the one clicked goes first in the setting, the fallbacks after it kept", FL02);
             await Case("FO01 after another window and back, and after the context menu closed with Esc, the next letter goes into the document", FO01);

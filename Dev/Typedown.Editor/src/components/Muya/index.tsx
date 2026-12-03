@@ -140,7 +140,7 @@ function selectDocument(container: HTMLElement | undefined) {
     selection.addRange(range)
 }
 
-Muya.use(LinkTools, { jumpClick: (linkInfo: { href: string }) => { transport.postMessage('OpenURI', { uri: linkInfo.href }) } })
+Muya.use(LinkTools)
 Muya.use(TableBarTools)
 Muya.use(FootnoteTool)
 

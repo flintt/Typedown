@@ -6,6 +6,7 @@ import { followLink } from 'services/linkActions'
 import Slugger from '../parser/marked/slugger'
 import { getHeadingPlainText } from '../utils'
 import { keyBinding, matchesClick } from '../utils/keyBinding'
+import { isLocalLink } from '../utils/url'
 import { toggleFold } from 'services/blockFold'
 
 class ClickEvent {
@@ -327,7 +328,8 @@ class ClickEvent {
       const link = event.target.closest('a')
       if (link) {
         event.preventDefault();
-        if (matchesClick(event, keyBinding(this.muya.options, 'openLink')) || readOnly) return
+        if (isLocalLink(link.getAttribute('href')) ||
+          matchesClick(event, keyBinding(this.muya.options, 'openLink')) || readOnly) return
       }
 
       contentState.clickHandler(event)
@@ -337,11 +339,7 @@ class ClickEvent {
       setTimeout(() => contentState.mouseupHandler(event))
     }
 
-    // Following a link has to happen on mousedown, not click: while editing, the mousedown puts the caret
-    // into the link's block, the block re-renders as raw Markdown, and by the time the click arrives the
-    // <a> is gone — "Ctrl+click says it will open the link and does nothing" (Store reviews). Ctrl+click
-    // follows a link while editing; in reading mode a plain click does, there being nothing else a click
-    // on a link could mean there.
+    // Follow the link before placing the caret: editing the block can replace its anchor with raw Markdown.
     const linkMousedownHandler = event => {
       // A press on a figure's copy button (ContentState.copyBlockToClipboard) is not a press in the document: it places no caret
       // and moves no focus - a caret in a diagram or a formula would open its source for editing, in a table a cell.
@@ -352,13 +350,13 @@ class ClickEvent {
       if (event.button !== 0) return
       const readOnly = !!this.muya.options.readOnly
       const link = event.target.closest('a')
+      const href = link?.getAttribute('href')
+      if (!href) return
       // Raw HTML (ag-html-preview) is never editable, in or out of reading mode: a plain click follows a link there
       // too, as one does in reading mode, there being nothing else it could mean.
-      const inRawHtml = !!(link && link.closest('div.ag-html-preview'))
-      // Ctrl by default: the "open link" shortcut's modifiers as set (Settings > Shortcuts).
-      if (!(matchesClick(event, keyBinding(this.muya.options, 'openLink')) || readOnly || inRawHtml)) return
-      const href = link && link.getAttribute('href')
-      if (!href) return
+      const inRawHtml = !!link.closest('div.ag-html-preview')
+      if (!(isLocalLink(href) || readOnly || inRawHtml ||
+        matchesClick(event, keyBinding(this.muya.options, 'openLink')))) return
       event.preventDefault()
       event.stopPropagation()
       // As the context menu's Open link does it (services/linkActions).

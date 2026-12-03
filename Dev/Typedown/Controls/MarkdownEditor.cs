@@ -126,7 +126,7 @@ namespace Typedown.Controls
             disposables.Add(RemoteInvoke.Handle("ContentLoaded", OnContentLoaded));
             disposables.Add(RemoteInvoke.Handle<string>("UnhandledException", OnUnhandledException));
             disposables.Add(RemoteInvoke.Handle("GetCurrentTheme", () => ServiceProvider.GetCurrentTheme()));
-            disposables.Add(RemoteInvoke.Handle<string>("OpenNewWindow", OpenNewWindow));
+            disposables.Add(RemoteInvoke.Handle<string>("OpenNewWindow", OpenLink));
             disposables.Add(AppViewModel.UIViewModel.WhenPropertyChanged(nameof(UIViewModel.ActualTheme))
                 .Merge(AppViewModel.SettingsViewModel.WhenPropertyChanged(nameof(SettingsViewModel.UseEditorMicaEffect)))
                 .Merge(AppViewModel.SettingsViewModel.WhenPropertyChanged(nameof(SettingsViewModel.UseMicaEffect)))
@@ -593,7 +593,7 @@ namespace Typedown.Controls
                 }
                 args.Cancel = true;
                 Core.Utilities.Log.Debug($"editor: navigation away from the editor page refused ({(args.IsUserInitiated ? "a click" : "not the reader's")}): {Core.Utilities.LogText.Address(args.Uri)}");
-                if (args.IsUserInitiated) OpenNewWindow(args.Uri);
+                if (args.IsUserInitiated) OpenLink(args.Uri);
             };
             // The browser process can die under the editor (a GPU driver, a renderer bug). Left alone that is a
             // blank editor until the app is restarted; reloading the page brings the document back through the
@@ -751,31 +751,33 @@ namespace Typedown.Controls
         {
             args.Handled = true;
             if (args.IsUserInitiated && IsEditorPage(CoreWebView2?.Source) && PInvoke.GetIsKeyDown(VirtualKey.Control))
-                Core.Utilities.Common.OpenUrl(args.Uri);
+                OpenLink(args.Uri);
         }
 
-        private async void OpenNewWindow(string uri)
+        private async void OpenLink(string uri)
         {
             try
             {
-                if (!UriHelper.IsWebUrl(uri) && UriHelper.TryGetLocalPath(uri, out var path))
+                if (string.IsNullOrWhiteSpace(uri)) return;
+                uri = uri.Trim();
+                if (UriHelper.TryGetLocalPath(uri, out var path))
                 {
-                    var filePath = AppViewModel.FileViewModel.FilePath;
-                    if (!string.IsNullOrEmpty(filePath))
+                    // File URIs are already decoded by Uri.LocalPath. Relative Markdown destinations
+                    // can contain percent-encoded spaces, Unicode and literal '#' characters.
+                    if (!uri.StartsWith("file:", StringComparison.OrdinalIgnoreCase))
+                        path = Uri.UnescapeDataString(path.Split(new[] { '?', '#' }, 2)[0]);
+                    var documentFolder = System.IO.Path.GetDirectoryName(AppViewModel.FileViewModel.FilePath);
+                    var fullPath = System.IO.Path.IsPathFullyQualified(path) ? System.IO.Path.GetFullPath(path)
+                        : string.IsNullOrEmpty(documentFolder) ? null : System.IO.Path.GetFullPath(path, documentFolder);
+                    if (fullPath == null || (!File.Exists(fullPath) && !Directory.Exists(fullPath)))
                     {
-                        var fullPath = System.IO.Path.GetFullPath(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(filePath), path));
-                        if (File.Exists(fullPath))
-                        {
-                            // As a file opened from Explorer: a tab of this window or a window of its own, as the settings
-                            // say ("open files in a new tab"), or the tab it is open in already. The New Window command
-                            // always makes a window, and a link went through it.
-                            if (FileTypeHelper.IsMarkdownFile(fullPath))
-                                Utilities.Common.OpenNewWindow(new[] { fullPath });
-                            else
-                                Core.Utilities.Common.OpenUrl(fullPath);
-                            return;
-                        }
+                        await AppContentDialog.Create(Locale.GetString("Error"),
+                            $"{Locale.GetString("DocumentCheck.MissingFile")}\n{fullPath ?? uri}",
+                            Locale.GetDialogString("Ok")).ShowAsync(XamlRoot);
+                        return;
                     }
+                    Core.Utilities.Common.OpenUrl(fullPath);
+                    return;
                 }
                 Core.Utilities.Common.OpenUrl(uri);
             }

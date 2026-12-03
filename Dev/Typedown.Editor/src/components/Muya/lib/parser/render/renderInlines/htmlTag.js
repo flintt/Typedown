@@ -1,6 +1,7 @@
 import { CLASS_OR_ID, BLOCK_TYPE6 } from '../../../config'
 import { snakeToCamel } from '../../../utils'
 import sanitize, { isValidAttribute } from '../../../utils/dompurify'
+import { sanitizeHyperlink } from '../../../utils/url'
 
 export default function htmlTag (h, cursor, block, token, outerClass) {
   const { tag, openTag, closeTag, children, attrs } = token
@@ -74,7 +75,10 @@ export default function htmlTag (h, cursor, block, token, outerClass) {
         for (const attr of Object.keys(attrs)) {
           if (attr !== 'id' && attr !== 'class') {
             const attrData = attrs[attr]
-            if (isValidAttribute(tag, attr, attrData)) {
+            if (tag.toLowerCase() === 'a' && attr === 'href') {
+              const href = sanitizeHyperlink(attrData)
+              if (href) data.attrs.href = href
+            } else if (isValidAttribute(tag, attr, attrData)) {
               data.attrs[attr] = attrData
             }
           }
