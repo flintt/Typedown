@@ -41,7 +41,7 @@ internal static partial class Program
             await Task.Delay(400);
             // Right after the scratchpad's cases the switch stayed off (816, 817, 825): what the menu did, and who had the
             // keyboard.
-            notes.Add($"the menu: {lastMenuBarItemSkipped ?? "the entry clicked"}; in front {(GetForegroundWindow() == window ? "the window" : GetForegroundWindow().ToString())}");
+            notes.Add($"the menu: {lastMenuBarItemSkipped ?? "the entry clicked"} at {lastPopupClick}; in front {(GetForegroundWindow() == window ? "the window" : GetForegroundWindow().ToString())}");
             Check((bool?)(await c.Call("test.settings.get", new { windowId, name = "HideDone" }))["value"] == true, "View > Hide Done Items turns the switch on");
             await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = true });
             JObject s = new();
@@ -83,6 +83,7 @@ internal static partial class Program
             await Task.Delay(800);
             notes.Add("shot, the visual editor folded: " + Screenshot("HD01-3-visual-folded"));
             await InvokeMenuBarItem(window, "HideDoneItem");
+            notes.Add($"the menu again: {lastMenuBarItemSkipped ?? "the entry clicked"} at {lastPopupClick}");
             await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = true });
             await Task.Delay(800);
             s = await Shown();

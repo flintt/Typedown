@@ -136,6 +136,10 @@ internal static partial class Program
     /// window: the point must be in a window of the test window's process. The window is not activated first - that
     /// would close the menu.
     /// </summary>
+    /// <summary>Where ClickInPopup clicked last and what was there (HD01's notes: a menu entry's click now and then did
+    /// nothing after the scratchpad's cases).</summary>
+    private static string? lastPopupClick;
+
     private static async Task ClickInPopup(IntPtr window, AutomationElement element)
     {
         var (x, y) = CenterOf(element);
@@ -147,6 +151,11 @@ internal static partial class Program
             var name = new System.Text.StringBuilder(256);
             GetClassName(under, name, 256);
             throw new CaseFailed($"the menu item at ({x}, {y}) is not in the test window's process: {name} is there");
+        }
+        {
+            var cls = new System.Text.StringBuilder(256);
+            GetClassName(under, cls, 256);
+            lastPopupClick = $"({x}, {y}) on {cls} for '{element.Current.Name}' {element.Current.BoundingRectangle}";
         }
         // Moved there as a mouse moves (SendInput), not placed (SetCursorPos sends no pointer move): a menu item that
         // had not seen the pointer come in took the press now and then as nothing, and the command did not run.
