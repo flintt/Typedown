@@ -43,7 +43,7 @@ internal static partial class Program
             const beside = [...document.querySelectorAll('#ag-editor-id li, #ag-editor-id p, #ag-editor-id h1')].filter(b => { const q = b.getBoundingClientRect(); return q.height && y >= q.top && y <= q.bottom && !b.querySelector('li') }).map(b => b.textContent.trim());
             return { top: Math.round(r.top), left: Math.round(r.left), beside: beside[beside.length - 1] || null };
         });
-        return { marks: m.marks, ribbons, cm: document.querySelectorAll('.cm-td-mark').length };
+        return { marks: m.marks, ribbons, cm: (() => { const e = document.querySelector('.CodeMirror'); if (!e) return 0; const cm = e.CodeMirror; let n = 0; for (let i = 0; i < cm.lineCount(); i++) if ((cm.lineInfo(i).wrapClass || '').includes('cm-td-mark')) n++; return n })() };
     })())";
 
     private static async Task MK01(List<string> notes)

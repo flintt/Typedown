@@ -95,7 +95,7 @@ const { openEditor } = require('./harness');
         // Source mode: the marked lines, and next on them.
         await mode(true, false);
         await pause(400);
-        const cm = await page.evaluate(() => document.querySelectorAll('.cm-td-mark').length);
+        const cm = await page.evaluate(() => { const e = document.querySelector('.CodeMirror').CodeMirror; let n = 0; for (let i = 0; i < e.lineCount(); i++) if ((e.lineInfo(i).wrapClass || '').includes('cm-td-mark')) n++; return n; });
         check(cm === 3, 'source mode: three lines marked', cm);
         await page.evaluate(() => { const e = document.querySelector('.CodeMirror').CodeMirror; e.setCursor({ line: 0, ch: 0 }); });
         await command('next');
