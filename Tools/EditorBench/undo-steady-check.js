@@ -141,7 +141,7 @@ const throttle = arg('--throttle', 6);
         const scrollOff = Math.max(0, ...scrolls.map(y => Math.min(Math.abs(y - before.scroll), Math.abs(y - after.scroll))));
         return { caretMoved, linesMoved, worstFrame, worstLine, missing, frames: frames.length, scrollOff, scrolls: [...new Set(scrolls)].slice(0, 12).join(' ') };
     };
-    // The user's own document (typeleaf.md, 1.4.4.2) as a stand-in of the same shape (fixtures/undo-steady-notes.md: its letters
+    // A user's own document (1.4.4.2) as a stand-in of the same shape (fixtures/undo-steady-notes.md: its letters
     // and characters replaced, its Markdown kept): task lists at the top, then a top-level numbered list whose first item
     // holds 49 notes, most of them struck through (folded with Hide Done Items on), the caret in note 45 - an undo there
     // draws that whole top-level list again - and more lists of notes below.

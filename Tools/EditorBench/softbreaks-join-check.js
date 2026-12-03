@@ -68,7 +68,7 @@ const exported = [
         const editing = await shown(md, false);
         check(lines(editing) === lines(off), `${state}, editing, ${what}: ${lines(editing)} line(s) as in the file (${JSON.stringify(editing)})`);
       }
-      // The exports: RenderXhtml (Word, send to phone) and Muya's exportHtml (HTML, PDF and picture exports go through
+      // The exports: RenderXhtml (Word and the like) and Muya's exportHtml (HTML, PDF and picture exports go through
       // the same services/exportHtml.js renderHtml).
       await mode(false, false);
       await load(exportDoc);

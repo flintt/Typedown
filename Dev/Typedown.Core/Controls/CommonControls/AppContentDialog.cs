@@ -358,8 +358,8 @@ namespace Typedown.Core.Controls
 
         /// <summary>Closed from code (a link in the dialog that opens something else): ShowAsync returns None, as with
         /// the close button. Taking it off the screen alone left ShowAsync waiting for good, so the caller never saw the
-        /// dialog close: Phone reading's watcher, stopped only then, asked the relay every 3 seconds for hours - one per
-        /// dialog left by its guide link (2026-12-02). (Other dialogs were not held up: the lock is the dialog's own.)</summary>
+        /// dialog close: work it stops only then (a dialog's polling) went on for hours - one per dialog closed by such a
+        /// link (2026-12-02). (Other dialogs were not held up: the lock is the dialog's own.)</summary>
         public void Hide()
         {
             if (XamlRoot?.Content is Grid grid && IsLoaded)

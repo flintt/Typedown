@@ -139,7 +139,7 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public bool ShowBlankLines { get => GetSettingValue(false); set => SetSettingValue(value); }
         /// <summary>
-        /// On: reading mode and every export (HTML, PDF, picture, Word, the phone, Copy as HTML) show a single line ending
+        /// On: reading mode and every export (HTML, PDF, picture, Word, Copy as HTML) show a single line ending
         /// inside a paragraph as a space, as Markdown has it, and as nothing between two CJK characters. Off (the default):
         /// it stays a line break there too (a &lt;br&gt; in the exports), as the editor shows it - one switch for all, the
         /// user's decision of 2026-12-02. Editing shows the lines as they are in the file either way. Display only.
