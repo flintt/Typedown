@@ -374,6 +374,106 @@ def open_bundle(ke: bytes, slot: str, blob: bytes) -> dict:
         raise Rejected("bundle authentication failed")
 
 
+# ---------------------------------------------------------------------------------------- own storage (§6, §7.0)
+
+import ipaddress
+import urllib.parse
+
+
+def inbox_file(inbox_text: str, created: str) -> bytes:
+    """tlm-inbox.json at the inbox's root."""
+    return compact_json({"v": 1, "inbox": inbox_text, "created": created})
+
+
+def ack_file(at: str) -> bytes:
+    """acks/<object>.<device>.json: a small JSON rather than an empty file (some services handle those badly)."""
+    return compact_json({"v": 1, "at": at})
+
+
+def storage_paths(object_text: str, device_text: str) -> dict:
+    """Where things are, relative to the inbox's root (§6)."""
+    return {"inbox": "tlm-inbox.json", "object": "objects/%s.tlm" % object_text, "marker": "objects/%s.json" % object_text,
+            "device": "devices/%s.tlm" % device_text, "device_marker": "devices/%s.json" % device_text,
+            "ack": "acks/%s.%s.json" % (object_text, device_text), "pair_slot": "pair/KQP/a"}
+
+
+def parse_ack_name(name: str):
+    """acks/<object>.<device>.json -> (object, device), or None for anything else."""
+    m = re.fullmatch(r"([a-z2-7]{26})\.([a-z2-7]{26})\.json", name)
+    return (m.group(1), m.group(2)) if m else None
+
+
+CREDENTIALS = ("user", "pass", "akid", "secret")
+
+
+def own_storage_bundle(payload: dict) -> dict:
+    """The key bundle of a pairing by code on own storage (§8.3): the QR code's inner JSON without the credentials."""
+    return {k: v for k, v in payload.items() if k not in CREDENTIALS}
+
+
+def plain_http_allowed(url: str) -> bool:
+    """https always; http only to a host on the local network (§7.0)."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme == "https":
+        return True
+    if parts.scheme != "http":
+        return False
+    host = (parts.hostname or "").lower()
+    if host == "localhost" or host.endswith(".local"):
+        return True
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    if ip.version == 4:
+        return any(ip in ipaddress.ip_network(n) for n in ("127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16"))
+    return ip == ipaddress.ip_address("::1") or any(ip in ipaddress.ip_network(n) for n in ("fc00::/7", "fe80::/10"))
+
+
+def uri_encode(text: str, keep_slash: bool) -> str:
+    """RFC 3986 unreserved characters kept, everything else %XX (upper case), as SigV4 wants it."""
+    return urllib.parse.quote(text, safe="-_.~" + ("/" if keep_slash else ""))
+
+
+def webdav_url(url: str, directory: str, rel: str = "") -> str:
+    """The address of a path under the inbox's root: url, then dir and the path, each segment encoded."""
+    base = url if url.endswith("/") else url + "/"
+    segments = [x for x in (directory + rel).split("/")]
+    return base + "/".join(uri_encode(x, False) for x in segments)
+
+
+def s3_url(endpoint: str, bucket: str, key: str, style: str) -> str:
+    """An object's address, path style (endpoint/bucket/key) or virtual host (bucket.endpoint/key)."""
+    parts = urllib.parse.urlsplit(endpoint if "://" in endpoint else "https://" + endpoint)
+    path = "/" + uri_encode(key, True)
+    if style == "path":
+        return "%s://%s/%s%s" % (parts.scheme, parts.netloc, uri_encode(bucket, False), path if key else "/")
+    return "%s://%s.%s%s" % (parts.scheme, bucket, parts.netloc, path)
+
+
+def sigv4(method: str, url: str, headers: dict, payload_hash: str, akid: str, secret: str, region: str, amz_date: str) -> dict:
+    """Signature Version 4 for S3: the canonical request, the string to sign and the Authorization header. headers: the
+    signed headers (host is added from the URL); their names lower case."""
+    parts = urllib.parse.urlsplit(url)
+    query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+    canonical_query = "&".join("%s=%s" % (uri_encode(k, False), uri_encode(v, False)) for k, v in sorted(query))
+    signed = dict((k.lower(), v.strip()) for k, v in headers.items())
+    signed["host"] = parts.netloc
+    names = sorted(signed)
+    canonical = "\n".join([method, parts.path or "/", canonical_query, "".join("%s:%s\n" % (n, signed[n]) for n in names),
+                           ";".join(names), payload_hash])
+    scope = "%s/%s/s3/aws4_request" % (amz_date[:8], region)
+    to_sign = "\n".join(["AWS4-HMAC-SHA256", amz_date, scope, hashlib.sha256(canonical.encode()).hexdigest()])
+    key = ("AWS4" + secret).encode()
+    for part in (amz_date[:8], region, "s3", "aws4_request"):
+        key = hmac.new(key, part.encode(), hashlib.sha256).digest()
+    signature = hmac.new(key, to_sign.encode(), hashlib.sha256).hexdigest()
+    return {"canonical_request": canonical, "string_to_sign": to_sign, "signature": signature,
+            "authorization": "AWS4-HMAC-SHA256 Credential=%s/%s,SignedHeaders=%s,Signature=%s" % (akid, scope, ";".join(names), signature)}
+
+
+EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
+
 # ------------------------------------------------------------------------------------------------------- the vectors
 
 
@@ -475,6 +575,42 @@ def build_vectors() -> dict:
                     "TT_hex": run["TT"].hex(), "Ke_hex": ke.hex(), "Ka_hex": ka.hex(), "KcA_hex": kca.hex(),
                     "KcB_hex": kcb.hex(), "cA_hex": ca.hex(), "cB_hex": cb.hex(),
                     "bundle_payload": bundle_payload, "bundle_hex": bundle.hex()}
+
+    # Own storage (§6, §7.0, §8.3).
+    s3 = {"v": 1, "t": "s3", "name": "DESKTOP-1", "url": "https://s3.eu-central-1.amazonaws.com", "region": "eu-central-1",
+          "bucket": "my-notes", "prefix": "typeleaf-inbox/", "style": "host", "akid": "AKIAEXAMPLEPHONE",
+          "secret": "phone-secret-1", "inbox": id_text(inbox), "kid": id_text(key_id), "key": b64u(content_key)}
+    akid, secret = "AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+    list_url = s3_url("http://192.168.1.5:9000", "notes", "", "path") + "?list-type=2&prefix=" + uri_encode(
+        "typeleaf-inbox/objects/", False) + "&delimiter=%2F"
+    v["storage"] = {
+        "inbox_file_text": inbox_file(id_text(inbox), created).decode(),
+        "ack_text": ack_file(created).decode(),
+        "paths": storage_paths(id_text(package_id), id_text(phone)),
+        "s3_payload": s3, "s3_text": qr_text(s3),
+        "bundle_payload": own_storage_bundle(webdav),
+        "webdav_url": {"url": "https://nas.example/dav/", "dir": "Typeleaf Inbox/", "path": "objects/x.tlm",
+                       "address": webdav_url("https://nas.example/dav/", "Typeleaf Inbox/", "objects/x.tlm")},
+        "s3_urls": {"path": s3_url("http://192.168.1.5:9000", "notes", "typeleaf-inbox/objects/x.tlm", "path"),
+                    "host": s3_url("https://oss-cn-hangzhou.aliyuncs.com", "notes", "typeleaf-inbox/objects/x.tlm", "host")},
+        "sigv4": {
+            "aws_get_object": dict(sigv4("GET", "https://examplebucket.s3.amazonaws.com/test.txt",
+                                         {"range": "bytes=0-9", "x-amz-content-sha256": EMPTY_SHA256, "x-amz-date": "20130524T000000Z"},
+                                         EMPTY_SHA256, akid, secret, "us-east-1", "20130524T000000Z"),
+                                   method="GET", url="https://examplebucket.s3.amazonaws.com/test.txt", akid=akid, secret=secret,
+                                   region="us-east-1", amz_date="20130524T000000Z",
+                                   headers={"range": "bytes=0-9", "x-amz-content-sha256": EMPTY_SHA256, "x-amz-date": "20130524T000000Z"}),
+            "list_path_style": dict(sigv4("GET", list_url, {"x-amz-content-sha256": EMPTY_SHA256, "x-amz-date": "20261201T080000Z"},
+                                          EMPTY_SHA256, "phone1", "phone-secret-1", "us-east-1", "20261201T080000Z"),
+                                    method="GET", url=list_url, akid="phone1", secret="phone-secret-1", region="us-east-1",
+                                    amz_date="20261201T080000Z",
+                                    headers={"x-amz-content-sha256": EMPTY_SHA256, "x-amz-date": "20261201T080000Z"}),
+        },
+        "plain_http": {u: plain_http_allowed(u) for u in (
+            "https://dav.example.com/", "http://dav.example.com/", "http://192.168.1.5:9000", "http://10.0.0.2/dav/",
+            "http://172.20.1.1/", "http://172.32.0.1/", "http://localhost:8080/", "http://nas.local/", "http://[::1]:9000/",
+            "http://[fd00::5]/", "http://8.8.8.8/", "ftp://192.168.1.5/")},
+    }
     return v
 
 
@@ -578,6 +714,21 @@ def check(v: dict):
                        pairing_aad(slot))
     # A phone that typed the wrong secret computes other confirmation keys: its cA cannot match what the PC expects.
     expect(wrong["keys"][4].hex() != pr["cA_hex"], "a wrong secret gives a confirmation the PC refuses")
+
+    st = v["storage"]
+    aws = st["sigv4"]["aws_get_object"]
+    # AWS's own example (S3 API reference, "Signature Calculations for the Authorization Header", GET Object).
+    expect(aws["signature"] == "f0e8bdb87c964420e857bd35b5d6ed310bd44f0170aba48dd91039c6036bdb41",
+           "S3 SigV4 matches AWS's documented GET Object example")
+    expect(qr_read(st["s3_text"]) == st["s3_payload"] and not any(k in st["bundle_payload"] for k in CREDENTIALS),
+           "the S3 QR code decodes; an own-storage key bundle carries no credentials")
+    expect(parse_ack_name(st["paths"]["ack"][len("acks/"):]) == (v["package"]["object_id_text"], ids["phone_device_text"])
+           and parse_ack_name("x.y.json") is None, "ack names parse back to object and device")
+    expect(st["plain_http"]["http://192.168.1.5:9000"] and not st["plain_http"]["http://dav.example.com/"]
+           and not st["plain_http"]["http://172.32.0.1/"] and st["plain_http"]["http://[fd00::5]/"],
+           "plain http only to the local network")
+    expect(st["webdav_url"]["address"] == "https://nas.example/dav/Typeleaf%20Inbox/objects/x.tlm",
+           "a WebDAV address encodes each segment of dir and path")
 
 
 def main():

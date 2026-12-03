@@ -194,5 +194,103 @@
    "v": 1
   },
   "webdav_text": "typeleaf-pair:1:eyJkaXIiOiJUeXBlbGVhZiBJbmJveC8iLCJpbmJveCI6IndyaHVoam96bWVjbTU2cmFsZ2l2eHdveGI0Iiwia2V5IjoiSGg1aFdrZXdFdXljVEkyWE1hem5fQUVwYTlWX1daUHdqZkJRWkU3NGxadyIsImtpZCI6ImZpYTM1YXNoZG16Mms0MnZqNjYyMno3cmR5IiwibmFtZSI6Ik5BUyIsInBhc3MiOiJhcHAtcGFzc3dvcmQtMSIsInQiOiJ3ZWJkYXYiLCJ1cmwiOiJodHRwczovL25hcy5leGFtcGxlL2Rhdi8iLCJ1c2VyIjoicGhvbmUxIiwidiI6MX0"
+ },
+ "storage": {
+  "ack_text": "{\"at\":\"2026-12-01T08:00:00Z\",\"v\":1}",
+  "bundle_payload": {
+   "dir": "Typeleaf Inbox/",
+   "inbox": "wrhuhjozmecm56ralgivxwoxb4",
+   "key": "Hh5hWkewEuycTI2XMazn_AEpa9V_WZPwjfBQZE74lZw",
+   "kid": "fia35ashdmz2k42vj6622z7rdy",
+   "name": "NAS",
+   "t": "webdav",
+   "url": "https://nas.example/dav/",
+   "v": 1
+  },
+  "inbox_file_text": "{\"created\":\"2026-12-01T08:00:00Z\",\"inbox\":\"wrhuhjozmecm56ralgivxwoxb4\",\"v\":1}",
+  "paths": {
+   "ack": "acks/74adf3xdhl6l2hyg4ejrb6n7wy.sxpnya6g2zgs67v7cv5fdfrfy4.json",
+   "device": "devices/sxpnya6g2zgs67v7cv5fdfrfy4.tlm",
+   "device_marker": "devices/sxpnya6g2zgs67v7cv5fdfrfy4.json",
+   "inbox": "tlm-inbox.json",
+   "marker": "objects/74adf3xdhl6l2hyg4ejrb6n7wy.json",
+   "object": "objects/74adf3xdhl6l2hyg4ejrb6n7wy.tlm",
+   "pair_slot": "pair/KQP/a"
+  },
+  "plain_http": {
+   "ftp://192.168.1.5/": false,
+   "http://10.0.0.2/dav/": true,
+   "http://172.20.1.1/": true,
+   "http://172.32.0.1/": false,
+   "http://192.168.1.5:9000": true,
+   "http://8.8.8.8/": false,
+   "http://[::1]:9000/": true,
+   "http://[fd00::5]/": true,
+   "http://dav.example.com/": false,
+   "http://localhost:8080/": true,
+   "http://nas.local/": true,
+   "https://dav.example.com/": true
+  },
+  "s3_payload": {
+   "akid": "AKIAEXAMPLEPHONE",
+   "bucket": "my-notes",
+   "inbox": "wrhuhjozmecm56ralgivxwoxb4",
+   "key": "Hh5hWkewEuycTI2XMazn_AEpa9V_WZPwjfBQZE74lZw",
+   "kid": "fia35ashdmz2k42vj6622z7rdy",
+   "name": "DESKTOP-1",
+   "prefix": "typeleaf-inbox/",
+   "region": "eu-central-1",
+   "secret": "phone-secret-1",
+   "style": "host",
+   "t": "s3",
+   "url": "https://s3.eu-central-1.amazonaws.com",
+   "v": 1
+  },
+  "s3_text": "typeleaf-pair:1:eyJha2lkIjoiQUtJQUVYQU1QTEVQSE9ORSIsImJ1Y2tldCI6Im15LW5vdGVzIiwiaW5ib3giOiJ3cmh1aGpvem1lY201NnJhbGdpdnh3b3hiNCIsImtleSI6IkhoNWhXa2V3RXV5Y1RJMlhNYXpuX0FFcGE5Vl9XWlB3amZCUVpFNzRsWnciLCJraWQiOiJmaWEzNWFzaGRtejJrNDJ2ajY2MjJ6N3JkeSIsIm5hbWUiOiJERVNLVE9QLTEiLCJwcmVmaXgiOiJ0eXBlbGVhZi1pbmJveC8iLCJyZWdpb24iOiJldS1jZW50cmFsLTEiLCJzZWNyZXQiOiJwaG9uZS1zZWNyZXQtMSIsInN0eWxlIjoiaG9zdCIsInQiOiJzMyIsInVybCI6Imh0dHBzOi8vczMuZXUtY2VudHJhbC0xLmFtYXpvbmF3cy5jb20iLCJ2IjoxfQ",
+  "s3_urls": {
+   "host": "https://notes.oss-cn-hangzhou.aliyuncs.com/typeleaf-inbox/objects/x.tlm",
+   "path": "http://192.168.1.5:9000/notes/typeleaf-inbox/objects/x.tlm"
+  },
+  "sigv4": {
+   "aws_get_object": {
+    "akid": "AKIAIOSFODNN7EXAMPLE",
+    "amz_date": "20130524T000000Z",
+    "authorization": "AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_request,SignedHeaders=host;range;x-amz-content-sha256;x-amz-date,Signature=f0e8bdb87c964420e857bd35b5d6ed310bd44f0170aba48dd91039c6036bdb41",
+    "canonical_request": "GET\n/test.txt\n\nhost:examplebucket.s3.amazonaws.com\nrange:bytes=0-9\nx-amz-content-sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nx-amz-date:20130524T000000Z\n\nhost;range;x-amz-content-sha256;x-amz-date\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "headers": {
+     "range": "bytes=0-9",
+     "x-amz-content-sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "x-amz-date": "20130524T000000Z"
+    },
+    "method": "GET",
+    "region": "us-east-1",
+    "secret": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+    "signature": "f0e8bdb87c964420e857bd35b5d6ed310bd44f0170aba48dd91039c6036bdb41",
+    "string_to_sign": "AWS4-HMAC-SHA256\n20130524T000000Z\n20130524/us-east-1/s3/aws4_request\n7344ae5b7ee6c3e7e6b0fe0640412a37625d1fbfff95c48bbb2dc43964946972",
+    "url": "https://examplebucket.s3.amazonaws.com/test.txt"
+   },
+   "list_path_style": {
+    "akid": "phone1",
+    "amz_date": "20261201T080000Z",
+    "authorization": "AWS4-HMAC-SHA256 Credential=phone1/20261201/us-east-1/s3/aws4_request,SignedHeaders=host;x-amz-content-sha256;x-amz-date,Signature=ca8cab428fe4b9f953423d83ec8ea3f1e574545bccb426afef505e8dc7c9ab24",
+    "canonical_request": "GET\n/notes/\ndelimiter=%2F&list-type=2&prefix=typeleaf-inbox%2Fobjects%2F\nhost:192.168.1.5:9000\nx-amz-content-sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nx-amz-date:20261201T080000Z\n\nhost;x-amz-content-sha256;x-amz-date\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "headers": {
+     "x-amz-content-sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "x-amz-date": "20261201T080000Z"
+    },
+    "method": "GET",
+    "region": "us-east-1",
+    "secret": "phone-secret-1",
+    "signature": "ca8cab428fe4b9f953423d83ec8ea3f1e574545bccb426afef505e8dc7c9ab24",
+    "string_to_sign": "AWS4-HMAC-SHA256\n20261201T080000Z\n20261201/us-east-1/s3/aws4_request\n54231a53655186faf8e464d5ceeb8e146995f73be7255b1f29ad8433471d4de2",
+    "url": "http://192.168.1.5:9000/notes/?list-type=2&prefix=typeleaf-inbox%2Fobjects%2F&delimiter=%2F"
+   }
+  },
+  "webdav_url": {
+   "address": "https://nas.example/dav/Typeleaf%20Inbox/objects/x.tlm",
+   "dir": "Typeleaf Inbox/",
+   "path": "objects/x.tlm",
+   "url": "https://nas.example/dav/"
+  }
  }
 }
