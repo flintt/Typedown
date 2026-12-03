@@ -142,20 +142,37 @@ internal static partial class Program
 
     private static async Task ClickInPopup(IntPtr window, AutomationElement element)
     {
-        // Where the entry is once the menu has settled: read until two reads 100 ms apart agree (up to a second). After
-        // the scratchpad's cases View > Hide Done Items' click did nothing now and then (816, 817, 825, 834, 838): its
-        // place was read as the menu opened (rows of 26 px one time, 34 the other) and may have moved after.
-        var seen = element.Current.BoundingRectangle;
-        var moved = "";
-        for (var i = 0; i < 10; i++)
-        {
-            await Task.Delay(100);
-            var now = element.Current.BoundingRectangle;
-            if (now == seen) break;
-            moved += $" moved from {seen}";
-            seen = now;
-        }
+        // Clicked where the screen has the entry, as UI Automation finds it at the point - not only where its rectangle
+        // says. After the scratchpad's cases View > Hide Done Items' click did nothing now and then (816, 817, 825, 834,
+        // 838): the menu's rows were 34 px high one time and 26 the next, and its rectangle could be the other layout's
+        // - the click went to the row above. Looked for up and down the rectangle's column when the middle is not it.
         var (x, y) = CenterOf(element);
+        var moved = "";
+        bool Hits(int px, int py)
+        {
+            try
+            {
+                var at = AutomationElement.FromPoint(new System.Windows.Point(px, py));
+                for (var e = at; e != null; e = TreeWalker.ControlViewWalker.GetParent(e))
+                {
+                    if (Automation.Compare(e, element)) return true;
+                    if (e.Current.ControlType == ControlType.Menu || e.Current.ControlType == ControlType.Window) break;
+                }
+            }
+            catch { }
+            return false;
+        }
+        for (var attempt = 0; attempt < 5 && !Hits(x, y); attempt++)
+        {
+            await Task.Delay(150);
+            (x, y) = CenterOf(element);
+            if (Hits(x, y)) break;
+            var found = false;
+            for (var dy = 4; dy <= 60 && !found; dy += 4)
+                foreach (var ty in new[] { y - dy, y + dy })
+                    if (Hits(x, ty)) { moved = $" (its rectangle's middle {x},{y} is not it; it is at {x},{ty})"; y = ty; found = true; break; }
+            if (found) break;
+        }
         var under = WindowFromPoint(new POINT { X = x, Y = y });
         GetWindowThreadProcessId(window, out var windowProcess);
         GetWindowThreadProcessId(under, out var underProcess);
