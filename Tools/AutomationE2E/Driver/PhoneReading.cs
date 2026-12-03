@@ -127,6 +127,9 @@ internal static partial class Program
 
             // Send to phone from a file's menu in the folder tree: a file not open is sent, no tab is left for it.
             Check((bool)(await c.Call("test.folder.open", new { windowId, path = folder }))["opened"]!, "the folder opens in the tree");
+            // The tree, not a folder search a case before left open over it (FQ01 just before, job 850).
+            await CloseFolderSearch(window);
+            await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } });
             AutomationElement? row = null;
             await Eventually(() => Task.FromResult((row = Deep.All(AutomationElement.FromHandle(window),
                 new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TreeItem)).Cast<AutomationElement>()

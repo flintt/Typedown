@@ -178,8 +178,21 @@ internal static partial class Program
         }
         finally
         {
+            // The search stays open after a content result: closed, or the next case found no tree (PR28 after FQ01, job 850).
+            try { await CloseFolderSearch(window); } catch { }
             try { await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } }); } catch { }
             try { await c.Call("document.close", new { documentId = doc }); } catch { }
         }
+    }
+
+    /// <summary>The side pane's folder search closed by its close button, when it is open: the file tree shown again.</summary>
+    private static async Task CloseFolderSearch(IntPtr window)
+    {
+        var box = FindIn(window, "SearchTextBox");
+        if (box == null) return;
+        var close = TreeWalker.ControlViewWalker.GetParent(box)?.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.AutomationIdProperty, "CloseButton"));
+        if (close == null) return;
+        Invoke(close);
+        await WaitGone(window, "SearchTextBox");
     }
 }
