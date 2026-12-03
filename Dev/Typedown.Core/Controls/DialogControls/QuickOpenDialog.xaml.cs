@@ -15,7 +15,8 @@ namespace Typedown.Core.Controls
 {
     /// <summary>
     /// File > Quick Open (Ctrl+P): a box to type a few letters of a file's name in, and the files that have them - the
-    /// folder in the side pane's and the ones opened lately - best first. Up and Down choose, Enter opens, Esc closes.
+    /// folder in the side pane's, the favourite ones and the ones opened lately - best first, a favourite ahead. Up and
+    /// Down choose, Enter opens, Esc closes.
     /// </summary>
     public sealed partial class QuickOpenDialog : UserControl
     {
@@ -58,14 +59,26 @@ namespace Typedown.Core.Controls
             var file = viewModel.FileViewModel;
             var root = FolderOf(file);
             var recent = file?.AccessHistory?.FileRecentlyOpened?.ToList() ?? new List<string>();
-            // The files opened lately first, at once; the folder's when it has been walked (off the UI thread).
-            Add(recent.Where(File.Exists).Select(p => Candidate(p, root, true)));
+            // The favourite files, wherever they are (the user's list, 57, 2026-12-03: they were offered only as the
+            // folder's files, and not first). Read off the UI thread if no window has read them yet.
+            var store = Services.Favorites.Shared;
+            if (!store.IsLoaded)
+            {
+                try { await store.LoadAsync(); }
+                catch (Exception ex) { Log.Debug($"quick open: favourites not read: {ex.Message}"); }
+            }
+            var favorites = store.Items.Where(x => !x.Folder).Select(x => x.Path).ToList();
+            var favorite = new HashSet<string>(favorites.Select(RecentPaths.Normalize), StringComparer.OrdinalIgnoreCase);
+            var recentSet = new HashSet<string>(recent.Select(RecentPaths.Normalize), StringComparer.OrdinalIgnoreCase);
+            var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            QuickOpenCandidate Make(string p) => Candidate(p, root, recentSet.Contains(RecentPaths.Normalize(p)), favorite.Contains(RecentPaths.Normalize(p)));
+            // The favourites and the files opened lately first, at once; the folder's when it has been walked (off the UI thread).
+            Add(favorites.Concat(recent).Where(p => known.Add(RecentPaths.Normalize(p)) && File.Exists(p)).Select(Make));
             Refresh();
             List<string> folder;
             try { folder = await Task.Run(() => QuickOpen.Files(root, listing.Token)); }
             catch (OperationCanceledException) { return; }
-            var known = new HashSet<string>(candidates.Select(c => c.Path), StringComparer.OrdinalIgnoreCase);
-            Add(folder.Where(known.Add).Select(p => Candidate(p, root, false)));
+            Add(folder.Where(p => known.Add(RecentPaths.Normalize(p))).Select(Make));
             if (folder.Count >= QuickOpen.MaxFiles) Log.Debug($"quick open: {root} has more than {QuickOpen.MaxFiles} files; the first are offered");
             Refresh();
         }
@@ -73,11 +86,11 @@ namespace Typedown.Core.Controls
         private void Add(IEnumerable<QuickOpenCandidate> more) => candidates.AddRange(more);
 
         // Shown under the name: where it is in the folder, or its whole folder when it is elsewhere.
-        private static QuickOpenCandidate Candidate(string path, string root, bool recent)
+        private static QuickOpenCandidate Candidate(string path, string root, bool recent, bool favorite)
         {
             var inRoot = !string.IsNullOrEmpty(root) && path.StartsWith(root.TrimEnd('\\', '/') + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
             var where = inRoot ? Path.GetRelativePath(root, path) : path;
-            return new QuickOpenCandidate(path, Path.GetFileName(path), where, recent);
+            return new QuickOpenCandidate(path, Path.GetFileName(path), where, recent, favorite);
         }
 
         private void Refresh()
