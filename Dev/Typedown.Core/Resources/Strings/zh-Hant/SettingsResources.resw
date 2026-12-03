@@ -1149,6 +1149,6 @@
     <value>傳送到手機</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>透過中轉把文件傳到手機上閱讀：檔案 → 匯出 → 傳送到手機、標籤和檔案的右鍵選單、狀態列圖示。關閉後全部隱藏，也不會再向中轉傳送任何內容。</value>
+    <value>透過中繼伺服器把文件傳到手機上閱讀：檔案 → 匯出 → 傳送到手機、標籤和檔案的右鍵選單、狀態列圖示。關閉後全部隱藏，也不會再向中繼伺服器傳送任何內容。</value>
   </data>
 </root>

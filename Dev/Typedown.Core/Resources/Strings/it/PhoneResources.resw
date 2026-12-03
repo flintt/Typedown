@@ -133,7 +133,7 @@
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
-    <value>Sul telefono apri l'app di lettura e scansiona questo codice. Vale una sola volta, per 10 minuti, e si nasconde dopo un minuto; non fotografarlo e non condividerlo.</value>
+    <value>Sul telefono apri l’app di lettura e scansiona questo codice. Vale una sola volta, per 10 minuti, e si nasconde dopo un minuto; non farne uno screenshot e non condividerlo.</value>
   </data>
   <data name="hidden" xml:space="preserve">
     <value>Il codice è nascosto. Scegli Nuovo codice per mostrarne un altro.</value>
@@ -160,7 +160,7 @@
     <value>Il documento è troppo grande: al massimo {0} MB.</value>
   </data>
   <data name="quota" xml:space="preserve">
-    <value>Lo spazio sul relay è esaurito: attendi che i telefoni abbiano ricevuto gli invii o qualche giorno che scadano.</value>
+    <value>Lo spazio sul relay è esaurito: attendi che i telefoni abbiano ricevuto gli invii, oppure qualche giorno finché non scadono.</value>
   </data>
   <data name="rateLimited" xml:space="preserve">
     <value>Troppi invii oggi: riprova domani.</value>
@@ -190,7 +190,7 @@
     <value>Il telefono è stato aggiunto.</value>
   </data>
   <data name="codeFailed" xml:space="preserve">
-    <value>Il codice è stato digitato male o è scaduto, quindi non funziona più. Ottieni un nuovo codice e riprova.</value>
+    <value>Il codice è stato digitato male o è scaduto, quindi non funziona più. Richiedi un nuovo codice e riprova.</value>
   </data>
   <data name="sending" xml:space="preserve">
     <value>Invio al telefono…</value>
@@ -202,13 +202,13 @@
     <value>«Ricomincia» apre una nuova casella sul relay; poi ogni telefono andrà aggiunto di nuovo.</value>
   </data>
   <data name="lost" xml:space="preserve">
-    <value>Le impostazioni di lettura sul telefono di questo PC mancano o non si possono leggere, quindi non raggiunge più i telefoni aggiunti in precedenza.</value>
+    <value>Le impostazioni di lettura sul telefono di questo PC mancano o non si possono leggere, quindi questo PC non può più raggiungere i telefoni aggiunti in precedenza.</value>
   </data>
   <data name="removePending" xml:space="preserve">
     <value>La rimozione del telefono non è terminata; verrà ritentata al prossimo invio o alla prossima apertura di Lettura sul telefono.</value>
   </data>
   <data name="notJoined" xml:space="preserve">
-    <value>Nessun telefono si è unito entro 10 minuti. Se il telefono ha mostrato un errore (ad esempio troppi telefoni), risolvilo sul telefono e richiedi un nuovo codice.</value>
+    <value>Nessun telefono è stato aggiunto entro 10 minuti. Se il telefono ha mostrato un errore (ad esempio troppi telefoni), risolvilo sul telefono e richiedi un nuovo codice.</value>
   </data>
   <data name="codeExpired" xml:space="preserve">
     <value>Il codice è scaduto. Richiedi un nuovo codice e riprova.</value>
@@ -241,7 +241,7 @@
     <value>Invio al telefono già in corso. Attendi che finisca.</value>
   </data>
   <data name="intro" xml:space="preserve">
-    <value>Invia il documento che stai modificando al telefono e leggilo lì, anche offline una volta ricevuto. I documenti sono cifrati su questo PC: il server di inoltro non può leggerli.</value>
+    <value>Invia il documento che stai modificando al telefono e leggilo lì, anche offline una volta ricevuto. I documenti sono cifrati su questo PC: il relay non può leggerli.</value>
   </data>
   <data name="guide" xml:space="preserve">
     <value>Come funziona (guida utente)</value>
@@ -256,10 +256,10 @@
     <value>Non hai ancora l’app sul telefono? Scansiona questo codice con il telefono o apri la pagina qui sotto per avere Typeleaf Markdown per Android.</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>Il servizio di inoltro è in manutenzione. Riprova più tardi.</value>
+    <value>Il relay è in manutenzione. Riprova più tardi.</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>Il servizio di inoltro non serve più la lettura sul telefono di questo PC. Se pensi sia un errore, scrivi ad admin@typeleaf.uk.</value>
+    <value>Il relay non fornisce più la lettura sul telefono a questo PC. Se pensi sia un errore, scrivi ad admin@typeleaf.uk.</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>Invia al telefono</value>

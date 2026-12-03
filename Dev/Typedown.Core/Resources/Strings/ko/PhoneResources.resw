@@ -136,7 +136,7 @@
     <value>휴대폰에서 리더 앱을 열고 이 코드를 스캔하세요. 10분 동안 한 번만 사용할 수 있으며 1분 뒤 자동으로 숨겨집니다. 화면을 캡처하거나 다른 사람에게 보내지 마세요.</value>
   </data>
   <data name="hidden" xml:space="preserve">
-    <value>코드가 숨겨졌습니다. 새 코드를 선택하면 다시 표시됩니다.</value>
+    <value>코드가 숨겨졌습니다. '새 코드'를 선택하면 다시 표시됩니다.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>아직 추가된 휴대폰이 없습니다.</value>
@@ -166,7 +166,7 @@
     <value>오늘은 너무 많이 보냈습니다. 내일 다시 시도하세요.</value>
   </data>
   <data name="unauthorized" xml:space="preserve">
-    <value>이 PC의 중계 서버 등록이 더 이상 유효하지 않습니다. 휴대폰에서 읽기에서 다시 시작하세요.</value>
+    <value>이 PC의 중계 서버 등록이 더 이상 유효하지 않습니다. '휴대폰에서 읽기'에서 다시 시작하세요.</value>
   </data>
   <data name="relayError" xml:space="preserve">
     <value>중계 서버가 오류를 반환했습니다: {0}</value>
@@ -199,13 +199,13 @@
     <value>처음부터 다시 시작</value>
   </data>
   <data name="startOverHint" xml:space="preserve">
-    <value>처음부터 다시 시작하면 중계 서버에 새 받은편지함이 만들어지며, 모든 휴대폰을 다시 추가해야 합니다.</value>
+    <value>'처음부터 다시 시작'을 선택하면 중계 서버에 새 받은편지함이 만들어지며, 모든 휴대폰을 다시 추가해야 합니다.</value>
   </data>
   <data name="lost" xml:space="preserve">
-    <value>이 PC의 휴대폰 읽기 설정이 없거나 읽을 수 없어서, 이전에 추가한 휴대폰에 더 이상 연결할 수 없습니다.</value>
+    <value>이 PC의 '휴대폰에서 읽기' 설정이 없거나 읽을 수 없어서, 이전에 추가한 휴대폰에 더 이상 연결할 수 없습니다.</value>
   </data>
   <data name="removePending" xml:space="preserve">
-    <value>휴대폰 제거가 완료되지 않았습니다. 다음에 보내거나 휴대폰에서 읽기를 열 때 다시 시도합니다.</value>
+    <value>휴대폰 제거가 완료되지 않았습니다. 다음에 보내거나 '휴대폰에서 읽기'를 열 때 다시 시도합니다.</value>
   </data>
   <data name="notJoined" xml:space="preserve">
     <value>10분 안에 참여한 휴대폰이 없습니다. 휴대폰에 오류(예: 휴대폰이 너무 많음)가 표시되었다면 휴대폰에서 해결한 뒤 새 코드를 받으세요.</value>
@@ -256,10 +256,10 @@
     <value>휴대폰에 아직 앱이 없나요? 휴대폰으로 이 코드를 스캔하거나 아래 페이지를 열어 Android용 Typeleaf Markdown을 받으세요.</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>중계 서비스가 점검 중입니다. 잠시 후 다시 시도하세요.</value>
+    <value>중계 서버가 점검 중입니다. 잠시 후 다시 시도하세요.</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>중계 서비스가 이 PC의 휴대폰 읽기 제공을 중단했습니다. 잘못되었다고 생각되면 admin@typeleaf.uk로 문의하세요.</value>
+    <value>중계 서버가 이 PC에 대한 '휴대폰에서 읽기' 제공을 중단했습니다. 잘못되었다고 생각되면 admin@typeleaf.uk로 문의하세요.</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>휴대폰으로 보내기</value>

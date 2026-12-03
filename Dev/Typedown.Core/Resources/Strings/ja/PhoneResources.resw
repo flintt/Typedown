@@ -199,10 +199,10 @@
     <value>最初からやり直す</value>
   </data>
   <data name="startOverHint" xml:space="preserve">
-    <value>「最初からやり直す」と中継サーバーに新しい受信箱が作られ、すべてのスマートフォンを追加し直す必要があります。</value>
+    <value>「最初からやり直す」を選ぶと中継サーバーに新しい受信箱が作られ、すべてのスマートフォンを追加し直す必要があります。</value>
   </data>
   <data name="lost" xml:space="preserve">
-    <value>この PC のスマートフォン閲覧の設定が見つからないか読み取れないため、これまでに追加したスマートフォンにはもう届きません。</value>
+    <value>この PC の「スマートフォンで読む」の設定が見つからないか読み取れないため、これまでに追加したスマートフォンにはもう届きません。</value>
   </data>
   <data name="removePending" xml:space="preserve">
     <value>スマートフォンの削除が完了していません。次に送信するか「スマートフォンで読む」を開いたときに再試行します。</value>
@@ -220,7 +220,7 @@
     <value>この PC に追加できるスマートフォンの数が上限に達しています。先に 1 台削除してください。</value>
   </data>
   <data name="exists" xml:space="preserve">
-    <value>中継サーバーにはすでにこれがあります。もう一度お試しください。</value>
+    <value>このデータは中継サーバーにすでに存在します。もう一度お試しください。</value>
   </data>
   <data name="upgrade" xml:space="preserve">
     <value>中継サーバーには新しいバージョンの {name} が必要です。{name} を更新してからもう一度お試しください。</value>
@@ -256,10 +256,10 @@
     <value>スマートフォンにまだアプリがない場合は、このコードをスマートフォンで読み取るか、下のページを開いて Android 版 Typeleaf Markdown を入手してください。</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>中継サービスはメンテナンス中です。しばらくしてからもう一度お試しください。</value>
+    <value>中継サーバーはメンテナンス中です。しばらくしてからもう一度お試しください。</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>中継サービスはこの PC のスマートフォン閲覧の提供を停止しました。誤りと思われる場合は admin@typeleaf.uk までご連絡ください。</value>
+    <value>中継サーバーは、この PC に対する「スマートフォンで読む」の提供を停止しました。誤りと思われる場合は admin@typeleaf.uk までご連絡ください。</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>スマートフォンに送る</value>

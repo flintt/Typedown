@@ -151,7 +151,7 @@
     <value>Remover</value>
   </data>
   <data name="sent" xml:space="preserve">
-    <value>“{0}” enviado ({1} KB). Deslize para baixo no telemóvel para o receber.</value>
+    <value>«{0}» enviado ({1} KB). Deslize para baixo no telemóvel para o receber.</value>
   </data>
   <data name="skipped" xml:space="preserve">
     <value>{0} imagens locais ficaram de fora (em falta ou demasiado grandes).</value>
@@ -199,10 +199,10 @@
     <value>Recomeçar</value>
   </data>
   <data name="startOverHint" xml:space="preserve">
-    <value>“Recomeçar” abre uma nova caixa de entrada no servidor de retransmissão; depois, cada telemóvel terá de ser adicionado novamente.</value>
+    <value>«Recomeçar» abre uma nova caixa de entrada no servidor de retransmissão; depois, cada telemóvel terá de ser adicionado novamente.</value>
   </data>
   <data name="lost" xml:space="preserve">
-    <value>As definições de leitura no telemóvel deste PC estão em falta ou não podem ser lidas, por isso já não chega aos telemóveis adicionados antes.</value>
+    <value>As definições de leitura no telemóvel deste PC estão em falta ou não podem ser lidas, por isso este PC já não consegue chegar aos telemóveis adicionados antes.</value>
   </data>
   <data name="removePending" xml:space="preserve">
     <value>A remoção do telemóvel não terminou; será tentada de novo no próximo envio ou da próxima vez que abrir Leitura no telemóvel.</value>
@@ -229,10 +229,10 @@
     <value>O servidor de retransmissão não está disponível agora, ou algo na rede respondeu no lugar dele. Tente novamente mais tarde.</value>
   </data>
   <data name="rateLimitedWait" xml:space="preserve">
-    <value>Demasiados pedidos há pouco. Tente novamente dentro de {0} min.</value>
+    <value>Demasiados pedidos neste momento. Tente novamente dentro de {0} min.</value>
   </data>
   <data name="rateLimitedLater" xml:space="preserve">
-    <value>Demasiados pedidos há pouco. Aguarde um pouco e tente novamente.</value>
+    <value>Demasiados pedidos neste momento. Aguarde um pouco e tente novamente.</value>
   </data>
   <data name="busy" xml:space="preserve">
     <value>Não há nenhum código de emparelhamento livre agora. Tente novamente daqui a pouco.</value>
@@ -256,10 +256,10 @@
     <value>Ainda não tem a aplicação no telemóvel? Leia este código com o telemóvel ou abra a página abaixo para obter o Typeleaf Markdown para Android.</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>O serviço de retransmissão está em manutenção. Tente novamente mais tarde.</value>
+    <value>O servidor de retransmissão está em manutenção. Tente novamente mais tarde.</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>O serviço de retransmissão deixou de servir a leitura no telemóvel deste PC. Se acha que é um erro, escreva para admin@typeleaf.uk.</value>
+    <value>O servidor de retransmissão deixou de servir a leitura no telemóvel deste PC. Se acha que é um erro, escreva para admin@typeleaf.uk.</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>Enviar para o telemóvel</value>
@@ -274,7 +274,7 @@
     <value>Limites gratuitos desta aplicação: até 2 MB por documento, 5 MB de cada vez, guardados durante 3 dias, 20 documentos por dia.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Nada é enviado para o servidor de retransmissão até o ativar. Em Definições &gt; Exportar &gt; Enviar para o telemóvel pode voltar a ocultá-lo.</value>
+    <value>Nada é enviado para o servidor de retransmissão até o ativar. Em Definições &gt; Exportação &gt; Enviar para o telemóvel pode voltar a ocultá-lo.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Ativar</value>

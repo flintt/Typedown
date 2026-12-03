@@ -169,7 +169,7 @@
     <value>Pendaftaran PC ini di relay tidak berlaku lagi. Mulai lagi di Membaca di ponsel.</value>
   </data>
   <data name="relayError" xml:space="preserve">
-    <value>Relay menjawab: {0}</value>
+    <value>Relay merespons: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Relay tidak dapat dihubungi. Periksa jaringan lalu coba lagi.</value>
@@ -202,7 +202,7 @@
     <value>“Mulai dari awal” membuka kotak masuk baru di relay; setelah itu setiap ponsel harus ditambahkan lagi.</value>
   </data>
   <data name="lost" xml:space="preserve">
-    <value>Pengaturan baca di ponsel pada PC ini hilang atau tidak dapat dibaca, sehingga PC ini tidak bisa lagi menjangkau ponsel yang ditambahkan sebelumnya.</value>
+    <value>Pengaturan Membaca di ponsel pada PC ini hilang atau tidak dapat dibaca, sehingga PC ini tidak bisa lagi menjangkau ponsel yang ditambahkan sebelumnya.</value>
   </data>
   <data name="removePending" xml:space="preserve">
     <value>Penghapusan ponsel belum selesai; akan dicoba lagi saat Anda mengirim berikutnya atau membuka Membaca di ponsel.</value>
@@ -217,16 +217,16 @@
     <value>Relay sedang penuh. Coba lagi nanti.</value>
   </data>
   <data name="tooManyPhones" xml:space="preserve">
-    <value>PC ini sudah memiliki ponsel sebanyak yang diizinkan. Hapus satu terlebih dahulu.</value>
+    <value>PC ini sudah mencapai batas jumlah ponsel. Hapus satu terlebih dahulu.</value>
   </data>
   <data name="exists" xml:space="preserve">
-    <value>Relay sudah memiliki ini. Coba lagi.</value>
+    <value>Item ini sudah ada di relay. Coba lagi.</value>
   </data>
   <data name="upgrade" xml:space="preserve">
     <value>Relay memerlukan versi {name} yang lebih baru. Perbarui {name} lalu coba lagi.</value>
   </data>
   <data name="unavailable" xml:space="preserve">
-    <value>Relay sedang tidak tersedia, atau sesuatu di jaringan menjawab sebagai gantinya. Coba lagi nanti.</value>
+    <value>Relay sedang tidak tersedia, atau perangkat lain di jaringan merespons sebagai gantinya. Coba lagi nanti.</value>
   </data>
   <data name="rateLimitedWait" xml:space="preserve">
     <value>Terlalu banyak permintaan barusan. Coba lagi dalam {0} menit.</value>
@@ -241,7 +241,7 @@
     <value>Sedang mengirim ke ponsel. Tunggu sampai selesai.</value>
   </data>
   <data name="intro" xml:space="preserve">
-    <value>Kirim dokumen yang sedang Anda edit ke ponsel dan baca di sana, tetap bisa dibaca tanpa internet setelah diterima. Dokumen dienkripsi di PC ini: server perantara tidak bisa membacanya.</value>
+    <value>Kirim dokumen yang sedang Anda edit ke ponsel dan baca di sana, tetap bisa dibaca tanpa internet setelah diterima. Dokumen dienkripsi di PC ini: server relay tidak bisa membacanya.</value>
   </data>
   <data name="guide" xml:space="preserve">
     <value>Cara kerjanya (panduan pengguna)</value>
@@ -250,16 +250,16 @@
     <value>Ponsel {0} telah menghapus PC ini (di ponsel atau dengan menghapus datanya). Ponsel itu tidak lagi menerima dari PC ini.</value>
   </data>
   <data name="phoneSilent" xml:space="preserve">
-    <value>Tidak terlihat selama {0} hari: mungkin direset atau dicopot. Hapus jika tidak dipakai lagi.</value>
+    <value>Tidak terlihat selama {0} hari: mungkin direset atau aplikasinya dicopot. Hapus jika tidak dipakai lagi.</value>
   </data>
   <data name="getApp" xml:space="preserve">
     <value>Belum ada aplikasinya di ponsel? Pindai kode ini dengan ponsel, atau buka halaman di bawah, untuk mendapatkan Typeleaf Markdown untuk Android.</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>Layanan relai sedang dalam pemeliharaan. Coba lagi nanti.</value>
+    <value>Relay sedang dalam pemeliharaan. Coba lagi nanti.</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>Layanan relai berhenti melayani pembacaan di ponsel untuk PC ini. Jika menurut Anda ini keliru, kirim email ke admin@typeleaf.uk.</value>
+    <value>Relay berhenti melayani fitur Membaca di ponsel untuk PC ini. Jika menurut Anda ini keliru, kirim email ke admin@typeleaf.uk.</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>Kirim ke ponsel</value>
@@ -274,7 +274,7 @@
     <value>Batas gratis aplikasi ini: hingga 2 MB per dokumen, 5 MB sekaligus, disimpan 3 hari, 20 dokumen per hari.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Tidak ada yang dikirim ke relay sampai Anda mengaktifkannya. Pengaturan &gt; Ekspor &gt; Kirim ke ponsel dapat menyembunyikannya lagi.</value>
+    <value>Tidak ada yang dikirim ke relay sampai Anda mengaktifkannya. Anda dapat menyembunyikannya lagi di Pengaturan &gt; Ekspor &gt; Kirim ke ponsel.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Aktifkan</value>

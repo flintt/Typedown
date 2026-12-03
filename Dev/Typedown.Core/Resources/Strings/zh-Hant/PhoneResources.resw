@@ -130,7 +130,7 @@
     <value>換一個 QR 碼</value>
   </data>
   <data name="ok" xml:space="preserve">
-    <value>好</value>
+    <value>確定</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>在手機上開啟閱讀 App，掃描這個 QR 碼。它 10 分鐘內有效、只能用一次，約 1 分鐘後自動隱藏；請勿截圖，也不要傳給別人。</value>
@@ -154,25 +154,25 @@
     <value>已傳送「{0}」（{1} KB）。在手機上下拉重新整理即可看到這份文件。</value>
   </data>
   <data name="skipped" xml:space="preserve">
-    <value>有 {0} 張本機圖片沒能帶上（找不到檔案或檔案太大）。</value>
+    <value>有 {0} 張本機圖片無法一併附上（找不到檔案或檔案太大）。</value>
   </data>
   <data name="tooLarge" xml:space="preserve">
     <value>文件太大了：單份文件最多 {0} MB。</value>
   </data>
   <data name="quota" xml:space="preserve">
-    <value>中轉上的空間已經用完：請等手機收下已傳送的文件，或者過幾天等它們到期後再傳送。</value>
+    <value>中繼伺服器上的空間已經用完：請等手機收下已傳送的文件，或者過幾天等它們到期後再傳送。</value>
   </data>
   <data name="rateLimited" xml:space="preserve">
     <value>今天傳送得太多了，請明天再試。</value>
   </data>
   <data name="unauthorized" xml:space="preserve">
-    <value>這台電腦在中轉上的登記已經失效，請在「手機閱讀」中重新開始。</value>
+    <value>這台電腦在中繼伺服器上的登記已經失效，請在「手機閱讀」中重新開始。</value>
   </data>
   <data name="relayError" xml:space="preserve">
-    <value>中轉服務傳回了錯誤：{0}</value>
+    <value>中繼伺服器傳回了錯誤：{0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
-    <value>連不上中轉服務，請檢查網路後再試一次。</value>
+    <value>連不上中繼伺服器，請檢查網路後再試一次。</value>
   </data>
   <data name="renderTimeout" xml:space="preserve">
     <value>頁面沒有及時把文件轉譯出來。</value>
@@ -190,7 +190,7 @@
     <value>手機已加入。</value>
   </data>
   <data name="codeFailed" xml:space="preserve">
-    <value>配對碼輸入錯誤或已過期，已作廢。請換一個新碼再試。</value>
+    <value>配對碼輸入錯誤或已過期，已作廢。請換一組新的代碼再試。</value>
   </data>
   <data name="sending" xml:space="preserve">
     <value>正在傳送到手機…</value>
@@ -199,7 +199,7 @@
     <value>重新開始</value>
   </data>
   <data name="startOverHint" xml:space="preserve">
-    <value>「重新開始」會在中轉上新建一個收件匣，之後每支手機都要重新加入。</value>
+    <value>「重新開始」會在中繼伺服器上新建一個收件匣，之後每支手機都要重新加入。</value>
   </data>
   <data name="lost" xml:space="preserve">
     <value>這台電腦上的手機閱讀設定遺失或無法讀取，因此已經連不上之前加入的手機。</value>
@@ -214,19 +214,19 @@
     <value>配對碼已過期。請換一組新的代碼再試。</value>
   </data>
   <data name="serviceFull" xml:space="preserve">
-    <value>中轉服務暫時已滿，請稍後再試。</value>
+    <value>中繼伺服器暫時已滿，請稍後再試。</value>
   </data>
   <data name="tooManyPhones" xml:space="preserve">
     <value>這台電腦加入的手機已達上限，請先移除一支。</value>
   </data>
   <data name="exists" xml:space="preserve">
-    <value>中轉上已經有這一項了，請再試一次。</value>
+    <value>中繼伺服器上已經有這一項了，請再試一次。</value>
   </data>
   <data name="upgrade" xml:space="preserve">
-    <value>中轉服務需要較新版本的 {name}。請更新 {name} 後再試。</value>
+    <value>中繼伺服器需要較新版本的 {name}。請更新 {name} 後再試。</value>
   </data>
   <data name="unavailable" xml:space="preserve">
-    <value>中轉服務暫時無法使用，或者網路中有其他裝置代替它作了回應。請稍後再試。</value>
+    <value>中繼伺服器暫時無法使用，或者網路中有其他裝置代替它作了回應。請稍後再試。</value>
   </data>
   <data name="rateLimitedWait" xml:space="preserve">
     <value>剛才的請求太多了，請 {0} 分鐘後再試。</value>
@@ -241,7 +241,7 @@
     <value>正在傳送到手機，請等它完成。</value>
   </data>
   <data name="intro" xml:space="preserve">
-    <value>把正在編輯的文件傳到手機上閱讀，收到後不連網也能看。文件在這台電腦上加密，中轉伺服器看不到內容。</value>
+    <value>把正在編輯的文件傳到手機上閱讀，收到後不連網也能看。文件在這台電腦上加密，中繼伺服器看不到內容。</value>
   </data>
   <data name="guide" xml:space="preserve">
     <value>使用說明（使用者指南）</value>
@@ -250,40 +250,40 @@
     <value>手機 {0} 已在手機上移除了這台電腦（或清除了資料），不再接收這台電腦傳送的文件。</value>
   </data>
   <data name="phoneSilent" xml:space="preserve">
-    <value>已 {0} 天沒有聯絡，可能已重設或解除安裝；不再使用可以移除。</value>
+    <value>已 {0} 天沒有連線，可能已重設或解除安裝；不再使用可以移除。</value>
   </data>
   <data name="getApp" xml:space="preserve">
-    <value>手機上還沒有 App？用手機掃這個碼，或開啟下面的網頁，下載 Android 版 Typeleaf Markdown。</value>
+    <value>手機上還沒有 App？用手機掃描這個 QR 碼，或開啟下面的網頁，下載 Android 版 Typeleaf Markdown。</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>中轉服務正在維護，請稍後再試。</value>
+    <value>中繼伺服器正在維護，請稍後再試。</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>中轉服務已停止為這台電腦的手機閱讀提供服務。如有疑問，請寫信到 admin@typeleaf.uk。</value>
+    <value>中繼伺服器已停止為這台電腦的手機閱讀提供服務。如有疑問，請寫信到 admin@typeleaf.uk。</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>傳送到手機</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>傳送到手機會經過一個中轉伺服器，把文件送到你的手機上。</value>
+    <value>傳送到手機會經過一個中繼伺服器，把文件送到你的手機上。</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
-    <value>每篇文件在這台電腦上加密後才送出；中轉只保存密文，直到你的手機取走，它看不到內容。不需要帳號：中轉只知道這台電腦和你的手機各是一串隨機編號。</value>
+    <value>每份文件在這台電腦上加密後才送出；中繼伺服器只保存密文，直到你的手機取走，它看不到內容。不需要帳號：中繼伺服器只知道這台電腦和你的手機各是一串隨機編號。</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>本軟體的免費額度：每篇最大 2 MB，同時最多 5 MB，保留 3 天，每天 20 篇。</value>
+    <value>本軟體的免費額度：每份最大 2 MB，同時最多 5 MB，保留 3 天，每天 20 份。</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>在你點「啟用」之前，不會向中轉傳送任何內容。之後可以在 設定 → 匯出 → 傳送到手機 裡關閉。</value>
+    <value>在你按下「啟用」之前，不會向中繼伺服器傳送任何內容。之後可以在 設定 → 匯出 → 傳送到手機 裡關閉。</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>啟用</value>
   </data>
   <data name="consentLater" xml:space="preserve">
-    <value>暫不</value>
+    <value>以後再說</value>
   </data>
   <data name="consentWho" xml:space="preserve">
-    <value>中轉由 Typeleaf 提供。Typeleaf 是本軟體的一個分支版本，已在微軟商店上架；在下面的額度內可以免費使用。</value>
+    <value>中繼伺服器由 Typeleaf 提供。Typeleaf 是本軟體的另一個版本，已在 Microsoft Store 上架；在下面的額度內可以免費使用。</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
     <value>這只是為了方便使用，不保證一直可用，也不保證可靠。以後會支援改用你自己的 WebDAV 儲存空間。</value>

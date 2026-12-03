@@ -133,7 +133,7 @@
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
-    <value>Sur le téléphone, ouvrez l'application de lecture et scannez ce code. Il fonctionne une seule fois, pendant 10 minutes, et se masque au bout d'une minute ; ne le capturez pas et ne le partagez pas.</value>
+    <value>Sur le téléphone, ouvrez l’application de lecture et scannez ce code. Il fonctionne une seule fois, pendant 10 minutes, et se masque au bout d’une minute ; n’en faites pas de capture d’écran et ne le partagez pas.</value>
   </data>
   <data name="hidden" xml:space="preserve">
     <value>Le code est masqué. Choisissez Nouveau code pour en afficher un autre.</value>
@@ -160,7 +160,7 @@
     <value>Le document est trop volumineux : {0} Mo au maximum.</value>
   </data>
   <data name="quota" xml:space="preserve">
-    <value>L'espace sur le relais est plein : attendez que les téléphones aient reçu les envois, ou quelques jours qu'ils expirent.</value>
+    <value>L’espace sur le relais est plein : attendez que les téléphones aient reçu les envois, ou quelques jours, le temps qu’ils expirent.</value>
   </data>
   <data name="rateLimited" xml:space="preserve">
     <value>Trop d'envois aujourd'hui : réessayez demain.</value>
@@ -190,7 +190,7 @@
     <value>Le téléphone est ajouté.</value>
   </data>
   <data name="codeFailed" xml:space="preserve">
-    <value>Le code a été mal saisi ou a expiré : il ne fonctionne plus. Obtenez un nouveau code et réessayez.</value>
+    <value>Le code a été mal saisi ou a expiré : il ne fonctionne plus. Demandez un nouveau code et réessayez.</value>
   </data>
   <data name="sending" xml:space="preserve">
     <value>Envoi vers le téléphone…</value>
@@ -208,7 +208,7 @@
     <value>Le retrait du téléphone n’est pas terminé ; il sera retenté au prochain envoi ou à la prochaine ouverture de Lecture sur téléphone.</value>
   </data>
   <data name="notJoined" xml:space="preserve">
-    <value>Aucun téléphone ne s’est joint en 10 minutes. Si le téléphone a affiché une erreur (trop de téléphones, par exemple), réglez-la sur le téléphone puis demandez un nouveau code.</value>
+    <value>Aucun téléphone ne s’est associé en 10 minutes. Si le téléphone a affiché une erreur (trop de téléphones, par exemple), réglez-la sur le téléphone puis demandez un nouveau code.</value>
   </data>
   <data name="codeExpired" xml:space="preserve">
     <value>Le code a expiré. Demandez un nouveau code et réessayez.</value>
@@ -235,13 +235,13 @@
     <value>Trop de demandes à l’instant. Patientez un peu et réessayez.</value>
   </data>
   <data name="busy" xml:space="preserve">
-    <value>Aucun code d’appairage n’est libre pour le moment. Réessayez dans un instant.</value>
+    <value>Aucun code d’association n’est libre pour le moment. Réessayez dans un instant.</value>
   </data>
   <data name="alreadySending" xml:space="preserve">
     <value>Envoi au téléphone déjà en cours. Attendez qu’il se termine.</value>
   </data>
   <data name="intro" xml:space="preserve">
-    <value>Envoyez le document que vous modifiez sur votre téléphone et lisez-le là-bas, même hors ligne une fois reçu. Les documents sont chiffrés sur ce PC : le relais ne peut pas les lire.</value>
+    <value>Envoyez sur votre téléphone le document que vous modifiez et lisez-le, même hors ligne une fois reçu. Les documents sont chiffrés sur ce PC : le relais ne peut pas les lire.</value>
   </data>
   <data name="guide" xml:space="preserve">
     <value>Comment ça marche (guide de l’utilisateur)</value>
@@ -253,13 +253,13 @@
     <value>Pas vu depuis {0} jours : peut-être réinitialisé ou désinstallé. Retirez-le s’il ne sert plus.</value>
   </data>
   <data name="getApp" xml:space="preserve">
-    <value>Pas encore d’app sur le téléphone ? Scannez ce code avec le téléphone, ou ouvrez la page ci-dessous, pour obtenir Typeleaf Markdown pour Android.</value>
+    <value>Pas encore l’application sur le téléphone ? Scannez ce code avec le téléphone, ou ouvrez la page ci-dessous, pour obtenir Typeleaf Markdown pour Android.</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>Le service relais est en maintenance. Réessayez plus tard.</value>
+    <value>Le relais est en maintenance. Réessayez plus tard.</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>Le service relais ne sert plus la lecture sur téléphone de ce PC. Si vous pensez que c’est une erreur, écrivez à admin@typeleaf.uk.</value>
+    <value>Le relais n’assure plus la lecture sur téléphone pour ce PC. Si vous pensez que c’est une erreur, écrivez à admin@typeleaf.uk.</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>Envoyer au téléphone</value>
@@ -271,7 +271,7 @@
     <value>Chaque document est chiffré sur ce PC avant d’en sortir ; le relais ne conserve que le texte chiffré jusqu’à ce que vos téléphones l’aient récupéré, et ne peut pas le lire. Aucun compte : le relais ne voit ce PC et vos téléphones que comme des numéros aléatoires.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Limites gratuites de cette application : jusqu’à 2 MB par document, 5 MB à la fois, conservation 3 jours, 20 documents par jour.</value>
+    <value>Limites gratuites de cette application : jusqu’à 2 Mo par document, 5 Mo à la fois, conservation 3 jours, 20 documents par jour.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
     <value>Rien n’est envoyé au relais tant que vous ne l’activez pas. Paramètres &gt; Exporter &gt; Envoyer au téléphone permet de le masquer à nouveau.</value>

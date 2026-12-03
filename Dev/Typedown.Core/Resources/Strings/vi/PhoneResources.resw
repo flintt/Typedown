@@ -136,7 +136,7 @@
     <value>Trên điện thoại, mở ứng dụng đọc và quét mã này. Mã chỉ dùng được một lần trong 10 phút và tự ẩn sau một phút; đừng chụp màn hình hay chia sẻ mã.</value>
   </data>
   <data name="hidden" xml:space="preserve">
-    <value>Mã đã bị ẩn. Chọn Mã mới để hiện mã khác.</value>
+    <value>Mã đã bị ẩn. Chọn “Mã mới” để hiện mã khác.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Chưa có điện thoại nào.</value>
@@ -145,7 +145,7 @@
     <value>Điện thoại: {0}</value>
   </data>
   <data name="phone" xml:space="preserve">
-    <value>Điện thoại {0}, lần cuối thấy {1}</value>
+    <value>Điện thoại {0}, kết nối lần cuối {1}</value>
   </data>
   <data name="remove" xml:space="preserve">
     <value>Gỡ bỏ</value>
@@ -166,7 +166,7 @@
     <value>Hôm nay đã gửi quá nhiều: hãy thử lại vào ngày mai.</value>
   </data>
   <data name="unauthorized" xml:space="preserve">
-    <value>Đăng ký của PC này trên máy chuyển tiếp không còn hợp lệ. Hãy bắt đầu lại trong Đọc trên điện thoại.</value>
+    <value>Đăng ký của máy tính này trên máy chuyển tiếp không còn hợp lệ. Hãy bắt đầu lại trong Đọc trên điện thoại.</value>
   </data>
   <data name="relayError" xml:space="preserve">
     <value>Máy chuyển tiếp trả lời: {0}</value>
@@ -202,7 +202,7 @@
     <value>“Bắt đầu lại” sẽ mở một hộp thư mới trên máy chuyển tiếp; sau đó phải thêm lại từng điện thoại.</value>
   </data>
   <data name="lost" xml:space="preserve">
-    <value>Cài đặt đọc trên điện thoại của PC này bị mất hoặc không đọc được, nên nó không còn liên lạc được với các điện thoại đã thêm trước đó.</value>
+    <value>Cài đặt Đọc trên điện thoại của máy tính này bị mất hoặc không đọc được, nên máy tính không còn liên lạc được với các điện thoại đã thêm trước đó.</value>
   </data>
   <data name="removePending" xml:space="preserve">
     <value>Việc gỡ điện thoại chưa xong; sẽ thử lại vào lần gửi tiếp theo hoặc khi mở Đọc trên điện thoại.</value>
@@ -217,7 +217,7 @@
     <value>Máy chuyển tiếp hiện đã đầy. Hãy thử lại sau.</value>
   </data>
   <data name="tooManyPhones" xml:space="preserve">
-    <value>PC này đã có số điện thoại tối đa. Hãy gỡ bớt một chiếc trước.</value>
+    <value>Máy tính này đã có số điện thoại tối đa. Hãy gỡ bớt một chiếc trước.</value>
   </data>
   <data name="exists" xml:space="preserve">
     <value>Máy chuyển tiếp đã có mục này. Hãy thử lại.</value>
@@ -235,16 +235,16 @@
     <value>Vừa có quá nhiều yêu cầu. Hãy đợi một lúc rồi thử lại.</value>
   </data>
   <data name="busy" xml:space="preserve">
-    <value>Hiện không có mã ghép đôi nào trống. Hãy thử lại sau giây lát.</value>
+    <value>Hiện không có mã ghép nối nào trống. Hãy thử lại sau giây lát.</value>
   </data>
   <data name="alreadySending" xml:space="preserve">
     <value>Đang gửi tới điện thoại. Hãy đợi gửi xong.</value>
   </data>
   <data name="intro" xml:space="preserve">
-    <value>Gửi tài liệu đang chỉnh sửa sang điện thoại để đọc, đã nhận thì đọc được cả khi không có mạng. Tài liệu được mã hóa trên máy tính này: máy chủ trung chuyển không đọc được nội dung.</value>
+    <value>Gửi tài liệu đang chỉnh sửa sang điện thoại để đọc; sau khi nhận, có thể đọc cả khi không có mạng. Tài liệu được mã hóa trên máy tính này: máy chuyển tiếp không đọc được nội dung.</value>
   </data>
   <data name="guide" xml:space="preserve">
-    <value>Cách sử dụng (hướng dẫn sử dụng)</value>
+    <value>Cách hoạt động (hướng dẫn sử dụng)</value>
   </data>
   <data name="phoneGone" xml:space="preserve">
     <value>Điện thoại {0} đã gỡ máy tính này (trên điện thoại hoặc do xóa dữ liệu). Điện thoại không còn nhận tài liệu từ máy tính này.</value>
@@ -256,10 +256,10 @@
     <value>Điện thoại chưa có ứng dụng? Quét mã này bằng điện thoại hoặc mở trang bên dưới để tải Typeleaf Markdown cho Android.</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>Dịch vụ chuyển tiếp đang bảo trì. Vui lòng thử lại sau.</value>
+    <value>Máy chuyển tiếp đang bảo trì. Vui lòng thử lại sau.</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>Dịch vụ chuyển tiếp đã ngừng phục vụ việc đọc trên điện thoại cho máy tính này. Nếu bạn nghĩ đây là nhầm lẫn, hãy viết tới admin@typeleaf.uk.</value>
+    <value>Máy chuyển tiếp đã ngừng phục vụ tính năng Đọc trên điện thoại cho máy tính này. Nếu bạn nghĩ đây là nhầm lẫn, hãy viết tới admin@typeleaf.uk.</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>Gửi sang điện thoại</value>
@@ -271,7 +271,7 @@
     <value>Mỗi tài liệu được mã hóa trên máy tính này trước khi gửi đi; máy chuyển tiếp chỉ giữ bản mã cho đến khi điện thoại của bạn nhận được và không đọc được nội dung. Không cần tài khoản: máy chuyển tiếp chỉ thấy máy tính này và điện thoại của bạn dưới dạng các số ngẫu nhiên.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Giới hạn miễn phí của ứng dụng này: tối đa 2 MB mỗi tài liệu, 5 MB mỗi lần, lưu 3 ngày, 20 tài liệu mỗi ngày.</value>
+    <value>Giới hạn miễn phí của ứng dụng này: tối đa 2 MB mỗi tài liệu, 5 MB cùng lúc, lưu 3 ngày, 20 tài liệu mỗi ngày.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
     <value>Không có gì được gửi tới máy chuyển tiếp cho đến khi bạn bật tính năng này. Có thể ẩn lại trong Cài đặt &gt; Xuất &gt; Gửi sang điện thoại.</value>
@@ -286,7 +286,7 @@
     <value>Gửi sang điện thoại</value>
   </data>
   <data name="consentWho" xml:space="preserve">
-    <value>Máy chuyển tiếp do Typeleaf vận hành, đây là một phiên bản của ứng dụng này được phát hành trên Microsoft Store; bạn được dùng miễn phí trong các giới hạn bên dưới.</value>
+    <value>Máy chuyển tiếp do Typeleaf vận hành – một phiên bản của ứng dụng này được phát hành trên Microsoft Store; bạn được dùng miễn phí trong các giới hạn bên dưới.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
     <value>Tính năng này chỉ nhằm mang lại sự tiện lợi: có thể không phải lúc nào cũng hoạt động và độ tin cậy không được đảm bảo. Dự kiến sẽ hỗ trợ dùng bộ lưu trữ WebDAV của riêng bạn thay thế.</value>

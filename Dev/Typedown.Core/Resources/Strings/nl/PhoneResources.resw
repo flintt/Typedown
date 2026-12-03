@@ -205,7 +205,7 @@
     <value>De instellingen voor lezen op de telefoon ontbreken op deze pc of zijn onleesbaar, dus de eerder toegevoegde telefoons zijn niet meer bereikbaar.</value>
   </data>
   <data name="removePending" xml:space="preserve">
-    <value>Het verwijderen van de telefoon is niet voltooid; het wordt opnieuw geprobeerd wanneer u de volgende keer verstuurt of Lezen op telefoon opent.</value>
+    <value>Het verwijderen van de telefoon is niet voltooid; het wordt opnieuw geprobeerd wanneer je de volgende keer verstuurt of Lezen op telefoon opent.</value>
   </data>
   <data name="notJoined" xml:space="preserve">
     <value>Binnen 10 minuten is geen telefoon toegevoegd. Als de telefoon een fout toonde (bijvoorbeeld te veel telefoons), los die daar op en vraag een nieuwe code.</value>
@@ -256,16 +256,16 @@
     <value>Nog geen app op je telefoon? Scan deze code met je telefoon of open de pagina hieronder om Typeleaf Markdown voor Android te krijgen.</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>De doorgeefdienst is in onderhoud. Probeer het later opnieuw.</value>
+    <value>De relay is in onderhoud. Probeer het later opnieuw.</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>De doorgeefdienst bedient het lezen op de telefoon voor deze pc niet meer. Denk je dat dit een vergissing is, schrijf dan naar admin@typeleaf.uk.</value>
+    <value>De relay ondersteunt lezen op telefoon voor deze pc niet meer. Denk je dat dit een vergissing is, schrijf dan naar admin@typeleaf.uk.</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>Naar telefoon sturen</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Naar telefoon sturen stuurt je documenten via een relayserver naar je telefoon.</value>
+    <value>Naar telefoon sturen brengt je documenten via een relayserver naar je telefoon.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Elk document wordt op deze pc versleuteld voordat het vertrekt; de relay bewaart alleen de versleutelde tekst tot je telefoons die hebben opgehaald, en kan hem niet lezen. Er is geen account: de relay ziet deze pc en je telefoons alleen als willekeurige nummers.</value>

@@ -154,7 +154,7 @@
     <value>„{0}“ gesendet ({1} KB). Ziehen Sie auf dem Handy nach unten, um es abzurufen.</value>
   </data>
   <data name="skipped" xml:space="preserve">
-    <value>{0} lokale Bilder wurden weggelassen (fehlen oder zu groß).</value>
+    <value>{0} lokale Bilder wurden weggelassen (fehlend oder zu groß).</value>
   </data>
   <data name="tooLarge" xml:space="preserve">
     <value>Das Dokument ist zu groß: höchstens {0} MB.</value>
@@ -184,16 +184,16 @@
     <value>Kein Scannen möglich? Kopplungscode verwenden</value>
   </data>
   <data name="codeHint" xml:space="preserve">
-    <value>Wähle auf dem Telefon „Kopplungscode eingeben“ und gib den Code unten ein. Er gilt einmal für 10 Minuten; lass dieses Fenster offen, bis das Telefon hinzugefügt ist.</value>
+    <value>Wählen Sie auf dem Handy „Kopplungscode eingeben“ und geben Sie den Code unten ein. Er gilt einmal für 10 Minuten; lassen Sie dieses Fenster offen, bis das Handy hinzugefügt ist.</value>
   </data>
   <data name="codeDone" xml:space="preserve">
-    <value>Das Telefon ist hinzugefügt.</value>
+    <value>Das Handy wurde hinzugefügt.</value>
   </data>
   <data name="codeFailed" xml:space="preserve">
     <value>Der Code wurde falsch eingegeben oder ist abgelaufen und gilt nicht mehr. Holen Sie sich einen neuen Code und versuchen Sie es erneut.</value>
   </data>
   <data name="sending" xml:space="preserve">
-    <value>Wird an das Telefon gesendet…</value>
+    <value>Wird an das Handy gesendet…</value>
   </data>
   <data name="startOver" xml:space="preserve">
     <value>Neu beginnen</value>
@@ -241,13 +241,13 @@
     <value>Es wird bereits an das Handy gesendet. Warten Sie, bis es fertig ist.</value>
   </data>
   <data name="intro" xml:space="preserve">
-    <value>Senden Sie das Dokument, das Sie bearbeiten, an Ihr Telefon und lesen Sie es dort, nach dem Empfang auch offline. Dokumente werden auf diesem PC verschlüsselt: Der Relay-Server kann sie nicht lesen.</value>
+    <value>Senden Sie das Dokument, das Sie bearbeiten, an Ihr Handy und lesen Sie es dort, nach dem Empfang auch offline. Dokumente werden auf diesem PC verschlüsselt: Das Relay kann sie nicht lesen.</value>
   </data>
   <data name="guide" xml:space="preserve">
     <value>So funktioniert es (Benutzerhandbuch)</value>
   </data>
   <data name="phoneGone" xml:space="preserve">
-    <value>Das Telefon {0} hat diesen PC entfernt (auf dem Telefon oder durch Löschen seiner Daten). Es empfängt nichts mehr von diesem PC.</value>
+    <value>Das Handy {0} hat diesen PC entfernt (auf dem Handy oder durch Löschen seiner Daten). Es empfängt nichts mehr von diesem PC.</value>
   </data>
   <data name="phoneSilent" xml:space="preserve">
     <value>Seit {0} Tagen nicht gesehen: vielleicht zurückgesetzt oder deinstalliert. Entfernen Sie es, wenn es nicht mehr benutzt wird.</value>
@@ -256,10 +256,10 @@
     <value>Noch keine App auf dem Handy? Scannen Sie diesen Code mit dem Handy oder öffnen Sie die Seite unten, um Typeleaf Markdown für Android zu laden.</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>Der Relay-Dienst wird gerade gewartet. Bitte versuchen Sie es später erneut.</value>
+    <value>Das Relay wird gerade gewartet. Bitte versuchen Sie es später erneut.</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>Der Relay-Dienst bedient das Lesen auf dem Handy für diesen PC nicht mehr. Bei Fragen schreiben Sie an admin@typeleaf.uk.</value>
+    <value>Das Relay stellt das Lesen auf dem Handy für diesen PC nicht mehr bereit. Wenn Sie glauben, dass dies ein Fehler ist, schreiben Sie an admin@typeleaf.uk.</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>An Handy senden</value>
@@ -271,7 +271,7 @@
     <value>Jedes Dokument wird auf diesem PC verschlüsselt, bevor es ihn verlässt; das Relay speichert nur den verschlüsselten Text, bis Ihre Handys ihn abgeholt haben, und kann ihn nicht lesen. Es gibt kein Konto: Das Relay kennt diesen PC und Ihre Handys nur als Zufallsnummern.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Kostenlose Grenzen dieser App: bis zu 2 MB pro Dokument, 5 MB gleichzeitig, 3 Tage gespeichert, 20 Dokumente pro Tag.</value>
+    <value>Kostenlose Limits dieser App: bis zu 2 MB pro Dokument, 5 MB gleichzeitig, 3 Tage gespeichert, 20 Dokumente pro Tag.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
     <value>Bevor Sie die Funktion einschalten, wird nichts an das Relay gesendet. Unter Einstellungen &gt; Exportieren &gt; An Handy senden können Sie sie wieder ausblenden.</value>
@@ -286,7 +286,7 @@
     <value>An Handy senden</value>
   </data>
   <data name="consentWho" xml:space="preserve">
-    <value>Das Relay wird von Typeleaf betrieben, einer im Microsoft Store veröffentlichten Version dieser App; innerhalb der folgenden Grenzen ist die Nutzung kostenlos.</value>
+    <value>Das Relay wird von Typeleaf betrieben, einer im Microsoft Store veröffentlichten Version dieser App; innerhalb der folgenden Limits ist die Nutzung kostenlos.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
     <value>Es wird nur als Komfortfunktion angeboten: Es ist möglicherweise nicht immer verfügbar, und seine Zuverlässigkeit wird nicht garantiert. Geplant ist, dass Sie stattdessen Ihren eigenen WebDAV-Speicher verwenden können.</value>

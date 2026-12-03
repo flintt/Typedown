@@ -133,7 +133,7 @@
     <value>Aceptar</value>
   </data>
   <data name="scan" xml:space="preserve">
-    <value>En el teléfono, abre la aplicación de lectura y escanea este código. Funciona una sola vez, durante 10 minutos, y se oculta al cabo de un minuto; no le hagas captura ni lo compartas.</value>
+    <value>En el teléfono, abre la aplicación de lectura y escanea este código. Funciona una sola vez, durante 10 minutos, y se oculta al cabo de un minuto; no le hagas una captura de pantalla ni lo compartas.</value>
   </data>
   <data name="hidden" xml:space="preserve">
     <value>El código está oculto. Elige Código nuevo para mostrar otro.</value>
@@ -235,13 +235,13 @@
     <value>Demasiadas solicitudes ahora mismo. Espera un rato y vuelve a intentarlo.</value>
   </data>
   <data name="busy" xml:space="preserve">
-    <value>No hay ningún código de emparejamiento libre ahora mismo. Vuelve a intentarlo en un momento.</value>
+    <value>No hay ningún código de vinculación libre ahora mismo. Vuelve a intentarlo en un momento.</value>
   </data>
   <data name="alreadySending" xml:space="preserve">
     <value>Ya se está enviando al teléfono. Espera a que termine.</value>
   </data>
   <data name="intro" xml:space="preserve">
-    <value>Envía el documento que estás editando a tu teléfono y léelo allí, sin conexión una vez recibido. Los documentos se cifran en este PC: el servidor de retransmisión no puede leerlos.</value>
+    <value>Envía el documento que estás editando a tu teléfono y léelo allí, sin conexión una vez recibido. Los documentos se cifran en este PC: el relé no puede leerlos.</value>
   </data>
   <data name="guide" xml:space="preserve">
     <value>Cómo funciona (guía de usuario)</value>
@@ -256,10 +256,10 @@
     <value>¿Aún no tienes la app en el teléfono? Escanea este código con el teléfono o abre la página de abajo para obtener Typeleaf Markdown para Android.</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>El servicio de retransmisión está en mantenimiento. Inténtalo más tarde.</value>
+    <value>El relé está en mantenimiento. Vuelve a intentarlo más tarde.</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>El servicio de retransmisión ha dejado de atender la lectura en el teléfono de este PC. Si crees que es un error, escribe a admin@typeleaf.uk.</value>
+    <value>El relé ha dejado de atender la lectura en el teléfono de este PC. Si crees que es un error, escribe a admin@typeleaf.uk.</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>Enviar al teléfono</value>

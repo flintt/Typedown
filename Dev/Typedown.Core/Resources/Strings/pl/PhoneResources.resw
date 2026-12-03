@@ -133,7 +133,7 @@
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
-    <value>Na telefonie otwórz aplikację do czytania i zeskanuj ten kod. Działa jeden raz przez 10 minut i znika po minucie; nie rób jego zrzutu ekranu i nikomu go nie wysyłaj.</value>
+    <value>Na telefonie otwórz aplikację do czytania i zeskanuj ten kod. Działa jeden raz przez 10 minut i znika po minucie; nie rób mu zrzutu ekranu i nikomu go nie wysyłaj.</value>
   </data>
   <data name="hidden" xml:space="preserve">
     <value>Kod jest ukryty. Wybierz Nowy kod, aby pokazać kolejny.</value>
@@ -166,7 +166,7 @@
     <value>Za dużo wysyłek dzisiaj: spróbuj ponownie jutro.</value>
   </data>
   <data name="unauthorized" xml:space="preserve">
-    <value>Rejestracja tego komputera na przekaźniku jest już nieważna. Zacznij od nowa w Czytaniu na telefonie.</value>
+    <value>Rejestracja tego komputera na przekaźniku jest już nieważna. Zacznij od nowa w oknie Czytanie na telefonie.</value>
   </data>
   <data name="relayError" xml:space="preserve">
     <value>Przekaźnik odpowiedział: {0}</value>
@@ -202,10 +202,10 @@
     <value>„Zacznij od nowa” otwiera nową skrzynkę na przekaźniku; potem każdy telefon trzeba dodać ponownie.</value>
   </data>
   <data name="lost" xml:space="preserve">
-    <value>Ustawień czytania na telefonie na tym komputerze brakuje lub nie da się ich odczytać, więc nie dociera on już do dodanych wcześniej telefonów.</value>
+    <value>Ustawień czytania na telefonie na tym komputerze brakuje lub nie da się ich odczytać, więc komputer nie może już połączyć się z dodanymi wcześniej telefonami.</value>
   </data>
   <data name="removePending" xml:space="preserve">
-    <value>Usuwanie telefonu nie zostało dokończone; zostanie ponowione przy następnym wysyłaniu lub otwarciu Czytania na telefonie.</value>
+    <value>Usuwanie telefonu nie zostało dokończone; zostanie ponowione przy następnym wysyłaniu lub otwarciu okna Czytanie na telefonie.</value>
   </data>
   <data name="notJoined" xml:space="preserve">
     <value>Żaden telefon nie dołączył w ciągu 10 minut. Jeśli telefon pokazał błąd (na przykład za dużo telefonów), rozwiąż go na telefonie i pobierz nowy kod.</value>
@@ -241,7 +241,7 @@
     <value>Wysyłanie na telefon już trwa. Poczekaj, aż się zakończy.</value>
   </data>
   <data name="intro" xml:space="preserve">
-    <value>Wyślij edytowany dokument na telefon i czytaj go tam, po odebraniu także offline. Dokumenty są szyfrowane na tym komputerze: serwer pośredniczący nie może ich odczytać.</value>
+    <value>Wyślij edytowany dokument na telefon i czytaj go tam, po odebraniu także offline. Dokumenty są szyfrowane na tym komputerze: przekaźnik nie może ich odczytać.</value>
   </data>
   <data name="guide" xml:space="preserve">
     <value>Jak to działa (podręcznik użytkownika)</value>
@@ -256,10 +256,10 @@
     <value>Nie masz jeszcze aplikacji w telefonie? Zeskanuj ten kod telefonem lub otwórz stronę poniżej, aby pobrać Typeleaf Markdown na Androida.</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>Usługa przekaźnika jest w trakcie konserwacji. Spróbuj ponownie później.</value>
+    <value>Przekaźnik jest w trakcie konserwacji. Spróbuj ponownie później.</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>Usługa przekaźnika przestała obsługiwać czytanie w telefonie dla tego komputera. Jeśli to pomyłka, napisz na admin@typeleaf.uk.</value>
+    <value>Przekaźnik przestał obsługiwać czytanie na telefonie dla tego komputera. Jeśli uważasz, że to pomyłka, napisz na admin@typeleaf.uk.</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>Wyślij na telefon</value>
@@ -274,7 +274,7 @@
     <value>Bezpłatne limity tej aplikacji: do 2 MB na dokument, 5 MB naraz, przechowywanie przez 3 dni, 20 dokumentów dziennie.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Nic nie jest wysyłane do przekaźnika, dopóki tego nie włączysz. W Ustawienia &gt; Eksport &gt; Wyślij na telefon możesz to ponownie ukryć.</value>
+    <value>Nic nie jest wysyłane do przekaźnika, dopóki tego nie włączysz. W menu Ustawienia &gt; Eksport &gt; Wyślij na telefon możesz to ponownie ukryć.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Włącz</value>

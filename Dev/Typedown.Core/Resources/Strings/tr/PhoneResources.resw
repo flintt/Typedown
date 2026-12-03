@@ -133,7 +133,7 @@
     <value>Tamam</value>
   </data>
   <data name="scan" xml:space="preserve">
-    <value>Telefonda okuma uygulamasını açın ve bu kodu tarayın. Kod 10 dakika boyunca yalnızca bir kez çalışır ve bir dakika sonra gizlenir; ekran görüntüsünü almayın, kimseyle paylaşmayın.</value>
+    <value>Telefonda okuyucu uygulamayı açın ve bu kodu tarayın. Kod 10 dakika boyunca yalnızca bir kez çalışır ve bir dakika sonra gizlenir; ekran görüntüsünü almayın, kimseyle paylaşmayın.</value>
   </data>
   <data name="hidden" xml:space="preserve">
     <value>Kod gizlendi. Başka bir kod göstermek için Yeni kod'u seçin.</value>
@@ -202,13 +202,13 @@
     <value>“Baştan başla” aktarıcıda yeni bir gelen kutusu açar; ardından her telefonun yeniden eklenmesi gerekir.</value>
   </data>
   <data name="lost" xml:space="preserve">
-    <value>Bu bilgisayardaki telefonda okuma ayarları eksik ya da okunamıyor; bu yüzden daha önce eklenen telefonlara artık ulaşamıyor.</value>
+    <value>Bu bilgisayardaki Telefonda okuma ayarları eksik ya da okunamıyor; bu nedenle daha önce eklenen telefonlara artık ulaşılamıyor.</value>
   </data>
   <data name="removePending" xml:space="preserve">
     <value>Telefonu kaldırma işlemi tamamlanmadı; bir sonraki gönderişte veya Telefonda okuma açıldığında yeniden denenecek.</value>
   </data>
   <data name="notJoined" xml:space="preserve">
-    <value>10 dakika içinde hiçbir telefon katılmadı. Telefon bir hata gösterdiyse (örneğin çok fazla telefon), orada giderip yeni bir kod alın.</value>
+    <value>10 dakika içinde hiçbir telefon katılmadı. Telefon bir hata gösterdiyse (örneğin çok fazla telefon), sorunu telefonda giderip yeni bir kod alın.</value>
   </data>
   <data name="codeExpired" xml:space="preserve">
     <value>Kodun süresi doldu. Yeni bir kod alıp yeniden deneyin.</value>
@@ -217,7 +217,7 @@
     <value>Aktarıcı şu anda dolu. Daha sonra yeniden deneyin.</value>
   </data>
   <data name="tooManyPhones" xml:space="preserve">
-    <value>Bu bilgisayar zaten ekleyebileceği en fazla telefona sahip. Önce birini kaldırın.</value>
+    <value>Bu bilgisayara eklenebilecek telefon sayısı sınırına ulaşıldı. Önce birini kaldırın.</value>
   </data>
   <data name="exists" xml:space="preserve">
     <value>Aktarıcıda bu zaten var. Yeniden deneyin.</value>
@@ -241,7 +241,7 @@
     <value>Telefona zaten gönderiliyor. Bitmesini bekleyin.</value>
   </data>
   <data name="intro" xml:space="preserve">
-    <value>Düzenlediğiniz belgeyi telefonunuza gönderip orada okuyun; alındıktan sonra çevrimdışı da okunur. Belgeler bu bilgisayarda şifrelenir: aktarma sunucusu içeriği okuyamaz.</value>
+    <value>Düzenlediğiniz belgeyi telefonunuza gönderip orada okuyun; alındıktan sonra çevrimdışı da okunur. Belgeler bu bilgisayarda şifrelenir: aktarıcı içeriği okuyamaz.</value>
   </data>
   <data name="guide" xml:space="preserve">
     <value>Nasıl çalışır (kullanım kılavuzu)</value>
@@ -256,16 +256,16 @@
     <value>Telefonda henüz uygulama yok mu? Bu kodu telefonla tarayın ya da aşağıdaki sayfayı açarak Android için Typeleaf Markdown'ı edinin.</value>
   </data>
   <data name="maintenance" xml:space="preserve">
-    <value>Aktarma hizmeti bakımda. Lütfen daha sonra yeniden deneyin.</value>
+    <value>Aktarıcı bakımda. Lütfen daha sonra yeniden deneyin.</value>
   </data>
   <data name="blocked" xml:space="preserve">
-    <value>Aktarma hizmeti bu bilgisayarın telefonda okumasına hizmet vermeyi durdurdu. Bir hata olduğunu düşünüyorsanız admin@typeleaf.uk adresine yazın.</value>
+    <value>Aktarıcı, bu bilgisayar için Telefonda okuma hizmetini durdurdu. Bir hata olduğunu düşünüyorsanız admin@typeleaf.uk adresine yazın.</value>
   </data>
   <data name="consentTitle" xml:space="preserve">
     <value>Telefona gönder</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Telefona gönder, belgelerinizi bir aktarıcı sunucu üzerinden telefonunuza iletir.</value>
+    <value>Telefona gönder özelliği, belgelerinizi bir aktarıcı sunucu üzerinden telefonunuza iletir.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Her belge bu bilgisayardan çıkmadan önce şifrelenir; aktarıcı yalnızca şifreli metni telefonlarınız alana kadar tutar ve içeriği okuyamaz. Hesap gerekmez: aktarıcı bu bilgisayarı ve telefonlarınızı yalnızca rastgele numaralar olarak görür.</value>
