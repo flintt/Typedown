@@ -3247,7 +3247,9 @@ internal static partial class Program
     /// <summary>Why the last InvokeMenuBarItem did not invoke its item ("disabled", "not found"), or null when it did.</summary>
     private static string? lastMenuBarItemSkipped;
 
-    private static async Task InvokeMenuBarItem(IntPtr window, string automationId, bool escapeAfter = true)
+    /// <param name="submenu">The automation id of the submenu holding the item (Edit > Marks): opened first, its items exist
+    /// only once it is.</param>
+    private static async Task InvokeMenuBarItem(IntPtr window, string automationId, bool escapeAfter = true, string? submenu = null)
     {
         var invoked = false;
         lastMenuBarItemSkipped = null;
@@ -3265,6 +3267,15 @@ internal static partial class Program
                 if (!top.TryGetCurrentPattern(System.Windows.Automation.ExpandCollapsePattern.Pattern, out var topPattern)) continue;
                 ((System.Windows.Automation.ExpandCollapsePattern)topPattern).Expand();
                 await Task.Delay(400);
+                if (submenu != null)
+                {
+                    var sub = Deep.First(root, new System.Windows.Automation.PropertyCondition(System.Windows.Automation.AutomationElement.AutomationIdProperty, submenu));
+                    if (sub != null && sub.TryGetCurrentPattern(System.Windows.Automation.ExpandCollapsePattern.Pattern, out var subPattern))
+                    {
+                        ((System.Windows.Automation.ExpandCollapsePattern)subPattern).Expand();
+                        await Task.Delay(400);
+                    }
+                }
                 var item = Deep.First(root, new System.Windows.Automation.PropertyCondition(System.Windows.Automation.AutomationElement.AutomationIdProperty, automationId));
                 if (item == null)
                 {

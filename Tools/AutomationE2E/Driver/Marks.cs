@@ -208,7 +208,8 @@ internal static partial class Program
             await Task.Delay(800);
 
             // Edit > Marks > Clear marks in this document, by the real menu: none, and none after reopening.
-            await InvokeMenuBarItem(window, "ClearMarksItem");
+            await InvokeMenuBarItem(window, "ClearMarksItem", submenu: "MarksMenu");
+            notes.Add($"Edit > Marks > Clear: {lastMenuBarItemSkipped ?? "invoked"}");
             await Eventually(async () => (await MarkTexts()).Length == 0, 3000);
             shown = await Shown();
             Check(((JArray)shown["marks"]!).Count == 0 && ((JArray)shown["ribbons"]!).Count == 0, "Edit > Marks > Clear: no marks, no ribbons");
