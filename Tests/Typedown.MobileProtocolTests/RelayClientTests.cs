@@ -57,7 +57,9 @@ public class RelayClientTests
         Assert.AreEqual("http_502", await Code(() => Client(HttpStatusCode.BadGateway, "<html>Bad gateway</html>").Devices("i", "t")));
         Assert.AreEqual("http_403", await Code(() => Client(HttpStatusCode.Forbidden, "{\"error\":{\"nested\":1}}", "application/json").Devices("i", "t")));
         Assert.AreEqual("revoked", await Code(() => Client(HttpStatusCode.Unauthorized, "{\"error\":\"revoked\"}", "application/json").Devices("i", "t")));
-        try { await Client((HttpStatusCode)429, "{\"error\":\"rate_limited\",\"retry_after\":60}", "application/json").NewCode("i", "t"); Assert.Fail(); }
+        // An inbox id of its own (26 letters): the client holds a refused inbox for the wait asked, 60 s, shared by every
+        // client in the process - and an id it cannot read is held as "pair", which then held the pairing test after it.
+        try { await Client((HttpStatusCode)429, "{\"error\":\"rate_limited\",\"retry_after\":60}", "application/json").NewCode("heldheldheldheldheldheld22", "t"); Assert.Fail(); }
         catch (RelayException e) { Assert.AreEqual(60, (int)e.Detail!["retry_after"]!); }
     }
 

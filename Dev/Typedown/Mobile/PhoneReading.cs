@@ -304,7 +304,9 @@ namespace Typedown.Mobile
                 var shipped = Path.Combine(AppContext.BaseDirectory, "Resources", "Guide");
                 var name = PhonePage(language, f => File.Exists(Path.Combine(shipped, f)));
                 var page = Path.Combine(Path.GetDirectoryName(guidePath)!, name);
-                if (File.Exists(Path.Combine(shipped, name))) File.Copy(Path.Combine(shipped, name), page, overwrite: true);
+                // Branded as the guide is: the pages say Typedown, an edition's copy its own name (Typeleaf's said
+                // "open Typedown", 2026-12-03).
+                if (File.Exists(Path.Combine(shipped, name))) UserGuide.CopyBranded(Path.Combine(shipped, name), page);
                 await app.FileViewModel.OpenFile(File.Exists(page) ? page : guidePath);
             }
             catch (Exception ex)
@@ -785,7 +787,9 @@ namespace Typedown.Mobile
                         var codeTask = relay.NewCode(inbox.Id, inbox.Token, closing.Token);
                         var devicesTask = DevicesPanelAsync(app, relay, inbox, KeyChanged, closing.Token);
                         var (code, _) = await codeTask;
-                        var qr = PairingQr.Encode(QrPayload(inbox, code));
+                        // The compact form for the default relay (a sparser QR code, protocol §7.1); the JSON one otherwise.
+                        var payload = QrPayload(inbox, code);
+                        var qr = PairingQr.EncodeCompact(payload, RelayClient.DefaultUri.ToString()) ?? PairingQr.Encode(payload);
                         image.Source = await BitmapAsync(QrImage.Png(qr, 8));
                         ring.IsActive = false;
                         ring.Visibility = Visibility.Collapsed;

@@ -159,6 +159,17 @@
    },
    "text": "typeleaf-pair:1:eyJsb2NrIjp7ImN0IjoiS3RjdlJ1dkFWRkVrb25iSFNCMDdRZUo3R0ZqU1JrOENGMlByeFJ1Y0tVYmgtVG0zdjJQUVZxYWxJNGFWeXNRbDcta0ZGdEF4bVNNTkRSWGgxSlB4ZWhxSFNKZGNJSTlaT091RXRHcUNFeWJCLUI3SDluZnZkY2w0eFp4U2gtRU1XSnNndU1mY2NZTHZxTkwyNDRNVnNnLVhHYTdGZ21sVGMwbmI3V0Y1U1RBUDh3M3E4MzU4TVFRN0JFR3hpXzQ4SzE3OW5falpmUmo3ajhzSmZrZ29SRDdwYjZhUE5rRjR2OFdtM2FKOTJvRk55UWJPV3UxUk5uMEQ2Y3BmbDhpYXUwLVRtdWxZRlM1Mk5FZGRMY3lHbVJmSkNidkZ2TFZldHp5VlItMWhPRFZrR0IwQktDOXVTbWdLSjB6Q1BQR0pwd1diM3pad1AzRjVDSWpIQ0FGX2Z6bHJObTN2emJYSXFUeFNpRTJzIiwia2RmIjoiYXJnb24yaWQiLCJtIjo2NTUzNiwibm9uY2UiOiJwTEJ3eTVOOHlnQlplVXNqIiwicCI6MSwic2FsdCI6IjZsSkVuQ3paY1YwYm96WG11eXR1bVEiLCJ0IjozfX0"
   },
+  "relay_compact_payload": {
+   "code": "krhfpwopjyohx6nuhgllyh5ow4",
+   "inbox": "wrhuhjozmecm56ralgivxwoxb4",
+   "key": "Hh5hWkewEuycTI2XMazn_AEpa9V_WZPwjfBQZE74lZw",
+   "kid": "fia35ashdmz2k42vj6622z7rdy",
+   "name": "DESKTOP-A5J02C2 TYPEDOWN",
+   "t": "relay",
+   "url": "https://send.typeleaf.uk/",
+   "v": 1
+  },
+  "relay_compact_text": "TLP2:R:WRHUHJOZMECM56RALGIVXWOXB4:FIA35ASHDMZ2K42VJ6622Z7RDY:DYPGCWSHWAJOZHCMRWLTDLHH7QAEUWXVL7LGJ7BDPQKBSE56EVTQ:KRHFPWOPJYOHX6NUHGLLYH5OW4:DESKTOP-A5J02C2 TYPEDOWN",
   "relay_payload": {
    "code": "krhfpwopjyohx6nuhgllyh5ow4",
    "inbox": "wrhuhjozmecm56ralgivxwoxb4",

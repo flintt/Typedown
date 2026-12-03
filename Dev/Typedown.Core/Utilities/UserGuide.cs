@@ -37,6 +37,9 @@ namespace Typedown.Core.Utilities
             return target;
         }
 
+        /// <summary>A guide page shipped beside the guide, copied as the guide is: the app's name where it says Typedown.</summary>
+        public static void CopyBranded(string source, string target) => File.WriteAllText(target, Branded(File.ReadAllText(source)));
+
         // The edition's name where the text says Typedown, as the installer's copy of the documents does.
         private static string Branded(string text)
         {

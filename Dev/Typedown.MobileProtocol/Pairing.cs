@@ -20,6 +20,55 @@ public static class PairingQr
 
     public static string Encode(JsonObject payload) => Prefix + Base64Url.EncodeToString(CanonicalJson.Serialize(payload));
 
+    /// <summary>
+    /// The compact relay code (protocol §7.1, 2026-12-03): <c>TLP2:R:</c>, then the inbox id, the key id, the content key
+    /// (as two 26-letter halves), the registration code and the PC's name, separated by colons - all upper case, so the
+    /// QR code takes its alphanumeric mode (5.5 bits a character, not 8): 41x41 or 45x45 modules where the JSON one was
+    /// 69x69, readable by a poorer camera. Only for the default relay (R), whose address is implied; null otherwise (a
+    /// relay of a build's own, own storage, a locked code), and the JSON form is used.
+    /// </summary>
+    public const string CompactPrefix = "TLP2:R:";
+
+    /// <summary>What the PC's name may keep in the compact code (QR alphanumeric, ':' left out as the separator).</summary>
+    static string CompactName(string? name)
+    {
+        var upper = (name ?? "").ToUpperInvariant();
+        var kept = new string(upper.Where(c => c is (>= 'A' and <= 'Z') or (>= '0' and <= '9') or ' ' or '$' or '%' or '*' or '+' or '-' or '.' or '/').ToArray());
+        kept = System.Text.RegularExpressions.Regex.Replace(kept, " {2,}", " ").Trim();
+        return kept.Length > 40 ? kept[..40] : kept;
+    }
+
+    public static string? EncodeCompact(JsonObject payload, string defaultRelay)
+    {
+        try
+        {
+            if ((string?)payload["t"] != "relay" || (string?)payload["url"] != defaultRelay) return null;
+            string inbox = (string)payload["inbox"]!, kid = (string)payload["kid"]!, code = (string)payload["code"]!;
+            Ids.FromText(inbox); Ids.FromText(kid); Ids.FromText(code);
+            var key = Base64Url.DecodeFromChars((string)payload["key"]!);
+            if (key.Length != 32) return null;
+            var keyText = Ids.ToText(key.AsSpan(0, 16)) + Ids.ToText(key.AsSpan(16, 16));
+            return (CompactPrefix + string.Join(':', inbox, kid, keyText, code)).ToUpperInvariant() + ":" + CompactName((string?)payload["name"]);
+        }
+        catch (Exception) { return null; }
+    }
+
+    /// <summary>The compact code read back as the payload the JSON form carries (the phone does the same).</summary>
+    public static JsonObject DecodeCompact(string text, string defaultRelay)
+    {
+        if (!text.StartsWith(CompactPrefix, StringComparison.OrdinalIgnoreCase)) throw new ProtocolRejectedException("not a pairing code");
+        var parts = text[CompactPrefix.Length..].Split(':', 5);
+        if (parts.Length != 5 || parts[2].Length != 52) throw new ProtocolRejectedException("not a pairing code");
+        string inbox = parts[0].ToLowerInvariant(), kid = parts[1].ToLowerInvariant(), code = parts[3].ToLowerInvariant(), keyText = parts[2].ToLowerInvariant();
+        Ids.FromText(inbox); Ids.FromText(kid); Ids.FromText(code);
+        var key = Ids.FromText(keyText[..26]).Concat(Ids.FromText(keyText[26..])).ToArray();
+        return new JsonObject
+        {
+            ["v"] = 1, ["t"] = "relay", ["name"] = parts[4].ToUpperInvariant(), ["url"] = defaultRelay, ["code"] = code,
+            ["inbox"] = inbox, ["kid"] = kid, ["key"] = Base64Url.EncodeToString(key),
+        };
+    }
+
     public static string EncodeLocked(JsonObject payload, string passphrase, int memoryKiB = 65536, int iterations = 3, int parallelism = 1) =>
         EncodeLocked(payload, passphrase, RandomNumberGenerator.GetBytes(16), RandomNumberGenerator.GetBytes(12), memoryKiB, iterations, parallelism);
 
@@ -77,6 +126,7 @@ public static class PairingQr
 
     static JsonObject Outer(string text)
     {
+        if (text.StartsWith(CompactPrefix, StringComparison.OrdinalIgnoreCase)) return DecodeCompact(text, RelayClient.DefaultUri.ToString());
         if (!text.StartsWith("typeleaf-pair:", StringComparison.Ordinal)) throw new ProtocolRejectedException("not a pairing code");
         if (!text.StartsWith(Prefix, StringComparison.Ordinal)) throw new ProtocolRejectedException("pairing code version: update the app");
         return CanonicalJson.ParseObject(Base64Url.DecodeFromChars(text.AsSpan(Prefix.Length)));

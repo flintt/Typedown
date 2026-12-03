@@ -100,6 +100,18 @@ public class VectorTests
         Assert.ThrowsException<ProtocolRejectedException>(() => PairingQr.Decode(text, "wrong horse"));
         Assert.ThrowsException<ProtocolRejectedException>(() => PairingQr.Decode(text));
         Assert.ThrowsException<ProtocolRejectedException>(() => PairingQr.Decode("typeleaf-pair:2:e30"));
+
+        // The compact relay code (§7.1): the default relay only, all in the QR code's alphanumeric characters.
+        var compact = (string)q["relay_compact_text"]!;
+        var relay = (JsonObject)q["relay_payload"]!.DeepClone();
+        relay["name"] = "DESKTOP-A5J02C2 (Typedown)";
+        Assert.AreEqual(compact, PairingQr.EncodeCompact(relay, "https://send.typeleaf.uk/"));
+        Assert.IsTrue(JsonNode.DeepEquals(q["relay_compact_payload"], PairingQr.Decode(compact)));
+        Assert.IsTrue(JsonNode.DeepEquals(q["relay_compact_payload"], PairingQr.Decode(compact.ToLowerInvariant())), "read in any case");
+        Assert.IsTrue(compact.All(c => "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:".Contains(c)), "only QR alphanumeric characters: " + compact);
+        Assert.IsNull(PairingQr.EncodeCompact((JsonObject)q["webdav_payload"]!.DeepClone(), "https://send.typeleaf.uk/"), "own storage keeps the JSON form");
+        relay["url"] = "https://relay.example/";
+        Assert.IsNull(PairingQr.EncodeCompact(relay, "https://send.typeleaf.uk/"), "another relay keeps the JSON form");
     }
 
     [TestMethod]

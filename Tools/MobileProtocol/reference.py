@@ -14,6 +14,7 @@ import hmac
 import io
 import json
 import os
+import re
 import struct
 import sys
 import unicodedata
@@ -175,7 +176,45 @@ def qr_text(payload: dict, lock=None) -> str:
     return QR_PREFIX + b64u(compact_json(outer))
 
 
+COMPACT_PREFIX = "TLP2:R:"
+DEFAULT_RELAY = "https://send.typeleaf.uk/"
+
+
+def compact_name(name) -> str:
+    """The PC's name as the compact code keeps it: upper case, QR alphanumeric characters but ':' (the separator)."""
+    kept = "".join(c for c in (name or "").upper() if c.isascii() and (c.isalnum() or c in " $%*+-./"))
+    kept = re.sub(" {2,}", " ", kept).strip()
+    return kept[:40]
+
+
+def qr_text_compact(payload: dict):
+    """The compact relay code (§7.1): None unless the payload is for the default relay."""
+    if payload.get("t") != "relay" or payload.get("url") != DEFAULT_RELAY:
+        return None
+    key = unb64u(payload["key"])
+    if len(key) != 32:
+        return None
+    for k in ("inbox", "kid", "code"):
+        id_bytes(payload[k])
+    body = ":".join((payload["inbox"], payload["kid"], id_text(key[:16]) + id_text(key[16:]), payload["code"])).upper()
+    return COMPACT_PREFIX + body + ":" + compact_name(payload.get("name"))
+
+
+def qr_read_compact(text: str) -> dict:
+    parts = text[len(COMPACT_PREFIX):].split(":", 4)
+    if len(parts) != 5 or len(parts[2]) != 52:
+        raise Rejected("not a pairing code")
+    inbox, kid, key_text, code = (x.lower() for x in parts[:4])
+    for k in (inbox, kid, code):
+        id_bytes(k)
+    key = id_bytes(key_text[:26]) + id_bytes(key_text[26:])
+    return {"v": 1, "t": "relay", "name": parts[4].upper(), "url": DEFAULT_RELAY, "code": code, "inbox": inbox, "kid": kid,
+            "key": b64u(key)}
+
+
 def qr_read(text: str, passphrase: str = None) -> dict:
+    if text[:len(COMPACT_PREFIX)].upper() == COMPACT_PREFIX:
+        return qr_read_compact(text)
     if not text.startswith("typeleaf-pair:"):
         raise Rejected("not a pairing code")
     if not text.startswith(QR_PREFIX):
@@ -413,6 +452,8 @@ def build_vectors() -> dict:
     lock = ("correct horse", fixed("qr salt", 16), fixed("qr nonce", 12), 65536, 3, 1)
     v["qr"] = {"webdav_payload": webdav, "webdav_text": qr_text(webdav),
                "relay_payload": relay, "relay_text": qr_text(relay),
+               "relay_compact_text": qr_text_compact(dict(relay, name="DESKTOP-A5J02C2 (Typedown)")),
+               "relay_compact_payload": dict(relay, name="DESKTOP-A5J02C2 TYPEDOWN"),
                "locked": {"passphrase_text": lock[0], "argon2id_key_hex": lock_key(lock[0], lock[1], *lock[3:]).hex(),
                           "text": qr_text(webdav, lock), "payload": webdav}}
 
@@ -511,6 +552,8 @@ def check(v: dict):
     q = v["qr"]
     expect(qr_read(q["webdav_text"]) == q["webdav_payload"] and qr_read(q["relay_text"]) == q["relay_payload"],
            "QR codes decode")
+    expect(qr_read(q["relay_compact_text"]) == q["relay_compact_payload"] and q["relay_compact_text"] == q["relay_compact_text"].upper()
+           and qr_text_compact(q["webdav_payload"]) is None, "the compact relay code decodes; it is all upper case; only for the relay")
     expect(qr_read(q["locked"]["text"], q["locked"]["passphrase_text"]) == q["locked"]["payload"],
            "locked QR code opens with its passphrase")
     try:
