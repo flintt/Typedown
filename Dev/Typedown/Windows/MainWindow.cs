@@ -607,10 +607,6 @@ namespace Typedown.Windows
         /// <summary>The window that was most recently active; files opened from the shell land here as tabs.</summary>
         public static MainWindow LastActive { get; private set; }
 
-        /// <summary>When a main window last lost the keyboard (Environment.TickCount64): the scratchpad tells by it whether
-        /// it was reached from this app or from another (ScratchpadWindow, what its closing gives the keyboard back to).</summary>
-        public static long LastDeactivatedAt { get; private set; } = long.MinValue / 2;
-
         private void OnActivated(object sender, WindowActivatedEventArgs e)
         {
             var wasActive = IsActive;
@@ -620,7 +616,10 @@ namespace Typedown.Windows
                 Typedown.Core.Utilities.EditionHooks.ReportActivity(IsActive ? Typedown.Core.Utilities.ActivityKind.WindowActivated : Typedown.Core.Utilities.ActivityKind.WindowDeactivated, AppViewModel);
             if (KeyboardAccelerator != null) KeyboardAccelerator.IsEnable = IsActive;
             if (IsActive) LastActive = this;
-            else if (wasActive) LastDeactivatedAt = Environment.TickCount64;
+            // Where the keyboard goes when the app loses it: the scratchpad tells by it whether it was reached from this app or
+            // from another program (ScratchpadWindow, what its closing gives the keyboard back to; #62).
+            if (IsActive && !wasActive) ScratchpadWindow.NoteAppActivated();
+            else if (!IsActive && wasActive) ScratchpadWindow.NoteAppDeactivated(Handle, DispatcherQueue);
             micaBackdrop?.SetActive(IsActive);
             if (IsActive) ScheduleEditorLayoutCheck();
         }

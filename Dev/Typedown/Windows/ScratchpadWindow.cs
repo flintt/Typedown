@@ -117,12 +117,21 @@ namespace Typedown.Windows
                 SetTopmost(pin.IsChecked == true);
             };
             close.Click += (s, e) => Hide();
-            // Reached from this app (a main window had the keyboard a moment before) or from another program (the
-            // scratchpad pinned over it, clicked there): its closing gives the keyboard back only in the first case.
+            // Reached from this app or from another program (the scratchpad pinned over it, clicked there): its closing
+            // gives the keyboard back only in the first case (#62). Told by where the keyboard went when the app last lost
+            // it (NoteAppDeactivated), not by how long ago a main window had it: a click on its x within half a second of
+            // going to Notepad counted as reached from the app and brought the app forward (SK02 in runs 816 and 817, the
+            // user, 2026-12-03).
             Activated += (s, e) =>
             {
-                if (e.WindowActivationState == WindowActivationState.Deactivated) return;
-                reachedFromApp = MainWindow.AllWindows.Any(w => w.IsActive) || Environment.TickCount64 - MainWindow.LastDeactivatedAt < 500;
+                if (e.WindowActivationState == WindowActivationState.Deactivated)
+                {
+                    NoteAppDeactivated(Handle, DispatcherQueue);
+                    return;
+                }
+                reachedFromApp = !leftToOtherProgram || MainWindow.AllWindows.Any(w => w.IsActive);
+                NoteAppActivated();
+                Log.Debug("scratchpad: activated, " + (reachedFromApp ? "reached from the app" : "reached from another program"));
             };
             root.PreviewKeyDown += OnKeyDown;
             // No frame or title bar of the system's; not in the taskbar or Alt+Tab (its key brings it back).
@@ -215,6 +224,9 @@ namespace Typedown.Windows
 
         private void ShowNow()
         {
+            // Shown by the app's key or menu: reached from the app, whatever came before.
+            NoteAppActivated();
+            reachedFromApp = true;
             // On the screen already (Put in Scratchpad with it shown): only brought to the front, the end of its text
             // shown. Gone through again, it was cloaked and brought back - it flickered at every Put in (the user's hp88,
             // 1.4.3.13: put in twice with it shown, "on the screen after its content drawn" each time).
@@ -333,6 +345,53 @@ namespace Typedown.Windows
         }
 
         private bool reachedFromApp = true;
+
+        // The keyboard went to another program when a window of the app last lost it, and no window of the app has had it
+        // since (the user, 2026-12-03, #62): the scratchpad clicked then is reached from that program.
+        private static bool leftToOtherProgram;
+        private static int appActivations;
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(nint window, out uint processId);
+
+        private static bool OfThisApp(nint window)
+        {
+            GetWindowThreadProcessId(window, out var pid);
+            return pid == (uint)Environment.ProcessId;
+        }
+
+        /// <summary>A window of the app (a main window, the scratchpad) given the keyboard: not left to another program.</summary>
+        public static void NoteAppActivated()
+        {
+            appActivations++;
+            leftToOtherProgram = false;
+        }
+
+        /// <summary>
+        /// A window of the app lost the keyboard: to another program's window, the app is left to it. The window in front
+        /// can still be the one going (or none) while the switch is under way: looked at again a few times, 100 ms apart,
+        /// unless a window of the app is given the keyboard meanwhile.
+        /// </summary>
+        public static void NoteAppDeactivated(nint going, Microsoft.UI.Dispatching.DispatcherQueue queue)
+        {
+            var at = appActivations;
+            void Look(int tries)
+            {
+                if (at != appActivations) return;
+                var front = PInvoke.GetForegroundWindow();
+                if (front != 0 && front != going)
+                {
+                    if (!OfThisApp(front)) leftToOtherProgram = true;
+                    return;
+                }
+                if (tries >= 5 || queue == null) return;
+                var timer = queue.CreateTimer();
+                timer.Interval = TimeSpan.FromMilliseconds(100);
+                timer.IsRepeating = false;
+                timer.TickSafe((_, _) => Look(tries + 1));
+                timer.Start();
+            }
+            Look(0);
+        }
 
         private void Hide()
         {
