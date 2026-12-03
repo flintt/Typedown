@@ -288,9 +288,10 @@ internal static partial class Program
                 await c.Call("test.edition.set", new { windowId, name = "phone.pairing" });
                 Invoke(await WaitFor(window, "PhoneReadingGuide", 15000));
                 await WaitGone(window, "PhoneReadingGuide");
-                string? guidePage = null;
-                await Eventually(async () => (guidePage = (await Docs()).Select(d => Path.GetFileName((string?)d["path"] ?? "")).FirstOrDefault(n => n.StartsWith("user-guide.phone"))) != null, 10000);
-                Check(guidePage == "user-guide.phone.md", $"switched to Chinese while running, the guide link opens the Chinese page: {guidePage}");
+                // (The English page opened earlier in this case is still open: the Chinese one is looked for, not the first.)
+                var zhOpened = await Eventually(async () => (await Docs()).Any(d => Path.GetFileName((string?)d["path"] ?? "") == "user-guide.phone.md"), 10000);
+                var pages = string.Join(", ", (await Docs()).Select(d => Path.GetFileName((string?)d["path"] ?? "")).Where(n => n.StartsWith("user-guide.phone")));
+                Check(zhOpened, $"switched to Chinese while running, the guide link opens the Chinese page (open: {pages})");
                 await Eventually(async () => await EditionGet(c, windowId, "phone.watchers") == "0", 8000);
                 AutomationElement? zhTab = null;
                 await Eventually(() => Task.FromResult((zhTab = TabOf($"pr29-{run}")) != null), 5000);
