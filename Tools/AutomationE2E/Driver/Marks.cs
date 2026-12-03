@@ -130,6 +130,10 @@ internal static partial class Program
             // A paragraph typed above them: they move along.
             // (Paragraph > Insert paragraph before, by its key, with the caret in the marked paragraph: Ctrl+Home, End, Enter
             // left the caret at the heading's start now and then, the typing went into the heading - job 832.)
+            // The page back at its top first: Shift+F2 left it at the end, the intro off screen (a click there: y outOfRange, job 837).
+            await Focus();
+            Chord("Ctrl+Home");
+            await Task.Delay(500);
             await ClickEditorText(c, windowId, window, "Intro paragraph");
             Chord("Ctrl+Shift+Enter");
             await Task.Delay(300);
