@@ -182,6 +182,7 @@ internal static partial class Program
         var window = await WindowOf(windowId, c);
         await c.Call("test.settings.set", new { windowId, name = "AlwaysShowTabBar", value = true });
         async Task<string> Consented() => await EditionGet(c, windowId, "phone.consented");
+        async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
         // The question's own buttons by their text (the test host speaks English): "CloseButton" is a tab's and the find
         // panel's id too, and the first one found was not the dialog's (job 809).
         async Task<AutomationElement> DialogButton(string text)
@@ -262,6 +263,59 @@ internal static partial class Program
             await Toggle(true);
             Check(await TabMenuOffersSend(), "on again: a tab's menu offers Send to phone");
             Check(await Eventually(() => Task.FromResult(FindIn(window, "SendToPhoneStatus") != null), 3000), "on again: the phone icon is back");
+
+            // In Chinese, for a person to look at (the user, 2026-12-03: the texts were never seen in the app): the
+            // question, a tab's menu with the entry's text, Settings > Export with the switch's.
+            var language = (string?)(await c.Call("test.settings.get", new { windowId, name = "Language" }))["value"];
+            try
+            {
+                await c.Call("test.window.navigate", new { windowId, route = "Settings" });
+                await Task.Delay(1500);
+                await c.Call("test.settings.set", new { windowId, name = "Language", value = "zh-Hans" });
+                await Task.Delay(1500);
+                await c.Call("test.window.navigate", new { windowId, route = "Main" });
+                await Task.Delay(2000);
+                window = await WindowOf(windowId, c);
+                await c.Call("test.edition.set", new { windowId, name = "phone.consent", value = "ask" });
+                await c.Call("test.edition.set", new { windowId, name = "phone.pairing" });
+                await WaitFor(window, "PhoneConsentNoWarranty", 15000);
+                notes.Add("shot, zh-Hans, the question: " + Screenshot("PR29-3-zh-consent"));
+                Invoke(await DialogButton("暂不"));
+                await WaitGone(window, "PhoneConsentNoWarranty", 5000);
+                await c.Call("test.edition.set", new { windowId, name = "phone.consent", value = "given" });
+                // The guide in the language switched to, not the one the app started with (the user, 2026-12-03: English
+                // chosen on a Chinese system, the Chinese page opened).
+                await c.Call("test.edition.set", new { windowId, name = "phone.pairing" });
+                Invoke(await WaitFor(window, "PhoneReadingGuide", 15000));
+                await WaitGone(window, "PhoneReadingGuide");
+                string? guidePage = null;
+                await Eventually(async () => (guidePage = (await Docs()).Select(d => Path.GetFileName((string?)d["path"] ?? "")).FirstOrDefault(n => n.StartsWith("user-guide.phone"))) != null, 10000);
+                Check(guidePage == "user-guide.phone.md", $"switched to Chinese while running, the guide link opens the Chinese page: {guidePage}");
+                await Eventually(async () => await EditionGet(c, windowId, "phone.watchers") == "0", 8000);
+                AutomationElement? zhTab = null;
+                await Eventually(() => Task.FromResult((zhTab = TabOf($"pr29-{run}")) != null), 5000);
+                await Click(window, zhTab!, Mouse.Right);
+                await Task.Delay(800);
+                var zhEntry = FindIn(window, "TabSendToPhoneItem");
+                notes.Add($"zh-Hans, the tab menu's entry: {zhEntry?.Current.Name}");
+                notes.Add("shot, zh-Hans, a tab's menu: " + Screenshot("PR29-4-zh-tab-menu"));
+                Check(zhEntry != null && zhEntry.Current.Name == "发送到手机", $"in Chinese the tab menu's entry reads 发送到手机 (not a key): {zhEntry?.Current.Name}");
+                await CloseMenus();
+                await c.Call("test.window.navigate", new { windowId, route = "Settings/Export" });
+                await WaitFor(window, "SendToPhoneToggle", 10000);
+                await Task.Delay(800);
+                notes.Add("shot, zh-Hans, Settings > Export: " + Screenshot("PR29-5-zh-settings"));
+            }
+            finally
+            {
+                try { await CloseMenus(); } catch { }
+                await c.Call("test.window.navigate", new { windowId, route = "Settings" });
+                await Task.Delay(1000);
+                await c.Call("test.settings.set", new { windowId, name = "Language", value = language ?? "" });
+                await Task.Delay(1500);
+                await c.Call("test.window.navigate", new { windowId, route = "Main" });
+                await Task.Delay(1500);
+            }
         }
         finally
         {

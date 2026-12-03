@@ -45,8 +45,12 @@ namespace Typedown.Core.Utilities
             return Regex.Replace(text, @"(?<![\w/\\.-])Typedown(?![-_.]\w|\w)", Typedown.Automation.Brand.Name); // brand-ok
         }
 
-        /// <summary>The interface's language: the one chosen in the settings, else the system's first.</summary>
+        /// <summary>The interface's language now: the one chosen in the settings, else the system's first. Not the one the
+        /// app started with (Locale.AppliedLanguage): switched to English in the settings on a Chinese system, Help >
+        /// User guide and the phone guide opened in Chinese (the user, 2026-12-03).</summary>
         public static string InterfaceLanguage() =>
-            !string.IsNullOrEmpty(Locale.AppliedLanguage) ? Locale.AppliedLanguage : Windows.Globalization.ApplicationLanguages.Languages.FirstOrDefault() ?? "en";
+            !string.IsNullOrEmpty(Locale.ElementLanguage) ? Locale.ElementLanguage
+            : !string.IsNullOrEmpty(Locale.AppliedLanguage) ? Locale.AppliedLanguage
+            : Windows.Globalization.ApplicationLanguages.Languages.FirstOrDefault() ?? "en";
     }
 }
