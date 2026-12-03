@@ -128,12 +128,11 @@ internal static partial class Program
             Check(((string?)(await Get(c, id))["text"] ?? "").Replace("\r", "") == original, "the document's text is unchanged");
 
             // A paragraph typed above them: they move along.
-            await Focus();
-            Chord("Ctrl+Home");
-            await Task.Delay(200);
-            Chord("End");
-            Chord("Enter");
-            await Task.Delay(200);
+            // (Paragraph > Insert paragraph before, by its key, with the caret in the marked paragraph: Ctrl+Home, End, Enter
+            // left the caret at the heading's start now and then, the typing went into the heading - job 832.)
+            await ClickEditorText(c, windowId, window, "Intro paragraph");
+            Chord("Ctrl+Shift+Enter");
+            await Task.Delay(300);
             TypeText("Added line above.");
             await Eventually(async () => ((string?)(await Get(c, id))["text"] ?? "").Contains("Added line above."), 4000);
             await Task.Delay(800);
@@ -142,7 +141,7 @@ internal static partial class Program
             notes.Add("after the edit above: " + marks.ToString(Newtonsoft.Json.Formatting.None));
             Check(marks.Count == 3 && marks.All(m => (int)m["line"]! < lines.Length && lines[(int)m["line"]!].Contains((string)m["text"]!)), "the marks moved with their blocks after a paragraph typed above");
             at = await PressFor("F2", "Intro paragraph");
-            Check(((string?)at["text"] ?? "").Contains("Intro paragraph"), "F2 from the new paragraph: the first mark");
+            Check(((string?)at["text"] ?? "").Contains("Intro paragraph"), "F2 from the new paragraph: the first mark, below it");
 
             // Saved, closed and opened again: still there.
             Chord("Ctrl+S");
