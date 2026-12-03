@@ -10,7 +10,7 @@ internal static partial class Program
     /// <summary>
     /// KB01: shortcuts that could not be changed before, changed. Last used tab (Alt+0) and zoom in (View > Zoom in) given
     /// other keys answer those, and Alt+0 then does nothing; reset zoom answers its default. A key the editor page acts on
-    /// (indent, Tab) is the picker's "better not to change": its warning shows, a key without a modifier (F2) is taken, the
+    /// (indent, Tab) is the picker's "better not to change": its warning shows, a key without a modifier (F4) is taken, the
     /// page indents on that key and Tab no longer does; "Restore default" in the picker puts Tab back. An ordinary
     /// shortcut's picker has no warning.
     /// </summary>
@@ -100,31 +100,31 @@ internal static partial class Program
             Check(none == null, "an ordinary shortcut's picker has no warning");
             await PressDialogButton(c, windowId, DialogButton.Close);
 
-            // Indent, a key better not changed: the warning, and F2 alone taken (F8 and F9 are Focus and Typewriter mode;
-            // F6, F7 and F10 the browser's own).
+            // Indent, a key better not changed: the warning, and F4 alone taken (F2 is the next mark's since 2026-12-03, F8
+            // and F9 are Focus and Typewriter mode; F6, F7 and F10 the browser's own).
             var warning = await OpenPicker("ShortcutIndent", "缩进", "Indent");
             Check(warning != null, "the indent shortcut's picker warns that it is better not changed");
             notes.Add("warning: " + warning?.Current.Name);
-            Chord("F2");
+            Chord("F4");
             await Task.Delay(400);
             await PressDialogButton(c, windowId, DialogButton.Primary);
             var indent = await Setting("ShortcutIndent");
             notes.Add("indent set to " + indent.ToString(Newtonsoft.Json.Formatting.None));
-            Check((int?)indent["Key"] == 113 && (int?)indent["Modifiers"] == 0, $"F2 without a modifier saved for indent ({indent.ToString(Newtonsoft.Json.Formatting.None)})");
+            Check((int?)indent["Key"] == 115 && (int?)indent["Modifiers"] == 0, $"F4 without a modifier saved for indent ({indent.ToString(Newtonsoft.Json.Formatting.None)})");
             await LeaveSettings();
 
-            // The page indents on F2, and Tab does nothing.
+            // The page indents on F4, and Tab does nothing.
             await ClickEditorTextOnce(c, windowId, window, "two");
             await Task.Delay(300);
             Chord("Tab");
             await Task.Delay(600);
             var afterTab = await Text(b);
             Check(afterTab.Contains("\n- two"), $"Tab given away does not indent ({afterTab.Replace("\n", "\\n")})");
-            Chord("F2");
-            var afterF2 = afterTab;
-            await Eventually(async () => !(afterF2 = await Text(b)).Contains("\n- two"), 3000);
-            notes.Add("after F2: " + afterF2.Replace("\n", "\\n"));
-            Check(!afterF2.Contains("\n- two") && afterF2.Contains("- two"), $"F2, given to indent, indents the list item ({afterF2.Replace("\n", "\\n")})");
+            Chord("F4");
+            var afterF4 = afterTab;
+            await Eventually(async () => !(afterF4 = await Text(b)).Contains("\n- two"), 3000);
+            notes.Add("after F4: " + afterF4.Replace("\n", "\\n"));
+            Check(!afterF4.Contains("\n- two") && afterF4.Contains("- two"), $"F4, given to indent, indents the list item ({afterF4.Replace("\n", "\\n")})");
 
             // Restore default in the picker: Tab again.
             await c.Call("test.window.navigate", new { windowId, route = "Settings/Shortcut" });

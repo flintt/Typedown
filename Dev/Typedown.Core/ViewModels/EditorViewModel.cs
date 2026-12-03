@@ -129,6 +129,20 @@ namespace Typedown.Core.ViewModels
         public Command<Unit> SelectAllCommand { get; } = new();
         public Command<string> FindCommand { get; } = new();
 
+        /// <summary>
+        /// The marks' commands for the page (the user's 54, 2026-12-03): toggle (the caret's block), next, previous, clear
+        /// (all of the document). The page keeps the marks while the document is shown and reports them (MarksChanged).
+        /// </summary>
+        public Command<string> MarksCommand { get; } = new();
+
+        /// <summary>The document's marks as the page last reported them for the load shown (the host's for a load not yet in).</summary>
+        public List<DocumentMarks.Mark> Marks { get; private set; }
+
+        /// <summary>How many marks the document shown has: next, previous and clear do nothing without one.</summary>
+        public int MarkCount { get; private set; }
+
+        public bool HasMarks => MarkCount > 0;
+
         public IMarkdownEditor MarkdownEditor => ServiceProvider.GetService<IMarkdownEditor>();
         public IClipboard Clipboard => ServiceProvider.GetService<IClipboard>();
         public AutoBackup AutoBackup => ServiceProvider.GetService<AutoBackup>();
@@ -158,6 +172,7 @@ namespace Typedown.Core.ViewModels
             // where it is drawn at once): no "Opening…" over it from then on.
             EventCenter.GetObservable<EditorEventArgs>("LoadPreviewShown").Subscribe(x => { if (x.Args?["loadId"]?.Value<int?>() == LoadId) { LongLoadPending = false; LeavingCover = false; } });
             EventCenter.GetObservable<EditorEventArgs>("DocumentEditApplied").Subscribe(x => OnDocumentEditApplied(x.Args));
+            EventCenter.GetObservable<EditorEventArgs>("MarksChanged").Subscribe(x => OnMarksChanged(x.Args));
             // Review mode's revisions as the page has them now (services/reviewSession.ts): for the edition, which keeps them
             // with the document. Only those of the load shown: a report of the document just left is about another one.
             EventCenter.GetObservable<EditorEventArgs>("ReviewState").Subscribe(x =>
@@ -264,6 +279,7 @@ namespace Typedown.Core.ViewModels
             foreach (var mode in new[] { nameof(Settings.ReadOnly), nameof(Settings.SourceCode), nameof(Settings.FocusMode), nameof(Settings.Typewriter) })
                 Settings.WhenPropertyChanged(mode).Subscribe(_ => EditionHooks.ReportActivity(ActivityKind.ModeChanged, AppViewModel));
             FindCommand.OnExecute.Subscribe(x => Find(x));
+            MarksCommand.OnExecute.Subscribe(command => MarkdownEditor?.PostMessage("MarksCommand", new { command }));
             PasteCommand.OnExecute.Subscribe(x => Paste(x));
             CutCommand.OnExecute.Subscribe(x => Cut(x));
             CopyCommand.OnExecute.Subscribe(x => Copy(x));
@@ -384,7 +400,56 @@ namespace Typedown.Core.ViewModels
                 ScrollAnchor = Settings.RememberCursorPosition ? ScrollAnchorOf(FileViewModel.FilePath) : null,
                 LoadId = NoteLoad(Markdown, pageEmpty: true),
                 Review = ReviewForLoad(),
+                // The page loading again shows the document the window has, with the marks it has now (an untitled one's too).
+                Marks = Marks ?? MarksForLoad(),
+                DocumentPath = FileViewModel.FilePath,
             };
+        }
+
+        /// <summary>
+        /// The marks kept for the document being loaded (none for an untitled one): the page puts them on its text, and
+        /// reports them back as they came out (MarksChanged).
+        /// </summary>
+        private List<DocumentMarks.Mark> MarksForLoad()
+        {
+            var marks = DocumentMarks.Get(FileViewModel.FilePath);
+            Marks = marks;
+            MarkCount = marks?.Count ?? 0;
+            return marks;
+        }
+
+        /// <summary>
+        /// The page's marks for a document: those of the load shown are the window's document's (by its path now, which
+        /// a rename or a save as may have changed since the load); a late report of the document left is kept by the path
+        /// it came with.
+        /// </summary>
+        private void OnMarksChanged(JToken arg)
+        {
+            List<DocumentMarks.Mark> marks;
+            try { marks = arg?["marks"]?.ToObject<List<DocumentMarks.Mark>>() ?? new(); }
+            catch (Exception ex) { Log.Debug($"marks: report not read ({ex.Message})"); return; }
+            var id = arg?["loadId"];
+            var current = id == null || id.Type != JTokenType.Integer || id.Value<int>() == LoadId;
+            var path = current ? FileViewModel.FilePath : arg?["path"]?.ToString();
+            if (current)
+            {
+                Marks = marks;
+                MarkCount = marks.Count;
+            }
+            if (!string.IsNullOrEmpty(path)) DocumentMarks.Set(path, marks);
+            Log.Debug($"marks: {marks.Count} for {System.IO.Path.GetFileName(path) ?? "untitled"}{(current ? "" : $" (load {id}, left)")}");
+        }
+
+        /// <summary>
+        /// The window's document renamed, moved or saved under another name (an untitled one saved): its marks go with it,
+        /// the old file (still there after a save as) keeping its own.
+        /// </summary>
+        public void MarksFollow(string oldPath, bool keepOld)
+        {
+            var path = FileViewModel.FilePath;
+            if (string.IsNullOrEmpty(path)) return;
+            if (!string.IsNullOrEmpty(oldPath) && !keepOld) DocumentMarks.Set(oldPath, null);
+            DocumentMarks.Set(path, Marks);
         }
 
         /// <summary>Review mode's state for the document being loaded, as the edition has it (null: not in review).</summary>
@@ -478,7 +543,7 @@ namespace Typedown.Core.ViewModels
             var scrollAnchor = Settings.RememberCursorPosition ? ScrollAnchorOf(FileViewModel.FilePath) : null;
             loadClock = text != null && text.Length > 200000 ? System.Diagnostics.Stopwatch.StartNew() : null;
             loadText = text;
-            MarkdownEditor?.PostMessage("LoadFile", new { text, basePath = FileViewModel.ImageBasePath, path = FileViewModel.FilePath, cursor, scrollTop, scrollAnchor, loadId = NoteLoad(text), hold = inputHold, review = ReviewForLoad() });
+            MarkdownEditor?.PostMessage("LoadFile", new { text, basePath = FileViewModel.ImageBasePath, path = FileViewModel.FilePath, cursor, scrollTop, scrollAnchor, loadId = NoteLoad(text), hold = inputHold, review = ReviewForLoad(), marks = MarksForLoad() });
             Log.Debug($"load {LoadId}: {System.IO.Path.GetFileName(FileViewModel.FilePath) ?? "untitled"}, {text?.Length ?? 0} chars, from {Callers()}");
         }
 
@@ -1615,7 +1680,8 @@ namespace Typedown.Core.ViewModels
             reloadWaiters[loadId] = waiter;
             try
             {
-                MarkdownEditor.PostMessage("LoadFile", new { text, basePath = FileViewModel.ImageBasePath, path = FileViewModel.FilePath, cursor, scrollTop, loadId, review = ReviewForLoad() });
+                // The same document again: its marks as they are now, put on the text it has now (by their text).
+                MarkdownEditor.PostMessage("LoadFile", new { text, basePath = FileViewModel.ImageBasePath, path = FileViewModel.FilePath, cursor, scrollTop, loadId, review = ReviewForLoad(), marks = Marks ?? MarksForLoad() });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs));
                 return finished == waiter.Task ? waiter.Task.Result : null;
             }

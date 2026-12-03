@@ -85,6 +85,10 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
             RegisterWindowShortcut(Settings.ShortcutReplaceOne, ReplaceOneItem);
             RegisterWindowShortcut(Settings.ShortcutReplaceAll, ReplaceAllItem);
             RegisterWindowShortcut(Settings.ShortcutSearchInFolder, SearchInFolderItem);
+            RegisterWindowShortcut(Settings.ShortcutToggleMark, ToggleMarkItem);
+            RegisterWindowShortcut(Settings.ShortcutNextMark, NextMarkItem);
+            RegisterWindowShortcut(Settings.ShortcutPreviousMark, PreviousMarkItem);
+            RegisterWindowShortcut(Settings.ShortcutClearMarks, ClearMarksItem);
             // No entry in the menu bar (it is the editor's menu's); with the scratchpad off it does nothing (PutInScratchpad checks).
             RegisterWindowShortcut(Settings.ShortcutPutInScratchpad, () => Editor?.PutInScratchpadCommand.Execute(default));
         }

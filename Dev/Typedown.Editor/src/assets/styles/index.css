@@ -2147,10 +2147,41 @@ tr.ag-review-ghost td { text-decoration: line-through var(--reviewDel) 1.5px; }
 #td-review-actions .td-review-accept { color: var(--reviewIns); }
 #td-review-actions .td-review-reject { color: var(--reviewDel); }
 #td-review-actions button:hover { background: var(--editorColor10, rgba(127, 127, 127, 0.2)); }
+/* Marks (services/marks.ts, the user's 54, 2026-12-03): a small ribbon beside each marked block - in the visual
+   editor's left margin (services/marksLayer.ts), in source mode in the line numbers' column (the prose view, which has
+   none, left of the line). */
+.td-marks {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.td-mark,
+.cm-td-mark-gutter::before,
+.plain-prose .cm-td-mark::before {
+  position: absolute;
+  width: 9px;
+  height: 14px;
+  background: var(--themeColor, #2f80ed);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
+.cm-td-mark-gutter::before,
+.plain-prose .cm-td-mark::before {
+  content: '';
+  top: calc(50% - 7px);
+  z-index: 4;
+}
+.cm-td-mark-gutter::before { left: 2px; }
+.plain-prose .cm-td-mark::before { left: -18px; }
+.cm-td-mark-gutter .CodeMirror-linenumber { color: var(--themeColor, #2f80ed); }
 @media print {
   .ag-review-ins { background: none; text-decoration: none; }
   .ag-review-del-before::before, .ag-review-del-after::after, .ag-review-del-above::before, .ag-review-del-below::after { display: none !important; }
   .td-review-tags { display: none !important; }
+  .td-marks { display: none !important; }
   .ag-review-whole { box-shadow: none; padding-left: 0; }
   #td-review-actions { display: none !important; }
 }

@@ -86,6 +86,8 @@ import { markStartup } from 'services/startupMarks'
 import { actOnRevision, registerReviewView, reviewActive, reviewAtTarget, reviewLabels, reviewReadingChanged } from 'services/reviewSession'
 import { ghostsOf, leafMarks, leafPointOf, LeafMap, mapLeaves, markdownOffsetOf } from 'services/reviewMap'
 import { ghostLayer, tagLayer } from 'services/reviewGhosts'
+import { leadLength, lineOf, lineOffset, registerMarksView } from 'services/marks'
+import { marksLayer } from 'services/marksLayer'
 import { wordingOf } from 'services/review'
 import { trySearch } from 'services/common'
 
@@ -1738,6 +1740,57 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             },
         })
         return () => { unregister(); ghosts?.dispose(); tags?.dispose() }
+    }, [editor])
+
+    // The document's marks (services/marks.ts, the user's 54, 2026-12-03): their lines found among the leaf blocks as
+    // review mode finds its revisions (services/reviewMap.ts), drawn beside them (services/marksLayer.ts); the caret's
+    // line by the same map, and put on a mark's line by it.
+    useEffect(() => {
+        if (!editor) return
+        const muya = editor as any
+        const contentState = muya.contentState
+        // A leaf's element, or the nearest of its blocks drawn with one.
+        const elementOf = (key: string): HTMLElement | null => {
+            try {
+                for (let block = contentState.getBlock(key); block; block = contentState.getParent(block)) {
+                    const el = document.getElementById(block.key)
+                    if (el) return el
+                }
+            } catch (err) {
+                console.log(err)
+            }
+            return null
+        }
+        const layer = muya.container ? marksLayer(muya.container, elementOf) : null
+        const mapOf = (text: string) => mapLeaves(text, muya.reviewLeaves())
+        const pointOf = (map: LeafMap, text: string, line: number) => {
+            const at = lineOffset(text, line)
+            const end = text.indexOf('\n', at)
+            return leafPointOf(map, at + leadLength(text.slice(at, end < 0 ? text.length : end)))
+        }
+        let pending = 0
+        const unregister = registerMarksView({
+            caretLine(text) {
+                const caret = muya.reviewCaret()
+                const offset = caret ? markdownOffsetOf(mapOf(text), caret.key, caret.offset) : null
+                return offset === null ? null : lineOf(text, offset)
+            },
+            goTo(text, line) {
+                const point = pointOf(mapOf(text), text, line)
+                if (point) muya.setReviewCaret(point.key, point.offset)
+            },
+            draw(text, lines) {
+                clearTimeout(pending)
+                if (!lines.length) { layer?.draw([]); return }
+                // Once the typing pauses for a moment: the map is the whole document's.
+                pending = window.setTimeout(() => {
+                    const map = mapOf(text)
+                    layer?.draw(lines.map(line => pointOf(map, text, line)?.key).filter((k): k is string => !!k))
+                }, 60)
+            },
+            readOnly: () => !!muya.options?.readOnly,
+        })
+        return () => { clearTimeout(pending); unregister(); layer?.dispose() }
     }, [editor])
 
     useEffect(() => {

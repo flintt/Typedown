@@ -129,6 +129,7 @@ In visual editing, typing Markdown syntax turns into formatting right away: `## 
 | Table: add a row below / line break in a cell / leave the table | Enter / Shift+Enter or Alt+Enter / Ctrl+Enter |
 | Find / replace / find next | Ctrl+F / Ctrl+H / F3 |
 | Replace current match / replace all | Ctrl+Shift+1 / Ctrl+Alt+Enter |
+| Toggle mark / next mark / previous mark | Ctrl+F2 / F2 / Shift+F2 |
 | Paste as plain text | Ctrl+Shift+V |
 | Zoom in / zoom out / reset zoom | Ctrl+Shift+= / Ctrl+Shift+- / Ctrl+Shift+0 (Ctrl+wheel zooms too) |
 | Last used tab / tab 1–9 | Alt+0 / Alt+1 … Alt+9 |
@@ -139,6 +140,12 @@ You can change every shortcut under **Settings → General → Shortcuts**. For 
 The last group on the shortcuts page is **Editing Keys (Not Recommended to Change)**: indent / next table cell (Tab), outdent / previous table cell (Shift+Tab), line break within a paragraph (Shift+Enter), line break in a table cell (Alt+Enter), go to the document start / end (Ctrl+Home / Ctrl+End), close the find bar, a dialog or a panel (Esc), preview the selected image (Space), open a link (Ctrl+click while editing; you choose only the modifier keys held while clicking, and in reading mode a plain click opens it), and leave a table (Ctrl+Enter; the same key as **Insert paragraph after** by default, and changing one leaves the other as it was). You can change these too, even to a single key without modifiers; the picker then warns "This key is commonly used while editing. Changing it may conflict with your habits or with other programs." and still lets you confirm; **Restore Default** in the picker puts the key back (every shortcut has it). Once undo, redo, select all and the like are given other keys, the old Ctrl+Z, Ctrl+Y and Ctrl+A do nothing.
 
 **Search in document**: the find bar shows which match you are on and how many there are. Its "Show all results" button opens the side bar's Search in document page: the number of matches and the text around each one (up to 500; with more, it asks you to keep typing). Click one, or pick it with the arrow keys and press Enter, to go there with the match selected. The page's close button takes the side bar back to the page it was on (or closes it again if it was closed); closing the find bar closes the page too.
+
+**Marks**: places you go back to in a long document can be marked, and keys take you from one to the next. With the caret in a paragraph (a heading, a list item or a code block too), press **Ctrl+F2**: a small bookmark ribbon appears in the margin beside the block; press it again to take the mark off. **F2** goes to the next mark and **Shift+F2** to the previous one, round from the last to the first; the caret goes to that block and the page scrolls there. The commands are in **Edit → Marks**, with **Clear Marks in This Document**. In source mode the marks show on the line numbers, and in reading mode F2 and Shift+F2 jump too.
+
+- Marks are not written into the file: the Markdown does not change at all. They are kept in the app's data on this computer by the file's path, so they are still there when you open the document again. Renaming or moving it in the side bar, or **Save As**, takes them along.
+- While you edit, a mark stays with its block (paragraphs added or removed above it, its own text changed). If the file was changed elsewhere, its marks are found again by their text when it is opened, and a mark whose text is no longer there is dropped.
+- A new document that was never saved can have marks too, kept when you save it; but switching to another tab and back before saving loses them.
 
 The **Paragraph** menu also lets you insert charts (Flow Chart, Sequence Diagram, Mermaid, PlantUML Diagram, Vega Chart), footnotes, a horizontal line, YAML front matter and more.
 

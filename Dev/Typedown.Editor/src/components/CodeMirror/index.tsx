@@ -17,6 +17,7 @@ import { MarkdownBlocksView } from './markdownBlocks';
 import { foldDataUris } from 'services/dataUriFold';
 import { keyBinding } from 'components/Muya/lib/utils/keyBinding';
 import { registerReviewView, reviewActive } from 'services/reviewSession';
+import { leadLength, registerMarksView } from 'services/marks';
 import type { Revision } from 'services/review';
 require('codemirror/mode/markdown/markdown');
 require('codemirror/addon/scroll/scrollpastend');
@@ -415,6 +416,39 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
                 return marked ? marked.getAttribute('data-rid') : null
             },
         })
+    }, [editor])
+
+    // The document's marks (services/marks.ts, the user's 54, 2026-12-03): a ribbon beside each marked line (its line
+    // class), the caret's line, and the caret put after a mark's block marks.
+    const marksReadOnlyRef = useRef(false)
+    marksReadOnlyRef.current = !!props.options?.readOnly
+    useEffect(() => {
+        if (!editor) return
+        let marked: any[] = []
+        const unregister = registerMarksView({
+            caretLine: () => editor.getCursor('head').line,
+            goTo(text, line) {
+                const ch = leadLength(editor.getLine(line) ?? '')
+                editor.setCursor({ line, ch })
+                editor.scrollIntoView({ line, ch }, editor.getScrollInfo().clientHeight / 3)
+                if (!marksReadOnlyRef.current) editor.focus()
+            },
+            draw(text, lines) {
+                // On the line (its class, shown in the prose view's margin) and in the line numbers' column.
+                editor.operation(() => {
+                    for (const handle of marked) { editor.removeLineClass(handle, 'wrap', 'cm-td-mark'); editor.removeLineClass(handle, 'gutter', 'cm-td-mark-gutter') }
+                    marked = lines.filter(line => line < editor.lineCount()).map(line => {
+                        editor.addLineClass(line, 'gutter', 'cm-td-mark-gutter')
+                        return editor.addLineClass(line, 'wrap', 'cm-td-mark')
+                    })
+                })
+            },
+            readOnly: () => marksReadOnlyRef.current,
+        })
+        return () => {
+            unregister()
+            editor.operation(() => { for (const handle of marked) { editor.removeLineClass(handle, 'wrap', 'cm-td-mark'); editor.removeLineClass(handle, 'gutter', 'cm-td-mark-gutter') } })
+        }
     }, [editor])
 
     useEffect(() => {

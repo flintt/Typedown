@@ -1486,4 +1486,24 @@
   <data name="LinkRunsProgram.Content" xml:space="preserve">
     <value>Ez egy program vagy parancsfájl, és el fog indulni.</value>
   </data>
+  <data name="Marks" xml:space="preserve">
+    <value>Jelölők</value>
+    <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
+  </data>
+  <data name="ToggleMark" xml:space="preserve">
+    <value>Jelölő be/ki</value>
+    <comment>编辑/标记/添加或取消光标所在块的标记</comment>
+  </data>
+  <data name="NextMark" xml:space="preserve">
+    <value>Következő jelölő</value>
+    <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
+  </data>
+  <data name="PreviousMark" xml:space="preserve">
+    <value>Előző jelölő</value>
+    <comment>编辑/标记/跳到上一个标记</comment>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>A dokumentum összes jelölőjének törlése</value>
+    <comment>编辑/标记/清除本文档的所有标记</comment>
+  </data>
 </root>

@@ -1884,6 +1884,7 @@ namespace Typedown.Core.ViewModels
         public void Dispose()
         {
             CursorMemory.Flush();
+            DocumentMarks.Flush();
             saveFileTimer.Stop();
             fileReloadTimer.Stop();
             StopWatchFile();

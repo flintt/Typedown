@@ -443,6 +443,8 @@ namespace Typedown.Core.Utilities
             {
                 // Typedown's own record by path follows here too: every rename in the folder pane comes this way.
                 Services.FirstEditMutes.Shared.Follow(oldPath, newPath, keepOld: false);
+                // A document's marks (the user's 54, 2026-12-03) go with it, and those of the documents in a folder renamed.
+                Services.DocumentMarks.Follow(oldPath, newPath, keepOld: false);
                 PathRenamed?.Invoke(oldPath, newPath);
             }
             catch (Exception ex)
@@ -460,6 +462,9 @@ namespace Typedown.Core.Utilities
             {
                 try { Services.FirstEditMutes.Shared.Follow(oldPath, newPath, keepOld: oldPath != null && System.IO.File.Exists(oldPath), window.TabsViewModel?.ActiveTab?.DocumentId); }
                 catch (Exception ex) { Log.WriteLocal("FirstEditMutesFollow", ex.ToString()); }
+                // So do its marks (the user's 54, 2026-12-03), an untitled document's too once it is saved.
+                try { window.EditorViewModel?.MarksFollow(oldPath, keepOld: oldPath != null && System.IO.File.Exists(oldPath)); }
+                catch (Exception ex) { Log.WriteLocal("MarksFollow", ex.ToString()); }
             }
             if (Activity == null || window == null) return;
             try

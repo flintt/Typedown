@@ -116,6 +116,21 @@ namespace Typedown.Core.ViewModels
         [Locale("Edit", "FindAndReplace", "ReplaceAll")]
         public ShortcutKey ShortcutReplaceAll { get => GetSettingValue<ShortcutKey>(new(Mod.Control | Mod.Menu, Key.Enter)); set => SetSettingValue(value); }
 
+        // Marks in a document (the user's 54, 2026-12-03): Ctrl+F2 marks the caret's block (or takes its mark off), F2 and
+        // Shift+F2 go to the next and the previous one, as bookmarks are in Notepad++ and other editors. F2 is free in
+        // the app (renaming in the folder pane is in its menu) and the editor page; clearing has no key of its own.
+        [Locale("Edit", "Marks", "ToggleMark")]
+        public ShortcutKey ShortcutToggleMark { get => GetSettingValue<ShortcutKey>(new(Mod.Control, Key.F2)); set => SetSettingValue(value); }
+
+        [Locale("Edit", "Marks", "NextMark")]
+        public ShortcutKey ShortcutNextMark { get => GetSettingValue<ShortcutKey>(new(Mod.None, Key.F2)); set => SetSettingValue(value); }
+
+        [Locale("Edit", "Marks", "PreviousMark")]
+        public ShortcutKey ShortcutPreviousMark { get => GetSettingValue<ShortcutKey>(new(Mod.Shift, Key.F2)); set => SetSettingValue(value); }
+
+        [Locale("Edit", "Marks", "ClearMarks")]
+        public ShortcutKey ShortcutClearMarks { get => GetSettingValue<ShortcutKey>(null); set => SetSettingValue(value); }
+
         [Locale("Paragraph", "Heading", "Heading1")]
         public ShortcutKey ShortcutHeading1 { get => GetSettingValue<ShortcutKey>(new(Mod.Control, Key.Number1)); set => SetSettingValue(value); }
 

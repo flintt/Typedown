@@ -21,6 +21,7 @@ import { absoluteImageUrls, svgImagesAsPng } from "services/localPaths";
 import { diagramsToPictures } from "services/diagramPicture";
 import { markStartup, sendStartupMarks } from "services/startupMarks";
 import { markedMarkdown, markRendered } from "services/reviewExport";
+import { connectMarksHost, loadMarks, marksCommand, StoredMark, syncMarks } from "services/marks";
 import { command as reviewCommand, revisionsForExport, connectReviewHost, installReviewActions, noteChangeMoved, noteChangeSource, refresh as refreshReview, reportNow as reportReview, ReviewPayload, setReview } from "services/reviewSession";
 
 /** The style element with this id, appended to the head on first use. */
@@ -305,6 +306,8 @@ const Editor: React.FC = () => {
         }
         // Review mode: the text the host put in (a load, an undo, an edit) against the baseline.
         refreshReview()
+        // The marks follow an undo or an automation edit (a load brought its own, loadMarks).
+        syncMarks(markdownRef.current)
         const set = pendingSetRef.current
         if (set) {
             pendingSetRef.current = null
@@ -336,6 +339,7 @@ const Editor: React.FC = () => {
             resetUserIntent()
             flushFileLoaded()
             refreshReview()
+            syncMarks(markdown)
             return
         }
         // Host history text on its way into the editor: until it is there, a report (a late one about the text
@@ -346,6 +350,7 @@ const Editor: React.FC = () => {
         if (pendingEditRef.current) {
             markdownRef.current = markdown
             refreshReview()
+            syncMarks(markdown)
             return
         }
         if (markdownRef.current != markdown) {
@@ -355,6 +360,7 @@ const Editor: React.FC = () => {
             transport.postMessage('MarkdownChange', { text: markdown, loadId: loadIdRef.current, origin: takeChangeOrigin(), edit });
             noteChangeMoved(edit.moved)
             refreshReview()
+            syncMarks(markdown)
         }
     }, [flushFileLoaded])
 
@@ -430,7 +436,7 @@ const Editor: React.FC = () => {
 
     useEffect(() => {
         markStartup('settings asked')
-        remote.getSettings().then(({ markdown, basePath, cursor, scrollTop, scrollAnchor, loadId, review, ...opt }: any) => {
+        remote.getSettings().then(({ markdown, basePath, cursor, scrollTop, scrollAnchor, loadId, review, marks, documentPath, ...opt }: any) => {
             markStartup('settings received')
             const apply = () => {
                 setReview(review, true)
@@ -439,6 +445,7 @@ const Editor: React.FC = () => {
                 setScrollLoadId(loadId)
                 setOptions(opt)
                 OnFileLoaded();
+                loadMarks(marks, markdown ?? '', documentPath, loadId)
                 setContentFromHost(markdown, cursor ?? undefined, scrollTop, false, scrollAnchor ?? null)
             }
             // A long document (the start-up restoring a tab) is shown first as its first screen, in the theme's colours
@@ -570,7 +577,7 @@ const Editor: React.FC = () => {
     // load the host still wants can matter, and the host's stale-report rule already says which that is.
     // Review mode's state the host sent for a load not in yet (ReviewSet).
     const deferredReviewRef = useRef<{ loadId: number, review: ReviewPayload | null } | null>(null)
-    const pendingLoadRef = useRef<{ text: string, basePath: string, cursor?: any, scrollTop?: number | null, scrollAnchor?: ScrollAnchor | null, loadId?: number, hold?: number, review?: ReviewPayload | null } | null>(null)
+    const pendingLoadRef = useRef<{ text: string, basePath: string, path?: string | null, cursor?: any, scrollTop?: number | null, scrollAnchor?: ScrollAnchor | null, loadId?: number, hold?: number, review?: ReviewPayload | null, marks?: StoredMark[] | null } | null>(null)
 
     if (!holdRef.current) holdRef.current = new InputHold({
         // Keys that are not text are not kept: reading mode, and Vim's commands in source mode.
@@ -588,7 +595,7 @@ const Editor: React.FC = () => {
     // the host's answer, the newer load, came first. Taking the older one after it left the page reporting a load
     // the host had dropped, and nothing the page said was heard again (R04).
     const isStaleLoad = (loadId?: number) => typeof loadId === 'number' && typeof loadIdRef.current === 'number' && loadId < loadIdRef.current
-    useEffect(() => transport.addListener<{ text: string, basePath: string, path?: string | null, cursor?: any, scrollTop?: number | null, scrollAnchor?: ScrollAnchor | null, loadId?: number, hold?: number, review?: ReviewPayload | null }>('LoadFile', (load) => {
+    useEffect(() => transport.addListener<{ text: string, basePath: string, path?: string | null, cursor?: any, scrollTop?: number | null, scrollAnchor?: ScrollAnchor | null, loadId?: number, hold?: number, review?: ReviewPayload | null, marks?: StoredMark[] | null }>('LoadFile', (load) => {
         if (isStaleLoad(load.loadId)) return
         // The blocks folded in this document (services/blockFold), before it is drawn.
         setFoldDocument(load.path)
@@ -614,7 +621,7 @@ const Editor: React.FC = () => {
             const pending = pendingLoadRef.current
             pendingLoadRef.current = null
             if (!pending || isStaleLoad(pending.loadId)) return
-            const { text, basePath, cursor, scrollTop, scrollAnchor, loadId, hold, review } = pending
+            const { text, basePath, path, cursor, scrollTop, scrollAnchor, loadId, hold, review, marks } = pending
             // Review mode's state for the document coming (none: not in review), before its text is in; the host's newer
             // word for this load, if it came first (ReviewSet below).
             reportReview()
@@ -626,6 +633,7 @@ const Editor: React.FC = () => {
             appliedHoldRef.current = hold
             setScrollLoadId(loadId)
             OnFileLoaded();
+            loadMarks(marks, text ?? '', path, loadId)
             setContentFromHost(text, cursor ?? undefined, scrollTop, false, scrollAnchor ?? null)
         })
     }), [OnFileLoaded, setContentFromHost]);
@@ -693,6 +701,13 @@ const Editor: React.FC = () => {
         }
         if (typeof loadId === 'number' && loadId !== loadIdRef.current) return
         setReview(review, false)
+    }), []);
+    // Marks (services/marks.ts, the user's 54, 2026-12-03): toggle, next, previous, clear, from the host's keys and menus.
+    useEffect(() => transport.addListener<{ command: string }>('MarksCommand', ({ command }) => marksCommand(command)), []);
+    useEffect(() => connectMarksHost({
+        text: () => markdownRef.current ?? '',
+        flush: () => { flushRef.current?.({ ifPending: true }) },
+        loadId: () => loadIdRef.current,
     }), []);
     useEffect(() => transport.addListener<{ command: string, source?: string | null }>('ReviewCommand', ({ command, source }) => reviewCommand(command, source)), []);
     useEffect(() => {
