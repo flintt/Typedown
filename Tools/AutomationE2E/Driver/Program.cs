@@ -3274,7 +3274,13 @@ internal static partial class Program
                 {
                     // A toggle item (the Paragraph menu's Table, Quote) has no Invoke pattern: clicked, as a person does.
                     if (item.TryGetCurrentPattern(System.Windows.Automation.InvokePattern.Pattern, out var invoke)) ((System.Windows.Automation.InvokePattern)invoke).Invoke();
-                    else await ClickInPopup(window, item);
+                    else
+                    {
+                        await ClickInPopup(window, item);
+                        // The menu still open a moment after: the click did not reach the entry (said in lastPopupClick).
+                        await Task.Delay(300);
+                        try { if (!item.Current.IsOffscreen) lastPopupClick += $" - the menu still open after the click, the entry at {item.Current.BoundingRectangle}"; } catch { }
+                    }
                     invoked = true;
                 }
                 else lastMenuBarItemSkipped = "disabled";

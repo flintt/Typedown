@@ -142,6 +142,19 @@ internal static partial class Program
 
     private static async Task ClickInPopup(IntPtr window, AutomationElement element)
     {
+        // Where the entry is once the menu has settled: read until two reads 100 ms apart agree (up to a second). After
+        // the scratchpad's cases View > Hide Done Items' click did nothing now and then (816, 817, 825, 834, 838): its
+        // place was read as the menu opened (rows of 26 px one time, 34 the other) and may have moved after.
+        var seen = element.Current.BoundingRectangle;
+        var moved = "";
+        for (var i = 0; i < 10; i++)
+        {
+            await Task.Delay(100);
+            var now = element.Current.BoundingRectangle;
+            if (now == seen) break;
+            moved += $" moved from {seen}";
+            seen = now;
+        }
         var (x, y) = CenterOf(element);
         var under = WindowFromPoint(new POINT { X = x, Y = y });
         GetWindowThreadProcessId(window, out var windowProcess);
@@ -155,7 +168,7 @@ internal static partial class Program
         {
             var cls = new System.Text.StringBuilder(256);
             GetClassName(under, cls, 256);
-            lastPopupClick = $"({x}, {y}) on {cls} for '{element.Current.Name}' {element.Current.BoundingRectangle}";
+            lastPopupClick = $"({x}, {y}) on {cls} for '{element.Current.Name}' {element.Current.BoundingRectangle}{moved}";
         }
         // Moved there as a mouse moves (SendInput), not placed (SetCursorPos sends no pointer move): a menu item that
         // had not seen the pointer come in took the press now and then as nothing, and the command did not run.
