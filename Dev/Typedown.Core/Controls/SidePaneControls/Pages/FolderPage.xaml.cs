@@ -83,7 +83,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 .StartWith(ui.FolderRevealActiveFile)
                 .Subscribe(_ =>
                 {
-                    if (ui.TakeFolderRevealActiveFile()) RevealCurrentFile();
+                    if (ui.TakeFolderRevealActiveFile()) RevealCurrentFile(keepRoot: true);
                 }));
         }
 
@@ -132,23 +132,42 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         private void OnRevealCurrentFileClick(object sender, RoutedEventArgs e) => RevealCurrentFile();
 
-        // The tree moved to the current file's folder, and the file found in it (the button, and a tab's Show in Side Bar).
-        private async void RevealCurrentFile()
+        // The tree moved to the current file's folder, and the file found in it: brought into view, selected and given
+        // the keyboard (the button). A tab's Show in Side Bar keeps the root when the file is under it, as a reader
+        // asking where the file is in the folder they work in expects (the user's list, 53, 2026-12-03: it did not
+        // scroll to the file or highlight it).
+        private async void RevealCurrentFile(bool keepRoot = false)
         {
-            if (string.IsNullOrEmpty(FileViewModel?.FilePath)) return;
-            var folder = Path.GetDirectoryName(FileViewModel.FilePath);
-            // A folder that was opened wins over the sticky root, so the button moves it as "Set as root" would;
-            // only setting the sticky root left the tree where it was.
-            if (FileViewModel.WorkFolderIsExplicit)
+            try
             {
-                if (!await SetRootAsync(folder)) return;
+                var path = FileViewModel?.FilePath;
+                if (string.IsNullOrEmpty(path)) return;
+                var root = WorkFolderExplorerItem?.FullPath;
+                if (!keepRoot || string.IsNullOrEmpty(root) || !IsInsideFolder(path, root))
+                {
+                    var folder = Path.GetDirectoryName(path);
+                    // A folder that was opened wins over the sticky root, so the button moves it as "Set as root" would;
+                    // only setting the sticky root left the tree where it was.
+                    if (FileViewModel.WorkFolderIsExplicit)
+                    {
+                        if (!await SetRootAsync(folder)) return;
+                    }
+                    else
+                    {
+                        stickyRoot = folder;
+                        UpdateWorkFolder();
+                    }
+                }
+                var item = await RevealPath(path);
+                Log.Debug($"FolderPage.RevealCurrentFile: '{path}' {(item == null ? "not under the root" : "shown")}");
+                if (item == null) return;
+                UpdateSelectedItem(WorkFolderExplorerItem);
+                await ShowRow(item, "RevealCurrentFile");
             }
-            else
+            catch (Exception ex)
             {
-                stickyRoot = folder;
-                UpdateWorkFolder();
+                Log.Debug($"FolderPage.RevealCurrentFile: {ex.Message}");
             }
-            RevealActiveFile();
         }
 
         // ---- the root: up, the folders above, favourite and recent folders, Open folder ----
@@ -433,33 +452,99 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 Log.Debug($"FolderPage.RevealFolder: '{path}' {(item == null ? "not under the root" : "shown")}");
                 if (item == null) return;
                 item.IsExpanded = true;
-                // Selected through its row, once the tree has made it: a row the tree makes takes the tree's own
-                // selection, and the two-way binding then wrote false back to an item selected before (FQ01, w10:
-                // the folder shown open, not selected, the keyboard elsewhere). Files are put right as their rows
-                // load (OnTreeViewItemLoaded); a folder is not, so this waits for its row and checks it held.
-                muxc.TreeViewItem row = null;
-                var focused = false;
-                for (var attempt = 0; attempt < 60; attempt++)
-                {
-                    if (row == null && TreeView.ContainerFromItem(item) is muxc.TreeViewItem made)
-                    {
-                        row = made;
-                        row.StartBringIntoView();
-                    }
-                    if (row != null)
-                    {
-                        if (!row.IsSelected) row.IsSelected = true;
-                        focused = FocusManager.GetFocusedElement(XamlRoot) == row || row.Focus(FocusState.Programmatic) && FocusManager.GetFocusedElement(XamlRoot) == row;
-                        if (row.IsSelected && item.IsSelected && focused) break;
-                    }
-                    await System.Threading.Tasks.Task.Delay(50);
-                }
-                Log.Debug($"FolderPage.RevealFolder: row {(row == null ? "never made" : "made")}, selected {row?.IsSelected == true && item.IsSelected}, focused {focused}");
+                await ShowRow(item, "RevealFolder");
             }
             catch (Exception ex)
             {
                 Log.Debug($"FolderPage.RevealFolder: {ex.Message}");
             }
+        }
+
+        /// <summary>
+        /// An item the tree has (its folders opened) brought into view, selected and given the keyboard. Selected through
+        /// its row, once the tree has made it: a row the tree makes takes the tree's own selection, and the two-way
+        /// binding then wrote false back to an item selected before (FQ01, a test PC: the folder shown open, not selected, the
+        /// keyboard elsewhere). Files are put right as their rows load (OnTreeViewItemLoaded); a folder is not, so this
+        /// waits for its row and checks it held.
+        /// </summary>
+        private async System.Threading.Tasks.Task ShowRow(ExplorerItem item, string caller)
+        {
+            var row = await MakeRow(item);
+            var focused = false;
+            for (var attempt = 0; attempt < 60; attempt++)
+            {
+                if (row == null && TreeView.ContainerFromItem(item) is muxc.TreeViewItem made) row = made;
+                if (row != null)
+                {
+                    if (attempt == 0 || !row.IsSelected) row.StartBringIntoView();
+                    if (!row.IsSelected) row.IsSelected = true;
+                    focused = FocusManager.GetFocusedElement(XamlRoot) == row || row.Focus(FocusState.Programmatic) && FocusManager.GetFocusedElement(XamlRoot) == row;
+                    if (row.IsSelected && item.IsSelected && focused) break;
+                }
+                await System.Threading.Tasks.Task.Delay(50);
+            }
+            Log.Debug($"FolderPage.{caller}: row {(row == null ? "never made" : "made")}, selected {row?.IsSelected == true && item.IsSelected}, focused {focused}");
+        }
+
+        /// <summary>
+        /// The item's row, made by scrolling the tree to it. The tree is a list underneath that makes rows only near what
+        /// is shown, so a file far below the view had no row to bring into view or select (the user's list, 53,
+        /// 2026-12-03); and a folder's own nodes are made only once its row was. So the list is scrolled to each folder
+        /// on the way down, opened, then to the item.
+        /// </summary>
+        private async System.Threading.Tasks.Task<muxc.TreeViewItem> MakeRow(ExplorerItem item)
+        {
+            var chain = new List<ExplorerItem>();
+            if (!PathTo(WorkFolderExplorerItem, item, chain)) return null;
+            var scroller = FindList(TreeView);
+            var nodes = TreeView.RootNodes;
+            muxc.TreeViewItem row = null;
+            foreach (var step in chain)
+            {
+                muxc.TreeViewNode node = null;
+                for (var attempt = 0; attempt < 40 && (node = nodes.FirstOrDefault(n => ReferenceEquals(n.Content, step))) == null; attempt++)
+                    await System.Threading.Tasks.Task.Delay(50);
+                if (node == null) return null;
+                row = null;
+                for (var attempt = 0; attempt < 40; attempt++)
+                {
+                    if ((row = TreeView.ContainerFromNode(node) as muxc.TreeViewItem) != null) break;
+                    // Guarded: the list may not hold the node yet (its folder just opened).
+                    try { scroller?.ScrollIntoView(node); }
+                    catch (ArgumentException) { }
+                    await System.Threading.Tasks.Task.Delay(50);
+                }
+                if (step != item) node.IsExpanded = true;
+                nodes = node.Children;
+            }
+            return row;
+        }
+
+        // The items from below the root down to the item.
+        private static bool PathTo(ExplorerItem from, ExplorerItem item, List<ExplorerItem> chain)
+        {
+            foreach (var child in from?.Children ?? Enumerable.Empty<ExplorerItem>())
+            {
+                chain.Add(child);
+                if (child == item || PathTo(child, item, chain)) return true;
+                chain.RemoveAt(chain.Count - 1);
+            }
+            return false;
+        }
+
+        private ListView treeList;
+
+        // The TreeView shows its flattened nodes in a ListView of its own; that is what can scroll a row into view (as TocPage).
+        private ListView FindList(DependencyObject root)
+        {
+            if (treeList != null) return treeList;
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                if (child is ListView found) return treeList = found;
+                if (FindList(child) is ListView deeper) return deeper;
+            }
+            return null;
         }
 
         /// <summary>The folders from the root down to <paramref name="path"/> opened; its item, or null when it is not under the root.</summary>
