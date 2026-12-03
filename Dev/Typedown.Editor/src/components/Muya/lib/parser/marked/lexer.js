@@ -847,7 +847,7 @@ Lexer.prototype.token = function (src, top, container) {
       do {
         src = src.substring(cap[0].length)
         if (cap[3]) cap[3] = cap[3].substring(1, cap[3].length - 1)
-        tag = cap[1].toLowerCase().replace(/\s+/g, ' ')
+        tag = cap[1].trim().replace(/\s+/g, ' ').toLowerCase()
         if (!this.tokens.links[tag]) {
           this.tokens.links[tag] = {
             href: cap[2],

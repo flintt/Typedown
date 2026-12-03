@@ -191,7 +191,7 @@ InlineLexer.prototype.output = function (src) {
     if (cap) {
       src = src.substring(cap[0].length)
       lastChar = cap[0].charAt(cap[0].length - 1)
-      link = (cap[2] || cap[1]).replace(/\s+/g, ' ')
+      link = (cap[2] || cap[1]).trim().replace(/\s+/g, ' ')
       link = this.links[link.toLowerCase()]
       if (!link || !link.href) {
         out += cap[0].charAt(0)

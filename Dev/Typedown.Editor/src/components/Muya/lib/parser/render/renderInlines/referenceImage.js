@@ -1,6 +1,7 @@
 import { CLASS_OR_ID } from '../../../config'
 import { getImageInfo } from '../../../utils'
 import { hostedImageSource } from 'services/localPaths'
+import { normalizeReferenceLabel } from '../../'
 
 // reference_image
 export default function referenceImage (h, cursor, block, token, outerClass) {
@@ -8,12 +9,12 @@ export default function referenceImage (h, cursor, block, token, outerClass) {
   const imageClass = CLASS_OR_ID.AG_IMAGE_MARKED_TEXT
   const { start, end } = token.range
   const tag = this.highlight(h, block, start, end, token)
-  const { label, backlash, alt } = token
-  const rawSrc = label + backlash.second
+  const { label, backlash, alt, isFullLink } = token
+  const key = normalizeReferenceLabel(isFullLink ? label + backlash.second : label + backlash.first)
   let href = ''
   let title = ''
-  if (this.labels.has((rawSrc).toLowerCase())) {
-    ({ href, title } = this.labels.get(rawSrc.toLowerCase()))
+  if (this.labels.has(key)) {
+    ({ href, title } = this.labels.get(key))
   }
   const imageInfo = getImageInfo(href)
   const { src } = imageInfo

@@ -1,6 +1,7 @@
 import { CLASS_OR_ID } from '../../../config'
 import { snakeToCamel } from '../../../utils'
 import { sanitizeHyperlink } from '../../../utils/url'
+import { normalizeReferenceLabel } from '../../'
 
 export default function referenceLink (h, cursor, block, token, outerClass) {
   const className = this.getClassName(outerClass, block, token, cursor)
@@ -17,7 +18,7 @@ export default function referenceLink (h, cursor, block, token, outerClass) {
     label
   } = token
   const MARKER = '['
-  const key = (label + backlash.second).toLowerCase()
+  const key = normalizeReferenceLabel(isFullLink ? label + backlash.second : label + backlash.first)
   const backlashStart = start + MARKER.length + anchor.length
   const content = [
     ...children.reduce((acc, to) => {

@@ -3,6 +3,7 @@ import { CLASS_OR_ID } from '../../config'
 import { conflict, mixins, camelToSnake } from '../../utils'
 import { patch, toVNode, toHTML, h } from './snabbdom'
 import { beginRules } from '../rules'
+import { normalizeReferenceLabel } from '../'
 import renderInlines from './renderInlines'
 import renderBlock from './renderBlock'
 import HeightPredictor, { account } from './predictHeights'
@@ -143,7 +144,7 @@ class StateRender {
       } else if (text) {
         const tokens = beginRules.reference_definition.exec(text)
         if (tokens) {
-          const key = (tokens[2] + tokens[3]).toLowerCase()
+          const key = normalizeReferenceLabel(tokens[2] + tokens[3])
           if (!this.labels.has(key)) {
             this.labels.set(key, {
               href: tokens[6],

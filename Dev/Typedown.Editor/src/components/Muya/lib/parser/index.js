@@ -35,6 +35,9 @@ const correctUrl = token => {
   }
 }
 
+export const normalizeReferenceLabel = label =>
+  typeof label === 'string' ? label.trim().replace(/\s+/g, ' ').toLowerCase() : ''
+
 const matchHtmlTag = (src, disableHtml) => {
   const match = inlineRules.html_tag.exec(src)
   if (!match) {
@@ -351,7 +354,8 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
     }
 
     const rLinkTo = inlineRules.reference_link.exec(src)
-    if (rLinkTo && labels.has((rLinkTo[3] || rLinkTo[1])?.toLowerCase()) && isLengthEven(rLinkTo[2]) && isLengthEven(rLinkTo[4])) {
+    const rLinkLabel = rLinkTo && normalizeReferenceLabel(rLinkTo[3] ? rLinkTo[3] + (rLinkTo[4] || '') : rLinkTo[1] + rLinkTo[2])
+    if (rLinkTo && labels.has(rLinkLabel) && isLengthEven(rLinkTo[2]) && isLengthEven(rLinkTo[4])) {
       pushPending()
       tokens.push({
         type: 'reference_link',
@@ -377,7 +381,8 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
     }
 
     const rImageTo = inlineRules.reference_image.exec(src)
-    if (rImageTo && labels.has((rImageTo[3] || rImageTo[1])?.toLowerCase()) && isLengthEven(rImageTo[2]) && isLengthEven(rImageTo[4])) {
+    const rImageLabel = rImageTo && normalizeReferenceLabel(rImageTo[3] ? rImageTo[3] + (rImageTo[4] || '') : rImageTo[1] + rImageTo[2])
+    if (rImageTo && labels.has(rImageLabel) && isLengthEven(rImageTo[2]) && isLengthEven(rImageTo[4])) {
       pushPending()
 
       tokens.push({

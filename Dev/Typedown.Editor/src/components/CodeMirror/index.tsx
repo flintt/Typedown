@@ -89,6 +89,8 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
     // into the Markdown file shown after it, the user's writing timeline, 2026-11-15).
     const loadIdPropRef = useRef(props.loadId)
     loadIdPropRef.current = props.loadId
+    const optionsRef = useRef(props.options)
+    optionsRef.current = props.options
     const [editor, setEditor] = useState<any>();
     const [marginTop, setMarginTop] = useState(0);
     const matchsRef = useRef<any[]>([]);
@@ -656,7 +658,7 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
     // Pictures kept in the document as base64: their encoded part one short label (services/dataUriFold).
     useEffect(() => editor ? foldDataUris(editor) : undefined, [editor])
 
-    useEffect(() => editor ? bindLocalLinks(editor) : undefined, [editor])
+    useEffect(() => editor ? bindLocalLinks(editor, () => optionsRef.current) : undefined, [editor])
 
     // An edit while the results list is open: the matches found again once the typing stops, the selection left as it is.
     useEffect(() => {

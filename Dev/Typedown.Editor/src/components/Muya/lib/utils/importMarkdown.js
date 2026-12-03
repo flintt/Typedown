@@ -4,7 +4,7 @@
  * Both of them add a p block in li block, use the CSS style to distinguish loose and tight.
  */
 import StateRender from '../parser/render'
-import { tokenizer } from '../parser'
+import { tokenizer, normalizeReferenceLabel } from '../parser'
 import { getImageInfo } from '../utils'
 import { Lexer } from '../parser/marked'
 import { FRONT_MATTER } from '../parser/marked/blockRules'
@@ -639,9 +639,9 @@ const importRegister = ContentState => {
         if ((type === 'image' || type === 'html_tag') && attrs.src) {
           results.add(attrs.src)
         } else {
-          const rawSrc = label + backlash.second
-          if (render.labels.has((rawSrc).toLowerCase())) {
-            const { href } = render.labels.get(rawSrc.toLowerCase())
+          const key = normalizeReferenceLabel(token.isFullLink ? label + backlash.second : label + backlash.first)
+          if (render.labels.has(key)) {
+            const { href } = render.labels.get(key)
             const { src } = getImageInfo(href)
             if (src) {
               results.add(src)
