@@ -1789,6 +1789,21 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
                 }, 60)
             },
             readOnly: () => !!muya.options?.readOnly,
+            topLine(text) {
+                const map = mapOf(text)
+                for (const key of map.order) {
+                    const r = elementOf(key)?.getBoundingClientRect()
+                    if (!r || !r.height || r.bottom <= 0) continue
+                    const offset = markdownOffsetOf(map, key, 0)
+                    if (offset !== null) return lineOf(text, offset)
+                }
+                return null
+            },
+            inView(text, line) {
+                const point = pointOf(mapOf(text), text, line)
+                const r = point ? elementOf(point.key)?.getBoundingClientRect() : null
+                return !!r && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight
+            },
         })
         return () => { clearTimeout(pending); unregister(); layer?.dispose() }
     }, [editor])

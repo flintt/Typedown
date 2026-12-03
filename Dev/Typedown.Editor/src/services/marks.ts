@@ -21,8 +21,11 @@ export interface MarksView {
     goTo(text: string, line: number): void
     /** The marks shown beside these lines (none: taken away). */
     draw(text: string, lines: number[]): void
-    /** Reading mode: no caret moved, the next mark is the one after the last gone to. */
+    /** Reading mode: no caret moved; next and previous go on from the window (or from the mark gone to, still in it). */
     readOnly(): boolean
+    /** Reading mode: the line of the first block in the window, and whether a line's block is in the window. */
+    topLine?(text: string): number | null
+    inView?(text: string, line: number): boolean
 }
 
 /** The editor shell's: the page's text now (its typing taken in first). */
@@ -253,8 +256,17 @@ export function marksCommand(command: string) {
         redraw()
     } else if (command === 'next' || command === 'previous') {
         if (!marks.length) return
-        const caret = reading && readingAt !== null ? readingAt : view.caretLine(text)
-        const from = caret === null ? (command === 'next' ? -1 : lines.length) : (blockStart(lines, caret) ?? caret)
+        let from: number
+        if (reading && readingAt !== null && view.inView?.(text, readingAt)) from = readingAt
+        else if (reading && view.topLine) {
+            // From the window: next is the first mark below the block at its top (that one is in sight), previous the last
+            // above it.
+            const top = view.topLine(text)
+            from = top === null ? (command === 'next' ? -1 : lines.length) : top
+        } else {
+            const caret = reading && readingAt !== null ? readingAt : view.caretLine(text)
+            from = caret === null ? (command === 'next' ? -1 : lines.length) : (blockStart(lines, caret) ?? caret)
+        }
         const target = command === 'next'
             ? (marks.find(m => m.line > from) ?? marks[0])
             : ([...marks].reverse().find(m => m.line < from) ?? marks[marks.length - 1])
