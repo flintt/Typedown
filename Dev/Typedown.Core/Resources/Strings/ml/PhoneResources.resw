@@ -265,24 +265,30 @@
     <value>ഫോണിലേക്ക് അയയ്ക്കുക</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>ഫോണിലേക്ക് അയയ്ക്കുക നിങ്ങളുടെ ഡോക്യുമെന്റുകൾ ഒരു റിലേ വഴി കൈമാറുന്നു: Typeleaf (typeleaf.uk) നടത്തുന്ന സൗജന്യ സേവനം, ഈ ആപ്പിന്റെ ഭാഗമല്ല.</value>
+    <value>ഫോണിലേക്ക് അയയ്ക്കുക നിങ്ങളുടെ ഡോക്യുമെന്റുകൾ ഒരു റിലേ സെർവർ വഴി ഫോണിലേക്ക് എത്തിക്കുന്നു.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>ഓരോ ഡോക്യുമെന്റും പുറപ്പെടുന്നതിന് മുമ്പ് ഈ PC-യിൽ എൻക്രിപ്റ്റ് ചെയ്യപ്പെടുന്നു; നിങ്ങളുടെ ഫോണുകൾ എടുക്കുന്നതുവരെ റിലേ എൻക്രിപ്റ്റ് ചെയ്ത ഡാറ്റ മാത്രം സൂക്ഷിക്കുന്നു, അത് വായിക്കാനാകില്ല. അക്കൗണ്ട് ആവശ്യമില്ല: റിലേ ഈ PC-യെയും നിങ്ങളുടെ ഫോണുകളെയും ക്രമരഹിത സംഖ്യകളായി മാത്രം കാണുന്നു.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>സൗജന്യം: ഒരു ഡോക്യുമെന്റിന് 2 MB വരെ, ഒരേസമയം 5 MB, 3 ദിവസം സൂക്ഷിക്കും, ദിവസം 20 ഡോക്യുമെന്റുകൾ. Typeleaf Pro, Store Plus എന്നിവയിൽ കൂടുതലുണ്ട്.</value>
+    <value>ഈ ആപ്പിന്റെ സൗജന്യ പരിധികൾ: ഒരു ഡോക്യുമെന്റിന് പരമാവധി 2 MB, ഒരേസമയം 5 MB, 3 ദിവസം സൂക്ഷിക്കും, ദിവസം 20 ഡോക്യുമെന്റുകൾ.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>നിങ്ങൾ ഓണാക്കുന്നതുവരെ റിലേയിലേക്ക് ഒന്നും അയയ്ക്കില്ല. ക്രമീകരണങ്ങൾ &amp;gt; കയറ്റുമതി &amp;gt; ഫോണിലേക്ക് അയയ്ക്കുക ഇത് വീണ്ടും മറയ്ക്കുന്നു.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>സ്വകാര്യതാ നയം</value>
+    <value>നിങ്ങൾ ഓണാക്കുന്നതുവരെ റിലേയിലേക്ക് ഒന്നും അയയ്ക്കില്ല. ക്രമീകരണങ്ങൾ &gt; കയറ്റുമതി &gt; ഫോണിലേക്ക് അയയ്ക്കുക ഇത് വീണ്ടും മറയ്ക്കുന്നു.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>ഓണാക്കുക</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>ഇപ്പോൾ വേണ്ട</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ഫോണിലേക്ക് അയയ്ക്കുക</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Microsoft Store-ൽ പ്രസിദ്ധീകരിച്ചിട്ടുള്ള ഈ ആപ്പിന്റെ ഒരു പതിപ്പായ Typeleaf ആണ് റിലേ പ്രവർത്തിപ്പിക്കുന്നത്; താഴെയുള്ള പരിധികൾക്കുള്ളിൽ ഇത് സൗജന്യമായി ഉപയോഗിക്കാം.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>ഇത് സൗകര്യത്തിനായി മാത്രം നൽകുന്നതാണ്: എപ്പോഴും ലഭ്യമായിരിക്കണമെന്നില്ല, വിശ്വാസ്യത ഉറപ്പുനൽകുന്നില്ല. പകരം നിങ്ങളുടെ സ്വന്തം WebDAV സംഭരണം ഉപയോഗിക്കാനുള്ള സൗകര്യം ആസൂത്രണം ചെയ്തിട്ടുണ്ട്.</value>
   </data>
 </root>

@@ -265,24 +265,30 @@
     <value>ወደ ስልክ ላክ</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>ወደ ስልክ ላክ ሰነዶችዎን በአስተላላፊ በኩል ያሳልፋል፦ ይህ በTypeleaf (typeleaf.uk) የሚሰጥ ነፃ አገልግሎት ሲሆን የዚህ መተግበሪያ አካል አይደለም።</value>
+    <value>ወደ ስልክ ላክ ሰነዶችዎን በአስተላላፊ አገልጋይ በኩል ወደ ስልክዎ ያደርሳል።</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>እያንዳንዱ ሰነድ ከመላኩ በፊት በዚህ ኮምፒውተር ላይ ይመሰጠራል፤ አስተላላፊው ስልኮችዎ እስኪወስዱት ድረስ የተመሰጠረውን ጽሑፍ ብቻ ይይዛል፣ ሊያነበውም አይችልም። መለያ የለም፦ አስተላላፊው ይህን ኮምፒውተርና ስልኮችዎን እንደ የዘፈቀደ ቁጥሮች ብቻ ያያል።</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>ነፃ፦ በሰነድ እስከ 2 MB፣ በአንድ ጊዜ 5 MB፣ ለ3 ቀናት ይቆያል፣ በቀን 20 ሰነዶች። Typeleaf Pro እና Store Plus ተጨማሪ አላቸው።</value>
+    <value>የዚህ መተግበሪያ ነጻ ገደቦች፦ በአንድ ሰነድ እስከ 2 MB፣ በአንድ ጊዜ 5 MB፣ ለ3 ቀናት ይቀመጣል፣ በቀን 20 ሰነዶች።</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>እስኪያበሩት ድረስ ወደ አስተላላፊው ምንም አይላክም። በቅንብሮች &amp;gt; ኤክስፖርት &amp;gt; ወደ ስልክ ላክ እንደገና መደበቅ ይችላሉ።</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>የግላዊነት መመሪያ</value>
+    <value>እስኪያበሩት ድረስ ወደ አስተላላፊው ምንም አይላክም። በቅንብሮች &gt; ኤክስፖርት &gt; ወደ ስልክ ላክ እንደገና መደበቅ ይችላሉ።</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>አብራ</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>አሁን አይደለም</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ወደ ስልክ ላክ</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>አስተላላፊው የሚሠራው በTypeleaf ነው፤ Typeleaf በMicrosoft Store የታተመ የዚህ መተግበሪያ ስሪት ነው። ከታች ባሉት ገደቦች ውስጥ በነጻ መጠቀም ይችላሉ።</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>የሚቀርበው ለምቾት ብቻ ነው፦ ሁልጊዜ ላይገኝ ይችላል፣ አስተማማኝነቱም ዋስትና የለውም። በምትኩ የራስዎን WebDAV ማከማቻ መጠቀም ታቅዷል።</value>
   </data>
 </root>

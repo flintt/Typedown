@@ -265,24 +265,30 @@
     <value>Pošlji v telefon</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Pošlji v telefon pošilja vaše dokumente prek posrednika: brezplačne storitve, ki jo upravlja Typeleaf (typeleaf.uk) in ni del te aplikacije.</value>
+    <value>Pošlji v telefon prenese vaše dokumente v telefon prek posredniškega strežnika.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Vsak dokument je šifriran na tem računalniku, preden ga zapusti; posrednik hrani le šifrirano besedilo, dokler ga vaši telefoni ne prevzamejo, in ga ne more prebrati. Računa ni: posrednik vidi ta računalnik in vaše telefone kot naključne številke.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Brezplačno: do 2 MB na dokument, 5 MB hkrati, hrani se 3 dni, 20 dokumentov na dan. Typeleaf Pro in Store Plus omogočata več.</value>
+    <value>Brezplačne omejitve te aplikacije: do 2 MB na dokument, 5 MB hkrati, hramba 3 dni, 20 dokumentov na dan.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Dokler funkcije ne vklopite, se posredniku ne pošlje nič. Z Nastavitve &amp;gt; Izvoz &amp;gt; Pošlji v telefon jo znova skrijete.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Pravilnik o zasebnosti</value>
+    <value>Dokler funkcije ne vklopite, se posredniku ne pošlje nič. Z Nastavitve &gt; Izvoz &gt; Pošlji v telefon jo znova skrijete.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Vklopi</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Ne zdaj</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Pošlji v telefon</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Posrednik upravlja Typeleaf, različica te aplikacije, objavljena v Microsoft Store; v okviru spodnjih omejitev je uporaba brezplačna.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Na voljo je zgolj za udobje: morda ne bo vedno dosegljiv, njegova zanesljivost pa ni zagotovljena. Načrtovana je možnost, da namesto tega uporabite lastno shrambo WebDAV.</value>
   </data>
 </root>

@@ -265,24 +265,30 @@
     <value>Send til telefon</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Send til telefon sender dokumentene dine via et relé: en gratistjeneste drevet av Typeleaf (typeleaf.uk), som ikke er en del av denne appen.</value>
+    <value>Send til telefon sender dokumentene dine via en reléserver til telefonen.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Hvert dokument krypteres på denne PC-en før det sendes. Reléet oppbevarer bare den krypterte teksten til telefonene dine har hentet den, og kan ikke lese den. Det finnes ingen konto: reléet ser denne PC-en og telefonene dine som tilfeldige tall.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratis: opptil 2 MB per dokument, 5 MB om gangen, lagres i 3 dager, 20 dokumenter per dag. Typeleaf Pro og Store Plus har mer.</value>
+    <value>Denne appens gratisgrenser: opptil 2 MB per dokument, 5 MB om gangen, lagres i 3 dager, 20 dokumenter per dag.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Ingenting sendes til reléet før du slår det på. Innstillinger &amp;gt; Eksport &amp;gt; Send til telefon skjuler det igjen.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Personvernerklæring</value>
+    <value>Ingenting sendes til reléet før du slår det på. Innstillinger &gt; Eksport &gt; Send til telefon skjuler det igjen.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Slå på</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Ikke nå</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Send til telefon</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Reléet drives av Typeleaf, en versjon av denne appen som er publisert i Microsoft Store; det er gratis å bruke innenfor grensene nedenfor.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Det tilbys kun for enkelhets skyld: det er ikke sikkert at det alltid er tilgjengelig, og påliteligheten er ikke garantert. Det er planlagt at du skal kunne bruke din egen WebDAV-lagring i stedet.</value>
   </data>
 </root>

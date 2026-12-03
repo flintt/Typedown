@@ -1120,6 +1120,6 @@
     <value>Dërgo në telefon</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Lexo dokumente në telefon përmes serverit ndërmjetës të Typeleaf: Skedar &amp;gt; Eksporto &amp;gt; Dërgo në telefon, menytë e skedave dhe skedarëve, dhe shiriti i gjendjes. Joaktiv: të gjitha të fshehura dhe asgjë nuk dërgohet te serveri ndërmjetës.</value>
+    <value>Lexo dokumente në telefon përmes një serveri ndërmjetës: Skedar &gt; Eksporto &gt; Dërgo në telefon, menytë e skedave dhe skedarëve, dhe shiriti i gjendjes. Joaktiv: të gjitha të fshehura dhe asgjë nuk dërgohet te serveri ndërmjetës.</value>
   </data>
 </root>

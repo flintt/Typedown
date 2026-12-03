@@ -265,24 +265,30 @@
     <value>Wyślij na telefon</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Funkcja Wyślij na telefon przesyła dokumenty przez przekaźnik: bezpłatną usługę prowadzoną przez Typeleaf (typeleaf.uk), która nie jest częścią tej aplikacji.</value>
+    <value>Funkcja Wyślij na telefon przekazuje Twoje dokumenty na telefon przez przekaźnik.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Każdy dokument jest szyfrowany na tym komputerze, zanim go opuści; przekaźnik przechowuje tylko zaszyfrowane dane, dopóki Twoje telefony ich nie odbiorą, i nie może ich odczytać. Nie ma konta: przekaźnik widzi ten komputer i Twoje telefony tylko jako losowe numery.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Za darmo: do 2 MB na dokument, 5 MB naraz, przechowywanie przez 3 dni, 20 dokumentów dziennie. Typeleaf Pro i Store Plus mają wyższe limity.</value>
+    <value>Bezpłatne limity tej aplikacji: do 2 MB na dokument, 5 MB naraz, przechowywanie przez 3 dni, 20 dokumentów dziennie.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Nic nie jest wysyłane do przekaźnika, dopóki tego nie włączysz. W Ustawienia &amp;gt; Eksport &amp;gt; Wyślij na telefon możesz to ponownie ukryć.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Polityka prywatności</value>
+    <value>Nic nie jest wysyłane do przekaźnika, dopóki tego nie włączysz. W Ustawienia &gt; Eksport &gt; Wyślij na telefon możesz to ponownie ukryć.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Włącz</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Nie teraz</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Wyślij na telefon</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Przekaźnik prowadzi Typeleaf, wersja tej aplikacji opublikowana w Microsoft Store; można z niego korzystać bezpłatnie w ramach poniższych limitów.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>To jedynie udogodnienie: może nie zawsze być dostępne, a jego niezawodność nie jest gwarantowana. Planowana jest możliwość korzystania zamiast tego z własnego magazynu WebDAV.</value>
   </data>
 </root>

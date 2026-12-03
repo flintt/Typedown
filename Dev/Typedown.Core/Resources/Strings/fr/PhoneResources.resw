@@ -265,24 +265,30 @@
     <value>Envoyer au téléphone</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>« Envoyer au téléphone » fait passer vos documents par un relais : un service gratuit géré par Typeleaf (typeleaf.uk), qui ne fait pas partie de cette application.</value>
+    <value>Envoyer au téléphone fait passer vos documents par un serveur relais jusqu’à votre téléphone.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Chaque document est chiffré sur ce PC avant d’en sortir ; le relais ne conserve que le texte chiffré jusqu’à ce que vos téléphones l’aient récupéré, et ne peut pas le lire. Aucun compte : le relais ne voit ce PC et vos téléphones que comme des numéros aléatoires.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratuit : jusqu’à 2 MB par document, 5 MB à la fois, conservés 3 jours, 20 documents par jour. Typeleaf Pro et Store Plus offrent davantage.</value>
+    <value>Limites gratuites de cette application : jusqu’à 2 MB par document, 5 MB à la fois, conservation 3 jours, 20 documents par jour.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Rien n’est envoyé au relais tant que vous ne l’activez pas. Paramètres &amp;gt; Exporter &amp;gt; Envoyer au téléphone permet de le masquer à nouveau.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Politique de confidentialité</value>
+    <value>Rien n’est envoyé au relais tant que vous ne l’activez pas. Paramètres &gt; Exporter &gt; Envoyer au téléphone permet de le masquer à nouveau.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Activer</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Pas maintenant</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Envoyer au téléphone</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Le relais est géré par Typeleaf, une version de cette application publiée sur le Microsoft Store ; son utilisation est gratuite dans les limites ci-dessous.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Il est proposé par commodité : il peut ne pas être toujours disponible et sa fiabilité n’est pas garantie. Il est prévu de pouvoir utiliser à la place votre propre stockage WebDAV.</value>
   </data>
 </root>

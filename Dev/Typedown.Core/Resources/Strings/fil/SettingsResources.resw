@@ -1120,6 +1120,6 @@
     <value>Ipadala sa telepono</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Magbasa ng mga dokumento sa iyong telepono sa pamamagitan ng relay ng Typeleaf: File &amp;gt; I-export &amp;gt; Ipadala sa telepono, ang mga menu ng tab at file, at ang status bar. Naka-off: nakatago lahat, at walang ipinapadala sa relay.</value>
+    <value>Magbasa ng mga dokumento sa iyong telepono sa pamamagitan ng isang relay: File &gt; I-export &gt; Ipadala sa telepono, ang mga menu ng tab at file, at ang status bar. Naka-off: nakatago lahat, at walang ipinapadala sa relay.</value>
   </data>
 </root>

@@ -117,6 +117,13 @@ namespace Typedown.Windows
                 SetTopmost(pin.IsChecked == true);
             };
             close.Click += (s, e) => Hide();
+            // Reached from this app (a main window had the keyboard a moment before) or from another program (the
+            // scratchpad pinned over it, clicked there): its closing gives the keyboard back only in the first case.
+            Activated += (s, e) =>
+            {
+                if (e.WindowActivationState == WindowActivationState.Deactivated) return;
+                reachedFromApp = MainWindow.AllWindows.Any(w => w.IsActive) || Environment.TickCount64 - MainWindow.LastDeactivatedAt < 500;
+            };
             root.PreviewKeyDown += OnKeyDown;
             // No frame or title bar of the system's; not in the taskbar or Alt+Tab (its key brings it back).
             if (AppWindow.Presenter is OverlappedPresenter presenter)
@@ -325,6 +332,8 @@ namespace Typedown.Windows
             AppWindow.MoveAndResize(new RectInt32(area.X + area.Width - size.Width - margin, area.Y + area.Height / 3 - size.Height / 3, size.Width, size.Height));
         }
 
+        private bool reachedFromApp = true;
+
         private void Hide()
         {
             if (!shown) return;
@@ -334,8 +343,12 @@ namespace Typedown.Windows
             _ = Scratchpad.Shared.FlushAsync();
             AppWindow.Hide();
             Log.Debug("scratchpad: hidden");
-            // The main window used last given the keyboard back (the system gave it to whichever window was behind).
-            if (MainWindow.LastActive is { IsGoingAway: false } last) PInvoke.SetForegroundWindow(last.Handle);
+            // The main window used last given the keyboard back (the system gave it to whichever window was behind) - when
+            // the scratchpad was reached from it. Reached from another program (pinned over it and clicked there), that
+            // program keeps the screen: closing it brought the app forward over what the reader was doing (the user,
+            // 2026-12-03, #62).
+            if (reachedFromApp && MainWindow.LastActive is { IsGoingAway: false } last) PInvoke.SetForegroundWindow(last.Handle);
+            Log.Debug("scratchpad: closed, " + (reachedFromApp ? "the app given the keyboard back" : "reached from another program: left to it"));
         }
 
         private void SetTopmost(bool on)

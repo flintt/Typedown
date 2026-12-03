@@ -265,24 +265,30 @@
     <value>Anfon i'r ffôn</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Mae Anfon i'r ffôn yn pasio'ch dogfennau drwy weinydd cyfnewid: gwasanaeth am ddim a redir gan Typeleaf (typeleaf.uk), nad yw'n rhan o'r ap hwn.</value>
+    <value>Mae Anfon i'r ffôn yn anfon eich dogfennau i'ch ffôn drwy weinydd cyfnewid.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Caiff pob dogfen ei hamgryptio ar y PC hwn cyn iddi adael; dim ond y testun wedi'i amgryptio y mae'r gweinydd cyfnewid yn ei gadw nes bod eich ffonau wedi'i gael, ac ni all ei ddarllen. Does dim cyfrif: mae'r gweinydd cyfnewid yn gweld y PC hwn a'ch ffonau fel rhifau ar hap.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Am ddim: hyd at 2 MB y ddogfen, 5 MB ar y tro, cadw am 3 diwrnod, 20 dogfen y dydd. Mae Typeleaf Pro a Store Plus yn cynnig mwy.</value>
+    <value>Terfynau rhad ac am ddim yr ap hwn: hyd at 2 MB y ddogfen, 5 MB ar y tro, yn cael eu cadw am 3 diwrnod, 20 dogfen y dydd.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Ni chaiff dim ei anfon i'r gweinydd cyfnewid nes i chi ei droi ymlaen. Mae Gosodiadau &amp;gt; Allforio &amp;gt; Anfon i'r ffôn yn ei guddio eto.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Polisi preifatrwydd</value>
+    <value>Ni chaiff dim ei anfon i'r gweinydd cyfnewid nes i chi ei droi ymlaen. Mae Gosodiadau &gt; Allforio &gt; Anfon i'r ffôn yn ei guddio eto.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Troi ymlaen</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Nid nawr</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Anfon i'r ffôn</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Typeleaf sy'n rhedeg y gweinydd cyfnewid, sef fersiwn o'r ap hwn a gyhoeddwyd yn y Microsoft Store; mae'n rhad ac am ddim i'w ddefnyddio o fewn y terfynau isod.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Mae'n cael ei gynnig er hwylustod: efallai na fydd ar gael bob amser, ac nid oes sicrwydd o'i ddibynadwyedd. Mae cynlluniau i chi allu defnyddio eich storfa WebDAV eich hun yn lle hynny.</value>
   </data>
 </root>

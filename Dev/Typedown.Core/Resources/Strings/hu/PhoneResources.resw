@@ -265,24 +265,30 @@
     <value>Küldés telefonra</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>A Küldés telefonra egy továbbítószerveren keresztül juttatja el a dokumentumait: ez a Typeleaf (typeleaf.uk) ingyenes szolgáltatása, nem része ennek az alkalmazásnak.</value>
+    <value>A Küldés telefonra egy továbbítószerveren keresztül juttatja el a dokumentumait a telefonjára.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Minden dokumentum ezen a gépen titkosítódik, mielőtt elhagyná; a továbbítószerver csak a titkosított adatot tárolja, amíg a telefonjai át nem veszik, és nem tudja elolvasni. Nincs szükség fiókra: a továbbítószerver ezt a gépet és a telefonjait csak véletlen számokként látja.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Ingyenesen: dokumentumonként legfeljebb 2 MB, egyszerre 5 MB, 3 napig tárolva, napi 20 dokumentum. A Typeleaf Pro és a Store Plus ennél többet nyújt.</value>
+    <value>Az alkalmazás ingyenes korlátai: dokumentumonként legfeljebb 2 MB, egyszerre 5 MB, 3 napig tárolva, naponta 20 dokumentum.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Semmi nem kerül a továbbítószerverre, amíg be nem kapcsolja. A Beállítások &amp;gt; Kivitel &amp;gt; Küldés telefonra menüpontban újra elrejtheti.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Adatvédelmi szabályzat</value>
+    <value>Semmi nem kerül a továbbítószerverre, amíg be nem kapcsolja. A Beállítások &gt; Kivitel &gt; Küldés telefonra menüpontban újra elrejtheti.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Bekapcsolás</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Most nem</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Küldés telefonra</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>A továbbítószervert a Typeleaf üzemelteti, amely ennek az alkalmazásnak a Microsoft Store-ban közzétett változata; az alábbi korlátokon belül ingyenesen használható.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Csak kényelmi szolgáltatásként érhető el: előfordulhat, hogy nem mindig elérhető, és a megbízhatósága nem garantált. Tervben van, hogy helyette saját WebDAV-tárhelyet is használhasson.</value>
   </data>
 </root>

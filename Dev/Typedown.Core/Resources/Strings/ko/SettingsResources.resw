@@ -1120,6 +1120,6 @@
     <value>휴대폰으로 보내기</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Typeleaf 중계 서버를 통해 휴대폰에서 문서를 읽습니다: 파일 &amp;gt; 내보내기 &amp;gt; 휴대폰으로 보내기, 탭 및 파일 메뉴, 상태 표시줄. 끄면 모두 숨겨지고 중계 서버로 아무것도 보내지 않습니다.</value>
+    <value>중계 서버를 통해 휴대폰에서 문서를 읽습니다: 파일 &gt; 내보내기 &gt; 휴대폰으로 보내기, 탭 및 파일 메뉴, 상태 표시줄. 끄면 모두 숨겨지고 중계 서버로 아무것도 보내지 않습니다.</value>
   </data>
 </root>

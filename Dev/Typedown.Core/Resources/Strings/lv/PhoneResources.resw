@@ -265,24 +265,30 @@
     <value>Sūtīt uz tālruni</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>“Sūtīt uz tālruni” pārsūta jūsu dokumentus caur starpniekserveri: tas ir bezmaksas pakalpojums, ko nodrošina Typeleaf (typeleaf.uk), un tas nav šīs lietotnes daļa.</value>
+    <value>Ar funkciju Sūtīt uz tālruni jūsu dokumenti tiek nosūtīti uz tālruni caur starpniekserveri.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Katrs dokuments tiek šifrēts šajā datorā, pirms tas tiek nosūtīts; starpniekserveris glabā tikai šifrētos datus, līdz tos saņem jūsu tālruņi, un nevar tos izlasīt. Konts nav vajadzīgs: starpniekserveris šo datoru un jūsu tālruņus redz kā nejaušus skaitļus.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Bez maksas: līdz 2 MB vienam dokumentam, 5 MB vienlaikus, glabā 3 dienas, 20 dokumenti dienā. Typeleaf Pro un Store Plus piedāvā vairāk.</value>
+    <value>Šīs lietotnes bezmaksas ierobežojumi: līdz 2 MB vienam dokumentam, 5 MB vienlaikus, glabā 3 dienas, 20 dokumenti dienā.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Uz starpniekserveri nekas netiek sūtīts, kamēr to neieslēdzat. Sadaļā Iestatījumi &amp;gt; Eksporta &amp;gt; Sūtīt uz tālruni to var atkal paslēpt.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Privātuma politika</value>
+    <value>Uz starpniekserveri nekas netiek sūtīts, kamēr to neieslēdzat. Sadaļā Iestatījumi &gt; Eksporta &gt; Sūtīt uz tālruni to var atkal paslēpt.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Ieslēgt</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Ne tagad</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Sūtīt uz tālruni</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Starpniekserveri uztur Typeleaf — šīs lietotnes versija, kas publicēta Microsoft Store; to var izmantot bez maksas tālāk norādīto ierobežojumu robežās.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Tas tiek piedāvāts tikai ērtības labad: tas ne vienmēr var būt pieejams, un tā uzticamība netiek garantēta. Plānots ļaut tā vietā izmantot savu WebDAV krātuvi.</value>
   </data>
 </root>

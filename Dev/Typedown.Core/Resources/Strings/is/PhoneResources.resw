@@ -265,24 +265,30 @@
     <value>Senda í síma</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Senda í síma flytur skjölin þín um milliþjón: ókeypis þjónustu sem Typeleaf (typeleaf.uk) rekur og er ekki hluti af þessu forriti.</value>
+    <value>Senda í síma sendir skjölin þín í símann þinn um milliþjón.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Hvert skjal er dulkóðað á þessari tölvu áður en það fer; milliþjónninn geymir aðeins dulkóðaða textann þar til símarnir þínir hafa sótt hann og getur ekki lesið hann. Enginn aðgangur er nauðsynlegur: milliþjónninn sér þessa tölvu og símana þína sem handahófskenndar tölur.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Ókeypis: allt að 2 MB á skjal, 5 MB í einu, geymt í 3 daga, 20 skjöl á dag. Typeleaf Pro og Store Plus bjóða meira.</value>
+    <value>Ókeypis mörk þessa forrits: allt að 2 MB á skjal, 5 MB í einu, geymt í 3 daga, 20 skjöl á dag.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Ekkert er sent á milliþjóninn fyrr en þú kveikir á þessu. Stillingar &amp;gt; Útflutningur &amp;gt; Senda í síma felur það aftur.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Persónuverndarstefna</value>
+    <value>Ekkert er sent á milliþjóninn fyrr en þú kveikir á þessu. Stillingar &gt; Útflutningur &gt; Senda í síma felur það aftur.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Kveikja</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Ekki núna</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Senda í síma</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Milliþjóninn rekur Typeleaf, útgáfa af þessu forriti sem gefin er út í Microsoft Store; hann er ókeypis innan markanna hér fyrir neðan.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Hann er boðinn til þæginda: hann er ekki endilega alltaf tiltækur og áreiðanleiki hans er ekki tryggður. Fyrirhugað er að þú getir notað þína eigin WebDAV-geymslu í staðinn.</value>
   </data>
 </root>

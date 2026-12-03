@@ -265,24 +265,30 @@
     <value>Изпращане към телефона</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>„Изпращане към телефона“ прекарва документите ви през препращащ сървър: безплатна услуга на Typeleaf (typeleaf.uk), която не е част от това приложение.</value>
+    <value>„Изпращане към телефона“ прехвърля документите ви към телефона чрез препращащ сървър.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Всеки документ се шифрова на този компютър, преди да го напусне; препращащият сървър пази само шифрования текст, докато телефоните ви го получат, и не може да го прочете. Няма акаунт: препращащият сървър вижда този компютър и телефоните ви само като случайни номера.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Безплатно: до 2 MB на документ, 5 MB наведнъж, пазят се 3 дни, 20 документа на ден. Typeleaf Pro и Store Plus предлагат повече.</value>
+    <value>Безплатни ограничения на това приложение: до 2 MB на документ, 5 MB наведнъж, съхранение 3 дни, 20 документа на ден.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Нищо не се изпраща към препращащия сървър, докато не го включите. От Настройки &amp;gt; Експортиране &amp;gt; Изпращане към телефона можете да го скриете отново.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Политика за поверителност</value>
+    <value>Нищо не се изпраща към препращащия сървър, докато не го включите. От Настройки &gt; Експортиране &gt; Изпращане към телефона можете да го скриете отново.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Включи</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Не сега</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Изпращане към телефона</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Препращащият сървър се поддържа от Typeleaf – версия на това приложение, публикувана в Microsoft Store; използването му е безплатно в рамките на ограниченията по-долу.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Предлага се само за удобство: възможно е да не е винаги достъпен и надеждността му не е гарантирана. Планира се възможност да използвате собствено WebDAV хранилище вместо него.</value>
   </data>
 </root>

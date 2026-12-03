@@ -265,24 +265,30 @@
     <value>Siųsti į telefoną</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Funkcija „Siųsti į telefoną“ perduoda jūsų dokumentus per tarpinį serverį: tai nemokama Typeleaf (typeleaf.uk) teikiama paslauga, kuri nėra šios programos dalis.</value>
+    <value>Funkcija „Siųsti į telefoną“ perduoda jūsų dokumentus į telefoną per tarpinį serverį.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Kiekvienas dokumentas užšifruojamas šiame kompiuteryje prieš išsiunčiant; tarpinis serveris saugo tik užšifruotus duomenis, kol juos pasiims jūsų telefonai, ir negali jų perskaityti. Paskyros nereikia: tarpinis serveris šį kompiuterį ir jūsų telefonus mato kaip atsitiktinius skaičius.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Nemokamai: iki 2 MB vienam dokumentui, 5 MB vienu metu, saugoma 3 dienas, 20 dokumentų per dieną. Typeleaf Pro ir Store Plus leidžia daugiau.</value>
+    <value>Šios programos nemokamos ribos: iki 2 MB vienam dokumentui, 5 MB vienu metu, saugoma 3 dienas, 20 dokumentų per dieną.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Kol neįjungsite, į tarpinį serverį niekas nesiunčiama. Nustatymai &amp;gt; Eksportuoti &amp;gt; Siųsti į telefoną vėl tai paslepia.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Privatumo politika</value>
+    <value>Kol neįjungsite, į tarpinį serverį niekas nesiunčiama. Nustatymai &gt; Eksportuoti &gt; Siųsti į telefoną vėl tai paslepia.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Įjungti</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Ne dabar</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Siųsti į telefoną</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Tarpinį serverį valdo Typeleaf – šios programos versija, išleista Microsoft Store; juo galima naudotis nemokamai neviršijant toliau nurodytų ribų.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Tai tik patogumo funkcija: ji gali būti ne visada pasiekiama, o jos patikimumas negarantuojamas. Planuojama galimybė vietoj jos naudoti savo WebDAV saugyklą.</value>
   </data>
 </root>

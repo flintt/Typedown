@@ -265,24 +265,30 @@
     <value>Bidali telefonora</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Bidali telefonora aukerak tarteko zerbitzari baten bidez igarotzen ditu zure dokumentuak: Typeleaf-ek (typeleaf.uk) kudeatzen duen doako zerbitzua da, eta ez da aplikazio honen parte.</value>
+    <value>Bidali telefonora aukerak zure dokumentuak telefonora eramaten ditu tarteko zerbitzari baten bidez.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Dokumentu bakoitza PC honetan zifratzen da irten aurretik; tarteko zerbitzariak testu zifratua soilik gordetzen du zure telefonoek jaso arte, eta ezin du irakurri. Ez dago konturik: tarteko zerbitzariak ausazko zenbaki gisa ikusten ditu PC hau eta zure telefonoak.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Doan: gehienez 2 MB dokumentuko, 5 MB aldi berean, 3 egunez gordeta, 20 dokumentu egunean. Typeleaf Pro eta Store Plus bertsioek gehiago dute.</value>
+    <value>Aplikazio honen doako mugak: gehienez 2 MB dokumentuko, 5 MB aldi berean, 3 egunez gordetzen dira, 20 dokumentu eguneko.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Aktibatu arte, ez da ezer bidaltzen tarteko zerbitzarira. Konfigurazioa &amp;gt; Esportatu &amp;gt; Bidali telefonora aukeran berriro ezkuta dezakezu.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Pribatutasun-politika</value>
+    <value>Aktibatu arte, ez da ezer bidaltzen tarteko zerbitzarira. Konfigurazioa &gt; Esportatu &gt; Bidali telefonora aukeran berriro ezkuta dezakezu.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Aktibatu</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Orain ez</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Bidali telefonora</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Tarteko zerbitzaria Typeleaf-ek kudeatzen du, Microsoft Store-n argitaratutako aplikazio honen bertsio batek; doan erabil daiteke beheko mugen barruan.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Erosotasunerako baino ez da eskaintzen: baliteke beti erabilgarri ez egotea, eta ez da haren fidagarritasuna bermatzen. Horren ordez zure WebDAV biltegiratzea erabili ahal izatea aurreikusita dago.</value>
   </data>
 </root>

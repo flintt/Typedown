@@ -1120,6 +1120,6 @@
     <value>Envia al telèfon</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Llegiu documents al telèfon a través del servidor intermediari de Typeleaf: Fitxer &amp;gt; Exporta &amp;gt; Envia al telèfon, els menús de la pestanya i del fitxer i la barra d'estat. Desactivat: tot amagat i no s'envia res al servidor intermediari.</value>
+    <value>Llegiu documents al telèfon a través d'un servidor intermediari: Fitxer &gt; Exporta &gt; Envia al telèfon, els menús de la pestanya i del fitxer i la barra d'estat. Desactivat: tot amagat i no s'envia res al servidor intermediari.</value>
   </data>
 </root>

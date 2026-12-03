@@ -265,24 +265,30 @@
     <value>Envia al telèfon</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Envia al telèfon fa passar els vostres documents per un servidor intermediari: un servei gratuït gestionat per Typeleaf (typeleaf.uk), que no forma part d'aquesta aplicació.</value>
+    <value>Envia al telèfon fa arribar els vostres documents al telèfon a través d'un servidor intermediari.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Cada document es xifra en aquest PC abans de sortir; el servidor intermediari només en conserva el text xifrat fins que els vostres telèfons el reben, i no el pot llegir. No cal cap compte: el servidor intermediari només veu aquest PC i els vostres telèfons com a números aleatoris.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratuït: fins a 2 MB per document, 5 MB alhora, es conserven 3 dies, 20 documents al dia. Typeleaf Pro i Store Plus en permeten més.</value>
+    <value>Límits gratuïts d'aquesta aplicació: fins a 2 MB per document, 5 MB alhora, es conserven 3 dies, 20 documents al dia.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>No s'envia res al servidor intermediari fins que l'activeu. A Configuració &amp;gt; Exportar &amp;gt; Envia al telèfon el podeu tornar a amagar.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Política de privadesa</value>
+    <value>No s'envia res al servidor intermediari fins que l'activeu. A Configuració &gt; Exportar &gt; Envia al telèfon el podeu tornar a amagar.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Activa</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Ara no</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Envia al telèfon</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>El servidor intermediari el gestiona Typeleaf, una versió d'aquesta aplicació publicada a Microsoft Store; és d'ús gratuït dins dels límits següents.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>S'ofereix només per comoditat: pot ser que no sempre estigui disponible i no se'n garanteix la fiabilitat. Està previst que pugueu utilitzar el vostre propi emmagatzematge WebDAV en lloc seu.</value>
   </data>
 </root>

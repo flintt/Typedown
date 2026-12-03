@@ -1120,6 +1120,6 @@
     <value>Odeslat do telefonu</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Čtení dokumentů v telefonu přes přenosový server Typeleaf: Soubor &amp;gt; Exportovat &amp;gt; Odeslat do telefonu, nabídky karet a souborů a stavový řádek. Vypnuto: vše je skryté a na přenosový server se nic neodesílá.</value>
+    <value>Čtení dokumentů v telefonu přes přenosový server: Soubor &gt; Exportovat &gt; Odeslat do telefonu, nabídky karet a souborů a stavový řádek. Vypnuto: vše je skryté a na přenosový server se nic neodesílá.</value>
   </data>
 </root>

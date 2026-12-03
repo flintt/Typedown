@@ -1120,6 +1120,6 @@
     <value>Stuur na foon</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Lees dokumente op jou foon deur Typeleaf se aanstuurbediener: Lêer &amp;gt; Voer uit &amp;gt; Stuur na foon, die oortjie- en lêerkieslyste en die statusbalk. Af: alles versteek, en niks word na die aanstuurbediener gestuur nie.</value>
+    <value>Lees dokumente op jou foon deur 'n aanstuurbediener: Lêer &gt; Voer uit &gt; Stuur na foon, die oortjie- en lêerkieslyste en die statusbalk. Af: alles versteek, en niks word na die aanstuurbediener gestuur nie.</value>
   </data>
 </root>

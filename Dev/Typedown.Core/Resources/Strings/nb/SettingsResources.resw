@@ -1120,6 +1120,6 @@
     <value>Send til telefon</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Les dokumenter på telefonen via Typeleafs relé: Fil &amp;gt; Eksporter &amp;gt; Send til telefon, fane- og filmenyene og statuslinjen. Av: alt skjult, og ingenting sendes til reléet.</value>
+    <value>Les dokumenter på telefonen via et relé: Fil &gt; Eksporter &gt; Send til telefon, fane- og filmenyene og statuslinjen. Av: alt skjult, og ingenting sendes til reléet.</value>
   </data>
 </root>

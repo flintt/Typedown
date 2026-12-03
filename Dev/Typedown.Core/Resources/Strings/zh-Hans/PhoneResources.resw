@@ -265,24 +265,30 @@
     <value>发送到手机</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>发送到手机要经过一个中转服务：由 Typeleaf 提供的免费服务（typeleaf.uk），不属于本软件。</value>
+    <value>发送到手机会经过一个中转服务器，把文档送到你的手机上。</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>每篇文档在这台电脑上加密后才发出；中转只保存密文，直到你的手机取走，它看不到内容。不需要账号：中转只知道这台电脑和你的手机各是一串随机编号。</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>免费：每篇最大 2 MB，同时最多 5 MB，保留 3 天，每天 20 篇。Typeleaf Pro 和 Store Plus 额度更高。</value>
+    <value>本软件的免费额度：每篇最大 2 MB，同时最多 5 MB，保留 3 天，每天 20 篇。</value>
   </data>
   <data name="consentOff" xml:space="preserve">
     <value>在你点“启用”之前，不会向中转发送任何内容。之后可以在 设置 → 导出 → 发送到手机 里关掉。</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>隐私政策</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>启用</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>暂不</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>中转由 Typeleaf 提供。Typeleaf 是本软件的一个分支版本，已在微软商店上架；在下面的额度内可以免费使用。</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>这只是为了方便使用，不保证一直可用，也不保证可靠。以后会支持改用你自己的 WebDAV 存储。</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>发送到手机</value>
   </data>
 </root>

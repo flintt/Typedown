@@ -1120,6 +1120,6 @@
     <value>Siųsti į telefoną</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Skaitykite dokumentus telefone per Typeleaf tarpinį serverį: Failas &amp;gt; Eksportuoti &amp;gt; Siųsti į telefoną, kortelių ir failų meniu bei būsenos juosta. Išjungus viskas paslepiama ir į tarpinį serverį niekas nesiunčiama.</value>
+    <value>Skaitykite dokumentus telefone per tarpinį serverį: Failas &gt; Eksportuoti &gt; Siųsti į telefoną, kortelių ir failų meniu bei būsenos juosta. Išjungus viskas paslepiama ir į tarpinį serverį niekas nesiunčiama.</value>
   </data>
 </root>

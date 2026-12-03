@@ -265,24 +265,30 @@
     <value>फोनमा पठाउनुहोस्</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>फोनमा पठाउनुहोस् ले तपाईंका कागजातहरू एउटा रिले हुँदै पठाउँछ: Typeleaf (typeleaf.uk) ले चलाउने निःशुल्क सेवा, जुन यो एपको भाग होइन।</value>
+    <value>फोनमा पठाउनुहोस् ले तपाईंका कागजातहरू रिले सर्भरमार्फत तपाईंको फोनमा पुर्‍याउँछ।</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>हरेक कागजात यो पीसीबाट निस्कनुअघि यहीँ इन्क्रिप्ट हुन्छ; तपाईंका फोनहरूले नपाउन्जेल रिलेले इन्क्रिप्ट गरिएको पाठ मात्र राख्छ र त्यसलाई पढ्न सक्दैन। कुनै खाता चाहिँदैन: रिलेले यो पीसी र तपाईंका फोनहरूलाई अनियमित नम्बरका रूपमा मात्र देख्छ।</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>निःशुल्क: प्रति कागजात 2 MB सम्म, एकपटकमा 5 MB, 3 दिन राखिन्छ, दिनमा 20 कागजात। Typeleaf Pro र Store Plus मा बढी छ।</value>
+    <value>यस एपका निःशुल्क सीमा: प्रति कागजात बढीमा 2 MB, एक पटकमा 5 MB, 3 दिन राखिन्छ, दिनमा 20 कागजात।</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>तपाईंले सक्रिय नगरेसम्म रिलेमा केही पठाइँदैन। सेटिङ &amp;gt; निर्यात गर्नुहोस् &amp;gt; फोनमा पठाउनुहोस् बाट फेरि लुकाउन सकिन्छ।</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>गोपनीयता नीति</value>
+    <value>तपाईंले सक्रिय नगरेसम्म रिलेमा केही पठाइँदैन। सेटिङ &gt; निर्यात गर्नुहोस् &gt; फोनमा पठाउनुहोस् बाट फेरि लुकाउन सकिन्छ।</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>सक्रिय गर्नुहोस्</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>अहिले होइन</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>फोनमा पठाउनुहोस्</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>रिले Typeleaf ले सञ्चालन गर्छ, जुन Microsoft Store मा प्रकाशित यस एपको एउटा संस्करण हो; तलका सीमाभित्र यो निःशुल्क प्रयोग गर्न सकिन्छ।</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>यो सुविधाका लागि मात्र दिइएको हो: यो सधैं उपलब्ध नहुन सक्छ, र यसको विश्वसनीयताको ग्यारेन्टी छैन। यसको सट्टा तपाईंको आफ्नै WebDAV भण्डारण प्रयोग गर्ने योजना छ।</value>
   </data>
 </root>

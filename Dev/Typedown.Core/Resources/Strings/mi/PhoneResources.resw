@@ -265,24 +265,30 @@
     <value>Tukua ki te waea</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Ka tukuna e Tukua ki te waea ō tuhinga mā tētahi tūmau takawaenga: he ratonga utukore nā Typeleaf (typeleaf.uk), ehara i te wāhanga o tēnei taupānga.</value>
+    <value>Ka tukuna e Tukua ki te waea ō tuhinga mā tētahi tūmau takawaenga ki tō waea.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Ka whakamunatia ia tuhinga i tēnei rorohiko i mua i tana wehenga atu; ka puritia e te tūmau takawaenga te kupu whakamuna anake kia tīkina rā anō e ō waea, ā, kāore e taea e ia te pānui. Kāore he pūkete: ka kite te tūmau takawaenga i tēnei rorohiko me ō waea hei tau matapōkere noa.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Utukore: tae atu ki te 2 MB ia tuhinga, 5 MB i te wā kotahi, ka puritia mō ngā rā 3, 20 tuhinga ia rā. He nui ake tā Typeleaf Pro me Store Plus.</value>
+    <value>Ngā tepe kore utu o tēnei taupānga: tae atu ki te 2 MB ia tuhinga, 5 MB i te wā kotahi, ka puritia mō ngā rā 3, 20 tuhinga ia rā.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Kāore he mea e tukuna ki te tūmau takawaenga kia whakakāngia rā anō e koe. Mā Ngā tautuhinga &amp;gt; Tuku atu &amp;gt; Tukua ki te waea e huna anō.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Kaupapahere tūmataiti</value>
+    <value>Kāore he mea e tukuna ki te tūmau takawaenga kia whakakāngia rā anō e koe. Mā Ngā tautuhinga &gt; Tuku atu &gt; Tukua ki te waea e huna anō.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Whakakāngia</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Kaua ināianei</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Tukua ki te waea</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Kei a Typeleaf te tūmau takawaenga e whakahaere ana, he putanga o tēnei taupānga kua whakaputaina ki te Microsoft Store; he kore utu te whakamahi i roto i ngā tepe kei raro iho nei.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>He mea whakarato hei āwhina noa: tērā pea kāore e wātea i ngā wā katoa, ā, kāore e taurangitia tōna pono. Kei te whakamaheretia te whakamahi i tō ake rokiroki WebDAV hei whakakapi.</value>
   </data>
 </root>

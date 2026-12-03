@@ -1120,6 +1120,6 @@
     <value>Saada telefoni</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Lugege dokumente telefonis Typeleafi vahendusserveri kaudu: Fail &amp;gt; Ekspordi &amp;gt; Saada telefoni, vahekaardi- ja failimenüüd ning olekuriba. Väljas: kõik on peidetud ja vahendusserverisse ei saadeta midagi.</value>
+    <value>Lugege dokumente telefonis vahendusserveri kaudu: Fail &gt; Ekspordi &gt; Saada telefoni, vahekaardi- ja failimenüüd ning olekuriba. Väljas: kõik on peidetud ja vahendusserverisse ei saadeta midagi.</value>
   </data>
 </root>

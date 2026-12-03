@@ -265,24 +265,30 @@
     <value>ናብ ተሌፎን ስደድ</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>ናብ ተሌፎን ስደድ ሰነዳትካ ብመመሓላለፊ ሰርቨር የሕልፎም፦ እዚ ብ Typeleaf (typeleaf.uk) ዝመሓደር ናጻ ኣገልግሎት እዩ፡ ክፋል ናይዚ ኣፕ ኣይኮነን።</value>
+    <value>ናብ ተሌፎን ስደድ ሰነዳትካ ብመመሓላለፊ ሰርቨር ኣቢሉ ናብ ተሌፎንካ የብጽሖም።</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>ነፍሲ ወከፍ ሰነድ ቅድሚ ምውጻኡ ኣብዚ PC ይምስጠር፤ እቲ መመሓላለፊ ሰርቨር ተሌፎናትካ ክሳብ ዝወስድኦ ነቲ ዝተመስጠረ ጽሑፍ ጥራይ ይሕዞ፡ ከንብቦ ድማ ኣይክእልን። ሕሳብ ኣየድልን፦ እቲ መመሓላለፊ ሰርቨር ነዚ PC ን ተሌፎናትካን ከም ናይ ዕድል ቍጽርታት ጥራይ እዩ ዝርእዮም።</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>ናጻ፦ ክሳብ 2 MB ንሓደ ሰነድ፡ 5 MB ብሓንሳብ፡ ን3 መዓልታት ይዕቀብ፡ ብመዓልቲ 20 ሰነዳት። Typeleaf Pro ን Store Plus ን ዝያዳ ኣለወን።</value>
+    <value>ናይዚ ኣፕ ናጻ ደረታት፦ ክሳብ 2 MB ንነፍሲ ወከፍ ሰነድ፡ 5 MB ብሓደ ግዜ፡ ን3 መዓልታት ይዕቀብ፡ 20 ሰነዳት ኣብ መዓልቲ።</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>ክሳብ እተወልዖ ናብቲ መመሓላለፊ ሰርቨር ዝለኣኽ ነገር የለን። ኵነታት &amp;gt; ሰደድ &amp;gt; ናብ ተሌፎን ስደድ እንደገና ይሓብኦ።</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>ፖሊሲ ብሕትውና</value>
+    <value>ክሳብ እተወልዖ ናብቲ መመሓላለፊ ሰርቨር ዝለኣኽ ነገር የለን። ኵነታት &gt; ሰደድ &gt; ናብ ተሌፎን ስደድ እንደገና ይሓብኦ።</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>ኣወልዕ</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>ሕጂ ኣይኮነን</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ናብ ተሌፎን ስደድ</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>እቲ መመሓላለፊ ሰርቨር ብTypeleaf እዩ ዝካየድ፡ ንሱ ድማ ኣብ Microsoft Store ዝተዘርግሐ ሓደ ስሪት ናይዚ ኣፕ እዩ፤ ኣብ ውሽጢ እቶም ኣብ ታሕቲ ዘለዉ ደረታት ብነጻ ክትጥቀመሉ ትኽእል።</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>እዚ ንምቹእነት ጥራይ እዩ ዝቐርብ፦ ኩሉ ግዜ ዘይርከብ ክኸውን ይኽእል፡ ኣስተማማኒነቱ ድማ ኣይውሓስን። ኣብ ክንዳኡ ናይ ገዛእ ርእስኻ WebDAV መኽዘን ምጥቃም ተመዲቡ ኣሎ።</value>
   </data>
 </root>

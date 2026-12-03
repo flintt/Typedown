@@ -265,24 +265,30 @@
     <value>Odeslat do telefonu</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Funkce Odeslat do telefonu předává vaše dokumenty přes přenosový server: bezplatnou službu, kterou provozuje Typeleaf (typeleaf.uk) a která není součástí této aplikace.</value>
+    <value>Funkce Odeslat do telefonu přenáší vaše dokumenty do telefonu přes přenosový server.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Každý dokument se před odesláním zašifruje na tomto počítači; přenosový server uchovává jen šifrovaný text, dokud si ho telefony nevyzvednou, a nemůže ho přečíst. Žádný účet není potřeba: server vidí tento počítač a vaše telefony jen jako náhodná čísla.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Zdarma: až 2 MB na dokument, 5 MB najednou, uchování 3 dny, 20 dokumentů denně. Typeleaf Pro a Store Plus nabízejí víc.</value>
+    <value>Bezplatné limity této aplikace: až 2 MB na dokument, 5 MB najednou, uchování 3 dny, 20 dokumentů denně.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Dokud funkci nezapnete, nic se na přenosový server neodesílá. Znovu ji skryjete v Nastavení &amp;gt; Vývoz &amp;gt; Odeslat do telefonu.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Zásady ochrany osobních údajů</value>
+    <value>Dokud funkci nezapnete, nic se na přenosový server neodesílá. Znovu ji skryjete v Nastavení &gt; Vývoz &gt; Odeslat do telefonu.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Zapnout</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Teď ne</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Odeslat do telefonu</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Přenosový server provozuje Typeleaf, verze této aplikace vydaná v obchodě Microsoft Store; v rámci níže uvedených limitů je zdarma.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Nabízí se jen pro pohodlí: nemusí být vždy k dispozici a jeho spolehlivost není zaručena. Plánuje se možnost používat místo něj vlastní úložiště WebDAV.</value>
   </data>
 </root>

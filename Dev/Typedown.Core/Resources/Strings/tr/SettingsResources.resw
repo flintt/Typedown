@@ -1120,6 +1120,6 @@
     <value>Telefona gönder</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Belgeleri Typeleaf aktarıcısı üzerinden telefonunuzda okuyun: Dosya &amp;gt; Dışa aktar &amp;gt; Telefona gönder, sekme ve dosya menüleri ve durum çubuğu. Kapalı: hepsi gizlenir ve aktarıcıya hiçbir şey gönderilmez.</value>
+    <value>Belgeleri bir aktarıcı üzerinden telefonunuzda okuyun: Dosya &gt; Dışa aktar &gt; Telefona gönder, sekme ve dosya menüleri ve durum çubuğu. Kapalı: hepsi gizlenir ve aktarıcıya hiçbir şey gönderilmez.</value>
   </data>
 </root>

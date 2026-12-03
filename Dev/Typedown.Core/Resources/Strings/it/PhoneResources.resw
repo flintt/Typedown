@@ -265,24 +265,30 @@
     <value>Invia al telefono</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Invia al telefono fa passare i tuoi documenti attraverso un relay: un servizio gratuito gestito da Typeleaf (typeleaf.uk), che non fa parte di questa app.</value>
+    <value>Invia al telefono fa arrivare i tuoi documenti sul telefono tramite un server relay.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Ogni documento viene cifrato su questo PC prima di uscire; il relay conserva solo il testo cifrato finché i tuoi telefoni non lo ricevono, e non può leggerlo. Nessun account: il relay vede questo PC e i tuoi telefoni solo come numeri casuali.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratis: fino a 2 MB per documento, 5 MB alla volta, conservati 3 giorni, 20 documenti al giorno. Typeleaf Pro e Store Plus offrono di più.</value>
+    <value>Limiti gratuiti di questa app: fino a 2 MB per documento, 5 MB alla volta, conservati 3 giorni, 20 documenti al giorno.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Non viene inviato nulla al relay finché non lo attivi. Da Impostazioni &amp;gt; Esporta &amp;gt; Invia al telefono puoi nasconderlo di nuovo.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Informativa sulla privacy</value>
+    <value>Non viene inviato nulla al relay finché non lo attivi. Da Impostazioni &gt; Esporta &gt; Invia al telefono puoi nasconderlo di nuovo.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Attiva</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Non ora</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Invia al telefono</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Il relay è gestito da Typeleaf, una versione di questa app pubblicata nel Microsoft Store; è gratuito entro i limiti indicati sotto.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>È offerto solo per comodità: potrebbe non essere sempre disponibile e la sua affidabilità non è garantita. È previsto che tu possa usare in alternativa il tuo spazio di archiviazione WebDAV.</value>
   </data>
 </root>

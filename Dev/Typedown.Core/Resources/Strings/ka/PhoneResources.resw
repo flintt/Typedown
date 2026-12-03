@@ -265,24 +265,30 @@
     <value>ტელეფონზე გაგზავნა</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>„ტელეფონზე გაგზავნა“ თქვენს დოკუმენტებს შუამავალი სერვერით ატარებს: ეს არის Typeleaf-ის (typeleaf.uk) უფასო სერვისი და არა ამ აპის ნაწილი.</value>
+    <value>„ტელეფონზე გაგზავნა“ თქვენს დოკუმენტებს შუამავალი სერვერის გავლით აგზავნის ტელეფონზე.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>თითოეული დოკუმენტი ამ კომპიუტერზე იშიფრება გაგზავნამდე; შუამავალი სერვერი მხოლოდ დაშიფრულ ტექსტს ინახავს, სანამ თქვენი ტელეფონები მიიღებენ, და მისი წაკითხვა არ შეუძლია. ანგარიში არ არის საჭირო: შუამავალი სერვერი ამ კომპიუტერსა და თქვენს ტელეფონებს შემთხვევით რიცხვებად ხედავს.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>უფასოდ: დოკუმენტზე 2 MB-მდე, ერთდროულად 5 MB, ინახება 3 დღე, დღეში 20 დოკუმენტი. Typeleaf Pro-სა და Store Plus-ს მეტი აქვს.</value>
+    <value>ამ აპის უფასო ლიმიტები: დოკუმენტზე 2 MB-მდე, ერთდროულად 5 MB, ინახება 3 დღე, დღეში 20 დოკუმენტი.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>შუამავალ სერვერზე არაფერი გაიგზავნება, სანამ არ ჩართავთ. პარამეტრები &amp;gt; ექსპორტი &amp;gt; ტელეფონზე გაგზავნა ისევ დამალავს მას.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>კონფიდენციალურობის პოლიტიკა</value>
+    <value>შუამავალ სერვერზე არაფერი გაიგზავნება, სანამ არ ჩართავთ. პარამეტრები &gt; ექსპორტი &gt; ტელეფონზე გაგზავნა ისევ დამალავს მას.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>ჩართვა</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>ახლა არა</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ტელეფონზე გაგზავნა</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>შუამავალ სერვერს მართავს Typeleaf — ამ აპის ვერსია, რომელიც Microsoft Store-შია გამოქვეყნებული; ქვემოთ მოცემული ლიმიტების ფარგლებში მისი გამოყენება უფასოა.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>ის მხოლოდ მოხერხებულობისთვის არის შეთავაზებული: შეიძლება ყოველთვის ხელმისაწვდომი არ იყოს და მისი საიმედოობა გარანტირებული არ არის. დაგეგმილია, რომ მის ნაცვლად საკუთარი WebDAV საცავის გამოყენებას შეძლებთ.</value>
   </data>
 </root>

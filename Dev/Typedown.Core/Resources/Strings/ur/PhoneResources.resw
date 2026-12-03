@@ -265,24 +265,30 @@
     <value>فون پر بھیجیں</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>فون پر بھیجیں آپ کی دستاویزات ایک ریلے کے ذریعے بھیجتا ہے: یہ Typeleaf (typeleaf.uk) کی چلائی جانے والی مفت سروس ہے، اس ایپ کا حصہ نہیں۔</value>
+    <value>فون پر بھیجیں آپ کی دستاویزات کو ایک ریلے سرور کے ذریعے آپ کے فون تک پہنچاتا ہے۔</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>ہر دستاویز روانہ ہونے سے پہلے اسی PC پر خفیہ کی جاتی ہے؛ ریلے صرف خفیہ متن اس وقت تک رکھتا ہے جب تک آپ کے فون اسے نہ لے لیں، اور اسے پڑھ نہیں سکتا۔ کوئی اکاؤنٹ نہیں: ریلے اس PC اور آپ کے فونز کو صرف بے ترتیب نمبروں کے طور پر دیکھتا ہے۔</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>مفت: فی دستاویز 2 MB تک، ایک وقت میں 5 MB، 3 دن تک محفوظ، روزانہ 20 دستاویزات۔ Typeleaf Pro اور Store Plus میں زیادہ۔</value>
+    <value>اس ایپ کی مفت حدود: فی دستاویز زیادہ سے زیادہ 2 MB، ایک وقت میں 5 MB، 3 دن تک رکھی جاتی ہیں، روزانہ 20 دستاویزات۔</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>جب تک آپ اسے آن نہ کریں، ریلے کو کچھ نہیں بھیجا جاتا۔ ترتیبات &amp;gt; برآمد کریں &amp;gt; فون پر بھیجیں سے اسے دوبارہ چھپایا جا سکتا ہے۔</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>رازداری کی پالیسی</value>
+    <value>جب تک آپ اسے آن نہ کریں، ریلے کو کچھ نہیں بھیجا جاتا۔ ترتیبات &gt; برآمد کریں &gt; فون پر بھیجیں سے اسے دوبارہ چھپایا جا سکتا ہے۔</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>آن کریں</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>ابھی نہیں</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>فون پر بھیجیں</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>ریلے Typeleaf چلاتا ہے، جو Microsoft Store پر شائع شدہ اس ایپ کا ایک ورژن ہے؛ نیچے دی گئی حدود کے اندر اس کا استعمال مفت ہے۔</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>یہ صرف سہولت کے لیے فراہم کیا جاتا ہے: ہو سکتا ہے یہ ہمیشہ دستیاب نہ ہو، اور اس کے قابلِ اعتماد ہونے کی ضمانت نہیں۔ اس کی جگہ آپ کا اپنا WebDAV اسٹوریج استعمال کرنے کا منصوبہ ہے۔</value>
   </data>
 </root>

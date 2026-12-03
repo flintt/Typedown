@@ -265,24 +265,30 @@
     <value>फोनवर पाठवा</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>फोनवर पाठवा तुमचे दस्तऐवज एका रिलेद्वारे पाठवते: Typeleaf (typeleaf.uk) चालवत असलेली मोफत सेवा, या ॲपचा भाग नाही.</value>
+    <value>फोनवर पाठवा तुमचे दस्तऐवज रिले सर्व्हरमार्फत तुमच्या फोनवर पोहोचवते.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>प्रत्येक दस्तऐवज बाहेर जाण्यापूर्वी या PC वर एन्क्रिप्ट केला जातो; तुमचे फोन घेईपर्यंत रिले फक्त एन्क्रिप्ट केलेला मजकूर ठेवतो आणि तो वाचू शकत नाही. खाते लागत नाही: रिलेला हा PC आणि तुमचे फोन फक्त यादृच्छिक क्रमांक म्हणून दिसतात.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>मोफत: प्रति दस्तऐवज 2 MB पर्यंत, एका वेळी 5 MB, 3 दिवस ठेवले जाते, दररोज 20 दस्तऐवज. Typeleaf Pro आणि Store Plus मध्ये अधिक आहे.</value>
+    <value>या ॲपच्या विनामूल्य मर्यादा: प्रति दस्तऐवज कमाल 2 MB, एका वेळी 5 MB, 3 दिवस ठेवले जाते, दिवसाला 20 दस्तऐवज.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>तुम्ही चालू करेपर्यंत रिलेवर काहीही पाठवले जात नाही. सेटिंग्ज &amp;gt; निर्यात &amp;gt; फोनवर पाठवा येथून ते पुन्हा लपवता येते.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>गोपनीयता धोरण</value>
+    <value>तुम्ही चालू करेपर्यंत रिलेवर काहीही पाठवले जात नाही. सेटिंग्ज &gt; निर्यात &gt; फोनवर पाठवा येथून ते पुन्हा लपवता येते.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>चालू करा</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>आत्ता नाही</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>फोनवर पाठवा</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>रिले Typeleaf चालवते — Microsoft Store मध्ये प्रकाशित झालेली या ॲपची एक आवृत्ती; खालील मर्यादांमध्ये ते विनामूल्य वापरता येते.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>हे फक्त सोयीसाठी दिले आहे: ते नेहमी उपलब्ध असेलच असे नाही आणि त्याच्या विश्वासार्हतेची हमी नाही. त्याऐवजी तुमचे स्वतःचे WebDAV स्टोरेज वापरण्याची सोय नियोजित आहे.</value>
   </data>
 </root>

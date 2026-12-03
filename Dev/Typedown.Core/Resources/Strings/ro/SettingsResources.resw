@@ -1120,6 +1120,6 @@
     <value>Trimite pe telefon</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Citește documente pe telefon prin releul Typeleaf: Fișier &amp;gt; Exportă &amp;gt; Trimite pe telefon, meniurile filelor și fișierelor și bara de stare. Dezactivat: toate sunt ascunse și nu se trimite nimic la releu.</value>
+    <value>Citește documente pe telefon printr-un releu: Fișier &gt; Exportă &gt; Trimite pe telefon, meniurile filelor și fișierelor și bara de stare. Dezactivat: toate sunt ascunse și nu se trimite nimic la releu.</value>
   </data>
 </root>

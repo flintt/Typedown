@@ -265,24 +265,30 @@
     <value>Надіслати на телефон</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Функція «Надіслати на телефон» передає ваші документи через ретранслятор — безкоштовний сервіс від Typeleaf (typeleaf.uk), який не є частиною цього застосунку.</value>
+    <value>Функція «Надіслати на телефон» передає ваші документи на телефон через сервер-ретранслятор.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Кожен документ шифрується на цьому ПК перед надсиланням; ретранслятор лише зберігає зашифрований текст, доки його не заберуть ваші телефони, і не може його прочитати. Обліковий запис не потрібен: ретранслятор бачить цей ПК і ваші телефони як випадкові числа.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Безкоштовно: до 2 MB на документ, 5 MB одночасно, зберігання 3 дні, 20 документів на день. У Typeleaf Pro і Store Plus — більше.</value>
+    <value>Безкоштовні обмеження цього застосунку: до 2 MB на документ, 5 MB одночасно, зберігання 3 дні, 20 документів на день.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Нічого не надсилається на ретранслятор, доки ви не ввімкнете функцію. Приховати її знову можна в розділі Параметри &amp;gt; Експорт &amp;gt; Надіслати на телефон.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Політика конфіденційності</value>
+    <value>Нічого не надсилається на ретранслятор, доки ви не ввімкнете функцію. Приховати її знову можна в розділі Параметри &gt; Експорт &gt; Надіслати на телефон.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Увімкнути</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Не зараз</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Надіслати на телефон</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Ретранслятор підтримує Typeleaf — версія цього застосунку, опублікована в Microsoft Store; ним можна користуватися безкоштовно в межах наведених нижче обмежень.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Функція надається лише для зручності: вона може бути доступна не завжди, і її надійність не гарантується. Планується можливість натомість використовувати власне сховище WebDAV.</value>
   </data>
 </root>

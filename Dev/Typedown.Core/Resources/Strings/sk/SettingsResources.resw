@@ -1120,6 +1120,6 @@
     <value>Odoslať do telefónu</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Čítajte dokumenty v telefóne cez relé Typeleaf: Súbor &amp;gt; Exportovať &amp;gt; Odoslať do telefónu, ponuky kariet a súborov a stavový riadok. Vypnuté: všetko skryté a na relé sa nič neodosiela.</value>
+    <value>Čítajte dokumenty v telefóne cez relé: Súbor &gt; Exportovať &gt; Odoslať do telefónu, ponuky kariet a súborov a stavový riadok. Vypnuté: všetko skryté a na relé sa nič neodosiela.</value>
   </data>
 </root>

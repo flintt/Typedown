@@ -68,6 +68,78 @@ internal static partial class Program
     }
 
 
+    /// <summary>
+    /// SK02 (the user's 62, 2026-12-03): the scratchpad pinned over another program and its x clicked there leaves that
+    /// program in front - it brought the app forward over what the reader was doing. Reached from the app, its x still
+    /// gives the app the keyboard back.
+    /// </summary>
+    private static async Task SK02(List<string> notes)
+    {
+        using var c = await Session("e2e SK02");
+        var id = await Open(c, Fixture("sp02.md", "# SK02\n\nthe scratchpad and another program\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<JObject> State() => (JObject)await c.Call("test.scratchpad.state", new { windowId });
+        async Task Front()
+        {
+            await Activate(window);
+            await c.Call("test.editor.focus", new { windowId });
+            await Task.Delay(300);
+        }
+        async Task ShowPad()
+        {
+            await Front();
+            Chord("Ctrl+Shift+J");
+            await Eventually(async () => (bool?)(await State())["shown"] == true && (bool?)(await State())["cloaked"] == false, 4000, 100);
+            Check((bool?)(await State())["shown"] == true, "Ctrl+Shift+J shows the scratchpad");
+        }
+        async Task ClickX()
+        {
+            var pad = new IntPtr((long)(await State())["hwnd"]!);
+            var close = FindIn(pad, "ScratchpadClose");
+            Check(close != null, "its x");
+            var (cx, cy) = CenterOf(close!);
+            await Click(pad, cx, cy);
+            await Eventually(async () => (bool?)(await State())["shown"] == false, 4000, 100);
+            await Task.Delay(800);
+        }
+        System.Diagnostics.Process? other = null;
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "visual", bounds = new { x = 40, y = 40, width = 900, height = 700 } });
+            await c.Call("test.settings.set", new { windowId, name = "ScratchpadEnabled", value = true });
+            await Task.Delay(300);
+
+            // Reached from the app: its x gives the app the keyboard back.
+            await ShowPad();
+            await ClickX();
+            Check(GetForegroundWindow() == window, "reached from the app, its x gives the app the keyboard back");
+
+            // Pinned over another program, clicked there: that program stays in front.
+            await ShowPad();
+            Check((bool?)(await State())["topmost"] == true, "the scratchpad is pinned (over other programs)");
+            other = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("notepad.exe") { UseShellExecute = true })!;
+            var otherWindow = IntPtr.Zero;
+            await Eventually(() => { other.Refresh(); otherWindow = other.MainWindowHandle; return Task.FromResult(otherWindow != IntPtr.Zero); }, 10000, 200);
+            Check(otherWindow != IntPtr.Zero, "another program (Notepad) is open");
+            SetForegroundWindow(otherWindow);
+            await Eventually(() => Task.FromResult(GetForegroundWindow() == otherWindow), 5000, 100);
+            Check(GetForegroundWindow() == otherWindow, "the other program is in front, the scratchpad pinned over it");
+            await ClickX();
+            var front = GetForegroundWindow();
+            notes.Add($"after the x: in front {(front == otherWindow ? "Notepad" : front == window ? "the app" : front.ToString())}");
+            notes.Add("shot, after the x over Notepad: " + Screenshot("SK02-1-over-notepad"));
+            Check(front != window, "closed over another program, the app is not brought forward");
+            Check(front == otherWindow, "the other program keeps the keyboard");
+        }
+        finally
+        {
+            try { other?.Kill(); } catch { }
+            try { await c.Call("test.settings.set", new { windowId, name = "ScratchpadEnabled", value = false }); } catch { }
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
+
     private static async Task SK01(List<string> notes)
     {
         const string original = "# SK01\n\nkeep this line\n\nanother line\n";

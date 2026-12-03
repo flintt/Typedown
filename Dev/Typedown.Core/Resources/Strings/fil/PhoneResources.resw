@@ -265,24 +265,30 @@
     <value>Ipadala sa telepono</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Ipinapadaan ng Ipadala sa telepono ang iyong mga dokumento sa isang relay: isang libreng serbisyong pinapatakbo ng Typeleaf (typeleaf.uk), na hindi bahagi ng app na ito.</value>
+    <value>Ipinapasa ng Ipadala sa telepono ang iyong mga dokumento sa iyong telepono sa pamamagitan ng isang relay server.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Ine-encrypt ang bawat dokumento sa PC na ito bago ito umalis; ciphertext lang ang hawak ng relay hanggang makuha ito ng iyong mga telepono, at hindi nito ito mababasa. Walang account: nakikita ng relay ang PC na ito at ang iyong mga telepono bilang mga random na numero.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Libre: hanggang 2 MB bawat dokumento, 5 MB nang sabay-sabay, itinatago nang 3 araw, 20 dokumento bawat araw. Mas marami sa Typeleaf Pro at Store Plus.</value>
+    <value>Mga libreng limitasyon ng app na ito: hanggang 2 MB bawat dokumento, 5 MB sa isang pagkakataon, itinatago nang 3 araw, 20 dokumento bawat araw.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Walang ipapadala sa relay hangga't hindi mo ito ino-on. Itinatago ulit ito ng Mga Setting &amp;gt; I-export &amp;gt; Ipadala sa telepono.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Patakaran sa privacy</value>
+    <value>Walang ipapadala sa relay hangga't hindi mo ito ino-on. Itinatago ulit ito ng Mga Setting &gt; I-export &gt; Ipadala sa telepono.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>I-on</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Hindi ngayon</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Ipadala sa telepono</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Ang relay ay pinapatakbo ng Typeleaf, isang bersyon ng app na ito na inilathala sa Microsoft Store; libre itong gamitin sa loob ng mga limitasyon sa ibaba.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Iniaalok ito bilang kaginhawahan lamang: maaaring hindi ito palaging available, at hindi garantisado ang pagiging maaasahan nito. Nakaplano ang paggamit ng sarili mong WebDAV storage sa halip nito.</value>
   </data>
 </root>

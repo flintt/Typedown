@@ -265,24 +265,30 @@
     <value>Ibgħat lill-mowbajl</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Ibgħat lill-mowbajl jgħaddi d-dokumenti tiegħek minn relay: servizz b'xejn immexxi minn Typeleaf (typeleaf.uk), li mhuwiex parti minn din l-app.</value>
+    <value>Ibgħat lill-mowbajl jgħaddi d-dokumenti tiegħek minn server tar-relay għall-mowbajl tiegħek.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Kull dokument jiġi kriptat fuq dan il-PC qabel ma joħroġ; ir-relay iżomm biss it-test kriptat sakemm il-mowbajls tiegħek jirċevuh, u ma jistax jaqrah. M'hemmx kont: ir-relay jara dan il-PC u l-mowbajls tiegħek bħala numri każwali.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>B'xejn: sa 2 MB kull dokument, 5 MB f'daqqa, miżmuma 3 ijiem, 20 dokument kuljum. Typeleaf Pro u Store Plus għandhom aktar.</value>
+    <value>Il-limiti b'xejn ta' din l-app: sa 2 MB kull dokument, 5 MB f'daqqa, jinżammu 3 ijiem, 20 dokument kuljum.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Xejn ma jintbagħat lir-relay qabel ma tixgħelu. Issettjar &amp;gt; Esportazzjoni &amp;gt; Ibgħat lill-mowbajl jerġa' jaħbih.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Politika tal-privatezza</value>
+    <value>Xejn ma jintbagħat lir-relay qabel ma tixgħelu. Issettjar &gt; Esportazzjoni &gt; Ibgħat lill-mowbajl jerġa' jaħbih.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Ixgħel</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Mhux issa</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Ibgħat lill-mowbajl</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Ir-relay jitmexxa minn Typeleaf, verżjoni ta' din l-app ippubblikata fil-Microsoft Store; jista' jintuża b'xejn fil-limiti ta' hawn taħt.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Huwa offrut għall-konvenjenza biss: jista' ma jkunx disponibbli dejjem, u l-affidabbiltà tiegħu mhix garantita. Hemm il-pjan li tkun tista' tuża l-ħażna WebDAV tiegħek minflok.</value>
   </data>
 </root>

@@ -1120,6 +1120,6 @@
     <value>Hantar ke telefon</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Baca dokumen pada telefon anda melalui geganti Typeleaf: Fail &amp;gt; Eksport &amp;gt; Hantar ke telefon, menu tab dan fail, serta bar status. Mati: semuanya disembunyikan dan tiada apa-apa dihantar ke geganti.</value>
+    <value>Baca dokumen pada telefon anda melalui geganti: Fail &gt; Eksport &gt; Hantar ke telefon, menu tab dan fail, serta bar status. Mati: semuanya disembunyikan dan tiada apa-apa dihantar ke geganti.</value>
   </data>
 </root>

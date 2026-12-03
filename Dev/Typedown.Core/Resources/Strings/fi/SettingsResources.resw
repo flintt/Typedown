@@ -1120,6 +1120,6 @@
     <value>Lähetä puhelimeen</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Lue asiakirjoja puhelimella Typeleafin välityspalvelimen kautta: Tiedosto &amp;gt; Vie &amp;gt; Lähetä puhelimeen, välilehti- ja tiedostovalikot sekä tilarivi. Pois: kaikki piilotettu, eikä välityspalvelimelle lähetetä mitään.</value>
+    <value>Lue asiakirjoja puhelimella välityspalvelimen kautta: Tiedosto &gt; Vie &gt; Lähetä puhelimeen, välilehti- ja tiedostovalikot sekä tilarivi. Pois: kaikki piilotettu, eikä välityspalvelimelle lähetetä mitään.</value>
   </data>
 </root>

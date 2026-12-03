@@ -1191,6 +1191,6 @@
     <value>Send to phone</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Read documents on your phone through Typeleaf's relay: File &gt; Export &gt; Send to phone, the tab and file menus and the status bar. Off: all of them hidden, and nothing sent to the relay.</value>
+    <value>Read documents on your phone through a relay: File &gt; Export &gt; Send to phone, the tab and file menus and the status bar. Off: all of them hidden, and nothing sent to the relay.</value>
   </data>
 </root>

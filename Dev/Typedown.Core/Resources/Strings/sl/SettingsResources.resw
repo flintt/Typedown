@@ -1120,6 +1120,6 @@
     <value>Pošlji v telefon</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Berite dokumente v telefonu prek posrednika Typeleaf: Datoteka &amp;gt; Izvoz &amp;gt; Pošlji v telefon, meniji zavihkov in datotek ter vrstica stanja. Izklopljeno: vse skrito in posredniku se nič ne pošlje.</value>
+    <value>Berite dokumente v telefonu prek posrednika: Datoteka &gt; Izvoz &gt; Pošlji v telefon, meniji zavihkov in datotek ter vrstica stanja. Izklopljeno: vse skrito in posredniku se nič ne pošlje.</value>
   </data>
 </root>

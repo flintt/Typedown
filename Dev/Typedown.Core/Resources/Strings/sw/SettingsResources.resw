@@ -1120,6 +1120,6 @@
     <value>Tuma kwa simu</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Soma hati kwenye simu yako kupitia seva ya kati ya Typeleaf: Faili &amp;gt; Hamisha &amp;gt; Tuma kwa simu, menyu za kichupo na faili, na upau wa hali. Imezimwa: zote zimefichwa, na hakuna kinachotumwa kwa seva ya kati.</value>
+    <value>Soma hati kwenye simu yako kupitia seva ya kati: Faili &gt; Hamisha &gt; Tuma kwa simu, menyu za kichupo na faili, na upau wa hali. Imezimwa: zote zimefichwa, na hakuna kinachotumwa kwa seva ya kati.</value>
   </data>
 </root>

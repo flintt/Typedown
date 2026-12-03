@@ -265,24 +265,30 @@
     <value>Thumela kufoni</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Thumela kufoni idlulisa amadokhumenti akho ngeseva edlulisayo: isevisi yamahhala eqhutshwa yi-Typeleaf (typeleaf.uk), engeyona ingxenye yale app.</value>
+    <value>Thumela kufoni idlulisela amadokhumenti akho efonini yakho ngeseva edlulisayo.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Idokhumenti ngayinye ibethelwa kule PC ngaphambi kokuthi iphume; iseva edlulisayo igcina umbhalo obethelwe kuphela kuze kube amafoni akho ayithole, futhi ayikwazi ukuwufunda. Ayikho i-akhawunti: iseva edlulisayo ibona le PC namafoni akho njengezinombolo ezingahleliwe.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Mahhala: kufika ku-2 MB ngedokhumenti, 5 MB ngesikhathi esisodwa, igcinwa izinsuku ezi-3, amadokhumenti angu-20 ngosuku. I-Typeleaf Pro ne-Store Plus kunokwengeziwe.</value>
+    <value>Imikhawulo yamahhala yalolu hlelo lokusebenza: kuze kufike ku-2 MB ngedokhumenti ngayinye, 5 MB ngesikhathi esisodwa, igcinwa izinsuku ezi-3, amadokhumenti angama-20 ngosuku.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Akukho okuthunyelwa eseva edlulisayo uze uyivule. Izimiso &amp;gt; Export &amp;gt; Thumela kufoni kuyayifihla futhi.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Inqubomgomo yobumfihlo</value>
+    <value>Akukho okuthunyelwa eseva edlulisayo uze uyivule. Izimiso &gt; Export &gt; Thumela kufoni kuyayifihla futhi.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Vula</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Hhayi manje</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Thumela kufoni</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Iseva edlulisayo iphethwe yi-Typeleaf, inguqulo yalolu hlelo lokusebenza eshicilelwe ku-Microsoft Store; ungayisebenzisa mahhala ngaphakathi kwemikhawulo engezansi.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Inikezwa nje ukwenza izinto zibe lula: kungenzeka ingatholakali ngaso sonke isikhathi, futhi ukuthembeka kwayo akuqinisekisiwe. Kuhlelwe ukuthi ukwazi ukusebenzisa isitoreji sakho se-WebDAV esikhundleni salokho.</value>
   </data>
 </root>

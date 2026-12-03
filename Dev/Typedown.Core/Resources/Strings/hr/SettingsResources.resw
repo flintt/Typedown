@@ -1120,6 +1120,6 @@
     <value>Pošalji na telefon</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Čitajte dokumente na telefonu preko Typeleafova posredničkog poslužitelja: Datoteka &amp;gt; Izvezi &amp;gt; Pošalji na telefon, izbornici kartice i datoteke te traka stanja. Isključeno: sve je skriveno i ništa se ne šalje posredničkom poslužitelju.</value>
+    <value>Čitajte dokumente na telefonu preko posredničkog poslužitelja: Datoteka &gt; Izvezi &gt; Pošalji na telefon, izbornici kartice i datoteke te traka stanja. Isključeno: sve je skriveno i ništa se ne šalje posredničkom poslužitelju.</value>
   </data>
 </root>

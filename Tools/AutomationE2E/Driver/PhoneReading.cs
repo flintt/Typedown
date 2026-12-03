@@ -224,13 +224,13 @@ internal static partial class Program
             // Asked at the first use, even with an inbox here (a test PC has one): Not now.
             await c.Call("test.edition.set", new { windowId, name = "phone.consent", value = "ask" });
             await c.Call("test.edition.set", new { windowId, name = "phone.pairing" });
-            await WaitFor(window, "PhoneConsentPrivacy", 15000);
+            await WaitFor(window, "PhoneConsentNoWarranty", 15000);
             // (The question's panel is not in the automation tree - a layout panel - its link and text are.)
-            Check(FindIn(window, "PhoneConsentText") != null, "the question says what the relay is");
+            Check(FindIn(window, "PhoneConsentText") != null, "the question says what the relay is, and that it is not guaranteed");
             Check(FindIn(window, "PhoneReadingGuide") == null, "no Phone reading dialog before the answer");
             notes.Add("shot, the question: " + Screenshot("PR29-1-consent"));
             Invoke(await DialogButton("Not now"));
-            await WaitGone(window, "PhoneConsentPrivacy", 5000);
+            await WaitGone(window, "PhoneConsentNoWarranty", 5000);
             await Task.Delay(1500);
             Check(FindIn(window, "PhoneReadingGuide") == null, "Not now: no Phone reading dialog");
             Check(await EditionGet(c, windowId, "phone.watchers") == "0", "Not now: nothing watches the relay");
@@ -238,7 +238,7 @@ internal static partial class Program
 
             // Asked again at the next use: Turn on goes on to the dialog.
             await c.Call("test.edition.set", new { windowId, name = "phone.pairing" });
-            await WaitFor(window, "PhoneConsentPrivacy", 15000);
+            await WaitFor(window, "PhoneConsentNoWarranty", 15000);
             Invoke(await DialogButton("Turn on"));
             await WaitFor(window, "PhoneReadingGuide", 15000);
             Check(await Consented() == "true", "Turn on: agreed, once");
@@ -255,7 +255,7 @@ internal static partial class Program
             Check(await Eventually(() => Task.FromResult(FindIn(window, "SendToPhoneStatus") == null), 3000), "off: no phone icon in the status bar");
             await c.Call("test.edition.set", new { windowId, name = "phone.pairing" });
             await Task.Delay(2000);
-            Check(FindIn(window, "PhoneReadingGuide") == null && FindIn(window, "PhoneConsentPrivacy") == null, "off: an entry used anyway opens nothing");
+            Check(FindIn(window, "PhoneReadingGuide") == null && FindIn(window, "PhoneConsentNoWarranty") == null, "off: an entry used anyway opens nothing");
             notes.Add("shot, switched off: " + Screenshot("PR29-2-off"));
 
             // On again: back.

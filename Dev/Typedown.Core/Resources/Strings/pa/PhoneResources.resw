@@ -265,24 +265,30 @@
     <value>ਫ਼ੋਨ 'ਤੇ ਭੇਜੋ</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>ਫ਼ੋਨ 'ਤੇ ਭੇਜੋ ਤੁਹਾਡੇ ਦਸਤਾਵੇਜ਼ ਇੱਕ ਰਿਲੇ ਰਾਹੀਂ ਭੇਜਦਾ ਹੈ: Typeleaf (typeleaf.uk) ਵੱਲੋਂ ਚਲਾਈ ਜਾਂਦੀ ਮੁਫ਼ਤ ਸੇਵਾ, ਜੋ ਇਸ ਐਪ ਦਾ ਹਿੱਸਾ ਨਹੀਂ ਹੈ।</value>
+    <value>ਫ਼ੋਨ 'ਤੇ ਭੇਜੋ ਤੁਹਾਡੇ ਦਸਤਾਵੇਜ਼ਾਂ ਨੂੰ ਇੱਕ ਰਿਲੇ ਸਰਵਰ ਰਾਹੀਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਤੱਕ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>ਹਰ ਦਸਤਾਵੇਜ਼ ਇਸ PC ਤੋਂ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਇੱਥੇ ਇਨਕ੍ਰਿਪਟ ਹੁੰਦਾ ਹੈ; ਰਿਲੇ ਸਿਰਫ਼ ਇਨਕ੍ਰਿਪਟ ਕੀਤਾ ਪਾਠ ਤੁਹਾਡੇ ਫ਼ੋਨਾਂ ਦੇ ਲੈਣ ਤੱਕ ਰੱਖਦਾ ਹੈ ਅਤੇ ਇਸ ਨੂੰ ਪੜ੍ਹ ਨਹੀਂ ਸਕਦਾ। ਕੋਈ ਖਾਤਾ ਨਹੀਂ: ਰਿਲੇ ਇਸ PC ਅਤੇ ਤੁਹਾਡੇ ਫ਼ੋਨਾਂ ਨੂੰ ਬੇਤਰਤੀਬ ਨੰਬਰਾਂ ਵਜੋਂ ਦੇਖਦਾ ਹੈ।</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>ਮੁਫ਼ਤ: ਹਰ ਦਸਤਾਵੇਜ਼ 2 MB ਤੱਕ, ਇੱਕ ਸਮੇਂ 5 MB, 3 ਦਿਨ ਰੱਖੇ ਜਾਂਦੇ ਹਨ, ਦਿਨ ਵਿੱਚ 20 ਦਸਤਾਵੇਜ਼। Typeleaf Pro ਅਤੇ Store Plus ਵਿੱਚ ਵੱਧ ਹੈ।</value>
+    <value>ਇਸ ਐਪ ਦੀਆਂ ਮੁਫ਼ਤ ਸੀਮਾਵਾਂ: ਪ੍ਰਤੀ ਦਸਤਾਵੇਜ਼ ਵੱਧ ਤੋਂ ਵੱਧ 2 MB, ਇੱਕ ਵਾਰ ਵਿੱਚ 5 MB, 3 ਦਿਨ ਰੱਖੇ ਜਾਂਦੇ ਹਨ, ਪ੍ਰਤੀ ਦਿਨ 20 ਦਸਤਾਵੇਜ਼।</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇਸ ਨੂੰ ਚਾਲੂ ਨਹੀਂ ਕਰਦੇ, ਰਿਲੇ ਨੂੰ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ। ਸੈਟਿੰਗ &amp;gt; ਐਕਸਪੋਰਟ &amp;gt; ਫ਼ੋਨ 'ਤੇ ਭੇਜੋ ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਲੁਕਾ ਦਿੰਦਾ ਹੈ।</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>ਪਰਦੇਦਾਰੀ ਨੀਤੀ</value>
+    <value>ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇਸ ਨੂੰ ਚਾਲੂ ਨਹੀਂ ਕਰਦੇ, ਰਿਲੇ ਨੂੰ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ। ਸੈਟਿੰਗ &gt; ਐਕਸਪੋਰਟ &gt; ਫ਼ੋਨ 'ਤੇ ਭੇਜੋ ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਲੁਕਾ ਦਿੰਦਾ ਹੈ।</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>ਚਾਲੂ ਕਰੋ</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>ਹੁਣੇ ਨਹੀਂ</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ਫ਼ੋਨ 'ਤੇ ਭੇਜੋ</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>ਰਿਲੇ Typeleaf ਵੱਲੋਂ ਚਲਾਇਆ ਜਾਂਦਾ ਹੈ, ਜੋ Microsoft Store ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ ਇਸ ਐਪ ਦਾ ਇੱਕ ਸੰਸਕਰਣ ਹੈ; ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਦੇ ਅੰਦਰ ਇਸ ਦੀ ਵਰਤੋਂ ਮੁਫ਼ਤ ਹੈ।</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>ਇਹ ਸਿਰਫ਼ ਸਹੂਲਤ ਲਈ ਦਿੱਤਾ ਗਿਆ ਹੈ: ਇਹ ਹਮੇਸ਼ਾ ਉਪਲਬਧ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਅਤੇ ਇਸ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ। ਇਸ ਦੀ ਥਾਂ ਤੁਹਾਡੀ ਆਪਣੀ WebDAV ਸਟੋਰੇਜ ਵਰਤਣ ਦੀ ਯੋਜਨਾ ਹੈ।</value>
   </data>
 </root>

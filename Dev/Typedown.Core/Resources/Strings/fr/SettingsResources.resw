@@ -1120,6 +1120,6 @@
     <value>Envoyer au téléphone</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Lisez vos documents sur votre téléphone via le relais de Typeleaf : Fichier &amp;gt; Exporter &amp;gt; Envoyer au téléphone, les menus d’onglet et de fichier et la barre d’état. Désactivé : tout est masqué et rien n’est envoyé au relais.</value>
+    <value>Lisez vos documents sur votre téléphone via un relais : Fichier &gt; Exporter &gt; Envoyer au téléphone, les menus d’onglet et de fichier et la barre d’état. Désactivé : tout est masqué et rien n’est envoyé au relais.</value>
   </data>
 </root>

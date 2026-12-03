@@ -265,24 +265,30 @@
     <value>Hantar ke telefon</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Hantar ke telefon menyalurkan dokumen anda melalui geganti: perkhidmatan percuma yang dikendalikan oleh Typeleaf (typeleaf.uk), bukan sebahagian daripada aplikasi ini.</value>
+    <value>Hantar ke telefon menghantar dokumen anda melalui pelayan geganti ke telefon anda.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Setiap dokumen disulitkan pada PC ini sebelum dihantar; geganti hanya menyimpan teks sifer sehingga telefon anda mengambilnya, dan tidak dapat membacanya. Tiada akaun: geganti melihat PC ini dan telefon anda sebagai nombor rawak sahaja.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Percuma: sehingga 2 MB setiap dokumen, 5 MB pada satu masa, disimpan 3 hari, 20 dokumen sehari. Typeleaf Pro dan Store Plus menawarkan lebih banyak.</value>
+    <value>Had percuma aplikasi ini: sehingga 2 MB setiap dokumen, 5 MB pada satu masa, disimpan 3 hari, 20 dokumen sehari.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Tiada apa-apa dihantar ke geganti sehingga anda menghidupkannya. Tetapan &amp;gt; Eksport &amp;gt; Hantar ke telefon menyembunyikannya semula.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Dasar privasi</value>
+    <value>Tiada apa-apa dihantar ke geganti sehingga anda menghidupkannya. Tetapan &gt; Eksport &gt; Hantar ke telefon menyembunyikannya semula.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Hidupkan</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Bukan sekarang</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Hantar ke telefon</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Geganti dikendalikan oleh Typeleaf, satu versi aplikasi ini yang diterbitkan di Microsoft Store; ia percuma digunakan dalam had di bawah.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Ia disediakan sebagai kemudahan sahaja: ia mungkin tidak sentiasa tersedia, dan kebolehpercayaannya tidak dijamin. Penggunaan storan WebDAV anda sendiri sebagai ganti sedang dirancang.</value>
   </data>
 </root>

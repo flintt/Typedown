@@ -265,24 +265,30 @@
     <value>スマートフォンに送る</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>「スマートフォンに送る」では、文書を中継サーバー経由で送ります。中継サーバーは Typeleaf が運営する無料サービス（typeleaf.uk）で、このアプリの一部ではありません。</value>
+    <value>「スマートフォンに送る」は、中継サーバーを経由して文書をスマートフォンに届けます。</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>文書はこの PC で暗号化されてから送信されます。中継サーバーは暗号化されたデータをスマートフォンが受け取るまで保管するだけで、内容を読むことはできません。アカウントは不要です。中継サーバーからは、この PC とスマートフォンはランダムな番号としてしか見えません。</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>無料：1 文書あたり最大 2 MB、同時に最大 5 MB、保存期間 3 日、1 日 20 文書まで。Typeleaf Pro と Store Plus ではさらに多く使えます。</value>
+    <value>このアプリの無料枠：1 文書あたり 2 MB まで、一度に 5 MB まで、保存期間 3 日、1 日 20 文書まで。</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>オンにするまで、中継サーバーには何も送信されません。「設定 &amp;gt; エクスポート &amp;gt; スマートフォンに送る」で再び非表示にできます。</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>プライバシーポリシー</value>
+    <value>オンにするまで、中継サーバーには何も送信されません。「設定 &gt; エクスポート &gt; スマートフォンに送る」で再び非表示にできます。</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>オンにする</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>後で</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>スマートフォンに送る</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>中継サーバーは Typeleaf が運営しています。Typeleaf は Microsoft Store で公開されている、このアプリの別バージョンです。以下の範囲内で無料で利用できます。</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>これは便宜のために提供しているもので、常に利用できるとは限らず、信頼性も保証されません。代わりにご自身の WebDAV ストレージを使えるようにする予定です。</value>
   </data>
 </root>

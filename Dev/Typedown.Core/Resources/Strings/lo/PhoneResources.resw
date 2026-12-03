@@ -265,24 +265,30 @@
     <value>ສົ່ງໄປໂທລະສັບ</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>ສົ່ງໄປໂທລະສັບ ຈະສົ່ງເອກະສານຂອງທ່ານຜ່ານເຊີບເວີສົ່ງຕໍ່: ບໍລິການຟຣີທີ່ດຳເນີນການໂດຍ Typeleaf (typeleaf.uk), ບໍ່ແມ່ນສ່ວນໜຶ່ງຂອງແອັບນີ້.</value>
+    <value>ສົ່ງໄປໂທລະສັບ ຈະສົ່ງເອກະສານຂອງທ່ານຜ່ານເຊີບເວີສົ່ງຕໍ່ໄປຫາໂທລະສັບຂອງທ່ານ.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>ເອກະສານແຕ່ລະອັນຖືກເຂົ້າລະຫັດຢູ່ຄອມພິວເຕີນີ້ກ່ອນສົ່ງອອກ; ເຊີບເວີສົ່ງຕໍ່ເກັບໄວ້ພຽງຂໍ້ມູນທີ່ເຂົ້າລະຫັດແລ້ວຈົນກວ່າໂທລະສັບຂອງທ່ານຈະຮັບ, ແລະ ບໍ່ສາມາດອ່ານມັນໄດ້. ບໍ່ຕ້ອງມີບັນຊີ: ເຊີບເວີສົ່ງຕໍ່ເຫັນຄອມພິວເຕີນີ້ ແລະ ໂທລະສັບຂອງທ່ານເປັນພຽງຕົວເລກສຸ່ມ.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>ຟຣີ: ສູງສຸດ 2 MB ຕໍ່ເອກະສານ, 5 MB ໃນເວລາດຽວກັນ, ເກັບໄວ້ 3 ມື້, 20 ເອກະສານຕໍ່ມື້. Typeleaf Pro ແລະ Store Plus ມີຫຼາຍກວ່າ.</value>
+    <value>ຂີດຈຳກັດຟຣີຂອງແອັບນີ້: ສູງສຸດ 2 MB ຕໍ່ເອກະສານ, 5 MB ຕໍ່ຄັ້ງ, ເກັບໄວ້ 3 ມື້, 20 ເອກະສານຕໍ່ມື້.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>ບໍ່ມີຫຍັງຖືກສົ່ງໄປເຊີບເວີສົ່ງຕໍ່ຈົນກວ່າທ່ານຈະເປີດມັນ. ການຕັ້ງຄ່າ &amp;gt; ການສົ່ງອອກ &amp;gt; ສົ່ງໄປໂທລະສັບ ຈະເຊື່ອງມັນອີກຄັ້ງ.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</value>
+    <value>ບໍ່ມີຫຍັງຖືກສົ່ງໄປເຊີບເວີສົ່ງຕໍ່ຈົນກວ່າທ່ານຈະເປີດມັນ. ການຕັ້ງຄ່າ &gt; ການສົ່ງອອກ &gt; ສົ່ງໄປໂທລະສັບ ຈະເຊື່ອງມັນອີກຄັ້ງ.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>ເປີດ</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>ບໍ່ແມ່ນຕອນນີ້</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ສົ່ງໄປໂທລະສັບ</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>ເຊີບເວີສົ່ງຕໍ່ດຳເນີນການໂດຍ Typeleaf, ເຊິ່ງເປັນເວີຊັນໜຶ່ງຂອງແອັບນີ້ທີ່ເຜີຍແຜ່ໃນ Microsoft Store; ໃຊ້ໄດ້ຟຣີພາຍໃນຂີດຈຳກັດຂ້າງລຸ່ມນີ້.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>ສິ່ງນີ້ສະໜອງໃຫ້ເພື່ອຄວາມສະດວກເທົ່ານັ້ນ: ອາດບໍ່ພ້ອມໃຊ້ງານຕະຫຼອດເວລາ, ແລະ ບໍ່ຮັບປະກັນຄວາມໜ້າເຊື່ອຖື. ມີແຜນຈະຮອງຮັບການໃຊ້ບ່ອນເກັບຂໍ້ມູນ WebDAV ຂອງທ່ານເອງແທນ.</value>
   </data>
 </root>

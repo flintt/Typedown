@@ -265,24 +265,30 @@
     <value>ফোনে পাঠান</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>ফোনে পাঠান আপনার নথিগুলো একটি রিলে সার্ভারের মাধ্যমে পাঠায়: এটি Typeleaf (typeleaf.uk)-এর চালানো একটি বিনামূল্যের পরিষেবা, এই অ্যাপের অংশ নয়।</value>
+    <value>ফোনে পাঠান আপনার নথিগুলো একটি রিলে সার্ভারের মাধ্যমে আপনার ফোনে পৌঁছে দেয়।</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>প্রতিটি নথি বাইরে যাওয়ার আগে এই পিসিতে এনক্রিপ্ট করা হয়; আপনার ফোন না নেওয়া পর্যন্ত রিলে সার্ভার কেবল এনক্রিপ্ট করা লেখা রাখে এবং তা পড়তে পারে না। কোনো অ্যাকাউন্ট নেই: রিলে সার্ভার এই পিসি ও আপনার ফোনগুলোকে কেবল এলোমেলো নম্বর হিসেবে দেখে।</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>বিনামূল্যে: প্রতি নথি 2 MB পর্যন্ত, একসঙ্গে 5 MB, 3 দিন রাখা হয়, দিনে 20টি নথি। Typeleaf Pro ও Store Plus-এ আরও বেশি পাওয়া যায়।</value>
+    <value>এই অ্যাপের বিনামূল্যের সীমা: প্রতিটি নথি সর্বোচ্চ 2 MB, একবারে 5 MB, 3 দিন রাখা হয়, দিনে 20টি নথি।</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>আপনি চালু না করা পর্যন্ত রিলে সার্ভারে কিছুই পাঠানো হয় না। সেটিংস &amp;gt; রপ্তানি &amp;gt; ফোনে পাঠান থেকে আবার লুকানো যায়।</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>গোপনীয়তা নীতি</value>
+    <value>আপনি চালু না করা পর্যন্ত রিলে সার্ভারে কিছুই পাঠানো হয় না। সেটিংস &gt; রপ্তানি &gt; ফোনে পাঠান থেকে আবার লুকানো যায়।</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>চালু করুন</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>এখন নয়</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ফোনে পাঠান</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>রিলে সার্ভারটি চালায় Typeleaf, যা Microsoft Store-এ প্রকাশিত এই অ্যাপের একটি সংস্করণ; নিচের সীমার মধ্যে এটি বিনামূল্যে ব্যবহার করা যায়।</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>এটি কেবল সুবিধার জন্য দেওয়া হয়: এটি সবসময় উপলব্ধ নাও থাকতে পারে, এবং এর নির্ভরযোগ্যতার নিশ্চয়তা নেই। এর বদলে আপনার নিজের WebDAV স্টোরেজ ব্যবহারের পরিকল্পনা রয়েছে।</value>
   </data>
 </root>

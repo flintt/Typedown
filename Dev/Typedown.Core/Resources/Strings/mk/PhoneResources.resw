@@ -265,24 +265,30 @@
     <value>Испрати на телефон</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>„Испрати на телефон“ ги пренесува вашите документи преку посреднички сервер: бесплатна услуга што ја води Typeleaf (typeleaf.uk), а не е дел од оваа апликација.</value>
+    <value>Испрати на телефон ги пренесува вашите документи до телефонот преку посреднички сервер.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Секој документ се шифрира на овој компјутер пред да тргне; посредничкиот сервер го чува само шифрираниот текст додека вашите телефони не го преземат и не може да го прочита. Нема сметка: посредничкиот сервер ги гледа овој компјутер и вашите телефони како случајни броеви.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Бесплатно: до 2 MB по документ, 5 MB истовремено, се чува 3 дена, 20 документи дневно. Typeleaf Pro и Store Plus нудат повеќе.</value>
+    <value>Бесплатни ограничувања на оваа апликација: до 2 MB по документ, 5 MB истовремено, се чуваат 3 дена, 20 документи дневно.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Ништо не се испраќа на посредничкиот сервер додека не го вклучите. Поставки &amp;gt; Извоз &amp;gt; Испрати на телефон повторно го крие.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Политика за приватност</value>
+    <value>Ништо не се испраќа на посредничкиот сервер додека не го вклучите. Поставки &gt; Извоз &gt; Испрати на телефон повторно го крие.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Вклучи</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Не сега</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Испрати на телефон</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Посредничкиот сервер го води Typeleaf, верзија на оваа апликација објавена во Microsoft Store; може да се користи бесплатно во рамките на ограничувањата подолу.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Ова се нуди само за удобност: можеби нема секогаш да биде достапно и неговата сигурност не е загарантирана. Се планира можност наместо тоа да користите сопствено WebDAV складиште.</value>
   </data>
 </root>

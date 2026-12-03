@@ -265,24 +265,30 @@
     <value>إرسال إلى الهاتف</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>تمرّر ميزة «إرسال إلى الهاتف» مستنداتك عبر خادم ترحيل: خدمة مجانية تديرها Typeleaf (typeleaf.uk)، وليست جزءًا من هذا التطبيق.</value>
+    <value>تمرّر ميزة «إرسال إلى الهاتف» مستنداتك عبر خادم ترحيل إلى هاتفك.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>يُشفَّر كل مستند على هذا الكمبيوتر قبل خروجه، ولا يحتفظ خادم الترحيل إلا بالنص المشفَّر حتى تستلمه هواتفك، ولا يمكنه قراءته. لا يوجد حساب: يرى خادم الترحيل هذا الكمبيوتر وهواتفك أرقامًا عشوائية فقط.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>مجانًا: حتى 2 MB للمستند، و5 MB في وقت واحد، ويُحتفظ بها 3 أيام، و20 مستندًا في اليوم. يوفّر Typeleaf Pro وStore Plus المزيد.</value>
+    <value>الحدود المجانية لهذا التطبيق: حتى 2 MB للمستند الواحد، و5 MB في المرة الواحدة، ويُحتفَظ بها 3 أيام، و20 مستندًا في اليوم.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>لا يُرسَل أي شيء إلى خادم الترحيل حتى تشغّل الميزة. يمكنك إخفاؤها مرة أخرى من الإعدادات &amp;gt; تصدير &amp;gt; إرسال إلى الهاتف.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>سياسة الخصوصية</value>
+    <value>لا يُرسَل أي شيء إلى خادم الترحيل حتى تشغّل الميزة. يمكنك إخفاؤها مرة أخرى من الإعدادات &gt; تصدير &gt; إرسال إلى الهاتف.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>تشغيل</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>ليس الآن</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>إرسال إلى الهاتف</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>تشغّل Typeleaf خادمَ الترحيل، وهي إصدار من هذا التطبيق منشور في Microsoft Store؛ واستخدامه مجاني ضمن الحدود أدناه.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>تُقدَّم هذه الخدمة للتسهيل فقط: قد لا تكون متاحة دائمًا، ولا تُضمَن موثوقيتها. ومن المخطط إتاحة استخدام مساحة تخزين WebDAV الخاصة بك بدلًا منها.</value>
   </data>
 </root>

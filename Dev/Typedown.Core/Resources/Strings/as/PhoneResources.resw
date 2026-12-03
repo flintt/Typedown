@@ -265,24 +265,30 @@
     <value>ফোনলৈ পঠিয়াওক</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>ফোনলৈ পঠিয়াওকে আপোনাৰ নথিবোৰ এটা ৰিলে চাৰ্ভাৰৰ মাজেৰে পঠিয়ায়: Typeleaf (typeleaf.uk)এ চলোৱা এটা বিনামূলীয়া সেৱা, যি এই এপৰ অংশ নহয়।</value>
+    <value>ফোনলৈ পঠিয়াওকে আপোনাৰ নথিসমূহ এটা ৰিলে চাৰ্ভাৰৰ জৰিয়তে আপোনাৰ ফোনলৈ পঠিয়ায়।</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>প্ৰতিখন নথি ওলাই যোৱাৰ আগতে এই পিচিতে এনক্ৰিপ্ট কৰা হয়; আপোনাৰ ফোনে নোপোৱালৈকে ৰিলে চাৰ্ভাৰে কেৱল এনক্ৰিপ্ট কৰা পাঠ ৰাখে, আৰু ই সেয়া পঢ়িব নোৱাৰে। কোনো একাউণ্ট নাই: ৰিলে চাৰ্ভাৰে এই পিচি আৰু আপোনাৰ ফোনবোৰক যাদৃচ্ছিক নম্বৰ হিচাপেহে দেখে।</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>বিনামূলীয়া: প্ৰতিখন নথি 2 MB লৈকে, একেলগে 5 MB, 3 দিন ৰখা হয়, দিনে 20 খন নথি। Typeleaf Pro আৰু Store Plusত অধিক পোৱা যায়।</value>
+    <value>এই এপৰ বিনামূলীয়া সীমা: প্ৰতিটো নথিত 2 MB লৈকে, এবাৰত 5 MB, 3 দিন ৰখা হয়, দিনে 20টা নথি।</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>আপুনি অন নকৰালৈকে ৰিলে চাৰ্ভাৰলৈ একো পঠিওৱা নহয়। ছেটিংছ &amp;gt; ৰপ্তানি &amp;gt; ফোনলৈ পঠিয়াওকত ইয়াক আকৌ লুকুৱাব পাৰি।</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>গোপনীয়তা নীতি</value>
+    <value>আপুনি অন নকৰালৈকে ৰিলে চাৰ্ভাৰলৈ একো পঠিওৱা নহয়। ছেটিংছ &gt; ৰপ্তানি &gt; ফোনলৈ পঠিয়াওকত ইয়াক আকৌ লুকুৱাব পাৰি।</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>অন কৰক</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>এতিয়া নহয়</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ফোনলৈ পঠিয়াওক</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>ৰিলে চাৰ্ভাৰটো Typeleafএ চলায়, যিটো Microsoft Storeত প্ৰকাশিত এই এপৰ এটা সংস্কৰণ; তলৰ সীমাৰ ভিতৰত ইয়াক বিনামূলীয়াকৈ ব্যৱহাৰ কৰিব পাৰি।</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>এইটো কেৱল সুবিধাৰ বাবে দিয়া হৈছে: ই সদায় উপলব্ধ নহ'বও পাৰে, আৰু ইয়াৰ নিৰ্ভৰযোগ্যতাৰ নিশ্চয়তা নাই। ইয়াৰ সলনি আপোনাৰ নিজৰ WebDAV ষ্ট'ৰেজ ব্যৱহাৰ কৰাৰ পৰিকল্পনা আছে।</value>
   </data>
 </root>

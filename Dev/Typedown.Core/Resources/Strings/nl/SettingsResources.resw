@@ -1120,6 +1120,6 @@
     <value>Naar telefoon sturen</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Lees documenten op je telefoon via de relay van Typeleaf: Bestand &amp;gt; Exporteren &amp;gt; Naar telefoon sturen, de tab- en bestandsmenu's en de statusbalk. Uit: alles verborgen en niets naar de relay gestuurd.</value>
+    <value>Lees documenten op je telefoon via een relay: Bestand &gt; Exporteren &gt; Naar telefoon sturen, de tab- en bestandsmenu's en de statusbalk. Uit: alles verborgen en niets naar de relay gestuurd.</value>
   </data>
 </root>

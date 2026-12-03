@@ -265,24 +265,30 @@
     <value>Pošalji na telefon</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Pošalji na telefon prenosi vaše dokumente preko posredničkog poslužitelja: besplatne usluge koju vodi Typeleaf (typeleaf.uk), a koja nije dio ove aplikacije.</value>
+    <value>Pošalji na telefon prenosi vaše dokumente na telefon preko posredničkog poslužitelja.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Svaki se dokument šifrira na ovom računalu prije slanja; posrednički poslužitelj čuva samo šifrirani tekst dok ga vaši telefoni ne preuzmu i ne može ga pročitati. Nema računa: posrednički poslužitelj vidi ovo računalo i vaše telefone kao nasumične brojeve.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Besplatno: do 2 MB po dokumentu, 5 MB odjednom, čuva se 3 dana, 20 dokumenata dnevno. Typeleaf Pro i Store Plus nude više.</value>
+    <value>Besplatna ograničenja ove aplikacije: do 2 MB po dokumentu, 5 MB odjednom, čuva se 3 dana, 20 dokumenata dnevno.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Ništa se ne šalje posredničkom poslužitelju dok to ne uključite. Postavke &amp;gt; Izvoz &amp;gt; Pošalji na telefon ponovno to skriva.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Pravila o privatnosti</value>
+    <value>Ništa se ne šalje posredničkom poslužitelju dok to ne uključite. Postavke &gt; Izvoz &gt; Pošalji na telefon ponovno to skriva.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Uključi</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Ne sada</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Pošalji na telefon</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Posrednički poslužitelj vodi Typeleaf, inačica ove aplikacije objavljena u trgovini Microsoft Store; besplatan je za upotrebu unutar ograničenja u nastavku.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Nudi se samo radi praktičnosti: možda neće uvijek biti dostupan, a njegova pouzdanost nije zajamčena. Planira se mogućnost upotrebe vlastite WebDAV pohrane umjesto njega.</value>
   </data>
 </root>

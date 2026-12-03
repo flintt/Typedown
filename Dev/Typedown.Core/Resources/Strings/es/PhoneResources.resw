@@ -265,24 +265,30 @@
     <value>Enviar al teléfono</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Enviar al teléfono hace pasar tus documentos por un relé: un servicio gratuito de Typeleaf (typeleaf.uk) que no forma parte de esta aplicación.</value>
+    <value>Enviar al teléfono hace llegar tus documentos a tu teléfono a través de un relé.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Cada documento se cifra en este PC antes de salir; el relé solo guarda el texto cifrado hasta que tus teléfonos lo reciben, y no puede leerlo. No hay cuenta: el relé solo ve este PC y tus teléfonos como números aleatorios.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratis: hasta 2 MB por documento, 5 MB a la vez, se guardan 3 días, 20 documentos al día. Typeleaf Pro y Store Plus ofrecen más.</value>
+    <value>Límites gratuitos de esta aplicación: hasta 2 MB por documento, 5 MB a la vez, se conservan 3 días, 20 documentos al día.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>No se envía nada al relé hasta que lo actives. En Configuración &amp;gt; Exportar &amp;gt; Enviar al teléfono puedes volver a ocultarlo.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Política de privacidad</value>
+    <value>No se envía nada al relé hasta que lo actives. En Configuración &gt; Exportar &gt; Enviar al teléfono puedes volver a ocultarlo.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Activar</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Ahora no</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Enviar al teléfono</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>El relé lo gestiona Typeleaf, una versión de esta aplicación publicada en Microsoft Store; su uso es gratuito dentro de los límites siguientes.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Se ofrece solo por comodidad: puede que no esté siempre disponible y no se garantiza su fiabilidad. Está previsto que puedas usar tu propio almacenamiento WebDAV en su lugar.</value>
   </data>
 </root>

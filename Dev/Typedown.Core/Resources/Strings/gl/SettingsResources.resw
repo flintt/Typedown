@@ -1120,6 +1120,6 @@
     <value>Enviar ao teléfono</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Le documentos no teu teléfono a través do servidor intermediario de Typeleaf: Ficheiro &amp;gt; Exportar &amp;gt; Enviar ao teléfono, os menús da lapela e do ficheiro e a barra de estado. Desactivado: todo oculto e non se envía nada ao servidor intermediario.</value>
+    <value>Le documentos no teu teléfono a través dun servidor intermediario: Ficheiro &gt; Exportar &gt; Enviar ao teléfono, os menús da lapela e do ficheiro e a barra de estado. Desactivado: todo oculto e non se envía nada ao servidor intermediario.</value>
   </data>
 </root>

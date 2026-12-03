@@ -265,24 +265,30 @@
     <value>Kirim ke ponsel</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Kirim ke ponsel meneruskan dokumen Anda melalui relay: layanan gratis yang dijalankan oleh Typeleaf (typeleaf.uk), bukan bagian dari aplikasi ini.</value>
+    <value>Kirim ke ponsel meneruskan dokumen Anda ke ponsel melalui server relay.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Setiap dokumen dienkripsi di PC ini sebelum dikirim; relay hanya menyimpan teks terenkripsi sampai ponsel Anda mengambilnya, dan tidak dapat membacanya. Tidak perlu akun: relay hanya melihat PC ini dan ponsel Anda sebagai nomor acak.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratis: hingga 2 MB per dokumen, 5 MB sekaligus, disimpan 3 hari, 20 dokumen per hari. Typeleaf Pro dan Store Plus mendapat lebih banyak.</value>
+    <value>Batas gratis aplikasi ini: hingga 2 MB per dokumen, 5 MB sekaligus, disimpan 3 hari, 20 dokumen per hari.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Tidak ada yang dikirim ke relay sampai Anda mengaktifkannya. Pengaturan &amp;gt; Ekspor &amp;gt; Kirim ke ponsel dapat menyembunyikannya lagi.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Kebijakan privasi</value>
+    <value>Tidak ada yang dikirim ke relay sampai Anda mengaktifkannya. Pengaturan &gt; Ekspor &gt; Kirim ke ponsel dapat menyembunyikannya lagi.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Aktifkan</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Nanti saja</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Kirim ke ponsel</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Relay ini dijalankan oleh Typeleaf, versi aplikasi ini yang diterbitkan di Microsoft Store; gratis digunakan dalam batas di bawah ini.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Layanan ini disediakan sekadar untuk kemudahan: mungkin tidak selalu tersedia, dan keandalannya tidak dijamin. Penggunaan penyimpanan WebDAV milik Anda sendiri sebagai gantinya sedang direncanakan.</value>
   </data>
 </root>

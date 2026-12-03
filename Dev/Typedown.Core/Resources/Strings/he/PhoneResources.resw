@@ -265,24 +265,30 @@
     <value>שליחה לטלפון</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>'שליחה לטלפון' מעבירה את המסמכים שלכם דרך שרת ממסר: שירות חינמי שמפעילה Typeleaf (typeleaf.uk), ואינו חלק מהאפליקציה הזו.</value>
+    <value>שליחה לטלפון מעבירה את המסמכים שלכם לטלפון דרך שרת ממסר.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>כל מסמך מוצפן במחשב הזה לפני שהוא יוצא; שרת הממסר שומר רק את הטקסט המוצפן עד שהטלפונים שלכם מקבלים אותו, ואינו יכול לקרוא אותו. אין חשבון: שרת הממסר רואה את המחשב הזה ואת הטלפונים שלכם כמספרים אקראיים.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>חינם: עד 2 MB למסמך, 5 MB בבת אחת, נשמר 3 ימים, 20 מסמכים ביום. ב-Typeleaf Pro וב-Store Plus יש יותר.</value>
+    <value>המגבלות החינמיות של האפליקציה הזו: עד 2 MB למסמך, 5 MB בכל פעם, נשמר 3 ימים, 20 מסמכים ביום.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>שום דבר לא נשלח לשרת הממסר עד שתפעילו את התכונה. אפשר להסתיר אותה שוב ב: הגדרות &amp;gt; ייצא &amp;gt; שליחה לטלפון.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>מדיניות פרטיות</value>
+    <value>שום דבר לא נשלח לשרת הממסר עד שתפעילו את התכונה. אפשר להסתיר אותה שוב ב: הגדרות &gt; ייצא &gt; שליחה לטלפון.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>הפעלה</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>לא עכשיו</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>שליחה לטלפון</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>את שרת הממסר מפעילה Typeleaf, גרסה של האפליקציה הזו שפורסמה ב-Microsoft Store; השימוש בו חינמי במסגרת המגבלות שלהלן.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>השירות ניתן לנוחות בלבד: ייתכן שלא יהיה זמין תמיד, ואמינותו אינה מובטחת. מתוכנן לאפשר שימוש באחסון WebDAV משלכם במקומו.</value>
   </data>
 </root>

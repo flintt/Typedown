@@ -1120,6 +1120,6 @@
     <value>Küldés telefonra</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Dokumentumok olvasása telefonon a Typeleaf továbbítószerverén keresztül: Fájl &amp;gt; Exportálás &amp;gt; Küldés telefonra, a lap- és fájlmenük, valamint az állapotsor. Kikapcsolva mindez rejtve marad, és semmi nem kerül a továbbítószerverre.</value>
+    <value>Dokumentumok olvasása telefonon egy továbbítószerveren keresztül: Fájl &gt; Exportálás &gt; Küldés telefonra, a lap- és fájlmenük, valamint az állapotsor. Kikapcsolva mindez rejtve marad, és semmi nem kerül a továbbítószerverre.</value>
   </data>
 </root>

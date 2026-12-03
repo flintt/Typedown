@@ -1120,6 +1120,6 @@
     <value>Senda í síma</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Lestu skjöl í símanum um milliþjón Typeleaf: Skrá &amp;gt; Flytja út &amp;gt; Senda í síma, flipa- og skráavalmyndir og stöðustikan. Slökkt: allt þetta falið og ekkert sent á milliþjóninn.</value>
+    <value>Lestu skjöl í símanum um milliþjón: Skrá &gt; Flytja út &gt; Senda í síma, flipa- og skráavalmyndir og stöðustikan. Slökkt: allt þetta falið og ekkert sent á milliþjóninn.</value>
   </data>
 </root>

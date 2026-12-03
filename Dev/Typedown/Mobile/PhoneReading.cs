@@ -37,7 +37,19 @@ namespace Typedown.Mobile
     internal static class PhoneReading
     {
         private static readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(120) };
-        private const string VaultResource = "phone-reading";
+        // The credential locker is the Windows user's, shared by every app, while each install keeps its state apart (a
+        // package's %LOCALAPPDATA% is its own): Typedown and an edition, each as the installer's exe or as an MSIX, and the
+        // automation test host, side by side on one PC, each keep their own inbox under a name of its own. One name for
+        // all lost one's inbox to another (2026-12-03: Typedown found Typeleaf's entry with no state of its own, took it
+        // for a lost inbox and its start over removed Typeleaf's). The name all used before (LegacyVaultResource) is only
+        // read: an inbox this install's state names is taken over from it once.
+        private static readonly string VaultResource = "phone-reading-" + Typedown.Automation.Brand.Name.ToLowerInvariant()
+            + (Typedown.Core.Config.IsAutomationTestHost ? "-test" : Typedown.Core.Config.IsPackaged ? "-msix" : "-exe");
+        private const string LegacyVaultResource = "phone-reading";
+
+        /// <summary>This PC as the phone lists it: Typedown says so, so the same PC paired from Typedown and from an
+        /// edition shows as two (an edition keeps the plain name it always gave).</summary>
+        private static string PcName => Typedown.Automation.Brand.Name == "Typedown" ? Environment.MachineName + " (Typedown)" : Environment.MachineName; // brand-ok
         private static readonly HashSet<string> VoidElements = new(StringComparer.OrdinalIgnoreCase)
         { "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr" };
 
@@ -64,7 +76,6 @@ namespace Typedown.Mobile
             await action();
         });
 
-        private const string PrivacyPage = "https://typeleaf.uk/privacy";
 
         /// <summary>The entries, registered once at start (Injection): File > Export's two, a tab's and a file's menu, the
         /// status bar's icon - after the edition's own, so they come after its exports.</summary>
@@ -140,12 +151,18 @@ namespace Typedown.Mobile
             var intro = new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("consentIntro") };
             AutomationProperties.SetAutomationId(intro, "PhoneConsentText");
             panel.Children.Add(intro);
+            // Typedown says who runs the relay (Typeleaf, this app's Store edition) and its own, free limits; an edition
+            // has its own terms and tiers (the user, 2026-12-03: no link, no other tiers).
+            if (Typedown.Automation.Brand.Name == "Typedown") // brand-ok
+            {
+                panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("consentWho") });
+                panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("consentLimits"), Opacity = 0.8 });
+            }
             panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("consentWhat") });
-            panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("consentLimits"), Opacity = 0.8 });
+            var noWarranty = new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("consentNoWarranty"), Opacity = 0.8 };
+            AutomationProperties.SetAutomationId(noWarranty, "PhoneConsentNoWarranty");
+            panel.Children.Add(noWarranty);
             panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("consentOff"), Opacity = 0.8 });
-            var privacy = new HyperlinkButton { Content = F("consentPrivacy"), NavigateUri = new Uri(PrivacyPage), Padding = new Thickness(0) };
-            AutomationProperties.SetAutomationId(privacy, "PhoneConsentPrivacy");
-            panel.Children.Add(privacy);
             var dialog = AppContentDialog.Create(F("consentTitle"), panel, F("consentLater"), F("consentOn"));
             dialog.DefaultButton = ContentDialogButton.Primary;
             var yes = await dialog.ShowAsync(app.XamlRoot) == ContentDialogResult.Primary;
@@ -508,7 +525,18 @@ namespace Typedown.Mobile
         {
             PasswordCredential c;
             try { c = new PasswordVault().Retrieve(VaultResource, inbox); }
-            catch (Exception ex) when (ex.HResult == VaultNotFound) { return null; }
+            catch (Exception ex) when (ex.HResult == VaultNotFound)
+            {
+                // Before the names were apart: this install's own inbox (its state names it) under the old name, taken
+                // over (copied: another install may still read it there until it updates).
+                try { c = new PasswordVault().Retrieve(LegacyVaultResource, inbox); }
+                catch (Exception old) when (old.HResult == VaultNotFound) { return null; }
+                c.RetrievePassword();
+                var taken = ParseSecrets(c.Password);
+                WriteSecrets(inbox, taken);
+                Log.Debug($"phone reading: inbox {inbox} taken over from the locker's old entry");
+                return taken;
+            }
             c.RetrievePassword();
             return ParseSecrets(c.Password);
         }
@@ -673,7 +701,7 @@ namespace Typedown.Mobile
 
         private static JsonObject QrPayload(Inbox inbox, string code) => new()
         {
-            ["v"] = 1, ["t"] = "relay", ["name"] = Environment.MachineName, ["url"] = inbox.Url, ["code"] = code,
+            ["v"] = 1, ["t"] = "relay", ["name"] = PcName, ["url"] = inbox.Url, ["code"] = code,
             ["inbox"] = inbox.Id, ["kid"] = inbox.KeyId, ["key"] = System.Buffers.Text.Base64Url.EncodeToString(inbox.Key),
         };
 
@@ -1164,7 +1192,7 @@ namespace Typedown.Mobile
             var previousSha = Str(known?["sha"]);
             if (rendered != null) await rendered();
             var fallbackTitle = filePath != null ? Path.GetFileNameWithoutExtension(filePath) : F("untitled");
-            var machine = Environment.MachineName;
+            var machine = PcName;
             // Off the UI thread: reading the pictures, zipping and sealing take a while for a long document with many.
             var (blob, objectId, title, pictures, skipped) = await Task.Run(() =>
             {

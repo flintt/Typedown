@@ -61,8 +61,21 @@ def main():
                     xml.dom.minidom.parseString(open(path, encoding='utf-8').read().lstrip('\ufeff').encode())
                 except Exception as e:
                     broken.append(f"{lang}/{f}: {e}")
+    for lang in langs:
+        for f in FILES:
+            for key, value in entries(lang, f).items():
+                if re.search(r'&amp;(gt|lt|amp|quot|apos);', value):
+                    broken.append(f"{lang}/{f}: {key} is escaped twice (the interface shows the entity): {value[:60]}")
     for line in broken:
         print("NOT XML " + line)
+    # Every Send to phone text the code asks for is in English (2026-12-03: "send" was left out when the texts moved here,
+    # so every language lacked it, the check above saw nothing, and the menus showed the key).
+    code = os.path.join(os.path.dirname(__file__), '..', '..', 'Dev', 'Typedown', 'Mobile', 'PhoneReading.cs')
+    if 'PhoneResources.resw' in FILES and os.path.exists(code):
+        asked = set(re.findall(r'\bF\("([A-Za-z0-9]+)"\)', open(code, encoding='utf-8').read()))
+        for key in sorted(asked - set(reference['PhoneResources.resw'])):
+            broken.append(f"en/PhoneResources.resw: no '{key}', which Dev/Typedown/Mobile/PhoneReading.cs asks for")
+            print("MISSING " + broken[-1])
     incomplete = [r for r in rows if r[0] < 1]
     print(f"\n{len(rows) - len(incomplete)}/{len(rows)} complete; {len(incomplete)} with gaps")
     wrong = mistranslations(langs)

@@ -1120,6 +1120,6 @@
     <value>Enviar para o telemóvel</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Leia documentos no telemóvel através do servidor de retransmissão da Typeleaf: Ficheiro &amp;gt; Exportar &amp;gt; Enviar para o telemóvel, os menus do separador e do ficheiro e a barra de estado. Desativado: tudo oculto e nada enviado para o servidor de retransmissão.</value>
+    <value>Leia documentos no telemóvel através de um servidor de retransmissão: Ficheiro &gt; Exportar &gt; Enviar para o telemóvel, os menus do separador e do ficheiro e a barra de estado. Desativado: tudo oculto e nada enviado para o servidor de retransmissão.</value>
   </data>
 </root>

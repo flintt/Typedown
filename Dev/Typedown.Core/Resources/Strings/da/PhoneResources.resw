@@ -265,24 +265,30 @@
     <value>Send til telefon</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Send til telefon sender dine dokumenter gennem en relæserver: en gratis tjeneste, der drives af Typeleaf (typeleaf.uk), og som ikke er en del af denne app.</value>
+    <value>Send til telefon sender dine dokumenter til din telefon via en relæserver.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Hvert dokument krypteres på denne pc, før det sendes; relæserveren opbevarer kun den krypterede tekst, indtil dine telefoner har hentet den, og kan ikke læse den. Der er ingen konto: relæserveren ser denne pc og dine telefoner som tilfældige tal.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratis: op til 2 MB pr. dokument, 5 MB ad gangen, opbevares i 3 dage, 20 dokumenter om dagen. Typeleaf Pro og Store Plus giver mere.</value>
+    <value>Denne apps gratis grænser: op til 2 MB pr. dokument, 5 MB ad gangen, gemmes i 3 dage, 20 dokumenter om dagen.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Intet sendes til relæserveren, før du slår det til. Indstillinger &amp;gt; Eksport &amp;gt; Send til telefon skjuler det igen.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Privatlivspolitik</value>
+    <value>Intet sendes til relæserveren, før du slår det til. Indstillinger &gt; Eksport &gt; Send til telefon skjuler det igen.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Slå til</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Ikke nu</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Send til telefon</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Relæserveren drives af Typeleaf, en version af denne app udgivet i Microsoft Store; den er gratis at bruge inden for grænserne nedenfor.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Den tilbydes som en bekvemmelighed: den er måske ikke altid tilgængelig, og dens pålidelighed er ikke garanteret. Det er planen, at du i stedet kan bruge dit eget WebDAV-lager.</value>
   </data>
 </root>

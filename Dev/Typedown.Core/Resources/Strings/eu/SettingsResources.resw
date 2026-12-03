@@ -1120,6 +1120,6 @@
     <value>Bidali telefonora</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Irakurri dokumentuak telefonoan Typeleaf-en tarteko zerbitzariaren bidez: Fitxategia &amp;gt; Esportatu &amp;gt; Bidali telefonora, fitxa eta fitxategien menuak eta egoera-barra. Desaktibatuta: dena ezkutatuta, eta ez da ezer bidaltzen tarteko zerbitzarira.</value>
+    <value>Irakurri dokumentuak telefonoan tarteko zerbitzari baten bidez: Fitxategia &gt; Esportatu &gt; Bidali telefonora, fitxa eta fitxategien menuak eta egoera-barra. Desaktibatuta: dena ezkutatuta, eta ez da ezer bidaltzen tarteko zerbitzarira.</value>
   </data>
 </root>

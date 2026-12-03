@@ -1120,6 +1120,6 @@
     <value>Ibgħat lill-mowbajl</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Aqra d-dokumenti fuq il-mowbajl tiegħek permezz tar-relay ta' Typeleaf: Fajl &amp;gt; Esporta &amp;gt; Ibgħat lill-mowbajl, il-menus tat-tabs u tal-fajls u l-istatus bar. Mitfi: kollha moħbija, u xejn ma jintbagħat lir-relay.</value>
+    <value>Aqra d-dokumenti fuq il-mowbajl tiegħek permezz ta' relay: Fajl &gt; Esporta &gt; Ibgħat lill-mowbajl, il-menus tat-tabs u tal-fajls u l-istatus bar. Mitfi: kollha moħbija, u xejn ma jintbagħat lir-relay.</value>
   </data>
 </root>

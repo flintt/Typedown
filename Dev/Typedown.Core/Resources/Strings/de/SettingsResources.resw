@@ -1120,6 +1120,6 @@
     <value>An Handy senden</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Dokumente über das Relay von Typeleaf auf dem Handy lesen: Datei &amp;gt; Exportieren &amp;gt; An Handy senden, die Tab- und Dateimenüs und die Statusleiste. Aus: alles ausgeblendet, und nichts wird an das Relay gesendet.</value>
+    <value>Dokumente über ein Relay auf dem Handy lesen: Datei &gt; Exportieren &gt; An Handy senden, die Tab- und Dateimenüs und die Statusleiste. Aus: alles ausgeblendet, und nichts wird an das Relay gesendet.</value>
   </data>
 </root>

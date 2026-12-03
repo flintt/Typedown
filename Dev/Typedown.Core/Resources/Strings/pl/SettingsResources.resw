@@ -1120,6 +1120,6 @@
     <value>Wyślij na telefon</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Czytaj dokumenty na telefonie przez przekaźnik Typeleaf: Plik &amp;gt; Eksport &amp;gt; Wyślij na telefon, menu karty i pliku oraz pasek stanu. Wyłączone: wszystko ukryte i nic nie jest wysyłane do przekaźnika.</value>
+    <value>Czytaj dokumenty na telefonie przez przekaźnik: Plik &gt; Eksport &gt; Wyślij na telefon, menu karty i pliku oraz pasek stanu. Wyłączone: wszystko ukryte i nic nie jest wysyłane do przekaźnika.</value>
   </data>
 </root>

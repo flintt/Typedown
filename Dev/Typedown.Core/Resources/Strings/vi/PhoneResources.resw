@@ -265,24 +265,30 @@
     <value>Gửi sang điện thoại</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Gửi sang điện thoại chuyển tài liệu của bạn qua một máy chuyển tiếp: dịch vụ miễn phí do Typeleaf vận hành (typeleaf.uk), không thuộc ứng dụng này.</value>
+    <value>Gửi sang điện thoại chuyển tài liệu của bạn tới điện thoại thông qua một máy chuyển tiếp.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Mỗi tài liệu được mã hóa trên máy tính này trước khi gửi đi; máy chuyển tiếp chỉ giữ bản mã cho đến khi điện thoại của bạn nhận được và không đọc được nội dung. Không cần tài khoản: máy chuyển tiếp chỉ thấy máy tính này và điện thoại của bạn dưới dạng các số ngẫu nhiên.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Miễn phí: tối đa 2 MB mỗi tài liệu, 5 MB cùng lúc, lưu 3 ngày, 20 tài liệu mỗi ngày. Typeleaf Pro và Store Plus có hạn mức cao hơn.</value>
+    <value>Giới hạn miễn phí của ứng dụng này: tối đa 2 MB mỗi tài liệu, 5 MB mỗi lần, lưu 3 ngày, 20 tài liệu mỗi ngày.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Không có gì được gửi tới máy chuyển tiếp cho đến khi bạn bật tính năng này. Có thể ẩn lại trong Cài đặt &amp;gt; Xuất &amp;gt; Gửi sang điện thoại.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Chính sách quyền riêng tư</value>
+    <value>Không có gì được gửi tới máy chuyển tiếp cho đến khi bạn bật tính năng này. Có thể ẩn lại trong Cài đặt &gt; Xuất &gt; Gửi sang điện thoại.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Bật</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Để sau</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Gửi sang điện thoại</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Máy chuyển tiếp do Typeleaf vận hành, đây là một phiên bản của ứng dụng này được phát hành trên Microsoft Store; bạn được dùng miễn phí trong các giới hạn bên dưới.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Tính năng này chỉ nhằm mang lại sự tiện lợi: có thể không phải lúc nào cũng hoạt động và độ tin cậy không được đảm bảo. Dự kiến sẽ hỗ trợ dùng bộ lưu trữ WebDAV của riêng bạn thay thế.</value>
   </data>
 </root>

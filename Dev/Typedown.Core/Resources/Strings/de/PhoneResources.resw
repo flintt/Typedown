@@ -265,24 +265,30 @@
     <value>An Handy senden</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>„An Handy senden“ leitet Ihre Dokumente über ein Relay: einen kostenlosen Dienst von Typeleaf (typeleaf.uk), der nicht Teil dieser App ist.</value>
+    <value>„An Handy senden“ leitet Ihre Dokumente über ein Relay an Ihr Handy weiter.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Jedes Dokument wird auf diesem PC verschlüsselt, bevor es ihn verlässt; das Relay speichert nur den verschlüsselten Text, bis Ihre Handys ihn abgeholt haben, und kann ihn nicht lesen. Es gibt kein Konto: Das Relay kennt diesen PC und Ihre Handys nur als Zufallsnummern.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Kostenlos: bis zu 2 MB pro Dokument, 5 MB gleichzeitig, 3 Tage gespeichert, 20 Dokumente pro Tag. Typeleaf Pro und Store Plus bieten mehr.</value>
+    <value>Kostenlose Grenzen dieser App: bis zu 2 MB pro Dokument, 5 MB gleichzeitig, 3 Tage gespeichert, 20 Dokumente pro Tag.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Bevor Sie die Funktion einschalten, wird nichts an das Relay gesendet. Unter Einstellungen &amp;gt; Exportieren &amp;gt; An Handy senden können Sie sie wieder ausblenden.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Datenschutzerklärung</value>
+    <value>Bevor Sie die Funktion einschalten, wird nichts an das Relay gesendet. Unter Einstellungen &gt; Exportieren &gt; An Handy senden können Sie sie wieder ausblenden.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Einschalten</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Nicht jetzt</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>An Handy senden</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Das Relay wird von Typeleaf betrieben, einer im Microsoft Store veröffentlichten Version dieser App; innerhalb der folgenden Grenzen ist die Nutzung kostenlos.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Es wird nur als Komfortfunktion angeboten: Es ist möglicherweise nicht immer verfügbar, und seine Zuverlässigkeit wird nicht garantiert. Geplant ist, dass Sie stattdessen Ihren eigenen WebDAV-Speicher verwenden können.</value>
   </data>
 </root>

@@ -265,24 +265,30 @@
     <value>Enviar ao teléfono</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Enviar ao teléfono pasa os teus documentos por un servidor intermediario: un servizo gratuíto xestionado por Typeleaf (typeleaf.uk), que non forma parte desta aplicación.</value>
+    <value>Enviar ao teléfono fai chegar os teus documentos ao teléfono a través dun servidor intermediario.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Cada documento cífrase neste PC antes de saír; o servidor intermediario só garda o texto cifrado ata que os teus teléfonos o recollen, e non o pode ler. Non hai conta: o servidor intermediario ve este PC e os teus teléfonos como números aleatorios.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratis: ata 2 MB por documento, 5 MB á vez, gardados 3 días, 20 documentos ao día. Typeleaf Pro e Store Plus teñen máis.</value>
+    <value>Límites gratuítos desta aplicación: ata 2 MB por documento, 5 MB á vez, consérvanse 3 días, 20 documentos ao día.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Non se envía nada ao servidor intermediario ata que o actives. En Configuración &amp;gt; Exportación &amp;gt; Enviar ao teléfono podes ocultalo de novo.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Política de privacidade</value>
+    <value>Non se envía nada ao servidor intermediario ata que o actives. En Configuración &gt; Exportación &gt; Enviar ao teléfono podes ocultalo de novo.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Activar</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Agora non</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Enviar ao teléfono</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>O servidor intermediario xestiónao Typeleaf, unha versión desta aplicación publicada na Microsoft Store; o seu uso é gratuíto dentro dos límites seguintes.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Ofrécese só por comodidade: pode que non estea sempre dispoñible e non se garante a súa fiabilidade. Está previsto que poidas usar no seu lugar o teu propio almacenamento WebDAV.</value>
   </data>
 </root>

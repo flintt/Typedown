@@ -265,24 +265,30 @@
     <value>ارسال به تلفن</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>«ارسال به تلفن» سندهای شما را از طریق یک سرور واسط می‌فرستد: سرویسی رایگان که Typeleaf (typeleaf.uk) اداره می‌کند و بخشی از این برنامه نیست.</value>
+    <value>«ارسال به تلفن» سندهای شما را از طریق یک سرور واسط به تلفنتان می‌رساند.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>هر سند پیش از خروج در همین رایانه رمزگذاری می‌شود؛ سرور واسط فقط متن رمزشده را تا زمان دریافت تلفن‌های شما نگه می‌دارد و نمی‌تواند آن را بخواند. حسابی لازم نیست: سرور واسط این رایانه و تلفن‌های شما را فقط به‌صورت عددهایی تصادفی می‌بیند.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>رایگان: حداکثر 2 MB برای هر سند، 5 MB در یک زمان، نگهداری 3 روزه، 20 سند در روز. Typeleaf Pro و Store Plus سهمیهٔ بیشتری دارند.</value>
+    <value>محدودیت‌های رایگان این برنامه: حداکثر 2 MB برای هر سند، 5 MB در هر بار، نگهداری به مدت 3 روز، 20 سند در روز.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>تا وقتی آن را روشن نکنید، چیزی به سرور واسط ارسال نمی‌شود. با تنظیمات &amp;gt; صادرات &amp;gt; ارسال به تلفن دوباره پنهان می‌شود.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>سیاست حریم خصوصی</value>
+    <value>تا وقتی آن را روشن نکنید، چیزی به سرور واسط ارسال نمی‌شود. با تنظیمات &gt; صادرات &gt; ارسال به تلفن دوباره پنهان می‌شود.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>روشن کردن</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>الان نه</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ارسال به تلفن</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>سرور واسط را Typeleaf اداره می‌کند، نسخه‌ای از همین برنامه که در Microsoft Store منتشر شده است؛ استفاده از آن در محدوده‌های زیر رایگان است.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>این سرویس فقط برای سهولت ارائه می‌شود: ممکن است همیشه در دسترس نباشد و قابلیت اطمینان آن تضمین نمی‌شود. استفاده از فضای ذخیره‌سازی WebDAV خودتان به‌جای آن در برنامه است.</value>
   </data>
 </root>

@@ -265,24 +265,30 @@
     <value>Send to phone</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Send to phone passes your documents through a relay: a free service run by Typeleaf (typeleaf.uk), not part of this app.</value>
+    <value>Send to phone passes your documents through a relay server to your phone.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Each document is encrypted on this PC before it leaves; the relay only holds the ciphertext until your phones have it, and cannot read it. There is no account: the relay sees this PC and your phones as random numbers.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Free: up to 2 MB a document, 5 MB at a time, kept 3 days, 20 documents a day. Typeleaf Pro and Store Plus have more.</value>
+    <value>This app's free limits: up to 2 MB a document, 5 MB at a time, kept 3 days, 20 documents a day.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
     <value>Nothing is sent to the relay until you turn it on. Settings &gt; Export &gt; Send to phone hides it again.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Privacy policy</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Turn on</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Not now</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>The relay is run by Typeleaf, a version of this app published in the Microsoft Store; it is free to use within the limits below.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>It is offered as a convenience: it may not always be available, and its reliability is not guaranteed. Using your own WebDAV storage instead is planned.</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Send to phone</value>
   </data>
 </root>

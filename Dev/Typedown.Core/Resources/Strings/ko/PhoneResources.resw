@@ -265,24 +265,30 @@
     <value>휴대폰으로 보내기</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>휴대폰으로 보내기는 문서를 중계 서버를 거쳐 전달합니다. 중계 서버는 Typeleaf가 운영하는 무료 서비스(typeleaf.uk)이며 이 앱의 일부가 아닙니다.</value>
+    <value>휴대폰으로 보내기는 중계 서버를 거쳐 문서를 휴대폰으로 전달합니다.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>각 문서는 이 PC에서 암호화된 뒤 전송됩니다. 중계 서버는 휴대폰이 받아 갈 때까지 암호문만 보관하며 내용을 읽을 수 없습니다. 계정은 필요하지 않습니다. 중계 서버는 이 PC와 휴대폰을 임의의 번호로만 인식합니다.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>무료: 문서당 최대 2 MB, 한 번에 5 MB, 3일 보관, 하루 20개 문서. Typeleaf Pro와 Store Plus는 한도가 더 높습니다.</value>
+    <value>이 앱의 무료 한도: 문서당 최대 2 MB, 한 번에 5 MB, 3일 보관, 하루 20개 문서.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>켜기 전에는 중계 서버로 아무것도 보내지 않습니다. 설정 &amp;gt; 내보내기 &amp;gt; 휴대폰으로 보내기에서 다시 숨길 수 있습니다.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>개인정보 처리방침</value>
+    <value>켜기 전에는 중계 서버로 아무것도 보내지 않습니다. 설정 &gt; 내보내기 &gt; 휴대폰으로 보내기에서 다시 숨길 수 있습니다.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>켜기</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>나중에</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>휴대폰으로 보내기</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>중계 서버는 Microsoft Store에 게시된 이 앱의 한 버전인 Typeleaf가 운영하며, 아래 한도 안에서 무료로 사용할 수 있습니다.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>편의를 위해 제공되는 기능으로, 항상 사용할 수 있는 것은 아니며 안정성은 보장되지 않습니다. 대신 자신의 WebDAV 저장소를 사용하는 기능이 계획되어 있습니다.</value>
   </data>
 </root>

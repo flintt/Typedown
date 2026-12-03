@@ -265,24 +265,30 @@
     <value>ଫୋନ୍‌କୁ ପଠାନ୍ତୁ</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>ଫୋନ୍‌କୁ ପଠାନ୍ତୁ ଆପଣଙ୍କ ଡକ୍ୟୁମେଣ୍ଟ୍‌ଗୁଡ଼ିକୁ ଏକ ରିଲେ ଦେଇ ପଠାଏ: Typeleaf (typeleaf.uk) ଦ୍ୱାରା ଚାଳିତ ଏକ ମାଗଣା ସେବା, ଯାହା ଏହି ଆପ୍‌ର ଅଂଶ ନୁହେଁ।</value>
+    <value>ଫୋନ୍‌କୁ ପଠାନ୍ତୁ ଆପଣଙ୍କ ଡକ୍ୟୁମେଣ୍ଟ୍‌କୁ ଏକ ରିଲେ ସର୍ଭର ମାଧ୍ୟମରେ ଆପଣଙ୍କ ଫୋନ୍‌କୁ ପହଞ୍ଚାଏ।</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>ପ୍ରତ୍ୟେକ ଡକ୍ୟୁମେଣ୍ଟ୍ ଏହି PCରୁ ବାହାରିବା ପୂର୍ବରୁ ଏଠାରେ ଏନକ୍ରିପ୍ଟ ହୁଏ; ଆପଣଙ୍କ ଫୋନ୍ ପାଇବା ପର୍ଯ୍ୟନ୍ତ ରିଲେ କେବଳ ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ପାଠ ରଖେ ଏବଂ ଏହାକୁ ପଢ଼ିପାରେ ନାହିଁ। କୌଣସି ଆକାଉଣ୍ଟ୍ ନାହିଁ: ରିଲେ ଏହି PC ଓ ଆପଣଙ୍କ ଫୋନ୍‌କୁ କେବଳ ଅନିୟମିତ ସଂଖ୍ୟା ଭାବେ ଦେଖେ।</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>ମାଗଣା: ପ୍ରତି ଡକ୍ୟୁମେଣ୍ଟ୍ 2 MB ପର୍ଯ୍ୟନ୍ତ, ଥରକେ 5 MB, 3 ଦିନ ରଖାଯାଏ, ଦିନକୁ 20ଟି ଡକ୍ୟୁମେଣ୍ଟ୍। Typeleaf Pro ଓ Store Plusରେ ଅଧିକ ଅଛି।</value>
+    <value>ଏହି ଆପ୍‌ର ମାଗଣା ସୀମା: ପ୍ରତି ଡକ୍ୟୁମେଣ୍ଟ୍ ସର୍ବାଧିକ 2 MB, ଥରକେ 5 MB, 3 ଦିନ ରଖାଯାଏ, ଦିନକୁ 20ଟି ଡକ୍ୟୁମେଣ୍ଟ୍।</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>ଆପଣ ଚାଲୁ ନକରିବା ପର୍ଯ୍ୟନ୍ତ ରିଲେକୁ କିଛି ପଠାଯାଏ ନାହିଁ। ସେଟିଂସ &amp;gt; ରପ୍ତାନି &amp;gt; ଫୋନ୍‌କୁ ପଠାନ୍ତୁ ଏହାକୁ ପୁଣି ଲୁଚାଇଦିଏ।</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>ଗୋପନୀୟତା ନୀତି</value>
+    <value>ଆପଣ ଚାଲୁ ନକରିବା ପର୍ଯ୍ୟନ୍ତ ରିଲେକୁ କିଛି ପଠାଯାଏ ନାହିଁ। ସେଟିଂସ &gt; ରପ୍ତାନି &gt; ଫୋନ୍‌କୁ ପଠାନ୍ତୁ ଏହାକୁ ପୁଣି ଲୁଚାଇଦିଏ।</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>ଚାଲୁ କରନ୍ତୁ</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>ଏବେ ନୁହେଁ</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ଫୋନ୍‌କୁ ପଠାନ୍ତୁ</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>ରିଲେ Typeleaf ଦ୍ୱାରା ଚାଲିଥାଏ, ଯାହା Microsoft Storeରେ ପ୍ରକାଶିତ ଏହି ଆପ୍‌ର ଏକ ସଂସ୍କରଣ; ନିମ୍ନ ସୀମା ମଧ୍ୟରେ ଏହା ମାଗଣାରେ ବ୍ୟବହାର କରିହେବ।</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>ଏହା କେବଳ ସୁବିଧା ପାଇଁ ଦିଆଯାଇଛି: ଏହା ସବୁବେଳେ ଉପଲବ୍ଧ ନ ହୋଇପାରେ, ଏବଂ ଏହାର ବିଶ୍ୱସନୀୟତାର ନିଶ୍ଚୟତା ନାହିଁ। ଏହା ବଦଳରେ ଆପଣଙ୍କ ନିଜ WebDAV ଷ୍ଟୋରେଜ୍ ବ୍ୟବହାର କରିବାର ଯୋଜନା ଅଛି।</value>
   </data>
 </root>

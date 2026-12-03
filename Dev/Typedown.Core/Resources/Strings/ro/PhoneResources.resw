@@ -265,24 +265,30 @@
     <value>Trimite pe telefon</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Trimite pe telefon transmite documentele printr-un releu: un serviciu gratuit oferit de Typeleaf (typeleaf.uk), care nu face parte din această aplicație.</value>
+    <value>Trimite pe telefon îți transmite documentele pe telefon printr-un server releu.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Fiecare document este criptat pe acest PC înainte să plece; releul păstrează doar textul criptat până când telefoanele tale îl preiau și nu îl poate citi. Nu există cont: releul vede acest PC și telefoanele tale ca numere aleatorii.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratuit: până la 2 MB per document, 5 MB simultan, păstrate 3 zile, 20 de documente pe zi. Typeleaf Pro și Store Plus oferă mai mult.</value>
+    <value>Limitele gratuite ale acestei aplicații: până la 2 MB per document, 5 MB simultan, păstrare 3 zile, 20 de documente pe zi.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Nimic nu se trimite la releu până nu activezi funcția. Setări &amp;gt; Export &amp;gt; Trimite pe telefon o ascunde din nou.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Politica de confidențialitate</value>
+    <value>Nimic nu se trimite la releu până nu activezi funcția. Setări &gt; Export &gt; Trimite pe telefon o ascunde din nou.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Activează</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Nu acum</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Trimite pe telefon</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Releul este administrat de Typeleaf, o versiune a acestei aplicații publicată în Microsoft Store; se poate folosi gratuit în limitele de mai jos.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Este oferit doar pentru comoditate: s-ar putea să nu fie mereu disponibil, iar fiabilitatea sa nu este garantată. Este planificată posibilitatea de a folosi în schimb propriul spațiu de stocare WebDAV.</value>
   </data>
 </root>

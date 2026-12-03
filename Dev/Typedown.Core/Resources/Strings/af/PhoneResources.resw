@@ -265,24 +265,30 @@
     <value>Stuur na foon</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Stuur na foon stuur jou dokumente deur 'n aanstuurbediener: 'n gratis diens wat deur Typeleaf (typeleaf.uk) bedryf word en nie deel van hierdie toep is nie.</value>
+    <value>Stuur na foon stuur jou dokumente deur 'n aanstuurbediener na jou foon.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Elke dokument word op hierdie rekenaar geënkripteer voordat dit vertrek; die aanstuurbediener hou net die geënkripteerde teks totdat jou fone dit het, en kan dit nie lees nie. Daar is geen rekening nie: die aanstuurbediener sien hierdie rekenaar en jou fone net as lukrake nommers.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratis: tot 2 MB per dokument, 5 MB op 'n slag, 3 dae bewaar, 20 dokumente per dag. Typeleaf Pro en Store Plus bied meer.</value>
+    <value>Hierdie toepassing se gratis limiete: tot 2 MB per dokument, 5 MB op 'n slag, 3 dae bewaar, 20 dokumente per dag.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Niks word na die aanstuurbediener gestuur voordat jy dit aanskakel nie. Instellings &amp;gt; Uitvoer &amp;gt; Stuur na foon versteek dit weer.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Privaatheidsbeleid</value>
+    <value>Niks word na die aanstuurbediener gestuur voordat jy dit aanskakel nie. Instellings &gt; Uitvoer &gt; Stuur na foon versteek dit weer.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Skakel aan</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Nie nou nie</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Stuur na foon</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Die aanstuurbediener word bestuur deur Typeleaf, 'n weergawe van hierdie toepassing wat in die Microsoft Store gepubliseer is; dit is gratis binne die limiete hieronder.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Dit word as 'n gerief aangebied: dit is dalk nie altyd beskikbaar nie, en die betroubaarheid daarvan word nie gewaarborg nie. Die gebruik van jou eie WebDAV-berging in plaas daarvan word beplan.</value>
   </data>
 </root>

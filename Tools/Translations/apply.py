@@ -10,7 +10,14 @@ With --replace it corrects keys the language has (a mistranslation), leaving the
 and everything else in the file as it is; a key it does not have is added as without it.
 """
 import json, os, re, sys
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape as _escape
+import html
+
+
+def escape(text):
+    """A text as it reads (a translation copied from a .resw may come with &gt; in it) escaped once: escaped as given,
+    &gt; became &amp;gt; and the interface showed "&gt;" (2026-12-03, 71 languages' menu paths)."""
+    return _escape(html.unescape(text))
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'Dev', 'Typedown.Core', 'Resources', 'Strings')
 FILES = ['CommonResources.resw', 'DialogResources.resw', 'SettingsResources.resw', 'Resources.resw', 'PhoneResources.resw']

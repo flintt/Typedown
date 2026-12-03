@@ -265,24 +265,30 @@
     <value>Телефонға жіберу</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>«Телефонға жіберу» құжаттарыңызды аралық сервер арқылы өткізеді: бұл Typeleaf (typeleaf.uk) ұсынатын тегін қызмет, осы қолданбаның бөлігі емес.</value>
+    <value>«Телефонға жіберу» құжаттарыңызды аралық сервер арқылы телефоныңызға жеткізеді.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Әр құжат шықпас бұрын осы компьютерде шифрланады; аралық сервер телефондарыңыз алғанша тек шифрланған мәтінді сақтайды және оны оқи алмайды. Тіркелгі қажет емес: аралық сервер бұл компьютер мен телефондарыңызды кездейсоқ сандар ретінде ғана көреді.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Тегін: бір құжатқа 2 МБ-қа дейін, бір уақытта 5 МБ, 3 күн сақталады, күніне 20 құжат. Typeleaf Pro мен Store Plus-та көбірек.</value>
+    <value>Осы қолданбаның тегін шектеулері: бір құжатқа 2 MB-қа дейін, бір мезгілде 5 MB, 3 күн сақталады, күніне 20 құжат.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Қоспайынша аралық серверге ештеңе жіберілмейді. Параметрлер &amp;gt; Экспорттау &amp;gt; Телефонға жіберу арқылы оны қайта жасыруға болады.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Құпиялылық саясаты</value>
+    <value>Қоспайынша аралық серверге ештеңе жіберілмейді. Параметрлер &gt; Экспорттау &gt; Телефонға жіберу арқылы оны қайта жасыруға болады.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Қосу</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Қазір емес</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Телефонға жіберу</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Аралық серверді Typeleaf басқарады – бұл осы қолданбаның Microsoft Store-да жарияланған нұсқасы; төмендегі шектеулер аясында оны тегін пайдалануға болады.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Бұл тек ыңғайлылық үшін ұсынылады: ол әрқашан қолжетімді болмауы мүмкін және оның сенімділігіне кепілдік берілмейді. Оның орнына өз WebDAV қоймаңызды пайдалану жоспарланған.</value>
   </data>
 </root>

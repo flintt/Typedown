@@ -265,24 +265,30 @@
     <value>Naar telefoon sturen</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Naar telefoon sturen stuurt je documenten via een relay: een gratis dienst van Typeleaf (typeleaf.uk), die geen deel uitmaakt van deze app.</value>
+    <value>Naar telefoon sturen stuurt je documenten via een relayserver naar je telefoon.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Elk document wordt op deze pc versleuteld voordat het vertrekt; de relay bewaart alleen de versleutelde tekst tot je telefoons die hebben opgehaald, en kan hem niet lezen. Er is geen account: de relay ziet deze pc en je telefoons alleen als willekeurige nummers.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratis: tot 2 MB per document, 5 MB tegelijk, 3 dagen bewaard, 20 documenten per dag. Typeleaf Pro en Store Plus bieden meer.</value>
+    <value>Gratis limieten van deze app: tot 2 MB per document, 5 MB tegelijk, 3 dagen bewaard, 20 documenten per dag.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Er wordt niets naar de relay gestuurd totdat je het inschakelt. Via Instellingen &amp;gt; Exporteren &amp;gt; Naar telefoon sturen verberg je het weer.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Privacybeleid</value>
+    <value>Er wordt niets naar de relay gestuurd totdat je het inschakelt. Via Instellingen &gt; Exporteren &gt; Naar telefoon sturen verberg je het weer.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Inschakelen</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Niet nu</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Naar telefoon sturen</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>De relay wordt beheerd door Typeleaf, een versie van deze app die in de Microsoft Store is gepubliceerd; gebruik is gratis binnen de onderstaande limieten.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Dit wordt alleen voor het gemak aangeboden: het is mogelijk niet altijd beschikbaar en de betrouwbaarheid is niet gegarandeerd. Het is de bedoeling dat je in plaats daarvan je eigen WebDAV-opslag kunt gebruiken.</value>
   </data>
 </root>

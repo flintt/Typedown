@@ -1120,6 +1120,6 @@
     <value>Gửi sang điện thoại</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Đọc tài liệu trên điện thoại qua máy chuyển tiếp của Typeleaf: Tệp &amp;gt; Xuất &amp;gt; Gửi sang điện thoại, menu thẻ và menu tệp, và thanh trạng thái. Tắt: ẩn tất cả và không gửi gì tới máy chuyển tiếp.</value>
+    <value>Đọc tài liệu trên điện thoại qua một máy chuyển tiếp: Tệp &gt; Xuất &gt; Gửi sang điện thoại, menu thẻ và menu tệp, và thanh trạng thái. Tắt: ẩn tất cả và không gửi gì tới máy chuyển tiếp.</value>
   </data>
 </root>

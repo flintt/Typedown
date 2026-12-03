@@ -265,24 +265,30 @@
     <value>ఫోన్‌కు పంపండి</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>ఫోన్‌కు పంపండి మీ పత్రాలను ఒక రిలే ద్వారా పంపుతుంది: ఇది Typeleaf (typeleaf.uk) నడిపే ఉచిత సేవ, ఈ యాప్‌లో భాగం కాదు.</value>
+    <value>ఫోన్‌కు పంపండి మీ పత్రాలను ఒక రిలే సర్వర్ ద్వారా మీ ఫోన్‌కు చేరుస్తుంది.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>ప్రతి పత్రం బయటకు వెళ్లే ముందు ఈ PCలో గుప్తీకరించబడుతుంది; మీ ఫోన్‌లు తీసుకునే వరకు రిలే గుప్తీకరించిన పాఠాన్ని మాత్రమే ఉంచుతుంది, దాన్ని చదవలేదు. ఖాతా అవసరం లేదు: రిలే ఈ PCని, మీ ఫోన్‌లను యాదృచ్ఛిక సంఖ్యలుగా మాత్రమే చూస్తుంది.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>ఉచితం: ఒక్కో పత్రానికి 2 MB వరకు, ఒకేసారి 5 MB, 3 రోజులు ఉంచబడుతుంది, రోజుకు 20 పత్రాలు. Typeleaf Pro, Store Plusలో ఎక్కువ.</value>
+    <value>ఈ యాప్ ఉచిత పరిమితులు: ఒక్కో పత్రానికి గరిష్ఠంగా 2 MB, ఒకేసారి 5 MB, 3 రోజులు ఉంచబడుతుంది, రోజుకు 20 పత్రాలు.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>మీరు ఆన్ చేసే వరకు రిలేకు ఏమీ పంపబడదు. సెట్టింగ్‌లు &amp;gt; ఎగుమతి &amp;gt; ఫోన్‌కు పంపండిలో మళ్లీ దాచవచ్చు.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>గోప్యతా విధానం</value>
+    <value>మీరు ఆన్ చేసే వరకు రిలేకు ఏమీ పంపబడదు. సెట్టింగ్‌లు &gt; ఎగుమతి &gt; ఫోన్‌కు పంపండిలో మళ్లీ దాచవచ్చు.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>ఆన్ చేయి</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>ఇప్పుడు కాదు</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ఫోన్‌కు పంపండి</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>రిలేను Typeleaf నడుపుతుంది, ఇది Microsoft Storeలో ప్రచురించబడిన ఈ యాప్ యొక్క ఒక వెర్షన్; దిగువ పరిమితుల్లో దీన్ని ఉచితంగా ఉపయోగించవచ్చు.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>ఇది సౌలభ్యం కోసం మాత్రమే అందించబడుతుంది: ఇది ఎల్లప్పుడూ అందుబాటులో ఉండకపోవచ్చు, దీని విశ్వసనీయతకు హామీ లేదు. దీనికి బదులుగా మీ సొంత WebDAV నిల్వను ఉపయోగించే సౌకర్యం ప్రణాళికలో ఉంది.</value>
   </data>
 </root>

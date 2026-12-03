@@ -265,24 +265,30 @@
     <value>Lähetä puhelimeen</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Lähetä puhelimeen kuljettaa asiakirjasi välityspalvelimen kautta: se on Typeleafin (typeleaf.uk) ylläpitämä ilmainen palvelu, joka ei ole osa tätä sovellusta.</value>
+    <value>Lähetä puhelimeen välittää asiakirjasi puhelimeesi välityspalvelimen kautta.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Jokainen asiakirja salataan tällä tietokoneella ennen lähettämistä; välityspalvelin säilyttää vain salatun tekstin, kunnes puhelimesi ovat noutaneet sen, eikä voi lukea sitä. Tiliä ei ole: välityspalvelin näkee tämän tietokoneen ja puhelimesi satunnaisina numeroina.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Ilmainen: enintään 2 MB asiakirjaa kohden, 5 MB kerrallaan, säilytys 3 päivää, 20 asiakirjaa päivässä. Typeleaf Pro- ja Store Plus -versioissa on enemmän.</value>
+    <value>Tämän sovelluksen maksuttomat rajat: enintään 2 MB asiakirjaa kohden, 5 MB kerrallaan, säilytys 3 päivää, 20 asiakirjaa päivässä.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Välityspalvelimelle ei lähetetä mitään, ennen kuin otat tämän käyttöön. Asetukset &amp;gt; Vienti &amp;gt; Lähetä puhelimeen piilottaa sen taas.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Tietosuojakäytäntö</value>
+    <value>Välityspalvelimelle ei lähetetä mitään, ennen kuin otat tämän käyttöön. Asetukset &gt; Vienti &gt; Lähetä puhelimeen piilottaa sen taas.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Ota käyttöön</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Ei nyt</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Lähetä puhelimeen</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Välityspalvelinta ylläpitää Typeleaf, tämän sovelluksen Microsoft Storessa julkaistu versio; sen käyttö on maksutonta alla olevissa rajoissa.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Sitä tarjotaan vain käytön helpottamiseksi: se ei välttämättä ole aina käytettävissä, eikä sen luotettavuutta taata. Suunnitteilla on mahdollisuus käyttää sen sijaan omaa WebDAV-tallennustilaa.</value>
   </data>
 </root>

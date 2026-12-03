@@ -265,24 +265,30 @@
     <value>Saada telefoni</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Saada telefoni edastab teie dokumendid vahendusserveri kaudu: see on Typeleafi (typeleaf.uk) tasuta teenus, mis ei ole selle rakenduse osa.</value>
+    <value>Saada telefoni toimetab teie dokumendid vahendusserveri kaudu teie telefoni.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Iga dokument krüptitakse selles arvutis enne väljasaatmist; vahendusserver hoiab ainult krüptitud teksti, kuni teie telefonid selle kätte saavad, ega saa seda lugeda. Kontot pole: vahendusserver näeb seda arvutit ja teie telefone juhuslike numbritena.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Tasuta: kuni 2 MB dokumendi kohta, 5 MB korraga, säilitatakse 3 päeva, 20 dokumenti päevas. Typeleaf Pro ja Store Plus pakuvad rohkem.</value>
+    <value>Selle rakenduse tasuta piirangud: kuni 2 MB dokumendi kohta, 5 MB korraga, säilitatakse 3 päeva, 20 dokumenti päevas.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Enne sisselülitamist ei saadeta vahendusserverisse midagi. Seaded &amp;gt; Eksportima &amp;gt; Saada telefoni peidab selle uuesti.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Privaatsuspoliitika</value>
+    <value>Enne sisselülitamist ei saadeta vahendusserverisse midagi. Seaded &gt; Eksportima &gt; Saada telefoni peidab selle uuesti.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Lülita sisse</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Mitte praegu</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Saada telefoni</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Vahendusserverit haldab Typeleaf – selle rakenduse Microsoft Store'is avaldatud versioon; allpool toodud piirides on selle kasutamine tasuta.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Seda pakutakse vaid mugavuse huvides: see ei pruugi alati saadaval olla ja selle töökindlus pole tagatud. Plaanis on võimaldada selle asemel kasutada oma WebDAV-salvestusruumi.</value>
   </data>
 </root>

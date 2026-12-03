@@ -265,24 +265,30 @@
     <value>ផ្ញើទៅទូរសព្ទ</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>«ផ្ញើទៅទូរសព្ទ» បញ្ជូនឯកសាររបស់អ្នកឆ្លងកាត់ម៉ាស៊ីនបញ្ជូនត៖ ជាសេវាឥតគិតថ្លៃដែលដំណើរការដោយ Typeleaf (typeleaf.uk) មិនមែនជាផ្នែកនៃកម្មវិធីនេះទេ។</value>
+    <value>ផ្ញើទៅទូរសព្ទ បញ្ជូនឯកសាររបស់អ្នកទៅទូរសព្ទរបស់អ្នក តាមរយៈម៉ាស៊ីនបញ្ជូនត។</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>ឯកសារនីមួយៗត្រូវបានអ៊ិនគ្រីបនៅលើកុំព្យូទ័រនេះ មុនពេលវាចេញទៅ។ ម៉ាស៊ីនបញ្ជូនតរក្សាទុកតែទិន្នន័យដែលបានអ៊ិនគ្រីប រហូតដល់ទូរសព្ទរបស់អ្នកទទួលបាន ហើយមិនអាចអានវាបានទេ។ មិនត្រូវការគណនីទេ៖ ម៉ាស៊ីនបញ្ជូនតឃើញកុំព្យូទ័រនេះ និងទូរសព្ទរបស់អ្នកត្រឹមជាលេខចៃដន្យប៉ុណ្ណោះ។</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>ឥតគិតថ្លៃ៖ រហូតដល់ 2 MB ក្នុងមួយឯកសារ 5 MB ក្នុងពេលតែមួយ រក្សាទុក 3 ថ្ងៃ 20 ឯកសារក្នុងមួយថ្ងៃ។ Typeleaf Pro និង Store Plus មានច្រើនជាងនេះ។</value>
+    <value>ដែនកំណត់ឥតគិតថ្លៃរបស់កម្មវិធីនេះ៖ រហូតដល់ 2 MB ក្នុងមួយឯកសារ 5 MB ក្នុងមួយលើក រក្សាទុក 3 ថ្ងៃ និង 20 ឯកសារក្នុងមួយថ្ងៃ។</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>គ្មានអ្វីត្រូវបានផ្ញើទៅម៉ាស៊ីនបញ្ជូនតទេ រហូតដល់អ្នកបើកវា។ ការកំណត់ &amp;gt; ការនាំចេញ &amp;gt; ផ្ញើទៅទូរសព្ទ នឹងលាក់វាវិញ។</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>គោលការណ៍ឯកជនភាព</value>
+    <value>គ្មានអ្វីត្រូវបានផ្ញើទៅម៉ាស៊ីនបញ្ជូនតទេ រហូតដល់អ្នកបើកវា។ ការកំណត់ &gt; ការនាំចេញ &gt; ផ្ញើទៅទូរសព្ទ នឹងលាក់វាវិញ។</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>បើក</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>មិនមែនឥឡូវនេះ</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ផ្ញើទៅទូរសព្ទ</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>ម៉ាស៊ីនបញ្ជូនតនេះ ដំណើរការដោយ Typeleaf ដែលជាកំណែមួយនៃកម្មវិធីនេះ បានបោះពុម្ពផ្សាយនៅក្នុង Microsoft Store។ អ្នកអាចប្រើវាដោយឥតគិតថ្លៃ ក្នុងដែនកំណត់ខាងក្រោម។</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>វាត្រូវបានផ្តល់ជូនសម្រាប់ភាពងាយស្រួលប៉ុណ្ណោះ៖ វាប្រហែលជាមិនអាចប្រើបានជានិច្ចទេ ហើយភាពជឿជាក់របស់វាមិនត្រូវបានធានាទេ។ ការប្រើទំហំផ្ទុក WebDAV ផ្ទាល់ខ្លួនរបស់អ្នកជំនួសវិញ កំពុងត្រូវបានគ្រោងទុក។</value>
   </data>
 </root>

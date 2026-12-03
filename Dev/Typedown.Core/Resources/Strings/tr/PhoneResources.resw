@@ -265,24 +265,30 @@
     <value>Telefona gönder</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Telefona gönder, belgelerinizi bir aktarıcı üzerinden iletir: Typeleaf'in işlettiği ücretsiz bir hizmettir (typeleaf.uk) ve bu uygulamanın parçası değildir.</value>
+    <value>Telefona gönder, belgelerinizi bir aktarıcı sunucu üzerinden telefonunuza iletir.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Her belge bu bilgisayardan çıkmadan önce şifrelenir; aktarıcı yalnızca şifreli metni telefonlarınız alana kadar tutar ve içeriği okuyamaz. Hesap gerekmez: aktarıcı bu bilgisayarı ve telefonlarınızı yalnızca rastgele numaralar olarak görür.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Ücretsiz: belge başına en fazla 2 MB, aynı anda 5 MB, 3 gün saklama, günde 20 belge. Typeleaf Pro ve Store Plus'ta sınırlar daha yüksektir.</value>
+    <value>Bu uygulamanın ücretsiz sınırları: belge başına en fazla 2 MB, aynı anda 5 MB, 3 gün saklanır, günde 20 belge.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Siz açana kadar aktarıcıya hiçbir şey gönderilmez. Ayarlar &amp;gt; Dışa aktar &amp;gt; Telefona gönder bölümünden yeniden gizleyebilirsiniz.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Gizlilik politikası</value>
+    <value>Siz açana kadar aktarıcıya hiçbir şey gönderilmez. Ayarlar &gt; Dışa aktar &gt; Telefona gönder bölümünden yeniden gizleyebilirsiniz.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Aç</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Şimdi değil</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Telefona gönder</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Aktarıcı, bu uygulamanın Microsoft Store'da yayımlanan bir sürümü olan Typeleaf tarafından işletilir; aşağıdaki sınırlar içinde ücretsiz kullanılabilir.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Yalnızca kolaylık olsun diye sunulur: her zaman kullanılabilir olmayabilir ve güvenilirliği garanti edilmez. Bunun yerine kendi WebDAV depolamanızı kullanma seçeneği planlanmaktadır.</value>
   </data>
 </root>

@@ -265,24 +265,30 @@
     <value>Odoslať do telefónu</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Odoslať do telefónu posiela vaše dokumenty cez relé: bezplatnú službu prevádzkovanú spoločnosťou Typeleaf (typeleaf.uk), ktorá nie je súčasťou tejto aplikácie.</value>
+    <value>Funkcia Odoslať do telefónu prenáša vaše dokumenty do telefónu cez relé server.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Každý dokument sa pred odoslaním zašifruje na tomto PC; relé uchováva iba zašifrovaný text, kým si ho vaše telefóny neprevezmú, a nemôže ho prečítať. Nepotrebujete účet: relé vidí toto PC a vaše telefóny ako náhodné čísla.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Zadarmo: do 2 MB na dokument, 5 MB naraz, uchováva sa 3 dni, 20 dokumentov denne. Typeleaf Pro a Store Plus majú viac.</value>
+    <value>Bezplatné limity tejto aplikácie: najviac 2 MB na dokument, 5 MB naraz, uchováva sa 3 dni, 20 dokumentov denne.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Kým funkciu nezapnete, na relé sa nič neodosiela. V časti Nastavenia &amp;gt; Vývoz &amp;gt; Odoslať do telefónu ju môžete znova skryť.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Zásady ochrany osobných údajov</value>
+    <value>Kým funkciu nezapnete, na relé sa nič neodosiela. V časti Nastavenia &gt; Vývoz &gt; Odoslať do telefónu ju môžete znova skryť.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Zapnúť</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Teraz nie</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Odoslať do telefónu</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Relé prevádzkuje Typeleaf, verzia tejto aplikácie zverejnená v Microsoft Store; v rámci nižšie uvedených limitov ho môžete používať bezplatne.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Ide len o doplnkové pohodlie: nemusí byť vždy dostupné a jeho spoľahlivosť nie je zaručená. Plánuje sa možnosť používať namiesto neho vlastné úložisko WebDAV.</value>
   </data>
 </root>

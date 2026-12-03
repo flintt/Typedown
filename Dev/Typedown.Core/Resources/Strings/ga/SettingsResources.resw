@@ -1120,6 +1120,6 @@
     <value>Seol chuig an bhfón</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Léigh doiciméid ar d'fhón trí fhreastalaí athsheachadta Typeleaf: Comhad &amp;gt; Easpórtáil &amp;gt; Seol chuig an bhfón, roghchláir an chluaisín agus an chomhaid, agus an barra stádais. As: iad uile ceilte, agus ní sheoltar aon rud chuig an bhfreastalaí athsheachadta.</value>
+    <value>Léigh doiciméid ar d'fhón trí fhreastalaí athsheachadta: Comhad &gt; Easpórtáil &gt; Seol chuig an bhfón, roghchláir an chluaisín agus an chomhaid, agus an barra stádais. As: iad uile ceilte, agus ní sheoltar aon rud chuig an bhfreastalaí athsheachadta.</value>
   </data>
 </root>

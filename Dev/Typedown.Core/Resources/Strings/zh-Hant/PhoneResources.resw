@@ -265,24 +265,30 @@
     <value>傳送到手機</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>傳送到手機要經過一個中轉服務：由 Typeleaf 提供的免費服務（typeleaf.uk），不屬於本軟體。</value>
+    <value>傳送到手機會經過一個中轉伺服器，把文件送到你的手機上。</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>每篇文件在這台電腦上加密後才送出；中轉只保存密文，直到你的手機取走，它看不到內容。不需要帳號：中轉只知道這台電腦和你的手機各是一串隨機編號。</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>免費：每篇最大 2 MB，同時最多 5 MB，保留 3 天，每天 20 篇。Typeleaf Pro 和 Store Plus 額度更高。</value>
+    <value>本軟體的免費額度：每篇最大 2 MB，同時最多 5 MB，保留 3 天，每天 20 篇。</value>
   </data>
   <data name="consentOff" xml:space="preserve">
     <value>在你點「啟用」之前，不會向中轉傳送任何內容。之後可以在 設定 → 匯出 → 傳送到手機 裡關閉。</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>隱私權政策</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>啟用</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>暫不</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>中轉由 Typeleaf 提供。Typeleaf 是本軟體的一個分支版本，已在微軟商店上架；在下面的額度內可以免費使用。</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>這只是為了方便使用，不保證一直可用，也不保證可靠。以後會支援改用你自己的 WebDAV 儲存空間。</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>傳送到手機</value>
   </data>
 </root>

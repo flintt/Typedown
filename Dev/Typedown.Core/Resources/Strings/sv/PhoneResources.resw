@@ -265,24 +265,30 @@
     <value>Skicka till telefonen</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Med Skicka till telefonen går dina dokument via ett relä: en kostnadsfri tjänst som drivs av Typeleaf (typeleaf.uk) och som inte är en del av den här appen.</value>
+    <value>Skicka till telefonen skickar dina dokument till telefonen via en reläserver.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Varje dokument krypteras på den här datorn innan det skickas. Reläet förvarar bara den krypterade texten tills dina telefoner har hämtat den och kan inte läsa den. Inget konto behövs: reläet ser den här datorn och dina telefoner som slumpmässiga nummer.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Gratis: upp till 2 MB per dokument, 5 MB åt gången, sparas i 3 dagar, 20 dokument per dag. Typeleaf Pro och Store Plus ger mer.</value>
+    <value>Den här appens kostnadsfria gränser: upp till 2 MB per dokument, 5 MB åt gången, sparas i 3 dagar, 20 dokument per dag.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Inget skickas till reläet förrän du aktiverar funktionen. Under Inställningar &amp;gt; Exportera &amp;gt; Skicka till telefonen kan du dölja den igen.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Integritetspolicy</value>
+    <value>Inget skickas till reläet förrän du aktiverar funktionen. Under Inställningar &gt; Exportera &gt; Skicka till telefonen kan du dölja den igen.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Aktivera</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Inte nu</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Skicka till telefonen</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Reläet drivs av Typeleaf, en version av den här appen som är publicerad i Microsoft Store; det är gratis att använda inom gränserna nedan.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Det erbjuds enbart som en bekvämlighet: det är kanske inte alltid tillgängligt, och tillförlitligheten garanteras inte. Det är planerat att du ska kunna använda din egen WebDAV-lagring i stället.</value>
   </data>
 </root>

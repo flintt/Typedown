@@ -265,24 +265,30 @@
     <value>Seol chuig an bhfón</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Cuireann Seol chuig an bhfón do dhoiciméid trí fhreastalaí athsheachadta: seirbhís saor in aisce a reáchtálann Typeleaf (typeleaf.uk), nach cuid den aip seo í.</value>
+    <value>Cuireann Seol chuig an bhfón do dhoiciméid chuig d'fhón trí fhreastalaí athsheachadta.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Criptítear gach doiciméad ar an ríomhaire seo sula bhfágann sé; ní choinníonn an freastalaí athsheachadta ach an téacs criptithe go dtí go mbeidh sé ag do chuid fón, agus ní féidir leis é a léamh. Níl aon chuntas ann: feiceann an freastalaí an ríomhaire seo agus do chuid fón mar uimhreacha randamacha.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Saor in aisce: suas le 2 MB an doiciméad, 5 MB ag an am céanna, coinnithe 3 lá, 20 doiciméad sa lá. Tá níos mó ag Typeleaf Pro agus Store Plus.</value>
+    <value>Teorainneacha saor in aisce na haipe seo: suas le 2 MB in aghaidh an doiciméid, 5 MB ag an am, coinnítear iad 3 lá, 20 doiciméad in aghaidh an lae.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Ní sheoltar aon rud chuig an bhfreastalaí athsheachadta go dtí go gcasfaidh tú air é. Ceiltear arís é le Socruithe &amp;gt; Easpórtáil &amp;gt; Seol chuig an bhfón.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Polasaí príobháideachais</value>
+    <value>Ní sheoltar aon rud chuig an bhfreastalaí athsheachadta go dtí go gcasfaidh tú air é. Ceiltear arís é le Socruithe &gt; Easpórtáil &gt; Seol chuig an bhfón.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Cas air</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Ní anois</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Seol chuig an bhfón</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Is é Typeleaf, leagan den aip seo atá foilsithe sa Microsoft Store, a ritheann an freastalaí athsheachadta; tá sé saor in aisce le húsáid laistigh de na teorainneacha thíos.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Cuirtear ar fáil é mar áis amháin: b'fhéidir nach mbeidh sé ar fáil i gcónaí, agus níl a iontaofacht ráthaithe. Tá sé beartaithe go mbeidh tú in ann do stóras WebDAV féin a úsáid ina ionad.</value>
   </data>
 </root>

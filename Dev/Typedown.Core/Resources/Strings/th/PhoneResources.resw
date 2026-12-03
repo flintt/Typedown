@@ -265,24 +265,30 @@
     <value>ส่งไปยังโทรศัพท์</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>ส่งไปยังโทรศัพท์ จะส่งเอกสารของคุณผ่านเซิร์ฟเวอร์ส่งต่อ ซึ่งเป็นบริการฟรีที่ดำเนินการโดย Typeleaf (typeleaf.uk) ไม่ใช่ส่วนหนึ่งของแอปนี้</value>
+    <value>ส่งไปยังโทรศัพท์จะส่งเอกสารของคุณผ่านเซิร์ฟเวอร์ส่งต่อไปยังโทรศัพท์ของคุณ</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>เอกสารแต่ละฉบับจะถูกเข้ารหัสบนพีซีเครื่องนี้ก่อนส่งออกไป เซิร์ฟเวอร์ส่งต่อเก็บเพียงข้อมูลที่เข้ารหัสไว้จนกว่าโทรศัพท์ของคุณจะรับไป และอ่านไม่ได้ ไม่ต้องมีบัญชี: เซิร์ฟเวอร์ส่งต่อเห็นพีซีเครื่องนี้และโทรศัพท์ของคุณเป็นเพียงตัวเลขสุ่ม</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>ฟรี: สูงสุด 2 MB ต่อเอกสาร ครั้งละ 5 MB เก็บไว้ 3 วัน วันละ 20 เอกสาร Typeleaf Pro และ Store Plus ได้มากกว่า</value>
+    <value>ขีดจำกัดการใช้งานฟรีของแอปนี้: สูงสุด 2 MB ต่อเอกสาร, 5 MB ต่อครั้ง, เก็บไว้ 3 วัน, 20 เอกสารต่อวัน</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>จะไม่มีการส่งสิ่งใดไปยังเซิร์ฟเวอร์ส่งต่อจนกว่าคุณจะเปิดใช้ ซ่อนอีกครั้งได้ที่ การตั้งค่า &amp;gt; ส่งออก &amp;gt; ส่งไปยังโทรศัพท์</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>นโยบายความเป็นส่วนตัว</value>
+    <value>จะไม่มีการส่งสิ่งใดไปยังเซิร์ฟเวอร์ส่งต่อจนกว่าคุณจะเปิดใช้ ซ่อนอีกครั้งได้ที่ การตั้งค่า &gt; ส่งออก &gt; ส่งไปยังโทรศัพท์</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>เปิดใช้</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>ไม่ใช่ตอนนี้</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>ส่งไปยังโทรศัพท์</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อดำเนินการโดย Typeleaf ซึ่งเป็นเวอร์ชันหนึ่งของแอปนี้ที่เผยแพร่ใน Microsoft Store ใช้งานได้ฟรีภายในขีดจำกัดด้านล่าง</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>ฟีเจอร์นี้มีไว้เพื่อความสะดวกเท่านั้น อาจไม่พร้อมใช้งานตลอดเวลา และไม่รับประกันความน่าเชื่อถือ มีแผนจะรองรับการใช้พื้นที่จัดเก็บ WebDAV ของคุณเองแทน</value>
   </data>
 </root>

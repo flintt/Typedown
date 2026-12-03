@@ -265,24 +265,30 @@
     <value>Tuma kwa simu</value>
   </data>
   <data name="consentIntro" xml:space="preserve">
-    <value>Tuma kwa simu hupitisha hati zako kupitia seva ya kati: huduma ya bure inayoendeshwa na Typeleaf (typeleaf.uk), si sehemu ya programu hii.</value>
+    <value>Tuma kwa simu hupitisha hati zako kupitia seva ya kati hadi kwenye simu yako.</value>
   </data>
   <data name="consentWhat" xml:space="preserve">
     <value>Kila hati husimbwa fiche kwenye kompyuta hii kabla ya kutoka; seva ya kati huhifadhi maandishi yaliyosimbwa tu hadi simu zako ziyapokee, na haiwezi kuyasoma. Hakuna akaunti: seva ya kati huona kompyuta hii na simu zako kama namba za nasibu.</value>
   </data>
   <data name="consentLimits" xml:space="preserve">
-    <value>Bure: hadi MB 2 kwa kila hati, MB 5 kwa wakati mmoja, huhifadhiwa siku 3, hati 20 kwa siku. Typeleaf Pro na Store Plus zina zaidi.</value>
+    <value>Vikomo vya bure vya programu hii: hadi 2 MB kwa kila hati, 5 MB kwa wakati mmoja, huhifadhiwa siku 3, hati 20 kwa siku.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Hakuna kinachotumwa kwa seva ya kati hadi uiwashe. Mipangilio &amp;gt; Hamisha &amp;gt; Tuma kwa simu huificha tena.</value>
-  </data>
-  <data name="consentPrivacy" xml:space="preserve">
-    <value>Sera ya faragha</value>
+    <value>Hakuna kinachotumwa kwa seva ya kati hadi uiwashe. Mipangilio &gt; Hamisha &gt; Tuma kwa simu huificha tena.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Washa</value>
   </data>
   <data name="consentLater" xml:space="preserve">
     <value>Si sasa</value>
+  </data>
+  <data name="send" xml:space="preserve">
+    <value>Tuma kwa simu</value>
+  </data>
+  <data name="consentWho" xml:space="preserve">
+    <value>Seva ya kati inaendeshwa na Typeleaf, toleo la programu hii lililochapishwa kwenye Microsoft Store; ni bure kutumia ndani ya vikomo vilivyo hapa chini.</value>
+  </data>
+  <data name="consentNoWarranty" xml:space="preserve">
+    <value>Inatolewa kwa urahisi tu: huenda isipatikane kila wakati, na uaminifu wake haujahakikishwa. Kutumia hifadhi yako mwenyewe ya WebDAV badala yake kumepangwa.</value>
   </data>
 </root>

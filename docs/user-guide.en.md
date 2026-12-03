@@ -427,7 +427,8 @@ Read the document you are editing on your phone: on the PC choose **File → Exp
 
 - **Adding a phone**: **File → Export → Phone reading…** shows a QR code; scan it with the phone app. If the phone cannot scan it, choose **Cannot scan? Use a pairing code** and type the 8 letters on the phone. The QR code hides after about a minute and works once, for 10 minutes.
 - **Encryption**: documents are encrypted on the PC and pass through the Typeleaf relay, which only ever holds ciphertext and deletes it once every phone has it, after 15 days at most.
-- **Before the first send**: the relay is a free service run by Typeleaf (typeleaf.uk). The first time, the app says so - what passes through it, the limits, the privacy policy - and connects only once you choose **Turn on**.
+- **Before the first send**: the relay is run by Typeleaf (a version of this app published in the Microsoft Store) and is free within its limits, but neither its availability nor its reliability is guaranteed; using your own WebDAV storage is planned. The first time, the app says so and connects only once you choose **Turn on**.
+- **Several versions on one PC** (Typedown and Typeleaf, or the installer's and the Store's): each has its own inbox and pairings, apart from the others; the same phone can add each, and lists them as different PCs.
 - **Turning it off**: **Settings → Export → Send to phone** off hides every entry (the menus, the tab and file menus, the status bar icon); nothing is sent to the relay then.
 - **Removing a phone**: choose **Remove** beside it in **Phone reading…**. The key then changes: a removed phone cannot read anything sent afterwards.
 
