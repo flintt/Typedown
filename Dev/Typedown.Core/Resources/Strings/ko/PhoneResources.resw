@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>휴대폰에서 읽기…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>휴대폰에서 읽기</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>새 코드</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>휴대폰에서 리더 앱을 열고 이 코드를 스캔하세요. 10분 동안 한 번만 사용할 수 있으며 1분 뒤 자동으로 숨겨집니다. 화면을 캡처하거나 다른 사람에게 보내지 마세요.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>코드가 숨겨졌습니다. 새 코드를 선택하면 다시 표시됩니다.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>아직 추가된 휴대폰이 없습니다.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>추가된 휴대폰: {0}대</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>휴대폰 {0}, 마지막 연결: {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>“{0}”을(를) 보냈습니다({1} KB). 휴대폰에서 아래로 당겨 새로 고치면 받을 수 있습니다.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>로컬 이미지 {0}개를 포함하지 못했습니다(파일이 없거나 너무 큼).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>문서가 너무 큽니다. 문서 하나는 최대 {0} MB입니다.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>중계 서버 공간이 가득 찼습니다. 휴대폰이 받아 가거나 며칠 뒤 만료될 때까지 기다리세요.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>오늘은 너무 많이 보냈습니다. 내일 다시 시도하세요.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>이 PC의 중계 서버 등록이 더 이상 유효하지 않습니다. 휴대폰에서 읽기에서 다시 시작하세요.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>중계 서버가 오류를 반환했습니다: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>중계 서버에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도하세요.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>페이지가 제시간에 문서를 렌더링하지 못했습니다.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>제목 없음</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>스캔할 수 없나요? 페어링 코드 사용</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>휴대폰에서 '페어링 코드 입력'을 선택하고 아래 코드를 입력하세요. 10분 동안 한 번만 사용할 수 있으며, 휴대폰이 추가될 때까지 이 창을 닫지 마세요.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>휴대폰이 추가되었습니다.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>코드를 잘못 입력했거나 만료되어 더 이상 사용할 수 없습니다. 새 코드를 받아 다시 시도하세요.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>휴대폰으로 보내는 중…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>처음부터 다시 시작</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>처음부터 다시 시작하면 중계 서버에 새 받은편지함이 만들어지며, 모든 휴대폰을 다시 추가해야 합니다.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>이 PC의 휴대폰 읽기 설정이 없거나 읽을 수 없어서, 이전에 추가한 휴대폰에 더 이상 연결할 수 없습니다.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>휴대폰 제거가 완료되지 않았습니다. 다음에 보내거나 휴대폰에서 읽기를 열 때 다시 시도합니다.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>10분 안에 참여한 휴대폰이 없습니다. 휴대폰에 오류(예: 휴대폰이 너무 많음)가 표시되었다면 휴대폰에서 해결한 뒤 새 코드를 받으세요.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>코드가 만료되었습니다. 새 코드를 받아 다시 시도하세요.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>지금은 중계 서버가 가득 찼습니다. 나중에 다시 시도하세요.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>이 PC에 추가할 수 있는 휴대폰 수가 이미 최대입니다. 먼저 하나를 제거하세요.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>중계 서버에 이미 이 항목이 있습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>중계 서버에서 더 새로운 버전의 {name}이(가) 필요합니다. {name}을(를) 업데이트한 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>지금은 중계 서버를 사용할 수 없거나, 네트워크의 다른 장치가 대신 응답했습니다. 나중에 다시 시도하세요.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>방금 요청이 너무 많았습니다. {0}분 후에 다시 시도하세요.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>방금 요청이 너무 많았습니다. 잠시 기다린 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>지금은 사용할 수 있는 페어링 코드가 없습니다. 잠시 후 다시 시도하세요.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>이미 휴대폰으로 보내는 중입니다. 끝날 때까지 기다리세요.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>편집 중인 문서를 휴대폰으로 보내 읽을 수 있으며, 받은 뒤에는 오프라인에서도 볼 수 있습니다. 문서는 이 PC에서 암호화되므로 중계 서버는 내용을 볼 수 없습니다.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>사용 방법(사용자 가이드)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>휴대폰 {0}에서 이 PC를 제거했습니다(휴대폰에서 직접 또는 데이터 삭제). 더 이상 이 PC에서 받지 않습니다.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>{0}일 동안 연결되지 않았습니다. 초기화되었거나 제거되었을 수 있습니다. 더 이상 쓰지 않으면 제거하세요.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>휴대폰에 아직 앱이 없나요? 휴대폰으로 이 코드를 스캔하거나 아래 페이지를 열어 Android용 Typeleaf Markdown을 받으세요.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>중계 서비스가 점검 중입니다. 잠시 후 다시 시도하세요.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>중계 서비스가 이 PC의 휴대폰 읽기 제공을 중단했습니다. 잘못되었다고 생각되면 admin@typeleaf.uk로 문의하세요.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>휴대폰으로 보내기</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>휴대폰으로 보내기는 문서를 중계 서버를 거쳐 전달합니다. 중계 서버는 Typeleaf가 운영하는 무료 서비스(typeleaf.uk)이며 이 앱의 일부가 아닙니다.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>각 문서는 이 PC에서 암호화된 뒤 전송됩니다. 중계 서버는 휴대폰이 받아 갈 때까지 암호문만 보관하며 내용을 읽을 수 없습니다. 계정은 필요하지 않습니다. 중계 서버는 이 PC와 휴대폰을 임의의 번호로만 인식합니다.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>무료: 문서당 최대 2 MB, 한 번에 5 MB, 3일 보관, 하루 20개 문서. Typeleaf Pro와 Store Plus는 한도가 더 높습니다.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>켜기 전에는 중계 서버로 아무것도 보내지 않습니다. 설정 &amp;gt; 내보내기 &amp;gt; 휴대폰으로 보내기에서 다시 숨길 수 있습니다.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>개인정보 처리방침</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>켜기</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>나중에</value>
+  </data>
+</root>

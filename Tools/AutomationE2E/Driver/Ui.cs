@@ -61,6 +61,10 @@ internal static partial class Program
         }
     }
 
+    /// <summary>A state the host keeps for a test by name (test.edition.get: Send to phone's, an edition's own).</summary>
+    private static async Task<string> EditionGet(Client c, string windowId, string name) =>
+        (string)(await c.Call("test.edition.get", new { windowId, name }))["value"]!;
+
     /// <summary>A condition polled until it holds or the time is up; whether it held.</summary>
     private static async Task<bool> Eventually(Func<Task<bool>> condition, int timeoutMs = 5000, int everyMs = 200)
     {

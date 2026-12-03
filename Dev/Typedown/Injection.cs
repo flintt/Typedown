@@ -23,6 +23,11 @@ namespace Typedown
                 Edition.Register(builder); // nothing in Typedown (Edition.cs)
                 ServiceProvider = builder.BuildServiceProvider();
                 Edition.Start(ServiceProvider);
+#if !NO_SEND_TO_PHONE
+                // Send to phone's entries (Settings > Export > Send to phone, asked once before the relay is used), after
+                // the edition's own.
+                Mobile.PhoneReading.Register();
+#endif
             }
         }
 

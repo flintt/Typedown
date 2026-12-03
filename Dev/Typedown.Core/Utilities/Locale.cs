@@ -15,7 +15,8 @@ namespace Typedown.Core.Utilities
             CommonResources,
             DialogResources,
             SettingsResources,
-            Resources
+            Resources,
+            PhoneResources
         }
 
         private static readonly string assemblyName = typeof(Locale).Assembly.GetName().Name;
@@ -29,7 +30,10 @@ namespace Typedown.Core.Utilities
             {ResourceSource.CommonResources,  Manager.MainResourceMap.GetSubtree($"{assemblyName}/" + nameof(ResourceSource.CommonResources))},
             {ResourceSource.DialogResources,  Manager.MainResourceMap.GetSubtree($"{assemblyName}/" + nameof(ResourceSource.DialogResources))},
             {ResourceSource.SettingsResources,  Manager.MainResourceMap.GetSubtree($"{assemblyName}/" + nameof(ResourceSource.SettingsResources))},
-            {ResourceSource.Resources,  Manager.MainResourceMap.GetSubtree($"{assemblyName}/" + nameof(ResourceSource.Resources))}
+            {ResourceSource.Resources,  Manager.MainResourceMap.GetSubtree($"{assemblyName}/" + nameof(ResourceSource.Resources))},
+            // Send to phone's own texts (Dev/Typedown/Mobile/PhoneReading.cs), asked for by name only: their short names
+            // ("send", "title") would otherwise answer a search of every file.
+            {ResourceSource.PhoneResources,  Manager.MainResourceMap.GetSubtree($"{assemblyName}/" + nameof(ResourceSource.PhoneResources))}
         };
 
         public static Dictionary<string, string> SupportedLangs { get; } = new()
@@ -219,7 +223,7 @@ namespace Typedown.Core.Utilities
         {
             key = key.Replace('.', '/');
             if (source == 0 || !ResourcesDictionary.ContainsKey(source))
-                return ResourcesDictionary.Values.Select(x => x.TryGetValue(key, ResourceContext)?.ValueAsString).Where(x => !string.IsNullOrEmpty(x)).FirstOrDefault();
+                return ResourcesDictionary.Where(x => x.Key != ResourceSource.PhoneResources).Select(x => x.Value.TryGetValue(key, ResourceContext)?.ValueAsString).Where(x => !string.IsNullOrEmpty(x)).FirstOrDefault();
             return ResourcesDictionary[source].TryGetValue(key, ResourceContext)?.ValueAsString;
         }
 

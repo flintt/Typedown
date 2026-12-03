@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“পুনৰ ল'ড কৰাৰ আগতে সোধক” বন্ধ থাকিলে: অসংৰক্ষিত সলনি থাকিলেও নুসুধাকৈ ডিস্কৰ সংস্কৰণ লোড হয়; সলনিবোৰ কপি হিচাপে ৰখা হয় আৰু এবাৰ আনডু কৰিলে ঘূৰি আহে</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>ফোনলৈ পঠিয়াওক</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Typeleafৰ ৰিলে চাৰ্ভাৰৰ জৰিয়তে ফোনত নথি পঢ়ক: ফাইল &amp;gt; ৰপ্তানি &amp;gt; ফোনলৈ পঠিয়াওক, টেব আৰু ফাইল মেনু, আৰু স্থিতি বাৰ। অফ: সকলো লুকুওৱা থাকে, আৰু ৰিলে চাৰ্ভাৰলৈ একো পঠিওৱা নহয়।</value>
+  </data>
 </root>

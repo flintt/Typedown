@@ -421,6 +421,18 @@ Switch themes under **View → Theme**: Light, Dark, Black (OLED), plus several 
 - **File → Print**: Alt+Shift+P
 - **File → Share to HedgeDoc…**: publishes the document to a HedgeDoc server and gives you a link
 
+### 7.1 Send to phone
+
+Read the document you are editing on your phone: on the PC choose **File → Export → Send to phone** (or the phone icon in the status bar), and the Typeleaf Markdown app on the phone receives it. Formulas and diagrams are typeset on the PC before they go, so the phone shows them offline.
+
+- **Adding a phone**: **File → Export → Phone reading…** shows a QR code; scan it with the phone app. If the phone cannot scan it, choose **Cannot scan? Use a pairing code** and type the 8 letters on the phone. The QR code hides after about a minute and works once, for 10 minutes.
+- **Encryption**: documents are encrypted on the PC and pass through the Typeleaf relay, which only ever holds ciphertext and deletes it once every phone has it, after 15 days at most.
+- **Before the first send**: the relay is a free service run by Typeleaf (typeleaf.uk). The first time, the app says so - what passes through it, the limits, the privacy policy - and connects only once you choose **Turn on**.
+- **Turning it off**: **Settings → Export → Send to phone** off hides every entry (the menus, the tab and file menus, the status bar icon); nothing is sent to the relay then.
+- **Removing a phone**: choose **Remove** beside it in **Phone reading…**. The key then changes: a removed phone cannot read anything sent afterwards.
+
+Installing the phone app, how sending and receiving work, limits and troubleshooting: [Send to phone guide](user-guide.phone.en.md).
+
 ---
 
 ## 8. FAQ

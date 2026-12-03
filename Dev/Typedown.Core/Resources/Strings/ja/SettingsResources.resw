@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>「再読み込み前に確認する」がオフのとき: 未保存の変更があっても確認せずにディスク上の版を読み込みます。変更はコピーとして保存され、元に戻す 1 回で戻せます</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>スマートフォンに送る</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Typeleaf の中継サーバーを使って、文書をスマートフォンで読めます（ファイル &amp;gt; エクスポート &amp;gt; スマートフォンに送る、タブとファイルのメニュー、ステータスバー）。オフにすると、これらはすべて非表示になり、中継サーバーには何も送信されません。</value>
+  </data>
 </root>

@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>קריאה בטלפון…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>קריאה בטלפון</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>סגירה</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>קוד חדש</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>אישור</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>בטלפון, פתחו את אפליקציית הקריאה וסרקו את הקוד הזה. הוא פועל פעם אחת, למשך 10 דקות, ומוסתר אחרי דקה; אל תצלמו אותו במסך ואל תשתפו אותו.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>הקוד מוסתר. בחרו 'קוד חדש' כדי להציג קוד נוסף.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>עדיין אין טלפונים.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>טלפונים: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>טלפון {0}, נראה לאחרונה {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>הסרה</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>'{0}' נשלח ({1} KB). משכו למטה בטלפון כדי לקבל אותו.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>תמונות מקומיות שהושמטו (חסרות או גדולות מדי): {0}.</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>המסמך גדול מדי: עד {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>השטח בשרת הממסר נגמר: המתינו עד שהטלפונים יקבלו את מה שנשלח, או כמה ימים עד שתוקפו יפוג.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>נשלחו יותר מדי היום: נסו שוב מחר.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>הרישום של המחשב הזה בשרת הממסר כבר אינו בתוקף. התחילו מחדש ב'קריאה בטלפון'.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>שרת הממסר השיב: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>אין גישה לשרת הממסר. בדקו את הרשת ונסו שוב.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>הדף לא עיבד את המסמך בזמן.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>ללא שם</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>לא מצליחים לסרוק? השתמשו בקוד צימוד</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>בטלפון, בחרו 'הזנת קוד צימוד' והקלידו את הקוד שלמטה. הוא פועל פעם אחת, למשך 10 דקות; השאירו את החלון הזה פתוח עד שהטלפון יתווסף.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>הטלפון נוסף.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>הקוד הוקלד שגוי או שפג תוקפו, ולכן הוא כבר לא פועל. קבלו קוד חדש ונסו שוב.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>שולח לטלפון…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>התחלה מחדש</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>'התחלה מחדש' פותחת תיבת דואר נכנס חדשה בשרת הממסר; לאחר מכן יש להוסיף מחדש כל טלפון.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>ההגדרות של קריאה בטלפון במחשב הזה חסרות או שאי אפשר לקרוא אותן, ולכן אין עוד גישה לטלפונים שנוספו קודם.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>הסרת הטלפון לא הושלמה; ייעשה ניסיון נוסף בפעם הבאה שתשלחו או תפתחו את 'קריאה בטלפון'.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>אף טלפון לא הצטרף תוך 10 דקות. אם בטלפון הופיעה שגיאה (למשל, יותר מדי טלפונים), טפלו בה שם וקבלו קוד חדש.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>תוקף הקוד פג. קבלו קוד חדש ונסו שוב.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>שרת הממסר מלא כרגע. נסו שוב מאוחר יותר.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>למחשב הזה כבר יש את המספר המרבי של טלפונים. הסירו אחד קודם.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>זה כבר קיים בשרת הממסר. נסו שוב.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>שרת הממסר דורש גרסה חדשה יותר של {name}. עדכנו את {name} ונסו שוב.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>שרת הממסר אינו זמין כרגע, או שמשהו אחר ברשת השיב במקומו. נסו שוב מאוחר יותר.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>יותר מדי בקשות כרגע. נסו שוב בעוד {0} דק'.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>יותר מדי בקשות כרגע. המתינו מעט ונסו שוב.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>אין כרגע קוד צימוד פנוי. נסו שוב בעוד רגע.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>כבר מתבצעת שליחה לטלפון. המתינו לסיומה.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>שלחו את המסמך שאתם עורכים לטלפון וקראו אותו שם, גם ללא חיבור לאחר שהתקבל. המסמכים מוצפנים במחשב הזה: שרת הממסר לא יכול לקרוא אותם.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>איך זה עובד (מדריך למשתמש)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>טלפון {0} הסיר את המחשב הזה (בטלפון, או על ידי מחיקת הנתונים שלו). הוא כבר לא מקבל דבר מהמחשב הזה.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>לא נראה {0} ימים: אולי אופס או הוסר. הסירו אותו אם הוא כבר לא בשימוש.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>אין עדיין אפליקציה בטלפון? סרקו את הקוד הזה בטלפון, או פתחו את הדף שלמטה, כדי להוריד את Typeleaf Markdown ל-Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>שרת הממסר בתחזוקה. נסו שוב מאוחר יותר.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>שרת הממסר הפסיק לספק קריאה בטלפון למחשב הזה. אם לדעתכם זו טעות, כתבו אל admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>שליחה לטלפון</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>'שליחה לטלפון' מעבירה את המסמכים שלכם דרך שרת ממסר: שירות חינמי שמפעילה Typeleaf (typeleaf.uk), ואינו חלק מהאפליקציה הזו.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>כל מסמך מוצפן במחשב הזה לפני שהוא יוצא; שרת הממסר שומר רק את הטקסט המוצפן עד שהטלפונים שלכם מקבלים אותו, ואינו יכול לקרוא אותו. אין חשבון: שרת הממסר רואה את המחשב הזה ואת הטלפונים שלכם כמספרים אקראיים.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>חינם: עד 2 MB למסמך, 5 MB בבת אחת, נשמר 3 ימים, 20 מסמכים ביום. ב-Typeleaf Pro וב-Store Plus יש יותר.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>שום דבר לא נשלח לשרת הממסר עד שתפעילו את התכונה. אפשר להסתיר אותה שוב ב: הגדרות &amp;gt; ייצא &amp;gt; שליחה לטלפון.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>מדיניות פרטיות</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>הפעלה</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>לא עכשיו</value>
+  </data>
+</root>

@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Con «Preguntar antes de recargar» desactivado: la versión del disco se carga sin preguntar aunque haya cambios sin guardar, que se guardan como copia y se recuperan con un deshacer</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Enviar al teléfono</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Lee documentos en tu teléfono a través del relé de Typeleaf: Archivo &amp;gt; Exportar &amp;gt; Enviar al teléfono, los menús de pestaña y de archivo y la barra de estado. Desactivado: todo queda oculto y no se envía nada al relé.</value>
+  </data>
 </root>

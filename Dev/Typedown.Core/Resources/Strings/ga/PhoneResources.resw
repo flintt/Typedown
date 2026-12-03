@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Léamh ar an bhfón…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Léamh ar an bhfón</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Dún</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Cód nua</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Ar an bhfón, oscail an léitheoir agus scan an cód seo. Oibríonn sé uair amháin, ar feadh 10 nóiméad, agus ceiltear é tar éis nóiméid; ná glac gabháil scáileáin de agus ná comhroinn é.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Tá an cód ceilte. Roghnaigh Cód nua chun ceann eile a thaispeáint.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Níl aon fhón ann fós.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Fóin: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Fón {0}, le feiceáil go deireanach {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Bain</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Seoladh “{0}” ({1} KB). Tarraing anuas ar an bhfón chun é a fháil.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>Íomhánna áitiúla fágtha ar lár (ar iarraidh nó rómhór): {0}.</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Tá an doiciméad rómhór: {0} MB ar a mhéad.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Tá spás an fhreastalaí athsheachadta ídithe: fan go mbeidh an méid a seoladh faighte ag na fóin, nó cúpla lá go dtí go rachaidh sé in éag.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Seoladh an iomarca inniu: bain triail eile as amárach.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Níl clárú an ríomhaire seo ar an bhfreastalaí athsheachadta bailí a thuilleadh. Tosaigh arís in Léamh ar an bhfón.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>D'fhreagair an freastalaí athsheachadta: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Ní féidir teacht ar an bhfreastalaí athsheachadta. Seiceáil an líonra agus bain triail eile as.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Níor rindreáil an leathanach an doiciméad in am.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Gan teideal</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Ní féidir scanadh? Úsáid cód péireála</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Ar an bhfón, roghnaigh Cuir isteach cód péireála agus clóscríobh an cód thíos. Oibríonn sé uair amháin, ar feadh 10 nóiméad; coinnigh an fhuinneog seo oscailte go dtí go mbeidh an fón curtha leis.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Tá an fón curtha leis.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Clóscríobhadh an cód mícheart nó tá sé imithe in éag, mar sin ní oibríonn sé a thuilleadh. Faigh cód nua agus bain triail eile as.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Ag seoladh chuig an bhfón…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Tosaigh as an nua</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Osclaíonn Tosaigh as an nua bosca isteach nua ar an bhfreastalaí athsheachadta; ansin caithfear gach fón a chur leis arís.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Tá socruithe an léimh ar an bhfón ar an ríomhaire seo ar iarraidh nó ní féidir iad a léamh, mar sin ní féidir teacht ar na fóin a cuireadh leis roimhe seo a thuilleadh.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Níl baint an fhóin críochnaithe; déanfar iarracht arís an chéad uair eile a sheolfaidh tú nó a osclóidh tú Léamh ar an bhfón.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Níor cheangail aon fhón laistigh de 10 nóiméad. Má thaispeáin an fón earráid (an iomarca fón, mar shampla), réitigh ansin í agus faigh cód nua.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Tá an cód imithe in éag. Faigh cód nua agus bain triail eile as.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Tá an freastalaí athsheachadta lán faoi láthair. Bain triail eile as ar ball.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Tá an líon uasta fón ag an ríomhaire seo cheana. Bain ceann acu ar dtús.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Tá sé seo ag an bhfreastalaí athsheachadta cheana. Bain triail eile as.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Teastaíonn leagan níos nuaí de {name} ón bhfreastalaí athsheachadta. Nuashonraigh {name} agus bain triail eile as.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Níl an freastalaí athsheachadta ar fáil faoi láthair, nó d'fhreagair rud éigin eile ar an líonra ina áit. Bain triail eile as ar ball.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>An iomarca iarratas díreach anois. Bain triail eile as i gceann {0} nóim.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>An iomarca iarratas díreach anois. Fan tamall agus bain triail eile as.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Níl aon chód péireála saor faoi láthair. Bain triail eile as i gceann nóiméid.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Ag seoladh chuig an bhfón cheana. Fan go gcríochnóidh sé.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Seol an doiciméad atá á chur in eagar agat chuig d'fhón agus léigh ansin é, as líne freisin nuair a bheidh sé faighte. Criptítear doiciméid ar an ríomhaire seo: ní féidir leis an bhfreastalaí athsheachadta iad a léamh.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Conas a oibríonn sé (treoir úsáideora)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Bhain fón {0} an ríomhaire seo (ar an bhfón, nó trína shonraí a ghlanadh). Ní fhaigheann sé aon rud ón ríomhaire seo a thuilleadh.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Gan feiceáil le {0} lá: b'fhéidir gur athshocraíodh nó gur díshuiteáladh é. Bain é mura n-úsáidtear é a thuilleadh.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Níl aip fóin agat fós? Scan an cód seo le d'fhón, nó oscail an leathanach thíos, chun Typeleaf Markdown do Android a fháil.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Tá obair chothabhála ar siúl ar an bhfreastalaí athsheachadta. Bain triail eile as ar ball.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Tá an freastalaí athsheachadta tar éis stop a chur le léamh ar an bhfón don ríomhaire seo. Má cheapann tú gur botún é seo, scríobh chuig admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Seol chuig an bhfón</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Cuireann Seol chuig an bhfón do dhoiciméid trí fhreastalaí athsheachadta: seirbhís saor in aisce a reáchtálann Typeleaf (typeleaf.uk), nach cuid den aip seo í.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Criptítear gach doiciméad ar an ríomhaire seo sula bhfágann sé; ní choinníonn an freastalaí athsheachadta ach an téacs criptithe go dtí go mbeidh sé ag do chuid fón, agus ní féidir leis é a léamh. Níl aon chuntas ann: feiceann an freastalaí an ríomhaire seo agus do chuid fón mar uimhreacha randamacha.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Saor in aisce: suas le 2 MB an doiciméad, 5 MB ag an am céanna, coinnithe 3 lá, 20 doiciméad sa lá. Tá níos mó ag Typeleaf Pro agus Store Plus.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Ní sheoltar aon rud chuig an bhfreastalaí athsheachadta go dtí go gcasfaidh tú air é. Ceiltear arís é le Socruithe &amp;gt; Easpórtáil &amp;gt; Seol chuig an bhfón.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Polasaí príobháideachais</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Cas air</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Ní anois</value>
+  </data>
+</root>

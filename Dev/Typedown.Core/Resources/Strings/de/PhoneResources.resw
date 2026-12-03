@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Auf dem Handy lesen…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Auf dem Handy lesen</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Neuer Code</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Öffnen Sie auf dem Handy die Lese-App und scannen Sie diesen Code. Er gilt einmal für 10 Minuten und wird nach einer Minute ausgeblendet; machen Sie keinen Screenshot davon und geben Sie ihn nicht weiter.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Der Code ist ausgeblendet. Wählen Sie „Neuer Code“, um wieder einen anzuzeigen.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Noch keine Handys.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Handys: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Handy {0}, zuletzt gesehen {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>„{0}“ gesendet ({1} KB). Ziehen Sie auf dem Handy nach unten, um es abzurufen.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} lokale Bilder wurden weggelassen (fehlen oder zu groß).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Das Dokument ist zu groß: höchstens {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Der Speicher auf dem Relay ist voll: Warten Sie, bis die Handys das Gesendete abgeholt haben, oder einige Tage, bis es abläuft.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Heute wurde zu viel gesendet: Versuchen Sie es morgen erneut.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Die Anmeldung dieses PCs beim Relay ist nicht mehr gültig. Beginnen Sie unter „Auf dem Handy lesen“ neu.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Das Relay antwortete: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Das Relay ist nicht erreichbar. Prüfen Sie das Netzwerk und versuchen Sie es erneut.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Die Seite hat das Dokument nicht rechtzeitig dargestellt.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Unbenannt</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Kein Scannen möglich? Kopplungscode verwenden</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Wähle auf dem Telefon „Kopplungscode eingeben“ und gib den Code unten ein. Er gilt einmal für 10 Minuten; lass dieses Fenster offen, bis das Telefon hinzugefügt ist.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Das Telefon ist hinzugefügt.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Der Code wurde falsch eingegeben oder ist abgelaufen und gilt nicht mehr. Holen Sie sich einen neuen Code und versuchen Sie es erneut.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Wird an das Telefon gesendet…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Neu beginnen</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>„Neu beginnen“ legt auf dem Relay einen neuen Posteingang an; danach muss jedes Handy erneut hinzugefügt werden.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Die Einstellungen für das Lesen auf dem Handy fehlen auf diesem PC oder lassen sich nicht lesen, daher erreicht er die bisher hinzugefügten Handys nicht mehr.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Das Entfernen des Handys ist nicht abgeschlossen; es wird beim nächsten Senden oder Öffnen von „Auf dem Handy lesen“ erneut versucht.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Innerhalb von 10 Minuten ist kein Handy beigetreten. Wenn das Handy einen Fehler angezeigt hat (zum Beispiel zu viele Handys), beheben Sie ihn dort und holen Sie einen neuen Code.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Der Code ist abgelaufen. Holen Sie einen neuen Code und versuchen Sie es erneut.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Das Relay ist zurzeit voll. Versuchen Sie es später erneut.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Dieser PC hat bereits so viele Handys, wie möglich sind. Entfernen Sie zuerst eines.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Das Relay hat dies bereits. Versuchen Sie es erneut.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Das Relay benötigt eine neuere Version von {name}. Aktualisieren Sie {name} und versuchen Sie es erneut.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Das Relay ist gerade nicht erreichbar, oder etwas im Netzwerk hat an seiner Stelle geantwortet. Versuchen Sie es später erneut.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Gerade zu viele Anfragen. Versuchen Sie es in {0} Min. erneut.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Gerade zu viele Anfragen. Warten Sie eine Weile und versuchen Sie es erneut.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Gerade ist kein Kopplungscode frei. Versuchen Sie es gleich noch einmal.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Es wird bereits an das Handy gesendet. Warten Sie, bis es fertig ist.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Senden Sie das Dokument, das Sie bearbeiten, an Ihr Telefon und lesen Sie es dort, nach dem Empfang auch offline. Dokumente werden auf diesem PC verschlüsselt: Der Relay-Server kann sie nicht lesen.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>So funktioniert es (Benutzerhandbuch)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Das Telefon {0} hat diesen PC entfernt (auf dem Telefon oder durch Löschen seiner Daten). Es empfängt nichts mehr von diesem PC.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Seit {0} Tagen nicht gesehen: vielleicht zurückgesetzt oder deinstalliert. Entfernen Sie es, wenn es nicht mehr benutzt wird.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Noch keine App auf dem Handy? Scannen Sie diesen Code mit dem Handy oder öffnen Sie die Seite unten, um Typeleaf Markdown für Android zu laden.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Der Relay-Dienst wird gerade gewartet. Bitte versuchen Sie es später erneut.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Der Relay-Dienst bedient das Lesen auf dem Handy für diesen PC nicht mehr. Bei Fragen schreiben Sie an admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>An Handy senden</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>„An Handy senden“ leitet Ihre Dokumente über ein Relay: einen kostenlosen Dienst von Typeleaf (typeleaf.uk), der nicht Teil dieser App ist.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Jedes Dokument wird auf diesem PC verschlüsselt, bevor es ihn verlässt; das Relay speichert nur den verschlüsselten Text, bis Ihre Handys ihn abgeholt haben, und kann ihn nicht lesen. Es gibt kein Konto: Das Relay kennt diesen PC und Ihre Handys nur als Zufallsnummern.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Kostenlos: bis zu 2 MB pro Dokument, 5 MB gleichzeitig, 3 Tage gespeichert, 20 Dokumente pro Tag. Typeleaf Pro und Store Plus bieten mehr.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Bevor Sie die Funktion einschalten, wird nichts an das Relay gesendet. Unter Einstellungen &amp;gt; Exportieren &amp;gt; An Handy senden können Sie sie wieder ausblenden.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Datenschutzerklärung</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Einschalten</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Nicht jetzt</value>
+  </data>
+</root>

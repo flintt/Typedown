@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Med ”Fråga före omläsning” avstängt: versionen på disken läses in utan fråga, även med osparade ändringar; de sparas som en kopia och kan återfås med en ångra</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Skicka till telefonen</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Läs dokument på telefonen via Typeleafs relä: Fil &amp;gt; Exportera &amp;gt; Skicka till telefonen, flik- och filmenyerna och statusfältet. Av: allt detta döljs och inget skickas till reläet.</value>
+  </data>
 </root>

@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Avec « Demander avant de recharger » désactivé : la version du disque est chargée sans question, même s’il y a des modifications non enregistrées ; elles sont gardées en copie et récupérables d’une annulation</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Envoyer au téléphone</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Lisez vos documents sur votre téléphone via le relais de Typeleaf : Fichier &amp;gt; Exporter &amp;gt; Envoyer au téléphone, les menus d’onglet et de fichier et la barre d’état. Désactivé : tout est masqué et rien n’est envoyé au relais.</value>
+  </data>
 </root>

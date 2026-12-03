@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“ከመጫን በፊት ጠይቅ” ሲጠፋ፦ ያልተቀመጡ ለውጦች ቢኖሩም ሳይጠየቅ በዲስክ ላይ ያለው ስሪት ይጫናል፤ ለውጦቹ እንደ ቅጂ ይቀመጣሉ፣ በአንድ መቀልበስ ይመለሳሉ</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>ወደ ስልክ ላክ</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>በTypeleaf አስተላላፊ በኩል ሰነዶችን በስልክዎ ያንብቡ፦ ፋይል &amp;gt; ኤክስፖርት &amp;gt; ወደ ስልክ ላክ፣ የትር እና የፋይል ምናሌዎች እና የሁኔታ አሞሌ። ሲጠፋ፦ ሁሉም ይደበቃሉ፣ ወደ አስተላላፊውም ምንም አይላክም።</value>
+  </data>
 </root>

@@ -807,6 +807,12 @@
   ],
   "notExposed": [
     {
+      "reason": "consent: whether the person agreed to Send to phone's relay (a service run by Typeleaf); only they answer the question, in the app",
+      "windows": [
+        "SendToPhoneConsented"
+      ]
+    },
+    {
       "reason": "security: the automation switch itself; only the person at the settings page turns automation on or off",
       "windows": [
         "AllowLocalAutomation"
@@ -956,7 +962,8 @@
         "KeepUnsavedOnClose",
         "SidePaneOnRight",
         "OpenFolderAfterExport",
-        "AfterExport"
+        "AfterExport",
+        "SendToPhone"
       ]
     }
   ]

@@ -1,0 +1,61 @@
+# Handleiding Naar telefoon sturen
+
+Typedown kan het Markdown-document dat je bewerkt naar je telefoon sturen om het daar te lezen. De pc verzorgt de opmaak (formules, Mermaid en andere diagrammen, codemarkering) en de telefoon toont alleen het resultaat. Wat je daar leest, komt dus overeen met een export vanaf de pc, en na ontvangst werkt het ook offline. De telefoonapp is alleen om te lezen; bewerken kan er niet.
+
+De telefoonapp is voorlopig alleen in het Engels en Chinees beschikbaar, daarom staan de knoppen ervan hier in het Engels.
+
+## Voorbereiden
+
+1. Installeer de app **Typeleaf Markdown** op de telefoon (Android 8.0 of nieuwer). Waar je hem krijgt (Google Play of direct de APK): https://typeleaf.uk/phone
+2. Open Typedown op de pc en kies **Bestand → Exporteren → Lezen op telefoon…**: er verschijnt een venster met een QR-code.
+3. Kies in de telefoonapp **Scan pairing code** (Koppelcode scannen) en scan de QR-code van de pc. Zodra de telefoon meldt dat de pc is toegevoegd en het venster op de pc laat zien dat er een telefoon is toegevoegd, ben je klaar.
+
+De QR-code is de sleutel tot de inbox van deze pc: hij verdwijnt na ongeveer een minuut (**Nieuwe code** toont hem opnieuw) en werkt één keer, 10 minuten lang. Maak er geen schermafbeelding van en stuur hem naar niemand.
+
+### Als de telefoon de code niet kan scannen
+
+- **Koppelcode**: kies in het venster **Lezen op telefoon…** op de pc **Kun je niet scannen? Gebruik een koppelcode**; het venster toont 8 letters (zoals `KQPM-TXRD`). Kies op de telefoon **Enter pairing code** (Koppelcode invoeren) en typ ze in (hoofd- of kleine letters maakt niet uit; het streepje mag je weglaten). Een koppelcode werkt één keer, 10 minuten lang; één verkeerde poging maakt hem ongeldig, en dan haal je op de pc een nieuwe. Houd het venster op de pc open tijdens het koppelen.
+- **Paste pairing text** (Koppeltekst plakken): de tekst van de QR-code kan ook op een andere manier op de telefoon komen en daar worden geplakt met **Paste pairing text**.
+
+Een pc kan meerdere telefoons toevoegen en een telefoon meerdere pc's (maximaal 8 apparaten per inbox, de pc meegerekend).
+
+## Versturen
+
+- Kies met het document open **Bestand → Exporteren → Naar telefoon sturen**, of het telefoonpictogram in de statusbalk (tijdens het versturen wordt het een ring). Een kaart rechtsboven meldt dat er wordt verstuurd en toont daarna het resultaat.
+- Stuur je hetzelfde document opnieuw, dan wordt het op de telefoon bijgewerkt; de vorige versie blijft bewaard (**Previous version** (Vorige versie) in het menu van het document).
+- **Afbeeldingen**: afbeeldingen naast het document en elders op deze pc gaan mee (elk maximaal 8 MB, samen ongeveer 9 MB; wat daarboven komt, blijft achter en het resultaat meldt dat). Webafbeeldingen worden niet meegestuurd, en de telefoon laadt ze pas als je in het menu van de lezer **Load web pictures** (Webafbeeldingen laden) kiest.
+- **Een nieuw, niet-opgeslagen document** kun je ook versturen; stuur je het opnieuw terwijl het open blijft, dan wordt hetzelfde document bijgewerkt.
+
+## Ontvangen en lezen op de telefoon
+
+- **Ontvangen**: de telefoon kijkt of er nieuwe documenten zijn als je de app opent of ernaar terugkeert, en als je de lijst omlaag trekt.
+- **De lijst**: nieuwste eerst, favorieten bovenaan; zoek in titels, pc's, bestandsnamen en tekst; veeg naar links om te verwijderen (met **Undo** (Ongedaan maken)); het menu van elk document bevat **Favourite** (Favoriet), **Previous version** (Vorige versie), **Share Markdown** (Markdown delen) en **Delete** (Verwijderen).
+- **Lezen**: de balk schuift weg als je omlaag leest en komt terug als je omhoog scrolt of op de tekst tikt; hij bevat de inhoudsopgave en een menu. In de leesinstellingen kies je tekstgrootte, regelafstand en thema (systeem, licht, donker, sepia). Tik op een afbeelding om die schermvullend te zien en knijp om te zoomen; weblinks openen in de browser van de telefoon. Een document opent waar je was gebleven.
+
+## Privacy en beveiliging
+
+- Documenten worden op de pc versleuteld met een willekeurig gemaakte sleutel (AES-256-GCM) en gaan via de Typeleaf-relay, die alleen versleutelde gegevens bewaart en die niet kan lezen; je hoeft geen account aan te maken.
+- De relay verwijdert de versleutelde gegevens zodra elke telefoon ze heeft; wat niet wordt opgehaald, verdwijnt na 3 tot 15 dagen, afhankelijk van de limieten.
+- Sleutels, tokens en documenten blijven op de pc en de telefoon; de gegevens op de telefoon worden niet meegenomen in systeemback-ups. De optie **App lock** (App-vergrendeling) van de telefoonapp vraagt bij het openen om de schermvergrendeling van de telefoon en verbergt de inhoud in recente apps en op schermafbeeldingen.
+
+## Verwijderen en opnieuw toevoegen
+
+- **Een telefoon verwijderen op de pc**: kies **Verwijderen** ernaast in **Lezen op telefoon…**. De pc wisselt de sleutel en stuurt de nieuwe naar de andere telefoons; de verwijderde telefoon kan niets meer lezen wat daarna wordt verstuurd. Zijn lijst meldt dat de pc hem heeft verwijderd; scan een nieuwe code om hem opnieuw toe te voegen.
+- **Een pc verwijderen op de telefoon**: **Settings → PCs → Remove** (Instellingen → Pc's → Verwijderen): de telefoon ontvangt niets meer van die pc.
+
+## Limieten
+
+- **Gratis**: een inbox bevat tot 5 MB nog niet opgehaalde gegevens, tot 3 dagen bewaard; een document (met afbeeldingen) mag versleuteld tot 2 MB zijn; tot 20 documenten per dag. Ook Typedown-gebruikers kunnen dit niveau gebruiken.
+- **Pro**: 25 MB, 7 dagen bewaard; een document tot 10 MB; tot 100 per dag.
+- **Store Plus** (binnenkort): 50 MB, 15 dagen bewaard; een document tot 25 MB; tot 200 per dag.
+- **Tijdens de testperiode** (tot eind 2026) heeft iedereen minstens de Pro-limieten.
+- Versturen en ontvangen hebben een netwerk nodig; lezen wat al binnen is niet.
+
+## Problemen oplossen
+
+- **De code is al gebruikt of verlopen**: toon een nieuwe QR-code of haal een nieuwe koppelcode op de pc.
+- **De telefoon meldt dat een pc hem heeft verwijderd**: toon op die pc opnieuw een QR-code en scan die.
+- **Er komt niets binnen**: trek de lijst omlaag om opnieuw te controleren; komt er nog steeds niets, controleer dan of de pc meldde dat het document is verstuurd en of deze telefoon nog in de lijst van **Lezen op telefoon…** op de pc staat.
+- **De telefoon meldt dat sommige documenten een app-update nodig hebben**: de pc gebruikte een nieuwer formaat; werk de telefoonapp bij.
+- **De pc meldt na het verwijderen van een telefoon dat hij een sleutelwissel afrondt**: de nieuwe sleutel kon nog niet worden verstuurd; versturen wacht tot dat gelukt is, en het wordt opnieuw geprobeerd zodra er verbinding is.
+- **De pc meldt dat zijn koppeling verloren is en biedt aan opnieuw te beginnen**: de inboxsleutel die op deze pc is opgeslagen, kan niet worden gelezen; voeg na **Opnieuw beginnen** je telefoons opnieuw toe.

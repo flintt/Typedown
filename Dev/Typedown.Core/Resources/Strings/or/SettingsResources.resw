@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“ପୁନଃ ଲୋଡ୍ ପୂର୍ବରୁ ପଚାରନ୍ତୁ” ବନ୍ଦ ଥିଲେ: ସେଭ୍ ହୋଇନଥିବା ପରିବର୍ତ୍ତନ ଥିଲେ ମଧ୍ୟ ନ ପଚାରି ଡିସ୍କର ସଂସ୍କରଣ ଲୋଡ୍ ହୁଏ; ପରିବର୍ତ୍ତନଗୁଡ଼ିକ କପି ଭାବେ ରହେ ଏବଂ ଥରେ ପୂର୍ବବତ୍ କଲେ ଫେରିଆସେ</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>ଫୋନ୍‌କୁ ପଠାନ୍ତୁ</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Typeleafର ରିଲେ ମାଧ୍ୟମରେ ଫୋନ୍‌ରେ ଡକ୍ୟୁମେଣ୍ଟ୍ ପଢ଼ନ୍ତୁ: ଫାଇଲ୍ &amp;gt; ରପ୍ତାନି &amp;gt; ଫୋନ୍‌କୁ ପଠାନ୍ତୁ, ଟ୍ୟାବ୍ ଓ ଫାଇଲ୍ ମେନୁ, ଏବଂ ଷ୍ଟାଟସ୍ ବାର୍। ବନ୍ଦ: ସବୁ ଲୁଚିଯାଏ, ଏବଂ ରିଲେକୁ କିଛି ପଠାଯାଏ ନାହିଁ।</value>
+  </data>
 </root>

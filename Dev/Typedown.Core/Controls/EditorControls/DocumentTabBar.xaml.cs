@@ -563,7 +563,20 @@ namespace Typedown.Core.Controls
                     case "NotOnDisk": item.Visibility = onDisk ? Visibility.Collapsed : Visibility.Visible; break;
                 }
             }
+            // An edition's entries for this document (EditionHooks.AddDocumentMenuItems), made afresh: the menu is one for
+            // every tab, and the last tab's entries are taken out first.
+            foreach (var old in editionTabItems) flyout.Items.Remove(old);
+            editionTabItems.Clear();
+            if (menuTab == null) return;
+            var entries = EditionHooks.DocumentMenuItems(ViewModel, new EditionHooks.DocumentMenuTarget(menuTab.FilePath, menuTab));
+            if (entries.Count == 0) return;
+            var separator = new MenuFlyoutSeparator();
+            flyout.Items.Add(separator);
+            editionTabItems.Add(separator);
+            foreach (var entry in entries) { flyout.Items.Add(entry); editionTabItems.Add(entry); }
         }
+
+        private readonly List<MenuFlyoutItemBase> editionTabItems = new();
 
         // The tab's file as the menu opened on it (Services.FileEntryActions: what every file menu does with one).
         private Services.FileEntry menuEntry;

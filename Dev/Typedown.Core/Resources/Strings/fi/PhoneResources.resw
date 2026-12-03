@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Lukeminen puhelimella…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Lukeminen puhelimella</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Uusi koodi</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Avaa puhelimessa lukusovellus ja skannaa tämä koodi. Se toimii kerran 10 minuutin ajan ja piilotetaan minuutin kuluttua. Älä ota siitä kuvakaappausta äläkä jaa sitä.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Koodi on piilotettu. Näytä uusi valitsemalla Uusi koodi.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Ei vielä puhelimia.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Puhelimet: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Puhelin {0}, viimeksi nähty {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Poista</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>”{0}” lähetetty ({1} KB). Hae se vetämällä puhelimessa alas.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>Pois jätetyt paikalliset kuvat (puuttuvat tai liian suuret): {0}.</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Asiakirja on liian suuri: enintään {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Välityspalvelimen tila on loppunut: odota, kunnes puhelimet ovat noutaneet lähetetyt, tai muutama päivä, kunnes ne vanhenevat.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Tänään on lähetetty liikaa: yritä huomenna uudelleen.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Tämän tietokoneen rekisteröinti välityspalvelimella ei ole enää voimassa. Aloita alusta kohdassa Lukeminen puhelimella.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Välityspalvelin vastasi: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Välityspalvelimeen ei saada yhteyttä. Tarkista verkko ja yritä uudelleen.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Sivu ei hahmontanut asiakirjaa ajoissa.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Nimetön</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Etkö voi skannata? Käytä pariliitoskoodia</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Valitse puhelimessa Syötä pariliitoskoodi ja kirjoita alla oleva koodi. Se toimii kerran 10 minuutin ajan. Pidä tämä ikkuna auki, kunnes puhelin on lisätty.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Puhelin on lisätty.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Koodi kirjoitettiin väärin tai se on vanhentunut, joten se ei enää toimi. Hae uusi koodi ja yritä uudelleen.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Lähetetään puhelimeen…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Aloita alusta</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Aloita alusta luo välityspalvelimelle uuden saapuneiden kansion; sen jälkeen kaikki puhelimet on lisättävä uudelleen.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Tämän tietokoneen puhelimella lukemisen asetukset puuttuvat tai niitä ei voi lukea, joten aiemmin lisättyihin puhelimiin ei enää saada yhteyttä.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Puhelimen poisto ei ole valmis; sitä yritetään uudelleen, kun seuraavan kerran lähetät tai avaat Lukeminen puhelimella -ikkunan.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Yksikään puhelin ei liittynyt 10 minuutin kuluessa. Jos puhelimessa näkyi virhe (esimerkiksi liian monta puhelinta), korjaa se puhelimessa ja hae uusi koodi.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Koodi on vanhentunut. Hae uusi koodi ja yritä uudelleen.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Välityspalvelin on tällä hetkellä täynnä. Yritä myöhemmin uudelleen.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Tällä tietokoneella on jo enimmäismäärä puhelimia. Poista ensin yksi.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Välityspalvelimella on tämä jo. Yritä uudelleen.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Välityspalvelin vaatii sovelluksesta {name} uudemman version. Päivitä {name} ja yritä uudelleen.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Välityspalvelin ei ole juuri nyt käytettävissä, tai jokin muu verkossa vastasi sen sijaan. Yritä myöhemmin uudelleen.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Liian monta pyyntöä juuri nyt. Yritä uudelleen {0} min kuluttua.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Liian monta pyyntöä juuri nyt. Odota hetki ja yritä uudelleen.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Vapaata pariliitoskoodia ei juuri nyt ole. Yritä hetken kuluttua uudelleen.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Lähetys puhelimeen on jo käynnissä. Odota, että se valmistuu.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Lähetä muokkaamasi asiakirja puhelimeesi ja lue se siellä, vastaanoton jälkeen myös ilman verkkoyhteyttä. Asiakirjat salataan tällä tietokoneella: välityspalvelin ei voi lukea niitä.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Miten se toimii (käyttöopas)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Puhelin {0} on poistanut tämän tietokoneen (puhelimessa tai tyhjentämällä tietonsa). Se ei enää vastaanota tältä tietokoneelta.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Ei yhteyttä {0} päivään: ehkä palautettu tehdasasetuksiin tai poistettu. Poista se, jos sitä ei enää käytetä.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Eikö puhelinsovellusta ole vielä? Skannaa tämä koodi puhelimella tai avaa alla oleva sivu ja hanki Typeleaf Markdown Androidille.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Välityspalvelinta huolletaan. Yritä myöhemmin uudelleen.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Välityspalvelin on lopettanut puhelimella lukemisen palvelun tälle tietokoneelle. Jos tämä on mielestäsi virhe, kirjoita osoitteeseen admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Lähetä puhelimeen</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Lähetä puhelimeen kuljettaa asiakirjasi välityspalvelimen kautta: se on Typeleafin (typeleaf.uk) ylläpitämä ilmainen palvelu, joka ei ole osa tätä sovellusta.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Jokainen asiakirja salataan tällä tietokoneella ennen lähettämistä; välityspalvelin säilyttää vain salatun tekstin, kunnes puhelimesi ovat noutaneet sen, eikä voi lukea sitä. Tiliä ei ole: välityspalvelin näkee tämän tietokoneen ja puhelimesi satunnaisina numeroina.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Ilmainen: enintään 2 MB asiakirjaa kohden, 5 MB kerrallaan, säilytys 3 päivää, 20 asiakirjaa päivässä. Typeleaf Pro- ja Store Plus -versioissa on enemmän.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Välityspalvelimelle ei lähetetä mitään, ennen kuin otat tämän käyttöön. Asetukset &amp;gt; Vienti &amp;gt; Lähetä puhelimeen piilottaa sen taas.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Tietosuojakäytäntö</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Ota käyttöön</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Ei nyt</value>
+  </data>
+</root>

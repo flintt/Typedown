@@ -1,0 +1,61 @@
+# Guia de Enviar para o telemóvel
+
+O Typedown pode enviar o documento Markdown que está a editar para o seu telemóvel, para o ler lá. O PC trata da composição (fórmulas, Mermaid e outros diagramas, realce de código) e o telemóvel apenas mostra o resultado; assim, o que lê no telemóvel corresponde a uma exportação feita no PC e, depois de recebido, funciona sem ligação. A aplicação do telemóvel serve apenas para ler; não edita.
+
+Por enquanto, a aplicação do telemóvel só está em inglês e chinês, por isso os botões dela são indicados aqui em inglês.
+
+## Preparação
+
+1. Instale a aplicação **Typeleaf Markdown** no telemóvel (Android 8.0 ou posterior). Onde a obter (Google Play ou diretamente o APK): https://typeleaf.uk/phone
+2. No PC, abra o Typedown e escolha **Ficheiro → Exportar → Leitura no telemóvel…**: abre-se uma janela com um código QR.
+3. Na aplicação do telemóvel, escolha **Scan pairing code** (Ler código de emparelhamento) e leia o código QR do PC. Quando o telemóvel indicar que o PC foi adicionado e a janela do PC mostrar que foi adicionado um telemóvel, está tudo pronto.
+
+O código QR é a chave da caixa de entrada deste PC: esconde-se ao fim de cerca de um minuto (**Novo código** volta a mostrá-lo) e funciona uma única vez, durante 10 minutos. Não lhe tire uma captura de ecrã nem o envie a ninguém.
+
+### Se o telemóvel não conseguir ler o código
+
+- **Código de emparelhamento**: na janela **Leitura no telemóvel…** do PC, escolha **Não consegue ler? Use um código de emparelhamento**; a janela mostra 8 letras (por exemplo, `KQPM-TXRD`). No telemóvel, escolha **Enter pairing code** (Introduzir código de emparelhamento) e escreva-as (maiúsculas ou minúsculas, tanto faz; o hífen é opcional). Um código de emparelhamento funciona uma única vez, durante 10 minutos; uma tentativa errada inutiliza-o, e terá de obter um novo no PC. Mantenha a janela do PC aberta durante o emparelhamento.
+- **Paste pairing text** (Colar texto de emparelhamento): o texto do código QR também pode chegar ao telemóvel por outra via e ser colado com **Paste pairing text**.
+
+Um PC pode adicionar vários telemóveis e um telemóvel pode adicionar vários PCs (até 8 dispositivos por caixa de entrada, incluindo o PC).
+
+## Envio
+
+- Com o documento aberto, escolha **Ficheiro → Exportar → Enviar para o telemóvel**, ou o ícone do telemóvel na barra de estado (transforma-se num anel durante o envio). Um cartão no canto superior direito indica que está a enviar e depois mostra o resultado.
+- Enviar o mesmo documento novamente atualiza-o no telemóvel, que guarda a versão anterior (**Previous version** (Versão anterior) no menu do documento).
+- **Imagens**: as imagens junto ao documento e noutros locais deste PC seguem com ele (no máximo 8 MB cada, cerca de 9 MB no total; as que excederem o limite ficam de fora e o resultado indica-o). As imagens da Web não são incluídas, e o telemóvel só as carrega quando escolher **Load web pictures** (Carregar imagens da Web) no menu do leitor.
+- **Um documento novo por guardar** também pode ser enviado; enviá-lo novamente enquanto continuar aberto atualiza o mesmo documento.
+
+## Receber e ler no telemóvel
+
+- **Receção**: o telemóvel procura documentos novos quando abre a aplicação ou volta a ela, e quando puxa a lista para baixo.
+- **A lista**: os mais recentes primeiro, os favoritos no topo; pesquise títulos, PCs, nomes de ficheiro e texto; deslize para a esquerda para eliminar (com **Undo** (Anular)); o menu de cada documento tem **Favourite** (Favorito), **Previous version** (Versão anterior), **Share Markdown** (Partilhar Markdown) e **Delete** (Eliminar).
+- **Leitura**: a barra desaparece à medida que lê para baixo e volta quando desloca para cima ou toca no texto; tem o índice e um menu. As definições de leitura ajustam o tamanho do texto, o espaçamento entre linhas e o tema (sistema, claro, escuro, sépia). Toque numa imagem para a ver em ecrã inteiro e afaste os dedos para ampliar; as ligações Web abrem no navegador do telemóvel. Um documento abre onde o deixou.
+
+## Privacidade e segurança
+
+- Os documentos são cifrados no PC com uma chave gerada aleatoriamente (AES-256-GCM) e passam pelo servidor de retransmissão do Typeleaf, que só guarda o texto cifrado e não o consegue ler; não é preciso criar conta.
+- O servidor de retransmissão apaga o texto cifrado assim que todos os telemóveis o tiverem recebido; o que não for recolhido é apagado ao fim de 3 a 15 dias, consoante os limites.
+- As chaves, os tokens e os documentos ficam no PC e no telemóvel; os dados do telemóvel ficam excluídos das cópias de segurança do sistema. A opção **App lock** (Bloqueio da aplicação) da aplicação do telemóvel pede o bloqueio de ecrã do telemóvel ao abrir e esconde o conteúdo nas aplicações recentes e nas capturas de ecrã.
+
+## Remover e voltar a adicionar
+
+- **Remover um telemóvel no PC**: escolha **Remover** ao lado dele em **Leitura no telemóvel…**. O PC muda a chave e envia a nova aos restantes telemóveis; o telemóvel removido não consegue ler nada do que for enviado depois. A lista dele indica que o PC o removeu; leia um novo código para o voltar a adicionar.
+- **Remover um PC no telemóvel**: **Settings → PCs → Remove** (Definições → PCs → Remover): o telemóvel deixa de receber desse PC.
+
+## Limites
+
+- **Gratuito**: uma caixa de entrada guarda até 5 MB ainda não recolhidos, durante até 3 dias; um documento (com imagens) pode ter até 2 MB cifrado; até 20 documentos por dia. Os utilizadores do Typedown também podem usar este nível.
+- **Pro**: 25 MB, guardados durante 7 dias; um documento até 10 MB; até 100 por dia.
+- **Store Plus** (brevemente): 50 MB, guardados durante 15 dias; um documento até 25 MB; até 200 por dia.
+- **Durante o período de teste** (até ao fim de 2026), todos têm pelo menos os limites Pro.
+- Enviar e receber precisam de rede; ler o que já chegou, não.
+
+## Resolução de problemas
+
+- **O código já foi usado ou expirou**: mostre um novo código QR ou obtenha um novo código de emparelhamento no PC.
+- **O telemóvel indica que um PC o removeu**: volte a mostrar um código QR nesse PC e leia-o.
+- **Nada chega**: puxe a lista para baixo para verificar de novo; se continuar sem chegar nada, confirme que o PC indicou que o documento foi enviado e que este telemóvel ainda está na lista de **Leitura no telemóvel…** no PC.
+- **O telemóvel indica que alguns documentos precisam de uma atualização da aplicação**: o PC usou um formato mais recente; atualize a aplicação do telemóvel.
+- **O PC indica que está a concluir uma mudança de chave depois de remover um telemóvel**: ainda não foi possível enviar a nova chave; os envios aguardam até que seja enviada, e volta a tentar assim que houver ligação.
+- **O PC indica que o emparelhamento se perdeu e propõe recomeçar**: não é possível ler a chave da caixa de entrada guardada neste PC; depois de **Recomeçar**, volte a adicionar os seus telemóveis.

@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“Uliza kabla ya kupakia upya” ikiwa imezimwa: toleo la diski linapakiwa bila kuuliza hata kukiwa na mabadiliko ambayo hayajahifadhiwa; mabadiliko hayo hubaki kama nakala na hurudi kwa kutendua mara moja</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Tuma kwa simu</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Soma hati kwenye simu yako kupitia seva ya kati ya Typeleaf: Faili &amp;gt; Hamisha &amp;gt; Tuma kwa simu, menyu za kichupo na faili, na upau wa hali. Imezimwa: zote zimefichwa, na hakuna kinachotumwa kwa seva ya kati.</value>
+  </data>
 </root>

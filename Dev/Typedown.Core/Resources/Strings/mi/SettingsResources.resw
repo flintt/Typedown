@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Ina weto “Pātai i mua i te uta anō”: ka utaina te putanga o te kōpae me te kore pātai ahakoa he panonitanga kāore anō kia tiakina; ka puritia aua panonitanga hei tārua, ā, ka hoki mai mā te wetekina kotahi</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Tukua ki te waea</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Pānuitia ngā tuhinga i tō waea mā te tūmau takawaenga a Typeleaf: Kōnae &amp;gt; Tuku atu &amp;gt; Tukua ki te waea, ngā tahua ripa me ngā tahua kōnae, me te pae tūnga. Weto: ka hunaia katoa, ā, kāore he mea e tukuna ki te tūmau takawaenga.</value>
+  </data>
 </root>

@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>כאשר „שאל לפני טעינה מחדש” כבוי: הגרסה שבדיסק נטענת בלי שאלה גם כשיש שינויים שלא נשמרו; השינויים נשמרים כעותק וחוזרים בביטול אחד</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>שליחה לטלפון</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>קריאת מסמכים בטלפון דרך שרת הממסר של Typeleaf: קובץ &amp;gt; ייצא &amp;gt; שליחה לטלפון, תפריטי הכרטיסייה והקובץ ושורת המצב. כבוי: הכול מוסתר ושום דבר לא נשלח לשרת הממסר.</value>
+  </data>
 </root>

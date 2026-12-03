@@ -13,7 +13,7 @@ import json, os, re, sys
 from xml.sax.saxutils import escape
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'Dev', 'Typedown.Core', 'Resources', 'Strings')
-FILES = ['CommonResources.resw', 'DialogResources.resw', 'SettingsResources.resw', 'Resources.resw']
+FILES = ['CommonResources.resw', 'DialogResources.resw', 'SettingsResources.resw', 'Resources.resw', 'PhoneResources.resw']
 
 def strip_comments(text):
     """The .resw template carries sample entries (Name1, Bitmap1, Icon1) inside a comment."""

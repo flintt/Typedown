@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Darllen ar y ffôn…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Darllen ar y ffôn</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Cau</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Cod newydd</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>Iawn</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Ar y ffôn, agorwch yr ap darllen a sganiwch y cod hwn. Mae'n gweithio unwaith, am 10 munud, ac yn cuddio ar ôl munud; peidiwch â thynnu sgrinlun ohono na'i rannu.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Mae'r cod wedi'i guddio. Dewiswch Cod newydd i ddangos un eto.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Dim ffonau eto.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Ffonau: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Ffôn {0}, gwelwyd ddiwethaf {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Tynnu</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Wedi anfon “{0}” ({1} KB). Tynnwch i lawr ar y ffôn i'w gael.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>Lluniau lleol a hepgorwyd (ar goll neu'n rhy fawr): {0}.</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Mae'r ddogfen yn rhy fawr: {0} MB ar y mwyaf.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Mae lle'r gweinydd cyfnewid wedi'i ddefnyddio i gyd: arhoswch nes bod y ffonau wedi cael yr hyn a anfonwyd, neu ychydig ddyddiau nes iddo ddod i ben.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Gormod wedi'u hanfon heddiw: rhowch gynnig arall arni yfory.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Nid yw cofrestriad y PC hwn ar y gweinydd cyfnewid yn ddilys mwyach. Dechreuwch eto yn Darllen ar y ffôn.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Atebodd y gweinydd cyfnewid: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Does dim modd cyrraedd y gweinydd cyfnewid. Gwiriwch y rhwydwaith a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Ni wnaeth y dudalen rendro'r ddogfen mewn pryd.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Dideitl</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Methu sganio? Defnyddiwch god paru</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Ar y ffôn, dewiswch Rhoi cod paru a theipiwch y cod isod. Mae'n gweithio unwaith, am 10 munud; cadwch y ffenestr hon ar agor nes bod y ffôn wedi'i ychwanegu.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Mae'r ffôn wedi'i ychwanegu.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Cafodd y cod ei deipio'n anghywir neu mae wedi dod i ben, felly nid yw'n gweithio mwyach. Mynnwch god newydd a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Wrthi'n anfon i'r ffôn…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Dechrau eto</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Mae Dechrau eto yn agor mewnflwch newydd ar y gweinydd cyfnewid; wedyn rhaid ychwanegu pob ffôn eto.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Mae gosodiadau darllen ar y ffôn ar y PC hwn ar goll neu ni ellir eu darllen, felly ni all gyrraedd y ffonau a ychwanegwyd o'r blaen mwyach.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Nid yw tynnu'r ffôn wedi gorffen; caiff ei geisio eto y tro nesaf y byddwch yn anfon neu'n agor Darllen ar y ffôn.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Ni ymunodd unrhyw ffôn o fewn 10 munud. Os dangosodd y ffôn wall (gormod o ffonau, er enghraifft), deliwch ag ef yno a mynnwch god newydd.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Mae'r cod wedi dod i ben. Mynnwch god newydd a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Mae'r gweinydd cyfnewid yn llawn ar hyn o bryd. Rhowch gynnig arall arni nes ymlaen.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Mae gan y PC hwn yr uchafswm o ffonau eisoes. Tynnwch un yn gyntaf.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Mae hwn gan y gweinydd cyfnewid eisoes. Rhowch gynnig arall arni.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Mae angen fersiwn mwy diweddar o {name} ar y gweinydd cyfnewid. Diweddarwch {name} a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Nid yw'r gweinydd cyfnewid ar gael ar hyn o bryd, neu atebodd rhywbeth arall ar y rhwydwaith yn ei le. Rhowch gynnig arall arni nes ymlaen.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Gormod o geisiadau newydd. Rhowch gynnig arall arni ymhen {0} munud.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Gormod o geisiadau newydd. Arhoswch ychydig a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Does dim cod paru ar gael ar hyn o bryd. Rhowch gynnig arall arni mewn munud.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Eisoes yn anfon i'r ffôn. Arhoswch iddo orffen.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Anfonwch y ddogfen rydych chi'n ei golygu i'ch ffôn a'i darllen yno, all-lein ar ôl ei derbyn. Caiff dogfennau eu hamgryptio ar y PC hwn: ni all y gweinydd cyfnewid eu darllen.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Sut mae'n gweithio (canllaw defnyddiwr)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Mae ffôn {0} wedi tynnu'r PC hwn (ar y ffôn, neu drwy glirio ei ddata). Nid yw'n derbyn o'r PC hwn mwyach.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Heb ei weld ers {0} diwrnod: efallai iddo gael ei ailosod neu ei ddadosod. Tynnwch ef os nad yw'n cael ei ddefnyddio mwyach.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Dim ap ffôn eto? Sganiwch y cod hwn gyda'ch ffôn, neu agorwch y dudalen isod, i gael Typeleaf Markdown ar gyfer Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Mae gwaith cynnal a chadw ar y gweinydd cyfnewid. Rhowch gynnig arall arni nes ymlaen.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Mae'r gweinydd cyfnewid wedi rhoi'r gorau i wasanaethu darllen ar y ffôn ar gyfer y PC hwn. Os ydych chi'n credu bod hyn yn gamgymeriad, ysgrifennwch at admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Anfon i'r ffôn</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Mae Anfon i'r ffôn yn pasio'ch dogfennau drwy weinydd cyfnewid: gwasanaeth am ddim a redir gan Typeleaf (typeleaf.uk), nad yw'n rhan o'r ap hwn.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Caiff pob dogfen ei hamgryptio ar y PC hwn cyn iddi adael; dim ond y testun wedi'i amgryptio y mae'r gweinydd cyfnewid yn ei gadw nes bod eich ffonau wedi'i gael, ac ni all ei ddarllen. Does dim cyfrif: mae'r gweinydd cyfnewid yn gweld y PC hwn a'ch ffonau fel rhifau ar hap.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Am ddim: hyd at 2 MB y ddogfen, 5 MB ar y tro, cadw am 3 diwrnod, 20 dogfen y dydd. Mae Typeleaf Pro a Store Plus yn cynnig mwy.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Ni chaiff dim ei anfon i'r gweinydd cyfnewid nes i chi ei droi ymlaen. Mae Gosodiadau &amp;gt; Allforio &amp;gt; Anfon i'r ffôn yn ei guddio eto.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Polisi preifatrwydd</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Troi ymlaen</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Nid nawr</value>
+  </data>
+</root>

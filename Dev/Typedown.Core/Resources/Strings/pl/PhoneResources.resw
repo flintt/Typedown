@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Czytanie na telefonie…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Czytanie na telefonie</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Nowy kod</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Na telefonie otwórz aplikację do czytania i zeskanuj ten kod. Działa jeden raz przez 10 minut i znika po minucie; nie rób jego zrzutu ekranu i nikomu go nie wysyłaj.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Kod jest ukryty. Wybierz Nowy kod, aby pokazać kolejny.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Nie ma jeszcze telefonów.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Telefony: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Telefon {0}, ostatnio widziany {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Wysłano „{0}” ({1} KB). Przeciągnij w dół na telefonie, aby go odebrać.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>Pominięto lokalne obrazy: {0} (brak pliku lub zbyt duże).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Dokument jest za duży: najwyżej {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Miejsce na przekaźniku się skończyło: poczekaj, aż telefony odbiorą wysłane dokumenty, albo kilka dni, aż wygasną.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Za dużo wysyłek dzisiaj: spróbuj ponownie jutro.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Rejestracja tego komputera na przekaźniku jest już nieważna. Zacznij od nowa w Czytaniu na telefonie.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Przekaźnik odpowiedział: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Nie można połączyć się z przekaźnikiem. Sprawdź sieć i spróbuj ponownie.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Strona nie wyświetliła dokumentu na czas.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Bez tytułu</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Nie możesz zeskanować? Użyj kodu parowania</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Na telefonie wybierz „Wpisz kod parowania” i wpisz poniższy kod. Działa raz, przez 10 minut; nie zamykaj tego okna, dopóki telefon nie zostanie dodany.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Telefon został dodany.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Kod został wpisany błędnie lub wygasł i już nie działa. Pobierz nowy kod i spróbuj ponownie.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Wysyłanie na telefon…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Zacznij od nowa</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>„Zacznij od nowa” otwiera nową skrzynkę na przekaźniku; potem każdy telefon trzeba dodać ponownie.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Ustawień czytania na telefonie na tym komputerze brakuje lub nie da się ich odczytać, więc nie dociera on już do dodanych wcześniej telefonów.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Usuwanie telefonu nie zostało dokończone; zostanie ponowione przy następnym wysyłaniu lub otwarciu Czytania na telefonie.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Żaden telefon nie dołączył w ciągu 10 minut. Jeśli telefon pokazał błąd (na przykład za dużo telefonów), rozwiąż go na telefonie i pobierz nowy kod.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Kod wygasł. Pobierz nowy kod i spróbuj ponownie.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Przekaźnik jest teraz pełny. Spróbuj ponownie później.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Ten komputer ma już maksymalną liczbę telefonów. Najpierw usuń jeden.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Przekaźnik już to ma. Spróbuj ponownie.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Przekaźnik wymaga nowszej wersji {name}. Zaktualizuj {name} i spróbuj ponownie.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Przekaźnik jest teraz niedostępny albo coś w sieci odpowiedziało zamiast niego. Spróbuj ponownie później.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Za dużo żądań w tej chwili. Spróbuj ponownie za {0} min.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Za dużo żądań w tej chwili. Odczekaj chwilę i spróbuj ponownie.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Żaden kod parowania nie jest teraz wolny. Spróbuj ponownie za chwilę.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Wysyłanie na telefon już trwa. Poczekaj, aż się zakończy.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Wyślij edytowany dokument na telefon i czytaj go tam, po odebraniu także offline. Dokumenty są szyfrowane na tym komputerze: serwer pośredniczący nie może ich odczytać.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Jak to działa (podręcznik użytkownika)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Telefon {0} usunął ten komputer (na telefonie lub przez wyczyszczenie danych). Nie odbiera już niczego z tego komputera.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Brak kontaktu od {0} dni: może zresetowany lub odinstalowany. Usuń go, jeśli nie jest już używany.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Nie masz jeszcze aplikacji w telefonie? Zeskanuj ten kod telefonem lub otwórz stronę poniżej, aby pobrać Typeleaf Markdown na Androida.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Usługa przekaźnika jest w trakcie konserwacji. Spróbuj ponownie później.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Usługa przekaźnika przestała obsługiwać czytanie w telefonie dla tego komputera. Jeśli to pomyłka, napisz na admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Wyślij na telefon</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Funkcja Wyślij na telefon przesyła dokumenty przez przekaźnik: bezpłatną usługę prowadzoną przez Typeleaf (typeleaf.uk), która nie jest częścią tej aplikacji.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Każdy dokument jest szyfrowany na tym komputerze, zanim go opuści; przekaźnik przechowuje tylko zaszyfrowane dane, dopóki Twoje telefony ich nie odbiorą, i nie może ich odczytać. Nie ma konta: przekaźnik widzi ten komputer i Twoje telefony tylko jako losowe numery.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Za darmo: do 2 MB na dokument, 5 MB naraz, przechowywanie przez 3 dni, 20 dokumentów dziennie. Typeleaf Pro i Store Plus mają wyższe limity.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Nic nie jest wysyłane do przekaźnika, dopóki tego nie włączysz. W Ustawienia &amp;gt; Eksport &amp;gt; Wyślij na telefon możesz to ponownie ukryć.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Polityka prywatności</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Włącz</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Nie teraz</value>
+  </data>
+</root>

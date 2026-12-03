@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Читання на телефоні…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Читання на телефоні</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Новий код</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Відкрийте на телефоні застосунок для читання й відскануйте цей код. Він діє один раз протягом 10 хвилин і ховається за хвилину; не робіть його знімок екрана й нікому не пересилайте.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Код приховано. Виберіть «Новий код», щоб показати новий.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Телефонів ще немає.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Телефони: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Телефон {0}, востаннє на зв’язку {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Надіслано «{0}» ({1} КБ). Потягніть униз на телефоні, щоб отримати.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>Не додано локальних зображень: {0} (відсутні або завеликі).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Документ завеликий: щонайбільше {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Місце на ретрансляторі вичерпано: зачекайте, доки телефони заберуть надіслане, або кілька днів, доки воно не застаріє.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Сьогодні надіслано забагато. Спробуйте завтра.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Реєстрація цього ПК на ретрансляторі більше не дійсна. Почніть заново в розділі «Читання на телефоні».</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Відповідь ретранслятора: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Не вдається зв’язатися з ретранслятором. Перевірте мережу й спробуйте ще раз.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Сторінка не встигла відобразити документ.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Без назви</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Не вдається сканувати? Скористайтеся кодом пов’язування</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>На телефоні виберіть «Ввести код пов’язування» й введіть код нижче. Він діє один раз протягом 10 хвилин; не закривайте це вікно, доки телефон не буде додано.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Телефон додано.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Код введено неправильно або строк його дії минув, тож він більше не працює. Отримайте новий код і спробуйте ще раз.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Надсилання на телефон…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Почати заново</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>«Почати заново» створює нову скриньку на ретрансляторі; після цього кожен телефон доведеться додати знову.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Налаштування читання на телефоні на цьому ПК відсутні або не читаються, тому він більше не може зв’язатися з доданими раніше телефонами.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Видалення телефона не завершено; спробу буде повторено, коли ви наступного разу надсилатимете або відкриєте «Читання на телефоні».</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Жоден телефон не приєднався протягом 10 хвилин. Якщо на телефоні була помилка (наприклад, забагато телефонів), усуньте її там і отримайте новий код.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Строк дії коду минув. Отримайте новий код і спробуйте ще раз.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Ретранслятор зараз переповнений. Спробуйте пізніше.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Цей ПК уже має максимальну кількість телефонів. Спершу видаліть один.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Це вже є на ретрансляторі. Спробуйте ще раз.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Ретранслятору потрібна новіша версія {name}. Оновіть {name} і спробуйте ще раз.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Ретранслятор зараз недоступний, або замість нього відповів хтось інший у мережі. Спробуйте пізніше.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Забагато запитів. Спробуйте ще раз через {0} хв.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Забагато запитів. Зачекайте трохи й спробуйте ще раз.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Зараз немає вільного коду пов’язування. Спробуйте трохи згодом.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Надсилання на телефон уже триває. Дочекайтеся завершення.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Надішліть документ, який ви редагуєте, на телефон і читайте його там — після отримання навіть без мережі. Документи шифруються на цьому ПК: ретранслятор не може їх прочитати.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Як це працює (посібник користувача)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Телефон {0} видалив цей ПК (на самому телефоні або через очищення даних). Він більше не отримує нічого з цього ПК.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Не на зв’язку {0} дн.: можливо, скинуто або видалено застосунок. Видаліть його, якщо він більше не використовується.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Ще немає застосунку на телефоні? Відскануйте цей код телефоном або відкрийте сторінку нижче, щоб отримати Typeleaf Markdown для Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>На ретрансляторі тривають технічні роботи. Спробуйте пізніше.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Ретранслятор припинив обслуговувати читання на телефоні для цього ПК. Якщо ви вважаєте це помилкою, напишіть на admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Надіслати на телефон</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Функція «Надіслати на телефон» передає ваші документи через ретранслятор — безкоштовний сервіс від Typeleaf (typeleaf.uk), який не є частиною цього застосунку.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Кожен документ шифрується на цьому ПК перед надсиланням; ретранслятор лише зберігає зашифрований текст, доки його не заберуть ваші телефони, і не може його прочитати. Обліковий запис не потрібен: ретранслятор бачить цей ПК і ваші телефони як випадкові числа.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Безкоштовно: до 2 MB на документ, 5 MB одночасно, зберігання 3 дні, 20 документів на день. У Typeleaf Pro і Store Plus — більше.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Нічого не надсилається на ретранслятор, доки ви не ввімкнете функцію. Приховати її знову можна в розділі Параметри &amp;gt; Експорт &amp;gt; Надіслати на телефон.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Політика конфіденційності</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Увімкнути</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Не зараз</value>
+  </data>
+</root>

@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Ընթերցում հեռախոսով…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Ընթերցում հեռախոսով</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Փակել</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Նոր կոդ</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>Լավ</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Հեռախոսում բացեք ընթերցիչը և սկանավորեք այս կոդը։ Այն գործում է մեկ անգամ, 10 րոպե, և մեկ րոպե անց թաքնվում է․ մի՛ արեք դրա սքրինշոթը և մի՛ կիսվեք այն։</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Կոդը թաքցված է։ Ընտրեք «Նոր կոդ»՝ նորից կոդ ցուցադրելու համար։</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Հեռախոսներ դեռ չկան։</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Հեռախոսներ՝ {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Հեռախոս {0}, վերջին անգամ՝ {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Հեռացնել</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Ուղարկված է «{0}» ({1} ԿԲ)։ Հեռախոսում քաշեք ներքև՝ ստանալու համար։</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} տեղային պատկեր չի ներառվել (բացակայում են կամ չափազանց մեծ են)։</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Փաստաթուղթը չափազանց մեծ է․ առավելագույնը {0} ՄԲ։</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Միջնորդ սերվերի տարածքը սպառված է․ սպասեք, մինչև հեռախոսները ստանան ուղարկվածը, կամ մի քանի օր, մինչև դրա ժամկետը լրանա։</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Այսօր չափազանց շատ է ուղարկվել․ փորձեք վաղը։</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Այս համակարգչի գրանցումը միջնորդ սերվերում այլևս վավեր չէ։ Սկսեք նորից «Ընթերցում հեռախոսով» պատուհանում։</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Միջնորդ սերվերը պատասխանեց՝ {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Միջնորդ սերվերը հասանելի չէ։ Ստուգեք ցանցը և նորից փորձեք։</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Էջը ժամանակին չցուցադրեց փաստաթուղթը։</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Անանուն</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Չե՞ք կարողանում սկանավորել։ Օգտագործեք զուգակցման կոդ</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Հեռախոսում ընտրեք «Մուտքագրել զուգակցման կոդը» և մուտքագրեք ստորև նշված կոդը։ Այն գործում է մեկ անգամ, 10 րոպե․ այս պատուհանը բաց պահեք, մինչև հեռախոսն ավելացվի։</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Հեռախոսն ավելացված է։</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Կոդը սխալ է մուտքագրվել կամ ժամկետանց է, ուստի այլևս չի գործում։ Ստացեք նոր կոդ և նորից փորձեք։</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Ուղարկվում է հեռախոսին…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Սկսել նորից</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>«Սկսել նորից»-ը միջնորդ սերվերում նոր փոստարկղ է բացում․ դրանից հետո բոլոր հեռախոսները պետք է նորից ավելացվեն։</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Այս համակարգչում հեռախոսով ընթերցման կարգավորումները բացակայում են կամ չեն կարդացվում, ուստի նախկինում ավելացված հեռախոսներն այլևս հասանելի չեն։</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Հեռախոսի հեռացումը չի ավարտվել․ այն կրկին կփորձվի հաջորդ ուղարկման կամ «Ընթերցում հեռախոսով»-ը բացելու ժամանակ։</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>10 րոպեի ընթացքում ոչ մի հեռախոս չմիացավ։ Եթե հեռախոսը սխալ ցույց տվեց (օրինակ՝ չափազանց շատ հեռախոսներ), լուծեք այն հեռախոսում և ստացեք նոր կոդ։</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Կոդի ժամկետը լրացել է։ Ստացեք նոր կոդ և նորից փորձեք։</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Միջնորդ սերվերն այս պահին լեցուն է։ Փորձեք ավելի ուշ։</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Այս համակարգիչն արդեն ունի առավելագույն թվով հեռախոսներ։ Նախ հեռացրեք մեկը։</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Միջնորդ սերվերն արդեն ունի սա։ Նորից փորձեք։</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Միջնորդ սերվերին անհրաժեշտ է {name}-ի ավելի նոր տարբերակ։ Թարմացրեք {name}-ը և նորից փորձեք։</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Միջնորդ սերվերն այս պահին հասանելի չէ, կամ ցանցում ինչ-որ բան պատասխանեց դրա փոխարեն։ Փորձեք ավելի ուշ։</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Չափազանց շատ հարցումներ հենց հիմա։ Փորձեք {0} րոպեից։</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Չափազանց շատ հարցումներ հենց հիմա։ Մի փոքր սպասեք և նորից փորձեք։</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Այս պահին ազատ զուգակցման կոդ չկա։ Փորձեք մի փոքր անց։</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Արդեն ուղարկվում է հեռախոսին։ Սպասեք, մինչև ավարտվի։</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Ուղարկեք խմբագրվող փաստաթուղթը ձեր հեռախոսին և կարդացեք այնտեղ, ստանալուց հետո՝ նաև առանց ինտերնետի։ Փաստաթղթերը գաղտնագրվում են այս համակարգչում․ միջնորդ սերվերը չի կարող դրանք կարդալ։</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Ինչպես է աշխատում (օգտվողի ուղեցույց)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Հեռախոս {0}-ը հեռացրել է այս համակարգիչը (հեռախոսում կամ տվյալները մաքրելով)։ Այն այլևս չի ստանում այս համակարգչից։</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Չի երևացել {0} օր․ հնարավոր է՝ վերակայվել կամ ապատեղադրվել է։ Հեռացրեք այն, եթե այլևս չի օգտագործվում։</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Հեռախոսի հավելվածը դեռ չունե՞ք։ Սկանավորեք այս կոդը հեռախոսով կամ բացեք ստորև նշված էջը՝ Android-ի համար Typeleaf Markdown-ը ստանալու համար։</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Միջնորդ սերվերում տեխնիկական աշխատանքներ են ընթանում։ Խնդրում ենք փորձել ավելի ուշ։</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Միջնորդ սերվերը դադարեցրել է այս համակարգչի հեռախոսով ընթերցման սպասարկումը։ Եթե կարծում եք, որ սա սխալ է, գրեք admin@typeleaf.uk հասցեին։</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Ուղարկել հեռախոսին</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>«Ուղարկել հեռախոսին»-ը ձեր փաստաթղթերը փոխանցում է միջնորդ սերվերի միջոցով՝ Typeleaf-ի (typeleaf.uk) անվճար ծառայություն, որը այս հավելվածի մաս չէ։</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Յուրաքանչյուր փաստաթուղթ գաղտնագրվում է այս համակարգչում՝ նախքան ուղարկվելը․ միջնորդ սերվերը պահում է միայն գաղտնագրված տեքստը, մինչև ձեր հեռախոսները այն ստանան, և չի կարող այն կարդալ։ Հաշիվ պետք չէ․ միջնորդ սերվերը այս համակարգիչը և ձեր հեռախոսները տեսնում է որպես պատահական թվեր։</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Անվճար՝ մինչև 2 ՄԲ մեկ փաստաթղթի համար, միաժամանակ 5 ՄԲ, պահվում է 3 օր, օրական 20 փաստաթուղթ։ Typeleaf Pro-ն և Store Plus-ը ավելին են տալիս։</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Ոչինչ չի ուղարկվում միջնորդ սերվերին, մինչև չմիացնեք։ Կարգավորումներ &amp;gt; Արտադրություն &amp;gt; Ուղարկել հեռախոսին կետով կարող եք նորից թաքցնել այն։</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Գաղտնիության քաղաքականություն</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Միացնել</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Ոչ հիմա</value>
+  </data>
+</root>

@@ -22,9 +22,13 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems
 
         public IFileExport FileExport => this.GetService<IFileExport>();
 
+        /// <summary>Whether this build has Send to phone (the app sets it when it registers it): its switch shown or not.</summary>
+        public static bool SendToPhoneAvailable { get; set; }
+
         public ExportSetting()
         {
             InitializeComponent();
+            SendToPhoneItem.Visibility = SendToPhoneAvailable ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void OnAddButtonClick(object sender, RoutedEventArgs e)

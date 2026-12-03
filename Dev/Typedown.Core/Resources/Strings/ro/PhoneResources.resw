@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Citire pe telefon…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Citire pe telefon</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Închide</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Cod nou</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Pe telefon, deschide aplicația de citire și scanează acest cod. Funcționează o singură dată, timp de 10 minute, și se ascunde după un minut; nu face captură de ecran și nu-l trimite nimănui.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Codul este ascuns. Alege Cod nou pentru a afișa altul.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Niciun telefon încă.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Telefoane: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Telefonul {0}, văzut ultima dată {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Elimină</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>S-a trimis „{0}” ({1} KB). Trage în jos pe telefon ca să-l primești.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>Imagini locale omise: {0} (lipsă sau prea mari).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Documentul este prea mare: cel mult {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Spațiul de pe releu s-a epuizat: așteaptă până când telefoanele preiau ce s-a trimis sau câteva zile până expiră.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Prea multe trimiteri azi: încearcă din nou mâine.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Înregistrarea acestui PC pe releu nu mai este validă. Reia de la capăt în Citire pe telefon.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Releul a răspuns: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Releul nu poate fi contactat. Verifică rețeaua și încearcă din nou.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Pagina nu a afișat documentul la timp.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Fără titlu</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Nu poți scana? Folosește un cod de asociere</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Pe telefon, alege Introdu codul de asociere și tastează codul de mai jos. Funcționează o singură dată, timp de 10 minute; ține fereastra deschisă până se adaugă telefonul.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Telefonul a fost adăugat.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Codul a fost tastat greșit sau a expirat, deci nu mai funcționează. Obține un cod nou și încearcă din nou.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Se trimite pe telefon…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Ia de la capăt</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Ia de la capăt deschide o nouă căsuță pe releu; apoi fiecare telefon trebuie adăugat din nou.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Setările de citire pe telefon de pe acest PC lipsesc sau nu pot fi citite, așa că nu mai poate ajunge la telefoanele adăugate înainte.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Eliminarea telefonului nu s-a încheiat; se reîncearcă data viitoare când trimiți sau deschizi Citire pe telefon.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Niciun telefon nu s-a conectat în 10 minute. Dacă telefonul a afișat o eroare (de exemplu, prea multe telefoane), rezolv-o acolo și obține un cod nou.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Codul a expirat. Obține un cod nou și încearcă din nou.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Releul este plin deocamdată. Încearcă mai târziu.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Acest PC are deja numărul maxim de telefoane. Elimină mai întâi unul.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Releul are deja acest element. Încearcă din nou.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Releul necesită o versiune mai nouă de {name}. Actualizează {name} și încearcă din nou.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Releul nu este disponibil acum sau altceva din rețea a răspuns în locul lui. Încearcă mai târziu.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Prea multe cereri chiar acum. Încearcă din nou peste {0} min.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Prea multe cereri chiar acum. Așteaptă puțin și încearcă din nou.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Niciun cod de asociere nu este liber acum. Încearcă din nou peste câteva momente.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Se trimite deja pe telefon. Așteaptă să se termine.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Trimite pe telefon documentul pe care îl editezi și citește-l acolo, chiar și offline după ce l-ai primit. Documentele sunt criptate pe acest PC: releul nu le poate citi.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Cum funcționează (ghidul utilizatorului)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Telefonul {0} a eliminat acest PC (pe telefon sau prin ștergerea datelor). Nu mai primește nimic de la acest PC.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Nevăzut de {0} zile: poate a fost resetat sau dezinstalat. Elimină-l dacă nu mai este folosit.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Nu ai încă aplicația pe telefon? Scanează acest cod cu telefonul sau deschide pagina de mai jos pentru a obține Typeleaf Markdown pentru Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Releul este în mentenanță. Încearcă din nou mai târziu.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Releul a oprit serviciul de citire pe telefon pentru acest PC. Dacă crezi că este o greșeală, scrie la admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Trimite pe telefon</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Trimite pe telefon transmite documentele printr-un releu: un serviciu gratuit oferit de Typeleaf (typeleaf.uk), care nu face parte din această aplicație.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Fiecare document este criptat pe acest PC înainte să plece; releul păstrează doar textul criptat până când telefoanele tale îl preiau și nu îl poate citi. Nu există cont: releul vede acest PC și telefoanele tale ca numere aleatorii.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Gratuit: până la 2 MB per document, 5 MB simultan, păstrate 3 zile, 20 de documente pe zi. Typeleaf Pro și Store Plus oferă mai mult.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Nimic nu se trimite la releu până nu activezi funcția. Setări &amp;gt; Export &amp;gt; Trimite pe telefon o ascunde din nou.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Politica de confidențialitate</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Activează</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Nu acum</value>
+  </data>
+</root>

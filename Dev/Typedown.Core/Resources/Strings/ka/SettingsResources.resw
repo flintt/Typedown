@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>როცა „იკითხე ხელახლა ჩატვირთვამდე“ გამორთულია: დისკზე არსებული ვერსია ჩაიტვირთება შეკითხვის გარეშე შეუნახავი ცვლილებების დროსაც; ისინი ინახება ასლად და ერთი გაუქმებით ბრუნდება</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>ტელეფონზე გაგზავნა</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>დოკუმენტების ტელეფონზე კითხვა Typeleaf-ის შუამავალი სერვერით: ფაილი &amp;gt; ექსპორტი &amp;gt; ტელეფონზე გაგზავნა, ჩანართისა და ფაილის მენიუები და სტატუსის ზოლი. გამორთულია: ყველა დამალულია და შუამავალ სერვერზე არაფერი იგზავნება.</value>
+  </data>
 </root>

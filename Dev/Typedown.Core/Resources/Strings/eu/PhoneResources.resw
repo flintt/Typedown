@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Telefonoan irakurtzea…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Telefonoan irakurtzea</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Itxi</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Kode berria</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>Ados</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Telefonoan, ireki irakurgailua eta eskaneatu kode hau. Behin bakarrik balio du, 10 minutuz, eta minutu bat igarotakoan ezkutatu egiten da; ez atera pantaila-argazkirik eta ez partekatu.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Kodea ezkutatuta dago. Aukeratu Kode berria berriro bat erakusteko.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Oraindik ez dago telefonorik.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Telefonoak: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Telefonoa: {0}, azken konexioa: {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Kendu</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>“{0}” bidali da ({1} KB). Telefonoan, pasatu hatza behera jasotzeko.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>Kanpoan utzitako irudi lokalak (falta dira edo handiegiak dira): {0}.</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Dokumentua handiegia da: gehienez {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Tarteko zerbitzariaren tokia bete da: itxaron telefonoek bidalitakoa jaso arte, edo egun batzuk iraungi arte.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Gaur gehiegi bidali dira: saiatu berriro bihar.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>PC honek tarteko zerbitzarian duen erregistroak ez du balio jada. Hasi berriro Telefonoan irakurtzea atalean.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Tarteko zerbitzariak erantzun du: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Ezin da tarteko zerbitzarira iritsi. Egiaztatu sarea eta saiatu berriro.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Orriak ez du dokumentua garaiz errendatu.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Izengabea</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Ezin duzu eskaneatu? Erabili parekatze-kodea</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Telefonoan, aukeratu Idatzi parekatze-kodea eta idatzi beheko kodea. Behin bakarrik balio du, 10 minutuz; utzi leiho hau irekita telefonoa gehitu arte.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Telefonoa gehitu da.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Kodea gaizki idatzi da edo iraungi egin da, eta ez du balio jada. Lortu kode berri bat eta saiatu berriro.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Telefonora bidaltzen…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Hasi berriro</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Hasi berriro aukerak sarrera-ontzi berri bat irekitzen du tarteko zerbitzarian; ondoren, telefono guztiak berriro gehitu behar dira.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>PC honetako telefonoan irakurtzeko ezarpenak falta dira edo ezin dira irakurri; beraz, ezin da lehen gehitutako telefonoetara iritsi.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Telefonoa kentzea ez da amaitu; berriro saiatuko da hurrengoan bidaltzean edo Telefonoan irakurtzea irekitzean.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Ez da telefonorik batu 10 minutuan. Telefonoak erroreren bat erakutsi badu (adibidez, telefono gehiegi), konpondu han eta lortu kode berri bat.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Kodea iraungi da. Lortu kode berri bat eta saiatu berriro.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Tarteko zerbitzaria beteta dago oraingoz. Saiatu berriro geroago.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>PC honek telefono kopuru maximoa du jada. Kendu bat lehenik.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Tarteko zerbitzariak badu hau jada. Saiatu berriro.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Tarteko zerbitzariak {name} aplikazioaren bertsio berriago bat behar du. Eguneratu {name} eta saiatu berriro.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Tarteko zerbitzaria ez dago erabilgarri une honetan, edo sareko beste zerbaitek erantzun du haren ordez. Saiatu berriro geroago.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Eskaera gehiegi une honetan. Saiatu berriro {0} min barru.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Eskaera gehiegi une honetan. Itxaron pixka bat eta saiatu berriro.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Une honetan ez dago parekatze-kode librerik. Saiatu berriro une batean.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Telefonora bidaltzen ari da jada. Itxaron amaitu arte.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Bidali editatzen ari zaren dokumentua telefonora eta irakurri han, jaso ondoren konexiorik gabe ere. Dokumentuak PC honetan zifratzen dira: tarteko zerbitzariak ezin ditu irakurri.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Nola funtzionatzen du (erabiltzailearen gida)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>{0} telefonoak PC hau kendu du (telefonoan edo datuak garbituta). Ez du PC honetatik ezer jasotzen jada.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>{0} egun konektatu gabe: agian berrezarri edo desinstalatu egin da. Kendu, erabiltzen ez bada.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Ez duzu oraindik telefonoko aplikaziorik? Eskaneatu kode hau telefonoarekin, edo ireki beheko orria, Androiderako Typeleaf Markdown lortzeko.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Tarteko zerbitzaria mantentze-lanetan dago. Saiatu berriro geroago.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Tarteko zerbitzariak utzi egin dio PC honi telefonoan irakurtzeko zerbitzua emateari. Akatsa dela uste baduzu, idatzi admin@typeleaf.uk helbidera.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Bidali telefonora</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Bidali telefonora aukerak tarteko zerbitzari baten bidez igarotzen ditu zure dokumentuak: Typeleaf-ek (typeleaf.uk) kudeatzen duen doako zerbitzua da, eta ez da aplikazio honen parte.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Dokumentu bakoitza PC honetan zifratzen da irten aurretik; tarteko zerbitzariak testu zifratua soilik gordetzen du zure telefonoek jaso arte, eta ezin du irakurri. Ez dago konturik: tarteko zerbitzariak ausazko zenbaki gisa ikusten ditu PC hau eta zure telefonoak.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Doan: gehienez 2 MB dokumentuko, 5 MB aldi berean, 3 egunez gordeta, 20 dokumentu egunean. Typeleaf Pro eta Store Plus bertsioek gehiago dute.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Aktibatu arte, ez da ezer bidaltzen tarteko zerbitzarira. Konfigurazioa &amp;gt; Esportatu &amp;gt; Bidali telefonora aukeran berriro ezkuta dezakezu.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Pribatutasun-politika</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Aktibatu</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Orain ez</value>
+  </data>
+</root>

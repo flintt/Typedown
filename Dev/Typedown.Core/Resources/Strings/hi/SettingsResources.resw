@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“पुनः लोड करने से पहले पूछें” बंद होने पर: बिना सहेजे बदलाव होने पर भी बिना पूछे डिस्क का संस्करण लोड होता है; बदलाव प्रति के रूप में रखे जाते हैं और एक बार पूर्ववत करने से लौट आते हैं</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>फ़ोन पर भेजें</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Typeleaf के रिले सर्वर के माध्यम से अपने फ़ोन पर दस्तावेज़ पढ़ें: फ़ाइल &amp;gt; निर्यात करें &amp;gt; फ़ोन पर भेजें, टैब और फ़ाइल मेनू, और स्टेटस बार। बंद: सब छिपा रहता है, और रिले सर्वर को कुछ नहीं भेजा जाता।</value>
+  </data>
 </root>

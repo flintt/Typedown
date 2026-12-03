@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Lezen op telefoon…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Lezen op telefoon</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Nieuwe code</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Open op de telefoon de leesapp en scan deze code. Hij werkt één keer, 10 minuten lang, en verdwijnt na een minuut; maak er geen schermafbeelding van en deel hem niet.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>De code is verborgen. Kies Nieuwe code om er weer een te tonen.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Nog geen telefoons.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Telefoons: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Telefoon {0}, laatst gezien {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>‘{0}’ verstuurd ({1} KB). Trek op de telefoon naar beneden om het te ontvangen.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} lokale afbeeldingen zijn weggelaten (ontbreken of te groot).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Het document is te groot: hoogstens {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>De ruimte op de relay is vol: wacht tot de telefoons het verstuurde hebben opgehaald, of een paar dagen tot het verloopt.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Vandaag te veel verstuurd: probeer het morgen opnieuw.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>De registratie van deze pc bij de relay is niet meer geldig. Begin opnieuw bij Lezen op telefoon.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>De relay antwoordde: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>De relay is niet bereikbaar. Controleer het netwerk en probeer het opnieuw.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>De pagina heeft het document niet op tijd weergegeven.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Naamloos</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Kun je niet scannen? Gebruik een koppelcode</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Kies op de telefoon ‘Koppelcode invoeren’ en typ de code hieronder. Hij werkt één keer, 10 minuten lang; houd dit venster open tot de telefoon is toegevoegd.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>De telefoon is toegevoegd.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>De code is verkeerd getypt of verlopen en werkt niet meer. Vraag een nieuwe code aan en probeer het opnieuw.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Verzenden naar de telefoon…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Opnieuw beginnen</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>‘Opnieuw beginnen’ opent een nieuwe inbox op de relay; daarna moet elke telefoon opnieuw worden toegevoegd.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>De instellingen voor lezen op de telefoon ontbreken op deze pc of zijn onleesbaar, dus de eerder toegevoegde telefoons zijn niet meer bereikbaar.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Het verwijderen van de telefoon is niet voltooid; het wordt opnieuw geprobeerd wanneer u de volgende keer verstuurt of Lezen op telefoon opent.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Binnen 10 minuten is geen telefoon toegevoegd. Als de telefoon een fout toonde (bijvoorbeeld te veel telefoons), los die daar op en vraag een nieuwe code.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>De code is verlopen. Vraag een nieuwe code en probeer het opnieuw.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>De relay is op dit moment vol. Probeer het later opnieuw.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Deze pc heeft al het maximale aantal telefoons. Verwijder er eerst een.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>De relay heeft dit al. Probeer het opnieuw.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>De relay heeft een nieuwere versie van {name} nodig. Werk {name} bij en probeer het opnieuw.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>De relay is nu niet beschikbaar, of iets anders in het netwerk antwoordde in zijn plaats. Probeer het later opnieuw.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Zojuist te veel verzoeken. Probeer het over {0} min. opnieuw.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Zojuist te veel verzoeken. Wacht even en probeer het opnieuw.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Er is nu geen koppelcode vrij. Probeer het zo meteen opnieuw.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Er wordt al naar de telefoon verstuurd. Wacht tot dat klaar is.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Stuur het document dat je bewerkt naar je telefoon en lees het daar, na ontvangst ook offline. Documenten worden op deze pc versleuteld: de relayserver kan ze niet lezen.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Hoe het werkt (gebruikershandleiding)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Telefoon {0} heeft deze pc verwijderd (op de telefoon of door de gegevens te wissen). Hij ontvangt niets meer van deze pc.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Al {0} dagen niet gezien: misschien gereset of verwijderd. Verwijder hem als hij niet meer wordt gebruikt.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Nog geen app op je telefoon? Scan deze code met je telefoon of open de pagina hieronder om Typeleaf Markdown voor Android te krijgen.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>De doorgeefdienst is in onderhoud. Probeer het later opnieuw.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>De doorgeefdienst bedient het lezen op de telefoon voor deze pc niet meer. Denk je dat dit een vergissing is, schrijf dan naar admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Naar telefoon sturen</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Naar telefoon sturen stuurt je documenten via een relay: een gratis dienst van Typeleaf (typeleaf.uk), die geen deel uitmaakt van deze app.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Elk document wordt op deze pc versleuteld voordat het vertrekt; de relay bewaart alleen de versleutelde tekst tot je telefoons die hebben opgehaald, en kan hem niet lezen. Er is geen account: de relay ziet deze pc en je telefoons alleen als willekeurige nummers.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Gratis: tot 2 MB per document, 5 MB tegelijk, 3 dagen bewaard, 20 documenten per dag. Typeleaf Pro en Store Plus bieden meer.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Er wordt niets naar de relay gestuurd totdat je het inschakelt. Via Instellingen &amp;gt; Exporteren &amp;gt; Naar telefoon sturen verberg je het weer.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Privacybeleid</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Inschakelen</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Niet nu</value>
+  </data>
+</root>

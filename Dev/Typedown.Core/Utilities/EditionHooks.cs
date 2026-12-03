@@ -18,6 +18,12 @@ namespace Typedown.Core.Utilities
         private static string editorCss = "";
 
         /// <summary>
+        /// The name of a theme an edition ships, by the theme's id, in the interface's language; null for any other theme
+        /// (its file's own name). The files keep one plain name, so a custom theme copied from one still reads as written.
+        /// </summary>
+        public static Func<string, string> ThemeName { get; set; }
+
+        /// <summary>
         /// CSS the editor page applies after the theme's and before the user's own (Settings > Editor), so a user's rule
         /// still has the last word. HTML and PDF exports carry it too, as they carry the other two.
         /// </summary>
@@ -96,6 +102,32 @@ namespace Typedown.Core.Utilities
                 shortcuts.RemoveAll(s => s.Name == shortcut.Name);
                 shortcuts.Add(shortcut);
             }
+        }
+
+        /// <summary>The document a menu is open on: a tab's (FilePath null for one not saved yet) or a file row's in the side
+        /// bar (Tab null).</summary>
+        public sealed record DocumentMenuTarget(string FilePath, Models.DocumentTab Tab);
+
+        private static readonly List<Func<AppViewModel, DocumentMenuTarget, IEnumerable<MenuFlyoutItemBase>>> documentMenu = new();
+
+        /// <summary>An edition's entries in a document's own menus: a tab's right-click menu and a file's in the side bar
+        /// (Typeleaf: Send to phone). Made afresh each time a menu opens.</summary>
+        public static void AddDocumentMenuItems(Func<AppViewModel, DocumentMenuTarget, IEnumerable<MenuFlyoutItemBase>> build)
+        {
+            lock (documentMenu) documentMenu.Add(build);
+        }
+
+        internal static IReadOnlyList<MenuFlyoutItemBase> DocumentMenuItems(AppViewModel viewModel, DocumentMenuTarget target)
+        {
+            List<Func<AppViewModel, DocumentMenuTarget, IEnumerable<MenuFlyoutItemBase>>> builders;
+            lock (documentMenu) builders = documentMenu.ToList();
+            var items = new List<MenuFlyoutItemBase>();
+            foreach (var build in builders)
+            {
+                try { items.AddRange(build(viewModel, target) ?? Enumerable.Empty<MenuFlyoutItemBase>()); }
+                catch (Exception ex) { Log.WriteLocal("EditionMenu", ex.ToString()); }
+            }
+            return items;
         }
 
         public static void AddFolderMenuItems(Func<AppViewModel, string, IEnumerable<MenuFlyoutItemBase>> build)

@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Ja “Jautāt pirms pārlādes” ir izslēgts: diska versija tiek ielādēta bez jautājuma arī ar nesaglabātām izmaiņām; tās tiek saglabātas kā kopija un atgūstamas ar vienu atsaukšanu</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Sūtīt uz tālruni</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Lasiet dokumentus tālrunī, izmantojot Typeleaf starpniekserveri: Fails &amp;gt; Eksportēt &amp;gt; Sūtīt uz tālruni, cilnes un faila izvēlnes un statusa josla. Izslēgts: viss paslēpts, un uz starpniekserveri nekas netiek sūtīts.</value>
+  </data>
 </root>

@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Skaitymas telefone…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Skaitymas telefone</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Uždaryti</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Naujas kodas</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>Gerai</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Telefone atidarykite skaitytuvą ir nuskaitykite šį kodą. Jis veikia vieną kartą, 10 minučių, ir po minutės pasislepia; nedarykite jo ekrano kopijos ir niekam nesiųskite.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Kodas paslėptas. Pasirinkite „Naujas kodas“, kad vėl būtų parodytas.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Telefonų dar nėra.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Telefonai: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Telefonas {0}, paskutinį kartą matytas {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Pašalinti</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Išsiųsta „{0}“ ({1} KB). Telefone patraukite žemyn, kad gautumėte.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>Praleista vietinių paveikslėlių: {0} (nerasti arba per dideli).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Dokumentas per didelis: daugiausia {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Tarpinio serverio vieta išnaudota: palaukite, kol telefonai pasiims, kas išsiųsta, arba kelias dienas, kol baigsis galiojimas.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Šiandien išsiųsta per daug: bandykite rytoj.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Šio kompiuterio registracija tarpiniame serveryje nebegalioja. Pradėkite iš naujo lange „Skaitymas telefone“.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Tarpinis serveris atsakė: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Nepavyksta pasiekti tarpinio serverio. Patikrinkite tinklą ir bandykite dar kartą.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Puslapis laiku neatvaizdavo dokumento.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Be pavadinimo</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Nepavyksta nuskaityti? Naudokite susiejimo kodą</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Telefone pasirinkite „Įvesti susiejimo kodą“ ir įrašykite toliau pateiktą kodą. Jis veikia vieną kartą, 10 minučių; neuždarykite šio lango, kol telefonas bus pridėtas.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Telefonas pridėtas.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Kodas įvestas neteisingai arba nebegalioja, todėl jo nebegalima naudoti. Gaukite naują kodą ir bandykite dar kartą.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Siunčiama į telefoną…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Pradėti iš naujo</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Pradėjus iš naujo, tarpiniame serveryje sukuriama nauja pašto dėžutė; tada visus telefonus reikia pridėti iš naujo.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Šiame kompiuteryje trūksta skaitymo telefone nustatymų arba jų nepavyksta perskaityti, todėl anksčiau pridėtų telefonų nebegalima pasiekti.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Telefono pašalinimas nebaigtas; bus bandoma dar kartą, kai kitą kartą siųsite arba atidarysite „Skaitymas telefone“.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Per 10 minučių neprisijungė joks telefonas. Jei telefone buvo parodyta klaida (pavyzdžiui, per daug telefonų), išspręskite ją ten ir gaukite naują kodą.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Kodo galiojimas baigėsi. Gaukite naują kodą ir bandykite dar kartą.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Tarpinis serveris šiuo metu pilnas. Bandykite vėliau.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Šis kompiuteris jau turi didžiausią leistiną telefonų skaičių. Pirmiausia pašalinkite vieną.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Tarpiniame serveryje tai jau yra. Bandykite dar kartą.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Tarpiniam serveriui reikia naujesnės {name} versijos. Atnaujinkite {name} ir bandykite dar kartą.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Tarpinis serveris šiuo metu nepasiekiamas arba vietoj jo tinkle atsakė kažkas kita. Bandykite vėliau.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Ką tik buvo per daug užklausų. Bandykite po {0} min.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Ką tik buvo per daug užklausų. Šiek tiek palaukite ir bandykite dar kartą.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Šiuo metu nėra laisvo susiejimo kodo. Bandykite po akimirkos.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Jau siunčiama į telefoną. Palaukite, kol baigsis.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Nusiųskite redaguojamą dokumentą į telefoną ir skaitykite jį ten – gavus, net ir be interneto. Dokumentai šifruojami šiame kompiuteryje: tarpinis serveris negali jų perskaityti.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Kaip tai veikia (naudotojo vadovas)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Telefonas {0} pašalino šį kompiuterį (telefone arba išvalęs savo duomenis). Jis nebegauna nieko iš šio kompiuterio.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Nematytas {0} d.: galbūt atkurtas arba programa pašalinta. Pašalinkite jį, jei nebenaudojamas.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Dar neturite telefono programėlės? Nuskaitykite šį kodą telefonu arba atidarykite toliau nurodytą puslapį, kad gautumėte Typeleaf Markdown, skirtą Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Tarpinis serveris šiuo metu prižiūrimas. Bandykite vėliau.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Tarpinis serveris nustojo aptarnauti šio kompiuterio skaitymą telefone. Jei manote, kad tai klaida, rašykite adresu admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Siųsti į telefoną</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Funkcija „Siųsti į telefoną“ perduoda jūsų dokumentus per tarpinį serverį: tai nemokama Typeleaf (typeleaf.uk) teikiama paslauga, kuri nėra šios programos dalis.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Kiekvienas dokumentas užšifruojamas šiame kompiuteryje prieš išsiunčiant; tarpinis serveris saugo tik užšifruotus duomenis, kol juos pasiims jūsų telefonai, ir negali jų perskaityti. Paskyros nereikia: tarpinis serveris šį kompiuterį ir jūsų telefonus mato kaip atsitiktinius skaičius.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Nemokamai: iki 2 MB vienam dokumentui, 5 MB vienu metu, saugoma 3 dienas, 20 dokumentų per dieną. Typeleaf Pro ir Store Plus leidžia daugiau.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Kol neįjungsite, į tarpinį serverį niekas nesiunčiama. Nustatymai &amp;gt; Eksportuoti &amp;gt; Siųsti į telefoną vėl tai paslepia.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Privatumo politika</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Įjungti</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Ne dabar</value>
+  </data>
+</root>

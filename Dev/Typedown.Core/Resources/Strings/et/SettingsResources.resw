@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Kui „Küsi enne uuesti laadimist“ on väljas: kettal olev versioon laaditakse küsimata ka salvestamata muudatuste korral; need jäetakse koopiana alles ja saab ühe tagasivõtmisega tagasi</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Saada telefoni</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Lugege dokumente telefonis Typeleafi vahendusserveri kaudu: Fail &amp;gt; Ekspordi &amp;gt; Saada telefoni, vahekaardi- ja failimenüüd ning olekuriba. Väljas: kõik on peidetud ja vahendusserverisse ei saadeta midagi.</value>
+  </data>
 </root>

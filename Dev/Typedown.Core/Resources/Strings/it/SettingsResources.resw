@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Con «Chiedi prima di ricaricare» disattivato: la versione su disco viene caricata senza chiedere anche con modifiche non salvate, che restano come copia e si recuperano con un annulla</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Invia al telefono</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Leggi i documenti sul telefono tramite il relay di Typeleaf: File &amp;gt; Esporta &amp;gt; Invia al telefono, i menu della scheda e del file e la barra di stato. Disattivato: tutto nascosto e nulla inviato al relay.</value>
+  </data>
 </root>

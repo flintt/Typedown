@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Meta “Staqsi qabel ma terġa' tagħbi” ikun mitfi: il-verżjoni tad-diska titgħabba mingħajr mistoqsija anke b’tibdiliet mhux salvati; dawn jinżammu bħala kopja u jerġgħu lura b’undo wieħed</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Ibgħat lill-mowbajl</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Aqra d-dokumenti fuq il-mowbajl tiegħek permezz tar-relay ta' Typeleaf: Fajl &amp;gt; Esporta &amp;gt; Ibgħat lill-mowbajl, il-menus tat-tabs u tal-fajls u l-istatus bar. Mitfi: kollha moħbija, u xejn ma jintbagħat lir-relay.</value>
+  </data>
 </root>

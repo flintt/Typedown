@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Когда «Спрашивать перед перезагрузкой» выключено: версия с диска загружается без вопроса даже при несохранённых изменениях; они сохраняются как копия и возвращаются одной отменой</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Отправить на телефон</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Чтение документов на телефоне через ретранслятор Typeleaf: Файл &amp;gt; Экспорт &amp;gt; Отправить на телефон, меню вкладки и файла, строка состояния. Выключено: всё скрыто, и на ретранслятор ничего не отправляется.</value>
+  </data>
 </root>

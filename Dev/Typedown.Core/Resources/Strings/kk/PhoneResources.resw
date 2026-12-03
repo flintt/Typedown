@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Телефоннан оқу…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Телефоннан оқу</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Жабу</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Жаңа код</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>Жарайды</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Телефонда оқу қолданбасын ашып, осы кодты сканерлеңіз. Ол бір рет, 10 минут ішінде жарамды және бір минуттан кейін жасырылады; оның скриншотын түсірмеңіз және ешкімге бермеңіз.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Код жасырылды. Қайта көрсету үшін «Жаңа код» түймесін таңдаңыз.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Әзірге телефон жоқ.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Телефондар: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Телефон {0}, соңғы рет көрінген: {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Жою</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>«{0}» жіберілді ({1} КБ). Алу үшін телефонда төмен қарай тартыңыз.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} жергілікті сурет қосылмады (жоқ немесе тым үлкен).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Құжат тым үлкен: ең көбі {0} МБ.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Аралық сервердегі орын таусылды: телефондар жіберілгенді алғанша немесе мерзімі өткенше бірнеше күн күтіңіз.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Бүгін тым көп жіберілді: ертең қайталап көріңіз.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Бұл компьютердің аралық сервердегі тіркелуі енді жарамсыз. «Телефоннан оқу» бөлімінде қайта бастаңыз.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Аралық сервер жауабы: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Аралық серверге қосылу мүмкін емес. Желіні тексеріп, қайталап көріңіз.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Бет құжатты уақытында көрсете алмады.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Атаусыз</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Сканерлей алмайсыз ба? Жұптау кодын пайдаланыңыз</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Телефонда «Жұптау кодын енгізу» тармағын таңдап, төмендегі кодты теріңіз. Ол бір рет, 10 минут ішінде жарамды; телефон қосылғанша осы терезені жаппаңыз.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Телефон қосылды.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Код қате терілді немесе мерзімі өтті, сондықтан енді жарамсыз. Жаңа код алып, қайталап көріңіз.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Телефонға жіберілуде…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Қайта бастау</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>«Қайта бастау» аралық серверде жаңа кіріс жәшігін ашады; содан кейін әр телефонды қайта қосу керек.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Бұл компьютердегі телефоннан оқу баптаулары жоқ немесе оқылмайды, сондықтан бұрын қосылған телефондарға енді қол жеткізу мүмкін емес.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Телефонды жою аяқталмады; келесі жіберу кезінде немесе «Телефоннан оқу» ашылғанда қайта әрекет жасалады.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>10 минут ішінде ешбір телефон қосылмады. Егер телефонда қате шықса (мысалы, телефон тым көп), оны сол жерде шешіп, жаңа код алыңыз.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Кодтың мерзімі өтті. Жаңа код алып, қайталап көріңіз.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Аралық сервер қазір толы. Кейінірек қайталап көріңіз.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Бұл компьютерде телефондар саны шегіне жетті. Алдымен біреуін жойыңыз.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Бұл аралық серверде бар. Қайталап көріңіз.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Аралық серверге {name} бағдарламасының жаңарақ нұсқасы қажет. {name} бағдарламасын жаңартып, қайталап көріңіз.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Аралық сервер қазір қолжетімсіз немесе желіде оның орнына басқа бірдеңе жауап берді. Кейінірек қайталап көріңіз.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Жаңа ғана тым көп сұрау жіберілді. {0} минуттан кейін қайталап көріңіз.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Жаңа ғана тым көп сұрау жіберілді. Біраз күтіп, қайталап көріңіз.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Қазір бос жұптау коды жоқ. Сәлден кейін қайталап көріңіз.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Телефонға жіберу жүріп жатыр. Аяқталғанын күтіңіз.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Өңделіп жатқан құжатты телефонға жіберіп, сонда оқыңыз; алынғаннан кейін интернетсіз де оқуға болады. Құжаттар осы компьютерде шифрланады: аралық сервер оларды оқи алмайды.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Қалай жұмыс істейді (пайдаланушы нұсқаулығы)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>{0} телефоны бұл компьютерді жойды (телефонда немесе деректерін тазалау арқылы). Ол енді бұл компьютерден ештеңе алмайды.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>{0} күн бойы көрінбеді: қалпына келтірілген немесе жойылған болуы мүмкін. Енді пайдаланылмаса, жойыңыз.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Телефон қолданбасы әлі жоқ па? Android үшін Typeleaf Markdown алу үшін осы кодты телефонмен сканерлеңіз немесе төмендегі бетті ашыңыз.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Аралық серверде техникалық қызмет көрсетілуде. Кейінірек қайталап көріңіз.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Аралық сервер бұл компьютердің телефоннан оқу қызметін тоқтатты. Егер бұл қате деп ойласаңыз, admin@typeleaf.uk мекенжайына жазыңыз.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Телефонға жіберу</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>«Телефонға жіберу» құжаттарыңызды аралық сервер арқылы өткізеді: бұл Typeleaf (typeleaf.uk) ұсынатын тегін қызмет, осы қолданбаның бөлігі емес.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Әр құжат шықпас бұрын осы компьютерде шифрланады; аралық сервер телефондарыңыз алғанша тек шифрланған мәтінді сақтайды және оны оқи алмайды. Тіркелгі қажет емес: аралық сервер бұл компьютер мен телефондарыңызды кездейсоқ сандар ретінде ғана көреді.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Тегін: бір құжатқа 2 МБ-қа дейін, бір уақытта 5 МБ, 3 күн сақталады, күніне 20 құжат. Typeleaf Pro мен Store Plus-та көбірек.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Қоспайынша аралық серверге ештеңе жіберілмейді. Параметрлер &amp;gt; Экспорттау &amp;gt; Телефонға жіберу арқылы оны қайта жасыруға болады.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Құпиялылық саясаты</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Қосу</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Қазір емес</value>
+  </data>
+</root>

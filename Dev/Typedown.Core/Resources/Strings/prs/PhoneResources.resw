@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>خواندن در تلفن…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>خواندن در تلفن</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>کد جدید</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>خوب</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>در تلفن، برنامهٔ خواندن را باز کنید و این کد را اسکن کنید. این کد فقط یک بار و برای ۱۰ دقیقه کار می‌کند و پس از یک دقیقه پنهان می‌شود؛ از آن عکس صفحه نگیرید و آن را با کسی شریک نسازید.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>کد پنهان شده است. برای نمایش دوباره، «کد جدید» را انتخاب کنید.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>هنوز هیچ تلفنی نیست.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>تلفن‌ها: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>تلفن {0}، آخرین بار دیده شده {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>«{0}» ({1} KB) ارسال شد. برای دریافت آن، در تلفن صفحه را به پایین بکشید.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} تصویر محلی جا ماند (پیدا نشد یا بیش از حد بزرگ بود).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>سند بیش از حد بزرگ است: حداکثر {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>فضای رله پر شده است: صبر کنید تا تلفن‌ها آنچه را ارسال شده دریافت کنند، یا چند روز تا مدت آن تمام شود.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>امروز بیش از حد ارسال شده است: فردا دوباره کوشش کنید.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>ثبت این کمپیوتر در رله دیگر معتبر نیست. در «خواندن در تلفن» از نو شروع کنید.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>رله پاسخ داد: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>دسترسی به رله ممکن نیست. شبکه را بررسی کنید و دوباره کوشش کنید.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>صفحه سند را به موقع نمایش نداد.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>بی‌عنوان</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>نمی‌توانید اسکن کنید؟ از کد جفت‌سازی استفاده کنید</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>در تلفن، «وارد کردن کد جفت‌سازی» را انتخاب کنید و کد زیر را تایپ کنید. این کد فقط یک بار و برای ۱۰ دقیقه کار می‌کند؛ تا افزوده شدن تلفن این پنجره را باز نگه دارید.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>تلفن افزوده شد.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>کد اشتباه تایپ شده یا منقضی شده است، پس دیگر کار نمی‌کند. یک کد جدید بگیرید و دوباره کوشش کنید.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>در حال ارسال به تلفن…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>شروع دوباره</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>«شروع دوباره» یک صندوق دریافت جدید در رله باز می‌کند؛ پس از آن هر تلفن باید دوباره افزوده شود.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>تنظیمات خواندن در تلفن در این کمپیوتر گم شده یا خوانده نمی‌شود، بنابراین دیگر به تلفن‌هایی که قبلاً افزوده شده بودند دسترسی ندارد.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>حذف تلفن تمام نشده است؛ دفعهٔ بعد که ارسال می‌کنید یا «خواندن در تلفن» را باز می‌کنید، دوباره کوشش می‌شود.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>هیچ تلفنی در ۱۰ دقیقه وصل نشد. اگر تلفن خطایی نشان داد (مثلاً تلفن‌های بیش از حد)، همان‌جا آن را حل کنید و یک کد جدید بگیرید.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>کد منقضی شده است. یک کد جدید بگیرید و دوباره کوشش کنید.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>رله فعلاً پر است. بعداً دوباره کوشش کنید.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>این کمپیوتر به حداکثر تعداد تلفن رسیده است. اول یکی را حذف کنید.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>رله این را از قبل دارد. دوباره کوشش کنید.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>رله به نسخهٔ جدیدتر {name} نیاز دارد. {name} را به‌روز کنید و دوباره کوشش کنید.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>رله در حال حاضر در دسترس نیست، یا چیزی در شبکه به جای آن پاسخ داد. بعداً دوباره کوشش کنید.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>همین حالا درخواست‌ها بیش از حد بود. {0} دقیقه بعد دوباره کوشش کنید.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>همین حالا درخواست‌ها بیش از حد بود. کمی صبر کنید و دوباره کوشش کنید.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>در حال حاضر هیچ کد جفت‌سازی آزاد نیست. لحظه‌ای بعد دوباره کوشش کنید.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>ارسال به تلفن در جریان است. صبر کنید تا تمام شود.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>سندی را که ویرایش می‌کنید به تلفن خود بفرستید و آنجا بخوانید؛ پس از دریافت، بدون انترنت هم. اسناد در همین کمپیوتر رمزگذاری می‌شوند: رله نمی‌تواند آن‌ها را بخواند.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>چگونه کار می‌کند (رهنمای کاربر)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>تلفن {0} این کمپیوتر را حذف کرده است (در خود تلفن، یا با پاک کردن داده‌هایش). دیگر از این کمپیوتر چیزی دریافت نمی‌کند.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>{0} روز است که دیده نشده: شاید بازنشانی یا حذف نصب شده باشد. اگر دیگر استفاده نمی‌شود، آن را حذف کنید.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>هنوز برنامهٔ تلفن را ندارید؟ برای دریافت Typeleaf Markdown برای Android، این کد را با تلفن خود اسکن کنید یا صفحهٔ زیر را باز کنید.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>رله در حال ترمیم است. لطفاً بعداً دوباره کوشش کنید.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>رله ارائهٔ خدمت خواندن در تلفن را برای این کمپیوتر متوقف کرده است. اگر فکر می‌کنید اشتباهی رخ داده، به admin@typeleaf.uk بنویسید.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>ارسال به تلفن</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>«ارسال به تلفن» اسناد شما را از طریق یک رله می‌فرستد: خدمتی رایگان که Typeleaf (typeleaf.uk) آن را اداره می‌کند و بخشی از این برنامه نیست.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>هر سند پیش از خروج در همین کمپیوتر رمزگذاری می‌شود؛ رله فقط متن رمزگذاری‌شده را تا وقتی تلفن‌های شما آن را بگیرند نگه می‌دارد و نمی‌تواند آن را بخواند. هیچ حسابی لازم نیست: رله این کمپیوتر و تلفن‌های شما را فقط به شکل شماره‌های تصادفی می‌بیند.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>رایگان: تا ۲ MB برای هر سند، ۵ MB در یک زمان، نگهداری ۳ روزه، ۲۰ سند در روز. Typeleaf Pro و Store Plus سهمیهٔ بیشتری دارند.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>تا وقتی آن را روشن نکنید، هیچ چیزی به رله فرستاده نمی‌شود. تنظیمات &amp;gt; صادرات &amp;gt; ارسال به تلفن آن را دوباره پنهان می‌کند.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>سیاست حریم خصوصی</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>روشن کردن</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>حالا نه</value>
+  </data>
+</root>

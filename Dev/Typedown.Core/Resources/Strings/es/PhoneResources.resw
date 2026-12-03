@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Lectura en el teléfono…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Lectura en el teléfono</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Código nuevo</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>En el teléfono, abre la aplicación de lectura y escanea este código. Funciona una sola vez, durante 10 minutos, y se oculta al cabo de un minuto; no le hagas captura ni lo compartas.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>El código está oculto. Elige Código nuevo para mostrar otro.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Todavía no hay teléfonos.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Teléfonos: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Teléfono {0}, visto por última vez {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Se envió «{0}» ({1} KB). Desliza hacia abajo en el teléfono para recibirlo.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>Se omitieron {0} imágenes locales (no se encontraron o son demasiado grandes).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>El documento es demasiado grande: como máximo {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>El espacio del relé está lleno: espera a que los teléfonos reciban lo enviado o a que caduque en unos días.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Demasiados envíos hoy: inténtalo de nuevo mañana.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>El registro de este PC en el relé ya no es válido. Empieza de nuevo en Lectura en el teléfono.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>El relé respondió: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>No se puede contactar con el relé. Comprueba la red e inténtalo de nuevo.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>La página no mostró el documento a tiempo.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Sin título</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>¿No puedes escanear? Usa un código de vinculación</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>En el teléfono, elige «Introducir código de vinculación» y escribe el código de abajo. Sirve una vez, durante 10 minutos; deja esta ventana abierta hasta que se añada el teléfono.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Se ha añadido el teléfono.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>El código se escribió mal o ha caducado, así que ya no sirve. Obtén un código nuevo e inténtalo de nuevo.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Enviando al teléfono…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Empezar de nuevo</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>«Empezar de nuevo» abre una bandeja de entrada nueva en el relé; después habrá que añadir de nuevo cada teléfono.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>La configuración de lectura en el teléfono de este PC falta o no se puede leer, así que ya no puede llegar a los teléfonos añadidos antes.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>No se terminó de quitar el teléfono; se volverá a intentar la próxima vez que envíes o abras Lectura en el teléfono.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Ningún teléfono se unió en 10 minutos. Si el teléfono mostró un error (demasiados teléfonos, por ejemplo), resuélvelo allí y pide un código nuevo.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>El código ha caducado. Pide un código nuevo y vuelve a intentarlo.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>El relé está lleno por ahora. Vuelve a intentarlo más tarde.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Este PC ya tiene todos los teléfonos que admite. Quita uno primero.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>El relé ya tiene esto. Vuelve a intentarlo.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>El relé necesita una versión más reciente de {name}. Actualiza {name} y vuelve a intentarlo.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>El relé no está disponible ahora mismo, o algo de la red respondió en su lugar. Vuelve a intentarlo más tarde.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Demasiadas solicitudes ahora mismo. Vuelve a intentarlo dentro de {0} min.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Demasiadas solicitudes ahora mismo. Espera un rato y vuelve a intentarlo.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>No hay ningún código de emparejamiento libre ahora mismo. Vuelve a intentarlo en un momento.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Ya se está enviando al teléfono. Espera a que termine.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Envía el documento que estás editando a tu teléfono y léelo allí, sin conexión una vez recibido. Los documentos se cifran en este PC: el servidor de retransmisión no puede leerlos.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Cómo funciona (guía de usuario)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>El teléfono {0} ha quitado este PC (en el teléfono o borrando sus datos). Ya no recibe nada de este PC.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Sin conexión desde hace {0} días: quizá se restableció o desinstaló. Quítalo si ya no se usa.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>¿Aún no tienes la app en el teléfono? Escanea este código con el teléfono o abre la página de abajo para obtener Typeleaf Markdown para Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>El servicio de retransmisión está en mantenimiento. Inténtalo más tarde.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>El servicio de retransmisión ha dejado de atender la lectura en el teléfono de este PC. Si crees que es un error, escribe a admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Enviar al teléfono</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Enviar al teléfono hace pasar tus documentos por un relé: un servicio gratuito de Typeleaf (typeleaf.uk) que no forma parte de esta aplicación.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Cada documento se cifra en este PC antes de salir; el relé solo guarda el texto cifrado hasta que tus teléfonos lo reciben, y no puede leerlo. No hay cuenta: el relé solo ve este PC y tus teléfonos como números aleatorios.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Gratis: hasta 2 MB por documento, 5 MB a la vez, se guardan 3 días, 20 documentos al día. Typeleaf Pro y Store Plus ofrecen más.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>No se envía nada al relé hasta que lo actives. En Configuración &amp;gt; Exportar &amp;gt; Enviar al teléfono puedes volver a ocultarlo.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Política de privacidad</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Activar</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Ahora no</value>
+  </data>
+</root>

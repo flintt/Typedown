@@ -1,0 +1,296 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json.Nodes;
+
+namespace Typedown.MobileProtocol;
+
+public sealed class RelayException(HttpStatusCode status, string code, JsonObject? detail) : Exception($"{(int)status} {code}")
+{
+    public HttpStatusCode Status { get; } = status;
+    /// <summary>The relay's error code (protocol §9): file_too_large, quota_exceeded, rate_limited, unauthorized, revoked,
+    /// unavailable, …; http_NNN when the answer had none, unexpected_response when a success was not the relay's.</summary>
+    public string Code { get; } = code;
+    public JsonObject? Detail { get; } = detail;
+
+    public const string Unexpected = "unexpected_response";
+}
+
+/// <summary>A pairing by code whose key bundle went to the slot but whose phone did not join in time: the phone may have
+/// failed to redeem it (too many phones, say), which the PC cannot see.</summary>
+public sealed class PhoneNotJoinedException() : Exception("no phone joined in time");
+
+public sealed record RelayDevice(string Device, string Kind, string Added, string Seen, bool Revoked);
+
+/// <summary>The PC's side of the Typeleaf relay (Tools/Relay, protocol §9). Typeleaf only: leave this file out when the
+/// protocol library goes to Typedown, which uses the user's own storage instead.</summary>
+public sealed class RelayClient(HttpClient http, Uri baseUri)
+{
+    public Uri BaseUri { get; } = baseUri;
+    public static readonly Uri DefaultUri = new("https://send.typeleaf.uk/");
+
+    Uri Inbox(string inbox, string rest = "") => new(BaseUri, $"v1/inboxes/{inbox}{rest}");
+
+    /// <summary>What every request says it comes from (X-Typeleaf-Client, "pc/1.4.5.0"): the relay's least-version switch
+    /// and the admin page's counts go by it. Set once by the app.</summary>
+    public static string? ClientTag { get; set; }
+
+    static void Tag(HttpRequestMessage request)
+    {
+        if (ClientTag != null) request.Headers.TryAddWithoutValidation("X-Typeleaf-Client", ClientTag);
+    }
+
+    /// <summary>
+    /// Inboxes (and "pair" for the pairing slots) the relay asked to wait (429), until when: asked nothing meanwhile, the
+    /// refusal answered here - a client stuck in a loop stops at the first refusal, and the relay counts every request,
+    /// refused or not. Removing is still sent. Shared by every client of the process; in memory only.
+    /// </summary>
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<string, DateTimeOffset> holds = new();
+
+    static string HoldKey(Uri uri) =>
+        System.Text.RegularExpressions.Regex.Match(uri.AbsolutePath, "/v1/inboxes/([a-z2-7]{26})") is { Success: true } m ? m.Groups[1].Value : "pair";
+
+    /// <summary>The wait a 429 asked for: retry_after in seconds, "tomorrow" (the relay's day ends at UTC midnight), else
+    /// the Retry-After header, else a minute.</summary>
+    public static TimeSpan RetryAfter(JsonObject? body, HttpResponseMessage? response = null)
+    {
+        if (body?["retry_after"] is JsonValue v)
+        {
+            if (v.TryGetValue<long>(out var seconds)) return TimeSpan.FromSeconds(seconds);
+            if (v.TryGetValue<string>(out var word) && word == "tomorrow") return DateTimeOffset.UtcNow.Date.AddDays(1) - DateTimeOffset.UtcNow.UtcDateTime;
+        }
+        return response?.Headers.RetryAfter?.Delta ?? TimeSpan.FromMinutes(1);
+    }
+
+    /// <summary>The shorter of a pause and the time left, at least half a second.</summary>
+    internal static TimeSpan Min(TimeSpan pause, TimeSpan left) =>
+        left < TimeSpan.FromMilliseconds(500) ? TimeSpan.FromMilliseconds(500) : pause < left ? pause : left;
+
+    /// <summary>Throws the held refusal when the relay asked this inbox to wait and the time is not up.</summary>
+    static void CheckHold(Uri uri, HttpMethod method)
+    {
+        if (method == HttpMethod.Delete) return;
+        var key = HoldKey(uri);
+        if (!holds.TryGetValue(key, out var until)) return;
+        var left = until - DateTimeOffset.UtcNow;
+        if (left <= TimeSpan.Zero) { holds.TryRemove(key, out _); return; }
+        throw new RelayException((HttpStatusCode)429, "rate_limited", new JsonObject { ["retry_after"] = (long)Math.Ceiling(left.TotalSeconds) });
+    }
+
+    /// <summary>A 429 noted: this inbox asks nothing for that long (at most an hour; a day's limit is asked again then).</summary>
+    static void NoteHold(Uri uri, HttpResponseMessage response, JsonObject? body)
+    {
+        // Asked to wait: too many requests, or the relay under maintenance (it says how long too).
+        var maintenance = (int)response.StatusCode == 503 && body?["error"] is JsonValue e && e.TryGetValue<string>(out var code) && code == "maintenance";
+        if ((int)response.StatusCode != 429 && !maintenance) return;
+        var wait = RetryAfter(body, response);
+        if (wait < TimeSpan.FromSeconds(5)) wait = TimeSpan.FromSeconds(5);
+        if (wait > TimeSpan.FromHours(1)) wait = TimeSpan.FromHours(1);
+        holds[HoldKey(uri)] = DateTimeOffset.UtcNow + wait;
+    }
+
+    // Every answer the relay gives is a JSON object. Anything else (a proxy's or a captive portal's page, a 200 included)
+    // is not the relay's: an error with a code the app can explain, never a parse error or a field read as null.
+    async Task<JsonObject> Send(HttpMethod method, Uri uri, string? token, HttpContent? content, CancellationToken ct,
+        Action<HttpRequestMessage>? prepare = null)
+    {
+        CheckHold(uri, method);
+        using var request = new HttpRequestMessage(method, uri) { Content = content };
+        Tag(request);
+        if (token != null) request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        prepare?.Invoke(request);
+        using var response = await http.SendAsync(request, ct);
+        var body = ParseObject(await response.Content.ReadAsStringAsync(ct));
+        NoteHold(uri, response, body);
+        if (!response.IsSuccessStatusCode) throw Failure(response.StatusCode, body);
+        return body ?? throw new RelayException(response.StatusCode, RelayException.Unexpected, null);
+    }
+
+    static JsonObject? ParseObject(string text)
+    {
+        try { return JsonNode.Parse(text) as JsonObject; }
+        catch (System.Text.Json.JsonException) { return null; }
+    }
+
+    static RelayException Failure(HttpStatusCode status, JsonObject? body) =>
+        new(status, body?["error"] is JsonValue v && v.TryGetValue<string>(out var code) && code.Length > 0 ? code : $"http_{(int)status}", body);
+
+    static RelayException Unexpected() => new(HttpStatusCode.OK, RelayException.Unexpected, null);
+
+    static string Text(JsonObject o, string key) =>
+        o[key] is JsonValue v && v.TryGetValue<string>(out var s) && s.Length > 0 ? s : throw Unexpected();
+
+    static string? OptionalText(JsonObject o, string key) => o[key] is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
+
+    static JsonArray Array(JsonObject o, string key) => o[key] as JsonArray ?? throw Unexpected();
+
+    static StringContent Json(JsonObject o) => new(o.ToJsonString(), Encoding.UTF8, "application/json");
+
+    /// <summary>Opens a new inbox on the relay with this PC as its first device; returns the PC's token.</summary>
+    public async Task<string> OpenInbox(string inbox, string pcDevice, CancellationToken ct = default) =>
+        Text(await Send(HttpMethod.Post, Inbox(inbox), null, Json(new JsonObject { ["device"] = pcDevice, ["kind"] = "pc" }), ct), "token");
+
+    /// <summary>A one-time registration code for the QR code (R19).</summary>
+    public async Task<(string Code, string Expires)> NewCode(string inbox, string token, CancellationToken ct = default)
+    {
+        var r = await Send(HttpMethod.Post, Inbox(inbox, "/codes"), token, null, ct);
+        return (Text(r, "code"), OptionalText(r, "expires") ?? "");
+    }
+
+    /// <summary>Uploads a sealed object; returns its completion marker.</summary>
+    public async Task<JsonObject> Upload(string inbox, string token, string objectId, byte[] blob, CancellationToken ct = default)
+    {
+        var content = new ByteArrayContent(blob);
+        content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+        var marker = await Send(HttpMethod.Put, Inbox(inbox, "/objects/" + objectId), token, content, ct,
+            request => request.Headers.Add("X-Content-SHA256", Convert.ToHexStringLower(SHA256.HashData(blob))));
+        return OptionalText(marker, "id") != null ? marker : throw Unexpected();
+    }
+
+    /// <summary>The inbox's phones as an upload's answer lists them (relay since 2026-12-02), or null from an older relay.</summary>
+    public static IReadOnlyList<string>? Phones(JsonObject marker) =>
+        marker["phones"] is JsonArray a ? a.Select(n => n is JsonValue v && v.TryGetValue<string>(out var d) ? d : null).OfType<string>().ToList() : null;
+
+    /// <summary>Deletes an object of the inbox (the PC's own: one uploaded when no phone was left to read it).</summary>
+    public async Task DeleteObject(string inbox, string token, string objectId, CancellationToken ct = default)
+    {
+        try { await Send(HttpMethod.Delete, Inbox(inbox, "/objects/" + objectId), token, null, ct); }
+        catch (RelayException e) when (e.Status == HttpStatusCode.Gone) { }
+    }
+
+    public async Task<IReadOnlyList<JsonObject>> Objects(string inbox, string token, CancellationToken ct = default) =>
+        Array(await Send(HttpMethod.Get, Inbox(inbox, "/objects"), token, null, ct), "objects").Select(o => o as JsonObject ?? throw Unexpected()).ToList();
+
+    public async Task<IReadOnlyList<RelayDevice>> Devices(string inbox, string token, CancellationToken ct = default) =>
+        Array(await Send(HttpMethod.Get, Inbox(inbox, "/devices"), token, null, ct), "devices").Select(n =>
+        {
+            var d = n as JsonObject ?? throw Unexpected();
+            var revoked = d["revoked"] is JsonValue r && r.TryGetValue<bool>(out var b) ? b : throw Unexpected();
+            return new RelayDevice(Text(d, "device"), Text(d, "kind"), OptionalText(d, "added") ?? "", OptionalText(d, "seen") ?? "", revoked);
+        }).ToList();
+
+    public Task Revoke(string inbox, string token, string device, CancellationToken ct = default) =>
+        Send(HttpMethod.Delete, Inbox(inbox, "/devices/" + device), token, null, ct);
+
+    public Task Delete(string inbox, string token, string objectId, CancellationToken ct = default) =>
+        Send(HttpMethod.Delete, Inbox(inbox, "/objects/" + objectId), token, null, ct);
+
+    // The pairing slot of an 8-letter code (protocol §8.3; relay: POST /v1/inboxes/:inbox/pair/:slot, /v1/pair/:slot/:file).
+
+    /// <summary>Opens the slot for this PC; false when another code holds it (choose another code).</summary>
+    public async Task<bool> OpenSlot(string inbox, string token, string slot, CancellationToken ct = default)
+    {
+        try { await Send(HttpMethod.Post, Inbox(inbox, "/pair/" + slot), token, null, ct); return true; }
+        catch (RelayException e) when (e.Status == HttpStatusCode.Conflict) { return false; }
+    }
+
+    public async Task PutSlot(string slot, string file, byte[] data, string? token, CancellationToken ct = default)
+    {
+        var content = new ByteArrayContent(data);
+        content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+        await Send(HttpMethod.Put, new Uri(BaseUri, $"v1/pair/{slot}/{file}"), token, content, ct);
+    }
+
+    /// <summary>A slot's file, or null while it is not written yet. A slot gone (closed, expired) throws (410 gone).</summary>
+    public async Task<byte[]?> GetSlot(string slot, string file, CancellationToken ct = default)
+    {
+        var uri = new Uri(BaseUri, $"v1/pair/{slot}/{file}");
+        CheckHold(uri, HttpMethod.Get);
+        using var get = new HttpRequestMessage(HttpMethod.Get, uri);
+        Tag(get);
+        using var response = await http.SendAsync(get, ct);
+        if (response.StatusCode == HttpStatusCode.NotFound) return null;
+        if ((int)response.StatusCode == 429)
+        {
+            var refused = ParseObject(await response.Content.ReadAsStringAsync(ct));
+            NoteHold(uri, response, refused);
+            throw Failure(response.StatusCode, refused);
+        }
+        if (response.StatusCode == HttpStatusCode.Gone) throw new RelayException(response.StatusCode, "gone", null);
+        if (!response.IsSuccessStatusCode) throw Failure(response.StatusCode, ParseObject(await response.Content.ReadAsStringAsync(ct)));
+        // The relay sends a slot's bytes as such; a page in their place is a proxy's or a portal's, not the phone's.
+        if (response.Content.Headers.ContentType?.MediaType is { } type && type != "application/octet-stream") throw Unexpected();
+        return await response.Content.ReadAsByteArrayAsync(ct);
+    }
+
+    public async Task CloseSlot(string slot, string token, CancellationToken ct = default)
+    {
+        try { await Send(HttpMethod.Delete, new Uri(BaseUri, $"v1/pair/{slot}"), token, null, ct); }
+        catch (RelayException e) when (e.Status == HttpStatusCode.Gone) { }
+    }
+
+    /// <summary>A file of the slot, waited for: every 2 seconds until it comes or the code's time is up (each look is a
+    /// request to the relay).</summary>
+    public async Task<byte[]> WaitSlot(string slot, string file, DateTimeOffset until, CancellationToken ct = default)
+    {
+        while (true)
+        {
+            var pause = TimeSpan.FromSeconds(2);
+            try { if (await GetSlot(slot, file, ct) is { } data) return data; }
+            catch (RelayException e) when ((int)e.Status == 429) { pause = RetryAfter(e.Detail); }
+            if (DateTimeOffset.Now > until) throw new ProtocolRejectedException("pairing code expired");
+            await Task.Delay(Min(pause, until - DateTimeOffset.Now), ct);
+        }
+    }
+}
+
+/// <summary>
+/// The PC's side (B) of a handshake by 8-letter code through the relay (protocol §8.3): waits for the phone's pA, answers
+/// pB, checks cA, answers cB and the sealed key bundle (with a one-time registration code for the phone), then closes the
+/// slot once the phone has joined. Any failed check spends the code: the slot is closed and it is not tried again.
+/// </summary>
+public static class RelayPairing
+{
+    /// <summary>A new code with its slot opened; null if none was free after a few tries.</summary>
+    public static async Task<string?> NewCodeAsync(RelayClient relay, string inbox, string token, CancellationToken ct = default)
+    {
+        for (var i = 0; i < 5; i++)
+        {
+            var code = PairingCode.New();
+            if (await relay.OpenSlot(inbox, token, code[..3], ct)) return code;
+        }
+        return null;
+    }
+
+    /// <summary>Runs the PC's side to the end; the bundle's JSON from <paramref name="bundle"/> (given a fresh registration code).
+    /// Returns when the phone has redeemed that code (or the time is up: throws).</summary>
+    public static async Task RunPcAsync(RelayClient relay, string inbox, string token, string code, Func<string, JsonObject> bundle,
+        CancellationToken ct = default)
+    {
+        var (slot, secret) = PairingCode.Parse(code);
+        var until = DateTimeOffset.Now.AddMinutes(10);
+        try
+        {
+            var spake = new Spake2(Spake2.Role.B, PairingCode.W(slot, secret), Spake2.PhoneId, Spake2.PcId, PairingCode.Aad(slot));
+            var pA = await relay.WaitSlot(slot, "a", until, ct);
+            await relay.PutSlot(slot, "b", spake.Message, token, ct);
+            var keys = spake.Finish(pA);
+            var cA = await relay.WaitSlot(slot, "ca", until, ct);
+            if (!spake.CheckPeer(keys, cA)) throw new ProtocolRejectedException("wrong pairing code");
+            await relay.PutSlot(slot, "cb", spake.MyConfirmation(keys), token, ct);
+            var (registration, _) = await relay.NewCode(inbox, token, ct);
+            // The phones in the inbox now, by id: a new one is a phone not among them. Not a count - a phone removed and
+            // added again keeps the count the same (its old row comes back from revoked).
+            var before = ActivePhones(await relay.Devices(inbox, token, ct));
+            await relay.PutSlot(slot, "k", KeyBundle.Seal(keys.Ke, slot, bundle(registration)), token, ct);
+            while (true)
+            {
+                var pause = TimeSpan.FromSeconds(2);
+                try { if (ActivePhones(await relay.Devices(inbox, token, ct)).Except(before).Any()) break; }
+                catch (RelayException e) when ((int)e.Status == 429) { pause = RelayClient.RetryAfter(e.Detail); }
+                // The phone redeems the registration code itself; when the relay refuses it (too many phones), only the
+                // phone knows. All the PC can say is that none joined.
+                if (DateTimeOffset.Now > until) throw new PhoneNotJoinedException();
+                await Task.Delay(RelayClient.Min(pause, until - DateTimeOffset.Now), ct);
+            }
+        }
+        finally
+        {
+            try { await relay.CloseSlot(slot, token, CancellationToken.None); } catch (Exception) { }
+        }
+    }
+
+    static HashSet<string> ActivePhones(IEnumerable<RelayDevice> devices) =>
+        devices.Where(d => d.Kind == "phone" && !d.Revoked).Select(d => d.Device).ToHashSet();
+}

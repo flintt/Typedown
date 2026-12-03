@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>スマートフォンで読む…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>スマートフォンで読む</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>新しいコード</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>スマートフォンでリーダー アプリを開き、このコードを読み取ってください。10 分間有効で 1 回だけ使え、約 1 分後に自動で隠れます。スクリーンショットを撮ったり、他人に送ったりしないでください。</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>コードは非表示になりました。「新しいコード」を選ぶと再び表示されます。</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>まだスマートフォンが追加されていません。</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>追加済みのスマートフォン：{0} 台</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>スマートフォン {0}、最終接続：{1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>「{0}」を送信しました（{1} KB）。スマートフォンで下に引いて更新すると表示されます。</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>ローカル画像 {0} 枚を含められませんでした（見つからないか、大きすぎます）。</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>文書が大きすぎます：1 件あたり最大 {0} MB です。</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>中継サーバーの容量がいっぱいです。スマートフォンが受け取るか、数日後に期限切れになるまでお待ちください。</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>今日は送信が多すぎます。明日もう一度お試しください。</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>この PC の中継サーバーへの登録は無効になりました。「スマートフォンで読む」からやり直してください。</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>中継サーバーのエラー：{0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>中継サーバーに接続できません。ネットワークを確認して、もう一度お試しください。</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>ページが時間内に文書を描画できませんでした。</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>無題</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>スキャンできない場合はペアリングコードを使用</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>スマートフォンで「ペアリングコードを入力」を選び、下のコードを入力してください。1 回だけ、10 分間有効です。追加が終わるまでこのウィンドウを閉じないでください。</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>スマートフォンを追加しました。</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>コードの入力が間違っているか期限切れのため、無効になりました。新しいコードでやり直してください。</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>スマートフォンに送信しています…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>最初からやり直す</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>「最初からやり直す」と中継サーバーに新しい受信箱が作られ、すべてのスマートフォンを追加し直す必要があります。</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>この PC のスマートフォン閲覧の設定が見つからないか読み取れないため、これまでに追加したスマートフォンにはもう届きません。</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>スマートフォンの削除が完了していません。次に送信するか「スマートフォンで読む」を開いたときに再試行します。</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>10 分以内にスマートフォンが参加しませんでした。スマートフォンにエラー（台数が多すぎるなど）が表示された場合は、そちらで対処してから新しいコードを取得してください。</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>コードの有効期限が切れました。新しいコードを取得してもう一度お試しください。</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>中継サーバーは現在いっぱいです。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>この PC に追加できるスマートフォンの数が上限に達しています。先に 1 台削除してください。</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>中継サーバーにはすでにこれがあります。もう一度お試しください。</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>中継サーバーには新しいバージョンの {name} が必要です。{name} を更新してからもう一度お試しください。</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>中継サーバーは現在利用できないか、ネットワーク上の別の機器が代わりに応答しました。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>短時間にリクエストが多すぎます。{0} 分後にもう一度お試しください。</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>短時間にリクエストが多すぎます。しばらく待ってからもう一度お試しください。</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>現在空いているペアリングコードがありません。少し待ってからもう一度お試しください。</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>スマートフォンへ送信中です。完了するまでお待ちください。</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>編集中の文書をスマートフォンに送って読めます。受信後はオフラインでも読めます。文書はこの PC で暗号化され、中継サーバーは内容を読めません。</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>使い方（ユーザーガイド）</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>スマートフォン {0} がこの PC を削除しました（スマートフォン側の操作、またはデータの消去）。この PC からはもう受信しません。</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>{0} 日間接続がありません。リセットまたはアンインストールされた可能性があります。使わない場合は削除してください。</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>スマートフォンにまだアプリがない場合は、このコードをスマートフォンで読み取るか、下のページを開いて Android 版 Typeleaf Markdown を入手してください。</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>中継サービスはメンテナンス中です。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>中継サービスはこの PC のスマートフォン閲覧の提供を停止しました。誤りと思われる場合は admin@typeleaf.uk までご連絡ください。</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>スマートフォンに送る</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>「スマートフォンに送る」では、文書を中継サーバー経由で送ります。中継サーバーは Typeleaf が運営する無料サービス（typeleaf.uk）で、このアプリの一部ではありません。</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>文書はこの PC で暗号化されてから送信されます。中継サーバーは暗号化されたデータをスマートフォンが受け取るまで保管するだけで、内容を読むことはできません。アカウントは不要です。中継サーバーからは、この PC とスマートフォンはランダムな番号としてしか見えません。</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>無料：1 文書あたり最大 2 MB、同時に最大 5 MB、保存期間 3 日、1 日 20 文書まで。Typeleaf Pro と Store Plus ではさらに多く使えます。</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>オンにするまで、中継サーバーには何も送信されません。「設定 &amp;gt; エクスポート &amp;gt; スマートフォンに送る」で再び非表示にできます。</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>オンにする</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>後で</value>
+  </data>
+</root>

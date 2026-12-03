@@ -127,6 +127,26 @@
 		                  GlobalPropertiesToRemove="WindowsPackageType;GenerateAppxPackageOnBuild;AppxBundle;UapAppxPackageBuildMode;AppxPackageSigningEnabled;AppxPackageDir;PackageCertificateKeyFile;PackageCertificatePassword" />
 	</ItemGroup>
 
+	<!-- Send to phone (Dev/Typedown/Mobile, docs/user-guide.phone*.md): in every build unless /p:SendToPhone=false, which
+	     leaves out its code, its entries and its setting (a fork that does not want the relay). The relay it talks to is
+	     /p:SendToPhoneRelay (send.typeleaf.uk, a free service run by Typeleaf, by default). A checkout without the protocol
+	     project builds without it as well. -->
+	<PropertyGroup>
+		<SendToPhone Condition="'$(SendToPhone)' == '' and Exists('..\Typedown.MobileProtocol\Typedown.MobileProtocol.csproj')">true</SendToPhone>
+		<SendToPhoneRelay Condition="'$(SendToPhoneRelay)' == ''">https://send.typeleaf.uk/</SendToPhoneRelay>
+		<DefineConstants Condition="'$(SendToPhone)' != 'true'">$(DefineConstants);NO_SEND_TO_PHONE</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(SendToPhone)' == 'true'">
+		<AssemblyMetadata Include="SendToPhoneRelay" Value="$(SendToPhoneRelay)" />
+		<Content Include="..\..\docs\user-guide.phone*.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Guide\%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<!-- The phone companion's protocol, where the repository has it (the same packaging properties kept off it). -->
+	<ItemGroup Condition="'$(SendToPhone)' == 'true'">
+		<ProjectReference Include="..\Typedown.MobileProtocol\Typedown.MobileProtocol.csproj"
+		                  GlobalPropertiesToRemove="WindowsPackageType;GenerateAppxPackageOnBuild;AppxBundle;UapAppxPackageBuildMode;AppxPackageSigningEnabled;AppxPackageDir;PackageCertificateKeyFile;PackageCertificatePassword" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<Content Include="Assets\*.png" />
 		<Content Include="Assets\logo.ico" CopyToOutputDirectory="PreserveNewest" />

@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Ha a „Kérdés újratöltés előtt” ki van kapcsolva: a lemezen lévő változat kérdés nélkül betöltődik mentetlen módosítások esetén is; ezek másolatként megmaradnak, és egy visszavonással visszahozhatók</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Küldés telefonra</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Dokumentumok olvasása telefonon a Typeleaf továbbítószerverén keresztül: Fájl &amp;gt; Exportálás &amp;gt; Küldés telefonra, a lap- és fájlmenük, valamint az állapotsor. Kikapcsolva mindez rejtve marad, és semmi nem kerül a továbbítószerverre.</value>
+  </data>
 </root>

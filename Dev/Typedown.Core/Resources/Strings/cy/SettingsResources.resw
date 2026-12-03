@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Gyda “Gofyn cyn ail-lwytho” i ffwrdd: caiff fersiwn y ddisg ei llwytho heb gwestiwn hyd yn oed gyda newidiadau heb eu cadw; cedwir y rheini fel copi ac un cam dadwneud yn ôl</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Anfon i'r ffôn</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Darllenwch ddogfennau ar eich ffôn drwy weinydd cyfnewid Typeleaf: Ffeil &amp;gt; Allforio &amp;gt; Anfon i'r ffôn, dewislenni'r tab a'r ffeil a'r bar statws. I ffwrdd: y cyfan wedi'i guddio, a dim yn cael ei anfon i'r gweinydd cyfnewid.</value>
+  </data>
 </root>

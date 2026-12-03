@@ -527,7 +527,18 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             // one for every row, and the last folder's entries are taken out first.
             foreach (var old in editionFolderItems) flyout.Items.Remove(old);
             editionFolderItems.Clear();
-            if (kind != "Folder" || item.IsNotice) return;
+            if (item.IsNotice) return;
+            if (kind == "File")
+            {
+                // A file's: an edition's entries for this document (EditionHooks.AddDocumentMenuItems), at the end.
+                var entries = EditionHooks.DocumentMenuItems(ViewModel, new EditionHooks.DocumentMenuTarget(item.FullPath, null));
+                if (entries.Count == 0) return;
+                var separator = new MenuFlyoutSeparator();
+                flyout.Items.Add(separator);
+                editionFolderItems.Add(separator);
+                foreach (var entry in entries) { entry.DataContext = item; flyout.Items.Add(entry); editionFolderItems.Add(entry); }
+                return;
+            }
             var after = flyout.Items.ToList().FindIndex(x => Microsoft.UI.Xaml.Automation.AutomationProperties.GetAutomationId(x) == "TreeNewFolderItem");
             var at = after < 0 ? flyout.Items.Count : after + 1;
             foreach (var entry in EditionHooks.FolderMenuItems(ViewModel, item.FullPath))

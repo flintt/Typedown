@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Đọc trên điện thoại…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Đọc trên điện thoại</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Mã mới</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Trên điện thoại, mở ứng dụng đọc và quét mã này. Mã chỉ dùng được một lần trong 10 phút và tự ẩn sau một phút; đừng chụp màn hình hay chia sẻ mã.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Mã đã bị ẩn. Chọn Mã mới để hiện mã khác.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Chưa có điện thoại nào.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Điện thoại: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Điện thoại {0}, lần cuối thấy {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Gỡ bỏ</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Đã gửi “{0}” ({1} KB). Kéo xuống trên điện thoại để nhận.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} ảnh cục bộ đã bị bỏ qua (không tìm thấy hoặc quá lớn).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Tài liệu quá lớn: tối đa {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Dung lượng trên máy chuyển tiếp đã hết: hãy đợi điện thoại nhận những gì đã gửi, hoặc vài ngày để chúng hết hạn.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Hôm nay đã gửi quá nhiều: hãy thử lại vào ngày mai.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Đăng ký của PC này trên máy chuyển tiếp không còn hợp lệ. Hãy bắt đầu lại trong Đọc trên điện thoại.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Máy chuyển tiếp trả lời: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Không kết nối được máy chuyển tiếp. Kiểm tra mạng rồi thử lại.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Trang không kịp hiển thị tài liệu.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Không có tiêu đề</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Không quét được? Dùng mã ghép nối</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Trên điện thoại, chọn Nhập mã ghép nối và gõ mã bên dưới. Mã dùng được một lần trong 10 phút; giữ cửa sổ này mở cho đến khi điện thoại được thêm.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Đã thêm điện thoại.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Mã bị gõ sai hoặc đã hết hạn nên không còn dùng được. Hãy lấy mã mới và thử lại.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Đang gửi tới điện thoại…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Bắt đầu lại</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>“Bắt đầu lại” sẽ mở một hộp thư mới trên máy chuyển tiếp; sau đó phải thêm lại từng điện thoại.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Cài đặt đọc trên điện thoại của PC này bị mất hoặc không đọc được, nên nó không còn liên lạc được với các điện thoại đã thêm trước đó.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Việc gỡ điện thoại chưa xong; sẽ thử lại vào lần gửi tiếp theo hoặc khi mở Đọc trên điện thoại.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Không có điện thoại nào tham gia trong 10 phút. Nếu điện thoại báo lỗi (ví dụ quá nhiều điện thoại), hãy xử lý trên điện thoại rồi lấy mã mới.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Mã đã hết hạn. Hãy lấy mã mới và thử lại.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Máy chuyển tiếp hiện đã đầy. Hãy thử lại sau.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>PC này đã có số điện thoại tối đa. Hãy gỡ bớt một chiếc trước.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Máy chuyển tiếp đã có mục này. Hãy thử lại.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Máy chuyển tiếp cần phiên bản {name} mới hơn. Hãy cập nhật {name} rồi thử lại.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Máy chuyển tiếp hiện không khả dụng, hoặc một thiết bị khác trong mạng đã trả lời thay nó. Hãy thử lại sau.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Vừa có quá nhiều yêu cầu. Hãy thử lại sau {0} phút.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Vừa có quá nhiều yêu cầu. Hãy đợi một lúc rồi thử lại.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Hiện không có mã ghép đôi nào trống. Hãy thử lại sau giây lát.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Đang gửi tới điện thoại. Hãy đợi gửi xong.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Gửi tài liệu đang chỉnh sửa sang điện thoại để đọc, đã nhận thì đọc được cả khi không có mạng. Tài liệu được mã hóa trên máy tính này: máy chủ trung chuyển không đọc được nội dung.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Cách sử dụng (hướng dẫn sử dụng)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Điện thoại {0} đã gỡ máy tính này (trên điện thoại hoặc do xóa dữ liệu). Điện thoại không còn nhận tài liệu từ máy tính này.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Đã {0} ngày không liên lạc: có thể đã đặt lại hoặc gỡ cài đặt. Hãy gỡ nếu không còn dùng.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Điện thoại chưa có ứng dụng? Quét mã này bằng điện thoại hoặc mở trang bên dưới để tải Typeleaf Markdown cho Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Dịch vụ chuyển tiếp đang bảo trì. Vui lòng thử lại sau.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Dịch vụ chuyển tiếp đã ngừng phục vụ việc đọc trên điện thoại cho máy tính này. Nếu bạn nghĩ đây là nhầm lẫn, hãy viết tới admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Gửi sang điện thoại</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Gửi sang điện thoại chuyển tài liệu của bạn qua một máy chuyển tiếp: dịch vụ miễn phí do Typeleaf vận hành (typeleaf.uk), không thuộc ứng dụng này.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Mỗi tài liệu được mã hóa trên máy tính này trước khi gửi đi; máy chuyển tiếp chỉ giữ bản mã cho đến khi điện thoại của bạn nhận được và không đọc được nội dung. Không cần tài khoản: máy chuyển tiếp chỉ thấy máy tính này và điện thoại của bạn dưới dạng các số ngẫu nhiên.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Miễn phí: tối đa 2 MB mỗi tài liệu, 5 MB cùng lúc, lưu 3 ngày, 20 tài liệu mỗi ngày. Typeleaf Pro và Store Plus có hạn mức cao hơn.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Không có gì được gửi tới máy chuyển tiếp cho đến khi bạn bật tính năng này. Có thể ẩn lại trong Cài đặt &amp;gt; Xuất &amp;gt; Gửi sang điện thoại.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Chính sách quyền riêng tư</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Để sau</value>
+  </data>
+</root>

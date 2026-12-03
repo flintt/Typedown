@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Leximi në telefon…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Leximi në telefon</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Mbyll</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Kod i ri</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Në telefon, hap aplikacionin e leximit dhe skano këtë kod. Funksionon një herë, për 10 minuta, dhe fshihet pas një minute; mos i bëj pamje ekrani dhe mos ia jep askujt.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Kodi është i fshehur. Zgjidh Kod i ri për të shfaqur një tjetër.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Ende asnjë telefon.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Telefona: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Telefoni {0}, parë së fundi {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Hiq</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>U dërgua «{0}» ({1} KB). Tërhiq poshtë në telefon për ta marrë.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} figura lokale u lanë jashtë (mungojnë ose janë shumë të mëdha).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Dokumenti është shumë i madh: maksimumi {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Hapësira në serverin ndërmjetës është mbushur: prit derisa telefonat të marrin atë që u dërgua, ose disa ditë derisa të skadojë.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Shumë dërgime sot: provo sërish nesër.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Regjistrimi i këtij PC-je në serverin ndërmjetës nuk është më i vlefshëm. Fillo nga e para te Leximi në telefon.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Serveri ndërmjetës u përgjigj: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Serveri ndërmjetës nuk mund të arrihet. Kontrollo rrjetin dhe provo sërish.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Faqja nuk e shfaqi dokumentin në kohë.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Pa titull</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Nuk mund të skanosh? Përdor një kod çiftimi</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Në telefon, zgjidh Fut kodin e çiftimit dhe shkruaj kodin më poshtë. Funksionon një herë, për 10 minuta; mbaje këtë dritare të hapur derisa të shtohet telefoni.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Telefoni u shtua.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Kodi u shkrua gabim ose ka skaduar, prandaj nuk funksionon më. Merr një kod të ri dhe provo sërish.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Po dërgohet në telefon…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Fillo nga e para</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Fillo nga e para hap një kuti të re hyrëse në serverin ndërmjetës; pastaj çdo telefon duhet shtuar sërish.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Rregullimet e leximit në telefon në këtë PC mungojnë ose nuk mund të lexohen, prandaj nuk mund të arrijë më telefonat e shtuar më parë.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Heqja e telefonit nuk ka përfunduar; do të provohet sërish herën tjetër që dërgon ose hap Leximi në telefon.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Asnjë telefon nuk u lidh brenda 10 minutave. Nëse telefoni shfaqi një gabim (për shembull, shumë telefona), zgjidhe atje dhe merr një kod të ri.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Kodi ka skaduar. Merr një kod të ri dhe provo sërish.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Serveri ndërmjetës është plot për momentin. Provo sërish më vonë.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Ky PC ka tashmë numrin maksimal të telefonave. Hiq njërin më parë.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Serveri ndërmjetës e ka tashmë këtë. Provo sërish.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Serveri ndërmjetës kërkon një version më të ri të {name}. Përditëso {name} dhe provo sërish.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Serveri ndërmjetës nuk është i disponueshëm tani, ose diçka tjetër në rrjet u përgjigj në vend të tij. Provo sërish më vonë.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Shumë kërkesa tani. Provo sërish pas {0} min.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Shumë kërkesa tani. Prit pak dhe provo sërish.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Asnjë kod çiftimi nuk është i lirë tani. Provo sërish pas pak.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Po dërgohet tashmë në telefon. Prit të përfundojë.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Dërgo në telefon dokumentin që po redakton dhe lexoje atje, edhe pa internet pasi të jetë marrë. Dokumentet shifrohen në këtë PC: serveri ndërmjetës nuk mund t'i lexojë.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Si funksionon (udhëzuesi i përdoruesit)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Telefoni {0} e ka hequr këtë PC (në telefon ose duke fshirë të dhënat e tij). Nuk merr më asgjë nga ky PC.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Nuk është parë prej {0} ditësh: ndoshta është rivendosur ose çinstaluar. Hiqe nëse nuk përdoret më.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Nuk e ke ende aplikacionin në telefon? Skano këtë kod me telefonin ose hap faqen më poshtë për të marrë Typeleaf Markdown për Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Serveri ndërmjetës është në mirëmbajtje. Provo sërish më vonë.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Serveri ndërmjetës ka ndaluar shërbimin e leximit në telefon për këtë PC. Nëse mendon se është gabim, shkruaj te admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Dërgo në telefon</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Dërgo në telefon i kalon dokumentet e tua përmes një serveri ndërmjetës: një shërbim falas që e drejton Typeleaf (typeleaf.uk), jo pjesë e këtij aplikacioni.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Çdo dokument shifrohet në këtë PC përpara se të largohet; serveri ndërmjetës mban vetëm tekstin e shifruar derisa ta marrin telefonat e tu dhe nuk mund ta lexojë. Nuk ka llogari: serveri ndërmjetës e sheh këtë PC dhe telefonat e tu si numra të rastësishëm.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Falas: deri në 2 MB për dokument, 5 MB njëherësh, ruhen 3 ditë, 20 dokumente në ditë. Typeleaf Pro dhe Store Plus kanë më shumë.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Asgjë nuk dërgohet te serveri ndërmjetës derisa ta aktivizosh. Rregullimet &amp;gt; Eksporto &amp;gt; Dërgo në telefon e fsheh sërish.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Politika e privatësisë</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Aktivizo</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Jo tani</value>
+  </data>
+</root>

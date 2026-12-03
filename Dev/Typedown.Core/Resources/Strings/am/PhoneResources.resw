@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>በስልክ ማንበብ…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>በስልክ ማንበብ</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>ዝጋ</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>አዲስ ኮድ</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>እሺ</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>በስልኩ ላይ የንባብ መተግበሪያውን ይክፈቱና ይህን ኮድ ይቃኙ። አንድ ጊዜ ብቻ፣ ለ10 ደቂቃ ይሠራል፤ ከአንድ ደቂቃ በኋላ ይደበቃል። ቅጽበታዊ ገጽ እይታ አያንሱት፣ ለሌሎችም አያጋሩት።</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>ኮዱ ተደብቋል። እንደገና ለማሳየት አዲስ ኮድ የሚለውን ይምረጡ።</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>እስካሁን ምንም ስልክ የለም።</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>ስልኮች፦ {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>ስልክ {0}፣ ለመጨረሻ ጊዜ የታየው {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>አስወግድ</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>“{0}” ተልኳል ({1} KB)። ለመቀበል በስልኩ ላይ ወደ ታች ይጎትቱ።</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} የአካባቢ ምስሎች አልተካተቱም (የሉም ወይም በጣም ትልቅ ናቸው)።</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>ሰነዱ በጣም ትልቅ ነው፦ ቢበዛ {0} MB።</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>የአስተላላፊው ቦታ ሞልቷል፦ ስልኮቹ የተላከውን እስኪወስዱ ድረስ፣ ወይም ጊዜው እስኪያልፍ ጥቂት ቀናት ይጠብቁ።</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>ዛሬ በጣም ብዙ ተልኳል፦ ነገ እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>የዚህ ኮምፒውተር በአስተላላፊው ላይ ያለው ምዝገባ ከእንግዲህ የሚሰራ አይደለም። በስልክ ማንበብ ውስጥ እንደገና ይጀምሩ።</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>አስተላላፊው መለሰ፦ {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>አስተላላፊውን ማግኘት አልተቻለም። አውታረ መረቡን ያረጋግጡና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>ገጹ ሰነዱን በጊዜው አላሳየም።</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>ርዕስ የሌለው</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>መቃኘት አልቻሉም? የማጣመሪያ ኮድ ይጠቀሙ</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>በስልኩ ላይ የማጣመሪያ ኮድ አስገባ የሚለውን ይምረጡና ከታች ያለውን ኮድ ይተይቡ። አንድ ጊዜ ብቻ፣ ለ10 ደቂቃ ይሠራል፤ ስልኩ እስኪታከል ድረስ ይህን መስኮት ክፍት ያድርጉት።</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>ስልኩ ታክሏል።</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>ኮዱ በስህተት ተተይቧል ወይም ጊዜው አልፎበታል፣ ስለዚህ ከእንግዲህ አይሠራም። አዲስ ኮድ ያግኙና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>ወደ ስልኩ በመላክ ላይ…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>እንደገና ጀምር</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>እንደገና ጀምር በአስተላላፊው ላይ አዲስ የገቢ ሳጥን ይከፍታል፤ ከዚያ እያንዳንዱ ስልክ እንደገና መታከል አለበት።</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>በዚህ ኮምፒውተር ላይ ያሉት የበስልክ ማንበብ ቅንብሮች ጠፍተዋል ወይም ሊነበቡ አይችሉም፣ ስለዚህ ከዚህ ቀደም የታከሉትን ስልኮች ከእንግዲህ ማግኘት አይችልም።</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>ስልኩን ማስወገድ አልተጠናቀቀም፤ በሚቀጥለው ጊዜ ሲልኩ ወይም በስልክ ማንበብን ሲከፍቱ እንደገና ይሞከራል።</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>በ10 ደቂቃ ውስጥ ምንም ስልክ አልተቀላቀለም። ስልኩ ስህተት ካሳየ (ለምሳሌ በጣም ብዙ ስልኮች)፣ እዚያው ያስተካክሉትና አዲስ ኮድ ያግኙ።</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>የኮዱ ጊዜ አልፎበታል። አዲስ ኮድ ያግኙና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>አስተላላፊው ለጊዜው ሞልቷል። ቆይተው እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>ይህ ኮምፒውተር የሚችለውን ያህል ስልኮች አሉት። መጀመሪያ አንዱን ያስወግዱ።</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>አስተላላፊው ይህን አስቀድሞ ይዟል። እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>አስተላላፊው አዲስ የ{name} ስሪት ይፈልጋል። {name}ን ያዘምኑና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>አስተላላፊው አሁን አይገኝም፣ ወይም በአውታረ መረቡ ላይ ሌላ ነገር በእሱ ምትክ መልስ ሰጥቷል። ቆይተው እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>አሁን በጣም ብዙ ጥያቄዎች ቀርበዋል። ከ{0} ደቂቃ በኋላ እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>አሁን በጣም ብዙ ጥያቄዎች ቀርበዋል። ትንሽ ቆይተው እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>አሁን ነፃ የማጣመሪያ ኮድ የለም። ትንሽ ቆይተው እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>አስቀድሞ ወደ ስልኩ በመላክ ላይ ነው። እስኪጨርስ ይጠብቁ።</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>እያርትዑት ያለውን ሰነድ ወደ ስልክዎ ልከው እዚያ ያንብቡት፤ ከደረሰ በኋላ ያለ በይነመረብም ይነበባል። ሰነዶች በዚህ ኮምፒውተር ላይ ይመሰጠራሉ፦ አስተላላፊው ሊያነባቸው አይችልም።</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>እንዴት እንደሚሠራ (የተጠቃሚ መመሪያ)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>ስልክ {0} ይህን ኮምፒውተር አስወግዷል (በስልኩ ላይ፣ ወይም ውሂቡን በማጽዳት)። ከእንግዲህ ከዚህ ኮምፒውተር አይቀበልም።</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>ለ{0} ቀናት አልታየም፦ ምናልባት ዳግም ተጀምሯል ወይም ተራግፏል። ከእንግዲህ ጥቅም ላይ ካልዋለ ያስወግዱት።</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>የስልክ መተግበሪያው ገና የለዎትም? ለAndroid የሚሆነውን Typeleaf Markdown ለማግኘት ይህን ኮድ በስልክዎ ይቃኙ፣ ወይም ከታች ያለውን ገጽ ይክፈቱ።</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>አስተላላፊው በጥገና ላይ ነው። እባክዎ ቆይተው እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>አስተላላፊው ለዚህ ኮምፒውተር የበስልክ ማንበብ አገልግሎት መስጠት አቁሟል። ስህተት ነው ብለው ካሰቡ ወደ admin@typeleaf.uk ይጻፉ።</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>ወደ ስልክ ላክ</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>ወደ ስልክ ላክ ሰነዶችዎን በአስተላላፊ በኩል ያሳልፋል፦ ይህ በTypeleaf (typeleaf.uk) የሚሰጥ ነፃ አገልግሎት ሲሆን የዚህ መተግበሪያ አካል አይደለም።</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>እያንዳንዱ ሰነድ ከመላኩ በፊት በዚህ ኮምፒውተር ላይ ይመሰጠራል፤ አስተላላፊው ስልኮችዎ እስኪወስዱት ድረስ የተመሰጠረውን ጽሑፍ ብቻ ይይዛል፣ ሊያነበውም አይችልም። መለያ የለም፦ አስተላላፊው ይህን ኮምፒውተርና ስልኮችዎን እንደ የዘፈቀደ ቁጥሮች ብቻ ያያል።</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>ነፃ፦ በሰነድ እስከ 2 MB፣ በአንድ ጊዜ 5 MB፣ ለ3 ቀናት ይቆያል፣ በቀን 20 ሰነዶች። Typeleaf Pro እና Store Plus ተጨማሪ አላቸው።</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>እስኪያበሩት ድረስ ወደ አስተላላፊው ምንም አይላክም። በቅንብሮች &amp;gt; ኤክስፖርት &amp;gt; ወደ ስልክ ላክ እንደገና መደበቅ ይችላሉ።</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>የግላዊነት መመሪያ</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>አብራ</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>አሁን አይደለም</value>
+  </data>
+</root>

@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Když je „Zeptat se před znovunačtením“ vypnuto: verze z disku se načte bez dotazu i s neuloženými změnami; ty se uloží jako kopie a vrátí se jedním krokem zpět</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Odeslat do telefonu</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Čtení dokumentů v telefonu přes přenosový server Typeleaf: Soubor &amp;gt; Exportovat &amp;gt; Odeslat do telefonu, nabídky karet a souborů a stavový řádek. Vypnuto: vše je skryté a na přenosový server se nic neodesílá.</value>
+  </data>
 </root>

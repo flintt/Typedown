@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Bacaan telefon…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Bacaan telefon</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Kod baharu</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Pada telefon, buka pembaca dan imbas kod ini. Kod ini berfungsi sekali sahaja, selama 10 minit, dan disembunyikan selepas seminit; jangan ambil tangkapan skrin atau kongsikannya.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Kod disembunyikan. Pilih Kod baharu untuk memaparkan kod sekali lagi.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Belum ada telefon.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Telefon: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Telefon {0}, kali terakhir dilihat {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Alih keluar</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>“{0}” dihantar ({1} KB). Tarik ke bawah pada telefon untuk menerimanya.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} gambar setempat tidak disertakan (tiada atau terlalu besar).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Dokumen terlalu besar: maksimum {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Ruang pada geganti sudah habis: tunggu sehingga telefon mengambil apa yang dihantar, atau beberapa hari sehingga ia tamat tempoh.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Terlalu banyak dihantar hari ini: cuba lagi esok.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Pendaftaran PC ini pada geganti tidak lagi sah. Mulakan semula dalam Bacaan telefon.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Geganti menjawab: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Geganti tidak dapat dicapai. Semak rangkaian dan cuba lagi.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Halaman tidak memaparkan dokumen dalam masa.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Tanpa tajuk</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Tidak dapat mengimbas? Gunakan kod pasangan</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Pada telefon, pilih Masukkan kod pasangan dan taip kod di bawah. Kod ini berfungsi sekali sahaja, selama 10 minit; biarkan tetingkap ini terbuka sehingga telefon ditambah.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Telefon telah ditambah.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Kod tersalah taip atau telah tamat tempoh, jadi ia tidak lagi berfungsi. Dapatkan kod baharu dan cuba lagi.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Menghantar ke telefon…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Mula semula</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Mula semula membuka peti masuk baharu pada geganti; selepas itu setiap telefon perlu ditambah semula.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Tetapan bacaan telefon pada PC ini hilang atau tidak dapat dibaca, jadi ia tidak lagi dapat mencapai telefon yang ditambah sebelum ini.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Pengalihan keluar telefon belum selesai; ia akan dicuba semula apabila anda menghantar atau membuka Bacaan telefon lain kali.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Tiada telefon menyertai dalam masa 10 minit. Jika telefon memaparkan ralat (contohnya, terlalu banyak telefon), selesaikannya di sana dan dapatkan kod baharu.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Kod telah tamat tempoh. Dapatkan kod baharu dan cuba lagi.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Geganti penuh buat masa ini. Cuba lagi nanti.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>PC ini sudah mempunyai bilangan telefon maksimum. Alih keluar satu dahulu.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Geganti sudah mempunyai ini. Cuba lagi.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Geganti memerlukan versi {name} yang lebih baharu. Kemas kini {name} dan cuba lagi.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Geganti tidak tersedia sekarang, atau sesuatu pada rangkaian menjawab bagi pihaknya. Cuba lagi nanti.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Terlalu banyak permintaan sebentar tadi. Cuba lagi dalam {0} minit.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Terlalu banyak permintaan sebentar tadi. Tunggu sebentar dan cuba lagi.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Tiada kod pasangan yang kosong sekarang. Cuba lagi sebentar lagi.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Sedang menghantar ke telefon. Tunggu sehingga selesai.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Hantar dokumen yang sedang anda sunting ke telefon dan baca di sana, malah di luar talian setelah diterima. Dokumen disulitkan pada PC ini: geganti tidak dapat membacanya.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Cara ia berfungsi (panduan pengguna)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Telefon {0} telah mengalih keluar PC ini (pada telefon, atau dengan mengosongkan datanya). Ia tidak lagi menerima daripada PC ini.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Tidak dilihat selama {0} hari: mungkin ditetapkan semula atau dinyahpasang. Alih keluar jika tidak lagi digunakan.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Belum ada aplikasi telefon? Imbas kod ini dengan telefon anda, atau buka halaman di bawah, untuk mendapatkan Typeleaf Markdown untuk Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Geganti sedang diselenggara. Sila cuba lagi nanti.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Geganti telah berhenti melayan bacaan telefon PC ini. Jika anda rasa ini satu kesilapan, tulis kepada admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Hantar ke telefon</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Hantar ke telefon menyalurkan dokumen anda melalui geganti: perkhidmatan percuma yang dikendalikan oleh Typeleaf (typeleaf.uk), bukan sebahagian daripada aplikasi ini.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Setiap dokumen disulitkan pada PC ini sebelum dihantar; geganti hanya menyimpan teks sifer sehingga telefon anda mengambilnya, dan tidak dapat membacanya. Tiada akaun: geganti melihat PC ini dan telefon anda sebagai nombor rawak sahaja.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Percuma: sehingga 2 MB setiap dokumen, 5 MB pada satu masa, disimpan 3 hari, 20 dokumen sehari. Typeleaf Pro dan Store Plus menawarkan lebih banyak.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Tiada apa-apa dihantar ke geganti sehingga anda menghidupkannya. Tetapan &amp;gt; Eksport &amp;gt; Hantar ke telefon menyembunyikannya semula.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Dasar privasi</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Hidupkan</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Bukan sekarang</value>
+  </data>
+</root>

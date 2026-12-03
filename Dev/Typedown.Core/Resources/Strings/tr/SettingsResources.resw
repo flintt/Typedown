@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“Yeniden yüklemeden önce sor” kapalıyken: kaydedilmemiş değişiklikler olsa da diskteki sürüm sormadan yüklenir; değişiklikler kopya olarak saklanır ve bir geri almayla geri gelir</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Telefona gönder</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Belgeleri Typeleaf aktarıcısı üzerinden telefonunuzda okuyun: Dosya &amp;gt; Dışa aktar &amp;gt; Telefona gönder, sekme ve dosya menüleri ve durum çubuğu. Kapalı: hepsi gizlenir ve aktarıcıya hiçbir şey gönderilmez.</value>
+  </data>
 </root>

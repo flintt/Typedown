@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Με το «Ερώτηση πριν την επαναφόρτωση» ανενεργό: η έκδοση του δίσκου φορτώνεται χωρίς ερώτηση ακόμη και με μη αποθηκευμένες αλλαγές· αυτές κρατιούνται ως αντίγραφο και επανέρχονται με μία αναίρεση</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Αποστολή στο τηλέφωνο</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Διαβάστε έγγραφα στο τηλέφωνό σας μέσω του διακομιστή αναμετάδοσης της Typeleaf: Αρχείο &amp;gt; Εξαγωγή &amp;gt; Αποστολή στο τηλέφωνο, τα μενού καρτέλας και αρχείου και η γραμμή κατάστασης. Απενεργοποίηση: όλα κρυμμένα και τίποτα δεν αποστέλλεται στον διακομιστή.</value>
+  </data>
 </root>

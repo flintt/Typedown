@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Med «Spør før ny innlasting» slått av: versjonen på disken lastes inn uten spørsmål, selv med ulagrede endringer; de tas vare på som en kopi og hentes med én angring</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Send til telefon</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Les dokumenter på telefonen via Typeleafs relé: Fil &amp;gt; Eksporter &amp;gt; Send til telefon, fane- og filmenyene og statuslinjen. Av: alt skjult, og ingenting sendes til reléet.</value>
+  </data>
 </root>

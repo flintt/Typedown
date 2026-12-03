@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Kun ”Kysy ennen uudelleenlatausta” on pois: levyllä oleva versio ladataan kysymättä myös tallentamattomien muutosten kanssa; muutokset säilytetään kopiona ja saa takaisin yhdellä kumouksella</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Lähetä puhelimeen</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Lue asiakirjoja puhelimella Typeleafin välityspalvelimen kautta: Tiedosto &amp;gt; Vie &amp;gt; Lähetä puhelimeen, välilehti- ja tiedostovalikot sekä tilarivi. Pois: kaikki piilotettu, eikä välityspalvelimelle lähetetä mitään.</value>
+  </data>
 </root>

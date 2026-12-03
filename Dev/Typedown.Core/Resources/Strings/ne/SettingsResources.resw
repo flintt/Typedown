@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“पुनः लोड गर्नुअघि सोध्नुहोस्” बन्द हुँदा: सुरक्षित नगरिएका परिवर्तन भए पनि नसोधी डिस्कको संस्करण लोड हुन्छ; परिवर्तनहरू प्रतिलिपिका रूपमा राखिन्छन् र एक पटक अनडू गर्दा फर्किन्छन्</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>फोनमा पठाउनुहोस्</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Typeleaf को रिलेमार्फत फोनमा कागजात पढ्नुहोस्: फाइल &amp;gt; निर्यात गर्नुहोस् &amp;gt; फोनमा पठाउनुहोस्, ट्याब र फाइल मेनुहरू, र स्थिति पट्टी। बन्द: सबै लुकाइन्छ, र रिलेमा केही पठाइँदैन।</value>
+  </data>
 </root>

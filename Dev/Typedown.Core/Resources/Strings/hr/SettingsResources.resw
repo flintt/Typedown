@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Kad je „Pitaj prije ponovnog učitavanja” isključeno: inačica s diska učitava se bez pitanja čak i uz nespremljene promjene; one se čuvaju kao kopija i vraćaju jednim poništavanjem</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Pošalji na telefon</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Čitajte dokumente na telefonu preko Typeleafova posredničkog poslužitelja: Datoteka &amp;gt; Izvezi &amp;gt; Pošalji na telefon, izbornici kartice i datoteke te traka stanja. Isključeno: sve je skriveno i ništa se ne šalje posredničkom poslužitelju.</value>
+  </data>
 </root>

@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“পুনরায় লোডের আগে জিজ্ঞাসা করুন” বন্ধ থাকলে: অসংরক্ষিত পরিবর্তন থাকলেও কিছু না জিজ্ঞেস করে ডিস্কের সংস্করণ লোড হয়; পরিবর্তনগুলো কপি হিসেবে রাখা হয় এবং একবার আনডু করলে ফিরে আসে</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>ফোনে পাঠান</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Typeleaf-এর রিলে সার্ভারের মাধ্যমে ফোনে নথি পড়ুন: ফাইল &amp;gt; এক্সপোর্ট &amp;gt; ফোনে পাঠান, ট্যাব ও ফাইল মেনু এবং স্ট্যাটাস বার। বন্ধ: সবকিছু লুকানো থাকে এবং রিলে সার্ভারে কিছুই পাঠানো হয় না।</value>
+  </data>
 </root>

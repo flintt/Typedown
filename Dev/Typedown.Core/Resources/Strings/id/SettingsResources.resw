@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Saat “Tanya sebelum memuat ulang” mati: versi di disk dimuat tanpa bertanya meski ada perubahan yang belum disimpan; perubahan itu disimpan sebagai salinan dan bisa kembali dengan satu urungkan</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Kirim ke ponsel</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Baca dokumen di ponsel melalui relay Typeleaf: File &amp;gt; Ekspor &amp;gt; Kirim ke ponsel, menu tab dan file, serta bilah status. Nonaktif: semuanya disembunyikan dan tidak ada yang dikirim ke relay.</value>
+  </data>
 </root>

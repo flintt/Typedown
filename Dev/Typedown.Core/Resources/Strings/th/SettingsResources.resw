@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>เมื่อปิด “ถามก่อนโหลดใหม่”: จะโหลดเวอร์ชันบนดิสก์โดยไม่ถามแม้มีการแก้ไขที่ยังไม่บันทึก การแก้ไขจะถูกเก็บเป็นสำเนาและเรียกคืนได้ด้วยการเลิกทำหนึ่งครั้ง</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>ส่งไปยังโทรศัพท์</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>อ่านเอกสารบนโทรศัพท์ผ่านเซิร์ฟเวอร์ส่งต่อของ Typeleaf: ไฟล์ &amp;gt; ส่งออก &amp;gt; ส่งไปยังโทรศัพท์ เมนูแท็บและเมนูไฟล์ และแถบสถานะ ปิด: ซ่อนทั้งหมด และไม่ส่งสิ่งใดไปยังเซิร์ฟเวอร์ส่งต่อ</value>
+  </data>
 </root>

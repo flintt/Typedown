@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Cu „Întreabă înainte de reîncărcare” dezactivat: versiunea de pe disc se încarcă fără întrebare chiar și cu modificări nesalvate; acestea se păstrează ca o copie și revin cu o anulare</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Trimite pe telefon</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Citește documente pe telefon prin releul Typeleaf: Fișier &amp;gt; Exportă &amp;gt; Trimite pe telefon, meniurile filelor și fișierelor și bara de stare. Dezactivat: toate sunt ascunse și nu se trimite nimic la releu.</value>
+  </data>
 </root>

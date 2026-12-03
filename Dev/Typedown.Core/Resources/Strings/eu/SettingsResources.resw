@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“Galdetu birkargatu aurretik” desaktibatuta: diskoko bertsioa galdetu gabe kargatzen da gorde gabeko aldaketak egonda ere; aldaketak kopia gisa gordetzen dira eta desegite batekin berreskura daitezke</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Bidali telefonora</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Irakurri dokumentuak telefonoan Typeleaf-en tarteko zerbitzariaren bidez: Fitxategia &amp;gt; Esportatu &amp;gt; Bidali telefonora, fitxa eta fitxategien menuak eta egoera-barra. Desaktibatuta: dena ezkutatuta, eta ez da ezer bidaltzen tarteko zerbitzarira.</value>
+  </data>
 </root>

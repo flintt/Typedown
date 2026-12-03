@@ -47,6 +47,13 @@ namespace Typedown.Core.Services
 
         public bool Closable { get; init; } = true;
 
+        /// <summary>
+        /// The document its line in the notices list names; null: the one shown when it comes. Work that takes a while
+        /// (a send to the phone) says which document it was about - the reader may have moved to another by then, and
+        /// several sends in a row all showed the last one's name.
+        /// </summary>
+        public string Where { get; init; }
+
         /// <summary>Kept in the notices list (the status bar's bell) for as long as the app runs.</summary>
         public bool InHistory { get; init; }
 

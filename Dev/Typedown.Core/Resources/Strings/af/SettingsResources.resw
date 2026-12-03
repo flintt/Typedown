@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Met “Vra voor herlaai” af: die weergawe op skyf word sonder ’n vraag gelaai, selfs as daar ongestoorde veranderinge is; dié word as ’n kopie bewaar en is een ontdoen-stap terug</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Stuur na foon</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Lees dokumente op jou foon deur Typeleaf se aanstuurbediener: Lêer &amp;gt; Voer uit &amp;gt; Stuur na foon, die oortjie- en lêerkieslyste en die statusbalk. Af: alles versteek, en niks word na die aanstuurbediener gestuur nie.</value>
+  </data>
 </root>

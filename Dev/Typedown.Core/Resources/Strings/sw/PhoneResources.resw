@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Kusoma kwenye simu…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Kusoma kwenye simu</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Funga</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Msimbo mpya</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>Sawa</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Kwenye simu, fungua programu ya kusoma na uchanganue msimbo huu. Unafanya kazi mara moja, kwa dakika 10, na hufichwa baada ya dakika moja; usiupige picha ya skrini wala kuushiriki.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Msimbo umefichwa. Chagua Msimbo mpya ili kuonyesha mwingine.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Bado hakuna simu.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Simu: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Simu {0}, ilionekana mwisho {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Ondoa</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Imetumwa “{0}” ({1} KB). Vuta chini kwenye simu ili kuipata.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>Picha {0} za ndani hazikujumuishwa (hazipo au ni kubwa mno).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Hati ni kubwa mno: isizidi {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Nafasi ya seva ya kati imejaa: subiri hadi simu zipokee kilichotumwa, au siku chache hadi muda wake uishe.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Umetuma nyingi mno leo. Jaribu tena kesho.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Usajili wa kompyuta hii kwenye seva ya kati si halali tena. Anza upya katika Kusoma kwenye simu.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Seva ya kati ilijibu: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Seva ya kati haifikiki. Kagua mtandao na ujaribu tena.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Ukurasa haukuonyesha hati kwa wakati.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Haina jina</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Huwezi kuchanganua? Tumia msimbo wa kuoanisha</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Kwenye simu, chagua Weka msimbo wa kuoanisha na uandike msimbo ulio hapa chini. Unafanya kazi mara moja, kwa dakika 10; acha dirisha hili wazi hadi simu iongezwe.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Simu imeongezwa.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Msimbo uliandikwa vibaya au muda wake umeisha, kwa hivyo haufanyi kazi tena. Pata msimbo mpya na ujaribu tena.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Inatuma kwa simu…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Anza upya</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Anza upya hufungua kikasha kipya kwenye seva ya kati; kisha kila simu itabidi iongezwe tena.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Mipangilio ya kusoma kwenye simu katika kompyuta hii haipo au haisomeki, kwa hivyo haiwezi tena kufikia simu zilizoongezwa awali.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Kuondoa simu hakujakamilika; kutajaribiwa tena utakapotuma au kufungua Kusoma kwenye simu wakati ujao.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Hakuna simu iliyojiunga ndani ya dakika 10. Ikiwa simu ilionyesha hitilafu (kwa mfano, simu nyingi mno), ishughulikie huko kisha upate msimbo mpya.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Muda wa msimbo umeisha. Pata msimbo mpya na ujaribu tena.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Seva ya kati imejaa kwa sasa. Jaribu tena baadaye.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Kompyuta hii tayari ina idadi ya juu ya simu. Ondoa moja kwanza.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Seva ya kati tayari ina hiki. Jaribu tena.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Seva ya kati inahitaji toleo jipya zaidi la {name}. Sasisha {name} na ujaribu tena.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Seva ya kati haipatikani kwa sasa, au kitu kingine kwenye mtandao kilijibu badala yake. Jaribu tena baadaye.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Maombi mengi mno kwa sasa. Jaribu tena baada ya dakika {0}.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Maombi mengi mno kwa sasa. Subiri kidogo na ujaribu tena.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Hakuna msimbo wa kuoanisha unaopatikana sasa hivi. Jaribu tena baada ya muda mfupi.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Tayari inatuma kwa simu. Subiri imalize.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Tuma hati unayohariri kwa simu yako na uisome huko, hata bila mtandao baada ya kuipokea. Hati husimbwa fiche kwenye kompyuta hii: seva ya kati haiwezi kuzisoma.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Jinsi inavyofanya kazi (mwongozo wa mtumiaji)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Simu {0} imeondoa kompyuta hii (kwenye simu, au kwa kufuta data yake). Haipokei tena kutoka kwenye kompyuta hii.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Haijaonekana kwa siku {0}: huenda imewekwa upya au programu imeondolewa. Iondoe ikiwa haitumiki tena.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Bado huna programu kwenye simu? Changanua msimbo huu kwa simu yako, au fungua ukurasa ulio hapa chini, ili upate Typeleaf Markdown ya Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Seva ya kati iko katika matengenezo. Tafadhali jaribu tena baadaye.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Seva ya kati imeacha kuhudumia kusoma kwenye simu kwa kompyuta hii. Ikiwa unadhani ni kosa, andika kwa admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Tuma kwa simu</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Tuma kwa simu hupitisha hati zako kupitia seva ya kati: huduma ya bure inayoendeshwa na Typeleaf (typeleaf.uk), si sehemu ya programu hii.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Kila hati husimbwa fiche kwenye kompyuta hii kabla ya kutoka; seva ya kati huhifadhi maandishi yaliyosimbwa tu hadi simu zako ziyapokee, na haiwezi kuyasoma. Hakuna akaunti: seva ya kati huona kompyuta hii na simu zako kama namba za nasibu.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Bure: hadi MB 2 kwa kila hati, MB 5 kwa wakati mmoja, huhifadhiwa siku 3, hati 20 kwa siku. Typeleaf Pro na Store Plus zina zaidi.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Hakuna kinachotumwa kwa seva ya kati hadi uiwashe. Mipangilio &amp;gt; Hamisha &amp;gt; Tuma kwa simu huificha tena.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Sera ya faragha</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Washa</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Si sasa</value>
+  </data>
+</root>

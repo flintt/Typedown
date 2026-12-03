@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>وقتی «پرسش پیش از بارگذاری مجدد» خاموش است: نسخهٔ روی دیسک بدون پرسش بارگذاری می‌شود، حتی با تغییرات ذخیره‌نشده؛ تغییرات به‌صورت رونوشت نگه داشته می‌شوند و با یک واگرد برمی‌گردند</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>ارسال به تلفن</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>خواندن سندها در تلفن از طریق سرور واسط Typeleaf: فایل &amp;gt; صادر کردن &amp;gt; ارسال به تلفن، منوهای زبانه و فایل، و نوار وضعیت. خاموش: همه پنهان می‌شوند و چیزی به سرور واسط ارسال نمی‌شود.</value>
+  </data>
 </root>

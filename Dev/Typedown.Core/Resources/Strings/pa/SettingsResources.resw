@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“ਮੁੜ ਲੋਡ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੁੱਛੋ” ਬੰਦ ਹੋਣ ’ਤੇ: ਨਾ ਸੰਭਾਲੀਆਂ ਤਬਦੀਲੀਆਂ ਹੋਣ ਤਾਂ ਵੀ ਬਿਨਾਂ ਪੁੱਛੇ ਡਿਸਕ ਦਾ ਸੰਸਕਰਣ ਲੋਡ ਹੁੰਦਾ ਹੈ; ਤਬਦੀਲੀਆਂ ਕਾਪੀ ਵਜੋਂ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਅਤੇ ਇੱਕ ਵਾਰ ਵਾਪਸ ਲੈਣ ਨਾਲ ਮੁੜ ਆਉਂਦੀਆਂ ਹਨ</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>ਫ਼ੋਨ 'ਤੇ ਭੇਜੋ</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Typeleaf ਦੇ ਰਿਲੇ ਰਾਹੀਂ ਫ਼ੋਨ 'ਤੇ ਦਸਤਾਵੇਜ਼ ਪੜ੍ਹੋ: ਫਾਇਲ &amp;gt; ਐਕਸਪੋਰਟ &amp;gt; ਫ਼ੋਨ 'ਤੇ ਭੇਜੋ, ਟੈਬ ਅਤੇ ਫਾਇਲ ਮੀਨੂ, ਅਤੇ ਸਥਿਤੀ ਪੱਟੀ। ਬੰਦ: ਸਭ ਲੁਕੇ ਹੋਏ, ਅਤੇ ਰਿਲੇ ਨੂੰ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</value>
+  </data>
 </root>

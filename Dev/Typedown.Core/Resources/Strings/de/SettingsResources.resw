@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Bei ausgeschaltetem „Vor dem Neuladen fragen“: Die Fassung vom Datenträger wird ohne Rückfrage geladen, auch bei ungespeicherten Änderungen; diese werden als Kopie aufbewahrt und sind mit einem Rückgängig-Schritt zurück</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>An Handy senden</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Dokumente über das Relay von Typeleaf auf dem Handy lesen: Datei &amp;gt; Exportieren &amp;gt; An Handy senden, die Tab- und Dateimenüs und die Statusleiste. Aus: alles ausgeblendet, und nichts wird an das Relay gesendet.</value>
+  </data>
 </root>

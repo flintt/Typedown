@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Երբ «Հարցնել վերբեռնելուց առաջ»-ն անջատված է՝ սկավառակի տարբերակը բեռնվում է առանց հարցնելու նույնիսկ չպահված փոփոխությունների դեպքում. դրանք պահվում են որպես պատճեն և վերադարձվում մեկ հետարկումով</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Ուղարկել հեռախոսին</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Կարդացեք փաստաթղթերը հեռախոսում Typeleaf-ի միջնորդ սերվերի միջոցով՝ Ֆայլ &amp;gt; Արտահանել &amp;gt; Ուղարկել հեռախոսին, ներդիրի և ֆայլի ցանկերը և կարգավիճակի տողը։ Անջատված՝ բոլորը թաքցված են, և ոչինչ չի ուղարկվում միջնորդ սերվերին։</value>
+  </data>
 </root>

@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“మళ్లీ లోడ్ చేసే ముందు అడుగు” ఆఫ్‌లో ఉన్నప్పుడు: సేవ్ చేయని మార్పులు ఉన్నా అడగకుండా డిస్క్‌లోని సంస్కరణ లోడ్ అవుతుంది; మార్పులు కాపీగా ఉంచబడతాయి, ఒక అన్‌డూతో తిరిగి వస్తాయి</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>ఫోన్‌కు పంపండి</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Typeleaf రిలే ద్వారా పత్రాలను ఫోన్‌లో చదవండి: ఫైల్ &amp;gt; ఎగుమతి &amp;gt; ఫోన్‌కు పంపండి, ట్యాబ్ మరియు ఫైల్ మెనూలు, స్టేటస్ బార్. ఆఫ్: అన్నీ దాచబడతాయి, రిలేకు ఏమీ పంపబడదు.</value>
+  </data>
 </root>

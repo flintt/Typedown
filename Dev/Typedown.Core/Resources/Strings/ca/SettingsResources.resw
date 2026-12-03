@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Amb «Pregunta abans de tornar a carregar» desactivat: la versió del disc es carrega sense preguntar fins i tot amb canvis sense desar, que es guarden com a còpia i es recuperen amb un desfer</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Envia al telèfon</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Llegiu documents al telèfon a través del servidor intermediari de Typeleaf: Fitxer &amp;gt; Exporta &amp;gt; Envia al telèfon, els menús de la pestanya i del fitxer i la barra d'estat. Desactivat: tot amagat i no s'envia res al servidor intermediari.</value>
+  </data>
 </root>

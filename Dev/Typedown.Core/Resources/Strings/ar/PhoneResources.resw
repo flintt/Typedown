@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>القراءة على الهاتف…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>القراءة على الهاتف</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>رمز جديد</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>على الهاتف، افتح تطبيق القراءة وامسح هذا الرمز. يعمل مرة واحدة لمدة 10 دقائق، ويُخفى بعد دقيقة؛ لا تلتقط لقطة شاشة له ولا تشاركه.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>الرمز مخفي. اختر «رمز جديد» لعرض رمز آخر.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>لا توجد هواتف بعد.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>الهواتف: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>الهاتف {0}، آخر ظهور {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>تم إرسال «{0}» ({1} KB). اسحب للأسفل على الهاتف لاستلامه.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>تم استبعاد {0} من الصور المحلية (مفقودة أو كبيرة جدًا).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>المستند كبير جدًا: الحد الأقصى {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>نفدت المساحة على خادم الترحيل: انتظر حتى تستلم الهواتف ما أُرسل، أو بضعة أيام حتى تنتهي صلاحيته.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>تم إرسال الكثير اليوم: حاول مرة أخرى غدًا.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>لم يعد تسجيل هذا الكمبيوتر على خادم الترحيل صالحًا. ابدأ من جديد في «القراءة على الهاتف».</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>ردّ خادم الترحيل: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>تعذّر الوصول إلى خادم الترحيل. تحقق من الشبكة وحاول مرة أخرى.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>لم تعرض الصفحة المستند في الوقت المحدد.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>بلا عنوان</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>لا يمكنك المسح؟ استخدم رمز الإقران</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>على الهاتف، اختر «إدخال رمز الإقران» واكتب الرمز أدناه. يعمل مرة واحدة لمدة 10 دقائق؛ أبقِ هذه النافذة مفتوحة حتى تتم إضافة الهاتف.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>تمت إضافة الهاتف.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>كُتب الرمز بشكل خاطئ أو انتهت صلاحيته، لذا لم يعد يعمل. احصل على رمز جديد وحاول مرة أخرى.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>جارٍ الإرسال إلى الهاتف…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>البدء من جديد</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>يفتح «البدء من جديد» صندوق وارد جديدًا على خادم الترحيل، ويجب بعدها إضافة كل هاتف من جديد.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>إعدادات القراءة على الهاتف في هذا الكمبيوتر مفقودة أو لا يمكن قراءتها، لذا لم يعد بإمكانه الوصول إلى الهواتف المضافة سابقًا.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>لم تكتمل إزالة الهاتف؛ ستُعاد المحاولة في المرة التالية التي ترسل فيها أو تفتح «القراءة على الهاتف».</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>لم ينضم أي هاتف خلال 10 دقائق. إذا عرض الهاتف خطأً (كثرة الهواتف مثلًا)، فعالجه هناك واحصل على رمز جديد.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>انتهت صلاحية الرمز. احصل على رمز جديد وحاول مرة أخرى.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>خادم الترحيل ممتلئ حاليًا. حاول مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>وصل هذا الكمبيوتر إلى الحد الأقصى من الهواتف. أزل هاتفًا أولًا.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>هذا موجود بالفعل على خادم الترحيل. حاول مرة أخرى.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>يحتاج خادم الترحيل إلى إصدار أحدث من {name}. حدّث {name} وحاول مرة أخرى.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>خادم الترحيل غير متاح الآن، أو أن شيئًا آخر في الشبكة ردّ بدلًا منه. حاول مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>طلبات كثيرة جدًا للتو. حاول مرة أخرى بعد {0} دقيقة.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>طلبات كثيرة جدًا للتو. انتظر قليلًا وحاول مرة أخرى.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>لا يتوفر رمز إقران الآن. حاول مرة أخرى بعد لحظات.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>يجري الإرسال إلى الهاتف بالفعل. انتظر حتى ينتهي.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>أرسل المستند الذي تحرره إلى هاتفك واقرأه هناك، حتى دون اتصال بعد استلامه. تُشفَّر المستندات على هذا الكمبيوتر: لا يستطيع خادم الترحيل قراءتها.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>كيف يعمل (دليل المستخدم)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>أزال الهاتف {0} هذا الكمبيوتر (من الهاتف، أو بمسح بياناته). لم يعد يستقبل من هذا الكمبيوتر.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>لم يظهر منذ {0} يومًا: ربما أُعيد ضبطه أو أُلغي تثبيته. أزله إن لم يعد مستخدمًا.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>ليس لديك تطبيق الهاتف بعد؟ امسح هذا الرمز بهاتفك، أو افتح الصفحة أدناه، للحصول على Typeleaf Markdown لنظام Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>خادم الترحيل قيد الصيانة. يرجى المحاولة مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>توقف خادم الترحيل عن تقديم خدمة القراءة على الهاتف لهذا الكمبيوتر. إذا كنت تعتقد أن هذا خطأ، فراسل admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>إرسال إلى الهاتف</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>تمرّر ميزة «إرسال إلى الهاتف» مستنداتك عبر خادم ترحيل: خدمة مجانية تديرها Typeleaf (typeleaf.uk)، وليست جزءًا من هذا التطبيق.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>يُشفَّر كل مستند على هذا الكمبيوتر قبل خروجه، ولا يحتفظ خادم الترحيل إلا بالنص المشفَّر حتى تستلمه هواتفك، ولا يمكنه قراءته. لا يوجد حساب: يرى خادم الترحيل هذا الكمبيوتر وهواتفك أرقامًا عشوائية فقط.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>مجانًا: حتى 2 MB للمستند، و5 MB في وقت واحد، ويُحتفظ بها 3 أيام، و20 مستندًا في اليوم. يوفّر Typeleaf Pro وStore Plus المزيد.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>لا يُرسَل أي شيء إلى خادم الترحيل حتى تشغّل الميزة. يمكنك إخفاؤها مرة أخرى من الإعدادات &amp;gt; تصدير &amp;gt; إرسال إلى الهاتف.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>ليس الآن</value>
+  </data>
+</root>

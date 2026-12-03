@@ -139,7 +139,7 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public bool ShowBlankLines { get => GetSettingValue(false); set => SetSettingValue(value); }
         /// <summary>
-        /// On: reading mode and every export (HTML, PDF, picture, Word, Copy as HTML) show a single line ending
+        /// On: reading mode and every export (HTML, PDF, picture, Word, the phone, Copy as HTML) show a single line ending
         /// inside a paragraph as a space, as Markdown has it, and as nothing between two CJK characters. Off (the default):
         /// it stays a line break there too (a &lt;br&gt; in the exports), as the editor shows it - one switch for all, the
         /// user's decision of 2026-12-02. Editing shows the lines as they are in the file either way. Display only.
@@ -447,6 +447,13 @@ namespace Typedown.Core.ViewModels
         /// Settings > Export > After export: nothing, a notice with the file's place (the default: an export said nothing
         /// at all once it was written), the file opened, or its folder.
         /// </summary>
+        /// <summary>Settings > Export > Send to phone: its menu entries, the tab's and file's, and the status bar icon shown
+        /// (on, the default) or none of them and no request to its relay (off).</summary>
+        public bool SendToPhone { get => GetSettingValue(true); set => SetSettingValue(value); }
+
+        /// <summary>The reader agreed once to Send to phone's relay (a service run by Typeleaf): asked before its first request.</summary>
+        public bool SendToPhoneConsented { get => GetSettingValue(false); set => SetSettingValue(value); }
+
         public ExportAfterAction AfterExport { get => GetSettingValue(OpenFolderAfterExport ? ExportAfterAction.OpenFolder : ExportAfterAction.Notify); set => SetSettingValue(value); }
         public bool FileExportDatabaseInitialized { get => GetSettingValue(false); set => SetSettingValue(value); }
         public bool ImageUploadDatabaseInitialized { get => GetSettingValue(false); set => SetSettingValue(value); }

@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>При изключено „Питай преди презареждане“: версията от диска се зарежда без въпрос дори при незапазени промени; те се запазват като копие и се връщат с една отмяна</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Изпращане към телефона</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Четете документи на телефона си чрез препращащия сървър на Typeleaf: Файл &amp;gt; Експортиране &amp;gt; Изпращане към телефона, менютата на раздела и файла и лентата на състоянието. Изключено: всичко е скрито и нищо не се изпраща към препращащия сървър.</value>
+  </data>
 </root>

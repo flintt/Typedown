@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Qari fuq il-mowbajl…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Qari fuq il-mowbajl</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Agħlaq</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Kodiċi ġdid</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Fuq il-mowbajl, iftaħ l-app tal-qari u skennja dan il-kodiċi. Jaħdem darba biss, għal 10 minuti, u jinħeba wara minuta; tiħux screenshot tiegħu u taqsmux ma' ħaddieħor.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Il-kodiċi huwa moħbi. Agħżel Kodiċi ġdid biex turi wieħed ieħor.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Għad m'hemm l-ebda mowbajl.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Mowbajls: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Mowbajl {0}, l-aħħar darba li deher {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Neħħi</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Intbagħat “{0}” ({1} KB). Iġbed 'l isfel fuq il-mowbajl biex tirċevih.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} stampi lokali tħallew barra (neqsin jew kbar wisq).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Id-dokument huwa kbir wisq: l-aktar {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>L-ispazju tar-relay spiċċa: stenna sakemm il-mowbajls jieħdu dak li ntbagħat, jew ftit jiem sakemm jiskadi.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Intbagħtu wisq illum: erġa' pprova għada.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Ir-reġistrazzjoni ta' dan il-PC fuq ir-relay m'għadhiex valida. Erġa' ibda minn Qari fuq il-mowbajl.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Ir-relay wieġeb: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Ir-relay ma jistax jintlaħaq. Iċċekkja n-netwerk u erġa' pprova.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Il-paġna ma wrietx id-dokument fil-ħin.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Mingħajr titlu</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Ma tistax tiskennja? Uża kodiċi tat-tqabbil</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Fuq il-mowbajl, agħżel Daħħal il-kodiċi tat-tqabbil u ikteb il-kodiċi hawn taħt. Jaħdem darba biss, għal 10 minuti; żomm din it-tieqa miftuħa sakemm il-mowbajl jiżdied.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Il-mowbajl żdied.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Il-kodiċi ġie miktub ħażin jew skada, għalhekk ma għadux jaħdem. Ikseb kodiċi ġdid u erġa' pprova.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Qed jintbagħat lill-mowbajl…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Ibda mill-ġdid</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Ibda mill-ġdid jiftaħ inbox ġdida fuq ir-relay; imbagħad kull mowbajl irid jiżdied mill-ġdid.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>L-issettjar tal-qari fuq il-mowbajl f'dan il-PC huwa nieqes jew ma jistax jinqara, għalhekk ma jistax jibqa' jilħaq il-mowbajls miżjuda qabel.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>It-tneħħija tal-mowbajl għadha ma ntemmitx; terġa' tiġi ppruvata d-darba li jmiss li tibgħat jew tiftaħ Qari fuq il-mowbajl.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>L-ebda mowbajl ma ngħaqad fi 10 minuti. Jekk il-mowbajl wera żball (pereżempju, wisq mowbajls), solvih hemmhekk u ikseb kodiċi ġdid.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Il-kodiċi skada. Ikseb kodiċi ġdid u erġa' pprova.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Ir-relay huwa mimli għalissa. Erġa' pprova aktar tard.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Dan il-PC diġà għandu l-akbar numru ta' mowbajls possibbli. Neħħi wieħed l-ewwel.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Ir-relay diġà għandu dan. Erġa' pprova.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Ir-relay jeħtieġ verżjoni aktar ġdida ta' {name}. Aġġorna {name} u erġa' pprova.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Ir-relay mhuwiex disponibbli bħalissa, jew xi ħaġa fuq in-netwerk wieġbet minfloku. Erġa' pprova aktar tard.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Wisq talbiet bħalissa. Erġa' pprova f'{0} min.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Wisq talbiet bħalissa. Stenna ftit u erġa' pprova.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>L-ebda kodiċi tat-tqabbil mhu disponibbli bħalissa. Erġa' pprova fi ftit.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Diġà qed jintbagħat lill-mowbajl. Stenna sakemm jispiċċa.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Ibgħat id-dokument li qed teditja lill-mowbajl tiegħek u aqrah hemm, anki offline ladarba jasal. Id-dokumenti jiġu kriptati fuq dan il-PC: ir-relay ma jistax jaqrahom.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Kif jaħdem (gwida għall-utent)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Il-mowbajl {0} neħħa dan il-PC (fuq il-mowbajl, jew billi ħassar id-data tiegħu). M'għadux jirċievi minn dan il-PC.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Ilu ma jidher {0} jiem: forsi ġie rrisettjat jew diżinstallat. Neħħih jekk m'għadux jintuża.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>M'għandekx l-app fuq il-mowbajl? Skennja dan il-kodiċi bil-mowbajl tiegħek, jew iftaħ il-paġna hawn taħt, biex tikseb Typeleaf Markdown għal Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Ir-relay qed jgħaddi minn manutenzjoni. Jekk jogħġbok erġa' pprova aktar tard.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Ir-relay waqqaf is-servizz tal-qari fuq il-mowbajl għal dan il-PC. Jekk taħseb li dan huwa żball, ikteb lil admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Ibgħat lill-mowbajl</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Ibgħat lill-mowbajl jgħaddi d-dokumenti tiegħek minn relay: servizz b'xejn immexxi minn Typeleaf (typeleaf.uk), li mhuwiex parti minn din l-app.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Kull dokument jiġi kriptat fuq dan il-PC qabel ma joħroġ; ir-relay iżomm biss it-test kriptat sakemm il-mowbajls tiegħek jirċevuh, u ma jistax jaqrah. M'hemmx kont: ir-relay jara dan il-PC u l-mowbajls tiegħek bħala numri każwali.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>B'xejn: sa 2 MB kull dokument, 5 MB f'daqqa, miżmuma 3 ijiem, 20 dokument kuljum. Typeleaf Pro u Store Plus għandhom aktar.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Xejn ma jintbagħat lir-relay qabel ma tixgħelu. Issettjar &amp;gt; Esportazzjoni &amp;gt; Ibgħat lill-mowbajl jerġa' jaħbih.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Politika tal-privatezza</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Ixgħel</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Mhux issa</value>
+  </data>
+</root>

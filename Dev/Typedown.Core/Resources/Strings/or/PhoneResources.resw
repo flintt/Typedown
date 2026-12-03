@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>ଫୋନ୍‌ରେ ପଢ଼ିବା…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>ଫୋନ୍‌ରେ ପଢ଼ିବା</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>ବନ୍ଦ କରନ୍ତୁ</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>ନୂଆ କୋଡ୍</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>ଠିକ୍ ଅଛି</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>ଫୋନ୍‌ରେ ପଢ଼ିବା ଆପ୍ ଖୋଲି ଏହି କୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ। ଏହା କେବଳ ଥରେ, 10 ମିନିଟ୍ ପାଇଁ କାମ କରେ ଏବଂ ଏକ ମିନିଟ୍ ପରେ ଲୁଚିଯାଏ; ଏହାର ସ୍କ୍ରିନସଟ୍ ନିଅନ୍ତୁ ନାହିଁ କିମ୍ବା କାହାକୁ ଦିଅନ୍ତୁ ନାହିଁ।</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>କୋଡ୍ ଲୁଚି ଯାଇଛି। ପୁଣି ଦେଖାଇବାକୁ ନୂଆ କୋଡ୍ ବାଛନ୍ତୁ।</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଫୋନ୍ ନାହିଁ।</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>ଫୋନ୍: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>ଫୋନ୍ {0}, ଶେଷଥର ଦେଖାଯାଇଥିଲା {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>କାଢ଼ିଦିଅନ୍ତୁ</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>“{0}” ({1} KB) ପଠାଗଲା। ଏହାକୁ ପାଇବାକୁ ଫୋନ୍‌ରେ ତଳକୁ ଟାଣନ୍ତୁ।</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0}ଟି ସ୍ଥାନୀୟ ଛବି ବାଦ ପଡ଼ିଲା (ମିଳିଲା ନାହିଁ କିମ୍ବା ବହୁତ ବଡ଼)।</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>ଡକ୍ୟୁମେଣ୍ଟ୍ ବହୁତ ବଡ଼: ସର୍ବାଧିକ {0} MB।</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>ରିଲେର ସ୍ଥାନ ସରିଯାଇଛି: ଫୋନ୍‌ଗୁଡ଼ିକ ପଠାଯାଇଥିବା ଜିନିଷ ନେବା ପର୍ଯ୍ୟନ୍ତ, କିମ୍ବା ମିଆଦ ସରିବା ପର୍ଯ୍ୟନ୍ତ କିଛି ଦିନ ଅପେକ୍ଷା କରନ୍ତୁ।</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>ଆଜି ବହୁତ ପଠାଯାଇଛି: କାଲି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>ରିଲେରେ ଏହି PCର ପଞ୍ଜୀକରଣ ଆଉ ବୈଧ ନୁହେଁ। ଫୋନ୍‌ରେ ପଢ଼ିବାରେ ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ।</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>ରିଲେ ଉତ୍ତର ଦେଲା: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>ରିଲେ ସହ ସଂଯୋଗ ହୋଇପାରୁନାହିଁ। ନେଟୱର୍କ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>ପୃଷ୍ଠାଟି ସମୟ ମଧ୍ୟରେ ଡକ୍ୟୁମେଣ୍ଟ୍ ଦେଖାଇପାରିଲା ନାହିଁ।</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>ଶୀର୍ଷକହୀନ</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>ସ୍କାନ୍ କରିପାରୁନାହାନ୍ତି? ଯୋଡ଼ିବା କୋଡ୍ ବ୍ୟବହାର କରନ୍ତୁ</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>ଫୋନ୍‌ରେ ‘ଯୋଡ଼ିବା କୋଡ୍ ଦିଅନ୍ତୁ’ ବାଛି ତଳେ ଥିବା କୋଡ୍ ଟାଇପ୍ କରନ୍ତୁ। ଏହା କେବଳ ଥରେ, 10 ମିନିଟ୍ ପାଇଁ କାମ କରେ; ଫୋନ୍ ଯୋଡ଼ି ନହେବା ପର୍ଯ୍ୟନ୍ତ ଏହି ୱିଣ୍ଡୋ ଖୋଲା ରଖନ୍ତୁ।</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>ଫୋନ୍ ଯୋଡ଼ାଗଲା।</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>କୋଡ୍ ଭୁଲ୍ ଟାଇପ୍ ହୋଇଛି କିମ୍ବା ମିଆଦ ସରିଯାଇଛି, ତେଣୁ ଏହା ଆଉ କାମ କରୁନାହିଁ। ନୂଆ କୋଡ୍ ନେଇ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>ଫୋନ୍‌କୁ ପଠାଯାଉଛି…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>ପୁଣି ଆରମ୍ଭ କଲେ ରିଲେରେ ଏକ ନୂଆ ଇନବକ୍ସ ଖୋଲେ; ତା’ପରେ ପ୍ରତ୍ୟେକ ଫୋନ୍ ପୁଣି ଯୋଡ଼ିବାକୁ ପଡ଼ିବ।</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>ଏହି PCରେ ଫୋନ୍‌ରେ ପଢ଼ିବା ସେଟିଂସ ହଜିଯାଇଛି କିମ୍ବା ପଢ଼ିହେଉନାହିଁ, ତେଣୁ ପୂର୍ବରୁ ଯୋଡ଼ାଯାଇଥିବା ଫୋନ୍‌ଗୁଡ଼ିକ ସହ ଆଉ ସଂଯୋଗ ହୋଇପାରିବ ନାହିଁ।</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>ଫୋନ୍ କାଢ଼ିବା ଶେଷ ହୋଇନାହିଁ; ପରଥର ପଠାଇବା କିମ୍ବା ଫୋନ୍‌ରେ ପଢ଼ିବା ଖୋଲିବା ବେଳେ ପୁଣି ଚେଷ୍ଟା କରାଯିବ।</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>10 ମିନିଟ୍ ମଧ୍ୟରେ କୌଣସି ଫୋନ୍ ଯୋଗ ଦେଲା ନାହିଁ। ଯଦି ଫୋନ୍‌ରେ କୌଣସି ତ୍ରୁଟି ଦେଖାଗଲା (ଯେପରି, ବହୁତ ଫୋନ୍), ସେଠାରେ ସମାଧାନ କରି ନୂଆ କୋଡ୍ ନିଅନ୍ତୁ।</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>କୋଡ୍‌ର ମିଆଦ ସରିଯାଇଛି। ନୂଆ କୋଡ୍ ନେଇ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>ରିଲେ ବର୍ତ୍ତମାନ ଭର୍ତ୍ତି ଅଛି। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>ଏହି PCରେ ସର୍ବାଧିକ ସଂଖ୍ୟକ ଫୋନ୍ ଯୋଡ଼ାଯାଇସାରିଛି। ପ୍ରଥମେ ଗୋଟିଏ କାଢ଼ନ୍ତୁ।</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>ରିଲେରେ ଏହା ପୂର୍ବରୁ ଅଛି। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>ରିଲେ ପାଇଁ {name}ର ନୂଆ ସଂସ୍କରଣ ଆବଶ୍ୟକ। {name} ଅପଡେଟ୍ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>ରିଲେ ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ, କିମ୍ବା ନେଟୱର୍କରେ ଅନ୍ୟ କିଛି ଏହା ବଦଳରେ ଉତ୍ତର ଦେଲା। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>ଏବେ ବହୁତ ଅନୁରୋଧ ହେଲା। {0} ମିନିଟ୍ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>ଏବେ ବହୁତ ଅନୁରୋଧ ହେଲା। କିଛି ସମୟ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>ବର୍ତ୍ତମାନ କୌଣସି ଯୋଡ଼ିବା କୋଡ୍ ଖାଲି ନାହିଁ। ଟିକେ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>ଫୋନ୍‌କୁ ପଠାଯାଉଛି। ଶେଷ ହେବା ପର୍ଯ୍ୟନ୍ତ ଅପେକ୍ଷା କରନ୍ତୁ।</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>ଆପଣ ସମ୍ପାଦନା କରୁଥିବା ଡକ୍ୟୁମେଣ୍ଟ୍ ଫୋନ୍‌କୁ ପଠାଇ ସେଠାରେ ପଢ଼ନ୍ତୁ, ପାଇବା ପରେ ଅଫଲାଇନ୍‌ରେ ମଧ୍ୟ। ଡକ୍ୟୁମେଣ୍ଟ୍‌ଗୁଡ଼ିକ ଏହି PCରେ ଏନକ୍ରିପ୍ଟ ହୁଏ: ରିଲେ ସେଗୁଡ଼ିକୁ ପଢ଼ିପାରିବ ନାହିଁ।</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>ଏହା କିପରି କାମ କରେ (ବ୍ୟବହାରକାରୀ ଗାଇଡ୍)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>ଫୋନ୍ {0} ଏହି PCକୁ କାଢ଼ିଦେଇଛି (ଫୋନ୍‌ରେ, କିମ୍ବା ଏହାର ଡାଟା ଲିଭାଇ)। ଏହା ଆଉ ଏହି PCରୁ କିଛି ପାଏ ନାହିଁ।</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>{0} ଦିନ ହେଲା ଦେଖାଯାଇନାହିଁ: ହୁଏତ ରିସେଟ୍ ବା ଅନଇନଷ୍ଟଲ୍ ହୋଇଛି। ଆଉ ବ୍ୟବହାର ନହେଲେ କାଢ଼ିଦିଅନ୍ତୁ।</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>ଫୋନ୍‌ରେ ଆପ୍ ନାହିଁ? Android ପାଇଁ Typeleaf Markdown ପାଇବାକୁ ଫୋନ୍‌ରେ ଏହି କୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ, କିମ୍ବା ତଳ ପୃଷ୍ଠାଟି ଖୋଲନ୍ତୁ।</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>ରିଲେର ରକ୍ଷଣାବେକ୍ଷଣ ଚାଲିଛି। ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>ରିଲେ ଏହି PCର ଫୋନ୍‌ରେ ପଢ଼ିବା ସେବା ବନ୍ଦ କରିଦେଇଛି। ଯଦି ଆପଣ ଭାବୁଛନ୍ତି ଏହା ଭୁଲ୍, admin@typeleaf.uk କୁ ଲେଖନ୍ତୁ।</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>ଫୋନ୍‌କୁ ପଠାନ୍ତୁ</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>ଫୋନ୍‌କୁ ପଠାନ୍ତୁ ଆପଣଙ୍କ ଡକ୍ୟୁମେଣ୍ଟ୍‌ଗୁଡ଼ିକୁ ଏକ ରିଲେ ଦେଇ ପଠାଏ: Typeleaf (typeleaf.uk) ଦ୍ୱାରା ଚାଳିତ ଏକ ମାଗଣା ସେବା, ଯାହା ଏହି ଆପ୍‌ର ଅଂଶ ନୁହେଁ।</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>ପ୍ରତ୍ୟେକ ଡକ୍ୟୁମେଣ୍ଟ୍ ଏହି PCରୁ ବାହାରିବା ପୂର୍ବରୁ ଏଠାରେ ଏନକ୍ରିପ୍ଟ ହୁଏ; ଆପଣଙ୍କ ଫୋନ୍ ପାଇବା ପର୍ଯ୍ୟନ୍ତ ରିଲେ କେବଳ ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ପାଠ ରଖେ ଏବଂ ଏହାକୁ ପଢ଼ିପାରେ ନାହିଁ। କୌଣସି ଆକାଉଣ୍ଟ୍ ନାହିଁ: ରିଲେ ଏହି PC ଓ ଆପଣଙ୍କ ଫୋନ୍‌କୁ କେବଳ ଅନିୟମିତ ସଂଖ୍ୟା ଭାବେ ଦେଖେ।</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>ମାଗଣା: ପ୍ରତି ଡକ୍ୟୁମେଣ୍ଟ୍ 2 MB ପର୍ଯ୍ୟନ୍ତ, ଥରକେ 5 MB, 3 ଦିନ ରଖାଯାଏ, ଦିନକୁ 20ଟି ଡକ୍ୟୁମେଣ୍ଟ୍। Typeleaf Pro ଓ Store Plusରେ ଅଧିକ ଅଛି।</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>ଆପଣ ଚାଲୁ ନକରିବା ପର୍ଯ୍ୟନ୍ତ ରିଲେକୁ କିଛି ପଠାଯାଏ ନାହିଁ। ସେଟିଂସ &amp;gt; ରପ୍ତାନି &amp;gt; ଫୋନ୍‌କୁ ପଠାନ୍ତୁ ଏହାକୁ ପୁଣି ଲୁଚାଇଦିଏ।</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>ଗୋପନୀୟତା ନୀତି</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>ଚାଲୁ କରନ୍ତୁ</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>ଏବେ ନୁହେଁ</value>
+  </data>
+</root>

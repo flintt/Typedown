@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>手机阅读…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>手机阅读</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>换一个二维码</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>好</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>在手机上打开阅读 App，扫描这个二维码。它 10 分钟内有效、只能用一次，约 1 分钟后自动隐藏；不要截图，也不要发给别人。</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>二维码已隐藏。点“换一个二维码”重新显示一个。</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>还没有添加手机。</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>已添加的手机：{0} 部</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>手机 {0}，最近一次连接：{1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>已发送“{0}”（{1} KB）。在手机上下拉刷新即可看到这篇文档。</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>有 {0} 张本地图片没能带上（找不到文件或文件太大）。</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>文档太大了：单个文档最多 {0} MB。</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>中转上的空间已经用完：请等手机收下已发送的文档，或者过几天等它们到期后再发送。</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>今天发送得太多了，请明天再试。</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>这台电脑在中转上的登记已经失效，请在“手机阅读”里重新开始。</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>中转服务返回了错误：{0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>连不上中转服务，请检查网络后再试一次。</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>页面没有及时把文档渲染出来。</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>未命名</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>扫不了码？改用配对码</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>在手机上选“输入配对码”，输入下面的字母。10 分钟内有效、只能用一次；手机添加完成前请不要关闭这个窗口。</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>手机已添加。</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>配对码输错或已过期，已作废。请换一个新码再试。</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>正在发送到手机…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>重新开始</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>“重新开始”会在中转上新建一个收件箱，之后每部手机都要重新添加。</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>这台电脑上的手机阅读设置丢失或无法读取，因此已经连不上之前添加的手机。</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>移除手机没有完成；下次发送或打开“手机阅读”时会自动重试。</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>10 分钟内没有手机加入。如果手机上显示了错误（例如手机太多），请先在手机上处理，再换一个新码。</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>配对码已过期。请换一个新码再试。</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>中转服务暂时已满，请稍后再试。</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>这台电脑添加的手机已达上限，请先移除一部。</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>中转上已经有这一项了，请再试一次。</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>中转服务需要更新版本的 {name}。请更新 {name} 后再试。</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>中转服务暂时不可用，或者网络中有别的设备代替它作了回应。请稍后再试。</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>刚才的请求太多了，请 {0} 分钟后再试。</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>刚才的请求太多了，请过一会儿再试。</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>现在没有空闲的配对码，请稍等片刻再试。</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>正在发送到手机，请等它完成。</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>把正在编辑的文档发到手机上阅读，收到后不联网也能看。文档在这台电脑上加密，中转服务器看不到内容。</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>使用说明（用户指南）</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>手机 {0} 已在手机上移除了这台电脑（或清除了数据），不再接收这台电脑发送的文档。</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>已 {0} 天没有联系，可能已重置或卸载；不再使用可以移除。</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>手机上还没有 App？用手机扫这个码，或打开下面的网页，下载 Android 版 Typeleaf Markdown。</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>中转服务正在维护，请稍后再试。</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>中转服务已停止为这台电脑的手机阅读提供服务。如有疑问，请写信到 admin@typeleaf.uk。</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>发送到手机</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>发送到手机要经过一个中转服务：由 Typeleaf 提供的免费服务（typeleaf.uk），不属于本软件。</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>每篇文档在这台电脑上加密后才发出；中转只保存密文，直到你的手机取走，它看不到内容。不需要账号：中转只知道这台电脑和你的手机各是一串随机编号。</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>免费：每篇最大 2 MB，同时最多 5 MB，保留 3 天，每天 20 篇。Typeleaf Pro 和 Store Plus 额度更高。</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>在你点“启用”之前，不会向中转发送任何内容。之后可以在 设置 → 导出 → 发送到手机 里关掉。</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>暂不</value>
+  </data>
+</root>

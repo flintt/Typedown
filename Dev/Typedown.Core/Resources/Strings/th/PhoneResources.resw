@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>อ่านบนโทรศัพท์…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>อ่านบนโทรศัพท์</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>รหัสใหม่</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>ตกลง</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>เปิดแอปอ่านบนโทรศัพท์แล้วสแกนรหัสนี้ ใช้ได้ครั้งเดียวภายใน 10 นาที และจะซ่อนหลังจากหนึ่งนาที อย่าจับภาพหน้าจอหรือแชร์รหัสนี้</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>รหัสถูกซ่อนแล้ว เลือก รหัสใหม่ เพื่อแสดงรหัสอีกครั้ง</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>ยังไม่มีโทรศัพท์</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>โทรศัพท์: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>โทรศัพท์ {0} เห็นล่าสุด {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>เอาออก</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>ส่ง “{0}” ({1} KB) แล้ว ดึงหน้าจอลงบนโทรศัพท์เพื่อรับ</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>ไม่ได้รวมรูปภาพในเครื่อง {0} รูป (ไม่พบหรือใหญ่เกินไป)</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>เอกสารใหญ่เกินไป: สูงสุด {0} MB</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>พื้นที่บนเซิร์ฟเวอร์ส่งต่อเต็มแล้ว: รอให้โทรศัพท์รับสิ่งที่ส่งไป หรือรอสองสามวันจนกว่าจะหมดอายุ</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>วันนี้ส่งมากเกินไปแล้ว ลองอีกครั้งพรุ่งนี้</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>การลงทะเบียนของพีซีเครื่องนี้บนเซิร์ฟเวอร์ส่งต่อใช้ไม่ได้แล้ว เริ่มใหม่ใน อ่านบนโทรศัพท์</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อตอบกลับ: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>ติดต่อเซิร์ฟเวอร์ส่งต่อไม่ได้ ตรวจสอบเครือข่ายแล้วลองอีกครั้ง</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>หน้าเว็บแสดงเอกสารไม่ทันเวลา</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>ไม่มีชื่อ</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>สแกนไม่ได้? ใช้รหัสจับคู่</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>บนโทรศัพท์ เลือก ป้อนรหัสจับคู่ แล้วพิมพ์รหัสด้านล่าง ใช้ได้ครั้งเดียวภายใน 10 นาที เปิดหน้าต่างนี้ไว้จนกว่าจะเพิ่มโทรศัพท์เสร็จ</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>เพิ่มโทรศัพท์แล้ว</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>พิมพ์รหัสผิดหรือรหัสหมดอายุแล้ว จึงใช้ไม่ได้อีก ขอรหัสใหม่แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>กำลังส่งไปยังโทรศัพท์…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>เริ่มใหม่</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>เริ่มใหม่ จะเปิดกล่องรับใหม่บนเซิร์ฟเวอร์ส่งต่อ จากนั้นต้องเพิ่มโทรศัพท์ทุกเครื่องใหม่</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>การตั้งค่าการอ่านบนโทรศัพท์ในพีซีเครื่องนี้หายไปหรืออ่านไม่ได้ จึงติดต่อโทรศัพท์ที่เพิ่มไว้ก่อนหน้าไม่ได้อีก</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>การเอาโทรศัพท์ออกยังไม่เสร็จ จะลองอีกครั้งเมื่อคุณส่งหรือเปิด อ่านบนโทรศัพท์ ครั้งถัดไป</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>ไม่มีโทรศัพท์เข้าร่วมภายใน 10 นาที หากโทรศัพท์แสดงข้อผิดพลาด (เช่น มีโทรศัพท์มากเกินไป) ให้แก้ไขที่โทรศัพท์แล้วขอรหัสใหม่</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>รหัสหมดอายุแล้ว ขอรหัสใหม่แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อเต็มในขณะนี้ ลองอีกครั้งในภายหลัง</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>พีซีเครื่องนี้มีโทรศัพท์ครบจำนวนสูงสุดแล้ว เอาออกหนึ่งเครื่องก่อน</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อมีรายการนี้อยู่แล้ว ลองอีกครั้ง</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อต้องใช้ {name} เวอร์ชันที่ใหม่กว่า อัปเดต {name} แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อไม่พร้อมใช้งานในขณะนี้ หรือมีบางอย่างในเครือข่ายตอบกลับแทน ลองอีกครั้งในภายหลัง</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>มีคำขอมากเกินไปในขณะนี้ ลองอีกครั้งใน {0} นาที</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>มีคำขอมากเกินไปในขณะนี้ รอสักครู่แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>ไม่มีรหัสจับคู่ว่างในขณะนี้ ลองอีกครั้งในอีกสักครู่</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>กำลังส่งไปยังโทรศัพท์อยู่แล้ว รอให้เสร็จก่อน</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>ส่งเอกสารที่คุณกำลังแก้ไขไปยังโทรศัพท์และอ่านที่นั่น อ่านแบบออฟไลน์ได้เมื่อได้รับแล้ว เอกสารจะถูกเข้ารหัสบนพีซีเครื่องนี้ เซิร์ฟเวอร์ส่งต่อจึงอ่านไม่ได้</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>วิธีการทำงาน (คู่มือผู้ใช้)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>โทรศัพท์ {0} ได้เอาพีซีเครื่องนี้ออกแล้ว (บนโทรศัพท์ หรือโดยการล้างข้อมูล) จึงไม่รับจากพีซีเครื่องนี้อีก</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>ไม่พบมา {0} วัน: อาจถูกรีเซ็ตหรือถอนการติดตั้ง เอาออกหากไม่ได้ใช้แล้ว</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>ยังไม่มีแอปบนโทรศัพท์? สแกนรหัสนี้ด้วยโทรศัพท์ หรือเปิดหน้าด้านล่าง เพื่อรับ Typeleaf Markdown สำหรับ Android</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่ออยู่ระหว่างการบำรุงรักษา โปรดลองอีกครั้งในภายหลัง</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อหยุดให้บริการการอ่านบนโทรศัพท์สำหรับพีซีเครื่องนี้แล้ว หากคิดว่าเป็นความผิดพลาด โปรดเขียนถึง admin@typeleaf.uk</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>ส่งไปยังโทรศัพท์</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>ส่งไปยังโทรศัพท์ จะส่งเอกสารของคุณผ่านเซิร์ฟเวอร์ส่งต่อ ซึ่งเป็นบริการฟรีที่ดำเนินการโดย Typeleaf (typeleaf.uk) ไม่ใช่ส่วนหนึ่งของแอปนี้</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>เอกสารแต่ละฉบับจะถูกเข้ารหัสบนพีซีเครื่องนี้ก่อนส่งออกไป เซิร์ฟเวอร์ส่งต่อเก็บเพียงข้อมูลที่เข้ารหัสไว้จนกว่าโทรศัพท์ของคุณจะรับไป และอ่านไม่ได้ ไม่ต้องมีบัญชี: เซิร์ฟเวอร์ส่งต่อเห็นพีซีเครื่องนี้และโทรศัพท์ของคุณเป็นเพียงตัวเลขสุ่ม</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>ฟรี: สูงสุด 2 MB ต่อเอกสาร ครั้งละ 5 MB เก็บไว้ 3 วัน วันละ 20 เอกสาร Typeleaf Pro และ Store Plus ได้มากกว่า</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>จะไม่มีการส่งสิ่งใดไปยังเซิร์ฟเวอร์ส่งต่อจนกว่าคุณจะเปิดใช้ ซ่อนอีกครั้งได้ที่ การตั้งค่า &amp;gt; ส่งออก &amp;gt; ส่งไปยังโทรศัพท์</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>นโยบายความเป็นส่วนตัว</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>เปิดใช้</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>ไม่ใช่ตอนนี้</value>
+  </data>
+</root>

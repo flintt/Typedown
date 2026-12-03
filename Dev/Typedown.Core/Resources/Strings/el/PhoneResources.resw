@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Ανάγνωση στο τηλέφωνο…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Ανάγνωση στο τηλέφωνο</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Νέος κωδικός</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Στο τηλέφωνο, ανοίξτε την εφαρμογή ανάγνωσης και σαρώστε αυτόν τον κωδικό. Λειτουργεί μία φορά, για 10 λεπτά, και κρύβεται μετά από ένα λεπτό· μην τραβήξετε στιγμιότυπο οθόνης και μην τον κοινοποιήσετε.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Ο κωδικός είναι κρυφός. Επιλέξτε Νέος κωδικός για να εμφανιστεί ξανά.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Δεν υπάρχουν ακόμη τηλέφωνα.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Τηλέφωνα: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Τηλέφωνο {0}, τελευταία σύνδεση {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Κατάργηση</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Στάλθηκε το «{0}» ({1} KB). Σύρετε προς τα κάτω στο τηλέφωνο για να το λάβετε.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>Παραλείφθηκαν τοπικές εικόνες (λείπουν ή είναι πολύ μεγάλες): {0}.</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Το έγγραφο είναι πολύ μεγάλο: έως {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Ο χώρος του διακομιστή αναμετάδοσης εξαντλήθηκε: περιμένετε να παραλάβουν τα τηλέφωνα όσα στάλθηκαν ή μερικές ημέρες μέχρι να λήξουν.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Πάρα πολλές αποστολές σήμερα: δοκιμάστε ξανά αύριο.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Η εγγραφή αυτού του υπολογιστή στον διακομιστή αναμετάδοσης δεν ισχύει πλέον. Ξεκινήστε από την αρχή στην Ανάγνωση στο τηλέφωνο.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Ο διακομιστής αναμετάδοσης απάντησε: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Δεν είναι δυνατή η σύνδεση με τον διακομιστή αναμετάδοσης. Ελέγξτε το δίκτυο και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Η σελίδα δεν απέδωσε το έγγραφο εγκαίρως.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Χωρίς τίτλο</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Δεν μπορείτε να σαρώσετε; Χρησιμοποιήστε κωδικό σύζευξης</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Στο τηλέφωνο, επιλέξτε Εισαγωγή κωδικού σύζευξης και πληκτρολογήστε τον παρακάτω κωδικό. Λειτουργεί μία φορά, για 10 λεπτά· αφήστε αυτό το παράθυρο ανοιχτό μέχρι να προστεθεί το τηλέφωνο.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Το τηλέφωνο προστέθηκε.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Ο κωδικός πληκτρολογήθηκε λάθος ή έληξε, οπότε δεν λειτουργεί πλέον. Λάβετε νέο κωδικό και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Αποστολή στο τηλέφωνο…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Έναρξη από την αρχή</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Η Έναρξη από την αρχή δημιουργεί νέα θυρίδα εισερχομένων στον διακομιστή αναμετάδοσης· στη συνέχεια κάθε τηλέφωνο πρέπει να προστεθεί ξανά.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Οι ρυθμίσεις ανάγνωσης στο τηλέφωνο σε αυτόν τον υπολογιστή λείπουν ή δεν μπορούν να διαβαστούν, οπότε δεν είναι πλέον δυνατή η επικοινωνία με τα τηλέφωνα που είχαν προστεθεί.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Η κατάργηση του τηλεφώνου δεν ολοκληρώθηκε· θα επιχειρηθεί ξανά την επόμενη φορά που θα κάνετε αποστολή ή θα ανοίξετε την Ανάγνωση στο τηλέφωνο.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Κανένα τηλέφωνο δεν συνδέθηκε μέσα σε 10 λεπτά. Αν το τηλέφωνο εμφάνισε σφάλμα (π.χ. πάρα πολλά τηλέφωνα), αντιμετωπίστε το εκεί και λάβετε νέο κωδικό.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Ο κωδικός έληξε. Λάβετε νέο κωδικό και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Ο διακομιστής αναμετάδοσης είναι προς το παρόν πλήρης. Δοκιμάστε ξανά αργότερα.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Αυτός ο υπολογιστής έχει ήδη τον μέγιστο αριθμό τηλεφώνων. Καταργήστε πρώτα ένα.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Ο διακομιστής αναμετάδοσης έχει ήδη αυτό το στοιχείο. Δοκιμάστε ξανά.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Ο διακομιστής αναμετάδοσης απαιτεί νεότερη έκδοση του {name}. Ενημερώστε το {name} και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Ο διακομιστής αναμετάδοσης δεν είναι διαθέσιμος αυτή τη στιγμή ή κάτι άλλο στο δίκτυο απάντησε στη θέση του. Δοκιμάστε ξανά αργότερα.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Πάρα πολλά αιτήματα μόλις τώρα. Δοκιμάστε ξανά σε {0} λεπτά.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Πάρα πολλά αιτήματα μόλις τώρα. Περιμένετε λίγο και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Δεν υπάρχει διαθέσιμος κωδικός σύζευξης αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Η αποστολή στο τηλέφωνο βρίσκεται ήδη σε εξέλιξη. Περιμένετε να ολοκληρωθεί.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Στείλτε το έγγραφο που επεξεργάζεστε στο τηλέφωνό σας και διαβάστε το εκεί, ακόμη και χωρίς σύνδεση μόλις παραληφθεί. Τα έγγραφα κρυπτογραφούνται σε αυτόν τον υπολογιστή: ο διακομιστής αναμετάδοσης δεν μπορεί να τα διαβάσει.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Πώς λειτουργεί (οδηγός χρήσης)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Το τηλέφωνο {0} κατάργησε αυτόν τον υπολογιστή (στο τηλέφωνο ή διαγράφοντας τα δεδομένα του). Δεν λαμβάνει πλέον από αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Χωρίς επικοινωνία εδώ και {0} ημέρες: ίσως έγινε επαναφορά ή απεγκατάσταση. Καταργήστε το αν δεν χρησιμοποιείται πλέον.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Δεν έχετε ακόμη την εφαρμογή; Σαρώστε αυτόν τον κωδικό με το τηλέφωνό σας ή ανοίξτε την παρακάτω σελίδα για να αποκτήσετε το Typeleaf Markdown για Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Ο διακομιστής αναμετάδοσης βρίσκεται υπό συντήρηση. Δοκιμάστε ξανά αργότερα.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Ο διακομιστής αναμετάδοσης σταμάτησε να εξυπηρετεί την ανάγνωση στο τηλέφωνο για αυτόν τον υπολογιστή. Αν πιστεύετε ότι πρόκειται για λάθος, γράψτε στο admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Αποστολή στο τηλέφωνο</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Η Αποστολή στο τηλέφωνο περνά τα έγγραφά σας μέσω ενός διακομιστή αναμετάδοσης: μιας δωρεάν υπηρεσίας που λειτουργεί η Typeleaf (typeleaf.uk) και δεν αποτελεί μέρος αυτής της εφαρμογής.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Κάθε έγγραφο κρυπτογραφείται σε αυτόν τον υπολογιστή πριν φύγει· ο διακομιστής αναμετάδοσης κρατά μόνο το κρυπτογραφημένο κείμενο μέχρι να το λάβουν τα τηλέφωνά σας και δεν μπορεί να το διαβάσει. Δεν υπάρχει λογαριασμός: ο διακομιστής βλέπει αυτόν τον υπολογιστή και τα τηλέφωνά σας ως τυχαίους αριθμούς.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Δωρεάν: έως 2 MB ανά έγγραφο, 5 MB κάθε φορά, διατήρηση 3 ημέρες, 20 έγγραφα την ημέρα. Τα Typeleaf Pro και Store Plus προσφέρουν περισσότερα.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Τίποτα δεν αποστέλλεται στον διακομιστή αναμετάδοσης μέχρι να το ενεργοποιήσετε. Από Ρυθμίσεις &amp;gt; Εξαγωγή &amp;gt; Αποστολή στο τηλέφωνο το κρύβετε ξανά.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Πολιτική απορρήτου</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Ενεργοποίηση</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Όχι τώρα</value>
+  </data>
+</root>

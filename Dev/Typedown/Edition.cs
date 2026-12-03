@@ -55,6 +55,9 @@ namespace Typedown
         internal static bool TrySet(Core.ViewModels.AppViewModel window, string name, string value)
         {
             var handled = false;
+#if !NO_SEND_TO_PHONE
+            if (Mobile.PhoneReading.TestSet(window, name, value)) return true;
+#endif
             TestWindow = window;
             try { TestSet(name, value, ref handled); }
             finally { TestWindow = null; }
@@ -67,6 +70,9 @@ namespace Typedown
         internal static string TryGet(Core.ViewModels.AppViewModel window, string name)
         {
             string value = null;
+#if !NO_SEND_TO_PHONE
+            if (Mobile.PhoneReading.TestGet(window, name) is { } phone) return phone;
+#endif
             TestWindow = window;
             try { TestGet(name, ref value); }
             finally { TestWindow = null; }

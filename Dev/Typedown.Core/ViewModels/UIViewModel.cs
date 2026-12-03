@@ -68,7 +68,7 @@ namespace Typedown.Core.ViewModels
                     Time = DateTime.Now,
                     Key = notice.Key,
                     Text = notice.HistoryText ?? notice.Text,
-                    Where = FileViewModel?.FileName,
+                    Where = notice.Where ?? FileViewModel?.FileName,
                     Actions = notice.HistoryActions ?? notice.Actions.Where(a => !a.CardOnly && !a.Link).ToList(),
                     Quiet = !popUp,
                     Repeats = notice.Repeats,

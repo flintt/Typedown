@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>Med “Spørg før genindlæsning” slået fra: versionen på disken indlæses uden spørgsmål, selv med ikke-gemte ændringer; de gemmes som en kopi og kan hentes med én fortryd</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>Send til telefon</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Læs dokumenter på din telefon via Typeleafs relæserver: Fil &amp;gt; Eksportér &amp;gt; Send til telefon, fane- og filmenuerne og statuslinjen. Fra: alt skjult, og intet sendes til relæserveren.</value>
+  </data>
 </root>

@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>ብተሌፎን ምንባብ…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>ብተሌፎን ምንባብ</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>ዕጸው</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>ሓድሽ ኮድ</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>ሕራይ</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>ኣብ ተሌፎን፡ ኣንባቢ ኣፕ ክፈት እሞ ነዚ ኮድ ስካን ግበሮ። ሓንሳብ ጥራይ፡ ኣብ ውሽጢ 10 ደቒቕ ይሰርሕ፡ ድሕሪ ሓደ ደቒቕ ድማ ይሕባእ፤ ስክሪንሾት ኣይተውስዶ ወይ ኣይተካፍሎ።</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>እቲ ኮድ ተሓቢኡ ኣሎ። ካልእ ንምርኣይ ሓድሽ ኮድ ምረጽ።</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>ገና ተሌፎን የለን።</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>ተሌፎናት፦ {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>ተሌፎን {0}፡ ናይ መወዳእታ ዝተራእየሉ {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>ኣወግድ</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>“{0}” ተላኢኹ ({1} KB)። ንምቕባሉ ኣብ ተሌፎን ናብ ታሕቲ ስሓቦ።</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} ኣብ ኮምፒተር ዘለዋ ስእልታት ኣይተኣተዋን (የለዋን ወይ ኣዝየን ዓበይቲ እየን)።</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>እቲ ሰነድ ኣዝዩ ዓቢ እዩ፦ ዝለዓለ {0} MB።</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>ቦታ ናይቲ መመሓላለፊ ሰርቨር ተወዲኡ ኣሎ፦ ተሌፎናት ዝተላእከ ክሳብ ዝወስዳ፡ ወይ ግዜኡ ክሳብ ዝሓልፍ ቍሩብ መዓልታት ተጸበ።</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>ሎሚ ብዙሕ ተላኢኹ። ጽባሕ እንደገና ፈትን።</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>ምዝገባ ናይዚ PC ኣብቲ መመሓላለፊ ሰርቨር ድሕሪ ሕጂ ዘይሰርሕ እዩ። ኣብ ብተሌፎን ምንባብ እንደገና ጀምር።</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>እቲ መመሓላለፊ ሰርቨር መለሰ፦ {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>ናብቲ መመሓላለፊ ሰርቨር ክብጻሕ ኣይከኣለን። ኔትዎርክ ኣረጋግጽ እሞ እንደገና ፈትን።</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>እቲ ገጽ ነቲ ሰነድ ብግዚኡ ኣየርኣዮን።</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>ኣርእስቲ ዘይብሉ</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>ስካን ክትገብር ኣይከኣልካን? ኮድ ምትእስሳር ተጠቐም</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>ኣብ ተሌፎን፡ ኮድ ምትእስሳር ኣእቱ ምረጽ እሞ ነቲ ኣብ ታሕቲ ዘሎ ኮድ ጸሓፍ። ሓንሳብ ጥራይ፡ ኣብ ውሽጢ 10 ደቒቕ ይሰርሕ፤ እቲ ተሌፎን ክሳብ ዝውሰኽ ነዚ መስኮት ክፉት ግደፎ።</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>እቲ ተሌፎን ተወሲኹ።</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>እቲ ኮድ ብጌጋ ተጻሒፉ ወይ ግዜኡ ሓሊፉ፡ ስለዚ ድሕሪ ሕጂ ኣይሰርሕን። ሓድሽ ኮድ ውሰድ እሞ እንደገና ፈትን።</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>ናብ ተሌፎን ይለኣኽ ኣሎ…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>እንደገና ጀምር</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>እንደገና ጀምር ኣብቲ መመሓላለፊ ሰርቨር ሓድሽ መእተዊ ሳጹን ይኸፍት፤ ድሕሪኡ ነፍሲ ወከፍ ተሌፎን እንደገና ክውሰኽ ኣለዎ።</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>ኣብዚ PC ዘለዉ ኵነታት ብተሌፎን ምንባብ የለዉን ወይ ክንበቡ ኣይክኣሉን፡ ስለዚ ቅድሚ ሕጂ ዝተወሰኻ ተሌፎናት ክበጽሕ ኣይክእልን እዩ።</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>ምውጋድ ተሌፎን ኣይተዛዘመን፤ ብቐጻሊ ክትሰድድ ወይ ብተሌፎን ምንባብ ክትከፍት ከለኻ እንደገና ክፍተን እዩ።</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>ኣብ ውሽጢ 10 ደቒቕ ዝተሓወሰ ተሌፎን የለን። እቲ ተሌፎን ጌጋ እንተ ኣርእዩ (ንኣብነት፡ ብዙሓት ተሌፎናት)፡ ኣብኡ ፍታሕ እሞ ሓድሽ ኮድ ውሰድ።</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>ግዜ ናይቲ ኮድ ሓሊፉ። ሓድሽ ኮድ ውሰድ እሞ እንደገና ፈትን።</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>እቲ መመሓላለፊ ሰርቨር ሕጂ መሊኡ ኣሎ። ጸኒሕካ እንደገና ፈትን።</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>እዚ PC ዝፍቀደሉ ዝለዓለ ቍጽሪ ተሌፎናት ኣለዎ። መጀመርታ ሓደ ኣወግድ።</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>እቲ መመሓላለፊ ሰርቨር ነዚ ድሮ ኣለዎ። እንደገና ፈትን።</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>እቲ መመሓላለፊ ሰርቨር ሓድሽ ስሪት {name} የድልዮ። {name} ኣሐድሶ እሞ እንደገና ፈትን።</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>እቲ መመሓላለፊ ሰርቨር ሕጂ ኣይርከብን፡ ወይ ኣብ ኔትዎርክ ካልእ ነገር ኣብ ክንዳኡ መሊሱ። ጸኒሕካ እንደገና ፈትን።</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>ሕጂ ብዙሓት ሕቶታት ኣለዉ። ድሕሪ {0} ደቒቕ እንደገና ፈትን።</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>ሕጂ ብዙሓት ሕቶታት ኣለዉ። ቍሩብ ተጸበ እሞ እንደገና ፈትን።</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>ሕጂ ነጻ ኮድ ምትእስሳር የለን። ቍሩብ ጸኒሕካ እንደገና ፈትን።</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>ድሮ ናብ ተሌፎን ይለኣኽ ኣሎ። ክሳብ ዝውዳእ ተጸበ።</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>ነቲ እተመሓይሾ ዘለኻ ሰነድ ናብ ተሌፎንካ ስደዶ እሞ ኣብኡ ኣንብቦ፡ ምስ በጽሐ ድማ ብዘይ ኢንተርነት። ሰነዳት ኣብዚ PC ይምስጠሩ፦ እቲ መመሓላለፊ ሰርቨር ከንብቦም ኣይክእልን።</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>ከመይ ይሰርሕ (መምርሒ ተጠቃሚ)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>ተሌፎን {0} ነዚ PC ኣወጊዱዎ (ኣብ ተሌፎን፡ ወይ ዳታኡ ብምድምሳስ)። ድሕሪ ሕጂ ካብዚ PC ኣይቕበልን።</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>ን{0} መዓልታት ኣይተራእየን፦ ምናልባት ዳግም ተቐሚጡ ወይ ተሰሪዙ ይኸውን። ድሕሪ ሕጂ ዘይጥቀመሉ እንተኾይኑ ኣወግዶ።</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>ገና ኣብ ተሌፎን ኣፕ የብልካን? Typeleaf Markdown ን Android ንምርካብ ነዚ ኮድ ብተሌፎንካ ስካን ግበሮ፡ ወይ ነቲ ኣብ ታሕቲ ዘሎ ገጽ ክፈቶ።</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>እቲ መመሓላለፊ ሰርቨር ኣብ ጽገና እዩ ዘሎ። በጃኻ ጸኒሕካ እንደገና ፈትን።</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>እቲ መመሓላለፊ ሰርቨር ንብተሌፎን ምንባብ ናይዚ PC ኣገልግሎት ምሃብ ኣቋሪጹ። ጌጋ እዩ ኢልካ እንተ ሓሲብካ፡ ናብ admin@typeleaf.uk ጸሓፍ።</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>ናብ ተሌፎን ስደድ</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>ናብ ተሌፎን ስደድ ሰነዳትካ ብመመሓላለፊ ሰርቨር የሕልፎም፦ እዚ ብ Typeleaf (typeleaf.uk) ዝመሓደር ናጻ ኣገልግሎት እዩ፡ ክፋል ናይዚ ኣፕ ኣይኮነን።</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>ነፍሲ ወከፍ ሰነድ ቅድሚ ምውጻኡ ኣብዚ PC ይምስጠር፤ እቲ መመሓላለፊ ሰርቨር ተሌፎናትካ ክሳብ ዝወስድኦ ነቲ ዝተመስጠረ ጽሑፍ ጥራይ ይሕዞ፡ ከንብቦ ድማ ኣይክእልን። ሕሳብ ኣየድልን፦ እቲ መመሓላለፊ ሰርቨር ነዚ PC ን ተሌፎናትካን ከም ናይ ዕድል ቍጽርታት ጥራይ እዩ ዝርእዮም።</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>ናጻ፦ ክሳብ 2 MB ንሓደ ሰነድ፡ 5 MB ብሓንሳብ፡ ን3 መዓልታት ይዕቀብ፡ ብመዓልቲ 20 ሰነዳት። Typeleaf Pro ን Store Plus ን ዝያዳ ኣለወን።</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>ክሳብ እተወልዖ ናብቲ መመሓላለፊ ሰርቨር ዝለኣኽ ነገር የለን። ኵነታት &amp;gt; ሰደድ &amp;gt; ናብ ተሌፎን ስደድ እንደገና ይሓብኦ።</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>ፖሊሲ ብሕትውና</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>ኣወልዕ</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>ሕጂ ኣይኮነን</value>
+  </data>
+</root>

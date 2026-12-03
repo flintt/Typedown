@@ -1145,4 +1145,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>「重新載入前詢問」關閉時生效：即使有未儲存的修改也不詢問，直接載入磁碟上的版本；修改會存為副本，按 Ctrl+Z 可找回</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>傳送到手機</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>透過 Typeleaf 的中轉把文件傳到手機上閱讀：檔案 → 匯出 → 傳送到手機、標籤和檔案的右鍵選單、狀態列圖示。關閉後全部隱藏，也不會再向中轉傳送任何內容。</value>
+  </data>
 </root>

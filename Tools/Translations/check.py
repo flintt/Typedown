@@ -13,7 +13,7 @@ shows up as a mixed-language interface rather than an error.
 import html, json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'Dev', 'Typedown.Core', 'Resources', 'Strings')
-FILES = ['CommonResources.resw', 'DialogResources.resw', 'SettingsResources.resw', 'Resources.resw']
+FILES = ['CommonResources.resw', 'DialogResources.resw', 'SettingsResources.resw', 'Resources.resw', 'PhoneResources.resw']
 
 def strip_comments(text):
     """The .resw template carries sample entries (Name1, Bitmap1, Icon1) inside a comment."""
@@ -48,13 +48,28 @@ def main():
             for f, keys in gaps.items():
                 for key in keys:
                     print(f"    {f.replace('Resources.resw',''):9} {key} = {reference[f][key]}")
+    # Each file a well-formed XML document first: the build's resource compiler stops at one that is not ("PRI224 root
+    # node not found": a header cut inside the template's comment, 2026-12-03) while the counts above, read by pattern,
+    # look complete.
+    import xml.dom.minidom
+    broken = []
+    for lang in langs:
+        for f in FILES:
+            path = os.path.join(ROOT, lang, f)
+            if os.path.exists(path):
+                try:
+                    xml.dom.minidom.parseString(open(path, encoding='utf-8').read().lstrip('\ufeff').encode())
+                except Exception as e:
+                    broken.append(f"{lang}/{f}: {e}")
+    for line in broken:
+        print("NOT XML " + line)
     incomplete = [r for r in rows if r[0] < 1]
     print(f"\n{len(rows) - len(incomplete)}/{len(rows)} complete; {len(incomplete)} with gaps")
     wrong = mistranslations(langs)
     for line in wrong:
         print("WRONG " + line)
     print(f"{len(wrong)} known mistranslation(s)")
-    if '--strict' in sys.argv and (incomplete or wrong):
+    if '--strict' in sys.argv and (incomplete or wrong or broken):
         # A gap is not an error at runtime — the key falls back to English — so nothing fails until someone
         # sees one English line in their own language. This is what makes it fail earlier.
         if incomplete:

@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Pānui ki te waea…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Pānui ki te waea</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Katia</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Waehere hou</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>Ka pai</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>I te waea, whakatuwherahia te pānui, ka matawai i tēnei waehere. Kotahi noa te whakamahinga, mō te 10 meneti, ā, ka huna i muri i te kotahi meneti; kaua e tango whakaahua mata, kaua hoki e tiri.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Kua hunaia te waehere. Kōwhiria te Waehere hou kia whakaaturia anō tētahi.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Kāore anō he waea.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Ngā waea: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Waea {0}, i kitea whakamutunga {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Tangohia</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Kua tukua “{0}” ({1} KB). Tōia whakararo i te waea kia riro mai.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} ngā pikitia ā-rohe kāore i whakaurua (kua ngaro, he rahi rawa rānei).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>He rahi rawa te tuhinga: {0} MB te mōrahi.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Kua pau te wāhi i te tūmau takawaenga: tatari kia tīkina e ngā waea ngā mea i tukua, kia pau rānei ētahi rā kia mōnehu.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>He maha rawa ngā tukunga i tēnei rā: whakamātau anō āpōpō.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Kua kore e whai mana te rēhitanga o tēnei rorohiko i te tūmau takawaenga. Me tīmata anō i te Pānui ki te waea.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>I whakautu te tūmau takawaenga: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Kāore e taea te tae atu ki te tūmau takawaenga. Tirohia te whatunga, ka whakamātau anō.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Kāore te whārangi i whakaatu i te tuhinga i te wā tika.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Kāore he taitara</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Kāore e taea te matawai? Whakamahia he waehere hono</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>I te waea, kōwhiria te Tāuru waehere hono, ka pato i te waehere i raro. Kotahi noa te whakamahinga, mō te 10 meneti; waiho kia tuwhera tēnei matapihi kia tāpirihia rā anō te waea.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Kua tāpirihia te waea.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>I hē te pato o te waehere, kua mōnehu rānei, nō reira kua kore e whai hua. Tīkina he waehere hou, ka whakamātau anō.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Kei te tuku ki te waea…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Tīmata anō</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Mā te Tīmata anō ka whakatuwherahia he pouaka whakaurunga hou i te tūmau takawaenga; me tāpiri anō ia waea ā muri ake.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Kei te ngaro ngā tautuhinga pānui ki te waea i tēnei rorohiko, kāore rānei e taea te pānui, nō reira kua kore e taea te tae atu ki ngā waea i tāpirihia i mua.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Kāore anō kia oti te tango i te waea; ka whakamātau anō ā te wā e tuku ai koe, e whakatuwhera ai rānei i te Pānui ki te waea.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Kāore he waea i hono mai i roto i te 10 meneti. Mēnā i puta he hapa i te waea (he maha rawa ngā waea, hei tauira), whakatikahia ki reira, ka tiki i tētahi waehere hou.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Kua mōnehu te waehere. Tīkina he waehere hou, ka whakamātau anō.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Kua kī te tūmau takawaenga i tēnei wā. Whakamātau anō ā muri ake.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Kua tae tēnei rorohiko ki te mōrahi o ngā waea. Tangohia tētahi i te tuatahi.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Kei te tūmau takawaenga kē tēnei. Whakamātau anō.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Me whai te tūmau takawaenga i tētahi putanga hou ake o {name}. Whakahōungia te {name}, ka whakamātau anō.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Kāore e wātea ana te tūmau takawaenga i tēnei wā, i whakautu rānei tētahi atu mea i te whatunga hei whakakapi. Whakamātau anō ā muri ake.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>He maha rawa ngā tono i nāianei tonu. Whakamātau anō hei te {0} meneti.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>He maha rawa ngā tono i nāianei tonu. Tatari mō tētahi wā, ka whakamātau anō.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Kāore he waehere hono e wātea ana i tēnei wā. Whakamātau anō ā tōna wā poto.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Kei te tuku kē ki te waea. Tatari kia oti.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Tukua te tuhinga e whakatika nei koe ki tō waea, ka pānui ai ki reira, ahakoa tuimotu ina riro mai. Ka whakamunatia ngā tuhinga i tēnei rorohiko: kāore e taea e te tūmau takawaenga te pānui.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Me pēhea te mahi (aratohu kaiwhakamahi)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Kua tangohia e te waea {0} tēnei rorohiko (i te waea, mā te ūkui rānei i ōna raraunga). Kua kore e whiwhi mai i tēnei rorohiko.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Kāore i kitea mō ngā rā {0}: kua tautuhi anō pea, kua wetetāuta rānei. Tangohia mēnā kua kore e whakamahia.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Kāore anō he taupānga waea? Matawaitia tēnei waehere ki tō waea, whakatuwherahia rānei te whārangi i raro, kia whiwhi ai i te Typeleaf Markdown mō Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Kei te tiakina te tūmau takawaenga. Whakamātau anō ā muri ake.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Kua mutu te tūmau takawaenga te tuku ratonga pānui ki te waea mō tēnei rorohiko. Ki te whakaaro koe he hē tēnei, tuhi atu ki admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Tukua ki te waea</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Ka tukuna e Tukua ki te waea ō tuhinga mā tētahi tūmau takawaenga: he ratonga utukore nā Typeleaf (typeleaf.uk), ehara i te wāhanga o tēnei taupānga.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Ka whakamunatia ia tuhinga i tēnei rorohiko i mua i tana wehenga atu; ka puritia e te tūmau takawaenga te kupu whakamuna anake kia tīkina rā anō e ō waea, ā, kāore e taea e ia te pānui. Kāore he pūkete: ka kite te tūmau takawaenga i tēnei rorohiko me ō waea hei tau matapōkere noa.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Utukore: tae atu ki te 2 MB ia tuhinga, 5 MB i te wā kotahi, ka puritia mō ngā rā 3, 20 tuhinga ia rā. He nui ake tā Typeleaf Pro me Store Plus.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Kāore he mea e tukuna ki te tūmau takawaenga kia whakakāngia rā anō e koe. Mā Ngā tautuhinga &amp;gt; Tuku atu &amp;gt; Tukua ki te waea e huna anō.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Kaupapahere tūmataiti</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Whakakāngia</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Kaua ināianei</value>
+  </data>
+</root>

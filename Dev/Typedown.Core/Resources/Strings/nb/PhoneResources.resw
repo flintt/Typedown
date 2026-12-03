@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Lesing på telefon…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Lesing på telefon</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Lukk</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Ny kode</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Åpne leseappen på telefonen og skann denne koden. Den virker én gang, i 10 minutter, og skjules etter ett minutt. Ikke ta skjermbilde av den eller del den.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>Koden er skjult. Velg Ny kode for å vise en ny.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Ingen telefoner ennå.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Telefoner: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Telefon {0}, sist sett {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Fjern</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>Sendte «{0}» ({1} KB). Dra ned på telefonen for å hente den.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} lokale bilder ble utelatt (mangler eller er for store).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>Dokumentet er for stort: maks {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>Plassen på reléet er brukt opp. Vent til telefonene har hentet det som er sendt, eller noen dager til det utløper.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>For mange sendinger i dag. Prøv igjen i morgen.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>Registreringen av denne PC-en på reléet er ikke lenger gyldig. Start på nytt i Lesing på telefon.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>Reléet svarte: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Får ikke kontakt med reléet. Sjekk nettverket og prøv igjen.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>Siden gjengav ikke dokumentet i tide.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Uten navn</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Kan du ikke skanne? Bruk en paringskode</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Velg Skriv inn paringskode på telefonen, og skriv inn koden nedenfor. Den virker én gang, i 10 minutter. La dette vinduet være åpent til telefonen er lagt til.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>Telefonen er lagt til.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>Koden ble skrevet feil eller er utløpt, så den virker ikke lenger. Hent en ny kode og prøv igjen.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>Sender til telefonen…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Start på nytt</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Start på nytt oppretter en ny innboks på reléet. Alle telefoner må da legges til på nytt.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>Innstillingene for lesing på telefon mangler på denne PC-en eller kan ikke leses, så den når ikke lenger telefonene som er lagt til tidligere.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>Fjerningen av telefonen er ikke fullført. Det prøves igjen neste gang du sender eller åpner Lesing på telefon.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Ingen telefon ble koblet til innen 10 minutter. Hvis telefonen viste en feil (for eksempel for mange telefoner), løs det der og hent en ny kode.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>Koden er utløpt. Hent en ny kode og prøv igjen.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>Reléet er fullt akkurat nå. Prøv igjen senere.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Denne PC-en har allerede så mange telefoner som mulig. Fjern én først.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>Reléet har dette allerede. Prøv igjen.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>Reléet krever en nyere versjon av {name}. Oppdater {name} og prøv igjen.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>Reléet er ikke tilgjengelig akkurat nå, eller noe på nettverket svarte i stedet. Prøv igjen senere.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>For mange forespørsler akkurat nå. Prøv igjen om {0} min.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>For mange forespørsler akkurat nå. Vent litt og prøv igjen.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Ingen paringskode er ledig akkurat nå. Prøv igjen om et øyeblikk.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Sender allerede til telefonen. Vent til det er ferdig.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Send dokumentet du redigerer, til telefonen og les det der, også uten nett når det er mottatt. Dokumentene krypteres på denne PC-en: reléet kan ikke lese dem.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Slik fungerer det (brukerveiledning)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>Telefon {0} har fjernet denne PC-en (på telefonen eller ved å slette dataene). Den mottar ikke lenger fra denne PC-en.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Ikke sett på {0} dager: kanskje tilbakestilt eller avinstallert. Fjern den hvis den ikke brukes lenger.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Har du ikke appen på telefonen ennå? Skann denne koden med telefonen, eller åpne siden nedenfor, for å få Typeleaf Markdown for Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>Reléet er under vedlikehold. Prøv igjen senere.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>Reléet har sluttet å betjene lesing på telefon for denne PC-en. Hvis du mener dette er en feil, skriv til admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Send til telefon</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Send til telefon sender dokumentene dine via et relé: en gratistjeneste drevet av Typeleaf (typeleaf.uk), som ikke er en del av denne appen.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Hvert dokument krypteres på denne PC-en før det sendes. Reléet oppbevarer bare den krypterte teksten til telefonene dine har hentet den, og kan ikke lese den. Det finnes ingen konto: reléet ser denne PC-en og telefonene dine som tilfeldige tall.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Gratis: opptil 2 MB per dokument, 5 MB om gangen, lagres i 3 dager, 20 dokumenter per dag. Typeleaf Pro og Store Plus har mer.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Ingenting sendes til reléet før du slår det på. Innstillinger &amp;gt; Eksport &amp;gt; Send til telefon skjuler det igjen.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Personvernerklæring</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Slå på</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Ikke nå</value>
+  </data>
+</root>

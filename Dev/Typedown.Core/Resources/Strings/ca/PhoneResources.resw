@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Lectura al telèfon…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Lectura al telèfon</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Tanca</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Codi nou</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>D'acord</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>Al telèfon, obriu l'aplicació de lectura i escanegeu aquest codi. Funciona una vegada, durant 10 minuts, i s'amaga al cap d'un minut; no en feu cap captura de pantalla ni el compartiu.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>El codi està amagat. Trieu Codi nou per tornar-ne a mostrar un.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Encara no hi ha cap telèfon.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Telèfons: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Telèfon {0}, vist per última vegada {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>S'ha enviat «{0}» ({1} KB). Llisqueu cap avall al telèfon per rebre'l.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>S'han omès {0} imatges locals (no existeixen o són massa grans).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>El document és massa gran: com a màxim {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>L'espai del servidor intermediari s'ha esgotat: espereu que els telèfons recullin el que s'ha enviat, o uns quants dies fins que caduqui.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Avui s'han enviat massa documents: torneu-ho a provar demà.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>El registre d'aquest PC al servidor intermediari ja no és vàlid. Torneu a començar a Lectura al telèfon.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>El servidor intermediari ha respost: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>No es pot accedir al servidor intermediari. Comproveu la xarxa i torneu-ho a provar.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>La pàgina no ha renderitzat el document a temps.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Sense títol</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>No podeu escanejar? Utilitzeu un codi d'aparellament</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>Al telèfon, trieu Introdueix el codi d'aparellament i escriviu el codi de sota. Funciona una vegada, durant 10 minuts; mantingueu aquesta finestra oberta fins que s'hagi afegit el telèfon.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>S'ha afegit el telèfon.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>El codi s'ha escrit malament o ha caducat, i ja no funciona. Obteniu un codi nou i torneu-ho a provar.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>S'està enviant al telèfon…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Torna a començar</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>Torna a començar obre una safata d'entrada nova al servidor intermediari; després caldrà tornar a afegir cada telèfon.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>La configuració de lectura al telèfon d'aquest PC falta o no es pot llegir, de manera que ja no pot accedir als telèfons afegits abans.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>L'eliminació del telèfon no ha acabat; es tornarà a intentar la propera vegada que envieu o obriu Lectura al telèfon.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Cap telèfon no s'ha unit en 10 minuts. Si el telèfon ha mostrat un error (per exemple, massa telèfons), resoleu-lo allà i obteniu un codi nou.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>El codi ha caducat. Obteniu un codi nou i torneu-ho a provar.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>El servidor intermediari és ple ara mateix. Torneu-ho a provar més tard.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Aquest PC ja té el màxim de telèfons. Primer elimineu-ne un.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>El servidor intermediari ja té això. Torneu-ho a provar.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>El servidor intermediari necessita una versió més nova de {name}. Actualitzeu {name} i torneu-ho a provar.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>El servidor intermediari no està disponible ara mateix, o alguna altra cosa de la xarxa ha respost en el seu lloc. Torneu-ho a provar més tard.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Massa sol·licituds ara mateix. Torneu-ho a provar d'aquí a {0} min.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Massa sol·licituds ara mateix. Espereu una estona i torneu-ho a provar.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Ara no hi ha cap codi d'aparellament lliure. Torneu-ho a provar d'aquí a un moment.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Ja s'està enviant al telèfon. Espereu que acabi.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Envieu el document que esteu editant al telèfon i llegiu-lo allà, fins i tot sense connexió un cop rebut. Els documents es xifren en aquest PC: el servidor intermediari no els pot llegir.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Com funciona (guia de l'usuari)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>El telèfon {0} ha eliminat aquest PC (al telèfon, o esborrant-ne les dades). Ja no rep res d'aquest PC.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Fa {0} dies que no es veu: potser s'ha restablert o desinstal·lat. Elimineu-lo si ja no s'utilitza.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Encara no teniu l'aplicació al telèfon? Escanegeu aquest codi amb el telèfon, o obriu la pàgina de sota, per obtenir Typeleaf Markdown per a Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>El servidor intermediari està en manteniment. Torneu-ho a provar més tard.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>El servidor intermediari ha deixat de donar servei a la lectura al telèfon d'aquest PC. Si creieu que és un error, escriviu a admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Envia al telèfon</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Envia al telèfon fa passar els vostres documents per un servidor intermediari: un servei gratuït gestionat per Typeleaf (typeleaf.uk), que no forma part d'aquesta aplicació.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Cada document es xifra en aquest PC abans de sortir; el servidor intermediari només en conserva el text xifrat fins que els vostres telèfons el reben, i no el pot llegir. No cal cap compte: el servidor intermediari només veu aquest PC i els vostres telèfons com a números aleatoris.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Gratuït: fins a 2 MB per document, 5 MB alhora, es conserven 3 dies, 20 documents al dia. Typeleaf Pro i Store Plus en permeten més.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>No s'envia res al servidor intermediari fins que l'activeu. A Configuració &amp;gt; Exportar &amp;gt; Envia al telèfon el podeu tornar a amagar.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Política de privadesa</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Activa</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Ara no</value>
+  </data>
+</root>

@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“ቅድሚ እንደገና ምጽዓን ሕተት” ምስ ዝጠፍእ፦ ዘይተዓቀቡ ለውጥታት እኳ እንተሃለዉ ከይሓተተ ኣብ ዲስክ ዘሎ ስሪት ይጽዓን፤ እቶም ለውጥታት ከም ቅዳሕ ይዕቀቡ፣ ብሓደ ምምላስ ይምለሱ</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>ናብ ተሌፎን ስደድ</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>ብመመሓላለፊ ሰርቨር Typeleaf ሰነዳት ኣብ ተሌፎንካ ኣንብብ፦ ፋይል &amp;gt; ሰደድ &amp;gt; ናብ ተሌፎን ስደድ፡ ሜኑታት ታብን ፋይልን፡ ከምኡ'ውን ባር ኩነታት። ጠፊኡ፦ ኩሎም ይሕብኡ፡ ናብቲ መመሓላለፊ ሰርቨር ድማ ዝለኣኽ ነገር የለን።</value>
+  </data>
 </root>

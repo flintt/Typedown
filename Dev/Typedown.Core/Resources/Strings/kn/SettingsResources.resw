@@ -1116,4 +1116,10 @@
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
     <value>“ಮರುಲೋಡ್ ಮಾಡುವ ಮೊದಲು ಕೇಳಿ” ಆಫ್ ಆಗಿರುವಾಗ: ಉಳಿಸದ ಬದಲಾವಣೆಗಳಿದ್ದರೂ ಕೇಳದೆ ಡಿಸ್ಕ್‌ನ ಆವೃತ್ತಿ ಲೋಡ್ ಆಗುತ್ತದೆ; ಬದಲಾವಣೆಗಳನ್ನು ಪ್ರತಿಯಾಗಿ ಇಡಲಾಗುತ್ತದೆ ಮತ್ತು ಒಂದು ರದ್ದುಗೊಳಿಸುವಿಕೆಯಿಂದ ಹಿಂತಿರುಗುತ್ತವೆ</value>
   </data>
+  <data name="Export.SendToPhone.Title" xml:space="preserve">
+    <value>ಫೋನ್‌ಗೆ ಕಳುಹಿಸಿ</value>
+  </data>
+  <data name="Export.SendToPhone.Description" xml:space="preserve">
+    <value>Typeleaf ನ ರಿಲೇ ಮೂಲಕ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಓದಿ: ಫೈಲ್ &amp;gt; ರಫ್ತು &amp;gt; ಫೋನ್‌ಗೆ ಕಳುಹಿಸಿ, ಟ್ಯಾಬ್ ಮತ್ತು ಫೈಲ್ ಮೆನುಗಳು ಹಾಗೂ ಸ್ಥಿತಿ ಪಟ್ಟಿ. ಆಫ್: ಇವೆಲ್ಲವೂ ಮರೆಯಾಗುತ್ತವೆ ಮತ್ತು ರಿಲೇಗೆ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</value>
+  </data>
 </root>

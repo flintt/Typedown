@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="pairing" xml:space="preserve">
+    <value>Leitura no telemóvel…</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Leitura no telemóvel</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="newCode" xml:space="preserve">
+    <value>Novo código</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="scan" xml:space="preserve">
+    <value>No telemóvel, abra a aplicação de leitura e leia este código QR. Funciona uma única vez, durante 10 minutos, e desaparece ao fim de um minuto; não faça capturas de ecrã nem o partilhe.</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>O código está oculto. Escolha Novo código para mostrar outro.</value>
+  </data>
+  <data name="noPhones" xml:space="preserve">
+    <value>Ainda não há telemóveis.</value>
+  </data>
+  <data name="phones" xml:space="preserve">
+    <value>Telemóveis: {0}</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Telemóvel {0}, visto pela última vez {1}</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="sent" xml:space="preserve">
+    <value>“{0}” enviado ({1} KB). Deslize para baixo no telemóvel para o receber.</value>
+  </data>
+  <data name="skipped" xml:space="preserve">
+    <value>{0} imagens locais ficaram de fora (em falta ou demasiado grandes).</value>
+  </data>
+  <data name="tooLarge" xml:space="preserve">
+    <value>O documento é demasiado grande: no máximo {0} MB.</value>
+  </data>
+  <data name="quota" xml:space="preserve">
+    <value>O espaço no servidor de retransmissão esgotou-se: espere que os telemóveis recebam o que foi enviado, ou alguns dias até expirar.</value>
+  </data>
+  <data name="rateLimited" xml:space="preserve">
+    <value>Demasiados envios hoje: tente novamente amanhã.</value>
+  </data>
+  <data name="unauthorized" xml:space="preserve">
+    <value>O registo deste PC no servidor de retransmissão já não é válido. Recomece em Leitura no telemóvel.</value>
+  </data>
+  <data name="relayError" xml:space="preserve">
+    <value>O servidor de retransmissão respondeu: {0}</value>
+  </data>
+  <data name="unreachable" xml:space="preserve">
+    <value>Não é possível contactar o servidor de retransmissão. Verifique a rede e tente novamente.</value>
+  </data>
+  <data name="renderTimeout" xml:space="preserve">
+    <value>A página não apresentou o documento a tempo.</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>Sem título</value>
+  </data>
+  <data name="useCode" xml:space="preserve">
+    <value>Não consegue ler? Use um código de emparelhamento</value>
+  </data>
+  <data name="codeHint" xml:space="preserve">
+    <value>No telemóvel, escolha «Introduzir código de emparelhamento» e escreva o código abaixo. Funciona uma vez, durante 10 minutos; mantenha esta janela aberta até o telemóvel ser adicionado.</value>
+  </data>
+  <data name="codeDone" xml:space="preserve">
+    <value>O telemóvel foi adicionado.</value>
+  </data>
+  <data name="codeFailed" xml:space="preserve">
+    <value>O código foi mal escrito ou expirou e já não funciona. Obtenha um código novo e tente outra vez.</value>
+  </data>
+  <data name="sending" xml:space="preserve">
+    <value>A enviar para o telemóvel…</value>
+  </data>
+  <data name="startOver" xml:space="preserve">
+    <value>Recomeçar</value>
+  </data>
+  <data name="startOverHint" xml:space="preserve">
+    <value>“Recomeçar” abre uma nova caixa de entrada no servidor de retransmissão; depois, cada telemóvel terá de ser adicionado novamente.</value>
+  </data>
+  <data name="lost" xml:space="preserve">
+    <value>As definições de leitura no telemóvel deste PC estão em falta ou não podem ser lidas, por isso já não chega aos telemóveis adicionados antes.</value>
+  </data>
+  <data name="removePending" xml:space="preserve">
+    <value>A remoção do telemóvel não terminou; será tentada de novo no próximo envio ou da próxima vez que abrir Leitura no telemóvel.</value>
+  </data>
+  <data name="notJoined" xml:space="preserve">
+    <value>Nenhum telemóvel se juntou em 10 minutos. Se o telemóvel mostrou um erro (demasiados telemóveis, por exemplo), resolva-o lá e obtenha um novo código.</value>
+  </data>
+  <data name="codeExpired" xml:space="preserve">
+    <value>O código expirou. Obtenha um novo código e tente novamente.</value>
+  </data>
+  <data name="serviceFull" xml:space="preserve">
+    <value>O servidor de retransmissão está cheio de momento. Tente novamente mais tarde.</value>
+  </data>
+  <data name="tooManyPhones" xml:space="preserve">
+    <value>Este PC já tem o máximo de telemóveis possível. Remova um primeiro.</value>
+  </data>
+  <data name="exists" xml:space="preserve">
+    <value>O servidor de retransmissão já tem isto. Tente novamente.</value>
+  </data>
+  <data name="upgrade" xml:space="preserve">
+    <value>O servidor de retransmissão precisa de uma versão mais recente do {name}. Atualize o {name} e tente novamente.</value>
+  </data>
+  <data name="unavailable" xml:space="preserve">
+    <value>O servidor de retransmissão não está disponível agora, ou algo na rede respondeu no lugar dele. Tente novamente mais tarde.</value>
+  </data>
+  <data name="rateLimitedWait" xml:space="preserve">
+    <value>Demasiados pedidos há pouco. Tente novamente dentro de {0} min.</value>
+  </data>
+  <data name="rateLimitedLater" xml:space="preserve">
+    <value>Demasiados pedidos há pouco. Aguarde um pouco e tente novamente.</value>
+  </data>
+  <data name="busy" xml:space="preserve">
+    <value>Não há nenhum código de emparelhamento livre agora. Tente novamente daqui a pouco.</value>
+  </data>
+  <data name="alreadySending" xml:space="preserve">
+    <value>Já está a enviar para o telemóvel. Aguarde que termine.</value>
+  </data>
+  <data name="intro" xml:space="preserve">
+    <value>Envie o documento que está a editar para o telemóvel e leia-o lá, mesmo offline depois de recebido. Os documentos são cifrados neste PC: o servidor de retransmissão não os consegue ler.</value>
+  </data>
+  <data name="guide" xml:space="preserve">
+    <value>Como funciona (Guia do utilizador)</value>
+  </data>
+  <data name="phoneGone" xml:space="preserve">
+    <value>O telemóvel {0} removeu este PC (no telemóvel ou ao apagar os dados). Já não recebe nada deste PC.</value>
+  </data>
+  <data name="phoneSilent" xml:space="preserve">
+    <value>Sem contacto há {0} dias: talvez reposto ou desinstalado. Remova-o se já não for usado.</value>
+  </data>
+  <data name="getApp" xml:space="preserve">
+    <value>Ainda não tem a aplicação no telemóvel? Leia este código com o telemóvel ou abra a página abaixo para obter o Typeleaf Markdown para Android.</value>
+  </data>
+  <data name="maintenance" xml:space="preserve">
+    <value>O serviço de retransmissão está em manutenção. Tente novamente mais tarde.</value>
+  </data>
+  <data name="blocked" xml:space="preserve">
+    <value>O serviço de retransmissão deixou de servir a leitura no telemóvel deste PC. Se acha que é um erro, escreva para admin@typeleaf.uk.</value>
+  </data>
+  <data name="consentTitle" xml:space="preserve">
+    <value>Enviar para o telemóvel</value>
+  </data>
+  <data name="consentIntro" xml:space="preserve">
+    <value>Enviar para o telemóvel faz passar os seus documentos por um servidor de retransmissão: um serviço gratuito gerido pela Typeleaf (typeleaf.uk), que não faz parte desta aplicação.</value>
+  </data>
+  <data name="consentWhat" xml:space="preserve">
+    <value>Cada documento é cifrado neste PC antes de sair; o servidor de retransmissão só guarda o texto cifrado até os seus telemóveis o receberem, e não o consegue ler. Não há conta: o servidor de retransmissão vê este PC e os seus telemóveis apenas como números aleatórios.</value>
+  </data>
+  <data name="consentLimits" xml:space="preserve">
+    <value>Gratuito: até 2 MB por documento, 5 MB de cada vez, guardados durante 3 dias, 20 documentos por dia. O Typeleaf Pro e o Store Plus têm mais.</value>
+  </data>
+  <data name="consentOff" xml:space="preserve">
+    <value>Nada é enviado para o servidor de retransmissão até o ativar. Em Definições &amp;gt; Exportar &amp;gt; Enviar para o telemóvel pode voltar a ocultá-lo.</value>
+  </data>
+  <data name="consentPrivacy" xml:space="preserve">
+    <value>Política de privacidade</value>
+  </data>
+  <data name="consentOn" xml:space="preserve">
+    <value>Ativar</value>
+  </data>
+  <data name="consentLater" xml:space="preserve">
+    <value>Agora não</value>
+  </data>
+</root>

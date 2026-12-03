@@ -103,7 +103,7 @@ Other checks (all take `STATICS=<dir>` or default to the built editor):
   reading mode as in editing (text as it is, a web page's HTML as Markdown); reading mode takes no other paste. Before,
   the new tab stayed empty in reading mode.
 - `softbreaks-join-check.js` — the "join the lines of a paragraph" setting (Settings > Editor, `joinSoftBreaks`, off by
-  default; markdown-linewrap's samples). With it, reading mode and the exports (RenderXhtml for Word,
+  default; markdown-linewrap's samples). With it, reading mode and the exports (RenderXhtml for Word and the phone,
   exportHtml for HTML, PDF and pictures) show a single line ending inside a paragraph or quotation as a space, and as
   nothing between two Chinese or Japanese characters (Korean keeps its space); lines ended with two spaces or a
   backslash, and list items, stay lines. Off, the lines are as in the file in reading mode, and each is a `<br>` in the
