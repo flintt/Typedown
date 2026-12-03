@@ -1,0 +1,20 @@
+# The test WebDAV server for own-storage sending (the test machine, port 8780; started by start.sh). Test accounts only.
+host: 0.0.0.0
+port: 8780
+provider_mapping:
+  "/dav": "./data/webdav"
+http_authenticator:
+  accept_basic: true
+  accept_digest: false
+  default_to_digest: false
+  trusted_auth_header: null
+simple_dc:
+  user_mapping:
+    "*":
+      "tl-pc":
+        password: "tl-pc-test-pass"
+      "tl-phone":
+        password: "tl-phone-test-pass"
+verbose: 2
+logging:
+  enable_loggers: []

@@ -426,7 +426,7 @@ def plain_http_allowed(url: str) -> bool:
     except ValueError:
         return False
     if ip.version == 4:
-        return any(ip in ipaddress.ip_network(n) for n in ("127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16"))
+        return any(ip in ipaddress.ip_network(n) for n in ("127.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16"))
     return ip == ipaddress.ip_address("::1") or any(ip in ipaddress.ip_network(n) for n in ("fc00::/7", "fe80::/10"))
 
 
@@ -608,7 +608,7 @@ def build_vectors() -> dict:
         },
         "plain_http": {u: plain_http_allowed(u) for u in (
             "https://dav.example.com/", "http://dav.example.com/", "http://192.168.1.5:9000", "http://10.0.0.2/dav/",
-            "http://172.20.1.1/", "http://172.32.0.1/", "http://localhost:8080/", "http://nas.local/", "http://[::1]:9000/",
+            "http://172.20.1.1/", "http://172.32.0.1/", "http://100.101.102.103:8781", "http://100.128.0.1/", "http://localhost:8080/", "http://nas.local/", "http://[::1]:9000/",
             "http://[fd00::5]/", "http://8.8.8.8/", "ftp://192.168.1.5/")},
     }
     return v
