@@ -80,7 +80,7 @@ import 'components/Muya/themes/default.css'
 import { noteScroll, recentScrolls } from 'services/scrollWriters'
 import { FIND_EDIT_REFRESH_MS, findResultsOpen, noteFindChange, setFindProvider } from 'services/findResults'
 import { previewOf } from 'services/findPreview'
-import { applyHideDone, setHideDone, setHideDoneLoad } from 'services/hideDone'
+import { applyHideDone, isDoneBlock, setHideDone, setHideDoneLoad } from 'services/hideDone'
 import { visualCaretTop } from 'services/caretTop'
 import { markStartup } from 'services/startupMarks'
 import { actOnRevision, registerReviewView, reviewActive, reviewAtTarget, reviewLabels, reviewReadingChanged } from 'services/reviewSession'
@@ -1006,10 +1006,17 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
     }), [editor]);
 
     // Host -> editor: the selection as Markdown, as Copy as Markdown has it (a template's {{selection}}); nothing selected: ''.
-    useEffect(() => transport.addListener<{ token: number }>('QuerySelectionMarkdown', ({ token }) => {
+    // `skipDone` (Put in Scratchpad): the done items in it left out, as Hide Done Items has them (the user, 2026-12-03:
+    // copying and the rest keep them); `left` says how many were.
+    useEffect(() => transport.addListener<{ token: number, skipDone?: boolean }>('QuerySelectionMarkdown', ({ token, skipDone }) => {
         let text = ''
-        try { text = (editor as any)?.contentState?.getClipBoardData()?.text ?? '' } catch (e) { console.log(e) }
-        transport.postMessage('SelectionMarkdown', { token, text })
+        let left = 0
+        try {
+            const data = (editor as any)?.contentState?.getClipBoardData(skipDone ? { leaveOut: isDoneBlock } : undefined)
+            text = data?.text ?? ''
+            left = data?.left ?? 0
+        } catch (e) { console.log(e) }
+        transport.postMessage('SelectionMarkdown', { token, text, left })
     }), [editor]);
 
     useEffect(() => transport.addListener('InsertParagraph', pos => {

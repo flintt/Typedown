@@ -79,6 +79,15 @@ function done(el: Element): boolean {
     return struck(el)
 }
 
+/**
+ * Done, as Hide Done Items has it: a ticked task, a list item struck through whole; a paragraph struck through whole (not
+ * one in a list item, which goes with its item). Put in Scratchpad leaves these out (the user, 2026-12-03).
+ */
+export function isDoneBlock(el: Element): boolean {
+    if (el.tagName === 'P' && el.closest('li')) return false
+    return done(el)
+}
+
 // Drawn again: marked again at once, before the page is painted. A block's class set anew (the editor marking the active
 // block) took the marks off too, and nothing put them back till the caret moved: the done items showed for some frames and
 // the document jumped (a click now and then flashed, the user, 2026-11-21). Our own marking's records are taken off after

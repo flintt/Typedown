@@ -1513,9 +1513,18 @@ namespace Typedown.Core.ViewModels
 
         private async void PutInScratchpad()
         {
-            var text = await SelectionMarkdownAsync(2000);
-            Log.Debug($"scratchpad: put in {(text == null ? "nothing (the page did not answer)" : $"{text.Length} characters")}");
-            if (string.IsNullOrWhiteSpace(text) || !Settings.ScratchpadEnabled) return;
+            // The done items in the selection left out, as View > Hide Done Items has them (ticked tasks, items struck
+            // through whole): the user, 2026-12-03 - copying, cutting and the rest keep them. The scratchpad has no word of
+            // its own to say it: the log does. Only done items selected: nothing put in, the scratchpad still shown (the
+            // key is seen to have been taken).
+            var (text, left) = await SelectionAsync(2000, skipDone: true);
+            Log.Debug($"scratchpad: put in {(text == null ? "nothing (the page did not answer)" : $"{text.Length} characters")}{(left > 0 ? $", {left} done items left out" : "")}");
+            if (text == null || !Settings.ScratchpadEnabled) return;
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                if (left > 0) Scratchpad.Show();
+                return;
+            }
             Scratchpad.Shared.Append(text);
             Scratchpad.Show();
         }
@@ -1524,16 +1533,21 @@ namespace Typedown.Core.ViewModels
         /// The text selected, as Markdown (the visual editor's as Copy as Markdown has it, the source's as it is): empty
         /// when nothing is; null when the page did not answer in time. For the edition (a template's {{selection}}).
         /// </summary>
-        public async Task<string> SelectionMarkdownAsync(int timeoutMs)
+        public async Task<string> SelectionMarkdownAsync(int timeoutMs) => (await SelectionAsync(timeoutMs, false)).text;
+
+        // skipDone: the visual editor leaves the done items out; `left`, how many.
+        private async Task<(string text, int left)> SelectionAsync(int timeoutMs, bool skipDone)
         {
-            if (MarkdownEditor == null) return null;
+            if (MarkdownEditor == null) return (null, 0);
             var token = ++normalizationToken;
             var waiter = new TaskCompletionSource<JToken>(TaskCreationOptions.RunContinuationsAsynchronously);
             styleWaiters[token] = waiter;
             try
             {
-                MarkdownEditor.PostMessage("QuerySelectionMarkdown", new { token });
-                return await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) == waiter.Task ? waiter.Task.Result?["text"]?.ToString() ?? "" : null;
+                MarkdownEditor.PostMessage("QuerySelectionMarkdown", new { token, skipDone });
+                if (await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) != waiter.Task) return (null, 0);
+                var reply = waiter.Task.Result;
+                return (reply?["text"]?.ToString() ?? "", reply?["left"]?.Value<int?>() ?? 0);
             }
             finally
             {
