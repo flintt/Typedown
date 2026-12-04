@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Әзірге телефон қосылмаған. Біреуін қосыңыз, сонда бұл құжат соған жіберіледі.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Жіберуге қолданылған бұлттық қойма {0} жойылды. Басқа қойманы не ретрансляторды таңдау үшін «Өзгерту…» түймесін басыңыз.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>жойылған бұлттық қойма</value>
+  </data>
 </root>

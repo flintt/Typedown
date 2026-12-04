@@ -139,7 +139,10 @@ namespace Typedown.Mobile
 
             // ---- the phones
             var phonesSection = new StackPanel { Spacing = 6 };
+            // Shown once the phones are known: "No phone added yet" stood under "Loading…" while it loaded (a test PC's check
+            // of 1.4.5.9).
             var phonesHeading = Heading(F("noPhones"));
+            phonesHeading.Visibility = Visibility.Collapsed;
             AutomationProperties.SetAutomationId(phonesHeading, "PhoneListHeading");
             var phoneList = new StackPanel { Spacing = 6 };
             AutomationProperties.SetAutomationId(phoneList, "PhoneList");
@@ -308,7 +311,15 @@ namespace Typedown.Mobile
             {
                 Log.WriteLocal("PhoneReading", ex.ToString());
                 NoteRelayNotice(app, ex);
-                if (NeedsStartOver(ex))
+                if (ex is StorageGoneException)
+                {
+                    // The storage it sent through was removed: another one, or the relay, chosen with Change….
+                    var choose = new Button { Content = F("change") };
+                    AutomationProperties.SetAutomationId(choose, "PhoneStatusChange");
+                    choose.Click += (_, _) => { changeStorage = true; dialogRef?.Hide(); };
+                    Say(Explain(ex), InfoBarSeverity.Error, choose);
+                }
+                else if (NeedsStartOver(ex))
                 {
                     var again = new Button { Content = F("startOver") };
                     AutomationProperties.SetAutomationId(again, "PhoneStartOverConfirm");
@@ -425,11 +436,14 @@ namespace Typedown.Mobile
             async Task RefreshPhonesAsync(CancellationToken ct)
             {
                 var listed = await DevicesOf(inbox, ct);
-                NotePhones(app, inbox, listed);
                 var phones = listed.Where(d => d.Kind == "phone" && !d.Revoked).ToList();
                 phoneCount = phones.Count;
                 listedPhones = phones.Select(p => p.Device).ToHashSet();
                 FillPhones(app, inbox, phones, phoneList, phonesHeading, removeOwnHint, KeyChanged, ShowProblem);
+                phonesHeading.Visibility = Visibility.Visible;
+                DoneLoading();
+                // Noted in the state after the list is shown (a file write under the state's lock).
+                NotePhones(app, inbox, listed);
                 add.IsEnabled = true;
             }
 

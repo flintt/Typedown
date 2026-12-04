@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Engum síma hefur verið bætt við enn. Bættu einum við og þetta skjal verður sent í hann.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Skýjageymslan sem notuð var til að senda, {0}, hefur verið fjarlægð. Smelltu á Breyta… til að velja aðra geymslu eða miðlarann.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>fjarlægð skýjageymsla</value>
+  </data>
 </root>

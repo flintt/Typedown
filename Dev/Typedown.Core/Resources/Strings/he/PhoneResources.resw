@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>עדיין לא נוסף טלפון. הוסיפו טלפון, והמסמך הזה יישלח אליו.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>האחסון בענן ששימש לשליחה, {0}, הוסר. לחצו על שינוי… כדי לבחור אחסון אחר או את הממסר.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>אחסון בענן שהוסר</value>
+  </data>
 </root>

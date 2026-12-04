@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Δεν έχει προστεθεί ακόμη τηλέφωνο. Προσθέστε ένα και αυτό το έγγραφο θα σταλεί σε αυτό.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης cloud για την αποστολή, {0}, καταργήθηκε. Κάντε κλικ στο «Αλλαγή…» για να επιλέξετε άλλο χώρο ή τον αναμεταδότη.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ένας χώρος αποθήκευσης cloud που καταργήθηκε</value>
+  </data>
 </root>

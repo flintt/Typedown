@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>هنوز تلفنی اضافه نشده است. یکی اضافه کنید تا این سند برایش فرستاده شود.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>فضای ذخیره‌سازی ابری که برای ارسال استفاده می‌شد، {0}، حذف شده است. روی تغییر… کلیک کنید تا فضای دیگری یا رله را انتخاب کنید.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>فضای ذخیره‌سازی ابری حذف‌شده</value>
+  </data>
 </root>

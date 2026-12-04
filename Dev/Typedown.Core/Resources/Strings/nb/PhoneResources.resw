@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Ingen telefon er lagt til ennå. Legg til en, så sendes dette dokumentet til den.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Skylagringen det ble sendt gjennom, {0}, er fjernet. Klikk Endre… for å velge en annen lagring eller reléet.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>en fjernet skylagring</value>
+  </data>
 </root>

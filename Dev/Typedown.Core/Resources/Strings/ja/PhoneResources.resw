@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>スマートフォンはまだ追加されていません。追加すると、このドキュメントが送信されます。</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>スマートフォン閲覧の送信に使っていたクラウド ストレージ {0} は削除されました。[変更…] をクリックして、別のストレージまたは中継を選んでください。</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>削除されたクラウド ストレージ</value>
+  </data>
 </root>

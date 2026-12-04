@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>ยังไม่ได้เพิ่มโทรศัพท์ เพิ่มหนึ่งเครื่อง แล้วเอกสารนี้จะถูกส่งไปยังเครื่องนั้น</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>ที่เก็บข้อมูลบนคลาวด์ที่ใช้ส่ง {0} ถูกนำออกแล้ว คลิก เปลี่ยน… เพื่อเลือกที่เก็บข้อมูลอื่นหรือรีเลย์</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ที่เก็บข้อมูลบนคลาวด์ที่ถูกนำออกแล้ว</value>
+  </data>
 </root>

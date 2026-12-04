@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Telefoni pole veel lisatud. Lisage üks ja see dokument saadetakse sinna.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Saatmiseks kasutatud pilvesalvestus {0} on eemaldatud. Klõpsake Muuda…, et valida muu salvestus või relee.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>eemaldatud pilvesalvestus</value>
+  </data>
 </root>

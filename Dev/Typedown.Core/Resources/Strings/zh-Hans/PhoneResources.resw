@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>还没有添加手机。添加一部后，这篇文档就会发送过去。</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>手机阅读用来发送的云端存储 {0} 已被移除。点“更改…”另选一个存储或改用中转。</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>已移除的云端存储</value>
+  </data>
 </root>

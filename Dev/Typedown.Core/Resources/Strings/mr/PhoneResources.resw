@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>अजून फोन जोडलेला नाही. एक जोडा, आणि हा दस्तऐवज त्याला पाठवला जाईल.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>पाठवण्यासाठी वापरलेले क्लाउड स्टोरेज {0} काढले गेले आहे. दुसरे स्टोरेज किंवा रिले निवडण्यासाठी बदला… क्लिक करा.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>काढलेले क्लाउड स्टोरेज</value>
+  </data>
 </root>

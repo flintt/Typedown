@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Todavía no hay ningún teléfono. Añade uno y este documento se le enviará.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Se quitó el almacenamiento en la nube usado para enviar, {0}. Haz clic en Cambiar… para elegir otro almacenamiento o el relé.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>un almacenamiento en la nube que se quitó</value>
+  </data>
 </root>

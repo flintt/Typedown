@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Ende nuk është shtuar asnjë telefon. Shto një dhe ky dokument do t’i dërgohet.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Ruajtja në re që përdorej për dërgim, {0}, u hoq. Kliko Ndrysho… për të zgjedhur një ruajtje tjetër ose stafetën.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>një ruajtje në re e hequr</value>
+  </data>
 </root>

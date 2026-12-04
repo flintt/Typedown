@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>لم تتم إضافة هاتف بعد. أضف هاتفًا وسيُرسل إليه هذا المستند.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>تمت إزالة التخزين السحابي المستخدم للإرسال، {0}. انقر تغيير… لاختيار تخزين آخر أو المرحّل.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>تخزين سحابي تمت إزالته</value>
+  </data>
 </root>

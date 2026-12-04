@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Még nincs hozzáadott telefon. Adjon hozzá egyet, és ez a dokumentum oda kerül.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>A küldéshez használt felhőtárhely, {0}, el lett távolítva. Kattintson a(z) Módosítás… gombra, és válasszon másik tárhelyet vagy a közvetítőt.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>egy eltávolított felhőtárhely</value>
+  </data>
 </root>

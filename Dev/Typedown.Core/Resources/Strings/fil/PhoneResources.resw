@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Wala pang naidagdag na phone. Magdagdag ng isa, at ipapadala rito ang dokumentong ito.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Inalis na ang cloud storage na ginagamit sa pagpapadala, {0}. I-click ang Baguhin… para pumili ng ibang storage o ng relay.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>isang cloud storage na inalis na</value>
+  </data>
 </root>

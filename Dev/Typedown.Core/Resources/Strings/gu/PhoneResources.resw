@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>હજી કોઈ ફોન ઉમેરાયો નથી. એક ઉમેરો, અને આ દસ્તાવેજ તેને મોકલાશે.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>મોકલવા માટે વપરાતો ક્લાઉડ સ્ટોરેજ {0} દૂર કરાયો છે. બીજો સ્ટોરેજ કે રિલે પસંદ કરવા બદલો… ક્લિક કરો.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>દૂર કરેલો ક્લાઉડ સ્ટોરેજ</value>
+  </data>
 </root>

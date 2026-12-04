@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Nessun telefono aggiunto. Aggiungine uno e questo documento gli verrà inviato.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>L’archiviazione cloud usata per l’invio, {0}, è stata rimossa. Fai clic su Cambia… per sceglierne un’altra o il relay.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>un’archiviazione cloud rimossa</value>
+  </data>
 </root>

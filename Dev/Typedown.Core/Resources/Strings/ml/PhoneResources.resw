@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>ഇതുവരെ ഫോൺ ചേർത്തിട്ടില്ല. ഒന്ന് ചേർക്കുക, ഈ ഡോക്യുമെന്റ് അതിലേക്ക് അയയ്ക്കും.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>അയയ്ക്കാൻ ഉപയോഗിച്ചിരുന്ന ക്ലൗഡ് സംഭരണം {0} നീക്കംചെയ്തു. മറ്റൊരു സംഭരണമോ റിലേയോ തിരഞ്ഞെടുക്കാൻ മാറ്റുക… ക്ലിക്ക് ചെയ്യുക.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>നീക്കംചെയ്ത ക്ലൗഡ് സംഭരണം</value>
+  </data>
 </root>

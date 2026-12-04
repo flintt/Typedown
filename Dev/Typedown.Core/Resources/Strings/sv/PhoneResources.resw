@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Ingen telefon har lagts till än. Lägg till en, så skickas det här dokumentet dit.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Molnlagringen som det skickades genom, {0}, har tagits bort. Klicka på Ändra… för att välja en annan lagring eller reläet.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>en borttagen molnlagring</value>
+  </data>
 </root>

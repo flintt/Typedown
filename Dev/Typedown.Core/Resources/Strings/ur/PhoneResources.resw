@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>ابھی کوئی فون شامل نہیں کیا گیا۔ ایک شامل کریں، اور یہ دستاویز اسے بھیج دی جائے گی۔</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>بھیجنے کے لیے استعمال ہونے والا کلاؤڈ اسٹوریج، {0}، ہٹا دیا گیا ہے۔ دوسرا اسٹوریج یا ریلے چننے کے لیے تبدیل کریں… پر کلک کریں۔</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ہٹایا گیا کلاؤڈ اسٹوریج</value>
+  </data>
 </root>

@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Der er ikke tilføjet nogen telefon endnu. Tilføj en, så sendes dette dokument til den.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Cloudlageret, der blev sendt igennem, {0}, er fjernet. Klik på Skift… for at vælge et andet lager eller relæet.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>et fjernet cloudlager</value>
+  </data>
 </root>

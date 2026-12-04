@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Henüz telefon eklenmedi. Bir telefon ekleyin, bu belge ona gönderilsin.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Göndermek için kullanılan bulut depolama {0} kaldırıldı. Başka bir depolama ya da aktarıcı seçmek için Değiştir… düğmesine tıklayın.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>kaldırılmış bir bulut depolama</value>
+  </data>
 </root>

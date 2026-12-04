@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Níor cuireadh fón leis fós. Cuir ceann leis, agus seolfar an doiciméad seo chuige.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Baineadh an stóras scamaill a úsáideadh le seoladh, {0}. Cliceáil Athraigh… chun stóras eile nó an athsheachadán a roghnú.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>stóras scamaill a baineadh</value>
+  </data>
 </root>

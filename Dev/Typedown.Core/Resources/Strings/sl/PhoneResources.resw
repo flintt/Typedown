@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Telefon še ni dodan. Dodajte ga in ta dokument mu bo poslan.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Shramba v oblaku za pošiljanje, {0}, je bila odstranjena. Kliknite Spremeni…, da izberete drugo shrambo ali posrednik.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>odstranjena shramba v oblaku</value>
+  </data>
 </root>

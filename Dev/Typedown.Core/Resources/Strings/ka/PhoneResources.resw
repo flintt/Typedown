@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>ტელეფონი ჯერ არ არის დამატებული. დაამატეთ ერთი და ეს დოკუმენტი მას გაეგზავნება.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>გასაგზავნი ღრუბლოვანი საცავი, {0}, წაიშალა. დააწკაპუნეთ „შეცვლა…“-ს სხვა საცავის ან რეტრანსლატორის ასარჩევად.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>წაშლილი ღრუბლოვანი საცავი</value>
+  </data>
 </root>

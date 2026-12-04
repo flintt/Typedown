@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Chưa thêm điện thoại nào. Hãy thêm một điện thoại, tài liệu này sẽ được gửi đến đó.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Lưu trữ đám mây dùng để gửi, {0}, đã bị xóa. Bấm Thay đổi… để chọn lưu trữ khác hoặc máy chủ chuyển tiếp.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>một lưu trữ đám mây đã bị xóa</value>
+  </data>
 </root>

@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Телефон ще не додано. Додайте його, і цей документ буде надіслано на нього.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Хмарне сховище, через яке йшло надсилання, {0}, видалено. Натисніть «Змінити…», щоб вибрати інше сховище або ретранслятор.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>видалене хмарне сховище</value>
+  </data>
 </root>

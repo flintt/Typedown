@@ -132,6 +132,8 @@ namespace Typedown.Mobile
             else if (name == "locker.hang") CredentialLocker.TestHang = value == "on";
             // The inboxes' secrets in the secrets' file forgotten, so the next use reads the locker, as the first one after
             // the update from 1.4.5 does (PR40).
+            // The state file gone (a lost or damaged one), the secrets kept: the next use rebuilds it from them (PR44).
+            else if (name == "phone.forgetState") { try { File.Delete(StatePath); } catch (IOException) { } }
             else if (name == "phone.forgetStore") { foreach (var n in SecretStore.Default.Names(VaultResource)) SecretStore.Default.Remove(VaultResource, n); }
             // Keeping a connection's secret takes this many ms (a store slower than Save's limit, PR41); "0" for none.
             else if (name == "cloud.secretDelay") Typedown.Core.Services.StorageConnectionStore.TestSecretDelay = TimeSpan.FromMilliseconds(double.Parse(value, System.Globalization.CultureInfo.InvariantCulture));
@@ -408,7 +410,14 @@ namespace Typedown.Mobile
                     Log.WriteLocal("PhoneReading", ex.ToString());
                     app.UIViewModel.HideNotice("phone-sent");
                     NoteRelayNotice(app, ex);
-                    if (NeedsStartOver(ex))
+                    if (ex is StorageGoneException)
+                    {
+                        // Where documents go chosen again: another storage, or the relay.
+                        var dialog = AppContentDialog.Create(F("title"), Explain(ex), F("close"), F("change"));
+                        if (await dialog.ShowAsync(app.XamlRoot) == ContentDialogResult.Primary)
+                            RunAllowed(app, () => PairingDialogAsync(app, chooseWhere: true));
+                    }
+                    else if (NeedsStartOver(ex))
                     {
                         var dialog = AppContentDialog.Create(F("title"), Explain(ex) + "\n\n" + F("startOverHint"), F("close"), F("startOver"));
                         // Not the default: starting over cuts off every phone added so far.
@@ -431,6 +440,7 @@ namespace Typedown.Mobile
             InboxLostException => F("lost"),
             SecretsUnavailableException => F("phoneSecretsNoAnswer"),
             StorageSecretMissingException => F("phoneStorageNeedsSecret"),
+            StorageGoneException g => string.Format(F("phoneStorageGone"), g.Name is { Length: > 0 } n ? "“" + n + "”" : F("phoneStorageRemoved")),
             InboxReplacedException => F("storageReplaced"),
             StorageException se => ExplainStorage(se),
             PhoneNotJoinedException => F("notJoined"),
@@ -530,6 +540,14 @@ namespace Typedown.Mobile
         /// <summary>The inbox's secrets are still where an earlier version kept them, Windows' credential locker, and it
         /// does not answer (2026-12-04, hp: its calls never came back): said so, with Start over as the way out if it stays.</summary>
         private sealed class SecretsUnavailableException(Exception inner) : Exception("the credential locker did not answer: " + inner.Message, inner);
+
+        /// <summary>The cloud storage connection Phone reading sent through was removed (Settings > Cloud storage): said by
+        /// its name when the state kept it, with Change… as the way on (a test PC's check of 1.4.5.9: "settings lost or
+        /// cannot be read" and an empty "Sends through your storage:" line).</summary>
+        private sealed class StorageGoneException(string name) : Exception($"the storage connection {(name ?? "(no name kept)")} was removed")
+        {
+            public string Name { get; } = name;
+        }
 
         /// <summary>The own storage's connection has no password here (left in the credential locker, which did not give it back).</summary>
         private sealed class StorageSecretMissingException(string connection) : Exception($"the storage connection {connection} has no secret here");
@@ -1002,8 +1020,11 @@ namespace Typedown.Mobile
             // one - nothing rendered or uploaded first, and nothing waited for before the dialog is up (2026-12-04, hp:
             // the status bar's icon showed nothing for a long time while the inbox's secrets were read). The relay is
             // still asked when the state has no list of phones (from before it kept one).
+            // Only a state that lists no phone counts: without a state file (lost, or a new PC) the secrets may still name an
+            // inbox with phones, which the relay is asked about first (a test PC's check of 1.4.5.9: a recovered inbox's three
+            // phones were sent to only after "no phone added yet").
             var state = ReadStateQuietly();
-            var noPhoneHere = Str(state?["inbox"]) == null || state?["phones"] is JsonArray { Count: 0 };
+            var noPhoneHere = Str(state?["inbox"]) != null && state["phones"] is JsonArray { Count: 0 };
             if (noPhoneHere)
             {
                 Volatile.Write(ref sending, 0);

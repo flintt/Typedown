@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Nie dodano jeszcze telefonu. Dodaj go, a ten dokument zostanie do niego wysłany.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Magazyn w chmurze używany do wysyłania, {0}, został usunięty. Kliknij Zmień…, aby wybrać inny magazyn lub przekaźnik.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>usunięty magazyn w chmurze</value>
+  </data>
 </root>

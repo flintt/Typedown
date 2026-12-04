@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Zatím není přidán žádný telefon. Přidejte ho a tento dokument se do něj odešle.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Cloudové úložiště používané k odesílání, {0}, bylo odebráno. Klikněte na Změnit… a vyberte jiné úložiště nebo přenosový server.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>odebrané cloudové úložiště</value>
+  </data>
 </root>

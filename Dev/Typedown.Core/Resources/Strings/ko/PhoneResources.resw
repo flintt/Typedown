@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>아직 추가된 휴대폰이 없습니다. 휴대폰을 추가하면 이 문서가 전송됩니다.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>휴대폰 읽기에서 보내는 데 쓰던 클라우드 저장소 {0}이(가) 제거되었습니다. [변경…]을(를) 클릭해 다른 저장소나 중계를 선택하세요.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>제거된 클라우드 저장소</value>
+  </data>
 </root>

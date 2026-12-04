@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Kāore anō kia tāpirihia he waea. Tāpirihia tētahi, ā, ka tukuna tēnei tuhinga ki reira.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Kua tangohia te rokiroki kapua i whakamahia hei tuku, {0}. Pāwhiri i Huri… kia kōwhiri i tētahi atu rokiroki, i te tukuatu rānei.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>he rokiroki kapua kua tangohia</value>
+  </data>
 </root>

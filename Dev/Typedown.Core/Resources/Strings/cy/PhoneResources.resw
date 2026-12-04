@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Does dim ffôn wedi’i ychwanegu eto. Ychwanegwch un, a chaiff y ddogfen hon ei hanfon ato.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Mae’r storfa cwmwl a ddefnyddiwyd i anfon, {0}, wedi’i thynnu. Cliciwch Newid… i ddewis storfa arall neu’r gyfnewidfa.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>storfa cwmwl a dynnwyd</value>
+  </data>
 </root>

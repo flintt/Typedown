@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Alikakengezwa ifoni. Engeza eyodwa, futhi lo mbhalo uzothunyelwa kuyo.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Isitoreji samafu ebesisetshenziselwa ukuthumela, {0}, sisusiwe. Chofoza u-Shintsha… ukuze ukhethe esinye isitoreji noma i-relay.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>isitoreji samafu esisusiwe</value>
+  </data>
 </root>

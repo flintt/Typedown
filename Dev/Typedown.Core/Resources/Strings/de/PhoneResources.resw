@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Noch kein Smartphone hinzugefügt. Fügen Sie eines hinzu, dann wird dieses Dokument dorthin gesendet.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Der Cloudspeicher, über den „Auf dem Smartphone lesen“ gesendet hat, {0}, wurde entfernt. Klicken Sie auf „Ändern…“, um einen anderen Speicher oder das Relay zu wählen.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ein entfernter Cloudspeicher</value>
+  </data>
 </root>

@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>ಇನ್ನೂ ಯಾವುದೇ ಫೋನ್ ಸೇರಿಸಿಲ್ಲ. ಒಂದನ್ನು ಸೇರಿಸಿ, ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಅದಕ್ಕೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>ಕಳುಹಿಸಲು ಬಳಸುತ್ತಿದ್ದ ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆ {0} ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಬೇರೆ ಸಂಗ್ರಹಣೆ ಅಥವಾ ರಿಲೇ ಆಯ್ಕೆ ಮಾಡಲು ಬದಲಾಯಿಸಿ… ಕ್ಲಿಕ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ತೆಗೆದುಹಾಕಿದ ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆ</value>
+  </data>
 </root>

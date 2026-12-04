@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>ገና ዝተወሰኸ ተሌፎን የለን። ሓደ ወስኹ፣ እዚ ሰነድ ናብኡ ክለኣኽ እዩ።</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>ንምልኣኽ ዝጥቀመሉ ዝነበረ ናይ ደመና መኽዘን {0} ተኣልዩ። ካልእ መኽዘን ወይ ቅብብል ንምምራጽ ቀይር… ጠውቑ።</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ዝተኣለየ ናይ ደመና መኽዘን</value>
+  </data>
 </root>

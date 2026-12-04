@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Belum ada telefon ditambah. Tambah satu, dan dokumen ini akan dihantar kepadanya.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Storan awan yang digunakan untuk menghantar, {0}, telah dialih keluar. Klik Tukar… untuk memilih storan lain atau geganti.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>storan awan yang telah dialih keluar</value>
+  </data>
 </root>

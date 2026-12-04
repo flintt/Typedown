@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>እስካሁን ምንም ስልክ አልታከለም። አንድ ያክሉ፣ ይህ ሰነድ ወደ እሱ ይላካል።</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>ለመላክ ይጠቀምበት የነበረው የደመና ማከማቻ {0} ተወግዷል። ሌላ ማከማቻ ወይም ቅብብሎሹን ለመምረጥ ቀይር…ን ጠቅ ያድርጉ።</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>የተወገደ የደመና ማከማቻ</value>
+  </data>
 </root>

@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Oraindik ez da telefonorik gehitu. Gehitu bat, eta dokumentu hau hara bidaliko da.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Bidaltzeko erabiltzen zen hodeiko biltegiratzea, {0}, kendu egin da. Egin klik Aldatu… botoian beste biltegiratze bat edo errelea aukeratzeko.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>kendutako hodeiko biltegiratze bat</value>
+  </data>
 </root>

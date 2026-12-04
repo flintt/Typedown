@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>ਅਜੇ ਕੋਈ ਫ਼ੋਨ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ। ਇੱਕ ਜੋੜੋ, ਅਤੇ ਇਹ ਦਸਤਾਵੇਜ਼ ਉਸ ਨੂੰ ਭੇਜਿਆ ਜਾਵੇਗਾ।</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>ਭੇਜਣ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਕਲਾਊਡ ਸਟੋਰੇਜ {0} ਹਟਾ ਦਿੱਤੀ ਗਈ ਹੈ। ਕੋਈ ਹੋਰ ਸਟੋਰੇਜ ਜਾਂ ਰੀਲੇ ਚੁਣਨ ਲਈ ਬਦਲੋ… ਕਲਿੱਕ ਕਰੋ।</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ਹਟਾਈ ਗਈ ਕਲਾਊਡ ਸਟੋਰੇਜ</value>
+  </data>
 </root>

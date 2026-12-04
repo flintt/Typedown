@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>No phone added yet. Add one, and this document is sent to it.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>The cloud storage Phone reading sent through, {0}, was removed. Click Change… to choose another storage or the relay.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>a cloud storage that was removed</value>
+  </data>
 </root>

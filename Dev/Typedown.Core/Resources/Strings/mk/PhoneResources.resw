@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Сè уште нема додаден телефон. Додајте еден и овој документ ќе му биде испратен.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Складиштето во облак за испраќање, {0}, е отстрането. Кликнете „Промени…“ за да изберете друго складиште или релето.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>отстрането складиште во облак</value>
+  </data>
 </root>

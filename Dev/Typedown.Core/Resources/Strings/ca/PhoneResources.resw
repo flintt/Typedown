@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Encara no hi ha cap telèfon afegit. Afegiu-ne un i aquest document s’hi enviarà.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>S’ha suprimit l’emmagatzematge al núvol que s’usava per enviar, {0}. Feu clic a Canvia… per triar-ne un altre o el relé.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>un emmagatzematge al núvol suprimit</value>
+  </data>
 </root>

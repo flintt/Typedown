@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Все още няма добавен телефон. Добавете един и този документ ще бъде изпратен до него.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Облачното хранилище за изпращане, {0}, е премахнато. Щракнете върху „Промени…“, за да изберете друго хранилище или релето.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>премахнато облачно хранилище</value>
+  </data>
 </root>

@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Telefonas dar nepridėtas. Pridėkite jį, ir šis dokumentas bus išsiųstas į jį.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Siuntimui naudota debesų saugykla {0} pašalinta. Spustelėkite Keisti…, kad pasirinktumėte kitą saugyklą arba retransliatorių.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>pašalinta debesų saugykla</value>
+  </data>
 </root>

@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Puhelinta ei ole vielä lisätty. Lisää puhelin, niin tämä asiakirja lähetetään siihen.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Lähettämiseen käytetty pilvitallennus {0} on poistettu. Valitse Muuta… ja valitse toinen tallennus tai välityspalvelin.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>poistettu pilvitallennus</value>
+  </data>
 </root>

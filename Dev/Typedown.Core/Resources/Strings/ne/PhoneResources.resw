@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>अहिलेसम्म कुनै फोन थपिएको छैन। एउटा थप्नुहोस्, यो कागजात त्यसमा पठाइनेछ।</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>पठाउन प्रयोग भएको क्लाउड भण्डारण {0} हटाइएको छ। अर्को भण्डारण वा रिले छान्न परिवर्तन गर्नुहोस्… क्लिक गर्नुहोस्।</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>हटाइएको क्लाउड भण्डारण</value>
+  </data>
 </root>

@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>尚未新增手機。新增一部後，這份文件就會傳送過去。</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>手機閱讀用來傳送的雲端儲存空間 {0} 已被移除。按「變更…」另選一個儲存空間或改用中繼伺服器。</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>已移除的雲端儲存空間</value>
+  </data>
 </root>

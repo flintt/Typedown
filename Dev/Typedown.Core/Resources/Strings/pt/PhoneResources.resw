@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Ainda não foi adicionado nenhum telemóvel. Adicione um e este documento será enviado para ele.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>O armazenamento na nuvem usado para enviar, {0}, foi removido. Clique em Alterar… para escolher outro armazenamento ou o retransmissor.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>um armazenamento na nuvem removido</value>
+  </data>
 </root>

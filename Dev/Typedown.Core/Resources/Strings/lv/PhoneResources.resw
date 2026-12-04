@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Tālrunis vēl nav pievienots. Pievienojiet to, un šis dokuments tiks nosūtīts uz to.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Sūtīšanai izmantotā mākoņkrātuve {0} ir noņemta. Noklikšķiniet uz Mainīt…, lai izvēlētos citu krātuvi vai retranslatoru.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>noņemta mākoņkrātuve</value>
+  </data>
 </root>

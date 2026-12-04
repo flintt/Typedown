@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Bado hakuna simu iliyoongezwa. Ongeza moja, na hati hii itatumwa kwayo.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Hifadhi ya wingu iliyotumika kutuma, {0}, imeondolewa. Bofya Badilisha… ili uchague hifadhi nyingine au kipelekaji.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>hifadhi ya wingu iliyoondolewa</value>
+  </data>
 </root>

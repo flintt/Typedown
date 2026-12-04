@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>এতিয়াও কোনো ফোন যোগ কৰা হোৱা নাই। এটা যোগ কৰক, তেতিয়া এই নথিখন তালৈ পঠিওৱা হ'ব।</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>পঠিওৱাৰ বাবে ব্যৱহাৰ কৰা ক্লাউড ষ্ট'ৰেজ {0} আঁতৰোৱা হৈছে। আন এটা ষ্ট'ৰেজ বা ৰিলে বাছিবলৈ সলনি কৰক… ক্লিক কৰক।</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>আঁতৰোৱা ক্লাউড ষ্ট'ৰেজ</value>
+  </data>
 </root>

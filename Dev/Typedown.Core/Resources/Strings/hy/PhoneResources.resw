@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Հեռախոս դեռ ավելացված չէ։ Ավելացրեք մեկը, և այս փաստաթուղթը կուղարկվի դրան։</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Ուղարկելու ամպային պահոցը՝ {0}, հեռացվել է։ Սեղմեք «Փոխել…»՝ այլ պահոց կամ ռելեն ընտրելու համար։</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>հեռացված ամպային պահոց</value>
+  </data>
 </root>

@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Nog geen foon bygevoeg nie. Voeg een by, en hierdie dokument word daarheen gestuur.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Die wolkberging waardeur gestuur is, {0}, is verwyder. Klik Verander… om ’n ander berging of die aflos te kies.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>’n verwyderde wolkberging</value>
+  </data>
 </root>

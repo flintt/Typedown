@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Nog geen telefoon toegevoegd. Voeg er een toe, dan wordt dit document ernaartoe gestuurd.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>De cloudopslag waarmee werd verstuurd, {0}, is verwijderd. Klik op Wijzigen… om andere opslag of de relay te kiezen.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>verwijderde cloudopslag</value>
+  </data>
 </root>

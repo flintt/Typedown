@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>មិនទាន់បានបន្ថែមទូរសព្ទទេ។ បន្ថែមមួយ ហើយឯកសារនេះនឹងត្រូវបានផ្ញើទៅវា។</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>ទំហំផ្ទុកលើពពកដែលប្រើសម្រាប់ផ្ញើ {0} ត្រូវបានដកចេញ។ ចុច ផ្លាស់ប្ដូរ… ដើម្បីជ្រើសទំហំផ្ទុកផ្សេង ឬម៉ាស៊ីនបញ្ជូនបន្ត។</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ទំហំផ្ទុកលើពពកដែលបានដកចេញ</value>
+  </data>
 </root>

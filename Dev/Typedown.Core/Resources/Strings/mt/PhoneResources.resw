@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>Għadu ma ġie miżjud l-ebda telefown. Żid wieħed, u dan id-dokument jintbagħatlu.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Il-ħażna fil-cloud użata biex tibgħat, {0}, tneħħiet. Ikklikkja Ibdel… biex tagħżel ħażna oħra jew ir-relay.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ħażna fil-cloud li tneħħiet</value>
+  </data>
 </root>

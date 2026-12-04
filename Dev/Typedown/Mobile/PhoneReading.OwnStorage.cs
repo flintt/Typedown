@@ -60,7 +60,10 @@ namespace Typedown.Mobile
         {
             try
             {
-                if (Str(state["connection"]) is not { } id || StorageConnectionStore.All().FirstOrDefault(e => e.Id == id) is not { } entry) return "";
+                if (Str(state["connection"]) is not { } id) return "";
+                // Removed in Settings > Cloud storage: said so, by the name the state kept.
+                if (StorageConnectionStore.All().FirstOrDefault(e => e.Id == id) is not { } entry)
+                    return Str(state["connectionName"]) is { Length: > 0 } gone ? "“" + gone + "” – " + F("phoneStorageRemoved") : F("phoneStorageRemoved");
                 var where = LocationOf(state, null, entry).On(entry.Connection).Describe();
                 return entry.Name is { Length: > 0 } name ? name + ": " + where : where;
             }
@@ -80,8 +83,14 @@ namespace Typedown.Mobile
             // Off the window's thread (the inbox is loaded on the thread pool); a secret still in the credential locker is
             // taken from there if it answers in a few seconds.
             var entry = StorageConnectionStore.GetAsync(connectionId).GetAwaiter().GetResult(); // ui-wait-ok: off the window's thread, a few seconds at most
-            if (entry == null) throw new InboxLostException($"the storage connection {connectionId} is gone");
+            if (entry == null) throw new StorageGoneException(Str(state["connectionName"]) ?? Str(s.Own["connectionName"]));
             if (!entry.SecretKept) throw new StorageSecretMissingException(connectionId);
+            // An inbox from before the name was kept: kept now, for the day the connection is removed.
+            if (Str(state["connectionName"]) == null)
+            {
+                try { UpdateState(id, st => st["connectionName"] = entry.Shown); }
+                catch (Exception ex) { Log.WriteLocal("PhoneReading", "keeping the storage's name: " + ex.Message); }
+            }
             var location = LocationOf(state, s.Own, entry);
             var connection = location.On(entry.Connection);
             var client = StorageClient.Create(storageHttp, connection);
@@ -110,11 +119,13 @@ namespace Typedown.Mobile
             var store = await StorageInbox.Create(client, inbox, now);
             await store.WriteDevice(pc, "pc", PcName, keyId, key, now);
             var t = connection.Kind == StorageKind.WebDav ? "webdav" : "s3";
-            var own = new JsonObject { ["t"] = t, ["connection"] = connectionId, ["pc"] = pc, ["location"] = location.ToJson() };
+            // Its name kept too: said when the connection is removed later.
+            var connectionName = StorageConnectionStore.All().FirstOrDefault(e => e.Id == connectionId)?.Shown ?? "";
+            var own = new JsonObject { ["t"] = t, ["connection"] = connectionId, ["connectionName"] = connectionName, ["pc"] = pc, ["location"] = location.ToJson() };
             if (phone is { } p) { own["phoneUser"] = p.User; own["phoneSecret"] = p.Secret; }
             WriteSecrets(inbox, new Secrets("", key, keyId, null, own));
             RemoveOtherSecrets(inbox);
-            var state = new JsonObject { ["v"] = 1, ["t"] = t, ["connection"] = connectionId, ["location"] = location.ToJson(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject(), ["phones"] = new JsonArray() };
+            var state = new JsonObject { ["v"] = 1, ["t"] = t, ["connection"] = connectionId, ["connectionName"] = connectionName, ["location"] = location.ToJson(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject(), ["phones"] = new JsonArray() };
             WithStateLock(() => { WriteState(state); return true; });
             Log.Debug($"phone reading: inbox {inbox} opened on own storage ({t})");
             return new Inbox(connection.Describe(), inbox, pc, keyId, "", key, new OwnInbox(store, connectionId, connection, phone));
@@ -129,7 +140,7 @@ namespace Typedown.Mobile
             var s = Str(state["inbox"]) is { } id ? await Task.Run(() => ReadSecrets(id)) : null;
             var connectionId = Str(s?.Own?["connection"]) ?? Str(state["connection"]);
             var entry = connectionId == null ? null : await StorageConnectionStore.GetAsync(connectionId);
-            if (entry == null) throw new InboxLostException("the storage connection is gone");
+            if (entry == null) throw new StorageGoneException(Str(state["connectionName"]) ?? Str(s?.Own?["connectionName"]));
             if (!entry.SecretKept) throw new StorageSecretMissingException(connectionId);
             await OpenOwnInboxAsync(LocationOf(state, s?.Own, entry), entry.Connection, PhoneCredentials(s?.Own));
             return true;

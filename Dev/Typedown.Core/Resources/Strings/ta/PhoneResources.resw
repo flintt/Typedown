@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>இன்னும் தொலைபேசி சேர்க்கப்படவில்லை. ஒன்றைச் சேர்க்கவும், இந்த ஆவணம் அதற்கு அனுப்பப்படும்.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>அனுப்பப் பயன்பட்ட கிளவுட் சேமிப்பகம் {0} அகற்றப்பட்டது. வேறு சேமிப்பகம் அல்லது ரிலேவைத் தேர்ந்தெடுக்க மாற்று… என்பதைக் கிளிக் செய்யவும்.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>அகற்றப்பட்ட கிளவுட் சேமிப்பகம்</value>
+  </data>
 </root>

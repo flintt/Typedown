@@ -564,4 +564,10 @@
   <data name="sendAfterPhone" xml:space="preserve">
     <value>ຍັງບໍ່ໄດ້ເພີ່ມໂທລະສັບ. ເພີ່ມໜຶ່ງເຄື່ອງ ແລ້ວເອກະສານນີ້ຈະຖືກສົ່ງໄປຫາມັນ.</value>
   </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວທີ່ໃຊ້ສົ່ງ {0} ຖືກລຶບອອກແລ້ວ. ຄລິກ ປ່ຽນ… ເພື່ອເລືອກບ່ອນເກັບອື່ນ ຫຼື ຣີເລ.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວທີ່ຖືກລຶບອອກ</value>
+  </data>
 </root>
