@@ -143,9 +143,10 @@ namespace Typedown.Mobile
             addTop.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             addTop.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             addTop.Children.Add(addHeading);
-            Grid.SetColumn(cancelAdd, 1);
-            cancelAdd.VerticalAlignment = VerticalAlignment.Bottom;
-            addTop.Children.Add(cancelAdd);
+            // The other way and Cancel at the top right, beside the heading: in reach however large the code below is.
+            var addLinks = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 16, VerticalAlignment = VerticalAlignment.Bottom };
+            Grid.SetColumn(addLinks, 1);
+            addTop.Children.Add(addLinks);
             addArea.Children.Add(addTop);
 
             // The QR code's own step: own storage's passphrase first.
@@ -205,8 +206,9 @@ namespace Typedown.Mobile
             // The other way: one link, to the one not shown.
             var useCode = Link(F("useCode"), "PhoneUseCode");
             var useQr = Link(F("useQr"), "PhoneUseQr");
-            addArea.Children.Add(useCode);
-            addArea.Children.Add(useQr);
+            addLinks.Children.Add(useCode);
+            addLinks.Children.Add(useQr);
+            addLinks.Children.Add(cancelAdd);
 
             // Where the phone app comes from, while no phone is added: a small QR code of the download page, said not
             // to be the pairing code, and the address as a link.
@@ -313,9 +315,7 @@ namespace Typedown.Mobile
                 var others = panel.ActualHeight - 1;
                 var byHeight = view - others - 4;
                 var byWidth = panel.ActualWidth > 0 ? panel.ActualWidth : 400;
-                // At least four fifths of the view (the rest scrolls, the code brought into view whole): what the rest left
-                // was ~210 at 1280x800 (job 870), two screen pixels a module for own storage's dense code.
-                return Math.Max(Math.Min(byHeight, byWidth), Math.Min(view * 0.8, byWidth));
+                return Math.Min(byHeight, byWidth);
             }
 
             async Task DrawQrAsync(string text)
@@ -325,7 +325,13 @@ namespace Typedown.Mobile
                 var modules = QrImage.Modules(text);
                 // Pixel for pixel: a whole number of the screen's pixels a module (a code scaled by the layout blurs), 2 at
                 // least; the image's size in the layout's units is what that comes to.
-                var perModule = Math.Max(2, (int)Math.Floor(QrRoom() * scale / modules));
+                var room = QrRoom();
+                // Three screen pixels a module at least where the view allows (the rest scrolls, the code brought into view
+                // whole): what the rest left was ~210 at 1280x800 (job 870), two pixels a module for own storage's code.
+                var view = double.IsInfinity(scroller.MaxHeight) || double.IsNaN(scroller.MaxHeight) ? 420 : scroller.MaxHeight;
+                var widest = panel.ActualWidth > 0 ? panel.ActualWidth : 400;
+                if (room * scale / modules < 3) room = Math.Min(Math.Min(view - 8, widest), Math.Max(room, 3 * modules / scale));
+                var perModule = Math.Max(2, (int)Math.Floor(room * scale / modules));
                 var side = modules * perModule / scale;
                 qrBox.Width = qrBox.Height = side;
                 image.Width = image.Height = side;
