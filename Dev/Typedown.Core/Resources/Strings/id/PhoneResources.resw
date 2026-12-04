@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Penyimpanan awan untuk mengirim perlu kata sandinya dimasukkan lagi: di Pengaturan &gt; Penyimpanan awan, klik Edit.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Memuat…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Belum ada ponsel yang ditambahkan. Tambahkan satu, dan dokumen ini dikirim ke ponsel itu.</value>
+  </data>
 </root>

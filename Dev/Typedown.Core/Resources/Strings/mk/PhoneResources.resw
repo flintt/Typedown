@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>На складиштето во облак за испраќање повторно му треба лозинка: во „Подесувања“ &gt; „Складиште во облак“ кликнете „Уреди“.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Се вчитува…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Сè уште нема додаден телефон. Додајте еден и овој документ ќе му биде испратен.</value>
+  </data>
 </root>

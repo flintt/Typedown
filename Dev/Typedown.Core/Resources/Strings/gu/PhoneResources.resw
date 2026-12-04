@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>મોકલવા માટે વપરાતા ક્લાઉડ સ્ટોરેજનો પાસવર્ડ ફરી દાખલ કરવો પડશે: સુયોજનો &gt; ક્લાઉડ સ્ટોરેજ માં ફેરફાર કરો ક્લિક કરો.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>લોડ થઈ રહ્યું છે…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>હજી કોઈ ફોન ઉમેરાયો નથી. એક ઉમેરો, અને આ દસ્તાવેજ તેને મોકલાશે.</value>
+  </data>
 </root>

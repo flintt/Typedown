@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Cloudové úložiště pro odesílání potřebuje znovu heslo: v Nastavení &gt; Cloudové úložiště klikněte na Upravit.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Načítání…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Zatím není přidán žádný telefon. Přidejte ho a tento dokument se do něj odešle.</value>
+  </data>
 </root>

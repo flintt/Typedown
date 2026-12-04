@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Cloudlageret til afsendelse skal have sin adgangskode igen: klik på Rediger under Indstillinger &gt; Cloudlager.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Indlæser…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Der er ikke tilføjet nogen telefon endnu. Tilføj en, så sendes dette dokument til den.</value>
+  </data>
 </root>

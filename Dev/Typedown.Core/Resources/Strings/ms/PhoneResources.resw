@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Storan awan untuk menghantar perlu kata laluannya dimasukkan semula: dalam Tetapan &gt; Storan awan, klik Edit.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Memuatkan…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Belum ada telefon ditambah. Tambah satu, dan dokumen ini akan dihantar kepadanya.</value>
+  </data>
 </root>

@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>እቲ ንምልኣኽ ዝጥቀመሉ ናይ ደመና መኽዘን መሕለፊ ቃሉ ደጊሙ የድልዮ፦ ኣብ ኵነታት &gt; ናይ ደመና መኽዘን ኣርትዕ ጠውቑ።</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>ይጽዕን ኣሎ…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ገና ዝተወሰኸ ተሌፎን የለን። ሓደ ወስኹ፣ እዚ ሰነድ ናብኡ ክለኣኽ እዩ።</value>
+  </data>
 </root>

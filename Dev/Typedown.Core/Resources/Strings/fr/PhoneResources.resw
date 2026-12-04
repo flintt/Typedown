@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Le stockage cloud utilisé pour l’envoi a besoin de son mot de passe : dans Paramètres &gt; Stockage cloud, cliquez sur Modifier.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Chargement…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Aucun téléphone ajouté pour l’instant. Ajoutez-en un, et ce document lui sera envoyé.</value>
+  </data>
 </root>

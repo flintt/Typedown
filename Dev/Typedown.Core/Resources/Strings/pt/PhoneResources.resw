@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>O armazenamento na nuvem usado para enviar precisa novamente da palavra-passe: em Definições &gt; Armazenamento na nuvem, clique em Editar.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>A carregar…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Ainda não foi adicionado nenhum telemóvel. Adicione um e este documento será enviado para ele.</value>
+  </data>
 </root>

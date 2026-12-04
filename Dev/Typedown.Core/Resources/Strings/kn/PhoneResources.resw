@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>ಕಳುಹಿಸಲು ಬಳಸುವ ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆಗೆ ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೆ ಬೇಕು: ಸೆಟ್ಟಿಂಗ್ ಗಳು &gt; ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆ ನಲ್ಲಿ ಸಂಪಾದಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>ಲೋಡ್ ಆಗುತ್ತಿದೆ…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ಇನ್ನೂ ಯಾವುದೇ ಫೋನ್ ಸೇರಿಸಿಲ್ಲ. ಒಂದನ್ನು ಸೇರಿಸಿ, ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಅದಕ್ಕೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.</value>
+  </data>
 </root>

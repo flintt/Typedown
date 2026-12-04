@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Для хмарного сховища, через яке йде надсилання, потрібно знову ввести пароль: у «Параметри» &gt; «Хмарне сховище» натисніть «Змінити».</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Завантаження…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Телефон ще не додано. Додайте його, і цей документ буде надіслано на нього.</value>
+  </data>
 </root>

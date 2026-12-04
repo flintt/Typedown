@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>पाठवण्यासाठी वापरल्या जाणाऱ्या क्लाउड स्टोरेजचा पासवर्ड पुन्हा टाकावा लागेल: सेटिंग्स &gt; क्लाउड स्टोरेज मध्ये संपादित करा क्लिक करा.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>लोड होत आहे…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>अजून फोन जोडलेला नाही. एक जोडा, आणि हा दस्तऐवज त्याला पाठवला जाईल.</value>
+  </data>
 </root>

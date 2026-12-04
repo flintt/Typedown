@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Жіберуге арналған бұлттық қоймаға құпиясөзді қайта енгізу керек: «Параметрлер» &gt; «Бұлттық қойма» ішінде «Өңдеу» түймесін басыңыз.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Жүктелуде…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Әзірге телефон қосылмаған. Біреуін қосыңыз, сонда бұл құжат соған жіберіледі.</value>
+  </data>
 </root>

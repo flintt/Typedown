@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Saatmiseks kasutatav pilvesalvestus vajab uuesti parooli: jaotises Seaded &gt; Pilvesalvestus klõpsake Muuda.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Laadimine…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Telefoni pole veel lisatud. Lisage üks ja see dokument saadetakse sinna.</value>
+  </data>
 </root>

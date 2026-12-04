@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>ບ່ອນເກັບຂໍ້ມູນຄລາວທີ່ໃຊ້ສົ່ງຕ້ອງການລະຫັດຜ່ານອີກຄັ້ງ: ໃນ ການຕັ້ງຄ່າ &gt; ບ່ອນເກັບຂໍ້ມູນຄລາວ ຄລິກ ແກ້ໄຂ.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>ກຳລັງໂຫຼດ…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ຍັງບໍ່ໄດ້ເພີ່ມໂທລະສັບ. ເພີ່ມໜຶ່ງເຄື່ອງ ແລ້ວເອກະສານນີ້ຈະຖືກສົ່ງໄປຫາມັນ.</value>
+  </data>
 </root>

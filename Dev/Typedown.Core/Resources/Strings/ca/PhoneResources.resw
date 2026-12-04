@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Cal tornar a escriure la contrasenya de l’emmagatzematge al núvol que s’usa per enviar: a Configuració &gt; Emmagatzematge al núvol, feu clic a Edita.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>S’està carregant…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Encara no hi ha cap telèfon afegit. Afegiu-ne un i aquest document s’hi enviarà.</value>
+  </data>
 </root>

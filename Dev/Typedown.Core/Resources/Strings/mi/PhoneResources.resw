@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Me tāuru anō te kupuhipa o te rokiroki kapua mō te tuku: i Ngā Tautuhinga &gt; Rokiroki kapua, pāwhiri i Whakatika.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>E uta ana…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Kāore anō kia tāpirihia he waea. Tāpirihia tētahi, ā, ka tukuna tēnei tuhinga ki reira.</value>
+  </data>
 </root>

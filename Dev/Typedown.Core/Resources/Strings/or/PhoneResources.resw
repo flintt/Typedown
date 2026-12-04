@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>ପଠାଇବା ପାଇଁ ବ୍ୟବହୃତ କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜର ପାସୱାର୍ଡ ପୁଣି ଦେବାକୁ ହେବ: ସେଟିଂସ &gt; କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ ରେ ଏଡିଟ୍ କରନ୍ତୁ କ୍ଲିକ୍ କରନ୍ତୁ।</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>ଲୋଡ୍ ହେଉଛି…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ଏଯାଏଁ କୌଣସି ଫୋନ ଯୋଡ଼ାଯାଇନାହିଁ। ଗୋଟିଏ ଯୋଡ଼ନ୍ତୁ, ଏହି ଡକ୍ୟୁମେଣ୍ଟ ସେଥିକୁ ପଠାଯିବ।</value>
+  </data>
 </root>

@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Lähettämiseen käytettävä pilvitallennus tarvitsee salasanansa uudelleen: valitse Muokkaa kohdassa Asetukset &gt; Pilvitallennus.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Ladataan…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Puhelinta ei ole vielä lisätty. Lisää puhelin, niin tämä asiakirja lähetetään siihen.</value>
+  </data>
 </root>

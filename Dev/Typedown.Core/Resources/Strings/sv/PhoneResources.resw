@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Molnlagringen som används för att skicka behöver sitt lösenord igen: klicka på Redigera under Inställningar &gt; Molnlagring.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Läser in…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Ingen telefon har lagts till än. Lägg till en, så skickas det här dokumentet dit.</value>
+  </data>
 </root>

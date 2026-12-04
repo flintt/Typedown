@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Hifadhi ya wingu inayotumika kutuma inahitaji nenosiri lake tena: katika Mipangilio &gt; Hifadhi ya wingu, bofya Hariri.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Inapakia…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Bado hakuna simu iliyoongezwa. Ongeza moja, na hati hii itatumwa kwayo.</value>
+  </data>
 </root>

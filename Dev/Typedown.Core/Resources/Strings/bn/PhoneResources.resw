@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>পাঠানোর জন্য ব্যবহৃত ক্লাউড স্টোরেজের পাসওয়ার্ড আবার দিতে হবে: সেটিংস &gt; ক্লাউড স্টোরেজ-এ সম্পাদনা ক্লিক করুন।</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>লোড হচ্ছে…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>এখনও কোনো ফোন যোগ করা হয়নি। একটি যোগ করুন, এই নথিটি সেখানে পাঠানো হবে।</value>
+  </data>
 </root>

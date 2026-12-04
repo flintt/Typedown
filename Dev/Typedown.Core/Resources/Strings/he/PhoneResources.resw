@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>צריך להזין שוב את הסיסמה של האחסון בענן שמשמש לשליחה: ב-הגדרות &gt; אחסון בענן, לחצו על עריכה.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>טוען…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>עדיין לא נוסף טלפון. הוסיפו טלפון, והמסמך הזה יישלח אליו.</value>
+  </data>
 </root>

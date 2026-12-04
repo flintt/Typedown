@@ -46,7 +46,8 @@ namespace Typedown.Mobile
         private static readonly TimeSpan QrShown = TimeSpan.FromSeconds(60);
 
         /// <param name="chooseWhere">Where documents go asked first (back from Settings > Cloud storage).</param>
-        private static async Task PairingDialogAsync(AppViewModel app, bool chooseWhere = false)
+        /// <param name="sendAfter">Opened by a send on a PC with no phone: it says the document goes once one is added.</param>
+        private static async Task PairingDialogAsync(AppViewModel app, bool chooseWhere = false, bool sendAfter = false)
         {
             while (true)
             {
@@ -57,7 +58,7 @@ namespace Typedown.Mobile
                     await WhereDialogAsync(app);
                     if (WhereLeftForSettings) { WhereLeftForSettings = false; return; }
                 }
-                chooseWhere = await PairingDialogOnceAsync(app);
+                chooseWhere = await PairingDialogOnceAsync(app, sendAfter);
                 if (!chooseWhere) return;
             }
         }
@@ -66,7 +67,7 @@ namespace Typedown.Mobile
         private static bool WhereLeftForSettings;
 
         /// <returns>True when Change… closed it (the storage dialog next).</returns>
-        private static async Task<bool> PairingDialogOnceAsync(AppViewModel app)
+        private static async Task<bool> PairingDialogOnceAsync(AppViewModel app, bool sendAfter = false)
         {
             var ownMode = OwnStorageState();
             var changeStorage = false;
@@ -99,6 +100,22 @@ namespace Typedown.Mobile
             var status = new InfoBar { IsOpen = false, IsClosable = true };
             AutomationProperties.SetAutomationId(status, "PhoneStatus");
             panel.Children.Add(status);
+
+            // While the inbox and its phones are read: said, with a ring (the user on 1.4.5.8: Add phone stayed grey and
+            // nothing said why - the secrets were waited for in a credential locker that never answered).
+            var loadingRing = new ProgressRing { IsActive = true, Width = 16, Height = 16, Margin = new Thickness(0, 0, 8, 0) };
+            var loadingText = Text(F("phoneLoading"), 0.8, "PhoneLoading");
+            var loading = new StackPanel { Orientation = Orientation.Horizontal, Children = { loadingRing, loadingText } };
+            panel.Children.Add(loading);
+            void DoneLoading() { loadingRing.IsActive = false; loading.Visibility = Visibility.Collapsed; }
+
+            // Opened by Send to phone with no phone here: the document is sent once one is added.
+            if (sendAfter)
+            {
+                var sendAfterText = Text(F("sendAfterPhone"), 1, "PhoneSendAfter");
+                sendAfterText.FontWeight = Microsoft.UI.Text.FontWeights.SemiBold;
+                panel.Children.Add(sendAfterText);
+            }
 
             // ---- where documents go
             var where = Text(ownMode ? string.Format(F("whereOwn"), OwnStorageDescription()) : F("whereRelay"), 1, "PhoneWhere");
@@ -629,12 +646,14 @@ namespace Typedown.Mobile
                 {
                     inbox = await EnsureInboxAsync();
                     await RefreshPhonesAsync(closing.Token);
+                    DoneLoading();
                     // No phone yet: straight to adding one.
                     if (phoneCount == 0) StartQr();
                 }
                 // Only the dialog closing is quiet: the HTTP client's time-out is a cancellation too.
                 catch (OperationCanceledException) when (closing.IsCancellationRequested) { }
-                catch (Exception ex) { add.IsEnabled = true; ShowProblem(ex); }
+                // Said, with Start over where only a new inbox helps (the secrets cannot be read); Add phone usable.
+                catch (Exception ex) { DoneLoading(); add.IsEnabled = true; ShowProblem(ex); }
             }
 
             // The view's height follows the window's (the dialog's title and buttons take ~180, a margin more), and a QR code up is

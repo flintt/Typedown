@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>भेजने के लिए इस्तेमाल होने वाले क्लाउड स्टोरेज का पासवर्ड फिर से डालना होगा: सेटिंग्स &gt; क्लाउड स्टोरेज में संपादित करें पर क्लिक करें।</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>लोड हो रहा है…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>अभी तक कोई फ़ोन नहीं जोड़ा गया है। एक जोड़ें, और यह दस्तावेज़ उसे भेज दिया जाएगा।</value>
+  </data>
 </root>

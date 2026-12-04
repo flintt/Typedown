@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Sūtīšanai izmantotajai mākoņkrātuvei atkal vajag paroli: sadaļā Iestatījumi &gt; Mākoņkrātuve noklikšķiniet uz Rediģēt.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Notiek ielāde…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Tālrunis vēl nav pievienots. Pievienojiet to, un šis dokuments tiks nosūtīts uz to.</value>
+  </data>
 </root>

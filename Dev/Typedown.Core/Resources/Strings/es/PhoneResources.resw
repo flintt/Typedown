@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Hay que volver a escribir la contraseña del almacenamiento en la nube usado para enviar: en Configuración &gt; Almacenamiento en la nube, haz clic en Editar.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Cargando…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Todavía no hay ningún teléfono. Añade uno y este documento se le enviará.</value>
+  </data>
 </root>

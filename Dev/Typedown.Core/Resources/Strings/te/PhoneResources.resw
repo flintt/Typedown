@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>పంపడానికి ఉపయోగించే క్లౌడ్ నిల్వకు పాస్‌వర్డ్ మళ్లీ కావాలి: సెట్టింగ్ లు &gt; క్లౌడ్ నిల్వలో సవరించు క్లిక్ చేయండి.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>లోడ్ అవుతోంది…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ఇంకా ఫోన్ జోడించలేదు. ఒకటి జోడించండి, ఈ పత్రం దానికి పంపబడుతుంది.</value>
+  </data>
 </root>

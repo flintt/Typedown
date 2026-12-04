@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Magazyn w chmurze używany do wysyłania wymaga ponownego wpisania hasła: w Ustawienia &gt; Magazyn w chmurze kliknij Edytuj.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Wczytywanie…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Nie dodano jeszcze telefonu. Dodaj go, a ten dokument zostanie do niego wysłany.</value>
+  </data>
 </root>

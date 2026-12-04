@@ -795,6 +795,13 @@ namespace Typedown.Mobile
             using var content = new StringContent(body.ToJsonString(), System.Text.Encoding.UTF8, "application/json");
             using var response = await http.PostAsync(new Uri(new Uri(inbox.Url), $"v1/inboxes/{inbox.Id}/redeem"), content);
             if (!response.IsSuccessStatusCode) throw new InvalidOperationException("redeem: " + (int)response.StatusCode);
+            // Known here as a phone added through the dialog is (its watcher notes it): a send then goes to it.
+            UpdateState(inbox.Id, state =>
+            {
+                var known = (state["phones"] as JsonArray)?.Select(Str).Where(d => d != null).ToList() ?? new List<string>();
+                if (!known.Contains(device)) known.Add(device);
+                state["phones"] = new JsonArray(known.Select(d => (JsonNode)d).ToArray());
+            });
             return device;
         }
 
@@ -832,7 +839,8 @@ namespace Typedown.Mobile
             WriteSecrets(inbox, new Secrets(token, key, keyId, null));
             // Older inboxes' entries go (after a start over): with one entry only, a lost state file can be rebuilt from it.
             RemoveOtherSecrets(inbox);
-            var state = new JsonObject { ["v"] = 1, ["url"] = relay.BaseUri.ToString(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject() };
+            // A new inbox has no phone: said in the state, so Send to phone opens the dialog at once (SendAsync).
+            var state = new JsonObject { ["v"] = 1, ["url"] = relay.BaseUri.ToString(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject(), ["phones"] = new JsonArray() };
             WithStateLock(() => { WriteState(state); return true; });
             Log.Debug($"phone reading: inbox {inbox} opened on {relay.BaseUri}");
             return new Inbox(relay.BaseUri.ToString(), inbox, pc, keyId, token, key);
@@ -990,14 +998,38 @@ namespace Typedown.Mobile
                 return;
             }
             bool sent;
-            try { sent = await SendOnceAsync(app, rendered); }
-            finally { Volatile.Write(ref sending, 0); }
+            // This PC knows no phone (no inbox yet, or the last look found none): Phone reading's dialog at once, to add
+            // one - nothing rendered or uploaded first, and nothing waited for before the dialog is up (2026-12-04, hp:
+            // the status bar's icon showed nothing for a long time while the inbox's secrets were read). The relay is
+            // still asked when the state has no list of phones (from before it kept one).
+            var state = ReadStateQuietly();
+            var noPhoneHere = Str(state?["inbox"]) == null || state?["phones"] is JsonArray { Count: 0 };
+            if (noPhoneHere)
+            {
+                Volatile.Write(ref sending, 0);
+                Log.Debug("phone reading: send: no phone known here, the dialog first");
+                sent = false;
+            }
+            else
+            {
+                try { sent = await SendOnceAsync(app, rendered); }
+                finally { Volatile.Write(ref sending, 0); }
+            }
             if (sent) return;
             // No phone yet: the pairing first (the sending card would sit under it), then the send if a phone was added.
             app.UIViewModel.HideNotice("phone-sent");
-            await PairingDialogAsync(app);
-            var inbox = await EnsureInboxAsync();
-            if ((await DevicesOf(inbox)).Any(d => d.Kind == "phone" && !d.Revoked))
+            await PairingDialogAsync(app, sendAfter: true);
+            Inbox inbox;
+            IReadOnlyList<RelayDevice> devices;
+            try
+            {
+                inbox = await EnsureInboxAsync();
+                devices = await DevicesOf(inbox);
+            }
+            // The dialog said what went wrong already; nothing more after it is closed.
+            catch (Exception ex) when (noPhoneHere) { Log.Debug($"phone reading: send: after the dialog, no inbox: {ex.GetType().Name}: {ex.Message}"); return; }
+            NotePhones(app, inbox, devices);
+            if (devices.Any(d => d.Kind == "phone" && !d.Revoked))
                 await SendAsync(app, rendered);
         }
 

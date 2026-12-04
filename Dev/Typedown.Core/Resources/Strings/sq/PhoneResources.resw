@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Ruajtja në re që përdoret për dërgim ka nevojë sërish për fjalëkalimin: te Rregullimet &gt; Ruajtje në re, kliko Redakto.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Po ngarkohet…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Ende nuk është shtuar asnjë telefon. Shto një dhe ky dokument do t’i dërgohet.</value>
+  </data>
 </root>

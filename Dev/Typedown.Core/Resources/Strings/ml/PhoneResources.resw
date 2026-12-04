@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>അയയ്ക്കാൻ ഉപയോഗിക്കുന്ന ക്ലൗഡ് സംഭരണത്തിന് പാസ്‌വേഡ് വീണ്ടും വേണം: ക്രമീകരണങ്ങൾ &gt; ക്ലൗഡ് സംഭരണം-ൽ എഡിറ്റ് ചെയ്യുക ക്ലിക്ക് ചെയ്യുക.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>ലോഡ് ചെയ്യുന്നു…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ഇതുവരെ ഫോൺ ചേർത്തിട്ടില്ല. ഒന്ന് ചേർക്കുക, ഈ ഡോക്യുമെന്റ് അതിലേക്ക് അയയ്ക്കും.</value>
+  </data>
 </root>

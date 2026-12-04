@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>送信に使うクラウド ストレージのパスワードを入力し直す必要があります。[設定] &gt; [クラウド ストレージ] で [編集] をクリックしてください。</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>読み込んでいます…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>スマートフォンはまだ追加されていません。追加すると、このドキュメントが送信されます。</value>
+  </data>
 </root>

@@ -262,6 +262,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | PR36 | the UI watchdog: the window thread kept busy 3.5 s is logged as blocked, naming the last line before it, and as answering again |
 | PR41 | Settings > Cloud storage with the credential locker hanging, the real mouse: Test then Cancel says not saved and keeps nothing; Save closes the dialog, the page confirms and lists it, the files hold it (the password sealed), the log has Save's steps; a save slower than its limit says so and the dialog stays, then Save works |
 | PR42 | the credential locker hanging: a connection whose password is only there is listed as needing it, Edit and Save keep it; Send to phone through it (Save and use, a stand-in phone by QR code, a document sent and received); a new relay inbox; the window answers throughout |
+| PR43 | Send to phone with no phone added: the status bar's icon (real mouse) opens Phone reading's dialog within 2 s, saying the document goes once one is added, Add phone usable within 2 s more, nothing sent; with the credential locker hanging the dialog says why within 6.5 s and Start over then shows a QR code; the same from File > Export > Phone reading… (loading said first); healthy, Add phone usable within 2 s |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |

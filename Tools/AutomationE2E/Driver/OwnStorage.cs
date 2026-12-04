@@ -107,6 +107,13 @@ internal static partial class Program
                 notes.Add("cloud storage saved before (another case): to Settings > Cloud storage directly");
                 await Set("phone.closeDialog");
                 await WaitGone(window, "PhoneWhereRelay", 5000);
+                // Phone reading's dialog comes back after the where dialog: closed too, or the cloud storage editor waits
+                // behind it (job 894: Add did nothing, a QR code was drawn in the dialog meanwhile).
+                if (await Eventually(() => Task.FromResult(FindIn(window, "PhoneWhere") != null), 5000, 200))
+                {
+                    await Set("phone.closeDialog");
+                    await WaitGone(window, "PhoneWhere", 5000);
+                }
                 await c.Call("test.window.navigate", new { windowId, route = "Settings/CloudStorage" });
             }
             // Clicked once the page has slid in: a click at Add's place while it slid went nowhere (job 893, after PR41

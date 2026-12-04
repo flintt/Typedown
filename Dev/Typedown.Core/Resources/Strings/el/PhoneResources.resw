@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Ο χώρος αποθήκευσης cloud για την αποστολή χρειάζεται ξανά τον κωδικό του: στο «Ρυθμίσεις» &gt; «Αποθήκευση στο cloud» κάντε κλικ στο «Επεξεργασία».</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Φόρτωση…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Δεν έχει προστεθεί ακόμη τηλέφωνο. Προσθέστε ένα και αυτό το έγγραφο θα σταλεί σε αυτό.</value>
+  </data>
 </root>

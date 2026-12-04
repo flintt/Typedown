@@ -114,7 +114,7 @@ namespace Typedown.Mobile
             if (phone is { } p) { own["phoneUser"] = p.User; own["phoneSecret"] = p.Secret; }
             WriteSecrets(inbox, new Secrets("", key, keyId, null, own));
             RemoveOtherSecrets(inbox);
-            var state = new JsonObject { ["v"] = 1, ["t"] = t, ["connection"] = connectionId, ["location"] = location.ToJson(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject() };
+            var state = new JsonObject { ["v"] = 1, ["t"] = t, ["connection"] = connectionId, ["location"] = location.ToJson(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject(), ["phones"] = new JsonArray() };
             WithStateLock(() => { WriteState(state); return true; });
             Log.Debug($"phone reading: inbox {inbox} opened on own storage ({t})");
             return new Inbox(connection.Describe(), inbox, pc, keyId, "", key, new OwnInbox(store, connectionId, connection, phone));

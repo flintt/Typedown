@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Stocarea în cloud folosită pentru trimitere are nevoie din nou de parolă: în Setări &gt; Stocare în cloud, faceți clic pe Editează.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Se încarcă…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Încă nu ați adăugat niciun telefon. Adăugați unul, iar acest document îi va fi trimis.</value>
+  </data>
 </root>

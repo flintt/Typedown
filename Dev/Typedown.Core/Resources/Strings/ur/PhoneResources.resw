@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>بھیجنے کے لیے استعمال ہونے والے کلاؤڈ اسٹوریج کا پاس ورڈ دوبارہ درج کرنا ہوگا: سیٹنگیں &gt; کلاؤڈ اسٹوریج میں ترمیم کریں پر کلک کریں۔</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>لوڈ ہو رہا ہے…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ابھی کوئی فون شامل نہیں کیا گیا۔ ایک شامل کریں، اور یہ دستاویز اسے بھیج دی جائے گی۔</value>
+  </data>
 </root>

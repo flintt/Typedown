@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>ለመላክ የሚያገለግለው የደመና ማከማቻ የይለፍ ቃሉን እንደገና ይፈልጋል፦ በምርጫዎች &gt; የደመና ማከማቻ ውስጥ አርትዕን ጠቅ ያድርጉ።</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>በመጫን ላይ…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>እስካሁን ምንም ስልክ አልታከለም። አንድ ያክሉ፣ ይህ ሰነድ ወደ እሱ ይላካል።</value>
+  </data>
 </root>

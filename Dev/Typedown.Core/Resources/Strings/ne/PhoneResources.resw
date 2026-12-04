@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>पठाउन प्रयोग हुने क्लाउड भण्डारणको पासवर्ड फेरि हाल्नुपर्छ: सेटिङ &gt; क्लाउड भण्डारण मा सम्पादन गर्नुहोस् क्लिक गर्नुहोस्।</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>लोड हुँदै…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>अहिलेसम्म कुनै फोन थपिएको छैन। एउटा थप्नुहोस्, यो कागजात त्यसमा पठाइनेछ।</value>
+  </data>
 </root>

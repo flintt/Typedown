@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Für den Cloudspeicher, über den gesendet wird, muss das Kennwort erneut eingegeben werden: Klicken Sie unter Einstellungen &gt; Cloudspeicher auf „Bearbeiten“.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Wird geladen…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Noch kein Smartphone hinzugefügt. Fügen Sie eines hinzu, dann wird dieses Dokument dorthin gesendet.</value>
+  </data>
 </root>

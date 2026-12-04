@@ -48,41 +48,50 @@ internal static partial class Program
             await ClickInPopup(window, entry);
             var clicked = Stopwatch.StartNew();
 
-            // 20 s watched: the window answers Windows within a second each time, and a message comes.
+            // 20 s watched: the window answers Windows within a second each time, and a message comes - read through the
+            // test host (test.dialog.press "none": the open dialog's title and text). Found through UI Automation by a
+            // button's text or name, the window's own Close and a hidden close button were taken for it (jobs 891, 894).
             long longest = 0, since = -1;
             var unanswered = 0;
-            AutomationElement? message = null;
+            string? message = null;
             while (clicked.ElapsedMilliseconds < 20000)
             {
                 var asked = clicked.ElapsedMilliseconds;
                 if (Answers(window, 1000)) { if (since >= 0) longest = Math.Max(longest, asked - since); since = -1; }
                 else { unanswered++; if (since < 0) since = asked; }
-                // The message's dialog: its Close button (every Send to phone message has one) - by the dialog's own part
-                // name: a button found by its text "Close" was the window's own, and Invoke closed the window and ended
-                // the app (job 891: the cases after it found no test host).
                 if (since < 0 && message == null)
-                    message = FindIn(window, "CloseButton");
+                {
+                    try
+                    {
+                        var open = await c.Call("test.dialog.press", new { windowId, button = "none" });
+                        var text = (string?)open?["content"] ?? "";
+                        // The Phone reading dialog itself (no phone here: opened at once) has no text content; its message is
+                        // in its InfoBar.
+                        if (text.Length == 0) text = PhoneStatusText(window);
+                        if (text.Length > 0) message = text;
+                    }
+                    catch (Exception) { }
+                }
                 if (message != null && clicked.ElapsedMilliseconds > 8000) break;
                 await Task.Delay(250);
             }
             if (since >= 0) longest = Math.Max(longest, clicked.ElapsedMilliseconds - since);
-            notes.Add($"window not answering: {unanswered} time(s), longest {longest} ms; message {(message != null ? "shown" : "none")}");
+            notes.Add($"window not answering: {unanswered} time(s), longest {longest} ms");
+            notes.Add("the message: " + (message ?? "none"));
             notes.Add("shot: " + Screenshot("PR40-1-locker-hung"));
             Check(unanswered == 0, $"the window answers Windows throughout while the credential locker does not answer (did not {unanswered} time(s), for up to {longest} ms)");
-            Check(message != null, "Send to phone ends in a message (a dialog with Close) instead of a hang");
-            // What it says: the locker did not answer, try again later, Start over if it stays (PhoneResources
-            // phoneSecretsNoAnswer, English or Chinese as the test host runs).
-            var texts = Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
-                .Cast<AutomationElement>().Select(e => e.Current.Name).Where(t => t.Length > 0).ToList();
-            var said = texts.FirstOrDefault(t => t.Contains("Windows Credential Manager") || t.Contains("Windows 凭据管理器")) ?? "";
-            notes.Add("the message: " + said);
-            Check(said.Contains("does not answer") || said.Contains("没有回应"), "the message says Windows Credential Manager does not answer: " + said);
+            Check(message != null && SaysLockerNotAnswering(message), "Send to phone ends in a message that says Windows Credential Manager does not answer: " + message);
 
             // Closed: the app goes on as before; the locker answering again, the inbox is started over for the next runs.
             await c.Call("test.edition.set", new { windowId, name = "locker.hang", value = "off" });
             hung = false;
-            if (message != null) Invoke(message);
-            await WaitGone(window, "CloseButton", 5000);
+            await c.Call("test.dialog.press", new { windowId, button = "close" });
+            var gone = await Eventually(async () =>
+            {
+                try { await c.Call("test.dialog.press", new { windowId, button = "none" }); return false; }
+                catch (Exception) { return true; }
+            }, 5000, 250);
+            Check(gone, "the message's dialog is closed");
             Check(Answers(window, 1000), "the window is still there and answers after the message is closed");
             Check(await c.Call("document.list", new { windowId }) != null, "the app answers the automation API after it");
         }

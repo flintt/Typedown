@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Isitoreji samafu esisetshenziselwa ukuthumela sidinga iphasiwedi yaso futhi: ku-Izimiso &gt; Isitoreji samafu, chofoza u-Hlela.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Iyalayisha…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Alikakengezwa ifoni. Engeza eyodwa, futhi lo mbhalo uzothunyelwa kuyo.</value>
+  </data>
 </root>

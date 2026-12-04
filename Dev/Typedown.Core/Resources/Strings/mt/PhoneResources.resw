@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Il-ħażna fil-cloud użata biex tibgħat teħtieġ il-password tagħha mill-ġdid: f’Issettjar &gt; Ħażna fil-cloud, ikklikkja Editja.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Qed jillowdja…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Għadu ma ġie miżjud l-ebda telefown. Żid wieħed, u dan id-dokument jintbagħatlu.</value>
+  </data>
 </root>

@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>পঠিওৱাৰ বাবে ব্যৱহৃত ক্লাউড ষ্ট'ৰেজৰ পাছৱৰ্ড আকৌ দিব লাগিব: সংহতিসমূহ &gt; ক্লাউড ষ্ট'ৰেজ ত সম্পাদনা কৰক ক্লিক কৰক।</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>ল'ড হৈ আছে…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>এতিয়াও কোনো ফোন যোগ কৰা হোৱা নাই। এটা যোগ কৰক, তেতিয়া এই নথিখন তালৈ পঠিওৱা হ'ব।</value>
+  </data>
 </root>

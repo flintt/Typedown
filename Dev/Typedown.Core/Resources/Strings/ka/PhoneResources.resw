@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>გასაგზავნ ღრუბლოვან საცავს ხელახლა სჭირდება პაროლი: „პარამეტრები“ &gt; „ღრუბლოვანი საცავი“-ში დააწკაპუნეთ „რედაქტირება“-ს.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>იტვირთება…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ტელეფონი ჯერ არ არის დამატებული. დაამატეთ ერთი და ეს დოკუმენტი მას გაეგზავნება.</value>
+  </data>
 </root>

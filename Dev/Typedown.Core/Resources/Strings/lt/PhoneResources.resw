@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Siuntimui naudojamai debesų saugyklai vėl reikia slaptažodžio: Parametrai &gt; Debesų saugykla spustelėkite Redaguoti.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Įkeliama…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Telefonas dar nepridėtas. Pridėkite jį, ir šis dokumentas bus išsiųstas į jį.</value>
+  </data>
 </root>

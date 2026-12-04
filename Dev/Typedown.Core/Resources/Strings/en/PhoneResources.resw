@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>The cloud storage used for sending needs its password entered again: in Settings &gt; Cloud storage, click Edit.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>No phone added yet. Add one, and this document is sent to it.</value>
+  </data>
 </root>

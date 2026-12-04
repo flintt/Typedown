@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>傳送用的雲端儲存空間需要重新輸入密碼：請在「設定 &gt; 雲端儲存空間」中按「編輯」。</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>正在載入…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>尚未新增手機。新增一部後，這份文件就會傳送過去。</value>
+  </data>
 </root>

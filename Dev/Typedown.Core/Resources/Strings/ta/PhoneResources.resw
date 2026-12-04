@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>அனுப்பப் பயன்படும் கிளவுட் சேமிப்பகத்திற்கு கடவுச்சொல் மீண்டும் தேவை: அமைப்புகள் &gt; கிளவுட் சேமிப்பகம் இல் திருத்து என்பதைக் கிளிக் செய்யவும்.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>ஏற்றுகிறது…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>இன்னும் தொலைபேசி சேர்க்கப்படவில்லை. ஒன்றைச் சேர்க்கவும், இந்த ஆவணம் அதற்கு அனுப்பப்படும்.</value>
+  </data>
 </root>

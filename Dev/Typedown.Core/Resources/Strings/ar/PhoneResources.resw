@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>يجب إدخال كلمة مرور التخزين السحابي المستخدم للإرسال مرة أخرى: في الإعدادات &gt; التخزين السحابي، انقر تحرير.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>جارٍ التحميل…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>لم تتم إضافة هاتف بعد. أضف هاتفًا وسيُرسل إليه هذا المستند.</value>
+  </data>
 </root>

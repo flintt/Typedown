@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Skladištu u oblaku za slanje ponovo treba lozinka: u Postavke &gt; Skladište u oblaku kliknite na Uredi.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Učitavanje…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Još nije dodat nijedan telefon. Dodajte jedan i ovaj dokument će mu biti poslat.</value>
+  </data>
 </root>

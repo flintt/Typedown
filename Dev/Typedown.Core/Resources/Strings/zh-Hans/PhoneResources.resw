@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>发送用的云端存储需要重新输入密码：请在“设置 &gt; 云端存储”中点“编辑”。</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>正在加载…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>还没有添加手机。添加一部后，这篇文档就会发送过去。</value>
+  </data>
 </root>

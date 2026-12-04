@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>ਭੇਜਣ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਕਲਾਊਡ ਸਟੋਰੇਜ ਦਾ ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਦੇਣਾ ਪਵੇਗਾ: ਸੈਟਿੰਗ &gt; ਕਲਾਊਡ ਸਟੋਰੇਜ ਵਿੱਚ ਸੋਧੋ ਕਲਿੱਕ ਕਰੋ।</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ਅਜੇ ਕੋਈ ਫ਼ੋਨ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ। ਇੱਕ ਜੋੜੋ, ਅਤੇ ਇਹ ਦਸਤਾਵੇਜ਼ ਉਸ ਨੂੰ ਭੇਜਿਆ ਜਾਵੇਗਾ।</value>
+  </data>
 </root>

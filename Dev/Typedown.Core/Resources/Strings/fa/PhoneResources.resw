@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>گذرواژه فضای ذخیره‌سازی ابری که برای ارسال به کار می‌رود باید دوباره وارد شود: در تنظیمات &gt; فضای ذخیره‌سازی ابری روی ویرایش کلیک کنید.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>در حال بارگیری…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>هنوز تلفنی اضافه نشده است. یکی اضافه کنید تا این سند برایش فرستاده شود.</value>
+  </data>
 </root>

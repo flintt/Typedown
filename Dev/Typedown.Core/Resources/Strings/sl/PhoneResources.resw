@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Shramba v oblaku za pošiljanje znova potrebuje geslo: v Nastavitve &gt; Shramba v oblaku kliknite Uredi.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Nalaganje …</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Telefon še ni dodan. Dodajte ga in ta dokument mu bo poslan.</value>
+  </data>
 </root>

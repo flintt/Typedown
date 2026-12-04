@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Для облачного хранилища, через которое идёт отправка, нужно снова ввести пароль: в разделе «Настройки» &gt; «Облачное хранилище» нажмите «Изменить».</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Телефон ещё не добавлен. Добавьте его, и этот документ будет отправлен на него.</value>
+  </data>
 </root>

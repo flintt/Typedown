@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Skýjageymslan sem notuð er til að senda þarf aðgangsorðið aftur: í Stillingar &gt; Skýjageymsla skaltu smella á Breyta.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Hleður…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Engum síma hefur verið bætt við enn. Bættu einum við og þetta skjal verður sent í hann.</value>
+  </data>
 </root>

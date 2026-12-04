@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>ទំហំផ្ទុកលើពពកដែលប្រើសម្រាប់ផ្ញើត្រូវការពាក្យសម្ងាត់ម្ដងទៀត៖ ក្នុង ការកំណត់ &gt; ទំហំផ្ទុកលើពពក ចុច កែ។</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>កំពុងផ្ទុក…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>មិនទាន់បានបន្ថែមទូរសព្ទទេ។ បន្ថែមមួយ ហើយឯកសារនេះនឹងត្រូវបានផ្ញើទៅវា។</value>
+  </data>
 </root>

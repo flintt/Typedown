@@ -558,4 +558,10 @@
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Göndermek için kullanılan bulut depolamanın parolası yeniden girilmeli: Ayarlar &gt; Bulut depolama içinde Düzenle düğmesine tıklayın.</value>
   </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Yükleniyor…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Henüz telefon eklenmedi. Bir telefon ekleyin, bu belge ona gönderilsin.</value>
+  </data>
 </root>
