@@ -68,6 +68,8 @@ internal static partial class Program
             await CloseDialog();
 
             // 2. The same with the credential locker hanging and the secrets only there.
+            // The icon is usable again once the send after the dialog has looked for a phone (its ring meanwhile).
+            Check(await Eventually(() => Task.FromResult(FindIn(window, "SendToPhoneStatus")?.Current.IsEnabled == true), 15000, 200), "the icon usable again after the dialog");
             await Set("phone.forgetStore");
             await Set("locker.hang", "on");
             hung = true;
