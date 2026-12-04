@@ -448,7 +448,7 @@
     <value>Je opslag weigert op dit moment verzoeken ({0}), waarschijnlijk omdat het er te veel waren: sommige diensten, zoals Jianguoyun, beperken het aantal per account. Probeer het over {1} min. opnieuw.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Je WebDAV- en S3-opslag, één keer opgeslagen voor alles wat ze gebruikt (voorlopig Naar telefoon sturen). Wachtwoorden en geheime sleutels staan in de Windows-referentiekluis. Een verbinding hier verwijderen wist niets op de opslag.</value>
+    <value>Je WebDAV- en S3-opslag, één keer opgeslagen voor alles wat ze gebruikt (Naar telefoon sturen, afbeeldingen uploaden). Wachtwoorden en geheime sleutels staan in de Windows-referentiekluis. Een verbinding hier verwijderen wist niets op de opslag.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Nog geen cloudopslag toegevoegd.</value>
@@ -466,7 +466,7 @@
     <value>Aangemeld ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>"{0}" verwijderen? Er wordt niets op de opslag gewist; versturen via deze opslag (Naar telefoon sturen) stopt tot je een andere kiest.</value>
+    <value>"{0}" verwijderen? Er wordt niets op de opslag gewist; versturen via deze opslag (Naar telefoon sturen, afbeeldingen uploaden) stopt tot je een andere kiest.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Terug naar Lezen op telefoon</value>

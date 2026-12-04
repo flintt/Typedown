@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Lưu trữ đám mây</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Cài đặt riêng của lần tải lên này (bên dưới)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Chưa có bộ lưu trữ WebDAV nào được lưu: thêm bằng “Thêm lưu trữ đám mây…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Bộ lưu trữ đám mây mà lần tải lên này dùng không còn được lưu: hãy chọn cái khác trong cài đặt của nó.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Quay lại tải lên hình ảnh</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Tải lên “{0}” thất bại: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Thư mục cho hình ảnh</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Bắt buộc: trình soạn thảo và người đọc mở hình ảnh mà không có mật khẩu WebDAV của bạn, nên liên kết tới địa chỉ WebDAV sẽ không hiển thị. Nhập một địa chỉ nơi các tệp đó đọc được mà không cần đăng nhập (máy chủ web hoặc chia sẻ công khai); liên kết là địa chỉ này, rồi đến thư mục và tên tệp.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Tải lên WebDAV cần một bộ lưu trữ WebDAV đã lưu và một URL công khai.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Điền Bucket: bucket chứa các hình ảnh.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

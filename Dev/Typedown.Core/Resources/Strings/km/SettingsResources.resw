@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>ទំហំផ្ទុកលើពពក</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>ការកំណត់ផ្ទាល់ខ្លួនរបស់ការផ្ទុកឡើងនេះ (ខាងក្រោម)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>មិនទាន់មានទំហំផ្ទុក WebDAV ដែលបានរក្សាទុកទេ៖ បន្ថែមមួយដោយ "បន្ថែមទំហំផ្ទុកលើពពក…"។</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>ទំហំផ្ទុកលើពពកដែលការផ្ទុកឡើងនេះប្រើ មិនត្រូវបានរក្សាទុកទៀតទេ៖ ជ្រើសមួយផ្សេងក្នុងការកំណត់របស់វា។</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>ត្រឡប់ទៅការផ្ទុករូបភាពឡើង</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>ការផ្ទុកឡើងទៅ "{0}" បរាជ័យ៖ {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>ថតសម្រាប់រូបភាព</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>ចាំបាច់៖ កម្មវិធីកែ និងអ្នកអានរបស់អ្នកបើករូបភាពដោយគ្មានពាក្យសម្ងាត់ WebDAV របស់អ្នក ដូច្នេះតំណទៅអាសយដ្ឋាន WebDAV នឹងមិនបង្ហាញទេ។ បញ្ចូលអាសយដ្ឋានដែលឯកសារដដែលអាចអានបានដោយមិនចូលគណនី (ម៉ាស៊ីនមេវេប ឬការចែករំលែកសាធារណៈ)៖ តំណគឺអាសយដ្ឋាននេះ បន្ទាប់មកថត និងឈ្មោះឯកសារ។</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>ការផ្ទុកឡើងទៅ WebDAV ត្រូវការទំហំផ្ទុក WebDAV ដែលបានរក្សាទុក និង URL សាធារណៈ។</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>បំពេញ Bucket៖ bucket ដែលរូបភាពចូលទៅ។</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

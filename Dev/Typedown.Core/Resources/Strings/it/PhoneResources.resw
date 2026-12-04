@@ -448,7 +448,7 @@
     <value>Lo spazio di archiviazione rifiuta le richieste per ora ({0}), molto probabilmente perché sono state troppe: alcuni servizi, come Jianguoyun, limitano le richieste per account. Riprova tra {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>I tuoi spazi WebDAV e S3, salvati una volta per tutto ciò che li usa (per ora, Invia al telefono). Password e chiavi segrete sono conservate nell'archivio credenziali di Windows. Rimuovere qui una connessione non elimina nulla dallo spazio di archiviazione.</value>
+    <value>I tuoi spazi WebDAV e S3, salvati una volta per tutto ciò che li usa (Invia al telefono, caricamento immagini). Password e chiavi segrete sono conservate nell'archivio credenziali di Windows. Rimuovere qui una connessione non elimina nulla dallo spazio di archiviazione.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Nessuna archiviazione cloud aggiunta.</value>
@@ -466,7 +466,7 @@
     <value>Accesso effettuato ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Rimuovere «{0}»? Nulla viene eliminato dallo spazio di archiviazione; l'invio tramite esso (Invia al telefono) si ferma finché non ne scegli un altro.</value>
+    <value>Rimuovere «{0}»? Nulla viene eliminato dallo spazio di archiviazione; l'invio tramite esso (Invia al telefono, caricamento immagini) si ferma finché non ne scegli un altro.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Torna a Lettura sul telefono</value>

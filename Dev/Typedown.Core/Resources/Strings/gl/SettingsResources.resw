@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Almacenamento na nube</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>A configuración propia desta subida (abaixo)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Aínda non hai ningún almacenamento WebDAV gardado: engade un con «Engadir almacenamento na nube…».</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>O almacenamento na nube que usa esta subida xa non está gardado: escolle outro na súa configuración.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Volver á subida de imaxes</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Fallou a subida a «{0}»: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Cartafol para as imaxes</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Obrigatorio: o editor e os teus lectores abren as imaxes sen o teu contrasinal de WebDAV, así que unha ligazón ao enderezo WebDAV non se vería. Escribe un enderezo onde os mesmos ficheiros se poidan ler sen iniciar sesión (un servidor web ou un recurso compartido público); a ligazón é este enderezo, despois o cartafol e o nome do ficheiro.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Subir a WebDAV require un almacenamento WebDAV gardado e unha URL pública.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Enche Bucket: o bucket onde van as imaxes.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

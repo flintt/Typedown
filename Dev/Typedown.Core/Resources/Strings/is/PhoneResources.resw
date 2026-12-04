@@ -448,7 +448,7 @@
     <value>Geymslan hafnar beiðnum í bili ({0}), líklega vegna þess að þær voru of margar: sumar þjónustur, svo sem Jianguoyun, takmarka fjölda beiðna á hvern aðgang. Reyndu aftur eftir {1} mín.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>WebDAV- og S3-geymslurnar þínar, vistaðar einu sinni fyrir allt sem notar þær (í bili Senda í síma). Lykilorð og leynilyklar eru geymd í auðkennastjórnun Windows. Að fjarlægja tengingu hér eyðir engu í geymslunni.</value>
+    <value>WebDAV- og S3-geymslurnar þínar, vistaðar einu sinni fyrir allt sem notar þær (Senda í síma, myndupphleðsla). Lykilorð og leynilyklar eru geymd í auðkennastjórnun Windows. Að fjarlægja tengingu hér eyðir engu í geymslunni.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Engri skýjageymslu hefur verið bætt við enn.</value>
@@ -466,7 +466,7 @@
     <value>Innskráð ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Fjarlægja „{0}“? Engu er eytt í geymslunni; sending í gegnum hana (Senda í síma) stöðvast þar til önnur er valin.</value>
+    <value>Fjarlægja „{0}“? Engu er eytt í geymslunni; sending í gegnum hana (Senda í síma, myndupphleðsla) stöðvast þar til önnur er valin.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Aftur í Lestur í síma</value>

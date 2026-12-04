@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Shramba v oblaku</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Lastne nastavitve tega nalaganja (spodaj)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Shranjene shrambe WebDAV še ni: dodajte jo z »Dodaj shrambo v oblaku …«.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Shramba v oblaku, ki jo uporablja to nalaganje, ni več shranjena: v njegovih nastavitvah izberite drugo.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Nazaj na nalaganje slik</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Nalaganje v »{0}« ni uspelo: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Mapa za slike</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Obvezno: urejevalnik in vaši bralci odpirajo slike brez vašega gesla WebDAV, zato se povezava na naslov WebDAV ne bi prikazala. Vnesite naslov, kjer se iste datoteke berejo brez prijave (spletni strežnik ali javna skupna raba); povezava je ta naslov, nato mapa in ime datoteke.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Nalaganje v WebDAV zahteva shranjeno shrambo WebDAV in javni URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Izpolnite Bucket: bucket, v katerega gredo slike.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

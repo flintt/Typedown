@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>கிளவுட் சேமிப்பகம்</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>இந்தப் பதிவேற்றத்தின் சொந்த அமைப்புகள் (கீழே)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>இன்னும் WebDAV சேமிப்பகம் எதுவும் சேமிக்கப்படவில்லை: "கிளவுட் சேமிப்பகத்தைச் சேர்…" மூலம் ஒன்றைச் சேர்க்கவும்.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>இந்தப் பதிவேற்றம் பயன்படுத்தும் கிளவுட் சேமிப்பகம் இனி சேமிக்கப்படவில்லை: அதன் அமைப்புகளில் வேறொன்றைத் தேர்வுசெய்யவும்.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>படப் பதிவேற்றத்திற்குத் திரும்பு</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>"{0}"க்குப் பதிவேற்றம் தோல்வியடைந்தது: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>படங்களுக்கான கோப்புறை</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>தேவை: எடிட்டரும் உங்கள் வாசகர்களும் உங்கள் WebDAV கடவுச்சொல் இல்லாமல் படங்களைத் திறக்கின்றனர், எனவே WebDAV முகவரிக்கான இணைப்பு காட்டப்படாது. அதே கோப்புகளை உள்நுழையாமல் படிக்கக்கூடிய முகவரியை உள்ளிடவும் (வலை சேவையகம் அல்லது பொதுப் பகிர்வு); இணைப்பு இந்த முகவரி, பின்னர் கோப்புறை மற்றும் கோப்புப் பெயர்.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV-க்குப் பதிவேற்ற சேமித்த WebDAV சேமிப்பகமும் பொது URL-உம் தேவை.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket-ஐ நிரப்பவும்: படங்கள் செல்லும் bucket.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

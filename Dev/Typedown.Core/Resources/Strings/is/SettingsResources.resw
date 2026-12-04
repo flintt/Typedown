@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Skýjageymsla</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Eigin stillingar þessarar upphleðslu (hér fyrir neðan)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Engin WebDAV-geymsla vistuð enn: bættu einni við með „Bæta við skýjageymslu…“.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Skýjageymslan sem þessi upphleðsla notar er ekki lengur vistuð: veldu aðra í stillingum hennar.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Til baka í myndupphleðslu</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Upphleðsla í „{0}“ mistókst: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Mappa fyrir myndir</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Nauðsynlegt: ritillinn og lesendur þínir opna myndir án WebDAV-lykilorðsins þíns, svo tengill á WebDAV-vistfangið myndi ekki birtast. Sláðu inn vistfang þar sem sömu skrár eru læsilegar án innskráningar (vefþjónn eða opinber deiling); tengillinn er þetta vistfang, svo mappan og skráarheitið.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Upphleðsla í WebDAV krefst vistaðrar WebDAV-geymslu og opinberrar vefslóðar.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Fylltu út Bucket: bucket-ið sem myndirnar fara í.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

@@ -448,7 +448,7 @@
     <value>Jou berging weier tans versoeke ({0}), heel waarskynlik omdat daar te veel was: sommige dienste, soos Jianguoyun, beperk hoeveel ’n rekening mag maak. Probeer weer oor {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Jou WebDAV- en S3-berging, een keer gestoor vir alles wat dit gebruik (vir nou Stuur na foon). Wagwoorde en geheime sleutels word in Windows se bewyskluis gehou. As jy ’n verbinding hier verwyder, word niks op die berging uitgevee nie.</value>
+    <value>Jou WebDAV- en S3-berging, een keer gestoor vir alles wat dit gebruik (Stuur na foon, prentoplaai). Wagwoorde en geheime sleutels word in Windows se bewyskluis gehou. As jy ’n verbinding hier verwyder, word niks op die berging uitgevee nie.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Nog geen wolkberging bygevoeg nie.</value>
@@ -466,7 +466,7 @@
     <value>Aangemeld ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Verwyder “{0}”? Niks op die berging word uitgevee nie; stuur daardeur (Stuur na foon) stop totdat ’n ander gekies word.</value>
+    <value>Verwyder “{0}”? Niks op die berging word uitgevee nie; stuur daardeur (Stuur na foon, prentoplaai) stop totdat ’n ander gekies word.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Terug na Lees op foon</value>

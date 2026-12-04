@@ -166,6 +166,10 @@ public abstract class StorageClient
     /// <summary>Writes a file whole (replacing one of the name); WebDAV's missing folders are made first.</summary>
     public abstract Task Put(string path, byte[] data, CancellationToken ct = default);
 
+    /// <summary>The same, sent as <paramref name="contentType"/> rather than application/octet-stream: a picture uploaded
+    /// for a document (image/png) is shown by a browser that opens its address, not downloaded.</summary>
+    public virtual Task Put(string path, byte[] data, string contentType, CancellationToken ct = default) => Put(path, data, ct);
+
     /// <summary>Deletes a file; one not there is no error.</summary>
     public abstract Task Delete(string path, CancellationToken ct = default);
 

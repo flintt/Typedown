@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Debesų saugykla</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Šio įkėlimo nuostatos (žemiau)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Dar nėra įrašytos WebDAV saugyklos: pridėkite ją mygtuku „Pridėti debesų saugyklą…“.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Debesų saugykla, kurią naudoja šis įkėlimas, nebėra įrašyta: pasirinkite kitą jo nuostatose.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Atgal į vaizdų įkėlimą</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Nepavyko įkelti į „{0}“: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Vaizdų aplankas</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Privaloma: redaktorius ir jūsų skaitytojai atveria vaizdus be jūsų WebDAV slaptažodžio, todėl nuoroda į WebDAV adresą nebūtų rodoma. Įveskite adresą, kuriuo tuos pačius failus galima skaityti neprisijungus (žiniatinklio serveris arba viešas bendrinimas); nuoroda yra šis adresas, tada aplankas ir failo vardas.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Įkelti į WebDAV reikia įrašytos WebDAV saugyklos ir viešojo URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Užpildykite Bucket: bucket, į kurį dedami vaizdai.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

@@ -448,7 +448,7 @@
     <value>Hapësira ruajtëse po refuzon kërkesat për momentin ({0}), ka shumë gjasa sepse ishin shumë: disa shërbime, si Jianguoyun, kufizojnë sa kërkesa mund të bëjë një llogari. Provo sërish pas {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Hapësirat e tua ruajtëse WebDAV dhe S3, të ruajtura një herë për gjithçka që i përdor (tani për tani Dërgo në telefon). Fjalëkalimet dhe çelësat sekretë mbahen në menaxherin e kredencialeve të Windows. Heqja e një lidhjeje këtu nuk fshin asgjë në hapësirën ruajtëse.</value>
+    <value>Hapësirat e tua ruajtëse WebDAV dhe S3, të ruajtura një herë për gjithçka që i përdor (Dërgo në telefon, ngarkimi i figurave). Fjalëkalimet dhe çelësat sekretë mbahen në menaxherin e kredencialeve të Windows. Heqja e një lidhjeje këtu nuk fshin asgjë në hapësirën ruajtëse.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Ende nuk është shtuar ruajtje në re.</value>
@@ -466,7 +466,7 @@
     <value>U identifikove ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Të hiqet “{0}”? Asgjë nuk fshihet në hapësirën ruajtëse; dërgimi përmes saj (Dërgo në telefon) ndalet derisa të zgjedhësh një tjetër.</value>
+    <value>Të hiqet “{0}”? Asgjë nuk fshihet në hapësirën ruajtëse; dërgimi përmes saj (Dërgo në telefon, ngarkimi i figurave) ndalet derisa të zgjedhësh një tjetër.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Kthehu te Leximi në telefon</value>

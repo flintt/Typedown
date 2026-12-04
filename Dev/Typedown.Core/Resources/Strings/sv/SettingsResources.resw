@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Molnlagring</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Den här uppladdningens egna inställningar (nedan)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Ingen WebDAV-lagring sparad än: lägg till en med ”Lägg till molnlagring…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Molnlagringen som den här uppladdningen använder är inte längre sparad: välj en annan i dess inställningar.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Tillbaka till bilduppladdning</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Uppladdningen till ”{0}” misslyckades: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Mapp för bilder</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Krävs: redigeraren och dina läsare öppnar bilder utan ditt WebDAV-lösenord, så en länk till WebDAV-adressen skulle inte visas. Ange en adress där samma filer kan läsas utan inloggning (en webbserver eller offentlig delning); länken är den här adressen, sedan mappen och filnamnet.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Uppladdning till WebDAV kräver en sparad WebDAV-lagring och en offentlig URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Fyll i Bucket: den bucket bilderna läggs i.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

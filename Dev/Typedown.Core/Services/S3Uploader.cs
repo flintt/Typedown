@@ -133,7 +133,8 @@ namespace Typedown.Core.Services
         // Each segment URI-encoded (RFC 3986 unreserved characters kept), the slashes between them kept.
         private static string EncodeKey(string key) => string.Join("/", key.Split('/').Select(Uri.EscapeDataString));
 
-        private static string ContentType(string path) => Path.GetExtension(path).ToLowerInvariant() switch
+        /// <summary>The picture's type by its extension (application/octet-stream for one not known).</summary>
+        public static string ContentType(string path) => Path.GetExtension(path).ToLowerInvariant() switch
         {
             ".png" => "image/png",
             ".jpg" or ".jpeg" => "image/jpeg",

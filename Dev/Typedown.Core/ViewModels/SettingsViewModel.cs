@@ -457,6 +457,11 @@ namespace Typedown.Core.ViewModels
         public ExportAfterAction AfterExport { get => GetSettingValue(OpenFolderAfterExport ? ExportAfterAction.OpenFolder : ExportAfterAction.Notify); set => SetSettingValue(value); }
         public bool FileExportDatabaseInitialized { get => GetSettingValue(false); set => SetSettingValue(value); }
         public bool ImageUploadDatabaseInitialized { get => GetSettingValue(false); set => SetSettingValue(value); }
+
+        /// <summary>The S3 uploads' own fields were moved over to saved connections (Settings > Cloud storage), once: an
+        /// upload set back to its own fields afterwards stays so (ImageUpload.MoveToSavedConnectionsAsync).</summary>
+        public bool ImageUploadConnectionsMoved { get => GetSettingValue(false); set => SetSettingValue(value); }
+
         public IServiceProvider ServiceProvider { get; }
 
         public Command<Unit> ResetSettingsCommand { get; } = new();

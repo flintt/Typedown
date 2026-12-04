@@ -448,7 +448,7 @@
     <value>Krātuve pašlaik noraida pieprasījumus ({0}), visticamāk, tāpēc, ka to bija par daudz: dažus pakalpojumus, piemēram, Jianguoyun, ierobežo pieprasījumu skaitu kontam. Mēģiniet vēlreiz pēc {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Jūsu WebDAV un S3 krātuves, saglabātas vienreiz visam, kas tās izmanto (pagaidām — Sūtīt uz tālruni). Paroles un slepenās atslēgas glabājas Windows akreditācijas datu pārvaldniekā. Savienojuma noņemšana šeit krātuvē neko neizdzēš.</value>
+    <value>Jūsu WebDAV un S3 krātuves, saglabātas vienreiz visam, kas tās izmanto (Sūtīt uz tālruni, attēlu augšupielāde). Paroles un slepenās atslēgas glabājas Windows akreditācijas datu pārvaldniekā. Savienojuma noņemšana šeit krātuvē neko neizdzēš.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Mākoņkrātuve vēl nav pievienota.</value>
@@ -466,7 +466,7 @@
     <value>Pieteicies ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Vai noņemt “{0}”? Krātuvē nekas netiek izdzēsts; sūtīšana caur to (Sūtīt uz tālruni) apstāsies, līdz izvēlēsieties citu.</value>
+    <value>Vai noņemt “{0}”? Krātuvē nekas netiek izdzēsts; sūtīšana caur to (Sūtīt uz tālruni, attēlu augšupielāde) apstāsies, līdz izvēlēsieties citu.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Atpakaļ uz Lasīšanu tālrunī</value>

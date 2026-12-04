@@ -448,7 +448,7 @@
     <value>Tumatanggi muna ang storage mo sa mga request ({0}), malamang dahil sobrang dami: may mga serbisyo, gaya ng Jianguoyun, na naglilimita sa dami ng request ng bawat account. Subukan ulit pagkalipas ng {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Ang iyong WebDAV at S3 storage, na-save nang isang beses para sa lahat ng gumagamit nito (sa ngayon, Ipadala sa telepono). Nakatago ang mga password at secret key sa Credential Manager ng Windows. Walang nabubura sa storage kapag inalis dito ang isang koneksyon.</value>
+    <value>Ang iyong WebDAV at S3 storage, na-save nang isang beses para sa lahat ng gumagamit nito (Ipadala sa telepono, pag-upload ng imahe). Nakatago ang mga password at secret key sa Credential Manager ng Windows. Walang nabubura sa storage kapag inalis dito ang isang koneksyon.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Wala pang naidagdag na cloud storage.</value>
@@ -466,7 +466,7 @@
     <value>Naka-sign in ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Alisin ang “{0}”? Walang mabubura sa storage; titigil ang pagpapadala sa pamamagitan nito (Ipadala sa telepono) hanggang pumili ng iba.</value>
+    <value>Alisin ang “{0}”? Walang mabubura sa storage; titigil ang pagpapadala sa pamamagitan nito (Ipadala sa telepono, pag-upload ng imahe) hanggang pumili ng iba.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Bumalik sa Pagbasa sa telepono</value>

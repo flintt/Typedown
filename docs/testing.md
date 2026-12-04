@@ -171,6 +171,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 - 退出码：0 全部通过，1 有用例失败，3 环境问题（没有桌面会话、屏幕锁定、测试宿主没开始监听）。
 - 运行期间别动这台机器的键盘鼠标：用例会发真实按键、点击和拖放。
 - `IU02` 需要一个 S3 服务：设了 `E2E_S3_ENDPOINT`（和 `E2E_S3_ACCESS_KEY`、`E2E_S3_SECRET_KEY`）就用它，否则用 `rclone serve s3` 在本机临时起一个（`E2E_RCLONE` 指向 `rclone.exe`）；都没有就失败并说明原因。
+- `IU07`–`IU10` 用测试机上的测试服务器（`Tools/MobileProtocol/storage-test`：MinIO `:8781` 桶 `tl-inbox`、WsgiDAV `:8780/dav/`，`TL_STORAGE_HOST` 可改地址）；没启动就在测试机上运行 `~/tl-webdav-test/start.sh`。上传的对象带签名读回核对（服务器不公开），用完删除；用到的连接在用例结束时移除。
 
 各用例的设计和运行环境要求见 [自动化方案](automation-api-analysis-plan.md) 第 10.6、10.7 节。
 
@@ -252,6 +253,10 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | IU04 | pictures saved and uploaded under the right names: a pasted screenshot goes up as image.png, a second different picture of the same name is copied as "name (2)" and the document says so, a new upload configuration starts enabled |
 | IU05 | pictures embedded in the document (base64): a pasted screenshot as a PNG or, chosen, a JPEG; an inserted picture file with its own bytes; its right-click menu saves it into the image folder and embeds it again |
 | IU06 | a picture kept in the document is not shown as its base64 in the visual editor: switched from source mode with the caret below it, and the caret moved up onto it |
+| IU07 | image upload to S3 through a connection saved in Settings > Cloud storage (MinIO on the test machine): a pasted screenshot and an inserted file are in the bucket as image/png with their bytes, the links are the public URL and the key, the secret is not in the upload's configuration |
+| IU08 | image upload to WebDAV through a saved connection (WsgiDAV on the test machine): refused and said without a public URL and with a wrong password; then the picture is in the folder (made, ${year} expanded) with its bytes and the link is the public URL, the folder and the name |
+| IU09 | an older S3 upload configuration moved to a saved connection: endpoint, keys and addressing in a connection with the secret in the locker, the old fields kept, an incomplete one left, no second connection when moved again, the upload goes through it |
+| IU10 | the upload settings' cloud storage picker: Add cloud storage… goes to Settings > Cloud storage and back with the connection added chosen; folder and public URL saved; S3 on a connection hides the endpoint and keys, its own fields bring them back |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |
@@ -492,6 +497,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | `test.settings.set` | `name`, `windowId`, `value` | Sets a property of a window's settings view model by name, as its settings page would: also the settings the automation API does not expose. | TestHostHooks.cs |
 | `test.settings.get` | `name`, `windowId` | Reads a property of a window's settings view model by name. | TestHostHooks.cs |
 | `test.images.configure` | `method?`, `config?`, `windowId` | Image upload without its dialogs: an enabled configuration (PowerShell or S3), chosen as Settings > Image > Upload with; returns what was stored, so a test can see that the secret is not there in plain text. | TestHostHooks.cs |
+| `test.images.state` | `move?`, `remove?`, `secretIs?`, `windowId` | The image upload configurations as stored, and the saved connections (Settings > Cloud storage) without their secrets - whether each has one in the locker, and when asked, whether it is the one given; "move" first moves the S3 uploads' own fields over to saved connections as the first start does; "remove" forgets the connections named (a case's own, at its end). | TestHostHooks.cs |
 | `test.images.insert` | `paths?`, `windowId` | What a drop, paste or pick of image files does: each through the local image setting, inserted together. | TestHostHooks.cs |
 | `test.images.paste` | `path`, `windowId` | A picture file pasted as a bitmap (a screenshot on the clipboard): the clipboard image action's result, the address the editor would insert - without the clipboard itself, which other programs on the machine share. | TestHostHooks.cs |
 | `test.theme.apply` | `customTheme?`, `builtIn?`, `windowId` | A theme picked as the View menu picks it (a custom theme brings its base light/dark along), and what the window then draws with. | TestHostHooks.cs |

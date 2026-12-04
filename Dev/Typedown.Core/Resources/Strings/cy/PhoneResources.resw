@@ -448,7 +448,7 @@
     <value>Mae eich storfa’n gwrthod ceisiadau am y tro ({0}), yn fwyaf tebyg am fod gormod ohonynt: mae rhai gwasanaethau, fel Jianguoyun, yn cyfyngu ar faint y caiff cyfrif eu gwneud. Rhowch gynnig arall arni ymhen {1} munud.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Eich storfeydd WebDAV ac S3, wedi’u cadw unwaith ar gyfer popeth sy’n eu defnyddio (Anfon i’r ffôn am y tro). Caiff cyfrineiriau ac allweddi cyfrinachol eu cadw yn rheolwr manylion Windows. Nid yw tynnu cysylltiad yma’n dileu dim ar y storfa.</value>
+    <value>Eich storfeydd WebDAV ac S3, wedi’u cadw unwaith ar gyfer popeth sy’n eu defnyddio (Anfon i’r ffôn, uwchlwytho delweddau). Caiff cyfrineiriau ac allweddi cyfrinachol eu cadw yn rheolwr manylion Windows. Nid yw tynnu cysylltiad yma’n dileu dim ar y storfa.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Dim storfa cwmwl wedi’i hychwanegu eto.</value>
@@ -466,7 +466,7 @@
     <value>Wedi mewngofnodi ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Tynnu “{0}”? Ni chaiff dim ei ddileu ar y storfa; mae anfon drwyddi (Anfon i’r ffôn) yn peidio nes dewis un arall.</value>
+    <value>Tynnu “{0}”? Ni chaiff dim ei ddileu ar y storfa; mae anfon drwyddi (Anfon i’r ffôn, uwchlwytho delweddau) yn peidio nes dewis un arall.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Yn ôl i Ddarllen ar y ffôn</value>

@@ -448,7 +448,7 @@
     <value>Il-ħażna tiegħek qed tirrifjuta t-talbiet għalissa ({0}), x’aktarx għax kienu wisq: xi servizzi, bħal Jianguoyun, jillimitaw kemm jista’ jagħmel kont. Erġa’ pprova fi żmien {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Il-ħażniet WebDAV u S3 tiegħek, issejvjati darba għal kull ma jużahom (għalissa Ibgħat lill-mowbajl). Il-passwords u ċ-ċwievet sigrieti jinżammu fil-maniġer tal-kredenzjali ta’ Windows. Jekk tneħħi konnessjoni hawn, xejn ma jitħassar fil-ħażna.</value>
+    <value>Il-ħażniet WebDAV u S3 tiegħek, issejvjati darba għal kull ma jużahom (Ibgħat lill-mowbajl, tlugħ tal-immaġni). Il-passwords u ċ-ċwievet sigrieti jinżammu fil-maniġer tal-kredenzjali ta’ Windows. Jekk tneħħi konnessjoni hawn, xejn ma jitħassar fil-ħażna.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Għadha ma ġiet miżjuda l-ebda ħażna fil-cloud.</value>
@@ -466,7 +466,7 @@
     <value>Dħalt ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Tneħħi “{0}”? Xejn ma jitħassar fil-ħażna; il-bgħit permezz tagħha (Ibgħat lill-mowbajl) jieqaf sakemm tagħżel oħra.</value>
+    <value>Tneħħi “{0}”? Xejn ma jitħassar fil-ħażna; il-bgħit permezz tagħha (Ibgħat lill-mowbajl, tlugħ tal-immaġni) jieqaf sakemm tagħżel oħra.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Lura għal Qari fuq il-mowbajl</value>

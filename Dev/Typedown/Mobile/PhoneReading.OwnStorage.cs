@@ -479,7 +479,7 @@ namespace Typedown.Mobile
             if (goToSettings)
             {
                 // Settings > Cloud storage, with a way back here (and on to Phone reading).
-                CloudStoragePage.ReturnTo = (F("cloudBack"), () => RunAllowed(app, () => PairingDialogAsync(app, chooseWhere: true)));
+                CloudStoragePage.ReturnTo = (F("cloudBack"), () => { app.NavigateCommand.Execute("Main"); RunAllowed(app, () => PairingDialogAsync(app, chooseWhere: true)); });
                 WhereLeftForSettings = true;
                 app.NavigateCommand.Execute("Settings/CloudStorage");
                 Log.Debug("phone reading: to Settings > Cloud storage to add one");

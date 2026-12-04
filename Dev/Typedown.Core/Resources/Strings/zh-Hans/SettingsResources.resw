@@ -1162,4 +1162,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>云端存储</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>此上传自己的设置（见下方）</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>还没有保存的 WebDAV 存储：用“添加云端存储…”添加一个。</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>此上传使用的云端存储已不在保存的列表中：请在它的设置里另选一个。</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>返回图片上传</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>上传到“{0}”失败：{1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>图片文件夹</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>必填：编辑器和读者打开图片时没有你的 WebDAV 密码，所以指向 WebDAV 地址的链接显示不出来。请填一个不登录就能读到同一批文件的地址（网站服务器或公开分享）；链接是这个地址加上文件夹和文件名。</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>上传到 WebDAV 需要一个保存的 WebDAV 存储和公开 URL。</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>请填写存储桶：图片放进的存储桶。</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

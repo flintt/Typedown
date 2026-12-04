@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Cloudové úložisko</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Vlastné nastavenia tohto nahrávania (nižšie)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Zatiaľ nie je uložené žiadne úložisko WebDAV: pridajte ho pomocou „Pridať cloudové úložisko…“.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Cloudové úložisko, ktoré toto nahrávanie používa, už nie je uložené: vyberte iné v jeho nastaveniach.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Späť na nahrávanie obrázkov</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Nahranie do „{0}“ zlyhalo: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Priečinok pre obrázky</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Povinné: editor aj vaši čitatelia otvárajú obrázky bez vášho hesla k WebDAV, takže odkaz na adresu WebDAV by sa nezobrazil. Zadajte adresu, kde sa dajú tie isté súbory čítať bez prihlásenia (webový server alebo verejné zdieľanie); odkaz je táto adresa, potom priečinok a názov súboru.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Nahrávanie na WebDAV vyžaduje uložené úložisko WebDAV a verejnú URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Vyplňte Bucket: bucket, do ktorého idú obrázky.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

@@ -23,6 +23,29 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems.UploadConfigItems
             OSSConfigModel = ImageUploadConfig.LoadUploadConfig() as OSSConfigModel;
             // Stored as typed, as the PowerShell page does: Test upload reads the configuration, not this page.
             OSSConfigModel.PropertyChanged += OnOSSConfigModelPropertyChanged;
+            Picker.Kind = Typedown.Storage.StorageKind.S3;
+            Picker.AllowOwn = true;
+            Picker.BeforeLeaving = () => ImageUploadConfig.StoreUploadConfig(OSSConfigModel);
+            Picker.Changed += OnConnectionChanged;
+            Picker.Start(ImageUploadConfig, OSSConfigModel.ConnectionId);
+            ShowOwnFields();
+        }
+
+        private void OnConnectionChanged(string id)
+        {
+            if (OSSConfigModel == null) return;
+            OSSConfigModel.ConnectionId = id;
+            ImageUploadConfig.StoreUploadConfig(OSSConfigModel);
+            ShowOwnFields();
+        }
+
+        // Through a saved connection the endpoint, region, keys and addressing are the connection's: only the bucket, the
+        // folder and the public URL are this upload's (the fields are kept, hidden, for an older version).
+        private void ShowOwnFields()
+        {
+            var own = OSSConfigModel?.UsesConnection != true ? Visibility.Visible : Visibility.Collapsed;
+            foreach (var e in new FrameworkElement[] { EndpointLabel, EndpointBox, RegionLabel, RegionBox, AccessKeyLabel, AccessKeyBox, SecretKeyLabel, SecretKeyBox, PathStyleBox })
+                e.Visibility = own;
         }
 
         private void OnOSSConfigModelPropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e)
@@ -32,6 +55,7 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems.UploadConfigItems
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
+            Picker.Changed -= OnConnectionChanged;
             if (OSSConfigModel != null)
             {
                 OSSConfigModel.PropertyChanged -= OnOSSConfigModelPropertyChanged;

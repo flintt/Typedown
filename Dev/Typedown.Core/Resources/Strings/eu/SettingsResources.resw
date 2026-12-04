@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Hodeiko biltegiratzea</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Igoera honen ezarpen propioak (behean)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Oraindik ez dago WebDAV biltegiratzerik gordeta: gehitu bat «Gehitu hodeiko biltegiratzea…» erabiliz.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Igoera honek erabiltzen duen hodeiko biltegiratzea ez dago gordeta jada: aukeratu beste bat bere ezarpenetan.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Itzuli irudiak igotzera</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Huts egin du «{0}»-ra igotzeak: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Irudientzako karpeta</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Derrigorrezkoa: editoreak eta zure irakurleek irudiak zure WebDAV pasahitzik gabe irekitzen dituzte, beraz WebDAV helbiderako esteka ez litzateke ikusiko. Idatzi fitxategi berberak saioa hasi gabe irakur daitezkeen helbide bat (web zerbitzari bat edo partekatze publiko bat); esteka helbide hau da, gero karpeta eta fitxategi-izena.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV-era igotzeko gordetako WebDAV biltegiratze bat eta URL publiko bat behar dira.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bete Bucket: irudiak doazen bucketa.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

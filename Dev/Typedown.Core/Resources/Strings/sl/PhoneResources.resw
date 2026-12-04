@@ -448,7 +448,7 @@
     <value>Shramba trenutno zavrača zahteve ({0}), najverjetneje ker jih je bilo preveč: nekatere storitve, na primer Jianguoyun, omejujejo število zahtev na račun. Poskusite znova čez {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Vaše shrambe WebDAV in S3, shranjene enkrat za vse, kar jih uporablja (zaenkrat Pošlji v telefon). Gesla in skrivni ključi so v upravitelju poverilnic Windows. Odstranitev povezave tukaj v shrambi ne izbriše ničesar.</value>
+    <value>Vaše shrambe WebDAV in S3, shranjene enkrat za vse, kar jih uporablja (Pošlji v telefon, nalaganje slik). Gesla in skrivni ključi so v upravitelju poverilnic Windows. Odstranitev povezave tukaj v shrambi ne izbriše ničesar.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Shramba v oblaku še ni dodana.</value>
@@ -466,7 +466,7 @@
     <value>Prijavljeni ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Želite odstraniti »{0}«? V shrambi se nič ne izbriše; pošiljanje prek nje (Pošlji v telefon) se ustavi, dokler ne izberete druge.</value>
+    <value>Želite odstraniti »{0}«? V shrambi se nič ne izbriše; pošiljanje prek nje (Pošlji v telefon, nalaganje slik) se ustavi, dokler ne izberete druge.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Nazaj na Branje v telefonu</value>

@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Bulut depolama</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Bu yüklemenin kendi ayarları (aşağıda)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Henüz kayıtlı WebDAV depolaması yok: “Bulut depolama ekle…” ile bir tane ekleyin.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Bu yüklemenin kullandığı bulut depolama artık kayıtlı değil: ayarlarından başka birini seçin.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Resim yüklemeye dön</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>“{0}” konumuna yükleme başarısız: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Resimler için klasör</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Gerekli: düzenleyici ve okurlarınız resimleri WebDAV parolanız olmadan açar, bu yüzden WebDAV adresine verilen bağlantı görünmez. Aynı dosyaların oturum açmadan okunabildiği bir adres girin (bir web sunucusu veya genel paylaşım); bağlantı bu adres, ardından klasör ve dosya adıdır.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV'a yükleme için kayıtlı bir WebDAV depolaması ve genel bir URL gerekir.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket'ı doldurun: resimlerin gideceği bucket.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

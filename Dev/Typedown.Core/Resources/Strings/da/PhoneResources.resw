@@ -448,7 +448,7 @@
     <value>Dit lager afviser anmodninger lige nu ({0}), sandsynligvis fordi der var for mange: nogle tjenester, f.eks. Jianguoyun, begrænser antallet pr. konto. Prøv igen om {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Dine WebDAV- og S3-lagre, gemt én gang til alt, der bruger dem (indtil videre Send til telefon). Adgangskoder og hemmelige nøgler gemmes i Windows' legitimationsoplysninger. Fjerner du en forbindelse her, slettes intet på lageret.</value>
+    <value>Dine WebDAV- og S3-lagre, gemt én gang til alt, der bruger dem (Send til telefon, billedupload). Adgangskoder og hemmelige nøgler gemmes i Windows' legitimationsoplysninger. Fjerner du en forbindelse her, slettes intet på lageret.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Der er endnu ikke tilføjet cloudlager.</value>
@@ -466,7 +466,7 @@
     <value>Logget ind ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Fjern "{0}"? Intet slettes på lageret; afsendelse gennem det (Send til telefon) stopper, indtil et andet vælges.</value>
+    <value>Fjern "{0}"? Intet slettes på lageret; afsendelse gennem det (Send til telefon, billedupload) stopper, indtil et andet vælges.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Tilbage til Læsning på telefon</value>

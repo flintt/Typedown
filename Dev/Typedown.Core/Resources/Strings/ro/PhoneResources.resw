@@ -448,7 +448,7 @@
     <value>Spațiul de stocare refuză momentan cererile ({0}), cel mai probabil pentru că au fost prea multe: unele servicii, precum Jianguoyun, limitează numărul de cereri pe cont. Încearcă din nou peste {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Spațiile tale de stocare WebDAV și S3, salvate o dată pentru tot ce le folosește (deocamdată Trimite pe telefon). Parolele și cheile secrete sunt păstrate în managerul de acreditări Windows. Eliminarea unei conexiuni aici nu șterge nimic din stocare.</value>
+    <value>Spațiile tale de stocare WebDAV și S3, salvate o dată pentru tot ce le folosește (Trimite pe telefon, încărcarea imaginilor). Parolele și cheile secrete sunt păstrate în managerul de acreditări Windows. Eliminarea unei conexiuni aici nu șterge nimic din stocare.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Nu ai adăugat încă stocare în cloud.</value>
@@ -466,7 +466,7 @@
     <value>Conectat ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Elimini „{0}”? Nu se șterge nimic din stocare; trimiterea prin ea (Trimite pe telefon) se oprește până alegi alta.</value>
+    <value>Elimini „{0}”? Nu se șterge nimic din stocare; trimiterea prin ea (Trimite pe telefon, încărcarea imaginilor) se oprește până alegi alta.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Înapoi la Citire pe telefon</value>

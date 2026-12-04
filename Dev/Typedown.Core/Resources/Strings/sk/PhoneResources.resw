@@ -448,7 +448,7 @@
     <value>Úložisko teraz odmieta požiadavky ({0}), najskôr preto, že ich bolo priveľa: niektoré služby, napr. Jianguoyun, obmedzujú počet požiadaviek na účet. Skúste to znova o {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Vaše úložiská WebDAV a S3, uložené raz pre všetko, čo ich používa (zatiaľ Odoslať do telefónu). Heslá a tajné kľúče sú v Správcovi poverení systému Windows. Odstránenie pripojenia tu na úložisku nič nevymaže.</value>
+    <value>Vaše úložiská WebDAV a S3, uložené raz pre všetko, čo ich používa (Odoslať do telefónu, nahrávanie obrázkov). Heslá a tajné kľúče sú v Správcovi poverení systému Windows. Odstránenie pripojenia tu na úložisku nič nevymaže.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Zatiaľ ste nepridali žiadne cloudové úložisko.</value>
@@ -466,7 +466,7 @@
     <value>Prihlásené ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Odstrániť „{0}“? Na úložisku sa nič nevymaže; odosielanie cez neho (Odoslať do telefónu) sa zastaví, kým nevyberiete iné.</value>
+    <value>Odstrániť „{0}“? Na úložisku sa nič nevymaže; odosielanie cez neho (Odoslať do telefónu, nahrávanie obrázkov) sa zastaví, kým nevyberiete iné.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Späť na Čítanie v telefóne</value>

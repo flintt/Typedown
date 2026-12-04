@@ -448,7 +448,7 @@
     <value>Lagringen avvisar begäranden just nu ({0}), troligen för att de var för många: vissa tjänster, som Jianguoyun, begränsar antalet per konto. Försök igen om {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Din WebDAV- och S3-lagring, sparad en gång för allt som använder den (för närvarande Skicka till telefon). Lösenord och hemliga nycklar sparas i Windows autentiseringshanterare. Att ta bort en anslutning här raderar ingenting i lagringen.</value>
+    <value>Din WebDAV- och S3-lagring, sparad en gång för allt som använder den (Skicka till telefon, bilduppladdning). Lösenord och hemliga nycklar sparas i Windows autentiseringshanterare. Att ta bort en anslutning här raderar ingenting i lagringen.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Ingen molnlagring har lagts till ännu.</value>
@@ -466,7 +466,7 @@
     <value>Inloggad ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Ta bort ”{0}”? Ingenting raderas i lagringen; att skicka genom den (Skicka till telefon) stoppas tills en annan väljs.</value>
+    <value>Ta bort ”{0}”? Ingenting raderas i lagringen; att skicka genom den (Skicka till telefon, bilduppladdning) stoppas tills en annan väljs.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Tillbaka till Läsning på telefon</value>

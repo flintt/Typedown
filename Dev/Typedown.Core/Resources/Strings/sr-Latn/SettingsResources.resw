@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Skladište u oblaku</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Sopstvena podešavanja ovog otpremanja (ispod)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Još nema sačuvanog WebDAV skladišta: dodajte ga pomoću „Dodaj skladište u oblaku…“.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Skladište u oblaku koje ovo otpremanje koristi više nije sačuvano: izaberite drugo u njegovim podešavanjima.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Nazad na otpremanje slika</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Otpremanje na „{0}“ nije uspelo: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Fascikla za slike</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Obavezno: uređivač i vaši čitaoci otvaraju slike bez vaše WebDAV lozinke, pa se veza ka WebDAV adresi ne bi prikazala. Unesite adresu na kojoj se iste datoteke čitaju bez prijave (veb-server ili javno deljenje); veza je ova adresa, zatim fascikla i ime datoteke.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Otpremanje na WebDAV traži sačuvano WebDAV skladište i javni URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Popunite Bucket: bucket u koji idu slike.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

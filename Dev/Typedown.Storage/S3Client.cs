@@ -33,13 +33,13 @@ public sealed class S3Client(HttpClient http, StorageConnection connection) : St
             : new Uri($"{endpoint.Scheme}://{Connection.Bucket}.{endpoint.Authority}{path}{q}");
     }
 
-    HttpRequestMessage Signed(HttpMethod method, Uri uri, byte[]? body, IEnumerable<KeyValuePair<string, string>>? extra = null)
+    HttpRequestMessage Signed(HttpMethod method, Uri uri, byte[]? body, IEnumerable<KeyValuePair<string, string>>? extra = null, string contentType = "application/octet-stream")
     {
         var request = new HttpRequestMessage(method, uri);
         if (body != null)
         {
             request.Content = new ByteArrayContent(body);
-            request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+            request.Content.Headers.ContentType = new MediaTypeHeaderValue(contentType);
         }
         var hash = body == null ? EmptyHash : Convert.ToHexStringLower(SHA256.HashData(body));
         var amzDate = UtcNow().ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture);
@@ -145,9 +145,11 @@ public sealed class S3Client(HttpClient http, StorageConnection connection) : St
         return await response.Content.ReadAsByteArrayAsync(ct);
     }
 
-    public override async Task Put(string path, byte[] data, CancellationToken ct = default)
+    public override Task Put(string path, byte[] data, CancellationToken ct = default) => Put(path, data, "application/octet-stream", ct);
+
+    public override async Task Put(string path, byte[] data, string contentType, CancellationToken ct = default)
     {
-        using var request = Signed(HttpMethod.Put, ObjectUri(Connection.Folder + path), data);
+        using var request = Signed(HttpMethod.Put, ObjectUri(Connection.Folder + path), data, null, contentType);
         using var response = await SendAsync(request, ct);
         if (!response.IsSuccessStatusCode) throw await FailureOf(response, "writing " + Connection.Folder + path, ct);
     }

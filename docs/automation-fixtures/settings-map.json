@@ -895,6 +895,7 @@
       "windows": [
         "FileExportDatabaseInitialized",
         "ImageUploadDatabaseInitialized",
+        "ImageUploadConnectionsMoved",
         "LastUpdateCheck"
       ]
     },

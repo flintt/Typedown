@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Cloudspeicher</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Eigene Einstellungen dieses Uploads (unten)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Noch kein WebDAV-Speicher gespeichert: mit „Cloudspeicher hinzufügen…“ einen hinzufügen.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Der Cloudspeicher, den dieser Upload nutzt, ist nicht mehr gespeichert: wählen Sie in seinen Einstellungen einen anderen.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Zurück zum Bild-Upload</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Hochladen nach „{0}“ fehlgeschlagen: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Ordner für Bilder</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Erforderlich: Der Editor und Ihre Leser öffnen Bilder ohne Ihr WebDAV-Passwort, ein Link auf die WebDAV-Adresse würde also nicht angezeigt. Geben Sie eine Adresse an, unter der dieselben Dateien ohne Anmeldung lesbar sind (ein Webserver oder eine öffentliche Freigabe); der Link ist diese Adresse, dann der Ordner und der Dateiname.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Hochladen nach WebDAV braucht einen gespeicherten WebDAV-Speicher und eine öffentliche URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket ausfüllen: der Bucket, in den die Bilder kommen.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Cloudopslag</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>De eigen instellingen van deze upload (hieronder)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Nog geen WebDAV-opslag opgeslagen: voeg er een toe met ‘Cloudopslag toevoegen…’.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>De cloudopslag die deze upload gebruikt, is niet meer opgeslagen: kies een andere in de instellingen ervan.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Terug naar afbeeldingen uploaden</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Uploaden naar ‘{0}’ is mislukt: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Map voor afbeeldingen</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Verplicht: de editor en je lezers openen afbeeldingen zonder je WebDAV-wachtwoord, dus een link naar het WebDAV-adres zou niet worden getoond. Vul een adres in waar dezelfde bestanden zonder aanmelden te lezen zijn (een webserver of openbare share); de link is dit adres, dan de map en de bestandsnaam.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Uploaden naar WebDAV vraagt om opgeslagen WebDAV-opslag en een openbare URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Vul Bucket in: de bucket waar de afbeeldingen in komen.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

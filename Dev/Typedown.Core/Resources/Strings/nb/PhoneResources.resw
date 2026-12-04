@@ -448,7 +448,7 @@
     <value>Lagringen avviser forespørsler for øyeblikket ({0}), mest sannsynlig fordi det var for mange: noen tjenester, som Jianguoyun, begrenser antallet per konto. Prøv igjen om {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>WebDAV- og S3-lagringen din, lagret én gang for alt som bruker den (foreløpig Send til telefon). Passord og hemmelige nøkler oppbevares i Windows' legitimasjonsbehandling. Å fjerne en tilkobling her sletter ingenting på lagringen.</value>
+    <value>WebDAV- og S3-lagringen din, lagret én gang for alt som bruker den (Send til telefon, bildeopplasting). Passord og hemmelige nøkler oppbevares i Windows' legitimasjonsbehandling. Å fjerne en tilkobling her sletter ingenting på lagringen.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Ingen skylagring er lagt til ennå.</value>
@@ -466,7 +466,7 @@
     <value>Logget på ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Fjerne «{0}»? Ingenting slettes på lagringen; sending gjennom den (Send til telefon) stopper til en annen velges.</value>
+    <value>Fjerne «{0}»? Ingenting slettes på lagringen; sending gjennom den (Send til telefon, bildeopplasting) stopper til en annen velges.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Tilbake til Lesing på telefon</value>

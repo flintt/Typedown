@@ -448,7 +448,7 @@
     <value>Tu almacenamiento rechaza las solicitudes por ahora ({0}), seguramente porque hubo demasiadas: algunos servicios, como Jianguoyun, limitan cuántas puede hacer una cuenta. Vuelve a intentarlo dentro de {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Tus almacenamientos WebDAV y S3, guardados una vez para todo lo que los usa (por ahora, enviar al teléfono). Las contraseñas y claves secretas se guardan en el almacén de credenciales de Windows. Quitar una conexión aquí no borra nada del almacenamiento.</value>
+    <value>Tus almacenamientos WebDAV y S3, guardados una vez para todo lo que los usa (Enviar al teléfono, subida de imágenes). Las contraseñas y claves secretas se guardan en el almacén de credenciales de Windows. Quitar una conexión aquí no borra nada del almacenamiento.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Aún no has añadido almacenamiento en la nube.</value>
@@ -466,7 +466,7 @@
     <value>Sesión iniciada ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>¿Quitar «{0}»? No se borra nada del almacenamiento; el envío a través de él (Enviar al teléfono) se detiene hasta que elijas otro.</value>
+    <value>¿Quitar «{0}»? No se borra nada del almacenamiento; el envío a través de él (Enviar al teléfono, subida de imágenes) se detiene hasta que elijas otro.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Volver a Lectura en el teléfono</value>

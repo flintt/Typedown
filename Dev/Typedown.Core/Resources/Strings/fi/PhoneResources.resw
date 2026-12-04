@@ -448,7 +448,7 @@
     <value>Tallennustila torjuu nyt pyyntöjä ({0}), luultavasti koska niitä oli liikaa: jotkin palvelut, kuten Jianguoyun, rajoittavat tilin pyyntöjen määrää. Yritä uudelleen {1} min kuluttua.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>WebDAV- ja S3-tallennustilasi, tallennettuna kerran kaikelle, mikä niitä käyttää (toistaiseksi Lähetä puhelimeen). Salasanat ja salaiset avaimet säilytetään Windowsin tunnistetietojen hallinnassa. Yhteyden poistaminen täältä ei poista tallennustilasta mitään.</value>
+    <value>WebDAV- ja S3-tallennustilasi, tallennettuna kerran kaikelle, mikä niitä käyttää (Lähetä puhelimeen, kuvien lataus). Salasanat ja salaiset avaimet säilytetään Windowsin tunnistetietojen hallinnassa. Yhteyden poistaminen täältä ei poista tallennustilasta mitään.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Pilvitallennusta ei ole vielä lisätty.</value>
@@ -466,7 +466,7 @@
     <value>Kirjautunut ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Poistetaanko ”{0}”? Tallennustilasta ei poisteta mitään; sen kautta lähettäminen (Lähetä puhelimeen) pysähtyy, kunnes valitset toisen.</value>
+    <value>Poistetaanko ”{0}”? Tallennustilasta ei poisteta mitään; sen kautta lähettäminen (Lähetä puhelimeen, kuvien lataus) pysähtyy, kunnes valitset toisen.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Takaisin puhelimella lukemiseen</value>

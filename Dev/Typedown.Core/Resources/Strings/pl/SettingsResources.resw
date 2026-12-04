@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Magazyn w chmurze</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Własne ustawienia tego przesyłania (poniżej)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Nie zapisano jeszcze magazynu WebDAV: dodaj go przyciskiem „Dodaj magazyn w chmurze…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Magazyn w chmurze używany przez to przesyłanie nie jest już zapisany: wybierz inny w jego ustawieniach.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Wróć do przesyłania obrazów</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Przesyłanie do „{0}” nie powiodło się: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Folder na obrazy</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Wymagane: edytor i Twoi czytelnicy otwierają obrazy bez Twojego hasła WebDAV, więc link do adresu WebDAV nie wyświetliłby się. Wpisz adres, pod którym te same pliki można czytać bez logowania (serwer WWW lub publiczny udział); link to ten adres, potem folder i nazwa pliku.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Przesyłanie do WebDAV wymaga zapisanego magazynu WebDAV i publicznego URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Wypełnij Bucket: bucket, do którego trafiają obrazy.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

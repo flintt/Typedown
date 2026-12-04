@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Stocare în cloud</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Setările proprii ale acestei încărcări (mai jos)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Nu este salvată încă nicio stocare WebDAV: adăugați una cu „Adaugă stocare în cloud…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Stocarea în cloud folosită de această încărcare nu mai este salvată: alegeți alta în setările ei.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Înapoi la încărcarea imaginilor</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Încărcarea în „{0}” a eșuat: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Folder pentru imagini</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Obligatoriu: editorul și cititorii dvs. deschid imaginile fără parola WebDAV, așa că un link la adresa WebDAV nu s-ar afișa. Introduceți o adresă unde aceleași fișiere se pot citi fără conectare (un server web sau o partajare publică); linkul este această adresă, apoi folderul și numele fișierului.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Încărcarea în WebDAV cere o stocare WebDAV salvată și un URL public.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Completați Bucket: bucket-ul în care merg imaginile.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

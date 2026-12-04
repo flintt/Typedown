@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Cloud storage</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Sariling settings ng upload na ito (sa ibaba)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Wala pang naka-save na WebDAV storage: magdagdag gamit ang “Magdagdag ng cloud storage…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Hindi na naka-save ang cloud storage na ginagamit ng upload na ito: pumili ng iba sa settings nito.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Bumalik sa pag-upload ng imahe</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Nabigo ang pag-upload sa “{0}”: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Folder para sa mga imahe</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Kailangan: binubuksan ng editor at ng iyong mga mambabasa ang mga larawan nang wala ang iyong WebDAV password, kaya hindi lalabas ang link sa WebDAV address. Maglagay ng address kung saan mababasa ang parehong mga file nang hindi nagsa-sign in (web server o pampublikong share); ang link ay ang address na ito, saka ang folder at ang pangalan ng file.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Kailangan ng pag-upload sa WebDAV ang naka-save na WebDAV storage at pampublikong URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Punan ang Bucket: ang bucket na paglalagyan ng mga larawan.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

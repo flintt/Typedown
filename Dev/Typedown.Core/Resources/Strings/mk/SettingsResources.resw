@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Складиште во облак</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Сопствените поставки на ова качување (подолу)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Сè уште нема зачувано WebDAV складиште: додајте со „Додај складиште во облак…“.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Складиштето во облак што го користи ова качување веќе не е зачувано: изберете друго во неговите поставки.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Назад кон качувањето слики</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Качувањето во „{0}“ не успеа: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Папка за слики</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Задолжително: уредникот и вашите читатели ги отвораат сликите без вашата WebDAV лозинка, па врска до WebDAV адресата не би се прикажала. Внесете адреса каде истите датотеки се читаат без најава (веб-сервер или јавно споделување); врската е оваа адреса, потоа папката и името на датотеката.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Качувањето на WebDAV бара зачувано WebDAV складиште и јавен URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Пополнете Bucket: bucket каде што одат сликите.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

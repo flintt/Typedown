@@ -23,8 +23,9 @@ namespace Typedown.Core.Pages.SettingPages
     [Locale("CloudStorage.Title")]
     public sealed partial class CloudStoragePage : Page
     {
-        /// <summary>Set by what sent the reader here to add a connection (Send to phone's "Add cloud storage…"): the
-        /// page offers a way back, which runs it (after going back to the editor).</summary>
+        /// <summary>Set by what sent the reader here to add a connection (Send to phone's or the image upload's "Add cloud
+        /// storage…"): the page offers a way back, which runs it (it goes where it came from itself). Forgotten when the
+        /// page is left another way.</summary>
         public static (string Text, Action Back)? ReturnTo { get; set; }
 
         private static string P(string key) => Locale.GetString(key, Locale.ResourceSource.PhoneResources) ?? key;
@@ -34,9 +35,16 @@ namespace Typedown.Core.Pages.SettingPages
         public CloudStoragePage()
         {
             InitializeComponent();
-            Loaded += (_, _) => { StorageConnectionStore.Changed += OnChanged; Fill(); };
-            Unloaded += (_, _) => StorageConnectionStore.Changed -= OnChanged;
+            Loaded += (_, _) => { StorageConnectionStore.Changed += OnChanged; shownReturn = ReturnTo; Fill(); };
+            Unloaded += (_, _) =>
+            {
+                StorageConnectionStore.Changed -= OnChanged;
+                // Left by the settings' list or the editor rather than its way back: not offered next time.
+                if (shownReturn is { } r && ReturnTo is { } now && now.Back == r.Back) ReturnTo = null;
+            };
         }
+
+        private (string Text, Action Back)? shownReturn;
 
         private void OnChanged() => DispatcherQueue.TryEnqueue(Fill);
 
@@ -59,7 +67,6 @@ namespace Typedown.Core.Pages.SettingPages
                 button.Click += (_, _) =>
                 {
                     ReturnTo = null;
-                    ViewModel?.NavigateCommand.Execute("Main");
                     back.Back();
                 };
                 Root.Children.Add(button);

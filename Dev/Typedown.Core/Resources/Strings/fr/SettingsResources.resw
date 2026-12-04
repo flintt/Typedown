@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Stockage cloud</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Les réglages propres à cet envoi (ci-dessous)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Aucun stockage WebDAV enregistré pour l’instant : ajoutez-en un avec « Ajouter un stockage cloud… ».</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Le stockage cloud utilisé par cet envoi n’est plus enregistré : choisissez-en un autre dans ses réglages.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Retour à l’envoi d’images</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>L’envoi vers « {0} » a échoué : {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Dossier des images</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Obligatoire : l’éditeur et vos lecteurs ouvrent les images sans votre mot de passe WebDAV, un lien vers l’adresse WebDAV ne s’afficherait donc pas. Saisissez une adresse où les mêmes fichiers se lisent sans connexion (un serveur web ou un partage public) ; le lien est cette adresse, puis le dossier et le nom du fichier.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>L’envoi vers WebDAV demande un stockage WebDAV enregistré et une URL publique.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Renseignez Bucket : le bucket où vont les images.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

@@ -448,7 +448,7 @@
     <value>Isitoreji sakho senqaba izicelo okwamanje ({0}), cishe ngoba bezibe ziningi kakhulu: ezinye izinsizakalo, njenge-Jianguoyun, zikhawulela inani lezicelo ze-akhawunti ngayinye. Zama futhi emizuzwini engu-{1}.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Izitoreji zakho ze-WebDAV ne-S3, zilondolozwe kanye kukho konke okuzisebenzisayo (okwamanje Thumela efonini). Amagama ayimfihlo nokhiye abayimfihlo bagcinwa kumphathi wemininingwane yokungena we-Windows. Ukususa uxhumano lapha akususi lutho esitorejini.</value>
+    <value>Izitoreji zakho ze-WebDAV ne-S3, zilondolozwe kanye kukho konke okuzisebenzisayo (Thumela efonini, ukulayisha izithombe). Amagama ayimfihlo nokhiye abayimfihlo bagcinwa kumphathi wemininingwane yokungena we-Windows. Ukususa uxhumano lapha akususi lutho esitorejini.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Asikakengezwa isitoreji samafu.</value>
@@ -466,7 +466,7 @@
     <value>Ungene ngemvume ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Susa “{0}”? Akukho okususwayo esitorejini; ukuthumela ngakho (Thumela efonini) kuyama kuze kukhethwe esinye.</value>
+    <value>Susa “{0}”? Akukho okususwayo esitorejini; ukuthumela ngakho (Thumela efonini, ukulayisha izithombe) kuyama kuze kukhethwe esinye.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Buyela ekufundeni efonini</value>

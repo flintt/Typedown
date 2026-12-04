@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>क्लाउड स्टोरेज</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>या अपलोडच्या स्वतःच्या सेटिंग्ज (खाली)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>अजून कोणतेही WebDAV स्टोरेज जतन केलेले नाही: "क्लाउड स्टोरेज जोडा…" ने एक जोडा.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>हा अपलोड वापरत असलेले क्लाउड स्टोरेज आता जतन केलेले नाही: त्याच्या सेटिंग्जमध्ये दुसरे निवडा.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>प्रतिमा अपलोडवर परत जा</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>"{0}" वर अपलोड अयशस्वी: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>प्रतिमांसाठी फोल्डर</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>आवश्यक: संपादक आणि तुमचे वाचक तुमच्या WebDAV पासवर्डशिवाय चित्रे उघडतात, त्यामुळे WebDAV पत्त्याची लिंक दिसणार नाही. जिथे त्याच फाइल्स साइन इन न करता वाचता येतात असा पत्ता द्या (वेब सर्व्हर किंवा सार्वजनिक शेअर); लिंक हा पत्ता, नंतर फोल्डर आणि फाइलचे नाव असते.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV वर अपलोडसाठी जतन केलेले WebDAV स्टोरेज आणि सार्वजनिक URL हवे.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket भरा: ज्यात चित्रे जातात ते bucket.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

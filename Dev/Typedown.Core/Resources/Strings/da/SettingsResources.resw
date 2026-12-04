@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Cloudlager</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Denne uploads egne indstillinger (nedenfor)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Intet WebDAV-lager gemt endnu: tilføj et med “Tilføj cloudlager…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Det cloudlager, denne upload bruger, er ikke længere gemt: vælg et andet i dens indstillinger.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Tilbage til billedupload</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Upload til “{0}” mislykkedes: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Mappe til billeder</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Påkrævet: editoren og dine læsere åbner billeder uden din WebDAV-adgangskode, så et link til WebDAV-adressen ville ikke blive vist. Angiv en adresse, hvor de samme filer kan læses uden at logge ind (en webserver eller offentlig deling); linket er denne adresse, derefter mappen og filnavnet.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Upload til WebDAV kræver et gemt WebDAV-lager og en offentlig URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Udfyld Bucket: den bucket, billederne lægges i.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

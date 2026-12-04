@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Pilvesalvestus</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Selle üleslaadimise oma sätted (allpool)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Ühtegi WebDAV-salvestusruumi pole veel salvestatud: lisage see nupuga „Lisa pilvesalvestus…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Pilvesalvestus, mida see üleslaadimine kasutab, pole enam salvestatud: valige selle sätetes teine.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Tagasi piltide üleslaadimise juurde</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Üleslaadimine kohta „{0}” ebaõnnestus: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Piltide kaust</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Kohustuslik: redaktor ja teie lugejad avavad pilte ilma teie WebDAV-paroolita, seega link WebDAV-aadressile ei kuvaks pilti. Sisestage aadress, kus samu faile saab lugeda sisse logimata (veebiserver või avalik jagamine); link on see aadress, siis kaust ja failinimi.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV-i üleslaadimiseks on vaja salvestatud WebDAV-salvestusruumi ja avalikku URL-i.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Täitke Bucket: bucket, kuhu pildid lähevad.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

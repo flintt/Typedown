@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Ամպային պահոց</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Այս վերբեռնման սեփական կարգավորումները (ներքևում)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Դեռ պահված WebDAV պահոց չկա․ ավելացրեք «Ավելացնել ամպային պահոց…»-ով։</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Ամպային պահոցը, որն օգտագործում է այս վերբեռնումը, այլևս պահված չէ․ ընտրեք մեկ այլը դրա կարգավորումներում։</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Վերադառնալ պատկերների վերբեռնմանը</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Վերբեռնումը «{0}»-ում ձախողվեց․ {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Պատկերների թղթապանակ</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Պարտադիր է․ խմբագրիչը և ձեր ընթերցողները պատկերները բացում են առանց ձեր WebDAV գաղտնաբառի, ուստի WebDAV հասցեի հղումը չի ցուցադրվի։ Մուտքագրեք հասցե, որտեղ նույն ֆայլերը կարդացվում են առանց մուտք գործելու (վեբ սերվեր կամ հանրային համօգտագործում)․ հղումը այս հասցեն է, ապա թղթապանակը և ֆայլի անունը։</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV-ում վերբեռնելու համար անհրաժեշտ է պահված WebDAV պահոց և հանրային URL։</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Լրացրեք Bucket-ը․ այն bucket-ը, որտեղ գնում են պատկերները։</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

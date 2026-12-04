@@ -15,6 +15,14 @@
 
     <StackPanel Spacing="4">
 
+        <!-- A connection saved in Settings > Cloud storage, or the fields below (2026-12-04). -->
+        <controls:NormalSettingItem Title="{u:LocaleString Key=CloudStorage.Title}">
+            <controls:NormalSettingItem.Icon>
+                <FontIcon Glyph="&#xe753;"/>
+            </controls:NormalSettingItem.Icon>
+            <local:StorageConnectionPicker x:Name="Picker"/>
+        </controls:NormalSettingItem>
+
         <controls:NormalSettingItem HorizontalActionAlignment="Stretch">
             <Grid RowSpacing="12" ColumnSpacing="16" Margin="-16,2">
                 <Grid.ColumnDefinitions>
@@ -30,15 +38,15 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" Text="Endpoint" VerticalAlignment="Center"/>
+                <TextBlock x:Name="EndpointLabel" Grid.Row="0" Text="Endpoint" VerticalAlignment="Center"/>
                 <TextBox x:Name="EndpointBox" Grid.Row="0" Grid.Column="1" PlaceholderText="https://&lt;account&gt;.r2.cloudflarestorage.com" Text="{x:Bind OSSConfigModel.ServiceURL, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <TextBlock Grid.Row="1" Text="Region" VerticalAlignment="Center"/>
+                <TextBlock x:Name="RegionLabel" Grid.Row="1" Text="Region" VerticalAlignment="Center"/>
                 <TextBox x:Name="RegionBox" Grid.Row="1" Grid.Column="1" PlaceholderText="us-east-1 / auto" Text="{x:Bind OSSConfigModel.RegionEndpoint, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Grid.Row="2" Text="Bucket" VerticalAlignment="Center"/>
                 <TextBox x:Name="BucketBox" Grid.Row="2" Grid.Column="1" Text="{x:Bind OSSConfigModel.BucketName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <TextBlock Grid.Row="3" Text="Access Key ID" VerticalAlignment="Center"/>
+                <TextBlock x:Name="AccessKeyLabel" Grid.Row="3" Text="Access Key ID" VerticalAlignment="Center"/>
                 <TextBox x:Name="AccessKeyBox" Grid.Row="3" Grid.Column="1" Text="{x:Bind OSSConfigModel.AccessKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <TextBlock Grid.Row="4" Text="Secret Access Key" VerticalAlignment="Center"/>
+                <TextBlock x:Name="SecretKeyLabel" Grid.Row="4" Text="Secret Access Key" VerticalAlignment="Center"/>
                 <PasswordBox x:Name="SecretKeyBox" Grid.Row="4" Grid.Column="1" Password="{x:Bind OSSConfigModel.SecretKey, Mode=TwoWay}"/>
                 <CheckBox x:Name="PathStyleBox" Grid.Row="5" Grid.Column="1" Content="{u:LocaleString Key=ImageUpload.S3.PathStyle}" IsChecked="{x:Bind OSSConfigModel.PathStyle, Mode=TwoWay}"/>
             </Grid>

@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Облачно хранилище</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Собствените настройки на това качване (по-долу)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Още няма запазено WebDAV хранилище: добавете с „Добавяне на облачно хранилище…“.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Облачното хранилище, което това качване използва, вече не е запазено: изберете друго в настройките му.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Обратно към качването на изображения</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Качването в „{0}“ не бе успешно: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Папка за изображения</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Задължително: редакторът и читателите ви отварят изображенията без паролата ви за WebDAV, затова връзка към адреса на WebDAV няма да се покаже. Въведете адрес, на който същите файлове се четат без вход (уеб сървър или публично споделяне); връзката е този адрес, после папката и името на файла.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Качването в WebDAV изисква запазено WebDAV хранилище и публичен URL адрес.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Попълнете Bucket: bucket, в който отиват изображенията.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

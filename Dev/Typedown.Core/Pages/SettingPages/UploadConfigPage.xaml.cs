@@ -71,6 +71,7 @@ namespace Typedown.Core.Pages.SettingPages
                 ImageUploadMethod.Git => new GitConfig() { ImageUploadConfig = ImageUploadConfig },
                 ImageUploadMethod.OSS => new OSSConfig() { ImageUploadConfig = ImageUploadConfig },
                 ImageUploadMethod.SCP => new SCPConfig() { ImageUploadConfig = ImageUploadConfig },
+                ImageUploadMethod.WebDav => new WebDavConfig() { ImageUploadConfig = ImageUploadConfig },
                 ImageUploadMethod.PowerShell => new PowerShellConfig() { ImageUploadConfig = ImageUploadConfig },
                 _ => null
             };

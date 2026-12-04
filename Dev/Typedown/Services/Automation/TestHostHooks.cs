@@ -594,12 +594,23 @@ namespace Typedown.Services.Automation
             methods.Add(new MethodDescriptor("test.images.configure", null, "test.images.configure/1", async (c, ct) =>
             {
                 var p = c.Params;
-                var method = p.OptionalEnum("method", "powershell", "powershell", "s3");
+                var method = p.OptionalEnum("method", "powershell", "powershell", "s3", "webdav");
                 var settings = p.OptionalObject("config") ?? new Newtonsoft.Json.Linq.JObject();
                 return await await Core.Services.AutomationWindows.Registry.OnWindowAsync(p.RequiredString("windowId"), async app =>
                 {
                     var upload = Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetService<Core.Services.ImageUpload>(app.ServiceProvider);
-                    var config = await upload.AddImageUploadConfig("e2e-" + method, method == "s3" ? Core.Enums.ImageUploadMethod.OSS : Core.Enums.ImageUploadMethod.PowerShell);
+                    var config = await upload.AddImageUploadConfig((string)settings["name"] ?? "e2e-" + method,
+                        method == "s3" ? Core.Enums.ImageUploadMethod.OSS : method == "webdav" ? Core.Enums.ImageUploadMethod.WebDav : Core.Enums.ImageUploadMethod.PowerShell);
+                    // A connection saved as Settings > Cloud storage saves one (its secret in the test host's locker), or one
+                    // named by its id.
+                    var connectionId = (string)settings["connectionId"] ?? "";
+                    if (settings["connection"] is Newtonsoft.Json.Linq.JObject saved)
+                        connectionId = Core.Services.StorageConnectionStore.Save(null, (string)saved["name"] ?? "", new Typedown.Storage.StorageConnection
+                        {
+                            Kind = method == "webdav" ? Typedown.Storage.StorageKind.WebDav : Typedown.Storage.StorageKind.S3,
+                            Url = (string)saved["url"] ?? "", User = (string)saved["user"] ?? "", Secret = (string)saved["secret"] ?? "",
+                            Region = (string)saved["region"] ?? "", PathStyle = (bool?)saved["pathStyle"] ?? false,
+                        });
                     var enabledOnCreate = config.IsEnable;
                     config.IsEnable = true;
                     var model = config.LoadUploadConfig();
@@ -615,12 +626,59 @@ namespace Typedown.Services.Automation
                         s3.PathStyle = (bool?)settings["pathStyle"] ?? false;
                         s3.UploadPath = (string)settings["prefix"] ?? "";
                         s3.ExternalURL = (string)settings["publicUrl"] ?? "";
+                        s3.ConnectionId = connectionId;
+                    }
+                    else if (model is Core.Models.UploadConfigModels.WebDavConfigModel dav)
+                    {
+                        dav.ConnectionId = connectionId;
+                        dav.UploadPath = (string)settings["prefix"] ?? "";
+                        dav.ExternalURL = (string)settings["publicUrl"] ?? "";
                     }
                     config.StoreUploadConfig(model);
                     await upload.SaveImageUploadConfig(config);
                     app.SettingsViewModel.DefaultImageUploadConfigId = config.Id;
                     // What the configuration holds: the secret must not be there in plain text.
-                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["id"] = config.Id, ["stored"] = config.Config, ["default"] = upload.DefaultConfig?.Id, ["enabledOnCreate"] = enabledOnCreate };
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["id"] = config.Id, ["stored"] = config.Config, ["default"] = upload.DefaultConfig?.Id, ["enabledOnCreate"] = enabledOnCreate, ["connectionId"] = connectionId };
+                });
+            }));
+            // The image upload configurations as stored, and the saved connections (Settings > Cloud storage) without
+            // their secrets - whether each has one in the locker, and when asked, whether it is the one given; "move" first
+            // moves the S3 uploads' own fields over to saved connections as the first start does; "remove" forgets the
+            // connections named (a case's own, at its end).
+            methods.Add(new MethodDescriptor("test.images.state", null, "test.images.state/1", async (c, ct) =>
+            {
+                var p = c.Params;
+                var move = p.OptionalBoolean("move", false);
+                var remove = p.OptionalStringArray("remove") ?? System.Array.Empty<string>();
+                var secretIs = p.OptionalString("secretIs");
+                return await await Core.Services.AutomationWindows.Registry.OnWindowAsync(p.RequiredString("windowId"), async app =>
+                {
+                    var result = new Newtonsoft.Json.Linq.JObject();
+                    if (move)
+                    {
+                        var (moved, failed) = await Core.Services.ImageUpload.MoveToSavedConnectionsAsync();
+                        result["moved"] = moved;
+                        result["failed"] = failed;
+                    }
+                    foreach (var id in remove) Core.Services.StorageConnectionStore.Remove(id);
+                    var upload = Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetService<Core.Services.ImageUpload>(app.ServiceProvider);
+                    await upload.UpdateImageUploadConfigs();
+                    result["configs"] = new Newtonsoft.Json.Linq.JArray(upload.ImageUploadConfigs.Select(x => new Newtonsoft.Json.Linq.JObject
+                    {
+                        ["id"] = x.Id, ["name"] = x.Name, ["method"] = x.Method.ToString(), ["config"] = x.Config,
+                    }));
+                    result["connections"] = new Newtonsoft.Json.Linq.JArray(Core.Services.StorageConnectionStore.All().Select(e =>
+                    {
+                        var secret = Core.Services.StorageConnectionStore.Get(e.Id)?.Connection.Secret ?? "";
+                        var o = new Newtonsoft.Json.Linq.JObject
+                        {
+                            ["id"] = e.Id, ["name"] = e.Name, ["kind"] = e.Connection.Kind.ToString(), ["url"] = e.Connection.Url, ["user"] = e.Connection.User,
+                            ["region"] = e.Connection.Region, ["pathStyle"] = e.Connection.PathStyle, ["hasSecret"] = secret.Length > 0,
+                        };
+                        if (secretIs != null) o["secretIs"] = secret == secretIs;
+                        return o;
+                    }));
+                    return (Newtonsoft.Json.Linq.JToken?)result;
                 });
             }));
             // What a drop, paste or pick of image files does: each through the local image setting, inserted together.

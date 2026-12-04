@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>ଏହି ଅପଲୋଡ୍‌ର ନିଜସ୍ୱ ସେଟିଂସ୍ (ତଳେ)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି WebDAV ଷ୍ଟୋରେଜ୍ ସେଭ୍ ହୋଇନାହିଁ: "କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ ଯୋଡ଼ନ୍ତୁ…" ଦ୍ୱାରା ଗୋଟିଏ ଯୋଡ଼ନ୍ତୁ।</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>ଏହି ଅପଲୋଡ୍ ବ୍ୟବହାର କରୁଥିବା କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ ଆଉ ସେଭ୍ ହୋଇନାହିଁ: ଏହାର ସେଟିଂସ୍‌ରେ ଅନ୍ୟ ଏକ ବାଛନ୍ତୁ।</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>ଫଟୋ ଅପଲୋଡ୍‌କୁ ଫେରନ୍ତୁ</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>"{0}"କୁ ଅପଲୋଡ୍ ବିଫଳ ହେଲା: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>ଫଟୋ ପାଇଁ ଫୋଲ୍ଡର୍</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>ଆବଶ୍ୟକ: ଏଡିଟର୍ ଓ ଆପଣଙ୍କ ପାଠକମାନେ ଆପଣଙ୍କ WebDAV ପାସୱାର୍ଡ ବିନା ଛବି ଖୋଲନ୍ତି, ତେଣୁ WebDAV ଠିକଣାର ଲିଙ୍କ୍ ଦେଖାଯିବ ନାହିଁ। ଏପରି ଏକ ଠିକଣା ଦିଅନ୍ତୁ ଯେଉଁଠି ସେହି ଫାଇଲ୍ ସାଇନ୍ ଇନ୍ ବିନା ପଢ଼ିହେବ (ୱେବ୍ ସର୍ଭର୍ କିମ୍ବା ସାର୍ବଜନୀନ ସେୟାର୍); ଲିଙ୍କ୍ ଏହି ଠିକଣା, ତା’ପରେ ଫୋଲ୍ଡର୍ ଓ ଫାଇଲ୍ ନାମ।</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAVକୁ ଅପଲୋଡ୍ ପାଇଁ ସେଭ୍ ହୋଇଥିବା WebDAV ଷ୍ଟୋରେଜ୍ ଓ ସାର୍ବଜନୀନ URL ଦରକାର।</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket ପୂରଣ କରନ୍ତୁ: ଛବିଗୁଡ଼ିକ ଯାଉଥିବା bucket।</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

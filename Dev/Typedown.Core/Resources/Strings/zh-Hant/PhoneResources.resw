@@ -448,7 +448,7 @@
     <value>儲存空間暫時拒絕要求（{0}），很可能是要求太多了：有些服務（例如堅果雲）會限制每個帳號的要求次數。請 {1} 分鐘後再試。</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>你的 WebDAV 和 S3 儲存空間，儲存一次，所有用到的地方都能用（目前是傳送到手機）。密碼和秘密存取金鑰保存在 Windows 認證保管庫中。在這裡移除連線不會刪除儲存空間上的任何檔案。</value>
+    <value>你的 WebDAV 和 S3 儲存空間，儲存一次，所有用到的地方都能用（傳送到手機、圖片上傳）。密碼和秘密存取金鑰保存在 Windows 認證保管庫中。在這裡移除連線不會刪除儲存空間上的任何檔案。</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>還沒有新增雲端儲存空間。</value>
@@ -466,7 +466,7 @@
     <value>已登入（{0} 毫秒）。</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>移除「{0}」？儲存空間上的檔案不會被刪除；透過它傳送（傳送到手機）會停止，直到另選一個。</value>
+    <value>移除「{0}」？儲存空間上的檔案不會被刪除；透過它傳送（傳送到手機、圖片上傳）會停止，直到另選一個。</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>返回手機閱讀</value>

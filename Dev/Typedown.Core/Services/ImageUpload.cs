@@ -49,11 +49,84 @@ namespace Typedown.Core.Services
             {
                 seeding ??= SeedAsync(settings);
                 await seeding;
+                // Nothing to move: a new install starts with saved connections.
+                settings.ImageUploadConnectionsMoved = true;
             }
             else
             {
+                if (!settings.ImageUploadConnectionsMoved)
+                {
+                    lock (movingLock) moving ??= MoveOnceAsync(settings);
+                    await moving;
+                }
                 await UpdateImageUploadConfigs();
             }
+        }
+
+        // Once for all windows (the first to read the configurations).
+        private static readonly object movingLock = new();
+        private static Task moving;
+
+        private static async Task MoveOnceAsync(SettingsViewModel settings)
+        {
+            try
+            {
+                var (_, failed) = await MoveToSavedConnectionsAsync();
+                // A locker that failed: tried again at the next start (the configurations are as they were).
+                if (failed == 0) settings.ImageUploadConnectionsMoved = true;
+            }
+            catch (Exception ex) { Log.WriteLocal("ImageUploadMove", ex.ToString()); }
+        }
+
+        /// <summary>
+        /// The first start with Settings > Cloud storage (todo 2026-12-04, "图片上传用已保存的连接"): each S3 upload with its
+        /// own complete fields gets a saved S3 connection for them (one the same already saved, or a new one named as the
+        /// upload; the secret key from the configuration's DPAPI copy into the credential locker) and uploads through it.
+        /// Its own fields are left as they are - an older version, which knows nothing of connections, still uploads with
+        /// them - and its bucket, folder and public URL stay its own. An upload not complete, or on a plain http endpoint
+        /// off the local network (which a connection refuses), stays on its fields. Returns how many moved and failed.
+        /// </summary>
+        public static async Task<(int moved, int failed)> MoveToSavedConnectionsAsync()
+        {
+            int moved = 0, failed = 0;
+            foreach (var config in await ConfigStore.UploadConfigsAsync())
+            {
+                if (config.Method != ImageUploadMethod.OSS) continue;
+                try
+                {
+                    if (config.LoadUploadConfig() is not Models.UploadConfigModels.OSSConfigModel oss || oss.UsesConnection) continue;
+                    var id = StorageImageUpload.ConnectionFor(oss.OwnFields, StorageImageUpload.NameFor(config.Name, oss.ServiceURL), LockerConnections.Instance, out var why);
+                    if (id == null)
+                    {
+                        Log.Debug($"image upload: configuration {config.Id} stays on its own fields ({why})");
+                        continue;
+                    }
+                    oss.ConnectionId = id;
+                    config.StoreUploadConfig(oss);
+                    await ConfigStore.SaveUploadConfigAsync(config);
+                    moved++;
+                    Log.Debug($"image upload: configuration {config.Id} now uploads through saved connection {id}");
+                }
+                catch (Exception ex)
+                {
+                    failed++;
+                    Log.WriteLocal("ImageUploadMove", $"configuration {config.Id}: {ex.Message}");
+                }
+            }
+            return (moved, failed);
+        }
+
+        /// <summary>Settings > Cloud storage's connections, for <see cref="StorageImageUpload.ConnectionFor"/>.</summary>
+        private sealed class LockerConnections : StorageImageUpload.IConnections
+        {
+            public static readonly LockerConnections Instance = new();
+
+            public System.Collections.Generic.IReadOnlyList<(string Id, Typedown.Storage.StorageConnection Connection)> All() =>
+                StorageConnectionStore.All().Select(e => (e.Id, e.Connection)).ToList();
+
+            public string Secret(string id) => StorageConnectionStore.Get(id)?.Connection.Secret ?? "";
+
+            public string Save(string name, Typedown.Storage.StorageConnection connection) => StorageConnectionStore.Save(null, name, connection);
         }
 
         private async Task ResetDefaultConfigs()

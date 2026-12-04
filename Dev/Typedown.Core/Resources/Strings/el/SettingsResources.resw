@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Αποθήκευση στο cloud</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Οι δικές ρυθμίσεις αυτής της αποστολής (παρακάτω)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Δεν έχει αποθηκευτεί ακόμη χώρος WebDAV: προσθέστε έναν με «Προσθήκη αποθήκευσης στο cloud…».</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης cloud που χρησιμοποιεί αυτή η αποστολή δεν είναι πια αποθηκευμένος: επιλέξτε άλλον στις ρυθμίσεις της.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Πίσω στην αποστολή εικόνων</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Η αποστολή στο «{0}» απέτυχε: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Φάκελος για εικόνες</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Υποχρεωτικό: ο επεξεργαστής και οι αναγνώστες σας ανοίγουν εικόνες χωρίς τον κωδικό WebDAV σας, οπότε ένας σύνδεσμος στη διεύθυνση WebDAV δεν θα εμφανιζόταν. Εισαγάγετε μια διεύθυνση όπου τα ίδια αρχεία διαβάζονται χωρίς σύνδεση (διακομιστής web ή δημόσια κοινή χρήση)· ο σύνδεσμος είναι αυτή η διεύθυνση, μετά ο φάκελος και το όνομα αρχείου.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Η αποστολή σε WebDAV χρειάζεται αποθηκευμένο χώρο WebDAV και δημόσια URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Συμπληρώστε το Bucket: το bucket όπου μπαίνουν οι εικόνες.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

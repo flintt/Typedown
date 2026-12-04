@@ -448,7 +448,7 @@
     <value>Votre stockage refuse les requêtes pour le moment ({0}), très probablement parce qu’il y en a eu trop : certains services, comme Jianguoyun, limitent le nombre de requêtes par compte. Réessayez dans {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Vos stockages WebDAV et S3, enregistrés une fois pour tout ce qui les utilise (pour l’instant, l’envoi au téléphone). Les mots de passe et clés secrètes sont gardés dans le coffre d’informations d’identification de Windows. Supprimer une connexion ici n’efface rien sur le stockage.</value>
+    <value>Vos stockages WebDAV et S3, enregistrés une fois pour tout ce qui les utilise (Envoyer au téléphone, envoi d’images). Les mots de passe et clés secrètes sont gardés dans le coffre d’informations d’identification de Windows. Supprimer une connexion ici n’efface rien sur le stockage.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Aucun stockage cloud ajouté pour l’instant.</value>
@@ -466,7 +466,7 @@
     <value>Connecté ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Supprimer « {0} » ? Rien n’est effacé sur le stockage ; l’envoi par ce stockage (Envoyer au téléphone) s’arrête jusqu’à ce qu’un autre soit choisi.</value>
+    <value>Supprimer « {0} » ? Rien n’est effacé sur le stockage ; l’envoi par ce stockage (Envoyer au téléphone, envoi d’images) s’arrête jusqu’à ce qu’un autre soit choisi.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Retour à la lecture sur téléphone</value>

@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>クラウド ストレージ</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>このアップロード独自の設定 (下)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>保存された WebDAV ストレージはまだありません。「クラウド ストレージを追加…」で追加してください。</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>このアップロードが使うクラウド ストレージはもう保存されていません。設定で別のものを選んでください。</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>画像のアップロードに戻る</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>「{0}」へのアップロードに失敗しました: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>画像のフォルダー</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>必須: エディターや読者は WebDAV のパスワードなしで画像を開くため、WebDAV のアドレスへのリンクでは画像が表示されません。同じファイルをサインインせずに読めるアドレス (Web サーバーや公開共有) を入力してください。リンクはこのアドレスにフォルダーとファイル名を付けたものです。</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV へのアップロードには、保存された WebDAV ストレージと公開 URL が必要です。</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket を入力してください (画像を入れる bucket)。</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>

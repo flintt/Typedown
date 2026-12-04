@@ -264,11 +264,19 @@ From then on:
 - **File → Upload local images** uploads every local picture in the current document at once
 - Right-click a picture → Image → Upload Image uploads just that one
 
-Two upload methods are available today: **S3 / R2 / OSS / COS** (S3-compatible object storage) and **PowerShell** (your own script, which can talk to any image host).
+Three upload methods are available today: **S3 / R2 / OSS / COS** (S3-compatible object storage), **WebDAV** (a NAS, Nextcloud and so on) and **PowerShell** (your own script, which can talk to any image host). S3 and WebDAV can use an account saved in **Settings → Cloud storage**: the same account serves picture upload and Send to phone, and its password or keys are kept only in Windows' credential locker.
 
 ### 5.2 S3 / R2 / OSS / COS
 
 For object storage with an S3 API: Cloudflare R2, Amazon S3, Alibaba Cloud OSS, Tencent Cloud COS, MinIO and so on.
+
+**Cloud storage** at the top of the configuration page chooses the account this upload uses:
+
+- An S3 connection saved in **Settings → Cloud storage**: the Endpoint, Region, access keys and path-style setting are the connection's; the page asks only for **Bucket**, **Folder in bucket** and **Public URL**
+- "This upload's own settings (below)": fill in every field below, as before
+- **Add cloud storage…** opens **Settings → Cloud storage**; once you have added one, click **Back to image upload** at the top of that page and the connection you added is chosen
+
+The first time a version with Cloud storage starts, each S3 upload configuration that is filled in completely becomes a saved connection (named as the configuration, its secret key moved into the credential locker) and uses it from then on; its own fields are kept, so going back to an older version still uploads. When the same account is already saved, that one is used rather than a second one. A configuration whose Endpoint is a plain `http://` address on the internet (not https, not the local network) is not converted and keeps its own fields.
 
 | Field | Description |
 |---|---|
@@ -316,7 +324,23 @@ After you insert `截图.png`, the document contains:
 
 > The bucket must allow public read access, or other people will not see the pictures in your document. For the exact Endpoint and Region format, follow your provider's S3-compatibility documentation.
 
-### 5.3 PowerShell script
+### 5.3 WebDAV
+
+Puts pictures onto a WebDAV connection saved in **Settings → Cloud storage** (a Synology or other NAS, Nextcloud, Jianguoyun and so on).
+
+| Field | Description |
+|---|---|
+| Cloud storage | A saved WebDAV connection; with none yet, click **Add cloud storage…**, add one, then click **Back to image upload** |
+| Folder for images | The folder under the connection's address, for example `images/${year}/${month}`; same variables as in 4.2; missing folders are created |
+| Public URL | **Required.** An address where these files can be read without signing in, for example `https://img.example.com/` |
+
+**Why the public URL is required**: WebDAV asks for a user name and password to read a file, but the editor, your other devices and your readers open pictures without your WebDAV password, so a picture linked to the WebDAV address would not show (and Typedown never writes the password into the document). Enter an address that serves the same files without signing in, such as a Web Station site on the NAS pointing at the same folder, or a reverse proxy that allows anonymous reading (each file must open at address + folder + file name; a share link with a token, as Nextcloud makes, will not do). The link in the document is **public URL + folder for images + file name**; the public URL stands for the connection's address itself (not the folder for images).
+
+**Example**: connection address `https://nas.example.com:5006/photo/`, folder for images `blog/${year}`, public URL `https://img.example.com/` (a website whose root is the NAS's photo shared folder). After you insert `截图.png`, the file is at `https://nas.example.com:5006/photo/blog/2026/截图-3fa2c91b.png` and the document has `![截图](https://img.example.com/blog/2026/截图-3fa2c91b.png)`.
+
+Files are named as on S3 (original name, an 8-character hash, the extension). When the server answers 503 or 429 (too many requests, such as Jianguoyun's limit on free accounts), the message says so and how long to wait, and no request goes to it until then.
+
+### 5.4 PowerShell script
 
 The script defines an `Upload-Image` function. Typedown calls it for each picture it uploads, passing the picture's full path; **the last line the function outputs** is the picture's address.
 
@@ -395,7 +419,7 @@ function Upload-Image($FilePath)
 }
 ```
 
-### 5.4 File → Upload local images
+### 5.5 File → Upload local images
 
 Uploads every **local picture** in the current document and replaces its address in the document with the web address:
 
@@ -454,7 +478,9 @@ Installing the phone app, how sending and receiving work, limits and troubleshoo
 
 - First try **Test upload** on the configuration page and read the error message
 - Make sure the configuration's "Enable" switch is on and that it is selected under **Settings → Image → Upload with**
-- S3: check the Endpoint, Region, key permissions and the bucket's public read setting
+- S3: check the Endpoint, Region, key permissions and the bucket's public read setting; with a saved connection, use **Edit → Test connection** in **Settings → Cloud storage**
+- WebDAV: when it says the folder was not found, check that the connection's address ends with the shared folder's name and `/` (for example `https://nas:5006/share/`); when the server is refusing requests for now, try again after the time it gives
+- When it says the cloud storage this upload uses is no longer saved: the connection was removed in **Settings → Cloud storage**; choose another in the upload configuration
 - PowerShell: make sure the script's last output is the address; you can run `Upload-Image 'C:\某张图片.png'` by hand in a PowerShell window first and look at the output
 
 **Long documents open slowly or look wrong**

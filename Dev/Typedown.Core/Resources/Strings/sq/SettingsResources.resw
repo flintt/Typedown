@@ -1125,4 +1125,34 @@
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Ruajtje në re</value>
   </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Cilësimet e vetë kësaj ngarkimi (poshtë)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Ende nuk ka hapësirë ruajtëse WebDAV të ruajtur: shtoni një me “Shto ruajtje në re…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Ruajtja në re që përdor ky ngarkim nuk është më e ruajtur: zgjidhni një tjetër te cilësimet e tij.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Kthehu te ngarkimi i figurave</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Ngarkimi te “{0}” dështoi: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Dosje për figurat</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>E detyrueshme: redaktori dhe lexuesit tuaj i hapin figurat pa fjalëkalimin tuaj WebDAV, ndaj një lidhje te adresa WebDAV nuk do të shfaqej. Jepni një adresë ku të njëjtat skedarë lexohen pa hyrë (një server uebi ose ndarje publike); lidhja është kjo adresë, pastaj dosja dhe emri i skedarit.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Ngarkimi në WebDAV kërkon një hapësirë ruajtëse WebDAV të ruajtur dhe një URL publike.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Plotësoni Bucket: bucket-i ku shkojnë figurat.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
+  </data>
 </root>
