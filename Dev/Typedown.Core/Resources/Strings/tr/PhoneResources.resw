@@ -355,7 +355,7 @@
     <value>Adresi, kullanıcı adını ve parolayı (S3 için bucket'ı da) doldurun.</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Bu klasörde başka bir bilgisayardan veya uygulamadan gelen bir telefon gelen kutusu zaten var. Onu değiştirmek için yeniden Kaydet ve kullan'ı seçin: ona eklenen telefonlar artık almaz.</value>
+    <value>Bu klasörde zaten başka bir bilgisayarın ya da uygulamanın telefon gelen kutusu var. “Kaydet ve kullan”ı yeniden seçmek onu devralır: orada eklenen telefonlar o bilgisayardan artık almaz ve burada yeniden eklenmeleri gerekir. İkisini de korumak için bu bilgisayara başka bir klasör seçin.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Bu değişiklikten sonra şimdiye kadar eklenen telefonların yeniden eklenmesi gerekir. Devam etmek için yeniden Kaydet ve kullan'ı seçin.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Durduruldu: sınanmadı.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ altında doğrudan oluşturulan her klasör ayrı bir eşitleme klasörü olur. Bunu var olan bir eşitleme klasörünün içine koyun, örneğin 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Bu klasör depolamada yok: {0}. Önce orada oluşturun ya da şimdi oluşturmak için “Klasör oluştur”u seçin (Jianguoyun'da /dav/ altında doğrudan oluşturulan klasör yeni bir eşitleme klasörü olur).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Klasör oluştur</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Denetim {0} adımında durdu: {1}</value>
   </data>
 </root>

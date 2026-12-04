@@ -34,12 +34,14 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <TextBlock Grid.Row="0" Text="{u:LocaleString Key=ImageUpload.WebDav.Folder}" VerticalAlignment="Center"/>
                 <TextBox x:Name="FolderBox" Grid.Row="0" Grid.Column="1" PlaceholderText="images/${year}/${month}" Text="{x:Bind WebDavConfigModel.UploadPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <TextBlock Grid.Row="1" Text="{u:LocaleString Key=ImageUpload.S3.PublicUrl}" VerticalAlignment="Center"/>
-                <TextBox x:Name="PublicUrlBox" Grid.Row="1" Grid.Column="1" PlaceholderText="https://img.example.com" Text="{x:Bind WebDavConfigModel.ExternalURL, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                <TextBlock x:Name="PublicUrlHelp" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Opacity="0.8" Text="{u:LocaleString Key=ImageUpload.WebDav.PublicUrlHelp}"/>
+                <TextBlock x:Name="JianguoyunHint" Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" Opacity="0.8" Visibility="Collapsed"/>
+                <TextBlock Grid.Row="2" Text="{u:LocaleString Key=ImageUpload.S3.PublicUrl}" VerticalAlignment="Center"/>
+                <TextBox x:Name="PublicUrlBox" Grid.Row="2" Grid.Column="1" PlaceholderText="https://img.example.com" Text="{x:Bind WebDavConfigModel.ExternalURL, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock x:Name="PublicUrlHelp" Grid.Row="3" Grid.Column="1" TextWrapping="Wrap" Opacity="0.8" Text="{u:LocaleString Key=ImageUpload.WebDav.PublicUrlHelp}"/>
             </Grid>
         </controls:NormalSettingItem>
 

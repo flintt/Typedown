@@ -355,7 +355,7 @@
     <value>Hãy điền địa chỉ, tên người dùng và mật khẩu (và bucket nếu dùng S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Thư mục này đã có một hộp thư điện thoại, từ một máy tính hoặc ứng dụng khác. Chọn Lưu và dùng lần nữa để thay thế nó: các điện thoại đã thêm vào đó sẽ không nhận được nữa.</value>
+    <value>Thư mục này đã chứa hộp thư điện thoại của một PC hoặc ứng dụng khác. Chọn lại “Lưu và dùng” sẽ tiếp quản nó: các điện thoại đã thêm ở đó sẽ không nhận từ PC kia nữa và phải được thêm lại ở đây. Để giữ cả hai, hãy chọn thư mục khác cho PC này.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Sau thay đổi này, các điện thoại đã thêm đến nay phải được thêm lại. Chọn Lưu và dùng lần nữa để tiếp tục.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Đã dừng: chưa kiểm tra.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: mỗi thư mục ngay dưới /dav/ trở thành một thư mục đồng bộ riêng. Hãy đặt thư mục này bên trong một thư mục đồng bộ có sẵn, ví dụ 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Thư mục này không có trên bộ lưu trữ: {0}. Hãy tạo nó ở đó trước, hoặc chọn “Tạo thư mục” để tạo ngay (trên Jianguoyun, thư mục ngay dưới /dav/ trở thành thư mục đồng bộ mới).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Tạo thư mục</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Việc kiểm tra dừng ở bước {0}: {1}</value>
   </data>
 </root>

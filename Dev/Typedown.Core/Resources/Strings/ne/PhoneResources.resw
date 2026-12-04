@@ -355,7 +355,7 @@
     <value>ठेगाना, प्रयोगकर्ता नाम र पासवर्ड भर्नुहोस् (S3 का लागि बकेट पनि)।</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>यो फोल्डरमा अर्को पीसी वा एपको फोन इनबक्स पहिले नै छ। त्यसलाई बदल्न फेरि ‘सेभ गरेर प्रयोग गर्नुहोस्’ छान्नुहोस्: त्यसमा थपिएका फोनहरूले पाउन छोड्नेछन्।</value>
+    <value>यो फोल्डरमा पहिल्यै अर्को PC वा एपको फोन इनबक्स छ। फेरि "सुरक्षित गरेर प्रयोग गर्नुहोस्" छान्दा यो लिइन्छ: त्यहाँ थपिएका फोनहरूले त्यो PC बाट अब पाउने छैनन् र यहाँ फेरि थप्नुपर्छ। दुवै राख्न यो PC का लागि अर्को फोल्डर छान्नुहोस्।</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>यो परिवर्तनपछि अहिलेसम्म थपिएका फोनहरू फेरि थप्नुपर्छ। अगाडि बढ्न फेरि ‘सेभ गरेर प्रयोग गर्नुहोस्’ छान्नुहोस्।</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>रोकियो: परीक्षण भएन।</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ को ठीक मुनिको हरेक फोल्डर छुट्टै सिंक फोल्डर बन्छ। यसलाई कुनै भइरहेको सिंक फोल्डरभित्र राख्नुहोस्, जस्तै 我的坚果云/ (My Nutstore)।</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>यो फोल्डर भण्डारणमा छैन: {0}। पहिले त्यहाँ बनाउनुहोस्, वा अहिले बनाउन "फोल्डर बनाउनुहोस्" छान्नुहोस् (Jianguoyun मा /dav/ को ठीक मुनिको फोल्डर नयाँ सिंक फोल्डर बन्छ)।</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>फोल्डर बनाउनुहोस्</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>जाँच {0} मा रोकियो: {1}</value>
   </data>
 </root>

@@ -74,23 +74,38 @@ public sealed class WebDavClient : StorageClient
 
     public override Task Put(string path, byte[] data, CancellationToken ct = default) => Put(path, data, "application/octet-stream", ct);
 
-    public override async Task Put(string path, byte[] data, string contentType, CancellationToken ct = default)
+    public override async Task Put(string path, byte[] data, string contentType, CancellationToken ct = default) =>
+        await PutAs(path, data, contentType, false, ct);
+
+    public override async Task<bool> PutNew(string path, byte[] data, string contentType, CancellationToken ct = default)
     {
-        var status = await PutOnce(path, data, contentType, ct);
+        var status = await PutAs(path, data, contentType, true, ct);
+        if (status == HttpStatusCode.PreconditionFailed) return false;
+        // A server that does not take the condition: written plainly.
+        if (status is HttpStatusCode.NotImplemented or HttpStatusCode.BadRequest) await PutAs(path, data, contentType, false, ct);
+        return true;
+    }
+
+    async Task<HttpStatusCode> PutAs(string path, byte[] data, string contentType, bool onlyNew, CancellationToken ct)
+    {
+        var status = await PutOnce(path, data, contentType, onlyNew, ct);
         // The folder it goes in is not there (409; some servers say 404 or 403): made, and the file written again.
         if (status is HttpStatusCode.Conflict or HttpStatusCode.NotFound or HttpStatusCode.Forbidden && (path.Contains('/') || Connection.Folder.Length > 0))
         {
             await CreateFolder(path[..(path.LastIndexOf('/') + 1)], ct);
-            status = await PutOnce(path, data, contentType, ct);
+            status = await PutOnce(path, data, contentType, onlyNew, ct);
         }
+        if (onlyNew && status is HttpStatusCode.PreconditionFailed or HttpStatusCode.NotImplemented or HttpStatusCode.BadRequest) return status;
         if ((int)status is < 200 or > 299) throw Failure(status, "writing " + Shown(path));
+        return status;
     }
 
-    async Task<HttpStatusCode> PutOnce(string path, byte[] data, string contentType, CancellationToken ct)
+    async Task<HttpStatusCode> PutOnce(string path, byte[] data, string contentType, bool onlyNew, CancellationToken ct)
     {
         var content = new ByteArrayContent(data);
         content.Headers.ContentType = new MediaTypeHeaderValue(contentType);
         using var request = Request(HttpMethod.Put, path, content);
+        if (onlyNew) request.Headers.TryAddWithoutValidation("If-None-Match", "*");
         using var response = await SendAsync(request, ct);
         return response.StatusCode;
     }

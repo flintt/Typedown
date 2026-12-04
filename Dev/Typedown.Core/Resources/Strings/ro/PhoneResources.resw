@@ -355,7 +355,7 @@
     <value>Completează adresa, numele de utilizator și parola (și bucketul, pentru S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Acest folder conține deja o căsuță pentru telefoane, de la alt PC sau altă aplicație. Alege din nou Salvează și folosește pentru a o înlocui: telefoanele adăugate la ea nu vor mai primi nimic.</value>
+    <value>Acest folder conține deja căsuța pentru telefoane a altui PC sau a altei aplicații. Alegerea din nou a „Salvează și folosește” o preia: telefoanele adăugate acolo nu mai primesc de la acel PC și trebuie adăugate din nou aici. Ca să le păstrați pe amândouă, alegeți alt folder pentru acest PC.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Telefoanele adăugate până acum trebuie adăugate din nou după această schimbare. Alege din nou Salvează și folosește pentru a continua.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Oprit: netestat.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: fiecare folder aflat direct sub /dav/ devine un folder de sincronizare separat. Puneți-l pe acesta într-un folder de sincronizare existent, de exemplu 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Acest folder nu există în stocare: {0}. Creați-l mai întâi acolo sau alegeți „Creează folder” ca să-l creați acum (pe Jianguoyun, un folder aflat direct sub /dav/ devine un nou folder de sincronizare).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Creează folder</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Verificarea s-a oprit la {0}: {1}</value>
   </data>
 </root>

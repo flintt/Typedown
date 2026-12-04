@@ -355,7 +355,7 @@
     <value>Vul het adres, de gebruikersnaam en het wachtwoord in (en voor S3 de bucket).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Deze map bevat al een telefooninbox, van een andere pc of app. Kies nogmaals ‘Opslaan en gebruiken’ om die te vervangen: de telefoons die eraan zijn toegevoegd, ontvangen dan niets meer.</value>
+    <value>Deze map bevat al het telefoon-postvak van een andere pc of app. Nogmaals ‘Opslaan en gebruiken’ neemt het over: de telefoons die daar zijn toegevoegd ontvangen niets meer van die pc en moeten hier opnieuw worden toegevoegd. Wil je beide houden, kies dan een andere map voor deze pc.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>De tot nu toe toegevoegde telefoons moeten na deze wijziging opnieuw worden toegevoegd. Kies nogmaals ‘Opslaan en gebruiken’ om door te gaan.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Gestopt: niet getest.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: elke map direct onder /dav/ wordt een eigen synchronisatiemap. Zet deze in een bestaande synchronisatiemap, bijvoorbeeld 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Deze map staat niet op de opslag: {0}. Maak hem daar eerst aan, of kies ‘Map maken’ om hem nu te maken (bij Jianguoyun wordt een map direct onder /dav/ een nieuwe synchronisatiemap).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Map maken</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>De controle stopte bij {0}: {1}</value>
   </data>
 </root>

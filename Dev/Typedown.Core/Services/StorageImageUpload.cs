@@ -22,6 +22,8 @@ namespace Typedown.Core.Services
         /// The picture into the bucket through the saved S3 connection, as the S3 upload with its own fields puts it
         /// (<see cref="S3Uploader"/>): the same key (the folder, the file's name with 8 hex digits of its SHA-256), the
         /// same content type, the same address back (the public URL and the key, or the object's address at the endpoint).
+        /// Written only where nothing of the name is (If-None-Match: *): the name carries the picture's hash, so one there
+        /// is the same picture, and another PC's picture of the same name is never written over.
         /// Throws <see cref="StorageException"/> saying what failed; a server that said 503 or 429 is left alone for the
         /// time it asked (<see cref="StorageClient"/>'s back-off).
         /// </summary>
@@ -31,7 +33,7 @@ namespace Typedown.Core.Services
             var content = await File.ReadAllBytesAsync(filePath, ct).ConfigureAwait(false);
             var key = S3Uploader.KeyFor(new S3Uploader.Target { KeyPrefix = folder }, Path.GetFileName(filePath), content);
             var at = new StorageLocation("", bucket, "").On(connection with { Kind = StorageKind.S3 });
-            await new S3Client(http, at).Put(key, content, S3Uploader.ContentType(filePath), ct).ConfigureAwait(false);
+            await new S3Client(http, at).PutNew(key, content, S3Uploader.ContentType(filePath), ct).ConfigureAwait(false);
             return S3Uploader.PublicUrl(new S3Uploader.Target { Endpoint = at.Url, Bucket = at.Bucket, PathStyle = at.PathStyle, PublicBaseUrl = publicBaseUrl ?? "" }, key);
         }
 
@@ -49,7 +51,7 @@ namespace Typedown.Core.Services
             var content = await File.ReadAllBytesAsync(filePath, ct).ConfigureAwait(false);
             var path = S3Uploader.KeyFor(new S3Uploader.Target { KeyPrefix = folder }, Path.GetFileName(filePath), content);
             var at = new StorageLocation("", "", "").On(connection with { Kind = StorageKind.WebDav });
-            await new WebDavClient(http, at).Put(path, content, S3Uploader.ContentType(filePath), ct).ConfigureAwait(false);
+            await new WebDavClient(http, at).PutNew(path, content, S3Uploader.ContentType(filePath), ct).ConfigureAwait(false);
             return PublicUrl(publicBaseUrl, path);
         }
 

@@ -355,7 +355,7 @@
     <value>Plotëso adresën, emrin e përdoruesit dhe fjalëkalimin (dhe kovën për S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Kjo dosje ka tashmë një kuti hyrëse për telefonat, nga një PC ose aplikacion tjetër. Zgjidh sërish Ruaj dhe përdor për ta zëvendësuar: telefonat e shtuar në të nuk do të marrin më.</value>
+    <value>Kjo dosje përmban tashmë kutinë hyrëse të telefonave të një kompjuteri ose aplikacioni tjetër. Zgjedhja sërish e “Ruaj dhe përdor” e merr përsipër: telefonat e shtuar atje nuk marrin më nga ai kompjuter dhe duhen shtuar sërish këtu. Për t’i mbajtur të dyja, zgjidhni një dosje tjetër për këtë kompjuter.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Telefonat e shtuar deri tani duhen shtuar sërish pas këtij ndryshimi. Zgjidh sërish Ruaj dhe përdor për të vazhduar.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>U ndal: nuk u testua.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: çdo dosje drejtpërdrejt nën /dav/ bëhet dosje sinkronizimi më vete. Vendoseni këtë brenda një dosjeje sinkronizimi ekzistuese, p.sh. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Kjo dosje nuk është në hapësirën ruajtëse: {0}. Krijojeni fillimisht atje, ose zgjidhni “Krijo dosje” për ta krijuar tani (në Jianguoyun, një dosje drejtpërdrejt nën /dav/ bëhet dosje e re sinkronizimi).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Krijo dosje</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Kontrolli u ndal te {0}: {1}</value>
   </data>
 </root>

@@ -516,15 +516,30 @@ namespace Typedown.Mobile
             var owned = false;
             try
             {
-                try { owned = mutex.WaitOne(TimeSpan.FromSeconds(10)); }
+                // A window's thread waits a moment at most (a copy of the app hung while holding it once kept the File menu
+                // from opening, 2026-12-04, hp); other threads up to 10 s.
+                var onUi = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread() != null;
+                var wait = onUi ? TimeSpan.FromMilliseconds(500) : TimeSpan.FromSeconds(10);
+                try { owned = mutex.WaitOne(wait); }
                 catch (AbandonedMutexException) { owned = true; }
-                if (!owned) Log.WriteLocal("PhoneReading", "state file: not locked after 10 s, going on without the lock");
+                if (!owned) Log.WriteLocal("PhoneReading", $"state file: not locked after {wait.TotalSeconds} s{(onUi ? " (a window's thread)" : "")}, going on without the lock");
                 return action();
             }
             finally
             {
                 if (owned) mutex.ReleaseMutex();
             }
+        }
+
+        /// <summary>
+        /// The state as it is on disk, without the lock: it is only ever replaced whole (written beside and moved over), so
+        /// a read never sees half of one. What only reads it - the menus, the status bar, a dialog's first look - waits on
+        /// nothing (2026-12-04, hp: "Application Hang" with the File menu opening).
+        /// </summary>
+        private static JsonObject ReadStateQuietly()
+        {
+            try { return File.Exists(StatePath) ? JsonNode.Parse(File.ReadAllText(StatePath)) as JsonObject : null; }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException) { return null; }
         }
 
         // With the lock held. A file that is not a JSON object is put aside as .bad (to look at later) and counts as none.
@@ -620,7 +635,7 @@ namespace Typedown.Mobile
         /// rebuilt from the credential locker when the file is gone; a new inbox only when there is none at all.</summary>
         private static async Task<Inbox> LoadInboxAsync()
         {
-            var state = WithStateLock(ReadState);
+            var state = ReadStateQuietly();
             if (Str(state?["inbox"]) == null) state = RecoverState();
             if (state == null) return await OpenInboxAsync();
             var id = Str(state["inbox"]);
@@ -915,7 +930,7 @@ namespace Typedown.Mobile
             var relay = inbox.Own == null ? new RelayClient(http, new Uri(inbox.Url)) : null;
             // The phones are asked for separately only when this PC knows of none (the first send, or after the last
             // was removed): otherwise the upload's answer lists them (a request less per document, S2b).
-            var knownPhones = WithStateLock(() => ReadState()?["phones"] as JsonArray)?.Count ?? 0;
+            var knownPhones = (ReadStateQuietly()?["phones"] as JsonArray)?.Count ?? 0;
             if (knownPhones == 0)
             {
                 var devices = await DevicesOf(inbox);
@@ -932,7 +947,7 @@ namespace Typedown.Mobile
             // The document's id follows the file (R32), read from the state as it is now.
             var docKey = filePath?.ToLowerInvariant();
             var known = docKey != null
-                ? WithStateLock(() => (ReadState()?["docs"] as JsonObject)?[docKey]?.DeepClone() as JsonObject)
+                ? (ReadStateQuietly()?["docs"] as JsonObject)?[docKey]?.DeepClone() as JsonObject
                 : untitled.GetValue((object)app.FileViewModel?.TabsViewModel?.ActiveTab ?? (object)app.FileViewModel ?? app,
                     _ => new JsonObject { ["doc"] = Ids.ToText(Ids.New()) });
             var doc = Str(known?["doc"]) ?? Ids.ToText(Ids.New());

@@ -48,11 +48,11 @@ namespace Typedown.Mobile
 
         /// <summary>Whether the inbox this install has is on own storage (the state file says so).</summary>
         private static bool OwnStorageState() =>
-            WithStateLock(() => ReadState() is { } state && Str(state["t"]) is "webdav" or "s3");
+            ReadStateQuietly() is { } state && Str(state["t"]) is "webdav" or "s3";
 
         private static string OwnStorageDescription()
         {
-            var state = WithStateLock(ReadState);
+            var state = ReadStateQuietly();
             return state == null ? "" : OwnStorageDescriptionUnlocked(state);
         }
 
@@ -128,7 +128,7 @@ namespace Typedown.Mobile
         /// <summary>Start over on own storage (with the lock held): a new inbox in the same folder; false on the relay.</summary>
         private static async Task<bool> StartOverOwnAsync()
         {
-            var state = WithStateLock(ReadState);
+            var state = ReadStateQuietly();
             if (Str(state?["t"]) is not ("webdav" or "s3")) return false;
             var s = Str(state["inbox"]) is { } id ? ReadSecrets(id) : null;
             var connectionId = Str(s?.Own?["connection"]) ?? Str(state["connection"]);
@@ -232,6 +232,11 @@ namespace Typedown.Mobile
 
         private static string ExplainStorage(StorageException e) => CloudStorageEditor.Explain(e);
 
+        /// <summary>A folder of this PC's and install's own under "&lt;brand&gt; Inbox/" (StorageInbox.DefaultFolder): two PCs or
+        /// installs on one account each get theirs, rather than the second taking the first's inbox over.</summary>
+        private static string DefaultInboxFolder() => StorageInbox.DefaultFolder(Typedown.Automation.Brand.Name, Environment.MachineName,
+            Typedown.Core.Config.IsAutomationTestHost ? "test" : Typedown.Core.Config.IsPackaged ? null : "exe");
+
         // ------------------------------------------------------------------------------------------ the storage dialog
 
 #if AUTOMATION_TEST_HOST
@@ -286,7 +291,7 @@ namespace Typedown.Mobile
         /// </summary>
         private static async Task<bool> WhereDialogAsync(AppViewModel app)
         {
-            var state = WithStateLock(ReadState);
+            var state = ReadStateQuietly();
             var isOwn = Str(state?["t"]) is "webdav" or "s3";
             JsonObject currentOwn = null;
             StorageLocation currentLocation = null;
@@ -340,7 +345,7 @@ namespace Typedown.Mobile
                 return box;
             }
             var bucket = Field(F("storageBucket"), "PhoneStorageBucket", currentLocation?.Bucket);
-            var folder = Field(F("whereFolder"), "PhoneStorageFolder", currentLocation?.Folder ?? Typedown.Automation.Brand.Name + " Inbox/");
+            var folder = Field(F("whereFolder"), "PhoneStorageFolder", currentLocation?.Folder ?? DefaultInboxFolder());
             var phoneOwn = PhoneCredentials(currentOwn);
             var phoneCreds = new CheckBox { Content = F("storagePhoneCreds"), IsChecked = phoneOwn != null };
             AutomationProperties.SetAutomationId(phoneCreds, "PhoneStoragePhoneCreds");
@@ -348,7 +353,10 @@ namespace Typedown.Mobile
             var phoneSecret = new PasswordBox { Header = F("storagePhoneSecret"), Password = phoneOwn?.Item2 ?? "" };
             AutomationProperties.SetAutomationId(phoneSecret, "PhoneStoragePhoneSecret");
             AutomationProperties.SetName(phoneSecret, F("storagePhoneSecret"));
-            foreach (var e in new UIElement[] { bucket, folder, phoneCreds, phoneUser, phoneSecret }) locationPanel.Children.Add(e);
+            // Jianguoyun: a folder at the top of /dav/ becomes a new sync folder (the user, 2026-12-04).
+            var jianguoyun = new TextBlock { Text = F("storageJianguoyunFolder"), TextWrapping = TextWrapping.Wrap, Opacity = 0.8, FontSize = 12, Visibility = Visibility.Collapsed };
+            AutomationProperties.SetAutomationId(jianguoyun, "PhoneStorageJianguoyunHint");
+            foreach (var e in new UIElement[] { bucket, folder, jianguoyun, phoneCreds, phoneUser, phoneSecret }) locationPanel.Children.Add(e);
             panel.Children.Add(locationPanel);
             var result = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
             AutomationProperties.SetAutomationId(result, "PhoneStorageResult");
@@ -361,7 +369,9 @@ namespace Typedown.Mobile
                 locationPanel.Visibility = chosen != null ? Visibility.Visible : Visibility.Collapsed;
                 bucket.Visibility = chosen?.Connection.Kind == StorageKind.S3 ? Visibility.Visible : Visibility.Collapsed;
                 phoneUser.Visibility = phoneSecret.Visibility = phoneCreds.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+                jianguoyun.Visibility = chosen != null && CloudStorageEditor.NeedsJianguoyunHint(chosen.Connection, folder.Text) ? Visibility.Visible : Visibility.Collapsed;
             }
+            folder.TextChanged += (_, _) => Follow();
             relay.Checked += (_, _) => Follow();
             foreach (var (button, _) in options) button.Checked += (_, _) => Follow();
             phoneCreds.Checked += (_, _) => Follow();

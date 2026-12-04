@@ -355,7 +355,7 @@
     <value>ঠিকানা, ব্যবহারকারীর নাম ও পাসওয়ার্ড পূরণ করুন (আর S3-এর জন্য বাকেটও)।</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>এই ফোল্ডারে আগে থেকেই অন্য কোনো পিসি বা অ্যাপের একটি ফোন ইনবক্স আছে। সেটি বদলাতে আবার সংরক্ষণ করে ব্যবহার করুন বেছে নিন: তাতে যোগ করা ফোনগুলো আর কিছু পাবে না।</value>
+    <value>এই ফোল্ডারে ইতিমধ্যে অন্য পিসি বা অ্যাপের ফোন ইনবক্স আছে। আবার "সেভ করে ব্যবহার করুন" বেছে নিলে এটি নিয়ে নেবে: সেখানে যোগ করা ফোনগুলো ওই পিসি থেকে আর পাবে না এবং এখানে আবার যোগ করতে হবে। দুটোই রাখতে এই পিসির জন্য অন্য ফোল্ডার বেছে নিন।</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>এই পরিবর্তনের পরে এখন পর্যন্ত যোগ করা ফোনগুলো আবার যোগ করতে হবে। চালিয়ে যেতে আবার সংরক্ষণ করে ব্যবহার করুন বেছে নিন।</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>থামানো হয়েছে: পরীক্ষা হয়নি।</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/-এর ঠিক নিচের প্রতিটি ফোল্ডার আলাদা সিঙ্ক ফোল্ডার হয়ে যায়। এটিকে কোনো বিদ্যমান সিঙ্ক ফোল্ডারের ভেতরে রাখুন, যেমন 我的坚果云/ (My Nutstore)।</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>এই ফোল্ডারটি স্টোরেজে নেই: {0}। আগে সেখানে তৈরি করুন, বা এখনই তৈরি করতে "ফোল্ডার তৈরি করুন" বেছে নিন (Jianguoyun-এ /dav/-এর ঠিক নিচের ফোল্ডার নতুন সিঙ্ক ফোল্ডার হয়)।</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ফোল্ডার তৈরি করুন</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>পরীক্ষা {0}-এ থেমেছে: {1}</value>
   </data>
 </root>

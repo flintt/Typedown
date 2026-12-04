@@ -355,7 +355,7 @@
     <value>Unesite adresu, korisničko ime i lozinku (i spremnik za S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Ovaj folder već sadrži prijemno sanduče za telefone, s drugog računara ili aplikacije. Ponovo odaberite Sačuvaj i koristi da ga zamijenite: telefoni dodani u njega prestaju primati.</value>
+    <value>Ovaj folder već sadrži prijemno sanduče telefona drugog računara ili aplikacije. Ponovni odabir „Sačuvaj i koristi“ ga preuzima: telefoni dodani tamo prestaju primati od tog računara i moraju se ovdje ponovo dodati. Da zadržite oba, odaberite drugi folder za ovaj računar.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Dosad dodane telefone nakon ove promjene treba ponovo dodati. Ponovo odaberite Sačuvaj i koristi da nastavite.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Zaustavljeno: nije testirano.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: svaki folder direktno ispod /dav/ postaje zaseban folder za sinhronizaciju. Stavite ovaj u postojeći folder za sinhronizaciju, npr. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Ovog foldera nema na pohrani: {0}. Prvo ga napravite tamo ili odaberite „Napravi folder“ da ga napravite sada (na Jianguoyunu folder direktno ispod /dav/ postaje novi folder za sinhronizaciju).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Napravi folder</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Provjera je stala kod {0}: {1}</value>
   </data>
 </root>

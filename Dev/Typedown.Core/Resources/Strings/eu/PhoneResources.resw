@@ -355,7 +355,7 @@
     <value>Bete helbidea, erabiltzaile-izena eta pasahitza (eta bucketa S3rako).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Karpeta honek badu jada telefonoentzako sarrera-ontzi bat, beste PC edo aplikazio batekoa. Ordezteko, aukeratu berriro Gorde eta erabili: hartan gehitutako telefonoek ez dute gehiago jasoko.</value>
+    <value>Karpeta honek dagoeneko beste ordenagailu edo aplikazio baten telefono-sarrera-ontzia du. «Gorde eta erabili» berriro aukeratzeak bere gain hartzen du: han gehitutako telefonoek ez dute gehiago ordenagailu horretatik jasoko, eta hemen berriro gehitu behar dira. Biak gordetzeko, aukeratu beste karpeta bat ordenagailu honentzat.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Orain arte gehitutako telefonoak berriro gehitu behar dira aldaketa honen ondoren. Jarraitzeko, aukeratu berriro Gorde eta erabili.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Geldituta: probatu gabe.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/-en zuzenean dagoen karpeta bakoitza sinkronizazio-karpeta bereizi bihurtzen da. Jarri hau lehendik dagoen sinkronizazio-karpeta baten barruan, adibidez 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Karpeta hau ez dago biltegiratzean: {0}. Sortu lehenengo bertan, edo aukeratu «Sortu karpeta» orain sortzeko (Jianguoyun-en /dav/-en zuzenean dagoen karpeta sinkronizazio-karpeta berri bihurtzen da).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Sortu karpeta</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Egiaztapena {0} urratsean gelditu da: {1}</value>
   </data>
 </root>

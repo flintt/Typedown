@@ -355,7 +355,7 @@
     <value>Fill in the address, the user name and the password (and the bucket for S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>This folder already holds a phone inbox, from another PC or app. Choose Save and use again to replace it: the phones added to it stop receiving.</value>
+    <value>This folder already holds the phone inbox of another PC or app. Choosing Save and use again takes it over: the phones added there stop receiving from that PC and must be added again here. To keep both, choose another folder for this PC.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>The phones added so far must be added again after this change. Choose Save and use again to go on.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Stopped: not tested.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: each folder directly under /dav/ becomes a sync folder of its own. Put this one inside an existing sync folder, for example 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>This folder is not on the storage: {0}. Create it there first, or choose Create folder to make it now (on Jianguoyun, a folder directly under /dav/ becomes a new sync folder).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Create folder</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>The check stopped at {0}: {1}</value>
   </data>
 </root>

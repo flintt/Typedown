@@ -355,7 +355,7 @@
     <value>Ilagay ang address, ang username at ang password (at ang bucket para sa S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>May inbox na ng telepono ang folder na ito, mula sa ibang PC o app. Piliin ulit ang I-save at gamitin para palitan ito: hihinto sa pagtanggap ang mga teleponong idinagdag doon.</value>
+    <value>May phone inbox na ng ibang PC o app ang folder na ito. Kapag pinili muli ang “I-save at gamitin”, aagawin ito: ang mga teleponong idinagdag doon ay hindi na makakatanggap mula sa PC na iyon at kailangang idagdag muli rito. Para mapanatili ang dalawa, pumili ng ibang folder para sa PC na ito.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Kailangang idagdag ulit ang mga teleponong naidagdag na pagkatapos ng pagbabagong ito. Piliin ulit ang I-save at gamitin para magpatuloy.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Inihinto: hindi nasubukan.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: bawat folder na direktang nasa ilalim ng /dav/ ay nagiging sariling sync folder. Ilagay ito sa loob ng isang umiiral na sync folder, halimbawa 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Wala ang folder na ito sa storage: {0}. Gawin muna ito roon, o piliin ang “Gumawa ng folder” para gawin ito ngayon (sa Jianguoyun, nagiging bagong sync folder ang folder na direktang nasa ilalim ng /dav/).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Gumawa ng folder</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Huminto ang pagsusuri sa {0}: {1}</value>
   </data>
 </root>

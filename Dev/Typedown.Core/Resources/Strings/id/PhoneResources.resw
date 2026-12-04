@@ -355,7 +355,7 @@
     <value>Isi alamat, nama pengguna, dan kata sandi (serta bucket untuk S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Folder ini sudah berisi kotak masuk ponsel dari PC atau aplikasi lain. Pilih “Simpan dan gunakan” lagi untuk menggantinya: ponsel yang ditambahkan ke sana tidak akan menerima apa pun lagi.</value>
+    <value>Folder ini sudah berisi kotak masuk ponsel dari PC atau aplikasi lain. Memilih "Simpan dan gunakan" lagi akan mengambil alihnya: ponsel yang ditambahkan di sana tidak lagi menerima dari PC itu dan harus ditambahkan lagi di sini. Untuk mempertahankan keduanya, pilih folder lain untuk PC ini.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Setelah perubahan ini, ponsel yang sudah ditambahkan harus ditambahkan lagi. Pilih “Simpan dan gunakan” lagi untuk melanjutkan.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Dihentikan: tidak diuji.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: setiap folder langsung di bawah /dav/ menjadi folder sinkronisasi tersendiri. Letakkan yang ini di dalam folder sinkronisasi yang sudah ada, misalnya 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Folder ini tidak ada di penyimpanan: {0}. Buat dulu di sana, atau pilih "Buat folder" untuk membuatnya sekarang (di Jianguoyun, folder langsung di bawah /dav/ menjadi folder sinkronisasi baru).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Buat folder</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Pemeriksaan berhenti di {0}: {1}</value>
   </data>
 </root>

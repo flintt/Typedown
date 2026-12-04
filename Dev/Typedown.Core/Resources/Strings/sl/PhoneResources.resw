@@ -355,7 +355,7 @@
     <value>Izpolnite naslov, uporabniško ime in geslo (za S3 pa še vedro).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Ta mapa že vsebuje nabiralnik za telefone iz drugega računalnika ali aplikacije. Znova izberite Shrani in uporabi, da ga zamenjate: telefoni, dodani vanj, ne bodo več prejemali.</value>
+    <value>Ta mapa že vsebuje prejeto pošto telefonov drugega računalnika ali aplikacije. Ponovna izbira »Shrani in uporabi« jo prevzame: telefoni, dodani tam, od tistega računalnika ne prejemajo več in jih je treba tukaj dodati znova. Če želite obdržati oboje, za ta računalnik izberite drugo mapo.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Doslej dodane telefone je treba po tej spremembi dodati znova. Za nadaljevanje znova izberite Shrani in uporabi.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Ustavljeno: ni preizkušeno.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: vsaka mapa neposredno pod /dav/ postane samostojna sinhronizacijska mapa. To postavite v obstoječo sinhronizacijsko mapo, npr. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Te mape ni v shrambi: {0}. Najprej jo ustvarite tam ali izberite »Ustvari mapo«, da jo ustvarite zdaj (na Jianguoyun mapa neposredno pod /dav/ postane nova sinhronizacijska mapa).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Ustvari mapo</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Preverjanje se je ustavilo pri {0}: {1}</value>
   </data>
 </root>

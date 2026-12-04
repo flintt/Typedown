@@ -355,7 +355,7 @@
     <value>સરનામું, વપરાશકર્તા નામ અને પાસવર્ડ ભરો (અને S3 માટે બકેટ).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>આ ફોલ્ડરમાં બીજા PC કે ઍપનું ફોન ઇનબૉક્સ પહેલેથી છે. તેને બદલવા માટે ફરીથી સાચવો અને વાપરો પસંદ કરો: તેમાં ઉમેરાયેલા ફોનને મળવાનું બંધ થશે.</value>
+    <value>આ ફોલ્ડરમાં પહેલેથી બીજા PC અથવા એપનું ફોન ઇનબૉક્સ છે. ફરી "સાચવો અને વાપરો" પસંદ કરવાથી તે લઈ લેવાશે: ત્યાં ઉમેરેલા ફોન તે PC પાસેથી હવે નહીં મેળવે અને અહીં ફરી ઉમેરવા પડશે. બંને રાખવા આ PC માટે બીજું ફોલ્ડર પસંદ કરો.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>આ ફેરફાર પછી અત્યાર સુધી ઉમેરાયેલા ફોન ફરીથી ઉમેરવા પડશે. આગળ વધવા માટે ફરીથી સાચવો અને વાપરો પસંદ કરો.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>રોક્યું: પરીક્ષણ થયું નથી.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ ની સીધી નીચેનું દરેક ફોલ્ડર પોતાનું અલગ સિંક ફોલ્ડર બને છે. આને હાલના સિંક ફોલ્ડરની અંદર મૂકો, ઉદાહરણ તરીકે 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>આ ફોલ્ડર સ્ટોરેજ પર નથી: {0}. પહેલાં ત્યાં બનાવો, અથવા હમણાં બનાવવા "ફોલ્ડર બનાવો" પસંદ કરો (Jianguoyun પર /dav/ ની સીધી નીચેનું ફોલ્ડર નવું સિંક ફોલ્ડર બને છે).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ફોલ્ડર બનાવો</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>તપાસ {0} પર અટકી: {1}</value>
   </data>
 </root>

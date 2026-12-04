@@ -355,7 +355,7 @@
     <value>アドレス、ユーザー名、パスワード（S3 の場合はバケットも）を入力してください。</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>このフォルダーには、別の PC またはアプリの受信箱がすでにあります。置き換えるにはもう一度「保存して使用」を選んでください。その受信箱に追加されたスマートフォンは受信できなくなります。</value>
+    <value>このフォルダーには別の PC かアプリの受信トレイがあります。もう一度 [保存して使用] を選ぶと引き継ぎます: そこで追加したスマートフォンはその PC から受け取れなくなり、ここで追加し直す必要があります。両方を残すには、この PC に別のフォルダーを選んでください。</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>この変更後は、これまでに追加したスマートフォンを追加し直す必要があります。続けるにはもう一度「保存して使用」を選んでください。</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>停止しました (テストしていません)。</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun (坚果云): /dav/ の直下に作ったフォルダーはそれぞれ新しい同期フォルダーになります。既存の同期フォルダーの中 (例: 我的坚果云/) に置いてください。</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>このフォルダーはストレージにありません: {0}。先にそこで作成するか、[フォルダーを作成] で今すぐ作成してください (Jianguoyun では /dav/ 直下のフォルダーは新しい同期フォルダーになります)。</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>フォルダーを作成</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>チェックは {0} で止まりました: {1}</value>
   </data>
 </root>

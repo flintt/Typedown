@@ -355,7 +355,7 @@
     <value>ປ້ອນທີ່ຢູ່, ຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານ (ແລະ ບັກເກັດສຳລັບ S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>ໂຟນເດີນີ້ມີກ່ອງຂາເຂົ້າໂທລະສັບຢູ່ແລ້ວ, ຈາກຄອມພິວເຕີ ຫຼື ແອັບອື່ນ. ເລືອກ ບັນທຶກ ແລະ ໃຊ້ ອີກຄັ້ງເພື່ອແທນທີ່ມັນ: ໂທລະສັບທີ່ເພີ່ມໃສ່ມັນຈະບໍ່ໄດ້ຮັບອີກ.</value>
+    <value>ໂຟນເດີນີ້ມີກ່ອງຂາເຂົ້າໂທລະສັບຂອງ PC ຫຼື ແອັບອື່ນແລ້ວ. ການເລືອກ "ບັນທຶກ ແລະ ໃຊ້" ອີກຈະຍຶດເອົາມັນ: ໂທລະສັບທີ່ເພີ່ມຢູ່ນັ້ນຈະບໍ່ໄດ້ຮັບຈາກ PC ນັ້ນອີກ ແລະ ຕ້ອງເພີ່ມໃໝ່ຢູ່ນີ້. ເພື່ອຮັກສາທັງສອງ, ໃຫ້ເລືອກໂຟນເດີອື່ນສຳລັບ PC ນີ້.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ຫຼັງຈາກການປ່ຽນແປງນີ້ ໂທລະສັບທີ່ເພີ່ມໄວ້ແລ້ວຕ້ອງເພີ່ມໃໝ່. ເລືອກ ບັນທຶກ ແລະ ໃຊ້ ອີກຄັ້ງເພື່ອດຳເນີນຕໍ່.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>ຢຸດແລ້ວ: ບໍ່ໄດ້ທົດສອບ.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: ແຕ່ລະໂຟນເດີທີ່ຢູ່ໃຕ້ /dav/ ໂດຍກົງ ຈະກາຍເປັນໂຟນເດີຊິງຄ໌ແຍກຕ່າງຫາກ. ໃຫ້ວາງອັນນີ້ໄວ້ໃນໂຟນເດີຊິງຄ໌ທີ່ມີຢູ່ແລ້ວ, ເຊັ່ນ 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>ບໍ່ມີໂຟນເດີນີ້ໃນບ່ອນເກັບຂໍ້ມູນ: {0}. ສ້າງມັນຢູ່ທີ່ນັ້ນກ່ອນ, ຫຼື ເລືອກ "ສ້າງໂຟນເດີ" ເພື່ອສ້າງດຽວນີ້ (ໃນ Jianguoyun ໂຟນເດີທີ່ຢູ່ໃຕ້ /dav/ ໂດຍກົງ ຈະກາຍເປັນໂຟນເດີຊິງຄ໌ໃໝ່).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ສ້າງໂຟນເດີ</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>ການກວດສອບຢຸດຢູ່ທີ່ {0}: {1}</value>
   </data>
 </root>

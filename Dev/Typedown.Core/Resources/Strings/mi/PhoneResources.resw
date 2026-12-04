@@ -355,7 +355,7 @@
     <value>Whakakīia te wāhitau, te ingoa kaiwhakamahi me te kupuhipa (me te pākete mō S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Kei tēnei kōpaki kē tētahi pouaka whakaurunga waea, nō tētahi atu rorohiko, taupānga rānei. Kōwhiria anō te Tiaki ka whakamahi hei whakakapi: ka mutu te whiwhi a ngā waea i tāpiritia ki reira.</value>
+    <value>Kei tēnei kōpaki kē te pouaka waea o tētahi atu rorohiko, taupānga rānei. Ki te kōwhiria anō “Tiaki ka whakamahi”, ka tangohia: ka mutu te whiwhi a ngā waea i tāpirihia ki reira i taua rorohiko, me tāpiri anō ki konei. Kia mau ai ngā mea e rua, kōwhiria tētahi atu kōpaki mō tēnei rorohiko.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Me tāpiri anō ngā waea kua tāpiritia i muri i tēnei panonitanga. Kōwhiria anō te Tiaki ka whakamahi kia haere tonu.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Kua whakamutua: kāore i whakamātauria.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: ka noho ia kōpaki kei raro tonu i /dav/ hei kōpaki tukutahi motuhake. Waiho tēnei ki roto i tētahi kōpaki tukutahi e noho ana, hei tauira 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Kāore tēnei kōpaki i te rokiroki: {0}. Waihangatia ki reira i te tuatahi, kōwhiria rānei “Waihanga kōpaki” kia waihangatia ināianei (i Jianguoyun, ka noho te kōpaki kei raro tonu i /dav/ hei kōpaki tukutahi hou).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Waihanga kōpaki</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>I mutu te arowhai i {0}: {1}</value>
   </data>
 </root>

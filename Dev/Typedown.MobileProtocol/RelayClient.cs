@@ -100,7 +100,8 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
         Tag(request);
         if (token != null) request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         prepare?.Invoke(request);
-        using var response = await http.SendAsync(request, ct);
+        // From the thread pool: the system proxy's lookup before HttpClient's first await ran on a window's UI thread.
+        using var response = await Task.Run(() => http.SendAsync(request, ct), ct);
         var body = ParseObject(await response.Content.ReadAsStringAsync(ct));
         NoteHold(uri, response, body);
         if (!response.IsSuccessStatusCode) throw Failure(response.StatusCode, body);
@@ -199,7 +200,7 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
         CheckHold(uri, HttpMethod.Get);
         using var get = new HttpRequestMessage(HttpMethod.Get, uri);
         Tag(get);
-        using var response = await http.SendAsync(get, ct);
+        using var response = await Task.Run(() => http.SendAsync(get, ct), ct);
         if (response.StatusCode == HttpStatusCode.NotFound) return null;
         if ((int)response.StatusCode == 429)
         {

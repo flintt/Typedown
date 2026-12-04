@@ -100,9 +100,10 @@ public sealed class GentleStorageTests
             var result = await client.Test();
             Assert.IsFalse(result.FolderCreated);
         }
-        Assert.IsFalse(fake.Seen.Any(s => s.StartsWith("MKCOL")), string.Join(", ", fake.Seen));
-        // PROPFIND (is it there), PUT, GET, PROPFIND (listed), DELETE: five a test.
-        Assert.AreEqual(15, fake.Seen.Count, string.Join(", ", fake.Seen));
+        // The chosen folder is not made again: only the check's own folder in it.
+        Assert.IsTrue(fake.Seen.Where(s => s.StartsWith("MKCOL")).All(s => s.Contains("/tlm-check-")), string.Join(", ", fake.Seen));
+        // PROPFIND (is it there), MKCOL (the check's folder), PUT, GET, PROPFIND (listed), DELETE (the check's folder): six a test.
+        Assert.AreEqual(18, fake.Seen.Count, string.Join(", ", fake.Seen));
     }
 
     [TestMethod]

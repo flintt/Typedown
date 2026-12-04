@@ -355,7 +355,7 @@
     <value>Vul die adres, die gebruikersnaam en die wagwoord in (en die emmer vir S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Hierdie vouer bevat reeds 'n foon-inkassie van 'n ander rekenaar of program. Kies weer Stoor en gebruik om dit te vervang: die fone wat daarby gevoeg is, sal ophou ontvang.</value>
+    <value>Hierdie vouer bevat reeds die foon-inkassie van ’n ander rekenaar of app. Kies weer Stoor en gebruik om dit oor te neem: die fone wat daar bygevoeg is, ontvang niks meer van daardie rekenaar nie en moet hier weer bygevoeg word. Om albei te hou, kies ’n ander vouer vir hierdie rekenaar.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Die fone wat tot dusver bygevoeg is, moet ná hierdie verandering weer bygevoeg word. Kies weer Stoor en gebruik om voort te gaan.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Gestop: nie getoets nie.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: elke vouer direk onder /dav/ word ’n eie sinkroniseervouer. Plaas hierdie een binne ’n bestaande sinkroniseervouer, byvoorbeeld 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Hierdie vouer is nie op die berging nie: {0}. Skep dit eers daar, of kies Skep vouer om dit nou te maak (op Jianguoyun word ’n vouer direk onder /dav/ ’n nuwe sinkroniseervouer).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Skep vouer</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Die toets het by {0} gestop: {1}</value>
   </data>
 </root>

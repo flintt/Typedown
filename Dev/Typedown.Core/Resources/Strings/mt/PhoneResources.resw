@@ -355,7 +355,7 @@
     <value>Imla l-indirizz, l-isem tal-utent u l-password (u l-barmil għal S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Dan il-folder diġà fih inbox tal-mowbajl, minn PC jew app oħra. Agħżel Issejvja u uża għal darb'oħra biex tissostitwiha: il-mowbajls miżjuda magħha jieqfu jirċievu.</value>
+    <value>Dan il-folder diġà fih il-inbox tat-telefown ta’ PC jew app oħra. Jekk terġa’ tagħżel “Issejvja u uża”, tieħdu f’idejk: it-telefowns miżjuda hemm ma jibqgħux jirċievu minn dak il-PC u jridu jiżdiedu mill-ġdid hawn. Biex iżżomm it-tnejn, agħżel folder ieħor għal dan il-PC.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Il-mowbajls miżjuda s'issa jridu jiżdiedu mill-ġdid wara din il-bidla. Agħżel Issejvja u uża għal darb'oħra biex tkompli.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Imwaqqaf: mhux ittestjat.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: kull folder direttament taħt /dav/ isir folder ta’ sinkronizzazzjoni għalih. Poġġi dan ġo folder ta’ sinkronizzazzjoni eżistenti, pereżempju 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Dan il-folder mhux fil-ħażna: {0}. Oħolqu hemm l-ewwel, jew agħżel “Oħloq folder” biex toħolqu issa (fuq Jianguoyun, folder direttament taħt /dav/ isir folder ġdid ta’ sinkronizzazzjoni).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Oħloq folder</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Il-verifika waqfet f’{0}: {1}</value>
   </data>
 </root>

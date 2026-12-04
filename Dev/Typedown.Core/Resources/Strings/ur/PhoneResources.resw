@@ -355,7 +355,7 @@
     <value>پتا، صارف نام اور پاس ورڈ بھریں (اور S3 کے لیے بکٹ بھی)۔</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>اس فولڈر میں پہلے سے کسی دوسرے PC یا ایپ کا فون ان باکس موجود ہے۔ اسے بدلنے کے لیے دوبارہ محفوظ کریں اور استعمال کریں منتخب کریں: اس میں شامل فونز کو چیزیں ملنا بند ہو جائیں گی۔</value>
+    <value>اس فولڈر میں پہلے سے کسی دوسرے PC یا ایپ کا فون ان باکس ہے۔ دوبارہ "محفوظ کریں اور استعمال کریں" منتخب کرنے سے یہ لے لیا جائے گا: وہاں شامل کیے گئے فون اس PC سے اب وصول نہیں کریں گے اور انہیں یہاں دوبارہ شامل کرنا ہوگا۔ دونوں رکھنے کے لیے اس PC کے لیے دوسرا فولڈر منتخب کریں۔</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>اس تبدیلی کے بعد اب تک شامل کیے گئے فونز کو دوبارہ شامل کرنا ہوگا۔ جاری رکھنے کے لیے دوبارہ محفوظ کریں اور استعمال کریں منتخب کریں۔</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>روک دیا: جانچ نہیں ہوئی۔</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ کے بالکل نیچے ہر فولڈر الگ سنک فولڈر بن جاتا ہے۔ اسے کسی موجودہ سنک فولڈر کے اندر رکھیں، مثلاً 我的坚果云/ (My Nutstore)۔</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>یہ فولڈر اسٹوریج پر نہیں ہے: {0}۔ پہلے وہاں بنائیں، یا ابھی بنانے کے لیے "فولڈر بنائیں" منتخب کریں (Jianguoyun پر /dav/ کے بالکل نیچے فولڈر نیا سنک فولڈر بن جاتا ہے)۔</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>فولڈر بنائیں</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>جانچ {0} پر رک گئی: {1}</value>
   </data>
 </root>

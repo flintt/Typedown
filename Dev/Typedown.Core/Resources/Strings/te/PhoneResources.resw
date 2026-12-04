@@ -355,7 +355,7 @@
     <value>చిరునామా, వినియోగదారు పేరు, పాస్‌వర్డ్ నింపండి (S3 అయితే బకెట్ కూడా).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>ఈ ఫోల్డర్‌లో ఇప్పటికే మరో PC లేదా యాప్ నుండి వచ్చిన ఫోన్ ఇన్‌బాక్స్ ఉంది. దాన్ని భర్తీ చేయడానికి మళ్లీ సేవ్ చేసి ఉపయోగించు ఎంచుకోండి: దానికి జోడించిన ఫోన్‌లు ఇకపై అందుకోవు.</value>
+    <value>ఈ ఫోల్డర్‌లో ఇప్పటికే మరో PC లేదా యాప్ ఫోన్ ఇన్‌బాక్స్ ఉంది. మళ్లీ "సేవ్ చేసి వాడు" ఎంచుకుంటే అది స్వాధీనం అవుతుంది: అక్కడ జోడించిన ఫోన్‌లు ఆ PC నుండి ఇక అందుకోవు, వాటిని ఇక్కడ మళ్లీ జోడించాలి. రెండూ ఉంచడానికి ఈ PC కి వేరే ఫోల్డర్ ఎంచుకోండి.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ఈ మార్పు తర్వాత ఇప్పటివరకు జోడించిన ఫోన్‌లను మళ్లీ జోడించాలి. కొనసాగించడానికి మళ్లీ సేవ్ చేసి ఉపయోగించు ఎంచుకోండి.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>ఆపబడింది: పరీక్షించలేదు.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ కి నేరుగా కింద ఉన్న ప్రతి ఫోల్డర్ ప్రత్యేక సింక్ ఫోల్డర్ అవుతుంది. దీన్ని ఇప్పటికే ఉన్న సింక్ ఫోల్డర్‌లో పెట్టండి, ఉదా. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>ఈ ఫోల్డర్ నిల్వలో లేదు: {0}. ముందు అక్కడ సృష్టించండి, లేదా ఇప్పుడే సృష్టించడానికి "ఫోల్డర్ సృష్టించు" ఎంచుకోండి (Jianguoyun లో /dav/ కి నేరుగా కింద ఉన్న ఫోల్డర్ కొత్త సింక్ ఫోల్డర్ అవుతుంది).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ఫోల్డర్ సృష్టించు</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>తనిఖీ {0} వద్ద ఆగింది: {1}</value>
   </data>
 </root>

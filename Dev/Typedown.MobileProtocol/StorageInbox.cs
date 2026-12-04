@@ -35,6 +35,22 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
     public static string DeviceMarkerPath(string id) => $"devices/{id}.json";
     public static string AckPath(string objectId, string device) => $"acks/{objectId}.{device}.json";
 
+    /// <summary>
+    /// The folder an inbox is suggested in, one per PC and install: "&lt;brand&gt; Inbox/&lt;PC name&gt;/", the PC's name
+    /// kept to letters, digits, spaces, "-", "_" and "."; <paramref name="install"/> ("exe", "test"; null for the Store's
+    /// package) added in brackets, as two installs of one app on a PC keep their own credentials too (the user,
+    /// 2026-12-04: two PCs, or Typeleaf and Typedown, or the exe and the MSIX, on one account must not take each other's
+    /// inbox - the second one's setup replaced the first's, and its phones stopped receiving).
+    /// </summary>
+    public static string DefaultFolder(string brand, string? machine, string? install = null)
+    {
+        var name = new string((machine ?? "").Select(ch => char.IsLetterOrDigit(ch) || ch is ' ' or '-' or '_' or '.' ? ch : '-').ToArray()).Trim(' ', '.', '-');
+        if (name.Length > 40) name = name[..40].TrimEnd(' ', '.', '-');
+        if (name.Length == 0) name = "PC";
+        if (!string.IsNullOrWhiteSpace(install)) name += $" ({install.Trim()})";
+        return $"{brand} Inbox/{name}/";
+    }
+
     /// <summary>The inbox id tlm-inbox.json names, or null when the folder has none (protocol §6).</summary>
     public static async Task<string?> ReadId(StorageClient storage, CancellationToken ct = default)
     {

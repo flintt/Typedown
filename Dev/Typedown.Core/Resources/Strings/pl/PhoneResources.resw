@@ -355,7 +355,7 @@
     <value>Wpisz adres, nazwę użytkownika i hasło (a dla S3 także zasobnik).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Ten folder zawiera już skrzynkę telefonów z innego komputera lub aplikacji. Wybierz ponownie „Zapisz i używaj”, aby ją zastąpić: telefony do niej dodane przestaną odbierać.</value>
+    <value>Ten folder zawiera już skrzynkę odbiorczą telefonu innego komputera lub aplikacji. Ponowne „Zapisz i użyj” przejmie ją: dodane tam telefony przestaną odbierać z tamtego komputera i trzeba je dodać tu od nowa. Aby zachować oba, wybierz dla tego komputera inny folder.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Po tej zmianie dotychczas dodane telefony trzeba dodać ponownie. Wybierz ponownie „Zapisz i używaj”, aby kontynuować.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Zatrzymano: nie sprawdzono.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: każdy folder bezpośrednio w /dav/ staje się osobnym folderem synchronizacji. Umieść ten w istniejącym folderze synchronizacji, np. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Tego folderu nie ma w magazynie: {0}. Najpierw utwórz go tam albo wybierz „Utwórz folder”, by utworzyć go teraz (w Jianguoyun folder bezpośrednio w /dav/ staje się nowym folderem synchronizacji).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Utwórz folder</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Sprawdzanie zatrzymało się na {0}: {1}</value>
   </data>
 </root>

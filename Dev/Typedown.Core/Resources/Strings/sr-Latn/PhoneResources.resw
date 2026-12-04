@@ -355,7 +355,7 @@
     <value>Unesite adresu, korisničko ime i lozinku (a za S3 i kontejner).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Ova fascikla već sadrži sanduče za telefone, sa drugog računara ili iz druge aplikacije. Ponovo izaberite Sačuvaj i koristi da biste ga zamenili: telefoni dodati u njega prestaće da primaju.</value>
+    <value>Ova fascikla već sadrži prijemno sanduče telefona drugog računara ili aplikacije. Ponovni izbor „Sačuvaj i koristi“ ga preuzima: telefoni dodati tamo prestaju da primaju sa tog računara i moraju se ovde ponovo dodati. Da zadržite oba, izaberite drugu fasciklu za ovaj računar.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Telefoni dodati do sada moraju ponovo da se dodaju posle ove promene. Ponovo izaberite Sačuvaj i koristi da biste nastavili.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Zaustavljeno: nije testirano.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: svaka fascikla direktno ispod /dav/ postaje zasebna fascikla za sinhronizaciju. Stavite ovu u postojeću fasciklu za sinhronizaciju, npr. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Ove fascikle nema u skladištu: {0}. Prvo je napravite tamo ili izaberite „Napravi fasciklu“ da je napravite sada (na Jianguoyun-u fascikla direktno ispod /dav/ postaje nova fascikla za sinhronizaciju).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Napravi fasciklu</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Provera je stala kod {0}: {1}</value>
   </data>
 </root>

@@ -355,7 +355,7 @@
     <value>Täytä osoite, käyttäjänimi ja salasana (sekä S3:lle säilö).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Tässä kansiossa on jo puhelinten saapuneiden kansio toiselta tietokoneelta tai sovellukselta. Korvaa se valitsemalla Tallenna ja käytä uudelleen: siihen lisätyt puhelimet lakkaavat vastaanottamasta.</value>
+    <value>Tässä kansiossa on jo toisen tietokoneen tai sovelluksen puhelinten saapuneet-kansio. Kun valitset uudelleen ”Tallenna ja käytä”, se otetaan haltuun: sinne lisätyt puhelimet eivät enää saa siltä tietokoneelta mitään ja ne on lisättävä tänne uudelleen. Jos haluat säilyttää molemmat, valitse tälle tietokoneelle toinen kansio.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Tähän mennessä lisätyt puhelimet on lisättävä uudelleen tämän muutoksen jälkeen. Jatka valitsemalla Tallenna ja käytä uudelleen.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Pysäytetty: ei testattu.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: jokaisesta suoraan /dav/-kansion alla olevasta kansiosta tulee oma synkronointikansionsa. Laita tämä olemassa olevan synkronointikansion sisään, esimerkiksi 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Tätä kansiota ei ole tallennustilassa: {0}. Luo se ensin sinne tai valitse ”Luo kansio” luodaksesi sen nyt (Jianguoyunissa suoraan /dav/-kansion alla olevasta kansiosta tulee uusi synkronointikansio).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Luo kansio</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Tarkistus pysähtyi vaiheeseen {0}: {1}</value>
   </data>
 </root>

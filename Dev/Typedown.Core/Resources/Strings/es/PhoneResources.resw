@@ -355,7 +355,7 @@
     <value>Rellena la dirección, el nombre de usuario y la contraseña (y el bucket para S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Esta carpeta ya contiene una bandeja de entrada para teléfonos, de otro PC u otra aplicación. Elige «Guardar y usar» otra vez para reemplazarla: los teléfonos añadidos a ella dejarán de recibir.</value>
+    <value>Esta carpeta ya contiene la bandeja del teléfono de otro PC o aplicación. Elegir de nuevo «Guardar y usar» la toma: los teléfonos añadidos allí dejan de recibir de ese PC y hay que añadirlos de nuevo aquí. Para conservar ambos, elige otra carpeta para este PC.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Tras este cambio habrá que volver a añadir los teléfonos añadidos hasta ahora. Elige «Guardar y usar» otra vez para continuar.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Detenido: sin probar.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: cada carpeta directamente bajo /dav/ se convierte en una carpeta de sincronización propia. Pon esta dentro de una carpeta de sincronización existente, por ejemplo 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Esta carpeta no está en el almacenamiento: {0}. Créala allí primero o elige «Crear carpeta» para crearla ahora (en Jianguoyun, una carpeta directamente bajo /dav/ se convierte en una nueva carpeta de sincronización).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Crear carpeta</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>La comprobación se detuvo en {0}: {1}</value>
   </data>
 </root>

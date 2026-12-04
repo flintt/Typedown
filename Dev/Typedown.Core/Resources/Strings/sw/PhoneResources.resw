@@ -355,7 +355,7 @@
     <value>Jaza anwani, jina la mtumiaji na nenosiri (na ndoo kwa S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Folda hii tayari ina kikasha cha simu, kutoka kompyuta au programu nyingine. Chagua Hifadhi na utumie tena ili ukibadilishe: simu zilizoongezwa kwake zitaacha kupokea.</value>
+    <value>Folda hii tayari ina kikasha cha simu cha kompyuta au programu nyingine. Kuchagua tena “Hifadhi na utumie” kunakichukua: simu zilizoongezwa huko hazipokei tena kutoka kwa kompyuta hiyo na lazima ziongezwe tena hapa. Ili kubaki na vyote viwili, chagua folda nyingine kwa kompyuta hii.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Simu zilizoongezwa hadi sasa lazima ziongezwe tena baada ya badiliko hili. Chagua Hifadhi na utumie tena ili kuendelea.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Imesimamishwa: haijajaribiwa.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: kila folda iliyo moja kwa moja chini ya /dav/ huwa folda ya kusawazisha ya peke yake. Weka hii ndani ya folda ya kusawazisha iliyopo, kwa mfano 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Folda hii haipo kwenye hifadhi: {0}. Iunde huko kwanza, au chagua “Unda folda” ili kuiunda sasa (kwenye Jianguoyun, folda iliyo moja kwa moja chini ya /dav/ huwa folda mpya ya kusawazisha).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Unda folda</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Ukaguzi ulisimama kwenye {0}: {1}</value>
   </data>
 </root>

@@ -355,7 +355,7 @@
     <value>Renseignez l’adresse, le nom d’utilisateur et le mot de passe (et le compartiment pour S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Ce dossier contient déjà une boîte de réception de téléphones, venant d’un autre PC ou d’une autre application. Choisissez de nouveau « Enregistrer et utiliser » pour la remplacer : les téléphones qui y ont été ajoutés ne recevront plus rien.</value>
+    <value>Ce dossier contient déjà la boîte de réception d’un autre PC ou d’une autre application. Choisir à nouveau « Enregistrer et utiliser » la reprend : les téléphones ajoutés là-bas ne reçoivent plus rien de ce PC et doivent être ajoutés à nouveau ici. Pour garder les deux, choisissez un autre dossier pour ce PC.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Les téléphones ajoutés jusqu’ici devront être ajoutés de nouveau après ce changement. Choisissez de nouveau « Enregistrer et utiliser » pour continuer.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Arrêté : non testé.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun : chaque dossier placé directement sous /dav/ devient un dossier de synchronisation à part. Mettez celui-ci dans un dossier de synchronisation existant, par exemple 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Ce dossier n’existe pas sur le stockage : {0}. Créez-le d’abord, ou choisissez « Créer le dossier » pour le créer maintenant (sur Jianguoyun, un dossier directement sous /dav/ devient un nouveau dossier de synchronisation).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Créer le dossier</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>La vérification s’est arrêtée à {0} : {1}</value>
   </data>
 </root>

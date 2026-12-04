@@ -355,7 +355,7 @@
     <value>Vyplňte adresu, uživatelské jméno a heslo (a u S3 také kontejner).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Tato složka už obsahuje schránku pro telefony z jiného počítače nebo aplikace. Pokud ji chcete nahradit, zvolte znovu Uložit a použít: telefony do ní přidané přestanou dostávat dokumenty.</value>
+    <value>Tato složka už obsahuje schránku telefonů jiného počítače nebo aplikace. Opětovné „Uložit a použít“ ji převezme: telefony přidané tam přestanou z toho počítače dostávat a je třeba je přidat znovu zde. Chcete-li zachovat obojí, zvolte pro tento počítač jinou složku.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Dosud přidané telefony bude po této změně nutné přidat znovu. Pokračujte tak, že znovu zvolíte Uložit a použít.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Zastaveno: neotestováno.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: každá složka přímo pod /dav/ se stane samostatnou synchronizační složkou. Umístěte tuto do existující synchronizační složky, např. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Tato složka na úložišti není: {0}. Nejprve ji tam vytvořte, nebo zvolte „Vytvořit složku“ a vytvořte ji hned (na Jianguoyun se složka přímo pod /dav/ stane novou synchronizační složkou).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Vytvořit složku</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Kontrola se zastavila u {0}: {1}</value>
   </data>
 </root>

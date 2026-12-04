@@ -355,7 +355,7 @@
     <value>ኣድራሻ፡ ስም ተጠቃሚን መሕለፊ ቃልን ምልእ (ን S3 ድማ ባልዲ)።</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>እዚ ማህደር ካብ ካልእ PC ወይ ኣፕ ዝመጸ መእተዊ ሳጹን ተሌፎን ድሮ ኣለዎ። ንምትካኡ ዕቅብ እሞ ተጠቐም እንደገና ምረጽ፦ እተን ኣብኡ ዝተወሰኻ ተሌፎናት ምቕባል የቋርጻ።</value>
+    <value>እዚ ፎልደር ድሮ ናይ ካልእ ኮምፒተር ወይ መተግበሪ ናይ ተሌፎን መእተዊ ሳጹን ኣለዎ። “ዓቅብን ተጠቐምን” እንደገና ምምራጽ ይወርሶ፦ ኣብኡ ዝተወሰኹ ተሌፎናት ካብቲ ኮምፒተር ድሕሪ ሕጂ ኣይቅበሉን፡ ኣብዚ እንደገና ክውሰኹ ኣለዎም። ክልቲኡ ንምዕቃብ ነዚ ኮምፒተር ካልእ ፎልደር ምረጽ።</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ድሕሪ እዚ ለውጢ፡ እተን ክሳብ ሕጂ ዝተወሰኻ ተሌፎናት እንደገና ክውሰኻ ኣለወን። ንምቕጻል ዕቅብ እሞ ተጠቐም እንደገና ምረጽ።</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>ደው ኢሉ፦ ኣይተፈተነን።</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun፦ ኣብ ትሕቲ /dav/ ብቐጥታ ዘሎ ነፍሲ ወከፍ ፎልደር ናይ ባዕሉ ፎልደር ምትእስሳር ይኸውን። እዚ ኣብ ውሽጢ ዘሎ ፎልደር ምትእስሳር ኣቐምጦ፡ ንኣብነት 我的坚果云/ (My Nutstore)።</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>እዚ ፎልደር ኣብ መኽዘን የለን፦ {0}። መጀመርታ ኣብኡ ፍጠሮ፡ ወይ ሕጂ ንምፍጣር “ፎልደር ፍጠር” ምረጽ (ኣብ Jianguoyun ብቐጥታ ኣብ ትሕቲ /dav/ ዘሎ ፎልደር ሓድሽ ፎልደር ምትእስሳር ይኸውን)።</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ፎልደር ፍጠር</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>ምርመራ ኣብ {0} ደው በለ፦ {1}</value>
   </data>
 </root>

@@ -130,6 +130,8 @@ public sealed class StorageException(StorageError kind, string message, int stat
     public int Status { get; } = status;
     /// <summary>The server's own code or the region it named, when it gave one; "timeout" when it did not answer in time.</summary>
     public string? Detail { get; } = detail;
+    /// <summary>The step of a self-check (<see cref="StorageClient.Test"/>) that failed: PROPFIND, MKCOL, PUT, GET, LIST, DELETE.</summary>
+    public string? Step { get; init; }
     /// <summary><see cref="StorageError.Unreachable"/>: the host and port that were tried (never a user name or secret).</summary>
     public string? Server { get; init; }
     /// <summary><see cref="StorageError.Unreachable"/> with "timeout": how long it was waited for.</summary>
@@ -183,6 +185,18 @@ public abstract class StorageClient
     /// for a document (image/png) is shown by a browser that opens its address, not downloaded.</summary>
     public virtual Task Put(string path, byte[] data, string contentType, CancellationToken ct = default) => Put(path, data, ct);
 
+    /// <summary>
+    /// Written only if nothing of the name is there (If-None-Match: *): false when something already was, which is left
+    /// as it is. A server that does not take the condition (501, or 400 NotImplemented) gets a plain write instead.
+    /// For files whose name carries their content's hash (pictures): one that is there holds the same picture, and a
+    /// different one is never written over (the user, 2026-12-04: two PCs pasting "image.png" into one folder).
+    /// </summary>
+    public virtual async Task<bool> PutNew(string path, byte[] data, string contentType, CancellationToken ct = default)
+    {
+        await Put(path, data, contentType, ct);
+        return true;
+    }
+
     /// <summary>Deletes a file; one not there is no error.</summary>
     public abstract Task Delete(string path, CancellationToken ct = default);
 
@@ -199,32 +213,55 @@ public abstract class StorageClient
     public virtual Task<bool> EnsureFolder(string folder, CancellationToken ct = default) => CreateFolder(folder, ct);
 
     /// <summary>
-    /// The connection tried as it will be used: the root made if it is not there, a small file written, read back,
-    /// listed and deleted. Throws a <see cref="StorageException"/> saying what failed.
+    /// The connection tried as it will be used, in a folder of its own under the chosen one (2026-12-04: a self-check
+    /// that says which step failed): the chosen folder made if it is not there, a folder made in it (WebDAV), a small file
+    /// written there, read back and compared, the folder listed, and all of it removed. Six requests on WebDAV, four or
+    /// five on S3 - services count them (Jianguoyun: about 600 in 30 minutes). Throws a <see cref="StorageException"/>
+    /// whose <see cref="StorageException.Step"/> names the step (PROPFIND, MKCOL, PUT, GET, LIST, DELETE).
     /// </summary>
     public async Task<StorageTestResult> Test(CancellationToken ct = default)
     {
         var clock = System.Diagnostics.Stopwatch.StartNew();
         // Made only when it is not there: a test run again (and again) asks once whether it is (2026-12-04: a WebDAV with
         // a request limit saw MKCOL for every level of the folder at each test).
-        var created = await EnsureFolder("", ct);
-        var name = "tlm-test-" + Guid.NewGuid().ToString("N")[..12] + ".tmp";
+        var created = await Step("PROPFIND", () => EnsureFolder("", ct));
+        var folder = "tlm-check-" + Guid.NewGuid().ToString("N")[..10] + "/";
+        var name = folder + "probe.tmp";
         var probe = System.Text.Encoding.UTF8.GetBytes("typeleaf storage test " + DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
-        await Put(name, probe, ct);
+        var isDav = this is WebDavClient;
+        if (isDav) await Step("MKCOL", () => CreateFolder(folder, ct));
         try
         {
-            var back = await Get(name, ct);
+            await Step("PUT", async () => { await Put(name, probe, ct); return true; });
+            var back = await Step("GET", () => Get(name, ct));
             if (back == null || !back.AsSpan().SequenceEqual(probe))
-                throw new StorageException(StorageError.Unexpected, "a file written could not be read back the same");
-            var listed = await List("", ct);
-            if (!listed.Any(e => e.Name == name))
-                throw new StorageException(StorageError.Unexpected, "a file written does not show in its folder's list");
+                throw new StorageException(StorageError.Unexpected, "a file written could not be read back the same") { Step = "GET" };
+            var listed = await Step("LIST", () => List(folder, ct));
+            if (!listed.Any(e => e.Name == "probe.tmp"))
+            {
+                // S3 may list a new object a moment later (eventual consistency): asked once more; WebDAV lists at once.
+                if (isDav) throw new StorageException(StorageError.Unexpected, "a file written does not show in its folder's list") { Step = "LIST" };
+                await Task.Delay(1000, ct);
+                await Step("LIST", () => List(folder, ct));
+            }
         }
         finally
         {
-            try { await Delete(name, CancellationToken.None); } catch (StorageException) { }
+            // One request on WebDAV (the folder and what is in it), the object on S3.
+            try { if (isDav) await DeleteFolder(folder, CancellationToken.None); else await Delete(name, CancellationToken.None); }
+            catch (StorageException) { }
         }
         return new StorageTestResult(clock.Elapsed, created);
+    }
+
+    /// <summary>A step of <see cref="Test"/>: its failure says which.</summary>
+    static async Task<T> Step<T>(string step, Func<Task<T>> action)
+    {
+        try { return await action(); }
+        catch (StorageException e) when (e.Step == null)
+        {
+            throw new StorageException(e.Kind, e.Message, e.Status, e.Detail, e, e.RetryAfter) { Server = e.Server, Waited = e.Waited, Step = step };
+        }
     }
 
     /// <summary>How long a server that said 503 or 429 without a Retry-After is left alone.</summary>
@@ -277,6 +314,7 @@ public abstract class StorageClient
         var now = DateTimeOffset.UtcNow;
         if (backOff.TryGetValue(server, out var held) && held.Until > now)
         {
+            Told(request, "not sent", 0, $"backing off {(int)(held.Until - now).TotalSeconds} s after {held.Status}");
             throw new StorageException(StorageError.Busy, $"{server} refused requests ({held.Status}); not asked again for {(int)(held.Until - now).TotalSeconds} s",
                 held.Status, null, null, held.Until - now);
         }
@@ -288,7 +326,7 @@ public abstract class StorageClient
         try { response = await SendOnceAsync(request, ct); }
         catch (StorageException e) when (e.Kind == StorageError.Unreachable && again != null && !ct.IsCancellationRequested)
         {
-            response = await SendOnceAsync(again, ct);
+            response = await SendOnceAsync(again, ct, "sent again on a new connection");
         }
         if ((int)response.StatusCode is 503 or 429)
         {
@@ -320,11 +358,49 @@ public abstract class StorageClient
         return copy;
     }
 
-    async Task<HttpResponseMessage> SendOnceAsync(HttpRequestMessage request, CancellationToken ct)
+    /// <summary>
+    /// Where each request is told (the app's debug log): host, method, the path under the connection's address, the
+    /// status or what went wrong, the time, and a retry or back-off - never a user name, password, key, query or full
+    /// address (2026-12-04: a hang on hp left nothing to read). Null: not told.
+    /// </summary>
+    public static Action<string>? Trace { get; set; }
+
+    void Told(HttpRequestMessage request, string outcome, long ms, string? note = null)
+    {
+        if (Trace is not { } trace) return;
+        try
+        {
+            var path = Uri.UnescapeDataString(request.RequestUri?.AbsolutePath ?? "");
+            var root = Uri.TryCreate(Connection.Url, UriKind.Absolute, out var u) ? Uri.UnescapeDataString(u.AbsolutePath) : "/";
+            if (root.Length > 1 && path.StartsWith(root, StringComparison.Ordinal)) path = path[root.Length..];
+            trace($"storage: {request.RequestUri?.Host}:{request.RequestUri?.Port} {request.Method} /{path.TrimStart('/')} -> {outcome} in {ms} ms{(note != null ? " (" + note + ")" : "")}");
+        }
+        catch (Exception) { }
+    }
+
+    async Task<HttpResponseMessage> SendOnceAsync(HttpRequestMessage request, CancellationToken ct, string? note = null)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        try
+        {
+            var response = await SendRawAsync(request, ct);
+            Told(request, ((int)response.StatusCode).ToString(CultureInfo.InvariantCulture), clock.ElapsedMilliseconds, note);
+            return response;
+        }
+        catch (Exception e)
+        {
+            Told(request, e is StorageException se ? se.Kind + (se.Detail != null ? "/" + se.Detail : "") : e is OperationCanceledException ? "cancelled" : e.GetType().Name, clock.ElapsedMilliseconds, note);
+            throw;
+        }
+    }
+
+    async Task<HttpResponseMessage> SendRawAsync(HttpRequestMessage request, CancellationToken ct)
     {
         var server = request.RequestUri is { } at ? $"{at.Host}:{at.Port}" : "";
         var clock = System.Diagnostics.Stopwatch.StartNew();
-        try { return await Http.SendAsync(request, HttpCompletionOption.ResponseContentRead, ct); }
+        // Sent from the thread pool: what HttpClient does before its first await - the system proxy's lookup (WPAD, a PAC
+        // script), which can take seconds - ran on the caller's thread, a window's UI thread when a dialog awaits it.
+        try { return await Task.Run(() => Http.SendAsync(request, HttpCompletionOption.ResponseContentRead, ct), ct); }
         // Cancelled by the caller (a test's limit, its Stop): theirs to say.
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
         // The connection's or the client's time-out: a server that accepts the connection and never answers (2026-12-04:

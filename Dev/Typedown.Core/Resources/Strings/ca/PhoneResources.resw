@@ -355,7 +355,7 @@
     <value>Ompliu l'adreça, el nom d'usuari i la contrasenya (i el contenidor per a S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Aquesta carpeta ja conté una safata d'entrada de telèfons d'un altre PC o aplicació. Trieu Desa i utilitza de nou per substituir-la: els telèfons que s'hi han afegit deixaran de rebre.</value>
+    <value>Aquesta carpeta ja conté la safata d'entrada del telèfon d'un altre PC o aplicació. Tornar a triar «Desa i utilitza» la pren: els telèfons afegits allà deixen de rebre d'aquell PC i cal tornar-los a afegir aquí. Per conservar-les totes dues, trieu una altra carpeta per a aquest PC.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Després d'aquest canvi caldrà tornar a afegir els telèfons afegits fins ara. Trieu Desa i utilitza de nou per continuar.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Aturat: no s'ha provat.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: cada carpeta directament sota /dav/ esdevé una carpeta de sincronització pròpia. Poseu aquesta dins d'una carpeta de sincronització existent, per exemple 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Aquesta carpeta no és a l'emmagatzematge: {0}. Creeu-la primer allà, o trieu «Crea la carpeta» per crear-la ara (a Jianguoyun, una carpeta directament sota /dav/ esdevé una nova carpeta de sincronització).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Crea la carpeta</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>La comprovació s'ha aturat a {0}: {1}</value>
   </data>
 </root>

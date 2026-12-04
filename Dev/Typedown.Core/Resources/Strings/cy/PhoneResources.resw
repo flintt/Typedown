@@ -355,7 +355,7 @@
     <value>Llenwch y cyfeiriad, yr enw defnyddiwr a'r cyfrinair (a'r bwced ar gyfer S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Mae'r ffolder hwn eisoes yn dal mewnflwch ffonau, o PC neu ap arall. Dewiswch Cadw a defnyddio eto i'w ddisodli: bydd y ffonau a ychwanegwyd ato'n peidio â derbyn.</value>
+    <value>Mae’r ffolder hon eisoes yn dal mewnflwch ffôn PC neu ap arall. Mae dewis Cadw a defnyddio eto yn ei gymryd drosodd: mae’r ffonau a ychwanegwyd yno’n peidio â derbyn gan y PC hwnnw a rhaid eu hychwanegu eto yma. I gadw’r ddau, dewiswch ffolder arall ar gyfer y PC hwn.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Rhaid ychwanegu'r ffonau a ychwanegwyd hyd yma eto ar ôl y newid hwn. Dewiswch Cadw a defnyddio eto i barhau.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Wedi stopio: heb ei brofi.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: mae pob ffolder yn union o dan /dav/ yn dod yn ffolder cysoni ar wahân. Rhowch hon y tu mewn i ffolder cysoni sy’n bodoli, er enghraifft 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Nid yw’r ffolder hon ar y storfa: {0}. Crëwch hi yno yn gyntaf, neu dewiswch Creu ffolder i’w gwneud nawr (ar Jianguoyun mae ffolder yn union o dan /dav/ yn dod yn ffolder cysoni newydd).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Creu ffolder</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Stopiodd y gwiriad ar {0}: {1}</value>
   </data>
 </root>

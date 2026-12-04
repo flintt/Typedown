@@ -355,7 +355,7 @@
     <value>ঠিকনা, ব্যৱহাৰকাৰীৰ নাম আৰু পাছৱৰ্ড দিয়ক (আৰু S3-ৰ বাবে বাকেটো)।</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>এই ফ'ল্ডাৰত আগৰে পৰা আন এটা পিচি বা এপৰ ফোন ইনবক্স আছে। সেইটো সলনি কৰিবলৈ আকৌ ছেভ কৰি ব্যৱহাৰ কৰক বাছনি কৰক: তাত যোগ কৰা ফোনবোৰে আৰু একো নাপাব।</value>
+    <value>এই ফ'ল্ডাৰত ইতিমধ্যে আন এটা PC বা এপৰ ফোন ইনবক্স আছে। পুনৰ "ছেভ কৰি ব্যৱহাৰ কৰক" বাছিলে ই ল'ব: তাত যোগ কৰা ফোনে সেই PC-ৰ পৰা আৰু নাপায় আৰু ইয়াত পুনৰ যোগ কৰিব লাগিব। দুয়োটা ৰাখিবলৈ এই PC-ৰ বাবে আন ফ'ল্ডাৰ বাছক।</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>এই সলনিৰ পিছত এতিয়ালৈকে যোগ কৰা ফোনবোৰ আকৌ যোগ কৰিব লাগিব। আগবাঢ়িবলৈ আকৌ ছেভ কৰি ব্যৱহাৰ কৰক বাছনি কৰক।</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>ৰখোৱা হ'ল: পৰীক্ষা কৰা নহ'ল।</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ ৰ ঠিক তলৰ প্ৰতিটো ফ'ল্ডাৰ নিজা ছিংক ফ'ল্ডাৰ হৈ পৰে। এইটো এটা থকা ছিংক ফ'ল্ডাৰৰ ভিতৰত ৰাখক, যেনে 我的坚果云/ (My Nutstore)।</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>এই ফ'ল্ডাৰটো ষ্ট'ৰেজত নাই: {0}। প্ৰথমে তাত সৃষ্টি কৰক, বা এতিয়াই সৃষ্টি কৰিবলৈ "ফ'ল্ডাৰ সৃষ্টি কৰক" বাছক (Jianguoyun-ত /dav/ ৰ ঠিক তলৰ ফ'ল্ডাৰ নতুন ছিংক ফ'ল্ডাৰ হয়)।</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ফ'ল্ডাৰ সৃষ্টি কৰক</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>পৰীক্ষা {0}-ত ৰ'ল: {1}</value>
   </data>
 </root>

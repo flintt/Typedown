@@ -355,7 +355,7 @@
     <value>Ievadiet adresi, lietotājvārdu un paroli (un S3 gadījumā arī spaini).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Šajā mapē jau ir tālruņa pastkaste no cita datora vai lietotnes. Lai to aizstātu, vēlreiz izvēlieties “Saglabāt un izmantot”: tai pievienotie tālruņi vairs nesaņems dokumentus.</value>
+    <value>Šajā mapē jau ir cita datora vai lietotnes tālruņu iesūtne. Vēlreiz izvēloties “Saglabāt un izmantot”, tā tiek pārņemta: tur pievienotie tālruņi vairs nesaņem no tā datora, un tie šeit jāpievieno no jauna. Lai paturētu abus, izvēlieties šim datoram citu mapi.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Pēc šīs izmaiņas līdz šim pievienotie tālruņi jāpievieno no jauna. Lai turpinātu, vēlreiz izvēlieties “Saglabāt un izmantot”.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Apturēts: nav pārbaudīts.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: katra mape tieši zem /dav/ kļūst par atsevišķu sinhronizācijas mapi. Ievietojiet šo esošā sinhronizācijas mapē, piemēram, 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Šīs mapes krātuvē nav: {0}. Vispirms izveidojiet to tur vai izvēlieties “Izveidot mapi”, lai izveidotu to tagad (Jianguoyun mape tieši zem /dav/ kļūst par jaunu sinhronizācijas mapi).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Izveidot mapi</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Pārbaude apstājās pie {0}: {1}</value>
   </data>
 </root>

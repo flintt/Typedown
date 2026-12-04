@@ -355,7 +355,7 @@
     <value>Líon isteach an seoladh, an t-ainm úsáideora agus an pasfhocal (agus an buicéad do S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Tá bosca isteach fón san fhillteán seo cheana, ó ríomhaire nó aip eile. Roghnaigh Sábháil agus úsáid arís chun é a athsholáthar: stopfaidh na fóin a cuireadh leis de bheith ag fáil.</value>
+    <value>Tá bosca isteach fóin ríomhaire nó aipe eile san fhillteán seo cheana. Má roghnaíonn tú Sábháil agus úsáid arís, glacfar seilbh air: ní fhaigheann na fóin a cuireadh leis ansin aon rud ón ríomhaire sin a thuilleadh agus caithfear iad a chur leis arís anseo. Chun an dá cheann a choinneáil, roghnaigh fillteán eile don ríomhaire seo.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Caithfear na fóin a cuireadh leis go dtí seo a chur leis arís tar éis an athraithe seo. Roghnaigh Sábháil agus úsáid arís chun leanúint ar aghaidh.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Stoptha: gan tástáil.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: bíonn gach fillteán díreach faoi /dav/ ina fhillteán sioncronaithe dá chuid féin. Cuir an ceann seo taobh istigh d’fhillteán sioncronaithe atá ann, mar shampla 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Níl an fillteán seo ar an stóras: {0}. Cruthaigh ansin é ar dtús, nó roghnaigh Cruthaigh fillteán chun é a dhéanamh anois (ar Jianguoyun, bíonn fillteán díreach faoi /dav/ ina fhillteán sioncronaithe nua).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Cruthaigh fillteán</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Stop an seiceáil ag {0}: {1}</value>
   </data>
 </root>

@@ -355,7 +355,7 @@
     <value>Įveskite adresą, naudotojo vardą ir slaptažodį (o S3 atveju – ir talpyklą).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Šiame aplanke jau yra telefono pašto dėžutė iš kito kompiuterio ar programos. Norėdami ją pakeisti, dar kartą pasirinkite „Įrašyti ir naudoti“: prie jos pridėti telefonai nebegaus dokumentų.</value>
+    <value>Šiame aplanke jau yra kito kompiuterio ar programos telefonų gautieji. Dar kartą pasirinkus „Įrašyti ir naudoti“, jie bus perimti: ten pridėti telefonai nebegaus iš to kompiuterio ir juos reikės pridėti čia iš naujo. Norėdami išlaikyti abu, šiam kompiuteriui pasirinkite kitą aplanką.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Po šio pakeitimo iki šiol pridėtus telefonus reikės pridėti iš naujo. Norėdami tęsti, dar kartą pasirinkite „Įrašyti ir naudoti“.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Sustabdyta: nepatikrinta.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: kiekvienas aplankas tiesiai po /dav/ tampa atskiru sinchronizavimo aplanku. Įdėkite šį į esamą sinchronizavimo aplanką, pvz., 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Šio aplanko saugykloje nėra: {0}. Pirmiausia sukurkite jį ten arba pasirinkite „Kurti aplanką“, kad sukurtumėte dabar („Jianguoyun“ aplankas tiesiai po /dav/ tampa nauju sinchronizavimo aplanku).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Kurti aplanką</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Tikrinimas sustojo ties {0}: {1}</value>
   </data>
 </root>

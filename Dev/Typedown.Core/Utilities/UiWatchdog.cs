@@ -1,0 +1,60 @@
+using System;
+using System.Threading;
+using Microsoft.UI.Dispatching;
+
+namespace Typedown.Core.Utilities
+{
+    /// <summary>
+    /// A window's thread watched from a thread of its own (2026-12-04, hp: Windows closed the app as hung three times and
+    /// debug.log said only what came before): a small callback is put on the window's queue every second; when one has
+    /// not run for 3 s, debug.log gets "UI thread blocked N s after: &lt;the last line logged&gt;" - and again every 10 s
+    /// while it lasts - and, once it answers again, how long it was. Costs one timer and a callback a second.
+    /// </summary>
+    public static class UiWatchdog
+    {
+        public static void Watch(DispatcherQueue queue, string name)
+        {
+            if (queue == null) return;
+            var thread = new Thread(() => Run(queue, name)) { IsBackground = true, Name = "UI watchdog " + name, Priority = ThreadPriority.AboveNormal };
+            thread.Start();
+        }
+
+        private static void Run(DispatcherQueue queue, string name)
+        {
+            long answered = Environment.TickCount64;
+            long asked = 0;
+            long reportedAt = 0;
+            string lastBefore = "";
+            while (true)
+            {
+                Thread.Sleep(1000);
+                var now = Environment.TickCount64;
+                var since = now - Interlocked.Read(ref answered);
+                if (since < 1500)
+                {
+                    if (reportedAt != 0)
+                    {
+                        Log.Debug($"UI watchdog: the {name} thread answers again (it was blocked about {(now - reportedAt + 3000) / 1000} s or more)");
+                        reportedAt = 0;
+                    }
+                    lastBefore = Log.LastLine;
+                }
+                else if (since >= 3000 && (reportedAt == 0 || now - reportedAt >= 10000))
+                {
+                    Log.Debug($"UI watchdog: the {name} thread blocked {since / 1000} s after: {lastBefore}");
+                    reportedAt = now;
+                }
+                if (now - asked >= 1000)
+                {
+                    asked = now;
+                    try
+                    {
+                        // Gone with its window: the watch ends.
+                        if (!queue.TryEnqueue(DispatcherQueuePriority.Low, () => Interlocked.Exchange(ref answered, Environment.TickCount64))) return;
+                    }
+                    catch (Exception) { return; }
+                }
+            }
+        }
+    }
+}

@@ -790,7 +790,7 @@ namespace Typedown.Mobile
 
         /// <summary>The name this PC gave a phone (the state's "names"), or null.</summary>
         private static string LocalName(string device) =>
-            WithStateLock(() => Str((ReadState()?["names"] as JsonObject)?[device])) is { Length: > 0 } name ? name : null;
+            Str((ReadStateQuietly()?["names"] as JsonObject)?[device]) is { Length: > 0 } name ? name : null;
 
         private static void SetLocalName(Inbox inbox, string device, string name)
         {

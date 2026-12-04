@@ -355,7 +355,7 @@
     <value>Unesite adresu, korisničko ime i lozinku (a za S3 i spremnik).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Ova mapa već sadrži pretinac za telefone s drugog računala ili aplikacije. Za zamjenu ponovno odaberite Spremi i koristi: telefoni dodani u njega prestat će primati.</value>
+    <value>Ova mapa već sadrži pretinac telefona drugog računala ili aplikacije. Ponovni odabir „Spremi i koristi” ga preuzima: telefoni dodani ondje prestaju primati s tog računala i moraju se ovdje ponovno dodati. Da zadržite oba, odaberite drugu mapu za ovo računalo.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Nakon ove promjene dosad dodane telefone treba ponovno dodati. Za nastavak ponovno odaberite Spremi i koristi.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Zaustavljeno: nije testirano.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: svaka mapa izravno ispod /dav/ postaje zasebna mapa za sinkronizaciju. Stavite ovu u postojeću mapu za sinkronizaciju, npr. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Ove mape nema na pohrani: {0}. Najprije je stvorite ondje ili odaberite „Stvori mapu” da je stvorite sada (na Jianguoyunu mapa izravno ispod /dav/ postaje nova mapa za sinkronizaciju).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Stvori mapu</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Provjera je stala kod {0}: {1}</value>
   </data>
 </root>

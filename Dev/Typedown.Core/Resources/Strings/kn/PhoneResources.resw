@@ -355,7 +355,7 @@
     <value>ವಿಳಾಸ, ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಭರ್ತಿ ಮಾಡಿ (S3 ಗೆ ಬಕೆಟ್ ಕೂಡ).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>ಈ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಬೇರೆ PC ಅಥವಾ ಆ್ಯಪ್‌ನ ಫೋನ್ ಇನ್‌ಬಾಕ್ಸ್ ಇದೆ. ಅದನ್ನು ಬದಲಾಯಿಸಲು “ಉಳಿಸಿ ಮತ್ತು ಬಳಸಿ” ಅನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ: ಅದಕ್ಕೆ ಸೇರಿಸಿದ ಫೋನ್‌ಗಳು ಇನ್ನು ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ.</value>
+    <value>ಈ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಬೇರೆ PC ಅಥವಾ ಆ್ಯಪ್‌ನ ಫೋನ್ ಇನ್‌ಬಾಕ್ಸ್ ಇದೆ. ಮತ್ತೆ "ಉಳಿಸಿ ಮತ್ತು ಬಳಸಿ" ಆರಿಸಿದರೆ ಅದನ್ನು ವಹಿಸಿಕೊಳ್ಳುತ್ತದೆ: ಅಲ್ಲಿ ಸೇರಿಸಿದ ಫೋನ್‌ಗಳು ಆ PC ಯಿಂದ ಇನ್ನು ಪಡೆಯುವುದಿಲ್ಲ ಮತ್ತು ಇಲ್ಲಿ ಮತ್ತೆ ಸೇರಿಸಬೇಕು. ಎರಡನ್ನೂ ಉಳಿಸಲು ಈ PC ಗೆ ಬೇರೆ ಫೋಲ್ಡರ್ ಆರಿಸಿ.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ಈ ಬದಲಾವಣೆಯ ನಂತರ ಇದುವರೆಗೆ ಸೇರಿಸಿದ ಫೋನ್‌ಗಳನ್ನು ಮತ್ತೆ ಸೇರಿಸಬೇಕು. ಮುಂದುವರಿಯಲು “ಉಳಿಸಿ ಮತ್ತು ಬಳಸಿ” ಅನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>ನಿಲ್ಲಿಸಲಾಗಿದೆ: ಪರೀಕ್ಷಿಸಲಾಗಿಲ್ಲ.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ ನ ನೇರ ಕೆಳಗಿನ ಪ್ರತಿಯೊಂದು ಫೋಲ್ಡರ್ ಪ್ರತ್ಯೇಕ ಸಿಂಕ್ ಫೋಲ್ಡರ್ ಆಗುತ್ತದೆ. ಇದನ್ನು ಈಗಿರುವ ಸಿಂಕ್ ಫೋಲ್ಡರ್‌ನೊಳಗೆ ಇಡಿ, ಉದಾಹರಣೆಗೆ 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>ಈ ಫೋಲ್ಡರ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಇಲ್ಲ: {0}. ಮೊದಲು ಅಲ್ಲಿ ರಚಿಸಿ, ಅಥವಾ ಈಗಲೇ ರಚಿಸಲು "ಫೋಲ್ಡರ್ ರಚಿಸಿ" ಆರಿಸಿ (Jianguoyun ನಲ್ಲಿ /dav/ ನ ನೇರ ಕೆಳಗಿನ ಫೋಲ್ಡರ್ ಹೊಸ ಸಿಂಕ್ ಫೋಲ್ಡರ್ ಆಗುತ್ತದೆ).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ಫೋಲ್ಡರ್ ರಚಿಸಿ</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>ಪರಿಶೀಲನೆ {0} ನಲ್ಲಿ ನಿಂತಿತು: {1}</value>
   </data>
 </root>

@@ -355,7 +355,7 @@
     <value>Sisestage aadress, kasutajanimi ja parool (ning S3 puhul ämber).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Selles kaustas on juba telefonide postkast mõnest teisest arvutist või rakendusest. Selle asendamiseks valige uuesti Salvesta ja kasuta: sellesse lisatud telefonid ei saa enam midagi kätte.</value>
+    <value>Selles kaustas on juba teise arvuti või rakenduse telefonipostkast. Kui valite uuesti „Salvesta ja kasuta”, võetakse see üle: sinna lisatud telefonid ei saa sellest arvutist enam midagi ja tuleb siin uuesti lisada. Mõlema säilitamiseks valige sellele arvutile teine kaust.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Seni lisatud telefonid tuleb pärast seda muudatust uuesti lisada. Jätkamiseks valige uuesti Salvesta ja kasuta.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Peatatud: testimata.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: iga kaust otse /dav/ all muutub omaette sünkroonimiskaustaks. Pange see olemasoleva sünkroonimiskausta sisse, näiteks 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Seda kausta salvestusruumis pole: {0}. Looge see enne seal või valige „Loo kaust”, et see kohe luua (Jianguoyunis muutub kaust otse /dav/ all uueks sünkroonimiskaustaks).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Loo kaust</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Kontroll peatus sammul {0}: {1}</value>
   </data>
 </root>

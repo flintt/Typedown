@@ -355,7 +355,7 @@
     <value>Vyplňte adresu, používateľské meno a heslo (a pre S3 aj kontajner).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Tento priečinok už obsahuje schránku pre telefóny z iného PC alebo aplikácie. Ak ju chcete nahradiť, znova vyberte Uložiť a používať: telefóny, ktoré do nej boli pridané, prestanú prijímať.</value>
+    <value>Tento priečinok už obsahuje schránku telefónov iného počítača alebo aplikácie. Opätovné „Uložiť a použiť“ ju prevezme: telefóny pridané tam prestanú z toho počítača dostávať a treba ich pridať znova tu. Ak chcete zachovať oboje, vyberte pre tento počítač iný priečinok.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Doteraz pridané telefóny bude po tejto zmene treba pridať znova. Ak chcete pokračovať, znova vyberte Uložiť a používať.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Zastavené: neotestované.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: každý priečinok priamo pod /dav/ sa stane samostatným synchronizačným priečinkom. Umiestnite tento do existujúceho synchronizačného priečinka, napr. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Tento priečinok na úložisku nie je: {0}. Najprv ho tam vytvorte, alebo zvoľte „Vytvoriť priečinok“ a vytvorte ho hneď (na Jianguoyun sa priečinok priamo pod /dav/ stane novým synchronizačným priečinkom).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Vytvoriť priečinok</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Kontrola sa zastavila pri {0}: {1}</value>
   </data>
 </root>

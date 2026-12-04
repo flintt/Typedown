@@ -204,5 +204,44 @@ namespace Typedown.Automation.Tests
             var e = await Assert.ThrowsAsync<StorageException>(() => StorageImageUpload.ToWebDav(new HttpClient(server), connection, "", "https://pub.test", file));
             Assert.Equal(StorageError.Unauthorized, e.Kind);
         }
+
+        [Fact]
+        public async Task Two_pictures_of_one_name_get_two_keys_and_one_there_already_is_never_written_over()
+        {
+            // Two PCs pasting "image.png" into one folder: different pictures, different keys.
+            var a = S3Uploader.KeyFor(new S3Uploader.Target { KeyPrefix = "img" }, "image.png", new byte[] { 1 });
+            var b = S3Uploader.KeyFor(new S3Uploader.Target { KeyPrefix = "img" }, "image.png", new byte[] { 2 });
+            Assert.NotEqual(a, b);
+
+            var file = Picture("image.png", new byte[] { 1 });
+            var s3 = new StorageConnection { Kind = StorageKind.S3, Url = "https://s3.example.test", User = "AK", Secret = "SK" };
+            var dav = new StorageConnection { Kind = StorageKind.WebDav, Url = "https://dav.example.test/", User = "u", Secret = "p" };
+            foreach (var connection in new[] { s3, dav })
+            {
+                // Something of the name there: 412 to the conditional write, nothing written over, the address all the same.
+                var server = new Server { Status = r => r.Headers.TryGetValues("If-None-Match", out var v) && v.Single() == "*" ? HttpStatusCode.PreconditionFailed : HttpStatusCode.OK };
+                var url = connection.Kind == StorageKind.S3
+                    ? await StorageImageUpload.ToS3(new HttpClient(server), connection, "b", "img", "https://pub.test/", file)
+                    : await StorageImageUpload.ToWebDav(new HttpClient(server), connection, "img", "https://pub.test/", file);
+                Assert.Equal("https://pub.test/" + a, url);
+                Assert.Single(server.Seen);
+                // A service that does not take the condition (501): written plainly.
+                server = new Server { Status = r => r.Headers.Contains("If-None-Match") ? HttpStatusCode.NotImplemented : HttpStatusCode.OK };
+                if (connection.Kind == StorageKind.S3) await StorageImageUpload.ToS3(new HttpClient(server), connection, "b", "img", "", file);
+                else await StorageImageUpload.ToWebDav(new HttpClient(server), connection, "img", "https://pub.test/", file);
+                Assert.Equal(2, server.Seen.Count(x => x.Method == "PUT"));
+            }
+        }
+
+        [Fact]
+        public async Task The_uploads_own_fields_write_only_new_objects_too()
+        {
+            var file = Picture("image.png", new byte[] { 7 });
+            var target = new S3Uploader.Target { Endpoint = "https://s3.example.test", Bucket = "pics", AccessKey = "AK", SecretKey = "SK" };
+            var server = new Server { Status = r => HttpStatusCode.PreconditionFailed };
+            var url = await S3Uploader.UploadAsync(new HttpClient(server), target, file);
+            Assert.StartsWith("https://pics.s3.example.test/image-", url);
+            Assert.Single(server.Seen);
+        }
     }
 }

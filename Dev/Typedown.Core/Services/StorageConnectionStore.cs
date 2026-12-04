@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json.Nodes;
+using Typedown.Core.Utilities;
 using Typedown.Storage;
 using Windows.Security.Credentials;
 
@@ -23,6 +24,10 @@ namespace Typedown.Core.Services
 
         private static readonly string VaultResource = "storage-" + Typedown.Automation.Brand.Name.ToLowerInvariant()
             + (Config.IsAutomationTestHost ? "-test" : Config.IsPackaged ? "-msix" : "-exe");
+
+        // Every storage request told in the debug log (host, method, path, status, time; no credentials): set where every
+        // use of storage passes first.
+        static StorageConnectionStore() => StorageClient.Trace ??= Log.Debug;
 
         // The credential locker's "element not found".
         private const int VaultNotFound = unchecked((int)0x80070490);

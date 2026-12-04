@@ -355,7 +355,7 @@
     <value>请填写地址、用户名和密码（S3 还要填存储桶）。</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>这个文件夹里已经有一个手机收件箱，来自另一台电脑或另一个应用。再点一次“保存并使用”就会替换它：已添加到它的手机将不再收到文档。</value>
+    <value>这个文件夹里已经有另一台电脑或另一个应用的手机收件箱。再点一次“保存并使用”就会接管它：在那里添加的手机将不再收到那台电脑发的文档，需要在这里重新添加。想两边都保留，请给这台电脑另选一个文件夹。</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>这样更改后，之前添加的手机都要重新添加。再点一次“保存并使用”继续。</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>已停止：未测试。</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>坚果云：/dav/ 下面直接建的每个文件夹都会成为一个新的同步文件夹。请把这个文件夹放在已有的同步文件夹里，例如“我的坚果云/”。</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>存储上没有这个文件夹：{0}。请先在那里建好，或点“创建文件夹”现在创建（在坚果云上，/dav/ 下面直接建的文件夹会成为新的同步文件夹）。</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>创建文件夹</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>检查在 {0} 这一步停下：{1}</value>
   </data>
 </root>

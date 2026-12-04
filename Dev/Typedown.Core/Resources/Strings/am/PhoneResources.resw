@@ -355,7 +355,7 @@
     <value>አድራሻውን፣ የተጠቃሚ ስሙንና የይለፍ ቃሉን ይሙሉ (ለS3 ደግሞ ባልዲውን)።</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>ይህ አቃፊ ከሌላ ኮምፒውተር ወይም መተግበሪያ የመጣ የስልክ የገቢ ሳጥን አለው። ለመተካት አስቀምጥና ተጠቀም የሚለውን እንደገና ይምረጡ፦ ወደሱ የታከሉት ስልኮች መቀበል ያቆማሉ።</value>
+    <value>ይህ አቃፊ የሌላ ኮምፒውተር ወይም መተግበሪያ የስልክ ገቢ ሳጥን አለው። “አስቀምጥና ተጠቀም”ን እንደገና መምረጥ ይረከበዋል፤ እዚያ የታከሉ ስልኮች ከዚያ ኮምፒውተር መቀበል ያቆማሉ፣ እዚህ እንደገና መታከል አለባቸው። ሁለቱንም ለማቆየት ለዚህ ኮምፒውተር ሌላ አቃፊ ይምረጡ።</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>እስካሁን የታከሉት ስልኮች ከዚህ ለውጥ በኋላ እንደገና መታከል አለባቸው። ለመቀጠል አስቀምጥና ተጠቀም የሚለውን እንደገና ይምረጡ።</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>ቆሟል፦ አልተሞከረም።</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun፦ በ/dav/ ስር በቀጥታ የሚፈጠር እያንዳንዱ አቃፊ የራሱ የማመሳሰያ አቃፊ ይሆናል። ይህንን ባለ የማመሳሰያ አቃፊ ውስጥ ያስቀምጡ፤ ለምሳሌ 我的坚果云/ (My Nutstore)።</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>ይህ አቃፊ በማከማቻው ላይ የለም፦ {0}። መጀመሪያ እዚያ ይፍጠሩት፣ ወይም አሁን ለመፍጠር “አቃፊ ፍጠር”ን ይምረጡ (በJianguoyun በ/dav/ ስር በቀጥታ ያለ አቃፊ አዲስ የማመሳሰያ አቃፊ ይሆናል)።</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>አቃፊ ፍጠር</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>ፍተሻው በ{0} ቆሟል፦ {1}</value>
   </data>
 </root>

@@ -1,3 +1,4 @@
+using System.Linq;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
@@ -25,6 +26,8 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems.UploadConfigItems
             AutomationProperties.SetAutomationId(FolderBox, "ImageUploadWebDavFolder");
             AutomationProperties.SetAutomationId(PublicUrlBox, "ImageUploadWebDavPublicUrl");
             AutomationProperties.SetAutomationId(PublicUrlHelp, "ImageUploadWebDavPublicUrlHelp");
+            AutomationProperties.SetAutomationId(JianguoyunHint, "ImageUploadJianguoyunHint");
+            JianguoyunHint.Text = Typedown.Core.Utilities.Locale.GetString("storageJianguoyunFolder", Typedown.Core.Utilities.Locale.ResourceSource.PhoneResources) ?? "";
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
@@ -36,6 +39,16 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems.UploadConfigItems
             Picker.BeforeLeaving = () => ImageUploadConfig.StoreUploadConfig(WebDavConfigModel);
             Picker.Changed += OnConnectionChanged;
             Picker.Start(ImageUploadConfig, WebDavConfigModel.ConnectionId);
+            ShowHint();
+        }
+
+        // Jianguoyun: a folder at the top of /dav/ becomes a new sync folder (the user, 2026-12-04).
+        private void ShowHint()
+        {
+            Typedown.Storage.StorageConnection connection = null;
+            try { connection = Typedown.Core.Services.StorageConnectionStore.All().FirstOrDefault(e => e.Id == WebDavConfigModel?.ConnectionId)?.Connection; }
+            catch (System.Exception) { }
+            JianguoyunHint.Visibility = connection != null && Typedown.Core.Pages.SettingPages.CloudStorageEditor.NeedsJianguoyunHint(connection, WebDavConfigModel.UploadPath) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void OnConnectionChanged(string id)
@@ -43,9 +56,14 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems.UploadConfigItems
             if (WebDavConfigModel == null) return;
             WebDavConfigModel.ConnectionId = id;
             ImageUploadConfig.StoreUploadConfig(WebDavConfigModel);
+            ShowHint();
         }
 
-        private void OnModelPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) => ImageUploadConfig.StoreUploadConfig(WebDavConfigModel);
+        private void OnModelPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            ImageUploadConfig.StoreUploadConfig(WebDavConfigModel);
+            ShowHint();
+        }
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {

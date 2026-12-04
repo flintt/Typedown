@@ -194,9 +194,13 @@ namespace Typedown.Core.Pages.SettingPages
             // Shown while a test runs: ends it at once (a server that does not answer is also given up on after TestLimit).
             var stop = new Button { Content = P("storageStop"), Visibility = Visibility.Collapsed };
             AutomationProperties.SetAutomationId(stop, "CloudStorageStop");
+            // Shown when the address's last folder is not there (2026-12-04, hp: Jianguoyun's /dav/hpgame/ answered 404).
+            var create = new Button { Content = P("storageCreateFolder"), Visibility = Visibility.Collapsed };
+            AutomationProperties.SetAutomationId(create, "CloudStorageCreateFolder");
             var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
             buttons.Children.Add(test);
             buttons.Children.Add(stop);
+            buttons.Children.Add(create);
             var result = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
             AutomationProperties.SetAutomationId(result, "PhoneStorageResult");
             panel.Children.Add(buttons);
@@ -236,6 +240,7 @@ namespace Typedown.Core.Pages.SettingPages
                 var server = StorageException.ServerOf(connection.Url);
                 Log.WriteLocal("CloudStorage", $"test: {connection.Kind} {server}");
                 Say(P("storageTesting"), true, "testing");
+                create.Visibility = Visibility.Collapsed;
                 using var limit = new CancellationTokenSource(TestLimit);
                 running = limit;
                 stopped = false;
@@ -263,6 +268,14 @@ namespace Typedown.Core.Pages.SettingPages
                 }
                 // Whatever went wrong is said and logged; nothing escapes the click (an IOException from a TLS stream
                 // took the app down once, 2026-12-04).
+                catch (StorageException ex) when (ex.Kind == StorageError.NotFound && ex.Detail == "base" && connection.Kind == StorageKind.WebDav && ParentOf(connection) != null)
+                {
+                    // The address's last folder is not there: said plainly, with a way to make it.
+                    Log.WriteLocal("CloudStorage", $"test: {server}: the folder is not there ({ex.Status})");
+                    Say(string.Format(P("storageFolderMissing"), Uri.UnescapeDataString(new Uri(connection.Url).AbsolutePath)), false, "FolderMissing");
+                    create.Visibility = Visibility.Visible;
+                    return false;
+                }
                 catch (Exception ex)
                 {
                     Log.WriteLocal("CloudStorage", $"test: {server}: {ex.GetType().Name}: {ex.Message}");
@@ -277,6 +290,25 @@ namespace Typedown.Core.Pages.SettingPages
                 }
             }
             stop.Click += (_, _) => { stopped = true; running?.Cancel(); };
+            create.Click += async (_, _) =>
+            {
+                var connection = Read();
+                if (ParentOf(connection) is not { } parent) return;
+                create.IsEnabled = false;
+                try
+                {
+                    using var limit = new CancellationTokenSource(TestLimit);
+                    Log.WriteLocal("CloudStorage", $"making the folder at {StorageException.ServerOf(connection.Url)}");
+                    await new WebDavClient(http, parent).CreateFolder("", limit.Token);
+                    await Tested(connection);
+                }
+                catch (Exception ex)
+                {
+                    Log.WriteLocal("CloudStorage", $"making the folder: {ex.GetType().Name}: {ex.Message}");
+                    Say(ex is StorageException se ? Explain(se) : ex is OperationCanceledException ? Explain(StorageException.NoAnswer(StorageException.ServerOf(connection.Url), TestLimit)) : string.Format(P("storageError"), ex.Message), false, "error");
+                }
+                finally { create.IsEnabled = true; }
+            };
             test.Click += async (_, _) => { test.IsEnabled = false; try { await Tested(Read()); } finally { test.IsEnabled = true; } };
 
             var dialog = AppContentDialog.Create(P("cloudEditTitle"), scroll, P("cancel"), P("cloudSave"));
@@ -316,8 +348,35 @@ namespace Typedown.Core.Pages.SettingPages
             return saved;
         }
 
+        /// <summary>The WebDAV address split into the folder above and its last folder (as a connection with that folder),
+        /// or null when it has none (the server's root).</summary>
+        public static StorageConnection ParentOf(StorageConnection connection)
+        {
+            if (!Uri.TryCreate(StorageConnection.NormalizeUrl(connection.Url, StorageKind.WebDav), UriKind.Absolute, out var u)) return null;
+            var path = u.AbsolutePath.TrimEnd('/');
+            var cut = path.LastIndexOf('/');
+            if (cut < 0 || path.Length == 0) return null;
+            var parent = u.GetLeftPart(UriPartial.Authority) + path[..(cut + 1)];
+            return connection with { Url = parent, Folder = Uri.UnescapeDataString(path[(cut + 1)..]) + "/" };
+        }
+
+        /// <summary>Jianguoyun (dav.jianguoyun.com): each folder directly under /dav/ becomes a sync folder of its own, so a
+        /// folder for the phones or pictures is best put inside an existing one (the user, 2026-12-04).</summary>
+        public static bool IsJianguoyun(string url) =>
+            Uri.TryCreate(url ?? "", UriKind.Absolute, out var u) && (u.Host.Equals("jianguoyun.com", StringComparison.OrdinalIgnoreCase) || u.Host.EndsWith(".jianguoyun.com", StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>The hint under a folder field when the connection is Jianguoyun's and the folder is at the top of /dav/.</summary>
+        public static bool NeedsJianguoyunHint(StorageConnection connection, string folder) =>
+            connection is { Kind: StorageKind.WebDav } && IsJianguoyun(connection.Url)
+            && new Uri(StorageConnection.NormalizeUrl(connection.Url, StorageKind.WebDav)).AbsolutePath.TrimEnd('/').Equals("/dav", StringComparison.OrdinalIgnoreCase)
+            && StorageConnection.NormalizeFolder(folder).Count(ch => ch == '/') <= 1;
+
         /// <summary>What a storage's failure means for the reader (shared with Send to phone's dialogs).</summary>
-        public static string Explain(StorageException e) => e.Kind switch
+        public static string Explain(StorageException e) =>
+            // A self-check says at which step it stopped (StorageClient.Test).
+            e.Step is { Length: > 0 } step ? string.Format(P("storageStep"), step, ExplainKind(e)) : ExplainKind(e);
+
+        private static string ExplainKind(StorageException e) => e.Kind switch
         {
             StorageError.Unauthorized => P("storageUnauthorized"),
             StorageError.Forbidden => P("storageForbidden"),

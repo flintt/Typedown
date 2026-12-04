@@ -355,7 +355,7 @@
     <value>ਪਤਾ, ਵਰਤੋਂਕਾਰ ਨਾਂ ਅਤੇ ਪਾਸਵਰਡ ਭਰੋ (ਅਤੇ S3 ਲਈ ਬਕੇਟ ਵੀ)।</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ PC ਜਾਂ ਐਪ ਦਾ ਫ਼ੋਨ ਇਨਬਾਕਸ ਹੈ। ਇਸ ਨੂੰ ਬਦਲਣ ਲਈ ਮੁੜ ‘ਸੇਵ ਕਰੋ ਅਤੇ ਵਰਤੋ’ ਚੁਣੋ: ਉਸ ਵਿੱਚ ਜੋੜੇ ਫ਼ੋਨਾਂ ਨੂੰ ਫਿਰ ਕੁਝ ਨਹੀਂ ਮਿਲੇਗਾ।</value>
+    <value>ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ PC ਜਾਂ ਐਪ ਦਾ ਫ਼ੋਨ ਇਨਬਾਕਸ ਹੈ। ਦੁਬਾਰਾ "ਸੰਭਾਲੋ ਅਤੇ ਵਰਤੋ" ਚੁਣਨ ਨਾਲ ਇਹ ਲੈ ਲਿਆ ਜਾਵੇਗਾ: ਉੱਥੇ ਜੋੜੇ ਫ਼ੋਨ ਉਸ PC ਤੋਂ ਹੁਣ ਨਹੀਂ ਪ੍ਰਾਪਤ ਕਰਨਗੇ ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਇੱਥੇ ਦੁਬਾਰਾ ਜੋੜਨਾ ਪਵੇਗਾ। ਦੋਵੇਂ ਰੱਖਣ ਲਈ ਇਸ PC ਲਈ ਹੋਰ ਫੋਲਡਰ ਚੁਣੋ।</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ਇਸ ਬਦਲਾਅ ਤੋਂ ਬਾਅਦ ਹੁਣ ਤੱਕ ਜੋੜੇ ਫ਼ੋਨਾਂ ਨੂੰ ਦੁਬਾਰਾ ਜੋੜਨਾ ਪਵੇਗਾ। ਜਾਰੀ ਰੱਖਣ ਲਈ ਮੁੜ ‘ਸੇਵ ਕਰੋ ਅਤੇ ਵਰਤੋ’ ਚੁਣੋ।</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>ਰੋਕਿਆ: ਜਾਂਚ ਨਹੀਂ ਹੋਈ।</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ ਦੇ ਸਿੱਧੇ ਹੇਠਾਂ ਹਰ ਫੋਲਡਰ ਆਪਣਾ ਵੱਖਰਾ ਸਿੰਕ ਫੋਲਡਰ ਬਣ ਜਾਂਦਾ ਹੈ। ਇਸ ਨੂੰ ਕਿਸੇ ਮੌਜੂਦਾ ਸਿੰਕ ਫੋਲਡਰ ਦੇ ਅੰਦਰ ਰੱਖੋ, ਜਿਵੇਂ 我的坚果云/ (My Nutstore)।</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>ਇਹ ਫੋਲਡਰ ਸਟੋਰੇਜ 'ਤੇ ਨਹੀਂ ਹੈ: {0}। ਪਹਿਲਾਂ ਉੱਥੇ ਬਣਾਓ, ਜਾਂ ਹੁਣੇ ਬਣਾਉਣ ਲਈ "ਫੋਲਡਰ ਬਣਾਓ" ਚੁਣੋ (Jianguoyun 'ਤੇ /dav/ ਦੇ ਸਿੱਧੇ ਹੇਠਾਂ ਫੋਲਡਰ ਨਵਾਂ ਸਿੰਕ ਫੋਲਡਰ ਬਣ ਜਾਂਦਾ ਹੈ)।</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ਫੋਲਡਰ ਬਣਾਓ</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>ਜਾਂਚ {0} 'ਤੇ ਰੁਕ ਗਈ: {1}</value>
   </data>
 </root>

@@ -355,7 +355,7 @@
     <value>ଠିକଣା, ୟୁଜର୍ ନାମ ଓ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ (ଏବଂ S3 ପାଇଁ ବକେଟ୍ ମଧ୍ୟ)।</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>ଏହି ଫୋଲ୍ଡରରେ ଆଗରୁ ଅନ୍ୟ PC କିମ୍ବା ଆପ୍‌ର ଏକ ଫୋନ୍ ଇନବକ୍ସ ଅଛି। ଏହାକୁ ବଦଳାଇବା ପାଇଁ ପୁଣି ‘ସେଭ୍ କରି ବ୍ୟବହାର କରନ୍ତୁ’ ବାଛନ୍ତୁ: ସେଥିରେ ଯୋଡ଼ାଯାଇଥିବା ଫୋନ୍‌ଗୁଡ଼ିକ ଆଉ କିଛି ପାଇବେ ନାହିଁ।</value>
+    <value>ଏହି ଫୋଲ୍ଡର୍‌ରେ ପୂର୍ବରୁ ଅନ୍ୟ PC ବା ଆପ୍‌ର ଫୋନ୍ ଇନବକ୍ସ ଅଛି। ପୁଣି "ସେଭ୍ କରି ବ୍ୟବହାର କରନ୍ତୁ" ବାଛିଲେ ଏହା ନେଇଯିବ: ସେଠାରେ ଯୋଡ଼ାଯାଇଥିବା ଫୋନ୍ ସେହି PC ରୁ ଆଉ ପାଇବେ ନାହିଁ ଏବଂ ଏଠାରେ ପୁଣି ଯୋଡ଼ିବାକୁ ପଡ଼ିବ। ଦୁଇଟିକୁ ରଖିବାକୁ ଏହି PC ପାଇଁ ଅନ୍ୟ ଫୋଲ୍ଡର୍ ବାଛନ୍ତୁ।</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ଏହି ପରିବର୍ତ୍ତନ ପରେ ଏପର୍ଯ୍ୟନ୍ତ ଯୋଡ଼ାଯାଇଥିବା ଫୋନ୍‌ଗୁଡ଼ିକୁ ପୁଣି ଯୋଡ଼ିବାକୁ ପଡ଼ିବ। ଆଗକୁ ବଢ଼ିବା ପାଇଁ ପୁଣି ‘ସେଭ୍ କରି ବ୍ୟବହାର କରନ୍ତୁ’ ବାଛନ୍ତୁ।</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>ବନ୍ଦ ହେଲା: ପରୀକ୍ଷା ହୋଇନାହିଁ।</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ ର ସିଧା ତଳେ ଥିବା ପ୍ରତ୍ୟେକ ଫୋଲ୍ଡର୍ ଅଲଗା ସିଙ୍କ ଫୋଲ୍ଡର୍ ହୋଇଯାଏ। ଏହାକୁ ବିଦ୍ୟମାନ ସିଙ୍କ ଫୋଲ୍ଡର୍ ଭିତରେ ରଖନ୍ତୁ, ଯେପରି 我的坚果云/ (My Nutstore)।</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>ଏହି ଫୋଲ୍ଡର୍ ଷ୍ଟୋରେଜ୍‌ରେ ନାହିଁ: {0}। ପ୍ରଥମେ ସେଠାରେ ତିଆରି କରନ୍ତୁ, କିମ୍ବା ଏବେ ତିଆରି କରିବାକୁ "ଫୋଲ୍ଡର୍ ତିଆରି କରନ୍ତୁ" ବାଛନ୍ତୁ (Jianguoyun ରେ /dav/ ର ସିଧା ତଳେ ଥିବା ଫୋଲ୍ଡର୍ ନୂଆ ସିଙ୍କ ଫୋଲ୍ଡର୍ ହୁଏ)।</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ଫୋଲ୍ଡର୍ ତିଆରି କରନ୍ତୁ</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>ଯାଞ୍ଚ {0} ରେ ଅଟକିଲା: {1}</value>
   </data>
 </root>

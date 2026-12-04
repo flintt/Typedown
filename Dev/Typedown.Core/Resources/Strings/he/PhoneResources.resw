@@ -355,7 +355,7 @@
     <value>מלאו את הכתובת, שם המשתמש והסיסמה (ואת הדלי עבור S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>בתיקייה הזו כבר יש תיבת דואר נכנס לטלפונים, ממחשב או מאפליקציה אחרים. בחרו שוב 'שמירה ושימוש' כדי להחליף אותה: הטלפונים שנוספו אליה יפסיקו לקבל.</value>
+    <value>בתיקייה הזו כבר יש תיבת דואר נכנס לטלפונים של מחשב או אפליקציה אחרים. בחירה חוזרת ב"שמירה ושימוש" משתלטת עליה: הטלפונים שנוספו שם מפסיקים לקבל מאותו מחשב, ויש להוסיף אותם כאן מחדש. כדי לשמור את שתיהן, בחרו תיקייה אחרת למחשב הזה.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>אחרי השינוי הזה יש להוסיף מחדש את הטלפונים שנוספו עד כה. בחרו שוב 'שמירה ושימוש' כדי להמשיך.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>נעצר: לא נבדק.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: כל תיקייה ישירות תחת ‎/dav/ הופכת לתיקיית סנכרון נפרדת. שימו את זו בתוך תיקיית סנכרון קיימת, למשל 我的坚果云/ ‏(My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>התיקייה הזו לא קיימת באחסון: {0}. צרו אותה שם קודם, או בחרו "יצירת תיקייה" כדי ליצור אותה עכשיו (ב-Jianguoyun תיקייה ישירות תחת ‎/dav/ הופכת לתיקיית סנכרון חדשה).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>יצירת תיקייה</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>הבדיקה נעצרה בשלב {0}: {1}</value>
   </data>
 </root>

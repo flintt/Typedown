@@ -355,7 +355,7 @@
     <value>Enche o enderezo, o nome de usuario e o contrasinal (e o bucket para S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Este cartafol xa contén unha caixa de entrada de teléfonos, doutro PC ou aplicación. Escolle Gardar e usar outra vez para substituíla: os teléfonos engadidos a ela deixarán de recibir.</value>
+    <value>Este cartafol xa contén a caixa de entrada do teléfono doutro PC ou aplicación. Escoller de novo «Gardar e usar» tómaa: os teléfonos engadidos alí deixan de recibir dese PC e hai que engadilos de novo aquí. Para conservar os dous, escolle outro cartafol para este PC.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Despois deste cambio haberá que engadir de novo os teléfonos engadidos ata agora. Escolle Gardar e usar outra vez para continuar.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Detido: sen probar.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: cada cartafol directamente baixo /dav/ convértese nun cartafol de sincronización propio. Pon este dentro dun cartafol de sincronización existente, por exemplo 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Este cartafol non está no almacenamento: {0}. Créao alí primeiro ou escolle «Crear cartafol» para crealo agora (en Jianguoyun, un cartafol directamente baixo /dav/ convértese nun novo cartafol de sincronización).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Crear cartafol</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>A comprobación detívose en {0}: {1}</value>
   </data>
 </root>

@@ -355,7 +355,7 @@
     <value>Isikan alamat, nama pengguna dan kata laluan (serta baldi untuk S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Folder ini sudah mengandungi peti masuk telefon, daripada PC atau apl lain. Pilih Simpan dan guna sekali lagi untuk menggantikannya: telefon yang ditambah padanya berhenti menerima.</value>
+    <value>Folder ini sudah mengandungi peti masuk telefon PC atau apl lain. Memilih "Simpan dan guna" sekali lagi akan mengambil alihnya: telefon yang ditambah di sana tidak lagi menerima daripada PC itu dan perlu ditambah semula di sini. Untuk mengekalkan kedua-duanya, pilih folder lain untuk PC ini.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Telefon yang telah ditambah perlu ditambah semula selepas perubahan ini. Pilih Simpan dan guna sekali lagi untuk meneruskan.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Dihentikan: tidak diuji.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: setiap folder terus di bawah /dav/ menjadi folder segerak tersendiri. Letakkan yang ini dalam folder segerak sedia ada, contohnya 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Folder ini tiada pada storan: {0}. Cipta di sana dahulu, atau pilih "Cipta folder" untuk menciptanya sekarang (pada Jianguoyun, folder terus di bawah /dav/ menjadi folder segerak baharu).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Cipta folder</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Semakan berhenti pada {0}: {1}</value>
   </data>
 </root>

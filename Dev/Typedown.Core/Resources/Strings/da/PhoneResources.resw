@@ -355,7 +355,7 @@
     <value>Udfyld adressen, brugernavnet og adgangskoden (og bucket ved S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Denne mappe indeholder allerede en telefonindbakke fra en anden pc eller app. Vælg Gem og brug igen for at erstatte den: de telefoner, der er tilføjet til den, holder op med at modtage.</value>
+    <value>Denne mappe indeholder allerede en anden pc's eller apps telefonindbakke. Vælger du Gem og brug igen, overtages den: telefonerne, der blev tilføjet der, modtager ikke længere fra den pc og skal tilføjes igen her. Vælg en anden mappe til denne pc for at beholde begge.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>De telefoner, der er tilføjet indtil nu, skal tilføjes igen efter denne ændring. Vælg Gem og brug igen for at fortsætte.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Stoppet: ikke testet.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: hver mappe direkte under /dav/ bliver sin egen synkroniseringsmappe. Læg denne i en eksisterende synkroniseringsmappe, f.eks. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Denne mappe findes ikke på lageret: {0}. Opret den der først, eller vælg Opret mappe for at oprette den nu (på Jianguoyun bliver en mappe direkte under /dav/ en ny synkroniseringsmappe).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Opret mappe</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Kontrollen stoppede ved {0}: {1}</value>
   </data>
 </root>

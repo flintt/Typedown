@@ -355,7 +355,7 @@
     <value>Geben Sie die Adresse, den Benutzernamen und das Kennwort ein (bei S3 auch den Bucket).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Dieser Ordner enthält bereits einen Handy-Posteingang, von einem anderen PC oder einer anderen App. Wählen Sie erneut „Speichern und verwenden“, um ihn zu ersetzen: Die dort hinzugefügten Handys empfangen dann nichts mehr.</value>
+    <value>In diesem Ordner liegt bereits der Handy-Posteingang eines anderen PCs oder einer anderen App. Ein erneutes „Speichern und verwenden“ übernimmt ihn: Die dort hinzugefügten Handys erhalten von jenem PC nichts mehr und müssen hier neu hinzugefügt werden. Um beide zu behalten, wählen Sie für diesen PC einen anderen Ordner.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Die bisher hinzugefügten Handys müssen nach dieser Änderung erneut hinzugefügt werden. Wählen Sie erneut „Speichern und verwenden“, um fortzufahren.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Abgebrochen: nicht getestet.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: Jeder Ordner direkt unter /dav/ wird ein eigener Sync-Ordner. Legen Sie diesen in einen vorhandenen Sync-Ordner, etwa 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Dieser Ordner ist nicht im Speicher: {0}. Legen Sie ihn dort zuerst an, oder wählen Sie „Ordner erstellen“, um ihn jetzt anzulegen (bei Jianguoyun wird ein Ordner direkt unter /dav/ ein neuer Sync-Ordner).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Ordner erstellen</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Die Prüfung stoppte bei {0}: {1}</value>
   </data>
 </root>

@@ -355,7 +355,7 @@
     <value>Preencha o endereço, o nome de utilizador e a palavra-passe (e o bucket, para S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Esta pasta já contém uma caixa de entrada de telemóveis, de outro PC ou aplicação. Escolha «Guardar e usar» novamente para a substituir: os telemóveis adicionados a ela deixam de receber.</value>
+    <value>Esta pasta já contém a caixa de entrada do telemóvel de outro PC ou aplicação. Escolher novamente «Guardar e usar» assume-a: os telemóveis adicionados lá deixam de receber desse PC e têm de ser adicionados de novo aqui. Para manter ambos, escolha outra pasta para este PC.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Os telemóveis adicionados até agora terão de ser adicionados novamente após esta alteração. Escolha «Guardar e usar» novamente para continuar.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Parado: não testado.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: cada pasta diretamente em /dav/ torna-se uma pasta de sincronização própria. Coloque esta dentro de uma pasta de sincronização existente, por exemplo 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Esta pasta não existe no armazenamento: {0}. Crie-a lá primeiro ou escolha «Criar pasta» para a criar agora (no Jianguoyun, uma pasta diretamente em /dav/ torna-se uma nova pasta de sincronização).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Criar pasta</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>A verificação parou em {0}: {1}</value>
   </data>
 </root>

@@ -54,21 +54,29 @@ namespace Typedown.Core.Services
         {
             var content = File.ReadAllBytes(filePath);
             var key = KeyFor(target, Path.GetFileName(filePath), content);
-            var request = CreatePut(target, key, content, ContentType(filePath), DateTime.UtcNow);
-            using var response = await client.SendAsync(request, cancellationToken).ConfigureAwait(false);
-            if (!response.IsSuccessStatusCode)
+            // Only where nothing of the name is (If-None-Match: *): the key carries the picture's hash, so an object there is
+            // the same picture, and another PC's picture of the same name is never written over (2026-12-04). A service
+            // that does not take the condition is written to plainly.
+            var request = CreatePut(target, key, content, ContentType(filePath), DateTime.UtcNow, onlyNew: true);
+            using var conditional = await client.SendAsync(request, cancellationToken).ConfigureAwait(false);
+            if (conditional.StatusCode is System.Net.HttpStatusCode.PreconditionFailed or System.Net.HttpStatusCode.Conflict) return PublicUrl(target, key);
+            var plain = conditional.StatusCode == System.Net.HttpStatusCode.NotImplemented
+                || (conditional.StatusCode == System.Net.HttpStatusCode.BadRequest && System.Text.RegularExpressions.Regex.IsMatch(await conditional.Content.ReadAsStringAsync().ConfigureAwait(false), "<Code>(NotImplemented|InvalidArgument)</Code>"));
+            using var response = plain ? await client.SendAsync(CreatePut(target, key, content, ContentType(filePath), DateTime.UtcNow), cancellationToken).ConfigureAwait(false) : null;
+            var answer = response ?? conditional;
+            if (!answer.IsSuccessStatusCode)
             {
-                var body = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                var body = await answer.Content.ReadAsStringAsync().ConfigureAwait(false);
                 var code = System.Text.RegularExpressions.Regex.Match(body, "<Code>([^<]*)</Code>").Groups[1].Value;
                 var message = System.Text.RegularExpressions.Regex.Match(body, "<Message>([^<]*)</Message>").Groups[1].Value;
-                throw new InvalidOperationException($"{(int)response.StatusCode} {response.ReasonPhrase}" +
+                throw new InvalidOperationException($"{(int)answer.StatusCode} {answer.ReasonPhrase}" +
                     (code.Length > 0 ? $": {code}" : "") + (message.Length > 0 ? $" - {message}" : ""));
             }
             return PublicUrl(target, key);
         }
 
         /// <summary>The signed PUT for one object (separate, so a test can look at it).</summary>
-        public static HttpRequestMessage CreatePut(Target target, string key, byte[] content, string contentType, DateTime utcNow)
+        public static HttpRequestMessage CreatePut(Target target, string key, byte[] content, string contentType, DateTime utcNow, bool onlyNew = false)
         {
             var url = ObjectUrl(target, key);
             var request = new HttpRequestMessage(HttpMethod.Put, url) { Content = new ByteArrayContent(content) };
@@ -83,6 +91,7 @@ namespace Typedown.Core.Services
             };
             request.Headers.TryAddWithoutValidation("x-amz-content-sha256", payloadHash);
             request.Headers.TryAddWithoutValidation("x-amz-date", amzDate);
+            if (onlyNew) request.Headers.TryAddWithoutValidation("If-None-Match", "*");
             request.Headers.TryAddWithoutValidation("Authorization",
                 Authorization("PUT", url.AbsolutePath, "", headers, payloadHash, target.AccessKey, target.SecretKey, Region(target), "s3", amzDate));
             return request;

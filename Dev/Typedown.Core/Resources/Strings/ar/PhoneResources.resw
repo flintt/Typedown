@@ -355,7 +355,7 @@
     <value>املأ العنوان واسم المستخدم وكلمة المرور (والحاوية في حالة S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>يحتوي هذا المجلد بالفعل على صندوق وارد للهواتف من كمبيوتر أو تطبيق آخر. اختر «حفظ واستخدام» مرة أخرى لاستبداله: ستتوقف الهواتف المضافة إليه عن الاستلام.</value>
+    <value>يحتوي هذا المجلد بالفعل على صندوق وارد الهاتف لجهاز أو تطبيق آخر. اختيار "حفظ واستخدام" مرة أخرى يستولي عليه: تتوقف الهواتف المضافة هناك عن الاستلام من ذلك الجهاز ويجب إضافتها هنا من جديد. للإبقاء على الاثنين، اختر مجلدًا آخر لهذا الجهاز.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>يجب إضافة الهواتف المضافة حتى الآن من جديد بعد هذا التغيير. اختر «حفظ واستخدام» مرة أخرى للمتابعة.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>تم الإيقاف: لم يُختبر.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: كل مجلد مباشرة تحت ‎/dav/ يصبح مجلد مزامنة مستقلًا. ضع هذا داخل مجلد مزامنة موجود، مثل 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>هذا المجلد غير موجود في التخزين: {0}. أنشئه هناك أولًا، أو اختر "إنشاء مجلد" لإنشائه الآن (في Jianguoyun يصبح المجلد المباشر تحت ‎/dav/ مجلد مزامنة جديدًا).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>إنشاء مجلد</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>توقف الفحص عند {0}: {1}</value>
   </data>
 </root>

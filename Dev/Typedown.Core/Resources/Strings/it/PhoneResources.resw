@@ -355,7 +355,7 @@
     <value>Compila indirizzo, nome utente e password (e il bucket per S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Questa cartella contiene già una casella per i telefoni, di un altro PC o di un'altra app. Scegli di nuovo «Salva e usa» per sostituirla: i telefoni aggiunti a essa smetteranno di ricevere.</value>
+    <value>Questa cartella contiene già la posta in arrivo del telefono di un altro PC o app. Scegliere di nuovo «Salva e usa» la rileva: i telefoni aggiunti lì non ricevono più da quel PC e vanno aggiunti di nuovo qui. Per tenerli entrambi, scegli un'altra cartella per questo PC.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Dopo questa modifica i telefoni aggiunti finora andranno aggiunti di nuovo. Scegli di nuovo «Salva e usa» per continuare.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Interrotto: non verificato.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: ogni cartella direttamente sotto /dav/ diventa una cartella di sincronizzazione a sé. Mettila in una cartella di sincronizzazione esistente, ad esempio 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Questa cartella non esiste nello spazio di archiviazione: {0}. Creala prima lì oppure scegli «Crea cartella» per crearla ora (su Jianguoyun una cartella direttamente sotto /dav/ diventa una nuova cartella di sincronizzazione).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Crea cartella</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Il controllo si è fermato a {0}: {1}</value>
   </data>
 </root>

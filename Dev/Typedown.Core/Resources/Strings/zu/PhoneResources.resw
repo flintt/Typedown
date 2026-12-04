@@ -355,7 +355,7 @@
     <value>Gcwalisa ikheli, igama lomsebenzisi nephasiwedi (nebhakede ye-S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Le folda isivele inebhokisi lokungenayo lamafoni, elivela kwenye i-PC noma i-app. Khetha u-Londoloza futhi usebenzise futhi ukuze ulithathele indawo: amafoni afakwe kulo ayeka ukwamukela.</value>
+    <value>Le folda isivele inebhokisi lokungenayo lefoni lenye i-PC noma uhlelo lokusebenza. Ukukhetha futhi “Londoloza bese usebenzisa” kuyalithatha: amafoni engezwe lapho ayeka ukwamukela kuleyo PC futhi kumele engezwe kabusha lapha. Ukuze ugcine kokubili, khetha enye ifolda yale PC.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Amafoni afakwe kuze kube manje kumele afakwe kabusha ngemuva kwalolu shintsho. Khetha u-Londoloza futhi usebenzise futhi ukuze uqhubeke.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Kumisiwe: akuhlolwanga.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: ifolda ngayinye engaphansi kwe-/dav/ ngqo iba ifolda yokuvumelanisa yayo. Beka le ngaphakathi kwefolda yokuvumelanisa ekhona, isibonelo 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Le folda ayikho esitorejini: {0}. Yakhe lapho kuqala, noma khetha “Dala ifolda” ukuze uyidale manje (ku-Jianguoyun, ifolda engaphansi kwe-/dav/ ngqo iba ifolda entsha yokuvumelanisa).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Dala ifolda</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Ukuhlola kumile ku-{0}: {1}</value>
   </data>
 </root>

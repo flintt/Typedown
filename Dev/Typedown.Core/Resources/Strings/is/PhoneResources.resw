@@ -355,7 +355,7 @@
     <value>Fylltu inn vistfang, notandanafn og lykilorð (og fötu fyrir S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Þessi mappa geymir þegar innhólf fyrir síma, frá annarri tölvu eða forriti. Veldu Vista og nota aftur til að skipta því út: símarnir sem tengdir eru því hætta að fá sendingar.</value>
+    <value>Þessi mappa geymir þegar símainnhólf annarrar tölvu eða forrits. Ef þú velur „Vista og nota“ aftur tekurðu það yfir: símarnir sem bætt var við þar hætta að fá frá þeirri tölvu og þarf að bæta þeim við hér aftur. Til að halda báðum skaltu velja aðra möppu fyrir þessa tölvu.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Eftir þessa breytingu þarf að tengja aftur þá síma sem þegar hafa verið tengdir. Veldu Vista og nota aftur til að halda áfram.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Stöðvað: ekki prófað.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: hver mappa beint undir /dav/ verður sérstök samstillingarmappa. Settu þessa inn í samstillingarmöppu sem er til, t.d. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Þessi mappa er ekki í geymslunni: {0}. Búðu hana til þar fyrst, eða veldu „Búa til möppu“ til að búa hana til núna (á Jianguoyun verður mappa beint undir /dav/ ný samstillingarmappa).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Búa til möppu</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Prófunin stöðvaðist við {0}: {1}</value>
   </data>
 </root>

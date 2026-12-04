@@ -154,6 +154,22 @@ public sealed class S3Client(HttpClient http, StorageConnection connection) : St
         if (!response.IsSuccessStatusCode) throw await FailureOf(response, "writing " + Connection.Folder + path, ct);
     }
 
+    public override async Task<bool> PutNew(string path, byte[] data, string contentType, CancellationToken ct = default)
+    {
+        using (var request = Signed(HttpMethod.Put, ObjectUri(Connection.Folder + path), data, [new("If-None-Match", "*")], contentType))
+        {
+            using var response = await SendAsync(request, ct);
+            if (response.IsSuccessStatusCode) return true;
+            // 412: there already (409 ConditionalRequestConflict: being written by another at the same time).
+            if (response.StatusCode is HttpStatusCode.PreconditionFailed or HttpStatusCode.Conflict) return false;
+            var failure = await FailureOf(response, "writing " + Connection.Folder + path, ct);
+            // A service that does not take the condition (older S3-compatible ones): written plainly.
+            if (!(response.StatusCode == HttpStatusCode.NotImplemented || failure.Detail is "NotImplemented" or "InvalidArgument")) throw failure;
+        }
+        await Put(path, data, contentType, ct);
+        return true;
+    }
+
     public override async Task Delete(string path, CancellationToken ct = default)
     {
         using var request = Signed(HttpMethod.Delete, ObjectUri(Connection.Folder + path), null);

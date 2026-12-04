@@ -355,7 +355,7 @@
     <value>Adja meg a címet, a felhasználónevet és a jelszót (S3 esetén a bucketet is).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Ebben a mappában már van egy telefonos postafiók egy másik géptől vagy alkalmazástól. A lecseréléséhez válassza újra a Mentés és használat lehetőséget: a hozzá adott telefonok nem kapnak többé semmit.</value>
+    <value>Ebben a mappában már egy másik számítógép vagy alkalmazás telefonos postafiókja van. Ha ismét a „Mentés és használat” lehetőséget választja, átveszi: az ott hozzáadott telefonok többé nem kapnak attól a számítógéptől, és itt újra hozzá kell adni őket. Ha mindkettőt meg akarja tartani, válasszon másik mappát ehhez a számítógéphez.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>A módosítás után az eddig hozzáadott telefonokat újra hozzá kell adni. A folytatáshoz válassza újra a Mentés és használat lehetőséget.</value>
@@ -515,5 +515,17 @@
   </data>
   <data name="storageStopped" xml:space="preserve">
     <value>Leállítva: nincs tesztelve.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: minden közvetlenül a /dav/ alatti mappa külön szinkronizálási mappa lesz. Ezt tegye egy meglévő szinkronizálási mappába, például 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Ez a mappa nincs a tárhelyen: {0}. Hozza létre előbb ott, vagy válassza a „Mappa létrehozása” lehetőséget, hogy most létrejöjjön (a Jianguoyunon a közvetlenül a /dav/ alatti mappa új szinkronizálási mappa lesz).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Mappa létrehozása</value>
+  </data>
+  <data name="storageStep" xml:space="preserve">
+    <value>Az ellenőrzés itt állt meg: {0}: {1}</value>
   </data>
 </root>

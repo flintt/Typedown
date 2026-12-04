@@ -41,9 +41,15 @@ namespace Typedown.Core.Utilities
         /// background task: opening and closing the file for every line used to cost minutes of UI-thread time
         /// when something chatty ran — walking a folder of tens of thousands of files, for instance.
         /// </summary>
+        /// <summary>The last line given to <see cref="Debug"/>, with its time: what the UI watchdog names when a window's
+        /// thread stops answering (UiWatchdog).</summary>
+        public static string LastLine { get; private set; } = "";
+
         public static void Debug(string message)
         {
-            pending.Enqueue($"{DateTime.Now:HH:mm:ss.fff} {message}\n");
+            var line = $"{DateTime.Now:HH:mm:ss.fff} {message}";
+            LastLine = line;
+            pending.Enqueue(line + "\n");
             if (System.Threading.Interlocked.Exchange(ref writerRunning, 1) == 1) return;
             Task.Run(async () =>
             {
