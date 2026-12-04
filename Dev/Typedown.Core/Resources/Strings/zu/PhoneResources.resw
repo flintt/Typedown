@@ -442,7 +442,7 @@
     <value>Isitoreji sakho senqaba izicelo okwamanje ({0}), cishe ngoba bezibe ziningi kakhulu: ezinye izinsizakalo, njenge-Jianguoyun, zikhawulela inani lezicelo ze-akhawunti ngayinye. Zama futhi emizuzwini engu-{1}.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Izitoreji zakho ze-WebDAV ne-S3, zilondolozwe kanye kukho konke okuzisebenzisayo (Thumela efonini, ukulayisha izithombe). Amagama ayimfihlo nokhiye abayimfihlo bagcinwa kumphathi wemininingwane yokungena we-Windows. Ukususa uxhumano lapha akususi lutho esitorejini.</value>
+    <value>Izitoreji zakho ze-WebDAV ne-S3, zilondolozwe kanye kukho konke okuzisebenzisayo (Thumela efonini, ukulayisha izithombe). Amaphasiwedi nokhiye abayimfihlo agcinwa kule PC, abethelwe i-akhawunti yakho ye-Windows. Ukususa uxhumano lapha akususi lutho esitorejini.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Asikakengezwa isitoreji samafu.</value>

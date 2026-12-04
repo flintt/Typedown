@@ -442,7 +442,7 @@
     <value>L'emmagatzematge rebutja sol·licituds de moment ({0}), segurament perquè n'hi ha hagut massa: alguns serveis, com Jianguoyun, limiten les sol·licituds per compte. Torneu-ho a provar d'aquí a {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Els vostres emmagatzematges WebDAV i S3, desats una vegada per a tot el que els fa servir (Envia al telèfon, pujada d'imatges). Les contrasenyes i claus secretes es guarden a l'administrador de credencials de Windows. Treure aquí una connexió no esborra res de l'emmagatzematge.</value>
+    <value>Els vostres emmagatzematges WebDAV i S3, desats una vegada per a tot el que els fa servir (Envia al telèfon, pujada d'imatges). Les contrasenyes i les claus secretes es guarden en aquest PC, xifrades per al vostre compte del Windows. Treure aquí una connexió no esborra res de l'emmagatzematge.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Encara no heu afegit cap emmagatzematge al núvol.</value>

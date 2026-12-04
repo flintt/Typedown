@@ -442,7 +442,7 @@
     <value>Kei te whakakāhore tō rokiroki i ngā tono mō tēnei wā ({0}), tērā pea nā te maha rawa: ka herea e ētahi ratonga, pērā i a Jianguoyun, te maha o ngā tono mā ia pūkete. Whakamātau anō ā te {1} meneti.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Ō rokiroki WebDAV me S3, kua tiakina kotahi te wā mō ngā mea katoa e whakamahi ana (Tukuna ki te waea, tukuatu atahanga). Ka puritia ngā kupuhipa me ngā kī matatapu ki te kaiwhakahaere taipitopito tuakiri o Windows. Ki te tangohia he hononga i konei, kāore he mea e mukua i te rokiroki.</value>
+    <value>Ō rokiroki WebDAV me S3, kua tiakina kotahi te wā mō ngā mea katoa e whakamahi ana (Tukuna ki te waea, tukuatu atahanga). Ka puritia ngā kupuhipa me ngā kī muna ki tēnei rorohiko, kua whakamunatia mō tō pūkete Windows. Ki te tangohia he hononga i konei, kāore he mea e mukua i te rokiroki.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Kāore anō he rokiroki kapua kia tāpirihia.</value>

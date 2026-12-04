@@ -442,7 +442,7 @@
     <value>Pohrana trenutačno odbija zahtjeve ({0}), najvjerojatnije jer ih je bilo previše: neke usluge, poput Jianguoyuna, ograničavaju broj zahtjeva po računu. Pokušajte ponovno za {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Vaše WebDAV i S3 pohrane, spremljene jednom za sve što ih koristi (Pošalji na telefon, prijenos slika). Lozinke i tajni ključevi čuvaju se u Windows upravitelju vjerodajnica. Uklanjanje veze ovdje ne briše ništa na pohrani.</value>
+    <value>Vaše WebDAV i S3 pohrane, spremljene jednom za sve što ih koristi (Pošalji na telefon, prijenos slika). Lozinke i tajni ključevi čuvaju se na ovom računalu, šifrirani za vaš Windows račun. Uklanjanje veze ovdje ne briše ništa na pohrani.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Još nije dodana pohrana u oblaku.</value>

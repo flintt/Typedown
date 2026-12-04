@@ -442,7 +442,7 @@
     <value>Hifadhi yako inakataa maombi kwa sasa ({0}), huenda kwa sababu yalikuwa mengi mno: baadhi ya huduma, kama Jianguoyun, hupunguza idadi ya maombi kwa kila akaunti. Jaribu tena baada ya dakika {1}.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Hifadhi zako za WebDAV na S3, zimehifadhiwa mara moja kwa kila kinachozitumia (Tuma kwa simu, upakiaji wa picha). Manenosiri na funguo za siri huwekwa katika kidhibiti cha vitambulisho cha Windows. Kuondoa muunganisho hapa hakufuti chochote kwenye hifadhi.</value>
+    <value>Hifadhi zako za WebDAV na S3, zimehifadhiwa mara moja kwa kila kinachozitumia (Tuma kwa simu, upakiaji wa picha). Manenosiri na funguo za siri huhifadhiwa kwenye Kompyuta hii, zikiwa zimesimbwa kwa akaunti yako ya Windows. Kuondoa muunganisho hapa hakufuti chochote kwenye hifadhi.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Bado hakuna hifadhi ya wingu iliyoongezwa.</value>

@@ -442,7 +442,7 @@
     <value>Storan anda menolak permintaan buat masa ini ({0}), kemungkinan besar kerana terlalu banyak: sesetengah perkhidmatan, seperti Jianguoyun, mengehadkan permintaan bagi setiap akaun. Cuba lagi dalam {1} minit.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Storan WebDAV dan S3 anda, disimpan sekali untuk semua yang menggunakannya (Hantar ke telefon, muat naik imej). Kata laluan dan kunci rahsia disimpan dalam Pengurus Kelayakan Windows. Mengalih keluar sambungan di sini tidak memadamkan apa-apa pada storan.</value>
+    <value>Storan WebDAV dan S3 anda, disimpan sekali untuk semua yang menggunakannya (Hantar ke telefon, muat naik imej). Kata laluan dan kunci rahsia disimpan pada PC ini, disulitkan untuk akaun Windows anda. Mengalih keluar sambungan di sini tidak memadamkan apa-apa pada storan.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Belum ada storan awan ditambah.</value>

@@ -442,7 +442,7 @@
     <value>Je opslag weigert op dit moment verzoeken ({0}), waarschijnlijk omdat het er te veel waren: sommige diensten, zoals Jianguoyun, beperken het aantal per account. Probeer het over {1} min. opnieuw.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Je WebDAV- en S3-opslag, één keer opgeslagen voor alles wat ze gebruikt (Naar telefoon sturen, afbeeldingen uploaden). Wachtwoorden en geheime sleutels staan in de Windows-referentiekluis. Een verbinding hier verwijderen wist niets op de opslag.</value>
+    <value>Je WebDAV- en S3-opslag, één keer opgeslagen voor alles wat ze gebruikt (Naar telefoon sturen, afbeeldingen uploaden). Wachtwoorden en geheime sleutels worden op deze pc bewaard, versleuteld voor je Windows-account. Een verbinding hier verwijderen wist niets op de opslag.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Nog geen cloudopslag toegevoegd.</value>

@@ -442,7 +442,7 @@
     <value>Tá do stóras ag diúltú d’iarratais faoi láthair ({0}), is dóigh mar go raibh an iomarca acu ann: cuireann seirbhísí áirithe, ar nós Jianguoyun, teorainn leis an líon is féidir le cuntas a dhéanamh. Bain triail eile as i gceann {1} nóim.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Do stórais WebDAV agus S3, sábháilte uair amháin do gach rud a úsáideann iad (Seol chuig an bhfón, uaslódáil íomhánna). Coinnítear pasfhocail agus eochracha rúnda i mbainisteoir dintiúr Windows. Ní scriostar aon rud ar an stóras má bhaintear nasc anseo.</value>
+    <value>Do stórais WebDAV agus S3, sábháilte uair amháin do gach rud a úsáideann iad (Seol chuig an bhfón, uaslódáil íomhánna). Coinnítear pasfhocail agus eochracha rúnda ar an ríomhaire seo, criptithe do do chuntas Windows. Ní scriostar aon rud ar an stóras má bhaintear nasc anseo.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Níl aon stóras scamaill curtha leis fós.</value>

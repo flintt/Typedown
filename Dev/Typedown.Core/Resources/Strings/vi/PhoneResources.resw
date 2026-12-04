@@ -442,7 +442,7 @@
     <value>Bộ lưu trữ đang tạm từ chối yêu cầu ({0}), nhiều khả năng vì có quá nhiều yêu cầu: một số dịch vụ như Jianguoyun giới hạn số yêu cầu của mỗi tài khoản. Hãy thử lại sau {1} phút.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Bộ lưu trữ WebDAV và S3 của bạn, lưu một lần cho mọi thứ dùng đến (Gửi tới điện thoại, tải lên hình ảnh). Mật khẩu và khóa bí mật được giữ trong Trình quản lý thông tin xác thực của Windows. Xóa một kết nối ở đây không xóa gì trên bộ lưu trữ.</value>
+    <value>Bộ lưu trữ WebDAV và S3 của bạn, lưu một lần cho mọi thứ dùng đến (Gửi tới điện thoại, tải lên hình ảnh). Mật khẩu và khóa bí mật được giữ trên PC này, được mã hóa cho tài khoản Windows của bạn. Xóa một kết nối ở đây không xóa gì trên bộ lưu trữ.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Chưa thêm lưu trữ đám mây nào.</value>

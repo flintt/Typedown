@@ -442,7 +442,7 @@
     <value>Depolamanız şu an istekleri reddediyor ({0}); büyük olasılıkla çok fazla istek yapıldı: Jianguoyun gibi bazı hizmetler hesap başına istek sayısını sınırlar. {1} dakika sonra yeniden deneyin.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>WebDAV ve S3 depolamalarınız; bir kez kaydedilir, kullanan her şey için geçerlidir (Telefona gönder, resim yükleme). Parolalar ve gizli anahtarlar Windows Kimlik Bilgileri Yöneticisi'nde tutulur. Burada bir bağlantıyı kaldırmak depolamadaki hiçbir şeyi silmez.</value>
+    <value>WebDAV ve S3 depolamalarınız; bir kez kaydedilir, kullanan her şey için geçerlidir (Telefona gönder, resim yükleme). Parolalar ve gizli anahtarlar bu bilgisayarda, Windows hesabınız için şifrelenmiş olarak saklanır. Burada bir bağlantıyı kaldırmak depolamadaki hiçbir şeyi silmez.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Henüz bulut depolama eklenmedi.</value>

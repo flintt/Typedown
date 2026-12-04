@@ -442,7 +442,7 @@
     <value>Salvestusruum keeldub praegu päringutest ({0}), tõenäoliselt liiga paljude päringute tõttu: mõni teenus, näiteks Jianguoyun, piirab konto päringute arvu. Proovige uuesti {1} min pärast.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Teie WebDAV- ja S3-salvestusruumid, salvestatud üks kord kõige jaoks, mis neid kasutab (Saada telefoni, piltide üleslaadimine). Paroolid ja salavõtmed hoitakse Windowsi mandaatide halduris. Ühenduse eemaldamine siin ei kustuta salvestusruumist midagi.</value>
+    <value>Teie WebDAV- ja S3-salvestusruumid, salvestatud üks kord kõige jaoks, mis neid kasutab (Saada telefoni, piltide üleslaadimine). Paroole ja salavõtmeid hoitakse selles arvutis, krüptituna teie Windowsi konto jaoks. Ühenduse eemaldamine siin ei kustuta salvestusruumist midagi.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Pilvesalvestust pole veel lisatud.</value>

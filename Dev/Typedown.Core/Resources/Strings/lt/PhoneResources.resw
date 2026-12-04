@@ -442,7 +442,7 @@
     <value>Saugykla šiuo metu atmeta užklausas ({0}), greičiausiai todėl, kad jų buvo per daug: kai kurios paslaugos, pvz., Jianguoyun, riboja paskyros užklausų skaičių. Bandykite dar kartą po {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Jūsų WebDAV ir S3 saugyklos, įrašytos vieną kartą viskam, kas jas naudoja (Siųsti į telefoną, vaizdų įkėlimas). Slaptažodžiai ir slaptieji raktai laikomi „Windows“ kredencialų tvarkytuvėje. Pašalinus ryšį čia, saugykloje niekas neištrinama.</value>
+    <value>Jūsų WebDAV ir S3 saugyklos, įrašytos vieną kartą viskam, kas jas naudoja (Siųsti į telefoną, vaizdų įkėlimas). Slaptažodžiai ir slaptieji raktai laikomi šiame kompiuteryje, užšifruoti jūsų „Windows“ paskyrai. Pašalinus ryšį čia, saugykloje niekas neištrinama.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Dar nepridėta jokia debesų saugykla.</value>

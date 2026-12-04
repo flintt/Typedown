@@ -442,7 +442,7 @@
     <value>Dit lager afviser anmodninger lige nu ({0}), sandsynligvis fordi der var for mange: nogle tjenester, f.eks. Jianguoyun, begrænser antallet pr. konto. Prøv igen om {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Dine WebDAV- og S3-lagre, gemt én gang til alt, der bruger dem (Send til telefon, billedupload). Adgangskoder og hemmelige nøgler gemmes i Windows' legitimationsoplysninger. Fjerner du en forbindelse her, slettes intet på lageret.</value>
+    <value>Dine WebDAV- og S3-lagre, gemt én gang til alt, der bruger dem (Send til telefon, billedupload). Adgangskoder og hemmelige nøgler opbevares på denne pc, krypteret til din Windows-konto. Fjerner du en forbindelse her, slettes intet på lageret.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Der er endnu ikke tilføjet cloudlager.</value>

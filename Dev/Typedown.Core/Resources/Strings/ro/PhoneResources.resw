@@ -442,7 +442,7 @@
     <value>Spațiul de stocare refuză momentan cererile ({0}), cel mai probabil pentru că au fost prea multe: unele servicii, precum Jianguoyun, limitează numărul de cereri pe cont. Încearcă din nou peste {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Spațiile tale de stocare WebDAV și S3, salvate o dată pentru tot ce le folosește (Trimite pe telefon, încărcarea imaginilor). Parolele și cheile secrete sunt păstrate în managerul de acreditări Windows. Eliminarea unei conexiuni aici nu șterge nimic din stocare.</value>
+    <value>Spațiile tale de stocare WebDAV și S3, salvate o dată pentru tot ce le folosește (Trimite pe telefon, încărcarea imaginilor). Parolele și cheile secrete sunt păstrate pe acest PC, criptate pentru contul dvs. Windows. Eliminarea unei conexiuni aici nu șterge nimic din stocare.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Nu ai adăugat încă stocare în cloud.</value>

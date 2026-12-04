@@ -442,7 +442,7 @@
     <value>Your storage is refusing requests for now ({0}), most likely because there were too many: some services, such as Jianguoyun, limit how many an account may make. Try again in {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Your WebDAV and S3 storage, saved once for everything that uses it (Send to phone, image upload). Passwords and secret keys are kept in Windows' credential locker. Removing a connection here deletes nothing on the storage.</value>
+    <value>Your WebDAV and S3 storage, saved once for everything that uses it (Send to phone, image upload). Passwords and secret keys are kept on this PC, encrypted for your Windows account. Removing a connection here deletes nothing on the storage.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>No cloud storage added yet.</value>

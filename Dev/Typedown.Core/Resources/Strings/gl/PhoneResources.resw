@@ -442,7 +442,7 @@
     <value>O almacenamento rexeita solicitudes polo momento ({0}), seguramente porque houbo demasiadas: algúns servizos, como Jianguoyun, limitan as solicitudes por conta. Téntao de novo dentro de {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Os teus almacenamentos WebDAV e S3, gardados unha vez para todo o que os usa (Enviar ao teléfono, subida de imaxes). Os contrasinais e chaves secretas gárdanse no xestor de credenciais de Windows. Quitar aquí unha conexión non borra nada do almacenamento.</value>
+    <value>Os teus almacenamentos WebDAV e S3, gardados unha vez para todo o que os usa (Enviar ao teléfono, subida de imaxes). Os contrasinais e as chaves secretas gárdanse neste PC, cifrados para a túa conta de Windows. Quitar aquí unha conexión non borra nada do almacenamento.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Aínda non engadiches almacenamento na nube.</value>

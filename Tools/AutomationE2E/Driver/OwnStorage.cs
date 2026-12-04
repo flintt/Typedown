@@ -109,6 +109,9 @@ internal static partial class Program
                 await WaitGone(window, "PhoneWhereRelay", 5000);
                 await c.Call("test.window.navigate", new { windowId, route = "Settings/CloudStorage" });
             }
+            // Clicked once the page has slid in: a click at Add's place while it slid went nowhere (job 893, after PR41
+            // and PR42 had saved connections).
+            await Task.Delay(1500);
             // Settings > Cloud storage: a WebDAV connection added, a wrong password told by Test connection.
             await Click(window, await WaitFor(window, "CloudStorageAdd", 10000));
             var name = $"PR30 dav {run}";

@@ -442,7 +442,7 @@
     <value>A tárhely most elutasítja a kéréseket ({0}), valószínűleg mert túl sok volt belőlük: egyes szolgáltatások, például a Jianguoyun, fiókonként korlátozzák a kérések számát. Próbálja újra {1} perc múlva.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>A WebDAV- és S3-tárhelyei, egyszer elmentve mindenhez, ami használja őket (Küldés telefonra, képfeltöltés). A jelszavakat és titkos kulcsokat a Windows hitelesítőadat-kezelője őrzi. Egy kapcsolat itteni eltávolítása semmit nem töröl a tárhelyről.</value>
+    <value>A WebDAV- és S3-tárhelyei, egyszer elmentve mindenhez, ami használja őket (Küldés telefonra, képfeltöltés). A jelszavakat és a titkos kulcsokat ez a gép tárolja, az Ön Windows-fiókjához titkosítva. Egy kapcsolat itteni eltávolítása semmit nem töröl a tárhelyről.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Még nincs felhőtárhely hozzáadva.</value>

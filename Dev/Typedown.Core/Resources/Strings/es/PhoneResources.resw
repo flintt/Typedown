@@ -442,7 +442,7 @@
     <value>Tu almacenamiento rechaza las solicitudes por ahora ({0}), seguramente porque hubo demasiadas: algunos servicios, como Jianguoyun, limitan cuántas puede hacer una cuenta. Vuelve a intentarlo dentro de {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Tus almacenamientos WebDAV y S3, guardados una vez para todo lo que los usa (Enviar al teléfono, subida de imágenes). Las contraseñas y claves secretas se guardan en el almacén de credenciales de Windows. Quitar una conexión aquí no borra nada del almacenamiento.</value>
+    <value>Tus almacenamientos WebDAV y S3, guardados una vez para todo lo que los usa (Enviar al teléfono, subida de imágenes). Las contraseñas y las claves secretas se guardan en este PC, cifradas para tu cuenta de Windows. Quitar una conexión aquí no borra nada del almacenamiento.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Aún no has añadido almacenamiento en la nube.</value>

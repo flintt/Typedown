@@ -442,7 +442,7 @@
     <value>Úložisko teraz odmieta požiadavky ({0}), najskôr preto, že ich bolo priveľa: niektoré služby, napr. Jianguoyun, obmedzujú počet požiadaviek na účet. Skúste to znova o {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Vaše úložiská WebDAV a S3, uložené raz pre všetko, čo ich používa (Odoslať do telefónu, nahrávanie obrázkov). Heslá a tajné kľúče sú v Správcovi poverení systému Windows. Odstránenie pripojenia tu na úložisku nič nevymaže.</value>
+    <value>Vaše úložiská WebDAV a S3, uložené raz pre všetko, čo ich používa (Odoslať do telefónu, nahrávanie obrázkov). Heslá a tajné kľúče sa uchovávajú v tomto počítači, zašifrované pre váš účet Windows. Odstránenie pripojenia tu na úložisku nič nevymaže.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Zatiaľ ste nepridali žiadne cloudové úložisko.</value>

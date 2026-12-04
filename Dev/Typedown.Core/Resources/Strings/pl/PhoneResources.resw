@@ -442,7 +442,7 @@
     <value>Magazyn odrzuca teraz żądania ({0}), najpewniej dlatego, że było ich za dużo: niektóre usługi, np. Jianguoyun, ograniczają liczbę żądań na konto. Spróbuj ponownie za {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Twoje magazyny WebDAV i S3, zapisane raz dla wszystkiego, co z nich korzysta (Wyślij na telefon, przesyłanie obrazów). Hasła i klucze tajne są przechowywane w menedżerze poświadczeń systemu Windows. Usunięcie tu połączenia nie usuwa niczego z magazynu.</value>
+    <value>Twoje magazyny WebDAV i S3, zapisane raz dla wszystkiego, co z nich korzysta (Wyślij na telefon, przesyłanie obrazów). Hasła i klucze tajne są przechowywane na tym komputerze, zaszyfrowane dla Twojego konta Windows. Usunięcie tu połączenia nie usuwa niczego z magazynu.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Nie dodano jeszcze magazynu w chmurze.</value>

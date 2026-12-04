@@ -442,7 +442,7 @@
     <value>Lagringen avviser forespørsler for øyeblikket ({0}), mest sannsynlig fordi det var for mange: noen tjenester, som Jianguoyun, begrenser antallet per konto. Prøv igjen om {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>WebDAV- og S3-lagringen din, lagret én gang for alt som bruker den (Send til telefon, bildeopplasting). Passord og hemmelige nøkler oppbevares i Windows' legitimasjonsbehandling. Å fjerne en tilkobling her sletter ingenting på lagringen.</value>
+    <value>WebDAV- og S3-lagringen din, lagret én gang for alt som bruker den (Send til telefon, bildeopplasting). Passord og hemmelige nøkler oppbevares på denne PC-en, kryptert for Windows-kontoen din. Å fjerne en tilkobling her sletter ingenting på lagringen.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Ingen skylagring er lagt til ennå.</value>

@@ -442,7 +442,7 @@
     <value>Shramba trenutno zavrača zahteve ({0}), najverjetneje ker jih je bilo preveč: nekatere storitve, na primer Jianguoyun, omejujejo število zahtev na račun. Poskusite znova čez {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Vaše shrambe WebDAV in S3, shranjene enkrat za vse, kar jih uporablja (Pošlji v telefon, nalaganje slik). Gesla in skrivni ključi so v upravitelju poverilnic Windows. Odstranitev povezave tukaj v shrambi ne izbriše ničesar.</value>
+    <value>Vaše shrambe WebDAV in S3, shranjene enkrat za vse, kar jih uporablja (Pošlji v telefon, nalaganje slik). Gesla in skrivni ključi so shranjeni v tem računalniku, šifrirani za vaš račun Windows. Odstranitev povezave tukaj v shrambi ne izbriše ničesar.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Shramba v oblaku še ni dodana.</value>

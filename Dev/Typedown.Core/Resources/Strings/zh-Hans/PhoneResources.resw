@@ -442,7 +442,7 @@
     <value>存储暂时拒绝请求（{0}），很可能是请求太多了：有些服务（例如坚果云）限制每个账号的请求次数。请 {1} 分钟后再试。</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>你的 WebDAV 和 S3 存储，保存一次，所有用到的地方都能用（发送到手机、图片上传）。密码和秘密访问密钥保存在 Windows 凭据保管库中。在这里移除连接不会删除存储上的任何文件。</value>
+    <value>你的 WebDAV 和 S3 存储，保存一次，所有用到的地方都能用（发送到手机、图片上传）。密码和秘密访问密钥加密保存在这台电脑上，只有你的 Windows 账户能解开。在这里移除连接不会删除存储上的任何文件。</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>还没有添加云端存储。</value>

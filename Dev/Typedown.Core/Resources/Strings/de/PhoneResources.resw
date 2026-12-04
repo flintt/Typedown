@@ -442,7 +442,7 @@
     <value>Ihr Speicher lehnt Anfragen zurzeit ab ({0}), wahrscheinlich weil es zu viele waren: Manche Dienste, etwa Jianguoyun, begrenzen die Anfragen pro Konto. Versuchen Sie es in {1} Min. erneut.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Ihre WebDAV- und S3-Speicher, einmal gespeichert für alles, was sie nutzt („An Handy senden“, Bild-Upload). Passwörter und geheime Schlüssel liegen in der Windows-Anmeldeinformationsverwaltung. Eine hier entfernte Verbindung löscht nichts im Speicher.</value>
+    <value>Ihre WebDAV- und S3-Speicher, einmal gespeichert für alles, was sie nutzt („An Handy senden“, Bild-Upload). Passwörter und geheime Schlüssel liegen auf diesem PC, verschlüsselt für Ihr Windows-Konto. Eine hier entfernte Verbindung löscht nichts im Speicher.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Noch kein Cloudspeicher hinzugefügt.</value>

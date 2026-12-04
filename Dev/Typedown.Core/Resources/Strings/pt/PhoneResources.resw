@@ -442,7 +442,7 @@
     <value>O armazenamento está a recusar pedidos por agora ({0}), muito provavelmente por terem sido demasiados: alguns serviços, como o Jianguoyun, limitam os pedidos por conta. Tente novamente dentro de {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Os seus armazenamentos WebDAV e S3, guardados uma vez para tudo o que os usa (Enviar para o telemóvel, carregamento de imagens). As palavras-passe e chaves secretas ficam no cofre de credenciais do Windows. Remover aqui uma ligação não apaga nada no armazenamento.</value>
+    <value>Os seus armazenamentos WebDAV e S3, guardados uma vez para tudo o que os usa (Enviar para o telemóvel, carregamento de imagens). As palavras-passe e as chaves secretas ficam guardadas neste PC, cifradas para a sua conta Windows. Remover aqui uma ligação não apaga nada no armazenamento.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Ainda não adicionou armazenamento na nuvem.</value>

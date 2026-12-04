@@ -442,7 +442,7 @@
     <value>Penyimpanan Anda sedang menolak permintaan ({0}), kemungkinan besar karena terlalu banyak: beberapa layanan, seperti Jianguoyun, membatasi jumlah permintaan per akun. Coba lagi dalam {1} menit.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Penyimpanan WebDAV dan S3 Anda, disimpan sekali untuk semua yang memakainya (Kirim ke ponsel, unggahan gambar). Kata sandi dan kunci rahasia disimpan di Pengelola Kredensial Windows. Menghapus koneksi di sini tidak menghapus apa pun di penyimpanan.</value>
+    <value>Penyimpanan WebDAV dan S3 Anda, disimpan sekali untuk semua yang memakainya (Kirim ke ponsel, unggahan gambar). Kata sandi dan kunci rahasia disimpan di PC ini, dienkripsi untuk akun Windows Anda. Menghapus koneksi di sini tidak menghapus apa pun di penyimpanan.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Belum ada penyimpanan awan yang ditambahkan.</value>

@@ -442,7 +442,7 @@
     <value>Skladište trenutno odbija zahteve ({0}), najverovatnije zato što ih je bilo previše: neke usluge, poput Jianguoyuna, ograničavaju broj zahteva po nalogu. Pokušajte ponovo za {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Vaša WebDAV i S3 skladišta, sačuvana jednom za sve što ih koristi (Pošalji na telefon, otpremanje slika). Lozinke i tajni ključevi čuvaju se u Windows menadžeru akreditiva. Uklanjanje veze ovde ne briše ništa u skladištu.</value>
+    <value>Vaša WebDAV i S3 skladišta, sačuvana jednom za sve što ih koristi (Pošalji na telefon, otpremanje slika). Lozinke i tajni ključevi čuvaju se na ovom računaru, šifrovani za vaš Windows nalog. Uklanjanje veze ovde ne briše ništa u skladištu.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Još nije dodato skladište u oblaku.</value>

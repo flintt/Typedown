@@ -442,7 +442,7 @@
     <value>Hapësira ruajtëse po refuzon kërkesat për momentin ({0}), ka shumë gjasa sepse ishin shumë: disa shërbime, si Jianguoyun, kufizojnë sa kërkesa mund të bëjë një llogari. Provo sërish pas {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Hapësirat e tua ruajtëse WebDAV dhe S3, të ruajtura një herë për gjithçka që i përdor (Dërgo në telefon, ngarkimi i figurave). Fjalëkalimet dhe çelësat sekretë mbahen në menaxherin e kredencialeve të Windows. Heqja e një lidhjeje këtu nuk fshin asgjë në hapësirën ruajtëse.</value>
+    <value>Hapësirat e tua ruajtëse WebDAV dhe S3, të ruajtura një herë për gjithçka që i përdor (Dërgo në telefon, ngarkimi i figurave). Fjalëkalimet dhe çelësat sekretë mbahen në këtë PC, të enkriptuar për llogarinë tënde Windows. Heqja e një lidhjeje këtu nuk fshin asgjë në hapësirën ruajtëse.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Ende nuk është shtuar ruajtje në re.</value>

@@ -442,7 +442,7 @@
     <value>Biltegiratzeak eskaerak baztertzen ditu oraingoz ({0}), seguruenik gehiegi izan direlako: zerbitzu batzuek, Jianguoyunek esaterako, kontu bakoitzaren eskaerak mugatzen dituzte. Saiatu berriro {1} min barru.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Zure WebDAV eta S3 biltegiratzeak, behin gordeta erabiltzen dituen guztirako (Bidali telefonora, irudiak igotzea). Pasahitzak eta gako sekretuak Windows-en kredentzial-kudeatzailean gordetzen dira. Hemen konexio bat kentzeak ez du ezer ezabatzen biltegiratzean.</value>
+    <value>Zure WebDAV eta S3 biltegiratzeak, behin gordeta erabiltzen dituen guztirako (Bidali telefonora, irudiak igotzea). Pasahitzak eta gako sekretuak ordenagailu honetan gordetzen dira, zure Windows kontuarentzat enkriptatuta. Hemen konexio bat kentzeak ez du ezer ezabatzen biltegiratzean.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Oraindik ez da hodeiko biltegiratzerik gehitu.</value>
