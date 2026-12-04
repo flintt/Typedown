@@ -104,9 +104,11 @@ internal static partial class Program
             hung = true;
             clock.Restart();
             await ClickInPopup(window, await MenuEntry(window, "MenuBarFileItem", "ExportSubMenu", "PhoneReading"));
-            var loadingSeen = await Eventually(() => Task.FromResult(FindIn(window, "PhoneLoading") != null), 2000, 100);
-            notes.Add($"Phone reading…: loading {(loadingSeen ? "said" : "not seen")} after {clock.ElapsedMilliseconds} ms");
-            Check(loadingSeen, "the dialog says it is loading");
+            // Loading said - or already why: the locker's call from step 2 may still be waited for, and a new one then
+            // fails at once (job 899: the message came at once, the loading line was never up long enough to be seen).
+            var loadingSeen = await Eventually(() => Task.FromResult(FindIn(window, "PhoneLoading") != null || SaysLockerNotAnswering(PhoneStatusText(window))), 3000, 100);
+            notes.Add($"Phone reading…: {(FindIn(window, "PhoneLoading") != null ? "loading said" : "the reason already said")} after {clock.ElapsedMilliseconds} ms");
+            Check(loadingSeen, "the dialog says it is loading, or already why");
             told = await Eventually(() => Task.FromResult(SaysLockerNotAnswering(said = PhoneStatusText(window))), 6500, 250);
             notes.Add($"Phone reading…: said after {clock.ElapsedMilliseconds} ms: {said}");
             Check(told, "within 6.5 s the dialog says why: " + said);
