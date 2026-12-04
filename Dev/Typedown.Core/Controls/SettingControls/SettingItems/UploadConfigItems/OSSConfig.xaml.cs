@@ -46,6 +46,8 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems.UploadConfigItems
             var own = OSSConfigModel?.UsesConnection != true ? Visibility.Visible : Visibility.Collapsed;
             foreach (var e in new FrameworkElement[] { EndpointLabel, EndpointBox, RegionLabel, RegionBox, AccessKeyLabel, AccessKeyBox, SecretKeyLabel, SecretKeyBox, PathStyleBox })
                 e.Visibility = own;
+            // The hidden rows' spacing would still be there, the bucket alone in a tall card.
+            OwnFieldsGrid.RowSpacing = own == Visibility.Visible ? 12 : 0;
         }
 
         private void OnOSSConfigModelPropertyChanged(object sender, global::System.ComponentModel.PropertyChangedEventArgs e)

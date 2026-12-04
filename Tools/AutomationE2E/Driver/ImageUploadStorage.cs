@@ -239,6 +239,9 @@ internal static partial class Program
         var windowId = await WindowIdOf(c, id);
         var prefix = $"e2e/iu09-{run}";
         string? connectionId = null;
+        // Moving moves every S3 upload of the test host (IU02's too): the connections it saves are this case's to remove.
+        var before = ((JArray)(await ImageState(c, windowId))["connections"]!).Select(x => (string)x["id"]!).ToHashSet();
+        var made = new List<string>();
         try
         {
             var incomplete = (int)(await c.Call("test.images.configure", new { windowId, method = "s3", config = new { name = "IU09 incomplete " + run, endpoint = MinioEndpoint, bucket = MinioBucket, accessKey = MinioAccessKey, pathStyle = true } }))["id"]!;
@@ -247,6 +250,7 @@ internal static partial class Program
             Check(((string)old["stored"]!).Contains("dp1:") && !((string)old["stored"]!).Contains(MinioSecret), "the older configuration: own fields, the secret DPAPI-protected");
 
             var state = await ImageState(c, windowId, move: true, secretIs: MinioSecret);
+            made.AddRange(((JArray)state["connections"]!).Select(x => (string)x["id"]!).Where(id => !before.Contains(id)));
             var oss = StoredModel(state, oldId, "OSS");
             notes.Add($"moved {state["moved"]}, failed {state["failed"]}; the configuration now: " + oss.ToString(Formatting.None).Replace(MinioSecret, "***"));
             connectionId = (string?)oss["ConnectionId"];
@@ -278,7 +282,8 @@ internal static partial class Program
         }
         finally
         {
-            if (connectionId != null) { try { await ImageState(c, windowId, remove: new[] { connectionId }); } catch (Exception e) { notes.Add("cleanup: " + e.Message); } }
+            if (connectionId != null && !made.Contains(connectionId)) made.Add(connectionId);
+            if (made.Count > 0) { try { await ImageState(c, windowId, remove: made.ToArray()); } catch (Exception e) { notes.Add("cleanup: " + e.Message); } }
             try { await c.Call("document.save", new { documentId = id, baseRevision = await Revision(c, id) }); await c.Call("document.close", new { documentId = id }); } catch (Exception e) { notes.Add("cleanup: " + e.Message); }
         }
     }
