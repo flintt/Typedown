@@ -78,6 +78,9 @@ namespace Typedown.Mobile
             var pairing = CancellationTokenSource.CreateLinkedTokenSource(closing.Token);
             Inbox inbox = null;
             var phoneCount = 0;
+            // The phones the dialog last listed: a code's watcher counts a phone new against these, not against its own first
+            // look - a phone that joined before that look was never seen as added (PR28, job 895).
+            HashSet<string> listedPhones = null;
             var mode = AddMode.Idle;
 
             TextBlock Text(string text, double opacity = 1, string id = null)
@@ -425,6 +428,7 @@ namespace Typedown.Mobile
                 NotePhones(app, inbox, listed);
                 var phones = listed.Where(d => d.Kind == "phone" && !d.Revoked).ToList();
                 phoneCount = phones.Count;
+                listedPhones = phones.Select(p => p.Device).ToHashSet();
                 FillPhones(app, inbox, phones, phoneList, phonesHeading, removeOwnHint, KeyChanged, ShowProblem);
                 add.IsEnabled = true;
             }
@@ -457,7 +461,8 @@ namespace Typedown.Mobile
                 try
                 {
                     var until = DateTimeOffset.Now + QrShown + TimeSpan.FromSeconds(30);
-                    HashSet<string> known = null;
+                    // On the relay; own storage's listing has the PC's own record too, so its first look stands.
+                    var known = listedPhones != null && inbox?.Own == null ? new HashSet<string>(listedPhones) : null;
                     while (!ct.IsCancellationRequested && DateTimeOffset.Now < until)
                     {
                         try
