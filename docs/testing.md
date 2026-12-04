@@ -336,6 +336,8 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | TE01 | the restored window resizes from its top edge and top corners |
 | MN01 | a minimized window's document is written and saved through the automation API |
 | LK01 | a link to another Markdown file opens it as a tab of the same window when files open in tabs |
+| LK02 | a link to a local file - relative and percent-encoded, a drive's path, file:///, a reference link - goes to Windows as its absolute path: Ctrl+click in the visual editor (a plain click places the caret), a click in reading mode |
+| LK03 | a link to a missing file says so; a link to a program or a script asks first (Cancel runs nothing, Open hands it over); a link to a folder opens it |
 | FL01 | the settings' font family box suggests the installed fonts |
 | FL02 | the font picker beside Settings > Editor > Font: every installed font listed without typing, narrowed by its box; the one clicked goes first in the setting, the fallbacks after it kept |
 | FO01 | after another window and back, and after the context menu closed with Esc, the next letter goes into the document |

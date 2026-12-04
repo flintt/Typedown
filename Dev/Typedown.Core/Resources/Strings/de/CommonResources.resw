@@ -1480,4 +1480,10 @@
     <value>{0} ungelesen</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>{0} öffnen?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>Es ist ein Programm oder Skript und wird ausgeführt.</value>
+  </data>
 </root>

@@ -1480,4 +1480,10 @@
     <value>{0}ଟି ପଢ଼ାଯାଇନି</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>{0} ଖୋଲିବେ କି?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>ଏହା ଏକ ପ୍ରୋଗ୍ରାମ କିମ୍ବା ସ୍କ୍ରିପ୍ଟ ଏବଂ ଏହା ଚାଲିବ।</value>
+  </data>
 </root>

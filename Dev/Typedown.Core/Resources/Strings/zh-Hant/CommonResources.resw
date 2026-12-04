@@ -1494,4 +1494,10 @@
     <value>{0} 則未讀</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>開啟 {0}？</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>這是程式或指令碼，開啟就會執行。</value>
+  </data>
 </root>

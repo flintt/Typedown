@@ -1480,4 +1480,10 @@
     <value>{0} okunmamış</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>{0} açılsın mı?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>Bu bir program veya betiktir ve çalıştırılacaktır.</value>
+  </data>
 </root>
