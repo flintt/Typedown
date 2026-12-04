@@ -57,11 +57,11 @@ internal static partial class Program
                 var asked = clicked.ElapsedMilliseconds;
                 if (Answers(window, 1000)) { if (since >= 0) longest = Math.Max(longest, asked - since); since = -1; }
                 else { unanswered++; if (since < 0) since = asked; }
-                // The message's dialog: its Close button (every Send to phone message has one).
+                // The message's dialog: its Close button (every Send to phone message has one) - by the dialog's own part
+                // name: a button found by its text "Close" was the window's own, and Invoke closed the window and ended
+                // the app (job 891: the cases after it found no test host).
                 if (since < 0 && message == null)
-                    message = Deep.All(AutomationElement.FromHandle(window), new AndCondition(
-                        new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button),
-                        new PropertyCondition(AutomationElement.NameProperty, "Close"))).Cast<AutomationElement>().FirstOrDefault();
+                    message = FindIn(window, "CloseButton");
                 if (message != null && clicked.ElapsedMilliseconds > 8000) break;
                 await Task.Delay(250);
             }
