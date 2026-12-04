@@ -708,6 +708,7 @@ const Editor: React.FC = () => {
         text: () => markdownRef.current ?? '',
         flush: () => { flushRef.current?.({ ifPending: true }) },
         loadId: () => loadIdRef.current,
+        caretLine: () => { const c = cursorRef.current; const line = c?.focus?.line ?? c?.anchor?.line; return typeof line === 'number' ? line : null },
     }), []);
     useEffect(() => transport.addListener<{ command: string, source?: string | null }>('ReviewCommand', ({ command, source }) => reviewCommand(command, source)), []);
     useEffect(() => {

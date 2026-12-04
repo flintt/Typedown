@@ -41,6 +41,25 @@ test('the block a line is in starts at its first line', () => {
     expect(blockStart(['# H', 'text right after'], 1)).toBe(1)
     expect(blockStart(['---', 'title: x', '---', '', 'body'], 1)).toBe(0)
     expect(blockStart(['', ''], 0)).toBe(null)
+    // A fence in a quotation in a list item, never closed there, ends with its container: the blocks after it are their
+    // own (a user's document, 2026-12-04: every Ctrl+F2 below such a fence marked the fence's line).
+    const nested = ['1. item', '', '   > text', '   > ```', '   > code', '', '2. next item', '', 'After.', '', '```', 'x', '```']
+    expect(blockStart(nested, 4)).toBe(3)
+    expect(blockStart(nested, 6)).toBe(6)
+    expect(blockStart(nested, 8)).toBe(8)
+    expect(blockStart(nested, 11)).toBe(10)
+    // A fence in a list item, its code indented as the item is; the item after is not code.
+    // The fence the user's document had: in a quotation that is a list item's text ("6. > ```"), closed; the items after
+    // it are their own blocks, not a fence's.
+    const quoted = ['5. item', '6. > ```text', '   > code', '   > ```', '7. after', '', 'Paragraph.']
+    expect(blockStart(quoted, 2)).toBe(1)
+    expect(blockStart(quoted, 3)).toBe(1)
+    expect(blockStart(quoted, 4)).toBe(4)
+    expect(blockStart(quoted, 6)).toBe(6)
+    expect(blockStart(['- ```js', '  x()', '  ```', '- next'], 3)).toBe(3)
+    const listed = ['- a', '  ```', '  code', '  ```', '- b']
+    expect(blockStart(listed, 2)).toBe(1)
+    expect(blockStart(listed, 4)).toBe(4)
 })
 
 test('stored marks are found again by their text, and dropped when it is gone', () => {

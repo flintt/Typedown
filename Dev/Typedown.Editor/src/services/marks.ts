@@ -33,6 +33,8 @@ export interface MarksHost {
     text: () => string
     flush: () => void
     loadId: () => number | undefined
+    /** The caret's line as the editor last reported it: where the editor cannot say now (no caret placed yet). */
+    caretLine?: () => number | null | undefined
 }
 
 // A line's block marks: indent, quotation marks, a list's marker or number, a task box, a heading's #s.
@@ -50,8 +52,17 @@ export function markText(line: string): string {
     return text || line.trim()
 }
 
+// A line's containers: its indent before any quotation mark, and how many quotation marks.
+function containerOf(line: string): { indent: number, quotes: number } {
+    // (A list item's marker counts as indent: "6. > ```" has its quotation where the item's text starts.)
+    const m = /^((?:[ \t]*(?:[*+-]|\d{1,9}[.)])(?=[ \t]))*[ \t]*)((?:>[ \t]?)*)/.exec(line)!
+    return { indent: m[1].replace(/\t/g, '    ').length, quotes: (m[2].match(/>/g) || []).length }
+}
+
 const isBlank = (line: string) => !/\S/.test(line) || /^[ \t]*(?:>[ \t]*)+$/.test(line)
-const FENCE = /^[ \t]*(?:>[ \t]?)*[ \t]*(`{3,}|~{3,})/
+// A fence, after the quotation marks and list markers it may come after ("6. > ```text" opens one in a quotation in a
+// list item: not seen as one, its closing "   > ```" was taken for an opening, a user's document, 2026-12-04).
+const FENCE = /^(?:[ \t]*(?:>|(?:[*+-]|\d{1,9}[.)])(?=[ \t])))*[ \t]*(`{3,}|~{3,})/
 // A line that begins a block of its own: a heading, a list item, a fence, a formula's $$, a thematic break.
 const STARTER = /^[ \t]*(?:>[ \t]?)*[ \t]*(?:#{1,6}(?:[ \t]|$)|(?:[*+-]|\d{1,9}[.)])(?:[ \t]|$)|`{3,}|~{3,}|\$\$)/
 // A line that is a block by itself: what follows it begins another.
@@ -65,7 +76,7 @@ export function blockStart(lines: string[], line: number): number | null {
     if (!lines.length) return null
     let at = Math.max(0, Math.min(line, lines.length - 1))
     // Fenced blocks (code, formulas) and a front matter, from the top: a line in one is in the block its fence opened.
-    let open: { line: number, fence: string } | null = null
+    let open: { line: number, fence: string, indent: number, quotes: number } | null = null
     if (/^---[ \t]*$/.test(lines[0])) {
         for (let i = 1; i < lines.length; i++) if (/^(?:---|\.\.\.)[ \t]*$/.test(lines[i])) {
             if (at <= i) return 0
@@ -75,14 +86,22 @@ export function blockStart(lines: string[], line: number): number | null {
     for (let i = 0; i <= at; i++) {
         const l = lines[i]
         if (open) {
-            const closes = open.fence === '$$' ? /^[ \t]*\$\$[ \t]*$/.test(l) : new RegExp(`^[ \\t]*(?:>[ \\t]?)*[ \\t]*${open.fence[0] === '`' ? '`' : '~'}{${open.fence.length},}[ \\t]*$`).test(l)
-            if (i === at) return open.line
-            if (closes) open = null
-            continue
+            // A fence in a quotation or a list item ends with it: a line out of that container (fewer ">", less indent)
+            // is not the fence's. An unclosed "```" in a quotation in a list took every block after it for its code -
+            // Ctrl+F2 anywhere below marked a fence's line (a user's document, 2026-12-04).
+            const c = containerOf(l)
+            const out = !isBlank(l) && (c.quotes < open.quotes || (c.quotes === open.quotes && c.indent < open.indent))
+            if (out) open = null
+            else {
+                const closes = open.fence === '$$' ? /^[ \t]*(?:>[ \t]?)*[ \t]*\$\$[ \t]*$/.test(l) : new RegExp(`^[ \\t]*(?:>[ \\t]?)*[ \\t]*${open.fence[0] === '`' ? '`' : '~'}{${open.fence.length},}[ \\t]*$`).test(l)
+                if (i === at) return open.line
+                if (closes) open = null
+                continue
+            }
         }
         const fence = FENCE.exec(l)
-        if (fence) { if (i === at) return i; open = { line: i, fence: fence[1] }; continue }
-        if (/^[ \t]*\$\$[ \t]*$/.test(l)) { if (i === at) return i; open = { line: i, fence: '$$' } }
+        if (fence) { if (i === at) return i; open = { line: i, fence: fence[1], ...containerOf(l) }; continue }
+        if (/^[ \t]*(?:>[ \t]?)*[ \t]*\$\$[ \t]*$/.test(l)) { if (i === at) return i; open = { line: i, fence: '$$', ...containerOf(l) } }
     }
     if (isBlank(lines[at])) {
         let down = at
@@ -246,7 +265,7 @@ export function marksCommand(command: string) {
     const lines = text.split('\n')
     const reading = view.readOnly()
     if (command === 'toggle') {
-        const caret = view.caretLine(text)
+        const caret = view.caretLine(text) ?? host.caretLine?.() ?? null
         const start = caret === null ? null : blockStart(lines, caret)
         if (start === null) return
         // A mark anywhere in the block (an edit may have left it on a later line of its paragraph) is the block's.
@@ -264,7 +283,7 @@ export function marksCommand(command: string) {
             const top = view.topLine(text)
             from = top === null ? (command === 'next' ? -1 : lines.length) : top
         } else {
-            const caret = reading && readingAt !== null ? readingAt : view.caretLine(text)
+            const caret = reading && readingAt !== null ? readingAt : (view.caretLine(text) ?? host.caretLine?.() ?? null)
             from = caret === null ? (command === 'next' ? -1 : lines.length) : (blockStart(lines, caret) ?? caret)
         }
         const target = command === 'next'
