@@ -765,9 +765,12 @@ namespace Typedown.Mobile
                 var changeStorage = false;
                 // The dialog first, at once; the inbox, the code and the list of phones fill it as they come (the relay
                 // is a round trip or three away). The QR code fades in over a ring.
-                var image = new Image { Width = 260, Height = 260, Opacity = 0, OpacityTransition = new ScalarTransition { Duration = TimeSpan.FromMilliseconds(250) } };
+                // Own storage's code carries the storage's address and credentials, locked: much denser than the relay's -
+                // drawn larger so a phone's camera can read it (the user, 2026-12-04: "好密集").
+                var qrSide = ownMode ? 340 : 260;
+                var image = new Image { Width = qrSide, Height = qrSide, Opacity = 0, OpacityTransition = new ScalarTransition { Duration = TimeSpan.FromMilliseconds(250) } };
                 var ring = new ProgressRing { IsActive = true, Width = 40, Height = 40 };
-                var qrBox = new Grid { Width = 260, Height = 260, HorizontalAlignment = HorizontalAlignment.Left };
+                var qrBox = new Grid { Width = qrSide, Height = qrSide, HorizontalAlignment = HorizontalAlignment.Left };
                 qrBox.Children.Add(ring);
                 qrBox.Children.Add(image);
                 var hidden = new TextBlock { Text = F("hidden"), Visibility = Visibility.Collapsed, TextWrapping = TextWrapping.Wrap };
@@ -1070,7 +1073,12 @@ namespace Typedown.Mobile
                     }
                 };
 
-                var dialog = AppContentDialog.Create(F("title"), panel, F("close"), F("newCode"));
+                // Scrolls within the window: with own storage (where the documents go, the passphrase, the QR code, Start
+                // over, the phones) it was taller than a laptop's window and its lower part could not be reached (the
+                // user, 2026-12-04).
+                var scroller = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(0, 0, 14, 0) };
+                scroller.Loaded += (_, _) => { if (scroller.XamlRoot != null) scroller.MaxHeight = Math.Max(280, scroller.XamlRoot.Size.Height - 220); };
+                var dialog = AppContentDialog.Create(F("title"), scroller, F("close"), F("newCode"));
                 dialogRef = dialog;
 #if AUTOMATION_TEST_HOST
                 openDialog = dialog;
