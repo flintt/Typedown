@@ -128,8 +128,6 @@ namespace Typedown.Mobile
             else if (name == "phone.storage") _ = TestStorage(value);
             // The secret of the storage dialog open now (its password boxes take no automation value): "secret" or "phone".
             else if (name == "phone.storageSecret") OnWindow(_ => SetStorageSecret(value));
-            // The Phone reading dialog (or the storage dialog) closed as its Close button does: a dialog's button found by
-            // its text was a tab's close button too (PR31, job 856).
             // Every call into Windows' credential locker hangs ("on") until "off", as on hp, 2026-12-04 (PR41, PR42).
             else if (name == "locker.hang") CredentialLocker.TestHang = value == "on";
             // The inboxes' secrets in the secrets' file forgotten, so the next use reads the locker, as the first one after
@@ -144,6 +142,8 @@ namespace Typedown.Mobile
                 var o = JsonNode.Parse(value) as JsonObject;
                 testPhone = Typedown.Core.Services.StorageConnectionStore.Save(null, Str(o?["name"]) ?? "", new StorageConnection { Kind = StorageKind.WebDav, Url = Str(o?["url"]) ?? "", User = Str(o?["user"]) ?? "", Secret = "" });
             }
+            // The Phone reading dialog (or the storage dialog) closed as its Close button does: a dialog's button found by
+            // its text was a tab's close button too (PR31, job 856).
             else if (name == "phone.closeDialog") OnWindow(_ => { if (Typedown.Core.Pages.SettingPages.CloudStorageEditor.OpenDialog is { } editor) editor.Close(); else openDialog?.Close(); });
             else return false;
             return true;
@@ -842,7 +842,8 @@ namespace Typedown.Mobile
         {
             await inboxLock.WaitAsync();
             // Own storage: a new inbox in the same folder (protocol §6.3), the old one's files gone.
-            try { if (!await StartOverOwnAsync()) await OpenInboxAsync(); }
+            // On the thread pool: the secrets, the state file and the network, never on the window's thread.
+            try { await Task.Run(async () => { if (!await StartOverOwnAsync()) await OpenInboxAsync(); }); }
             finally { inboxLock.Release(); }
             Log.Debug("phone reading: started over with a new inbox");
         }
@@ -863,20 +864,23 @@ namespace Typedown.Mobile
         private static async Task<Inbox> RemovePhoneAsync(string device)
         {
             await inboxLock.WaitAsync();
-            try
-            {
-                var inbox = await LoadInboxAsync();
-                // Own storage: no key update (the removed phone keeps the credentials and would read it, protocol §6.3).
-                if (inbox.Own != null) return await RemoveOwnPhoneAsync(inbox, device);
-                var pending = new JsonObject
-                {
-                    ["key"] = System.Buffers.Text.Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(32)), ["kid"] = Ids.ToText(Ids.New()),
-                    ["revoked"] = new JsonArray(device), ["object"] = Ids.ToText(Ids.New()),
-                };
-                WriteSecrets(inbox.Id, new Secrets(inbox.Token, inbox.Key, inbox.KeyId, pending));
-                return await CompleteRotationAsync(inbox, pending);
-            }
+            // On the thread pool: the secrets, the state file and the network, never on the window's thread.
+            try { return await Task.Run(() => RemovePhoneLockedAsync(device)); }
             finally { inboxLock.Release(); }
+        }
+
+        private static async Task<Inbox> RemovePhoneLockedAsync(string device)
+        {
+            var inbox = await LoadInboxAsync();
+            // Own storage: no key update (the removed phone keeps the credentials and would read it, protocol §6.3).
+            if (inbox.Own != null) return await RemoveOwnPhoneAsync(inbox, device);
+            var pending = new JsonObject
+            {
+                ["key"] = System.Buffers.Text.Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(32)), ["kid"] = Ids.ToText(Ids.New()),
+                ["revoked"] = new JsonArray(device), ["object"] = Ids.ToText(Ids.New()),
+            };
+            WriteSecrets(inbox.Id, new Secrets(inbox.Token, inbox.Key, inbox.KeyId, pending));
+            return await CompleteRotationAsync(inbox, pending);
         }
 
         /// <summary>The pending key change carried out (with the lock held): the phones revoked (again: the relay takes a

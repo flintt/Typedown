@@ -505,7 +505,7 @@ namespace Typedown.Mobile
             {
                 if (!await RelayConsentAsync(app, true)) return false;
                 await inboxLock.WaitAsync();
-                try { await OpenInboxAsync(); }
+                try { await Task.Run(OpenInboxAsync); }
                 finally { inboxLock.Release(); }
                 Log.Debug("phone reading: back to the relay");
                 return true;
