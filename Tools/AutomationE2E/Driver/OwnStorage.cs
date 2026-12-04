@@ -30,8 +30,16 @@ internal static partial class Program
         return JObject.Parse(text);
     }
 
-    private static async Task<List<string>> StorageFiles(object storage) =>
-        ((JArray)(await Standin("list", new { storage }))["files"]!).Select(f => (string)f!).ToList();
+    private static async Task<List<string>> StorageFiles(object storage)
+    {
+        // WsgiDAV answers 500 to a listing when a file goes while it lists (the PC deleting a pairing slot, job 870):
+        // asked again.
+        for (var attempt = 1; ; attempt++)
+        {
+            try { return ((JArray)(await Standin("list", new { storage }))["files"]!).Select(f => (string)f!).ToList(); }
+            catch (CaseFailed ex) when (attempt < 4 && ex.Message.Contains("500")) { await Task.Delay(1000); }
+        }
+    }
 
     private static async Task SetText(IntPtr window, string automationId, string text)
     {
@@ -354,8 +362,10 @@ internal static partial class Program
 
             // 503 with Retry-After: said in the dialog's one place for problems, the code taken down, nothing asked again.
             await Ctl("?busy=1&retry=120");
-            bool Says503() => Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
-                .Cast<AutomationElement>().Any(e => e.Current.Name.Contains("503"));
+            // In the dialog's place for problems (the window's title has the case's label, which says 503 too: job 870).
+            bool Says503() => FindIn(window, "PhoneStatus") is { } status
+                && (status.Current.Name.Contains("503") || Deep.All(status, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
+                    .Cast<AutomationElement>().Any(e => e.Current.Name.Contains("503")));
             var said = await Eventually(() => Task.FromResult(Says503()), 20000, 300);
             Check(said, "the dialog says the storage refused requests (503)");
             Check(await EditionGet(c, windowId, "phone.mode") == "idle", "the QR code is taken down: " + await EditionGet(c, windowId, "phone.mode"));

@@ -305,8 +305,9 @@ namespace Typedown.Mobile
                 var others = panel.ActualHeight - 1;
                 var byHeight = view - others - 4;
                 var byWidth = panel.ActualWidth > 0 ? panel.ActualWidth : 400;
-                // Never smaller than the view lets it be whole (the rest scrolls away then).
-                return Math.Max(Math.Min(byHeight, byWidth), Math.Min(Math.Min(view - 8, byWidth), 240));
+                // At least four fifths of the view (the rest scrolls, the code brought into view whole): what the rest left
+                // was ~210 at 1280x800 (job 870), two screen pixels a module for own storage's dense code.
+                return Math.Max(Math.Min(byHeight, byWidth), Math.Min(view * 0.8, byWidth));
             }
 
             async Task DrawQrAsync(string text)
