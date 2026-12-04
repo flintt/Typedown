@@ -916,7 +916,7 @@ namespace Typedown.Core.ViewModels
             {
                 MarkdownEditor.PostMessage("FlushContent", new { token });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs));
-                return finished == waiter.Task ? waiter.Task.Result : null;
+                return finished == waiter.Task ? waiter.Task.Result : null; // ui-wait-ok: the page has answered (awaited WhenAny)
             }
             finally
             {
@@ -1301,7 +1301,7 @@ namespace Typedown.Core.ViewModels
                 MarkdownEditor.PostMessage("FlushContent", new { token, keepSource });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(wait));
                 if (finished != waiter.Task) Log.Debug($"editor: flush {token} not answered in {wait} ms (load {LoadId}, {Markdown?.Length ?? 0} chars)");
-                return finished == waiter.Task && waiter.Task.Result;
+                return finished == waiter.Task && waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
             }
             finally
             {
@@ -1429,7 +1429,7 @@ namespace Typedown.Core.ViewModels
                 var from = source == null ? null : new { name = source.Name, session = source.SessionId };
                 MarkdownEditor.PostMessage("ApplyDocumentEdit", new { operationId, targetRevision, baseContentHash, text, scrollToChange, loadId = LoadId, source = from });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs));
-                return finished == waiter.Task ? waiter.Task.Result : null;
+                return finished == waiter.Task ? waiter.Task.Result : null; // ui-wait-ok: the page has answered (awaited WhenAny)
             }
             finally
             {
@@ -1467,7 +1467,7 @@ namespace Typedown.Core.ViewModels
                 MarkdownEditor.PostMessage("QueryNormalization", new { token });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs));
                 if (finished != waiter.Task) return null;
-                var reply = waiter.Task.Result;
+                var reply = waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
                 var id = reply?["loadId"];
                 return id != null && id.Type == JTokenType.Integer && id.Value<int>() == loadId && loadId == LoadId ? reply : null;
             }
@@ -1509,9 +1509,9 @@ namespace Typedown.Core.ViewModels
             {
                 MarkdownEditor.PostMessage("QueryNotDrawn", new { token });
                 if (await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) != waiter.Task) return (found, null);
-                foreach (var item in waiter.Task.Result?["found"] as JArray ?? new JArray())
+                foreach (var item in waiter.Task.Result?["found"] as JArray ?? new JArray()) // ui-wait-ok: the page has answered (awaited WhenAny)
                     found.Add(((string)item["kind"] ?? "", (string)item["source"] ?? ""));
-                var headings = (waiter.Task.Result?["headings"] as JArray)?.Select(h => ((string)h["slug"] ?? "", (string)h["text"] ?? "")).ToList();
+                var headings = (waiter.Task.Result?["headings"] as JArray)?.Select(h => ((string)h["slug"] ?? "", (string)h["text"] ?? "")).ToList(); // ui-wait-ok: the page has answered (awaited WhenAny)
                 return (found, headings);
             }
             finally
@@ -1539,7 +1539,7 @@ namespace Typedown.Core.ViewModels
                 // revisions: review mode's marked as <ins> and <del> (services/reviewExport.ts), for a format that keeps them.
                 MarkdownEditor.PostMessage("RenderXhtml", new { token, diagramsAsPictures, mathAsTex, revisions });
                 if (await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) != waiter.Task) return null;
-                var reply = waiter.Task.Result;
+                var reply = waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
                 if (reply?["error"] != null) throw new InvalidOperationException(reply["error"].ToString());
                 return reply?["xhtml"]?.ToString();
             }
@@ -1565,7 +1565,7 @@ namespace Typedown.Core.ViewModels
             {
                 MarkdownEditor.PostMessage("ConvertPicture", new { token, data = $"data:{mime};base64,{Convert.ToBase64String(bytes)}" });
                 if (await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) != waiter.Task) return null;
-                var reply = waiter.Task.Result;
+                var reply = waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
                 if (reply?["error"] != null) Log.Debug($"picture: not drawn as PNG ({mime}): {reply["error"]}");
                 var png = reply?["png"]?.ToString();
                 return string.IsNullOrEmpty(png) ? null : Convert.FromBase64String(png);
@@ -1611,7 +1611,7 @@ namespace Typedown.Core.ViewModels
             {
                 MarkdownEditor.PostMessage("QuerySelectionMarkdown", new { token, skipDone });
                 if (await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) != waiter.Task) return (null, 0);
-                var reply = waiter.Task.Result;
+                var reply = waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
                 return (reply?["text"]?.ToString() ?? "", reply?["left"]?.Value<int?>() ?? 0);
             }
             finally
@@ -1630,7 +1630,7 @@ namespace Typedown.Core.ViewModels
             try
             {
                 MarkdownEditor.PostMessage("QueryEditorStyle", new { token });
-                return await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) == waiter.Task ? waiter.Task.Result : null;
+                return await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) == waiter.Task ? waiter.Task.Result : null; // ui-wait-ok: the page has answered (awaited WhenAny)
             }
             finally
             {
@@ -1683,7 +1683,7 @@ namespace Typedown.Core.ViewModels
                 // The same document again: its marks as they are now, put on the text it has now (by their text).
                 MarkdownEditor.PostMessage("LoadFile", new { text, basePath = FileViewModel.ImageBasePath, path = FileViewModel.FilePath, cursor, scrollTop, loadId, review = ReviewForLoad(), marks = Marks ?? MarksForLoad() });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs));
-                return finished == waiter.Task ? waiter.Task.Result : null;
+                return finished == waiter.Task ? waiter.Task.Result : null; // ui-wait-ok: the page has answered (awaited WhenAny)
             }
             finally
             {

@@ -520,7 +520,7 @@ namespace Typedown.Mobile
                 // from opening, 2026-12-04, hp); other threads up to 10 s.
                 var onUi = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread() != null;
                 var wait = onUi ? TimeSpan.FromMilliseconds(500) : TimeSpan.FromSeconds(10);
-                try { owned = mutex.WaitOne(wait); }
+                try { owned = mutex.WaitOne(wait); } // ui-wait-ok: 0.5 s at most on a window thread
                 catch (AbandonedMutexException) { owned = true; }
                 if (!owned) Log.WriteLocal("PhoneReading", $"state file: not locked after {wait.TotalSeconds} s{(onUi ? " (a window's thread)" : "")}, going on without the lock");
                 return action();

@@ -899,12 +899,12 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             };
             await source.Task;
             textblock.Visibility = Visibility.Visible;
-            if (source.Task.Result != Path.GetFileName(item.FullPath))
+            if (source.Task.Result != Path.GetFileName(item.FullPath)) // ui-wait-ok: awaited just before
             {
                 Try("rename", () =>
                 {
                     var oldPath = item.FullPath;
-                    var newPath = Path.Combine(Path.GetDirectoryName(oldPath), source.Task.Result);
+                    var newPath = Path.Combine(Path.GetDirectoryName(oldPath), source.Task.Result); // ui-wait-ok: awaited just before
                     if (oldPath == ViewModel.FileViewModel.FilePath)
                         ViewModel.FileViewModel.RenameFile(newPath);
                     else if (FileOperation.Rename(oldPath, newPath))
