@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>A tárhely olyan választ adott, amelyet ez az alkalmazás nem tud használni. Ellenőrizze, hogy a cím a WebDAV- vagy S3-cím-e (nem weboldal), és próbálja újra.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Csatlakozva. Mentés…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>A kapcsolat működik ({0} ms). Még nincs mentve: a megtartásához kattintson a(z) Mentés gombra.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>A mentés nem fejeződött be {0} másodperc alatt, ezért a kapcsolat nincs mentve. Kattintson újra a(z) Mentés gombra.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>A jelszót nem sikerült tárolni ezen a gépen, ezért a kapcsolat nincs mentve. Kattintson újra a(z) Mentés gombra.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>A kapcsolatot nem sikerült kiírni ezen a gépen, ezért nincs mentve. Kattintson újra a(z) Mentés gombra.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>„{0}” hozzáadva.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>„{0}” mentve.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Adja meg újra a jelszót: a Windows Hitelesítőadat-kezelőben volt, amely nem válaszol. Kattintson a(z) Szerkesztés gombra.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>A telefonos olvasás kulcsai még a Windows Hitelesítőadat-kezelőben vannak, amely nem válaszol. Próbálja újra később vagy a gép újraindítása után. Ha így marad, kattintson a(z) Újrakezdés gombra, és adja hozzá újra a telefonjait.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>A küldéshez használt felhőtárhelynek újra kell a jelszava: a(z) Beállítások &gt; Felhőtárhely helyen kattintson a(z) Szerkesztés gombra.</value>
+  </data>
 </root>

@@ -23,7 +23,7 @@ Một máy tính có thể thêm nhiều điện thoại, và một điện tho�
 
 Thay vì máy chủ chuyển tiếp mặc định, bạn có thể dùng lưu trữ WebDAV của riêng mình (Nextcloud, NAS, Jianguoyun…) hoặc lưu trữ tương thích S3 (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS…):
 
-1. Trong **Cài đặt → Lưu trữ đám mây**, chọn **Thêm lưu trữ đám mây…**, điền tên, địa chỉ, tên người dùng và mật khẩu (với S3: điểm cuối, khu vực và khóa truy cập), chọn **Kiểm tra kết nối**, rồi **Lưu**. Mật khẩu và khóa được giữ trong Trình quản lý thông tin xác thực của Windows; xóa một kết nối ở trang này không xóa gì trên bộ lưu trữ.
+1. Trong **Cài đặt → Lưu trữ đám mây**, chọn **Thêm lưu trữ đám mây…**, điền tên, địa chỉ, tên người dùng và mật khẩu (với S3: điểm cuối, khu vực và khóa truy cập), chọn **Kiểm tra kết nối**, rồi **Lưu**. Mật khẩu và khóa được giữ trên PC này, được mã hóa cho tài khoản Windows của bạn; xóa một kết nối ở trang này không xóa gì trên bộ lưu trữ.
 2. Trong **Đọc trên điện thoại…**, chọn **Thay đổi…** ở trên cùng, chọn bộ lưu trữ đó trong **Tài liệu được gửi tới đâu**, nhập thư mục làm hộp thư cho điện thoại (với S3 thì cả bucket) – nên cho điện thoại dùng thông tin đăng nhập khác – rồi chọn **Lưu và dùng**. Khi chưa thêm bộ lưu trữ nào, **Thêm lưu trữ đám mây…** sẽ mở trang cài đặt, thêm xong thì bấm **Quay lại Đọc trên điện thoại** để tiếp tục.
 3. Khi thêm điện thoại, trước hết bạn đặt một cụm mật khẩu cho mã QR (ít nhất 6 ký tự), rồi chọn **Hiện mã QR**; sau khi quét, nhập cùng cụm mật khẩu đó trên điện thoại. Mã này khá dày: nếu điện thoại không đọc được, **Hiện lớn hơn** (hoặc bấm vào mã) sẽ phóng mã ra cả cửa sổ; bấm vào bất kỳ đâu hoặc nhấn Esc để đóng.
 

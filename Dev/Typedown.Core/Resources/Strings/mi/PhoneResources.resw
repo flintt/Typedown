@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>I whakautu te rokiroki i tētahi āhua e kore e taea e tēnei taupānga te whakamahi. Tirohia he wāhitau WebDAV, S3 rānei te wāhitau (ehara i te whārangi tukutuku), ka whakamātau anō.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Kua tūhono. E tiaki ana…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Kei te mahi te tūhononga ({0} ms). Kāore anō kia tiakina: pāwhiri i Tiaki kia puritia.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Kāore te tiaki i oti i roto i te {0} hēkona, nō reira kāore te tūhononga i tiakina. Pāwhiri anō i Tiaki.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Kāore i taea te pupuri i te kupuhipa ki tēnei rorohiko, nō reira kāore te tūhononga i tiakina. Pāwhiri anō i Tiaki.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Kāore i taea te tuhi i te tūhononga ki tēnei rorohiko, nō reira kāore i tiakina. Pāwhiri anō i Tiaki.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Kua tāpirihia a “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Kua tiakina a “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Tāurua anō te kupuhipa: i roto i Windows Credential Manager, kāore e whakautu ana. Pāwhiri i Whakatika.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Kei roto tonu ngā kī pānui waea i Windows Credential Manager, kāore e whakautu ana. Whakamātau anō ā muri ake, i muri rānei i te tīmata anō o te rorohiko. Ki te pērā tonu, pāwhiri i Tīmata anō ka tāpiri anō i ō waea.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Me tāuru anō te kupuhipa o te rokiroki kapua mō te tuku: i Ngā Tautuhinga &gt; Rokiroki kapua, pāwhiri i Whakatika.</value>
+  </data>
 </root>

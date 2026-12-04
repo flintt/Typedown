@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>સ્ટોરેજે એવી રીતે જવાબ આપ્યો જે આ એપ વાપરી શકતી નથી. સરનામું WebDAV અથવા S3 નું સરનામું (વેબ પેજ નહીં) છે કે નહીં તે તપાસો અને ફરી પ્રયાસ કરો.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>જોડાયું. સાચવી રહ્યું છે…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>જોડાણ કામ કરે છે ({0} ms). તે હજી સાચવાયું નથી: રાખવા માટે સાચવો ક્લિક કરો.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>સાચવવાનું {0} સેકન્ડમાં પૂરું ન થયું, તેથી જોડાણ સાચવાયું નથી. ફરી પ્રયાસ કરવા સાચવો ક્લિક કરો.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>આ PC પર પાસવર્ડ રાખી શકાયો નહીં, તેથી જોડાણ સાચવાયું નથી. ફરી પ્રયાસ કરવા સાચવો ક્લિક કરો.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>આ PC પર જોડાણ લખી શકાયું નહીં, તેથી તે સાચવાયું નથી. ફરી પ્રયાસ કરવા સાચવો ક્લિક કરો.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” ઉમેર્યું.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” સાચવ્યું.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>પાસવર્ડ ફરી દાખલ કરો: તે Windows Credential Manager માં હતો, જે જવાબ આપતું નથી. ફેરફાર કરો ક્લિક કરો.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ફોન પર વાંચવાની કીઓ હજી Windows Credential Manager માં છે, જે જવાબ આપતું નથી. પછીથી અથવા PC ફરી શરૂ કર્યા પછી ફરી પ્રયાસ કરો. જો એમ જ રહે, તો ફરીથી શરૂ કરો ક્લિક કરો અને તમારા ફોન ફરી ઉમેરો.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>મોકલવા માટે વપરાતા ક્લાઉડ સ્ટોરેજનો પાસવર્ડ ફરી દાખલ કરવો પડશે: સુયોજનો &gt; ક્લાઉડ સ્ટોરેજ માં ફેરફાર કરો ક્લિક કરો.</value>
+  </data>
 </root>

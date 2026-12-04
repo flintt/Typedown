@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Storan menjawab dengan cara yang tidak dapat digunakan oleh apl ini. Semak bahawa alamat itu alamat WebDAV atau S3 (bukan halaman web), kemudian cuba lagi.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Bersambung. Menyimpan…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Sambungan berfungsi ({0} ms). Ia belum disimpan: klik Simpan untuk menyimpannya.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Penyimpanan tidak selesai dalam {0} saat, jadi sambungan tidak disimpan. Klik Simpan untuk cuba lagi.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Kata laluan tidak dapat disimpan pada PC ini, jadi sambungan tidak disimpan. Klik Simpan untuk cuba lagi.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Sambungan tidak dapat ditulis pada PC ini, jadi ia tidak disimpan. Klik Simpan untuk cuba lagi.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” ditambah.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” disimpan.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Masukkan kata laluan sekali lagi: ia disimpan dalam Pengurus Kelayakan Windows, yang tidak menjawab. Klik Edit.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Kunci bacaan telefon masih dalam Pengurus Kelayakan Windows, yang tidak menjawab. Cuba lagi kemudian atau selepas memulakan semula PC. Jika masih begitu, klik Mula semula dan tambah telefon anda sekali lagi.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Storan awan untuk menghantar perlu kata laluannya dimasukkan semula: dalam Tetapan &gt; Storan awan, klik Edit.</value>
+  </data>
 </root>

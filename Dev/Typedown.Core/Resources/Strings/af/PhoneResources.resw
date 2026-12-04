@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Die berging het geantwoord op ’n manier wat hierdie app nie kan gebruik nie. Kontroleer dat die adres die WebDAV- of S3-adres is (nie ’n webblad nie) en probeer weer.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Gekoppel. Stoor tans…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Die verbinding werk ({0} ms). Dit is nog nie gestoor nie: klik Stoor om dit te hou.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Stoor het nie binne {0} sekondes klaargemaak nie, dus is die verbinding nie gestoor nie. Klik Stoor om weer te probeer.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Die wagwoord kon nie op hierdie rekenaar gebêre word nie, dus is die verbinding nie gestoor nie. Klik Stoor om weer te probeer.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Die verbinding kon nie op hierdie rekenaar geskryf word nie, dus is dit nie gestoor nie. Klik Stoor om weer te probeer.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” bygevoeg.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” gestoor.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Voer die wagwoord weer in: dit is in Windows Credential Manager gehou, wat nie antwoord nie. Klik Wysig.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Die sleutels vir lees op die foon is nog in Windows Credential Manager, wat nie antwoord nie. Probeer later weer of nadat jy die rekenaar herbegin het. As dit so bly, klik Begin oor en voeg jou fone weer by.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Die wolkberging wat vir stuur gebruik word, het sy wagwoord weer nodig: klik Wysig in Instellings &gt; Wolkberging.</value>
+  </data>
 </root>

@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Lo spazio di archiviazione ha risposto in un modo che questa app non può usare. Controlla che l'indirizzo sia quello WebDAV o S3 (non una pagina web) e riprova.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Connesso. Salvataggio…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>La connessione funziona ({0} ms). Non è ancora salvata: fai clic su Salva per conservarla.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Il salvataggio non è terminato entro {0} secondi, quindi la connessione non è salvata. Fai di nuovo clic su Salva.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Non è stato possibile conservare la password su questo PC, quindi la connessione non è salvata. Fai di nuovo clic su Salva.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Non è stato possibile scrivere la connessione su questo PC, quindi non è salvata. Fai di nuovo clic su Salva.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Aggiunto «{0}».</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Salvato «{0}».</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Inserisci di nuovo la password: era conservata in Gestione credenziali di Windows, che non risponde. Fai clic su Modifica.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Le chiavi della lettura sul telefono sono ancora in Gestione credenziali di Windows, che non risponde. Riprova più tardi o dopo aver riavviato il PC. Se continua così, fai clic su Ricomincia e aggiungi di nuovo i telefoni.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>L’archiviazione cloud usata per l’invio richiede di nuovo la password: in Impostazioni &gt; Archiviazione cloud, fai clic su Modifica.</value>
+  </data>
 </root>

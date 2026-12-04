@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>ଷ୍ଟୋରେଜ୍ ଏପରି ଉତ୍ତର ଦେଲା ଯାହା ଏହି ଆପ୍ ବ୍ୟବହାର କରିପାରିବ ନାହିଁ। ଠିକଣାଟି WebDAV କିମ୍ବା S3 ଠିକଣା (ୱେବ୍ ପେଜ୍ ନୁହେଁ) କି ନାହିଁ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>ସଂଯୁକ୍ତ ହେଲା। ସେଭ୍ ହେଉଛି…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>ସଂଯୋଗ କାମ କରୁଛି ({0} ms)। ଏହା ଏଯାଏଁ ସେଭ୍ ହୋଇନାହିଁ: ରଖିବା ପାଇଁ ସେଭ୍ କରନ୍ତୁ କ୍ଲିକ୍ କରନ୍ତୁ।</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>{0} ସେକେଣ୍ଡ ମଧ୍ୟରେ ସେଭ୍ ଶେଷ ହେଲା ନାହିଁ, ତେଣୁ ସଂଯୋଗ ସେଭ୍ ହୋଇନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରିବା ପାଇଁ ସେଭ୍ କରନ୍ତୁ କ୍ଲିକ୍ କରନ୍ତୁ।</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>ଏହି PC ରେ ପାସୱାର୍ଡ ରଖାଯାଇପାରିଲା ନାହିଁ, ତେଣୁ ସଂଯୋଗ ସେଭ୍ ହୋଇନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରିବା ପାଇଁ ସେଭ୍ କରନ୍ତୁ କ୍ଲିକ୍ କରନ୍ତୁ।</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>ଏହି PC ରେ ସଂଯୋଗ ଲେଖାଯାଇପାରିଲା ନାହିଁ, ତେଣୁ ଏହା ସେଭ୍ ହୋଇନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରିବା ପାଇଁ ସେଭ୍ କରନ୍ତୁ କ୍ଲିକ୍ କରନ୍ତୁ।</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” ଯୋଡ଼ାଗଲା।</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” ସେଭ୍ ହେଲା।</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>ପାସୱାର୍ଡ ପୁଣି ଦିଅନ୍ତୁ: ଏହା Windows Credential Manager ରେ ଥିଲା, ଯାହା ଉତ୍ତର ଦେଉନାହିଁ। ଏଡିଟ୍ କରନ୍ତୁ କ୍ଲିକ୍ କରନ୍ତୁ।</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ଫୋନରେ ପଢ଼ିବାର କୀଗୁଡ଼ିକ ଏବେ ବି Windows Credential Manager ରେ ଅଛି, ଯାହା ଉତ୍ତର ଦେଉନାହିଁ। ପରେ କିମ୍ବା PC ପୁଣି ଆରମ୍ଭ କରିବା ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ। ଏମିତି ରହିଲେ ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ କ୍ଲିକ୍ କରି ଆପଣଙ୍କ ଫୋନଗୁଡ଼ିକୁ ପୁଣି ଯୋଡ଼ନ୍ତୁ।</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>ପଠାଇବା ପାଇଁ ବ୍ୟବହୃତ କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜର ପାସୱାର୍ଡ ପୁଣି ଦେବାକୁ ହେବ: ସେଟିଂସ &gt; କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ ରେ ଏଡିଟ୍ କରନ୍ତୁ କ୍ଲିକ୍ କରନ୍ତୁ।</value>
+  </data>
 </root>

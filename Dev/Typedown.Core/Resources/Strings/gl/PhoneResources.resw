@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>O almacenamento respondeu dun xeito que esta aplicación non pode usar. Comproba que o enderezo sexa o de WebDAV ou S3 (non unha páxina web) e téntao de novo.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Conectado. Gardando…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>A conexión funciona ({0} ms). Aínda non está gardada: fai clic en Gardar para conservala.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>O gardado non rematou en {0} segundos, así que a conexión non se gardou. Fai clic en Gardar para tentalo de novo.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Non se puido gardar o contrasinal neste PC, así que a conexión non se gardou. Fai clic en Gardar para tentalo de novo.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Non se puido escribir a conexión neste PC, así que non se gardou. Fai clic en Gardar para tentalo de novo.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Engadiuse «{0}».</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Gardouse «{0}».</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Escribe de novo o contrasinal: estaba no Xestor de credenciais de Windows, que non responde. Fai clic en Editar.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>As chaves da lectura no teléfono seguen no Xestor de credenciais de Windows, que non responde. Téntao máis tarde ou despois de reiniciar o PC. Se segue así, fai clic en Comezar de novo e engade de novo os teléfonos.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>O almacenamento na nube usado para enviar necesita de novo o contrasinal: en Configuración &gt; Almacenamento na nube, fai clic en Editar.</value>
+  </data>
 </root>

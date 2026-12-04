@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Қойма бұл қолданба пайдалана алмайтындай жауап берді. Мекенжай WebDAV немесе S3 мекенжайы (веб-бет емес) екенін тексеріп, қайталап көріңіз.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Қосылды. Сақталуда…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Байланыс жұмыс істейді ({0} мс). Ол әлі сақталмаған: сақтау үшін «Сақтау» түймесін басыңыз.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Сақтау {0} секунд ішінде аяқталмады, сондықтан байланыс сақталмады. «Сақтау» түймесін қайта басыңыз.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Құпиясөзді осы компьютерде сақтау мүмкін болмады, сондықтан байланыс сақталмады. «Сақтау» түймесін қайта басыңыз.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Байланысты осы компьютерге жазу мүмкін болмады, сондықтан ол сақталмады. «Сақтау» түймесін қайта басыңыз.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>«{0}» қосылды.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>«{0}» сақталды.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Құпиясөзді қайта енгізіңіз: ол жауап бермейтін Windows тіркелгі деректері реттегішінде болған. «Өңдеу» түймесін басыңыз.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Телефонда оқу кілттері әлі де жауап бермейтін Windows тіркелгі деректері реттегішінде. Кейінірек немесе компьютерді қайта іске қосқаннан кейін қайталап көріңіз. Солай қалса, «Қайта бастау» түймесін басып, телефондарды қайта қосыңыз.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Жіберуге арналған бұлттық қоймаға құпиясөзді қайта енгізу керек: «Параметрлер» &gt; «Бұлттық қойма» ішінде «Өңдеу» түймесін басыңыз.</value>
+  </data>
 </root>

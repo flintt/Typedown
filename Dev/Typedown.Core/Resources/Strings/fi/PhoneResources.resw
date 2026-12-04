@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Tallennustila vastasi tavalla, jota tämä sovellus ei voi käyttää. Tarkista, että osoite on WebDAV- tai S3-osoite (ei verkkosivu), ja yritä uudelleen.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Yhdistetty. Tallennetaan…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Yhteys toimii ({0} ms). Sitä ei ole vielä tallennettu: säilytä se valitsemalla Tallenna.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Tallennus ei valmistunut {0} sekunnissa, joten yhteyttä ei tallennettu. Valitse Tallenna uudelleen.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Salasanaa ei voitu säilyttää tällä tietokoneella, joten yhteyttä ei tallennettu. Valitse Tallenna uudelleen.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Yhteyttä ei voitu kirjoittaa tälle tietokoneelle, joten sitä ei tallennettu. Valitse Tallenna uudelleen.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Lisättiin ”{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Tallennettiin ”{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Anna salasana uudelleen: se oli Windowsin tunnistetietojen hallinnassa, joka ei vastaa. Valitse Muokkaa.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Puhelimella lukemisen avaimet ovat yhä Windowsin tunnistetietojen hallinnassa, joka ei vastaa. Yritä myöhemmin uudelleen tai tietokoneen uudelleenkäynnistyksen jälkeen. Jos tilanne jatkuu, valitse Aloita alusta ja lisää puhelimesi uudelleen.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Lähettämiseen käytettävä pilvitallennus tarvitsee salasanansa uudelleen: valitse Muokkaa kohdassa Asetukset &gt; Pilvitallennus.</value>
+  </data>
 </root>

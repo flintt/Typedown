@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>The storage answered in a way this app cannot use. Check that the address is the WebDAV or S3 address (not a web page), and try again.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Connected. Saving…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>The connection works ({0} ms). It is not saved yet: click Save to keep it.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Saving did not finish within {0} seconds, so the connection is not saved. Click Save to try again.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>The password could not be stored on this PC, so the connection is not saved. Click Save to try again.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>The connection could not be written on this PC, so it is not saved. Click Save to try again.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Added “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Saved “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Enter the password again: it was kept in Windows Credential Manager, which does not answer. Click Edit.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Phone reading's keys are still in Windows Credential Manager, which does not answer. Try again later or after restarting the PC. If it stays this way, click Start over and add your phones again.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>The cloud storage used for sending needs its password entered again: in Settings &gt; Cloud storage, click Edit.</value>
+  </data>
 </root>

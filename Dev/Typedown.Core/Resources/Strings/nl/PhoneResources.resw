@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>De opslag antwoordde op een manier die deze app niet kan gebruiken. Controleer of het adres het WebDAV- of S3-adres is (geen webpagina) en probeer het opnieuw.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Verbonden. Bezig met opslaan…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>De verbinding werkt ({0} ms). Ze is nog niet opgeslagen: klik op Opslaan om ze te bewaren.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Het opslaan was niet binnen {0} seconden klaar, dus de verbinding is niet opgeslagen. Klik opnieuw op Opslaan.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Het wachtwoord kon niet op deze pc worden bewaard, dus de verbinding is niet opgeslagen. Klik opnieuw op Opslaan.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>De verbinding kon niet op deze pc worden geschreven en is niet opgeslagen. Klik opnieuw op Opslaan.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>‘{0}’ toegevoegd.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>‘{0}’ opgeslagen.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Voer het wachtwoord opnieuw in: het stond in Windows Referentiebeheer, dat niet reageert. Klik op Bewerken.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>De sleutels voor lezen op de telefoon staan nog in Windows Referentiebeheer, dat niet reageert. Probeer het later opnieuw of na het herstarten van de pc. Blijft het zo, klik dan op Opnieuw beginnen en voeg je telefoons opnieuw toe.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>De cloudopslag waarmee je verstuurt heeft het wachtwoord opnieuw nodig: klik in Instellingen &gt; Cloudopslag op Bewerken.</value>
+  </data>
 </root>

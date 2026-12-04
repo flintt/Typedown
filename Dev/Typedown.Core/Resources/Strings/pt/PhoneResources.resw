@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>O armazenamento respondeu de uma forma que esta aplicação não consegue usar. Verifique se o endereço é o de WebDAV ou S3 (não uma página web) e tente novamente.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Ligado. A guardar…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>A ligação funciona ({0} ms). Ainda não está guardada: clique em Guardar para a manter.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>A gravação não terminou em {0} segundos, por isso a ligação não foi guardada. Clique em Guardar para tentar novamente.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Não foi possível guardar a palavra-passe neste PC, por isso a ligação não foi guardada. Clique em Guardar para tentar novamente.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Não foi possível escrever a ligação neste PC, por isso não foi guardada. Clique em Guardar para tentar novamente.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>«{0}» adicionado.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>«{0}» guardado.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Introduza novamente a palavra-passe: estava no Gestor de Credenciais do Windows, que não responde. Clique em Editar.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>As chaves da leitura no telemóvel ainda estão no Gestor de Credenciais do Windows, que não responde. Tente mais tarde ou depois de reiniciar o PC. Se continuar assim, clique em Recomeçar e adicione novamente os seus telemóveis.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>O armazenamento na nuvem usado para enviar precisa novamente da palavra-passe: em Definições &gt; Armazenamento na nuvem, clique em Editar.</value>
+  </data>
 </root>

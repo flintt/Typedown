@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Сховище відповіло так, що застосунок не може це використати. Перевірте, що адреса — це адреса WebDAV або S3 (а не вебсторінка), і спробуйте знову.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Підключено. Збереження…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Підключення працює ({0} мс). Воно ще не збережене: натисніть «Зберегти».</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Збереження не завершилося за {0} с, тому підключення не збережене. Натисніть «Зберегти» ще раз.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Не вдалося зберегти пароль на цьому ПК, тому підключення не збережене. Натисніть «Зберегти» ще раз.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Не вдалося записати підключення на цьому ПК, воно не збережене. Натисніть «Зберегти» ще раз.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Додано: «{0}».</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Збережено: «{0}».</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Введіть пароль ще раз: він зберігався в диспетчері облікових даних Windows, який не відповідає. Натисніть «Змінити».</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Ключі читання на телефоні досі в диспетчері облікових даних Windows, який не відповідає. Спробуйте пізніше або після перезапуску ПК. Якщо нічого не зміниться, натисніть «Почати заново» і додайте телефони знову.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Для хмарного сховища, через яке йде надсилання, потрібно знову ввести пароль: у «Параметри» &gt; «Хмарне сховище» натисніть «Змінити».</value>
+  </data>
 </root>

@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>ఈ యాప్ వాడలేని విధంగా నిల్వ స్పందించింది. చిరునామా WebDAV లేదా S3 చిరునామా (వెబ్ పేజీ కాదు) అని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>కనెక్ట్ అయింది. సేవ్ చేస్తోంది…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>కనెక్షన్ పని చేస్తోంది ({0} ms). ఇది ఇంకా సేవ్ కాలేదు: ఉంచుకోవడానికి సేవ్ చేయి క్లిక్ చేయండి.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>{0} సెకన్లలో సేవ్ పూర్తి కాలేదు, కాబట్టి కనెక్షన్ సేవ్ కాలేదు. మళ్లీ ప్రయత్నించడానికి సేవ్ చేయి క్లిక్ చేయండి.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>ఈ PCలో పాస్‌వర్డ్‌ను ఉంచలేకపోయాము, కాబట్టి కనెక్షన్ సేవ్ కాలేదు. మళ్లీ ప్రయత్నించడానికి సేవ్ చేయి క్లిక్ చేయండి.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>ఈ PCలో కనెక్షన్‌ను రాయలేకపోయాము, కాబట్టి అది సేవ్ కాలేదు. మళ్లీ ప్రయత్నించడానికి సేవ్ చేయి క్లిక్ చేయండి.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” జోడించబడింది.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” సేవ్ చేయబడింది.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>పాస్‌వర్డ్‌ను మళ్లీ నమోదు చేయండి: అది Windows Credential Managerలో ఉంది, అది స్పందించడం లేదు. సవరించు క్లిక్ చేయండి.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ఫోన్‌లో చదివే కీలు ఇంకా Windows Credential Managerలో ఉన్నాయి, అది స్పందించడం లేదు. తర్వాత లేదా PCని పునఃప్రారంభించిన తర్వాత మళ్లీ ప్రయత్నించండి. ఇలాగే ఉంటే, మళ్లీ ప్రారంభించు క్లిక్ చేసి మీ ఫోన్‌లను మళ్లీ జోడించండి.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>పంపడానికి ఉపయోగించే క్లౌడ్ నిల్వకు పాస్‌వర్డ్ మళ్లీ కావాలి: సెట్టింగ్ లు &gt; క్లౌడ్ నిల్వలో సవరించు క్లిక్ చేయండి.</value>
+  </data>
 </root>

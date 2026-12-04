@@ -20,7 +20,6 @@ using Typedown.Core.Utilities;
 using Typedown.Core.ViewModels;
 using Typedown.MobileProtocol;
 using Typedown.Storage;
-using Windows.Security.Credentials;
 using Windows.Storage.Streams;
 
 #if !NO_SEND_TO_PHONE
@@ -131,6 +130,17 @@ namespace Typedown.Mobile
             else if (name == "phone.storageSecret") OnWindow(_ => SetStorageSecret(value));
             // The Phone reading dialog (or the storage dialog) closed as its Close button does: a dialog's button found by
             // its text was a tab's close button too (PR31, job 856).
+            // Every call into Windows' credential locker hangs ("on") until "off", as on hp, 2026-12-04 (PR41, PR42).
+            else if (name == "locker.hang") CredentialLocker.TestHang = value == "on";
+            // Keeping a connection's secret takes this many ms (a store slower than Save's limit, PR41); "0" for none.
+            else if (name == "cloud.secretDelay") Typedown.Core.Services.StorageConnectionStore.TestSecretDelay = TimeSpan.FromMilliseconds(double.Parse(value, System.Globalization.CultureInfo.InvariantCulture));
+            // A connection as an earlier version left it: its secret in the credential locker only, not here (PR42), from
+            // JSON {name, url, user}; its id in phone.testPhone.
+            else if (name == "cloud.addWithoutSecret")
+            {
+                var o = JsonNode.Parse(value) as JsonObject;
+                testPhone = Typedown.Core.Services.StorageConnectionStore.Save(null, Str(o?["name"]) ?? "", new StorageConnection { Kind = StorageKind.WebDav, Url = Str(o?["url"]) ?? "", User = Str(o?["user"]) ?? "", Secret = "" });
+            }
             else if (name == "phone.closeDialog") OnWindow(_ => { if (Typedown.Core.Pages.SettingPages.CloudStorageEditor.OpenDialog is { } editor) editor.Close(); else openDialog?.Close(); });
             else return false;
             return true;
@@ -416,6 +426,8 @@ namespace Typedown.Mobile
         {
             RotationPendingException p => Explain(p.InnerException) + " " + F("removePending"),
             InboxLostException => F("lost"),
+            SecretsUnavailableException => F("phoneSecretsNoAnswer"),
+            StorageSecretMissingException => F("phoneStorageNeedsSecret"),
             InboxReplacedException => F("storageReplaced"),
             StorageException se => ExplainStorage(se),
             PhoneNotJoinedException => F("notJoined"),
@@ -453,7 +465,7 @@ namespace Typedown.Mobile
 
         /// <summary>The inbox is lost to this PC (its secrets, or its registration on the relay): only a new one helps.</summary>
         private static bool NeedsStartOver(Exception ex) =>
-            (ex is RotationPendingException ? ex.InnerException : ex) is InboxLostException or InboxReplacedException or RelayException { Code: "unauthorized" or "revoked" or "no_inbox" };
+            (ex is RotationPendingException ? ex.InnerException : ex) is InboxLostException or SecretsUnavailableException or InboxReplacedException or RelayException { Code: "unauthorized" or "revoked" or "no_inbox" };
 
         private static string Str(JsonNode node) => node is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 
@@ -512,6 +524,13 @@ namespace Typedown.Mobile
         /// credential locker): opening a new one by itself would cut off every phone without a word.</summary>
         private sealed class InboxLostException(string why, Exception inner = null) : Exception(why, inner);
 
+        /// <summary>The inbox's secrets are still where an earlier version kept them, Windows' credential locker, and it
+        /// does not answer (2026-12-04, hp: its calls never came back): said so, with Start over as the way out if it stays.</summary>
+        private sealed class SecretsUnavailableException(Exception inner) : Exception("the credential locker did not answer: " + inner.Message, inner);
+
+        /// <summary>The own storage's connection has no password here (left in the credential locker, which did not give it back).</summary>
+        private sealed class StorageSecretMissingException(string connection) : Exception($"the storage connection {connection} has no secret here");
+
         /// <summary>A phone's removal left half done (the network, the relay): kept in the credential locker and tried
         /// again before anything is sealed.</summary>
         private sealed class RotationPendingException(Exception inner) : Exception("removing a phone not finished: " + inner.Message, inner);
@@ -529,8 +548,6 @@ namespace Typedown.Mobile
         // half done would otherwise each start from the same old key, and two removals seal with a key already replaced.
         private static readonly SemaphoreSlim inboxLock = new(1, 1);
 
-        // The credential locker's "element not found": the only error that means there is no entry.
-        private const int VaultNotFound = unchecked((int)0x80070490);
 
         private static string StateMutexName =>
             @"Local\phone-reading-" + Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(StatePath.ToLowerInvariant())))[..16];
@@ -604,51 +621,89 @@ namespace Typedown.Mobile
             return true;
         });
 
-        // The secrets: in Windows' credential locker, never in the state file. Null when the locker has no entry for the
-        // inbox; any other failure of the locker throws (it is not the same as no entry).
+        // The secrets: sealed for the Windows user in the app's secrets' file (SecretStore), never in the state file -
+        // Windows' credential locker until 1.4.5.8, whose calls never came back on one PC (2026-12-04, hp). Null when there
+        // are none; an entry an earlier version left in the locker is moved over when the locker answers in a few seconds,
+        // and SecretsUnavailableException says it did not. Called off the window's thread.
         private static Secrets ReadSecrets(string inbox)
         {
-            PasswordCredential c;
-            try { c = new PasswordVault().Retrieve(VaultResource, inbox); }
-            catch (Exception ex) when (ex.HResult == VaultNotFound)
+            string json;
+            try { json = SecretStore.Default.Get(VaultResource, inbox); }
+            catch (SecretStore.UnreadableException ex) { throw new InvalidDataException("the inbox's secrets cannot be opened", ex); }
+            if (json != null) return ParseSecrets(json);
+            // Before the names were apart: this install's own inbox (its state names it) under the old name, taken over
+            // (copied: another install may still read it there until it updates).
+            json = LockerRead(VaultResource, inbox) ?? LockerRead(LegacyVaultResource, inbox);
+            if (json == null) return null;
+            var taken = ParseSecrets(json);
+            WriteSecrets(inbox, taken);
+            Log.Debug($"phone reading: inbox {inbox}'s secrets moved from the credential locker");
+            return taken;
+        }
+
+        private static string LockerRead(string resource, string inbox)
+        {
+            try { return CredentialLocker.ReadAsync(resource, inbox).GetAwaiter().GetResult(); } // ui-wait-ok: off the window's thread, a few seconds at most (CredentialLocker.Limit)
+            catch (CredentialLocker.NoAnswerException ex) { throw new SecretsUnavailableException(ex); }
+        }
+
+        /// <summary>The inbox's secrets an earlier version kept in the credential locker, moved to the secrets' file (in the
+        /// background at the start; the first use does it too). A locker that does not answer is only logged.</summary>
+        internal static void MoveSecretsFromLocker()
+        {
+            try
             {
-                // Before the names were apart: this install's own inbox (its state names it) under the old name, taken
-                // over (copied: another install may still read it there until it updates).
-                try { c = new PasswordVault().Retrieve(LegacyVaultResource, inbox); }
-                catch (Exception old) when (old.HResult == VaultNotFound) { return null; }
-                c.RetrievePassword();
-                var taken = ParseSecrets(c.Password);
-                WriteSecrets(inbox, taken);
-                Log.Debug($"phone reading: inbox {inbox} taken over from the locker's old entry");
-                return taken;
+                if (Str(ReadStateQuietly()?["inbox"]) is not { } inbox || SecretStore.Default.Has(VaultResource, inbox)) return;
+                Log.Debug("phone reading: the inbox's secrets " + (ReadSecrets(inbox) != null ? "moved from the credential locker" : "are in neither place"));
             }
-            c.RetrievePassword();
-            return ParseSecrets(c.Password);
+            catch (Exception ex) { Log.WriteLocal("PhoneReading", "moving the secrets from the credential locker: " + ex.Message); }
         }
 
         private static Secrets ParseSecrets(string json)
         {
-            var o = JsonNode.Parse(json) as JsonObject ?? throw new InvalidDataException("the locker's entry is not a JSON object");
+            var o = JsonNode.Parse(json) as JsonObject ?? throw new InvalidDataException("the secrets' entry is not a JSON object");
             var own = o["own"]?.DeepClone() as JsonObject;
-            var token = Str(o["token"]) ?? (own != null ? "" : throw new InvalidDataException("the locker's entry has no token"));
-            var key = Str(o["key"]) ?? throw new InvalidDataException("the locker's entry has no key");
+            var token = Str(o["token"]) ?? (own != null ? "" : throw new InvalidDataException("the secrets' entry has no token"));
+            var key = Str(o["key"]) ?? throw new InvalidDataException("the secrets' entry has no key");
             return new Secrets(token, System.Buffers.Text.Base64Url.DecodeFromChars(key), Str(o["kid"]), o["pending"]?.DeepClone() as JsonObject, own);
         }
 
-        // Add replaces the entry of the same resource and user name: no Remove first, which left no secrets at all when
-        // the Add then failed.
+        // Put replaces the entry of the same resource and name: no Remove first, which left no secrets at all when the
+        // write then failed.
         private static void WriteSecrets(string inbox, Secrets s)
         {
             var o = new JsonObject { ["token"] = s.Token, ["key"] = System.Buffers.Text.Base64Url.EncodeToString(s.Key), ["kid"] = s.KeyId };
             if (s.Pending != null) o["pending"] = s.Pending.DeepClone();
             if (s.Own != null) o["own"] = s.Own.DeepClone();
-            new PasswordVault().Add(new PasswordCredential(VaultResource, inbox, o.ToJsonString()));
+            SecretStore.Default.Put(VaultResource, inbox, o.ToJsonString());
         }
 
-        private static IReadOnlyList<PasswordCredential> AllSecrets()
+        /// <summary>Every inbox with secrets here (an earlier version's in the credential locker moved over when there are
+        /// none here; a locker that does not answer throws SecretsUnavailableException).</summary>
+        private static IReadOnlyList<(string Inbox, string Json)> AllSecrets()
         {
-            try { return new PasswordVault().FindAllByResource(VaultResource); }
-            catch (Exception ex) when (ex.HResult == VaultNotFound) { return Array.Empty<PasswordCredential>(); }
+            var names = SecretStore.Default.Names(VaultResource);
+            if (names.Count > 0) return names.Select(n => (n, SecretStore.Default.Get(VaultResource, n))).Where(e => e.Item2 != null).ToList();
+            IReadOnlyList<(string Name, string Secret)> old;
+            try { old = CredentialLocker.ReadAllAsync(VaultResource).GetAwaiter().GetResult(); } // ui-wait-ok: off the window's thread, a few seconds at most (CredentialLocker.Limit)
+            catch (CredentialLocker.NoAnswerException ex) { throw new SecretsUnavailableException(ex); }
+            foreach (var (name, secret) in old) SecretStore.Default.Put(VaultResource, name, secret);
+            if (old.Count > 0) Log.Debug($"phone reading: {old.Count} inbox secrets moved from the credential locker");
+            return old.Select(e => (e.Name, e.Secret)).ToList();
+        }
+
+        /// <summary>Every inbox's secrets but this one's removed (after a start over), here and in the credential locker.</summary>
+        private static void RemoveOtherSecrets(string inbox)
+        {
+            try
+            {
+                foreach (var old in SecretStore.Default.Names(VaultResource).Where(n => n != inbox).ToList())
+                {
+                    SecretStore.Default.Remove(VaultResource, old);
+                    CredentialLocker.ForgetLater(VaultResource, old);
+                }
+            }
+            catch (Exception ex) { Log.WriteLocal("PhoneReading", "removing old inboxes' secrets: " + ex.Message); }
         }
 
         private static async Task<Inbox> EnsureInboxAsync()
@@ -669,17 +724,18 @@ namespace Typedown.Mobile
             var id = Str(state["inbox"]);
             Secrets s;
             try { s = ReadSecrets(id); }
-            catch (Exception ex) { throw new InboxLostException("the credential locker failed: " + ex.Message, ex); }
-            if (s == null) throw new InboxLostException($"no secrets for inbox {id} in the credential locker");
+            catch (SecretsUnavailableException) { throw; }
+            catch (Exception ex) { throw new InboxLostException("the secrets cannot be read: " + ex.Message, ex); }
+            if (s == null) throw new InboxLostException($"no secrets for inbox {id}");
             if (s.Own != null) return LoadOwnInbox(state, id, s);
             var inbox = new Inbox(Str(state["url"]) ?? RelayUri.ToString(), id, Str(state["pc"]) ?? s.Token.Split('.')[0],
                 s.KeyId ?? Str(state["kid"]), s.Token, s.Key);
             if (inbox.KeyId == null) throw new InboxLostException($"no key id for inbox {id}");
             if (s.KeyId == null)
             {
-                // An entry from before the key id went into the locker: it goes there now, with the key it belongs to.
+                // An entry from before the key id went in with the secrets: it goes there now, with the key it belongs to.
                 try { WriteSecrets(id, s with { KeyId = inbox.KeyId }); }
-                catch (Exception ex) { Log.WriteLocal("PhoneReading", "adding the key id to the locker: " + ex.Message); }
+                catch (Exception ex) { Log.WriteLocal("PhoneReading", "adding the key id to the secrets: " + ex.Message); }
             }
             if (s.Pending != null) inbox = await CompleteRotationAsync(inbox, s.Pending);
             return inbox;
@@ -689,20 +745,17 @@ namespace Typedown.Mobile
         // from it (the documents' versions are not: each is sent as new), rather than a new inbox that cuts off every phone.
         private static JsonObject RecoverState()
         {
-            IReadOnlyList<PasswordCredential> all;
+            IReadOnlyList<(string Inbox, string Json)> all;
             try { all = AllSecrets(); }
-            catch (Exception ex) { throw new InboxLostException("the credential locker failed: " + ex.Message, ex); }
+            catch (SecretsUnavailableException) { throw; }
+            catch (Exception ex) { throw new InboxLostException("the secrets cannot be read: " + ex.Message, ex); }
             if (all.Count == 0) return null;
-            if (all.Count > 1) throw new InboxLostException($"no state file and {all.Count} inboxes in the credential locker");
-            var c = all[0];
+            if (all.Count > 1) throw new InboxLostException($"no state file and {all.Count} inboxes' secrets");
+            var c = (UserName: all[0].Inbox, Password: all[0].Json);
             Secrets s;
-            try
-            {
-                c.RetrievePassword();
-                s = ParseSecrets(c.Password);
-            }
-            catch (Exception ex) { throw new InboxLostException("the credential locker's entry cannot be read: " + ex.Message, ex); }
-            if (s.KeyId == null) throw new InboxLostException("no state file, and the credential locker's entry has no key id");
+            try { s = ParseSecrets(c.Password); }
+            catch (Exception ex) { throw new InboxLostException("the secrets' entry cannot be read: " + ex.Message, ex); }
+            if (s.KeyId == null) throw new InboxLostException("no state file, and the secrets' entry has no key id");
             var rebuilt = s.Own != null
                 ? new JsonObject
                 {
@@ -714,7 +767,7 @@ namespace Typedown.Mobile
                     ["v"] = 1, ["url"] = RelayUri.ToString(), ["inbox"] = c.UserName, ["pc"] = s.Token.Split('.')[0],
                     ["kid"] = s.KeyId, ["docs"] = new JsonObject(),
                 };
-            Log.WriteLocal("PhoneReading", $"state rebuilt from the credential locker for inbox {c.UserName}");
+            Log.WriteLocal("PhoneReading", $"state rebuilt from the secrets for inbox {c.UserName}");
             return WithStateLock(() =>
             {
                 // Another copy of the app may have written one meanwhile: that one stands.
@@ -775,12 +828,7 @@ namespace Typedown.Mobile
             var token = await relay.OpenInbox(inbox, pc);
             WriteSecrets(inbox, new Secrets(token, key, keyId, null));
             // Older inboxes' entries go (after a start over): with one entry only, a lost state file can be rebuilt from it.
-            try
-            {
-                var vault = new PasswordVault();
-                foreach (var old in AllSecrets().Where(c => c.UserName != inbox).ToList()) vault.Remove(old);
-            }
-            catch (Exception ex) { Log.WriteLocal("PhoneReading", "removing old inboxes from the credential locker: " + ex.Message); }
+            RemoveOtherSecrets(inbox);
             var state = new JsonObject { ["v"] = 1, ["url"] = relay.BaseUri.ToString(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject() };
             WithStateLock(() => { WriteState(state); return true; });
             Log.Debug($"phone reading: inbox {inbox} opened on {relay.BaseUri}");

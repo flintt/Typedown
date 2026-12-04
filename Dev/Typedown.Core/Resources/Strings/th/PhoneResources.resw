@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>ที่เก็บข้อมูลตอบกลับในแบบที่แอปนี้ใช้ไม่ได้ ตรวจสอบว่าที่อยู่เป็นที่อยู่ WebDAV หรือ S3 (ไม่ใช่หน้าเว็บ) แล้วลองใหม่</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>เชื่อมต่อแล้ว กำลังบันทึก…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>การเชื่อมต่อใช้งานได้ ({0} มิลลิวินาที) ยังไม่ได้บันทึก: คลิก บันทึก เพื่อเก็บไว้</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>การบันทึกไม่เสร็จภายใน {0} วินาที จึงยังไม่ได้บันทึกการเชื่อมต่อ คลิก บันทึก เพื่อลองอีกครั้ง</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>เก็บรหัสผ่านไว้ในพีซีเครื่องนี้ไม่ได้ จึงยังไม่ได้บันทึกการเชื่อมต่อ คลิก บันทึก เพื่อลองอีกครั้ง</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>เขียนการเชื่อมต่อลงในพีซีเครื่องนี้ไม่ได้ จึงยังไม่ได้บันทึก คลิก บันทึก เพื่อลองอีกครั้ง</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>เพิ่ม “{0}” แล้ว</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>บันทึก “{0}” แล้ว</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>ป้อนรหัสผ่านอีกครั้ง: รหัสผ่านเคยเก็บไว้ในตัวจัดการข้อมูลประจำตัวของ Windows ซึ่งไม่ตอบสนอง คลิก แก้ไข</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>คีย์ของการอ่านบนโทรศัพท์ยังอยู่ในตัวจัดการข้อมูลประจำตัวของ Windows ซึ่งไม่ตอบสนอง ลองอีกครั้งภายหลังหรือหลังจากรีสตาร์ทพีซี หากยังเป็นเช่นนี้ ให้คลิก เริ่มใหม่ แล้วเพิ่มโทรศัพท์อีกครั้ง</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>ที่เก็บข้อมูลบนคลาวด์ที่ใช้ส่งต้องป้อนรหัสผ่านอีกครั้ง: ใน การตั้งค่า &gt; ที่เก็บข้อมูลบนคลาวด์ คลิก แก้ไข</value>
+  </data>
 </root>

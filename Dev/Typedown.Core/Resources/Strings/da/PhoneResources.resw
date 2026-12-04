@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Lageret svarede på en måde, som denne app ikke kan bruge. Kontrollér, at adressen er WebDAV- eller S3-adressen (ikke en webside), og prøv igen.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Forbundet. Gemmer…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Forbindelsen virker ({0} ms). Den er ikke gemt endnu: klik på Gem for at beholde den.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Gemningen blev ikke færdig inden for {0} sekunder, så forbindelsen er ikke gemt. Klik på Gem igen.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Adgangskoden kunne ikke opbevares på denne pc, så forbindelsen er ikke gemt. Klik på Gem igen.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Forbindelsen kunne ikke skrives på denne pc, så den er ikke gemt. Klik på Gem igen.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” er tilføjet.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” er gemt.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Indtast adgangskoden igen: den lå i Windows Legitimationsstyring, som ikke svarer. Klik på Rediger.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Nøglerne til læsning på telefonen ligger stadig i Windows Legitimationsstyring, som ikke svarer. Prøv igen senere eller efter genstart af pc'en. Hvis det fortsætter, skal du klikke på Start forfra og tilføje dine telefoner igen.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Cloudlageret til afsendelse skal have sin adgangskode igen: klik på Rediger under Indstillinger &gt; Cloudlager.</value>
+  </data>
 </root>

@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>L'emmagatzematge ha respost d'una manera que aquesta aplicació no pot fer servir. Comproveu que l'adreça sigui la de WebDAV o S3 (no una pàgina web) i torneu-ho a provar.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Connectat. S’està desant…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>La connexió funciona ({0} ms). Encara no està desada: feu clic a Desa per conservar-la.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>El desament no ha acabat en {0} segons, així que la connexió no s’ha desat. Feu clic a Desa per tornar-ho a provar.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>No s’ha pogut guardar la contrasenya en aquest PC, així que la connexió no s’ha desat. Feu clic a Desa per tornar-ho a provar.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>No s’ha pogut escriure la connexió en aquest PC, així que no s’ha desat. Feu clic a Desa per tornar-ho a provar.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>S’ha afegit «{0}».</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>S’ha desat «{0}».</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Torneu a escriure la contrasenya: era a l’Administrador de credencials del Windows, que no respon. Feu clic a Edita.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Les claus de la lectura al telèfon encara són a l’Administrador de credencials del Windows, que no respon. Torneu-ho a provar més tard o després de reiniciar el PC. Si continua igual, feu clic a Torna a començar i torneu a afegir els telèfons.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Cal tornar a escriure la contrasenya de l’emmagatzematge al núvol que s’usa per enviar: a Configuració &gt; Emmagatzematge al núvol, feu clic a Edita.</value>
+  </data>
 </root>

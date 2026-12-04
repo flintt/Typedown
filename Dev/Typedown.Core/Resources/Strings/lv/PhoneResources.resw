@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Krātuve atbildēja tā, ka šī lietotne to nevar izmantot. Pārbaudiet, vai adrese ir WebDAV vai S3 adrese (nevis tīmekļa lapa), un mēģiniet vēlreiz.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Savienots. Notiek saglabāšana…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Savienojums darbojas ({0} ms). Tas vēl nav saglabāts: noklikšķiniet uz Saglabāt, lai to paturētu.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Saglabāšana nebeidzās {0} sekundēs, tāpēc savienojums nav saglabāts. Vēlreiz noklikšķiniet uz Saglabāt.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Paroli neizdevās glabāt šajā datorā, tāpēc savienojums nav saglabāts. Vēlreiz noklikšķiniet uz Saglabāt.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Savienojumu neizdevās ierakstīt šajā datorā, tāpēc tas nav saglabāts. Vēlreiz noklikšķiniet uz Saglabāt.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Pievienots “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Saglabāts “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Ievadiet paroli vēlreiz: tā tika glabāta Windows akreditācijas datu pārvaldniekā, kas neatbild. Noklikšķiniet uz Rediģēt.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Lasīšanas tālrunī atslēgas joprojām ir Windows akreditācijas datu pārvaldniekā, kas neatbild. Mēģiniet vēlāk vai pēc datora restartēšanas. Ja tā arī paliek, noklikšķiniet uz Sākt no jauna un vēlreiz pievienojiet tālruņus.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Sūtīšanai izmantotajai mākoņkrātuvei atkal vajag paroli: sadaļā Iestatījumi &gt; Mākoņkrātuve noklikšķiniet uz Rediģēt.</value>
+  </data>
 </root>

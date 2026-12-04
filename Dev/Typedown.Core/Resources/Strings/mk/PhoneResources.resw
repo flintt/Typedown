@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Складиштето одговори на начин што оваа апликација не може да го користи. Проверете дали адресата е WebDAV или S3 адреса (не веб-страница) и обидете се повторно.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Поврзано. Се зачувува…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Врската работи ({0} ms). Сè уште не е зачувана: кликнете „Зачувај“ за да ја задржите.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Зачувувањето не заврши за {0} секунди, па врската не е зачувана. Кликнете повторно „Зачувај“.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Лозинката не можеше да се чува на овој компјутер, па врската не е зачувана. Кликнете повторно „Зачувај“.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Врската не можеше да се запише на овој компјутер, па не е зачувана. Кликнете повторно „Зачувај“.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Додадено „{0}“.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Зачувано „{0}“.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Внесете ја лозинката повторно: беше во управувачот со акредитиви на Windows, кој не одговара. Кликнете „Уреди“.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Клучевите за читање на телефон се уште се во управувачот со акредитиви на Windows, кој не одговара. Обидете се подоцна или по рестартирање на компјутерот. Ако остане така, кликнете „Почни одново“ и повторно додајте ги телефоните.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>На складиштето во облак за испраќање повторно му треба лозинка: во „Подесувања“ &gt; „Складиште во облак“ кликнете „Уреди“.</value>
+  </data>
 </root>

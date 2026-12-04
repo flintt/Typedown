@@ -36,7 +36,14 @@ namespace Typedown.Core.Pages.SettingPages
         public CloudStoragePage()
         {
             InitializeComponent();
-            Loaded += (_, _) => { StorageConnectionStore.Changed += OnChanged; shownReturn = ReturnTo; Fill(); };
+            Loaded += (_, _) =>
+            {
+                StorageConnectionStore.Changed += OnChanged;
+                shownReturn = ReturnTo;
+                Fill();
+                // Secrets an earlier version left in the credential locker, moved over in the background (it may not answer).
+                _ = Task.Run(() => StorageConnectionStore.MoveFromLockerAsync());
+            };
             Unloaded += (_, _) =>
             {
                 StorageConnectionStore.Changed -= OnChanged;
@@ -48,6 +55,18 @@ namespace Typedown.Core.Pages.SettingPages
         private (string Text, Action Back)? shownReturn;
 
         private void OnChanged() => DispatcherQueue.TryEnqueue(Fill);
+
+        // The connection just saved: said at the top and its row marked, until the page is left (the user, 2026-12-04:
+        // "how does the user know whether adding succeeded or failed?").
+        private (string Id, bool Added)? justSaved;
+
+        private async Task EditAsync(string id)
+        {
+            var saved = await CloudStorageEditor.EditAsync(XamlRoot, id);
+            if (saved == null) return;
+            justSaved = (saved, CloudStorageEditor.LastSaved is { } last && last.Id == saved && last.Added);
+            Fill();
+        }
 
         private static Border Card(UIElement child)
         {
@@ -73,6 +92,18 @@ namespace Typedown.Core.Pages.SettingPages
                 Root.Children.Add(button);
             }
             var all = StorageConnectionStore.All();
+            FrameworkElement marked = null;
+            if (justSaved is { } js && all.FirstOrDefault(e => e.Id == js.Id) is { } savedEntry)
+            {
+                var info = new InfoBar
+                {
+                    IsOpen = true, IsClosable = true, Severity = InfoBarSeverity.Success,
+                    Message = string.Format(P(js.Added ? "cloudAdded" : "cloudSavedOne"), savedEntry.Shown),
+                };
+                AutomationProperties.SetAutomationId(info, "CloudStorageSaved");
+                info.Closed += (_, _) => justSaved = null;
+                Root.Children.Add(info);
+            }
             if (all.Count == 0)
             {
                 var empty = new TextBlock { Text = P("cloudEmpty"), Opacity = 0.7 };
@@ -93,11 +124,19 @@ namespace Typedown.Core.Pages.SettingPages
                 AutomationProperties.SetAutomationId(name, "CloudStorageRow-" + entry.Id);
                 text.Children.Add(name);
                 text.Children.Add(new TextBlock { Text = (entry.Connection.Kind == StorageKind.WebDav ? "WebDAV · " : "S3 · ") + entry.Connection.Url + (entry.Connection.User.Length > 0 ? " · " + entry.Connection.User : ""), Opacity = 0.7, TextWrapping = TextWrapping.Wrap, FontSize = 12 });
+                if (!entry.SecretKept)
+                {
+                    // Kept in the credential locker by an earlier version, which did not give it back: asked for again.
+                    var needs = new TextBlock { Text = P("cloudNeedsSecret"), TextWrapping = TextWrapping.Wrap, FontSize = 12 };
+                    if (Application.Current.Resources.TryGetValue("SystemFillColorCautionBrush", out var caution) && caution is Microsoft.UI.Xaml.Media.Brush cb) needs.Foreground = cb;
+                    AutomationProperties.SetAutomationId(needs, "CloudStorageNeedsSecret-" + entry.Id);
+                    text.Children.Add(needs);
+                }
                 Grid.SetColumn(text, 1);
                 grid.Children.Add(text);
                 var edit = new Button { Content = P("cloudEdit"), VerticalAlignment = VerticalAlignment.Center };
                 AutomationProperties.SetAutomationId(edit, "CloudStorageEdit-" + entry.Id);
-                edit.Click += async (_, _) => await CloudStorageEditor.EditAsync(XamlRoot, entry.Id);
+                edit.Click += async (_, _) => await EditAsync(entry.Id);
                 Grid.SetColumn(edit, 2);
                 grid.Children.Add(edit);
                 var remove = new Button { Content = P("remove"), VerticalAlignment = VerticalAlignment.Center };
@@ -105,13 +144,22 @@ namespace Typedown.Core.Pages.SettingPages
                 remove.Click += async (_, _) => await RemoveAsync(entry);
                 Grid.SetColumn(remove, 3);
                 grid.Children.Add(remove);
-                Root.Children.Add(Card(grid));
+                var card = Card(grid);
+                if (justSaved?.Id == entry.Id)
+                {
+                    // The row just saved stands out.
+                    card.BorderThickness = new Thickness(2);
+                    if (Application.Current.Resources.TryGetValue("AccentFillColorDefaultBrush", out var accentBrush) && accentBrush is Microsoft.UI.Xaml.Media.Brush ab) card.BorderBrush = ab;
+                    marked = card;
+                }
+                Root.Children.Add(card);
             }
             var add = new Button { Content = P("cloudAdd") };
             if (Application.Current.Resources.TryGetValue("AccentButtonStyle", out var accent) && accent is Style accentStyle) add.Style = accentStyle;
             AutomationProperties.SetAutomationId(add, "CloudStorageAdd");
-            add.Click += async (_, _) => await CloudStorageEditor.EditAsync(XamlRoot, null);
+            add.Click += async (_, _) => await EditAsync(null);
             Root.Children.Add(add);
+            marked?.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = false });
         }
 
         private async Task RemoveAsync(StorageConnectionStore.Entry entry)
@@ -144,6 +192,8 @@ namespace Typedown.Core.Pages.SettingPages
         public static string LastResult { get; private set; }
         /// <summary>The editor open now, closed by the test host's hook as its Close button does.</summary>
         public static AppContentDialog OpenDialog { get; private set; }
+        /// <summary>What the last editor saved (its id, and whether it was new); null when it was closed without saving.</summary>
+        public static (string Id, bool Added)? LastSaved { get; private set; }
 
         /// <returns>The id saved, or null.</returns>
         public static async Task<string> EditAsync(XamlRoot root, string id)
@@ -203,8 +253,18 @@ namespace Typedown.Core.Pages.SettingPages
             buttons.Children.Add(create);
             var result = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
             AutomationProperties.SetAutomationId(result, "PhoneStorageResult");
+            // Turning while a test or the save runs, beside what it says (the user, 2026-12-04: Save showed nothing).
+            var ring = new ProgressRing { IsActive = false, Width = 16, Height = 16, Visibility = Visibility.Collapsed, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 2, 8, 0) };
+            AutomationProperties.SetAutomationId(ring, "CloudStorageBusy");
+            var resultRow = new Grid();
+            resultRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            resultRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            Grid.SetColumn(result, 1);
+            resultRow.Children.Add(ring);
+            resultRow.Children.Add(result);
+            void Busy(bool on) { ring.IsActive = on; ring.Visibility = on ? Visibility.Visible : Visibility.Collapsed; }
             panel.Children.Add(buttons);
-            panel.Children.Add(result);
+            panel.Children.Add(resultRow);
             var scroll = new ScrollViewer { Content = panel, Padding = new Thickness(0, 0, 14, 0) };
             void Fit() { if (scroll.XamlRoot is { } r) scroll.MaxHeight = Math.Max(220, r.Size.Height - 180); }
             void OnRootChanged(XamlRoot sender, XamlRootChangedEventArgs e) => Fit();
@@ -228,7 +288,9 @@ namespace Typedown.Core.Pages.SettingPages
             }
             CancellationTokenSource running = null;
             var stopped = false;
-            async Task<bool> Tested(StorageConnection connection)
+            // forSave: Save tests first and goes on to save (it says so); Test connection alone says the connection is not
+            // saved yet (the user, 2026-12-04: "how does the user know whether adding succeeded?").
+            async Task<bool> Tested(StorageConnection connection, bool forSave = false)
             {
                 if (connection.Url.Length == 0 || connection.User.Length == 0 || connection.Secret.Length == 0)
                 {
@@ -240,6 +302,7 @@ namespace Typedown.Core.Pages.SettingPages
                 var server = StorageException.ServerOf(connection.Url);
                 Log.WriteLocal("CloudStorage", $"test: {connection.Kind} {server}");
                 Say(P("storageTesting"), true, "testing");
+                Busy(true);
                 create.Visibility = Visibility.Collapsed;
                 using var limit = new CancellationTokenSource(TestLimit);
                 running = limit;
@@ -250,7 +313,8 @@ namespace Typedown.Core.Pages.SettingPages
                 {
                     var took = await StorageClient.TestAccount(http, connection, limit.Token);
                     Log.WriteLocal("CloudStorage", $"test: {server} signed in ({(int)took.TotalMilliseconds} ms)");
-                    Say(string.Format(P("cloudAccountOk"), (int)took.TotalMilliseconds), true, "connected");
+                    if (forSave) Say(P("cloudSaving"), true, "saving");
+                    else Say(string.Format(P("cloudTestOkNotSaved"), (int)took.TotalMilliseconds), true, "connected");
                     return true;
                 }
                 catch (OperationCanceledException) when (stopped)
@@ -287,6 +351,7 @@ namespace Typedown.Core.Pages.SettingPages
                 {
                     running = null;
                     stop.Visibility = Visibility.Collapsed;
+                    Busy(forSave && LastResult == "saving");
                 }
             }
             stop.Click += (_, _) => { stopped = true; running?.Cancel(); };
@@ -316,35 +381,71 @@ namespace Typedown.Core.Pages.SettingPages
             dialog.Loaded += (_, _) => { if (dialog.PrimaryButton is { } save) AutomationProperties.SetAutomationId(save, "CloudStorageSave"); };
             string saved = null;
             string failedOnce = null;
+            // One id for every Save of this dialog: a save given up and pressed again replaces what the first left.
+            var saveId = current?.Id ?? Guid.NewGuid().ToString("N");
+            var closed = false;
+            // Every step of Save in the log, no credentials (2026-12-04, hp: Save never came back and the log had nothing
+            // to tell it from Test connection).
             dialog.PrimaryButtonClick += async (_, e) =>
             {
                 e.Cancel = true;
+                Log.Debug("cloud storage: save: clicked");
                 dialog.IsPrimaryButtonEnabled = false;
+                test.IsEnabled = false;
                 try
                 {
                     var connection = Read();
                     var key = connection.ToJson().ToJsonString() + "\n" + connection.Secret.Length;
-                    if (!await Tested(connection) && failedOnce != key)
+                    Log.Debug("cloud storage: save: testing");
+                    if (!await Tested(connection, forSave: true))
                     {
-                        // Said why; Save again keeps it all the same.
-                        failedOnce = key;
-                        return;
+                        if (failedOnce != key)
+                        {
+                            // Said why; Save again keeps it all the same.
+                            failedOnce = key;
+                            Log.Debug("cloud storage: save: not saved, the test failed (Save again keeps it as typed)");
+                            return;
+                        }
+                        Log.Debug("cloud storage: save: kept as typed after the test failed twice");
+                        Say(P("cloudSaving"), true, "saving");
+                        Busy(true);
                     }
+                    if (closed) { Log.Debug("cloud storage: save: not saved, the dialog was closed while it tested"); return; }
                     var shownName = name.Text.Trim();
-                    saved = await StorageConnectionStore.SaveAsync(current?.Id, shownName, connection);
+                    saved = await StorageConnectionStore.SaveAsync(saveId, shownName, connection);
+                    LastSaved = (saved, current == null);
+                    Log.Debug("cloud storage: save: dialog closed");
                     dialog.Hide();
+                }
+                catch (SecretSaving.FailedException ex)
+                {
+                    Log.WriteLocal("CloudStorage", "save: " + ex.Message + (ex.InnerException != null ? " (" + ex.InnerException.GetType().Name + ": " + ex.InnerException.Message + ")" : ""));
+                    Say(ex.TimedOut ? string.Format(P("cloudSaveNoAnswer"), (int)StorageConnectionStore.SaveLimit.TotalSeconds)
+                        : ex.Step == SecretSaving.Step.Secret ? P("cloudSaveSecretFailed") : P("cloudSaveFileFailed"),
+                        false, ex.TimedOut ? "SaveTimedOut" : "SaveFailed");
                 }
                 catch (Exception ex)
                 {
-                    Log.WriteLocal("CloudStorage", "saving a connection: " + ex);
-                    Say(ex.Message, false, "error");
+                    Log.WriteLocal("CloudStorage", "save: " + ex);
+                    Say(P("cloudSaveFileFailed"), false, "SaveFailed");
                 }
-                finally { dialog.IsPrimaryButtonEnabled = true; }
+                finally
+                {
+                    Busy(false);
+                    dialog.IsPrimaryButtonEnabled = true;
+                    test.IsEnabled = true;
+                }
             };
             OpenSecretBox = secret;
             OpenDialog = dialog;
+            LastSaved = null;
             try { await dialog.ShowAsync(root); }
-            finally { OpenSecretBox = null; OpenDialog = null; stopped = true; running?.Cancel(); }
+            finally
+            {
+                closed = true;
+                OpenSecretBox = null; OpenDialog = null; stopped = true; running?.Cancel();
+                if (saved == null) Log.Debug($"cloud storage: editor closed without saving (last said: {LastResult ?? "nothing"})");
+            }
             return saved;
         }
 

@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>स्टोरेजने असे उत्तर दिले जे हे अ‍ॅप वापरू शकत नाही. पत्ता WebDAV किंवा S3 चा पत्ता आहे (वेब पेज नाही) हे तपासा आणि पुन्हा प्रयत्न करा.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>कनेक्ट झाले. जतन करत आहे…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>कनेक्शन काम करते ({0} ms). ते अजून जतन झालेले नाही: ठेवण्यासाठी जतन करा क्लिक करा.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>जतन करणे {0} सेकंदांत पूर्ण झाले नाही, म्हणून कनेक्शन जतन झाले नाही. पुन्हा प्रयत्न करण्यासाठी जतन करा क्लिक करा.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>या PC वर पासवर्ड ठेवता आला नाही, म्हणून कनेक्शन जतन झाले नाही. पुन्हा प्रयत्न करण्यासाठी जतन करा क्लिक करा.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>या PC वर कनेक्शन लिहिता आले नाही, म्हणून ते जतन झाले नाही. पुन्हा प्रयत्न करण्यासाठी जतन करा क्लिक करा.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” जोडले.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” जतन केले.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>पासवर्ड पुन्हा टाका: तो Windows Credential Manager मध्ये होता, जो उत्तर देत नाही. संपादित करा क्लिक करा.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>फोनवर वाचण्याच्या कळा अजूनही Windows Credential Manager मध्ये आहेत, जो उत्तर देत नाही. नंतर किंवा PC पुन्हा सुरू केल्यानंतर पुन्हा प्रयत्न करा. असेच राहिले तर पुन्हा सुरू करा क्लिक करा आणि तुमचे फोन पुन्हा जोडा.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>पाठवण्यासाठी वापरल्या जाणाऱ्या क्लाउड स्टोरेजचा पासवर्ड पुन्हा टाकावा लागेल: सेटिंग्स &gt; क्लाउड स्टोरेज मध्ये संपादित करा क्लिक करा.</value>
+  </data>
 </root>

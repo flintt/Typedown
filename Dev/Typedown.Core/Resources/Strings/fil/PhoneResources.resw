@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Sumagot ang storage sa paraang hindi magagamit ng app na ito. Tiyaking ang address ay WebDAV o S3 address (hindi web page), at subukang muli.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Nakakonekta na. Sine-save…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Gumagana ang koneksyon ({0} ms). Hindi pa ito naka-save: i-click ang I-save para itago ito.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Hindi natapos ang pag-save sa loob ng {0} segundo, kaya hindi naka-save ang koneksyon. I-click ang I-save para subukan ulit.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Hindi maitago ang password sa PC na ito, kaya hindi naka-save ang koneksyon. I-click ang I-save para subukan ulit.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Hindi maisulat ang koneksyon sa PC na ito, kaya hindi ito naka-save. I-click ang I-save para subukan ulit.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Naidagdag ang “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Na-save ang “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Ilagay ulit ang password: nakatago ito sa Windows Credential Manager, na hindi sumasagot. I-click ang I-edit.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Nasa Windows Credential Manager pa ang mga key ng pagbasa sa phone, at hindi ito sumasagot. Subukan ulit mamaya o pagkatapos i-restart ang PC. Kung ganito pa rin, i-click ang Magsimula ulit at idagdag ulit ang iyong mga phone.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Kailangang ilagay ulit ang password ng cloud storage na ginagamit sa pagpapadala: sa Mga Setting &gt; Cloud storage, i-click ang I-edit.</value>
+  </data>
 </root>

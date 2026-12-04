@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Biltegiratzeak aplikazio honek erabili ezin duen moduan erantzun du. Egiaztatu helbidea WebDAV edo S3 helbidea dela (ez web-orri bat) eta saiatu berriro.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Konektatuta. Gordetzen…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Konexioak funtzionatzen du ({0} ms). Oraindik ez dago gordeta: egin klik Gorde botoian gordetzeko.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Gordetzea ez da {0} segundotan amaitu; beraz, konexioa ez da gorde. Egin klik berriro Gorde botoian.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Ezin izan da pasahitza ordenagailu honetan gorde; beraz, konexioa ez da gorde. Egin klik berriro Gorde botoian.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Ezin izan da konexioa ordenagailu honetan idatzi; beraz, ez da gorde. Egin klik berriro Gorde botoian.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>«{0}» gehitu da.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>«{0}» gorde da.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Idatzi berriro pasahitza: Windows-eko kredentzialen kudeatzailean zegoen, eta ez du erantzuten. Egin klik Editatu botoian.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Telefonoan irakurtzeko gakoak Windows-eko kredentzialen kudeatzailean daude oraindik, eta ez du erantzuten. Saiatu geroago edo ordenagailua berrabiarazi ondoren. Horrela jarraitzen badu, egin klik Hasi berriro botoian eta gehitu berriro telefonoak.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Bidaltzeko erabiltzen den hodeiko biltegiratzeak pasahitza behar du berriro: Konfigurazioa &gt; Hodeiko biltegiratzea atalean, egin klik Editatu botoian.</value>
+  </data>
 </root>

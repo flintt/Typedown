@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Úložisko odpovedalo spôsobom, ktorý táto aplikácia nevie použiť. Skontrolujte, či je adresa adresou WebDAV alebo S3 (nie webovej stránky), a skúste to znova.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Pripojené. Ukladá sa…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Pripojenie funguje ({0} ms). Ešte nie je uložené: kliknite na Uložiť.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Ukladanie neskončilo do {0} s, preto pripojenie nie je uložené. Kliknite znova na Uložiť.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Heslo sa na tomto počítači nepodarilo uchovať, preto pripojenie nie je uložené. Kliknite znova na Uložiť.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Pripojenie sa na tomto počítači nepodarilo zapísať, preto nie je uložené. Kliknite znova na Uložiť.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Pridané „{0}“.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Uložené „{0}“.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Zadajte heslo znova: bolo v Správcovi poverení systému Windows, ktorý neodpovedá. Kliknite na Upraviť.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Kľúče čítania v telefóne sú stále v Správcovi poverení systému Windows, ktorý neodpovedá. Skúste to neskôr alebo po reštartovaní počítača. Ak to tak zostane, kliknite na Začať odznova a pridajte telefóny znova.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Cloudové úložisko na odosielanie znova potrebuje heslo: v Nastavenia &gt; Cloudové úložisko kliknite na Upraviť.</value>
+  </data>
 </root>

@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>স্টোরেজ এমনভাবে উত্তর দিয়েছে যা এই অ্যাপ ব্যবহার করতে পারে না। ঠিকানাটি WebDAV বা S3-এর ঠিকানা (ওয়েব পেজ নয়) কি না দেখে আবার চেষ্টা করুন।</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>সংযুক্ত হয়েছে। সেভ হচ্ছে…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>সংযোগটি কাজ করছে ({0} ms)। এটি এখনও সেভ হয়নি: রাখতে সেভ করুন ক্লিক করুন।</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>{0} সেকেন্ডের মধ্যে সেভ শেষ হয়নি, তাই সংযোগটি সেভ হয়নি। আবার চেষ্টা করতে সেভ করুন ক্লিক করুন।</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>এই পিসিতে পাসওয়ার্ড রাখা যায়নি, তাই সংযোগটি সেভ হয়নি। আবার চেষ্টা করতে সেভ করুন ক্লিক করুন।</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>এই পিসিতে সংযোগটি লেখা যায়নি, তাই এটি সেভ হয়নি। আবার চেষ্টা করতে সেভ করুন ক্লিক করুন।</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” যোগ করা হয়েছে।</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” সেভ করা হয়েছে।</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>পাসওয়ার্ডটি আবার দিন: এটি Windows Credential Manager-এ রাখা ছিল, যা সাড়া দিচ্ছে না। সম্পাদনা ক্লিক করুন।</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ফোনে পড়ার কীগুলি এখনও Windows Credential Manager-এ আছে, যা সাড়া দিচ্ছে না। পরে বা পিসি রিস্টার্ট করার পরে আবার চেষ্টা করুন। এমনই থাকলে আবার শুরু করুন ক্লিক করুন এবং আপনার ফোনগুলি আবার যোগ করুন।</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>পাঠানোর জন্য ব্যবহৃত ক্লাউড স্টোরেজের পাসওয়ার্ড আবার দিতে হবে: সেটিংস &gt; ক্লাউড স্টোরেজ-এ সম্পাদনা ক্লিক করুন।</value>
+  </data>
 </root>

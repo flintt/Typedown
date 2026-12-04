@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Hifadhi ilijibu kwa namna ambayo programu hii haiwezi kutumia. Hakikisha anwani ni anwani ya WebDAV au S3 (si ukurasa wa wavuti), kisha ujaribu tena.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Imeunganishwa. Inahifadhi…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Muunganisho unafanya kazi ({0} ms). Bado haujahifadhiwa: bofya Hifadhi ili kuuweka.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Kuhifadhi hakukukamilika ndani ya sekunde {0}, kwa hivyo muunganisho haujahifadhiwa. Bofya Hifadhi ili ujaribu tena.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Nenosiri halikuweza kuhifadhiwa kwenye Kompyuta hii, kwa hivyo muunganisho haujahifadhiwa. Bofya Hifadhi ili ujaribu tena.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Muunganisho haukuweza kuandikwa kwenye Kompyuta hii, kwa hivyo haujahifadhiwa. Bofya Hifadhi ili ujaribu tena.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” imeongezwa.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” imehifadhiwa.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Weka nenosiri tena: lilikuwa kwenye Windows Credential Manager, ambayo haijibu. Bofya Hariri.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Funguo za kusoma kwenye simu bado ziko kwenye Windows Credential Manager, ambayo haijibu. Jaribu tena baadaye au baada ya kuwasha upya Kompyuta. Ikiendelea hivyo, bofya Anza upya na uongeze simu zako tena.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Hifadhi ya wingu inayotumika kutuma inahitaji nenosiri lake tena: katika Mipangilio &gt; Hifadhi ya wingu, bofya Hariri.</value>
+  </data>
 </root>

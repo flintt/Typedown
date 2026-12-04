@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Shramba je odgovorila na način, ki ga ta aplikacija ne more uporabiti. Preverite, ali je naslov naslov WebDAV ali S3 (ne spletna stran), in poskusite znova.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Povezano. Shranjevanje …</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Povezava deluje ({0} ms). Še ni shranjena: kliknite Shrani, da jo obdržite.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Shranjevanje se ni končalo v {0} sekundah, zato povezava ni shranjena. Znova kliknite Shrani.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Gesla ni bilo mogoče hraniti v tem računalniku, zato povezava ni shranjena. Znova kliknite Shrani.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Povezave ni bilo mogoče zapisati v tem računalniku, zato ni shranjena. Znova kliknite Shrani.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Dodano »{0}«.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Shranjeno »{0}«.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Znova vnesite geslo: bilo je v upravitelju poverilnic sistema Windows, ki se ne odziva. Kliknite Uredi.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Ključi branja v telefonu so še vedno v upravitelju poverilnic sistema Windows, ki se ne odziva. Poskusite pozneje ali po vnovičnem zagonu računalnika. Če ostane tako, kliknite Začni znova in znova dodajte telefone.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Shramba v oblaku za pošiljanje znova potrebuje geslo: v Nastavitve &gt; Shramba v oblaku kliknite Uredi.</value>
+  </data>
 </root>

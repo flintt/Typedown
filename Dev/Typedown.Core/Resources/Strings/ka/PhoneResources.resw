@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>საცავმა ისე უპასუხა, რომ ამ აპს მისი გამოყენება არ შეუძლია. შეამოწმეთ, რომ მისამართი WebDAV-ის ან S3-ის მისამართია (არა ვებგვერდი) და სცადეთ ხელახლა.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>დაკავშირებულია. ინახება…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>კავშირი მუშაობს ({0} მწმ). ჯერ არ არის შენახული: შესანახად დააწკაპუნეთ „შენახვა“-ს.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>შენახვა {0} წამში არ დასრულდა, ამიტომ კავშირი არ შეინახა. ხელახლა დააწკაპუნეთ „შენახვა“-ს.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>პაროლის შენახვა ამ კომპიუტერზე ვერ მოხერხდა, ამიტომ კავშირი არ შეინახა. ხელახლა დააწკაპუნეთ „შენახვა“-ს.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>კავშირის ჩაწერა ამ კომპიუტერზე ვერ მოხერხდა, ამიტომ არ შეინახა. ხელახლა დააწკაპუნეთ „შენახვა“-ს.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>„{0}“ დაემატა.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>„{0}“ შეინახა.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>ხელახლა შეიყვანეთ პაროლი: ის ინახებოდა Windows-ის სერთიფიკატების მმართველში, რომელიც არ პასუხობს. დააწკაპუნეთ „რედაქტირება“-ს.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ტელეფონზე კითხვის გასაღებები ჯერ კიდევ Windows-ის სერთიფიკატების მმართველშია, რომელიც არ პასუხობს. სცადეთ მოგვიანებით ან კომპიუტერის გადატვირთვის შემდეგ. თუ ასე დარჩება, დააწკაპუნეთ „თავიდან დაწყება“-ს და ხელახლა დაამატეთ ტელეფონები.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>გასაგზავნ ღრუბლოვან საცავს ხელახლა სჭირდება პაროლი: „პარამეტრები“ &gt; „ღრუბლოვანი საცავი“-ში დააწკაპუნეთ „რედაქტირება“-ს.</value>
+  </data>
 </root>

@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>האחסון ענה באופן שהאפליקציה לא יכולה להשתמש בו. ודאו שהכתובת היא כתובת WebDAV או S3 (לא דף אינטרנט) ונסו שוב.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>מחובר. שומר…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>החיבור עובד ({0} אלפיות שנייה). הוא עדיין לא נשמר: לחצו על שמירה כדי לשמור אותו.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>השמירה לא הסתיימה בתוך {0} שניות, ולכן החיבור לא נשמר. לחצו שוב על שמירה.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>לא ניתן היה לשמור את הסיסמה במחשב הזה, ולכן החיבור לא נשמר. לחצו שוב על שמירה.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>לא ניתן היה לכתוב את החיבור במחשב הזה, ולכן הוא לא נשמר. לחצו שוב על שמירה.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>„{0}” נוסף.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>„{0}” נשמר.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>הזינו שוב את הסיסמה: היא נשמרה במנהל האישורים של Windows, שאינו מגיב. לחצו על עריכה.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>המפתחות של הקריאה בטלפון עדיין נמצאים במנהל האישורים של Windows, שאינו מגיב. נסו שוב מאוחר יותר או אחרי הפעלה מחדש של המחשב. אם זה נמשך, לחצו על התחלה מחדש והוסיפו שוב את הטלפונים.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>צריך להזין שוב את הסיסמה של האחסון בענן שמשמש לשליחה: ב-הגדרות &gt; אחסון בענן, לחצו על עריכה.</value>
+  </data>
 </root>

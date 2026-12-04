@@ -28,6 +28,17 @@ namespace Typedown
                 // the edition's own.
                 Mobile.PhoneReading.Register();
 #endif
+                // Secrets earlier versions kept in Windows' credential locker, moved to the app's own file in the background
+                // a little after the start: a locker that does not answer holds nothing up (2026-12-04, hp).
+                _ = System.Threading.Tasks.Task.Run(async () =>
+                {
+                    await System.Threading.Tasks.Task.Delay(System.TimeSpan.FromSeconds(5));
+                    try { await Core.Services.StorageConnectionStore.MoveFromLockerAsync(); }
+                    catch (System.Exception ex) { Core.Utilities.Log.WriteLocal("CloudStorage", "moving secrets from the credential locker: " + ex.Message); }
+#if !NO_SEND_TO_PHONE
+                    Mobile.PhoneReading.MoveSecretsFromLocker();
+#endif
+                });
             }
         }
 

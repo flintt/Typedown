@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Depolama bu uygulamanın kullanamayacağı bir yanıt verdi. Adresin WebDAV ya da S3 adresi olduğunu (bir web sayfası değil) denetleyip yeniden deneyin.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Bağlandı. Kaydediliyor…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Bağlantı çalışıyor ({0} ms). Henüz kaydedilmedi: saklamak için Kaydet düğmesine tıklayın.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Kaydetme {0} saniye içinde bitmedi, bu yüzden bağlantı kaydedilmedi. Yeniden denemek için Kaydet düğmesine tıklayın.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Parola bu bilgisayarda saklanamadı, bu yüzden bağlantı kaydedilmedi. Yeniden denemek için Kaydet düğmesine tıklayın.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Bağlantı bu bilgisayara yazılamadı, kaydedilmedi. Yeniden denemek için Kaydet düğmesine tıklayın.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” eklendi.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” kaydedildi.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Parolayı yeniden girin: yanıt vermeyen Windows Kimlik Bilgileri Yöneticisi'nde saklanıyordu. Düzenle düğmesine tıklayın.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Telefonda okuma anahtarları hâlâ Windows Kimlik Bilgileri Yöneticisi'nde ve yönetici yanıt vermiyor. Daha sonra ya da bilgisayarı yeniden başlattıktan sonra tekrar deneyin. Böyle sürerse Baştan başla düğmesine tıklayıp telefonlarınızı yeniden ekleyin.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Göndermek için kullanılan bulut depolamanın parolası yeniden girilmeli: Ayarlar &gt; Bulut depolama içinde Düzenle düğmesine tıklayın.</value>
+  </data>
 </root>

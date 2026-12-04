@@ -25,7 +25,10 @@ namespace Typedown.Core.Utilities
             {
                 Directory.CreateDirectory(LogFolder);
                 var file = Path.Combine(LogFolder, $"{DateTime.Now:yyyyMMdd-HHmmss}-{type}.log");
-                File.WriteAllText(file, $"Version: {AboutApp.GetAppVersion()}\nSystem: {Environment.OSVersion.VersionString}\nTime: {DateTime.Now:O}\nType: {type}\n\n{content}\n");
+                // A second report of the same kind in the same second goes after the first: it replaced it (2026-12-04,
+                // hp: "test: WebDav ..." lost to "signed in" 0.1 s later).
+                if (File.Exists(file)) File.AppendAllText(file, $"\n{DateTime.Now:HH:mm:ss.fff} {content}\n");
+                else File.WriteAllText(file, $"Version: {AboutApp.GetAppVersion()}\nSystem: {Environment.OSVersion.VersionString}\nTime: {DateTime.Now:O}\nType: {type}\n\n{content}\n");
             }
             catch
             {

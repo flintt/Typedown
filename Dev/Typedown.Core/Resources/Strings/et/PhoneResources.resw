@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Salvestusruum vastas viisil, mida see rakendus kasutada ei saa. Kontrollige, et aadress on WebDAV- või S3-aadress (mitte veebileht), ja proovige uuesti.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Ühendatud. Salvestamine…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Ühendus töötab ({0} ms). Seda pole veel salvestatud: hoidmiseks klõpsake Salvesta.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Salvestamine ei lõppenud {0} sekundiga, seega ühendust ei salvestatud. Klõpsake uuesti Salvesta.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Parooli ei saanud selles arvutis hoida, seega ühendust ei salvestatud. Klõpsake uuesti Salvesta.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Ühendust ei saanud selles arvutis kirjutada, seega seda ei salvestatud. Klõpsake uuesti Salvesta.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Lisati „{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Salvestati „{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Sisestage parool uuesti: see oli Windowsi mandaadihalduris, mis ei vasta. Klõpsake Muuda.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Telefonis lugemise võtmed on endiselt Windowsi mandaadihalduris, mis ei vasta. Proovige hiljem või pärast arvuti taaskäivitamist uuesti. Kui see jääb nii, klõpsake Alusta uuesti ja lisage telefonid uuesti.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Saatmiseks kasutatav pilvesalvestus vajab uuesti parooli: jaotises Seaded &gt; Pilvesalvestus klõpsake Muuda.</value>
+  </data>
 </root>

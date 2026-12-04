@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Ο χώρος αποθήκευσης απάντησε με τρόπο που αυτή η εφαρμογή δεν μπορεί να χρησιμοποιήσει. Ελέγξτε ότι η διεύθυνση είναι η διεύθυνση WebDAV ή S3 (όχι ιστοσελίδα) και δοκιμάστε ξανά.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Συνδέθηκε. Αποθήκευση…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Η σύνδεση λειτουργεί ({0} ms). Δεν έχει αποθηκευτεί ακόμη: κάντε κλικ στο «Αποθήκευση» για να την κρατήσετε.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Η αποθήκευση δεν ολοκληρώθηκε μέσα σε {0} δευτερόλεπτα, οπότε η σύνδεση δεν αποθηκεύτηκε. Κάντε ξανά κλικ στο «Αποθήκευση».</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Ο κωδικός πρόσβασης δεν φυλάχτηκε σε αυτόν τον υπολογιστή, οπότε η σύνδεση δεν αποθηκεύτηκε. Κάντε ξανά κλικ στο «Αποθήκευση».</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Η σύνδεση δεν γράφτηκε σε αυτόν τον υπολογιστή, οπότε δεν αποθηκεύτηκε. Κάντε ξανά κλικ στο «Αποθήκευση».</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Προστέθηκε το «{0}».</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Αποθηκεύτηκε το «{0}».</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Πληκτρολογήστε ξανά τον κωδικό πρόσβασης: φυλασσόταν στη Διαχείριση διαπιστευτηρίων των Windows, η οποία δεν απαντά. Κάντε κλικ στο «Επεξεργασία».</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Τα κλειδιά της ανάγνωσης στο τηλέφωνο βρίσκονται ακόμη στη Διαχείριση διαπιστευτηρίων των Windows, η οποία δεν απαντά. Δοκιμάστε αργότερα ή μετά από επανεκκίνηση του υπολογιστή. Αν συνεχιστεί, κάντε κλικ στο «Έναρξη από την αρχή» και προσθέστε ξανά τα τηλέφωνά σας.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης cloud για την αποστολή χρειάζεται ξανά τον κωδικό του: στο «Ρυθμίσεις» &gt; «Αποθήκευση στο cloud» κάντε κλικ στο «Επεξεργασία».</value>
+  </data>
 </root>

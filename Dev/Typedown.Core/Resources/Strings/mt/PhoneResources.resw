@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Il-ħażna wieġbet b’mod li din l-app ma tistax tuża. Iċċekkja li l-indirizz huwa dak ta’ WebDAV jew S3 (mhux paġna tal-web), u erġa’ pprova.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Konness. Qed jissejvja…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Il-konnessjoni taħdem ({0} ms). Għadha mhix issejvjata: ikklikkja Issejvja biex iżżommha.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Is-sejvjar ma ntemmx f’{0} sekondi, għalhekk il-konnessjoni mhix issejvjata. Ikklikkja Issejvja biex terġa’ tipprova.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Il-password ma setgħetx tinżamm fuq dan il-PC, għalhekk il-konnessjoni mhix issejvjata. Ikklikkja Issejvja biex terġa’ tipprova.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Il-konnessjoni ma setgħetx tinkiteb fuq dan il-PC, għalhekk mhix issejvjata. Ikklikkja Issejvja biex terġa’ tipprova.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Ġie miżjud “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Ġie ssejvjat “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Daħħal il-password mill-ġdid: kienet f’Windows Credential Manager, li mhux qed iwieġeb. Ikklikkja Editja.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Iċ-ċwievet tal-qari fuq it-telefon għadhom f’Windows Credential Manager, li mhux qed iwieġeb. Erġa’ pprova aktar tard jew wara li terġa’ tibda l-PC. Jekk jibqa’ hekk, ikklikkja Ibda mill-ġdid u erġa’ żid it-telefowns tiegħek.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Il-ħażna fil-cloud użata biex tibgħat teħtieġ il-password tagħha mill-ġdid: f’Issettjar &gt; Ħażna fil-cloud, ikklikkja Editja.</value>
+  </data>
 </root>

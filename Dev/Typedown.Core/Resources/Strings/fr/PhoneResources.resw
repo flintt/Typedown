@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Le stockage a répondu d’une façon que cette application ne peut pas utiliser. Vérifiez que l’adresse est bien celle du WebDAV ou du S3 (pas une page web), puis réessayez.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Connecté. Enregistrement…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>La connexion fonctionne ({0} ms). Elle n’est pas encore enregistrée : cliquez sur Enregistrer.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>L’enregistrement ne s’est pas terminé en {0} secondes : la connexion n’est pas enregistrée. Cliquez de nouveau sur Enregistrer.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Le mot de passe n’a pas pu être conservé sur ce PC : la connexion n’est pas enregistrée. Cliquez de nouveau sur Enregistrer.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>La connexion n’a pas pu être écrite sur ce PC : elle n’est pas enregistrée. Cliquez de nouveau sur Enregistrer.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>« {0} » ajouté.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>« {0} » enregistré.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Saisissez de nouveau le mot de passe : il était conservé dans le Gestionnaire d’identification Windows, qui ne répond pas. Cliquez sur Modifier.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Les clés de la lecture sur téléphone sont encore dans le Gestionnaire d’identification Windows, qui ne répond pas. Réessayez plus tard ou après avoir redémarré le PC. Si cela continue, cliquez sur Recommencer et ajoutez de nouveau vos téléphones.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Le stockage cloud utilisé pour l’envoi a besoin de son mot de passe : dans Paramètres &gt; Stockage cloud, cliquez sur Modifier.</value>
+  </data>
 </root>

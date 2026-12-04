@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>እቲ መኽዘን እዚ መተግበሪ ክጥቀመሉ ብዘይክእል መንገዲ መሊሱ። እቲ ኣድራሻ ናይ WebDAV ወይ S3 ኣድራሻ (ገጽ መርበብ ዘይኮነ) ምዃኑ ኣረጋግጽ፡ እንደገና ፈትን።</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>ተራኺቡ። ይዕቀብ ኣሎ…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>እቲ ርክብ ይሰርሕ ኣሎ ({0} ms)። ገና ኣይተዓቀበን፦ ንምዕቃቡ ዓቅብ ጠውቑ።</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>ምዕቃብ ኣብ ውሽጢ {0} ካልኢት ኣይተወድአን፣ ስለዚ እቲ ርክብ ኣይተዓቀበን። ንምድጋም ዓቅብ ጠውቑ።</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>እቲ መሕለፊ ቃል ኣብዚ ኮምፒተር ክዕቀብ ኣይከኣለን፣ ስለዚ እቲ ርክብ ኣይተዓቀበን። ንምድጋም ዓቅብ ጠውቑ።</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>እቲ ርክብ ኣብዚ ኮምፒተር ክጽሓፍ ኣይከኣለን፣ ስለዚ ኣይተዓቀበን። ንምድጋም ዓቅብ ጠውቑ።</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” ተወሲኹ።</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” ተዓቂቡ።</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>መሕለፊ ቃል ደጊምኩም ኣእትዉ፦ መልሲ ዘይህብ Windows Credential Manager ውሽጢ ነይሩ። ኣርትዕ ጠውቑ።</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>መፍትሕታት ምንባብ ብተሌፎን ገና ኣብቲ መልሲ ዘይህብ Windows Credential Manager ኣለዉ። ጸኒሕኩም ወይ ድማ ኮምፒተር ዳግም ምስ ጀመርኩም ፈትኑ። ከምኡ እንተቐጺሉ እንደገና ጀምር ጠዊቕኩም ተሌፎናትኩም ደጊምኩም ወስኹ።</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>እቲ ንምልኣኽ ዝጥቀመሉ ናይ ደመና መኽዘን መሕለፊ ቃሉ ደጊሙ የድልዮ፦ ኣብ ኵነታት &gt; ናይ ደመና መኽዘን ኣርትዕ ጠውቑ።</value>
+  </data>
 </root>

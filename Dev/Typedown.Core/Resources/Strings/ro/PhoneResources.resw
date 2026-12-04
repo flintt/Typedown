@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Stocarea a răspuns într-un mod pe care această aplicație nu îl poate folosi. Verificați că adresa este cea WebDAV sau S3 (nu o pagină web) și încercați din nou.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Conectat. Se salvează…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Conexiunea funcționează ({0} ms). Încă nu este salvată: faceți clic pe Salvează pentru a o păstra.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Salvarea nu s-a terminat în {0} secunde, așa că conexiunea nu este salvată. Faceți din nou clic pe Salvează.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Parola nu a putut fi păstrată pe acest PC, așa că conexiunea nu este salvată. Faceți din nou clic pe Salvează.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Conexiunea nu a putut fi scrisă pe acest PC, așa că nu este salvată. Faceți din nou clic pe Salvează.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>S-a adăugat „{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>S-a salvat „{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Introduceți din nou parola: era în Managerul de acreditări Windows, care nu răspunde. Faceți clic pe Editează.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Cheile cititului pe telefon sunt încă în Managerul de acreditări Windows, care nu răspunde. Încercați mai târziu sau după repornirea PC-ului. Dacă rămâne așa, faceți clic pe Ia de la capăt și adăugați din nou telefoanele.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Stocarea în cloud folosită pentru trimitere are nevoie din nou de parolă: în Setări &gt; Stocare în cloud, faceți clic pe Editează.</value>
+  </data>
 </root>

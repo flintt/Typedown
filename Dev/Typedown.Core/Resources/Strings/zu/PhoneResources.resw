@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Isitoreji siphendule ngendlela le-app engakwazi ukuyisebenzisa. Hlola ukuthi ikheli liyikheli le-WebDAV noma le-S3 (hhayi ikhasi lewebhu), bese uzama futhi.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Kuxhunyiwe. Kuyalondolozwa…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Ukuxhumana kuyasebenza ({0} ms). Akukalondolozwa: chofoza u-Londoloza ukuze ukugcine.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Ukulondoloza akuphelanga kungakapheli imizuzwana engu-{0}, ngakho ukuxhumana akulondoloziwe. Chofoza u-Londoloza ukuze uzame futhi.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Iphasiwedi ayikwazanga ukugcinwa kule PC, ngakho ukuxhumana akulondoloziwe. Chofoza u-Londoloza ukuze uzame futhi.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Ukuxhumana akukwazanga ukubhalwa kule PC, ngakho akulondoloziwe. Chofoza u-Londoloza ukuze uzame futhi.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Kungezwe “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Kulondolozwe “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Faka iphasiwedi futhi: ibigcinwe ku-Windows Credential Manager, engaphenduli. Chofoza u-Hlela.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Okhiye bokufunda ocingweni basese ku-Windows Credential Manager, engaphenduli. Zama futhi kamuva noma ngemva kokuqalisa kabusha i-PC. Uma kuhlala kunjalo, chofoza u-Qala kabusha bese wengeza amafoni akho futhi.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Isitoreji samafu esisetshenziselwa ukuthumela sidinga iphasiwedi yaso futhi: ku-Izimiso &gt; Isitoreji samafu, chofoza u-Hlela.</value>
+  </data>
 </root>

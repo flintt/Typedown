@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>स्टोरेज ने ऐसा उत्तर दिया जिसे यह ऐप इस्तेमाल नहीं कर सकता। जाँचें कि पता WebDAV या S3 का पता है (वेब पेज नहीं), फिर दोबारा कोशिश करें।</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>कनेक्ट हो गया। सहेजा जा रहा है…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>कनेक्शन काम कर रहा है ({0} ms)। यह अभी सहेजा नहीं गया है: इसे रखने के लिए सहेजें पर क्लिक करें।</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>सहेजना {0} सेकंड में पूरा नहीं हुआ, इसलिए कनेक्शन सहेजा नहीं गया। फिर से कोशिश करने के लिए सहेजें पर क्लिक करें।</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>इस PC पर पासवर्ड नहीं रखा जा सका, इसलिए कनेक्शन सहेजा नहीं गया। फिर से कोशिश करने के लिए सहेजें पर क्लिक करें।</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>इस PC पर कनेक्शन लिखा नहीं जा सका, इसलिए यह सहेजा नहीं गया। फिर से कोशिश करने के लिए सहेजें पर क्लिक करें।</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” जोड़ा गया।</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” सहेजा गया।</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>पासवर्ड फिर से डालें: यह Windows क्रेडेंशियल मैनेजर में रखा था, जो जवाब नहीं दे रहा। संपादित करें पर क्लिक करें।</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>फ़ोन पर पढ़ने की कुंजियाँ अभी भी Windows क्रेडेंशियल मैनेजर में हैं, जो जवाब नहीं दे रहा। बाद में या PC फिर से चालू करने के बाद फिर कोशिश करें। अगर ऐसा ही रहे, तो फिर से शुरू करें पर क्लिक करें और अपने फ़ोन फिर से जोड़ें।</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>भेजने के लिए इस्तेमाल होने वाले क्लाउड स्टोरेज का पासवर्ड फिर से डालना होगा: सेटिंग्स &gt; क्लाउड स्टोरेज में संपादित करें पर क्लिक करें।</value>
+  </data>
 </root>

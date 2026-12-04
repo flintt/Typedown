@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>இந்தச் செயலி பயன்படுத்த முடியாத வகையில் சேமிப்பகம் பதிலளித்தது. முகவரி WebDAV அல்லது S3 முகவரியா (வலைப்பக்கம் அல்ல) எனச் சரிபார்த்து மீண்டும் முயலவும்.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>இணைக்கப்பட்டது. சேமிக்கிறது…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>இணைப்பு வேலை செய்கிறது ({0} ms). இது இன்னும் சேமிக்கப்படவில்லை: வைத்திருக்க சேமி என்பதைக் கிளிக் செய்யவும்.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>{0} விநாடிகளுக்குள் சேமிப்பு முடியவில்லை, எனவே இணைப்பு சேமிக்கப்படவில்லை. மீண்டும் முயல சேமி என்பதைக் கிளிக் செய்யவும்.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>இந்த PC-யில் கடவுச்சொல்லை வைக்க முடியவில்லை, எனவே இணைப்பு சேமிக்கப்படவில்லை. மீண்டும் முயல சேமி என்பதைக் கிளிக் செய்யவும்.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>இந்த PC-யில் இணைப்பை எழுத முடியவில்லை, எனவே அது சேமிக்கப்படவில்லை. மீண்டும் முயல சேமி என்பதைக் கிளிக் செய்யவும்.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” சேர்க்கப்பட்டது.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” சேமிக்கப்பட்டது.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>கடவுச்சொல்லை மீண்டும் உள்ளிடவும்: அது Windows Credential Manager-இல் இருந்தது, அது பதிலளிக்கவில்லை. திருத்து என்பதைக் கிளிக் செய்யவும்.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>தொலைபேசியில் படிப்பதற்கான விசைகள் இன்னும் Windows Credential Manager-இல் உள்ளன, அது பதிலளிக்கவில்லை. பின்னர் அல்லது PC-ஐ மறுதொடக்கம் செய்த பிறகு மீண்டும் முயலவும். இப்படியே இருந்தால், மீண்டும் தொடங்கு என்பதைக் கிளிக் செய்து உங்கள் தொலைபேசிகளை மீண்டும் சேர்க்கவும்.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>அனுப்பப் பயன்படும் கிளவுட் சேமிப்பகத்திற்கு கடவுச்சொல் மீண்டும் தேவை: அமைப்புகள் &gt; கிளவுட் சேமிப்பகம் இல் திருத்து என்பதைக் கிளிக் செய்யவும்.</value>
+  </data>
 </root>

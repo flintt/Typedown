@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>رد التخزين بطريقة لا يستطيع هذا التطبيق استخدامها. تحقق من أن العنوان هو عنوان WebDAV أو S3 (وليس صفحة ويب) ثم أعد المحاولة.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>تم الاتصال. جارٍ الحفظ…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>الاتصال يعمل ({0} مللي ثانية). لم يُحفظ بعد: انقر حفظ للاحتفاظ به.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>لم ينتهِ الحفظ خلال {0} ثانية، لذلك لم يُحفظ الاتصال. انقر حفظ للمحاولة مرة أخرى.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>تعذّر حفظ كلمة المرور على هذا الكمبيوتر، لذلك لم يُحفظ الاتصال. انقر حفظ للمحاولة مرة أخرى.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>تعذّرت كتابة الاتصال على هذا الكمبيوتر، لذلك لم يُحفظ. انقر حفظ للمحاولة مرة أخرى.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>تمت إضافة "{0}".</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>تم حفظ "{0}".</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>أدخل كلمة المرور مرة أخرى: كانت محفوظة في إدارة بيانات اعتماد Windows التي لا تستجيب. انقر تحرير.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>مفاتيح القراءة على الهاتف لا تزال في إدارة بيانات اعتماد Windows التي لا تستجيب. حاول مرة أخرى لاحقًا أو بعد إعادة تشغيل الكمبيوتر. إذا استمر ذلك، فانقر البدء من جديد ثم أضف هواتفك مرة أخرى.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>يجب إدخال كلمة مرور التخزين السحابي المستخدم للإرسال مرة أخرى: في الإعدادات &gt; التخزين السحابي، انقر تحرير.</value>
+  </data>
 </root>

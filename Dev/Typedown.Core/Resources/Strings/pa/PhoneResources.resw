@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>ਸਟੋਰੇਜ ਨੇ ਅਜਿਹਾ ਜਵਾਬ ਦਿੱਤਾ ਜੋ ਇਹ ਐਪ ਨਹੀਂ ਵਰਤ ਸਕਦੀ। ਜਾਂਚੋ ਕਿ ਪਤਾ WebDAV ਜਾਂ S3 ਦਾ ਪਤਾ ਹੈ (ਵੈੱਬ ਪੰਨਾ ਨਹੀਂ), ਫਿਰ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>ਕਨੈਕਟ ਹੋ ਗਿਆ। ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>ਕਨੈਕਸ਼ਨ ਕੰਮ ਕਰਦਾ ਹੈ ({0} ms)। ਇਹ ਅਜੇ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ: ਰੱਖਣ ਲਈ ਸੰਭਾਲੋ ਕਲਿੱਕ ਕਰੋ।</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>ਸੰਭਾਲਣਾ {0} ਸਕਿੰਟਾਂ ਵਿੱਚ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ, ਇਸ ਲਈ ਕਨੈਕਸ਼ਨ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਸੰਭਾਲੋ ਕਲਿੱਕ ਕਰੋ।</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>ਇਸ PC ਉੱਤੇ ਪਾਸਵਰਡ ਨਹੀਂ ਰੱਖਿਆ ਜਾ ਸਕਿਆ, ਇਸ ਲਈ ਕਨੈਕਸ਼ਨ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਸੰਭਾਲੋ ਕਲਿੱਕ ਕਰੋ।</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>ਇਸ PC ਉੱਤੇ ਕਨੈਕਸ਼ਨ ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ, ਇਸ ਲਈ ਇਹ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਸੰਭਾਲੋ ਕਲਿੱਕ ਕਰੋ।</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” ਜੋੜਿਆ ਗਿਆ।</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” ਸੰਭਾਲਿਆ ਗਿਆ।</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਦਿਓ: ਇਹ Windows Credential Manager ਵਿੱਚ ਸੀ, ਜੋ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ। ਸੋਧੋ ਕਲਿੱਕ ਕਰੋ।</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ਫ਼ੋਨ ਉੱਤੇ ਪੜ੍ਹਨ ਦੀਆਂ ਕੁੰਜੀਆਂ ਅਜੇ ਵੀ Windows Credential Manager ਵਿੱਚ ਹਨ, ਜੋ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ। ਬਾਅਦ ਵਿੱਚ ਜਾਂ PC ਮੁੜ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। ਜੇ ਇਹੀ ਹਾਲ ਰਹੇ ਤਾਂ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ ਕਲਿੱਕ ਕਰੋ ਅਤੇ ਆਪਣੇ ਫ਼ੋਨ ਦੁਬਾਰਾ ਜੋੜੋ।</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>ਭੇਜਣ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਕਲਾਊਡ ਸਟੋਰੇਜ ਦਾ ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਦੇਣਾ ਪਵੇਗਾ: ਸੈਟਿੰਗ &gt; ਕਲਾਊਡ ਸਟੋਰੇਜ ਵਿੱਚ ਸੋਧੋ ਕਲਿੱਕ ਕਰੋ।</value>
+  </data>
 </root>

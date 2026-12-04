@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>儲存空間的回應無法使用。請確認位址是 WebDAV 或 S3 的位址（不是網頁位址），然後再試。</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>已連線，正在儲存…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>連線正常（{0} 毫秒）。尚未儲存：按「儲存」儲存這個連線。</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>儲存未在 {0} 秒內完成，這個連線尚未儲存。請再按「儲存」試一次。</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>無法將密碼儲存在這台電腦上，這個連線尚未儲存。請再按「儲存」試一次。</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>無法將這個連線寫入這台電腦，它尚未儲存。請再按「儲存」試一次。</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>已新增「{0}」。</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>已儲存「{0}」。</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>需要重新輸入密碼：它原本存放在 Windows 認證管理員中，而認證管理員沒有回應。請按「編輯」。</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>手機閱讀的金鑰仍在 Windows 認證管理員中，而認證管理員沒有回應。請稍後或重新啟動電腦後再試；如果一直如此，請按「重新開始」，再重新新增手機。</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>傳送用的雲端儲存空間需要重新輸入密碼：請在「設定 &gt; 雲端儲存空間」中按「編輯」。</value>
+  </data>
 </root>

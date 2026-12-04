@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Skladište je odgovorilo na način koji ova aplikacija ne može da koristi. Proverite da li je adresa WebDAV ili S3 adresa (a ne veb-stranica) i pokušajte ponovo.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Povezano. Čuvanje…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Veza radi ({0} ms). Još nije sačuvana: kliknite na Sačuvaj da biste je zadržali.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Čuvanje nije završeno za {0} sekundi, pa veza nije sačuvana. Ponovo kliknite na Sačuvaj.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Lozinka nije mogla da se sačuva na ovom računaru, pa veza nije sačuvana. Ponovo kliknite na Sačuvaj.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Veza nije mogla da se zapiše na ovom računaru, pa nije sačuvana. Ponovo kliknite na Sačuvaj.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Dodato „{0}“.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Sačuvano „{0}“.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Ponovo unesite lozinku: bila je u Windows menadžeru akreditiva, koji ne odgovara. Kliknite na Uredi.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Ključevi čitanja na telefonu su još u Windows menadžeru akreditiva, koji ne odgovara. Pokušajte kasnije ili posle ponovnog pokretanja računara. Ako ostane tako, kliknite na Počni iznova i ponovo dodajte telefone.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Skladištu u oblaku za slanje ponovo treba lozinka: u Postavke &gt; Skladište u oblaku kliknite na Uredi.</value>
+  </data>
 </root>

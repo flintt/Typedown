@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Хранилището отговори по начин, който това приложение не може да използва. Проверете дали адресът е на WebDAV или S3 (а не уеб страница) и опитайте отново.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Свързано. Записване…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Връзката работи ({0} ms). Още не е записана: щракнете върху „Запиши“, за да я запазите.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Записването не завърши за {0} секунди, затова връзката не е записана. Щракнете отново върху „Запиши“.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Паролата не можа да бъде съхранена на този компютър, затова връзката не е записана. Щракнете отново върху „Запиши“.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Връзката не можа да бъде записана на този компютър. Щракнете отново върху „Запиши“.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Добавено: „{0}“.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Записано: „{0}“.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Въведете паролата отново: тя се пазеше в диспечера на идентификационни данни на Windows, който не отговаря. Щракнете върху „Редактиране“.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Ключовете за четене на телефона все още са в диспечера на идентификационни данни на Windows, който не отговаря. Опитайте по-късно или след рестартиране на компютъра. Ако остане така, щракнете върху „Започни отначало“ и добавете телефоните си отново.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Облачното хранилище за изпращане се нуждае отново от паролата си: в „Настройки“ &gt; „Облачно хранилище“ щракнете върху „Редактиране“.</value>
+  </data>
 </root>

@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>ಈ ಆ್ಯಪ್ ಬಳಸಲಾಗದ ರೀತಿಯಲ್ಲಿ ಸಂಗ್ರಹಣೆ ಉತ್ತರಿಸಿತು. ವಿಳಾಸ WebDAV ಅಥವಾ S3 ವಿಳಾಸವೇ (ವೆಬ್ ಪುಟವಲ್ಲ) ಎಂದು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>ಸಂಪರ್ಕಗೊಂಡಿದೆ. ಉಳಿಸಲಾಗುತ್ತಿದೆ…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>ಸಂಪರ್ಕ ಕೆಲಸ ಮಾಡುತ್ತದೆ ({0} ms). ಇದು ಇನ್ನೂ ಉಳಿಸಲಾಗಿಲ್ಲ: ಇಟ್ಟುಕೊಳ್ಳಲು ಉಳಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>ಉಳಿಸುವಿಕೆ {0} ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಮುಗಿಯಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಸಂಪರ್ಕ ಉಳಿಸಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಉಳಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>ಈ PC ಯಲ್ಲಿ ಪಾಸ್‌ವರ್ಡ್ ಇಡಲು ಆಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಸಂಪರ್ಕ ಉಳಿಸಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಉಳಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>ಈ PC ಯಲ್ಲಿ ಸಂಪರ್ಕವನ್ನು ಬರೆಯಲು ಆಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಉಳಿಸಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಉಳಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” ಸೇರಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” ಉಳಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೆ ನಮೂದಿಸಿ: ಅದು Windows Credential Manager ನಲ್ಲಿತ್ತು, ಅದು ಉತ್ತರಿಸುತ್ತಿಲ್ಲ. ಸಂಪಾದಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ಫೋನ್‌ನಲ್ಲಿ ಓದುವ ಕೀಗಳು ಇನ್ನೂ Windows Credential Manager ನಲ್ಲಿವೆ, ಅದು ಉತ್ತರಿಸುತ್ತಿಲ್ಲ. ನಂತರ ಅಥವಾ PC ಮರುಪ್ರಾರಂಭಿಸಿದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ಹೀಗೆಯೇ ಇದ್ದರೆ, ಮೊದಲಿನಿಂದ ಪ್ರಾರಂಭಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ ಮತ್ತು ನಿಮ್ಮ ಫೋನ್‌ಗಳನ್ನು ಮತ್ತೆ ಸೇರಿಸಿ.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>ಕಳುಹಿಸಲು ಬಳಸುವ ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆಗೆ ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೆ ಬೇಕು: ಸೆಟ್ಟಿಂಗ್ ಗಳು &gt; ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆ ನಲ್ಲಿ ಸಂಪಾದಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ.</value>
+  </data>
 </root>

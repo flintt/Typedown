@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>ទំហំផ្ទុកបានឆ្លើយតាមរបៀបដែលកម្មវិធីនេះមិនអាចប្រើបាន។ ពិនិត្យថាអាសយដ្ឋានជាអាសយដ្ឋាន WebDAV ឬ S3 (មិនមែនទំព័រវេប) ហើយព្យាយាមម្ដងទៀត។</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>បានភ្ជាប់។ កំពុងរក្សាទុក…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>ការតភ្ជាប់ដំណើរការ ({0} ms)។ វាមិនទាន់បានរក្សាទុកទេ៖ ចុច រក្សាទុក ដើម្បីរក្សាវាទុក។</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>ការរក្សាទុកមិនបានបញ្ចប់ក្នុង {0} វិនាទីទេ ដូច្នេះការតភ្ជាប់មិនបានរក្សាទុកទេ។ ចុច រក្សាទុក ដើម្បីព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>មិនអាចរក្សាពាក្យសម្ងាត់នៅលើកុំព្យូទ័រនេះបានទេ ដូច្នេះការតភ្ជាប់មិនបានរក្សាទុកទេ។ ចុច រក្សាទុក ដើម្បីព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>មិនអាចសរសេរការតភ្ជាប់នៅលើកុំព្យូទ័រនេះបានទេ ដូច្នេះវាមិនបានរក្សាទុកទេ។ ចុច រក្សាទុក ដើម្បីព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>បានបន្ថែម “{0}”។</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>បានរក្សាទុក “{0}”។</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត៖ វាត្រូវបានរក្សាទុកក្នុង Windows Credential Manager ដែលមិនឆ្លើយតប។ ចុច កែ។</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>កូនសោនៃការអាននៅលើទូរសព្ទនៅតែស្ថិតក្នុង Windows Credential Manager ដែលមិនឆ្លើយតប។ សូមព្យាយាមម្ដងទៀតពេលក្រោយ ឬបន្ទាប់ពីចាប់ផ្ដើមកុំព្យូទ័រឡើងវិញ។ បើនៅតែដូច្នេះ ចុច ចាប់ផ្ដើមឡើងវិញ ហើយបន្ថែមទូរសព្ទរបស់អ្នកម្ដងទៀត។</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>ទំហំផ្ទុកលើពពកដែលប្រើសម្រាប់ផ្ញើត្រូវការពាក្យសម្ងាត់ម្ដងទៀត៖ ក្នុង ការកំណត់ &gt; ទំហំផ្ទុកលើពពក ចុច កែ។</value>
+  </data>
 </root>

@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>اسٹوریج نے ایسا جواب دیا جسے یہ ایپ استعمال نہیں کر سکتی۔ دیکھیں کہ پتہ WebDAV یا S3 کا پتہ ہے (ویب صفحہ نہیں)، پھر دوبارہ کوشش کریں۔</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>منسلک ہو گیا۔ محفوظ ہو رہا ہے…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>کنکشن کام کر رہا ہے ({0} ملی سیکنڈ)۔ یہ ابھی محفوظ نہیں ہوا: اسے رکھنے کے لیے محفوظ کریں پر کلک کریں۔</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>محفوظ کرنا {0} سیکنڈ میں مکمل نہیں ہوا، اس لیے کنکشن محفوظ نہیں ہوا۔ دوبارہ کوشش کے لیے محفوظ کریں پر کلک کریں۔</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>اس PC پر پاس ورڈ نہیں رکھا جا سکا، اس لیے کنکشن محفوظ نہیں ہوا۔ دوبارہ کوشش کے لیے محفوظ کریں پر کلک کریں۔</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>اس PC پر کنکشن لکھا نہیں جا سکا، اس لیے یہ محفوظ نہیں ہوا۔ دوبارہ کوشش کے لیے محفوظ کریں پر کلک کریں۔</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>"{0}" شامل کر دیا گیا۔</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>"{0}" محفوظ کر دیا گیا۔</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>پاس ورڈ دوبارہ درج کریں: یہ Windows کریڈینشل مینیجر میں رکھا تھا، جو جواب نہیں دے رہا۔ ترمیم کریں پر کلک کریں۔</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>فون پر پڑھنے کی کلیدیں ابھی تک Windows کریڈینشل مینیجر میں ہیں، جو جواب نہیں دے رہا۔ بعد میں یا PC دوبارہ شروع کرنے کے بعد پھر کوشش کریں۔ اگر یہی حال رہے تو دوبارہ شروع کریں پر کلک کریں اور اپنے فون دوبارہ شامل کریں۔</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>بھیجنے کے لیے استعمال ہونے والے کلاؤڈ اسٹوریج کا پاس ورڈ دوبارہ درج کرنا ہوگا: سیٹنگیں &gt; کلاؤڈ اسٹوریج میں ترمیم کریں پر کلک کریں۔</value>
+  </data>
 </root>

@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>भण्डारणले यो एपले प्रयोग गर्न नसक्ने तरिकाले जवाफ दियो। ठेगाना WebDAV वा S3 को ठेगाना हो (वेब पेज होइन) भनी जाँच्नुहोस् र फेरि प्रयास गर्नुहोस्।</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>जडान भयो। सुरक्षित गर्दै…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>जडानले काम गर्छ ({0} ms)। यो अझै सुरक्षित गरिएको छैन: राख्न सुरक्षित गर्नुहोस् क्लिक गर्नुहोस्।</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>सुरक्षित गर्ने काम {0} सेकेन्डभित्र सकिएन, त्यसैले जडान सुरक्षित भएन। फेरि प्रयास गर्न सुरक्षित गर्नुहोस् क्लिक गर्नुहोस्।</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>यस PC मा पासवर्ड राख्न सकिएन, त्यसैले जडान सुरक्षित भएन। फेरि प्रयास गर्न सुरक्षित गर्नुहोस् क्लिक गर्नुहोस्।</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>यस PC मा जडान लेख्न सकिएन, त्यसैले यो सुरक्षित भएन। फेरि प्रयास गर्न सुरक्षित गर्नुहोस् क्लिक गर्नुहोस्।</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” थपियो।</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” सुरक्षित गरियो।</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>पासवर्ड फेरि हाल्नुहोस्: यो Windows Credential Manager मा थियो, जसले जवाफ दिँदैन। सम्पादन गर्नुहोस् क्लिक गर्नुहोस्।</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>फोनमा पढ्ने कुञ्जीहरू अझै Windows Credential Manager मा छन्, जसले जवाफ दिँदैन। पछि वा PC पुनः सुरु गरेपछि फेरि प्रयास गर्नुहोस्। यस्तै रहे फेरि सुरु गर्नुहोस् क्लिक गरेर आफ्ना फोनहरू फेरि थप्नुहोस्।</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>पठाउन प्रयोग हुने क्लाउड भण्डारणको पासवर्ड फेरि हाल्नुपर्छ: सेटिङ &gt; क्लाउड भण्डारण मा सम्पादन गर्नुहोस् क्लिक गर्नुहोस्।</value>
+  </data>
 </root>

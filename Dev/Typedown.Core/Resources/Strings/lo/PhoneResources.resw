@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>ບ່ອນເກັບຂໍ້ມູນຕອບໃນແບບທີ່ແອັບນີ້ໃຊ້ບໍ່ໄດ້. ກວດເບິ່ງວ່າທີ່ຢູ່ແມ່ນທີ່ຢູ່ WebDAV ຫຼື S3 (ບໍ່ແມ່ນໜ້າເວັບ) ແລ້ວລອງໃໝ່.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>ເຊື່ອມຕໍ່ແລ້ວ. ກຳລັງບັນທຶກ…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>ການເຊື່ອມຕໍ່ໃຊ້ໄດ້ ({0} ms). ຍັງບໍ່ໄດ້ບັນທຶກ: ຄລິກ ບັນທຶກ ເພື່ອເກັບໄວ້.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>ການບັນທຶກບໍ່ສຳເລັດພາຍໃນ {0} ວິນາທີ ດັ່ງນັ້ນການເຊື່ອມຕໍ່ຍັງບໍ່ໄດ້ບັນທຶກ. ຄລິກ ບັນທຶກ ເພື່ອລອງໃໝ່.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>ບໍ່ສາມາດເກັບລະຫັດຜ່ານໄວ້ໃນ PC ນີ້ໄດ້ ດັ່ງນັ້ນການເຊື່ອມຕໍ່ຍັງບໍ່ໄດ້ບັນທຶກ. ຄລິກ ບັນທຶກ ເພື່ອລອງໃໝ່.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>ບໍ່ສາມາດຂຽນການເຊື່ອມຕໍ່ລົງໃນ PC ນີ້ໄດ້ ດັ່ງນັ້ນມັນຍັງບໍ່ໄດ້ບັນທຶກ. ຄລິກ ບັນທຶກ ເພື່ອລອງໃໝ່.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>ເພີ່ມ “{0}” ແລ້ວ.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>ບັນທຶກ “{0}” ແລ້ວ.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>ໃສ່ລະຫັດຜ່ານອີກຄັ້ງ: ມັນເຄີຍເກັບໄວ້ໃນ Windows Credential Manager ເຊິ່ງບໍ່ຕອບສະໜອງ. ຄລິກ ແກ້ໄຂ.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ກະແຈການອ່ານໃນໂທລະສັບຍັງຢູ່ໃນ Windows Credential Manager ເຊິ່ງບໍ່ຕອບສະໜອງ. ລອງໃໝ່ພາຍຫຼັງ ຫຼື ຫຼັງຈາກເປີດ PC ຄືນໃໝ່. ຖ້າຍັງເປັນແບບນີ້ ໃຫ້ຄລິກ ເລີ່ມໃໝ່ ແລ້ວເພີ່ມໂທລະສັບຂອງທ່ານອີກຄັ້ງ.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວທີ່ໃຊ້ສົ່ງຕ້ອງການລະຫັດຜ່ານອີກຄັ້ງ: ໃນ ການຕັ້ງຄ່າ &gt; ບ່ອນເກັບຂໍ້ມູນຄລາວ ຄລິກ ແກ້ໄຂ.</value>
+  </data>
 </root>

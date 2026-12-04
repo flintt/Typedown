@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Хранилище ответило так, что приложение не может это использовать. Проверьте, что адрес — это адрес WebDAV или S3 (а не веб-страница), и повторите попытку.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Подключено. Сохранение…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Подключение работает ({0} мс). Оно ещё не сохранено: нажмите «Сохранить».</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Сохранение не завершилось за {0} с, поэтому подключение не сохранено. Нажмите «Сохранить» ещё раз.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Не удалось сохранить пароль на этом компьютере, поэтому подключение не сохранено. Нажмите «Сохранить» ещё раз.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Не удалось записать подключение на этом компьютере, оно не сохранено. Нажмите «Сохранить» ещё раз.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Добавлено: «{0}».</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Сохранено: «{0}».</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Введите пароль ещё раз: он хранился в диспетчере учётных данных Windows, который не отвечает. Нажмите «Изменить».</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Ключи чтения на телефоне всё ещё в диспетчере учётных данных Windows, который не отвечает. Повторите попытку позже или после перезагрузки компьютера. Если ничего не изменится, нажмите «Начать заново» и добавьте телефоны заново.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Для облачного хранилища, через которое идёт отправка, нужно снова ввести пароль: в разделе «Настройки» &gt; «Облачное хранилище» нажмите «Изменить».</value>
+  </data>
 </root>

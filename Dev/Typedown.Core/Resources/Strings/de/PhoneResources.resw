@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Der Speicher hat so geantwortet, dass diese App damit nichts anfangen kann. Prüfen Sie, ob die Adresse die WebDAV- oder S3-Adresse ist (keine Webseite), und versuchen Sie es erneut.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Verbunden. Wird gespeichert…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Die Verbindung funktioniert ({0} ms). Sie ist noch nicht gespeichert: Klicken Sie auf „Speichern“.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Das Speichern wurde nicht innerhalb von {0} Sekunden abgeschlossen, die Verbindung ist nicht gespeichert. Klicken Sie erneut auf „Speichern“.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Das Kennwort konnte auf diesem PC nicht gespeichert werden, die Verbindung ist nicht gespeichert. Klicken Sie erneut auf „Speichern“.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Die Verbindung konnte auf diesem PC nicht geschrieben werden und ist nicht gespeichert. Klicken Sie erneut auf „Speichern“.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>„{0}“ hinzugefügt.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>„{0}“ gespeichert.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Geben Sie das Kennwort erneut ein: Es lag in der Windows-Anmeldeinformationsverwaltung, die nicht antwortet. Klicken Sie auf „Bearbeiten“.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Die Schlüssel für das Lesen auf dem Smartphone liegen noch in der Windows-Anmeldeinformationsverwaltung, die nicht antwortet. Versuchen Sie es später oder nach einem Neustart des PCs erneut. Bleibt es so, klicken Sie auf „Neu beginnen“ und fügen Sie Ihre Smartphones erneut hinzu.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Für den Cloudspeicher, über den gesendet wird, muss das Kennwort erneut eingegeben werden: Klicken Sie unter Einstellungen &gt; Cloudspeicher auf „Bearbeiten“.</value>
+  </data>
 </root>

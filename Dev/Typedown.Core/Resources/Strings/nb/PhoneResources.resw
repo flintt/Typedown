@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Lagringen svarte på en måte denne appen ikke kan bruke. Kontroller at adressen er WebDAV- eller S3-adressen (ikke en nettside), og prøv igjen.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Tilkoblet. Lagrer…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Tilkoblingen virker ({0} ms). Den er ikke lagret ennå: klikk Lagre for å beholde den.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Lagringen ble ikke ferdig innen {0} sekunder, så tilkoblingen er ikke lagret. Klikk Lagre igjen.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Passordet kunne ikke oppbevares på denne PC-en, så tilkoblingen er ikke lagret. Klikk Lagre igjen.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Tilkoblingen kunne ikke skrives på denne PC-en, så den er ikke lagret. Klikk Lagre igjen.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>«{0}» er lagt til.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>«{0}» er lagret.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Skriv inn passordet på nytt: det lå i Windows Legitimasjonsbehandling, som ikke svarer. Klikk Rediger.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Nøklene for lesing på telefonen ligger fortsatt i Windows Legitimasjonsbehandling, som ikke svarer. Prøv igjen senere eller etter omstart av PC-en. Hvis det fortsetter, klikker du Start på nytt og legger til telefonene igjen.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Skylagringen som brukes til sending, trenger passordet sitt igjen: klikk Rediger under Innstillinger &gt; Skylagring.</value>
+  </data>
 </root>

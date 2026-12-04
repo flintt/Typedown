@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>存储的回应无法使用。请确认地址是 WebDAV 或 S3 的地址（不是网页地址），然后再试。</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>已连接，正在保存…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>连接正常（{0} 毫秒）。还没有保存：点“保存”保存这个连接。</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>保存没有在 {0} 秒内完成，这个连接还没有保存。请再点“保存”试一次。</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>无法把密码保存在这台电脑上，这个连接还没有保存。请再点“保存”试一次。</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>无法把这个连接写入这台电脑，它还没有保存。请再点“保存”试一次。</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>已添加“{0}”。</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>已保存“{0}”。</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>需要重新输入密码：它原来存放在 Windows 凭据管理器中，而凭据管理器没有回应。请点“编辑”。</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>手机阅读的密钥还在 Windows 凭据管理器中，而凭据管理器没有回应。请稍后或重启电脑后再试；如果一直这样，请点“重新开始”，再重新添加手机。</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>发送用的云端存储需要重新输入密码：请在“设置 &gt; 云端存储”中点“编辑”。</value>
+  </data>
 </root>

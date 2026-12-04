@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Thug an stóras freagra nach féidir leis an aip seo a úsáid. Seiceáil gurb é seoladh WebDAV nó S3 an seoladh (ní leathanach gréasáin), agus bain triail eile as.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Ceangailte. Á shábháil…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Tá an ceangal ag obair ({0} ms). Níl sé sábháilte fós: cliceáil Sábháil chun é a choinneáil.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Níor críochnaíodh an sábháil laistigh de {0} soicind, mar sin níl an ceangal sábháilte. Cliceáil Sábháil chun triail eile a bhaint as.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Níorbh fhéidir an pasfhocal a stóráil ar an ríomhaire seo, mar sin níl an ceangal sábháilte. Cliceáil Sábháil chun triail eile a bhaint as.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Níorbh fhéidir an ceangal a scríobh ar an ríomhaire seo, mar sin níl sé sábháilte. Cliceáil Sábháil chun triail eile a bhaint as.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Cuireadh “{0}” leis.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Sábháladh “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Cuir isteach an pasfhocal arís: bhí sé i mBainisteoir Dintiúr Windows, nach bhfuil ag freagairt. Cliceáil Cuir in eagar.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Tá eochracha na léitheoireachta ar an bhfón fós i mBainisteoir Dintiúr Windows, nach bhfuil ag freagairt. Bain triail eile as ar ball nó tar éis an ríomhaire a atosú. Má leanann sé mar sin, cliceáil Tosaigh as an nua agus cuir do chuid fón leis arís.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Tá pasfhocal an stórais scamaill a úsáidtear le seoladh ag teastáil arís: in Socruithe &gt; Stóras scamaill, cliceáil Cuir in eagar.</value>
+  </data>
 </root>

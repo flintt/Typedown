@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>El almacenamiento respondió de una forma que esta aplicación no puede usar. Comprueba que la dirección sea la de WebDAV o S3 (no una página web) y vuelve a intentarlo.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Conectado. Guardando…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>La conexión funciona ({0} ms). Aún no está guardada: haz clic en Guardar para conservarla.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>El guardado no terminó en {0} segundos, así que la conexión no se ha guardado. Haz clic en Guardar para volver a intentarlo.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>No se pudo guardar la contraseña en este PC, así que la conexión no se ha guardado. Haz clic en Guardar para volver a intentarlo.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>No se pudo escribir la conexión en este PC, así que no se ha guardado. Haz clic en Guardar para volver a intentarlo.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Se añadió «{0}».</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Se guardó «{0}».</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Vuelve a escribir la contraseña: estaba en el Administrador de credenciales de Windows, que no responde. Haz clic en Editar.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Las claves de la lectura en el teléfono siguen en el Administrador de credenciales de Windows, que no responde. Inténtalo más tarde o después de reiniciar el PC. Si sigue igual, haz clic en Empezar de nuevo y vuelve a añadir tus teléfonos.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Hay que volver a escribir la contraseña del almacenamiento en la nube usado para enviar: en Configuración &gt; Almacenamiento en la nube, haz clic en Editar.</value>
+  </data>
 </root>

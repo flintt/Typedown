@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>ഈ ആപ്പിന് ഉപയോഗിക്കാൻ കഴിയാത്ത രീതിയിലാണ് സംഭരണം മറുപടി നൽകിയത്. വിലാസം WebDAV അല്ലെങ്കിൽ S3 വിലാസമാണോ (വെബ് പേജല്ല) എന്ന് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>കണക്റ്റ് ചെയ്തു. സംരക്ഷിക്കുന്നു…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>കണക്ഷൻ പ്രവർത്തിക്കുന്നു ({0} ms). ഇത് ഇതുവരെ സംരക്ഷിച്ചിട്ടില്ല: സൂക്ഷിക്കാൻ സംരക്ഷിക്കുക ക്ലിക്ക് ചെയ്യുക.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>{0} സെക്കൻഡിനുള്ളിൽ സംരക്ഷണം പൂർത്തിയായില്ല, അതിനാൽ കണക്ഷൻ സംരക്ഷിച്ചിട്ടില്ല. വീണ്ടും ശ്രമിക്കാൻ സംരക്ഷിക്കുക ക്ലിക്ക് ചെയ്യുക.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>ഈ PC-യിൽ പാസ്‌വേഡ് സൂക്ഷിക്കാനായില്ല, അതിനാൽ കണക്ഷൻ സംരക്ഷിച്ചിട്ടില്ല. വീണ്ടും ശ്രമിക്കാൻ സംരക്ഷിക്കുക ക്ലിക്ക് ചെയ്യുക.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>ഈ PC-യിൽ കണക്ഷൻ എഴുതാനായില്ല, അതിനാൽ അത് സംരക്ഷിച്ചിട്ടില്ല. വീണ്ടും ശ്രമിക്കാൻ സംരക്ഷിക്കുക ക്ലിക്ക് ചെയ്യുക.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” ചേർത്തു.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” സംരക്ഷിച്ചു.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>പാസ്‌വേഡ് വീണ്ടും നൽകുക: അത് Windows Credential Manager-ൽ ആയിരുന്നു, അത് പ്രതികരിക്കുന്നില്ല. എഡിറ്റ് ചെയ്യുക ക്ലിക്ക് ചെയ്യുക.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ഫോണിൽ വായിക്കാനുള്ള കീകൾ ഇപ്പോഴും Windows Credential Manager-ൽ ആണ്, അത് പ്രതികരിക്കുന്നില്ല. പിന്നീട് അല്ലെങ്കിൽ PC പുനരാരംഭിച്ച ശേഷം വീണ്ടും ശ്രമിക്കുക. ഇങ്ങനെ തുടർന്നാൽ, വീണ്ടും തുടങ്ങുക ക്ലിക്ക് ചെയ്ത് നിങ്ങളുടെ ഫോണുകൾ വീണ്ടും ചേർക്കുക.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>അയയ്ക്കാൻ ഉപയോഗിക്കുന്ന ക്ലൗഡ് സംഭരണത്തിന് പാസ്‌വേഡ് വീണ്ടും വേണം: ക്രമീകരണങ്ങൾ &gt; ക്ലൗഡ് സംഭരണം-ൽ എഡിറ്റ് ചെയ്യുക ക്ലിക്ക് ചെയ്യുക.</value>
+  </data>
 </root>

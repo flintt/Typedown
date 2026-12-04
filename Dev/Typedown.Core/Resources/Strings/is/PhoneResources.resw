@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Geymslan svaraði á þann hátt sem þetta forrit getur ekki notað. Athugaðu að vistfangið sé WebDAV- eða S3-vistfang (ekki vefsíða) og reyndu aftur.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Tengt. Vistar…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Tengingin virkar ({0} ms). Hún er ekki vistuð enn: smelltu á Vista til að halda henni.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Vistun lauk ekki innan {0} sekúndna, svo tengingin er ekki vistuð. Smelltu aftur á Vista.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Ekki tókst að geyma aðgangsorðið á þessari tölvu, svo tengingin er ekki vistuð. Smelltu aftur á Vista.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Ekki tókst að skrifa tenginguna á þessa tölvu, svo hún er ekki vistuð. Smelltu aftur á Vista.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>„{0}“ bætt við.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>„{0}“ vistað.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Sláðu aðgangsorðið inn aftur: það var geymt í Windows Credential Manager, sem svarar ekki. Smelltu á Breyta.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Lyklar lestrar í síma eru enn í Windows Credential Manager, sem svarar ekki. Reyndu aftur síðar eða eftir að tölvan hefur verið endurræst. Ef þetta helst svona skaltu smella á Byrja upp á nýtt og bæta símunum við aftur.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Skýjageymslan sem notuð er til að senda þarf aðgangsorðið aftur: í Stillingar &gt; Skýjageymsla skaltu smella á Breyta.</value>
+  </data>
 </root>

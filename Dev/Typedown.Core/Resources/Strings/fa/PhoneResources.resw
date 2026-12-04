@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>فضای ذخیره‌سازی طوری پاسخ داد که این برنامه نمی‌تواند از آن استفاده کند. بررسی کنید نشانی، نشانی WebDAV یا S3 باشد (نه یک صفحهٔ وب) و دوباره امتحان کنید.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>وصل شد. در حال ذخیره…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>اتصال کار می‌کند ({0} میلی‌ثانیه). هنوز ذخیره نشده است: برای نگه‌داشتن آن روی ذخیره کلیک کنید.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>ذخیره در {0} ثانیه تمام نشد، پس اتصال ذخیره نشد. برای تلاش دوباره روی ذخیره کلیک کنید.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>گذرواژه در این رایانه نگه‌داری نشد، پس اتصال ذخیره نشد. برای تلاش دوباره روی ذخیره کلیک کنید.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>اتصال در این رایانه نوشته نشد، پس ذخیره نشد. برای تلاش دوباره روی ذخیره کلیک کنید.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>«{0}» افزوده شد.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>«{0}» ذخیره شد.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>گذرواژه را دوباره وارد کنید: در مدیر اعتبارنامه Windows نگه‌داری می‌شد که پاسخ نمی‌دهد. روی ویرایش کلیک کنید.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>کلیدهای خواندن در تلفن هنوز در مدیر اعتبارنامه Windows است که پاسخ نمی‌دهد. بعداً یا پس از راه‌اندازی دوباره رایانه دوباره امتحان کنید. اگر همین‌طور ماند، روی شروع دوباره کلیک کنید و تلفن‌ها را دوباره اضافه کنید.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>گذرواژه فضای ذخیره‌سازی ابری که برای ارسال به کار می‌رود باید دوباره وارد شود: در تنظیمات &gt; فضای ذخیره‌سازی ابری روی ویرایش کلیک کنید.</value>
+  </data>
 </root>

@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>ষ্ট'ৰেজে এনেদৰে উত্তৰ দিলে যিটো এই এপে ব্যৱহাৰ কৰিব নোৱাৰে। ঠিকনাটো WebDAV বা S3 ৰ ঠিকনা (ৱেব পৃষ্ঠা নহয়) হয়নে চাওক আৰু পুনৰ চেষ্টা কৰক।</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>সংযোগ হ'ল। ছেভ কৰি আছে…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>সংযোগটোৱে কাম কৰিছে ({0} ms)। এতিয়াও ছেভ হোৱা নাই: ৰাখিবলৈ ছেভ কৰক ক্লিক কৰক।</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>{0} ছেকেণ্ডৰ ভিতৰত ছেভ শেষ নহ'ল, সেয়ে সংযোগটো ছেভ হোৱা নাই। আকৌ চেষ্টা কৰিবলৈ ছেভ কৰক ক্লিক কৰক।</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>এই PC ত পাছৱৰ্ড ৰাখিব পৰা নগ'ল, সেয়ে সংযোগটো ছেভ হোৱা নাই। আকৌ চেষ্টা কৰিবলৈ ছেভ কৰক ক্লিক কৰক।</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>এই PC ত সংযোগটো লিখিব পৰা নগ'ল, সেয়ে ই ছেভ হোৱা নাই। আকৌ চেষ্টা কৰিবলৈ ছেভ কৰক ক্লিক কৰক।</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” যোগ কৰা হ'ল।</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” ছেভ কৰা হ'ল।</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>পাছৱৰ্ডটো আকৌ দিয়ক: ই Windows Credential Manager ত আছিল, যিয়ে উত্তৰ দিয়া নাই। সম্পাদনা কৰক ক্লিক কৰক।</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ফোনত পঢ়াৰ চাবিবোৰ এতিয়াও Windows Credential Manager ত আছে, যিয়ে উত্তৰ দিয়া নাই। পিছত বা PC পুনৰ আৰম্ভ কৰাৰ পিছত আকৌ চেষ্টা কৰক। যদি এনেকৈয়ে থাকে, আকৌ আৰম্ভ কৰক ক্লিক কৰি আপোনাৰ ফোনবোৰ আকৌ যোগ কৰক।</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>পঠিওৱাৰ বাবে ব্যৱহৃত ক্লাউড ষ্ট'ৰেজৰ পাছৱৰ্ড আকৌ দিব লাগিব: সংহতিসমূহ &gt; ক্লাউড ষ্ট'ৰেজ ত সম্পাদনা কৰক ক্লিক কৰক।</value>
+  </data>
 </root>

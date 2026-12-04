@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Hapësira ruajtëse u përgjigj në një mënyrë që ky aplikacion nuk mund ta përdorë. Kontrolloni që adresa të jetë adresa WebDAV ose S3 (jo një faqe uebi) dhe provoni sërish.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>U lidh. Po ruhet…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Lidhja funksionon ({0} ms). Ende nuk është ruajtur: kliko Ruaj për ta mbajtur.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Ruajtja nuk përfundoi brenda {0} sekondave, prandaj lidhja nuk u ruajt. Kliko Ruaj për të provuar përsëri.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Fjalëkalimi nuk u mbajt dot në këtë PC, prandaj lidhja nuk u ruajt. Kliko Ruaj për të provuar përsëri.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Lidhja nuk u shkrua dot në këtë PC, prandaj nuk u ruajt. Kliko Ruaj për të provuar përsëri.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>U shtua “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>U ruajt “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Fute sërish fjalëkalimin: ishte në Menaxherin e kredencialeve të Windows, i cili nuk përgjigjet. Kliko Redakto.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Çelësat e leximit në telefon janë ende në Menaxherin e kredencialeve të Windows, i cili nuk përgjigjet. Provo më vonë ose pasi të rinisësh PC-në. Nëse mbetet kështu, kliko Fillo nga e para dhe shto sërish telefonat.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Ruajtja në re që përdoret për dërgim ka nevojë sërish për fjalëkalimin: te Rregullimet &gt; Ruajtje në re, kliko Redakto.</value>
+  </data>
 </root>

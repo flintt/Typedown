@@ -21,7 +21,7 @@ A PC can add several phones and a phone can add several PCs (up to 8 devices per
 
 Instead of Typeleaf's relay you can use your own WebDAV (Nextcloud, a NAS, Jianguoyun, ...) or S3-compatible storage (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, ...):
 
-1. In **Settings → Cloud storage** choose **Add cloud storage…**, fill in a name, the address, the user name and password (S3: the endpoint, region and access key), **Test connection**, then **Save**. Passwords and keys are kept in Windows' credential locker; removing a connection there deletes nothing on the storage.
+1. In **Settings → Cloud storage** choose **Add cloud storage…**, fill in a name, the address, the user name and password (S3: the endpoint, region and access key), **Test connection**, then **Save**. Passwords and keys are kept on this PC, encrypted for your Windows account; removing a connection there deletes nothing on the storage.
 2. In **Phone reading…** choose **Change…** at the top, pick that storage under **Where documents go**, give the folder for the phones' inbox (S3: the bucket too) - other credentials for the phones are recommended - and **Save and use**. With no storage added yet, **Add cloud storage…** opens the settings page, and **Back to Phone reading** continues once it is added.
 3. Adding a phone asks for a QR code passphrase first (6 characters or more), then **Show QR code**; the phone types the same passphrase after scanning. The code is dense: if the phone cannot read it, **Show larger** (or a click on the code) fills the window with it; a click anywhere or Esc closes it.
 

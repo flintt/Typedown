@@ -276,7 +276,7 @@ For object storage with an S3 API: Cloudflare R2, Amazon S3, Alibaba Cloud OSS, 
 - "This upload's own settings (below)": fill in every field below, as before
 - **Add cloud storage…** opens **Settings → Cloud storage**; once you have added one, click **Back to image upload** at the top of that page and the connection you added is chosen
 
-The first time a version with Cloud storage starts, each S3 upload configuration that is filled in completely becomes a saved connection (named as the configuration, its secret key moved into the credential locker) and uses it from then on; its own fields are kept, so going back to an older version still uploads. When the same account is already saved, that one is used rather than a second one. A configuration whose Endpoint is a plain `http://` address on the internet (not https, not the local network) is not converted and keeps its own fields.
+The first time a version with Cloud storage starts, each S3 upload configuration that is filled in completely becomes a saved connection (named as the configuration, its secret key kept on this PC, encrypted for your Windows account) and uses it from then on; its own fields are kept, so going back to an older version still uploads. When the same account is already saved, that one is used rather than a second one. A configuration whose Endpoint is a plain `http://` address on the internet (not https, not the local network) is not converted and keeps its own fields.
 
 | Field | Description |
 |---|---|

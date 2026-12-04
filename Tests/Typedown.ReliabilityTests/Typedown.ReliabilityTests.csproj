@@ -43,6 +43,9 @@
     <Compile Include="../../Dev/Typedown.Core/Services/FavoritesStore.cs" Link="Production/FavoritesStore.cs" />
     <Compile Include="../../Dev/Typedown.Core/Services/FirstEditMutes.cs" Link="Production/FirstEditMutes.cs" />
     <Compile Include="../../Dev/Typedown.Core/Services/StorageDb.cs" Link="Production/StorageDb.cs" />
+    <!-- The secrets' file (DPAPI stood in for) and Save's two steps with their time limit (2026-12-04, hp). -->
+    <Compile Include="../../Dev/Typedown.Core/Utilities/SecretStore.cs" Link="Production/SecretStore.cs" />
+    <Compile Include="../../Dev/Typedown.Core/Services/SecretSaving.cs" Link="Production/SecretSaving.cs" />
     <!-- LegacyEf: the EF Core model and migration earlier versions open the database with (the app reads and writes it
          through StorageDb now), to show a database goes from one to the other and back. -->
   </ItemGroup>

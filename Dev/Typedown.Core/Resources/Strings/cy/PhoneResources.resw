@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Atebodd y storfa mewn ffordd na all yr ap hwn ei defnyddio. Gwiriwch mai’r cyfeiriad WebDAV neu S3 yw’r cyfeiriad (nid tudalen we), a rhowch gynnig arall arni.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Wedi cysylltu. Yn cadw…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Mae’r cysylltiad yn gweithio ({0} ms). Nid yw wedi’i gadw eto: cliciwch Cadw i’w gadw.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Ni orffennodd y cadw o fewn {0} eiliad, felly nid yw’r cysylltiad wedi’i gadw. Cliciwch Cadw i roi cynnig arall arni.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Methwyd cadw’r cyfrinair ar y cyfrifiadur hwn, felly nid yw’r cysylltiad wedi’i gadw. Cliciwch Cadw i roi cynnig arall arni.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Methwyd ysgrifennu’r cysylltiad ar y cyfrifiadur hwn, felly nid yw wedi’i gadw. Cliciwch Cadw i roi cynnig arall arni.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Wedi ychwanegu “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Wedi cadw “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Rhowch y cyfrinair eto: roedd yn Windows Credential Manager, nad yw’n ateb. Cliciwch Golygu.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Mae allweddi darllen ar y ffôn yn dal yn Windows Credential Manager, nad yw’n ateb. Rhowch gynnig arall arni’n nes ymlaen neu ar ôl ailgychwyn y cyfrifiadur. Os yw’n aros fel hyn, cliciwch Dechrau eto ac ychwanegwch eich ffonau eto.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Mae angen rhoi cyfrinair y storfa cwmwl a ddefnyddir i anfon eto: yn Gosodiadau &gt; Storfa cwmwl, cliciwch Golygu.</value>
+  </data>
 </root>

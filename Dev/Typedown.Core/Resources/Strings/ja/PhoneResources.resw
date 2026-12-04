@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>ストレージの応答をこのアプリでは使えません。アドレスが WebDAV または S3 のアドレス (Web ページではない) か確認して、もう一度お試しください。</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>接続しました。保存しています…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>接続できました ({0} ミリ秒)。まだ保存されていません。[保存] をクリックして保存してください。</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>{0} 秒以内に保存が完了しなかったため、接続は保存されていません。もう一度 [保存] をクリックしてください。</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>この PC にパスワードを保存できなかったため、接続は保存されていません。もう一度 [保存] をクリックしてください。</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>この PC に接続を書き込めなかったため、保存されていません。もう一度 [保存] をクリックしてください。</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>「{0}」を追加しました。</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>「{0}」を保存しました。</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>パスワードを入力し直してください。Windows 資格情報マネージャーに保存されていましたが、応答がありません。[編集] をクリックしてください。</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>スマートフォン閲覧のキーはまだ Windows 資格情報マネージャーにあり、応答がありません。しばらくしてから、または PC を再起動してから、もう一度お試しください。それでも変わらない場合は [最初からやり直す] をクリックし、スマートフォンを追加し直してください。</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>送信に使うクラウド ストレージのパスワードを入力し直す必要があります。[設定] &gt; [クラウド ストレージ] で [編集] をクリックしてください。</value>
+  </data>
 </root>

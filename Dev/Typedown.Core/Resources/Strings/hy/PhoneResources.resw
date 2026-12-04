@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Պահոցը պատասխանեց այնպես, որ այս հավելվածը չի կարող օգտագործել։ Ստուգեք, որ հասցեն WebDAV-ի կամ S3-ի հասցեն է (ոչ վեբ էջ), և կրկին փորձեք։</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Միացված է։ Պահվում է…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Կապն աշխատում է ({0} մվ)։ Այն դեռ պահված չէ․ սեղմեք «Պահել»՝ պահելու համար։</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Պահելը {0} վայրկյանում չավարտվեց, ուստի կապը պահված չէ։ Կրկին սեղմեք «Պահել»։</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Գաղտնաբառը չհաջողվեց պահել այս համակարգչում, ուստի կապը պահված չէ։ Կրկին սեղմեք «Պահել»։</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Կապը չհաջողվեց գրել այս համակարգչում, ուստի այն պահված չէ։ Կրկին սեղմեք «Պահել»։</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>«{0}»-ն ավելացվեց։</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>«{0}»-ն պահվեց։</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Կրկին մուտքագրեք գաղտնաբառը․ այն պահվում էր Windows-ի հավատարմագրերի կառավարիչում, որը չի պատասխանում։ Սեղմեք «Խմբագրել»։</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Հեռախոսով ընթերցման բանալիները դեռ Windows-ի հավատարմագրերի կառավարիչում են, որը չի պատասխանում։ Փորձեք ավելի ուշ կամ համակարգիչը վերագործարկելուց հետո։ Եթե այդպես մնա, սեղմեք «Սկսել նորից» և կրկին ավելացրեք հեռախոսները։</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Ուղարկելու ամպային պահոցին կրկին գաղտնաբառ է պետք․ «Պարամետրեր» &gt; «Ամպային պահոց»-ում սեղմեք «Խմբագրել»։</value>
+  </data>
 </root>

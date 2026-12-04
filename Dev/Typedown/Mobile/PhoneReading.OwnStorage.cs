@@ -19,7 +19,6 @@ using Typedown.Core.Utilities;
 using Typedown.Core.ViewModels;
 using Typedown.MobileProtocol;
 using Typedown.Storage;
-using Windows.Security.Credentials;
 
 #if !NO_SEND_TO_PHONE
 namespace Typedown.Mobile
@@ -78,10 +77,11 @@ namespace Typedown.Mobile
         private static Inbox LoadOwnInbox(JsonObject state, string id, Secrets s)
         {
             var connectionId = Str(s.Own["connection"]) ?? Str(state["connection"]) ?? throw new InboxLostException("no storage connection named");
-            StorageConnectionStore.Entry entry;
-            try { entry = StorageConnectionStore.Get(connectionId); }
-            catch (Exception ex) { throw new InboxLostException("the credential locker failed: " + ex.Message, ex); }
+            // Off the window's thread (the inbox is loaded on the thread pool); a secret still in the credential locker is
+            // taken from there if it answers in a few seconds.
+            var entry = StorageConnectionStore.GetAsync(connectionId).GetAwaiter().GetResult(); // ui-wait-ok: off the window's thread, a few seconds at most
             if (entry == null) throw new InboxLostException($"the storage connection {connectionId} is gone");
+            if (!entry.SecretKept) throw new StorageSecretMissingException(connectionId);
             var location = LocationOf(state, s.Own, entry);
             var connection = location.On(entry.Connection);
             var client = StorageClient.Create(storageHttp, connection);
@@ -113,12 +113,7 @@ namespace Typedown.Mobile
             var own = new JsonObject { ["t"] = t, ["connection"] = connectionId, ["pc"] = pc, ["location"] = location.ToJson() };
             if (phone is { } p) { own["phoneUser"] = p.User; own["phoneSecret"] = p.Secret; }
             WriteSecrets(inbox, new Secrets("", key, keyId, null, own));
-            try
-            {
-                var vault = new PasswordVault();
-                foreach (var old in AllSecrets().Where(c => c.UserName != inbox).ToList()) vault.Remove(old);
-            }
-            catch (Exception ex) { Log.WriteLocal("PhoneReading", "removing old inboxes from the credential locker: " + ex.Message); }
+            RemoveOtherSecrets(inbox);
             var state = new JsonObject { ["v"] = 1, ["t"] = t, ["connection"] = connectionId, ["location"] = location.ToJson(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject() };
             WithStateLock(() => { WriteState(state); return true; });
             Log.Debug($"phone reading: inbox {inbox} opened on own storage ({t})");
@@ -130,10 +125,12 @@ namespace Typedown.Mobile
         {
             var state = ReadStateQuietly();
             if (Str(state?["t"]) is not ("webdav" or "s3")) return false;
-            var s = Str(state["inbox"]) is { } id ? ReadSecrets(id) : null;
+            // Off the window's thread: the secrets may still be in the credential locker.
+            var s = Str(state["inbox"]) is { } id ? await Task.Run(() => ReadSecrets(id)) : null;
             var connectionId = Str(s?.Own?["connection"]) ?? Str(state["connection"]);
-            var entry = connectionId == null ? null : StorageConnectionStore.Get(connectionId);
+            var entry = connectionId == null ? null : await StorageConnectionStore.GetAsync(connectionId);
             if (entry == null) throw new InboxLostException("the storage connection is gone");
+            if (!entry.SecretKept) throw new StorageSecretMissingException(connectionId);
             await OpenOwnInboxAsync(LocationOf(state, s?.Own, entry), entry.Connection, PhoneCredentials(s?.Own));
             return true;
         }
@@ -418,7 +415,10 @@ namespace Typedown.Mobile
                 dialog.IsPrimaryButtonEnabled = false;
                 try
                 {
+                    Log.Debug("phone reading: where: save and use clicked");
                     var entry = await StorageConnectionStore.GetAsync(chosen.Id) ?? throw new InvalidOperationException("the connection is gone");
+                    // Its password left in the credential locker by an earlier version, which did not give it back.
+                    if (!entry.SecretKept) { Say(F("phoneStorageNeedsSecret"), false, "NeedsSecret"); return; }
                     var location = new StorageLocation(entry.Id, entry.Connection.Kind == StorageKind.S3 ? bucket.Text.Trim() : "", folder.Text);
                     if (entry.Connection.Kind == StorageKind.S3 && location.Bucket.Length == 0) { Say(F("storageMissing"), false, "missing"); return; }
                     (string, string)? phone = phoneCreds.IsChecked == true && phoneUser.Text.Trim().Length > 0 ? (phoneUser.Text.Trim(), phoneSecret.Password) : null;
@@ -444,7 +444,7 @@ namespace Typedown.Mobile
                     if (sameFolder && found != null && found == ownInbox)
                     {
                         // The same inbox: the phones' credentials kept as given, nothing else changes.
-                        // The credential locker off the window's thread.
+                        // The secrets off the window's thread.
                         await Task.Run(() =>
                         {
                             var s = ReadSecrets(ownInbox);
@@ -466,10 +466,12 @@ namespace Typedown.Mobile
                         Say(warning, false, "confirm");
                         return;
                     }
+                    Say(F("cloudSaving"), true, "saving");
                     await inboxLock.WaitAsync();
                     try { await Task.Run(() => OpenOwnInboxAsync(location, entry.Connection, phone)); }
                     finally { inboxLock.Release(); }
                     saved = true;
+                    Log.Debug("phone reading: where: saved, dialog closed");
                     dialog.Hide();
                 }
                 catch (Exception ex)

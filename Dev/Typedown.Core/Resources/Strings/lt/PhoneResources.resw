@@ -528,4 +528,34 @@
   <data name="storageUnexpected" xml:space="preserve">
     <value>Saugykla atsakė taip, kad ši programa negali to panaudoti. Patikrinkite, ar adresas yra WebDAV arba S3 adresas (ne tinklalapis), ir bandykite dar kartą.</value>
   </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Prisijungta. Įrašoma…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Ryšys veikia ({0} ms). Jis dar neįrašytas: spustelėkite Įrašyti, kad jį išsaugotumėte.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Įrašymas nebaigtas per {0} s, todėl ryšys neįrašytas. Spustelėkite Įrašyti dar kartą.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Slaptažodžio nepavyko išsaugoti šiame kompiuteryje, todėl ryšys neįrašytas. Spustelėkite Įrašyti dar kartą.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Ryšio nepavyko įrašyti šiame kompiuteryje, todėl jis neįrašytas. Spustelėkite Įrašyti dar kartą.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Pridėta „{0}“.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Įrašyta „{0}“.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Įveskite slaptažodį iš naujo: jis buvo „Windows“ kredencialų tvarkytuve, kuris neatsako. Spustelėkite Redaguoti.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Skaitymo telefone raktai vis dar yra „Windows“ kredencialų tvarkytuve, kuris neatsako. Bandykite vėliau arba iš naujo paleidę kompiuterį. Jei taip ir liks, spustelėkite Pradėti iš naujo ir vėl pridėkite telefonus.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Siuntimui naudojamai debesų saugyklai vėl reikia slaptažodžio: Parametrai &gt; Debesų saugykla spustelėkite Redaguoti.</value>
+  </data>
 </root>

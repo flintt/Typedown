@@ -260,6 +260,8 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | PR34 | Settings > Cloud storage, Test connection against a server that takes the connection and never answers TLS: Stop shown, the window answers meanwhile, "no answer from host:port" within the limit; Stop ends a second test at once |
 | PR35 | with a connection whose folder is missing and one whose server never answers saved, the window answers within 2 s throughout: saving them, Create folder, the File menu, File > Export, the phone icon and Settings again and again; the UI watchdog logs no block |
 | PR36 | the UI watchdog: the window thread kept busy 3.5 s is logged as blocked, naming the last line before it, and as answering again |
+| PR41 | Settings > Cloud storage with the credential locker hanging, the real mouse: Test then Cancel says not saved and keeps nothing; Save closes the dialog, the page confirms and lists it, the files hold it (the password sealed), the log has Save's steps; a save slower than its limit says so and the dialog stays, then Save works |
+| PR42 | the credential locker hanging: a connection whose password is only there is listed as needing it, Edit and Save keep it; Send to phone through it (Save and use, a stand-in phone by QR code, a document sent and received); a new relay inbox; the window answers throughout |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |
