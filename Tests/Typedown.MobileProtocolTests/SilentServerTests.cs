@@ -81,4 +81,69 @@ public sealed class SilentServerTests
         Assert.AreEqual(StorageError.Unreachable, e.Kind);
         Assert.AreEqual($"127.0.0.1:{port}", e.Server);
     }
+
+    /// <summary>
+    /// HTTP that answers the first request on each connection and keeps it alive, then never answers another on it - a
+    /// kept-alive connection dropped without a word (Jianguoyun, 2026-12-04: Test connection fine, Save then hung).
+    /// </summary>
+    sealed class DropsKeptAlive : IDisposable
+    {
+        readonly TcpListener listener = new(IPAddress.Loopback, 0);
+        readonly List<Socket> held = [];
+        public int Connections;
+        public int Port => ((IPEndPoint)listener.LocalEndpoint).Port;
+        public DropsKeptAlive()
+        {
+            listener.Start();
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    while (true)
+                    {
+                        var socket = await listener.AcceptSocketAsync();
+                        lock (held) held.Add(socket);
+                        Interlocked.Increment(ref Connections);
+                        _ = Task.Run(async () =>
+                        {
+                            try
+                            {
+                                var buffer = new byte[8192];
+                                var seen = "";
+                                while (!seen.Contains("\r\n\r\n"))
+                                {
+                                    var n = await socket.ReceiveAsync(buffer, SocketFlags.None);
+                                    if (n == 0) return;
+                                    seen += System.Text.Encoding.ASCII.GetString(buffer, 0, n);
+                                }
+                                await socket.SendAsync(System.Text.Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: keep-alive\r\n\r\nok"), SocketFlags.None);
+                                // Whatever comes next on this connection: read and never answered.
+                                while (await socket.ReceiveAsync(buffer, SocketFlags.None) > 0) { }
+                            }
+                            catch (Exception) { }
+                        });
+                    }
+                }
+                catch (Exception) { }
+            });
+        }
+        public void Dispose()
+        {
+            listener.Stop();
+            lock (held) foreach (var s in held) s.Dispose();
+        }
+    }
+
+    [TestMethod]
+    public async Task ARequestOnAKeptAliveConnectionThatWasDroppedIsSentAgainOnANewOne()
+    {
+        using var server = new DropsKeptAlive();
+        using var http = StorageHttp.Create(TimeSpan.FromSeconds(3));
+        var client = StorageClient.Create(http, new StorageConnection { Kind = StorageKind.WebDav, Url = $"http://127.0.0.1:{server.Port}/", User = "u", Secret = "p" });
+        CollectionAssert.AreEqual("ok"u8.ToArray(), await client.Get("a.json"));
+        var clock = Stopwatch.StartNew();
+        CollectionAssert.AreEqual("ok"u8.ToArray(), await client.Get("b.json"));
+        Assert.IsTrue(clock.Elapsed < TimeSpan.FromSeconds(8), "answered in " + clock.Elapsed);
+        Assert.AreEqual(2, server.Connections, "the second request went again on a new connection");
+    }
 }

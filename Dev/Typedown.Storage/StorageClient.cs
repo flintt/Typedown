@@ -280,7 +280,16 @@ public abstract class StorageClient
             throw new StorageException(StorageError.Busy, $"{server} refused requests ({held.Status}); not asked again for {(int)(held.Until - now).TotalSeconds} s",
                 held.Status, null, null, held.Until - now);
         }
-        var response = await SendOnceAsync(request, ct);
+        HttpResponseMessage response;
+        // A request that may be sent twice (it changes nothing more the second time) is, once, on a new connection, when
+        // the first got no answer: a kept-alive connection the server or a gateway dropped without a word is reused by
+        // the pool and only fails at a time-out or a reset (2026-12-04, Jianguoyun: Test connection fine, Save then hung).
+        var again = Idempotent(request.Method) ? await CopyOf(request) : null;
+        try { response = await SendOnceAsync(request, ct); }
+        catch (StorageException e) when (e.Kind == StorageError.Unreachable && again != null && !ct.IsCancellationRequested)
+        {
+            response = await SendOnceAsync(again, ct);
+        }
         if ((int)response.StatusCode is 503 or 429)
         {
             var wait = RetryAfterOf(response, now);
@@ -291,6 +300,24 @@ public abstract class StorageClient
                 status, null, null, wait);
         }
         return response;
+    }
+
+    static readonly HashSet<string> idempotent = new(StringComparer.OrdinalIgnoreCase) { "GET", "HEAD", "PROPFIND", "MKCOL", "DELETE", "PUT" };
+
+    static bool Idempotent(HttpMethod method) => idempotent.Contains(method.Method);
+
+    /// <summary>The same request again (its body read into memory: storage requests are small or already bytes).</summary>
+    static async Task<HttpRequestMessage> CopyOf(HttpRequestMessage request)
+    {
+        var copy = new HttpRequestMessage(request.Method, request.RequestUri) { Version = request.Version };
+        foreach (var h in request.Headers) copy.Headers.TryAddWithoutValidation(h.Key, h.Value);
+        if (request.Content != null)
+        {
+            var body = await request.Content.ReadAsByteArrayAsync();
+            copy.Content = new ByteArrayContent(body);
+            foreach (var h in request.Content.Headers) copy.Content.Headers.TryAddWithoutValidation(h.Key, h.Value);
+        }
+        return copy;
     }
 
     async Task<HttpResponseMessage> SendOnceAsync(HttpRequestMessage request, CancellationToken ct)
@@ -399,7 +426,14 @@ public static class StorageHttp
     /// never answers is given up on, not waited for (the system's own limit is minutes).</summary>
     public static HttpClient Create(TimeSpan timeout, TimeSpan? connectTimeout = null)
     {
-        var handler = new SocketsHttpHandler { ConnectTimeout = connectTimeout ?? TimeSpan.FromSeconds(10) };
+        var handler = new SocketsHttpHandler
+        {
+            ConnectTimeout = connectTimeout ?? TimeSpan.FromSeconds(10),
+            // A kept-alive connection idle for a while is not trusted again, nor any after two minutes: some services and
+            // gateways drop them without closing (Jianguoyun, 2026-12-04), and a request on one waits for nothing.
+            PooledConnectionIdleTimeout = TimeSpan.FromSeconds(15),
+            PooledConnectionLifetime = TimeSpan.FromMinutes(2),
+        };
         handler.SslOptions.RemoteCertificateValidationCallback = (sender, certificate, chain, errors) =>
         {
             var host = (sender as System.Net.Security.SslStream)?.TargetHostName ?? "";
