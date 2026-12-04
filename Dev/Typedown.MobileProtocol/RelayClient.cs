@@ -24,6 +24,35 @@ public sealed class PhoneNotJoinedException() : Exception("no phone joined in ti
 
 public sealed record RelayDevice(string Device, string Kind, string Added, string Seen, bool Revoked);
 
+/// <summary>
+/// The inbox's effective limits as the relay tells them (protocol §9, "limits"; relay since 2026-12-04): the largest
+/// document (an object's bytes), all its documents together, the days one is kept, uploads a day (the relay's day ends at
+/// UTC midnight), and when this allowance ends (null: no end known). Tier is the relay's name for it, for display and logs
+/// only: the numbers are what count, whatever the name.
+/// </summary>
+public sealed record RelayLimits(string Tier, long DocumentBytes, long StoredBytes, int Days, int PerDay, DateTimeOffset? Until)
+{
+    /// <summary>The "limits" of a relay's answer (success or refusal), or null when it has none or not all of it (an older
+    /// relay, a field of the wrong kind): the caller keeps its own defaults then.</summary>
+    public static RelayLimits? From(JsonObject? answer)
+    {
+        if (answer?["limits"] is not JsonObject l) return null;
+        static long? Number(JsonObject o, string key) =>
+            o[key] is JsonValue v && v.TryGetValue<long>(out var n) && n > 0 ? n
+            : o[key] is JsonValue d && d.TryGetValue<double>(out var x) && x >= 1 && x <= long.MaxValue && x == Math.Floor(x) ? (long)x : null;
+        if (l["tier"] is not JsonValue t || !t.TryGetValue<string>(out var tier) || tier.Length == 0) return null;
+        if (Number(l, "document_bytes") is not { } document || Number(l, "stored_bytes") is not { } stored
+            || Number(l, "days") is not { } days || days > 3650 || Number(l, "per_day") is not { } perDay || perDay > int.MaxValue) return null;
+        DateTimeOffset? until = l["until"] is JsonValue u && u.TryGetValue<string>(out var text)
+            && DateTimeOffset.TryParse(text, System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal, out var when) ? when : null;
+        return new RelayLimits(tier, document, stored, (int)days, (int)perDay, until);
+    }
+}
+
+/// <summary>An inbox opened: the PC's token and the inbox's limits (null from a relay that does not say them).</summary>
+public sealed record RelayOpened(string Token, RelayLimits? Limits);
+
 /// <summary>The PC's side of the Typeleaf relay (Tools/Relay, protocol §9). Typeleaf only: leave this file out when the
 /// protocol library goes to Typedown, which uses the user's own storage instead.</summary>
 public sealed class RelayClient(HttpClient http, Uri baseUri)
@@ -131,7 +160,14 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
 
     /// <summary>Opens a new inbox on the relay with this PC as its first device; returns the PC's token.</summary>
     public async Task<string> OpenInbox(string inbox, string pcDevice, CancellationToken ct = default) =>
-        Text(await Send(HttpMethod.Post, Inbox(inbox), null, Json(new JsonObject { ["device"] = pcDevice, ["kind"] = "pc" }), ct), "token");
+        (await Open(inbox, pcDevice, ct)).Token;
+
+    /// <summary>Opens a new inbox on the relay with this PC as its first device; the PC's token and the inbox's limits.</summary>
+    public async Task<RelayOpened> Open(string inbox, string pcDevice, CancellationToken ct = default)
+    {
+        var r = await Send(HttpMethod.Post, Inbox(inbox), null, Json(new JsonObject { ["device"] = pcDevice, ["kind"] = "pc" }), ct);
+        return new RelayOpened(Text(r, "token"), RelayLimits.From(r));
+    }
 
     /// <summary>A one-time registration code for the QR code (R19).</summary>
     public async Task<(string Code, string Expires)> NewCode(string inbox, string token, CancellationToken ct = default)
@@ -140,7 +176,9 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
         return (Text(r, "code"), OptionalText(r, "expires") ?? "");
     }
 
-    /// <summary>Uploads a sealed object; returns its completion marker.</summary>
+    /// <summary>Uploads a sealed object; returns its completion marker (with "phones" and "limits": see
+    /// <see cref="Phones"/>, <see cref="RelayLimits.From"/>). A refusal of a limit (413, 429, 507) has the limits in its
+    /// <see cref="RelayException.Detail"/>.</summary>
     public async Task<JsonObject> Upload(string inbox, string token, string objectId, byte[] blob, CancellationToken ct = default)
     {
         var content = new ByteArrayContent(blob);
@@ -165,12 +203,21 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
         Array(await Send(HttpMethod.Get, Inbox(inbox, "/objects"), token, null, ct), "objects").Select(o => o as JsonObject ?? throw Unexpected()).ToList();
 
     public async Task<IReadOnlyList<RelayDevice>> Devices(string inbox, string token, CancellationToken ct = default) =>
-        Array(await Send(HttpMethod.Get, Inbox(inbox, "/devices"), token, null, ct), "devices").Select(n =>
+        (await DevicesAndLimits(inbox, token, ct)).Devices;
+
+    /// <summary>The inbox's devices and its limits (null from a relay that does not say them): the PC's look when its dialog
+    /// opens, which writes nothing on the relay.</summary>
+    public async Task<(IReadOnlyList<RelayDevice> Devices, RelayLimits? Limits)> DevicesAndLimits(string inbox, string token, CancellationToken ct = default)
+    {
+        var answer = await Send(HttpMethod.Get, Inbox(inbox, "/devices"), token, null, ct);
+        var devices = Array(answer, "devices").Select(n =>
         {
             var d = n as JsonObject ?? throw Unexpected();
             var revoked = d["revoked"] is JsonValue r && r.TryGetValue<bool>(out var b) ? b : throw Unexpected();
             return new RelayDevice(Text(d, "device"), Text(d, "kind"), OptionalText(d, "added") ?? "", OptionalText(d, "seen") ?? "", revoked);
         }).ToList();
+        return (devices, RelayLimits.From(answer));
+    }
 
     public Task Revoke(string inbox, string token, string device, CancellationToken ct = default) =>
         Send(HttpMethod.Delete, Inbox(inbox, "/devices/" + device), token, null, ct);

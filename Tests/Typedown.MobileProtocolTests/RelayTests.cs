@@ -23,7 +23,11 @@ public class RelayTests
         var keyId = Ids.New(); var key = RandomNumberGenerator.GetBytes(32);
         var ib = Ids.ToText(inbox);
 
-        var pcToken = await relay.OpenInbox(ib, Ids.ToText(pc));
+        var open = await relay.Open(ib, Ids.ToText(pc));
+        var pcToken = open.Token;
+        // The relay says the inbox's limits (2026-12-04): a document's at most what all may hold together.
+        Assert.IsNotNull(open.Limits);
+        Assert.IsTrue(open.Limits.DocumentBytes > 0 && open.Limits.DocumentBytes <= open.Limits.StoredBytes && open.Limits.Days > 0);
         var (code, _) = await relay.NewCode(ib, pcToken);
         var qr = PairingQr.Encode(new JsonObject { ["v"] = 1, ["t"] = "relay", ["name"] = "test", ["url"] = baseUri.ToString(), ["code"] = code,
             ["inbox"] = ib, ["kid"] = Ids.ToText(keyId), ["key"] = System.Buffers.Text.Base64Url.EncodeToString(key) });
@@ -40,6 +44,7 @@ public class RelayTests
         var objectId = Ids.New();
         var blob = ObjectCodec.Seal(ObjectType.Package, inbox, objectId, keyId, key, zip);
         var marker = await relay.Upload(ib, pcToken, Ids.ToText(objectId), blob);
+        Assert.AreEqual(open.Limits, RelayLimits.From(marker), "the upload's answer has the same limits");
 
         using var get = new HttpRequestMessage(HttpMethod.Get, new Uri(baseUri, $"v1/inboxes/{ib}/objects/{Ids.ToText(objectId)}"));
         get.Headers.Authorization = new AuthenticationHeaderValue("Bearer", phoneToken);
@@ -53,7 +58,8 @@ public class RelayTests
         var devices = await relay.Devices(ib, pcToken);
         Assert.AreEqual(2, devices.Count);
         await relay.Revoke(ib, pcToken, Ids.ToText(phone));
-        Assert.IsTrue((await relay.Devices(ib, pcToken)).Single(d => d.Kind == "phone").Revoked);
+        // A removed device is gone from the list (no tombstone, relay since 2026-12-02), not listed as revoked.
+        Assert.IsFalse((await relay.Devices(ib, pcToken)).Any(d => d.Kind == "phone"));
     }
 
     [TestMethod]
