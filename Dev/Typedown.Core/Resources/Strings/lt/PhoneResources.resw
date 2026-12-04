@@ -289,6 +289,153 @@
     <value>Tarpinį serverį valdo Typeleaf – šios programos versija, išleista Microsoft Store; juo galima naudotis nemokamai neviršijant toliau nurodytų ribų.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Tai tik patogumo funkcija: ji gali būti ne visada pasiekiama, o jos patikimumas negarantuojamas. Planuojama galimybė vietoj jos naudoti savo WebDAV saugyklą.</value>
+    <value>Tai tik patogumo funkcija: ji gali būti ne visada pasiekiama, o jos patikimumas negarantuojamas. Vietoj jos galite naudoti savo WebDAV arba S3 saugyklą.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Siunčiama per Typeleaf tarpinį serverį.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Siunčiama per jūsų saugyklą: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Keisti…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Siųsti per savo saugyklą</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Siųskite per savo WebDAV arba S3 saugyklą, o ne per Typeleaf tarpinį serverį. Dokumentai šifruojami šiame kompiuteryje ir laikomi jūsų pasirinktame aplanke, kol juos gauna visi telefonai; telefonai juos skaito iš ten. Niekas neina per Typeleaf serverius, o vienintelės ribos – jūsų saugyklos.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Suderinama su S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresas</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Galinis taškas</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Naudotojo vardas</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Slaptažodis</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Aplankas</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Talpykla</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regionas (tuščias: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Prieigos rakto ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Slaptasis prieigos raktas</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Kelio stiliaus adresai (MinIO; ne Aliyun OSS ar Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonai naudoja kitus prisijungimo duomenis (rekomenduojama: tokius, kurie gali tik skaityti ir rašyti šiame aplanke)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Telefonų naudotojo vardas arba prieigos rakto ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Telefonų slaptažodis arba slaptasis raktas</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Tikrinti ryšį</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Tikrinama…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Prisijungta: į aplanką galima rašyti, iš jo skaityti ir jį peržiūrėti ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Įrašyti ir naudoti</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Atšaukti</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Įveskite adresą, naudotojo vardą ir slaptažodį (o S3 atveju – ir talpyklą).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Šiame aplanke jau yra telefono pašto dėžutė iš kito kompiuterio ar programos. Norėdami ją pakeisti, dar kartą pasirinkite „Įrašyti ir naudoti“: prie jos pridėti telefonai nebegaus dokumentų.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Po šio pakeitimo iki šiol pridėtus telefonus reikės pridėti iš naujo. Norėdami tęsti, dar kartą pasirinkite „Įrašyti ir naudoti“.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Vietoj to naudoti Typeleaf tarpinį serverį</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Saugykla nepriėmė naudotojo vardo ir slaptažodžio (arba prieigos rakto ir slaptojo rakto).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Saugykla neleidžia su šiais prisijungimo duomenimis naudoti šio aplanko ar talpyklos.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Saugykloje nerasta talpykla ar aplankas.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Nepavyksta pasiekti saugyklos. Patikrinkite adresą ir tinklą, tada bandykite dar kartą.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Saugyklos sertifikatas nepriimtas (pasibaigęs, pasirašytas savarankiškai arba skirtas kitam vardui).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Paprastas http leidžiamas tik vietiniame tinkle. Naudokite https adresą.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Tai ne žiniatinklio adresas (jis prasideda https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Talpykla yra kitame regione: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Saugykla atsakė: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Saugyklos aplanke dabar yra kita pašto dėžutė (pradėta iš naujo kitame kompiuteryje ar programoje), todėl čia pridėti telefonai iš jos nebegauna.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Telefone nuskaitykite šį kodą, tada įveskite slaptafrazę. Kode yra jūsų saugyklos prisijungimo duomenys ir pašto dėžutės raktas: jis pasislepia po minutės; nedarykite jo ekrano kopijos ir niekam nesiųskite.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR kodo slaptafrazė (bent 6 simboliai; ją įvesite telefone)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Rodyti QR kodą</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Slaptafrazėje turi būti bent 6 simboliai.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Telefone pirmiausia rankiniu būdu pridėkite savo saugyklą (tą patį adresą, aplanką ir prisijungimo duomenis), tada pasirinkite „Įvesti susiejimo kodą“ ir įrašykite toliau pateiktą kodą. Jis veikia vieną kartą, 10 minučių; neuždarykite šio lango, kol telefonas bus pridėtas.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, pridėtas {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Pašalinus telefoną, tik nebelaukiama, kol jis atsiims dokumentus: jame lieka saugyklos prisijungimo duomenys ir šios pašto dėžutės raktas. Norėdami jį visiškai atjungti, pakeiskite jo naudojamą slaptažodį, tada pasirinkite „Pradėti iš naujo“ ir vėl pridėkite kitus telefonus.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Pradėjus iš naujo, tame pačiame aplanke sukuriama nauja pašto dėžutė su nauju raktu; tada visus telefonus reikia pridėti iš naujo.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Norėdami patvirtinti, dar kartą pasirinkite „Pradėti iš naujo“: tada visus telefonus reikės pridėti iš naujo.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Naudoti savo saugyklą…</value>
   </data>
 </root>

@@ -289,6 +289,153 @@
     <value>Ir-relay jitmexxa minn Typeleaf, verżjoni ta' din l-app ippubblikata fil-Microsoft Store; jista' jintuża b'xejn fil-limiti ta' hawn taħt.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Huwa offrut għall-konvenjenza biss: jista' ma jkunx disponibbli dejjem, u l-affidabbiltà tiegħu mhix garantita. Hemm il-pjan li tkun tista' tuża l-ħażna WebDAV tiegħek minflok.</value>
+    <value>Huwa offrut għall-konvenjenza biss: jista' ma jkunx disponibbli dejjem, u l-affidabbiltà tiegħu mhix garantita. Tista' tuża l-ħażna WebDAV jew S3 tiegħek minflok.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Mibgħut permezz tar-relay ta' Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Mibgħut permezz tal-ħażna tiegħek: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Ibdel…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Ibgħat permezz tal-ħażna tiegħek</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Ibgħat permezz tal-ħażna WebDAV jew S3 tiegħek minflok ir-relay ta' Typeleaf. Id-dokumenti jiġu kriptati fuq dan il-PC u jinżammu fil-folder li tagħżel sakemm kull mowbajl ikollu kopja; il-mowbajls jaqrawhom minn hemm. Xejn ma jgħaddi mis-servers ta' Typeleaf, u m'hemmx limiti għajr dawk tal-ħażna tiegħek.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Kompatibbli ma' S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Indirizz</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Punt tat-tmiem</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Isem tal-utent</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Barmil</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Reġjun (vojt: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID taċ-ċavetta tal-aċċess</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Ċavetta sigrieta tal-aċċess</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Indirizzi fl-istil tal-mogħdija (MinIO; mhux għal Aliyun OSS jew Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Il-mowbajls jużaw kredenzjali oħra (rakkomandat: li jistgħu jaqraw u jiktbu biss f'dan il-folder)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Isem tal-utent jew ID taċ-ċavetta tal-aċċess tal-mowbajls</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Password jew ċavetta sigrieta tal-mowbajls</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Ittestja l-konnessjoni</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Qed jittestja…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Konness: il-folder jista' jinkiteb, jinqara u jiġi elenkat ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Issejvja u uża</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Ikkanċella</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Imla l-indirizz, l-isem tal-utent u l-password (u l-barmil għal S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Dan il-folder diġà fih inbox tal-mowbajl, minn PC jew app oħra. Agħżel Issejvja u uża għal darb'oħra biex tissostitwiha: il-mowbajls miżjuda magħha jieqfu jirċievu.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Il-mowbajls miżjuda s'issa jridu jiżdiedu mill-ġdid wara din il-bidla. Agħżel Issejvja u uża għal darb'oħra biex tkompli.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Uża r-relay ta' Typeleaf minflok</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Il-ħażna ma aċċettatx l-isem tal-utent u l-password (jew iċ-ċavetta tal-aċċess u ċ-ċavetta sigrieta).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Il-ħażna ma tħallix lil dawn il-kredenzjali jużaw dan il-folder jew barmil.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Il-barmil jew il-folder ma nstabx fuq il-ħażna.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Il-ħażna ma tistax tintlaħaq. Iċċekkja l-indirizz u n-netwerk, u erġa' pprova.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Iċ-ċertifikat tal-ħażna ma ġiex aċċettat (skadut, iffirmat minnu nnifsu jew għal isem ieħor).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>L-http sempliċi huwa permess biss fuq in-netwerk lokali. Uża indirizz https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Dak mhuwiex indirizz tal-web (jibda b'https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Il-barmil jinsab f'reġjun ieħor: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Il-ħażna wieġbet: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Il-folder tal-ħażna issa fih inbox oħra (mibdija mill-ġdid minn PC jew app oħra), għalhekk il-mowbajls miżjuda hawn ma jibqgħux jirċievu minnha.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Fuq il-mowbajl, skennja dan il-kodiċi, imbagħad ikteb il-passphrase. Il-kodiċi fih il-kredenzjali tal-ħażna tiegħek u ċ-ċavetta tal-inbox: jinħeba wara minuta; tiħux screenshot tiegħu u taqsmux ma' ħaddieħor.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Passphrase tal-kodiċi QR (mill-inqas 6 karattri; tiktibha fuq il-mowbajl)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Uri l-kodiċi QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Il-passphrase trid ikollha mill-inqas 6 karattri.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Fuq il-mowbajl, l-ewwel żid il-ħażna tiegħek manwalment (l-istess indirizz, folder u kredenzjali), imbagħad agħżel Daħħal il-kodiċi tat-tqabbil u ikteb il-kodiċi hawn taħt. Jaħdem darba biss, għal 10 minuti; żomm din it-tieqa miftuħa sakemm il-mowbajl jiżdied.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, miżjud {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Meta tneħħi mowbajl, sempliċement tieqaf tistennieh: huwa jibqa' jżomm il-kredenzjali tal-ħażna u ċ-ċavetta ta' din l-inbox. Biex taqtgħu għal kollox, ibdel il-password li juża, imbagħad Ibda mill-ġdid u erġa' żid il-mowbajls l-oħra.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Ibda mill-ġdid toħloq inbox ġdida fl-istess folder, b'ċavetta ġdida; imbagħad kull mowbajl irid jiżdied mill-ġdid.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Agħżel Ibda mill-ġdid għal darb'oħra biex tikkonferma: imbagħad kull mowbajl irid jiżdied mill-ġdid.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Uża l-ħażna tiegħi…</value>
   </data>
 </root>

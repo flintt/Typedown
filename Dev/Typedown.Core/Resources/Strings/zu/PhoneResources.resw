@@ -289,6 +289,153 @@
     <value>Iseva edlulisayo iphethwe yi-Typeleaf, inguqulo yalolu hlelo lokusebenza eshicilelwe ku-Microsoft Store; ungayisebenzisa mahhala ngaphakathi kwemikhawulo engezansi.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Inikezwa nje ukwenza izinto zibe lula: kungenzeka ingatholakali ngaso sonke isikhathi, futhi ukuthembeka kwayo akuqinisekisiwe. Kuhlelwe ukuthi ukwazi ukusebenzisa isitoreji sakho se-WebDAV esikhundleni salokho.</value>
+    <value>Inikezwa nje ukwenza izinto zibe lula: kungenzeka ingatholakali ngaso sonke isikhathi, futhi ukuthembeka kwayo akuqinisekisiwe. Ungasebenzisa isitoreji sakho se-WebDAV noma se-S3 esikhundleni salokho.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Kuthunyelwe ngeseva edlulisayo ye-Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Kuthunyelwe ngesitoreji sakho: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Shintsha…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Thumela ngesitoreji sakho</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Thumela ngesitoreji sakho se-WebDAV noma se-S3 esikhundleni seseva edlulisayo ye-Typeleaf. Amadokhumenti abethelwa kule PC futhi agcinwa kufolda oyikhethayo kuze kube yilapho yonke ifoni isiwatholile; amafoni awafunda khona. Akukho okudlula kumaseva e-Typeleaf, futhi ayikho imikhawulo ngaphandle kweyesitoreji sakho.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, i-NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Ehambisana ne-S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Ikheli</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Iphoyinti lokugcina (endpoint)</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Igama lomsebenzisi</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Iphasiwedi</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Ifolda</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Ibhakede (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Isifunda (akunalutho: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>I-ID yokhiye wokufinyelela</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Ukhiye oyimfihlo wokufinyelela</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Amakheli esitayela sendlela (MinIO; hhayi okwe-Aliyun OSS noma i-Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Amafoni asebenzisa eminye imininingwane yokungena (kunconywa: ekwazi kuphela ukufunda nokubhala kule folda)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Igama lomsebenzisi lamafoni noma i-ID yokhiye wokufinyelela</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Iphasiwedi yamafoni noma ukhiye oyimfihlo</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Hlola ukuxhumana</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Iyahlola…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Kuxhunyiwe: ifolda ingabhalwa, ifundwe futhi ibalwe ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Londoloza futhi usebenzise</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Khansela</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Gcwalisa ikheli, igama lomsebenzisi nephasiwedi (nebhakede ye-S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Le folda isivele inebhokisi lokungenayo lamafoni, elivela kwenye i-PC noma i-app. Khetha u-Londoloza futhi usebenzise futhi ukuze ulithathele indawo: amafoni afakwe kulo ayeka ukwamukela.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Amafoni afakwe kuze kube manje kumele afakwe kabusha ngemuva kwalolu shintsho. Khetha u-Londoloza futhi usebenzise futhi ukuze uqhubeke.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Sebenzisa iseva edlulisayo ye-Typeleaf esikhundleni salokho</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Isitoreji asilamukelanga igama lomsebenzisi nephasiwedi (noma ukhiye wokufinyelela nemfihlo).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Isitoreji asiyivumeli le mininingwane yokungena ukuthi isebenzise le folda noma leli bhakede.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Ibhakede noma ifolda ayitholakalanga esitorejini.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Isitoreji asifinyeleleki. Hlola ikheli nenethiwekhi, bese uzama futhi.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Isitifiketi sesitoreji asamukelwanga (siphelelwe yisikhathi, sizisayinile noma sesinye igama).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>I-http engabethelwe ivunyelwe kuphela kunethiwekhi yasendaweni. Sebenzisa ikheli le-https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Lelo akulona ikheli lewebhu (liqala ngo-https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Ibhakede likwesinye isifunda: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Isitoreji siphendule: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Ifolda yesitoreji manje inelinye ibhokisi lokungenayo (kuqalwe kabusha kwenye i-PC noma i-app), ngakho amafoni afakwe lapha akusamukeli kulo.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Efonini, skena le khodi, bese uthayipha umusho wokungena. Ikhodi iqukethe imininingwane yokungena yesitoreji sakho nokhiye webhokisi lokungenayo: iyafihlwa ngemuva komzuzu; ungayithathi isithombe-skrini noma uyabelane ngayo.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Umusho wokungena wekhodi ye-QR (okungenani izinhlamvu ezi-6; uwuthayipha efonini)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Bonisa ikhodi ye-QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Umusho wokungena udinga okungenani izinhlamvu ezi-6.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Efonini, qala ufake isitoreji sakho ngesandla (ikheli elifanayo, ifolda nemininingwane yokungena), bese ukhetha Faka ikhodi yokubhanqa bese uthayipha ikhodi engezansi. Isebenza kanye, imizuzu eyi-10; gcina leli windi livuliwe kuze kufakwe ifoni.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ifakwe {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Ukususa ifoni kumane kuyeke ukuyilinda: isenayo imininingwane yokungena yesitoreji nokhiye waleli bhokisi lokungenayo. Ukuze uyivimbe, shintsha iphasiwedi eyisebenzisayo, bese u-Qala kabusha futhi uphinde ufake amanye amafoni.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Qala kabusha kwenza ibhokisi lokungenayo elisha kufolda efanayo, elinokhiye omusha; bese yonke ifoni kumele ifakwe kabusha.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Khetha u-Qala kabusha futhi ukuze uqinisekise: bese yonke ifoni kumele ifakwe kabusha.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Sebenzisa isitoreji sami…</value>
   </data>
 </root>

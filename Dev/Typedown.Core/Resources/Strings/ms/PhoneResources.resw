@@ -289,6 +289,153 @@
     <value>Geganti dikendalikan oleh Typeleaf, satu versi aplikasi ini yang diterbitkan di Microsoft Store; ia percuma digunakan dalam had di bawah.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Ia disediakan sebagai kemudahan sahaja: ia mungkin tidak sentiasa tersedia, dan kebolehpercayaannya tidak dijamin. Penggunaan storan WebDAV anda sendiri sebagai ganti sedang dirancang.</value>
+    <value>Ia disediakan sebagai kemudahan sahaja: ia mungkin tidak sentiasa tersedia, dan kebolehpercayaannya tidak dijamin. Anda boleh menggunakan storan WebDAV atau S3 anda sendiri sebagai ganti.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Dihantar melalui geganti Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Dihantar melalui storan anda: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Tukar…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Hantar melalui storan anda sendiri</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Hantar melalui storan WebDAV atau S3 anda sendiri dan bukan melalui geganti Typeleaf. Dokumen disulitkan pada PC ini dan disimpan dalam folder yang anda pilih sehingga setiap telefon menerimanya; telefon membacanya dari situ. Tiada apa-apa yang melalui pelayan Typeleaf, dan tiada had selain had storan anda sendiri.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Serasi S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Alamat</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Titik akhir</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nama pengguna</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Kata laluan</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Baldi</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Rantau (kosong: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID kunci akses</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Kunci akses rahsia</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Alamat gaya laluan (MinIO; bukan untuk Aliyun OSS atau Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefon menggunakan bukti kelayakan lain (disyorkan: yang hanya boleh membaca dan menulis folder ini)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nama pengguna atau ID kunci akses telefon</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Kata laluan atau kunci rahsia telefon</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Uji sambungan</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Menguji…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Bersambung: folder boleh ditulis, dibaca dan disenaraikan ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Simpan dan guna</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Isikan alamat, nama pengguna dan kata laluan (serta baldi untuk S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Folder ini sudah mengandungi peti masuk telefon, daripada PC atau apl lain. Pilih Simpan dan guna sekali lagi untuk menggantikannya: telefon yang ditambah padanya berhenti menerima.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Telefon yang telah ditambah perlu ditambah semula selepas perubahan ini. Pilih Simpan dan guna sekali lagi untuk meneruskan.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Gunakan geganti Typeleaf sebagai ganti</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Storan tidak menerima nama pengguna dan kata laluan (atau kunci akses dan kunci rahsia).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Storan tidak membenarkan bukti kelayakan ini menggunakan folder atau baldi ini.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Baldi atau folder tidak ditemui pada storan.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Storan tidak dapat dicapai. Semak alamat dan rangkaian, kemudian cuba lagi.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Sijil storan tidak diterima (tamat tempoh, ditandatangani sendiri atau untuk nama lain).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http biasa hanya dibenarkan pada rangkaian setempat. Gunakan alamat https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Itu bukan alamat web (ia bermula dengan https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Baldi berada di rantau lain: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Storan menjawab: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Folder storan kini mengandungi peti masuk lain (dimulakan semula daripada PC atau apl lain), jadi telefon yang ditambah di sini tidak lagi menerima daripadanya.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Pada telefon, imbas kod ini, kemudian taip frasa laluan. Kod ini mengandungi bukti kelayakan storan anda dan kunci peti masuk: ia disembunyikan selepas seminit; jangan ambil tangkapan skrin atau kongsikannya.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Frasa laluan kod QR (sekurang-kurangnya 6 aksara; anda menaipnya pada telefon)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Tunjukkan kod QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Frasa laluan memerlukan sekurang-kurangnya 6 aksara.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Pada telefon, tambah storan anda secara manual dahulu (alamat, folder dan bukti kelayakan yang sama), kemudian pilih Masukkan kod pasangan dan taip kod di bawah. Kod ini berfungsi sekali sahaja, selama 10 minit; biarkan tetingkap ini terbuka sehingga telefon ditambah.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ditambah {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Mengalih keluar telefon hanya berhenti menunggunya: telefon itu masih menyimpan bukti kelayakan storan dan kunci peti masuk ini. Untuk memutuskannya, tukar kata laluan yang digunakannya, kemudian Mula semula dan tambah semula telefon yang lain.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Mula semula membuat peti masuk baharu dalam folder yang sama, dengan kunci baharu; selepas itu setiap telefon perlu ditambah semula.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Pilih Mula semula sekali lagi untuk mengesahkan: selepas itu setiap telefon perlu ditambah semula.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Gunakan storan saya sendiri…</value>
   </data>
 </root>

@@ -289,6 +289,153 @@
     <value>Välityspalvelinta ylläpitää Typeleaf, tämän sovelluksen Microsoft Storessa julkaistu versio; sen käyttö on maksutonta alla olevissa rajoissa.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Sitä tarjotaan vain käytön helpottamiseksi: se ei välttämättä ole aina käytettävissä, eikä sen luotettavuutta taata. Suunnitteilla on mahdollisuus käyttää sen sijaan omaa WebDAV-tallennustilaa.</value>
+    <value>Sitä tarjotaan vain käytön helpottamiseksi: se ei välttämättä ole aina käytettävissä, eikä sen luotettavuutta taata. Voit käyttää sen sijaan omaa WebDAV- tai S3-tallennustilaasi.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Lähetetty Typeleafin välityspalvelimen kautta.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Lähetetty oman tallennustilasi kautta: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Muuta…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Lähetä oman tallennustilan kautta</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Lähetä oman WebDAV- tai S3-tallennustilasi kautta Typeleafin välityspalvelimen sijaan. Asiakirjat salataan tällä tietokoneella ja säilytetään valitsemassasi kansiossa, kunnes jokainen puhelin on saanut ne; puhelimet lukevat ne sieltä. Mikään ei kulje Typeleafin palvelimien kautta, eikä rajoja ole muita kuin tallennustilasi omat.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-yhteensopiva (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Osoite</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Päätepiste</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Käyttäjänimi</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Salasana</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Kansio</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Säilö</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Alue (tyhjä: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Käyttöavaimen tunnus</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Salainen käyttöavain</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Polkumuotoiset osoitteet (MinIO; ei Aliyun OSS:lle eikä Tencent COS:lle)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Puhelimet käyttävät muita tunnuksia (suositus: tunnukset, joilla voi vain lukea tätä kansiota ja kirjoittaa siihen)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Puhelinten käyttäjänimi tai käyttöavaimen tunnus</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Puhelinten salasana tai salainen avain</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testaa yhteys</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testataan…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Yhdistetty: kansioon voi kirjoittaa, sitä voi lukea ja sen sisällön voi luetella ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Tallenna ja käytä</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Täytä osoite, käyttäjänimi ja salasana (sekä S3:lle säilö).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Tässä kansiossa on jo puhelinten saapuneiden kansio toiselta tietokoneelta tai sovellukselta. Korvaa se valitsemalla Tallenna ja käytä uudelleen: siihen lisätyt puhelimet lakkaavat vastaanottamasta.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Tähän mennessä lisätyt puhelimet on lisättävä uudelleen tämän muutoksen jälkeen. Jatka valitsemalla Tallenna ja käytä uudelleen.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Käytä sen sijaan Typeleafin välityspalvelinta</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Tallennustila ei hyväksynyt käyttäjänimeä ja salasanaa (tai käyttöavainta ja salaisuutta).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Tallennustila ei salli näiden tunnusten käyttää tätä kansiota tai säilöä.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Säilöä tai kansiota ei löytynyt tallennustilasta.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Tallennustilaan ei saada yhteyttä. Tarkista osoite ja verkko ja yritä uudelleen.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Tallennustilan varmennetta ei hyväksytty (vanhentunut, itse allekirjoitettu tai eri nimelle).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Salaamaton http on sallittu vain lähiverkossa. Käytä https-osoitetta.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Tämä ei ole verkko-osoite (se alkaa https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Säilö on eri alueella: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Tallennustila vastasi: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Tallennustilan kansiossa on nyt toinen saapuneiden kansio (aloitettu alusta toiselta tietokoneelta tai sovellukselta), joten täällä lisätyt puhelimet eivät enää vastaanota siitä.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Skannaa tämä koodi puhelimella ja kirjoita sitten tunnuslause. Koodi sisältää tallennustilasi tunnukset ja saapuneiden kansion avaimen: se piilotetaan minuutin kuluttua. Älä ota siitä kuvakaappausta äläkä jaa sitä.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR-koodin tunnuslause (vähintään 6 merkkiä; kirjoitat sen puhelimeen)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Näytä QR-koodi</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Tunnuslauseessa on oltava vähintään 6 merkkiä.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Lisää puhelimessa ensin tallennustilasi käsin (sama osoite, kansio ja tunnukset), valitse sitten Syötä pariliitoskoodi ja kirjoita alla oleva koodi. Se toimii kerran 10 minuutin ajan. Pidä tämä ikkuna auki, kunnes puhelin on lisätty.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, lisätty {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Puhelimen poistaminen vain lopettaa sen odottamisen: sille jäävät tallennustilan tunnukset ja tämän saapuneiden kansion avain. Katkaise sen pääsy vaihtamalla sen käyttämä salasana, valitse sitten Aloita alusta ja lisää muut puhelimet uudelleen.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Aloita alusta luo samaan kansioon uuden saapuneiden kansion uudella avaimella; sen jälkeen kaikki puhelimet on lisättävä uudelleen.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Vahvista valitsemalla Aloita alusta uudelleen: sen jälkeen kaikki puhelimet on lisättävä uudelleen.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Käytä omaa tallennustilaa…</value>
   </data>
 </root>

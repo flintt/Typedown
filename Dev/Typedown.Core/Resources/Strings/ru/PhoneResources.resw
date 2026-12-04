@@ -289,6 +289,153 @@
     <value>Ретранслятор обслуживает Typeleaf — версия этого приложения, опубликованная в Microsoft Store. В пределах указанных ниже ограничений им можно пользоваться бесплатно.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Функция предоставляется исключительно для удобства: она может быть доступна не всегда, и её надёжность не гарантируется. Планируется возможность использовать вместо неё собственное хранилище WebDAV.</value>
+    <value>Функция предоставляется исключительно для удобства: она может быть доступна не всегда, и её надёжность не гарантируется. Вместо неё можно использовать собственное хранилище WebDAV или S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Отправлено через ретранслятор Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Отправлено через ваше хранилище: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Изменить…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Отправка через собственное хранилище</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Отправляйте через собственное хранилище WebDAV или S3 вместо ретранслятора Typeleaf. Документы шифруются на этом компьютере и хранятся в выбранной папке, пока их не получит каждый телефон; телефоны читают их оттуда. Ничего не проходит через серверы Typeleaf, а ограничения есть только у вашего хранилища.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Совместимое с S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Конечная точка</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Имя пользователя</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Бакет</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Регион (пусто: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Идентификатор ключа доступа</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Секретный ключ доступа</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Адреса в стиле пути (MinIO; не для Aliyun OSS и Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Телефоны используют другие учётные данные (рекомендуется: те, что могут только читать и записывать эту папку)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Имя пользователя или идентификатор ключа доступа для телефонов</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Пароль или секретный ключ для телефонов</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Проверить подключение</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Проверка…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Подключено: в папку можно записывать, читать её и просматривать содержимое ({0} мс).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Сохранить и использовать</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Укажите адрес, имя пользователя и пароль (а для S3 — ещё и бакет).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>В этой папке уже есть почтовый ящик для телефонов от другого компьютера или приложения. Нажмите «Сохранить и использовать» ещё раз, чтобы заменить его: добавленные к нему телефоны перестанут получать документы.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>После этого изменения добавленные ранее телефоны нужно будет добавить снова. Нажмите «Сохранить и использовать» ещё раз, чтобы продолжить.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Использовать ретранслятор Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Хранилище не приняло имя пользователя и пароль (или ключ доступа и секретный ключ).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Хранилище не разрешает этим учётным данным использовать эту папку или бакет.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Бакет или папка не найдены в хранилище.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Хранилище недоступно. Проверьте адрес и сеть и повторите попытку.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Сертификат хранилища не принят (истёк, самоподписанный или выдан для другого имени).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Обычный http разрешён только в локальной сети. Используйте адрес https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Это не веб-адрес (он начинается с https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Бакет находится в другом регионе: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Хранилище ответило: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>В папке хранилища теперь другой почтовый ящик (начатый заново с другого компьютера или приложения), поэтому добавленные здесь телефоны больше не получают из него документы.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>На телефоне отсканируйте этот код, затем введите парольную фразу. Код содержит учётные данные вашего хранилища и ключ почтового ящика: через минуту он скроется; не делайте его снимок экрана и никому не передавайте.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Парольная фраза для QR-кода (не менее 6 символов; её нужно ввести на телефоне)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Показать QR-код</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Парольная фраза должна содержать не менее 6 символов.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>На телефоне сначала добавьте своё хранилище вручную (тот же адрес, папка и учётные данные), затем выберите «Ввести код сопряжения» и введите код ниже. Он действует один раз в течение 10 минут; не закрывайте это окно, пока телефон не будет добавлен.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, добавлен {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Удаление телефона лишь прекращает ожидание его: у него остаются учётные данные хранилища и ключ этого почтового ящика. Чтобы отключить его, смените пароль, который он использует, затем нажмите «Начать заново» и снова добавьте остальные телефоны.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«Начать заново» создаёт в той же папке новый почтовый ящик с новым ключом; после этого каждый телефон нужно добавить снова.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Нажмите «Начать заново» ещё раз для подтверждения: после этого каждый телефон нужно добавить снова.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Использовать своё хранилище…</value>
   </data>
 </root>

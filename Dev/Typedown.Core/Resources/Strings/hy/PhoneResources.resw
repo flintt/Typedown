@@ -289,6 +289,153 @@
     <value>Միջնորդ սերվերը սպասարկում է Typeleaf-ը՝ այս հավելվածի տարբերակը, որը հրապարակված է Microsoft Store-ում, և ստորև նշված սահմաններում այն անվճար է։</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Այն առաջարկվում է միայն հարմարության համար՝ կարող է միշտ հասանելի չլինել, և դրա հուսալիությունը երաշխավորված չէ։ Նախատեսվում է դրա փոխարեն ձեր սեփական WebDAV պահոցն օգտագործելու հնարավորություն։</value>
+    <value>Այն առաջարկվում է միայն հարմարության համար՝ կարող է միշտ հասանելի չլինել, և դրա հուսալիությունը երաշխավորված չէ։ Դրա փոխարեն կարող եք օգտագործել ձեր սեփական WebDAV կամ S3 պահոցը։</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Ուղարկվել է Typeleaf-ի միջնորդ սերվերի միջոցով։</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Ուղարկվել է ձեր պահոցի միջոցով՝ {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Փոխել…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Ուղարկել ձեր սեփական պահոցի միջոցով</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Ուղարկեք ձեր սեփական WebDAV կամ S3 պահոցի միջոցով՝ Typeleaf-ի միջնորդ սերվերի փոխարեն։ Փաստաթղթերը գաղտնագրվում են այս համակարգչում և պահվում ձեր ընտրած թղթապանակում, մինչև բոլոր հեռախոսները ստանան դրանք․ հեռախոսները դրանք կարդում են այնտեղից։ Ոչինչ չի անցնում Typeleaf-ի սերվերներով, և սահմանափակումները միայն ձեր պահոցինն են։</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-համատեղելի (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Հասցե</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Վերջնակետ</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Օգտանուն</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Գաղտնաբառ</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Թղթապանակ</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Բաքեթ</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Տարածաշրջան (դատարկ՝ us-east-1; Cloudflare R2՝ auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Մուտքի բանալու ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Գաղտնի մուտքի բանալի</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Ուղու ոճի հասցեներ (MinIO; ոչ Aliyun OSS-ի կամ Tencent COS-ի համար)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Հեռախոսներն օգտագործում են այլ մուտքի տվյալներ (խորհուրդ է տրվում՝ այնպիսիք, որոնք կարող են միայն կարդալ և գրել այս թղթապանակում)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Հեռախոսների օգտանունը կամ մուտքի բանալու ID-ն</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Հեռախոսների գաղտնաբառը կամ գաղտնի բանալին</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Ստուգել կապը</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Ստուգվում է…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Միացված է․ թղթապանակում կարելի է գրել, կարդալ և ցուցակագրել ({0} մվ)։</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Պահպանել և օգտագործել</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Չեղարկել</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Լրացրեք հասցեն, օգտանունը և գաղտնաբառը (իսկ S3-ի համար՝ նաև բաքեթը)։</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Այս թղթապանակում արդեն կա հեռախոսների փոստարկղ՝ այլ համակարգչից կամ հավելվածից։ Այն փոխարինելու համար նորից ընտրեք «Պահպանել և օգտագործել»․ դրան ավելացված հեռախոսներն այլևս չեն ստանա։</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Այս փոփոխությունից հետո մինչ այժմ ավելացված հեռախոսները պետք է նորից ավելացվեն։ Շարունակելու համար նորից ընտրեք «Պահպանել և օգտագործել»։</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Փոխարենը օգտագործել Typeleaf-ի միջնորդ սերվերը</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Պահոցը չընդունեց օգտանունը և գաղտնաբառը (կամ մուտքի բանալին և գաղտնի բանալին)։</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Պահոցը թույլ չի տալիս այս մուտքի տվյալներով օգտագործել այս թղթապանակը կամ բաքեթը։</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Բաքեթը կամ թղթապանակը չգտնվեց պահոցում։</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Պահոցը հասանելի չէ։ Ստուգեք հասցեն և ցանցը, ապա նորից փորձեք։</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Պահոցի վկայագիրը չընդունվեց (ժամկետանց է, ինքնաստորագրված է կամ այլ անվան համար է)։</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Պարզ http-ն թույլատրված է միայն տեղային ցանցում։ Օգտագործեք https հասցե։</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Սա վեբ հասցե չէ (այն սկսվում է https://-ով)։</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Բաքեթն այլ տարածաշրջանում է՝ {0}։</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Պահոցը պատասխանեց՝ {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Պահոցի թղթապանակում այժմ այլ փոստարկղ է (նորից սկսված այլ համակարգչից կամ հավելվածից), ուստի այստեղ ավելացված հեռախոսներն այլևս դրանից չեն ստանում։</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Հեռախոսում սկանավորեք այս կոդը, ապա մուտքագրեք գաղտնափրազը։ Կոդը պարունակում է ձեր պահոցի մուտքի տվյալները և փոստարկղի բանալին․ այն թաքնվում է մեկ րոպե անց․ մի՛ արեք դրա սքրինշոթ և մի՛ կիսվեք դրանով։</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR կոդի գաղտնափրազ (առնվազն 6 նիշ․ այն մուտքագրում եք հեռախոսում)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Ցույց տալ QR կոդը</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Գաղտնափրազը պետք է ունենա առնվազն 6 նիշ։</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Հեռախոսում նախ ձեռքով ավելացրեք ձեր պահոցը (նույն հասցեն, թղթապանակը և մուտքի տվյալները), ապա ընտրեք «Մուտքագրել զուգակցման կոդը» և մուտքագրեք ստորև նշված կոդը։ Այն գործում է մեկ անգամ, 10 րոպե․ այս պատուհանը բաց պահեք, մինչև հեռախոսն ավելացվի։</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ավելացվել է {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Հեռախոսը հեռացնելիս պարզապես դադարում ենք սպասել դրան․ այն պահպանում է պահոցի մուտքի տվյալները և այս փոստարկղի բանալին։ Այն ամբողջովին անջատելու համար փոխեք նրա օգտագործած գաղտնաբառը, ապա ընտրեք «Սկսել նորից» և նորից ավելացրեք մյուս հեռախոսները։</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«Սկսել նորից»-ը նույն թղթապանակում նոր փոստարկղ է ստեղծում՝ նոր բանալիով․ դրանից հետո բոլոր հեռախոսները պետք է նորից ավելացվեն։</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Հաստատելու համար նորից ընտրեք «Սկսել նորից»․ դրանից հետո բոլոր հեռախոսները պետք է նորից ավելացվեն։</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Օգտագործել իմ սեփական պահոցը…</value>
   </data>
 </root>

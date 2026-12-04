@@ -289,6 +289,153 @@
     <value>Il relay è gestito da Typeleaf, una versione di questa app pubblicata nel Microsoft Store; è gratuito entro i limiti indicati sotto.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>È offerto solo per comodità: potrebbe non essere sempre disponibile e la sua affidabilità non è garantita. È previsto che tu possa usare in alternativa il tuo spazio di archiviazione WebDAV.</value>
+    <value>È offerto solo per comodità: potrebbe non essere sempre disponibile e la sua affidabilità non è garantita. In alternativa puoi usare il tuo spazio di archiviazione WebDAV o S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Inviato tramite il relay di Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Inviato tramite il tuo spazio di archiviazione: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Cambia…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Invia tramite il tuo spazio di archiviazione</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Invia tramite il tuo spazio di archiviazione WebDAV o S3 invece che tramite il relay di Typeleaf. I documenti sono cifrati su questo PC e restano nella cartella che scegli finché tutti i telefoni non li hanno ricevuti; i telefoni li leggono da lì. Niente passa dai server di Typeleaf e non ci sono limiti oltre a quelli del tuo spazio di archiviazione.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, un NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Compatibile S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Indirizzo</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Endpoint</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nome utente</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Cartella</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regione (vuoto: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID chiave di accesso</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Chiave di accesso segreta</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Indirizzi in stile percorso (MinIO; non per Aliyun OSS o Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>I telefoni usano altre credenziali (consigliato: credenziali che possono solo leggere e scrivere questa cartella)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nome utente o ID chiave di accesso dei telefoni</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Password o chiave segreta dei telefoni</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Prova connessione</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Prova in corso…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Connesso: nella cartella si può scrivere, leggere ed elencare ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Salva e usa</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Compila indirizzo, nome utente e password (e il bucket per S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Questa cartella contiene già una casella per i telefoni, di un altro PC o di un'altra app. Scegli di nuovo «Salva e usa» per sostituirla: i telefoni aggiunti a essa smetteranno di ricevere.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Dopo questa modifica i telefoni aggiunti finora andranno aggiunti di nuovo. Scegli di nuovo «Salva e usa» per continuare.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Usa invece il relay di Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Lo spazio di archiviazione non ha accettato nome utente e password (o chiave di accesso e chiave segreta).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Lo spazio di archiviazione non consente a queste credenziali di usare questa cartella o questo bucket.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Il bucket o la cartella non è stato trovato nello spazio di archiviazione.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Lo spazio di archiviazione non è raggiungibile. Controlla l'indirizzo e la rete e riprova.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Il certificato dello spazio di archiviazione non è stato accettato (scaduto, autofirmato o per un altro nome).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Il semplice http è consentito solo sulla rete locale. Usa un indirizzo https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Non è un indirizzo web (inizia con https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Il bucket si trova in un'altra regione: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Lo spazio di archiviazione ha risposto: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>La cartella dello spazio di archiviazione ora contiene un'altra casella (ricominciata da un altro PC o da un'altra app), quindi i telefoni aggiunti qui non ricevono più da essa.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Sul telefono scansiona questo codice, poi digita la passphrase. Il codice contiene le credenziali del tuo spazio di archiviazione e la chiave della casella: si nasconde dopo un minuto; non farne uno screenshot e non condividerlo.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Passphrase del codice QR (almeno 6 caratteri; la digiti sul telefono)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Mostra codice QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>La passphrase deve avere almeno 6 caratteri.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Sul telefono aggiungi prima a mano il tuo spazio di archiviazione (stesso indirizzo, stessa cartella e stesse credenziali), poi scegli «Inserisci codice di abbinamento» e digita il codice qui sotto. Vale una volta, per 10 minuti; tieni aperta questa finestra finché il telefono non è aggiunto.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, aggiunto {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Rimuovere un telefono smette solo di aspettarlo: conserva le credenziali dello spazio di archiviazione e la chiave di questa casella. Per escluderlo, cambia la password che usa, poi scegli «Ricomincia» e aggiungi di nuovo gli altri telefoni.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«Ricomincia» crea una nuova casella nella stessa cartella, con una nuova chiave; poi ogni telefono andrà aggiunto di nuovo.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Scegli di nuovo «Ricomincia» per confermare: poi ogni telefono andrà aggiunto di nuovo.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Usa il mio spazio di archiviazione…</value>
   </data>
 </root>

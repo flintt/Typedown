@@ -289,6 +289,153 @@
     <value>O servidor de retransmissão é gerido pela Typeleaf, uma versão desta aplicação publicada na Microsoft Store; a sua utilização é gratuita dentro dos limites abaixo.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>É disponibilizado apenas por conveniência: pode nem sempre estar disponível e a sua fiabilidade não é garantida. Está prevista a possibilidade de utilizar, em alternativa, o seu próprio armazenamento WebDAV.</value>
+    <value>É disponibilizado apenas por conveniência: pode nem sempre estar disponível e a sua fiabilidade não é garantida. Em alternativa, pode usar o seu próprio armazenamento WebDAV ou S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Enviado através do servidor de retransmissão do Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Enviado através do seu armazenamento: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Alterar…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Enviar através do seu próprio armazenamento</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Envie através do seu próprio armazenamento WebDAV ou S3 em vez do servidor de retransmissão do Typeleaf. Os documentos são cifrados neste PC e guardados na pasta que escolher até todos os telemóveis os terem; os telemóveis leem-nos a partir daí. Nada passa pelos servidores do Typeleaf, e os únicos limites são os do seu armazenamento.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, um NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Compatível com S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Endereço</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Ponto final</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nome de utilizador</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Palavra-passe</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Pasta</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Região (vazio: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID da chave de acesso</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Chave de acesso secreta</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Endereços no estilo de caminho (MinIO; não para Aliyun OSS nem Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Os telemóveis usam outras credenciais (recomendado: credenciais que só possam ler e escrever nesta pasta)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nome de utilizador ou ID da chave de acesso dos telemóveis</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Palavra-passe ou chave secreta dos telemóveis</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testar ligação</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>A testar…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Ligado: é possível escrever, ler e listar a pasta ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Guardar e usar</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Preencha o endereço, o nome de utilizador e a palavra-passe (e o bucket, para S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Esta pasta já contém uma caixa de entrada de telemóveis, de outro PC ou aplicação. Escolha «Guardar e usar» novamente para a substituir: os telemóveis adicionados a ela deixam de receber.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Os telemóveis adicionados até agora terão de ser adicionados novamente após esta alteração. Escolha «Guardar e usar» novamente para continuar.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Usar antes o servidor de retransmissão do Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>O armazenamento não aceitou o nome de utilizador e a palavra-passe (ou a chave de acesso e o segredo).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>O armazenamento não permite que estas credenciais usem esta pasta ou bucket.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>O bucket ou a pasta não foi encontrado no armazenamento.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Não é possível aceder ao armazenamento. Verifique o endereço e a rede e tente novamente.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>O certificado do armazenamento não foi aceite (expirado, autoassinado ou para outro nome).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>O http simples só é permitido na rede local. Use um endereço https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Isso não é um endereço web (começa por https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>O bucket está noutra região: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>O armazenamento respondeu: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>A pasta do armazenamento contém agora outra caixa de entrada (recomeçada a partir de outro PC ou aplicação), por isso os telemóveis adicionados aqui deixaram de receber dela.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>No telemóvel, leia este código e depois escreva a frase-passe. O código contém as credenciais do seu armazenamento e a chave da caixa de entrada: oculta-se após um minuto; não faça uma captura de ecrã nem o partilhe.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Frase-passe do código QR (pelo menos 6 caracteres; escreve-a no telemóvel)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Mostrar código QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>A frase-passe precisa de pelo menos 6 caracteres.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>No telemóvel, adicione primeiro o seu armazenamento manualmente (o mesmo endereço, pasta e credenciais), depois escolha «Introduzir código de emparelhamento» e escreva o código abaixo. Funciona uma vez, durante 10 minutos; mantenha esta janela aberta até o telemóvel ser adicionado.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, adicionado {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Remover um telemóvel apenas deixa de esperar por ele: mantém as credenciais do armazenamento e a chave desta caixa de entrada. Para lhe cortar o acesso, altere a palavra-passe que ele usa, depois escolha «Recomeçar» e adicione novamente os outros telemóveis.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«Recomeçar» cria uma nova caixa de entrada na mesma pasta, com uma nova chave; depois, cada telemóvel terá de ser adicionado novamente.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Escolha «Recomeçar» novamente para confirmar: depois, cada telemóvel terá de ser adicionado novamente.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Usar o meu próprio armazenamento…</value>
   </data>
 </root>

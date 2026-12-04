@@ -289,6 +289,153 @@
     <value>ریلے Typeleaf چلاتا ہے، جو Microsoft Store پر شائع شدہ اس ایپ کا ایک ورژن ہے؛ نیچے دی گئی حدود کے اندر اس کا استعمال مفت ہے۔</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>یہ صرف سہولت کے لیے فراہم کیا جاتا ہے: ہو سکتا ہے یہ ہمیشہ دستیاب نہ ہو، اور اس کے قابلِ اعتماد ہونے کی ضمانت نہیں۔ اس کی جگہ آپ کا اپنا WebDAV اسٹوریج استعمال کرنے کا منصوبہ ہے۔</value>
+    <value>یہ صرف سہولت کے لیے فراہم کیا جاتا ہے: ہو سکتا ہے یہ ہمیشہ دستیاب نہ ہو، اور اس کے قابلِ اعتماد ہونے کی ضمانت نہیں۔ آپ اس کی جگہ اپنا WebDAV یا S3 اسٹوریج استعمال کر سکتے ہیں۔</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf کے ریلے کے ذریعے بھیجا گیا۔</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>آپ کے اسٹوریج کے ذریعے بھیجا گیا: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>تبدیل کریں…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>اپنے اسٹوریج کے ذریعے بھیجیں</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf کے ریلے کے بجائے اپنے WebDAV یا S3 اسٹوریج کے ذریعے بھیجیں۔ دستاویزات اسی PC پر خفیہ کی جاتی ہیں اور آپ کے منتخب کردہ فولڈر میں تب تک رکھی جاتی ہیں جب تک ہر فون انہیں حاصل نہ کر لے؛ فون انہیں وہیں سے پڑھتے ہیں۔ کچھ بھی Typeleaf کے سرورز سے نہیں گزرتا، اور آپ کے اسٹوریج کی حدود کے سوا کوئی حد نہیں۔</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud، کوئی NAS، …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3 کے موافق (Amazon S3، Cloudflare R2، MinIO، Aliyun OSS، Tencent COS، …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>پتا</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>اینڈ پوائنٹ</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>صارف نام</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>پاس ورڈ</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>فولڈر</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>بکٹ</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>ریجن (خالی: us-east-1؛ Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>رسائی کلید کی ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>خفیہ رسائی کلید</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>پاتھ طرز کے پتے (MinIO؛ Aliyun OSS یا Tencent COS کے لیے نہیں)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>فون دوسری اسناد استعمال کریں (تجویز: ایسی جو صرف اس فولڈر کو پڑھ اور لکھ سکیں)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>فونز کا صارف نام یا رسائی کلید کی ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>فونز کا پاس ورڈ یا خفیہ کلید</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>کنکشن جانچیں</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>جانچ ہو رہی ہے…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>منسلک: فولڈر میں لکھا، پڑھا اور اس کی فہرست بنائی جا سکتی ہے ({0} ms)۔</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>محفوظ کریں اور استعمال کریں</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>منسوخ کریں</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>پتا، صارف نام اور پاس ورڈ بھریں (اور S3 کے لیے بکٹ بھی)۔</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>اس فولڈر میں پہلے سے کسی دوسرے PC یا ایپ کا فون ان باکس موجود ہے۔ اسے بدلنے کے لیے دوبارہ محفوظ کریں اور استعمال کریں منتخب کریں: اس میں شامل فونز کو چیزیں ملنا بند ہو جائیں گی۔</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>اس تبدیلی کے بعد اب تک شامل کیے گئے فونز کو دوبارہ شامل کرنا ہوگا۔ جاری رکھنے کے لیے دوبارہ محفوظ کریں اور استعمال کریں منتخب کریں۔</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>اس کے بجائے Typeleaf کا ریلے استعمال کریں</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>اسٹوریج نے صارف نام اور پاس ورڈ (یا رسائی کلید اور خفیہ کلید) قبول نہیں کیے۔</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>اسٹوریج ان اسناد کو اس فولڈر یا بکٹ کے استعمال کی اجازت نہیں دیتا۔</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>بکٹ یا فولڈر اسٹوریج پر نہیں ملا۔</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>اسٹوریج تک رسائی نہیں ہو رہی۔ پتا اور نیٹ ورک چیک کریں، اور دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>اسٹوریج کا سرٹیفکیٹ قبول نہیں کیا گیا (میعاد ختم، خود دستخط شدہ یا کسی اور نام کا)۔</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>سادہ http کی اجازت صرف مقامی نیٹ ورک پر ہے۔ https پتا استعمال کریں۔</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>یہ ویب پتا نہیں ہے (یہ https:// سے شروع ہوتا ہے)۔</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>بکٹ کسی دوسرے ریجن میں ہے: {0}۔</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>اسٹوریج کا جواب: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>اسٹوریج فولڈر میں اب کوئی اور ان باکس ہے (کسی دوسرے PC یا ایپ سے دوبارہ شروع کیا گیا)، اس لیے یہاں شامل کیے گئے فونز کو اب اس سے کچھ نہیں ملتا۔</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>فون پر یہ کوڈ اسکین کریں، پھر پاس فریز ٹائپ کریں۔ کوڈ میں آپ کے اسٹوریج کی اسناد اور ان باکس کی کلید ہے: یہ ایک منٹ بعد چھپ جاتا ہے؛ اس کا اسکرین شاٹ نہ لیں اور نہ ہی کسی سے شیئر کریں۔</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR کوڈ کا پاس فریز (کم از کم 6 حروف؛ آپ اسے فون پر ٹائپ کرتے ہیں)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR کوڈ دکھائیں</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>پاس فریز میں کم از کم 6 حروف ہونے چاہئیں۔</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>فون پر پہلے اپنا اسٹوریج خود شامل کریں (وہی پتا، فولڈر اور اسناد)، پھر جوڑنے کا کوڈ درج کریں منتخب کریں اور نیچے دیا گیا کوڈ ٹائپ کریں۔ یہ 10 منٹ کے اندر صرف ایک بار کام کرتا ہے؛ فون شامل ہونے تک یہ ونڈو کھلی رکھیں۔</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}، شامل کیا گیا {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>فون ہٹانے سے بس اس کا انتظار ختم ہوتا ہے: اسٹوریج کی اسناد اور اس ان باکس کی کلید اس کے پاس رہتی ہیں۔ اس کی رسائی ختم کرنے کے لیے اس کا استعمال کردہ پاس ورڈ بدلیں، پھر دوبارہ شروع کریں اور دوسرے فونز کو پھر سے شامل کریں۔</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>دوبارہ شروع کریں اسی فولڈر میں نئی کلید کے ساتھ نیا ان باکس بناتا ہے؛ اس کے بعد ہر فون کو دوبارہ شامل کرنا ہوگا۔</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>تصدیق کے لیے دوبارہ شروع کریں کو پھر منتخب کریں: اس کے بعد ہر فون کو دوبارہ شامل کرنا ہوگا۔</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>اپنا اسٹوریج استعمال کریں…</value>
   </data>
 </root>

@@ -289,6 +289,153 @@
     <value>রিলে সার্ভারটি চালায় Typeleaf, যা Microsoft Store-এ প্রকাশিত এই অ্যাপের একটি সংস্করণ; নিচের সীমার মধ্যে এটি বিনামূল্যে ব্যবহার করা যায়।</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>এটি কেবল সুবিধার জন্য দেওয়া হয়: এটি সবসময় উপলব্ধ নাও থাকতে পারে, এবং এর নির্ভরযোগ্যতার নিশ্চয়তা নেই। এর বদলে আপনার নিজের WebDAV স্টোরেজ ব্যবহারের পরিকল্পনা রয়েছে।</value>
+    <value>এটি কেবল সুবিধার জন্য দেওয়া হয়: এটি সবসময় উপলব্ধ নাও থাকতে পারে, এবং এর নির্ভরযোগ্যতার নিশ্চয়তা নেই। এর বদলে আপনি নিজের WebDAV বা S3 স্টোরেজ ব্যবহার করতে পারেন।</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf-এর রিলে সার্ভারের মাধ্যমে পাঠানো হয়েছে।</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>আপনার স্টোরেজের মাধ্যমে পাঠানো হয়েছে: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>পরিবর্তন করুন…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>নিজের স্টোরেজের মাধ্যমে পাঠান</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf-এর রিলে সার্ভারের বদলে নিজের WebDAV বা S3 স্টোরেজের মাধ্যমে পাঠান। নথিগুলো এই পিসিতে এনক্রিপ্ট করা হয় এবং প্রতিটি ফোন সেগুলো না পাওয়া পর্যন্ত আপনার বেছে নেওয়া ফোল্ডারে রাখা হয়; ফোনগুলো সেখান থেকেই সেগুলো পড়ে। Typeleaf-এর সার্ভার দিয়ে কিছুই যায় না, আর আপনার স্টোরেজের সীমা ছাড়া অন্য কোনো সীমা নেই।</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-সামঞ্জস্যপূর্ণ (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>ঠিকানা</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>এন্ডপয়েন্ট</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ব্যবহারকারীর নাম</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>পাসওয়ার্ড</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>ফোল্ডার</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>বাকেট</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>অঞ্চল (খালি: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>অ্যাক্সেস কী আইডি</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>গোপন অ্যাক্সেস কী</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>পাথ-ধরনের ঠিকানা (MinIO; Aliyun OSS বা Tencent COS-এর জন্য নয়)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ফোনগুলো অন্য শংসাপত্র ব্যবহার করে (প্রস্তাবিত: যা কেবল এই ফোল্ডারে পড়তে ও লিখতে পারে)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ফোনগুলোর ব্যবহারকারীর নাম বা অ্যাক্সেস কী আইডি</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ফোনগুলোর পাসওয়ার্ড বা গোপন কী</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>সংযোগ পরীক্ষা করুন</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>পরীক্ষা করা হচ্ছে…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>সংযুক্ত: ফোল্ডারে লেখা, পড়া ও তালিকা দেখা যায় ({0} ms)।</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>সংরক্ষণ করে ব্যবহার করুন</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>বাতিল</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>ঠিকানা, ব্যবহারকারীর নাম ও পাসওয়ার্ড পূরণ করুন (আর S3-এর জন্য বাকেটও)।</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>এই ফোল্ডারে আগে থেকেই অন্য কোনো পিসি বা অ্যাপের একটি ফোন ইনবক্স আছে। সেটি বদলাতে আবার সংরক্ষণ করে ব্যবহার করুন বেছে নিন: তাতে যোগ করা ফোনগুলো আর কিছু পাবে না।</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>এই পরিবর্তনের পরে এখন পর্যন্ত যোগ করা ফোনগুলো আবার যোগ করতে হবে। চালিয়ে যেতে আবার সংরক্ষণ করে ব্যবহার করুন বেছে নিন।</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>তার বদলে Typeleaf-এর রিলে সার্ভার ব্যবহার করুন</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>স্টোরেজ ব্যবহারকারীর নাম ও পাসওয়ার্ড (বা অ্যাক্সেস কী ও গোপন কী) গ্রহণ করেনি।</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>স্টোরেজ এই শংসাপত্র দিয়ে এই ফোল্ডার বা বাকেট ব্যবহার করতে দেয় না।</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>স্টোরেজে বাকেট বা ফোল্ডারটি পাওয়া যায়নি।</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>স্টোরেজে পৌঁছানো যাচ্ছে না। ঠিকানা ও নেটওয়ার্ক পরীক্ষা করে আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>স্টোরেজের সার্টিফিকেট গ্রহণ করা হয়নি (মেয়াদোত্তীর্ণ, স্ব-স্বাক্ষরিত বা অন্য নামের জন্য)।</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>সাধারণ http কেবল স্থানীয় নেটওয়ার্কে অনুমোদিত। একটি https ঠিকানা ব্যবহার করুন।</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>এটি কোনো ওয়েব ঠিকানা নয় (এটি https:// দিয়ে শুরু হয়)।</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>বাকেটটি অন্য অঞ্চলে আছে: {0}।</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>স্টোরেজ উত্তর দিয়েছে: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>স্টোরেজ ফোল্ডারে এখন অন্য একটি ইনবক্স আছে (অন্য পিসি বা অ্যাপ থেকে আবার শুরু করা হয়েছে), তাই এখানে যোগ করা ফোনগুলো আর সেখান থেকে কিছু পায় না।</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ফোনে এই কোডটি স্ক্যান করুন, তারপর পাসফ্রেজ টাইপ করুন। কোডটিতে আপনার স্টোরেজের শংসাপত্র ও ইনবক্সের কী আছে: এটি এক মিনিট পরে লুকিয়ে যায়; এর স্ক্রিনশট নেবেন না বা কারও সঙ্গে শেয়ার করবেন না।</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR কোডের পাসফ্রেজ (অন্তত 6টি অক্ষর; আপনি এটি ফোনে টাইপ করবেন)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR কোড দেখান</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>পাসফ্রেজে অন্তত 6টি অক্ষর থাকতে হবে।</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ফোনে প্রথমে নিজে হাতে আপনার স্টোরেজ যোগ করুন (একই ঠিকানা, ফোল্ডার ও শংসাপত্র), তারপর পেয়ারিং কোড লিখুন বেছে নিয়ে নিচের কোডটি টাইপ করুন। এটি একবারই, 10 মিনিটের জন্য কাজ করে; ফোন যোগ না হওয়া পর্যন্ত এই উইন্ডোটি খোলা রাখুন।</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, যোগ করা হয়েছে {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ফোন সরালে কেবল তার জন্য অপেক্ষা বন্ধ হয়: স্টোরেজের শংসাপত্র ও এই ইনবক্সের কী তার কাছে থেকেই যায়। তাকে পুরোপুরি বাদ দিতে, সে যে পাসওয়ার্ড ব্যবহার করে তা বদলান, তারপর আবার শুরু করুন বেছে নিয়ে অন্য ফোনগুলো আবার যোগ করুন।</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>আবার শুরু করলে একই ফোল্ডারে নতুন কী সহ একটি নতুন ইনবক্স তৈরি হয়; তারপর প্রতিটি ফোন আবার যোগ করতে হবে।</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>নিশ্চিত করতে আবার আবার শুরু করুন বেছে নিন: তারপর প্রতিটি ফোন আবার যোগ করতে হবে।</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>নিজের স্টোরেজ ব্যবহার করুন…</value>
   </data>
 </root>

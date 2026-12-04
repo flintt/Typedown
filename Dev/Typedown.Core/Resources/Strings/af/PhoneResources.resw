@@ -289,6 +289,153 @@
     <value>Die aanstuurbediener word bestuur deur Typeleaf, 'n weergawe van hierdie toepassing wat in die Microsoft Store gepubliseer is; dit is gratis binne die limiete hieronder.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Dit word as 'n gerief aangebied: dit is dalk nie altyd beskikbaar nie, en die betroubaarheid daarvan word nie gewaarborg nie. Die gebruik van jou eie WebDAV-berging in plaas daarvan word beplan.</value>
+    <value>Dit word as 'n gerief aangebied: dit is dalk nie altyd beskikbaar nie, en die betroubaarheid daarvan word nie gewaarborg nie. Jy kan eerder jou eie WebDAV- of S3-berging gebruik.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Gestuur via Typeleaf se aanstuurbediener.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Gestuur via jou berging: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Verander…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Stuur via jou eie berging</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Stuur via jou eie WebDAV- of S3-berging in plaas van Typeleaf se aanstuurbediener. Dokumente word op hierdie rekenaar geënkripteer en in die vouer wat jy kies gehou totdat elke foon dit het; die fone lees dit van daar af. Niks gaan deur Typeleaf se bedieners nie, en daar is geen ander perke as dié van jou berging nie.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, 'n NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-versoenbaar (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Eindpunt</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Gebruikersnaam</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Wagwoord</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Vouer</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Emmer (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Streek (leeg: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Toegangsleutel-ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Geheime toegangsleutel</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Padstyl-adresse (MinIO; nie vir Aliyun OSS of Tencent COS nie)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Fone gebruik ander aanmeldbewyse (aanbeveel: dié wat net hierdie vouer kan lees en skryf)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Fone se gebruikersnaam of toegangsleutel-ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Fone se wagwoord of geheime sleutel</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Toets verbinding</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Toets tans…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Gekoppel: daar kan na die vouer geskryf word, dit kan gelees en gelys word ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Stoor en gebruik</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Kanselleer</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Vul die adres, die gebruikersnaam en die wagwoord in (en die emmer vir S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Hierdie vouer bevat reeds 'n foon-inkassie van 'n ander rekenaar of program. Kies weer Stoor en gebruik om dit te vervang: die fone wat daarby gevoeg is, sal ophou ontvang.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Die fone wat tot dusver bygevoeg is, moet ná hierdie verandering weer bygevoeg word. Kies weer Stoor en gebruik om voort te gaan.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Gebruik eerder Typeleaf se aanstuurbediener</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Die berging het nie die gebruikersnaam en wagwoord (of die toegangsleutel en geheime sleutel) aanvaar nie.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Die berging laat nie hierdie aanmeldbewyse toe om hierdie vouer of emmer te gebruik nie.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Die emmer of vouer is nie op die berging gevind nie.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Die berging kan nie bereik word nie. Kontroleer die adres en die netwerk en probeer weer.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Die berging se sertifikaat is nie aanvaar nie (verval, selfonderteken of vir 'n ander naam).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Gewone http word net op die plaaslike netwerk toegelaat. Gebruik 'n https-adres.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Dit is nie 'n webadres nie (dit begin met https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Die emmer is in 'n ander streek: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Die berging het geantwoord: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Die bergingsvouer bevat nou 'n ander inkassie (oorbegin van 'n ander rekenaar of program), dus ontvang die fone wat hier bygevoeg is nie meer daaruit nie.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Skandeer hierdie kode op die foon en tik dan die wagfrase. Die kode bevat jou berging se aanmeldbewyse en die inkassie se sleutel: dit word ná 'n minuut versteek; moenie 'n skermskoot daarvan neem of dit deel nie.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR-kode se wagfrase (minstens 6 karakters; jy tik dit op die foon)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Wys QR-kode</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Die wagfrase moet minstens 6 karakters hê.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Voeg eers jou berging met die hand op die foon by (dieselfde adres, vouer en aanmeldbewyse), kies dan Voer koppelkode in en tik die kode hieronder. Dit werk een keer, vir 10 minute; hou hierdie venster oop totdat die foon bygevoeg is.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, bygevoeg {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>As jy 'n foon verwyder, word daar net nie meer daarvoor gewag nie: dit hou die berging se aanmeldbewyse en hierdie inkassie se sleutel. Om dit af te sny, verander die wagwoord wat dit gebruik, kies dan Begin oor en voeg die ander fone weer by.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Begin oor maak 'n nuwe inkassie in dieselfde vouer, met 'n nuwe sleutel; elke foon moet dan weer bygevoeg word.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Kies weer Begin oor om te bevestig: elke foon moet dan weer bygevoeg word.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Gebruik my eie berging…</value>
   </data>
 </root>

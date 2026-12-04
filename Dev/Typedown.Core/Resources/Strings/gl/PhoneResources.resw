@@ -289,6 +289,153 @@
     <value>O servidor intermediario xestiónao Typeleaf, unha versión desta aplicación publicada na Microsoft Store; o seu uso é gratuíto dentro dos límites seguintes.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Ofrécese só por comodidade: pode que non estea sempre dispoñible e non se garante a súa fiabilidade. Está previsto que poidas usar no seu lugar o teu propio almacenamento WebDAV.</value>
+    <value>Ofrécese só por comodidade: pode que non estea sempre dispoñible e non se garante a súa fiabilidade. Podes usar no seu lugar o teu propio almacenamento WebDAV ou S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Enviado a través do servidor intermediario de Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Enviado a través do teu almacenamento: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Cambiar…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Enviar a través do teu propio almacenamento</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Envía a través do teu propio almacenamento WebDAV ou S3 en vez do servidor intermediario de Typeleaf. Os documentos cífranse neste PC e gárdanse no cartafol que escollas ata que todos os teléfonos os teñan; os teléfonos lenos de alí. Nada pasa polos servidores de Typeleaf, e non hai máis límites que os do teu almacenamento.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, un NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Compatible con S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Enderezo</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Punto de conexión</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nome de usuario</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Contrasinal</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Cartafol</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Rexión (baleira: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID da clave de acceso</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Clave de acceso secreta</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Enderezos de estilo ruta (MinIO; non para Aliyun OSS nin Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Os teléfonos usan outras credenciais (recomendado: unhas que só poidan ler e escribir neste cartafol)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nome de usuario ou ID da clave de acceso dos teléfonos</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Contrasinal ou clave secreta dos teléfonos</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Probar a conexión</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Probando…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Conectado: pódese escribir, ler e listar o cartafol ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Gardar e usar</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Enche o enderezo, o nome de usuario e o contrasinal (e o bucket para S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Este cartafol xa contén unha caixa de entrada de teléfonos, doutro PC ou aplicación. Escolle Gardar e usar outra vez para substituíla: os teléfonos engadidos a ela deixarán de recibir.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Despois deste cambio haberá que engadir de novo os teléfonos engadidos ata agora. Escolle Gardar e usar outra vez para continuar.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Usar no seu lugar o servidor intermediario de Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>O almacenamento non aceptou o nome de usuario e o contrasinal (ou a clave de acceso e o segredo).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>O almacenamento non permite que estas credenciais usen este cartafol ou bucket.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Non se atopou o bucket ou o cartafol no almacenamento.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Non se pode acceder ao almacenamento. Comproba o enderezo e a rede, e téntao de novo.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Non se aceptou o certificado do almacenamento (caducado, autoasinado ou para outro nome).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>O http sen cifrar só se permite na rede local. Usa un enderezo https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Iso non é un enderezo web (comeza por https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>O bucket está noutra rexión: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>O almacenamento respondeu: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>O cartafol do almacenamento contén agora outra caixa de entrada (comezouse de novo desde outro PC ou aplicación), así que os teléfonos engadidos aquí xa non reciben dela.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>No teléfono, escanea este código e despois escribe a frase de paso. O código contén as credenciais do teu almacenamento e a clave da caixa de entrada: ocúltase despois dun minuto; non lle fagas captura de pantalla nin o compartas.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Frase de paso do código QR (polo menos 6 caracteres; escríbela no teléfono)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Mostrar o código QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>A frase de paso precisa polo menos 6 caracteres.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>No teléfono, engade primeiro o teu almacenamento a man (o mesmo enderezo, cartafol e credenciais), despois escolle Introducir código de vinculación e escribe o código de abaixo. Funciona unha soa vez, durante 10 minutos; mantén esta xanela aberta ata que se engada o teléfono.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, engadido {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Quitar un teléfono só deixa de agardar por el: conserva as credenciais do almacenamento e a clave desta caixa de entrada. Para cortarlle o acceso, cambia o contrasinal que usa, despois escolle Comezar de novo e engade outra vez os demais teléfonos.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Comezar de novo crea unha nova caixa de entrada no mesmo cartafol, cunha clave nova; despois haberá que engadir de novo todos os teléfonos.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Escolle Comezar de novo outra vez para confirmar: despois haberá que engadir de novo todos os teléfonos.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Usar o meu propio almacenamento…</value>
   </data>
 </root>

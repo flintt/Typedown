@@ -289,6 +289,153 @@
     <value>ରିଲେ Typeleaf ଦ୍ୱାରା ଚାଲିଥାଏ, ଯାହା Microsoft Storeରେ ପ୍ରକାଶିତ ଏହି ଆପ୍‌ର ଏକ ସଂସ୍କରଣ; ନିମ୍ନ ସୀମା ମଧ୍ୟରେ ଏହା ମାଗଣାରେ ବ୍ୟବହାର କରିହେବ।</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>ଏହା କେବଳ ସୁବିଧା ପାଇଁ ଦିଆଯାଇଛି: ଏହା ସବୁବେଳେ ଉପଲବ୍ଧ ନ ହୋଇପାରେ, ଏବଂ ଏହାର ବିଶ୍ୱସନୀୟତାର ନିଶ୍ଚୟତା ନାହିଁ। ଏହା ବଦଳରେ ଆପଣଙ୍କ ନିଜ WebDAV ଷ୍ଟୋରେଜ୍ ବ୍ୟବହାର କରିବାର ଯୋଜନା ଅଛି।</value>
+    <value>ଏହା କେବଳ ସୁବିଧା ପାଇଁ ଦିଆଯାଇଛି: ଏହା ସବୁବେଳେ ଉପଲବ୍ଧ ନ ହୋଇପାରେ, ଏବଂ ଏହାର ବିଶ୍ୱସନୀୟତାର ନିଶ୍ଚୟତା ନାହିଁ। ଏହା ବଦଳରେ ଆପଣ ନିଜ WebDAV କିମ୍ବା S3 ଷ୍ଟୋରେଜ୍ ବ୍ୟବହାର କରିପାରିବେ।</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleafର ରିଲେ ମାଧ୍ୟମରେ ପଠାଯାଇଛି।</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ଷ୍ଟୋରେଜ୍ ମାଧ୍ୟମରେ ପଠାଯାଇଛି: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>ବଦଳାନ୍ତୁ…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>ନିଜ ଷ୍ଟୋରେଜ୍ ମାଧ୍ୟମରେ ପଠାନ୍ତୁ</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleafର ରିଲେ ବଦଳରେ ଆପଣଙ୍କ ନିଜ WebDAV କିମ୍ବା S3 ଷ୍ଟୋରେଜ୍ ମାଧ୍ୟମରେ ପଠାନ୍ତୁ। ଡକ୍ୟୁମେଣ୍ଟ୍‌ଗୁଡ଼ିକ ଏହି PCରେ ଏନକ୍ରିପ୍ଟ ହୁଏ ଏବଂ ପ୍ରତ୍ୟେକ ଫୋନ୍ ପାଇବା ପର୍ଯ୍ୟନ୍ତ ଆପଣ ବାଛିଥିବା ଫୋଲ୍ଡରରେ ରହେ; ଫୋନ୍‌ଗୁଡ଼ିକ ସେଠାରୁ ପଢ଼ନ୍ତି। Typeleafର ସର୍ଭର ଦେଇ କିଛି ଯାଏ ନାହିଁ, ଏବଂ ଆପଣଙ୍କ ଷ୍ଟୋରେଜ୍‌ର ସୀମା ଛଡ଼ା ଆଉ କୌଣସି ସୀମା ନାହିଁ।</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, ଏକ NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-ସୁସଙ୍ଗତ (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>ଠିକଣା</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>ଏଣ୍ଡପଏଣ୍ଟ</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ୟୁଜର୍ ନାମ</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>ପାସୱାର୍ଡ</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>ଫୋଲ୍ଡର</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ବକେଟ୍</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>ଅଞ୍ଚଳ (ଖାଲି: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ଆକ୍ସେସ୍ କି ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>ଗୋପନ ଆକ୍ସେସ୍ କି</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>ପାଥ୍-ଶୈଳୀ ଠିକଣା (MinIO; Aliyun OSS କିମ୍ବା Tencent COS ପାଇଁ ନୁହେଁ)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ଫୋନ୍‌ଗୁଡ଼ିକ ଅଲଗା କ୍ରେଡେନସିଆଲ୍ ବ୍ୟବହାର କରନ୍ତି (ସୁପାରିଶ: କେବଳ ଏହି ଫୋଲ୍ଡର ପଢ଼ି ଓ ଲେଖିପାରୁଥିବା କ୍ରେଡେନସିଆଲ୍)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ଫୋନ୍‌ଗୁଡ଼ିକର ୟୁଜର୍ ନାମ କିମ୍ବା ଆକ୍ସେସ୍ କି ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ଫୋନ୍‌ଗୁଡ଼ିକର ପାସୱାର୍ଡ କିମ୍ବା ଗୋପନ କି</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>ସଂଯୋଗ ପରୀକ୍ଷା କରନ୍ତୁ</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>ପରୀକ୍ଷା ଚାଲିଛି…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>ସଂଯୁକ୍ତ: ଫୋଲ୍ଡରରେ ଲେଖିହେବ, ପଢ଼ିହେବ ଓ ତାଲିକା କରିହେବ ({0} ms)।</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>ସେଭ୍ କରି ବ୍ୟବହାର କରନ୍ତୁ</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ବାତିଲ୍ କରନ୍ତୁ</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>ଠିକଣା, ୟୁଜର୍ ନାମ ଓ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ (ଏବଂ S3 ପାଇଁ ବକେଟ୍ ମଧ୍ୟ)।</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ଏହି ଫୋଲ୍ଡରରେ ଆଗରୁ ଅନ୍ୟ PC କିମ୍ବା ଆପ୍‌ର ଏକ ଫୋନ୍ ଇନବକ୍ସ ଅଛି। ଏହାକୁ ବଦଳାଇବା ପାଇଁ ପୁଣି ‘ସେଭ୍ କରି ବ୍ୟବହାର କରନ୍ତୁ’ ବାଛନ୍ତୁ: ସେଥିରେ ଯୋଡ଼ାଯାଇଥିବା ଫୋନ୍‌ଗୁଡ଼ିକ ଆଉ କିଛି ପାଇବେ ନାହିଁ।</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ଏହି ପରିବର୍ତ୍ତନ ପରେ ଏପର୍ଯ୍ୟନ୍ତ ଯୋଡ଼ାଯାଇଥିବା ଫୋନ୍‌ଗୁଡ଼ିକୁ ପୁଣି ଯୋଡ଼ିବାକୁ ପଡ଼ିବ। ଆଗକୁ ବଢ଼ିବା ପାଇଁ ପୁଣି ‘ସେଭ୍ କରି ବ୍ୟବହାର କରନ୍ତୁ’ ବାଛନ୍ତୁ।</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>ଏହା ବଦଳରେ Typeleafର ରିଲେ ବ୍ୟବହାର କରନ୍ତୁ</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>ଷ୍ଟୋରେଜ୍ ୟୁଜର୍ ନାମ ଓ ପାସୱାର୍ଡ (କିମ୍ବା ଆକ୍ସେସ୍ କି ଓ ଗୋପନ କି) ଗ୍ରହଣ କଲା ନାହିଁ।</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ଷ୍ଟୋରେଜ୍ ଏହି କ୍ରେଡେନସିଆଲ୍‌କୁ ଏହି ଫୋଲ୍ଡର କିମ୍ବା ବକେଟ୍ ବ୍ୟବହାର କରିବାକୁ ଅନୁମତି ଦିଏ ନାହିଁ।</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ଷ୍ଟୋରେଜ୍‌ରେ ବକେଟ୍ କିମ୍ବା ଫୋଲ୍ଡର ମିଳିଲା ନାହିଁ।</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>ଷ୍ଟୋରେଜ୍ ସହ ସଂଯୋଗ ହୋଇପାରୁନାହିଁ। ଠିକଣା ଓ ନେଟୱାର୍କ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>ଷ୍ଟୋରେଜ୍‌ର ସାର୍ଟିଫିକେଟ୍ ଗ୍ରହଣ ହେଲା ନାହିଁ (ମିଆଦ ସରିଛି, ସ୍ୱ-ସ୍ୱାକ୍ଷରିତ କିମ୍ବା ଅନ୍ୟ ନାମ ପାଇଁ)।</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>ସାଧାରଣ http କେବଳ ସ୍ଥାନୀୟ ନେଟୱାର୍କରେ ଅନୁମତିପ୍ରାପ୍ତ। ଏକ https ଠିକଣା ବ୍ୟବହାର କରନ୍ତୁ।</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>ଏହା ୱେବ୍ ଠିକଣା ନୁହେଁ (ୱେବ୍ ଠିକଣା https:// ରେ ଆରମ୍ଭ ହୁଏ)।</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ବକେଟ୍ ଅନ୍ୟ ଅଞ୍ଚଳରେ ଅଛି: {0}।</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>ଷ୍ଟୋରେଜ୍ ଉତ୍ତର ଦେଲା: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>ଷ୍ଟୋରେଜ୍ ଫୋଲ୍ଡରରେ ଏବେ ଅନ୍ୟ ଏକ ଇନବକ୍ସ ଅଛି (ଅନ୍ୟ PC କିମ୍ବା ଆପ୍‌ରୁ ପୁଣି ଆରମ୍ଭ କରାଯାଇଛି), ତେଣୁ ଏଠାରେ ଯୋଡ଼ାଯାଇଥିବା ଫୋନ୍‌ଗୁଡ଼ିକ ଆଉ ସେଥିରୁ କିଛି ପାଉନାହାନ୍ତି।</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ଫୋନ୍‌ରେ ଏହି କୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ, ତା’ପରେ ପାସଫ୍ରେଜ୍ ଟାଇପ୍ କରନ୍ତୁ। କୋଡ୍‌ରେ ଆପଣଙ୍କ ଷ୍ଟୋରେଜ୍‌ର କ୍ରେଡେନସିଆଲ୍ ଓ ଇନବକ୍ସର କି ଅଛି: ଏହା ଏକ ମିନିଟ୍ ପରେ ଲୁଚିଯାଏ; ଏହାର ସ୍କ୍ରିନସଟ୍ ନିଅନ୍ତୁ ନାହିଁ କି କାହା ସହ ସେୟାର କରନ୍ତୁ ନାହିଁ।</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR କୋଡ୍ ପାସଫ୍ରେଜ୍ (ଅତି କମରେ 6 ଅକ୍ଷର; ଏହାକୁ ଫୋନ୍‌ରେ ଟାଇପ୍ କରିବେ)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR କୋଡ୍ ଦେଖାନ୍ତୁ</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>ପାସଫ୍ରେଜ୍‌ରେ ଅତି କମରେ 6 ଅକ୍ଷର ଦରକାର।</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ଫୋନ୍‌ରେ ପ୍ରଥମେ ହାତରେ ଆପଣଙ୍କ ଷ୍ଟୋରେଜ୍ ଯୋଡ଼ନ୍ତୁ (ସେହି ଠିକଣା, ଫୋଲ୍ଡର ଓ କ୍ରେଡେନସିଆଲ୍), ତା’ପରେ ‘ଯୋଡ଼ିବା କୋଡ୍ ଦିଅନ୍ତୁ’ ବାଛି ତଳେ ଥିବା କୋଡ୍ ଟାଇପ୍ କରନ୍ତୁ। ଏହା କେବଳ ଥରେ, 10 ମିନିଟ୍ ପାଇଁ କାମ କରେ; ଫୋନ୍ ଯୋଡ଼ି ନହେବା ପର୍ଯ୍ୟନ୍ତ ଏହି ୱିଣ୍ଡୋ ଖୋଲା ରଖନ୍ତୁ।</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ଯୋଡ଼ାଗଲା {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ଫୋନ୍ କାଢ଼ିଦେଲେ କେବଳ ତା’ ପାଇଁ ଅପେକ୍ଷା ବନ୍ଦ ହୁଏ: ତା’ ପାଖରେ ଷ୍ଟୋରେଜ୍‌ର କ୍ରେଡେନସିଆଲ୍ ଓ ଏହି ଇନବକ୍ସର କି ରହିଯାଏ। ତାକୁ କାଟିଦେବା ପାଇଁ, ସେ ବ୍ୟବହାର କରୁଥିବା ପାସୱାର୍ଡ ବଦଳାନ୍ତୁ, ତା’ପରେ ‘ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ’ ବାଛି ଅନ୍ୟ ଫୋନ୍‌ଗୁଡ଼ିକୁ ପୁଣି ଯୋଡ଼ନ୍ତୁ।</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>ପୁଣି ଆରମ୍ଭ କଲେ ସେହି ଫୋଲ୍ଡରରେ ନୂଆ କି ସହ ଏକ ନୂଆ ଇନବକ୍ସ ତିଆରି ହୁଏ; ତା’ପରେ ପ୍ରତ୍ୟେକ ଫୋନ୍ ପୁଣି ଯୋଡ଼ିବାକୁ ପଡ଼ିବ।</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>ନିଶ୍ଚିତ କରିବାକୁ ପୁଣି ‘ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ’ ବାଛନ୍ତୁ: ତା’ପରେ ପ୍ରତ୍ୟେକ ଫୋନ୍ ପୁଣି ଯୋଡ଼ିବାକୁ ପଡ଼ିବ।</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>ମୋ ନିଜ ଷ୍ଟୋରେଜ୍ ବ୍ୟବହାର କରନ୍ତୁ…</value>
   </data>
 </root>

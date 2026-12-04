@@ -289,6 +289,153 @@
     <value>ਰਿਲੇ Typeleaf ਵੱਲੋਂ ਚਲਾਇਆ ਜਾਂਦਾ ਹੈ, ਜੋ Microsoft Store ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ ਇਸ ਐਪ ਦਾ ਇੱਕ ਸੰਸਕਰਣ ਹੈ; ਹੇਠਾਂ ਦਿੱਤੀਆਂ ਸੀਮਾਵਾਂ ਦੇ ਅੰਦਰ ਇਸ ਦੀ ਵਰਤੋਂ ਮੁਫ਼ਤ ਹੈ।</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>ਇਹ ਸਿਰਫ਼ ਸਹੂਲਤ ਲਈ ਦਿੱਤਾ ਗਿਆ ਹੈ: ਇਹ ਹਮੇਸ਼ਾ ਉਪਲਬਧ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਅਤੇ ਇਸ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ। ਇਸ ਦੀ ਥਾਂ ਤੁਹਾਡੀ ਆਪਣੀ WebDAV ਸਟੋਰੇਜ ਵਰਤਣ ਦੀ ਯੋਜਨਾ ਹੈ।</value>
+    <value>ਇਹ ਸਿਰਫ਼ ਸਹੂਲਤ ਲਈ ਦਿੱਤਾ ਗਿਆ ਹੈ: ਇਹ ਹਮੇਸ਼ਾ ਉਪਲਬਧ ਨਹੀਂ ਹੋ ਸਕਦਾ, ਅਤੇ ਇਸ ਦੀ ਭਰੋਸੇਯੋਗਤਾ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ। ਇਸ ਦੀ ਥਾਂ ਤੁਸੀਂ ਆਪਣੀ WebDAV ਜਾਂ S3 ਸਟੋਰੇਜ ਵਰਤ ਸਕਦੇ ਹੋ।</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf ਦੇ ਰਿਲੇ ਰਾਹੀਂ ਭੇਜਿਆ ਗਿਆ।</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>ਤੁਹਾਡੀ ਸਟੋਰੇਜ ਰਾਹੀਂ ਭੇਜਿਆ ਗਿਆ: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>ਬਦਲੋ…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>ਆਪਣੀ ਸਟੋਰੇਜ ਰਾਹੀਂ ਭੇਜੋ</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf ਦੇ ਰਿਲੇ ਦੀ ਥਾਂ ਆਪਣੀ WebDAV ਜਾਂ S3 ਸਟੋਰੇਜ ਰਾਹੀਂ ਭੇਜੋ। ਦਸਤਾਵੇਜ਼ ਇਸ PC 'ਤੇ ਇਨਕ੍ਰਿਪਟ ਕੀਤੇ ਜਾਂਦੇ ਹਨ ਅਤੇ ਤੁਹਾਡੇ ਚੁਣੇ ਫੋਲਡਰ ਵਿੱਚ ਉਦੋਂ ਤੱਕ ਰੱਖੇ ਜਾਂਦੇ ਹਨ ਜਦੋਂ ਤੱਕ ਹਰ ਫ਼ੋਨ ਉਨ੍ਹਾਂ ਨੂੰ ਲੈ ਨਹੀਂ ਲੈਂਦਾ; ਫ਼ੋਨ ਉਨ੍ਹਾਂ ਨੂੰ ਉੱਥੋਂ ਪੜ੍ਹਦੇ ਹਨ। ਕੁਝ ਵੀ Typeleaf ਦੇ ਸਰਵਰਾਂ ਰਾਹੀਂ ਨਹੀਂ ਜਾਂਦਾ, ਅਤੇ ਸਿਰਫ਼ ਤੁਹਾਡੀ ਸਟੋਰੇਜ ਦੀਆਂ ਹੱਦਾਂ ਹੀ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ।</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, ਕੋਈ NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-ਅਨੁਕੂਲ (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>ਪਤਾ</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>ਐਂਡਪੁਆਇੰਟ</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ਵਰਤੋਂਕਾਰ ਨਾਂ</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>ਪਾਸਵਰਡ</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>ਫੋਲਡਰ</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ਬਕੇਟ</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>ਖੇਤਰ (ਖਾਲੀ: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ਐਕਸੈੱਸ ਕੁੰਜੀ ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>ਗੁਪਤ ਐਕਸੈੱਸ ਕੁੰਜੀ</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>ਪਾਥ-ਸ਼ੈਲੀ ਵਾਲੇ ਪਤੇ (MinIO; Aliyun OSS ਜਾਂ Tencent COS ਲਈ ਨਹੀਂ)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ਫ਼ੋਨ ਹੋਰ ਕ੍ਰੈਡੈਂਸ਼ੀਅਲ ਵਰਤਦੇ ਹਨ (ਸਿਫ਼ਾਰਸ਼ੀ: ਅਜਿਹੇ ਜੋ ਸਿਰਫ਼ ਇਸ ਫੋਲਡਰ ਨੂੰ ਪੜ੍ਹ ਅਤੇ ਲਿਖ ਸਕਣ)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ਫ਼ੋਨਾਂ ਦਾ ਵਰਤੋਂਕਾਰ ਨਾਂ ਜਾਂ ਐਕਸੈੱਸ ਕੁੰਜੀ ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ਫ਼ੋਨਾਂ ਦਾ ਪਾਸਵਰਡ ਜਾਂ ਗੁਪਤ ਕੁੰਜੀ</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>ਕਨੈਕਟ ਹੋ ਗਿਆ: ਫੋਲਡਰ ਵਿੱਚ ਲਿਖਿਆ, ਪੜ੍ਹਿਆ ਅਤੇ ਸੂਚੀਬੱਧ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ ({0} ms)।</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>ਸੇਵ ਕਰੋ ਅਤੇ ਵਰਤੋ</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ਰੱਦ ਕਰੋ</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>ਪਤਾ, ਵਰਤੋਂਕਾਰ ਨਾਂ ਅਤੇ ਪਾਸਵਰਡ ਭਰੋ (ਅਤੇ S3 ਲਈ ਬਕੇਟ ਵੀ)।</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ PC ਜਾਂ ਐਪ ਦਾ ਫ਼ੋਨ ਇਨਬਾਕਸ ਹੈ। ਇਸ ਨੂੰ ਬਦਲਣ ਲਈ ਮੁੜ ‘ਸੇਵ ਕਰੋ ਅਤੇ ਵਰਤੋ’ ਚੁਣੋ: ਉਸ ਵਿੱਚ ਜੋੜੇ ਫ਼ੋਨਾਂ ਨੂੰ ਫਿਰ ਕੁਝ ਨਹੀਂ ਮਿਲੇਗਾ।</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ਇਸ ਬਦਲਾਅ ਤੋਂ ਬਾਅਦ ਹੁਣ ਤੱਕ ਜੋੜੇ ਫ਼ੋਨਾਂ ਨੂੰ ਦੁਬਾਰਾ ਜੋੜਨਾ ਪਵੇਗਾ। ਜਾਰੀ ਰੱਖਣ ਲਈ ਮੁੜ ‘ਸੇਵ ਕਰੋ ਅਤੇ ਵਰਤੋ’ ਚੁਣੋ।</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>ਇਸ ਦੀ ਥਾਂ Typeleaf ਦਾ ਰਿਲੇ ਵਰਤੋ</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>ਸਟੋਰੇਜ ਨੇ ਵਰਤੋਂਕਾਰ ਨਾਂ ਅਤੇ ਪਾਸਵਰਡ (ਜਾਂ ਐਕਸੈੱਸ ਕੁੰਜੀ ਅਤੇ ਗੁਪਤ ਕੁੰਜੀ) ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤੇ।</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ਸਟੋਰੇਜ ਇਨ੍ਹਾਂ ਕ੍ਰੈਡੈਂਸ਼ੀਅਲਾਂ ਨੂੰ ਇਹ ਫੋਲਡਰ ਜਾਂ ਬਕੇਟ ਵਰਤਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੰਦੀ।</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ਸਟੋਰੇਜ 'ਤੇ ਬਕੇਟ ਜਾਂ ਫੋਲਡਰ ਨਹੀਂ ਮਿਲਿਆ।</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>ਸਟੋਰੇਜ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਰਹੀ। ਪਤਾ ਅਤੇ ਨੈੱਟਵਰਕ ਜਾਂਚੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>ਸਟੋਰੇਜ ਦਾ ਸਰਟੀਫਿਕੇਟ ਸਵੀਕਾਰ ਨਹੀਂ ਹੋਇਆ (ਮਿਆਦ ਪੁੱਗੀ, ਸਵੈ-ਹਸਤਾਖਰਿਤ ਜਾਂ ਕਿਸੇ ਹੋਰ ਨਾਂ ਲਈ)।</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>ਸਾਦਾ http ਸਿਰਫ਼ ਲੋਕਲ ਨੈੱਟਵਰਕ 'ਤੇ ਹੀ ਮਨਜ਼ੂਰ ਹੈ। https ਪਤਾ ਵਰਤੋ।</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>ਇਹ ਵੈੱਬ ਪਤਾ ਨਹੀਂ ਹੈ (ਵੈੱਬ ਪਤਾ https:// ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ)।</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ਬਕੇਟ ਕਿਸੇ ਹੋਰ ਖੇਤਰ ਵਿੱਚ ਹੈ: {0}।</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>ਸਟੋਰੇਜ ਨੇ ਜਵਾਬ ਦਿੱਤਾ: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>ਸਟੋਰੇਜ ਫੋਲਡਰ ਵਿੱਚ ਹੁਣ ਕੋਈ ਹੋਰ ਇਨਬਾਕਸ ਹੈ (ਕਿਸੇ ਹੋਰ PC ਜਾਂ ਐਪ ਤੋਂ ਮੁੜ ਸ਼ੁਰੂ ਕੀਤਾ ਗਿਆ), ਇਸ ਲਈ ਇੱਥੇ ਜੋੜੇ ਫ਼ੋਨਾਂ ਨੂੰ ਹੁਣ ਉਸ ਤੋਂ ਕੁਝ ਨਹੀਂ ਮਿਲਦਾ।</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ਫ਼ੋਨ 'ਤੇ ਇਹ ਕੋਡ ਸਕੈਨ ਕਰੋ, ਫਿਰ ਪਾਸਫ਼ਰੇਜ਼ ਟਾਈਪ ਕਰੋ। ਕੋਡ ਵਿੱਚ ਤੁਹਾਡੀ ਸਟੋਰੇਜ ਦੇ ਕ੍ਰੈਡੈਂਸ਼ੀਅਲ ਅਤੇ ਇਨਬਾਕਸ ਦੀ ਕੁੰਜੀ ਹੈ: ਇਹ ਇੱਕ ਮਿੰਟ ਬਾਅਦ ਲੁਕ ਜਾਂਦਾ ਹੈ; ਇਸ ਦਾ ਸਕ੍ਰੀਨਸ਼ਾਟ ਨਾ ਲਓ ਅਤੇ ਨਾ ਹੀ ਇਸ ਨੂੰ ਸਾਂਝਾ ਕਰੋ।</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR ਕੋਡ ਦਾ ਪਾਸਫ਼ਰੇਜ਼ (ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰ; ਤੁਸੀਂ ਇਸ ਨੂੰ ਫ਼ੋਨ 'ਤੇ ਟਾਈਪ ਕਰਦੇ ਹੋ)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR ਕੋਡ ਦਿਖਾਓ</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>ਪਾਸਫ਼ਰੇਜ਼ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ਫ਼ੋਨ 'ਤੇ ਪਹਿਲਾਂ ਆਪਣੀ ਸਟੋਰੇਜ ਹੱਥੀਂ ਜੋੜੋ (ਉਹੀ ਪਤਾ, ਫੋਲਡਰ ਅਤੇ ਕ੍ਰੈਡੈਂਸ਼ੀਅਲ), ਫਿਰ ‘ਜੋੜਨ ਵਾਲਾ ਕੋਡ ਦਾਖਲ ਕਰੋ’ ਚੁਣੋ ਅਤੇ ਹੇਠਾਂ ਦਿੱਤਾ ਕੋਡ ਟਾਈਪ ਕਰੋ। ਇਹ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ, 10 ਮਿੰਟਾਂ ਲਈ ਚੱਲਦਾ ਹੈ; ਫ਼ੋਨ ਜੁੜਨ ਤੱਕ ਇਹ ਵਿੰਡੋ ਖੁੱਲ੍ਹੀ ਰੱਖੋ।</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ਜੋੜਿਆ {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ਫ਼ੋਨ ਹਟਾਉਣ ਨਾਲ ਸਿਰਫ਼ ਉਸ ਦੀ ਉਡੀਕ ਬੰਦ ਹੁੰਦੀ ਹੈ: ਉਸ ਕੋਲ ਸਟੋਰੇਜ ਦੇ ਕ੍ਰੈਡੈਂਸ਼ੀਅਲ ਅਤੇ ਇਸ ਇਨਬਾਕਸ ਦੀ ਕੁੰਜੀ ਰਹਿੰਦੀ ਹੈ। ਉਸ ਦੀ ਪਹੁੰਚ ਕੱਟਣ ਲਈ, ਉਹ ਜੋ ਪਾਸਵਰਡ ਵਰਤਦਾ ਹੈ ਉਸ ਨੂੰ ਬਦਲੋ, ਫਿਰ ‘ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ’ ਚੁਣੋ ਅਤੇ ਬਾਕੀ ਫ਼ੋਨ ਦੁਬਾਰਾ ਜੋੜੋ।</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ ਉਸੇ ਫੋਲਡਰ ਵਿੱਚ ਨਵੀਂ ਕੁੰਜੀ ਨਾਲ ਨਵਾਂ ਇਨਬਾਕਸ ਬਣਾਉਂਦਾ ਹੈ; ਫਿਰ ਹਰ ਫ਼ੋਨ ਨੂੰ ਦੁਬਾਰਾ ਜੋੜਨਾ ਪਵੇਗਾ।</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਮੁੜ ‘ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ’ ਚੁਣੋ: ਫਿਰ ਹਰ ਫ਼ੋਨ ਨੂੰ ਦੁਬਾਰਾ ਜੋੜਨਾ ਪਵੇਗਾ।</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>ਮੇਰੀ ਆਪਣੀ ਸਟੋਰੇਜ ਵਰਤੋ…</value>
   </data>
 </root>

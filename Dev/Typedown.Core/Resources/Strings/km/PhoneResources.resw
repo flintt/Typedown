@@ -289,6 +289,153 @@
     <value>ម៉ាស៊ីនបញ្ជូនតនេះ ដំណើរការដោយ Typeleaf ដែលជាកំណែមួយនៃកម្មវិធីនេះ បានបោះពុម្ពផ្សាយនៅក្នុង Microsoft Store។ អ្នកអាចប្រើវាដោយឥតគិតថ្លៃ ក្នុងដែនកំណត់ខាងក្រោម។</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>វាត្រូវបានផ្តល់ជូនសម្រាប់ភាពងាយស្រួលប៉ុណ្ណោះ៖ វាប្រហែលជាមិនអាចប្រើបានជានិច្ចទេ ហើយភាពជឿជាក់របស់វាមិនត្រូវបានធានាទេ។ ការប្រើទំហំផ្ទុក WebDAV ផ្ទាល់ខ្លួនរបស់អ្នកជំនួសវិញ កំពុងត្រូវបានគ្រោងទុក។</value>
+    <value>វាត្រូវបានផ្តល់ជូនសម្រាប់ភាពងាយស្រួលប៉ុណ្ណោះ៖ វាប្រហែលជាមិនអាចប្រើបានជានិច្ចទេ ហើយភាពជឿជាក់របស់វាមិនត្រូវបានធានាទេ។ អ្នកអាចប្រើទំហំផ្ទុក WebDAV ឬ S3 ផ្ទាល់ខ្លួនរបស់អ្នកជំនួសវិញបាន។</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>បានផ្ញើតាមម៉ាស៊ីនបញ្ជូនតរបស់ Typeleaf។</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>បានផ្ញើតាមទំហំផ្ទុករបស់អ្នក៖ {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>ផ្លាស់ប្ដូរ…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>ផ្ញើតាមទំហំផ្ទុកផ្ទាល់ខ្លួនរបស់អ្នក</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>ផ្ញើតាមទំហំផ្ទុក WebDAV ឬ S3 ផ្ទាល់ខ្លួនរបស់អ្នក ជំនួសឱ្យម៉ាស៊ីនបញ្ជូនតរបស់ Typeleaf។ ឯកសារត្រូវបានអ៊ិនគ្រីបនៅលើកុំព្យូទ័រនេះ ហើយរក្សាទុកក្នុងថតដែលអ្នកជ្រើស រហូតដល់ទូរសព្ទទាំងអស់ទទួលបាន ហើយទូរសព្ទអានវាពីទីនោះ។ គ្មានអ្វីឆ្លងកាត់ម៉ាស៊ីនមេរបស់ Typeleaf ទេ ហើយគ្មានដែនកំណត់អ្វីក្រៅពីដែនកំណត់នៃទំហំផ្ទុករបស់អ្នកឡើយ។</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>ត្រូវគ្នានឹង S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>អាសយដ្ឋាន</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>ចំណុចបញ្ចប់ (Endpoint)</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ឈ្មោះអ្នកប្រើ</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>ពាក្យសម្ងាត់</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>ថត</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ធុង (Bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>តំបន់ (ទទេ៖ us-east-1; Cloudflare R2៖ auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID កូនសោចូលប្រើ</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>កូនសោចូលប្រើសម្ងាត់</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>អាសយដ្ឋានតាមរចនាប័ទ្មផ្លូវ (MinIO; មិនមែនសម្រាប់ Aliyun OSS ឬ Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ទូរសព្ទប្រើព័ត៌មានសម្គាល់ផ្សេង (ណែនាំ៖ ព័ត៌មានដែលអាចអាន និងសរសេរតែថតនេះប៉ុណ្ណោះ)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ឈ្មោះអ្នកប្រើ ឬ ID កូនសោចូលប្រើរបស់ទូរសព្ទ</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ពាក្យសម្ងាត់ ឬកូនសោសម្ងាត់របស់ទូរសព្ទ</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>សាកល្បងការតភ្ជាប់</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>កំពុងសាកល្បង…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>បានតភ្ជាប់៖ ថតអាចសរសេរ អាន និងរាយបញ្ជីបាន ({0} ms)។</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>រក្សាទុក និងប្រើ</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>បោះបង់</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>សូមបំពេញអាសយដ្ឋាន ឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ (និងធុងសម្រាប់ S3)។</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ថតនេះមានប្រអប់សំបុត្រទូរសព្ទរួចហើយ ពីកុំព្យូទ័រ ឬកម្មវិធីផ្សេង។ សូមជ្រើស «រក្សាទុក និងប្រើ» ម្ដងទៀត ដើម្បីជំនួសវា៖ ទូរសព្ទដែលបានបន្ថែមទៅវានឹងលែងទទួលបាន។</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ក្រោយការផ្លាស់ប្ដូរនេះ ទូរសព្ទដែលបានបន្ថែមរហូតមកដល់ពេលនេះត្រូវបន្ថែមម្ដងទៀត។ សូមជ្រើស «រក្សាទុក និងប្រើ» ម្ដងទៀត ដើម្បីបន្ត។</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>ប្រើម៉ាស៊ីនបញ្ជូនតរបស់ Typeleaf ជំនួសវិញ</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>ទំហំផ្ទុកមិនទទួលយកឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ (ឬកូនសោចូលប្រើ និងកូនសោសម្ងាត់) ទេ។</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ទំហំផ្ទុកមិនអនុញ្ញាតឱ្យព័ត៌មានសម្គាល់ទាំងនេះប្រើថត ឬធុងនេះទេ។</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>រកមិនឃើញធុង ឬថតនៅលើទំហំផ្ទុកទេ។</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>មិនអាចភ្ជាប់ទៅទំហំផ្ទុកបានទេ។ សូមពិនិត្យអាសយដ្ឋាន និងបណ្ដាញ ហើយព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>វិញ្ញាបនបត្ររបស់ទំហំផ្ទុកមិនត្រូវបានទទួលយកទេ (ផុតកំណត់ ចុះហត្ថលេខាដោយខ្លួនឯង ឬសម្រាប់ឈ្មោះផ្សេង)។</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http ធម្មតាត្រូវបានអនុញ្ញាតតែនៅលើបណ្ដាញមូលដ្ឋានប៉ុណ្ណោះ។ សូមប្រើអាសយដ្ឋាន https។</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>នោះមិនមែនជាអាសយដ្ឋានវេបទេ (វាចាប់ផ្ដើមដោយ https://)។</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ធុងស្ថិតនៅតំបន់ផ្សេង៖ {0}។</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>ទំហំផ្ទុកបានឆ្លើយតប៖ {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>ថតក្នុងទំហំផ្ទុកឥឡូវមានប្រអប់សំបុត្រផ្សេង (បានចាប់ផ្ដើមឡើងវិញពីកុំព្យូទ័រ ឬកម្មវិធីផ្សេង) ដូច្នេះទូរសព្ទដែលបានបន្ថែមនៅទីនេះលែងទទួលពីវាទៀតហើយ។</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>នៅលើទូរសព្ទ សូមស្កេនកូដនេះ រួចវាយឃ្លាសម្ងាត់។ កូដនេះមានព័ត៌មានសម្គាល់នៃទំហំផ្ទុករបស់អ្នក និងកូនសោរបស់ប្រអប់សំបុត្រ៖ វានឹងលាក់បន្ទាប់ពីមួយនាទី។ កុំថតរូបអេក្រង់ ឬចែករំលែកវា។</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>ឃ្លាសម្ងាត់នៃកូដ QR (យ៉ាងតិច 6 តួអក្សរ; អ្នកវាយវានៅលើទូរសព្ទ)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>បង្ហាញកូដ QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>ឃ្លាសម្ងាត់ត្រូវមានយ៉ាងតិច 6 តួអក្សរ។</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>នៅលើទូរសព្ទ សូមបន្ថែមទំហំផ្ទុករបស់អ្នកដោយដៃជាមុនសិន (អាសយដ្ឋាន ថត និងព័ត៌មានសម្គាល់ដូចគ្នា) រួចជ្រើស «បញ្ចូលកូដផ្គូផ្គង» ហើយវាយកូដខាងក្រោម។ វាប្រើបានតែម្ដង ក្នុងរយៈពេល 10 នាទី។ សូមទុកផ្ទាំងនេះឱ្យបើក រហូតដល់ទូរសព្ទត្រូវបានបន្ថែម។</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0} បានបន្ថែម {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ការដកទូរសព្ទចេញគ្រាន់តែឈប់រង់ចាំវាប៉ុណ្ណោះ៖ វានៅតែមានព័ត៌មានសម្គាល់នៃទំហំផ្ទុក និងកូនសោនៃប្រអប់សំបុត្រនេះ។ ដើម្បីផ្ដាច់វា សូមប្ដូរពាក្យសម្ងាត់ដែលវាប្រើ រួចជ្រើស «ចាប់ផ្ដើមឡើងវិញ» ហើយបន្ថែមទូរសព្ទផ្សេងទៀតម្ដងទៀត។</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«ចាប់ផ្ដើមឡើងវិញ» នឹងបង្កើតប្រអប់សំបុត្រថ្មីក្នុងថតដដែល ជាមួយកូនសោថ្មី ហើយបន្ទាប់មក ទូរសព្ទទាំងអស់ត្រូវបន្ថែមម្ដងទៀត។</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>សូមជ្រើស «ចាប់ផ្ដើមឡើងវិញ» ម្ដងទៀត ដើម្បីបញ្ជាក់៖ បន្ទាប់មក ទូរសព្ទទាំងអស់ត្រូវបន្ថែមម្ដងទៀត។</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>ប្រើទំហំផ្ទុកផ្ទាល់ខ្លួនរបស់ខ្ញុំ…</value>
   </data>
 </root>

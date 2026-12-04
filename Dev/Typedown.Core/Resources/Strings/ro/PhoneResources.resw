@@ -289,6 +289,153 @@
     <value>Releul este administrat de Typeleaf, o versiune a acestei aplicații publicată în Microsoft Store; se poate folosi gratuit în limitele de mai jos.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Este oferit doar pentru comoditate: s-ar putea să nu fie mereu disponibil, iar fiabilitatea sa nu este garantată. Este planificată posibilitatea de a folosi în schimb propriul spațiu de stocare WebDAV.</value>
+    <value>Este oferit doar pentru comoditate: s-ar putea să nu fie mereu disponibil, iar fiabilitatea sa nu este garantată. Poți folosi în schimb propriul spațiu de stocare WebDAV sau S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Trimis prin releul Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Trimis prin spațiul tău de stocare: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Schimbă…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Trimite prin propriul spațiu de stocare</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Trimite prin propriul spațiu de stocare WebDAV sau S3 în loc de releul Typeleaf. Documentele sunt criptate pe acest PC și păstrate în folderul ales până când le are fiecare telefon; telefoanele le citesc de acolo. Nimic nu trece prin serverele Typeleaf și singurele limite sunt cele ale spațiului tău de stocare.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, un NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Compatibil S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresă</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Punct final</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nume de utilizator</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Parolă</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regiune (gol: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID cheie de acces</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Cheie de acces secretă</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adrese în stil cale (MinIO; nu pentru Aliyun OSS sau Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefoanele folosesc alte date de autentificare (recomandat: unele care pot doar citi și scrie în acest folder)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Numele de utilizator sau ID-ul cheii de acces pentru telefoane</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Parola sau cheia secretă pentru telefoane</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testează conexiunea</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Se testează…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Conectat: în folder se poate scrie, citi și lista ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Salvează și folosește</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Completează adresa, numele de utilizator și parola (și bucketul, pentru S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Acest folder conține deja o căsuță pentru telefoane, de la alt PC sau altă aplicație. Alege din nou Salvează și folosește pentru a o înlocui: telefoanele adăugate la ea nu vor mai primi nimic.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Telefoanele adăugate până acum trebuie adăugate din nou după această schimbare. Alege din nou Salvează și folosește pentru a continua.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Folosește în schimb releul Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Spațiul de stocare nu a acceptat numele de utilizator și parola (sau cheia de acces și secretul).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Spațiul de stocare nu permite acestor date de autentificare să folosească acest folder sau bucket.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Bucketul sau folderul nu a fost găsit în spațiul de stocare.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Spațiul de stocare nu poate fi accesat. Verifică adresa și rețeaua, apoi încearcă din nou.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Certificatul spațiului de stocare nu a fost acceptat (expirat, autosemnat sau pentru alt nume).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http simplu este permis doar în rețeaua locală. Folosește o adresă https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Aceasta nu este o adresă web (începe cu https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucketul este în altă regiune: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Spațiul de stocare a răspuns: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Folderul de stocare conține acum altă căsuță (luată de la capăt de pe alt PC sau din altă aplicație), așa că telefoanele adăugate aici nu mai primesc nimic din el.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Pe telefon, scanează acest cod, apoi tastează fraza de acces. Codul conține datele de autentificare ale spațiului tău de stocare și cheia căsuței: se ascunde după un minut; nu face captură de ecran și nu-l partaja.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Fraza de acces pentru codul QR (cel puțin 6 caractere; o tastezi pe telefon)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Afișează codul QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Fraza de acces trebuie să aibă cel puțin 6 caractere.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Pe telefon, adaugă mai întâi manual spațiul de stocare (aceeași adresă, același folder și aceleași date de autentificare), apoi alege Introdu codul de asociere și tastează codul de mai jos. Funcționează o singură dată, timp de 10 minute; ține fereastra deschisă până se adaugă telefonul.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, adăugat {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Eliminarea unui telefon doar oprește așteptarea lui: acesta păstrează datele de autentificare ale spațiului de stocare și cheia acestei căsuțe. Ca să-i tai accesul, schimbă parola pe care o folosește, apoi alege Ia de la capăt și adaugă din nou celelalte telefoane.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Ia de la capăt creează o nouă căsuță în același folder, cu o cheie nouă; apoi fiecare telefon trebuie adăugat din nou.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Alege din nou Ia de la capăt pentru a confirma: apoi fiecare telefon trebuie adăugat din nou.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Folosește propriul spațiu de stocare…</value>
   </data>
 </root>

@@ -289,6 +289,153 @@
     <value>Posrednik upravlja Typeleaf, različica te aplikacije, objavljena v Microsoft Store; v okviru spodnjih omejitev je uporaba brezplačna.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Na voljo je zgolj za udobje: morda ne bo vedno dosegljiv, njegova zanesljivost pa ni zagotovljena. Načrtovana je možnost, da namesto tega uporabite lastno shrambo WebDAV.</value>
+    <value>Na voljo je zgolj za udobje: morda ne bo vedno dosegljiv, njegova zanesljivost pa ni zagotovljena. Namesto tega lahko uporabite lastno shrambo WebDAV ali S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Poslano prek posrednika Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Poslano prek vaše shrambe: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Spremeni…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Pošiljanje prek lastne shrambe</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Pošiljajte prek lastne shrambe WebDAV ali S3 namesto prek posrednika Typeleaf. Dokumenti so šifrirani na tem računalniku in shranjeni v izbrani mapi, dokler jih ne prejme vsak telefon; telefoni jih berejo od tam. Nič ne gre prek strežnikov Typeleaf, edine omejitve pa so omejitve vaše shrambe.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Združljivo s S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Končna točka</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Uporabniško ime</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Geslo</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Mapa</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Vedro</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regija (prazno: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID ključa za dostop</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Skrivni ključ za dostop</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Naslovi v slogu poti (MinIO; ne za Aliyun OSS ali Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefoni uporabljajo druge poverilnice (priporočeno: take, ki lahko samo berejo in pišejo v to mapo)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Uporabniško ime ali ID ključa za dostop telefonov</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Geslo ali skrivni ključ telefonov</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Preizkusi povezavo</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Preizkušanje…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Povezano: v mapo je mogoče pisati, jo brati in izpisati njeno vsebino ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Shrani in uporabi</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Prekliči</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Izpolnite naslov, uporabniško ime in geslo (za S3 pa še vedro).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Ta mapa že vsebuje nabiralnik za telefone iz drugega računalnika ali aplikacije. Znova izberite Shrani in uporabi, da ga zamenjate: telefoni, dodani vanj, ne bodo več prejemali.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Doslej dodane telefone je treba po tej spremembi dodati znova. Za nadaljevanje znova izberite Shrani in uporabi.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Raje uporabi posrednika Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Shramba ni sprejela uporabniškega imena in gesla (ali ključa za dostop in skrivnega ključa).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Shramba tem poverilnicam ne dovoli uporabe te mape ali vedra.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Vedra ali mape v shrambi ni mogoče najti.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Shramba ni dosegljiva. Preverite naslov in omrežje ter poskusite znova.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Potrdilo shrambe ni bilo sprejeto (poteklo, samopodpisano ali za drugo ime).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Navaden http je dovoljen samo v lokalnem omrežju. Uporabite naslov https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>To ni spletni naslov (ta se začne s https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Vedro je v drugi regiji: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Shramba je odgovorila: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Mapa v shrambi zdaj vsebuje drug nabiralnik (začet znova iz drugega računalnika ali aplikacije), zato telefoni, dodani tukaj, iz nje ne prejemajo več.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>V telefonu skenirajte to kodo, nato vtipkajte geslo. Koda vsebuje poverilnice vaše shrambe in ključ nabiralnika: po minuti se skrije; ne zajemite posnetka zaslona in je ne delite.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Geslo za kodo QR (vsaj 6 znakov; vtipkate ga v telefonu)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Pokaži kodo QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Geslo mora imeti vsaj 6 znakov.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>V telefonu najprej ročno dodajte svojo shrambo (isti naslov, mapo in poverilnice), nato izberite Vnesi kodo za seznanjanje in vtipkajte spodnjo kodo. Deluje enkrat, 10 minut; to okno pustite odprto, dokler telefon ni dodan.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, dodan {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Odstranitev telefona pomeni le, da se nanj ne čaka več: ohrani poverilnice shrambe in ključ tega nabiralnika. Če mu želite odvzeti dostop, spremenite geslo, ki ga uporablja, nato izberite Začni znova in ponovno dodajte druge telefone.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Začni znova ustvari nov nabiralnik v isti mapi z novim ključem; nato je treba vsak telefon dodati znova.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Za potrditev znova izberite Začni znova: nato je treba vsak telefon dodati znova.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Uporabi lastno shrambo…</value>
   </data>
 </root>

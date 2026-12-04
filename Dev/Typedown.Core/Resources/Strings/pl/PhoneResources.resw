@@ -289,6 +289,153 @@
     <value>Przekaźnik prowadzi Typeleaf, wersja tej aplikacji opublikowana w Microsoft Store; można z niego korzystać bezpłatnie w ramach poniższych limitów.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>To jedynie udogodnienie: może nie zawsze być dostępne, a jego niezawodność nie jest gwarantowana. Planowana jest możliwość korzystania zamiast tego z własnego magazynu WebDAV.</value>
+    <value>To jedynie udogodnienie: może nie zawsze być dostępne, a jego niezawodność nie jest gwarantowana. Zamiast tego możesz używać własnego magazynu WebDAV lub S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Wysłano przez przekaźnik Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Wysłano przez Twój magazyn: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Zmień…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Wysyłanie przez własny magazyn</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Wysyłaj przez własny magazyn WebDAV lub S3 zamiast przez przekaźnik Typeleaf. Dokumenty są szyfrowane na tym komputerze i przechowywane w wybranym folderze, dopóki nie odbierze ich każdy telefon; telefony odczytują je stamtąd. Nic nie przechodzi przez serwery Typeleaf, a jedyne limity to limity Twojego magazynu.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Zgodny z S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Punkt końcowy</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nazwa użytkownika</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Hasło</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Zasobnik</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Region (pusty: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Identyfikator klucza dostępu</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Tajny klucz dostępu</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adresy w stylu ścieżki (MinIO; nie dla Aliyun OSS ani Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefony używają innych danych logowania (zalecane: takich, które mogą tylko odczytywać i zapisywać ten folder)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nazwa użytkownika lub identyfikator klucza dostępu telefonów</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Hasło lub tajny klucz telefonów</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testuj połączenie</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testowanie…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Połączono: folder można zapisywać, odczytywać i wyświetlać jego zawartość ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Zapisz i używaj</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Wpisz adres, nazwę użytkownika i hasło (a dla S3 także zasobnik).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Ten folder zawiera już skrzynkę telefonów z innego komputera lub aplikacji. Wybierz ponownie „Zapisz i używaj”, aby ją zastąpić: telefony do niej dodane przestaną odbierać.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Po tej zmianie dotychczas dodane telefony trzeba dodać ponownie. Wybierz ponownie „Zapisz i używaj”, aby kontynuować.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Zamiast tego użyj przekaźnika Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Magazyn nie zaakceptował nazwy użytkownika i hasła (ani klucza dostępu i tajnego klucza).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Magazyn nie pozwala tym danym logowania korzystać z tego folderu lub zasobnika.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Nie znaleziono zasobnika ani folderu w magazynie.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Nie można połączyć się z magazynem. Sprawdź adres i sieć, a następnie spróbuj ponownie.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Certyfikat magazynu nie został zaakceptowany (wygasł, jest z podpisem własnym lub wystawiono go dla innej nazwy).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Zwykłe http jest dozwolone tylko w sieci lokalnej. Użyj adresu https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>To nie jest adres internetowy (zaczyna się od https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Zasobnik jest w innym regionie: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Magazyn odpowiedział: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Folder magazynu zawiera teraz inną skrzynkę (rozpoczętą od nowa z innego komputera lub aplikacji), więc telefony dodane tutaj nie odbierają już z niej dokumentów.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Na telefonie zeskanuj ten kod, a następnie wpisz hasło. Kod zawiera dane logowania do Twojego magazynu i klucz skrzynki: ukrywa się po minucie; nie rób zrzutu ekranu ani go nie udostępniaj.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Hasło kodu QR (co najmniej 6 znaków; wpisujesz je na telefonie)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Pokaż kod QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Hasło musi mieć co najmniej 6 znaków.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Na telefonie najpierw dodaj ręcznie swój magazyn (ten sam adres, folder i dane logowania), następnie wybierz „Wpisz kod parowania” i wpisz poniższy kod. Działa raz, przez 10 minut; nie zamykaj tego okna, dopóki telefon nie zostanie dodany.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, dodano {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Usunięcie telefonu oznacza tylko, że przestajesz na niego czekać: zachowuje on dane logowania do magazynu i klucz tej skrzynki. Aby go odciąć, zmień hasło, którego używa, a następnie wybierz „Zacznij od nowa” i dodaj pozostałe telefony ponownie.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>„Zacznij od nowa” tworzy nową skrzynkę w tym samym folderze, z nowym kluczem; potem każdy telefon trzeba dodać ponownie.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Wybierz ponownie „Zacznij od nowa”, aby potwierdzić: potem każdy telefon trzeba dodać ponownie.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Użyj własnego magazynu…</value>
   </data>
 </root>

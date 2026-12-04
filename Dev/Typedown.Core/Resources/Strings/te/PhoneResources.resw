@@ -289,6 +289,153 @@
     <value>రిలేను Typeleaf నడుపుతుంది, ఇది Microsoft Storeలో ప్రచురించబడిన ఈ యాప్ యొక్క ఒక వెర్షన్; దిగువ పరిమితుల్లో దీన్ని ఉచితంగా ఉపయోగించవచ్చు.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>ఇది సౌలభ్యం కోసం మాత్రమే అందించబడుతుంది: ఇది ఎల్లప్పుడూ అందుబాటులో ఉండకపోవచ్చు, దీని విశ్వసనీయతకు హామీ లేదు. దీనికి బదులుగా మీ సొంత WebDAV నిల్వను ఉపయోగించే సౌకర్యం ప్రణాళికలో ఉంది.</value>
+    <value>ఇది సౌలభ్యం కోసం మాత్రమే అందించబడుతుంది: ఇది ఎల్లప్పుడూ అందుబాటులో ఉండకపోవచ్చు, దీని విశ్వసనీయతకు హామీ లేదు. దీనికి బదులుగా మీ సొంత WebDAV లేదా S3 నిల్వను ఉపయోగించవచ్చు.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf రిలే ద్వారా పంపబడింది.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>మీ నిల్వ ద్వారా పంపబడింది: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>మార్చు…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>మీ సొంత నిల్వ ద్వారా పంపండి</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf రిలేకు బదులుగా మీ సొంత WebDAV లేదా S3 నిల్వ ద్వారా పంపండి. పత్రాలు ఈ PCలోనే గుప్తీకరించబడి, ప్రతి ఫోన్ అందుకునే వరకు మీరు ఎంచుకున్న ఫోల్డర్‌లో ఉంచబడతాయి; ఫోన్‌లు వాటిని అక్కడి నుండే చదువుతాయి. ఏదీ Typeleaf సర్వర్‌ల గుండా వెళ్లదు, మీ నిల్వ పరిమితులు తప్ప వేరే పరిమితులు లేవు.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-అనుకూలం (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>చిరునామా</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>ఎండ్‌పాయింట్</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>వినియోగదారు పేరు</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>పాస్‌వర్డ్</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>ఫోల్డర్</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>బకెట్</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>ప్రాంతం (ఖాళీగా: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>యాక్సెస్ కీ ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>రహస్య యాక్సెస్ కీ</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>పాత్-శైలి చిరునామాలు (MinIO; Aliyun OSS లేదా Tencent COSకు కాదు)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ఫోన్‌లు వేరే ఆధారాలను ఉపయోగిస్తాయి (సిఫార్సు: ఈ ఫోల్డర్‌ను మాత్రమే చదవగల, రాయగల ఆధారాలు)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ఫోన్‌ల వినియోగదారు పేరు లేదా యాక్సెస్ కీ ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ఫోన్‌ల పాస్‌వర్డ్ లేదా రహస్య కీ</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>కనెక్షన్‌ను పరీక్షించు</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>పరీక్షిస్తోంది…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>కనెక్ట్ అయింది: ఫోల్డర్‌లో రాయగలం, చదవగలం, జాబితా చూడగలం ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>సేవ్ చేసి ఉపయోగించు</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>రద్దు చేయి</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>చిరునామా, వినియోగదారు పేరు, పాస్‌వర్డ్ నింపండి (S3 అయితే బకెట్ కూడా).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ఈ ఫోల్డర్‌లో ఇప్పటికే మరో PC లేదా యాప్ నుండి వచ్చిన ఫోన్ ఇన్‌బాక్స్ ఉంది. దాన్ని భర్తీ చేయడానికి మళ్లీ సేవ్ చేసి ఉపయోగించు ఎంచుకోండి: దానికి జోడించిన ఫోన్‌లు ఇకపై అందుకోవు.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ఈ మార్పు తర్వాత ఇప్పటివరకు జోడించిన ఫోన్‌లను మళ్లీ జోడించాలి. కొనసాగించడానికి మళ్లీ సేవ్ చేసి ఉపయోగించు ఎంచుకోండి.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>బదులుగా Typeleaf రిలేను ఉపయోగించు</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>నిల్వ వినియోగదారు పేరు, పాస్‌వర్డ్‌ను (లేదా యాక్సెస్ కీ, రహస్యాన్ని) అంగీకరించలేదు.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ఈ ఆధారాలతో ఈ ఫోల్డర్ లేదా బకెట్‌ను ఉపయోగించడానికి నిల్వ అనుమతించదు.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>నిల్వలో బకెట్ లేదా ఫోల్డర్ కనబడలేదు.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>నిల్వను చేరుకోలేకపోతున్నాం. చిరునామా, నెట్‌వర్క్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>నిల్వ సర్టిఫికెట్ అంగీకరించబడలేదు (గడువు ముగిసింది, స్వీయ-సంతకం చేసినది లేదా వేరే పేరుకు చెందినది).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>గుప్తీకరణ లేని http స్థానిక నెట్‌వర్క్‌లో మాత్రమే అనుమతించబడుతుంది. https చిరునామాను ఉపయోగించండి.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>అది వెబ్ చిరునామా కాదు (అది https://తో మొదలవుతుంది).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>బకెట్ వేరే ప్రాంతంలో ఉంది: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>నిల్వ సమాధానం: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>నిల్వ ఫోల్డర్‌లో ఇప్పుడు వేరే ఇన్‌బాక్స్ ఉంది (మరో PC లేదా యాప్ నుండి మళ్లీ ప్రారంభించబడింది), కాబట్టి ఇక్కడ జోడించిన ఫోన్‌లు ఇకపై దాని నుండి అందుకోవు.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ఫోన్‌లో ఈ కోడ్‌ను స్కాన్ చేసి, ఆపై పాస్‌ఫ్రేజ్ టైప్ చేయండి. ఈ కోడ్‌లో మీ నిల్వ ఆధారాలు, ఇన్‌బాక్స్ కీ ఉన్నాయి: ఇది ఒక నిమిషం తర్వాత దాగిపోతుంది; దీని స్క్రీన్‌షాట్ తీయవద్దు, ఎవరితోనూ పంచుకోవద్దు.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR కోడ్ పాస్‌ఫ్రేజ్ (కనీసం 6 అక్షరాలు; దాన్ని ఫోన్‌లో టైప్ చేస్తారు)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR కోడ్ చూపించు</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>పాస్‌ఫ్రేజ్‌లో కనీసం 6 అక్షరాలు ఉండాలి.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ఫోన్‌లో ముందుగా మీ నిల్వను మాన్యువల్‌గా జోడించండి (అదే చిరునామా, ఫోల్డర్, ఆధారాలు), ఆపై జత చేసే కోడ్ నమోదు చేయి ఎంచుకుని కింద ఉన్న కోడ్‌ను టైప్ చేయండి. ఇది 10 నిమిషాలలో ఒక్కసారి మాత్రమే పనిచేస్తుంది; ఫోన్ జోడించబడే వరకు ఈ విండోను తెరిచే ఉంచండి.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, జోడించినది {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ఫోన్‌ను తీసివేస్తే దాని కోసం వేచి ఉండటం మాత్రమే ఆగుతుంది: నిల్వ ఆధారాలు, ఈ ఇన్‌బాక్స్ కీ దాని వద్దే ఉంటాయి. దాన్ని పూర్తిగా తొలగించడానికి, అది ఉపయోగించే పాస్‌వర్డ్‌ను మార్చి, ఆపై మళ్లీ ప్రారంభించు ఎంచుకుని మిగతా ఫోన్‌లను మళ్లీ జోడించండి.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>మళ్లీ ప్రారంభించు అదే ఫోల్డర్‌లో కొత్త కీతో కొత్త ఇన్‌బాక్స్‌ను సృష్టిస్తుంది; తర్వాత ప్రతి ఫోన్‌ను మళ్లీ జోడించాలి.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>నిర్ధారించడానికి మళ్లీ ప్రారంభించు మరోసారి ఎంచుకోండి: తర్వాత ప్రతి ఫోన్‌ను మళ్లీ జోడించాలి.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>నా సొంత నిల్వను ఉపయోగించు…</value>
   </data>
 </root>

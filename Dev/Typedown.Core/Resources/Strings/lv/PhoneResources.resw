@@ -289,6 +289,153 @@
     <value>Starpniekserveri uztur Typeleaf — šīs lietotnes versija, kas publicēta Microsoft Store; to var izmantot bez maksas tālāk norādīto ierobežojumu robežās.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Tas tiek piedāvāts tikai ērtības labad: tas ne vienmēr var būt pieejams, un tā uzticamība netiek garantēta. Plānots ļaut tā vietā izmantot savu WebDAV krātuvi.</value>
+    <value>Tas tiek piedāvāts tikai ērtības labad: tas ne vienmēr var būt pieejams, un tā uzticamība netiek garantēta. Tā vietā varat izmantot savu WebDAV vai S3 krātuvi.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Sūtīts caur Typeleaf starpniekserveri.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Sūtīts caur jūsu krātuvi: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Mainīt…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Sūtīt caur savu krātuvi</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Sūtiet caur savu WebDAV vai S3 krātuvi, nevis caur Typeleaf starpniekserveri. Dokumenti tiek šifrēti šajā datorā un glabāti jūsu izvēlētajā mapē, līdz tos saņēmuši visi tālruņi; tālruņi tos lasa no turienes. Nekas neiet caur Typeleaf serveriem, un vienīgie ierobežojumi ir jūsu krātuves ierobežojumi.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Ar S3 saderīga (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adrese</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Galapunkts</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Lietotājvārds</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Parole</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Mape</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Spainis</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Reģions (tukšs: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Piekļuves atslēgas ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Slepenā piekļuves atslēga</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Ceļa stila adreses (MinIO; ne Aliyun OSS vai Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Tālruņi izmanto citus akreditācijas datus (ieteicams: tādus, kas var tikai lasīt un rakstīt šajā mapē)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Tālruņu lietotājvārds vai piekļuves atslēgas ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Tālruņu parole vai slepenā atslēga</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Pārbaudīt savienojumu</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Notiek pārbaude…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Savienots: mapē var rakstīt, no tās lasīt un skatīt tās saturu ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Saglabāt un izmantot</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Atcelt</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Ievadiet adresi, lietotājvārdu un paroli (un S3 gadījumā arī spaini).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Šajā mapē jau ir tālruņa pastkaste no cita datora vai lietotnes. Lai to aizstātu, vēlreiz izvēlieties “Saglabāt un izmantot”: tai pievienotie tālruņi vairs nesaņems dokumentus.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Pēc šīs izmaiņas līdz šim pievienotie tālruņi jāpievieno no jauna. Lai turpinātu, vēlreiz izvēlieties “Saglabāt un izmantot”.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Tā vietā izmantot Typeleaf starpniekserveri</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Krātuve nepieņēma lietotājvārdu un paroli (vai piekļuves atslēgu un slepeno atslēgu).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Krātuve neļauj ar šiem akreditācijas datiem izmantot šo mapi vai spaini.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Krātuvē netika atrasts spainis vai mape.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Nevar sasniegt krātuvi. Pārbaudiet adresi un tīklu un mēģiniet vēlreiz.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Krātuves sertifikāts netika pieņemts (beidzies derīgums, pašparakstīts vai izdots citam nosaukumam).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Vienkāršs http ir atļauts tikai lokālajā tīklā. Izmantojiet https adresi.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Tā nav tīmekļa adrese (tā sākas ar https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Spainis atrodas citā reģionā: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Krātuve atbildēja: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Krātuves mapē tagad ir cita pastkaste (sākts no jauna citā datorā vai lietotnē), tāpēc šeit pievienotie tālruņi no tās vairs nesaņem.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Tālrunī noskenējiet šo kodu un pēc tam ierakstiet ieejas frāzi. Kodā ir jūsu krātuves akreditācijas dati un pastkastes atslēga: pēc minūtes tas tiek paslēpts; neveidojiet tā ekrānuzņēmumu un nekopīgojiet to.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR koda ieejas frāze (vismaz 6 rakstzīmes; to ievadīsiet tālrunī)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Rādīt QR kodu</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Ieejas frāzē jābūt vismaz 6 rakstzīmēm.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Tālrunī vispirms manuāli pievienojiet savu krātuvi (to pašu adresi, mapi un akreditācijas datus), pēc tam izvēlieties “Ievadīt savienošanas kodu” un ierakstiet tālāk redzamo kodu. Tas darbojas vienu reizi, 10 minūtes; neaizveriet šo logu, līdz tālrunis ir pievienots.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, pievienots {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Noņemot tālruni, tikai vairs netiek gaidīts uz to: tajā paliek krātuves akreditācijas dati un šīs pastkastes atslēga. Lai to pilnībā atslēgtu, nomainiet tā izmantoto paroli, pēc tam izvēlieties “Sākt no jauna” un vēlreiz pievienojiet pārējos tālruņus.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>“Sākt no jauna” izveido jaunu pastkasti tajā pašā mapē ar jaunu atslēgu; pēc tam katrs tālrunis jāpievieno no jauna.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Lai apstiprinātu, vēlreiz izvēlieties “Sākt no jauna”: pēc tam katrs tālrunis būs jāpievieno no jauna.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Izmantot savu krātuvi…</value>
   </data>
 </root>

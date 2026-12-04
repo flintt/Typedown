@@ -289,6 +289,153 @@
     <value>Microsoft Store-இல் வெளியிடப்பட்ட இந்த ஆப்ஸின் ஒரு பதிப்பான Typeleaf ரிலேவை இயக்குகிறது; கீழே உள்ள வரம்புகளுக்குள் இதை இலவசமாகப் பயன்படுத்தலாம்.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>இது வசதிக்காக மட்டுமே வழங்கப்படுகிறது: எப்போதும் கிடைக்கும் என்று சொல்ல முடியாது, அதன் நம்பகத்தன்மைக்கு உத்தரவாதம் இல்லை. இதற்குப் பதிலாக உங்கள் சொந்த WebDAV சேமிப்பகத்தைப் பயன்படுத்தும் வசதி திட்டமிடப்பட்டுள்ளது.</value>
+    <value>இது வசதிக்காக மட்டுமே வழங்கப்படுகிறது: எப்போதும் கிடைக்கும் என்று சொல்ல முடியாது, அதன் நம்பகத்தன்மைக்கு உத்தரவாதம் இல்லை. இதற்குப் பதிலாக உங்கள் சொந்த WebDAV அல்லது S3 சேமிப்பகத்தைப் பயன்படுத்தலாம்.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf ரிலே வழியாக அனுப்பப்பட்டது.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>உங்கள் சேமிப்பகம் வழியாக அனுப்பப்பட்டது: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>மாற்று…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>உங்கள் சொந்தச் சேமிப்பகம் வழியாக அனுப்பு</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf ரிலேக்குப் பதிலாக உங்கள் சொந்த WebDAV அல்லது S3 சேமிப்பகம் வழியாக அனுப்பலாம். ஆவணங்கள் இந்த PC-யில் மறையாக்கம் செய்யப்பட்டு, ஒவ்வொரு ஃபோனும் பெறும் வரை நீங்கள் தேர்ந்தெடுக்கும் கோப்புறையில் வைக்கப்படும்; ஃபோன்கள் அங்கிருந்தே அவற்றைப் படிக்கும். எதுவும் Typeleaf சர்வர்கள் வழியாகச் செல்லாது; உங்கள் சேமிப்பகத்தின் வரம்புகளைத் தவிர வேறு வரம்புகள் இல்லை.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-இணக்கமானது (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>முகவரி</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>எண்ட்பாயிண்ட்</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>பயனர்பெயர்</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>கடவுச்சொல்</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>கோப்புறை</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>பக்கெட்</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>பிராந்தியம் (காலியாக: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>அணுகல் விசை ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>ரகசிய அணுகல் விசை</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>பாதை-பாணி முகவரிகள் (MinIO; Aliyun OSS அல்லது Tencent COS-க்கு அல்ல)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ஃபோன்கள் வேறு அனுமதிச் சான்றுகளைப் பயன்படுத்தும் (பரிந்துரை: இந்தக் கோப்புறையை மட்டும் படிக்கவும் எழுதவும் முடிந்தவை)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ஃபோன்களின் பயனர்பெயர் அல்லது அணுகல் விசை ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ஃபோன்களின் கடவுச்சொல் அல்லது ரகசிய விசை</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>இணைப்பைச் சோதி</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>சோதிக்கிறது…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>இணைக்கப்பட்டது: கோப்புறையில் எழுதவும், படிக்கவும், பட்டியலிடவும் முடிகிறது ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>சேமித்துப் பயன்படுத்து</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ரத்துசெய்</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>முகவரி, பயனர்பெயர், கடவுச்சொல் ஆகியவற்றை நிரப்பவும் (S3-க்குப் பக்கெட்டையும்).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>இந்தக் கோப்புறையில் ஏற்கெனவே வேறொரு PC அல்லது ஆப்பின் ஃபோன் இன்பாக்ஸ் உள்ளது. அதை மாற்ற மீண்டும் சேமித்துப் பயன்படுத்து என்பதைத் தேர்வுசெய்யவும்: அதில் சேர்க்கப்பட்ட ஃபோன்கள் இனி எதையும் பெறாது.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>இந்த மாற்றத்திற்குப் பிறகு இதுவரை சேர்த்த ஃபோன்களை மீண்டும் சேர்க்க வேண்டும். தொடர மீண்டும் சேமித்துப் பயன்படுத்து என்பதைத் தேர்வுசெய்யவும்.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>பதிலாக Typeleaf ரிலேயைப் பயன்படுத்து</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>பயனர்பெயரையும் கடவுச்சொல்லையும் (அல்லது அணுகல் விசையையும் ரகசியத்தையும்) சேமிப்பகம் ஏற்கவில்லை.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>இந்தக் கோப்புறையையோ பக்கெட்டையோ இந்த அனுமதிச் சான்றுகள் பயன்படுத்த சேமிப்பகம் அனுமதிக்கவில்லை.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>பக்கெட் அல்லது கோப்புறை சேமிப்பகத்தில் இல்லை.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>சேமிப்பகத்தை அடைய முடியவில்லை. முகவரியையும் நெட்வொர்க்கையும் சரிபார்த்து மீண்டும் முயலவும்.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>சேமிப்பகத்தின் சான்றிதழ் ஏற்கப்படவில்லை (காலாவதியானது, சுய-கையொப்பமிட்டது அல்லது வேறு பெயருக்கானது).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>மறையாக்கமற்ற http உள்ளூர் நெட்வொர்க்கில் மட்டுமே அனுமதிக்கப்படும். https முகவரியைப் பயன்படுத்தவும்.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>இது இணைய முகவரி அல்ல (அது https:// என்று தொடங்கும்).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>பக்கெட் வேறொரு பிராந்தியத்தில் உள்ளது: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>சேமிப்பகம் பதிலளித்தது: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>சேமிப்பகக் கோப்புறையில் இப்போது வேறொரு இன்பாக்ஸ் உள்ளது (வேறொரு PC அல்லது ஆப்பிலிருந்து மீண்டும் தொடங்கப்பட்டது), எனவே இங்கே சேர்த்த ஃபோன்கள் இனி அதிலிருந்து பெறாது.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ஃபோனில் இந்தக் குறியீட்டை ஸ்கேன் செய்து, பின் கடவுத்தொடரைத் தட்டச்சு செய்யவும். இந்தக் குறியீட்டில் உங்கள் சேமிப்பகத்தின் அனுமதிச் சான்றுகளும் இன்பாக்ஸின் விசையும் உள்ளன: இது ஒரு நிமிடத்தில் மறைந்துவிடும்; இதை ஸ்கிரீன்ஷாட் எடுக்கவோ பகிரவோ வேண்டாம்.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR குறியீட்டுக் கடவுத்தொடர் (குறைந்தது 6 எழுத்துகள்; இதை ஃபோனில் தட்டச்சு செய்வீர்கள்)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR குறியீட்டைக் காட்டு</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>கடவுத்தொடரில் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ஃபோனில் முதலில் உங்கள் சேமிப்பகத்தைக் கைமுறையாகச் சேர்க்கவும் (அதே முகவரி, கோப்புறை, அனுமதிச் சான்றுகள்), பின் இணைப்புக் குறியீட்டை உள்ளிடு என்பதைத் தேர்வுசெய்து கீழே உள்ள குறியீட்டைத் தட்டச்சு செய்யவும். இது 10 நிமிடங்களுக்குள் ஒருமுறை மட்டுமே வேலை செய்யும்; ஃபோன் சேர்க்கப்படும் வரை இந்தச் சாளரத்தைத் திறந்தே வைத்திருக்கவும்.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, சேர்த்தது {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ஃபோனை அகற்றினால் அதற்காகக் காத்திருப்பது மட்டுமே நிற்கும்: சேமிப்பகத்தின் அனுமதிச் சான்றுகளும் இந்த இன்பாக்ஸின் விசையும் அதனிடமே இருக்கும். அதைத் துண்டிக்க, அது பயன்படுத்தும் கடவுச்சொல்லை மாற்றி, பின் மீண்டும் தொடங்கு என்பதைத் தேர்வுசெய்து மற்ற ஃபோன்களை மீண்டும் சேர்க்கவும்.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>மீண்டும் தொடங்கு அதே கோப்புறையில் புதிய விசையுடன் புதிய இன்பாக்ஸை உருவாக்கும்; அதன் பிறகு ஒவ்வொரு ஃபோனையும் மீண்டும் சேர்க்க வேண்டும்.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>உறுதிப்படுத்த மீண்டும் தொடங்கு என்பதை மறுபடி தேர்வுசெய்யவும்: அதன் பிறகு ஒவ்வொரு ஃபோனையும் மீண்டும் சேர்க்க வேண்டும்.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>என் சொந்தச் சேமிப்பகத்தைப் பயன்படுத்து…</value>
   </data>
 </root>

@@ -289,6 +289,153 @@
     <value>את שרת הממסר מפעילה Typeleaf, גרסה של האפליקציה הזו שפורסמה ב-Microsoft Store; השימוש בו חינמי במסגרת המגבלות שלהלן.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>השירות ניתן לנוחות בלבד: ייתכן שלא יהיה זמין תמיד, ואמינותו אינה מובטחת. מתוכנן לאפשר שימוש באחסון WebDAV משלכם במקומו.</value>
+    <value>השירות ניתן לנוחות בלבד: ייתכן שלא יהיה זמין תמיד, ואמינותו אינה מובטחת. אפשר להשתמש במקומו באחסון WebDAV או S3 משלכם.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>נשלח דרך שרת הממסר של Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>נשלח דרך האחסון שלכם: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>שינוי…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>שליחה דרך אחסון משלכם</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>שלחו דרך אחסון WebDAV או S3 משלכם במקום דרך שרת הממסר של Typeleaf. המסמכים מוצפנים במחשב הזה ונשמרים בתיקייה שתבחרו עד שכל הטלפונים יקבלו אותם; הטלפונים קוראים אותם משם. שום דבר לא עובר דרך השרתים של Typeleaf, ואין מגבלות מלבד אלה של האחסון שלכם.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>תואם S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>כתובת</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>נקודת קצה</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>שם משתמש</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>סיסמה</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>תיקייה</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>דלי</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>אזור (ריק: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>מזהה מפתח גישה</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>מפתח גישה סודי</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>כתובות בסגנון נתיב (MinIO; לא עבור Aliyun OSS או Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>הטלפונים משתמשים בפרטי גישה אחרים (מומלץ: כאלה שיכולים רק לקרוא ולכתוב בתיקייה הזו)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>שם המשתמש או מזהה מפתח הגישה של הטלפונים</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>הסיסמה או המפתח הסודי של הטלפונים</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>בדיקת חיבור</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>בודק…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>מחובר: אפשר לכתוב בתיקייה, לקרוא ממנה ולהציג את תוכנה ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>שמירה ושימוש</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>מלאו את הכתובת, שם המשתמש והסיסמה (ואת הדלי עבור S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>בתיקייה הזו כבר יש תיבת דואר נכנס לטלפונים, ממחשב או מאפליקציה אחרים. בחרו שוב 'שמירה ושימוש' כדי להחליף אותה: הטלפונים שנוספו אליה יפסיקו לקבל.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>אחרי השינוי הזה יש להוסיף מחדש את הטלפונים שנוספו עד כה. בחרו שוב 'שמירה ושימוש' כדי להמשיך.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>שימוש בשרת הממסר של Typeleaf במקום זאת</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>האחסון לא קיבל את שם המשתמש והסיסמה (או את מפתח הגישה והסוד).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>האחסון לא מתיר לפרטי הגישה האלה להשתמש בתיקייה או בדלי הזה.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>הדלי או התיקייה לא נמצאו באחסון.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>אין גישה לאחסון. בדקו את הכתובת ואת הרשת ונסו שוב.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>האישור של האחסון לא התקבל (פג תוקף, בחתימה עצמית או עבור שם אחר).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http לא מוצפן מותר רק ברשת המקומית. השתמשו בכתובת https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>זו לא כתובת אינטרנט (היא מתחילה ב-https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>הדלי נמצא באזור אחר: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>האחסון השיב: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>בתיקיית האחסון יש עכשיו תיבת דואר נכנס אחרת (בוצעה התחלה מחדש ממחשב או מאפליקציה אחרים), ולכן הטלפונים שנוספו כאן כבר לא מקבלים ממנה.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>בטלפון, סרקו את הקוד הזה ואז הקלידו את משפט הסיסמה. הקוד מכיל את פרטי הגישה לאחסון שלכם ואת המפתח של תיבת הדואר הנכנס: הוא מוסתר אחרי דקה; אל תצלמו אותו במסך ואל תשתפו אותו.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>משפט סיסמה לקוד QR (6 תווים לפחות; מקלידים אותו בטלפון)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>הצגת קוד QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>משפט הסיסמה צריך להכיל 6 תווים לפחות.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>בטלפון, הוסיפו קודם את האחסון שלכם ידנית (אותה כתובת, תיקייה ופרטי גישה), ואז בחרו 'הזנת קוד צימוד' והקלידו את הקוד שלמטה. הוא פועל פעם אחת, למשך 10 דקות; השאירו את החלון הזה פתוח עד שהטלפון יתווסף.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, נוסף {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>הסרת טלפון רק מפסיקה להמתין לו: נשארים אצלו פרטי הגישה לאחסון והמפתח של תיבת הדואר הנכנס הזו. כדי לנתק אותו, שנו את הסיסמה שהוא משתמש בה, ואז בחרו 'התחלה מחדש' והוסיפו מחדש את שאר הטלפונים.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>'התחלה מחדש' יוצרת תיבת דואר נכנס חדשה באותה תיקייה, עם מפתח חדש; לאחר מכן יש להוסיף מחדש כל טלפון.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>בחרו שוב 'התחלה מחדש' כדי לאשר: לאחר מכן יש להוסיף מחדש כל טלפון.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>שימוש באחסון משלי…</value>
   </data>
 </root>

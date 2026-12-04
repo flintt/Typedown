@@ -289,6 +289,153 @@
     <value>Tarteko zerbitzaria Typeleaf-ek kudeatzen du, Microsoft Store-n argitaratutako aplikazio honen bertsio batek; doan erabil daiteke beheko mugen barruan.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Erosotasunerako baino ez da eskaintzen: baliteke beti erabilgarri ez egotea, eta ez da haren fidagarritasuna bermatzen. Horren ordez zure WebDAV biltegiratzea erabili ahal izatea aurreikusita dago.</value>
+    <value>Erosotasunerako baino ez da eskaintzen: baliteke beti erabilgarri ez egotea, eta ez da haren fidagarritasuna bermatzen. Horren ordez, zure WebDAV edo S3 biltegiratzea erabil dezakezu.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf-en tarteko zerbitzariaren bidez bidalia.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Zure biltegiratzearen bidez bidalia: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Aldatu…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Bidali zure biltegiratzearen bidez</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Bidali zure WebDAV edo S3 biltegiratzearen bidez, Typeleaf-en tarteko zerbitzariaren ordez. Dokumentuak PC honetan zifratzen dira eta aukeratzen duzun karpetan gordetzen dira telefono guztiek jaso arte; telefonoek handik irakurtzen dituzte. Ezer ez da Typeleaf-en zerbitzarietatik igarotzen, eta zure biltegiratzearen mugak baino ez daude.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS bat, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3rekin bateragarria (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Helbidea</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Amaiera-puntua</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Erabiltzaile-izena</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Pasahitza</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Karpeta</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucketa</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Eskualdea (hutsik: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Sarbide-gakoaren IDa</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Sarbide-gako sekretua</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Bide-estiloko helbideak (MinIO; ez Aliyun OSS edo Tencent COS-erako)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonoek beste kredentzial batzuk erabiltzen dituzte (gomendatua: karpeta honetan irakurri eta idatzi baino egin ezin dutenak)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Telefonoen erabiltzaile-izena edo sarbide-gakoaren IDa</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Telefonoen pasahitza edo gako sekretua</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Probatu konexioa</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Probatzen…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Konektatuta: karpetan idatzi, irakurri eta edukia zerrendatu daiteke ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Gorde eta erabili</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Utzi</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Bete helbidea, erabiltzaile-izena eta pasahitza (eta bucketa S3rako).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Karpeta honek badu jada telefonoentzako sarrera-ontzi bat, beste PC edo aplikazio batekoa. Ordezteko, aukeratu berriro Gorde eta erabili: hartan gehitutako telefonoek ez dute gehiago jasoko.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Orain arte gehitutako telefonoak berriro gehitu behar dira aldaketa honen ondoren. Jarraitzeko, aukeratu berriro Gorde eta erabili.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Erabili Typeleaf-en tarteko zerbitzaria horren ordez</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Biltegiratzeak ez ditu onartu erabiltzaile-izena eta pasahitza (edo sarbide-gakoa eta sekretua).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Biltegiratzeak ez die kredentzial hauei karpeta edo bucket hau erabiltzen uzten.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Ez da aurkitu bucketa edo karpeta biltegiratzean.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Ezin da biltegiratzera iritsi. Egiaztatu helbidea eta sarea, eta saiatu berriro.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Ez da onartu biltegiratzearen ziurtagiria (iraungita, autosinatua edo beste izen baterako).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http zifratu gabea sare lokalean bakarrik onartzen da. Erabili https helbide bat.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Hori ez da web-helbide bat (https:// hasiera du).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucketa beste eskualde batean dago: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Biltegiratzearen erantzuna: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Biltegiratzeko karpetak beste sarrera-ontzi bat du orain (beste PC edo aplikazio batetik hasi da berriro), beraz hemen gehitutako telefonoek ez dute handik gehiago jasotzen.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Telefonoan, eskaneatu kode hau eta idatzi pasaesaldia. Kodeak zure biltegiratzearen kredentzialak eta sarrera-ontziaren gakoa ditu: minutu bat igarotakoan ezkutatu egiten da; ez atera pantaila-argazkirik eta ez partekatu.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR kodearen pasaesaldia (gutxienez 6 karaktere; telefonoan idatziko duzu)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Erakutsi QR kodea</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Pasaesaldiak gutxienez 6 karaktere behar ditu.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Telefonoan, gehitu lehenik zure biltegiratzea eskuz (helbide, karpeta eta kredentzial berak), gero aukeratu Idatzi parekatze-kodea eta idatzi beheko kodea. Behin bakarrik balio du, 10 minutuz; utzi leiho hau irekita telefonoa gehitu arte.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, gehitua: {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Telefono bat kentzeak hari itxaroteari uztea besterik ez dakar: biltegiratzearen kredentzialak eta sarrera-ontzi honen gakoa gordetzen ditu. Sarbidea mozteko, aldatu erabiltzen duen pasahitza, gero aukeratu Hasi berriro eta gehitu berriro gainerako telefonoak.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Hasi berriro aukerak sarrera-ontzi berri bat sortzen du karpeta berean, gako berri batekin; ondoren, telefono guztiak berriro gehitu behar dira.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Berresteko, aukeratu berriro Hasi berriro: ondoren, telefono guztiak berriro gehitu behar dira.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Erabili nire biltegiratzea…</value>
   </data>
 </root>

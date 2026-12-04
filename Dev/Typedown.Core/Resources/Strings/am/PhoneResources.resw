@@ -289,6 +289,153 @@
     <value>አስተላላፊው የሚሠራው በTypeleaf ነው፤ Typeleaf በMicrosoft Store የታተመ የዚህ መተግበሪያ ስሪት ነው። ከታች ባሉት ገደቦች ውስጥ በነጻ መጠቀም ይችላሉ።</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>የሚቀርበው ለምቾት ብቻ ነው፦ ሁልጊዜ ላይገኝ ይችላል፣ አስተማማኝነቱም ዋስትና የለውም። በምትኩ የራስዎን WebDAV ማከማቻ መጠቀም ታቅዷል።</value>
+    <value>የሚቀርበው ለምቾት ብቻ ነው፦ ሁልጊዜ ላይገኝ ይችላል፣ አስተማማኝነቱም ዋስትና የለውም። በምትኩ የራስዎን WebDAV ወይም S3 ማከማቻ መጠቀም ይችላሉ።</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>በTypeleaf አስተላላፊ በኩል ተልኳል።</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>በማከማቻዎ በኩል ተልኳል፦ {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>ቀይር…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>በራስዎ ማከማቻ በኩል ይላኩ</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>ከTypeleaf አስተላላፊ ይልቅ በራስዎ WebDAV ወይም S3 ማከማቻ በኩል ይላኩ። ሰነዶች በዚህ ኮምፒውተር ላይ ይመሰጠራሉ፤ እያንዳንዱ ስልክ እስኪቀበላቸው ድረስ በመረጡት አቃፊ ውስጥ ይቀመጣሉ፤ ስልኮቹ ከዚያ ያነቧቸዋል። ምንም ነገር በTypeleaf አገልጋዮች በኩል አያልፍም፤ ከማከማቻዎ ገደቦች በስተቀር ሌላ ገደብ የለም።</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud፣ NAS፣ …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>ከS3 ጋር ተኳሃኝ (Amazon S3፣ Cloudflare R2፣ MinIO፣ Aliyun OSS፣ Tencent COS፣ …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>አድራሻ</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>የመድረሻ ነጥብ (endpoint)</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>የተጠቃሚ ስም</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>የይለፍ ቃል</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>አቃፊ</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ባልዲ (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>ክልል (ባዶ፦ us-east-1፤ Cloudflare R2፦ auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>የመዳረሻ ቁልፍ መታወቂያ</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>ሚስጥራዊ የመዳረሻ ቁልፍ</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>የዱካ ቅጥ አድራሻዎች (MinIO፤ ለAliyun OSS ወይም Tencent COS አይደለም)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ስልኮች ሌላ የመግቢያ ማስረጃ ይጠቀማሉ (የሚመከር፦ ይህን አቃፊ ብቻ ማንበብና መጻፍ የሚችል)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>የስልኮች የተጠቃሚ ስም ወይም የመዳረሻ ቁልፍ መታወቂያ</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>የስልኮች የይለፍ ቃል ወይም ሚስጥራዊ ቁልፍ</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>ግንኙነቱን ፈትሽ</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>በመፈተሽ ላይ…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>ተገናኝቷል፦ በአቃፊው መጻፍ፣ ማንበብና ዝርዝሩን ማየት ይቻላል ({0} ms)።</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>አስቀምጥና ተጠቀም</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ይቅር</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>አድራሻውን፣ የተጠቃሚ ስሙንና የይለፍ ቃሉን ይሙሉ (ለS3 ደግሞ ባልዲውን)።</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ይህ አቃፊ ከሌላ ኮምፒውተር ወይም መተግበሪያ የመጣ የስልክ የገቢ ሳጥን አለው። ለመተካት አስቀምጥና ተጠቀም የሚለውን እንደገና ይምረጡ፦ ወደሱ የታከሉት ስልኮች መቀበል ያቆማሉ።</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>እስካሁን የታከሉት ስልኮች ከዚህ ለውጥ በኋላ እንደገና መታከል አለባቸው። ለመቀጠል አስቀምጥና ተጠቀም የሚለውን እንደገና ይምረጡ።</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>በምትኩ የTypeleaf አስተላላፊን ተጠቀም</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>ማከማቻው የተጠቃሚ ስሙንና የይለፍ ቃሉን (ወይም የመዳረሻ ቁልፉንና ሚስጥራዊ ቁልፉን) አልተቀበለም።</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ማከማቻው እነዚህ የመግቢያ ማስረጃዎች ይህን አቃፊ ወይም ባልዲ እንዲጠቀሙ አይፈቅድም።</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ባልዲው ወይም አቃፊው በማከማቻው ላይ አልተገኘም።</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>ማከማቻውን ማግኘት አልተቻለም። አድራሻውንና አውታረ መረቡን ያረጋግጡና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>የማከማቻው ሰርቲፊኬት ተቀባይነት አላገኘም (ጊዜው ያለፈበት፣ በራሱ የተፈረመ ወይም ለሌላ ስም የተሰጠ)።</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>ያልተመሰጠረ http የሚፈቀደው በአካባቢያዊ አውታረ መረብ ላይ ብቻ ነው። https አድራሻ ይጠቀሙ።</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>ይህ የድር አድራሻ አይደለም (በhttps:// ይጀምራል)።</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ባልዲው በሌላ ክልል ውስጥ ነው፦ {0}።</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>ማከማቻው መለሰ፦ {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>የማከማቻው አቃፊ አሁን ሌላ የገቢ ሳጥን ይዟል (ከሌላ ኮምፒውተር ወይም መተግበሪያ እንደገና ተጀምሯል)፤ ስለዚህ እዚህ የታከሉት ስልኮች ከዚያ መቀበል አይችሉም።</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>በስልኩ ላይ ይህን ኮድ ይቃኙ፣ ከዚያ የይለፍ ሐረጉን ይተይቡ። ኮዱ የማከማቻዎን የመግቢያ ማስረጃዎችና የገቢ ሳጥኑን ቁልፍ ይዟል፦ ከአንድ ደቂቃ በኋላ ይደበቃል። ቅጽበታዊ ገጽ እይታ አያንሱት፣ ለሌሎችም አያጋሩት።</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>የQR ኮድ የይለፍ ሐረግ (ቢያንስ 6 ቁምፊዎች፤ በስልኩ ላይ ይተይቡታል)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR ኮድ አሳይ</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>የይለፍ ሐረጉ ቢያንስ 6 ቁምፊዎች ሊኖሩት ይገባል።</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>በስልኩ ላይ መጀመሪያ ማከማቻዎን በእጅ ያክሉ (ተመሳሳይ አድራሻ፣ አቃፊና የመግቢያ ማስረጃዎች)፣ ከዚያ የማጣመሪያ ኮድ አስገባ የሚለውን ይምረጡና ከታች ያለውን ኮድ ይተይቡ። አንድ ጊዜ ብቻ፣ ለ10 ደቂቃ ይሠራል፤ ስልኩ እስኪታከል ድረስ ይህን መስኮት ክፍት ያድርጉት።</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}፣ የታከለው {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ስልክን ማስወገድ እሱን መጠበቅ ብቻ ያቆማል፦ የማከማቻውን የመግቢያ ማስረጃዎችና የዚህን የገቢ ሳጥን ቁልፍ ይዞ ይቆያል። ሙሉ በሙሉ ለማቋረጥ የሚጠቀመውን የይለፍ ቃል ይቀይሩ፣ ከዚያ እንደገና ጀምር የሚለውን ይምረጡና ሌሎቹን ስልኮች እንደገና ያክሉ።</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>እንደገና ጀምር በዚያው አቃፊ ውስጥ በአዲስ ቁልፍ አዲስ የገቢ ሳጥን ይፈጥራል፤ ከዚያ እያንዳንዱ ስልክ እንደገና መታከል አለበት።</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>ለማረጋገጥ እንደገና ጀምር የሚለውን ዳግም ይምረጡ፦ ከዚያ እያንዳንዱ ስልክ እንደገና መታከል አለበት።</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>የራሴን ማከማቻ ተጠቀም…</value>
   </data>
 </root>

@@ -289,6 +289,153 @@
     <value>Le relais est géré par Typeleaf, une version de cette application publiée sur le Microsoft Store ; son utilisation est gratuite dans les limites ci-dessous.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Il est proposé par commodité : il peut ne pas être toujours disponible et sa fiabilité n’est pas garantie. Il est prévu de pouvoir utiliser à la place votre propre stockage WebDAV.</value>
+    <value>Il est proposé par commodité : il peut ne pas être toujours disponible et sa fiabilité n’est pas garantie. Vous pouvez utiliser à la place votre propre stockage WebDAV ou S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Envoyé par le relais de Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Envoyé par votre stockage : {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Modifier…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Envoyer par votre propre stockage</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Envoyez par votre propre stockage WebDAV ou S3 au lieu du relais de Typeleaf. Les documents sont chiffrés sur ce PC et conservés dans le dossier de votre choix jusqu’à ce que chaque téléphone les ait reçus ; les téléphones les lisent depuis ce dossier. Rien ne passe par les serveurs de Typeleaf, et les seules limites sont celles de votre stockage.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, un NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Compatible S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Point de terminaison</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nom d’utilisateur</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Dossier</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Compartiment</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Région (vide : us-east-1 ; Cloudflare R2 : auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID de clé d’accès</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Clé d’accès secrète</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adresses de type chemin (MinIO ; pas pour Aliyun OSS ni Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Les téléphones utilisent d’autres identifiants (recommandé : des identifiants qui peuvent seulement lire et écrire dans ce dossier)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nom d’utilisateur ou ID de clé d’accès des téléphones</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Mot de passe ou clé secrète des téléphones</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Tester la connexion</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Test en cours…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Connecté : le dossier est accessible en écriture, en lecture et en listage ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Enregistrer et utiliser</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Renseignez l’adresse, le nom d’utilisateur et le mot de passe (et le compartiment pour S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Ce dossier contient déjà une boîte de réception de téléphones, venant d’un autre PC ou d’une autre application. Choisissez de nouveau « Enregistrer et utiliser » pour la remplacer : les téléphones qui y ont été ajoutés ne recevront plus rien.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Les téléphones ajoutés jusqu’ici devront être ajoutés de nouveau après ce changement. Choisissez de nouveau « Enregistrer et utiliser » pour continuer.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Utiliser plutôt le relais de Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Le stockage n’a pas accepté le nom d’utilisateur et le mot de passe (ou la clé d’accès et le secret).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Le stockage n’autorise pas ces identifiants à utiliser ce dossier ou ce compartiment.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Le compartiment ou le dossier est introuvable sur le stockage.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Le stockage est injoignable. Vérifiez l’adresse et le réseau, puis réessayez.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Le certificat du stockage n’a pas été accepté (expiré, auto-signé ou émis pour un autre nom).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Le http non chiffré n’est autorisé que sur le réseau local. Utilisez une adresse https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Ce n’est pas une adresse web (elle commence par https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Le compartiment se trouve dans une autre région : {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Le stockage a répondu : {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Le dossier du stockage contient maintenant une autre boîte de réception (recommencée depuis un autre PC ou une autre application) : les téléphones ajoutés ici n’en reçoivent plus rien.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Sur le téléphone, scannez ce code, puis tapez la phrase secrète. Le code contient les identifiants de votre stockage et la clé de la boîte de réception : il se masque au bout d’une minute ; n’en faites pas de capture d’écran et ne le partagez pas.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Phrase secrète du code QR (au moins 6 caractères ; vous la tapez sur le téléphone)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Afficher le code QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>La phrase secrète doit comporter au moins 6 caractères.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Sur le téléphone, ajoutez d’abord votre stockage à la main (même adresse, même dossier, mêmes identifiants), puis choisissez « Saisir un code d’association » et tapez le code ci-dessous. Il fonctionne une fois, pendant 10 minutes ; gardez cette fenêtre ouverte jusqu’à l’ajout du téléphone.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ajouté {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Retirer un téléphone cesse seulement de l’attendre : il garde les identifiants du stockage et la clé de cette boîte de réception. Pour lui couper l’accès, changez le mot de passe qu’il utilise, puis choisissez « Recommencer » et ajoutez de nouveau les autres téléphones.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>« Recommencer » crée une nouvelle boîte de réception dans le même dossier, avec une nouvelle clé ; chaque téléphone devra ensuite être ajouté de nouveau.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Choisissez de nouveau « Recommencer » pour confirmer : chaque téléphone devra ensuite être ajouté de nouveau.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Utiliser mon propre stockage…</value>
   </data>
 </root>

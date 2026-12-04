@@ -289,6 +289,153 @@
     <value>Milliþjóninn rekur Typeleaf, útgáfa af þessu forriti sem gefin er út í Microsoft Store; hann er ókeypis innan markanna hér fyrir neðan.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Hann er boðinn til þæginda: hann er ekki endilega alltaf tiltækur og áreiðanleiki hans er ekki tryggður. Fyrirhugað er að þú getir notað þína eigin WebDAV-geymslu í staðinn.</value>
+    <value>Hann er boðinn til þæginda: hann er ekki endilega alltaf tiltækur og áreiðanleiki hans er ekki tryggður. Þú getur notað þína eigin WebDAV- eða S3-geymslu í staðinn.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Sent í gegnum milliþjón Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Sent í gegnum geymsluna þína: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Breyta…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Senda í gegnum eigin geymslu</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Sendu í gegnum þína eigin WebDAV- eða S3-geymslu í stað milliþjóns Typeleaf. Skjöl eru dulkóðuð á þessari tölvu og geymd í möppunni sem þú velur þar til allir símar hafa fengið þau; símarnir lesa þau þaðan. Ekkert fer um netþjóna Typeleaf og engin takmörk gilda önnur en takmörk geymslunnar þinnar.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-samhæft (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Vistfang</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Endapunktur</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Notandanafn</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Lykilorð</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Mappa</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Fata (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Svæði (autt: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Auðkenni aðgangslykils</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Leynilegur aðgangslykill</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Vistföng á slóðarformi (MinIO; ekki fyrir Aliyun OSS eða Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Símar nota önnur auðkenni (mælt með: auðkennum sem geta aðeins lesið og skrifað í þessa möppu)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Notandanafn eða auðkenni aðgangslykils símanna</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Lykilorð eða leynilykill símanna</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Prófa tengingu</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Prófar…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Tengt: hægt er að skrifa í möppuna, lesa hana og birta innihald hennar ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Vista og nota</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Hætta við</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Fylltu inn vistfang, notandanafn og lykilorð (og fötu fyrir S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Þessi mappa geymir þegar innhólf fyrir síma, frá annarri tölvu eða forriti. Veldu Vista og nota aftur til að skipta því út: símarnir sem tengdir eru því hætta að fá sendingar.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Eftir þessa breytingu þarf að tengja aftur þá síma sem þegar hafa verið tengdir. Veldu Vista og nota aftur til að halda áfram.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Nota frekar milliþjón Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Geymslan samþykkti ekki notandanafnið og lykilorðið (eða aðgangslykilinn og leynilykilinn).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Geymslan leyfir ekki þessum auðkennum að nota þessa möppu eða fötu.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Fatan eða mappan fannst ekki í geymslunni.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Ekki næst í geymsluna. Athugaðu vistfangið og nettenginguna og reyndu aftur.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Skilríki geymslunnar voru ekki samþykkt (útrunnin, sjálfundirrituð eða fyrir annað nafn).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Óvarið http er aðeins leyft á staðarneti. Notaðu https-vistfang.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Þetta er ekki veffang (það byrjar á https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Fatan er á öðru svæði: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Geymslan svaraði: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Mappan í geymslunni geymir nú annað innhólf (byrjað upp á nýtt úr annarri tölvu eða forriti), svo símarnir sem tengdir voru hér fá ekki lengur sendingar þaðan.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Skannaðu þennan kóða í símanum og sláðu svo inn lykilfrasann. Kóðinn geymir auðkenni geymslunnar þinnar og lykil innhólfsins: hann hverfur eftir mínútu; ekki taka skjámynd af honum eða deila honum.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Lykilfrasi QR-kóðans (minnst 6 stafir; þú slærð hann inn í símanum)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Sýna QR-kóða</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Lykilfrasinn þarf að vera minnst 6 stafir.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Bættu fyrst geymslunni þinni handvirkt við í símanum (sama vistfang, mappa og auðkenni), veldu svo Slá inn pörunarkóða og sláðu inn kóðann hér fyrir neðan. Hann virkar einu sinni, í 10 mínútur; hafðu þennan glugga opinn þar til síminn hefur verið tengdur.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, bætt við {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Þegar sími er fjarlægður er aðeins hætt að bíða eftir honum: hann heldur auðkennum geymslunnar og lykli þessa innhólfs. Til að loka á hann skaltu breyta lykilorðinu sem hann notar, velja síðan Byrja upp á nýtt og tengja hina símana aftur.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Byrja upp á nýtt býr til nýtt innhólf í sömu möppu, með nýjum lykli; þá þarf að tengja alla síma aftur.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Veldu Byrja upp á nýtt aftur til að staðfesta: þá þarf að tengja alla síma aftur.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Nota mína eigin geymslu…</value>
   </data>
 </root>

@@ -289,6 +289,153 @@
     <value>Máy chuyển tiếp do Typeleaf vận hành – một phiên bản của ứng dụng này được phát hành trên Microsoft Store; bạn được dùng miễn phí trong các giới hạn bên dưới.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Tính năng này chỉ nhằm mang lại sự tiện lợi: có thể không phải lúc nào cũng hoạt động và độ tin cậy không được đảm bảo. Dự kiến sẽ hỗ trợ dùng bộ lưu trữ WebDAV của riêng bạn thay thế.</value>
+    <value>Tính năng này chỉ nhằm mang lại sự tiện lợi: có thể không phải lúc nào cũng hoạt động và độ tin cậy không được đảm bảo. Bạn có thể dùng bộ lưu trữ WebDAV hoặc S3 của riêng mình thay thế.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Gửi qua máy chuyển tiếp của Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Gửi qua bộ lưu trữ của bạn: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Thay đổi…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Gửi qua bộ lưu trữ của riêng bạn</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Gửi qua bộ lưu trữ WebDAV hoặc S3 của riêng bạn thay cho máy chuyển tiếp của Typeleaf. Tài liệu được mã hóa trên máy tính này và giữ trong thư mục bạn chọn cho đến khi mọi điện thoại đều nhận được; điện thoại đọc chúng từ đó. Không có gì đi qua máy chủ của Typeleaf, và giới hạn duy nhất là giới hạn của bộ lưu trữ của bạn.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Tương thích S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Địa chỉ</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Điểm cuối</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Tên người dùng</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Thư mục</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Khu vực (để trống: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID khóa truy cập</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Khóa truy cập bí mật</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Địa chỉ kiểu đường dẫn (MinIO; không dùng cho Aliyun OSS hay Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Điện thoại dùng thông tin đăng nhập khác (khuyên dùng: loại chỉ đọc và ghi được thư mục này)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Tên người dùng hoặc ID khóa truy cập của điện thoại</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Mật khẩu hoặc khóa bí mật của điện thoại</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Kiểm tra kết nối</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Đang kiểm tra…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Đã kết nối: có thể ghi, đọc và liệt kê thư mục ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Lưu và dùng</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Hãy điền địa chỉ, tên người dùng và mật khẩu (và bucket nếu dùng S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Thư mục này đã có một hộp thư điện thoại, từ một máy tính hoặc ứng dụng khác. Chọn Lưu và dùng lần nữa để thay thế nó: các điện thoại đã thêm vào đó sẽ không nhận được nữa.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Sau thay đổi này, các điện thoại đã thêm đến nay phải được thêm lại. Chọn Lưu và dùng lần nữa để tiếp tục.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Dùng máy chuyển tiếp của Typeleaf thay thế</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Bộ lưu trữ không chấp nhận tên người dùng và mật khẩu (hoặc khóa truy cập và khóa bí mật).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Bộ lưu trữ không cho phép thông tin đăng nhập này dùng thư mục hoặc bucket này.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Không tìm thấy bucket hoặc thư mục trên bộ lưu trữ.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Không kết nối được tới bộ lưu trữ. Hãy kiểm tra địa chỉ và mạng rồi thử lại.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Chứng chỉ của bộ lưu trữ không được chấp nhận (đã hết hạn, tự ký hoặc cấp cho tên khác).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Chỉ được dùng http không mã hóa trong mạng cục bộ. Hãy dùng địa chỉ https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Đó không phải là địa chỉ web (địa chỉ bắt đầu bằng https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucket nằm ở khu vực khác: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Bộ lưu trữ trả lời: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Thư mục lưu trữ giờ chứa một hộp thư khác (đã bắt đầu lại từ một máy tính hoặc ứng dụng khác), nên các điện thoại đã thêm ở đây không còn nhận được từ đó.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Trên điện thoại, quét mã này rồi nhập cụm mật khẩu. Mã chứa thông tin đăng nhập bộ lưu trữ của bạn và khóa của hộp thư: mã tự ẩn sau một phút; đừng chụp màn hình hay chia sẻ mã.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Cụm mật khẩu cho mã QR (ít nhất 6 ký tự; bạn nhập nó trên điện thoại)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Hiện mã QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Cụm mật khẩu cần ít nhất 6 ký tự.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Trên điện thoại, trước tiên hãy thêm bộ lưu trữ của bạn theo cách thủ công (cùng địa chỉ, thư mục và thông tin đăng nhập), rồi chọn Nhập mã ghép nối và gõ mã bên dưới. Mã dùng được một lần trong 10 phút; giữ cửa sổ này mở cho đến khi điện thoại được thêm.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, thêm vào {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Gỡ bỏ một điện thoại chỉ là thôi chờ nó: nó vẫn giữ thông tin đăng nhập bộ lưu trữ và khóa của hộp thư này. Để chặn hẳn, hãy đổi mật khẩu mà nó dùng, rồi chọn Bắt đầu lại và thêm lại các điện thoại khác.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>“Bắt đầu lại” sẽ tạo một hộp thư mới trong cùng thư mục, với khóa mới; sau đó phải thêm lại từng điện thoại.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Chọn Bắt đầu lại lần nữa để xác nhận: sau đó phải thêm lại từng điện thoại.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Dùng bộ lưu trữ của riêng tôi…</value>
   </data>
 </root>

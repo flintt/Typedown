@@ -289,6 +289,153 @@
     <value>Препращащият сървър се поддържа от Typeleaf – версия на това приложение, публикувана в Microsoft Store; използването му е безплатно в рамките на ограниченията по-долу.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Предлага се само за удобство: възможно е да не е винаги достъпен и надеждността му не е гарантирана. Планира се възможност да използвате собствено WebDAV хранилище вместо него.</value>
+    <value>Предлага се само за удобство: възможно е да не е винаги достъпен и надеждността му не е гарантирана. Можете вместо това да използвате собствено WebDAV или S3 хранилище.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Изпратено чрез препращащия сървър на Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Изпратено чрез вашето хранилище: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Промени…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Изпращане чрез собствено хранилище</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Изпращайте чрез собственото си WebDAV или S3 хранилище вместо чрез препращащия сървър на Typeleaf. Документите се шифроват на този компютър и се пазят в избраната от вас папка, докато всеки телефон ги получи; телефоните ги четат оттам. Нищо не минава през сървърите на Typeleaf и няма други ограничения освен тези на вашето хранилище.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Съвместимо с S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Крайна точка</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Потребителско име</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Парола</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Контейнер (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Регион (празно: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ИД на ключа за достъп</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Таен ключ за достъп</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Адреси в стил път (MinIO; не за Aliyun OSS или Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Телефоните използват други идентификационни данни (препоръчително: такива, които могат само да четат и пишат в тази папка)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Потребителско име или ИД на ключа за достъп за телефоните</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Парола или таен ключ за телефоните</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Проверка на връзката</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Проверява се…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Свързано: в папката може да се пише, чете и да се извежда съдържанието ѝ ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Запази и използвай</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Отказ</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Попълнете адреса, потребителското име и паролата (и контейнера за S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>В тази папка вече има входяща кутия за телефони от друг компютър или приложение. Изберете отново „Запази и използвай“, за да я замените: добавените към нея телефони спират да получават.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Добавените досега телефони трябва да бъдат добавени отново след тази промяна. Изберете отново „Запази и използвай“, за да продължите.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Използвай препращащия сървър на Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Хранилището не прие потребителското име и паролата (или ключа за достъп и тайния ключ).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Хранилището не позволява тези идентификационни данни да използват тази папка или контейнер.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Контейнерът или папката не бяха намерени в хранилището.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Няма връзка с хранилището. Проверете адреса и мрежата и опитайте отново.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Сертификатът на хранилището не беше приет (изтекъл, самоподписан или за друго име).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Нешифрован http е разрешен само в локалната мрежа. Използвайте https адрес.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Това не е уеб адрес (той започва с https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Контейнерът е в друг регион: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Хранилището отговори: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Папката в хранилището вече съдържа друга входяща кутия (започнато отначало от друг компютър или приложение), затова добавените тук телефони вече не получават от нея.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>На телефона сканирайте този код и след това въведете паролата за кода. Кодът съдържа идентификационните данни за хранилището ви и ключа на входящата кутия: скрива се след минута; не правете екранна снимка и не го споделяйте.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Парола за QR кода (поне 6 знака; въвеждате я на телефона)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Покажи QR кода</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Паролата за кода трябва да е поне 6 знака.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>На телефона първо добавете ръчно хранилището си (същия адрес, папка и идентификационни данни), след това изберете „Въвеждане на код за сдвояване“ и въведете кода по-долу. Работи веднъж, в рамките на 10 минути; не затваряйте този прозорец, докато телефонът не бъде добавен.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, добавен {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Премахването на телефон само спира изчакването му: той запазва идентификационните данни за хранилището и ключа на тази входяща кутия. За да му спрете достъпа, сменете паролата, която използва, след това изберете „Започни отначало“ и добавете отново другите телефони.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>„Започни отначало“ създава нова входяща кутия в същата папка с нов ключ; след това всеки телефон трябва да бъде добавен отново.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Изберете отново „Започни отначало“, за да потвърдите: след това всеки телефон трябва да бъде добавен отново.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Използвай собственото ми хранилище…</value>
   </data>
 </root>

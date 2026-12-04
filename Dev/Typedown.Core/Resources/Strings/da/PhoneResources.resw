@@ -289,6 +289,153 @@
     <value>Relæserveren drives af Typeleaf, en version af denne app udgivet i Microsoft Store; den er gratis at bruge inden for grænserne nedenfor.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Den tilbydes som en bekvemmelighed: den er måske ikke altid tilgængelig, og dens pålidelighed er ikke garanteret. Det er planen, at du i stedet kan bruge dit eget WebDAV-lager.</value>
+    <value>Den tilbydes som en bekvemmelighed: den er måske ikke altid tilgængelig, og dens pålidelighed er ikke garanteret. Du kan i stedet bruge dit eget WebDAV- eller S3-lager.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Sendt via Typeleafs relæserver.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Sendt via dit lager: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Skift…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Send via dit eget lager</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Send via dit eget WebDAV- eller S3-lager i stedet for Typeleafs relæserver. Dokumenterne krypteres på denne pc og ligger i den mappe, du vælger, indtil alle telefoner har dem; telefonerne læser dem derfra. Intet går via Typeleafs servere, og der er ingen grænser ud over dit lagers egne.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, en NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-kompatibelt (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Slutpunkt</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Brugernavn</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Adgangskode</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Mappe</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Område (tomt: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Adgangsnøgle-id</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Hemmelig adgangsnøgle</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adresser i stiformat (MinIO; ikke til Aliyun OSS eller Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonerne bruger andre loginoplysninger (anbefalet: nogle, der kun kan læse og skrive i denne mappe)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Telefonernes brugernavn eller adgangsnøgle-id</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Telefonernes adgangskode eller hemmelige nøgle</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Test forbindelsen</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Tester…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Forbundet: mappen kan skrives, læses og vises ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Gem og brug</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Udfyld adressen, brugernavnet og adgangskoden (og bucket ved S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Denne mappe indeholder allerede en telefonindbakke fra en anden pc eller app. Vælg Gem og brug igen for at erstatte den: de telefoner, der er tilføjet til den, holder op med at modtage.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>De telefoner, der er tilføjet indtil nu, skal tilføjes igen efter denne ændring. Vælg Gem og brug igen for at fortsætte.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Brug Typeleafs relæserver i stedet</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Lageret godkendte ikke brugernavnet og adgangskoden (eller adgangsnøglen og den hemmelige nøgle).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Lageret tillader ikke disse loginoplysninger at bruge denne mappe eller bucket.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Bucket eller mappe blev ikke fundet på lageret.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Lageret kan ikke nås. Tjek adressen og netværket, og prøv igen.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Lagerets certifikat blev ikke godkendt (udløbet, selvsigneret eller til et andet navn).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Ukrypteret http er kun tilladt på det lokale netværk. Brug en https-adresse.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Det er ikke en webadresse (den begynder med https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucket ligger i et andet område: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Lageret svarede: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Lagermappen indeholder nu en anden indbakke (startet forfra fra en anden pc eller app), så de telefoner, der er tilføjet her, modtager ikke længere fra den.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Scan denne kode på telefonen, og skriv derefter adgangssætningen. Koden indeholder dit lagers loginoplysninger og indbakkens nøgle: den skjules efter et minut. Tag ikke et skærmbillede af den, og del den ikke.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Adgangssætning til QR-koden (mindst 6 tegn; du skriver den på telefonen)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Vis QR-kode</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Adgangssætningen skal have mindst 6 tegn.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Tilføj først dit lager manuelt på telefonen (samme adresse, mappe og loginoplysninger), vælg derefter Indtast parringskode, og skriv koden nedenfor. Den virker én gang i 10 minutter. Hold dette vindue åbent, indtil telefonen er tilføjet.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, tilføjet {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Når du fjerner en telefon, holder du kun op med at vente på den: den beholder lagerets loginoplysninger og denne indbakkes nøgle. For at lukke den ude skal du ændre den adgangskode, den bruger, derefter vælge Start forfra og tilføje de andre telefoner igen.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Start forfra opretter en ny indbakke i samme mappe med en ny nøgle; derefter skal alle telefoner tilføjes igen.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Vælg Start forfra igen for at bekræfte: derefter skal alle telefoner tilføjes igen.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Brug mit eget lager…</value>
   </data>
 </root>

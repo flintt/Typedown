@@ -289,6 +289,153 @@
     <value>Ang relay ay pinapatakbo ng Typeleaf, isang bersyon ng app na ito na inilathala sa Microsoft Store; libre itong gamitin sa loob ng mga limitasyon sa ibaba.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Iniaalok ito bilang kaginhawahan lamang: maaaring hindi ito palaging available, at hindi garantisado ang pagiging maaasahan nito. Nakaplano ang paggamit ng sarili mong WebDAV storage sa halip nito.</value>
+    <value>Iniaalok ito bilang kaginhawahan lamang: maaaring hindi ito palaging available, at hindi garantisado ang pagiging maaasahan nito. Maaari mong gamitin ang sarili mong WebDAV o S3 storage sa halip nito.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Ipinadala sa relay ng Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Ipinadala sa iyong storage: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Baguhin…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Magpadala sa sarili mong storage</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Magpadala sa sarili mong WebDAV o S3 storage sa halip na sa relay ng Typeleaf. Ine-encrypt ang mga dokumento sa PC na ito at itinatago sa folder na pipiliin mo hanggang matanggap ng bawat telepono; doon ito binabasa ng mga telepono. Walang dumadaan sa mga server ng Typeleaf, at walang limitasyon maliban sa sa iyong storage.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, isang NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Tugma sa S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Endpoint</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Rehiyon (walang laman: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID ng access key</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Lihim na access key</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Mga address na path-style (MinIO; hindi para sa Aliyun OSS o Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Iba ang kredensyal na gagamitin ng mga telepono (inirerekomenda: mga kayang magbasa at magsulat lang sa folder na ito)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Username o ID ng access key ng mga telepono</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Password o lihim na key ng mga telepono</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Subukan ang koneksyon</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Sinusubukan…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Nakakonekta: maaaring sulatan, basahin at ilista ang folder ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>I-save at gamitin</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Kanselahin</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Ilagay ang address, ang username at ang password (at ang bucket para sa S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>May inbox na ng telepono ang folder na ito, mula sa ibang PC o app. Piliin ulit ang I-save at gamitin para palitan ito: hihinto sa pagtanggap ang mga teleponong idinagdag doon.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Kailangang idagdag ulit ang mga teleponong naidagdag na pagkatapos ng pagbabagong ito. Piliin ulit ang I-save at gamitin para magpatuloy.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Gamitin na lang ang relay ng Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Hindi tinanggap ng storage ang username at password (o ang access key at lihim na key).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Hindi pinapayagan ng storage na gamitin ng mga kredensyal na ito ang folder o bucket na ito.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Hindi nakita sa storage ang bucket o folder.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Hindi maabot ang storage. Suriin ang address at ang network, at subukan ulit.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Hindi tinanggap ang certificate ng storage (expired, self-signed o para sa ibang pangalan).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Sa lokal na network lang pinapayagan ang karaniwang http. Gumamit ng https na address.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Hindi iyan web address (nagsisimula ito sa https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Nasa ibang rehiyon ang bucket: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Sumagot ang storage: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Iba nang inbox ang nasa folder ng storage (nagsimula ulit mula sa ibang PC o app), kaya hindi na tumatanggap mula rito ang mga teleponong idinagdag dito.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Sa telepono, i-scan ang code na ito, at saka i-type ang passphrase. Nasa code ang mga kredensyal ng iyong storage at ang key ng inbox: itatago ito pagkalipas ng isang minuto; huwag itong i-screenshot o ibahagi.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Passphrase ng QR code (hindi bababa sa 6 na character; ita-type mo ito sa telepono)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Ipakita ang QR code</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Kailangan ng passphrase ng hindi bababa sa 6 na character.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Sa telepono, idagdag muna nang mano-mano ang iyong storage (parehong address, folder at mga kredensyal), pagkatapos ay piliin ang Ilagay ang pairing code at i-type ang code sa ibaba. Isang beses lang ito gagana, sa loob ng 10 minuto; panatilihing bukas ang window na ito hanggang maidagdag ang telepono.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, idinagdag {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Ang pag-alis ng telepono ay pagtigil lang sa paghihintay dito: nasa kanya pa rin ang mga kredensyal ng storage at ang key ng inbox na ito. Para tuluyan itong putulin, palitan ang password na ginagamit nito, pagkatapos ay Magsimula ulit at idagdag ulit ang ibang telepono.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Ang Magsimula ulit ay gagawa ng bagong inbox sa parehong folder, na may bagong key; pagkatapos ay kailangang idagdag ulit ang bawat telepono.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Piliin ulit ang Magsimula ulit para kumpirmahin: pagkatapos ay kailangang idagdag ulit ang bawat telepono.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Gamitin ang sarili kong storage…</value>
   </data>
 </root>

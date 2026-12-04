@@ -289,6 +289,153 @@
     <value>سرور واسط را Typeleaf اداره می‌کند، نسخه‌ای از همین برنامه که در Microsoft Store منتشر شده است؛ استفاده از آن در محدوده‌های زیر رایگان است.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>این سرویس فقط برای سهولت ارائه می‌شود: ممکن است همیشه در دسترس نباشد و قابلیت اطمینان آن تضمین نمی‌شود. استفاده از فضای ذخیره‌سازی WebDAV خودتان به‌جای آن در برنامه است.</value>
+    <value>این سرویس فقط برای سهولت ارائه می‌شود: ممکن است همیشه در دسترس نباشد و قابلیت اطمینان آن تضمین نمی‌شود. می‌توانید به‌جای آن از فضای ذخیره‌سازی WebDAV یا S3 خودتان استفاده کنید.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>از طریق سرور واسط Typeleaf فرستاده می‌شود.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>از طریق فضای ذخیره‌سازی شما فرستاده می‌شود: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>تغییر…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>فرستادن از طریق فضای ذخیره‌سازی خودتان</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>به‌جای سرور واسط Typeleaf، از طریق فضای ذخیره‌سازی WebDAV یا S3 خودتان بفرستید. سندها در همین رایانه رمزگذاری می‌شوند و تا وقتی همهٔ تلفن‌ها آن‌ها را دریافت کنند در پوشه‌ای که انتخاب می‌کنید نگه داشته می‌شوند؛ تلفن‌ها آن‌ها را از همان‌جا می‌خوانند. هیچ چیزی از سرورهای Typeleaf عبور نمی‌کند و محدودیتی جز محدودیت‌های فضای ذخیره‌سازی شما وجود ندارد.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud، NAS، …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>سازگار با S3 (Amazon S3، Cloudflare R2، MinIO، Aliyun OSS، Tencent COS، …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>نشانی</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>نقطهٔ پایانی</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>نام کاربری</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>گذرواژه</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>پوشه</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>باکت</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>منطقه (خالی: us-east-1؛ Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>شناسهٔ کلید دسترسی</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>کلید دسترسی محرمانه</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>نشانی‌های مسیرمحور (MinIO؛ نه برای Aliyun OSS یا Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>تلفن‌ها از اعتبارنامه‌های دیگری استفاده می‌کنند (پیشنهادی: اعتبارنامه‌هایی که فقط بتوانند در این پوشه بخوانند و بنویسند)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>نام کاربری یا شناسهٔ کلید دسترسی تلفن‌ها</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>گذرواژه یا کلید محرمانهٔ تلفن‌ها</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>آزمایش اتصال</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>در حال آزمایش…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>متصل شد: می‌توان در پوشه نوشت، از آن خواند و محتوایش را فهرست کرد ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>ذخیره و استفاده</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>نشانی، نام کاربری و گذرواژه را وارد کنید (و برای S3 باکت را).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>این پوشه از قبل یک صندوق ورودی تلفن دارد که از رایانه یا برنامهٔ دیگری است. برای جایگزین کردن آن، دوباره «ذخیره و استفاده» را انتخاب کنید: تلفن‌هایی که به آن اضافه شده‌اند دیگر چیزی دریافت نمی‌کنند.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>پس از این تغییر باید تلفن‌هایی را که تاکنون اضافه شده‌اند دوباره اضافه کنید. برای ادامه، دوباره «ذخیره و استفاده» را انتخاب کنید.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>به‌جای آن از سرور واسط Typeleaf استفاده شود</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>فضای ذخیره‌سازی نام کاربری و گذرواژه (یا کلید دسترسی و کلید محرمانه) را نپذیرفت.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>فضای ذخیره‌سازی اجازه نمی‌دهد این اعتبارنامه‌ها از این پوشه یا باکت استفاده کنند.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>باکت یا پوشه در فضای ذخیره‌سازی پیدا نشد.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>دسترسی به فضای ذخیره‌سازی ممکن نیست. نشانی و شبکه را بررسی کنید و دوباره امتحان کنید.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>گواهی فضای ذخیره‌سازی پذیرفته نشد (منقضی‌شده، خودامضا یا برای نامی دیگر).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http بدون رمزگذاری فقط در شبکهٔ محلی مجاز است. از نشانی https استفاده کنید.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>این نشانی وب نیست (با https:// شروع می‌شود).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>باکت در منطقهٔ دیگری است: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>پاسخ فضای ذخیره‌سازی: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>پوشهٔ فضای ذخیره‌سازی اکنون صندوق ورودی دیگری دارد (از رایانه یا برنامهٔ دیگری از نو شروع شده است)، بنابراین تلفن‌هایی که اینجا اضافه شده‌اند دیگر از آن دریافت نمی‌کنند.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>در تلفن، این کد را اسکن کنید و سپس عبارت عبور را تایپ کنید. این کد اعتبارنامه‌های فضای ذخیره‌سازی شما و کلید صندوق ورودی را در خود دارد: پس از یک دقیقه پنهان می‌شود؛ از آن عکس صفحه نگیرید و آن را با کسی هم‌رسانی نکنید.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>عبارت عبور کد QR (دست‌کم 6 نویسه؛ آن را در تلفن تایپ می‌کنید)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>نمایش کد QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>عبارت عبور باید دست‌کم 6 نویسه داشته باشد.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>در تلفن، ابتدا فضای ذخیره‌سازی خود را دستی اضافه کنید (همان نشانی، پوشه و اعتبارنامه‌ها)، سپس «وارد کردن کد جفت‌سازی» را انتخاب کنید و کد زیر را تایپ کنید. فقط یک بار و به مدت 10 دقیقه کار می‌کند؛ تا اضافه شدن تلفن این پنجره را باز نگه دارید.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}، اضافه‌شده در {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>حذف یک تلفن فقط به انتظار برای آن پایان می‌دهد: اعتبارنامه‌های فضای ذخیره‌سازی و کلید این صندوق ورودی نزد آن می‌ماند. برای قطع دسترسی آن، گذرواژه‌ای را که استفاده می‌کند تغییر دهید، سپس «شروع دوباره» را بزنید و تلفن‌های دیگر را دوباره اضافه کنید.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«شروع دوباره» یک صندوق ورودی جدید با کلیدی جدید در همان پوشه می‌سازد؛ پس از آن باید همهٔ تلفن‌ها را دوباره اضافه کنید.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>برای تأیید، دوباره «شروع دوباره» را انتخاب کنید: پس از آن باید همهٔ تلفن‌ها را دوباره اضافه کنید.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>استفاده از فضای ذخیره‌سازی خودم…</value>
   </data>
 </root>

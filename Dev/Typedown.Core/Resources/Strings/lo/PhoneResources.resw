@@ -289,6 +289,153 @@
     <value>ເຊີບເວີສົ່ງຕໍ່ດຳເນີນການໂດຍ Typeleaf, ເຊິ່ງເປັນເວີຊັນໜຶ່ງຂອງແອັບນີ້ທີ່ເຜີຍແຜ່ໃນ Microsoft Store; ໃຊ້ໄດ້ຟຣີພາຍໃນຂີດຈຳກັດຂ້າງລຸ່ມນີ້.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>ສິ່ງນີ້ສະໜອງໃຫ້ເພື່ອຄວາມສະດວກເທົ່ານັ້ນ: ອາດບໍ່ພ້ອມໃຊ້ງານຕະຫຼອດເວລາ, ແລະ ບໍ່ຮັບປະກັນຄວາມໜ້າເຊື່ອຖື. ມີແຜນຈະຮອງຮັບການໃຊ້ບ່ອນເກັບຂໍ້ມູນ WebDAV ຂອງທ່ານເອງແທນ.</value>
+    <value>ສິ່ງນີ້ສະໜອງໃຫ້ເພື່ອຄວາມສະດວກເທົ່ານັ້ນ: ອາດບໍ່ພ້ອມໃຊ້ງານຕະຫຼອດເວລາ, ແລະ ບໍ່ຮັບປະກັນຄວາມໜ້າເຊື່ອຖື. ທ່ານສາມາດໃຊ້ບ່ອນເກັບຂໍ້ມູນ WebDAV ຫຼື S3 ຂອງທ່ານເອງແທນໄດ້.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>ສົ່ງຜ່ານເຊີບເວີສົ່ງຕໍ່ຂອງ Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>ສົ່ງຜ່ານບ່ອນເກັບຂໍ້ມູນຂອງທ່ານ: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>ປ່ຽນ…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>ສົ່ງຜ່ານບ່ອນເກັບຂໍ້ມູນຂອງທ່ານເອງ</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>ສົ່ງຜ່ານບ່ອນເກັບຂໍ້ມູນ WebDAV ຫຼື S3 ຂອງທ່ານເອງແທນເຊີບເວີສົ່ງຕໍ່ຂອງ Typeleaf. ເອກະສານຖືກເຂົ້າລະຫັດຢູ່ຄອມພິວເຕີນີ້ ແລະ ເກັບໄວ້ໃນໂຟນເດີທີ່ທ່ານເລືອກຈົນກວ່າໂທລະສັບທຸກເຄື່ອງຈະໄດ້ຮັບ; ໂທລະສັບອ່ານມັນຈາກບ່ອນນັ້ນ. ບໍ່ມີຫຍັງຜ່ານເຊີບເວີຂອງ Typeleaf, ແລະ ບໍ່ມີຂີດຈຳກັດນອກຈາກຂອງບ່ອນເກັບຂໍ້ມູນທ່ານເອງ.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>ເຂົ້າກັນໄດ້ກັບ S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>ທີ່ຢູ່</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>ຈຸດເຊື່ອມຕໍ່ (endpoint)</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ຊື່ຜູ້ໃຊ້</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>ລະຫັດຜ່ານ</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>ໂຟນເດີ</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ບັກເກັດ</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>ພາກພື້ນ (ຫວ່າງ: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID ກະແຈເຂົ້າເຖິງ</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>ກະແຈເຂົ້າເຖິງລັບ</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>ທີ່ຢູ່ແບບເສັ້ນທາງ (MinIO; ບໍ່ແມ່ນສຳລັບ Aliyun OSS ຫຼື Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ໂທລະສັບໃຊ້ຂໍ້ມູນເຂົ້າສູ່ລະບົບອື່ນ (ແນະນຳ: ແບບທີ່ອ່ານ ແລະ ຂຽນໄດ້ສະເພາະໂຟນເດີນີ້)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ຊື່ຜູ້ໃຊ້ ຫຼື ID ກະແຈເຂົ້າເຖິງຂອງໂທລະສັບ</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ລະຫັດຜ່ານ ຫຼື ກະແຈລັບຂອງໂທລະສັບ</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>ທົດສອບການເຊື່ອມຕໍ່</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>ກຳລັງທົດສອບ…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>ເຊື່ອມຕໍ່ແລ້ວ: ໂຟນເດີສາມາດຂຽນ, ອ່ານ ແລະ ສະແດງລາຍການໄດ້ ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>ບັນທຶກ ແລະ ໃຊ້</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ຍົກເລີກ</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>ປ້ອນທີ່ຢູ່, ຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານ (ແລະ ບັກເກັດສຳລັບ S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ໂຟນເດີນີ້ມີກ່ອງຂາເຂົ້າໂທລະສັບຢູ່ແລ້ວ, ຈາກຄອມພິວເຕີ ຫຼື ແອັບອື່ນ. ເລືອກ ບັນທຶກ ແລະ ໃຊ້ ອີກຄັ້ງເພື່ອແທນທີ່ມັນ: ໂທລະສັບທີ່ເພີ່ມໃສ່ມັນຈະບໍ່ໄດ້ຮັບອີກ.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ຫຼັງຈາກການປ່ຽນແປງນີ້ ໂທລະສັບທີ່ເພີ່ມໄວ້ແລ້ວຕ້ອງເພີ່ມໃໝ່. ເລືອກ ບັນທຶກ ແລະ ໃຊ້ ອີກຄັ້ງເພື່ອດຳເນີນຕໍ່.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>ໃຊ້ເຊີບເວີສົ່ງຕໍ່ຂອງ Typeleaf ແທນ</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນບໍ່ຍອມຮັບຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານ (ຫຼື ກະແຈເຂົ້າເຖິງ ແລະ ກະແຈລັບ).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນບໍ່ອະນຸຍາດໃຫ້ຂໍ້ມູນເຂົ້າສູ່ລະບົບເຫຼົ່ານີ້ໃຊ້ໂຟນເດີ ຫຼື ບັກເກັດນີ້.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ບໍ່ພົບບັກເກັດ ຫຼື ໂຟນເດີໃນບ່ອນເກັບຂໍ້ມູນ.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>ບໍ່ສາມາດເຊື່ອມຕໍ່ບ່ອນເກັບຂໍ້ມູນໄດ້. ກວດສອບທີ່ຢູ່ ແລະ ເຄືອຂ່າຍ, ແລ້ວລອງໃໝ່.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>ໃບຢັ້ງຢືນຂອງບ່ອນເກັບຂໍ້ມູນບໍ່ຖືກຍອມຮັບ (ໝົດອາຍຸ, ລົງນາມເອງ ຫຼື ສຳລັບຊື່ອື່ນ).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http ທຳມະດາອະນຸຍາດສະເພາະໃນເຄືອຂ່າຍທ້ອງຖິ່ນເທົ່ານັ້ນ. ໃຊ້ທີ່ຢູ່ https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>ນັ້ນບໍ່ແມ່ນທີ່ຢູ່ເວັບ (ມັນເລີ່ມດ້ວຍ https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ບັກເກັດຢູ່ໃນພາກພື້ນອື່ນ: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຕອບກັບ: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>ໂຟນເດີບ່ອນເກັບຂໍ້ມູນຕອນນີ້ມີກ່ອງຂາເຂົ້າອື່ນ (ເລີ່ມໃໝ່ຈາກຄອມພິວເຕີ ຫຼື ແອັບອື່ນ), ສະນັ້ນໂທລະສັບທີ່ເພີ່ມຢູ່ນີ້ຈະບໍ່ໄດ້ຮັບຈາກມັນອີກ.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ໃນໂທລະສັບ, ສະແກນລະຫັດນີ້, ແລ້ວພິມວະລີລະຫັດຜ່ານ. ລະຫັດນີ້ມີຂໍ້ມູນເຂົ້າສູ່ລະບົບບ່ອນເກັບຂໍ້ມູນຂອງທ່ານ ແລະ ກະແຈຂອງກ່ອງຂາເຂົ້າ: ມັນຈະເຊື່ອງຫຼັງຈາກໜຶ່ງນາທີ; ຢ່າຖ່າຍຮູບໜ້າຈໍ ຫຼື ແບ່ງປັນມັນ.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>ວະລີລະຫັດຜ່ານຂອງ QR ໂຄດ (ຢ່າງໜ້ອຍ 6 ຕົວອັກສອນ; ທ່ານພິມມັນໃນໂທລະສັບ)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>ສະແດງ QR ໂຄດ</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>ວະລີລະຫັດຜ່ານຕ້ອງມີຢ່າງໜ້ອຍ 6 ຕົວອັກສອນ.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ໃນໂທລະສັບ, ທຳອິດໃຫ້ເພີ່ມບ່ອນເກັບຂໍ້ມູນຂອງທ່ານດ້ວຍຕົນເອງ (ທີ່ຢູ່, ໂຟນເດີ ແລະ ຂໍ້ມູນເຂົ້າສູ່ລະບົບດຽວກັນ), ແລ້ວເລືອກ ປ້ອນລະຫັດຈັບຄູ່ ແລະ ພິມລະຫັດຂ້າງລຸ່ມນີ້. ມັນໃຊ້ໄດ້ເທື່ອດຽວ, ພາຍໃນ 10 ນາທີ; ເປີດໜ້າຕ່າງນີ້ໄວ້ຈົນກວ່າໂທລະສັບຈະຖືກເພີ່ມ.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ເພີ່ມເມື່ອ {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ການເອົາໂທລະສັບອອກພຽງແຕ່ເຊົາລໍຖ້າມັນ: ມັນຍັງມີຂໍ້ມູນເຂົ້າສູ່ລະບົບບ່ອນເກັບຂໍ້ມູນ ແລະ ກະແຈຂອງກ່ອງຂາເຂົ້ານີ້. ເພື່ອຕັດມັນອອກ, ໃຫ້ປ່ຽນລະຫັດຜ່ານທີ່ມັນໃຊ້, ແລ້ວ ເລີ່ມໃໝ່ ແລະ ເພີ່ມໂທລະສັບອື່ນໃໝ່.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>ເລີ່ມໃໝ່ ຈະສ້າງກ່ອງຂາເຂົ້າໃໝ່ໃນໂຟນເດີດຽວກັນ, ດ້ວຍກະແຈໃໝ່; ຫຼັງຈາກນັ້ນໂທລະສັບທຸກເຄື່ອງຕ້ອງເພີ່ມໃໝ່.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>ເລືອກ ເລີ່ມໃໝ່ ອີກຄັ້ງເພື່ອຢືນຢັນ: ຫຼັງຈາກນັ້ນໂທລະສັບທຸກເຄື່ອງຕ້ອງເພີ່ມໃໝ່.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>ໃຊ້ບ່ອນເກັບຂໍ້ມູນຂອງຂ້ອຍເອງ…</value>
   </data>
 </root>

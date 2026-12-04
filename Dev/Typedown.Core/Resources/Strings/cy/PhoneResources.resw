@@ -289,6 +289,153 @@
     <value>Typeleaf sy'n rhedeg y gweinydd cyfnewid, sef fersiwn o'r ap hwn a gyhoeddwyd yn y Microsoft Store; mae'n rhad ac am ddim i'w ddefnyddio o fewn y terfynau isod.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Mae'n cael ei gynnig er hwylustod: efallai na fydd ar gael bob amser, ac nid oes sicrwydd o'i ddibynadwyedd. Mae cynlluniau i chi allu defnyddio eich storfa WebDAV eich hun yn lle hynny.</value>
+    <value>Mae'n cael ei gynnig er hwylustod: efallai na fydd ar gael bob amser, ac nid oes sicrwydd o'i ddibynadwyedd. Gallwch ddefnyddio eich storfa WebDAV neu S3 eich hun yn lle hynny.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Anfonwyd drwy weinydd cyfnewid Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Anfonwyd drwy eich storfa: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Newid…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Anfon drwy eich storfa eich hun</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Anfonwch drwy eich storfa WebDAV neu S3 eich hun yn lle gweinydd cyfnewid Typeleaf. Caiff dogfennau eu hamgryptio ar y PC hwn a'u cadw yn y ffolder a ddewiswch nes bod pob ffôn wedi'u cael; mae'r ffonau'n eu darllen oddi yno. Does dim yn mynd drwy weinyddion Typeleaf, a does dim terfynau heblaw rhai eich storfa.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Cydnaws ag S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Cyfeiriad</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Pwynt terfyn</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Enw defnyddiwr</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Cyfrinair</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Ffolder</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bwced</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Rhanbarth (gwag: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID yr allwedd mynediad</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Allwedd mynediad gyfrinachol</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Cyfeiriadau ar ffurf llwybr (MinIO; nid ar gyfer Aliyun OSS na Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Mae'r ffonau'n defnyddio manylion mewngofnodi eraill (argymhellir: rhai sy'n gallu darllen ac ysgrifennu'r ffolder hwn yn unig)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Enw defnyddiwr neu ID allwedd mynediad y ffonau</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Cyfrinair neu allwedd gyfrinachol y ffonau</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Profi'r cysylltiad</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Wrthi'n profi…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Wedi cysylltu: mae modd ysgrifennu i'r ffolder, ei ddarllen a'i restru ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Cadw a defnyddio</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Canslo</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Llenwch y cyfeiriad, yr enw defnyddiwr a'r cyfrinair (a'r bwced ar gyfer S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Mae'r ffolder hwn eisoes yn dal mewnflwch ffonau, o PC neu ap arall. Dewiswch Cadw a defnyddio eto i'w ddisodli: bydd y ffonau a ychwanegwyd ato'n peidio â derbyn.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Rhaid ychwanegu'r ffonau a ychwanegwyd hyd yma eto ar ôl y newid hwn. Dewiswch Cadw a defnyddio eto i barhau.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Defnyddio gweinydd cyfnewid Typeleaf yn lle hynny</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Ni dderbyniodd y storfa'r enw defnyddiwr a'r cyfrinair (na'r allwedd mynediad a'r allwedd gyfrinachol).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Nid yw'r storfa'n caniatáu i'r manylion mewngofnodi hyn ddefnyddio'r ffolder neu'r bwced hwn.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Ni chafwyd hyd i'r bwced na'r ffolder ar y storfa.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Does dim modd cyrraedd y storfa. Gwiriwch y cyfeiriad a'r rhwydwaith, a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Ni dderbyniwyd tystysgrif y storfa (wedi dod i ben, wedi'i hunanlofnodi neu ar gyfer enw arall).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Dim ond ar y rhwydwaith lleol y caniateir http plaen. Defnyddiwch gyfeiriad https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Nid cyfeiriad gwe yw hwnnw (mae'n dechrau gyda https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Mae'r bwced mewn rhanbarth arall: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Atebodd y storfa: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Mae ffolder y storfa bellach yn dal mewnflwch arall (wedi dechrau eto o PC neu ap arall), felly nid yw'r ffonau a ychwanegwyd yma'n derbyn ohono mwyach.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Ar y ffôn, sganiwch y cod hwn, yna teipiwch y cyfrinymadrodd. Mae'r cod yn dal manylion mewngofnodi eich storfa ac allwedd y mewnflwch: mae'n cuddio ar ôl munud; peidiwch â thynnu sgrinlun ohono na'i rannu.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Cyfrinymadrodd y cod QR (o leiaf 6 nod; rydych chi'n ei deipio ar y ffôn)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Dangos y cod QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Rhaid i'r cyfrinymadrodd fod o leiaf 6 nod.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Ar y ffôn, ychwanegwch eich storfa â llaw yn gyntaf (yr un cyfeiriad, ffolder a manylion mewngofnodi), yna dewiswch Rhoi cod paru a theipiwch y cod isod. Mae'n gweithio unwaith, am 10 munud; cadwch y ffenestr hon ar agor nes bod y ffôn wedi'i ychwanegu.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ychwanegwyd {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Mae tynnu ffôn ond yn peidio ag aros amdano: mae'n cadw manylion mewngofnodi'r storfa ac allwedd y mewnflwch hwn. I'w dorri i ffwrdd, newidiwch y cyfrinair mae'n ei ddefnyddio, yna dewiswch Dechrau eto ac ychwanegu'r ffonau eraill eto.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Mae Dechrau eto yn creu mewnflwch newydd yn yr un ffolder, gydag allwedd newydd; wedyn rhaid ychwanegu pob ffôn eto.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Dewiswch Dechrau eto unwaith eto i gadarnhau: wedyn rhaid ychwanegu pob ffôn eto.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Defnyddio fy storfa fy hun…</value>
   </data>
 </root>

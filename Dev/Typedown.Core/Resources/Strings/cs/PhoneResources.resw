@@ -289,6 +289,153 @@
     <value>Přenosový server provozuje Typeleaf, verze této aplikace vydaná v obchodě Microsoft Store; v rámci níže uvedených limitů je zdarma.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Nabízí se jen pro pohodlí: nemusí být vždy k dispozici a jeho spolehlivost není zaručena. Plánuje se možnost používat místo něj vlastní úložiště WebDAV.</value>
+    <value>Nabízí se jen pro pohodlí: nemusí být vždy k dispozici a jeho spolehlivost není zaručena. Místo něj můžete použít vlastní úložiště WebDAV nebo S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Odesláno přes přenosový server Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Odesláno přes vaše úložiště: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Změnit…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Odesílat přes vlastní úložiště</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Odesílejte přes vlastní úložiště WebDAV nebo S3 místo přenosového serveru Typeleaf. Dokumenty se šifrují na tomto počítači a zůstávají ve zvolené složce, dokud je nemají všechny telefony; telefony si je odtud přečtou. Nic nejde přes servery Typeleaf a neplatí žádné limity kromě limitů vašeho úložiště.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Kompatibilní s S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Koncový bod</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Uživatelské jméno</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Heslo</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Kontejner (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Oblast (prázdné: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID přístupového klíče</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Tajný přístupový klíč</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adresy ve stylu cesty (MinIO; ne pro Aliyun OSS ani Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefony používají jiné přihlašovací údaje (doporučeno: takové, které smějí jen číst a zapisovat do této složky)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Uživatelské jméno nebo ID přístupového klíče pro telefony</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Heslo nebo tajný klíč pro telefony</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Otestovat připojení</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testuje se…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Připojeno: do složky lze zapisovat, číst z ní a vypsat ji ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Uložit a použít</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Vyplňte adresu, uživatelské jméno a heslo (a u S3 také kontejner).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Tato složka už obsahuje schránku pro telefony z jiného počítače nebo aplikace. Pokud ji chcete nahradit, zvolte znovu Uložit a použít: telefony do ní přidané přestanou dostávat dokumenty.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Dosud přidané telefony bude po této změně nutné přidat znovu. Pokračujte tak, že znovu zvolíte Uložit a použít.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Použít raději přenosový server Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Úložiště nepřijalo uživatelské jméno a heslo (nebo přístupový a tajný klíč).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Úložiště nepovoluje těmto přihlašovacím údajům používat tuto složku nebo kontejner.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Kontejner nebo složka nebyly v úložišti nalezeny.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Úložiště není dostupné. Zkontrolujte adresu a síť a zkuste to znovu.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Certifikát úložiště nebyl přijat (vypršel, je podepsaný sám sebou nebo patří k jinému názvu).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Nešifrované http je povoleno jen v místní síti. Použijte adresu https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>To není webová adresa (začíná na https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Kontejner je v jiné oblasti: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Úložiště odpovědělo: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Složka úložiště teď obsahuje jinou schránku (začalo se znovu z jiného počítače nebo aplikace), takže telefony přidané zde z ní už nedostávají dokumenty.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>V telefonu naskenujte tento kód a pak zadejte heslovou frázi. Kód obsahuje přihlašovací údaje k vašemu úložišti a klíč schránky: po minutě se skryje; nepořizujte jeho snímek obrazovky ani ho nesdílejte.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Heslová fráze QR kódu (nejméně 6 znaků; zadáte ji v telefonu)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Zobrazit QR kód</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Heslová fráze musí mít nejméně 6 znaků.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>V telefonu nejdřív ručně přidejte své úložiště (stejnou adresu, složku a přihlašovací údaje), pak zvolte Zadat párovací kód a napište kód níže. Platí jen jednou a 10 minut; nechte toto okno otevřené, dokud se telefon nepřidá.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, přidán {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Odebráním telefonu se na něj jen přestane čekat: přihlašovací údaje k úložišti i klíč této schránky si ponechá. Chcete-li mu přístup odebrat, změňte heslo, které používá, pak zvolte Začít znovu a ostatní telefony přidejte znovu.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Začít znovu vytvoří ve stejné složce novou schránku s novým klíčem; všechny telefony pak bude nutné přidat znovu.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Pro potvrzení zvolte znovu Začít znovu: všechny telefony pak bude nutné přidat znovu.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Použít vlastní úložiště…</value>
   </data>
 </root>

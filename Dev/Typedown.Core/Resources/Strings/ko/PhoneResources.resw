@@ -289,6 +289,153 @@
     <value>중계 서버는 Microsoft Store에 게시된 이 앱의 한 버전인 Typeleaf가 운영하며, 아래 한도 안에서 무료로 사용할 수 있습니다.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>편의를 위해 제공되는 기능으로, 항상 사용할 수 있는 것은 아니며 안정성은 보장되지 않습니다. 대신 자신의 WebDAV 저장소를 사용하는 기능이 계획되어 있습니다.</value>
+    <value>편의를 위해 제공되는 기능으로, 항상 사용할 수 있는 것은 아니며 안정성은 보장되지 않습니다. 대신 자신의 WebDAV 또는 S3 저장소를 사용할 수 있습니다.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf 중계 서버를 통해 보냅니다.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>내 저장소를 통해 보냅니다: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>변경…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>내 저장소를 통해 보내기</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf 중계 서버 대신 자신의 WebDAV 또는 S3 저장소를 통해 보냅니다. 문서는 이 PC에서 암호화되고, 모든 휴대폰이 받을 때까지 선택한 폴더에 보관되며, 휴대폰은 그곳에서 문서를 읽습니다. Typeleaf 서버를 전혀 거치지 않으며, 저장소 자체의 제한 외에는 제한이 없습니다.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3 호환 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>주소</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>엔드포인트</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>사용자 이름</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>암호</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>버킷</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>리전 (비워 두면 us-east-1, Cloudflare R2는 auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>액세스 키 ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>비밀 액세스 키</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>경로 형식 주소 (MinIO용, Aliyun OSS나 Tencent COS에는 사용하지 않음)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>휴대폰은 다른 자격 증명 사용 (권장: 이 폴더만 읽고 쓸 수 있는 자격 증명)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>휴대폰용 사용자 이름 또는 액세스 키 ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>휴대폰용 암호 또는 비밀 키</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>연결 테스트</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>테스트 중…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>연결됨: 폴더에 쓰기, 읽기, 목록 보기가 모두 됩니다({0}ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>저장 후 사용</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>주소, 사용자 이름, 암호를 입력하세요(S3는 버킷도 입력).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>이 폴더에는 다른 PC나 앱의 휴대폰 받은편지함이 이미 있습니다. 바꾸려면 '저장 후 사용'을 다시 선택하세요. 그 받은편지함에 추가된 휴대폰은 더 이상 받지 못합니다.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>이 변경 후에는 지금까지 추가한 휴대폰을 다시 추가해야 합니다. 계속하려면 '저장 후 사용'을 다시 선택하세요.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>대신 Typeleaf 중계 서버 사용</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>저장소가 사용자 이름과 암호(또는 액세스 키와 비밀 키)를 받아들이지 않았습니다.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>저장소에서 이 자격 증명으로 이 폴더나 버킷을 사용하도록 허용하지 않습니다.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>저장소에서 버킷이나 폴더를 찾을 수 없습니다.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>저장소에 연결할 수 없습니다. 주소와 네트워크를 확인하고 다시 시도하세요.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>저장소의 인증서가 받아들여지지 않았습니다(만료됨, 자체 서명됨 또는 다른 이름용).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>암호화되지 않은 http는 로컬 네트워크에서만 허용됩니다. https 주소를 사용하세요.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>웹 주소가 아닙니다(https://로 시작해야 합니다).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>버킷이 다른 리전에 있습니다: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>저장소가 오류를 반환했습니다: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>저장소 폴더에 다른 받은편지함이 생겼습니다(다른 PC나 앱에서 처음부터 다시 시작함). 그래서 여기에서 추가한 휴대폰은 더 이상 그곳에서 받지 못합니다.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>휴대폰에서 이 코드를 스캔한 다음 암호 문구를 입력하세요. 이 코드에는 저장소의 자격 증명과 받은편지함의 키가 들어 있습니다. 1분 뒤 자동으로 숨겨지며, 화면을 캡처하거나 다른 사람에게 보내지 마세요.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR 코드 암호 문구 (6자 이상, 휴대폰에서 입력)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR 코드 표시</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>암호 문구는 6자 이상이어야 합니다.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>휴대폰에서 먼저 저장소를 직접 추가하고(같은 주소, 폴더, 자격 증명), '페어링 코드 입력'을 선택한 뒤 아래 코드를 입력하세요. 10분 동안 한 번만 사용할 수 있으며, 휴대폰이 추가될 때까지 이 창을 닫지 마세요.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, {1}에 추가됨</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>휴대폰을 제거해도 그 휴대폰을 더 이상 기다리지 않을 뿐, 휴대폰에는 저장소의 자격 증명과 이 받은편지함의 키가 남아 있습니다. 완전히 차단하려면 그 휴대폰이 쓰는 암호를 바꾼 뒤 '처음부터 다시 시작'을 선택하고 다른 휴대폰을 다시 추가하세요.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>'처음부터 다시 시작'을 선택하면 같은 폴더에 새 키로 새 받은편지함이 만들어지며, 모든 휴대폰을 다시 추가해야 합니다.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>확인하려면 '처음부터 다시 시작'을 다시 선택하세요. 그러면 모든 휴대폰을 다시 추가해야 합니다.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>내 저장소 사용…</value>
   </data>
 </root>

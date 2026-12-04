@@ -289,6 +289,153 @@
     <value>Posrednički poslužitelj vodi Typeleaf, inačica ove aplikacije objavljena u trgovini Microsoft Store; besplatan je za upotrebu unutar ograničenja u nastavku.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Nudi se samo radi praktičnosti: možda neće uvijek biti dostupan, a njegova pouzdanost nije zajamčena. Planira se mogućnost upotrebe vlastite WebDAV pohrane umjesto njega.</value>
+    <value>Nudi se samo radi praktičnosti: možda neće uvijek biti dostupan, a njegova pouzdanost nije zajamčena. Umjesto njega možete koristiti vlastitu WebDAV ili S3 pohranu.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Poslano preko Typeleafova posredničkog poslužitelja.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Poslano preko vaše pohrane: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Promijeni…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Slanje preko vlastite pohrane</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Šaljite preko vlastite WebDAV ili S3 pohrane umjesto preko Typeleafova posredničkog poslužitelja. Dokumenti se šifriraju na ovom računalu i čuvaju u mapi koju odaberete dok ih svaki telefon ne preuzme; telefoni ih čitaju odande. Ništa ne prolazi kroz Typeleafove poslužitelje, a jedina su ograničenja ona vaše pohrane.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Kompatibilno sa S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Krajnja točka</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Korisničko ime</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Lozinka</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Mapa</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Spremnik (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regija (prazno: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID pristupnog ključa</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Tajni pristupni ključ</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adrese u obliku putanje (MinIO; ne za Aliyun OSS ni Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefoni koriste druge vjerodajnice (preporučeno: one koje mogu samo čitati i pisati u ovu mapu)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Korisničko ime ili ID pristupnog ključa telefona</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Lozinka ili tajni ključ telefona</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testiraj vezu</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testiranje…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Povezano: u mapu se može pisati, čitati je i ispisati njezin sadržaj ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Spremi i koristi</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Unesite adresu, korisničko ime i lozinku (a za S3 i spremnik).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Ova mapa već sadrži pretinac za telefone s drugog računala ili aplikacije. Za zamjenu ponovno odaberite Spremi i koristi: telefoni dodani u njega prestat će primati.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Nakon ove promjene dosad dodane telefone treba ponovno dodati. Za nastavak ponovno odaberite Spremi i koristi.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Umjesto toga koristi Typeleafov posrednički poslužitelj</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Pohrana nije prihvatila korisničko ime i lozinku (ili pristupni ključ i tajnu).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Pohrana ne dopušta ovim vjerodajnicama korištenje ove mape ili spremnika.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Spremnik ili mapa nisu pronađeni u pohrani.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Pohrana nije dostupna. Provjerite adresu i mrežu pa pokušajte ponovno.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Certifikat pohrane nije prihvaćen (istekao je, samopotpisan je ili glasi na drugo ime).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Obični http dopušten je samo u lokalnoj mreži. Upotrijebite https adresu.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>To nije web-adresa (počinje s https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Spremnik je u drugoj regiji: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Pohrana je odgovorila: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Mapa u pohrani sada sadrži drugi pretinac (započet ispočetka s drugog računala ili aplikacije), pa telefoni dodani ovdje više ne primaju iz nje.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Na telefonu skenirajte ovaj kôd, a zatim upišite lozinku za QR kôd. Kôd sadrži vjerodajnice vaše pohrane i ključ pretinca: skriva se nakon minute; ne snimajte zaslon s njim i ne dijelite ga.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Lozinka za QR kôd (najmanje 6 znakova; upisujete je na telefonu)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Prikaži QR kôd</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Lozinka mora imati najmanje 6 znakova.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Na telefonu najprije ručno dodajte svoju pohranu (istu adresu, mapu i vjerodajnice), zatim odaberite Unesi kôd za uparivanje i upišite kôd u nastavku. Vrijedi jednom, 10 minuta; ostavite ovaj prozor otvorenim dok se telefon ne doda.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, dodan {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Uklanjanje telefona samo prestaje čekati na njega: on zadržava vjerodajnice pohrane i ključ ovog pretinca. Da mu ukinete pristup, promijenite lozinku koju koristi, zatim odaberite Počni ispočetka i ponovno dodajte ostale telefone.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Počni ispočetka stvara novi pretinac u istoj mapi, s novim ključem; nakon toga svaki telefon treba ponovno dodati.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Za potvrdu ponovno odaberite Počni ispočetka: nakon toga svaki telefon treba ponovno dodati.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Koristi vlastitu pohranu…</value>
   </data>
 </root>

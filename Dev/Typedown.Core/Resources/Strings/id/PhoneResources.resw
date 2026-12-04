@@ -289,6 +289,153 @@
     <value>Relay ini dijalankan oleh Typeleaf, versi aplikasi ini yang diterbitkan di Microsoft Store; gratis digunakan dalam batas di bawah ini.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Layanan ini disediakan sekadar untuk kemudahan: mungkin tidak selalu tersedia, dan keandalannya tidak dijamin. Penggunaan penyimpanan WebDAV milik Anda sendiri sebagai gantinya sedang direncanakan.</value>
+    <value>Layanan ini disediakan sekadar untuk kemudahan: mungkin tidak selalu tersedia, dan keandalannya tidak dijamin. Sebagai gantinya, Anda dapat menggunakan penyimpanan WebDAV atau S3 milik Anda sendiri.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Dikirim melalui relay Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Dikirim melalui penyimpanan Anda: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Ubah…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Kirim melalui penyimpanan Anda sendiri</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Kirim melalui penyimpanan WebDAV atau S3 milik Anda sendiri, bukan relay Typeleaf. Dokumen dienkripsi di PC ini dan disimpan di folder pilihan Anda sampai setiap ponsel menerimanya; ponsel membacanya dari sana. Tidak ada yang melewati server Typeleaf, dan batasnya hanya batas penyimpanan Anda.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Kompatibel S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Alamat</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Endpoint</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nama pengguna</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Kata sandi</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Wilayah (kosong: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID kunci akses</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Kunci akses rahasia</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Alamat gaya jalur (MinIO; bukan untuk Aliyun OSS atau Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Ponsel memakai kredensial lain (disarankan: yang hanya bisa membaca dan menulis folder ini)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nama pengguna atau ID kunci akses untuk ponsel</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Kata sandi atau kunci rahasia untuk ponsel</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Uji koneksi</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Menguji…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Terhubung: folder dapat ditulis, dibaca, dan didaftar isinya ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Simpan dan gunakan</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Isi alamat, nama pengguna, dan kata sandi (serta bucket untuk S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Folder ini sudah berisi kotak masuk ponsel dari PC atau aplikasi lain. Pilih “Simpan dan gunakan” lagi untuk menggantinya: ponsel yang ditambahkan ke sana tidak akan menerima apa pun lagi.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Setelah perubahan ini, ponsel yang sudah ditambahkan harus ditambahkan lagi. Pilih “Simpan dan gunakan” lagi untuk melanjutkan.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Gunakan relay Typeleaf saja</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Penyimpanan tidak menerima nama pengguna dan kata sandi (atau kunci akses dan rahasianya).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Penyimpanan tidak mengizinkan kredensial ini memakai folder atau bucket ini.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Bucket atau folder tidak ditemukan di penyimpanan.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Penyimpanan tidak dapat dihubungi. Periksa alamat dan jaringan, lalu coba lagi.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Sertifikat penyimpanan tidak diterima (kedaluwarsa, ditandatangani sendiri, atau untuk nama lain).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http biasa hanya diizinkan di jaringan lokal. Gunakan alamat https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Itu bukan alamat web (diawali dengan https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucket berada di wilayah lain: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Penyimpanan merespons: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Folder penyimpanan kini berisi kotak masuk lain (dimulai dari awal di PC atau aplikasi lain), jadi ponsel yang ditambahkan di sini tidak lagi menerima darinya.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Di ponsel, pindai kode ini, lalu ketik frasa sandinya. Kode ini memuat kredensial penyimpanan Anda dan kunci kotak masuk: kode disembunyikan setelah satu menit; jangan ambil tangkapan layarnya atau membagikannya.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Frasa sandi kode QR (minimal 6 karakter; Anda mengetiknya di ponsel)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Tampilkan kode QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Frasa sandi minimal 6 karakter.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Di ponsel, tambahkan dulu penyimpanan Anda secara manual (alamat, folder, dan kredensial yang sama), lalu pilih Masukkan kode pemasangan dan ketik kode di bawah. Kode berlaku sekali, selama 10 menit; biarkan jendela ini terbuka sampai ponsel ditambahkan.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ditambahkan {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Menghapus ponsel hanya berhenti menunggunya: ponsel tetap menyimpan kredensial penyimpanan dan kunci kotak masuk ini. Untuk memutus aksesnya, ubah kata sandi yang dipakainya, lalu pilih “Mulai dari awal” dan tambahkan lagi ponsel lainnya.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>“Mulai dari awal” membuat kotak masuk baru di folder yang sama, dengan kunci baru; setelah itu setiap ponsel harus ditambahkan lagi.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Pilih “Mulai dari awal” lagi untuk mengonfirmasi: setelah itu setiap ponsel harus ditambahkan lagi.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Gunakan penyimpanan saya sendiri…</value>
   </data>
 </root>

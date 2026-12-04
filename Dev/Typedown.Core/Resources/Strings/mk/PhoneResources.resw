@@ -289,6 +289,153 @@
     <value>Посредничкиот сервер го води Typeleaf, верзија на оваа апликација објавена во Microsoft Store; може да се користи бесплатно во рамките на ограничувањата подолу.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Ова се нуди само за удобност: можеби нема секогаш да биде достапно и неговата сигурност не е загарантирана. Се планира можност наместо тоа да користите сопствено WebDAV складиште.</value>
+    <value>Ова се нуди само за удобност: можеби нема секогаш да биде достапно и неговата сигурност не е загарантирана. Наместо тоа, можете да користите сопствено WebDAV или S3 складиште.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Испратено преку посредничкиот сервер на Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Испратено преку вашето складиште: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Промени…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Испраќај преку сопствено складиште</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Испраќајте преку сопствено WebDAV или S3 складиште наместо преку посредничкиот сервер на Typeleaf. Документите се шифрираат на овој компјутер и се чуваат во папката што ќе ја изберете додека не ги добие секој телефон; телефоните ги читаат оттаму. Ништо не минува преку серверите на Typeleaf, а единствените ограничувања се оние на вашето складиште.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Компатибилно со S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Адреса</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Крајна точка</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Корисничко име</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Лозинка</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Корпа</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Регион (празно: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID на клуч за пристап</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Таен клуч за пристап</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Адреси во стил на патека (MinIO; не за Aliyun OSS или Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Телефоните користат други акредитиви (препорачано: такви што можат само да читаат и запишуваат во оваа папка)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Корисничко име или ID на клуч за пристап за телефоните</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Лозинка или таен клуч за телефоните</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Тестирај врска</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Се тестира…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Поврзано: во папката може да се запишува, чита и да се прикажува содржината ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Зачувај и користи</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Откажи</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Внесете ги адресата, корисничкото име и лозинката (а за S3 и корпата).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Оваа папка веќе содржи сандаче за телефони, од друг компјутер или апликација. Изберете „Зачувај и користи“ повторно за да го замените: телефоните додадени во него ќе престанат да примаат.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Телефоните додадени досега мора повторно да се додадат по оваа промена. Изберете „Зачувај и користи“ повторно за да продолжите.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Наместо тоа, користи го посредничкиот сервер на Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Складиштето не ги прифати корисничкото име и лозинката (или клучот за пристап и тајниот клуч).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Складиштето не дозволува со овие акредитиви да се користи оваа папка или корпа.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Корпата или папката не е пронајдена на складиштето.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Складиштето не може да се достигне. Проверете ги адресата и мрежата и обидете се повторно.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Сертификатот на складиштето не е прифатен (истечен, самопотпишан или за друго име).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Обичен http е дозволен само во локалната мрежа. Користете https адреса.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Тоа не е веб-адреса (започнува со https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Корпата е во друг регион: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Складиштето одговори: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Папката на складиштето сега содржи друго сандаче (почнато одново од друг компјутер или апликација), па телефоните додадени тука повеќе не примаат од неа.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>На телефонот скенирајте го овој код, а потоа внесете ја лозинската фраза. Кодот ги содржи акредитивите на вашето складиште и клучот на сандачето: се крие по една минута; не правете снимка од екранот и не го споделувајте.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Лозинска фраза за QR-кодот (најмалку 6 знаци; ја внесувате на телефонот)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Прикажи QR-код</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Лозинската фраза мора да има најмалку 6 знаци.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>На телефонот прво рачно додајте го вашето складиште (истата адреса, папка и акредитиви), потоа изберете „Внеси код за спарување“ и внесете го кодот подолу. Работи еднаш, 10 минути; оставете го прозорецот отворен додека телефонот не се додаде.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, додаден {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Отстранувањето телефон само престанува да го чека: тој ги задржува акредитивите на складиштето и клучот на ова сандаче. За да го исклучите, сменете ја лозинката што ја користи, потоа изберете „Почни одново“ и повторно додајте ги другите телефони.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>„Почни одново“ создава ново сандаче во истата папка, со нов клуч; потоа секој телефон мора повторно да се додаде.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Изберете „Почни одново“ повторно за да потврдите: потоа секој телефон мора повторно да се додаде.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Користи сопствено складиште…</value>
   </data>
 </root>

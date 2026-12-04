@@ -289,6 +289,153 @@
     <value>રિલે સર્વર Typeleaf ચલાવે છે, જે Microsoft Store પર પ્રકાશિત આ ઍપનું એક સંસ્કરણ છે; નીચેની મર્યાદામાં તેનો ઉપયોગ મફત છે.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>આ ફક્ત સગવડ માટે આપવામાં આવે છે: તે હંમેશા ઉપલબ્ધ ન પણ હોય, અને તેની વિશ્વસનીયતાની ખાતરી નથી. તેના બદલે તમારા પોતાના WebDAV સ્ટોરેજનો ઉપયોગ કરવાનું આયોજન છે.</value>
+    <value>આ ફક્ત સગવડ માટે આપવામાં આવે છે: તે હંમેશા ઉપલબ્ધ ન પણ હોય, અને તેની વિશ્વસનીયતાની ખાતરી નથી. તેના બદલે તમે તમારું પોતાનું WebDAV અથવા S3 સ્ટોરેજ વાપરી શકો છો.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleafના રિલે સર્વર દ્વારા મોકલાયું.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>તમારા સ્ટોરેજ દ્વારા મોકલાયું: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>બદલો…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>તમારા પોતાના સ્ટોરેજ દ્વારા મોકલો</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleafના રિલે સર્વરને બદલે તમારા પોતાના WebDAV અથવા S3 સ્ટોરેજ દ્વારા મોકલો. દસ્તાવેજો આ PC પર એન્ક્રિપ્ટ થાય છે અને દરેક ફોનને મળી જાય ત્યાં સુધી તમે પસંદ કરેલા ફોલ્ડરમાં રાખવામાં આવે છે; ફોન તેમને ત્યાંથી વાંચે છે. Typeleafના સર્વર્સમાંથી કંઈ પસાર થતું નથી, અને તમારા સ્ટોરેજની મર્યાદાઓ સિવાય કોઈ મર્યાદા નથી.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-સુસંગત (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>સરનામું</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>એન્ડપૉઇન્ટ</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>વપરાશકર્તા નામ</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>પાસવર્ડ</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>ફોલ્ડર</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>બકેટ</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>પ્રદેશ (ખાલી: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ઍક્સેસ કી ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>ગુપ્ત ઍક્સેસ કી</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>પાથ-શૈલીનાં સરનામાં (MinIO; Aliyun OSS કે Tencent COS માટે નહીં)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ફોન અલગ ઓળખપત્રો વાપરે છે (ભલામણ: એવાં જે ફક્ત આ ફોલ્ડર વાંચી અને તેમાં લખી શકે)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ફોનનું વપરાશકર્તા નામ અથવા ઍક્સેસ કી ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ફોનનો પાસવર્ડ અથવા ગુપ્ત કી</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>જોડાણ ચકાસો</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>ચકાસી રહ્યાં છીએ…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>જોડાયું: ફોલ્ડરમાં લખી, વાંચી અને તેની સૂચિ જોઈ શકાય છે ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>સાચવો અને વાપરો</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>રદ કરો</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>સરનામું, વપરાશકર્તા નામ અને પાસવર્ડ ભરો (અને S3 માટે બકેટ).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>આ ફોલ્ડરમાં બીજા PC કે ઍપનું ફોન ઇનબૉક્સ પહેલેથી છે. તેને બદલવા માટે ફરીથી સાચવો અને વાપરો પસંદ કરો: તેમાં ઉમેરાયેલા ફોનને મળવાનું બંધ થશે.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>આ ફેરફાર પછી અત્યાર સુધી ઉમેરાયેલા ફોન ફરીથી ઉમેરવા પડશે. આગળ વધવા માટે ફરીથી સાચવો અને વાપરો પસંદ કરો.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>તેના બદલે Typeleafનું રિલે સર્વર વાપરો</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>સ્ટોરેજે વપરાશકર્તા નામ અને પાસવર્ડ (અથવા ઍક્સેસ કી અને ગુપ્ત કી) સ્વીકાર્યાં નહીં.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>સ્ટોરેજ આ ઓળખપત્રોને આ ફોલ્ડર કે બકેટ વાપરવા દેતું નથી.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>સ્ટોરેજ પર બકેટ કે ફોલ્ડર મળ્યું નહીં.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>સ્ટોરેજ સુધી પહોંચી શકાતું નથી. સરનામું અને નેટવર્ક તપાસો, અને ફરી પ્રયાસ કરો.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>સ્ટોરેજનું પ્રમાણપત્ર સ્વીકારાયું નહીં (સમયસીમા પૂરી, સ્વ-હસ્તાક્ષરિત અથવા બીજા નામ માટેનું).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>સાદું http ફક્ત સ્થાનિક નેટવર્ક પર જ માન્ય છે. https સરનામું વાપરો.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>આ વેબ સરનામું નથી (તે https:// થી શરૂ થાય છે).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>બકેટ બીજા પ્રદેશમાં છે: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>સ્ટોરેજનો જવાબ: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>સ્ટોરેજ ફોલ્ડરમાં હવે બીજું ઇનબૉક્સ છે (બીજા PC કે ઍપમાંથી ફરીથી શરૂ કરાયું), તેથી અહીં ઉમેરાયેલા ફોનને હવે તેમાંથી કંઈ મળતું નથી.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ફોન પર આ કોડ સ્કેન કરો, પછી પાસફ્રેઝ લખો. કોડમાં તમારા સ્ટોરેજનાં ઓળખપત્રો અને ઇનબૉક્સની કી છે: તે એક મિનિટ પછી છુપાઈ જાય છે; તેનો સ્ક્રીનશૉટ લેશો નહીં કે તેને શેર કરશો નહીં.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR કોડ પાસફ્રેઝ (ઓછામાં ઓછા 6 અક્ષરો; તમે તેને ફોન પર લખશો)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR કોડ બતાવો</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>પાસફ્રેઝમાં ઓછામાં ઓછા 6 અક્ષરો જોઈએ.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ફોન પર પહેલાં તમારું સ્ટોરેજ જાતે ઉમેરો (એ જ સરનામું, ફોલ્ડર અને ઓળખપત્રો), પછી જોડાણ કોડ દાખલ કરો પસંદ કરો અને નીચેનો કોડ લખો. તે માત્ર એક વાર, 10 મિનિટ સુધી કામ કરે છે; ફોન ઉમેરાય ત્યાં સુધી આ વિન્ડો ખુલ્લી રાખો.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ઉમેર્યો {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ફોન દૂર કરવાથી ફક્ત તેની રાહ જોવાનું બંધ થાય છે: તેની પાસે સ્ટોરેજનાં ઓળખપત્રો અને આ ઇનબૉક્સની કી રહે છે. તેને સંપૂર્ણ રીતે કાપી નાખવા માટે, તે જે પાસવર્ડ વાપરે છે તે બદલો, પછી ફરીથી શરૂ કરો પસંદ કરો અને બાકીના ફોન ફરીથી ઉમેરો.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>ફરીથી શરૂ કરો એ જ ફોલ્ડરમાં નવી કી સાથે નવું ઇનબૉક્સ બનાવે છે; પછી દરેક ફોન ફરીથી ઉમેરવો પડશે.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>પુષ્ટિ કરવા માટે “ફરીથી શરૂ કરો” ફરી એક વાર પસંદ કરો: પછી દરેક ફોન ફરીથી ઉમેરવો પડશે.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>મારું પોતાનું સ્ટોરેજ વાપરો…</value>
   </data>
 </root>

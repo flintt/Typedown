@@ -289,6 +289,153 @@
     <value>中継サーバーは Typeleaf が運営しています。Typeleaf は Microsoft Store で公開されている、このアプリの別バージョンです。以下の範囲内で無料で利用できます。</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>これは便宜のために提供しているもので、常に利用できるとは限らず、信頼性も保証されません。代わりにご自身の WebDAV ストレージを使えるようにする予定です。</value>
+    <value>これは便宜のために提供しているもので、常に利用できるとは限らず、信頼性も保証されません。代わりにご自身の WebDAV または S3 ストレージを使うこともできます。</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf の中継サーバー経由で送信しました。</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>ご自身のストレージ経由で送信しました：{0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>変更…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>自分のストレージ経由で送信</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf の中継サーバーの代わりに、ご自身の WebDAV または S3 ストレージ経由で送信します。文書はこの PC で暗号化され、すべてのスマートフォンが受け取るまで指定したフォルダーに保存されます。スマートフォンはそこから読み込みます。Typeleaf のサーバーは一切経由せず、制限はストレージ側のものだけです。</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV（Nextcloud、NAS、…）</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3 互換（Amazon S3、Cloudflare R2、MinIO、Aliyun OSS、Tencent COS、…）</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>アドレス</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>エンドポイント</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>バケット</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>リージョン（空欄：us-east-1、Cloudflare R2：auto）</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>アクセスキー ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>シークレットアクセスキー</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>パス形式のアドレス（MinIO 用。Aliyun OSS と Tencent COS では使わない）</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>スマートフォンには別の認証情報を使う（推奨：このフォルダーの読み書きだけができるもの）</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>スマートフォン用のユーザー名またはアクセスキー ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>スマートフォン用のパスワードまたはシークレットキー</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>接続をテスト</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>テスト中…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>接続しました：フォルダーへの書き込み、読み込み、一覧表示ができます（{0} ms）。</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>保存して使用</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>アドレス、ユーザー名、パスワード（S3 の場合はバケットも）を入力してください。</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>このフォルダーには、別の PC またはアプリの受信箱がすでにあります。置き換えるにはもう一度「保存して使用」を選んでください。その受信箱に追加されたスマートフォンは受信できなくなります。</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>この変更後は、これまでに追加したスマートフォンを追加し直す必要があります。続けるにはもう一度「保存して使用」を選んでください。</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>代わりに Typeleaf の中継サーバーを使う</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>ストレージがユーザー名とパスワード（またはアクセスキーとシークレット）を受け付けませんでした。</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>この認証情報では、このフォルダーまたはバケットの使用がストレージで許可されていません。</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ストレージにバケットまたはフォルダーが見つかりません。</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>ストレージに接続できません。アドレスとネットワークを確認して、もう一度お試しください。</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>ストレージの証明書を受け入れられませんでした（期限切れ、自己署名、または別の名前用）。</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>暗号化なしの http はローカルネットワークでのみ使えます。https のアドレスを使ってください。</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Web アドレスではありません（https:// で始まります）。</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>バケットは別のリージョンにあります：{0}。</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>ストレージの応答：{0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>ストレージのフォルダーに別の受信箱が作られました（別の PC またはアプリで最初からやり直した）。ここで追加したスマートフォンは、そこから受信できなくなりました。</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>スマートフォンでこのコードをスキャンしてから、パスフレーズを入力してください。コードにはストレージの認証情報と受信箱の鍵が含まれています。1 分後に非表示になります。スクリーンショットを撮ったり、共有したりしないでください。</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR コードのパスフレーズ（6 文字以上。スマートフォンで入力します）</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR コードを表示</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>パスフレーズは 6 文字以上にしてください。</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>スマートフォンでまずストレージを手動で追加し（同じアドレス、フォルダー、認証情報）、次に「ペアリングコードを入力」を選んで下のコードを入力してください。1 回だけ、10 分間有効です。追加が終わるまでこのウィンドウを閉じないでください。</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}、{1} に追加</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>スマートフォンを削除しても、そのスマートフォンを待たなくなるだけです。ストレージの認証情報とこの受信箱の鍵は残ります。完全に切り離すには、そのスマートフォンが使うパスワードを変更してから「最初からやり直す」を選び、ほかのスマートフォンを追加し直してください。</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>「最初からやり直す」を選ぶと、同じフォルダーに新しい鍵で新しい受信箱が作られ、すべてのスマートフォンを追加し直す必要があります。</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>確認のため、もう一度「最初からやり直す」を選んでください。すべてのスマートフォンを追加し直す必要があります。</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>自分のストレージを使う…</value>
   </data>
 </root>

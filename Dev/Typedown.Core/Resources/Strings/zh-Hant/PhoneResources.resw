@@ -286,9 +286,156 @@
     <value>中繼伺服器由 Typeleaf 提供。Typeleaf 是本軟體的另一個版本，已在 Microsoft Store 上架；在下面的額度內可以免費使用。</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>這只是為了方便使用，不保證一直可用，也不保證可靠。以後會支援改用你自己的 WebDAV 儲存空間。</value>
+    <value>這只是為了方便使用，不保證一直可用，也不保證可靠。你也可以改用自己的 WebDAV 或 S3 儲存空間。</value>
   </data>
   <data name="send" xml:space="preserve">
     <value>傳送到手機</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>透過 Typeleaf 的中繼伺服器傳送。</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>透過你的儲存空間傳送：{0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>變更…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>透過你自己的儲存空間傳送</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>不經過 Typeleaf 的中繼伺服器，改用你自己的 WebDAV 或 S3 儲存空間傳送。文件在這台電腦上加密，存放在你選的資料夾裡，直到每支手機都收到；手機從那裡讀取。不經過 Typeleaf 的任何伺服器，除了你的儲存空間本身，沒有額度限制。</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV（Nextcloud、NAS 等…）</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>相容 S3（Amazon S3、Cloudflare R2、MinIO、Aliyun OSS、Tencent COS 等…）</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>位址</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>端點</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>使用者名稱</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>密碼</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>資料夾</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>儲存貯體</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>區域（留空：us-east-1；Cloudflare R2：auto）</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>存取金鑰 ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>秘密存取金鑰</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>路徑形式的位址（MinIO 用；Aliyun OSS、Tencent COS 請勿勾選）</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>手機使用另一組憑證（建議用只能讀寫這個資料夾的憑證）</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>手機的使用者名稱或存取金鑰 ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>手機的密碼或秘密金鑰</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>測試連線</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>正在測試…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>已連線：這個資料夾可以寫入、讀取和列出（{0} 毫秒）。</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>儲存並使用</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>請填寫位址、使用者名稱和密碼（S3 還要填儲存貯體）。</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>這個資料夾裡已經有一個手機收件匣，來自另一台電腦或另一個應用程式。再點一次「儲存並使用」就會取代它：已加入它的手機將不再收到文件。</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>這樣變更後，之前加入的手機都要重新加入。再點一次「儲存並使用」繼續。</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>改用 Typeleaf 的中繼伺服器</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>儲存空間不接受這個使用者名稱和密碼（或存取金鑰和秘密金鑰）。</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>儲存空間不允許這組憑證使用這個資料夾或儲存貯體。</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>在儲存空間上找不到這個儲存貯體或資料夾。</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>連不上儲存空間。請檢查位址和網路，再試一次。</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>儲存空間的憑證未被接受（已過期、是自我簽署的，或對應的是別的名稱）。</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>只有在區域網路內才允許使用未加密的 http。請使用 https 位址。</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>這不是網址（應以 https:// 開頭）。</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>這個儲存貯體在另一個區域：{0}。</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>儲存空間傳回了：{0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>儲存空間的資料夾裡現在是另一個收件匣（另一台電腦或應用程式在那裡重新開始了），所以這裡加入的手機已經收不到它的文件。</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>在手機上掃描這個 QR 碼，然後輸入通關密語。QR 碼裡含有你的儲存空間憑證和收件匣的金鑰：約 1 分鐘後自動隱藏；請勿截圖，也不要傳給別人。</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR 碼通關密語（至少 6 個字元；要在手機上輸入）</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>顯示 QR 碼</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>通關密語至少需要 6 個字元。</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>在手機上先手動加入你的儲存空間（相同的位址、資料夾和憑證），然後選「輸入配對碼」，輸入下面的配對碼。10 分鐘內有效、只能用一次；手機加入完成前請不要關閉這個視窗。</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}，加入於 {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>移除手機只是不再等它取文件：它仍然有儲存空間的憑證和這個收件匣的金鑰。要徹底斷開它，請變更它使用的密碼，然後點「重新開始」，再重新加入其他手機。</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>「重新開始」會在同一個資料夾裡新建一個收件匣，使用新的金鑰；之後每支手機都要重新加入。</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>再點一次「重新開始」確認：之後每支手機都要重新加入。</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>使用我自己的儲存空間…</value>
   </data>
 </root>

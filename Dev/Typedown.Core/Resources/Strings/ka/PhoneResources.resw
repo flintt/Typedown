@@ -289,6 +289,153 @@
     <value>შუამავალ სერვერს მართავს Typeleaf — ამ აპის ვერსია, რომელიც Microsoft Store-შია გამოქვეყნებული; ქვემოთ მოცემული ლიმიტების ფარგლებში მისი გამოყენება უფასოა.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>ის მხოლოდ მოხერხებულობისთვის არის შეთავაზებული: შეიძლება ყოველთვის ხელმისაწვდომი არ იყოს და მისი საიმედოობა გარანტირებული არ არის. დაგეგმილია, რომ მის ნაცვლად საკუთარი WebDAV საცავის გამოყენებას შეძლებთ.</value>
+    <value>ის მხოლოდ მოხერხებულობისთვის არის შეთავაზებული: შეიძლება ყოველთვის ხელმისაწვდომი არ იყოს და მისი საიმედოობა გარანტირებული არ არის. მის ნაცვლად შეგიძლიათ საკუთარი WebDAV ან S3 საცავი გამოიყენოთ.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>გაიგზავნა Typeleaf-ის შუამავალი სერვერით.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>გაიგზავნა თქვენი საცავით: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>შეცვლა…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>გაგზავნა საკუთარი საცავით</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>გაგზავნეთ საკუთარი WebDAV ან S3 საცავით Typeleaf-ის შუამავალი სერვერის ნაცვლად. დოკუმენტები ამ კომპიუტერზე იშიფრება და თქვენ მიერ არჩეულ საქაღალდეში ინახება, სანამ ყველა ტელეფონი არ მიიღებს; ტელეფონები მათ იქიდან კითხულობენ. არაფერი გადის Typeleaf-ის სერვერებზე და შეზღუდვები მხოლოდ თქვენი საცავისაა.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-თავსებადი (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>მისამართი</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>საბოლოო წერტილი</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>მომხმარებლის სახელი</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>პაროლი</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>საქაღალდე</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ბაკეტი</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>რეგიონი (ცარიელი: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>წვდომის გასაღების ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>წვდომის საიდუმლო გასაღები</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>ბილიკის სტილის მისამართები (MinIO; არა Aliyun OSS-ისა და Tencent COS-ისთვის)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ტელეფონები სხვა მონაცემებით შედიან (რეკომენდებულია: ისეთით, რომელსაც მხოლოდ ამ საქაღალდის წაკითხვა და ჩაწერა შეუძლია)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ტელეფონების მომხმარებლის სახელი ან წვდომის გასაღების ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ტელეფონების პაროლი ან საიდუმლო გასაღები</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>კავშირის შემოწმება</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>მოწმდება…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>დაკავშირებულია: საქაღალდეში ჩაწერა, წაკითხვა და ჩამონათვალის ნახვა შესაძლებელია ({0} მწმ).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>შენახვა და გამოყენება</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>გაუქმება</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>შეავსეთ მისამართი, მომხმარებლის სახელი და პაროლი (S3-ისთვის ბაკეტიც).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ამ საქაღალდეში უკვე არის ტელეფონების საფოსტო ყუთი სხვა კომპიუტერიდან ან აპიდან. მის ჩასანაცვლებლად კვლავ აირჩიეთ „შენახვა და გამოყენება“: მასზე დამატებული ტელეფონები აღარ მიიღებენ.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ამ ცვლილების შემდეგ აქამდე დამატებული ტელეფონები ხელახლა უნდა დაემატოს. გასაგრძელებლად კვლავ აირჩიეთ „შენახვა და გამოყენება“.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>ნაცვლად Typeleaf-ის შუამავალი სერვერის გამოყენება</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>საცავმა არ მიიღო მომხმარებლის სახელი და პაროლი (ან წვდომის გასაღები და საიდუმლო).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>საცავი ამ მონაცემებს ამ საქაღალდის ან ბაკეტის გამოყენების უფლებას არ აძლევს.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ბაკეტი ან საქაღალდე საცავში ვერ მოიძებნა.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>საცავთან დაკავშირება ვერ ხერხდება. შეამოწმეთ მისამართი და ქსელი და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>საცავის სერტიფიკატი არ იქნა მიღებული (ვადაგასულია, თვითხელმოწერილია ან სხვა სახელზეა).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>უბრალო http ნებადართულია მხოლოდ ლოკალურ ქსელში. გამოიყენეთ https მისამართი.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>ეს ვებმისამართი არ არის (ის https://-ით იწყება).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ბაკეტი სხვა რეგიონშია: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>საცავმა უპასუხა: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>საცავის საქაღალდეში ახლა სხვა საფოსტო ყუთია (თავიდან დაწყებული სხვა კომპიუტერიდან ან აპიდან), ამიტომ აქ დამატებული ტელეფონები მისგან აღარ იღებენ.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ტელეფონზე დაასკანერეთ ეს კოდი, შემდეგ აკრიფეთ საიდუმლო ფრაზა. კოდი შეიცავს თქვენი საცავის მონაცემებს და საფოსტო ყუთის გასაღებს: ის ერთ წუთში იმალება; ნუ გადაუღებთ ეკრანის სურათს და ნურავის გაუზიარებთ.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR კოდის საიდუმლო ფრაზა (მინიმუმ 6 სიმბოლო; მას ტელეფონზე აკრეფთ)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR კოდის ჩვენება</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>საიდუმლო ფრაზა მინიმუმ 6 სიმბოლოსგან უნდა შედგებოდეს.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ტელეფონზე ჯერ ხელით დაამატეთ თქვენი საცავი (იგივე მისამართი, საქაღალდე და მონაცემები), შემდეგ აირჩიეთ „დაწყვილების კოდის შეყვანა“ და აკრიფეთ ქვემოთ მოცემული კოდი. ის მოქმედებს ერთხელ, 10 წუთის განმავლობაში; ეს ფანჯარა ღია დატოვეთ, სანამ ტელეფონი დაემატება.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, დამატებულია {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ტელეფონის წაშლა მხოლოდ მის ლოდინს წყვეტს: მას რჩება საცავის მონაცემები და ამ საფოსტო ყუთის გასაღები. მისი სრულად გასათიშად შეცვალეთ პაროლი, რომელსაც ის იყენებს, შემდეგ აირჩიეთ „თავიდან დაწყება“ და ხელახლა დაამატეთ დანარჩენი ტელეფონები.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>„თავიდან დაწყება“ იმავე საქაღალდეში ახალ საფოსტო ყუთს ქმნის ახალი გასაღებით; შემდეგ ყველა ტელეფონი ხელახლა უნდა დაემატოს.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>დასადასტურებლად კვლავ აირჩიეთ „თავიდან დაწყება“: შემდეგ ყველა ტელეფონი ხელახლა უნდა დაემატოს.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>ჩემი საკუთარი საცავის გამოყენება…</value>
   </data>
 </root>

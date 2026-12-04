@@ -289,6 +289,153 @@
     <value>Aktarıcı, bu uygulamanın Microsoft Store'da yayımlanan bir sürümü olan Typeleaf tarafından işletilir; aşağıdaki sınırlar içinde ücretsiz kullanılabilir.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Yalnızca kolaylık olsun diye sunulur: her zaman kullanılabilir olmayabilir ve güvenilirliği garanti edilmez. Bunun yerine kendi WebDAV depolamanızı kullanma seçeneği planlanmaktadır.</value>
+    <value>Yalnızca kolaylık olsun diye sunulur: her zaman kullanılabilir olmayabilir ve güvenilirliği garanti edilmez. Bunun yerine kendi WebDAV veya S3 depolamanızı kullanabilirsiniz.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf'in aktarıcısı üzerinden gönderildi.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Depolamanız üzerinden gönderildi: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Değiştir…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Kendi depolamanız üzerinden gönderin</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf'in aktarıcısı yerine kendi WebDAV veya S3 depolamanız üzerinden gönderin. Belgeler bu bilgisayarda şifrelenir ve her telefon alana kadar seçtiğiniz klasörde tutulur; telefonlar onları oradan okur. Hiçbir şey Typeleaf'in sunucularından geçmez ve depolamanızınkiler dışında sınır yoktur.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, bir NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3 uyumlu (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Uç nokta</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Kullanıcı adı</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Klasör</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Bölge (boş: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Erişim anahtarı kimliği</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Gizli erişim anahtarı</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Yol stili adresler (MinIO; Aliyun OSS veya Tencent COS için değil)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonlar başka kimlik bilgileri kullansın (önerilir: yalnızca bu klasörü okuyup yazabilenler)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Telefonların kullanıcı adı veya erişim anahtarı kimliği</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Telefonların parolası veya gizli anahtarı</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Bağlantıyı sına</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Sınanıyor…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Bağlandı: klasöre yazılabiliyor, okunabiliyor ve listelenebiliyor ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Kaydet ve kullan</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Adresi, kullanıcı adını ve parolayı (S3 için bucket'ı da) doldurun.</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Bu klasörde başka bir bilgisayardan veya uygulamadan gelen bir telefon gelen kutusu zaten var. Onu değiştirmek için yeniden Kaydet ve kullan'ı seçin: ona eklenen telefonlar artık almaz.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Bu değişiklikten sonra şimdiye kadar eklenen telefonların yeniden eklenmesi gerekir. Devam etmek için yeniden Kaydet ve kullan'ı seçin.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Bunun yerine Typeleaf'in aktarıcısını kullan</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Depolama kullanıcı adını ve parolayı (veya erişim anahtarını ve gizli anahtarı) kabul etmedi.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Depolama bu kimlik bilgilerinin bu klasörü veya bucket'ı kullanmasına izin vermiyor.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Bucket veya klasör depolamada bulunamadı.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Depolamaya ulaşılamıyor. Adresi ve ağı denetleyip yeniden deneyin.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Depolamanın sertifikası kabul edilmedi (süresi dolmuş, kendinden imzalı veya başka bir ad için).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Şifresiz http yalnızca yerel ağda kullanılabilir. Bir https adresi kullanın.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Bu bir web adresi değil (https:// ile başlar).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucket başka bir bölgede: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Depolama yanıt verdi: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Depolama klasöründe artık başka bir gelen kutusu var (başka bir bilgisayardan veya uygulamadan baştan başlandı), bu yüzden burada eklenen telefonlar artık ondan almıyor.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Telefonda bu kodu tarayın, ardından geçiş ifadesini yazın. Kod, depolamanızın kimlik bilgilerini ve gelen kutusunun anahtarını içerir: bir dakika sonra gizlenir; ekran görüntüsünü almayın, kimseyle paylaşmayın.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR kodu geçiş ifadesi (en az 6 karakter; telefonda yazarsınız)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR kodunu göster</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Geçiş ifadesi en az 6 karakter olmalıdır.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Telefonda önce depolamanızı elle ekleyin (aynı adres, klasör ve kimlik bilgileri), ardından Eşleştirme kodu gir'i seçin ve aşağıdaki kodu yazın. Kod 10 dakika boyunca bir kez çalışır; telefon eklenene kadar bu pencereyi açık tutun.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, eklenme: {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Bir telefonu kaldırmak yalnızca onu beklemeyi bırakır: depolamanın kimlik bilgileri ve bu gelen kutusunun anahtarı onda kalır. Erişimini kesmek için kullandığı parolayı değiştirin, sonra Baştan başla'yı seçin ve diğer telefonları yeniden ekleyin.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>“Baştan başla” aynı klasörde yeni bir anahtarla yeni bir gelen kutusu oluşturur; ardından her telefonun yeniden eklenmesi gerekir.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Onaylamak için yeniden Baştan başla'yı seçin: ardından her telefonun yeniden eklenmesi gerekir.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Kendi depolamamı kullan…</value>
   </data>
 </root>

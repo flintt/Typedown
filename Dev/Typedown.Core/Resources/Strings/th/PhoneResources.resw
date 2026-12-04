@@ -289,6 +289,153 @@
     <value>เซิร์ฟเวอร์ส่งต่อดำเนินการโดย Typeleaf ซึ่งเป็นเวอร์ชันหนึ่งของแอปนี้ที่เผยแพร่ใน Microsoft Store ใช้งานได้ฟรีภายในขีดจำกัดด้านล่าง</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>ฟีเจอร์นี้มีไว้เพื่อความสะดวกเท่านั้น อาจไม่พร้อมใช้งานตลอดเวลา และไม่รับประกันความน่าเชื่อถือ มีแผนจะรองรับการใช้พื้นที่จัดเก็บ WebDAV ของคุณเองแทน</value>
+    <value>ฟีเจอร์นี้มีไว้เพื่อความสะดวกเท่านั้น อาจไม่พร้อมใช้งานตลอดเวลา และไม่รับประกันความน่าเชื่อถือ คุณสามารถใช้พื้นที่จัดเก็บ WebDAV หรือ S3 ของคุณเองแทนได้</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>ส่งผ่านเซิร์ฟเวอร์ส่งต่อของ Typeleaf</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>ส่งผ่านพื้นที่จัดเก็บของคุณ: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>เปลี่ยน…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>ส่งผ่านพื้นที่จัดเก็บของคุณเอง</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>ส่งผ่านพื้นที่จัดเก็บ WebDAV หรือ S3 ของคุณเองแทนเซิร์ฟเวอร์ส่งต่อของ Typeleaf เอกสารจะถูกเข้ารหัสบนพีซีเครื่องนี้และเก็บไว้ในโฟลเดอร์ที่คุณเลือกจนกว่าโทรศัพท์ทุกเครื่องจะได้รับ โทรศัพท์จะอ่านจากที่นั่น ไม่มีอะไรผ่านเซิร์ฟเวอร์ของ Typeleaf และไม่มีขีดจำกัดอื่นนอกจากของพื้นที่จัดเก็บของคุณ</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>รองรับ S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>ที่อยู่</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>ปลายทาง (Endpoint)</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ชื่อผู้ใช้</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>รหัสผ่าน</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>โฟลเดอร์</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>บักเก็ต</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>ภูมิภาค (เว้นว่าง: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID คีย์การเข้าถึง</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>คีย์การเข้าถึงลับ</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>ที่อยู่แบบพาธ (MinIO; ไม่ใช้กับ Aliyun OSS หรือ Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>โทรศัพท์ใช้ข้อมูลรับรองอื่น (แนะนำ: ข้อมูลที่อ่านและเขียนได้เฉพาะโฟลเดอร์นี้)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ชื่อผู้ใช้หรือ ID คีย์การเข้าถึงของโทรศัพท์</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>รหัสผ่านหรือคีย์ลับของโทรศัพท์</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>ทดสอบการเชื่อมต่อ</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>กำลังทดสอบ…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>เชื่อมต่อแล้ว: เขียน อ่าน และแสดงรายการในโฟลเดอร์ได้ ({0} มิลลิวินาที)</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>บันทึกและใช้</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>กรอกที่อยู่ ชื่อผู้ใช้ และรหัสผ่าน (และบักเก็ตสำหรับ S3)</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>โฟลเดอร์นี้มีกล่องรับของโทรศัพท์อยู่แล้ว จากพีซีหรือแอปอื่น เลือก บันทึกและใช้ อีกครั้งเพื่อแทนที่ โทรศัพท์ที่เพิ่มไว้ในกล่องนั้นจะไม่ได้รับอีก</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>หลังการเปลี่ยนแปลงนี้ ต้องเพิ่มโทรศัพท์ที่เพิ่มไว้แล้วทั้งหมดใหม่ เลือก บันทึกและใช้ อีกครั้งเพื่อดำเนินการต่อ</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>ใช้เซิร์ฟเวอร์ส่งต่อของ Typeleaf แทน</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>พื้นที่จัดเก็บไม่ยอมรับชื่อผู้ใช้และรหัสผ่าน (หรือคีย์การเข้าถึงและคีย์ลับ)</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>พื้นที่จัดเก็บไม่อนุญาตให้ข้อมูลรับรองนี้ใช้โฟลเดอร์หรือบักเก็ตนี้</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ไม่พบบักเก็ตหรือโฟลเดอร์บนพื้นที่จัดเก็บ</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>เชื่อมต่อพื้นที่จัดเก็บไม่ได้ ตรวจสอบที่อยู่และเครือข่าย แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>ไม่ยอมรับใบรับรองของพื้นที่จัดเก็บ (หมดอายุ ลงนามเอง หรือออกให้ชื่ออื่น)</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>ใช้ http แบบไม่เข้ารหัสได้เฉพาะในเครือข่ายท้องถิ่น ใช้ที่อยู่ https</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>นี่ไม่ใช่ที่อยู่เว็บ (ต้องขึ้นต้นด้วย https://)</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>บักเก็ตอยู่ในภูมิภาคอื่น: {0}</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>พื้นที่จัดเก็บตอบกลับ: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>ตอนนี้โฟลเดอร์ในพื้นที่จัดเก็บมีกล่องรับอื่นแล้ว (มีการเริ่มใหม่จากพีซีหรือแอปอื่น) โทรศัพท์ที่เพิ่มไว้ที่นี่จึงไม่ได้รับจากโฟลเดอร์นั้นอีก</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>บนโทรศัพท์ สแกนรหัสนี้ แล้วพิมพ์วลีรหัสผ่าน รหัสนี้มีข้อมูลรับรองของพื้นที่จัดเก็บและคีย์ของกล่องรับ จะซ่อนหลังจากหนึ่งนาที อย่าจับภาพหน้าจอหรือแชร์รหัสนี้</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>วลีรหัสผ่านของคิวอาร์โค้ด (อย่างน้อย 6 ตัวอักษร คุณจะพิมพ์บนโทรศัพท์)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>แสดงคิวอาร์โค้ด</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>วลีรหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>บนโทรศัพท์ ให้เพิ่มพื้นที่จัดเก็บของคุณด้วยตนเองก่อน (ที่อยู่ โฟลเดอร์ และข้อมูลรับรองเดียวกัน) จากนั้นเลือก ป้อนรหัสจับคู่ แล้วพิมพ์รหัสด้านล่าง ใช้ได้ครั้งเดียวภายใน 10 นาที เปิดหน้าต่างนี้ไว้จนกว่าจะเพิ่มโทรศัพท์เสร็จ</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0} เพิ่มเมื่อ {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>การเอาโทรศัพท์ออกเพียงแค่เลิกรอโทรศัพท์นั้น โทรศัพท์ยังมีข้อมูลรับรองของพื้นที่จัดเก็บและคีย์ของกล่องรับนี้อยู่ หากต้องการตัดการเข้าถึง ให้เปลี่ยนรหัสผ่านที่โทรศัพท์นั้นใช้ แล้วเลือก เริ่มใหม่ และเพิ่มโทรศัพท์เครื่องอื่นใหม่</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>เริ่มใหม่ จะสร้างกล่องรับใหม่ในโฟลเดอร์เดิม พร้อมคีย์ใหม่ จากนั้นต้องเพิ่มโทรศัพท์ทุกเครื่องใหม่</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>เลือก เริ่มใหม่ อีกครั้งเพื่อยืนยัน จากนั้นต้องเพิ่มโทรศัพท์ทุกเครื่องใหม่</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>ใช้พื้นที่จัดเก็บของฉันเอง…</value>
   </data>
 </root>

@@ -289,6 +289,153 @@
     <value>Das Relay wird von Typeleaf betrieben, einer im Microsoft Store veröffentlichten Version dieser App; innerhalb der folgenden Limits ist die Nutzung kostenlos.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Es wird nur als Komfortfunktion angeboten: Es ist möglicherweise nicht immer verfügbar, und seine Zuverlässigkeit wird nicht garantiert. Geplant ist, dass Sie stattdessen Ihren eigenen WebDAV-Speicher verwenden können.</value>
+    <value>Es wird nur als Komfortfunktion angeboten: Es ist möglicherweise nicht immer verfügbar, und seine Zuverlässigkeit wird nicht garantiert. Sie können stattdessen Ihren eigenen WebDAV- oder S3-Speicher verwenden.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Gesendet über das Relay von Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Gesendet über Ihren Speicher: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Ändern…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Über Ihren eigenen Speicher senden</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Senden Sie über Ihren eigenen WebDAV- oder S3-Speicher statt über das Relay von Typeleaf. Dokumente werden auf diesem PC verschlüsselt und im gewählten Ordner aufbewahrt, bis jedes Handy sie hat; die Handys lesen sie von dort. Nichts läuft über die Server von Typeleaf, und es gibt keine Limits außer denen Ihres Speichers.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, ein NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-kompatibel (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Endpunkt</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Benutzername</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Kennwort</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Ordner</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Region (leer: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Zugriffsschlüssel-ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Geheimer Zugriffsschlüssel</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adressen im Pfadstil (MinIO; nicht für Aliyun OSS oder Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Handys verwenden andere Zugangsdaten (empfohlen: solche, die nur diesen Ordner lesen und schreiben dürfen)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Benutzername oder Zugriffsschlüssel-ID der Handys</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Kennwort oder geheimer Schlüssel der Handys</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Verbindung testen</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Wird getestet…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Verbunden: Der Ordner kann beschrieben, gelesen und aufgelistet werden ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Speichern und verwenden</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Geben Sie die Adresse, den Benutzernamen und das Kennwort ein (bei S3 auch den Bucket).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Dieser Ordner enthält bereits einen Handy-Posteingang, von einem anderen PC oder einer anderen App. Wählen Sie erneut „Speichern und verwenden“, um ihn zu ersetzen: Die dort hinzugefügten Handys empfangen dann nichts mehr.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Die bisher hinzugefügten Handys müssen nach dieser Änderung erneut hinzugefügt werden. Wählen Sie erneut „Speichern und verwenden“, um fortzufahren.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Stattdessen das Relay von Typeleaf verwenden</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Der Speicher hat Benutzername und Kennwort (oder Zugriffsschlüssel und geheimen Schlüssel) nicht akzeptiert.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Der Speicher erlaubt diesen Zugangsdaten nicht, diesen Ordner oder Bucket zu verwenden.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Der Bucket oder Ordner wurde auf dem Speicher nicht gefunden.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Der Speicher ist nicht erreichbar. Prüfen Sie die Adresse und das Netzwerk und versuchen Sie es erneut.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Das Zertifikat des Speichers wurde nicht akzeptiert (abgelaufen, selbstsigniert oder für einen anderen Namen).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Unverschlüsseltes http ist nur im lokalen Netzwerk erlaubt. Verwenden Sie eine https-Adresse.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Das ist keine Webadresse (sie beginnt mit https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Der Bucket liegt in einer anderen Region: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Der Speicher antwortete: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Der Speicherordner enthält jetzt einen anderen Posteingang (von einem anderen PC oder einer anderen App neu begonnen), daher empfangen die hier hinzugefügten Handys nichts mehr daraus.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Scannen Sie diesen Code auf dem Handy und geben Sie dann die Passphrase ein. Der Code enthält die Zugangsdaten Ihres Speichers und den Schlüssel des Posteingangs: Er wird nach einer Minute ausgeblendet; machen Sie keinen Screenshot davon und geben Sie ihn nicht weiter.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Passphrase für den QR-Code (mindestens 6 Zeichen; Sie geben sie auf dem Handy ein)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR-Code anzeigen</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Die Passphrase muss mindestens 6 Zeichen haben.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Fügen Sie auf dem Handy zuerst Ihren Speicher von Hand hinzu (dieselbe Adresse, derselbe Ordner, dieselben Zugangsdaten), wählen Sie dann „Kopplungscode eingeben“ und geben Sie den Code unten ein. Er gilt einmal für 10 Minuten; lassen Sie dieses Fenster offen, bis das Handy hinzugefügt ist.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, hinzugefügt {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Wenn Sie ein Handy entfernen, wird nur nicht mehr auf es gewartet: Es behält die Zugangsdaten des Speichers und den Schlüssel dieses Posteingangs. Um es auszusperren, ändern Sie das Kennwort, das es verwendet, wählen dann „Neu beginnen“ und fügen die anderen Handys erneut hinzu.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>„Neu beginnen“ legt im selben Ordner einen neuen Posteingang mit neuem Schlüssel an; danach muss jedes Handy erneut hinzugefügt werden.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Wählen Sie zur Bestätigung erneut „Neu beginnen“: Danach muss jedes Handy erneut hinzugefügt werden.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Eigenen Speicher verwenden…</value>
   </data>
 </root>

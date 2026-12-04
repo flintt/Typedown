@@ -289,6 +289,153 @@
     <value>Аралық серверді Typeleaf басқарады – бұл осы қолданбаның Microsoft Store-да жарияланған нұсқасы; төмендегі шектеулер аясында оны тегін пайдалануға болады.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Бұл тек ыңғайлылық үшін ұсынылады: ол әрқашан қолжетімді болмауы мүмкін және оның сенімділігіне кепілдік берілмейді. Оның орнына өз WebDAV қоймаңызды пайдалану жоспарланған.</value>
+    <value>Бұл тек ыңғайлылық үшін ұсынылады: ол әрқашан қолжетімді болмауы мүмкін және оның сенімділігіне кепілдік берілмейді. Оның орнына өз WebDAV немесе S3 қоймаңызды пайдалана аласыз.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf аралық сервері арқылы жіберілді.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Сіздің қоймаңыз арқылы жіберілді: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Өзгерту…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Өз қоймаңыз арқылы жіберу</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf аралық серверінің орнына өз WebDAV немесе S3 қоймаңыз арқылы жіберіңіз. Құжаттар осы компьютерде шифрланып, әр телефон алғанша сіз таңдаған қалтада сақталады; телефондар оларды сол жерден оқиды. Ештеңе Typeleaf серверлері арқылы өтпейді, ал шектеулер тек қоймаңыздікі.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-үйлесімді (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Мекенжай</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Соңғы нүкте</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Пайдаланушы аты</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Құпиясөз</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Қалта</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Бакет</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Аймақ (бос: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Қатынас кілтінің ID-і</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Құпия қатынас кілті</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Жол стиліндегі мекенжайлар (MinIO; Aliyun OSS не Tencent COS үшін емес)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Телефондар басқа тіркелгі деректерін пайдаланады (ұсынылады: тек осы қалтаны оқи және жаза алатындар)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Телефондардың пайдаланушы аты немесе қатынас кілтінің ID-і</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Телефондардың құпиясөзі немесе құпия кілті</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Қосылымды тексеру</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Тексерілуде…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Қосылды: қалтаға жазуға, оны оқуға және тізімдеуге болады ({0} мс).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Сақтау және пайдалану</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Бас тарту</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Мекенжайды, пайдаланушы атын және құпиясөзді толтырыңыз (S3 үшін бакетті де).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Бұл қалтада басқа компьютердің не қолданбаның телефон кіріс жәшігі бар. Оны ауыстыру үшін «Сақтау және пайдалану» тармағын қайта таңдаңыз: оған қосылған телефондар енді ештеңе алмайды.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Бұл өзгерістен кейін осы уақытқа дейін қосылған телефондарды қайта қосу керек. Жалғастыру үшін «Сақтау және пайдалану» тармағын қайта таңдаңыз.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Оның орнына Typeleaf аралық серверін пайдалану</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Қойма пайдаланушы аты мен құпиясөзді (не қатынас кілті мен құпия кілтті) қабылдамады.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Қойма осы тіркелгі деректеріне бұл қалтаны не бакетті пайдалануға рұқсат бермейді.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Қоймада бакет не қалта табылмады.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Қоймаға қосылу мүмкін емес. Мекенжай мен желіні тексеріп, қайталап көріңіз.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Қойманың сертификаты қабылданбады (мерзімі өткен, өздігінен қол қойылған не басқа атқа берілген).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Қарапайым http тек жергілікті желіде рұқсат етіледі. https мекенжайын пайдаланыңыз.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Бұл веб-мекенжай емес (ол https:// деп басталады).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Бакет басқа аймақта: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Қойма жауабы: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Қойма қалтасында енді басқа кіріс жәшігі бар (басқа компьютерден не қолданбадан қайта басталған), сондықтан мұнда қосылған телефондар одан енді ештеңе алмайды.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Телефонда осы кодты сканерлеп, содан кейін құпия фразаны теріңіз. Кодта қоймаңыздың тіркелгі деректері мен кіріс жәшігінің кілті бар: ол бір минуттан кейін жасырылады; оның скриншотын жасамаңыз және ешкімге бермеңіз.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR кодының құпия фразасы (кемінде 6 таңба; оны телефонда тересіз)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR кодын көрсету</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Құпия фраза кемінде 6 таңбадан тұруы керек.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Телефонда алдымен қоймаңызды қолмен қосыңыз (сол мекенжай, қалта және тіркелгі деректері), содан кейін «Жұптау кодын енгізу» тармағын таңдап, төмендегі кодты теріңіз. Ол бір рет, 10 минут ішінде жарамды; телефон қосылғанша осы терезені жаппаңыз.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, қосылған: {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Телефонды жою оны күтуді ғана тоқтатады: онда қойманың тіркелгі деректері мен осы кіріс жәшігінің кілті қалады. Оның қатынасын толық жабу үшін ол пайдаланатын құпиясөзді өзгертіңіз, содан кейін «Қайта бастау» тармағын таңдап, басқа телефондарды қайта қосыңыз.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«Қайта бастау» сол қалтада жаңа кілтпен жаңа кіріс жәшігін жасайды; содан кейін әр телефонды қайта қосу керек.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Растау үшін «Қайта бастау» тармағын қайта таңдаңыз: содан кейін әр телефонды қайта қосу керек.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Өз қоймамды пайдалану…</value>
   </data>
 </root>

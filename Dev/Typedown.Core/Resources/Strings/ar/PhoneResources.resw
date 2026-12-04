@@ -289,6 +289,153 @@
     <value>تشغّل Typeleaf خادمَ الترحيل، وهي إصدار من هذا التطبيق منشور في Microsoft Store؛ واستخدامه مجاني ضمن الحدود أدناه.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>تُقدَّم هذه الخدمة للتسهيل فقط: قد لا تكون متاحة دائمًا، ولا تُضمَن موثوقيتها. ومن المخطط إتاحة استخدام مساحة تخزين WebDAV الخاصة بك بدلًا منها.</value>
+    <value>تُقدَّم هذه الخدمة للتسهيل فقط: قد لا تكون متاحة دائمًا، ولا تُضمَن موثوقيتها. يمكنك بدلًا منها استخدام مساحة تخزين WebDAV أو S3 الخاصة بك.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>أُرسل عبر خادم الترحيل الخاص بـ Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>أُرسل عبر مساحة التخزين الخاصة بك: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>تغيير…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>الإرسال عبر مساحة التخزين الخاصة بك</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>أرسل عبر مساحة تخزين WebDAV أو S3 الخاصة بك بدلًا من خادم الترحيل الخاص بـ Typeleaf. تُشفَّر المستندات على هذا الكمبيوتر وتُحفَظ في المجلد الذي تختاره حتى تستلمها كل الهواتف؛ وتقرؤها الهواتف من هناك. لا يمر شيء عبر خوادم Typeleaf، ولا حدود سوى حدود مساحة التخزين الخاصة بك.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud، أو NAS، …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>متوافق مع S3 (Amazon S3، Cloudflare R2، MinIO، Aliyun OSS، Tencent COS، …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>نقطة النهاية</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>المجلد</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>الحاوية (Bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>المنطقة (فارغة: us-east-1؛ Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>معرّف مفتاح الوصول</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>مفتاح الوصول السري</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>عناوين بنمط المسار (MinIO؛ لا تصلح لـ Aliyun OSS أو Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>تستخدم الهواتف بيانات اعتماد أخرى (يُنصح باستخدام بيانات لا يمكنها إلا القراءة من هذا المجلد والكتابة فيه)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>اسم المستخدم أو معرّف مفتاح الوصول للهواتف</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>كلمة المرور أو المفتاح السري للهواتف</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>اختبار الاتصال</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>جارٍ الاختبار…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>تم الاتصال: يمكن الكتابة في المجلد والقراءة منه وسرد محتوياته ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>حفظ واستخدام</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>املأ العنوان واسم المستخدم وكلمة المرور (والحاوية في حالة S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>يحتوي هذا المجلد بالفعل على صندوق وارد للهواتف من كمبيوتر أو تطبيق آخر. اختر «حفظ واستخدام» مرة أخرى لاستبداله: ستتوقف الهواتف المضافة إليه عن الاستلام.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>يجب إضافة الهواتف المضافة حتى الآن من جديد بعد هذا التغيير. اختر «حفظ واستخدام» مرة أخرى للمتابعة.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>استخدام خادم الترحيل الخاص بـ Typeleaf بدلًا من ذلك</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>لم تقبل مساحة التخزين اسم المستخدم وكلمة المرور (أو مفتاح الوصول والمفتاح السري).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>لا تسمح مساحة التخزين لبيانات الاعتماد هذه باستخدام هذا المجلد أو هذه الحاوية.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>لم يُعثر على الحاوية أو المجلد في مساحة التخزين.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>تعذّر الوصول إلى مساحة التخزين. تحقق من العنوان والشبكة وحاول مرة أخرى.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>لم تُقبل شهادة مساحة التخزين (منتهية الصلاحية أو موقّعة ذاتيًا أو لاسم آخر).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>لا يُسمح بـ http غير المشفّر إلا على الشبكة المحلية. استخدم عنوان https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>هذا ليس عنوان ويب (يبدأ بـ https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>الحاوية في منطقة أخرى: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>ردّت مساحة التخزين: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>يحتوي مجلد التخزين الآن على صندوق وارد آخر (بُدئ من جديد من كمبيوتر أو تطبيق آخر)، لذا لم تعد الهواتف المضافة هنا تستلم منه.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>على الهاتف، امسح هذا الرمز ثم اكتب عبارة المرور. يحتوي الرمز على بيانات اعتماد مساحة التخزين الخاصة بك ومفتاح صندوق الوارد: يُخفى بعد دقيقة؛ لا تلتقط لقطة شاشة له ولا تشاركه.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>عبارة مرور رمز QR (6 أحرف على الأقل؛ تكتبها على الهاتف)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>إظهار رمز QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>يجب أن تتكون عبارة المرور من 6 أحرف على الأقل.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>على الهاتف، أضف مساحة التخزين الخاصة بك يدويًا أولًا (العنوان والمجلد وبيانات الاعتماد نفسها)، ثم اختر «إدخال رمز الإقران» واكتب الرمز أدناه. يعمل مرة واحدة لمدة 10 دقائق؛ أبقِ هذه النافذة مفتوحة حتى تتم إضافة الهاتف.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}، أُضيف {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>إزالة الهاتف توقف انتظاره فقط: يحتفظ ببيانات اعتماد مساحة التخزين ومفتاح صندوق الوارد هذا. لقطع وصوله، غيّر كلمة المرور التي يستخدمها، ثم اختر «البدء من جديد» وأضف الهواتف الأخرى من جديد.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>يُنشئ «البدء من جديد» صندوق وارد جديدًا في المجلد نفسه بمفتاح جديد، ويجب بعدها إضافة كل هاتف من جديد.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>اختر «البدء من جديد» مرة أخرى للتأكيد: يجب بعدها إضافة كل هاتف من جديد.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>استخدام مساحة التخزين الخاصة بي…</value>
   </data>
 </root>

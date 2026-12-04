@@ -289,6 +289,153 @@
     <value>ರಿಲೇಯನ್ನು Typeleaf ನಡೆಸುತ್ತದೆ, ಇದು Microsoft Store ನಲ್ಲಿ ಪ್ರಕಟಿಸಲಾದ ಈ ಆ್ಯಪ್‌ನ ಒಂದು ಆವೃತ್ತಿ; ಕೆಳಗಿನ ಮಿತಿಗಳೊಳಗೆ ಇದನ್ನು ಉಚಿತವಾಗಿ ಬಳಸಬಹುದು.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>ಇದನ್ನು ಅನುಕೂಲಕ್ಕಾಗಿ ಮಾತ್ರ ನೀಡಲಾಗಿದೆ: ಇದು ಯಾವಾಗಲೂ ಲಭ್ಯವಿರದಿರಬಹುದು, ಮತ್ತು ಇದರ ವಿಶ್ವಾಸಾರ್ಹತೆಗೆ ಖಾತರಿ ಇಲ್ಲ. ಬದಲಿಗೆ ನಿಮ್ಮದೇ WebDAV ಸಂಗ್ರಹಣೆಯನ್ನು ಬಳಸುವ ಯೋಜನೆ ಇದೆ.</value>
+    <value>ಇದನ್ನು ಅನುಕೂಲಕ್ಕಾಗಿ ಮಾತ್ರ ನೀಡಲಾಗಿದೆ: ಇದು ಯಾವಾಗಲೂ ಲಭ್ಯವಿರದಿರಬಹುದು, ಮತ್ತು ಇದರ ವಿಶ್ವಾಸಾರ್ಹತೆಗೆ ಖಾತರಿ ಇಲ್ಲ. ಬದಲಿಗೆ ನೀವು ನಿಮ್ಮದೇ WebDAV ಅಥವಾ S3 ಸಂಗ್ರಹಣೆಯನ್ನು ಬಳಸಬಹುದು.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf ನ ರಿಲೇ ಮೂಲಕ ಕಳುಹಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಸಂಗ್ರಹಣೆಯ ಮೂಲಕ ಕಳುಹಿಸಲಾಗಿದೆ: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>ಬದಲಾಯಿಸಿ…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>ನಿಮ್ಮದೇ ಸಂಗ್ರಹಣೆಯ ಮೂಲಕ ಕಳುಹಿಸಿ</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf ನ ರಿಲೇ ಬದಲಿಗೆ ನಿಮ್ಮದೇ WebDAV ಅಥವಾ S3 ಸಂಗ್ರಹಣೆಯ ಮೂಲಕ ಕಳುಹಿಸಿ. ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಈ PC ಯಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ ಮತ್ತು ಪ್ರತಿ ಫೋನ್ ಪಡೆಯುವವರೆಗೆ ನೀವು ಆಯ್ಕೆಮಾಡಿದ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಇರಿಸಲಾಗುತ್ತದೆ; ಫೋನ್‌ಗಳು ಅವುಗಳನ್ನು ಅಲ್ಲಿಂದ ಓದುತ್ತವೆ. ಯಾವುದೂ Typeleaf ನ ಸರ್ವರ್‌ಗಳ ಮೂಲಕ ಹೋಗುವುದಿಲ್ಲ, ಮತ್ತು ನಿಮ್ಮ ಸಂಗ್ರಹಣೆಯ ಮಿತಿಗಳನ್ನು ಬಿಟ್ಟು ಬೇರೆ ಮಿತಿಗಳಿಲ್ಲ.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-ಹೊಂದಾಣಿಕೆಯ (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>ವಿಳಾಸ</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>ಎಂಡ್‌ಪಾಯಿಂಟ್</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ಬಳಕೆದಾರ ಹೆಸರು</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>ಪಾಸ್‌ವರ್ಡ್</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>ಫೋಲ್ಡರ್</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ಬಕೆಟ್</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>ಪ್ರದೇಶ (ಖಾಲಿ: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ಪ್ರವೇಶ ಕೀ ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>ರಹಸ್ಯ ಪ್ರವೇಶ ಕೀ</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>ಪಾತ್-ಶೈಲಿಯ ವಿಳಾಸಗಳು (MinIO; Aliyun OSS ಅಥವಾ Tencent COS ಗೆ ಅಲ್ಲ)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ಫೋನ್‌ಗಳು ಬೇರೆ ರುಜುವಾತುಗಳನ್ನು ಬಳಸುತ್ತವೆ (ಶಿಫಾರಸು: ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ಮಾತ್ರ ಓದಲು ಮತ್ತು ಬರೆಯಲು ಸಾಧ್ಯವಿರುವವು)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ಫೋನ್‌ಗಳ ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪ್ರವೇಶ ಕೀ ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ಫೋನ್‌ಗಳ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ರಹಸ್ಯ ಕೀ</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>ಸಂಪರ್ಕ ಪರೀಕ್ಷಿಸಿ</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>ಪರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>ಸಂಪರ್ಕಗೊಂಡಿದೆ: ಫೋಲ್ಡರ್‌ಗೆ ಬರೆಯಬಹುದು, ಓದಬಹುದು ಮತ್ತು ಪಟ್ಟಿ ಮಾಡಬಹುದು ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>ಉಳಿಸಿ ಮತ್ತು ಬಳಸಿ</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ರದ್ದುಮಾಡಿ</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>ವಿಳಾಸ, ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಭರ್ತಿ ಮಾಡಿ (S3 ಗೆ ಬಕೆಟ್ ಕೂಡ).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ಈ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಬೇರೆ PC ಅಥವಾ ಆ್ಯಪ್‌ನ ಫೋನ್ ಇನ್‌ಬಾಕ್ಸ್ ಇದೆ. ಅದನ್ನು ಬದಲಾಯಿಸಲು “ಉಳಿಸಿ ಮತ್ತು ಬಳಸಿ” ಅನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ: ಅದಕ್ಕೆ ಸೇರಿಸಿದ ಫೋನ್‌ಗಳು ಇನ್ನು ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ಈ ಬದಲಾವಣೆಯ ನಂತರ ಇದುವರೆಗೆ ಸೇರಿಸಿದ ಫೋನ್‌ಗಳನ್ನು ಮತ್ತೆ ಸೇರಿಸಬೇಕು. ಮುಂದುವರಿಯಲು “ಉಳಿಸಿ ಮತ್ತು ಬಳಸಿ” ಅನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>ಬದಲಿಗೆ Typeleaf ನ ರಿಲೇ ಬಳಸಿ</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>ಸಂಗ್ರಹಣೆ ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು (ಅಥವಾ ಪ್ರವೇಶ ಕೀ ಮತ್ತು ರಹಸ್ಯವನ್ನು) ಸ್ವೀಕರಿಸಲಿಲ್ಲ.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ಈ ರುಜುವಾತುಗಳಿಗೆ ಈ ಫೋಲ್ಡರ್ ಅಥವಾ ಬಕೆಟ್ ಬಳಸಲು ಸಂಗ್ರಹಣೆ ಅನುಮತಿಸುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಬಕೆಟ್ ಅಥವಾ ಫೋಲ್ಡರ್ ಕಂಡುಬಂದಿಲ್ಲ.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>ಸಂಗ್ರಹಣೆಯನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಿಲ್ಲ. ವಿಳಾಸ ಮತ್ತು ನೆಟ್‌ವರ್ಕ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>ಸಂಗ್ರಹಣೆಯ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಸ್ವೀಕರಿಸಲಾಗಲಿಲ್ಲ (ಅವಧಿ ಮುಗಿದಿದೆ, ಸ್ವಯಂ-ಸಹಿ ಮಾಡಲಾಗಿದೆ ಅಥವಾ ಬೇರೆ ಹೆಸರಿಗಾಗಿ).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>ಸಾದಾ http ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಮಾತ್ರ ಅನುಮತಿಸಲಾಗಿದೆ. https ವಿಳಾಸ ಬಳಸಿ.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>ಅದು ವೆಬ್ ವಿಳಾಸವಲ್ಲ (ಅದು https:// ನಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ಬಕೆಟ್ ಬೇರೆ ಪ್ರದೇಶದಲ್ಲಿದೆ: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>ಸಂಗ್ರಹಣೆ ಉತ್ತರಿಸಿದೆ: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>ಸಂಗ್ರಹಣೆಯ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಈಗ ಬೇರೆ ಇನ್‌ಬಾಕ್ಸ್ ಇದೆ (ಬೇರೆ PC ಅಥವಾ ಆ್ಯಪ್‌ನಿಂದ ಮೊದಲಿನಿಂದ ಪ್ರಾರಂಭಿಸಲಾಗಿದೆ), ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಸೇರಿಸಿದ ಫೋನ್‌ಗಳು ಇನ್ನು ಅದರಿಂದ ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ಫೋನ್‌ನಲ್ಲಿ ಈ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ನಂತರ ಪಾಸ್‌ಫ್ರೇಸ್ ಟೈಪ್ ಮಾಡಿ. ಕೋಡ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಸಂಗ್ರಹಣೆಯ ರುಜುವಾತುಗಳು ಮತ್ತು ಇನ್‌ಬಾಕ್ಸ್‌ನ ಕೀ ಇವೆ: ಒಂದು ನಿಮಿಷದ ನಂತರ ಅದು ಮರೆಯಾಗುತ್ತದೆ; ಅದರ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆಯಬೇಡಿ ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR ಕೋಡ್ ಪಾಸ್‌ಫ್ರೇಸ್ (ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು; ಇದನ್ನು ನೀವು ಫೋನ್‌ನಲ್ಲಿ ಟೈಪ್ ಮಾಡುತ್ತೀರಿ)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR ಕೋಡ್ ತೋರಿಸಿ</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>ಪಾಸ್‌ಫ್ರೇಸ್‌ಗೆ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು ಬೇಕು.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ಫೋನ್‌ನಲ್ಲಿ ಮೊದಲು ನಿಮ್ಮ ಸಂಗ್ರಹಣೆಯನ್ನು ಕೈಯಾರೆ ಸೇರಿಸಿ (ಅದೇ ವಿಳಾಸ, ಫೋಲ್ಡರ್ ಮತ್ತು ರುಜುವಾತುಗಳು), ನಂತರ ಜೋಡಣೆ ಕೋಡ್ ನಮೂದಿಸಿ ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಕೆಳಗಿನ ಕೋಡ್ ಟೈಪ್ ಮಾಡಿ. ಇದು ಒಮ್ಮೆ ಮಾತ್ರ, 10 ನಿಮಿಷಗಳವರೆಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ; ಫೋನ್ ಸೇರಿಸುವವರೆಗೆ ಈ ವಿಂಡೋ ತೆರೆದಿಡಿ.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ಸೇರಿಸಿದ್ದು {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ಫೋನ್ ತೆಗೆದುಹಾಕುವುದರಿಂದ ಅದಕ್ಕಾಗಿ ಕಾಯುವುದು ಮಾತ್ರ ನಿಲ್ಲುತ್ತದೆ: ಅದರ ಬಳಿ ಸಂಗ್ರಹಣೆಯ ರುಜುವಾತುಗಳು ಮತ್ತು ಈ ಇನ್‌ಬಾಕ್ಸ್‌ನ ಕೀ ಉಳಿಯುತ್ತವೆ. ಅದನ್ನು ಸಂಪೂರ್ಣ ಕಡಿತಗೊಳಿಸಲು, ಅದು ಬಳಸುವ ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿಸಿ, ನಂತರ “ಮೊದಲಿನಿಂದ ಪ್ರಾರಂಭಿಸಿ” ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಇತರ ಫೋನ್‌ಗಳನ್ನು ಮತ್ತೆ ಸೇರಿಸಿ.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>ಮೊದಲಿನಿಂದ ಪ್ರಾರಂಭಿಸಿದರೆ ಅದೇ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಹೊಸ ಕೀಯೊಂದಿಗೆ ಹೊಸ ಇನ್‌ಬಾಕ್ಸ್ ರಚಿಸಲಾಗುತ್ತದೆ; ನಂತರ ಪ್ರತಿ ಫೋನ್ ಅನ್ನು ಮತ್ತೆ ಸೇರಿಸಬೇಕು.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>ಖಚಿತಪಡಿಸಲು “ಮೊದಲಿನಿಂದ ಪ್ರಾರಂಭಿಸಿ” ಅನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ: ನಂತರ ಪ್ರತಿ ಫೋನ್ ಅನ್ನು ಮತ್ತೆ ಸೇರಿಸಬೇಕು.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>ನನ್ನದೇ ಸಂಗ್ರಹಣೆ ಬಳಸಿ…</value>
   </data>
 </root>

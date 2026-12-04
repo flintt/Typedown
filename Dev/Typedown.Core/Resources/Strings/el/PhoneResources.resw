@@ -289,6 +289,153 @@
     <value>Τον διακομιστή αναμετάδοσης λειτουργεί η Typeleaf, μια έκδοση αυτής της εφαρμογής που διατίθεται στο Microsoft Store· η χρήση του είναι δωρεάν εντός των παρακάτω ορίων.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Προσφέρεται απλώς για διευκόλυνση: ενδέχεται να μην είναι πάντα διαθέσιμος και η αξιοπιστία του δεν είναι εγγυημένη. Σχεδιάζεται η δυνατότητα να χρησιμοποιείτε στη θέση του τον δικό σας χώρο αποθήκευσης WebDAV.</value>
+    <value>Προσφέρεται απλώς για διευκόλυνση: ενδέχεται να μην είναι πάντα διαθέσιμος και η αξιοπιστία του δεν είναι εγγυημένη. Μπορείτε να χρησιμοποιήσετε στη θέση του τον δικό σας χώρο αποθήκευσης WebDAV ή S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Αποστέλλεται μέσω του διακομιστή αναμετάδοσης του Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Αποστέλλεται μέσω του χώρου αποθήκευσής σας: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Αλλαγή…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Αποστολή μέσω του δικού σας χώρου αποθήκευσης</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Στείλτε μέσω του δικού σας χώρου αποθήκευσης WebDAV ή S3 αντί για τον διακομιστή αναμετάδοσης του Typeleaf. Τα έγγραφα κρυπτογραφούνται σε αυτόν τον υπολογιστή και φυλάσσονται στον φάκελο που επιλέγετε μέχρι να τα λάβει κάθε τηλέφωνο· τα τηλέφωνα τα διαβάζουν από εκεί. Τίποτα δεν περνά από τους διακομιστές του Typeleaf και τα μόνα όρια είναι αυτά του χώρου αποθήκευσής σας.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Συμβατό με S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Διεύθυνση</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Τελικό σημείο</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Όνομα χρήστη</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Κωδικός πρόσβασης</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Φάκελος</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Κάδος</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Περιοχή (κενό: us-east-1· Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Αναγνωριστικό κλειδιού πρόσβασης</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Μυστικό κλειδί πρόσβασης</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Διευθύνσεις τύπου διαδρομής (MinIO· όχι για Aliyun OSS ή Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Τα τηλέφωνα χρησιμοποιούν άλλα διαπιστευτήρια (συνιστάται: διαπιστευτήρια που μπορούν μόνο να διαβάζουν και να γράφουν σε αυτόν τον φάκελο)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Όνομα χρήστη ή αναγνωριστικό κλειδιού πρόσβασης των τηλεφώνων</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Κωδικός πρόσβασης ή μυστικό κλειδί των τηλεφώνων</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Δοκιμή σύνδεσης</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Δοκιμή…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Συνδέθηκε: ο φάκελος επιτρέπει εγγραφή, ανάγνωση και εμφάνιση περιεχομένων ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Αποθήκευση και χρήση</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Άκυρο</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Συμπληρώστε τη διεύθυνση, το όνομα χρήστη και τον κωδικό πρόσβασης (και τον κάδο για S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Αυτός ο φάκελος περιέχει ήδη θυρίδα εισερχομένων τηλεφώνων, από άλλον υπολογιστή ή εφαρμογή. Επιλέξτε ξανά Αποθήκευση και χρήση για να την αντικαταστήσετε: τα τηλέφωνα που έχουν προστεθεί σε αυτήν θα σταματήσουν να λαμβάνουν.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Τα τηλέφωνα που έχουν προστεθεί μέχρι τώρα πρέπει να προστεθούν ξανά μετά από αυτήν την αλλαγή. Επιλέξτε ξανά Αποθήκευση και χρήση για να συνεχίσετε.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Χρήση του διακομιστή αναμετάδοσης του Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης δεν αποδέχτηκε το όνομα χρήστη και τον κωδικό πρόσβασης (ή το κλειδί πρόσβασης και το μυστικό).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης δεν επιτρέπει σε αυτά τα διαπιστευτήρια να χρησιμοποιούν αυτόν τον φάκελο ή κάδο.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Ο κάδος ή ο φάκελος δεν βρέθηκε στον χώρο αποθήκευσης.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Δεν είναι δυνατή η πρόσβαση στον χώρο αποθήκευσης. Ελέγξτε τη διεύθυνση και το δίκτυο και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Το πιστοποιητικό του χώρου αποθήκευσης δεν έγινε αποδεκτό (έχει λήξει, είναι αυτο-υπογεγραμμένο ή αφορά άλλο όνομα).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Το απλό http επιτρέπεται μόνο στο τοπικό δίκτυο. Χρησιμοποιήστε διεύθυνση https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Αυτή δεν είναι διεύθυνση ιστού (ξεκινά με https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Ο κάδος βρίσκεται σε άλλη περιοχή: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης απάντησε: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Ο φάκελος του χώρου αποθήκευσης περιέχει πλέον άλλη θυρίδα εισερχομένων (έγινε έναρξη από την αρχή από άλλον υπολογιστή ή εφαρμογή), οπότε τα τηλέφωνα που προστέθηκαν εδώ δεν λαμβάνουν πλέον από αυτόν.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Στο τηλέφωνο, σαρώστε αυτόν τον κωδικό και έπειτα πληκτρολογήστε τη φράση πρόσβασης. Ο κωδικός περιέχει τα διαπιστευτήρια του χώρου αποθήκευσής σας και το κλειδί της θυρίδας εισερχομένων: κρύβεται μετά από ένα λεπτό· μην τραβήξετε στιγμιότυπο οθόνης και μην τον κοινοποιήσετε.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Φράση πρόσβασης για τον κωδικό QR (τουλάχιστον 6 χαρακτήρες· την πληκτρολογείτε στο τηλέφωνο)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Εμφάνιση κωδικού QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Η φράση πρόσβασης χρειάζεται τουλάχιστον 6 χαρακτήρες.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Στο τηλέφωνο, προσθέστε πρώτα χειροκίνητα τον χώρο αποθήκευσής σας (την ίδια διεύθυνση, φάκελο και διαπιστευτήρια), έπειτα επιλέξτε Εισαγωγή κωδικού σύζευξης και πληκτρολογήστε τον παρακάτω κωδικό. Λειτουργεί μία φορά, για 10 λεπτά· αφήστε αυτό το παράθυρο ανοιχτό μέχρι να προστεθεί το τηλέφωνο.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, προστέθηκε {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Η κατάργηση ενός τηλεφώνου απλώς σταματά την αναμονή για αυτό: διατηρεί τα διαπιστευτήρια του χώρου αποθήκευσης και το κλειδί αυτής της θυρίδας εισερχομένων. Για να το αποκόψετε, αλλάξτε τον κωδικό πρόσβασης που χρησιμοποιεί, έπειτα επιλέξτε Έναρξη από την αρχή και προσθέστε ξανά τα υπόλοιπα τηλέφωνα.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Η Έναρξη από την αρχή δημιουργεί νέα θυρίδα εισερχομένων στον ίδιο φάκελο, με νέο κλειδί· στη συνέχεια κάθε τηλέφωνο πρέπει να προστεθεί ξανά.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Επιλέξτε ξανά Έναρξη από την αρχή για επιβεβαίωση: στη συνέχεια κάθε τηλέφωνο πρέπει να προστεθεί ξανά.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Χρήση του δικού μου χώρου αποθήκευσης…</value>
   </data>
 </root>

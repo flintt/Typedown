@@ -289,6 +289,153 @@
     <value>Microsoft Store-ൽ പ്രസിദ്ധീകരിച്ചിട്ടുള്ള ഈ ആപ്പിന്റെ ഒരു പതിപ്പായ Typeleaf ആണ് റിലേ പ്രവർത്തിപ്പിക്കുന്നത്; താഴെയുള്ള പരിധികൾക്കുള്ളിൽ ഇത് സൗജന്യമായി ഉപയോഗിക്കാം.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>ഇത് സൗകര്യത്തിനായി മാത്രം നൽകുന്നതാണ്: എപ്പോഴും ലഭ്യമായിരിക്കണമെന്നില്ല, വിശ്വാസ്യത ഉറപ്പുനൽകുന്നില്ല. പകരം നിങ്ങളുടെ സ്വന്തം WebDAV സംഭരണം ഉപയോഗിക്കാനുള്ള സൗകര്യം ആസൂത്രണം ചെയ്തിട്ടുണ്ട്.</value>
+    <value>ഇത് സൗകര്യത്തിനായി മാത്രം നൽകുന്നതാണ്: എപ്പോഴും ലഭ്യമായിരിക്കണമെന്നില്ല, വിശ്വാസ്യത ഉറപ്പുനൽകുന്നില്ല. പകരം നിങ്ങളുടെ സ്വന്തം WebDAV അല്ലെങ്കിൽ S3 സംഭരണം ഉപയോഗിക്കാം.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf-ന്റെ റിലേ വഴി അയച്ചു.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>നിങ്ങളുടെ സംഭരണം വഴി അയച്ചു: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>മാറ്റുക…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>നിങ്ങളുടെ സ്വന്തം സംഭരണം വഴി അയയ്ക്കുക</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf-ന്റെ റിലേയ്ക്ക് പകരം നിങ്ങളുടെ സ്വന്തം WebDAV അല്ലെങ്കിൽ S3 സംഭരണം വഴി അയയ്ക്കുക. ഡോക്യുമെന്റുകൾ ഈ PC-യിൽ എൻക്രിപ്റ്റ് ചെയ്ത്, എല്ലാ ഫോണുകൾക്കും ലഭിക്കുന്നതുവരെ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ഫോൾഡറിൽ സൂക്ഷിക്കുന്നു; ഫോണുകൾ അവിടെനിന്ന് വായിക്കുന്നു. ഒന്നും Typeleaf-ന്റെ സെർവറുകളിലൂടെ പോകുന്നില്ല, നിങ്ങളുടെ സംഭരണത്തിന്റേതല്ലാതെ മറ്റ് പരിധികളില്ല.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, ഒരു NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-അനുയോജ്യം (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>വിലാസം</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>എൻഡ്‌പോയിന്റ്</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ഉപയോക്തൃനാമം</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>പാസ്‌വേഡ്</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>ഫോൾഡർ</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ബക്കറ്റ്</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>മേഖല (ശൂന്യം: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ആക്‌സസ് കീ ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>രഹസ്യ ആക്‌സസ് കീ</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>പാത്ത്-ശൈലി വിലാസങ്ങൾ (MinIO; Aliyun OSS-നോ Tencent COS-നോ അല്ല)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ഫോണുകൾ മറ്റ് ക്രെഡൻഷ്യലുകൾ ഉപയോഗിക്കുന്നു (ശുപാർശ: ഈ ഫോൾഡർ മാത്രം വായിക്കാനും എഴുതാനും കഴിയുന്നവ)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ഫോണുകളുടെ ഉപയോക്തൃനാമം അല്ലെങ്കിൽ ആക്‌സസ് കീ ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ഫോണുകളുടെ പാസ്‌വേഡ് അല്ലെങ്കിൽ രഹസ്യ കീ</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>കണക്ഷൻ പരിശോധിക്കുക</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>പരിശോധിക്കുന്നു…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>കണക്റ്റ് ചെയ്തു: ഫോൾഡറിൽ എഴുതാനും വായിക്കാനും ലിസ്റ്റ് ചെയ്യാനും കഴിയും ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>സംരക്ഷിച്ച് ഉപയോഗിക്കുക</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>റദ്ദാക്കുക</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>വിലാസം, ഉപയോക്തൃനാമം, പാസ്‌വേഡ് എന്നിവ നൽകുക (S3-ന് ബക്കറ്റും).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ഈ ഫോൾഡറിൽ മറ്റൊരു PC-യിൽ നിന്നോ ആപ്പിൽ നിന്നോ ഉള്ള ഒരു ഫോൺ ഇൻബോക്സ് ഇതിനകം ഉണ്ട്. അത് മാറ്റിസ്ഥാപിക്കാൻ സംരക്ഷിച്ച് ഉപയോഗിക്കുക വീണ്ടും തിരഞ്ഞെടുക്കുക: അതിൽ ചേർത്ത ഫോണുകൾക്ക് ഇനി ലഭിക്കില്ല.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ഈ മാറ്റത്തിന് ശേഷം ഇതുവരെ ചേർത്ത ഫോണുകൾ വീണ്ടും ചേർക്കണം. തുടരാൻ സംരക്ഷിച്ച് ഉപയോഗിക്കുക വീണ്ടും തിരഞ്ഞെടുക്കുക.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>പകരം Typeleaf-ന്റെ റിലേ ഉപയോഗിക്കുക</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>സംഭരണം ഉപയോക്തൃനാമവും പാസ്‌വേഡും (അല്ലെങ്കിൽ ആക്‌സസ് കീയും രഹസ്യ കീയും) സ്വീകരിച്ചില്ല.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ഈ ക്രെഡൻഷ്യലുകൾ ഉപയോഗിച്ച് ഈ ഫോൾഡറോ ബക്കറ്റോ ഉപയോഗിക്കാൻ സംഭരണം അനുവദിക്കുന്നില്ല.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>സംഭരണത്തിൽ ബക്കറ്റോ ഫോൾഡറോ കണ്ടെത്തിയില്ല.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>സംഭരണത്തിൽ എത്താനാകുന്നില്ല. വിലാസവും നെറ്റ്‌വർക്കും പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>സംഭരണത്തിന്റെ സർട്ടിഫിക്കറ്റ് സ്വീകരിച്ചില്ല (കാലഹരണപ്പെട്ടത്, സ്വയം ഒപ്പിട്ടത് അല്ലെങ്കിൽ മറ്റൊരു പേരിനുള്ളത്).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>സാധാരണ http പ്രാദേശിക നെറ്റ്‌വർക്കിൽ മാത്രമേ അനുവദിക്കൂ. ഒരു https വിലാസം ഉപയോഗിക്കുക.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>അത് ഒരു വെബ് വിലാസമല്ല (അത് https:// എന്ന് ആരംഭിക്കുന്നു).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ബക്കറ്റ് മറ്റൊരു മേഖലയിലാണ്: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>സംഭരണം മറുപടി നൽകി: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>സംഭരണ ഫോൾഡറിൽ ഇപ്പോൾ മറ്റൊരു ഇൻബോക്സ് ഉണ്ട് (മറ്റൊരു PC-യിൽ നിന്നോ ആപ്പിൽ നിന്നോ വീണ്ടും തുടങ്ങി), അതിനാൽ ഇവിടെ ചേർത്ത ഫോണുകൾക്ക് ഇനി അതിൽനിന്ന് ലഭിക്കില്ല.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ഫോണിൽ ഈ കോഡ് സ്കാൻ ചെയ്ത്, തുടർന്ന് പാസ്‌ഫ്രേസ് ടൈപ്പ് ചെയ്യുക. കോഡിൽ നിങ്ങളുടെ സംഭരണത്തിന്റെ ക്രെഡൻഷ്യലുകളും ഇൻബോക്സിന്റെ കീയും ഉണ്ട്: ഒരു മിനിറ്റിന് ശേഷം ഇത് മറയും; ഇതിന്റെ സ്ക്രീൻഷോട്ട് എടുക്കുകയോ പങ്കിടുകയോ ചെയ്യരുത്.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR കോഡ് പാസ്‌ഫ്രേസ് (കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ; ഫോണിൽ നിങ്ങൾ ഇത് ടൈപ്പ് ചെയ്യും)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR കോഡ് കാണിക്കുക</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>പാസ്‌ഫ്രേസിന് കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ വേണം.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ഫോണിൽ ആദ്യം നിങ്ങളുടെ സംഭരണം സ്വമേധയാ ചേർക്കുക (അതേ വിലാസം, ഫോൾഡർ, ക്രെഡൻഷ്യലുകൾ), തുടർന്ന് ജോടിയാക്കൽ കോഡ് നൽകുക തിരഞ്ഞെടുത്ത് താഴെയുള്ള കോഡ് ടൈപ്പ് ചെയ്യുക. ഇത് ഒരു തവണ മാത്രം, 10 മിനിറ്റ് വരെ പ്രവർത്തിക്കും; ഫോൺ ചേർക്കുന്നതുവരെ ഈ വിൻഡോ തുറന്നുവയ്ക്കുക.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ചേർത്തത് {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ഒരു ഫോൺ നീക്കം ചെയ്താൽ അതിനായി കാത്തിരിക്കുന്നത് നിർത്തുക മാത്രമേ ചെയ്യൂ: സംഭരണത്തിന്റെ ക്രെഡൻഷ്യലുകളും ഈ ഇൻബോക്സിന്റെ കീയും അതിൽ തുടരും. അതിനെ പൂർണ്ണമായി ഒഴിവാക്കാൻ, അത് ഉപയോഗിക്കുന്ന പാസ്‌വേഡ് മാറ്റുക, തുടർന്ന് വീണ്ടും തുടങ്ങുക തിരഞ്ഞെടുത്ത് മറ്റ് ഫോണുകൾ വീണ്ടും ചേർക്കുക.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>വീണ്ടും തുടങ്ങുക അതേ ഫോൾഡറിൽ പുതിയ കീയോടെ ഒരു പുതിയ ഇൻബോക്സ് ഉണ്ടാക്കുന്നു; തുടർന്ന് എല്ലാ ഫോണുകളും വീണ്ടും ചേർക്കണം.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>സ്ഥിരീകരിക്കാൻ വീണ്ടും തുടങ്ങുക വീണ്ടും തിരഞ്ഞെടുക്കുക: തുടർന്ന് എല്ലാ ഫോണുകളും വീണ്ടും ചേർക്കണം.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>എന്റെ സ്വന്തം സംഭരണം ഉപയോഗിക്കുക…</value>
   </data>
 </root>

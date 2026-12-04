@@ -289,6 +289,153 @@
     <value>El servidor intermediari el gestiona Typeleaf, una versió d'aquesta aplicació publicada a Microsoft Store; és d'ús gratuït dins dels límits següents.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>S'ofereix només per comoditat: pot ser que no sempre estigui disponible i no se'n garanteix la fiabilitat. Està previst que pugueu utilitzar el vostre propi emmagatzematge WebDAV en lloc seu.</value>
+    <value>S'ofereix només per comoditat: pot ser que no sempre estigui disponible i no se'n garanteix la fiabilitat. En lloc seu, podeu utilitzar el vostre propi emmagatzematge WebDAV o S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Enviat a través del servidor intermediari de Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Enviat a través del vostre emmagatzematge: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Canvia…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Envia a través del vostre propi emmagatzematge</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Envieu a través del vostre propi emmagatzematge WebDAV o S3 en lloc del servidor intermediari de Typeleaf. Els documents es xifren en aquest PC i es guarden a la carpeta que trieu fins que tots els telèfons els tenen; els telèfons els llegeixen d'allà. Res no passa pels servidors de Typeleaf i no hi ha més límits que els del vostre emmagatzematge.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, un NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Compatible amb S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adreça</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Punt final</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nom d'usuari</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Contrasenya</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Carpeta</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Contenidor (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regió (buit: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Identificador de la clau d'accés</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Clau d'accés secreta</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adreces amb estil de camí (MinIO; no per a Aliyun OSS ni Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Els telèfons fan servir altres credencials (recomanat: unes que només puguin llegir i escriure en aquesta carpeta)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nom d'usuari o identificador de la clau d'accés dels telèfons</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Contrasenya o clau secreta dels telèfons</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Prova la connexió</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>S'està provant…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Connectat: es pot escriure, llegir i llistar la carpeta ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Desa i utilitza</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Cancel·la</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Ompliu l'adreça, el nom d'usuari i la contrasenya (i el contenidor per a S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Aquesta carpeta ja conté una safata d'entrada de telèfons d'un altre PC o aplicació. Trieu Desa i utilitza de nou per substituir-la: els telèfons que s'hi han afegit deixaran de rebre.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Després d'aquest canvi caldrà tornar a afegir els telèfons afegits fins ara. Trieu Desa i utilitza de nou per continuar.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Utilitza el servidor intermediari de Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>L'emmagatzematge no ha acceptat el nom d'usuari i la contrasenya (o la clau d'accés i la clau secreta).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>L'emmagatzematge no permet que aquestes credencials facin servir aquesta carpeta o contenidor.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>No s'ha trobat el contenidor o la carpeta a l'emmagatzematge.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>No es pot accedir a l'emmagatzematge. Comproveu l'adreça i la xarxa i torneu-ho a provar.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>No s'ha acceptat el certificat de l'emmagatzematge (caducat, autosignat o per a un altre nom).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>L'http sense xifrar només es permet a la xarxa local. Utilitzeu una adreça https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Això no és una adreça web (comença per https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>El contenidor és en una altra regió: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>L'emmagatzematge ha respost: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>La carpeta de l'emmagatzematge ara conté una altra safata d'entrada (s'ha tornat a començar des d'un altre PC o aplicació), de manera que els telèfons afegits aquí ja no en reben res.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Al telèfon, escanegeu aquest codi i després escriviu la frase de contrasenya. El codi conté les credencials del vostre emmagatzematge i la clau de la safata d'entrada: s'amaga al cap d'un minut; no en feu cap captura de pantalla ni el compartiu.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Frase de contrasenya del codi QR (com a mínim 6 caràcters; l'escriureu al telèfon)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Mostra el codi QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>La frase de contrasenya ha de tenir com a mínim 6 caràcters.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Al telèfon, primer afegiu el vostre emmagatzematge a mà (la mateixa adreça, carpeta i credencials), després trieu Introdueix el codi d'aparellament i escriviu el codi de sota. Funciona una vegada, durant 10 minuts; mantingueu aquesta finestra oberta fins que s'hagi afegit el telèfon.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, afegit {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Eliminar un telèfon només fa que se'l deixi d'esperar: conserva les credencials de l'emmagatzematge i la clau d'aquesta safata d'entrada. Per tallar-li l'accés, canvieu la contrasenya que fa servir, trieu Torna a començar i torneu a afegir els altres telèfons.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Torna a començar crea una safata d'entrada nova a la mateixa carpeta, amb una clau nova; després caldrà tornar a afegir cada telèfon.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Trieu Torna a començar de nou per confirmar-ho: després caldrà tornar a afegir cada telèfon.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Utilitza el meu propi emmagatzematge…</value>
   </data>
 </root>

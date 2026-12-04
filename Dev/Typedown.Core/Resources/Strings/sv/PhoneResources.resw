@@ -289,6 +289,153 @@
     <value>Reläet drivs av Typeleaf, en version av den här appen som är publicerad i Microsoft Store; det är gratis att använda inom gränserna nedan.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Det erbjuds enbart som en bekvämlighet: det är kanske inte alltid tillgängligt, och tillförlitligheten garanteras inte. Det är planerat att du ska kunna använda din egen WebDAV-lagring i stället.</value>
+    <value>Det erbjuds enbart som en bekvämlighet: det är kanske inte alltid tillgängligt, och tillförlitligheten garanteras inte. Du kan använda din egen WebDAV- eller S3-lagring i stället.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Skickas via Typeleafs relä.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Skickas via din lagring: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Ändra…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Skicka via din egen lagring</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Skicka via din egen WebDAV- eller S3-lagring i stället för Typeleafs relä. Dokumenten krypteras på den här datorn och sparas i mappen du väljer tills alla telefoner har fått dem; telefonerna läser dem därifrån. Inget går via Typeleafs servrar, och de enda gränserna är din lagrings.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, en NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-kompatibel (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adress</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Slutpunkt</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Användarnamn</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Lösenord</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Mapp</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Region (tom: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Åtkomstnyckel-ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Hemlig åtkomstnyckel</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Sökvägsadresser (MinIO; inte för Aliyun OSS eller Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonerna använder andra inloggningsuppgifter (rekommenderas: sådana som bara kan läsa och skriva i den här mappen)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Telefonernas användarnamn eller åtkomstnyckel-ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Telefonernas lösenord eller hemliga nyckel</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testa anslutningen</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testar…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Ansluten: det går att skriva, läsa och lista mappen ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Spara och använd</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Fyll i adress, användarnamn och lösenord (och bucket för S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Den här mappen innehåller redan en telefoninkorg, från en annan dator eller app. Välj Spara och använd igen för att ersätta den: telefonerna som lagts till i den slutar ta emot.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Telefonerna som lagts till hittills måste läggas till igen efter den här ändringen. Välj Spara och använd igen för att fortsätta.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Använd Typeleafs relä i stället</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Lagringen godtog inte användarnamnet och lösenordet (eller åtkomstnyckeln och hemligheten).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Lagringen tillåter inte att de här inloggningsuppgifterna används för den här mappen eller bucketen.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Bucketen eller mappen hittades inte på lagringen.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Det går inte att nå lagringen. Kontrollera adressen och nätverket och försök igen.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Lagringens certifikat godtogs inte (utgånget, självsignerat eller för ett annat namn).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Okrypterad http tillåts bara i det lokala nätverket. Använd en https-adress.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Det är ingen webbadress (den börjar med https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucketen finns i en annan region: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Lagringen svarade: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Lagringsmappen innehåller nu en annan inkorg (någon har börjat om från en annan dator eller app), så telefonerna som lagts till här tar inte längre emot från den.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Skanna den här koden på telefonen och skriv sedan lösenfrasen. Koden innehåller lagringens inloggningsuppgifter och inkorgens nyckel: den döljs efter en minut. Ta ingen skärmbild av den och dela den inte.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Lösenfras för QR-koden (minst 6 tecken; du skriver den på telefonen)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Visa QR-kod</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Lösenfrasen måste ha minst 6 tecken.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Lägg först till din lagring manuellt på telefonen (samma adress, mapp och inloggningsuppgifter), välj sedan Ange parkopplingskod och skriv in koden nedan. Den fungerar en gång, i 10 minuter. Håll det här fönstret öppet tills telefonen har lagts till.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, tillagd {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Att ta bort en telefon betyder bara att den inte längre väntas in: den har kvar lagringens inloggningsuppgifter och inkorgens nyckel. För att stänga ute den, byt lösenordet den använder, välj sedan Börja om och lägg till de andra telefonerna igen.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Börja om skapar en ny inkorg i samma mapp, med en ny nyckel. Därefter måste varje telefon läggas till igen.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Välj Börja om igen för att bekräfta: därefter måste varje telefon läggas till igen.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Använd min egen lagring…</value>
   </data>
 </root>

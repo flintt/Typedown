@@ -289,6 +289,153 @@
     <value>Serveri ndërmjetës drejtohet nga Typeleaf, një version i këtij aplikacioni i publikuar në Microsoft Store; përdorimi është falas brenda kufijve më poshtë.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Ofrohet vetëm për lehtësi: mund të mos jetë gjithmonë i disponueshëm dhe besueshmëria e tij nuk garantohet. Është planifikuar mundësia që në vend të tij të përdorësh hapësirën tënde ruajtëse WebDAV.</value>
+    <value>Ofrohet vetëm për lehtësi: mund të mos jetë gjithmonë i disponueshëm dhe besueshmëria e tij nuk garantohet. Në vend të tij mund të përdorësh hapësirën tënde ruajtëse WebDAV ose S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>U dërgua përmes serverit ndërmjetës të Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>U dërgua përmes hapësirës tënde ruajtëse: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Ndrysho…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Dërgo përmes hapësirës tënde ruajtëse</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Dërgo përmes hapësirës tënde ruajtëse WebDAV ose S3 në vend të serverit ndërmjetës të Typeleaf. Dokumentet shifrohen në këtë PC dhe mbahen në dosjen që zgjedh derisa t'i ketë çdo telefon; telefonat i lexojnë prej andej. Asgjë nuk kalon përmes serverëve të Typeleaf dhe kufijtë e vetëm janë ata të hapësirës tënde ruajtëse.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, një NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>I përputhshëm me S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Pika fundore</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Emri i përdoruesit</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Fjalëkalimi</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Dosja</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Kova (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Rajoni (bosh: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID-ja e çelësit të qasjes</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Çelësi sekret i qasjes</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adresa në stilin e shtegut (MinIO; jo për Aliyun OSS ose Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonat përdorin kredenciale të tjera (rekomandohet: të tilla që mund vetëm të lexojnë dhe të shkruajnë në këtë dosje)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Emri i përdoruesit ose ID-ja e çelësit të qasjes për telefonat</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Fjalëkalimi ose çelësi sekret për telefonat</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testo lidhjen</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Po testohet…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>U lidh: në dosje mund të shkruhet, të lexohet dhe të listohet ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Ruaj dhe përdor</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Anulo</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Plotëso adresën, emrin e përdoruesit dhe fjalëkalimin (dhe kovën për S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Kjo dosje ka tashmë një kuti hyrëse për telefonat, nga një PC ose aplikacion tjetër. Zgjidh sërish Ruaj dhe përdor për ta zëvendësuar: telefonat e shtuar në të nuk do të marrin më.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Telefonat e shtuar deri tani duhen shtuar sërish pas këtij ndryshimi. Zgjidh sërish Ruaj dhe përdor për të vazhduar.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Përdor më mirë serverin ndërmjetës të Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Hapësira ruajtëse nuk e pranoi emrin e përdoruesit dhe fjalëkalimin (ose çelësin e qasjes dhe sekretin).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Hapësira ruajtëse nuk i lejon këto kredenciale të përdorin këtë dosje ose kovë.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Kova ose dosja nuk u gjet në hapësirën ruajtëse.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Hapësira ruajtëse nuk mund të arrihet. Kontrollo adresën dhe rrjetin, pastaj provo sërish.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Certifikata e hapësirës ruajtëse nuk u pranua (e skaduar, e vetënënshkruar ose për një emër tjetër).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http i thjeshtë lejohet vetëm në rrjetin lokal. Përdor një adresë https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Kjo nuk është adresë uebi (ajo fillon me https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Kova është në një rajon tjetër: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Hapësira ruajtëse u përgjigj: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Dosja e hapësirës ruajtëse tani ka një kuti tjetër hyrëse (filluar nga e para nga një PC ose aplikacion tjetër), prandaj telefonat e shtuar këtu nuk marrin më prej saj.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Në telefon, skano këtë kod, pastaj shkruaj frazëkalimin. Kodi përmban kredencialet e hapësirës tënde ruajtëse dhe çelësin e kutisë hyrëse: fshihet pas një minute; mos i bëj pamje ekrani dhe mos e ndaj me të tjerë.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Frazëkalimi i kodit QR (të paktën 6 karaktere; e shkruan në telefon)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Shfaq kodin QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Frazëkalimi duhet të ketë të paktën 6 karaktere.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Në telefon, shto fillimisht me dorë hapësirën tënde ruajtëse (të njëjtën adresë, dosje dhe kredenciale), pastaj zgjidh Fut kodin e çiftimit dhe shkruaj kodin më poshtë. Funksionon një herë, për 10 minuta; mbaje këtë dritare të hapur derisa të shtohet telefoni.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, shtuar {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Heqja e një telefoni thjesht ndalon pritjen për të: ai i mban kredencialet e hapësirës ruajtëse dhe çelësin e kësaj kutie hyrëse. Për ta shkëputur, ndrysho fjalëkalimin që përdor, pastaj zgjidh Fillo nga e para dhe shto sërish telefonat e tjerë.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Fillo nga e para krijon një kuti të re hyrëse në të njëjtën dosje, me një çelës të ri; pastaj çdo telefon duhet shtuar sërish.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Zgjidh sërish Fillo nga e para për ta konfirmuar: pastaj çdo telefon duhet shtuar sërish.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Përdor hapësirën time ruajtëse…</value>
   </data>
 </root>

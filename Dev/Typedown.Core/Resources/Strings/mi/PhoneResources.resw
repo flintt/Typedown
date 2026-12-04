@@ -289,6 +289,153 @@
     <value>Kei a Typeleaf te tūmau takawaenga e whakahaere ana, he putanga o tēnei taupānga kua whakaputaina ki te Microsoft Store; he kore utu te whakamahi i roto i ngā tepe kei raro iho nei.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>He mea whakarato hei āwhina noa: tērā pea kāore e wātea i ngā wā katoa, ā, kāore e taurangitia tōna pono. Kei te whakamaheretia te whakamahi i tō ake rokiroki WebDAV hei whakakapi.</value>
+    <value>He mea whakarato hei āwhina noa: tērā pea kāore e wātea i ngā wā katoa, ā, kāore e taurangitia tōna pono. Ka taea e koe te whakamahi i tō ake rokiroki WebDAV, S3 rānei hei whakakapi.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>I tukuna mā te tūmau takawaenga o Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>I tukuna mā tō rokiroki: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Huri…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Tukuna mā tō ake rokiroki</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Tukuna mā tō ake rokiroki WebDAV, S3 rānei, kaua mā te tūmau takawaenga o Typeleaf. Ka whakamunatia ngā tuhinga i tēnei rorohiko, ka puritia ki te kōpaki ka kōwhiria e koe kia riro rā anō i ia waea; ka pānui ngā waea i reira. Kāore he mea e haere mā ngā tūmau o Typeleaf, ā, ko ngā tepe anake ko ērā o tō rokiroki.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, he NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Hāngai ki S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Wāhitau</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Pito tukutuku</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Ingoa kaiwhakamahi</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Kupuhipa</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Kōpaki</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Pākete</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Rohe (kau: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID kī uru</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Kī uru muna</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Ngā wāhitau momo ara (MinIO; ehara mō Aliyun OSS, Tencent COS rānei)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>He tohu tuakiri kē tā ngā waea (e tūtohua ana: ko ērā ka taea anake te pānui me te tuhi i tēnei kōpaki)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Te ingoa kaiwhakamahi, te ID kī uru rānei o ngā waea</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Te kupuhipa, te kī muna rānei o ngā waea</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Whakamātau te hononga</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>E whakamātau ana…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Kua hono: ka taea te tuhi, te pānui me te rārangi i te kōpaki ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Tiaki ka whakamahi</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Whakakore</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Whakakīia te wāhitau, te ingoa kaiwhakamahi me te kupuhipa (me te pākete mō S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Kei tēnei kōpaki kē tētahi pouaka whakaurunga waea, nō tētahi atu rorohiko, taupānga rānei. Kōwhiria anō te Tiaki ka whakamahi hei whakakapi: ka mutu te whiwhi a ngā waea i tāpiritia ki reira.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Me tāpiri anō ngā waea kua tāpiritia i muri i tēnei panonitanga. Kōwhiria anō te Tiaki ka whakamahi kia haere tonu.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Whakamahia kē te tūmau takawaenga o Typeleaf</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Kāore te rokiroki i whakaae ki te ingoa kaiwhakamahi me te kupuhipa (ki te kī uru me te kī muna rānei).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Kāore te rokiroki e tuku kia whakamahia e ēnei tohu tuakiri tēnei kōpaki, pākete rānei.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Kāore i kitea te pākete, te kōpaki rānei i te rokiroki.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Kāore e taea te tae atu ki te rokiroki. Tirohia te wāhitau me te whatunga, ka whakamātau anō.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Kāore i whakaaetia te tiwhikete o te rokiroki (kua pau, i hainatia e ia anō, mō tētahi ingoa kē rānei).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Ka whakaaetia te http noa i te whatunga paetata anake. Whakamahia he wāhitau https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Ehara tērā i te wāhitau ipurangi (ka tīmata ki te https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Kei tētahi rohe kē te pākete: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>I whakautu te rokiroki: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>He pouaka whakaurunga kē kei te kōpaki rokiroki ināianei (i tīmata anō mai i tētahi atu rorohiko, taupānga rānei), nō reira kua kore ngā waea i tāpiritia ki konei e whiwhi mai i reira.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>I te waea, matawaitia tēnei waehere, kātahi ka pato i te kīanga huna. Kei roto i te waehere ngā tohu tuakiri o tō rokiroki me te kī o te pouaka whakaurunga: ka huna i muri i te kotahi meneti; kaua e tango whakaahua mata, kaua hoki e tiri.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Kīanga huna o te waehere QR (6 pūāhua neke atu; ka pato koe i te waea)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Whakaaturia te waehere QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Me 6 pūāhua neke atu te kīanga huna.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>I te waea, tāpirihia ā-ringa tō rokiroki i te tuatahi (te wāhitau, te kōpaki me ngā tohu tuakiri ōrite), kātahi ka kōwhiri i te Tāuru waehere hono, ka pato i te waehere i raro. Kotahi noa te whakamahinga, mō te 10 meneti; waiho kia tuwhera tēnei matapihi kia tāpirihia rā anō te waea.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, i tāpiritia {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Mā te tango i tētahi waea ka mutu noa te tatari mōna: kei a ia tonu ngā tohu tuakiri o te rokiroki me te kī o tēnei pouaka whakaurunga. Hei tapahi i a ia, hurihia te kupuhipa e whakamahia ana e ia, kātahi ka Tīmata anō, ka tāpiri anō i ērā atu waea.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Mā te Tīmata anō ka hangaia he pouaka whakaurunga hou ki te kōpaki ōrite, me tētahi kī hou; me tāpiri anō ia waea ā muri ake.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Kōwhiria anō te Tīmata anō hei whakaū: me tāpiri anō ia waea ā muri ake.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Whakamahia tōku ake rokiroki…</value>
   </data>
 </root>

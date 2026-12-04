@@ -289,6 +289,153 @@
     <value>Seva ya kati inaendeshwa na Typeleaf, toleo la programu hii lililochapishwa kwenye Microsoft Store; ni bure kutumia ndani ya vikomo vilivyo hapa chini.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Inatolewa kwa urahisi tu: huenda isipatikane kila wakati, na uaminifu wake haujahakikishwa. Kutumia hifadhi yako mwenyewe ya WebDAV badala yake kumepangwa.</value>
+    <value>Inatolewa kwa urahisi tu: huenda isipatikane kila wakati, na uaminifu wake haujahakikishwa. Unaweza kutumia hifadhi yako mwenyewe ya WebDAV au S3 badala yake.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Imetumwa kupitia seva ya kati ya Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Imetumwa kupitia hifadhi yako: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Badilisha…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Tuma kupitia hifadhi yako mwenyewe</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Tuma kupitia hifadhi yako mwenyewe ya WebDAV au S3 badala ya seva ya kati ya Typeleaf. Hati husimbwa fiche kwenye kompyuta hii na kuhifadhiwa kwenye folda unayochagua hadi kila simu iwe imezipata; simu huzisoma kutoka hapo. Hakuna kinachopita kwenye seva za Typeleaf, na hakuna vikomo isipokuwa vya hifadhi yako.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Inayooana na S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Anwani</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Sehemu ya mwisho (endpoint)</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Jina la mtumiaji</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Nenosiri</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Folda</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Ndoo (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Eneo (tupu: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Kitambulisho cha ufunguo wa ufikiaji</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Ufunguo wa siri wa ufikiaji</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Anwani za mtindo wa njia (MinIO; si kwa Aliyun OSS wala Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Simu zitumie vitambulisho vingine (inapendekezwa: vinavyoweza tu kusoma na kuandika folda hii)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Jina la mtumiaji au kitambulisho cha ufunguo wa ufikiaji cha simu</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Nenosiri au ufunguo wa siri wa simu</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Jaribu muunganisho</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Inajaribu…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Imeunganishwa: folda inaweza kuandikwa, kusomwa na kuorodheshwa ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Hifadhi na utumie</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Ghairi</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Jaza anwani, jina la mtumiaji na nenosiri (na ndoo kwa S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Folda hii tayari ina kikasha cha simu, kutoka kompyuta au programu nyingine. Chagua Hifadhi na utumie tena ili ukibadilishe: simu zilizoongezwa kwake zitaacha kupokea.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Simu zilizoongezwa hadi sasa lazima ziongezwe tena baada ya badiliko hili. Chagua Hifadhi na utumie tena ili kuendelea.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Tumia seva ya kati ya Typeleaf badala yake</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Hifadhi haikukubali jina la mtumiaji na nenosiri (au ufunguo wa ufikiaji na siri).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Hifadhi hairuhusu vitambulisho hivi kutumia folda au ndoo hii.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Ndoo au folda haikupatikana kwenye hifadhi.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Hifadhi haifikiki. Kagua anwani na mtandao, kisha ujaribu tena.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Cheti cha hifadhi hakikukubaliwa (kimeisha muda, kimejisaini chenyewe au ni cha jina lingine).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http isiyosimbwa inaruhusiwa tu kwenye mtandao wa karibu. Tumia anwani ya https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Hiyo si anwani ya wavuti (huanza na https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Ndoo iko katika eneo jingine: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>Hifadhi ilijibu: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Folda ya hifadhi sasa ina kikasha kingine (kilianzishwa upya kutoka kompyuta au programu nyingine), kwa hivyo simu zilizoongezwa hapa hazipokei tena kutoka kwake.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Kwenye simu, changanua msimbo huu, kisha uandike kaulisiri. Msimbo una vitambulisho vya hifadhi yako na ufunguo wa kikasha: hufichwa baada ya dakika moja; usiupige picha ya skrini wala kuushiriki.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Kaulisiri ya msimbo wa QR (angalau herufi 6; unaiandika kwenye simu)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Onyesha msimbo wa QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Kaulisiri inahitaji angalau herufi 6.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Kwenye simu, kwanza ongeza hifadhi yako kwa mkono (anwani, folda na vitambulisho vilevile), kisha chagua Weka msimbo wa kuoanisha na uandike msimbo ulio hapa chini. Unafanya kazi mara moja, kwa dakika 10; acha dirisha hili wazi hadi simu iongezwe.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, iliongezwa {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Kuondoa simu kunaacha tu kuisubiri: bado ina vitambulisho vya hifadhi na ufunguo wa kikasha hiki. Ili kuikatia ufikiaji, badilisha nenosiri inalotumia, kisha Anza upya na uongeze simu nyingine tena.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Anza upya hufungua kikasha kipya kwenye folda ileile, chenye ufunguo mpya; kisha kila simu itabidi iongezwe tena.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Chagua Anza upya tena ili kuthibitisha: kisha kila simu itabidi iongezwe tena.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Tumia hifadhi yangu mwenyewe…</value>
   </data>
 </root>

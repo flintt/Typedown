@@ -289,6 +289,153 @@
     <value>De relay wordt beheerd door Typeleaf, een versie van deze app die in de Microsoft Store is gepubliceerd; gebruik is gratis binnen de onderstaande limieten.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Dit wordt alleen voor het gemak aangeboden: het is mogelijk niet altijd beschikbaar en de betrouwbaarheid is niet gegarandeerd. Het is de bedoeling dat je in plaats daarvan je eigen WebDAV-opslag kunt gebruiken.</value>
+    <value>Dit wordt alleen voor het gemak aangeboden: het is mogelijk niet altijd beschikbaar en de betrouwbaarheid is niet gegarandeerd. Je kunt in plaats daarvan je eigen WebDAV- of S3-opslag gebruiken.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Verzonden via de relay van Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Verzonden via je opslag: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Wijzigen…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Verzenden via je eigen opslag</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Verzend via je eigen WebDAV- of S3-opslag in plaats van via de relay van Typeleaf. Documenten worden op deze pc versleuteld en bewaard in de map die je kiest, tot elke telefoon ze heeft; de telefoons lezen ze daar. Niets gaat via de servers van Typeleaf, en de enige limieten zijn die van je opslag.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, een NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-compatibel (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Eindpunt</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Gebruikersnaam</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Wachtwoord</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regio (leeg: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Toegangssleutel-ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Geheime toegangssleutel</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adressen in padstijl (MinIO; niet voor Aliyun OSS of Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefoons gebruiken andere inloggegevens (aanbevolen: gegevens die alleen deze map kunnen lezen en schrijven)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Gebruikersnaam of toegangssleutel-ID van de telefoons</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Wachtwoord of geheime sleutel van de telefoons</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Verbinding testen</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testen…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Verbonden: de map kan worden beschreven, gelezen en weergegeven ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Opslaan en gebruiken</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Vul het adres, de gebruikersnaam en het wachtwoord in (en voor S3 de bucket).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Deze map bevat al een telefooninbox, van een andere pc of app. Kies nogmaals ‘Opslaan en gebruiken’ om die te vervangen: de telefoons die eraan zijn toegevoegd, ontvangen dan niets meer.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>De tot nu toe toegevoegde telefoons moeten na deze wijziging opnieuw worden toegevoegd. Kies nogmaals ‘Opslaan en gebruiken’ om door te gaan.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>In plaats daarvan de relay van Typeleaf gebruiken</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>De opslag heeft de gebruikersnaam en het wachtwoord (of de toegangssleutel en het geheim) niet geaccepteerd.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>De opslag staat deze inloggegevens niet toe deze map of bucket te gebruiken.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>De bucket of map is niet gevonden op de opslag.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>De opslag is niet bereikbaar. Controleer het adres en het netwerk en probeer het opnieuw.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Het certificaat van de opslag is niet geaccepteerd (verlopen, zelfondertekend of voor een andere naam).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Gewone http is alleen toegestaan op het lokale netwerk. Gebruik een https-adres.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Dat is geen webadres (het begint met https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>De bucket staat in een andere regio: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>De opslag antwoordde: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>De opslagmap bevat nu een andere inbox (opnieuw begonnen vanaf een andere pc of app), dus de telefoons die hier zijn toegevoegd, ontvangen er niets meer van.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Scan deze code op de telefoon en typ dan de wachtzin. De code bevat de inloggegevens van je opslag en de sleutel van de inbox: hij wordt na een minuut verborgen; maak er geen screenshot van en deel hem niet.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Wachtzin voor de QR-code (minstens 6 tekens; je typt hem op de telefoon)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR-code tonen</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>De wachtzin moet minstens 6 tekens hebben.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Voeg op de telefoon eerst je opslag handmatig toe (hetzelfde adres, dezelfde map en inloggegevens), kies dan ‘Koppelcode invoeren’ en typ de code hieronder. Hij werkt één keer, 10 minuten lang; houd dit venster open tot de telefoon is toegevoegd.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, toegevoegd {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Een telefoon verwijderen betekent alleen dat er niet meer op hem wordt gewacht: hij houdt de inloggegevens van de opslag en de sleutel van deze inbox. Om hem af te sluiten wijzig je het wachtwoord dat hij gebruikt, kies je ‘Opnieuw beginnen’ en voeg je de andere telefoons opnieuw toe.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>‘Opnieuw beginnen’ maakt een nieuwe inbox in dezelfde map, met een nieuwe sleutel; daarna moet elke telefoon opnieuw worden toegevoegd.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Kies nogmaals ‘Opnieuw beginnen’ om te bevestigen: daarna moet elke telefoon opnieuw worden toegevoegd.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Mijn eigen opslag gebruiken…</value>
   </data>
 </root>
