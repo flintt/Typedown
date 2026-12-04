@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Клацніть будь-де або натисніть Esc, щоб закрити</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Немає відповіді від {0} за {1} с. Перевірте адресу й порт; через VPN ім'я може вести на інший сервер; порт, що не працює за HTTPS (TLS), ніколи не відповідає.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Зупинити</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Зупинено: не перевірено.</value>
+  </data>
 </root>

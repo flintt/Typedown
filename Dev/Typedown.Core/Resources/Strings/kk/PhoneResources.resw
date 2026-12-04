@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Жабу үшін кез келген жерді басыңыз немесе Esc пернесін басыңыз</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0} {1} с ішінде жауап бермеді. Мекенжай мен портты тексеріңіз; VPN арқылы атау басқа серверге апаруы мүмкін; HTTPS (TLS) сөйлемейтін порт ешқашан жауап бермейді.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Тоқтату</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Тоқтатылды: тексерілмеді.</value>
+  </data>
 </root>

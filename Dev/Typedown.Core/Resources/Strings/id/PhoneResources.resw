@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Klik di mana saja atau tekan Esc untuk menutup</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Tidak ada jawaban dari {0} dalam {1} dtk. Periksa alamat dan port; lewat VPN nama itu bisa mengarah ke server lain; port yang tidak berbicara HTTPS (TLS) tidak pernah menjawab.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Hentikan</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Dihentikan: tidak diuji.</value>
+  </data>
 </root>

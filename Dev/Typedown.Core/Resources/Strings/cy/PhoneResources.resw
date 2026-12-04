@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Cliciwch unrhyw le neu pwyswch Esc i gau</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Dim ateb gan {0} mewn {1} e. Gwiriwch y cyfeiriad a’r porth; dros VPN gall yr enw arwain at weinydd arall; nid yw porth nad yw’n siarad HTTPS (TLS) byth yn ateb.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stopio</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Wedi stopio: heb ei brofi.</value>
+  </data>
 </root>

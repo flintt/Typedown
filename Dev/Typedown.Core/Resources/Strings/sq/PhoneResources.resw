@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Kliko kudo ose shtyp Esc për ta mbyllur</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Asnjë përgjigje nga {0} në {1} s. Kontrolloni adresën dhe portën; përmes VPN emri mund të çojë në një server tjetër; një portë që nuk flet HTTPS (TLS) nuk përgjigjet kurrë.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Ndalo</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>U ndal: nuk u testua.</value>
+  </data>
 </root>

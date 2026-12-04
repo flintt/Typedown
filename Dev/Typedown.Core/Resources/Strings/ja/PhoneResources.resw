@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>どこかをクリックするか Esc キーで閉じます</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0} から {1} 秒以内に応答がありません。アドレスとポートを確認してください。VPN 経由では名前が別のサーバーを指すことがあります。HTTPS (TLS) を話さないポートは応答しません。</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>停止しました (テストしていません)。</value>
+  </data>
 </root>

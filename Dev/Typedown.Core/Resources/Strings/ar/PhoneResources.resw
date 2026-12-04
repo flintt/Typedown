@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>انقر في أي مكان أو اضغط Esc للإغلاق</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>لا رد من {0} خلال {1} ث. تحقق من العنوان والمنفذ؛ عبر VPN قد يقود الاسم إلى خادم آخر؛ والمنفذ الذي لا يتحدث HTTPS (TLS) لا يرد أبدًا.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>تم الإيقاف: لم يُختبر.</value>
+  </data>
 </root>

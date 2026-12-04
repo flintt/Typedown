@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Cliceáil áit ar bith nó brúigh Esc chun é a dhúnadh</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Gan freagra ó {0} i {1} s. Seiceáil an seoladh agus an port; thar VPN d’fhéadfadh an t-ainm dul chuig freastalaí eile; ní fhreagraíonn port nach labhraíonn HTTPS (TLS) choíche.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Stoptha: gan tástáil.</value>
+  </data>
 </root>

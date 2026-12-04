@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Ikklikkja kullimkien jew agħfas Esc biex tagħlaq</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>L-ebda tweġiba minn {0} f’{1} s. Iċċekkja l-indirizz u l-port; fuq VPN l-isem jista’ jwassal għal server ieħor; port li ma jitkellimx HTTPS (TLS) qatt ma jwieġeb.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Waqqaf</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Imwaqqaf: mhux ittestjat.</value>
+  </data>
 </root>

@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Smelltu hvar sem er eða ýttu á Esc til að loka</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Ekkert svar frá {0} á {1} s. Athugaðu vistfang og gátt; um VPN getur nafnið vísað á annan þjón; gátt sem talar ekki HTTPS (TLS) svarar aldrei.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stöðva</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Stöðvað: ekki prófað.</value>
+  </data>
 </root>

@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Klik di mana-mana atau tekan Esc untuk menutup</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Tiada jawapan daripada {0} dalam {1} s. Semak alamat dan port; melalui VPN nama itu mungkin membawa ke pelayan lain; port yang tidak bercakap HTTPS (TLS) tidak pernah menjawab.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Henti</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Dihentikan: tidak diuji.</value>
+  </data>
 </root>

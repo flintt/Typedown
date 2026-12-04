@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>برای بستن هر جا را کلیک کنید یا Esc را بزنید</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>در {1} ثانیه پاسخی از {0} نیامد. نشانی و درگاه را بررسی کنید؛ از طریق VPN ممکن است نام به سرور دیگری برسد؛ درگاهی که HTTPS (TLS) نمی‌فهمد هرگز پاسخ نمی‌دهد.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>توقف</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>متوقف شد: آزمایش نشد.</value>
+  </data>
 </root>

@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Klik ergens of druk op Esc om te sluiten</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Geen antwoord van {0} binnen {1} s. Controleer het adres en de poort; via een VPN kan de naam naar een andere server leiden; een poort die geen HTTPS (TLS) spreekt, antwoordt nooit.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Gestopt: niet getest.</value>
+  </data>
 </root>

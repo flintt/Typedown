@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Spustelėkite bet kur arba paspauskite Esc, kad uždarytumėte</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Jokio atsakymo iš {0} per {1} s. Patikrinkite adresą ir prievadą; per VPN vardas gali vesti į kitą serverį; prievadas, kuris nekalba HTTPS (TLS), niekada neatsako.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stabdyti</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Sustabdyta: nepatikrinta.</value>
+  </data>
 </root>

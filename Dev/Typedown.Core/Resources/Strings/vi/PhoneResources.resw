@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Nhấp vào bất kỳ đâu hoặc nhấn Esc để đóng</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Không có phản hồi từ {0} trong {1} giây. Kiểm tra địa chỉ và cổng; qua VPN tên có thể dẫn tới máy chủ khác; cổng không dùng HTTPS (TLS) sẽ không bao giờ phản hồi.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Dừng</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Đã dừng: chưa kiểm tra.</value>
+  </data>
 </root>

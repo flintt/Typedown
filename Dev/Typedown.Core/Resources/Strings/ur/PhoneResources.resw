@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>بند کرنے کے لیے کہیں بھی کلک کریں یا Esc دبائیں</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{1} سیکنڈ میں {0} سے کوئی جواب نہیں۔ پتہ اور پورٹ چیک کریں؛ VPN پر نام کسی دوسرے سرور تک لے جا سکتا ہے؛ جو پورٹ HTTPS (TLS) نہیں بولتا وہ کبھی جواب نہیں دیتا۔</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>روکیں</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>روک دیا: جانچ نہیں ہوئی۔</value>
+  </data>
 </root>

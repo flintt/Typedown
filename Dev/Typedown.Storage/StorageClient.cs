@@ -128,8 +128,21 @@ public sealed class StorageException(StorageError kind, string message, int stat
     public TimeSpan? RetryAfter { get; } = retryAfter;
     /// <summary>The HTTP status, 0 when there was no answer.</summary>
     public int Status { get; } = status;
-    /// <summary>The server's own code or the region it named, when it gave one.</summary>
+    /// <summary>The server's own code or the region it named, when it gave one; "timeout" when it did not answer in time.</summary>
     public string? Detail { get; } = detail;
+    /// <summary><see cref="StorageError.Unreachable"/>: the host and port that were tried (never a user name or secret).</summary>
+    public string? Server { get; init; }
+    /// <summary><see cref="StorageError.Unreachable"/> with "timeout": how long it was waited for.</summary>
+    public TimeSpan? Waited { get; init; }
+
+    /// <summary>The host and port of an address, as said to the reader and logged.</summary>
+    public static string ServerOf(string? url) =>
+        Uri.TryCreate(url, UriKind.Absolute, out var u) ? $"{u.Host}:{u.Port}" : url ?? "";
+
+    /// <summary>No answer from the server within <paramref name="waited"/> (a test's own limit, a connection that never
+    /// completes its TLS handshake).</summary>
+    public static StorageException NoAnswer(string server, TimeSpan waited, Exception? inner = null) =>
+        new(StorageError.Unreachable, $"no answer from {server} in {(int)Math.Round(waited.TotalSeconds)} s", 0, "timeout", inner) { Server = server, Waited = waited };
 }
 
 /// <summary>The time a test took and what it found.</summary>
@@ -282,20 +295,27 @@ public abstract class StorageClient
 
     async Task<HttpResponseMessage> SendOnceAsync(HttpRequestMessage request, CancellationToken ct)
     {
+        var server = request.RequestUri is { } at ? $"{at.Host}:{at.Port}" : "";
+        var clock = System.Diagnostics.Stopwatch.StartNew();
         try { return await Http.SendAsync(request, HttpCompletionOption.ResponseContentRead, ct); }
+        // Cancelled by the caller (a test's limit, its Stop): theirs to say.
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+        // The connection's or the client's time-out: a server that accepts the connection and never answers (2026-12-04:
+        // a TLS port that never completed the handshake left Add cloud storage "testing" for minutes, then an IOException
+        // nothing caught).
+        catch (Exception ex) when (ex is OperationCanceledException || Find<TimeoutException>(ex) != null)
+        {
+            throw StorageException.NoAnswer(server, clock.Elapsed, ex);
+        }
         catch (HttpRequestException ex) when (Find<AuthenticationException>(ex) != null)
         {
             // Detail: what was wrong with it (StorageHttp): "chain" (no intermediate certificate sent), "name", ...
             var fault = StorageHttp.CertificateFault(request.RequestUri?.IdnHost ?? "");
             throw new StorageException(StorageError.Tls, "the server's certificate was not accepted" + (fault != null ? $" ({fault})" : "") + ": " + Find<AuthenticationException>(ex)!.Message, 0, fault, ex);
         }
-        catch (HttpRequestException ex)
+        catch (Exception ex) when (ex is HttpRequestException or IOException or SocketException)
         {
-            throw new StorageException(StorageError.Unreachable, "no answer from " + request.RequestUri?.Authority + ": " + (Find<SocketException>(ex)?.Message ?? ex.Message), 0, null, ex);
-        }
-        catch (TaskCanceledException ex) when (!ct.IsCancellationRequested)
-        {
-            throw new StorageException(StorageError.Unreachable, "no answer from " + request.RequestUri?.Authority + " in time", 0, null, ex);
+            throw new StorageException(StorageError.Unreachable, "no answer from " + server + ": " + (Find<SocketException>(ex)?.Message ?? ex.Message), 0, null, ex) { Server = server };
         }
     }
 
@@ -374,9 +394,12 @@ public static class StorageHttp
 {
     static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> certificateFaults = new(StringComparer.OrdinalIgnoreCase);
 
-    public static HttpClient Create(TimeSpan timeout)
+    /// <summary>A client whose requests end after <paramref name="timeout"/>, and whose connections - TCP and the TLS
+    /// handshake - after <paramref name="connectTimeout"/> (10 s when not given): a server that takes the connection and
+    /// never answers is given up on, not waited for (the system's own limit is minutes).</summary>
+    public static HttpClient Create(TimeSpan timeout, TimeSpan? connectTimeout = null)
     {
-        var handler = new SocketsHttpHandler();
+        var handler = new SocketsHttpHandler { ConnectTimeout = connectTimeout ?? TimeSpan.FromSeconds(10) };
         handler.SslOptions.RemoteCertificateValidationCallback = (sender, certificate, chain, errors) =>
         {
             var host = (sender as System.Net.Security.SslStream)?.TargetHostName ?? "";

@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>დასახურად დააწკაპუნეთ ნებისმიერ ადგილას ან დააჭირეთ Esc-ს</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0}-დან პასუხი არ მოვიდა {1} წმ-ში. შეამოწმეთ მისამართი და პორტი; VPN-ით სახელი შეიძლება სხვა სერვერზე მიდიოდეს; პორტი, რომელიც HTTPS-ს (TLS) არ ლაპარაკობს, არასდროს პასუხობს.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>შეჩერება</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>შეჩერდა: არ შემოწმებულა.</value>
+  </data>
 </root>

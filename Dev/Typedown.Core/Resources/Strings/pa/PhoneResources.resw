@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>ਬੰਦ ਕਰਨ ਲਈ ਕਿਤੇ ਵੀ ਕਲਿੱਕ ਕਰੋ ਜਾਂ Esc ਦਬਾਓ</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{1} ਸਕਿੰਟਾਂ ਵਿੱਚ {0} ਤੋਂ ਕੋਈ ਜਵਾਬ ਨਹੀਂ। ਪਤਾ ਅਤੇ ਪੋਰਟ ਜਾਂਚੋ; VPN ਰਾਹੀਂ ਨਾਂ ਕਿਸੇ ਹੋਰ ਸਰਵਰ ਵੱਲ ਲੈ ਜਾ ਸਕਦਾ ਹੈ; ਜੋ ਪੋਰਟ HTTPS (TLS) ਨਹੀਂ ਬੋਲਦਾ ਉਹ ਕਦੇ ਜਵਾਬ ਨਹੀਂ ਦਿੰਦਾ।</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>ਰੋਕੋ</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>ਰੋਕਿਆ: ਜਾਂਚ ਨਹੀਂ ਹੋਈ।</value>
+  </data>
 </root>

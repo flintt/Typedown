@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Kapatmak için herhangi bir yere tıklayın veya Esc tuşuna basın</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0} {1} sn içinde yanıt vermedi. Adresi ve bağlantı noktasını denetleyin; VPN üzerinden ad başka bir sunucuya gidebilir; HTTPS (TLS) konuşmayan bir bağlantı noktası hiç yanıt vermez.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Durduruldu: sınanmadı.</value>
+  </data>
 </root>

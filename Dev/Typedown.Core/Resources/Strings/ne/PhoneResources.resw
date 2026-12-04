@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>बन्द गर्न जहाँसुकै क्लिक गर्नुहोस् वा Esc थिच्नुहोस्</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{1} सेकेन्डमा {0} बाट जवाफ आएन। ठेगाना र पोर्ट जाँच्नुहोस्; VPN मार्फत नामले अर्को सर्भरमा लैजान सक्छ; HTTPS (TLS) नबोल्ने पोर्टले कहिल्यै जवाफ दिँदैन।</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>रोक्नुहोस्</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>रोकियो: परीक्षण भएन।</value>
+  </data>
 </root>

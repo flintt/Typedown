@@ -257,6 +257,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | IU08 | image upload to WebDAV through a saved connection (WsgiDAV on the test machine): refused and said without a public URL and with a wrong password; then the picture is in the folder (made, ${year} expanded) with its bytes and the link is the public URL, the folder and the name |
 | IU09 | an older S3 upload configuration moved to a saved connection: endpoint, keys and addressing in a connection with the secret in the locker, the old fields kept, an incomplete one left, no second connection when moved again, the upload goes through it |
 | IU10 | the upload settings' cloud storage picker: Add cloud storage… goes to Settings > Cloud storage and back with the connection added chosen; folder and public URL saved; S3 on a connection hides the endpoint and keys, its own fields bring them back |
+| PR34 | Settings > Cloud storage, Test connection against a server that takes the connection and never answers TLS: Stop shown, the window answers meanwhile, "no answer from host:port" within the limit; Stop ends a second test at once |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |

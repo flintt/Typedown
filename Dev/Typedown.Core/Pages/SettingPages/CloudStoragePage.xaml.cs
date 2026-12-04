@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
@@ -132,6 +133,9 @@ namespace Typedown.Core.Pages.SettingPages
     public static class CloudStorageEditor
     {
         private static readonly HttpClient http = StorageHttp.Create(TimeSpan.FromSeconds(30));
+
+        /// <summary>How long Test connection (and Save, which tests first) waits for the service before saying it did not answer.</summary>
+        public static readonly TimeSpan TestLimit = TimeSpan.FromSeconds(20);
         private static string P(string key) => Locale.GetString(key, Locale.ResourceSource.PhoneResources) ?? key;
 
         /// <summary>The editor open now's secret box (a password box takes no automation value: the test host's hook sets it).</summary>
@@ -187,9 +191,15 @@ namespace Typedown.Core.Pages.SettingPages
             Follow();
             var test = new Button { Content = P("storageTest") };
             AutomationProperties.SetAutomationId(test, "PhoneStorageTest");
+            // Shown while a test runs: ends it at once (a server that does not answer is also given up on after TestLimit).
+            var stop = new Button { Content = P("storageStop"), Visibility = Visibility.Collapsed };
+            AutomationProperties.SetAutomationId(stop, "CloudStorageStop");
+            var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+            buttons.Children.Add(test);
+            buttons.Children.Add(stop);
             var result = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
             AutomationProperties.SetAutomationId(result, "PhoneStorageResult");
-            panel.Children.Add(test);
+            panel.Children.Add(buttons);
             panel.Children.Add(result);
             var scroll = new ScrollViewer { Content = panel, Padding = new Thickness(0, 0, 14, 0) };
             void Fit() { if (scroll.XamlRoot is { } r) scroll.MaxHeight = Math.Max(220, r.Size.Height - 180); }
@@ -212,6 +222,8 @@ namespace Typedown.Core.Pages.SettingPages
                 else if (Application.Current.Resources.TryGetValue("SystemFillColorCriticalBrush", out var brush) && brush is Microsoft.UI.Xaml.Media.Brush b) result.Foreground = b;
                 result.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = false });
             }
+            CancellationTokenSource running = null;
+            var stopped = false;
             async Task<bool> Tested(StorageConnection connection)
             {
                 if (connection.Url.Length == 0 || connection.User.Length == 0 || connection.Secret.Length == 0)
@@ -219,20 +231,52 @@ namespace Typedown.Core.Pages.SettingPages
                     Say(P("storageMissing"), false, "missing");
                     return false;
                 }
+                // Where, never as whom: the next report says which server did not answer (2026-12-04, hp: 2.5 minutes of
+                // nothing in the log).
+                var server = StorageException.ServerOf(connection.Url);
+                Log.WriteLocal("CloudStorage", $"test: {connection.Kind} {server}");
                 Say(P("storageTesting"), true, "testing");
+                using var limit = new CancellationTokenSource(TestLimit);
+                running = limit;
+                stopped = false;
+                stop.Visibility = Visibility.Visible;
+                var clock = System.Diagnostics.Stopwatch.StartNew();
                 try
                 {
-                    var took = await StorageClient.TestAccount(http, connection);
+                    var took = await StorageClient.TestAccount(http, connection, limit.Token);
+                    Log.WriteLocal("CloudStorage", $"test: {server} signed in ({(int)took.TotalMilliseconds} ms)");
                     Say(string.Format(P("cloudAccountOk"), (int)took.TotalMilliseconds), true, "connected");
                     return true;
                 }
-                catch (Exception ex) when (ex is StorageException or InvalidOperationException or UriFormatException)
+                catch (OperationCanceledException) when (stopped)
                 {
-                    Log.WriteLocal("CloudStorage", "test: " + ex.Message);
-                    Say(ex is StorageException se ? Explain(se) : P("storageBadAddress"), false, ex is StorageException k ? k.Kind.ToString() : "BadAddress");
+                    Log.WriteLocal("CloudStorage", $"test: {server} stopped after {clock.Elapsed.TotalSeconds:0.0} s");
+                    Say(P("storageStopped"), false, "stopped");
                     return false;
                 }
+                catch (OperationCanceledException ex)
+                {
+                    var e = StorageException.NoAnswer(server, clock.Elapsed, ex);
+                    Log.WriteLocal("CloudStorage", "test: " + e.Message);
+                    Say(Explain(e), false, e.Kind.ToString());
+                    return false;
+                }
+                // Whatever went wrong is said and logged; nothing escapes the click (an IOException from a TLS stream
+                // took the app down once, 2026-12-04).
+                catch (Exception ex)
+                {
+                    Log.WriteLocal("CloudStorage", $"test: {server}: {ex.GetType().Name}: {ex.Message}");
+                    Say(ex is StorageException se ? Explain(se) : ex is InvalidOperationException or UriFormatException ? P("storageBadAddress") : string.Format(P("storageError"), ex.Message),
+                        false, ex is StorageException k ? k.Kind.ToString() : ex is InvalidOperationException or UriFormatException ? "BadAddress" : "Unreachable");
+                    return false;
+                }
+                finally
+                {
+                    running = null;
+                    stop.Visibility = Visibility.Collapsed;
+                }
             }
+            stop.Click += (_, _) => { stopped = true; running?.Cancel(); };
             test.Click += async (_, _) => { test.IsEnabled = false; try { await Tested(Read()); } finally { test.IsEnabled = true; } };
 
             var dialog = AppContentDialog.Create(P("cloudEditTitle"), scroll, P("cancel"), P("cloudSave"));
@@ -268,7 +312,7 @@ namespace Typedown.Core.Pages.SettingPages
             OpenSecretBox = secret;
             OpenDialog = dialog;
             try { await dialog.ShowAsync(root); }
-            finally { OpenSecretBox = null; OpenDialog = null; }
+            finally { OpenSecretBox = null; OpenDialog = null; stopped = true; running?.Cancel(); }
             return saved;
         }
 
@@ -280,6 +324,8 @@ namespace Typedown.Core.Pages.SettingPages
             // The address itself not found (a Synology share typed without its folder, 2026-12-04): check the address.
             StorageError.NotFound when e.Detail == "base" => P("storageBaseNotFound"),
             StorageError.NotFound => P("storageNotFound"),
+            // A server that took the connection and never answered: where, and for how long (2026-12-04).
+            StorageError.Unreachable when e.Detail == "timeout" => string.Format(P("storageNoAnswer"), e.Server ?? "?", Math.Max(1, (int)Math.Round((e.Waited ?? TimeSpan.Zero).TotalSeconds))),
             StorageError.Unreachable => P("storageUnreachable"),
             // The server sends its certificate without the intermediate one; or the name does not match (an IP address).
             StorageError.Tls when e.Detail == "chain" => P("storageTlsChain"),

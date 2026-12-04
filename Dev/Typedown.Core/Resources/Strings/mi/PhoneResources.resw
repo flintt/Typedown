@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Pāwhiria ki hea rānei, pēhia rānei te Esc hei kati</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Kāore he whakautu mai i {0} i roto i te {1} hēk. Tirohia te wāhitau me te tauranga; mā te VPN tērā pea ka ārahi te ingoa ki tētahi tūmau kē; kāore te tauranga kāore e kōrero HTTPS (TLS) e whakautu.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Whakamutu</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Kua whakamutua: kāore i whakamātauria.</value>
+  </data>
 </root>

@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Sakatu edonon edo sakatu Esc ixteko</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Ez dago {0}(r)en erantzunik {1} s-tan. Egiaztatu helbidea eta ataka; VPN bidez izenak beste zerbitzari batera eraman dezake; HTTPS (TLS) hitz egiten ez duen atakak ez du inoiz erantzuten.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Gelditu</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Geldituta: probatu gabe.</value>
+  </data>
 </root>

@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Փակելու համար սեղմեք ցանկացած տեղ կամ Esc</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0}-ից պատասխան չկա {1} վ-ում։ Ստուգեք հասցեն և պորտը․ VPN-ով անունը կարող է տանել այլ սերվեր․ HTTPS (TLS) չխոսող պորտը երբեք չի պատասխանում։</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Կանգնեցնել</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Կանգնեցված է․ չի ստուգվել։</value>
+  </data>
 </root>

@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Click anywhere or press Esc to close</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>No answer from {0} in {1} s. Check the address and port; over a VPN the name may lead to another server; a port that does not speak HTTPS (TLS) never answers.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Stopped: not tested.</value>
+  </data>
 </root>

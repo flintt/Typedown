@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>ንምዕጻው ኣብ ዝኾነ ቦታ ጠውቕ ወይ Esc ጠውቕ</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>ካብ {0} ኣብ {1} ካልኢት መልሲ የለን። ኣድራሻን ፖርትን ኣረጋግጽ፤ ብVPN እቲ ስም ናብ ካልእ ሰርቨር ክመርሕ ይኽእል፤ HTTPS (TLS) ዘይዛረብ ፖርት ፈጺሙ ኣይምልስን።</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>ደው ኣብል</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>ደው ኢሉ፦ ኣይተፈተነን።</value>
+  </data>
 </root>

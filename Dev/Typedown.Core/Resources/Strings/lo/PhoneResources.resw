@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>ຄລິກບ່ອນໃດກໍໄດ້ ຫຼື ກົດ Esc ເພື່ອປິດ</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>ບໍ່ມີຄຳຕອບຈາກ {0} ໃນ {1} ວິ. ກວດເບິ່ງທີ່ຢູ່ ແລະ ພອດ; ຜ່ານ VPN ຊື່ອາດນຳໄປຫາເຊີບເວີອື່ນ; ພອດທີ່ບໍ່ໃຊ້ HTTPS (TLS) ຈະບໍ່ຕອບເລີຍ.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>ຢຸດ</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>ຢຸດແລ້ວ: ບໍ່ໄດ້ທົດສອບ.</value>
+  </data>
 </root>

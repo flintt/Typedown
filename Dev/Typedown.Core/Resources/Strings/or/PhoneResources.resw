@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>ବନ୍ଦ କରିବାକୁ ଯେକୌଣସି ସ୍ଥାନରେ କ୍ଲିକ୍ କରନ୍ତୁ କିମ୍ବା Esc ଦବାନ୍ତୁ</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{1} ସେକେଣ୍ଡରେ {0}ରୁ କୌଣସି ଉତ୍ତର ନାହିଁ। ଠିକଣା ଓ ପୋର୍ଟ ଯାଞ୍ଚ କରନ୍ତୁ; VPN ଦେଇ ନାମ ଅନ୍ୟ ସର୍ଭରକୁ ନେଇପାରେ; HTTPS (TLS) ନ ବୁଝୁଥିବା ପୋର୍ଟ କେବେ ଉତ୍ତର ଦିଏ ନାହିଁ।</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>ବନ୍ଦ କରନ୍ତୁ</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>ବନ୍ଦ ହେଲା: ପରୀକ୍ଷା ହୋଇନାହିଁ।</value>
+  </data>
 </root>

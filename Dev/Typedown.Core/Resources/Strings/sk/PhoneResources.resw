@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Kliknutím kamkoľvek alebo klávesom Esc zavriete</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Žiadna odpoveď od {0} za {1} s. Skontrolujte adresu a port; cez VPN môže názov viesť na iný server; port, ktorý nehovorí HTTPS (TLS), nikdy neodpovie.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Zastaviť</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Zastavené: neotestované.</value>
+  </data>
 </root>

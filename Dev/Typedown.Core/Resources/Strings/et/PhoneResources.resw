@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Sulgemiseks klõpsake kuhu tahes või vajutage Esc</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0} ei vastanud {1} s jooksul. Kontrollige aadressi ja porti; VPN-i kaudu võib nimi viia teise serverisse; port, mis ei räägi HTTPS-i (TLS), ei vasta kunagi.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Peata</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Peatatud: testimata.</value>
+  </data>
 </root>

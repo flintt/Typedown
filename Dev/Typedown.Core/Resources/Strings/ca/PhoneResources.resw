@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Feu clic a qualsevol lloc o premeu Esc per tancar</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Cap resposta de {0} en {1} s. Comproveu l'adreça i el port; a través d'una VPN el nom pot portar a un altre servidor; un port que no parla HTTPS (TLS) no respon mai.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Atura</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Aturat: no s'ha provat.</value>
+  </data>
 </root>

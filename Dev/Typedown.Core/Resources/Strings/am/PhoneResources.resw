@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>ለመዝጋት የትም ቦታ ጠቅ ያድርጉ ወይም Esc ይጫኑ</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>ከ{0} በ{1} ሰከንድ ውስጥ ምላሽ የለም። አድራሻውንና ፖርቱን ያረጋግጡ፤ በVPN ላይ ስሙ ወደ ሌላ አገልጋይ ሊመራ ይችላል፤ HTTPS (TLS) የማይናገር ፖርት በጭራሽ አይመልስም።</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>አቁም</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>ቆሟል፦ አልተሞከረም።</value>
+  </data>
 </root>

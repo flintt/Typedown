@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>ចុចកន្លែងណាក៏បាន ឬចុច Esc ដើម្បីបិទ</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>គ្មានចម្លើយពី {0} ក្នុងរយៈពេល {1} វិនាទី។ ពិនិត្យអាសយដ្ឋាន និងច្រក៖ តាម VPN ឈ្មោះអាចនាំទៅម៉ាស៊ីនមេផ្សេង៖ ច្រកដែលមិននិយាយ HTTPS (TLS) មិនដែលឆ្លើយទេ។</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>បញ្ឈប់</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>បានបញ្ឈប់៖ មិនបានសាកល្បង។</value>
+  </data>
 </root>

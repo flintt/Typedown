@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Fă clic oriunde sau apasă Esc pentru a închide</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Niciun răspuns de la {0} în {1} s. Verificați adresa și portul; printr-un VPN numele poate duce la alt server; un port care nu vorbește HTTPS (TLS) nu răspunde niciodată.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Oprește</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Oprit: netestat.</value>
+  </data>
 </root>

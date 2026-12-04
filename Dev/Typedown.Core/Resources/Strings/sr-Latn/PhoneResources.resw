@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Kliknite bilo gde ili pritisnite Esc da zatvorite</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Nema odgovora od {0} za {1} s. Proverite adresu i port; preko VPN-a ime može voditi do drugog servera; port koji ne govori HTTPS (TLS) nikad ne odgovara.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Zaustavi</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Zaustavljeno: nije testirano.</value>
+  </data>
 </root>

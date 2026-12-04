@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Sulje napsauttamalla mihin tahansa tai painamalla Esc</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Ei vastausta kohteesta {0} {1} sekunnissa. Tarkista osoite ja portti; VPN:n kautta nimi voi johtaa toiseen palvelimeen; portti, joka ei puhu HTTPS:ää (TLS), ei vastaa koskaan.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Pysäytä</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Pysäytetty: ei testattu.</value>
+  </data>
 </root>

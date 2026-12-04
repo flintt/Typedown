@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Bofya popote au bonyeza Esc ili kufunga</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Hakuna jibu kutoka {0} ndani ya sekunde {1}. Kagua anwani na lango; kupitia VPN jina linaweza kuelekeza kwenye seva nyingine; lango lisilozungumza HTTPS (TLS) halijibu kamwe.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Simamisha</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Imesimamishwa: haijajaribiwa.</value>
+  </data>
 </root>

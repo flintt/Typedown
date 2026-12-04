@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>അടയ്‌ക്കാൻ എവിടെയെങ്കിലും ക്ലിക്ക് ചെയ്യുക അല്ലെങ്കിൽ Esc അമർത്തുക</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{1} സെക്കൻഡിൽ {0}-ൽ നിന്ന് മറുപടിയില്ല. വിലാസവും പോർട്ടും പരിശോധിക്കുക; VPN വഴി പേര് മറ്റൊരു സെർവറിലേക്ക് പോകാം; HTTPS (TLS) സംസാരിക്കാത്ത പോർട്ട് ഒരിക്കലും മറുപടി നൽകില്ല.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>നിർത്തുക</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>നിർത്തി: പരിശോധിച്ചില്ല.</value>
+  </data>
 </root>

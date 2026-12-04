@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>点击任意处或按 Esc 关闭</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0} 在 {1} 秒内没有回应。请检查地址和端口；用 VPN 时这个名字可能指向别的服务器；不是 HTTPS（TLS）的端口永远不会回应。</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>已停止：未测试。</value>
+  </data>
 </root>

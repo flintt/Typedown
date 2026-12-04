@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Chofoza noma kuphi noma ucindezele u-Esc ukuze uvale</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Ayikho impendulo evela ku-{0} kumasekhondi angu-{1}. Hlola ikheli nembobo; nge-VPN igama lingaholela kwenye iseva; imbobo engakhulumi i-HTTPS (TLS) ayiphenduli neze.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Misa</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Kumisiwe: akuhlolwanga.</value>
+  </data>
 </root>

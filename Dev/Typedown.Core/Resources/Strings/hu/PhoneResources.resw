@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Bezárás: kattintson bárhová, vagy nyomja meg az Esc billentyűt</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Nincs válasz innen: {0}, {1} mp alatt. Ellenőrizze a címet és a portot; VPN-en a név másik szerverre vezethet; az a port, amely nem beszél HTTPS-t (TLS), sosem válaszol.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Leállítás</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Leállítva: nincs tesztelve.</value>
+  </data>
 </root>

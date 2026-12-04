@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>বন্ধ কৰিবলৈ য'তেই ক্লিক কৰক বা Esc টিপক</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{1} ছেকেণ্ডত {0}ৰ পৰা কোনো উত্তৰ নাই। ঠিকনা আৰু প'ৰ্ট পৰীক্ষা কৰক; VPN-ত নামটোৱে আন ছাৰ্ভাৰলৈ নিব পাৰে; HTTPS (TLS) নজনা প'ৰ্টে কেতিয়াও উত্তৰ নিদিয়ে।</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>ৰখাওক</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>ৰখোৱা হ'ল: পৰীক্ষা কৰা নহ'ল।</value>
+  </data>
 </root>

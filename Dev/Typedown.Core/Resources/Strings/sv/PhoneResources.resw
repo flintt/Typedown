@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Klicka var som helst eller tryck på Esc för att stänga</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Inget svar från {0} på {1} s. Kontrollera adress och port; över VPN kan namnet leda till en annan server; en port som inte talar HTTPS (TLS) svarar aldrig.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stoppa</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Stoppad: inte testad.</value>
+  </data>
 </root>

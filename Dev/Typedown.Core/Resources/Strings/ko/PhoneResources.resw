@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>아무 곳이나 클릭하거나 Esc 키를 눌러 닫기</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0}에서 {1}초 안에 응답이 없습니다. 주소와 포트를 확인하세요. VPN을 쓰면 이름이 다른 서버로 연결될 수 있고, HTTPS(TLS)를 쓰지 않는 포트는 응답하지 않습니다.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>중지</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>중지됨: 테스트하지 않았습니다.</value>
+  </data>
 </root>

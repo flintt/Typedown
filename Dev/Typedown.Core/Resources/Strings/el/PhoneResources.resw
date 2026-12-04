@@ -507,4 +507,13 @@
   <data name="largeClose" xml:space="preserve">
     <value>Κάντε κλικ οπουδήποτε ή πατήστε Esc για κλείσιμο</value>
   </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Καμία απάντηση από {0} σε {1} δ. Ελέγξτε τη διεύθυνση και τη θύρα· μέσω VPN το όνομα μπορεί να οδηγεί σε άλλον διακομιστή· μια θύρα που δεν μιλά HTTPS (TLS) δεν απαντά ποτέ.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Διακοπή</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Διακόπηκε: δεν ελέγχθηκε.</value>
+  </data>
 </root>
