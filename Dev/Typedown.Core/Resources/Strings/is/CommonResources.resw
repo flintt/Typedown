@@ -1480,4 +1480,10 @@
     <value>{0} ólesnar</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>Opna {0}?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>Þetta er forrit eða skrifta og það verður keyrt.</value>
+  </data>
 </root>

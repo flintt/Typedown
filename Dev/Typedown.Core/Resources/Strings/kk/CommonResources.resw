@@ -1480,4 +1480,10 @@
     <value>Оқылмаған: {0}</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>{0} ашылсын ба?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>Бұл бағдарлама немесе скрипт, ол іске қосылады.</value>
+  </data>
 </root>

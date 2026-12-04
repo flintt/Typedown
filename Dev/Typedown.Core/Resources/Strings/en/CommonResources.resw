@@ -1549,6 +1549,14 @@
   <data name="DocumentCheck.MissingFile" xml:space="preserve">
     <value>Linked file not found</value>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>Open {0}?</value>
+    <comment>A link in the document leads to a program or a script; {0} is its file name</comment>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>It is a program or script and will run.</value>
+    <comment>Under the title "Open {0}?", above the file's path; buttons Open and Cancel</comment>
+  </data>
   <data name="DocumentCheck.MissingHeading" xml:space="preserve">
     <value>No heading with this anchor</value>
   </data>

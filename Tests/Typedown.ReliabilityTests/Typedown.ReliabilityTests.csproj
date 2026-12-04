@@ -33,6 +33,7 @@
     <Compile Include="../../Dev/Typedown.Core/Utilities/HttpImageResource.cs" Link="Production/HttpImageResource.cs" />
     <Compile Include="../../Dev/Typedown.Core/Utilities/StartupTiming.cs" Link="Production/StartupTiming.cs" />
     <Compile Include="../../Dev/Typedown.Core/Utilities/LogText.cs" Link="Production/LogText.cs" />
+    <Compile Include="../../Dev/Typedown.Core/Utilities/LocalLink.cs" Link="Production/LocalLink.cs" />
     <Compile Include="../../Dev/Typedown.Core/Utilities/DiskConflict.cs" Link="Production/DiskConflict.cs" />
     <Compile Include="../../Dev/Typedown.Core/Utilities/ClipboardHtml.cs" Link="Production/ClipboardHtml.cs" />
     <Compile Include="../../Dev/Typedown.Core/Utilities/ImageData.cs" Link="Production/ImageData.cs" />

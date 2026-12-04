@@ -126,7 +126,7 @@ namespace Typedown.Controls
             disposables.Add(RemoteInvoke.Handle("ContentLoaded", OnContentLoaded));
             disposables.Add(RemoteInvoke.Handle<string>("UnhandledException", OnUnhandledException));
             disposables.Add(RemoteInvoke.Handle("GetCurrentTheme", () => ServiceProvider.GetCurrentTheme()));
-            disposables.Add(RemoteInvoke.Handle<string>("OpenNewWindow", OpenNewWindow));
+            disposables.Add(RemoteInvoke.Handle<string>("OpenNewWindow", OpenLink));
             disposables.Add(AppViewModel.UIViewModel.WhenPropertyChanged(nameof(UIViewModel.ActualTheme))
                 .Merge(AppViewModel.SettingsViewModel.WhenPropertyChanged(nameof(SettingsViewModel.UseEditorMicaEffect)))
                 .Merge(AppViewModel.SettingsViewModel.WhenPropertyChanged(nameof(SettingsViewModel.UseMicaEffect)))
@@ -593,7 +593,7 @@ namespace Typedown.Controls
                 }
                 args.Cancel = true;
                 Core.Utilities.Log.Debug($"editor: navigation away from the editor page refused ({(args.IsUserInitiated ? "a click" : "not the reader's")}): {Core.Utilities.LogText.Address(args.Uri)}");
-                if (args.IsUserInitiated) OpenNewWindow(args.Uri);
+                if (args.IsUserInitiated) OpenLink(args.Uri);
             };
             // The browser process can die under the editor (a GPU driver, a renderer bug). Left alone that is a
             // blank editor until the app is restarted; reloading the page brings the document back through the
@@ -750,34 +750,47 @@ namespace Typedown.Controls
         private void OnNewWindowRequested(object sender, CoreWebView2NewWindowRequestedEventArgs args)
         {
             args.Handled = true;
+            // As a link from the page: a file:/// address to a program asks first here too.
             if (args.IsUserInitiated && IsEditorPage(CoreWebView2?.Source) && PInvoke.GetIsKeyDown(VirtualKey.Control))
-                Core.Utilities.Common.OpenUrl(args.Uri);
+                OpenLink(args.Uri);
         }
 
-        private async void OpenNewWindow(string uri)
+        /// <summary>
+        /// A link followed from the page (Ctrl+click while editing, a click in reading mode or raw HTML, the menu's Open
+        /// link). A Markdown file opens in the app as one opened from Explorer does: a tab of this window or a window of its
+        /// own, as the settings say ("open files in a new tab"), or the tab it is open in already (the New Window command
+        /// always makes a window, and a link went through it). Any other file opens in the program Windows has for it, a
+        /// folder in Explorer; a program or a script asks first, Cancel the default; a file that is not there says so,
+        /// where nothing happened (from flintt/Typedown#8).
+        /// </summary>
+        private async void OpenLink(string uri)
         {
             try
             {
-                if (!UriHelper.IsWebUrl(uri) && UriHelper.TryGetLocalPath(uri, out var path))
+                var target = LocalLink.Resolve(uri, System.IO.Path.GetDirectoryName(AppViewModel.FileViewModel.FilePath ?? ""));
+                switch (target.Kind)
                 {
-                    var filePath = AppViewModel.FileViewModel.FilePath;
-                    if (!string.IsNullOrEmpty(filePath))
-                    {
-                        var fullPath = System.IO.Path.GetFullPath(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(filePath), path));
-                        if (File.Exists(fullPath))
-                        {
-                            // As a file opened from Explorer: a tab of this window or a window of its own, as the settings
-                            // say ("open files in a new tab"), or the tab it is open in already. The New Window command
-                            // always makes a window, and a link went through it.
-                            if (FileTypeHelper.IsMarkdownFile(fullPath))
-                                Utilities.Common.OpenNewWindow(new[] { fullPath });
-                            else
-                                Core.Utilities.Common.OpenUrl(fullPath);
-                            return;
-                        }
-                    }
+                    case LocalLink.Kind.NotLocal:
+                        Core.Utilities.Common.OpenUrl(uri);
+                        return;
+                    case LocalLink.Kind.Missing:
+                        Log.Debug($"editor: a link's file is not there: {Core.Utilities.LogText.Address(target.Path)}");
+                        await AppContentDialog.Create(Locale.GetString("DocumentCheck.MissingFile"), target.Path, Locale.GetDialogString("Ok")).ShowAsync(XamlRoot);
+                        return;
+                    case LocalLink.Kind.File when FileTypeHelper.IsMarkdownFile(target.Path):
+                        Utilities.Common.OpenNewWindow(new[] { target.Path });
+                        return;
+                    case LocalLink.Kind.File when LocalLink.IsProgramOrScript(target.Path):
+                        var ask = AppContentDialog.Create(string.Format(Locale.GetString("LinkRunsProgram.Title"), System.IO.Path.GetFileName(target.Path)),
+                            Locale.GetString("LinkRunsProgram.Content") + "\n" + target.Path, Locale.GetString("Cancel"), Locale.GetString("Open"));
+                        ask.DefaultButton = ContentDialogButton.Close;
+                        if (await ask.ShowAsync(XamlRoot) != ContentDialogResult.Primary) return;
+                        Core.Utilities.Common.OpenUrl(target.Path);
+                        return;
+                    default:
+                        Core.Utilities.Common.OpenUrl(target.Path);
+                        return;
                 }
-                Core.Utilities.Common.OpenUrl(uri);
             }
             catch (Exception ex)
             {

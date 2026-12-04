@@ -1422,4 +1422,10 @@
     <value>{0} por ler</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>Abrir {0}?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>É um programa ou script e será executado.</value>
+  </data>
 </root>

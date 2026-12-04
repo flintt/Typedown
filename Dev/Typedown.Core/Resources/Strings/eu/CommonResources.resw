@@ -1480,4 +1480,10 @@
     <value>{0} irakurri gabe</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>{0} ireki?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>Programa edo script bat da, eta exekutatu egingo da.</value>
+  </data>
 </root>

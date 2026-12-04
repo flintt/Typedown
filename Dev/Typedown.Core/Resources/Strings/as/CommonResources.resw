@@ -1480,4 +1480,10 @@
     <value>{0} টা নপঢ়া</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>{0} খুলিবনে?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>এইটো এটা প্ৰগ্ৰাম বা স্ক্ৰিপ্ট আৰু ই চলিব।</value>
+  </data>
 </root>

@@ -1480,4 +1480,10 @@
     <value>{0} hazijasomwa</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>Ungependa kufungua {0}?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>Hii ni programu au hati na itaendeshwa.</value>
+  </data>
 </root>

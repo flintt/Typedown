@@ -1480,4 +1480,10 @@
     <value>{0} خوانده‌نشده</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>{0} باز شود؟</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>این یک برنامه یا اسکریپت است و اجرا خواهد شد.</value>
+  </data>
 </root>

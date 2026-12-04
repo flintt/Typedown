@@ -1480,4 +1480,10 @@
     <value>읽지 않음 {0}개</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>{0}을(를) 여시겠습니까?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>프로그램 또는 스크립트이며 실행됩니다.</value>
+  </data>
 </root>

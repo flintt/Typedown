@@ -1480,4 +1480,10 @@
     <value>{0}টি অপঠিত</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>{0} খুলবেন?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>এটি একটি প্রোগ্রাম বা স্ক্রিপ্ট এবং এটি চালু হবে।</value>
+  </data>
 </root>

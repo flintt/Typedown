@@ -1480,4 +1480,10 @@
     <value>{0} படிக்காதவை</value>
     <comment>通知按钮的名称后面：未读条数</comment>
   </data>
+  <data name="LinkRunsProgram.Title" xml:space="preserve">
+    <value>{0} ஐத் திறக்கவா?</value>
+  </data>
+  <data name="LinkRunsProgram.Content" xml:space="preserve">
+    <value>இது ஒரு நிரல் அல்லது ஸ்கிரிப்ட், இது இயங்கும்.</value>
+  </data>
 </root>
