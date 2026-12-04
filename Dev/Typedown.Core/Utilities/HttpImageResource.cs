@@ -11,7 +11,12 @@ namespace Typedown.Core.Utilities
     {
         public const string Endpoint = "https://local-images.invalid/__http_image";
         public const int MaxBytes = 32 * 1024 * 1024;
-        private static readonly HttpClient client = Typedown.Storage.StorageHttp.Create(TimeSpan.FromSeconds(60), null, h => h.AllowAutoRedirect = false);
+        private static readonly HttpClient client = new(new SocketsHttpHandler
+        {
+            // The app's HTTP settings (StorageHttp.Create), written out: this file is built without Typedown.Storage too.
+            AllowAutoRedirect = false, ConnectTimeout = TimeSpan.FromSeconds(10),
+            PooledConnectionIdleTimeout = TimeSpan.FromSeconds(15), PooledConnectionLifetime = TimeSpan.FromMinutes(2),
+        }) { Timeout = TimeSpan.FromSeconds(60) };
 
         public static bool IsWebAddress(string value) => Uri.TryCreate(value, UriKind.Absolute, out var uri) &&
             (uri.Scheme == "http" || uri.Scheme == "https") && uri.UserInfo.Length == 0;
