@@ -172,10 +172,12 @@ internal static partial class Program
             // No phone yet: the QR code's passphrase first, as a step of its own; the QR code, locked, whole in the
             // dialog; the stand-in phone scans it and types the passphrase.
             Check(await EditionGet(c, windowId, "phone.mode") == "passphrase", "own storage, no phone: the passphrase step first: " + await EditionGet(c, windowId, "phone.mode"));
+            // The QR code shown now, not one an earlier case left (job 895: PR42's, read by PR30).
+            var qrBefore = await EditionGet(c, windowId, "phone.qrText");
             await Set("phone.storageSecret", "qr:pr30 passphrase");
             await Click(window, await WaitFor(window, "PhoneQrShow"));
             var qr = "";
-            await Eventually(async () => (qr = await EditionGet(c, windowId, "phone.qrText")).Length > 0, 20000, 300);
+            await Eventually(async () => (qr = await EditionGet(c, windowId, "phone.qrText")).Length > 0 && qr != qrBefore, 20000, 300);
             Check(qr.StartsWith("typeleaf-pair:1:"), "a QR code is shown: " + qr.Substring(0, Math.Min(20, qr.Length)));
             await Eventually(() => Task.FromResult(QrWhole(window, out _)), 10000, 300);
             Check(QrWhole(window, out var qrSays), "the own-storage QR code is whole inside the dialog: " + qrSays);

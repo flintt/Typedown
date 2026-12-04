@@ -220,10 +220,12 @@ internal static partial class Program
             var where = "";
             await Eventually(() => Task.FromResult((where = FindIn(window, "PhoneWhere")?.Current.Name ?? "").Contains(":8780")), 30000, 300);
             Check(where.Contains(name), "Phone reading sends through the connection: " + where);
+            // The QR code shown now, not one an earlier case left (job 895: PR42's, read by PR30).
+            var qrBefore = await EditionGet(c, windowId, "phone.qrText");
             await Set("phone.storageSecret", "qr:pr42 passphrase");
             await Click(window, await WaitFor(window, "PhoneQrShow", 15000));
             var qr = "";
-            await Eventually(async () => (qr = await EditionGet(c, windowId, "phone.qrText")).Length > 0, 20000, 300);
+            await Eventually(async () => (qr = await EditionGet(c, windowId, "phone.qrText")).Length > 0 && qr != qrBefore, 20000, 300);
             var phone = (string)(await Standin("join", new { qr, passphrase = "pr42 passphrase", name = "PR42 stand-in" }))["device"]!;
             await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + phone) != null), 20000, 300);
             await Set("phone.closeDialog");

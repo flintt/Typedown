@@ -145,7 +145,9 @@ namespace Typedown.Mobile
             phonesSection.Children.Add(phonesHeading);
             phonesSection.Children.Add(phoneList);
             phonesSection.Children.Add(removeOwnHint);
-            var add = new Button { Content = F("addPhone"), IsEnabled = false };
+            // Usable from the start: adding a phone reads the inbox itself (and says why when it cannot), so nothing waits
+            // for the list of phones first (the user on 1.4.5.8: Add phone grey for good).
+            var add = new Button { Content = F("addPhone") };
             if (Application.Current.Resources.TryGetValue("AccentButtonStyle", out var accent) && accent is Style accentStyle) add.Style = accentStyle;
             AutomationProperties.SetAutomationId(add, "PhoneAdd");
             phonesSection.Children.Add(add);
