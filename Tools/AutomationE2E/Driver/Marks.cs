@@ -325,7 +325,9 @@ internal static partial class Program
             Chord("Ctrl+F2");
             string[] texts = Array.Empty<string>();
             await Eventually(async () => (texts = await MarkTexts()).Length == 1, 3000);
+            // The ribbons are placed a moment after the marks change (once the typing pauses, then the next frame).
             var shown = await Eval(MarksShownScript);
+            await Eventually(async () => ((JArray)(shown = await Eval(MarksShownScript))["ribbons"]!).Count > 0, 3000);
             notes.Add("after Ctrl+F2 on the target: " + shown.ToString(Newtonsoft.Json.Formatting.None));
             Check(texts.SequenceEqual(new[] { "Target paragraph far down." }), $"the mark is the clicked paragraph's ({string.Join(" | ", texts)})");
             Check(((JArray)shown["ribbons"]!).Any(r => ((string?)r["beside"] ?? "").Contains("Target paragraph far down.")), "its ribbon is beside that paragraph");
