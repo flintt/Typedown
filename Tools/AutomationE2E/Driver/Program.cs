@@ -193,6 +193,7 @@ internal static partial class Program
             await Case("IU09 an older S3 upload configuration moved to a saved connection: endpoint, keys and addressing in a connection with the secret in the locker, the old fields kept, an incomplete one left, no second connection when moved again, the upload goes through it", IU09);
             await Case("IU10 the upload settings' cloud storage picker: Add cloud storage… goes to Settings > Cloud storage and back with the connection added chosen; folder and public URL saved; S3 on a connection hides the endpoint and keys, its own fields bring them back", IU10);
             await Case("PR34 Settings > Cloud storage, Test connection against a server that takes the connection and never answers TLS: Stop shown, the window answers meanwhile, \"no answer from host:port\" within the limit; Stop ends a second test at once", PR34);
+            await Case("PR35 with a connection whose folder is missing and one whose server never answers saved, the window answers within 2 s throughout: saving them, Create folder, the File menu, File > Export, the phone icon and Settings again and again; the UI watchdog logs no block", PR35);
             await Case("IN01 several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step", IN01);
             await Case("VI01 Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves", VI01);
             await Case("VI02 Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page", VI02);
