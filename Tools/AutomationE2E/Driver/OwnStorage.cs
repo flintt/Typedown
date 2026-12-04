@@ -49,6 +49,32 @@ internal static partial class Program
         return button;
     }
 
+    /// <summary>The interface in English for the texts the case reads (hp's test host follows its Chinese system,
+    /// job 856); the language it had, to put back.</summary>
+    private static async Task<string?> UseEnglish(Client c, string windowId)
+    {
+        var language = (string?)(await c.Call("test.settings.get", new { windowId, name = "Language" }))["value"];
+        if (language?.StartsWith("en") == true) return language;
+        await c.Call("test.window.navigate", new { windowId, route = "Settings" });
+        await Task.Delay(1000);
+        await c.Call("test.settings.set", new { windowId, name = "Language", value = "en-US" });
+        await Task.Delay(1500);
+        await c.Call("test.window.navigate", new { windowId, route = "Main" });
+        await Task.Delay(2000);
+        return language;
+    }
+
+    private static async Task RestoreLanguage(Client c, string windowId, string? language)
+    {
+        if (language?.StartsWith("en") == true) return;
+        await c.Call("test.window.navigate", new { windowId, route = "Settings" });
+        await Task.Delay(1000);
+        await c.Call("test.settings.set", new { windowId, name = "Language", value = language ?? "" });
+        await Task.Delay(1500);
+        await c.Call("test.window.navigate", new { windowId, route = "Main" });
+        await Task.Delay(1500);
+    }
+
     private static async Task<string> SendShown(Client c, IntPtr window, string documentId, string heading)
     {
         await c.Call("document.focus", new { documentId });
@@ -89,6 +115,8 @@ internal static partial class Program
         var folder = $"e2e/pr30-{run}/";
         var storage = new { t = "webdav", url = $"http://{StorageHost}:8780/dav/", dir = folder, user = "tl-phone", pass = "tl-phone-test-pass" };
         async Task Set(string name, string value = "") => await c.Call("test.edition.set", new { windowId, name, value });
+        var language = await UseEnglish(c, windowId);
+        window = await WindowOf(windowId, c);
         try
         {
             await Set("phone.consent", "given");
@@ -136,7 +164,7 @@ internal static partial class Program
             var row = await Eventually(() => Task.FromResult((FindIn(window, "PhoneRow-" + phone)?.Current.Name ?? "").Contains("PR30 stand-in")), 20000, 300);
             Check(row, "the dialog lists the new phone by its name");
             notes.Add("shot, a phone added: " + Screenshot("PR30-2-phone"));
-            Invoke(await ButtonNamed(window, "Close"));
+            await Set("phone.closeDialog");
             await WaitGone(window, "PhoneWhere", 5000);
 
             // A document sent: on the server, read by the reference implementation, acknowledged.
@@ -175,7 +203,7 @@ internal static partial class Program
             Invoke(await WaitFor(window, "PhoneRemove-" + paired));
             var removed = await Eventually(async () => !(await StorageFiles(storage)).Any(f => f.Contains(paired)), 15000, 500);
             Check(removed, "Remove deletes the phone's record from the server");
-            Invoke(await ButtonNamed(window, "Close"));
+            await Set("phone.closeDialog");
         }
         finally
         {
@@ -188,6 +216,7 @@ internal static partial class Program
                 notes.Add("back to the relay: " + await EditionGet(c, windowId, "phone.testPhone"));
             }
             catch (Exception ex) { notes.Add("not back to the relay: " + ex.Message); }
+            try { await RestoreLanguage(c, windowId, language); } catch { }
             try { await c.Call("document.close", new { documentId = idA }); } catch { }
             try { await c.Call("document.close", new { documentId = idB }); } catch { }
         }
@@ -212,6 +241,8 @@ internal static partial class Program
         var url = $"http://{StorageHost}:8781";
         var storage = new { t = "s3", url, region = "us-east-1", bucket = "tl-inbox", prefix, style = "path", akid = "tladmin", secret = "tladmin-test-secret" };
         async Task Set(string name, string value = "") => await c.Call("test.edition.set", new { windowId, name, value });
+        var language = await UseEnglish(c, windowId);
+        window = await WindowOf(windowId, c);
         try
         {
             await Set("phone.consent", "given");
@@ -230,7 +261,7 @@ internal static partial class Program
             await Eventually(() => Task.FromResult((code = FindIn(window, "PhonePairingCode")?.Current.Name ?? "").Length == 9), 20000, 300);
             var phone = (string)(await Standin("pair", new { storage, code, name = "PR31 phone" }))["device"]!;
             Check(await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + phone) != null), 20000, 300), "the phone added by the code is listed");
-            Invoke(await ButtonNamed(window, "Close"));
+            await Set("phone.closeDialog");
             await WaitGone(window, "PhoneWhere", 5000);
 
             await SendShown(c, window, idA, $"PR31 first {run}");
@@ -252,7 +283,7 @@ internal static partial class Program
             try { await Standin("receive", new { device = phone }); Check(false, "the old phone still receives after Start over"); }
             catch (CaseFailed ex) { Check(ex.Message.Contains("started over"), "the old phone is told the inbox was started over: " + ex.Message); }
             notes.Add("shot, after Start over: " + Screenshot("PR31-1-start-over"));
-            Invoke(await ButtonNamed(window, "Close"));
+            await Set("phone.closeDialog");
         }
         finally
         {
@@ -263,6 +294,7 @@ internal static partial class Program
                 await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
             }
             catch (Exception ex) { notes.Add("not back to the relay: " + ex.Message); }
+            try { await RestoreLanguage(c, windowId, language); } catch { }
             try { await c.Call("document.close", new { documentId = idA }); } catch { }
             try { await c.Call("document.close", new { documentId = idB }); } catch { }
         }

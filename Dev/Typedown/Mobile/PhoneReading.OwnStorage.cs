@@ -221,6 +221,7 @@ namespace Typedown.Mobile
 
 #if AUTOMATION_TEST_HOST
         private static PasswordBox openSecretBox, openPhoneSecretBox, openPassphraseBox;
+        private static AppContentDialog openDialog;
 
         private static void SetStorageSecret(string value)
         {
@@ -282,7 +283,7 @@ namespace Typedown.Mobile
                 }
                 catch (Exception ex) { Log.WriteLocal("PhoneReading", "reading the storage settings: " + ex.Message); }
             }
-            var c = current?.Connection ?? new StorageConnection { Kind = StorageKind.WebDav, Folder = "Typeleaf Inbox/" };
+            var c = current?.Connection ?? new StorageConnection { Kind = StorageKind.WebDav, Folder = Typedown.Automation.Brand.Name + " Inbox/" };
 
             TextBox Field(string header, string id, string text, string placeholder = null)
             {
@@ -440,6 +441,7 @@ namespace Typedown.Mobile
                 finally { dialog.IsPrimaryButtonEnabled = true; }
             };
 #if AUTOMATION_TEST_HOST
+            openDialog = dialog;
             openSecretBox = secret;
             openPhoneSecretBox = phoneSecret;
 #endif

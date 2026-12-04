@@ -112,6 +112,9 @@ namespace Typedown.Mobile
             else if (name == "phone.storage") _ = TestStorage(value);
             // The secret of the storage dialog open now (its password boxes take no automation value): "secret" or "phone".
             else if (name == "phone.storageSecret") OnWindow(_ => SetStorageSecret(value));
+            // The Phone reading dialog (or the storage dialog) closed as its Close button does: a dialog's button found by
+            // its text was a tab's close button too (PR31, job 856).
+            else if (name == "phone.closeDialog") OnWindow(_ => openDialog?.Close());
             else return false;
             return true;
         }
@@ -1067,6 +1070,9 @@ namespace Typedown.Mobile
 
                 var dialog = AppContentDialog.Create(F("title"), panel, F("close"), F("newCode"));
                 dialogRef = dialog;
+#if AUTOMATION_TEST_HOST
+                openDialog = dialog;
+#endif
                 // Filled (and watched) once it is on the screen: a dialog waiting behind another one asks the relay nothing.
                 var filled = false;
                 dialog.Loaded += (_, _) => { if (filled) return; filled = true; _ = FillAsync(); };
