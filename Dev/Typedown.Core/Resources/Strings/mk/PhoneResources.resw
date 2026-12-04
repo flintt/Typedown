@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Регистрацијата на овој компјутер на посредничкиот сервер повеќе не важи. Почнете одново во „Читање на телефон“.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Посредничкиот сервер одговори: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Посредничкиот сервер не може да се достигне. Проверете ја мрежата и обидете се повторно.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Корпата е во друг регион: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Складиштето одговори: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Папката на складиштето сега содржи друго сандаче (почнато одново од друг компјутер или апликација), па телефоните додадени тука повеќе не примаат од неа.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Создај папка</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Проверката запре кај {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Нешто тргна наопаку. Деталите се во дневникот.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Складиштето имаше свој проблем. Обидете се повторно малку подоцна.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Складиштето одговори на начин што оваа апликација не може да го користи. Проверете дали адресата е WebDAV или S3 адреса (не веб-страница) и обидете се повторно.</value>
   </data>
 </root>

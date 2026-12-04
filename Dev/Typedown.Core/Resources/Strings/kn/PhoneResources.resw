@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>ರಿಲೇಯಲ್ಲಿ ಈ PC ಯ ನೋಂದಣಿ ಇನ್ನು ಮಾನ್ಯವಾಗಿಲ್ಲ. ಫೋನ್‌ನಲ್ಲಿ ಓದುವಿಕೆಯಲ್ಲಿ ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>ರಿಲೇ ಉತ್ತರಿಸಿದೆ: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>ರಿಲೇ ತಲುಪಲು ಸಾಧ್ಯವಿಲ್ಲ. ನೆಟ್‌ವರ್ಕ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>ಬಕೆಟ್ ಬೇರೆ ಪ್ರದೇಶದಲ್ಲಿದೆ: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>ಸಂಗ್ರಹಣೆ ಉತ್ತರಿಸಿದೆ: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>ಸಂಗ್ರಹಣೆಯ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಈಗ ಬೇರೆ ಇನ್‌ಬಾಕ್ಸ್ ಇದೆ (ಬೇರೆ PC ಅಥವಾ ಆ್ಯಪ್‌ನಿಂದ ಮೊದಲಿನಿಂದ ಪ್ರಾರಂಭಿಸಲಾಗಿದೆ), ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಸೇರಿಸಿದ ಫೋನ್‌ಗಳು ಇನ್ನು ಅದರಿಂದ ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>ಫೋಲ್ಡರ್ ರಚಿಸಿ</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>ಪರಿಶೀಲನೆ {0} ನಲ್ಲಿ ನಿಂತಿತು: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>ಏನೋ ತಪ್ಪಾಗಿದೆ. ವಿವರಗಳು ಲಾಗ್‌ನಲ್ಲಿವೆ.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ಸಂಗ್ರಹಣೆಗೆ ತನ್ನದೇ ಸಮಸ್ಯೆ ಎದುರಾಯಿತು. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ಈ ಆ್ಯಪ್ ಬಳಸಲಾಗದ ರೀತಿಯಲ್ಲಿ ಸಂಗ್ರಹಣೆ ಉತ್ತರಿಸಿತು. ವಿಳಾಸ WebDAV ಅಥವಾ S3 ವಿಳಾಸವೇ (ವೆಬ್ ಪುಟವಲ್ಲ) ಎಂದು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
   </data>
 </root>

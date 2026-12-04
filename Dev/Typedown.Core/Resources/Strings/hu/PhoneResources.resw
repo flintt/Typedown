@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Ennek a gépnek a regisztrációja a továbbítószerveren már nem érvényes. Kezdje újra az Olvasás telefonon ablakban.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>A továbbítószerver válasza: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>A továbbítószerver nem érhető el. Ellenőrizze a hálózatot, és próbálja újra.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>A bucket egy másik régióban van: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>A tárhely válasza: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>A tárhely mappájában most egy másik postafiók van (egy másik gépről vagy alkalmazásból újrakezdve), így az itt hozzáadott telefonok már nem kapnak belőle.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Mappa létrehozása</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Az ellenőrzés itt állt meg: {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Valami hiba történt. A részletek a naplóban vannak.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>A tárhelynek saját hibája volt. Próbálja újra kicsit később.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>A tárhely olyan választ adott, amelyet ez az alkalmazás nem tud használni. Ellenőrizze, hogy a cím a WebDAV- vagy S3-cím-e (nem weboldal), és próbálja újra.</value>
   </data>
 </root>

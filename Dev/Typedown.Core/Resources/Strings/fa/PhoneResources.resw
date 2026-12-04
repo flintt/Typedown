@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>ثبت این رایانه در سرور واسط دیگر معتبر نیست. در «خواندن در تلفن» از نو شروع کنید.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>پاسخ سرور واسط: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>دسترسی به سرور واسط ممکن نیست. شبکه را بررسی و دوباره امتحان کنید.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>باکت در منطقهٔ دیگری است: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>پاسخ فضای ذخیره‌سازی: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>پوشهٔ فضای ذخیره‌سازی اکنون صندوق ورودی دیگری دارد (از رایانه یا برنامهٔ دیگری از نو شروع شده است)، بنابراین تلفن‌هایی که اینجا اضافه شده‌اند دیگر از آن دریافت نمی‌کنند.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>ایجاد پوشه</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>بررسی در مرحلهٔ {0} متوقف شد: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>مشکلی پیش آمد. جزئیات در گزارش است.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>فضای ذخیره‌سازی خودش مشکلی داشت. کمی بعد دوباره امتحان کنید.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>فضای ذخیره‌سازی طوری پاسخ داد که این برنامه نمی‌تواند از آن استفاده کند. بررسی کنید نشانی، نشانی WebDAV یا S3 باشد (نه یک صفحهٔ وب) و دوباره امتحان کنید.</value>
   </data>
 </root>

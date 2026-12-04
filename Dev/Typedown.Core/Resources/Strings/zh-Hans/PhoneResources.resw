@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>这台电脑在中转上的登记已经失效，请在“手机阅读”里重新开始。</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>中转服务返回了错误：{0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>连不上中转服务，请检查网络后再试一次。</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>这个存储桶在另一个区域：{0}。</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>存储返回了：{0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>存储文件夹里现在是另一个收件箱（另一台电脑或应用在那里重新开始了），所以这里添加的手机已经收不到它的文档。</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>创建文件夹</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>检查在 {0} 这一步停下：{1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>出了点问题，详情见日志。</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>存储服务自身出了问题，请过一会儿再试。</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>存储的回应无法使用。请确认地址是 WebDAV 或 S3 的地址（不是网页地址），然后再试。</value>
   </data>
 </root>

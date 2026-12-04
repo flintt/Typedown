@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>റിലേയിൽ ഈ PC-യുടെ രജിസ്ട്രേഷൻ ഇനി സാധുവല്ല. ഫോണിൽ വായിക്കുക എന്നതിൽ വീണ്ടും ആരംഭിക്കുക.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>റിലേ മറുപടി നൽകി: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>റിലേയിൽ എത്താനാകുന്നില്ല. നെറ്റ്‌വർക്ക് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>ബക്കറ്റ് മറ്റൊരു മേഖലയിലാണ്: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>സംഭരണം മറുപടി നൽകി: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>സംഭരണ ഫോൾഡറിൽ ഇപ്പോൾ മറ്റൊരു ഇൻബോക്സ് ഉണ്ട് (മറ്റൊരു PC-യിൽ നിന്നോ ആപ്പിൽ നിന്നോ വീണ്ടും തുടങ്ങി), അതിനാൽ ഇവിടെ ചേർത്ത ഫോണുകൾക്ക് ഇനി അതിൽനിന്ന് ലഭിക്കില്ല.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>ഫോൾഡർ സൃഷ്‌ടിക്കുക</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>പരിശോധന {0}-ൽ നിന്നു: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>എന്തോ പിശകുണ്ടായി. വിശദാംശങ്ങൾ ലോഗിലുണ്ട്.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>സംഭരണത്തിന് അതിന്റേതായ ഒരു പ്രശ്നം ഉണ്ടായി. കുറച്ചുകഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ഈ ആപ്പിന് ഉപയോഗിക്കാൻ കഴിയാത്ത രീതിയിലാണ് സംഭരണം മറുപടി നൽകിയത്. വിലാസം WebDAV അല്ലെങ്കിൽ S3 വിലാസമാണോ (വെബ് പേജല്ല) എന്ന് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
   </data>
 </root>

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Hindi na valid ang pagkakarehistro ng PC na ito sa relay. Magsimula ulit sa Pagbasa sa telepono.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Sumagot ang relay: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Hindi maabot ang relay. Tingnan ang network at subukan ulit.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Nasa ibang rehiyon ang bucket: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Sumagot ang storage: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Iba nang inbox ang nasa folder ng storage (nagsimula ulit mula sa ibang PC o app), kaya hindi na tumatanggap mula rito ang mga teleponong idinagdag dito.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Gumawa ng folder</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Huminto ang pagsusuri sa {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>May nangyaring mali. Nasa log ang mga detalye.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Nagkaroon ng sariling problema ang storage. Subukang muli maya-maya.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Sumagot ang storage sa paraang hindi magagamit ng app na ito. Tiyaking ang address ay WebDAV o S3 address (hindi web page), at subukang muli.</value>
   </data>
 </root>

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Registracija tega računalnika na posredniku ni več veljavna. Začnite znova v Branju v telefonu.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Posrednik je odgovoril: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Posrednik ni dosegljiv. Preverite omrežje in poskusite znova.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Vedro je v drugi regiji: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Shramba je odgovorila: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Mapa v shrambi zdaj vsebuje drug nabiralnik (začet znova iz drugega računalnika ali aplikacije), zato telefoni, dodani tukaj, iz nje ne prejemajo več.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Ustvari mapo</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Preverjanje se je ustavilo pri {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Nekaj je šlo narobe. Podrobnosti so v dnevniku.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Shramba je imela svojo težavo. Poskusite znova čez nekaj časa.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Shramba je odgovorila na način, ki ga ta aplikacija ne more uporabiti. Preverite, ali je naslov naslov WebDAV ali S3 (ne spletna stran), in poskusite znova.</value>
   </data>
 </root>

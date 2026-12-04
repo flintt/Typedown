@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Bu bilgisayarın aktarıcıdaki kaydı artık geçerli değil. Telefonda okuma bölümünden yeniden başlayın.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Aktarıcı yanıt verdi: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Aktarıcıya ulaşılamıyor. Ağı denetleyip yeniden deneyin.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Bucket başka bir bölgede: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Depolama yanıt verdi: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Depolama klasöründe artık başka bir gelen kutusu var (başka bir bilgisayardan veya uygulamadan baştan başlandı), bu yüzden burada eklenen telefonlar artık ondan almıyor.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Klasör oluştur</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Denetim {0} adımında durdu: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Bir şeyler ters gitti. Ayrıntılar günlükte.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Depolamanın kendisinde bir sorun oluştu. Biraz sonra yeniden deneyin.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Depolama bu uygulamanın kullanamayacağı bir yanıt verdi. Adresin WebDAV ya da S3 adresi olduğunu (bir web sayfası değil) denetleyip yeniden deneyin.</value>
   </data>
 </root>

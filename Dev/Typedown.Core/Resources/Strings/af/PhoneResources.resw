@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Hierdie rekenaar se registrasie op die aanstuurbediener is nie meer geldig nie. Begin weer in Lees op foon.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Die aanstuurbediener het geantwoord: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Die aanstuurbediener kan nie bereik word nie. Kontroleer die netwerk en probeer weer.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Die emmer is in 'n ander streek: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Die berging het geantwoord: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Die bergingsvouer bevat nou 'n ander inkassie (oorbegin van 'n ander rekenaar of program), dus ontvang die fone wat hier bygevoeg is nie meer daaruit nie.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Skep vouer</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Die toets het by {0} gestop: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Iets het skeefgeloop. Die besonderhede is in die log.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Die berging het self ’n probleem gehad. Probeer later weer.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Die berging het geantwoord op ’n manier wat hierdie app nie kan gebruik nie. Kontroleer dat die adres die WebDAV- of S3-adres is (nie ’n webblad nie) en probeer weer.</value>
   </data>
 </root>

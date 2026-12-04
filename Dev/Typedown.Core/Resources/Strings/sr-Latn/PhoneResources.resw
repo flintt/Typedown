@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Registracija ovog računara na posredničkom serveru više ne važi. Počnite iznova u Čitanju na telefonu.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Posrednički server je odgovorio: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Posrednički server nije dostupan. Proverite mrežu i pokušajte ponovo.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Kontejner je u drugom regionu: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Skladište je odgovorilo: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Fascikla u skladištu sada sadrži drugo sanduče (početo iznova sa drugog računara ili iz druge aplikacije), pa telefoni dodati ovde više ne primaju iz nje.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Napravi fasciklu</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Provera je stala kod {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Nešto nije u redu. Detalji su u evidenciji.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Skladište je imalo sopstveni problem. Pokušajte ponovo malo kasnije.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Skladište je odgovorilo na način koji ova aplikacija ne može da koristi. Proverite da li je adresa WebDAV ili S3 adresa (a ne veb-stranica) i pokušajte ponovo.</value>
   </data>
 </root>

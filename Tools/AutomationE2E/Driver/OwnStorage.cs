@@ -373,12 +373,16 @@ internal static partial class Program
 
             // 503 with Retry-After: said in the dialog's one place for problems, the code taken down, nothing asked again.
             await Ctl("?busy=1&retry=120");
-            // In the dialog's place for problems (the window's title has the case's label, which says 503 too: job 870).
+            // In the dialog's place for problems (the window's title has the case's label, which says 503 too: job 870), in plain
+            // words naming the storage, no status number (2026-12-04).
+            string? busyText = null;
             bool Says503() => FindIn(window, "PhoneStatus") is { } status
-                && (status.Current.Name.Contains("503") || Deep.All(status, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
-                    .Cast<AutomationElement>().Any(e => e.Current.Name.Contains("503")));
+                && (busyText = new[] { status.Current.Name }.Concat(Deep.All(status, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
+                    .Cast<AutomationElement>().Select(e => e.Current.Name)).FirstOrDefault(t => t.Contains(StorageHost))) != null;
             var said = await Eventually(() => Task.FromResult(Says503()), 20000, 300);
-            Check(said, "the dialog says the storage refused requests (503)");
+            notes.Add("said: " + busyText);
+            Check(said, "the dialog says the storage refused requests, naming it");
+            Check(busyText?.Contains("503") != true, "without the status number: " + busyText);
             Check(await EditionGet(c, windowId, "phone.mode") == "idle", "the QR code is taken down: " + await EditionGet(c, windowId, "phone.mode"));
             notes.Add("shot, 503: " + Screenshot("PR33-1-busy"));
             var atRefusal = await Count();

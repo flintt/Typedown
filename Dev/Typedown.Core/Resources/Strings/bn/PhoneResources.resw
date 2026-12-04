@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>রিলে সার্ভারে এই পিসির নিবন্ধন আর বৈধ নয়। ফোনে পড়া থেকে আবার শুরু করুন।</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>রিলে সার্ভার উত্তর দিয়েছে: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>রিলে সার্ভারে পৌঁছানো যাচ্ছে না। নেটওয়ার্ক পরীক্ষা করে আবার চেষ্টা করুন।</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>বাকেটটি অন্য অঞ্চলে আছে: {0}।</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>স্টোরেজ উত্তর দিয়েছে: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>স্টোরেজ ফোল্ডারে এখন অন্য একটি ইনবক্স আছে (অন্য পিসি বা অ্যাপ থেকে আবার শুরু করা হয়েছে), তাই এখানে যোগ করা ফোনগুলো আর সেখান থেকে কিছু পায় না।</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>ফোল্ডার তৈরি করুন</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>পরীক্ষা {0}-এ থেমেছে: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>কিছু ভুল হয়েছে। বিস্তারিত লগে আছে।</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>স্টোরেজের নিজস্ব একটি সমস্যা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>স্টোরেজ এমনভাবে উত্তর দিয়েছে যা এই অ্যাপ ব্যবহার করতে পারে না। ঠিকানাটি WebDAV বা S3-এর ঠিকানা (ওয়েব পেজ নয়) কি না দেখে আবার চেষ্টা করুন।</value>
   </data>
 </root>

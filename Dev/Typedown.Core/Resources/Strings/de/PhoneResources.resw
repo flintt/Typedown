@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Die Anmeldung dieses PCs beim Relay ist nicht mehr gültig. Beginnen Sie unter „Auf dem Handy lesen“ neu.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Das Relay antwortete: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Das Relay ist nicht erreichbar. Prüfen Sie das Netzwerk und versuchen Sie es erneut.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Der Bucket liegt in einer anderen Region: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Der Speicher antwortete: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Der Speicherordner enthält jetzt einen anderen Posteingang (von einem anderen PC oder einer anderen App neu begonnen), daher empfangen die hier hinzugefügten Handys nichts mehr daraus.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Ordner erstellen</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Die Prüfung stoppte bei {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Etwas ist schiefgegangen. Die Einzelheiten stehen im Protokoll.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Der Speicher hatte selbst ein Problem. Versuchen Sie es etwas später erneut.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Der Speicher hat so geantwortet, dass diese App damit nichts anfangen kann. Prüfen Sie, ob die Adresse die WebDAV- oder S3-Adresse ist (keine Webseite), und versuchen Sie es erneut.</value>
   </data>
 </root>

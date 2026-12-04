@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>ការចុះឈ្មោះរបស់កុំព្យូទ័រនេះនៅលើម៉ាស៊ីនបញ្ជូនត លែងមានសុពលភាពហើយ។ សូមចាប់ផ្ដើមម្ដងទៀតនៅក្នុង «អានលើទូរសព្ទ»។</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>ម៉ាស៊ីនបញ្ជូនតបានឆ្លើយតប៖ {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>មិនអាចភ្ជាប់ទៅម៉ាស៊ីនបញ្ជូនតបានទេ។ សូមពិនិត្យបណ្ដាញ ហើយព្យាយាមម្ដងទៀត។</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>ធុងស្ថិតនៅតំបន់ផ្សេង៖ {0}។</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>ទំហំផ្ទុកបានឆ្លើយតប៖ {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>ថតក្នុងទំហំផ្ទុកឥឡូវមានប្រអប់សំបុត្រផ្សេង (បានចាប់ផ្ដើមឡើងវិញពីកុំព្យូទ័រ ឬកម្មវិធីផ្សេង) ដូច្នេះទូរសព្ទដែលបានបន្ថែមនៅទីនេះលែងទទួលពីវាទៀតហើយ។</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>បង្កើតថត</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>ការពិនិត្យបានឈប់នៅ {0}៖ {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>មានបញ្ហាអ្វីមួយ។ ព័ត៌មានលម្អិតមាននៅក្នុងកំណត់ហេតុ។</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ទំហំផ្ទុកមានបញ្ហាផ្ទាល់ខ្លួន។ សូមព្យាយាមម្ដងទៀតបន្តិចក្រោយ។</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ទំហំផ្ទុកបានឆ្លើយតាមរបៀបដែលកម្មវិធីនេះមិនអាចប្រើបាន។ ពិនិត្យថាអាសយដ្ឋានជាអាសយដ្ឋាន WebDAV ឬ S3 (មិនមែនទំព័រវេប) ហើយព្យាយាមម្ដងទៀត។</value>
   </data>
 </root>

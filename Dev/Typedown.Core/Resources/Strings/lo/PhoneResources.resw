@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>ການລົງທະບຽນຂອງຄອມພິວເຕີນີ້ໃນເຊີບເວີສົ່ງຕໍ່ໃຊ້ບໍ່ໄດ້ອີກແລ້ວ. ເລີ່ມໃໝ່ໃນ ອ່ານໃນໂທລະສັບ.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>ເຊີບເວີສົ່ງຕໍ່ຕອບກັບ: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>ບໍ່ສາມາດເຊື່ອມຕໍ່ເຊີບເວີສົ່ງຕໍ່ໄດ້. ກວດສອບເຄືອຂ່າຍ ແລ້ວລອງໃໝ່.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>ບັກເກັດຢູ່ໃນພາກພື້ນອື່ນ: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>ບ່ອນເກັບຂໍ້ມູນຕອບກັບ: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>ໂຟນເດີບ່ອນເກັບຂໍ້ມູນຕອນນີ້ມີກ່ອງຂາເຂົ້າອື່ນ (ເລີ່ມໃໝ່ຈາກຄອມພິວເຕີ ຫຼື ແອັບອື່ນ), ສະນັ້ນໂທລະສັບທີ່ເພີ່ມຢູ່ນີ້ຈະບໍ່ໄດ້ຮັບຈາກມັນອີກ.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>ສ້າງໂຟນເດີ</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>ການກວດສອບຢຸດຢູ່ທີ່ {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>ມີບາງຢ່າງຜິດພາດ. ລາຍລະອຽດຢູ່ໃນບັນທຶກ.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນມີບັນຫາຂອງມັນເອງ. ລອງໃໝ່ອີກຈັກໜ້ອຍ.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຕອບໃນແບບທີ່ແອັບນີ້ໃຊ້ບໍ່ໄດ້. ກວດເບິ່ງວ່າທີ່ຢູ່ແມ່ນທີ່ຢູ່ WebDAV ຫຼື S3 (ບໍ່ແມ່ນໜ້າເວັບ) ແລ້ວລອງໃໝ່.</value>
   </data>
 </root>

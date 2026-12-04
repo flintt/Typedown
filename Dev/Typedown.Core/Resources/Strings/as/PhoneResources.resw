@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>ৰিলে চাৰ্ভাৰত এই পিচিৰ পঞ্জীয়ন আৰু বৈধ নহয়। ফোনত পঢ়াত আকৌ আৰম্ভ কৰক।</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>ৰিলে চাৰ্ভাৰে উত্তৰ দিলে: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>ৰিলে চাৰ্ভাৰলৈ সংযোগ কৰিব পৰা নগ'ল। নেটৱৰ্ক পৰীক্ষা কৰি আকৌ চেষ্টা কৰক।</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>বাকেটটো আন এটা অঞ্চলত আছে: {0}।</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>ষ্ট'ৰেজে উত্তৰ দিলে: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>ষ্ট'ৰেজৰ ফ'ল্ডাৰত এতিয়া আন এটা ইনবক্স আছে (আন পিচি বা এপৰ পৰা আকৌ আৰম্ভ কৰা হৈছে), গতিকে ইয়াত যোগ কৰা ফোনবোৰে তাৰ পৰা আৰু একো নাপায়।</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>ফ'ল্ডাৰ সৃষ্টি কৰক</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>পৰীক্ষা {0}-ত ৰ'ল: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>কিবা ভুল হ'ল। বিৱৰণ লগত আছে।</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ষ্ট'ৰেজৰ নিজৰ এটা সমস্যা হ'ল। অলপ পিছত পুনৰ চেষ্টা কৰক।</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ষ্ট'ৰেজে এনেদৰে উত্তৰ দিলে যিটো এই এপে ব্যৱহাৰ কৰিব নোৱাৰে। ঠিকনাটো WebDAV বা S3 ৰ ঠিকনা (ৱেব পৃষ্ঠা নহয়) হয়নে চাওক আৰু পুনৰ চেষ্টা কৰক।</value>
   </data>
 </root>

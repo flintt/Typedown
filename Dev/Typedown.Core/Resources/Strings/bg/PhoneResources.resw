@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Регистрацията на този компютър в препращащия сървър вече не е валидна. Започнете отначало в „Четене на телефона“.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Препращащият сървър отговори: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Няма връзка с препращащия сървър. Проверете мрежата и опитайте отново.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Контейнерът е в друг регион: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Хранилището отговори: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Папката в хранилището вече съдържа друга входяща кутия (започнато отначало от друг компютър или приложение), затова добавените тук телефони вече не получават от нея.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Създаване на папка</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Проверката спря при {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Нещо се обърка. Подробностите са в дневника.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Хранилището имаше собствен проблем. Опитайте отново след малко.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Хранилището отговори по начин, който това приложение не може да използва. Проверете дали адресът е на WebDAV или S3 (а не уеб страница) и опитайте отново.</value>
   </data>
 </root>

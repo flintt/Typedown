@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Kua kore e whai mana te rēhitanga o tēnei rorohiko i te tūmau takawaenga. Me tīmata anō i te Pānui ki te waea.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>I whakautu te tūmau takawaenga: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Kāore e taea te tae atu ki te tūmau takawaenga. Tirohia te whatunga, ka whakamātau anō.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Kei tētahi rohe kē te pākete: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>I whakautu te rokiroki: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>He pouaka whakaurunga kē kei te kōpaki rokiroki ināianei (i tīmata anō mai i tētahi atu rorohiko, taupānga rānei), nō reira kua kore ngā waea i tāpiritia ki konei e whiwhi mai i reira.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Waihanga kōpaki</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>I mutu te arowhai i {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>I hē tētahi mea. Kei te rangitaki ngā taipitopito.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>I pā he raru ki te rokiroki ake. Whakamātau anō ā tōna wā.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>I whakautu te rokiroki i tētahi āhua e kore e taea e tēnei taupānga te whakamahi. Tirohia he wāhitau WebDAV, S3 rānei te wāhitau (ehara i te whārangi tukutuku), ka whakamātau anō.</value>
   </data>
 </root>

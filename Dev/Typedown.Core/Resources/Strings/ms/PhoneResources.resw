@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Pendaftaran PC ini pada geganti tidak lagi sah. Mulakan semula dalam Bacaan telefon.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Geganti menjawab: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Geganti tidak dapat dicapai. Semak rangkaian dan cuba lagi.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Baldi berada di rantau lain: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Storan menjawab: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Folder storan kini mengandungi peti masuk lain (dimulakan semula daripada PC atau apl lain), jadi telefon yang ditambah di sini tidak lagi menerima daripadanya.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Cipta folder</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Semakan berhenti pada {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Sesuatu tidak kena. Butirannya ada dalam log.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Storan menghadapi masalahnya sendiri. Cuba lagi sebentar nanti.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Storan menjawab dengan cara yang tidak dapat digunakan oleh apl ini. Semak bahawa alamat itu alamat WebDAV atau S3 (bukan halaman web), kemudian cuba lagi.</value>
   </data>
 </root>

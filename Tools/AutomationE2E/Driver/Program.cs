@@ -3632,7 +3632,9 @@ internal static partial class Program
         var wrong = await c.Call("test.images.configure", new { windowId, method = "s3", config = new { endpoint, bucket, accessKey, secretKey = secretKey + "x", pathStyle = true } });
         var refused = await c.Call("test.images.uploadAll", new { windowId });
         notes.Add("wrong secret: " + refused.ToString(Formatting.None));
-        Check((int)refused["Uploaded"]! == 0 && ((string?)refused["Failures"]![0]!["Reason"] ?? "").Contains("SignatureDoesNotMatch"), "a wrong secret is refused by the server and reported");
+        // Said in plain words, the storage named; the service's code only in the log (2026-12-04).
+        var reason = (string?)refused["Failures"]![0]!["Reason"] ?? "";
+        Check((int)refused["Uploaded"]! == 0 && reason.Contains("127.0.0.1") && !reason.Contains("SignatureDoesNotMatch") && !reason.Contains("403"), "a wrong secret is refused by the server and reported in plain words: " + reason);
         Check((string)(await Get(c, id))["text"]! == "# IU02\n\n![c](iu02-c.png)\n", "nothing changed in the document");
 
         var configured = await c.Call("test.images.configure", new { windowId, method = "s3", config = new { endpoint, bucket, accessKey, secretKey, pathStyle = true, prefix = "img/${year}" } });

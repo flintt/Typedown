@@ -47,7 +47,7 @@ namespace Typedown.Core.Models.UploadConfigModels
             catch (StorageException ex)
             {
                 Log.WriteLocal("ImageUpload", $"{kind} upload: {ex.Kind} {ex.Message}");
-                throw new InvalidOperationException(string.Format(Locale.GetString("ImageUpload.Storage.Failed"), entry.Shown, CloudStorageEditor.Explain(ex)), ex);
+                throw new InvalidOperationException(string.Format(Locale.GetString("ImageUpload.Storage.Failed"), entry.Shown, CloudStorageEditor.Explain(ex, entry.Shown)), ex);
             }
         }
     }

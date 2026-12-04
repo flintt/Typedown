@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>ਰਿਲੇ 'ਤੇ ਇਸ PC ਦੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਹੁਣ ਵੈਧ ਨਹੀਂ ਹੈ। ਫ਼ੋਨ 'ਤੇ ਪੜ੍ਹਨਾ ਵਿੱਚ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ।</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>ਰਿਲੇ ਨੇ ਜਵਾਬ ਦਿੱਤਾ: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>ਰਿਲੇ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਨੈੱਟਵਰਕ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>ਬਕੇਟ ਕਿਸੇ ਹੋਰ ਖੇਤਰ ਵਿੱਚ ਹੈ: {0}।</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>ਸਟੋਰੇਜ ਨੇ ਜਵਾਬ ਦਿੱਤਾ: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>ਸਟੋਰੇਜ ਫੋਲਡਰ ਵਿੱਚ ਹੁਣ ਕੋਈ ਹੋਰ ਇਨਬਾਕਸ ਹੈ (ਕਿਸੇ ਹੋਰ PC ਜਾਂ ਐਪ ਤੋਂ ਮੁੜ ਸ਼ੁਰੂ ਕੀਤਾ ਗਿਆ), ਇਸ ਲਈ ਇੱਥੇ ਜੋੜੇ ਫ਼ੋਨਾਂ ਨੂੰ ਹੁਣ ਉਸ ਤੋਂ ਕੁਝ ਨਹੀਂ ਮਿਲਦਾ।</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>ਫੋਲਡਰ ਬਣਾਓ</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>ਜਾਂਚ {0} 'ਤੇ ਰੁਕ ਗਈ: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ। ਵੇਰਵੇ ਲੌਗ ਵਿੱਚ ਹਨ।</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ਸਟੋਰੇਜ ਨੂੰ ਆਪਣੀ ਹੀ ਕੋਈ ਸਮੱਸਿਆ ਆਈ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ਸਟੋਰੇਜ ਨੇ ਅਜਿਹਾ ਜਵਾਬ ਦਿੱਤਾ ਜੋ ਇਹ ਐਪ ਨਹੀਂ ਵਰਤ ਸਕਦੀ। ਜਾਂਚੋ ਕਿ ਪਤਾ WebDAV ਜਾਂ S3 ਦਾ ਪਤਾ ਹੈ (ਵੈੱਬ ਪੰਨਾ ਨਹੀਂ), ਫਿਰ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
   </data>
 </root>

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>O registo deste PC no servidor de retransmissão já não é válido. Recomece em Leitura no telemóvel.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>O servidor de retransmissão respondeu: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Não é possível contactar o servidor de retransmissão. Verifique a rede e tente novamente.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>O bucket está noutra região: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>O armazenamento respondeu: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>A pasta do armazenamento contém agora outra caixa de entrada (recomeçada a partir de outro PC ou aplicação), por isso os telemóveis adicionados aqui deixaram de receber dela.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Criar pasta</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>A verificação parou em {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Algo correu mal. Os detalhes estão no registo.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>O armazenamento teve um problema próprio. Tente novamente daqui a pouco.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>O armazenamento respondeu de uma forma que esta aplicação não consegue usar. Verifique se o endereço é o de WebDAV ou S3 (não uma página web) e tente novamente.</value>
   </data>
 </root>

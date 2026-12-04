@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Registreringen av denne PC-en på reléet er ikke lenger gyldig. Start på nytt i Lesing på telefon.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Reléet svarte: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Får ikke kontakt med reléet. Sjekk nettverket og prøv igjen.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Bøtten ligger i en annen region: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Lagringen svarte: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Lagringsmappen inneholder nå en annen innboks (startet på nytt fra en annen PC eller app), så telefonene som er lagt til her, mottar ikke lenger fra den.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Opprett mappe</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Kontrollen stoppet ved {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Noe gikk galt. Detaljene står i loggen.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Lagringen hadde et problem selv. Prøv igjen om litt.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Lagringen svarte på en måte denne appen ikke kan bruke. Kontroller at adressen er WebDAV- eller S3-adressen (ikke en nettside), og prøv igjen.</value>
   </data>
 </root>

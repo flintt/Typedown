@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Tämän tietokoneen rekisteröinti välityspalvelimella ei ole enää voimassa. Aloita alusta kohdassa Lukeminen puhelimella.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Välityspalvelin vastasi: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Välityspalvelimeen ei saada yhteyttä. Tarkista verkko ja yritä uudelleen.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Säilö on eri alueella: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Tallennustila vastasi: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Tallennustilan kansiossa on nyt toinen saapuneiden kansio (aloitettu alusta toiselta tietokoneelta tai sovellukselta), joten täällä lisätyt puhelimet eivät enää vastaanota siitä.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Luo kansio</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Tarkistus pysähtyi vaiheeseen {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Jokin meni vikaan. Tiedot ovat lokissa.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Tallennustilassa oli oma ongelmansa. Yritä hetken päästä uudelleen.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Tallennustila vastasi tavalla, jota tämä sovellus ei voi käyttää. Tarkista, että osoite on WebDAV- tai S3-osoite (ei verkkosivu), ja yritä uudelleen.</value>
   </data>
 </root>

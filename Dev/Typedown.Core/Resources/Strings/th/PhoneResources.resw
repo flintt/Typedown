@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>การลงทะเบียนของพีซีเครื่องนี้บนเซิร์ฟเวอร์ส่งต่อใช้ไม่ได้แล้ว เริ่มใหม่ใน อ่านบนโทรศัพท์</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>เซิร์ฟเวอร์ส่งต่อตอบกลับ: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>ติดต่อเซิร์ฟเวอร์ส่งต่อไม่ได้ ตรวจสอบเครือข่ายแล้วลองอีกครั้ง</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>บักเก็ตอยู่ในภูมิภาคอื่น: {0}</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>พื้นที่จัดเก็บตอบกลับ: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>ตอนนี้โฟลเดอร์ในพื้นที่จัดเก็บมีกล่องรับอื่นแล้ว (มีการเริ่มใหม่จากพีซีหรือแอปอื่น) โทรศัพท์ที่เพิ่มไว้ที่นี่จึงไม่ได้รับจากโฟลเดอร์นั้นอีก</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>สร้างโฟลเดอร์</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>การตรวจสอบหยุดที่ {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>เกิดข้อผิดพลาด รายละเอียดอยู่ในบันทึก</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ที่เก็บข้อมูลมีปัญหาของตัวเอง ลองใหม่อีกสักครู่</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ที่เก็บข้อมูลตอบกลับในแบบที่แอปนี้ใช้ไม่ได้ ตรวจสอบว่าที่อยู่เป็นที่อยู่ WebDAV หรือ S3 (ไม่ใช่หน้าเว็บ) แล้วลองใหม่</value>
   </data>
 </root>

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Այս համակարգչի գրանցումը միջնորդ սերվերում այլևս վավեր չէ։ Սկսեք նորից «Ընթերցում հեռախոսով» պատուհանում։</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Միջնորդ սերվերը պատասխանեց՝ {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Միջնորդ սերվերը հասանելի չէ։ Ստուգեք ցանցը և նորից փորձեք։</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Բաքեթն այլ տարածաշրջանում է՝ {0}։</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Պահոցը պատասխանեց՝ {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Պահոցի թղթապանակում այժմ այլ փոստարկղ է (նորից սկսված այլ համակարգչից կամ հավելվածից), ուստի այստեղ ավելացված հեռախոսներն այլևս դրանից չեն ստանում։</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Ստեղծել թղթապանակ</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Ստուգումը կանգ առավ {0}-ում․ {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Ինչ-որ բան սխալ գնաց։ Մանրամասները մատյանում են։</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Պահոցն ինքը խնդիր ունեցավ։ Փորձեք կրկին մի փոքր ուշ։</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Պահոցը պատասխանեց այնպես, որ այս հավելվածը չի կարող օգտագործել։ Ստուգեք, որ հասցեն WebDAV-ի կամ S3-ի հասցեն է (ոչ վեբ էջ), և կրկին փորձեք։</value>
   </data>
 </root>

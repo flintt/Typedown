@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>この PC の中継サーバーへの登録は無効になりました。「スマートフォンで読む」からやり直してください。</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>中継サーバーのエラー：{0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>中継サーバーに接続できません。ネットワークを確認して、もう一度お試しください。</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>バケットは別のリージョンにあります：{0}。</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>ストレージの応答：{0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>ストレージのフォルダーに別の受信箱が作られました（別の PC またはアプリで最初からやり直した）。ここで追加したスマートフォンは、そこから受信できなくなりました。</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>フォルダーを作成</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>チェックは {0} で止まりました: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>問題が発生しました。詳細はログにあります。</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ストレージ側で問題が発生しました。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ストレージの応答をこのアプリでは使えません。アドレスが WebDAV または S3 のアドレス (Web ページではない) か確認して、もう一度お試しください。</value>
   </data>
 </root>

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>रिलेमा यो पीसीको दर्ता अब मान्य छैन। फोनमा पढाइमा फेरि सुरु गर्नुहोस्।</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>रिलेले जवाफ दियो: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>रिलेमा पुग्न सकिएन। नेटवर्क जाँच गरेर फेरि प्रयास गर्नुहोस्।</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>बकेट अर्कै क्षेत्रमा छ: {0}।</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>भण्डारणले जवाफ दियो: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>भण्डारण फोल्डरमा अब अर्कै इनबक्स छ (अर्को पीसी वा एपबाट फेरि सुरु गरिएको), त्यसैले यहाँ थपिएका फोनहरूले अब त्यसबाट पाउँदैनन्।</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>फोल्डर बनाउनुहोस्</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>जाँच {0} मा रोकियो: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>केही गडबड भयो। विवरण लगमा छ।</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>भण्डारण आफैँमा समस्या आयो। केही बेरपछि फेरि प्रयास गर्नुहोस्।</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>भण्डारणले यो एपले प्रयोग गर्न नसक्ने तरिकाले जवाफ दियो। ठेगाना WebDAV वा S3 को ठेगाना हो (वेब पेज होइन) भनी जाँच्नुहोस् र फेरि प्रयास गर्नुहोस्।</value>
   </data>
 </root>

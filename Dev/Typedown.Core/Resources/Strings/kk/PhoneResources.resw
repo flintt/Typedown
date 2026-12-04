@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Бұл компьютердің аралық сервердегі тіркелуі енді жарамсыз. «Телефоннан оқу» бөлімінде қайта бастаңыз.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Аралық сервер жауабы: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Аралық серверге қосылу мүмкін емес. Желіні тексеріп, қайталап көріңіз.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Бакет басқа аймақта: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Қойма жауабы: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Қойма қалтасында енді басқа кіріс жәшігі бар (басқа компьютерден не қолданбадан қайта басталған), сондықтан мұнда қосылған телефондар одан енді ештеңе алмайды.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Қалта жасау</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Тексеру {0} қадамында тоқтады: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Бірдеңе дұрыс болмады. Толығырақ журналда.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Қойманың өзінде ақау болды. Біраздан соң қайталап көріңіз.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Қойма бұл қолданба пайдалана алмайтындай жауап берді. Мекенжай WebDAV немесе S3 мекенжайы (веб-бет емес) екенін тексеріп, қайталап көріңіз.</value>
   </data>
 </root>

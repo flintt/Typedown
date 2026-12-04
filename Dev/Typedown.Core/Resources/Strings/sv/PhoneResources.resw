@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Den här datorns registrering på reläet gäller inte längre. Börja om i Läsning på telefonen.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Reläet svarade: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Det går inte att nå reläet. Kontrollera nätverket och försök igen.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Bucketen finns i en annan region: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Lagringen svarade: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Lagringsmappen innehåller nu en annan inkorg (någon har börjat om från en annan dator eller app), så telefonerna som lagts till här tar inte längre emot från den.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Skapa mapp</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Kontrollen stannade vid {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Något gick fel. Detaljerna finns i loggen.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Lagringen hade ett eget problem. Försök igen om en stund.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Lagringen svarade på ett sätt som den här appen inte kan använda. Kontrollera att adressen är WebDAV- eller S3-adressen (inte en webbsida) och försök igen.</value>
   </data>
 </root>

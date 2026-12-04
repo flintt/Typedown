@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>La registrazione di questo PC sul relay non è più valida. Ricomincia da Lettura sul telefono.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Il relay ha risposto: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Il relay non è raggiungibile. Controlla la rete e riprova.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Il bucket si trova in un'altra regione: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Lo spazio di archiviazione ha risposto: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>La cartella dello spazio di archiviazione ora contiene un'altra casella (ricominciata da un altro PC o da un'altra app), quindi i telefoni aggiunti qui non ricevono più da essa.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Crea cartella</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Il controllo si è fermato a {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Qualcosa è andato storto. I dettagli sono nel registro.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Lo spazio di archiviazione ha avuto un problema suo. Riprova tra poco.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Lo spazio di archiviazione ha risposto in un modo che questa app non può usare. Controlla che l'indirizzo sia quello WebDAV o S3 (non una pagina web) e riprova.</value>
   </data>
 </root>

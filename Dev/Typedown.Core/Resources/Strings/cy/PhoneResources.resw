@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Nid yw cofrestriad y PC hwn ar y gweinydd cyfnewid yn ddilys mwyach. Dechreuwch eto yn Darllen ar y ffôn.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Atebodd y gweinydd cyfnewid: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Does dim modd cyrraedd y gweinydd cyfnewid. Gwiriwch y rhwydwaith a rhowch gynnig arall arni.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Mae'r bwced mewn rhanbarth arall: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Atebodd y storfa: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Mae ffolder y storfa bellach yn dal mewnflwch arall (wedi dechrau eto o PC neu ap arall), felly nid yw'r ffonau a ychwanegwyd yma'n derbyn ohono mwyach.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Creu ffolder</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Stopiodd y gwiriad ar {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Aeth rhywbeth o’i le. Mae’r manylion yn y log.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Cafodd y storfa broblem ei hun. Rhowch gynnig arall arni ymhen ychydig.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Atebodd y storfa mewn ffordd na all yr ap hwn ei defnyddio. Gwiriwch mai’r cyfeiriad WebDAV neu S3 yw’r cyfeiriad (nid tudalen we), a rhowch gynnig arall arni.</value>
   </data>
 </root>

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>這台電腦在中繼伺服器上的登記已經失效，請在「手機閱讀」中重新開始。</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>中繼伺服器傳回了錯誤：{0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>連不上中繼伺服器，請檢查網路後再試一次。</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>這個儲存貯體在另一個區域：{0}。</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>儲存空間傳回了：{0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>儲存空間的資料夾裡現在是另一個收件匣（另一台電腦或應用程式在那裡重新開始了），所以這裡加入的手機已經收不到它的文件。</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>建立資料夾</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>檢查在 {0} 這一步停下：{1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>發生問題，詳情請見記錄。</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>儲存服務本身發生問題，請稍後再試。</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>儲存空間的回應無法使用。請確認位址是 WebDAV 或 S3 的位址（不是網頁位址），然後再試。</value>
   </data>
 </root>

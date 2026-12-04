@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Ukubhaliswa kwale PC eseva edlulisayo akusasebenzi. Qala kabusha ku-Ukufunda efonini.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Iseva edlulisayo iphendule: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Iseva edlulisayo ayifinyeleleki. Hlola inethiwekhi bese uzama futhi.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Ibhakede likwesinye isifunda: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Isitoreji siphendule: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Ifolda yesitoreji manje inelinye ibhokisi lokungenayo (kuqalwe kabusha kwenye i-PC noma i-app), ngakho amafoni afakwe lapha akusamukeli kulo.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Dala ifolda</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Ukuhlola kumile ku-{0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Kukhona okungahambanga kahle. Imininingwane isengxenyeni yokungena.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Isitoreji sibe nenkinga yaso. Zama futhi ngemva kwesikhashana.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Isitoreji siphendule ngendlela le-app engakwazi ukuyisebenzisa. Hlola ukuthi ikheli liyikheli le-WebDAV noma le-S3 (hhayi ikhasi lewebhu), bese uzama futhi.</value>
   </data>
 </root>

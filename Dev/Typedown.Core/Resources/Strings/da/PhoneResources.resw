@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Denne pc's registrering på relæserveren er ikke længere gyldig. Start forfra under Læsning på telefon.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Relæserveren svarede: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Relæserveren kan ikke nås. Tjek netværket, og prøv igen.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Bucket ligger i et andet område: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Lageret svarede: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Lagermappen indeholder nu en anden indbakke (startet forfra fra en anden pc eller app), så de telefoner, der er tilføjet her, modtager ikke længere fra den.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Opret mappe</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Kontrollen stoppede ved {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Noget gik galt. Detaljerne står i loggen.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Lageret havde selv et problem. Prøv igen om lidt.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Lageret svarede på en måde, som denne app ikke kan bruge. Kontrollér, at adressen er WebDAV- eller S3-adressen (ikke en webside), og prøv igen.</value>
   </data>
 </root>

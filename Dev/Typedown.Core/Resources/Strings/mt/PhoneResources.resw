@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Ir-reġistrazzjoni ta' dan il-PC fuq ir-relay m'għadhiex valida. Erġa' ibda minn Qari fuq il-mowbajl.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Ir-relay wieġeb: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Ir-relay ma jistax jintlaħaq. Iċċekkja n-netwerk u erġa' pprova.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Il-barmil jinsab f'reġjun ieħor: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Il-ħażna wieġbet: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Il-folder tal-ħażna issa fih inbox oħra (mibdija mill-ġdid minn PC jew app oħra), għalhekk il-mowbajls miżjuda hawn ma jibqgħux jirċievu minnha.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Oħloq folder</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Il-verifika waqfet f’{0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Xi ħaġa marret ħażin. Id-dettalji jinsabu fil-log.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Il-ħażna kellha problema tagħha stess. Erġa’ pprova ftit wara.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Il-ħażna wieġbet b’mod li din l-app ma tistax tuża. Iċċekkja li l-indirizz huwa dak ta’ WebDAV jew S3 (mhux paġna tal-web), u erġa’ pprova.</value>
   </data>
 </root>

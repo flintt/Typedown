@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>ரிலேயில் இந்த PC-யின் பதிவு இனி செல்லாது. ஃபோனில் படித்தல் பகுதியில் மீண்டும் தொடங்கவும்.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>ரிலே பதிலளித்தது: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>ரிலேயை அணுக முடியவில்லை. நெட்வொர்க்கைச் சரிபார்த்து மீண்டும் முயலவும்.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>பக்கெட் வேறொரு பிராந்தியத்தில் உள்ளது: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>சேமிப்பகம் பதிலளித்தது: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>சேமிப்பகக் கோப்புறையில் இப்போது வேறொரு இன்பாக்ஸ் உள்ளது (வேறொரு PC அல்லது ஆப்பிலிருந்து மீண்டும் தொடங்கப்பட்டது), எனவே இங்கே சேர்த்த ஃபோன்கள் இனி அதிலிருந்து பெறாது.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>கோப்புறையை உருவாக்கு</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>சரிபார்ப்பு {0}-இல் நின்றது: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>ஏதோ தவறு நடந்தது. விவரங்கள் பதிவில் உள்ளன.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>சேமிப்பகத்துக்கே ஒரு சிக்கல் ஏற்பட்டது. சிறிது நேரம் கழித்து மீண்டும் முயலவும்.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>இந்தச் செயலி பயன்படுத்த முடியாத வகையில் சேமிப்பகம் பதிலளித்தது. முகவரி WebDAV அல்லது S3 முகவரியா (வலைப்பக்கம் அல்ல) எனச் சரிபார்த்து மீண்டும் முயலவும்.</value>
   </data>
 </root>

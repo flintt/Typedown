@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Регистрация этого компьютера на ретрансляторе больше недействительна. Начните заново в разделе «Чтение на телефоне».</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Ретранслятор ответил: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Не удаётся связаться с ретранслятором. Проверьте сеть и повторите попытку.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Бакет находится в другом регионе: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Хранилище ответило: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>В папке хранилища теперь другой почтовый ящик (начатый заново с другого компьютера или приложения), поэтому добавленные здесь телефоны больше не получают из него документы.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Создать папку</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Проверка остановилась на шаге {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Что-то пошло не так. Подробности — в журнале.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>У хранилища возникла собственная проблема. Повторите попытку чуть позже.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Хранилище ответило так, что приложение не может это использовать. Проверьте, что адрес — это адрес WebDAV или S3 (а не веб-страница), и повторите попытку.</value>
   </data>
 </root>

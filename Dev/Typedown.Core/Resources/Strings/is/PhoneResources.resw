@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Skráning þessarar tölvu á milliþjóninum er ekki lengur gild. Byrjaðu aftur í Lestur í síma.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Milliþjónninn svaraði: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Ekki næst í milliþjóninn. Athugaðu nettenginguna og reyndu aftur.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Fatan er á öðru svæði: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Geymslan svaraði: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Mappan í geymslunni geymir nú annað innhólf (byrjað upp á nýtt úr annarri tölvu eða forriti), svo símarnir sem tengdir voru hér fá ekki lengur sendingar þaðan.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Búa til möppu</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Prófunin stöðvaðist við {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Eitthvað fór úrskeiðis. Nánar í annálnum.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Geymslan lenti í eigin vandræðum. Reyndu aftur eftir smástund.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Geymslan svaraði á þann hátt sem þetta forrit getur ekki notað. Athugaðu að vistfangið sé WebDAV- eða S3-vistfang (ekki vefsíða) og reyndu aftur.</value>
   </data>
 </root>

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Šio kompiuterio registracija tarpiniame serveryje nebegalioja. Pradėkite iš naujo lange „Skaitymas telefone“.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Tarpinis serveris atsakė: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Nepavyksta pasiekti tarpinio serverio. Patikrinkite tinklą ir bandykite dar kartą.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Talpykla yra kitame regione: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Saugykla atsakė: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Saugyklos aplanke dabar yra kita pašto dėžutė (pradėta iš naujo kitame kompiuteryje ar programoje), todėl čia pridėti telefonai iš jos nebegauna.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Kurti aplanką</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Tikrinimas sustojo ties {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Kažkas nepavyko. Išsami informacija – žurnale.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Saugykla turėjo savo problemą. Bandykite dar kartą po kurio laiko.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Saugykla atsakė taip, kad ši programa negali to panaudoti. Patikrinkite, ar adresas yra WebDAV arba S3 adresas (ne tinklalapis), ir bandykite dar kartą.</value>
   </data>
 </root>

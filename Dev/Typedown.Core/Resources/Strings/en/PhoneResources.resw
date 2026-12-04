@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>This PC's registration on the relay is no longer valid. Start again in Phone reading.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>The relay answered: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>The relay cannot be reached. Check the network and try again.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>The bucket is in another region: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>The storage answered: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>The storage folder now holds another inbox (started over from another PC or app), so the phones added here no longer receive from it.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Create folder</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>The check stopped at {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Something went wrong. The details are in the log.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>The storage had a problem of its own. Try again in a while.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>The storage answered in a way this app cannot use. Check that the address is the WebDAV or S3 address (not a web page), and try again.</value>
   </data>
 </root>

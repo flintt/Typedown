@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Níl clárú an ríomhaire seo ar an bhfreastalaí athsheachadta bailí a thuilleadh. Tosaigh arís in Léamh ar an bhfón.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>D'fhreagair an freastalaí athsheachadta: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Ní féidir teacht ar an bhfreastalaí athsheachadta. Seiceáil an líonra agus bain triail eile as.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Tá an buicéad i réigiún eile: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>D'fhreagair an stóras: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Tá bosca isteach eile i bhfillteán an stórais anois (tosaíodh as an nua ó ríomhaire nó aip eile), mar sin ní fhaigheann na fóin a cuireadh leis anseo aon ní uaidh a thuilleadh.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Cruthaigh fillteán</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Stop an seiceáil ag {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Chuaigh rud éigin mícheart. Tá na sonraí sa logchomhad.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Bhí fadhb dá chuid féin ag an stóras. Bain triail eile as i gceann tamaill.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Thug an stóras freagra nach féidir leis an aip seo a úsáid. Seiceáil gurb é seoladh WebDAV nó S3 an seoladh (ní leathanach gréasáin), agus bain triail eile as.</value>
   </data>
 </root>

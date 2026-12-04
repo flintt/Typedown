@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>De registratie van deze pc bij de relay is niet meer geldig. Begin opnieuw bij Lezen op telefoon.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>De relay antwoordde: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>De relay is niet bereikbaar. Controleer het netwerk en probeer het opnieuw.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>De bucket staat in een andere regio: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>De opslag antwoordde: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>De opslagmap bevat nu een andere inbox (opnieuw begonnen vanaf een andere pc of app), dus de telefoons die hier zijn toegevoegd, ontvangen er niets meer van.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Map maken</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>De controle stopte bij {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Er ging iets mis. De details staan in het logboek.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>De opslag had zelf een probleem. Probeer het over een tijdje opnieuw.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>De opslag antwoordde op een manier die deze app niet kan gebruiken. Controleer of het adres het WebDAV- of S3-adres is (geen webpagina) en probeer het opnieuw.</value>
   </data>
 </root>

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>ریلے پر اس PC کی رجسٹریشن اب درست نہیں رہی۔ فون پر پڑھیں میں دوبارہ شروع کریں۔</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>ریلے کا جواب: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>ریلے تک رسائی نہیں ہو سکی۔ نیٹ ورک چیک کر کے دوبارہ کوشش کریں۔</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>بکٹ کسی دوسرے ریجن میں ہے: {0}۔</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>اسٹوریج کا جواب: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>اسٹوریج فولڈر میں اب کوئی اور ان باکس ہے (کسی دوسرے PC یا ایپ سے دوبارہ شروع کیا گیا)، اس لیے یہاں شامل کیے گئے فونز کو اب اس سے کچھ نہیں ملتا۔</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>فولڈر بنائیں</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>جانچ {0} پر رک گئی: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>کچھ غلط ہو گیا۔ تفصیلات لاگ میں ہیں۔</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>اسٹوریج میں اپنا کوئی مسئلہ آ گیا۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>اسٹوریج نے ایسا جواب دیا جسے یہ ایپ استعمال نہیں کر سکتی۔ دیکھیں کہ پتہ WebDAV یا S3 کا پتہ ہے (ویب صفحہ نہیں)، پھر دوبارہ کوشش کریں۔</value>
   </data>
 </root>

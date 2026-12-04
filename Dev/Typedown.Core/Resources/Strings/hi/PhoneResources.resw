@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>रिले सर्वर पर इस PC का पंजीकरण अब मान्य नहीं है। फ़ोन पर पढ़ना में फिर से शुरू करें।</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>रिले सर्वर ने उत्तर दिया: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>रिले सर्वर तक नहीं पहुँचा जा सका। नेटवर्क जाँचें और फिर से प्रयास करें।</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>बकेट किसी दूसरे क्षेत्र में है: {0}।</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>स्टोरेज ने उत्तर दिया: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>स्टोरेज फ़ोल्डर में अब दूसरा इनबॉक्स है (किसी दूसरे PC या ऐप से फिर से शुरू किया गया), इसलिए यहाँ जोड़े गए फ़ोन को अब उससे कुछ नहीं मिलता।</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>फ़ोल्डर बनाएँ</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>जाँच {0} पर रुकी: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>कुछ गड़बड़ हो गई। विवरण लॉग में है।</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>स्टोरेज में अपनी ही कोई समस्या हुई। थोड़ी देर बाद फिर कोशिश करें।</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>स्टोरेज ने ऐसा उत्तर दिया जिसे यह ऐप इस्तेमाल नहीं कर सकता। जाँचें कि पता WebDAV या S3 का पता है (वेब पेज नहीं), फिर दोबारा कोशिश करें।</value>
   </data>
 </root>

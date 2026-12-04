@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Registracija ovog računala na posredničkom poslužitelju više ne vrijedi. Započnite ponovno u prozoru Čitanje na telefonu.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Posrednički poslužitelj odgovorio je: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Posrednički poslužitelj nije dostupan. Provjerite mrežu i pokušajte ponovno.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Spremnik je u drugoj regiji: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Pohrana je odgovorila: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Mapa u pohrani sada sadrži drugi pretinac (započet ispočetka s drugog računala ili aplikacije), pa telefoni dodani ovdje više ne primaju iz nje.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Stvori mapu</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Provjera je stala kod {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Nešto nije u redu. Pojedinosti su u zapisniku.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Pohrana je imala vlastiti problem. Pokušajte ponovno malo kasnije.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Pohrana je odgovorila na način koji ova aplikacija ne može koristiti. Provjerite je li adresa WebDAV ili S3 adresa (a ne web-stranica) i pokušajte ponovno.</value>
   </data>
 </root>

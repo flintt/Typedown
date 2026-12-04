@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>ამ კომპიუტერის რეგისტრაცია შუამავალ სერვერზე აღარ მოქმედებს. დაიწყეთ თავიდან „ტელეფონით კითხვაში“.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>შუამავალმა სერვერმა უპასუხა: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>შუამავალ სერვერთან დაკავშირება ვერ ხერხდება. შეამოწმეთ ქსელი და სცადეთ ხელახლა.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>ბაკეტი სხვა რეგიონშია: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>საცავმა უპასუხა: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>საცავის საქაღალდეში ახლა სხვა საფოსტო ყუთია (თავიდან დაწყებული სხვა კომპიუტერიდან ან აპიდან), ამიტომ აქ დამატებული ტელეფონები მისგან აღარ იღებენ.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>საქაღალდის შექმნა</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>შემოწმება შეჩერდა {0}-ზე: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>რაღაც შეცდომა მოხდა. დეტალები ჟურნალშია.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>საცავს საკუთარი პრობლემა შეექმნა. ცოტა ხანში სცადეთ ხელახლა.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>საცავმა ისე უპასუხა, რომ ამ აპს მისი გამოყენება არ შეუძლია. შეამოწმეთ, რომ მისამართი WebDAV-ის ან S3-ის მისამართია (არა ვებგვერდი) და სცადეთ ხელახლა.</value>
   </data>
 </root>

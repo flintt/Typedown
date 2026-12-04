@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Pendaftaran PC ini di relay tidak berlaku lagi. Mulai lagi di Membaca di ponsel.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Relay merespons: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Relay tidak dapat dihubungi. Periksa jaringan lalu coba lagi.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Bucket berada di wilayah lain: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Penyimpanan merespons: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Folder penyimpanan kini berisi kotak masuk lain (dimulai dari awal di PC atau aplikasi lain), jadi ponsel yang ditambahkan di sini tidak lagi menerima darinya.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Buat folder</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Pemeriksaan berhenti di {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Terjadi kesalahan. Rinciannya ada di log.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Penyimpanan mengalami masalahnya sendiri. Coba lagi sebentar lagi.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Penyimpanan menjawab dengan cara yang tidak bisa dipakai aplikasi ini. Periksa bahwa alamatnya adalah alamat WebDAV atau S3 (bukan halaman web), lalu coba lagi.</value>
   </data>
 </root>

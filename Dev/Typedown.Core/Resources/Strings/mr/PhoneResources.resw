@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>रिलेवरील या PC ची नोंदणी आता वैध नाही. फोनवर वाचन मध्ये पुन्हा सुरू करा.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>रिलेने उत्तर दिले: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>रिलेपर्यंत पोहोचता येत नाही. नेटवर्क तपासा आणि पुन्हा प्रयत्न करा.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>बकेट दुसऱ्या प्रदेशात आहे: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>स्टोरेजने उत्तर दिले: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>स्टोरेज फोल्डरमध्ये आता दुसरा इनबॉक्स आहे (दुसऱ्या PC किंवा ॲपवरून पुन्हा सुरू केले), त्यामुळे इथे जोडलेल्या फोनना त्यातून आता काहीही मिळत नाही.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>फोल्डर तयार करा</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>तपासणी {0} वर थांबली: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>काहीतरी चुकले. तपशील लॉगमध्ये आहे.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>स्टोरेजमध्येच काही समस्या आली. थोड्या वेळाने पुन्हा प्रयत्न करा.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>स्टोरेजने असे उत्तर दिले जे हे अ‍ॅप वापरू शकत नाही. पत्ता WebDAV किंवा S3 चा पत्ता आहे (वेब पेज नाही) हे तपासा आणि पुन्हा प्रयत्न करा.</value>
   </data>
 </root>

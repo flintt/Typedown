@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>El registre d'aquest PC al servidor intermediari ja no és vàlid. Torneu a començar a Lectura al telèfon.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>El servidor intermediari ha respost: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>No es pot accedir al servidor intermediari. Comproveu la xarxa i torneu-ho a provar.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>El contenidor és en una altra regió: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>L'emmagatzematge ha respost: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>La carpeta de l'emmagatzematge ara conté una altra safata d'entrada (s'ha tornat a començar des d'un altre PC o aplicació), de manera que els telèfons afegits aquí ja no en reben res.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Crea la carpeta</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>La comprovació s'ha aturat a {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Alguna cosa ha anat malament. Els detalls són al registre.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>L'emmagatzematge ha tingut un problema propi. Torneu-ho a provar d'aquí a una estona.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>L'emmagatzematge ha respost d'una manera que aquesta aplicació no pot fer servir. Comproveu que l'adreça sigui la de WebDAV o S3 (no una pàgina web) i torneu-ho a provar.</value>
   </data>
 </root>

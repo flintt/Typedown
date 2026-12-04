@@ -316,7 +316,7 @@ public abstract class StorageClient
         {
             Told(request, "not sent", 0, $"backing off {(int)(held.Until - now).TotalSeconds} s after {held.Status}");
             throw new StorageException(StorageError.Busy, $"{server} refused requests ({held.Status}); not asked again for {(int)(held.Until - now).TotalSeconds} s",
-                held.Status, null, null, held.Until - now);
+                held.Status, null, null, held.Until - now) { Server = request.RequestUri?.Host };
         }
         HttpResponseMessage response;
         // A request that may be sent twice (it changes nothing more the second time) is, once, on a new connection, when
@@ -336,7 +336,7 @@ public abstract class StorageClient
             backOff[server] = (now + wait, status);
             response.Dispose();
             throw new StorageException(StorageError.Busy, $"{request.Method} {Uri.UnescapeDataString(request.RequestUri?.AbsolutePath ?? "")}: {status}, asked to wait {(int)wait.TotalSeconds} s",
-                status, null, null, wait);
+                status, null, null, wait) { Server = request.RequestUri?.Host };
         }
         return response;
     }

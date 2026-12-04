@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Реєстрація цього ПК на ретрансляторі більше не дійсна. Почніть заново в розділі «Читання на телефоні».</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Відповідь ретранслятора: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Не вдається зв’язатися з ретранслятором. Перевірте мережу й спробуйте ще раз.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Бакет розташований в іншому регіоні: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Відповідь сховища: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>У папці сховища тепер інша скринька (хтось почав заново з іншого ПК або застосунку), тож додані тут телефони більше не отримують із неї документів.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Створити папку</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Перевірка зупинилася на кроці {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Щось пішло не так. Подробиці — в журналі.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>У сховища виникла власна проблема. Спробуйте трохи пізніше.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Сховище відповіло так, що застосунок не може це використати. Перевірте, що адреса — це адреса WebDAV або S3 (а не вебсторінка), і спробуйте знову.</value>
   </data>
 </root>

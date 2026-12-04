@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>لم يعد تسجيل هذا الكمبيوتر على خادم الترحيل صالحًا. ابدأ من جديد في «القراءة على الهاتف».</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>ردّ خادم الترحيل: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>تعذّر الوصول إلى خادم الترحيل. تحقق من الشبكة وحاول مرة أخرى.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>الحاوية في منطقة أخرى: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>ردّت مساحة التخزين: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>يحتوي مجلد التخزين الآن على صندوق وارد آخر (بُدئ من جديد من كمبيوتر أو تطبيق آخر)، لذا لم تعد الهواتف المضافة هنا تستلم منه.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>إنشاء مجلد</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>توقف الفحص عند {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>حدث خطأ ما. التفاصيل في السجل.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>واجه التخزين مشكلة من جهته. أعد المحاولة بعد قليل.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>رد التخزين بطريقة لا يستطيع هذا التطبيق استخدامها. تحقق من أن العنوان هو عنوان WebDAV أو S3 (وليس صفحة ويب) ثم أعد المحاولة.</value>
   </data>
 </root>

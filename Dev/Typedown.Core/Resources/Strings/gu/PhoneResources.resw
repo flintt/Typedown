@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>રિલે સર્વર પર આ PCની નોંધણી હવે માન્ય નથી. ફોન પર વાંચનમાં ફરીથી શરૂ કરો.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>રિલે સર્વરે જવાબ આપ્યો: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>રિલે સર્વર સુધી પહોંચી શકાતું નથી. નેટવર્ક તપાસો અને ફરી પ્રયાસ કરો.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>બકેટ બીજા પ્રદેશમાં છે: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>સ્ટોરેજનો જવાબ: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>સ્ટોરેજ ફોલ્ડરમાં હવે બીજું ઇનબૉક્સ છે (બીજા PC કે ઍપમાંથી ફરીથી શરૂ કરાયું), તેથી અહીં ઉમેરાયેલા ફોનને હવે તેમાંથી કંઈ મળતું નથી.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>ફોલ્ડર બનાવો</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>તપાસ {0} પર અટકી: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>કંઈક ખોટું થયું. વિગતો લૉગમાં છે.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>સ્ટોરેજમાં તેની પોતાની સમસ્યા આવી. થોડી વાર પછી ફરી પ્રયાસ કરો.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>સ્ટોરેજે એવી રીતે જવાબ આપ્યો જે આ એપ વાપરી શકતી નથી. સરનામું WebDAV અથવા S3 નું સરનામું (વેબ પેજ નહીં) છે કે નહીં તે તપાસો અને ફરી પ્રયાસ કરો.</value>
   </data>
 </root>

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>O rexistro deste PC no servidor intermediario xa non é válido. Comeza de novo en Lectura no teléfono.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>O servidor intermediario respondeu: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Non se pode acceder ao servidor intermediario. Comproba a rede e téntao de novo.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>O bucket está noutra rexión: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>O almacenamento respondeu: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>O cartafol do almacenamento contén agora outra caixa de entrada (comezouse de novo desde outro PC ou aplicación), así que os teléfonos engadidos aquí xa non reciben dela.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Crear cartafol</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>A comprobación detívose en {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Algo saíu mal. Os detalles están no rexistro.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>O almacenamento tivo un problema propio. Téntao de novo dentro dun anaco.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>O almacenamento respondeu dun xeito que esta aplicación non pode usar. Comproba que o enderezo sexa o de WebDAV ou S3 (non unha páxina web) e téntao de novo.</value>
   </data>
 </root>

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Đăng ký của máy tính này trên máy chuyển tiếp không còn hợp lệ. Hãy bắt đầu lại trong Đọc trên điện thoại.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Máy chuyển tiếp trả lời: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Không kết nối được máy chuyển tiếp. Kiểm tra mạng rồi thử lại.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Bucket nằm ở khu vực khác: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Bộ lưu trữ trả lời: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Thư mục lưu trữ giờ chứa một hộp thư khác (đã bắt đầu lại từ một máy tính hoặc ứng dụng khác), nên các điện thoại đã thêm ở đây không còn nhận được từ đó.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Tạo thư mục</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Việc kiểm tra dừng ở bước {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Đã xảy ra sự cố. Chi tiết có trong nhật ký.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Bộ lưu trữ gặp sự cố của chính nó. Hãy thử lại sau ít phút.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Bộ lưu trữ trả lời theo cách ứng dụng này không dùng được. Hãy kiểm tra địa chỉ là địa chỉ WebDAV hoặc S3 (không phải trang web) rồi thử lại.</value>
   </data>
 </root>

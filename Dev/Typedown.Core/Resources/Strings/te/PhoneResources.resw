@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>రిలేలో ఈ PC నమోదు ఇక చెల్లదు. ఫోన్‌లో చదవడంలో మళ్లీ ప్రారంభించండి.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>రిలే సమాధానం: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>రిలేను చేరుకోలేకపోయింది. నెట్‌వర్క్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>బకెట్ వేరే ప్రాంతంలో ఉంది: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>నిల్వ సమాధానం: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>నిల్వ ఫోల్డర్‌లో ఇప్పుడు వేరే ఇన్‌బాక్స్ ఉంది (మరో PC లేదా యాప్ నుండి మళ్లీ ప్రారంభించబడింది), కాబట్టి ఇక్కడ జోడించిన ఫోన్‌లు ఇకపై దాని నుండి అందుకోవు.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>ఫోల్డర్ సృష్టించు</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>తనిఖీ {0} వద్ద ఆగింది: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>ఏదో తప్పు జరిగింది. వివరాలు లాగ్‌లో ఉన్నాయి.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>నిల్వకు దానిదైన సమస్య వచ్చింది. కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ఈ యాప్ వాడలేని విధంగా నిల్వ స్పందించింది. చిరునామా WebDAV లేదా S3 చిరునామా (వెబ్ పేజీ కాదు) అని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</value>
   </data>
 </root>

@@ -72,7 +72,28 @@ namespace Typedown.Core.Models.UploadConfigModels
                 KeyPrefix = prefix,
                 PublicBaseUrl = ExternalURL,
             };
-            return await S3Uploader.UploadAsync(client, target, filePath);
+            var host = Uri.TryCreate(target.Endpoint.Contains("://") ? target.Endpoint : "https://" + target.Endpoint, UriKind.Absolute, out var u) ? u.Host : target.Endpoint;
+            try { return await S3Uploader.UploadAsync(client, target, filePath); }
+            // Said as Settings > Cloud storage says it, the storage named (the status and code in the log).
+            catch (S3Uploader.RefusedException ex)
+            {
+                var kind = ex.Code is "SignatureDoesNotMatch" or "InvalidAccessKeyId" || ex.Status == 401 ? Typedown.Storage.StorageError.Unauthorized
+                    : ex.Code is "NoSuchBucket" || ex.Status == 404 ? Typedown.Storage.StorageError.NotFound
+                    : ex.Status == 403 ? Typedown.Storage.StorageError.Forbidden
+                    : ex.Status is 503 or 429 ? Typedown.Storage.StorageError.Busy
+                    : Typedown.Storage.StorageError.Unexpected;
+                var e = new Typedown.Storage.StorageException(kind, ex.Message, ex.Status, ex.Code, ex);
+                throw new InvalidOperationException(string.Format(Locale.GetString("ImageUpload.Storage.Failed"), host, Typedown.Core.Pages.SettingPages.CloudStorageEditor.Explain(e, host)), ex);
+            }
+            catch (HttpRequestException ex)
+            {
+                throw new InvalidOperationException(string.Format(Locale.GetString("ImageUpload.Storage.Failed"), host, Typedown.Core.Pages.SettingPages.CloudStorageEditor.ExplainOther(ex)), ex);
+            }
+            catch (TaskCanceledException ex)
+            {
+                throw new InvalidOperationException(string.Format(Locale.GetString("ImageUpload.Storage.Failed"), host,
+                    Typedown.Core.Pages.SettingPages.CloudStorageEditor.Explain(Typedown.Storage.StorageException.NoAnswer(host, client.Timeout, ex), host)), ex);
+            }
         }
     }
 }

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>ምዝገባ ናይዚ PC ኣብቲ መመሓላለፊ ሰርቨር ድሕሪ ሕጂ ዘይሰርሕ እዩ። ኣብ ብተሌፎን ምንባብ እንደገና ጀምር።</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>እቲ መመሓላለፊ ሰርቨር መለሰ፦ {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>ናብቲ መመሓላለፊ ሰርቨር ክብጻሕ ኣይከኣለን። ኔትዎርክ ኣረጋግጽ እሞ እንደገና ፈትን።</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>እቲ ባልዲ ኣብ ካልእ ዞባ እዩ ዘሎ፦ {0}።</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>እቲ መኽዘን መለሰ፦ {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>ማህደር እቲ መኽዘን ሕጂ ካልእ መእተዊ ሳጹን ሒዙ ኣሎ (ካብ ካልእ PC ወይ ኣፕ እንደገና ተጀሚሩ)፡ ስለዚ እተን ኣብዚ ዝተወሰኻ ተሌፎናት ካብኡ ኣይቕበላን።</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>ፎልደር ፍጠር</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>ምርመራ ኣብ {0} ደው በለ፦ {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>ገለ ጌጋ ተፈጢሩ። ዝርዝር ኣብ መዝገብ ኣሎ።</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>እቲ መኽዘን ናይ ባዕሉ ጸገም ኣጋጢምዎ። ድሕሪ ቁሩብ ግዜ እንደገና ፈትን።</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>እቲ መኽዘን እዚ መተግበሪ ክጥቀመሉ ብዘይክእል መንገዲ መሊሱ። እቲ ኣድራሻ ናይ WebDAV ወይ S3 ኣድራሻ (ገጽ መርበብ ዘይኮነ) ምዃኑ ኣረጋግጽ፡ እንደገና ፈትን።</value>
   </data>
 </root>

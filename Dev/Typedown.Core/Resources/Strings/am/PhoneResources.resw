@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>የዚህ ኮምፒውተር በአስተላላፊው ላይ ያለው ምዝገባ ከእንግዲህ የሚሰራ አይደለም። በስልክ ማንበብ ውስጥ እንደገና ይጀምሩ።</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>አስተላላፊው መለሰ፦ {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>አስተላላፊውን ማግኘት አልተቻለም። አውታረ መረቡን ያረጋግጡና እንደገና ይሞክሩ።</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>ባልዲው በሌላ ክልል ውስጥ ነው፦ {0}።</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>ማከማቻው መለሰ፦ {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>የማከማቻው አቃፊ አሁን ሌላ የገቢ ሳጥን ይዟል (ከሌላ ኮምፒውተር ወይም መተግበሪያ እንደገና ተጀምሯል)፤ ስለዚህ እዚህ የታከሉት ስልኮች ከዚያ መቀበል አይችሉም።</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>አቃፊ ፍጠር</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>ፍተሻው በ{0} ቆሟል፦ {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>የሆነ ችግር ተፈጥሯል። ዝርዝሩ በምዝግብ ማስታወሻው ውስጥ አለ።</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ማከማቻው በራሱ ችግር ገጥሞታል። ትንሽ ቆይተው እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ማከማቻው ይህ መተግበሪያ ሊጠቀምበት በማይችል መንገድ መለሰ። አድራሻው የWebDAV ወይም S3 አድራሻ (ድረ-ገጽ ያልሆነ) መሆኑን ያረጋግጡና እንደገና ይሞክሩ።</value>
   </data>
 </root>

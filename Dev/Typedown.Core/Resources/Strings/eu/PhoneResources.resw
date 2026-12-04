@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>PC honek tarteko zerbitzarian duen erregistroak ez du balio jada. Hasi berriro Telefonoan irakurtzea atalean.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Tarteko zerbitzariak erantzun du: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Ezin da tarteko zerbitzarira iritsi. Egiaztatu sarea eta saiatu berriro.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Bucketa beste eskualde batean dago: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Biltegiratzearen erantzuna: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Biltegiratzeko karpetak beste sarrera-ontzi bat du orain (beste PC edo aplikazio batetik hasi da berriro), beraz hemen gehitutako telefonoek ez dute handik gehiago jasotzen.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Sortu karpeta</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Egiaztapena {0} urratsean gelditu da: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Zerbait gaizki joan da. Xehetasunak erregistroan daude.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Biltegiratzeak bere arazo bat izan du. Saiatu berriro pixka bat barru.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Biltegiratzeak aplikazio honek erabili ezin duen moduan erantzun du. Egiaztatu helbidea WebDAV edo S3 helbidea dela (ez web-orri bat) eta saiatu berriro.</value>
   </data>
 </root>

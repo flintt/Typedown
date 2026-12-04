@@ -70,10 +70,18 @@ namespace Typedown.Core.Services
                 var body = await answer.Content.ReadAsStringAsync().ConfigureAwait(false);
                 var code = System.Text.RegularExpressions.Regex.Match(body, "<Code>([^<]*)</Code>").Groups[1].Value;
                 var message = System.Text.RegularExpressions.Regex.Match(body, "<Message>([^<]*)</Message>").Groups[1].Value;
-                throw new InvalidOperationException($"{(int)answer.StatusCode} {answer.ReasonPhrase}" +
+                throw new RefusedException((int)answer.StatusCode, code, $"{(int)answer.StatusCode} {answer.ReasonPhrase}" +
                     (code.Length > 0 ? $": {code}" : "") + (message.Length > 0 ? $" - {message}" : ""));
             }
             return PublicUrl(target, key);
+        }
+
+        /// <summary>The service refused the upload: its status and code kept for the reader's message (said in plain
+        /// words by the caller; this text, with both, goes to the log).</summary>
+        public sealed class RefusedException(int status, string code, string message) : InvalidOperationException(message)
+        {
+            public int Status { get; } = status;
+            public string Code { get; } = code;
         }
 
         /// <summary>The signed PUT for one object (separate, so a test can look at it).</summary>

@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Registrace tohoto počítače na přenosovém serveru už neplatí. Začněte znovu v okně Čtení v telefonu.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Přenosový server odpověděl: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Přenosový server není dostupný. Zkontrolujte síť a zkuste to znovu.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Kontejner je v jiné oblasti: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Úložiště odpovědělo: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Složka úložiště teď obsahuje jinou schránku (začalo se znovu z jiného počítače nebo aplikace), takže telefony přidané zde z ní už nedostávají dokumenty.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Vytvořit složku</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Kontrola se zastavila u {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Něco se pokazilo. Podrobnosti jsou v protokolu.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Úložiště mělo vlastní potíž. Zkuste to za chvíli znovu.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Úložiště odpovědělo způsobem, který tato aplikace nedokáže použít. Zkontrolujte, že adresa je adresou WebDAV nebo S3 (ne webové stránky), a zkuste to znovu.</value>
   </data>
 </root>

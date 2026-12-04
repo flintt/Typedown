@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Selle arvuti registreering vahendusserveris ei kehti enam. Alustage uuesti jaotises Telefonis lugemine.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Vahendusserver vastas: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Vahendusserveriga ei saa ühendust. Kontrollige võrku ja proovige uuesti.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Ämber on teises piirkonnas: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Salvestusruum vastas: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Salvestusruumi kaustas on nüüd teine postkast (alustati uuesti mõnest teisest arvutist või rakendusest), seega siin lisatud telefonid ei saa sealt enam midagi kätte.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Loo kaust</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Kontroll peatus sammul {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Midagi läks valesti. Üksikasjad on logis.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Salvestusruumil oli oma probleem. Proovige mõne aja pärast uuesti.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Salvestusruum vastas viisil, mida see rakendus kasutada ei saa. Kontrollige, et aadress on WebDAV- või S3-aadress (mitte veebileht), ja proovige uuesti.</value>
   </data>
 </root>

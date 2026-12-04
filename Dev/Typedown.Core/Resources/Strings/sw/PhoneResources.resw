@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Usajili wa kompyuta hii kwenye seva ya kati si halali tena. Anza upya katika Kusoma kwenye simu.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Seva ya kati ilijibu: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Seva ya kati haifikiki. Kagua mtandao na ujaribu tena.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Ndoo iko katika eneo jingine: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Hifadhi ilijibu: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Folda ya hifadhi sasa ina kikasha kingine (kilianzishwa upya kutoka kompyuta au programu nyingine), kwa hivyo simu zilizoongezwa hapa hazipokei tena kutoka kwake.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Unda folda</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Ukaguzi ulisimama kwenye {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Kuna kitu kimeharibika. Maelezo yako kwenye kumbukumbu.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Hifadhi ilipata tatizo lake yenyewe. Jaribu tena baada ya muda.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Hifadhi ilijibu kwa namna ambayo programu hii haiwezi kutumia. Hakikisha anwani ni anwani ya WebDAV au S3 (si ukurasa wa wavuti), kisha ujaribu tena.</value>
   </data>
 </root>

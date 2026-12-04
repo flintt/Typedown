@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>L'inscription de ce PC sur le relais n'est plus valide. Recommencez dans Lecture sur téléphone.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Le relais a répondu : {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Le relais est injoignable. Vérifiez le réseau et réessayez.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Le compartiment se trouve dans une autre région : {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Le stockage a répondu : {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Le dossier du stockage contient maintenant une autre boîte de réception (recommencée depuis un autre PC ou une autre application) : les téléphones ajoutés ici n’en reçoivent plus rien.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Créer le dossier</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>La vérification s’est arrêtée à {0} : {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Un problème est survenu. Les détails sont dans le journal.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Le stockage a rencontré un problème de son côté. Réessayez dans un moment.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Le stockage a répondu d’une façon que cette application ne peut pas utiliser. Vérifiez que l’adresse est bien celle du WebDAV ou du S3 (pas une page web), puis réessayez.</value>
   </data>
 </root>

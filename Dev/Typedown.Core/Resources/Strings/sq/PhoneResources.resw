@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Regjistrimi i këtij PC-je në serverin ndërmjetës nuk është më i vlefshëm. Fillo nga e para te Leximi në telefon.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Serveri ndërmjetës u përgjigj: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Serveri ndërmjetës nuk mund të arrihet. Kontrollo rrjetin dhe provo sërish.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Kova është në një rajon tjetër: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Hapësira ruajtëse u përgjigj: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Dosja e hapësirës ruajtëse tani ka një kuti tjetër hyrëse (filluar nga e para nga një PC ose aplikacion tjetër), prandaj telefonat e shtuar këtu nuk marrin më prej saj.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Krijo dosje</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Kontrolli u ndal te {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Diçka shkoi keq. Hollësitë janë në regjistër.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Hapësira ruajtëse pati një problem të vetin. Provoni sërish pak më vonë.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Hapësira ruajtëse u përgjigj në një mënyrë që ky aplikacion nuk mund ta përdorë. Kontrolloni që adresa të jetë adresa WebDAV ose S3 (jo një faqe uebi) dhe provoni sërish.</value>
   </data>
 </root>

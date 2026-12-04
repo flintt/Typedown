@@ -48,7 +48,8 @@ namespace Typedown.Mobile
             try { return await new RelayClient(uploadHttp, new Uri(inbox.Url)).Upload(inbox.Id, inbox.Token, objectId, blob, limit.Token); }
             catch (OperationCanceledException ex) when (limit.IsCancellationRequested)
             {
-                throw new TimeoutException($"the relay did not take the document in {(int)RelayUploadLimit(blob.Length).TotalSeconds} s", ex);
+                // Said as the relay not reached (Explain); how long it was given, in the log.
+                throw new HttpRequestException($"the relay did not take the document in {(int)RelayUploadLimit(blob.Length).TotalSeconds} s", ex);
             }
         }
 
@@ -435,10 +436,20 @@ namespace Typedown.Mobile
             RelayException { Code: "busy" } => F("busy"),
             RelayException { Code: "unavailable" or RelayException.Unexpected } => F("unavailable"),
             RelayException r when r.Code.StartsWith("http_5", StringComparison.Ordinal) => F("unavailable"),
-            RelayException r => string.Format(F("relayError"), r.Code),
-            HttpRequestException or TaskCanceledException => F("unreachable"),
-            _ => ex.Message,
+            // A code this PC does not know: the relay's problem, said plainly (the code is in the log).
+            RelayException r => Logged(r, F("unavailable")),
+            HttpRequestException or OperationCanceledException or IOException => Logged(ex, F("unreachable")),
+            // Ours, already in the reader's words (the page did not render in time).
+            TimeoutException t => t.Message,
+            // Anything else in plain words, never an exception's own text (the user, 2026-12-04); the details in the log.
+            _ => Logged(ex, F("somethingWrong")),
         };
+
+        private static string Logged(Exception ex, string said)
+        {
+            Log.Debug($"phone reading: said to the reader for {ex.GetType().Name}: {(ex is RelayException r ? r.Code + " " : "")}{ex.Message}");
+            return said;
+        }
 
         /// <summary>The inbox is lost to this PC (its secrets, or its registration on the relay): only a new one helps.</summary>
         private static bool NeedsStartOver(Exception ex) =>

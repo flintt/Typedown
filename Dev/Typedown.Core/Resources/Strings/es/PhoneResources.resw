@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>El registro de este PC en el relé ya no es válido. Empieza de nuevo en Lectura en el teléfono.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>El relé respondió: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>No se puede contactar con el relé. Comprueba la red e inténtalo de nuevo.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>El bucket está en otra región: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>El almacenamiento respondió: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>La carpeta del almacenamiento contiene ahora otra bandeja de entrada (se empezó de nuevo desde otro PC u otra aplicación), así que los teléfonos añadidos aquí ya no reciben de ella.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Crear carpeta</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>La comprobación se detuvo en {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Algo salió mal. Los detalles están en el registro.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>El almacenamiento tuvo un problema propio. Vuelve a intentarlo dentro de un rato.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>El almacenamiento respondió de una forma que esta aplicación no puede usar. Comprueba que la dirección sea la de WebDAV o S3 (no una página web) y vuelve a intentarlo.</value>
   </data>
 </root>

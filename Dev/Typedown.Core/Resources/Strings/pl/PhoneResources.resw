@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Rejestracja tego komputera na przekaźniku jest już nieważna. Zacznij od nowa w oknie Czytanie na telefonie.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Przekaźnik odpowiedział: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Nie można połączyć się z przekaźnikiem. Sprawdź sieć i spróbuj ponownie.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Zasobnik jest w innym regionie: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Magazyn odpowiedział: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Folder magazynu zawiera teraz inną skrzynkę (rozpoczętą od nowa z innego komputera lub aplikacji), więc telefony dodane tutaj nie odbierają już z niej dokumentów.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Utwórz folder</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Sprawdzanie zatrzymało się na {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Coś poszło nie tak. Szczegóły są w dzienniku.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Magazyn miał własny problem. Spróbuj ponownie za chwilę.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Magazyn odpowiedział w sposób, którego ta aplikacja nie może użyć. Sprawdź, czy adres to adres WebDAV lub S3 (a nie strona internetowa), i spróbuj ponownie.</value>
   </data>
 </root>

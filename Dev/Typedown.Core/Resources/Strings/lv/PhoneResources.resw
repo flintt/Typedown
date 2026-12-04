@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Šī datora reģistrācija starpniekserverī vairs nav derīga. Sāciet no jauna sadaļā “Lasīšana tālrunī”.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Starpniekserveris atbildēja: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Nevar sasniegt starpniekserveri. Pārbaudiet tīklu un mēģiniet vēlreiz.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Spainis atrodas citā reģionā: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Krātuve atbildēja: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Krātuves mapē tagad ir cita pastkaste (sākts no jauna citā datorā vai lietotnē), tāpēc šeit pievienotie tālruņi no tās vairs nesaņem.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Izveidot mapi</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Pārbaude apstājās pie {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Kaut kas nogāja greizi. Sīkāka informācija ir žurnālā.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Krātuvei bija pašai sava problēma. Pēc brīža mēģiniet vēlreiz.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Krātuve atbildēja tā, ka šī lietotne to nevar izmantot. Pārbaudiet, vai adrese ir WebDAV vai S3 adrese (nevis tīmekļa lapa), un mēģiniet vēlreiz.</value>
   </data>
 </root>

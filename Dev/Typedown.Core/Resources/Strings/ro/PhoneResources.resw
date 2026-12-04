@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Înregistrarea acestui PC pe releu nu mai este validă. Reia de la capăt în Citire pe telefon.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Releul a răspuns: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Releul nu poate fi contactat. Verifică rețeaua și încearcă din nou.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Bucketul este în altă regiune: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Spațiul de stocare a răspuns: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Folderul de stocare conține acum altă căsuță (luată de la capăt de pe alt PC sau din altă aplicație), așa că telefoanele adăugate aici nu mai primesc nimic din el.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Creează folder</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Verificarea s-a oprit la {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Ceva nu a mers bine. Detaliile sunt în jurnal.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Stocarea a avut o problemă proprie. Încercați din nou peste puțin timp.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Stocarea a răspuns într-un mod pe care această aplicație nu îl poate folosi. Verificați că adresa este cea WebDAV sau S3 (nu o pagină web) și încercați din nou.</value>
   </data>
 </root>

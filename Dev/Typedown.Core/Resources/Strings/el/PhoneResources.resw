@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Η εγγραφή αυτού του υπολογιστή στον διακομιστή αναμετάδοσης δεν ισχύει πλέον. Ξεκινήστε από την αρχή στην Ανάγνωση στο τηλέφωνο.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Ο διακομιστής αναμετάδοσης απάντησε: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Δεν είναι δυνατή η σύνδεση με τον διακομιστή αναμετάδοσης. Ελέγξτε το δίκτυο και δοκιμάστε ξανά.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Ο κάδος βρίσκεται σε άλλη περιοχή: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Ο χώρος αποθήκευσης απάντησε: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Ο φάκελος του χώρου αποθήκευσης περιέχει πλέον άλλη θυρίδα εισερχομένων (έγινε έναρξη από την αρχή από άλλον υπολογιστή ή εφαρμογή), οπότε τα τηλέφωνα που προστέθηκαν εδώ δεν λαμβάνουν πλέον από αυτόν.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Δημιουργία φακέλου</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Ο έλεγχος σταμάτησε στο {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Κάτι πήγε στραβά. Οι λεπτομέρειες βρίσκονται στο αρχείο καταγραφής.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης είχε δικό του πρόβλημα. Δοκιμάστε ξανά σε λίγο.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης απάντησε με τρόπο που αυτή η εφαρμογή δεν μπορεί να χρησιμοποιήσει. Ελέγξτε ότι η διεύθυνση είναι η διεύθυνση WebDAV ή S3 (όχι ιστοσελίδα) και δοκιμάστε ξανά.</value>
   </data>
 </root>

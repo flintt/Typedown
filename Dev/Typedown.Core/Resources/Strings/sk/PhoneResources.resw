@@ -162,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Registrácia tohto PC na relé už nie je platná. Začnite znova v Čítaní v telefóne.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Relé odpovedalo: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Relé je nedostupné. Skontrolujte sieť a skúste to znova.</value>
   </data>
@@ -384,9 +381,6 @@
   <data name="storageWrongRegion" xml:space="preserve">
     <value>Kontajner je v inej oblasti: {0}.</value>
   </data>
-  <data name="storageError" xml:space="preserve">
-    <value>Úložisko odpovedalo: {0}</value>
-  </data>
   <data name="storageReplaced" xml:space="preserve">
     <value>Priečinok úložiska teraz obsahuje inú schránku (začatú odznova z iného PC alebo aplikácie), takže telefóny pridané tu z neho už nič neprijímajú.</value>
   </data>
@@ -525,7 +519,13 @@
   <data name="storageCreateFolder" xml:space="preserve">
     <value>Vytvoriť priečinok</value>
   </data>
-  <data name="storageStep" xml:space="preserve">
-    <value>Kontrola sa zastavila pri {0}: {1}</value>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Niečo sa pokazilo. Podrobnosti sú v denníku.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Úložisko malo vlastný problém. Skúste to o chvíľu znova.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Úložisko odpovedalo spôsobom, ktorý táto aplikácia nevie použiť. Skontrolujte, či je adresa adresou WebDAV alebo S3 (nie webovej stránky), a skúste to znova.</value>
   </data>
 </root>

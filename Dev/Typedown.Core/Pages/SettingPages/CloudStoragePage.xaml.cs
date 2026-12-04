@@ -279,7 +279,7 @@ namespace Typedown.Core.Pages.SettingPages
                 catch (Exception ex)
                 {
                     Log.WriteLocal("CloudStorage", $"test: {server}: {ex.GetType().Name}: {ex.Message}");
-                    Say(ex is StorageException se ? Explain(se) : ex is InvalidOperationException or UriFormatException ? P("storageBadAddress") : string.Format(P("storageError"), ex.Message),
+                    Say(ex is StorageException se ? Explain(se, name.Text.Trim() is { Length: > 0 } typedName ? typedName : null) : ExplainOther(ex),
                         false, ex is StorageException k ? k.Kind.ToString() : ex is InvalidOperationException or UriFormatException ? "BadAddress" : "Unreachable");
                     return false;
                 }
@@ -305,7 +305,7 @@ namespace Typedown.Core.Pages.SettingPages
                 catch (Exception ex)
                 {
                     Log.WriteLocal("CloudStorage", $"making the folder: {ex.GetType().Name}: {ex.Message}");
-                    Say(ex is StorageException se ? Explain(se) : ex is OperationCanceledException ? Explain(StorageException.NoAnswer(StorageException.ServerOf(connection.Url), TestLimit)) : string.Format(P("storageError"), ex.Message), false, "error");
+                    Say(ex is StorageException se ? Explain(se) : ex is OperationCanceledException ? Explain(StorageException.NoAnswer(StorageException.ServerOf(connection.Url), TestLimit)) : ExplainOther(ex), false, "error");
                 }
                 finally { create.IsEnabled = true; }
             };
@@ -371,12 +371,19 @@ namespace Typedown.Core.Pages.SettingPages
             && new Uri(StorageConnection.NormalizeUrl(connection.Url, StorageKind.WebDav)).AbsolutePath.TrimEnd('/').Equals("/dav", StringComparison.OrdinalIgnoreCase)
             && StorageConnection.NormalizeFolder(folder).Count(ch => ch == '/') <= 1;
 
-        /// <summary>What a storage's failure means for the reader (shared with Send to phone's dialogs).</summary>
-        public static string Explain(StorageException e) =>
-            // A self-check says at which step it stopped (StorageClient.Test).
-            e.Step is { Length: > 0 } step ? string.Format(P("storageStep"), step, ExplainKind(e)) : ExplainKind(e);
+        /// <summary>
+        /// What a storage's failure means for the reader, in plain words (shared with Send to phone's dialogs and the image
+        /// uploads): no status number, method or exception's name - those are in the log (the user, 2026-12-04: messages
+        /// name the right subject in plain words). <paramref name="storage"/>: the storage's name where the words name it.
+        /// A self-check's step (StorageException.Step) goes to the log with the rest.
+        /// </summary>
+        public static string Explain(StorageException e, string storage = null)
+        {
+            Log.Debug($"storage: said to the reader: {e.Kind}{(e.Step != null ? " at " + e.Step : "")} ({e.Status}) {e.Message}");
+            return ExplainKind(e, storage ?? e.Server ?? "");
+        }
 
-        private static string ExplainKind(StorageException e) => e.Kind switch
+        private static string ExplainKind(StorageException e, string storage) => e.Kind switch
         {
             StorageError.Unauthorized => P("storageUnauthorized"),
             StorageError.Forbidden => P("storageForbidden"),
@@ -394,8 +401,18 @@ namespace Typedown.Core.Pages.SettingPages
             StorageError.BadAddress => P("storageBadAddress"),
             StorageError.WrongRegion => string.Format(P("storageWrongRegion"), e.Detail ?? "?"),
             // 503 or 429: most likely the service's limit on requests (Jianguoyun's free accounts, 2026-12-04).
-            StorageError.Busy => string.Format(P("storageBusy"), e.Status, Math.Max(1, (int)Math.Ceiling((e.RetryAfter ?? StorageClient.DefaultBackOff).TotalMinutes))),
-            _ => string.Format(P("storageError"), e.Message),
+            StorageError.Busy => string.Format(P("storageBusy"), storage, Math.Max(1, (int)Math.Ceiling((e.RetryAfter ?? StorageClient.DefaultBackOff).TotalMinutes))),
+            // The service's own failure (5xx), or an answer this app cannot use.
+            _ when e.Status >= 500 => P("storageServerError"),
+            _ => P("storageUnexpected"),
         };
+
+        /// <summary>Anything else that went wrong, said plainly; the details in the log.</summary>
+        public static string ExplainOther(Exception ex)
+        {
+            Log.Debug($"storage: said to the reader: {ex.GetType().Name}: {ex.Message}");
+            return ex is OperationCanceledException or System.IO.IOException or HttpRequestException ? P("storageUnreachable")
+                : ex is InvalidOperationException or UriFormatException ? P("storageBadAddress") : P("somethingWrong");
+        }
     }
 }
