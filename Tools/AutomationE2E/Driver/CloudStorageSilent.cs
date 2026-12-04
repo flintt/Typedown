@@ -220,4 +220,27 @@ internal static partial class Program
             try { await c.Call("document.close", new { documentId = id }); } catch (Exception e) { notes.Add("cleanup: " + e.Message); }
         }
     }
+
+    /// <summary>PR36: the UI watchdog, in every build: the window's thread kept busy 3.5 s (a test host hook) is logged
+    /// as "blocked N s after: the last line before", and as answering again after.</summary>
+    private static async Task PR36(List<string> notes)
+    {
+        using var c = await Session("e2e PR36");
+        var id = await Open(c, Fixture("pr36.md", "# PR36\n"));
+        var windowId = await WindowIdOf(c, id);
+        try
+        {
+            var before = LogLines("UI watchdog: the").Count;
+            await c.Call("test.ui.block", new { windowId, ms = 3500 });
+            List<string> lines = new();
+            await Eventually(() => Task.FromResult((lines = LogLines("UI watchdog: the").Skip(before).ToList()).Any(l => l.Contains("answers again"))), 8000, 300);
+            notes.Add("watchdog: " + string.Join(" | ", lines));
+            Check(lines.Any(l => l.Contains("blocked") && l.Contains("blocked on purpose")), "the block is logged with the line before it");
+            Check(lines.Any(l => l.Contains("answers again")), "and its end");
+        }
+        finally
+        {
+            try { await c.Call("document.close", new { documentId = id }); } catch (Exception e) { notes.Add("cleanup: " + e.Message); }
+        }
+    }
 }

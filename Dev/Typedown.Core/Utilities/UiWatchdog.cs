@@ -7,8 +7,8 @@ namespace Typedown.Core.Utilities
     /// <summary>
     /// A window's thread watched from a thread of its own (2026-12-04, hp: Windows closed the app as hung three times and
     /// debug.log said only what came before): a small callback is put on the window's queue every second; when one has
-    /// not run for 3 s, debug.log gets "UI thread blocked N s after: &lt;the last line logged&gt;" - and again every 10 s
-    /// while it lasts - and, once it answers again, how long it was. Costs one timer and a callback a second.
+    /// not run for 2 s, debug.log gets "UI thread blocked N s after: &lt;the last line logged&gt;" - and again every 10 s
+    /// while it lasts - and, once it answers again, how long it was. Costs one thread and a callback a second; in every build (release too), into the local log only - nothing is sent.
     /// </summary>
     public static class UiWatchdog
     {
@@ -34,14 +34,17 @@ namespace Typedown.Core.Utilities
                 {
                     if (reportedAt != 0)
                     {
-                        Log.Debug($"UI watchdog: the {name} thread answers again (it was blocked about {(now - reportedAt + 3000) / 1000} s or more)");
+                        Log.Debug($"UI watchdog: the {name} thread answers again (it was blocked about {(now - reportedAt + 2000) / 1000} s or more)");
                         reportedAt = 0;
                     }
                     lastBefore = Log.LastLine;
                 }
-                else if (since >= 3000 && (reportedAt == 0 || now - reportedAt >= 10000))
+                else if (since >= 2000 && (reportedAt == 0 || now - reportedAt >= 10000))
                 {
-                    Log.Debug($"UI watchdog: the {name} thread blocked {since / 1000} s after: {lastBefore}");
+                    // The last line logged while it still answered, and the latest one (written by the blocked thread just
+                    // before it stopped, or by others since) when that is another.
+                    var latest = Log.LastLine;
+                    Log.Debug($"UI watchdog: the {name} thread blocked {since / 1000} s after: {lastBefore}" + (latest != lastBefore ? $"; latest: {latest}" : ""));
                     reportedAt = now;
                 }
                 if (now - asked >= 1000)

@@ -216,10 +216,8 @@ namespace Typedown.Core.Services
             }
         }
 
-        private static readonly System.Net.Http.HttpClient web = new(new System.Net.Http.HttpClientHandler { AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate })
-        {
-            Timeout = TimeSpan.FromSeconds(30),
-        };
+        private static readonly System.Net.Http.HttpClient web = Typedown.Storage.StorageHttp.Create(TimeSpan.FromSeconds(30), null,
+            h => h.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate);
 
         /// <summary>
         /// A picture on the web, fetched as a browser would, with a browser's user agent. Hotlink protection differs from

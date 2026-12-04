@@ -46,7 +46,7 @@ namespace Typedown.Core.Models.UploadConfigModels
         [JsonIgnore]
         public StorageImageUpload.OssFields OwnFields => new(ServiceURL ?? "", RegionEndpoint ?? "", (AccessKey ?? "").Trim(), SecretKey ?? "", PathStyle);
 
-        private static readonly HttpClient client = new() { Timeout = TimeSpan.FromSeconds(60) };
+        private static readonly HttpClient client = Typedown.Storage.StorageHttp.Create(TimeSpan.FromSeconds(60));
 
         public override async Task<string> Upload(IServiceProvider serviceProvider, string filePath)
         {

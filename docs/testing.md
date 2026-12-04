@@ -259,6 +259,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | IU10 | the upload settings' cloud storage picker: Add cloud storage… goes to Settings > Cloud storage and back with the connection added chosen; folder and public URL saved; S3 on a connection hides the endpoint and keys, its own fields bring them back |
 | PR34 | Settings > Cloud storage, Test connection against a server that takes the connection and never answers TLS: Stop shown, the window answers meanwhile, "no answer from host:port" within the limit; Stop ends a second test at once |
 | PR35 | with a connection whose folder is missing and one whose server never answers saved, the window answers within 2 s throughout: saving them, Create folder, the File menu, File > Export, the phone icon and Settings again and again; the UI watchdog logs no block |
+| PR36 | the UI watchdog: the window thread kept busy 3.5 s is logged as blocked, naming the last line before it, and as answering again |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |
@@ -499,6 +500,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | `test.settings.set` | `name`, `windowId`, `value` | Sets a property of a window's settings view model by name, as its settings page would: also the settings the automation API does not expose. | TestHostHooks.cs |
 | `test.settings.get` | `name`, `windowId` | Reads a property of a window's settings view model by name. | TestHostHooks.cs |
 | `test.images.configure` | `method?`, `config?`, `windowId` | Image upload without its dialogs: an enabled configuration (PowerShell or S3), chosen as Settings > Image > Upload with; returns what was stored, so a test can see that the secret is not there in plain text. | TestHostHooks.cs |
+| `test.ui.block` | `ms?`, `windowId` | The window's thread kept busy for a while, as a hang would (the UI watchdog's test, PR36): returns when done. | TestHostHooks.cs |
 | `test.images.state` | `move?`, `remove?`, `secretIs?`, `windowId` | The image upload configurations as stored, and the saved connections (Settings > Cloud storage) without their secrets - whether each has one in the locker, and when asked, whether it is the one given; "move" first moves the S3 uploads' own fields over to saved connections as the first start does; "remove" forgets the connections named (a case's own, at its end). | TestHostHooks.cs |
 | `test.images.insert` | `paths?`, `windowId` | What a drop, paste or pick of image files does: each through the local image setting, inserted together. | TestHostHooks.cs |
 | `test.images.paste` | `path`, `windowId` | A picture file pasted as a bitmap (a screenshot on the clipboard): the clipboard image action's result, the address the editor would insert - without the clipboard itself, which other programs on the machine share. | TestHostHooks.cs |

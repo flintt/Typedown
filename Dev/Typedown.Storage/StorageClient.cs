@@ -322,10 +322,11 @@ public abstract class StorageClient
         // A request that may be sent twice (it changes nothing more the second time) is, once, on a new connection, when
         // the first got no answer: a kept-alive connection the server or a gateway dropped without a word is reused by
         // the pool and only fails at a time-out or a reset (2026-12-04, Jianguoyun: Test connection fine, Save then hung).
-        var again = Idempotent(request.Method) ? await CopyOf(request) : null;
         try { response = await SendOnceAsync(request, ct); }
-        catch (StorageException e) when (e.Kind == StorageError.Unreachable && again != null && !ct.IsCancellationRequested)
+        catch (StorageException e) when (e.Kind == StorageError.Unreachable && StorageHttp.Idempotent(request.Method) && !ct.IsCancellationRequested)
         {
+            // Copied once it is needed (the body is still there: HttpClient leaves a request's content undisposed).
+            var again = await StorageHttp.CopyOf(request);
             response = await SendOnceAsync(again, ct, "sent again on a new connection");
         }
         if ((int)response.StatusCode is 503 or 429)
@@ -338,24 +339,6 @@ public abstract class StorageClient
                 status, null, null, wait);
         }
         return response;
-    }
-
-    static readonly HashSet<string> idempotent = new(StringComparer.OrdinalIgnoreCase) { "GET", "HEAD", "PROPFIND", "MKCOL", "DELETE", "PUT" };
-
-    static bool Idempotent(HttpMethod method) => idempotent.Contains(method.Method);
-
-    /// <summary>The same request again (its body read into memory: storage requests are small or already bytes).</summary>
-    static async Task<HttpRequestMessage> CopyOf(HttpRequestMessage request)
-    {
-        var copy = new HttpRequestMessage(request.Method, request.RequestUri) { Version = request.Version };
-        foreach (var h in request.Headers) copy.Headers.TryAddWithoutValidation(h.Key, h.Value);
-        if (request.Content != null)
-        {
-            var body = await request.Content.ReadAsByteArrayAsync();
-            copy.Content = new ByteArrayContent(body);
-            foreach (var h in request.Content.Headers) copy.Content.Headers.TryAddWithoutValidation(h.Key, h.Value);
-        }
-        return copy;
     }
 
     /// <summary>
@@ -500,7 +483,10 @@ public static class StorageHttp
     /// <summary>A client whose requests end after <paramref name="timeout"/>, and whose connections - TCP and the TLS
     /// handshake - after <paramref name="connectTimeout"/> (10 s when not given): a server that takes the connection and
     /// never answers is given up on, not waited for (the system's own limit is minutes).</summary>
-    public static HttpClient Create(TimeSpan timeout, TimeSpan? connectTimeout = null)
+    /// <remarks>The app's one HTTP configuration (the user, 2026-12-04): storage, the relay, the uploaders, the update
+    /// check, HedgeDoc and web pictures all make their clients here; <paramref name="configure"/> adds a client's own
+    /// (no redirects, cookies, decompression).</remarks>
+    public static HttpClient Create(TimeSpan timeout, TimeSpan? connectTimeout = null, Action<SocketsHttpHandler>? configure = null)
     {
         var handler = new SocketsHttpHandler
         {
@@ -510,6 +496,7 @@ public static class StorageHttp
             PooledConnectionIdleTimeout = TimeSpan.FromSeconds(15),
             PooledConnectionLifetime = TimeSpan.FromMinutes(2),
         };
+        configure?.Invoke(handler);
         handler.SslOptions.RemoteCertificateValidationCallback = (sender, certificate, chain, errors) =>
         {
             var host = (sender as System.Net.Security.SslStream)?.TargetHostName ?? "";
@@ -521,6 +508,43 @@ public static class StorageHttp
             return false;
         };
         return new HttpClient(handler) { Timeout = timeout };
+    }
+
+    static readonly HashSet<string> idempotent = new(StringComparer.OrdinalIgnoreCase) { "GET", "HEAD", "PROPFIND", "MKCOL", "DELETE", "PUT", "OPTIONS" };
+
+    /// <summary>A request that may be sent twice (it changes nothing more the second time).</summary>
+    public static bool Idempotent(HttpMethod method) => idempotent.Contains(method.Method);
+
+    /// <summary>The same request again (its body read into memory: these requests are small or already bytes).</summary>
+    public static async Task<HttpRequestMessage> CopyOf(HttpRequestMessage request)
+    {
+        var copy = new HttpRequestMessage(request.Method, request.RequestUri) { Version = request.Version };
+        foreach (var h in request.Headers) copy.Headers.TryAddWithoutValidation(h.Key, h.Value);
+        if (request.Content != null)
+        {
+            var body = await request.Content.ReadAsByteArrayAsync();
+            copy.Content = new ByteArrayContent(body);
+            foreach (var h in request.Content.Headers) copy.Content.Headers.TryAddWithoutValidation(h.Key, h.Value);
+        }
+        return copy;
+    }
+
+    /// <summary>
+    /// The app's way to send for clients that are not a <see cref="StorageClient"/> (the relay): from the thread pool (the
+    /// system proxy's lookup before HttpClient's first await ran on a window's thread), and a request that may be repeated
+    /// sent once more on a new connection when the first failed without an answer (a kept-alive connection dropped without
+    /// a word) - not after the caller's own cancellation or the client's time-out.
+    /// </summary>
+    public static async Task<HttpResponseMessage> SendAsync(HttpClient http, HttpRequestMessage request, CancellationToken ct,
+        HttpCompletionOption completion = HttpCompletionOption.ResponseContentRead)
+    {
+        try { return await Task.Run(() => http.SendAsync(request, completion, ct), ct); }
+        catch (Exception ex) when (Idempotent(request.Method) && !ct.IsCancellationRequested && ex is HttpRequestException or IOException)
+        {
+            // Copied once it is needed (the body is still there: HttpClient leaves a request's content undisposed).
+            using var again = await CopyOf(request);
+            return await Task.Run(() => http.SendAsync(again, completion, ct), ct);
+        }
     }
 
     /// <summary>What was wrong with the host's certificate at the last handshake that failed: name, chain, expired,

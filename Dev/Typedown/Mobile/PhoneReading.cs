@@ -37,7 +37,23 @@ namespace Typedown.Mobile
     /// </summary>
     internal static partial class PhoneReading
     {
-        private static readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(120) };
+        // The relay: the app's one HTTP configuration; a request gives up after 30 s (an unreachable relay was waited for
+        // 120 s), an upload after 30 s and a second per 50 kB (RelayUploadLimit).
+        private static readonly HttpClient http = StorageHttp.Create(TimeSpan.FromSeconds(30));
+        private static readonly HttpClient uploadHttp = StorageHttp.Create(System.Threading.Timeout.InfiniteTimeSpan);
+
+        private static async Task<JsonObject> UploadToRelayAsync(Inbox inbox, string objectId, byte[] blob)
+        {
+            using var limit = new CancellationTokenSource(RelayUploadLimit(blob.Length));
+            try { return await new RelayClient(uploadHttp, new Uri(inbox.Url)).Upload(inbox.Id, inbox.Token, objectId, blob, limit.Token); }
+            catch (OperationCanceledException ex) when (limit.IsCancellationRequested)
+            {
+                throw new TimeoutException($"the relay did not take the document in {(int)RelayUploadLimit(blob.Length).TotalSeconds} s", ex);
+            }
+        }
+
+        /// <summary>How long an upload of this size may take (30 s, and a second per 50 kB: 9 MB about 3 minutes).</summary>
+        internal static TimeSpan RelayUploadLimit(long bytes) => TimeSpan.FromSeconds(30 + bytes / 50_000.0);
         // The credential locker is the Windows user's, shared by every app, while each install keeps its state apart (a
         // package's %LOCALAPPDATA% is its own): Typedown and an edition, each as the installer's exe or as an MSIX, and the
         // automation test host, side by side on one PC, each keep their own inbox under a name of its own. One name for
@@ -973,7 +989,7 @@ namespace Typedown.Mobile
             {
                 if (!await UploadOwnAsync(app, inbox, objectId, blob, Str(known?["object"]))) return false;
             }
-            else if (await relay.Upload(inbox.Id, inbox.Token, objectId, blob) is var marker && RelayClient.Phones(marker) is { } phones)
+            else if (await UploadToRelayAsync(inbox, objectId, blob) is var marker && RelayClient.Phones(marker) is { } phones)
             {
                 NotePhones(app, inbox, phones.Select(d => new RelayDevice(d, "phone", "", "", false)));
                 // Every phone gone since this PC last looked: nobody will read it - deleted, and the pairing offered.

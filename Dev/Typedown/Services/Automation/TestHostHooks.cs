@@ -641,6 +641,17 @@ namespace Typedown.Services.Automation
                     return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["id"] = config.Id, ["stored"] = config.Config, ["default"] = upload.DefaultConfig?.Id, ["enabledOnCreate"] = enabledOnCreate, ["connectionId"] = connectionId };
                 });
             }));
+            // The window's thread kept busy for a while, as a hang would (the UI watchdog's test, PR36): returns when done.
+            methods.Add(new MethodDescriptor("test.ui.block", null, "test.ui.block/1", (c, ct) =>
+            {
+                var ms = (int)(c.Params.OptionalInteger("ms") ?? 3000);
+                return Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
+                {
+                    Core.Utilities.Log.Debug("test: the window's thread blocked on purpose for " + ms + " ms");
+                    System.Threading.Thread.Sleep(ms);
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["blocked"] = ms };
+                });
+            }));
             // The image upload configurations as stored, and the saved connections (Settings > Cloud storage) without
             // their secrets - whether each has one in the locker, and when asked, whether it is the one given; "move" first
             // moves the S3 uploads' own fields over to saved connections as the first start does; "remove" forgets the

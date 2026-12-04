@@ -146,4 +146,20 @@ public sealed class SilentServerTests
         Assert.IsTrue(clock.Elapsed < TimeSpan.FromSeconds(8), "answered in " + clock.Elapsed);
         Assert.AreEqual(2, server.Connections, "the second request went again on a new connection");
     }
+
+    /// <summary>The relay on the app's HTTP configuration: one that takes the connection and never answers fails within
+    /// the connect time-out (its sends once more for a GET), not the 120 s the relay client had (2026-12-04).</summary>
+    [TestMethod]
+    public async Task TheRelayGivesUpOnASilentServerWithinItsLimits()
+    {
+        using var server = new Silent();
+        using var http = StorageHttp.Create(TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(2));
+        var relay = new Typedown.MobileProtocol.RelayClient(http, new Uri($"https://127.0.0.1:{server.Port}/"));
+        var clock = Stopwatch.StartNew();
+        await Assert.ThrowsExceptionAsync<TaskCanceledException>(() => relay.Objects("inbox", "token"));
+        Assert.IsTrue(clock.Elapsed < TimeSpan.FromSeconds(8), "a GET (sent twice) given up in " + clock.Elapsed);
+        clock.Restart();
+        await Assert.ThrowsExceptionAsync<TaskCanceledException>(() => relay.OpenInbox("inbox", "pc"));
+        Assert.IsTrue(clock.Elapsed < TimeSpan.FromSeconds(5), "a POST (sent once) given up in " + clock.Elapsed);
+    }
 }

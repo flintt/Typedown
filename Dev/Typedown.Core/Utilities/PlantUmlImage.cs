@@ -12,7 +12,7 @@ namespace Typedown.Core.Utilities
     {
         public const string DefaultServer = "https://www.plantuml.com/plantuml";
         public const int MaxPngBytes = 16 * 1024 * 1024;
-        private static readonly HttpClient client = new(new HttpClientHandler { AllowAutoRedirect = false });
+        private static readonly HttpClient client = Typedown.Storage.StorageHttp.Create(TimeSpan.FromSeconds(60), null, h => h.AllowAutoRedirect = false);
 
         public static bool IsAllowed(string address, string configuredServer)
         {

@@ -83,7 +83,7 @@ namespace Typedown.Windows
             StartupTiming.Reached("window object");
             Handle = WinRT.Interop.WindowNative.GetWindowHandle(this);
             allWindows.Add(this);
-            // Its thread watched: a block of 3 s or more is logged with what came before it.
+            // Its thread watched, in every build: a block of 2 s or more is logged (locally only) with what came before it.
             UiWatchdog.Watch(DispatcherQueue, "window " + allWindows.Count);
             TrySetPrimaryLanguage();
             StartupTiming.Reached("window language");

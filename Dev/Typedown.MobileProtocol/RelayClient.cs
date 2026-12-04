@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
+using Typedown.Storage;
 
 namespace Typedown.MobileProtocol;
 
@@ -100,8 +101,8 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
         Tag(request);
         if (token != null) request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         prepare?.Invoke(request);
-        // From the thread pool: the system proxy's lookup before HttpClient's first await ran on a window's UI thread.
-        using var response = await Task.Run(() => http.SendAsync(request, ct), ct);
+        // From the thread pool, once more on a new connection when a GET or DELETE got no answer (StorageHttp.SendAsync).
+        using var response = await StorageHttp.SendAsync(http, request, ct);
         var body = ParseObject(await response.Content.ReadAsStringAsync(ct));
         NoteHold(uri, response, body);
         if (!response.IsSuccessStatusCode) throw Failure(response.StatusCode, body);
@@ -200,7 +201,7 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
         CheckHold(uri, HttpMethod.Get);
         using var get = new HttpRequestMessage(HttpMethod.Get, uri);
         Tag(get);
-        using var response = await Task.Run(() => http.SendAsync(get, ct), ct);
+        using var response = await StorageHttp.SendAsync(http, get, ct);
         if (response.StatusCode == HttpStatusCode.NotFound) return null;
         if ((int)response.StatusCode == 429)
         {

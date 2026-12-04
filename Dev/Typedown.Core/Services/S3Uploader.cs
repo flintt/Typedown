@@ -58,11 +58,12 @@ namespace Typedown.Core.Services
             // the same picture, and another PC's picture of the same name is never written over (2026-12-04). A service
             // that does not take the condition is written to plainly.
             var request = CreatePut(target, key, content, ContentType(filePath), DateTime.UtcNow, onlyNew: true);
-            using var conditional = await client.SendAsync(request, cancellationToken).ConfigureAwait(false);
+            // From the thread pool: HttpClient's work before its first await (the system proxy's lookup) is not the window's.
+            using var conditional = await Task.Run(() => client.SendAsync(request, cancellationToken), cancellationToken).ConfigureAwait(false);
             if (conditional.StatusCode is System.Net.HttpStatusCode.PreconditionFailed or System.Net.HttpStatusCode.Conflict) return PublicUrl(target, key);
             var plain = conditional.StatusCode == System.Net.HttpStatusCode.NotImplemented
                 || (conditional.StatusCode == System.Net.HttpStatusCode.BadRequest && System.Text.RegularExpressions.Regex.IsMatch(await conditional.Content.ReadAsStringAsync().ConfigureAwait(false), "<Code>(NotImplemented|InvalidArgument)</Code>"));
-            using var response = plain ? await client.SendAsync(CreatePut(target, key, content, ContentType(filePath), DateTime.UtcNow), cancellationToken).ConfigureAwait(false) : null;
+            using var response = plain ? await Task.Run(() => client.SendAsync(CreatePut(target, key, content, ContentType(filePath), DateTime.UtcNow), cancellationToken), cancellationToken).ConfigureAwait(false) : null;
             var answer = response ?? conditional;
             if (!answer.IsSuccessStatusCode)
             {
