@@ -119,7 +119,7 @@ namespace Typedown.Core.Pages.SettingPages
             var dialog = AppContentDialog.Create(P("remove"), string.Format(P("cloudRemoveAsk"), entry.Shown), P("cancel"), P("remove"));
             dialog.DefaultButton = ContentDialogButton.Close;
             if (await dialog.ShowAsync(XamlRoot) != ContentDialogResult.Primary) return;
-            try { StorageConnectionStore.Remove(entry.Id); }
+            try { await StorageConnectionStore.RemoveAsync(entry.Id); }
             catch (Exception ex) { Log.WriteLocal("CloudStorage", "removing a connection: " + ex.Message); }
         }
     }
@@ -151,7 +151,7 @@ namespace Typedown.Core.Pages.SettingPages
             StorageConnectionStore.Entry current = null;
             if (id != null)
             {
-                try { current = StorageConnectionStore.Get(id); }
+                try { current = await StorageConnectionStore.GetAsync(id); }
                 catch (Exception ex) { Log.WriteLocal("CloudStorage", "reading a connection: " + ex.Message); }
             }
             var c = current?.Connection ?? new StorageConnection { Kind = StorageKind.WebDav };
@@ -331,7 +331,7 @@ namespace Typedown.Core.Pages.SettingPages
                         return;
                     }
                     var shownName = name.Text.Trim();
-                    saved = StorageConnectionStore.Save(current?.Id, shownName, connection);
+                    saved = await StorageConnectionStore.SaveAsync(current?.Id, shownName, connection);
                     dialog.Hide();
                 }
                 catch (Exception ex)

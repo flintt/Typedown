@@ -299,7 +299,7 @@ namespace Typedown.Mobile
             {
                 try
                 {
-                    currentOwn = Str(state["inbox"]) is { } iid ? ReadSecrets(iid)?.Own : null;
+                    currentOwn = Str(state["inbox"]) is { } iid ? (await Task.Run(() => ReadSecrets(iid)))?.Own : null;
                     if (Str(state["connection"]) is { } cid && StorageConnectionStore.All().FirstOrDefault(e => e.Id == cid) is { } e)
                         currentLocation = LocationOf(state, currentOwn, e);
                 }
@@ -418,7 +418,7 @@ namespace Typedown.Mobile
                 dialog.IsPrimaryButtonEnabled = false;
                 try
                 {
-                    var entry = StorageConnectionStore.Get(chosen.Id) ?? throw new InvalidOperationException("the connection is gone");
+                    var entry = await StorageConnectionStore.GetAsync(chosen.Id) ?? throw new InvalidOperationException("the connection is gone");
                     var location = new StorageLocation(entry.Id, entry.Connection.Kind == StorageKind.S3 ? bucket.Text.Trim() : "", folder.Text);
                     if (entry.Connection.Kind == StorageKind.S3 && location.Bucket.Length == 0) { Say(F("storageMissing"), false, "missing"); return; }
                     (string, string)? phone = phoneCreds.IsChecked == true && phoneUser.Text.Trim().Length > 0 ? (phoneUser.Text.Trim(), phoneSecret.Password) : null;
@@ -444,11 +444,15 @@ namespace Typedown.Mobile
                     if (sameFolder && found != null && found == ownInbox)
                     {
                         // The same inbox: the phones' credentials kept as given, nothing else changes.
-                        var s = ReadSecrets(ownInbox);
-                        var own = (JsonObject)s.Own.DeepClone();
-                        own.Remove("phoneUser"); own.Remove("phoneSecret");
-                        if (phone is { } p) { own["phoneUser"] = p.Item1; own["phoneSecret"] = p.Item2; }
-                        WriteSecrets(ownInbox, s with { Own = own });
+                        // The credential locker off the window's thread.
+                        await Task.Run(() =>
+                        {
+                            var s = ReadSecrets(ownInbox);
+                            var own = (JsonObject)s.Own.DeepClone();
+                            own.Remove("phoneUser"); own.Remove("phoneSecret");
+                            if (phone is { } p) { own["phoneUser"] = p.Item1; own["phoneSecret"] = p.Item2; }
+                            WriteSecrets(ownInbox, s with { Own = own });
+                        });
                         saved = true;
                         dialog.Hide();
                         return;
@@ -463,7 +467,7 @@ namespace Typedown.Mobile
                         return;
                     }
                     await inboxLock.WaitAsync();
-                    try { await OpenOwnInboxAsync(location, entry.Connection, phone); }
+                    try { await Task.Run(() => OpenOwnInboxAsync(location, entry.Connection, phone)); }
                     finally { inboxLock.Release(); }
                     saved = true;
                     dialog.Hide();

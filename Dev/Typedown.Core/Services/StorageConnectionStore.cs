@@ -105,6 +105,20 @@ namespace Typedown.Core.Services
             return id;
         }
 
+        // The credential locker from a window: on the thread pool. Its calls can take seconds (2026-12-04, a test PC job 881: the
+        // window's thread blocked 3-4 s saving a connection; on hp, Windows closed the app as hung).
+
+        /// <summary><see cref="Get"/> off the caller's thread.</summary>
+        public static System.Threading.Tasks.Task<Entry> GetAsync(string id) => System.Threading.Tasks.Task.Run(() => Get(id));
+
+        /// <summary><see cref="Save"/> off the caller's thread (<see cref="Changed"/> is raised there: its handlers queue
+        /// their work onto their windows).</summary>
+        public static System.Threading.Tasks.Task<string> SaveAsync(string id, string name, StorageConnection connection) =>
+            System.Threading.Tasks.Task.Run(() => Save(id, name, connection));
+
+        /// <summary><see cref="Remove"/> off the caller's thread.</summary>
+        public static System.Threading.Tasks.Task RemoveAsync(string id) => System.Threading.Tasks.Task.Run(() => Remove(id));
+
         /// <summary>Forgotten here (the files on the storage are not touched).</summary>
         public static void Remove(string id)
         {

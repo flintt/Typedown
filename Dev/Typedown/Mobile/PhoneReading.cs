@@ -627,7 +627,8 @@ namespace Typedown.Mobile
         private static async Task<Inbox> EnsureInboxAsync()
         {
             await inboxLock.WaitAsync();
-            try { return await LoadInboxAsync(); }
+            // From the thread pool: the state file and the credential locker (which can take seconds) off the window's thread.
+            try { return await Task.Run(LoadInboxAsync); }
             finally { inboxLock.Release(); }
         }
 

@@ -138,6 +138,8 @@ internal static partial class Program
             await c.Call("test.edition.set", new { windowId, name = "phone.storageSecret", value = "secret:" + secret });
         }
         async Task<string> Result() => await EditionGet(c, windowId, "phone.storageResult");
+        // What the watchdog logged before this case is not this case's.
+        var watchdogBefore = LogLines("UI watchdog: the").Count;
         try
         {
             await c.Call("test.window.navigate", new { windowId, route = "Settings/CloudStorage" });
@@ -197,7 +199,7 @@ internal static partial class Program
             }
             notes.Add($"the slowest round trip: {slowest} ms");
             await Task.Delay(1500);
-            var blocked = LogLines("UI watchdog: the");
+            var blocked = LogLines("UI watchdog: the").Skip(watchdogBefore).ToList();
             notes.Add("watchdog: " + (blocked.Count == 0 ? "nothing logged" : string.Join(" | ", blocked.TakeLast(5))));
             Check(!blocked.Any(l => l.Contains("blocked")), "the UI watchdog saw no block");
         }

@@ -37,7 +37,7 @@ namespace Typedown.Core.Models.UploadConfigModels
 
         public static async Task<string> RunAsync(string connectionId, StorageKind kind, Func<HttpClient, StorageConnection, Task<string>> upload)
         {
-            var entry = StorageConnectionStore.Get(connectionId);
+            var entry = await StorageConnectionStore.GetAsync(connectionId);
             if (entry == null || entry.Connection.Kind != kind)
                 throw new InvalidOperationException(Locale.GetString("ImageUpload.Storage.Missing"));
             try
