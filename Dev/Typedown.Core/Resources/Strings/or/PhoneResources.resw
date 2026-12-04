@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ଏହି ଠିକଣାରେ ଫୋଲ୍ଡର୍ ମିଳିଲା ନାହିଁ। ଠିକଣା ଯାଞ୍ଚ କରନ୍ତୁ: ଏହା ସେୟାର୍ ହୋଇଥିବା ଫୋଲ୍ଡର୍‌ର ନାମ ଓ "/" ରେ ଶେଷ ହୁଏ କି (ଯେପରି https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ସର୍ଭରର ସାର୍ଟିଫିକେଟ୍ ଶୃଙ୍ଖଳ ଅସମ୍ପୂର୍ଣ୍ଣ: ଏହା ମଧ୍ୟବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବିନା ନିଜ ସାର୍ଟିଫିକେଟ୍ ପଠାଏ। ସର୍ଭରରେ ସମ୍ପୂର୍ଣ୍ଣ ଶୃଙ୍ଖଳ (ଯେପରି fullchain.pem) ଇନଷ୍ଟଲ୍ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>ସର୍ଭରର ସାର୍ଟିଫିକେଟ୍ ଅନ୍ୟ ନାମ ପାଇଁ। IP ଠିକଣା ଡୋମେନ୍ ନାମ ପାଇଁ ଦିଆଯାଇଥିବା ସାର୍ଟିଫିକେଟ୍ ସହ ମେଳ ଖାଏ ନାହିଁ: ସାର୍ଟିଫିକେଟ୍‌ର ନାମ ବ୍ୟବହାର କରନ୍ତୁ।</value>
+  </data>
 </root>

@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Бұлттық қойма</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Бұл мекенжайда қалта табылмады. Мекенжайды тексеріңіз: ол ортақ қалтаның атауымен және «/» таңбасымен аяқтала ма (мысалы, https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Сервердің сертификаттар тізбегі толық емес: ол өз сертификатын аралық сертификатсыз жібереді. Серверге толық тізбекті (мысалы, fullchain.pem) орнатып, қайталап көріңіз.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Сервердің сертификаты басқа атауға арналған. IP мекенжайы домен атауына берілген сертификатқа сәйкес келмейді: сертификаттағы атауды пайдаланыңыз.</value>
+  </data>
 </root>

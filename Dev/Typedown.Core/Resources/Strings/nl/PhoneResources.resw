@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Cloudopslag</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Op dit adres is geen map gevonden. Controleer het adres: eindigt het op de naam van de gedeelde map en "/" (bijvoorbeeld https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>De certificaatketen van de server is onvolledig: hij stuurt zijn certificaat zonder het tussencertificaat. Installeer de volledige keten op de server (bijvoorbeeld fullchain.pem) en probeer het opnieuw.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Het certificaat van de server is voor een andere naam. Een IP-adres past niet bij een certificaat voor een domeinnaam: gebruik de naam van het certificaat.</value>
+  </data>
 </root>

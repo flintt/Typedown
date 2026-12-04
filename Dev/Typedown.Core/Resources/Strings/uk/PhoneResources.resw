@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Хмарне сховище</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>За цією адресою папку не знайдено. Перевірте адресу: чи закінчується вона назвою спільної папки та «/» (наприклад, https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Ланцюжок сертифікатів сервера неповний: він надсилає свій сертифікат без проміжного. Установіть на сервері повний ланцюжок (наприклад, fullchain.pem) і спробуйте ще раз.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Сертифікат сервера видано для іншого імені. IP-адреса не збігається із сертифікатом, виданим для доменного імені: використовуйте ім’я із сертифіката.</value>
+  </data>
 </root>

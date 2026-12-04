@@ -547,7 +547,7 @@ namespace Typedown.Mobile
             add.Click += (_, _) => StartQr();
             cancelAdd.Click += (_, _) => { NewRun(); Quiet(); SetMode(AddMode.Idle, "idle"); };
             showQr.Click += async (_, _) => await ShowOwnQrAsync();
-            passphrase.KeyDown += async (_, e) => { if (e.Key == Windows.System.VirtualKey.Enter) { e.Handled = true; await ShowOwnQrAsync(); } };
+            passphrase.KeyDown += async (_, e) => { if (e.Key == global::Windows.System.VirtualKey.Enter) { e.Handled = true; await ShowOwnQrAsync(); } };
             newQr.Click += (_, _) => StartQr();
             useCode.Click += async (_, _) => await StartCodeAsync();
             useQr.Click += (_, _) => StartQr();
@@ -682,8 +682,8 @@ namespace Typedown.Mobile
                 };
                 nameBox.KeyDown += (_, e) =>
                 {
-                    if (e.Key == Windows.System.VirtualKey.Enter) { e.Handled = true; Save(); }
-                    else if (e.Key == Windows.System.VirtualKey.Escape) { e.Handled = true; Edit(false); }
+                    if (e.Key == global::Windows.System.VirtualKey.Enter) { e.Handled = true; Save(); }
+                    else if (e.Key == global::Windows.System.VirtualKey.Escape) { e.Handled = true; Edit(false); }
                 };
                 nameBox.LostFocus += (_, _) => Save();
                 remove.Click += async (_, _) =>

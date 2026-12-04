@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Αποθήκευση στο cloud</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Δεν βρέθηκε φάκελος σε αυτή τη διεύθυνση. Ελέγξτε τη διεύθυνση: τελειώνει με το όνομα του κοινόχρηστου φακέλου και «/» (για παράδειγμα https://nas:5006/share/);</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Η αλυσίδα πιστοποιητικών του διακομιστή είναι ελλιπής: στέλνει το πιστοποιητικό του χωρίς το ενδιάμεσο. Εγκαταστήστε την πλήρη αλυσίδα στον διακομιστή (π.χ. fullchain.pem) και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Το πιστοποιητικό του διακομιστή είναι για άλλο όνομα. Μια διεύθυνση IP δεν ταιριάζει με πιστοποιητικό για όνομα τομέα: χρησιμοποιήστε το όνομα του πιστοποιητικού.</value>
+  </data>
 </root>

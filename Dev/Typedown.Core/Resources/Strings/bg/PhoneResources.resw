@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Облачно хранилище</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>На този адрес не е намерена папка. Проверете адреса: завършва ли с името на споделената папка и „/“ (например https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Веригата от сертификати на сървъра е непълна: той изпраща сертификата си без междинния. Инсталирайте пълната верига на сървъра (например fullchain.pem) и опитайте отново.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Сертификатът на сървъра е за друго име. IP адрес не съвпада със сертификат, издаден за име на домейн: използвайте името от сертификата.</value>
+  </data>
 </root>

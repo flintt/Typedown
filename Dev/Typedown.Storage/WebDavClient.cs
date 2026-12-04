@@ -136,6 +136,8 @@ public sealed class WebDavClient : StorageClient
             if (status == HttpStatusCode.MethodNotAllowed) break;
             // The level above is missing (409; some servers say 404 or 403).
             if (status is HttpStatusCode.Conflict or HttpStatusCode.NotFound or HttpStatusCode.Forbidden && level > 1) { level--; continue; }
+            // The top level's parent is the address itself: not there (a shared folder's name missing from it, say).
+            if (status is HttpStatusCode.Conflict or HttpStatusCode.NotFound) throw BaseNotFound((int)status);
             throw Failure(status, "making the folder " + string.Join('/', parts[..level]));
         }
         for (level++; level <= parts.Length; level++)
@@ -163,8 +165,16 @@ public sealed class WebDavClient : StorageClient
         using var request = Request(Propfind, StorageConnection.NormalizeFolder(folder), new StringContent(PropfindBody, Encoding.UTF8, "application/xml"));
         request.Headers.Add("Depth", "0");
         using var response = await SendAsync(request, ct);
+        if (response.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.Conflict && folder.Length == 0 && Connection.Folder.Length == 0) throw BaseNotFound((int)response.StatusCode);
         if ((int)response.StatusCode != 207) throw Failure(response.StatusCode, "looking at " + Connection.Url);
     }
+
+    /// <summary>The address itself answers 404: <see cref="StorageError.NotFound"/> with the detail "base", which the
+    /// reader is told as "check the address" (2026-12-04: a Synology NAS's https://nas:5006/share without the shared
+    /// folder's "/" answered 404 to a GET; every collection request here ends in "/", and one that still finds nothing
+    /// says so).</summary>
+    StorageException BaseNotFound(int status) =>
+        new(StorageError.NotFound, $"the address {Connection.Url} was not found ({status})", status, "base");
 
     public override async Task<bool> EnsureFolder(string folder, CancellationToken ct = default)
     {
@@ -176,6 +186,7 @@ public sealed class WebDavClient : StorageClient
             if ((int)response.StatusCode == 207) return false;
             if (response.StatusCode is not (HttpStatusCode.NotFound or HttpStatusCode.Conflict))
                 throw Failure(response.StatusCode, "looking for the folder " + Shown(StorageConnection.NormalizeFolder(folder)));
+            if (StorageConnection.NormalizeFolder(Connection.Folder + folder).Length == 0) throw BaseNotFound((int)response.StatusCode);
         }
         return await CreateFolder(folder, ct);
     }

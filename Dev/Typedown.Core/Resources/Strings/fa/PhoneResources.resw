@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>فضای ذخیره‌سازی ابری</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>در این نشانی پوشه‌ای پیدا نشد. نشانی را بررسی کنید: آیا با نام پوشهٔ اشتراکی و «/» تمام می‌شود (مثلاً https://nas:5006/share/)؟</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>زنجیرهٔ گواهی سرور ناقص است: گواهی خود را بدون گواهی میانی می‌فرستد. زنجیرهٔ کامل را روی سرور نصب کنید (مثلاً fullchain.pem) و دوباره امتحان کنید.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>گواهی سرور برای نام دیگری است. نشانی IP با گواهی صادرشده برای نام دامنه جور نیست: از نامی که در گواهی آمده استفاده کنید.</value>
+  </data>
 </root>

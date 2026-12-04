@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Ամպային պահոց</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Այս հասցեում թղթապանակ չի գտնվել։ Ստուգեք հասցեն. արդյո՞ք այն ավարտվում է ընդհանուր թղթապանակի անունով և «/»-ով (օր.՝ https://nas:5006/share/)։</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Սերվերի վկայականների շղթան թերի է. այն ուղարկում է իր վկայականն առանց միջանկյալի։ Սերվերում տեղադրեք ամբողջական շղթան (օր.՝ fullchain.pem) և նորից փորձեք։</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Սերվերի վկայականը այլ անվան համար է։ IP հասցեն չի համապատասխանում տիրույթի անվան համար տրված վկայականին. օգտագործեք վկայականի անունը։</value>
+  </data>
 </root>

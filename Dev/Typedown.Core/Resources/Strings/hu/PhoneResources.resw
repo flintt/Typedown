@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Felhőtárhely</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Ezen a címen nem található mappa. Ellenőrizze a címet: a megosztott mappa nevével és „/” jellel végződik (például https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>A kiszolgáló tanúsítványlánca hiányos: a saját tanúsítványát a köztes tanúsítvány nélkül küldi. Telepítse a teljes láncot a kiszolgálóra (például fullchain.pem), majd próbálja újra.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>A kiszolgáló tanúsítványa más névre szól. Egy IP-cím nem egyezik a tartománynévre kiállított tanúsítvánnyal: használja a tanúsítványban szereplő nevet.</value>
+  </data>
 </root>

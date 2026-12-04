@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>التخزين السحابي</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>لم يُعثر على مجلد في هذا العنوان. تحقق من العنوان: هل ينتهي باسم المجلد المشترك و"/" (مثل https://nas:5006/share/)؟</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>سلسلة شهادات الخادم غير مكتملة: يرسل شهادته دون الشهادة الوسيطة. ثبّت السلسلة الكاملة على الخادم (مثل fullchain.pem) ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>شهادة الخادم صادرة لاسم آخر. عنوان IP لا يطابق شهادة صادرة لاسم نطاق: استخدم الاسم الوارد في الشهادة.</value>
+  </data>
 </root>

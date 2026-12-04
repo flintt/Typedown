@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>אחסון בענן</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>לא נמצאה תיקייה בכתובת הזו. בדקו את הכתובת: האם היא מסתיימת בשם התיקייה המשותפת וב-"/" (למשל https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>שרשרת האישורים של השרת חסרה: הוא שולח את האישור שלו בלי אישור הביניים. התקינו בשרת את השרשרת המלאה (למשל fullchain.pem) ונסו שוב.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>האישור של השרת שייך לשם אחר. כתובת IP לא מתאימה לאישור שהונפק לשם דומיין: השתמשו בשם שבאישור.</value>
+  </data>
 </root>

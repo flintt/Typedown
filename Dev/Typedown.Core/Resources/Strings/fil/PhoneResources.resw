@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Cloud storage</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Walang nakitang folder sa address na ito. Suriin ang address: nagtatapos ba ito sa pangalan ng shared folder at “/” (halimbawa https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Kulang ang certificate chain ng server: ipinapadala nito ang certificate nito nang walang intermediate certificate. I-install ang buong chain sa server (halimbawa fullchain.pem), saka subukan ulit.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Para sa ibang pangalan ang certificate ng server. Hindi tugma ang IP address sa certificate na ibinigay para sa domain name: gamitin ang pangalang nasa certificate.</value>
+  </data>
 </root>

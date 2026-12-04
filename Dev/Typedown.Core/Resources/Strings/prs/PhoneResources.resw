@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>فضای ذخیره‌سازی ابری</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>در این آدرس پوشه‌ای پیدا نشد. آدرس را بررسی کنید: آیا با نام پوشهٔ مشترک و «/» تمام می‌شود (مثلاً https://nas:5006/share/)؟</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>زنجیرهٔ تصدیق‌نامهٔ سرور ناقص است: تصدیق‌نامهٔ خود را بدون تصدیق‌نامهٔ میانی می‌فرستد. زنجیرهٔ کامل را روی سرور نصب کنید (مثلاً fullchain.pem) و دوباره امتحان کنید.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>تصدیق‌نامهٔ سرور برای نام دیگری است. آدرس IP با تصدیق‌نامهٔ صادرشده برای نام دامنه مطابقت ندارد: از نام درج‌شده در تصدیق‌نامه استفاده کنید.</value>
+  </data>
 </root>

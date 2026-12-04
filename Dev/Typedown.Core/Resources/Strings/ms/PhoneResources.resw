@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Storan awan</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Folder tidak ditemui di alamat ini. Semak alamat: adakah ia berakhir dengan nama folder kongsi dan “/” (contohnya https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Rantaian sijil pelayan tidak lengkap: ia menghantar sijilnya tanpa sijil perantaraan. Pasang rantaian penuh pada pelayan (contohnya fullchain.pem), kemudian cuba lagi.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Sijil pelayan adalah untuk nama lain. Alamat IP tidak sepadan dengan sijil yang dikeluarkan untuk nama domain: gunakan nama dalam sijil.</value>
+  </data>
 </root>

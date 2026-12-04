@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Lưu trữ đám mây</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Không tìm thấy thư mục tại địa chỉ này. Hãy kiểm tra địa chỉ: có kết thúc bằng tên thư mục chia sẻ và “/” không (ví dụ https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Chuỗi chứng chỉ của máy chủ không đầy đủ: máy chủ chỉ gửi chứng chỉ của mình mà không có chứng chỉ trung gian. Hãy cài đầy đủ chuỗi trên máy chủ (ví dụ fullchain.pem) rồi thử lại.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Chứng chỉ của máy chủ dành cho tên khác. Địa chỉ IP không khớp với chứng chỉ cấp cho tên miền: hãy dùng tên ghi trong chứng chỉ.</value>
+  </data>
 </root>

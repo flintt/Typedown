@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Stockage cloud</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Aucun dossier à cette adresse. Vérifiez l’adresse : se termine-t-elle par le nom du dossier partagé et « / » (par exemple https://nas:5006/share/) ?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>La chaîne de certificats du serveur est incomplète : il envoie son certificat sans le certificat intermédiaire. Installez la chaîne complète sur le serveur (par exemple fullchain.pem), puis réessayez.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Le certificat du serveur est pour un autre nom. Une adresse IP ne correspond pas à un certificat délivré pour un nom de domaine : utilisez le nom du certificat.</value>
+  </data>
 </root>

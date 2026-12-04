@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Stóras scamaill</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Níor aimsíodh fillteán ag an seoladh seo. Seiceáil an seoladh: an gcríochnaíonn sé le hainm an fhillteáin chomhroinnte agus “/” (mar shampla https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Tá slabhra teastas an fhreastalaí neamhiomlán: seolann sé a theastas gan an teastas idirmheánach. Suiteáil an slabhra iomlán ar an bhfreastalaí (mar shampla fullchain.pem) agus bain triail eile as.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Is d’ainm eile teastas an fhreastalaí. Ní mheaitseálann seoladh IP teastas a eisíodh d’ainm fearainn: úsáid an t-ainm atá sa teastas.</value>
+  </data>
 </root>

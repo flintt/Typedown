@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Hodeiko biltegiratzea</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Ez da karpetarik aurkitu helbide honetan. Egiaztatu helbidea: partekatutako karpetaren izenarekin eta "/" ikurrarekin amaitzen da (adibidez https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Zerbitzariaren ziurtagiri-katea osatu gabe dago: bere ziurtagiria bitarteko ziurtagiririk gabe bidaltzen du. Instalatu kate osoa zerbitzarian (adibidez fullchain.pem) eta saiatu berriro.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Zerbitzariaren ziurtagiria beste izen baterako da. IP helbide bat ez dator bat domeinu-izen baterako ziurtagiriarekin: erabili ziurtagiriko izena.</value>
+  </data>
 </root>

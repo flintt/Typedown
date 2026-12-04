@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Shramba v oblaku</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Na tem naslovu ni mape. Preverite naslov: ali se konča z imenom skupne mape in »/« (na primer https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Veriga potrdil strežnika je nepopolna: pošilja svoje potrdilo brez vmesnega potrdila. Na strežnik namestite celotno verigo (na primer fullchain.pem) in poskusite znova.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Potrdilo strežnika je za drugo ime. Naslov IP se ne ujema s potrdilom, izdanim za ime domene: uporabite ime iz potrdila.</value>
+  </data>
 </root>

@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Bulut depolama</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Bu adreste klasör bulunamadı. Adresi kontrol edin: paylaşılan klasörün adı ve "/" ile mi bitiyor (örneğin https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Sunucunun sertifika zinciri eksik: sertifikasını ara sertifika olmadan gönderiyor. Sunucuya tam zinciri (örneğin fullchain.pem) kurup yeniden deneyin.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Sunucunun sertifikası başka bir ad için. IP adresi, alan adı için verilmiş bir sertifikayla eşleşmez: sertifikadaki adı kullanın.</value>
+  </data>
 </root>

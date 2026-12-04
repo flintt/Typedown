@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Magazyn w chmurze</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Pod tym adresem nie znaleziono folderu. Sprawdź adres: czy kończy się nazwą folderu udostępnionego i „/” (np. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Łańcuch certyfikatów serwera jest niepełny: wysyła on swój certyfikat bez certyfikatu pośredniego. Zainstaluj na serwerze pełny łańcuch (np. fullchain.pem) i spróbuj ponownie.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Certyfikat serwera jest wystawiony na inną nazwę. Adres IP nie pasuje do certyfikatu wystawionego dla nazwy domeny: użyj nazwy z certyfikatu.</value>
+  </data>
 </root>

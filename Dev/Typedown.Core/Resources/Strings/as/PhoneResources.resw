@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>ক্লাউড ষ্ট'ৰেজ</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>এই ঠিকনাত ফ'ল্ডাৰ পোৱা নগ'ল। ঠিকনাটো পৰীক্ষা কৰক: ই শ্বেয়াৰ কৰা ফ'ল্ডাৰৰ নাম আৰু "/" ৰে শেষ হৈছেনে (যেনে https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ছাৰ্ভাৰৰ প্ৰমাণপত্ৰ শৃংখল অসম্পূৰ্ণ: ই মধ্যৱৰ্তী প্ৰমাণপত্ৰ নোহোৱাকৈ নিজৰ প্ৰমাণপত্ৰ পঠায়। ছাৰ্ভাৰত সম্পূৰ্ণ শৃংখল (যেনে fullchain.pem) ইনষ্টল কৰি আকৌ চেষ্টা কৰক।</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>ছাৰ্ভাৰৰ প্ৰমাণপত্ৰ আন এটা নামৰ বাবে। IP ঠিকনা ডমেইন নামৰ বাবে দিয়া প্ৰমাণপত্ৰৰ সৈতে নিমিলে: প্ৰমাণপত্ৰৰ নামটো ব্যৱহাৰ কৰক।</value>
+  </data>
 </root>

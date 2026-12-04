@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>云端存储</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>在这个地址找不到文件夹。请检查地址：结尾是不是共享文件夹的名字加“/”（例如 https://nas:5006/share/）？</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>服务器的证书链不完整：它只发送了自己的证书，没有中间证书。请在服务器上安装完整证书链（例如 fullchain.pem）后再试。</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>服务器的证书是给另一个名称的。IP 地址和为域名签发的证书对不上：请使用证书对应的域名。</value>
+  </data>
 </root>

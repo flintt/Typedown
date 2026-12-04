@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>ക്ലൗഡ് സംഭരണം</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ഈ വിലാസത്തിൽ ഫോൾഡർ കണ്ടെത്തിയില്ല. വിലാസം പരിശോധിക്കുക: പങ്കിട്ട ഫോൾഡറിന്റെ പേരും "/" ഉം കൊണ്ടാണോ അവസാനിക്കുന്നത് (ഉദാ. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>സെർവറിന്റെ സർട്ടിഫിക്കറ്റ് ശൃംഖല അപൂർണ്ണമാണ്: ഇടനില സർട്ടിഫിക്കറ്റില്ലാതെ സ്വന്തം സർട്ടിഫിക്കറ്റ് അയയ്‌ക്കുന്നു. സെർവറിൽ മുഴുവൻ ശൃംഖലയും (ഉദാ. fullchain.pem) ഇൻസ്റ്റാൾ ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>സെർവറിന്റെ സർട്ടിഫിക്കറ്റ് മറ്റൊരു പേരിനുള്ളതാണ്. IP വിലാസം ഡൊമെയ്ൻ നാമത്തിനുള്ള സർട്ടിഫിക്കറ്റുമായി പൊരുത്തപ്പെടില്ല: സർട്ടിഫിക്കറ്റിലെ പേര് ഉപയോഗിക്കുക.</value>
+  </data>
 </root>

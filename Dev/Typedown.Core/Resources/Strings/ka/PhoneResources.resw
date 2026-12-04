@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>ღრუბლოვანი საცავი</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ამ მისამართზე საქაღალდე ვერ მოიძებნა. შეამოწმეთ მისამართი: მთავრდება თუ არა გაზიარებული საქაღალდის სახელით და „/“-ით (მაგ. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>სერვერის სერტიფიკატების ჯაჭვი არასრულია: ის საკუთარ სერტიფიკატს შუალედურის გარეშე აგზავნის. დააყენეთ სერვერზე სრული ჯაჭვი (მაგ. fullchain.pem) და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>სერვერის სერტიფიკატი სხვა სახელისთვისაა. IP მისამართი არ ემთხვევა დომენის სახელზე გაცემულ სერტიფიკატს: გამოიყენეთ სერტიფიკატში მითითებული სახელი.</value>
+  </data>
 </root>

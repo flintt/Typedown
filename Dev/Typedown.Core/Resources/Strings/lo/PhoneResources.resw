@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>ບ່ອນເກັບຂໍ້ມູນຄລາວ</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ບໍ່ພົບໂຟນເດີຢູ່ທີ່ຢູ່ນີ້. ກວດສອບທີ່ຢູ່: ລົງທ້າຍດ້ວຍຊື່ໂຟນເດີທີ່ແບ່ງປັນ ແລະ "/" ບໍ (ເຊັ່ນ https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ລະບົບໃບຢັ້ງຢືນຂອງເຊີບເວີບໍ່ຄົບ: ມັນສົ່ງໃບຢັ້ງຢືນຂອງຕົນໂດຍບໍ່ມີໃບຢັ້ງຢືນກາງ. ຕິດຕັ້ງລະບົບໃບຢັ້ງຢືນເຕັມໃນເຊີບເວີ (ເຊັ່ນ fullchain.pem) ແລ້ວລອງໃໝ່.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>ໃບຢັ້ງຢືນຂອງເຊີບເວີແມ່ນສຳລັບຊື່ອື່ນ. ທີ່ຢູ່ IP ບໍ່ກົງກັບໃບຢັ້ງຢືນທີ່ອອກໃຫ້ຊື່ໂດເມນ: ໃຊ້ຊື່ທີ່ຢູ່ໃນໃບຢັ້ງຢືນ.</value>
+  </data>
 </root>

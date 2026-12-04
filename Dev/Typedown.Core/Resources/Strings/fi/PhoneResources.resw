@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Pilvitallennus</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Tästä osoitteesta ei löytynyt kansiota. Tarkista osoite: päättyykö se jaetun kansion nimeen ja merkkiin ”/” (esimerkiksi https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Palvelimen varmenneketju on puutteellinen: se lähettää varmenteensa ilman välivarmennetta. Asenna palvelimelle koko ketju (esimerkiksi fullchain.pem) ja yritä uudelleen.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Palvelimen varmenne on toiselle nimelle. IP-osoite ei vastaa verkkotunnukselle myönnettyä varmennetta: käytä varmenteen nimeä.</value>
+  </data>
 </root>

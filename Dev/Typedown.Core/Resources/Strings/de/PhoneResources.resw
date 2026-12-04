@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Cloudspeicher</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Unter dieser Adresse wurde kein Ordner gefunden. Prüfen Sie die Adresse: Endet sie mit dem Namen des freigegebenen Ordners und „/“ (zum Beispiel https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Die Zertifikatskette des Servers ist unvollständig: Er sendet sein Zertifikat ohne das Zwischenzertifikat. Installieren Sie die vollständige Kette auf dem Server (etwa fullchain.pem) und versuchen Sie es erneut.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Das Zertifikat des Servers gilt für einen anderen Namen. Eine IP-Adresse passt nicht zu einem für einen Domainnamen ausgestellten Zertifikat: Verwenden Sie den Namen, für den es gilt.</value>
+  </data>
 </root>

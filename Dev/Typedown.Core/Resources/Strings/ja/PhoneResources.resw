@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>クラウド ストレージ</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>このアドレスにフォルダーが見つかりません。アドレスを確認してください。末尾が共有フォルダー名と「/」になっていますか (例: https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>サーバーの証明書チェーンが不完全です。中間証明書を送らずに自分の証明書だけを送っています。サーバーに完全なチェーン (例: fullchain.pem) を設定してから、もう一度お試しください。</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>サーバーの証明書は別の名前用です。IP アドレスはドメイン名用に発行された証明書と一致しません。証明書の名前を使ってください。</value>
+  </data>
 </root>

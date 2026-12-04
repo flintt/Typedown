@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Stocare în cloud</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Nu s-a găsit niciun dosar la această adresă. Verifică adresa: se termină cu numele dosarului partajat și „/” (de exemplu https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Lanțul de certificate al serverului este incomplet: își trimite certificatul fără certificatul intermediar. Instalează lanțul complet pe server (de exemplu fullchain.pem), apoi încearcă din nou.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Certificatul serverului este pentru alt nume. O adresă IP nu se potrivește cu un certificat emis pentru un nume de domeniu: folosește numele din certificat.</value>
+  </data>
 </root>

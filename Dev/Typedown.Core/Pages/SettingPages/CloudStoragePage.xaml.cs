@@ -124,7 +124,7 @@ namespace Typedown.Core.Pages.SettingPages
     /// </summary>
     public static class CloudStorageEditor
     {
-        private static readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(30) };
+        private static readonly HttpClient http = StorageHttp.Create(TimeSpan.FromSeconds(30));
         private static string P(string key) => Locale.GetString(key, Locale.ResourceSource.PhoneResources) ?? key;
 
         /// <summary>The editor open now's secret box (a password box takes no automation value: the test host's hook sets it).</summary>
@@ -270,8 +270,13 @@ namespace Typedown.Core.Pages.SettingPages
         {
             StorageError.Unauthorized => P("storageUnauthorized"),
             StorageError.Forbidden => P("storageForbidden"),
+            // The address itself not found (a Synology share typed without its folder, 2026-12-04): check the address.
+            StorageError.NotFound when e.Detail == "base" => P("storageBaseNotFound"),
             StorageError.NotFound => P("storageNotFound"),
             StorageError.Unreachable => P("storageUnreachable"),
+            // The server sends its certificate without the intermediate one; or the name does not match (an IP address).
+            StorageError.Tls when e.Detail == "chain" => P("storageTlsChain"),
+            StorageError.Tls when e.Detail == "name" => P("storageTlsName"),
             StorageError.Tls => P("storageTls"),
             StorageError.InsecureAddress => P("storageInsecure"),
             StorageError.BadAddress => P("storageBadAddress"),

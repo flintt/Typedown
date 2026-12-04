@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Skylagring</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Fant ingen mappe på denne adressen. Sjekk adressen: slutter den med navnet på den delte mappen og «/» (for eksempel https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Serverens sertifikatkjede er ufullstendig: den sender sertifikatet sitt uten mellomsertifikatet. Installer hele kjeden på serveren (for eksempel fullchain.pem), og prøv igjen.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Serverens sertifikat er for et annet navn. En IP-adresse passer ikke med et sertifikat utstedt for et domenenavn: bruk navnet sertifikatet gjelder.</value>
+  </data>
 </root>

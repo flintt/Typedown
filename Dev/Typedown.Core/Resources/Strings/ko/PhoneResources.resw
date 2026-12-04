@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>클라우드 저장소</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>이 주소에서 폴더를 찾을 수 없습니다. 주소가 공유 폴더 이름과 "/"로 끝나는지 확인하세요(예: https://nas:5006/share/).</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>서버의 인증서 체인이 불완전합니다. 중간 인증서 없이 자신의 인증서만 보냅니다. 서버에 전체 체인(예: fullchain.pem)을 설치한 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>서버의 인증서가 다른 이름용입니다. IP 주소는 도메인 이름용 인증서와 일치하지 않습니다. 인증서의 이름을 사용하세요.</value>
+  </data>
 </root>

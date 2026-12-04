@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Archiviazione cloud</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Nessuna cartella a questo indirizzo. Controlla l'indirizzo: termina con il nome della cartella condivisa e «/» (ad esempio https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>La catena di certificati del server è incompleta: invia il proprio certificato senza quello intermedio. Installa la catena completa sul server (ad esempio fullchain.pem) e riprova.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Il certificato del server è per un altro nome. Un indirizzo IP non corrisponde a un certificato emesso per un nome di dominio: usa il nome del certificato.</value>
+  </data>
 </root>

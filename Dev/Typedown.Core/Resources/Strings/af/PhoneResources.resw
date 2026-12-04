@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Wolkberging</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Geen gids by hierdie adres gevind nie. Kontroleer die adres: eindig dit met die gedeelde gids se naam en “/” (byvoorbeeld https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Die bediener se sertifikaatketting is onvolledig: dit stuur sy sertifikaat sonder die tussensertifikaat. Installeer die volle ketting op die bediener (byvoorbeeld fullchain.pem) en probeer weer.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Die bediener se sertifikaat is vir ’n ander naam. ’n IP-adres pas nie by ’n sertifikaat vir ’n domeinnaam nie: gebruik die naam waarvoor die sertifikaat is.</value>
+  </data>
 </root>

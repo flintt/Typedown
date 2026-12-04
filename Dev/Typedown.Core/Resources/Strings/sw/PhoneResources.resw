@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Hifadhi ya wingu</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Hakuna folda iliyopatikana kwenye anwani hii. Kagua anwani: je, inaishia kwa jina la folda iliyoshirikiwa na “/” (kwa mfano https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Mnyororo wa vyeti vya seva haujakamilika: inatuma cheti chake bila cheti cha kati. Sakinisha mnyororo kamili kwenye seva (kwa mfano fullchain.pem), kisha ujaribu tena.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Cheti cha seva ni cha jina jingine. Anwani ya IP hailingani na cheti kilichotolewa kwa jina la kikoa: tumia jina lililo kwenye cheti.</value>
+  </data>
 </root>

@@ -155,4 +155,24 @@ public sealed class GentleStorageTests
         Assert.AreEqual(modules * 3, width);
         Assert.AreEqual(0, (modules - 8 - 21) % 4, "a QR code's side is 21 + 4n modules, and 8 of quiet zone");
     }
+
+    [TestMethod]
+    public async Task AnAddressThatIsNotThereIsToldAsSuch()
+    {
+        // A Synology share typed without its folder (2026-12-04): the address itself answers 404.
+        var fake = new FakeDav(_ => new HttpResponseMessage(HttpStatusCode.NotFound));
+        var client = StorageClient.Create(new HttpClient(fake), Dav("nas.example", ""));
+        var e = await Assert.ThrowsExceptionAsync<StorageException>(() => client.Test());
+        Assert.AreEqual(StorageError.NotFound, e.Kind);
+        Assert.AreEqual("base", e.Detail, e.Message);
+        // Every request went to a collection's address with its "/".
+        Assert.IsTrue(fake.Seen.All(s => s.EndsWith("/")), string.Join(", ", fake.Seen));
+        // Under a folder: its top level's MKCOL meets 409 (the address's own folder missing): the same.
+        fake = new FakeDav(r => new HttpResponseMessage(r.Method.Method == "MKCOL" ? HttpStatusCode.Conflict : HttpStatusCode.NotFound));
+        client = StorageClient.Create(new HttpClient(fake), Dav("nas2.example", "Typeleaf Inbox/"));
+        e = await Assert.ThrowsExceptionAsync<StorageException>(() => client.Test());
+        Assert.AreEqual("base", e.Detail, e.Message);
+        e = await Assert.ThrowsExceptionAsync<StorageException>(() => StorageClient.TestAccount(new HttpClient(new FakeDav(_ => new HttpResponseMessage(HttpStatusCode.NotFound))), Dav("nas3.example", "")));
+        Assert.AreEqual("base", e.Detail, e.Message);
+    }
 }

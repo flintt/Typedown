@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Skýjageymsla</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Engin mappa fannst á þessu vistfangi. Athugaðu vistfangið: endar það á heiti sameiginlegu möppunnar og „/“ (t.d. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Skilríkjakeðja þjónsins er ófullgerð: hann sendir skilríki sín án milliskilríkisins. Settu alla keðjuna upp á þjóninum (t.d. fullchain.pem) og reyndu aftur.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Skilríki þjónsins eru fyrir annað heiti. IP-tala passar ekki við skilríki fyrir lén: notaðu heitið sem skilríkin eru fyrir.</value>
+  </data>
 </root>

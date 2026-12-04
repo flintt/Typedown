@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Складиште во облак</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>На оваа адреса не е пронајдена папка. Проверете ја адресата: дали завршува со името на споделената папка и „/“ (на пр. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Синџирот на сертификати на серверот е нецелосен: го испраќа својот сертификат без посредничкиот. Инсталирајте го целиот синџир на серверот (на пр. fullchain.pem) и обидете се повторно.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Сертификатот на серверот е за друго име. IP-адреса не се совпаѓа со сертификат издаден за име на домен: користете го името од сертификатот.</value>
+  </data>
 </root>

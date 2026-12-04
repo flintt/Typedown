@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Debesų saugykla</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Šiuo adresu aplankas nerastas. Patikrinkite adresą: ar jis baigiasi bendrinamo aplanko pavadinimu ir „/“ (pvz., https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Serverio sertifikatų grandinė nepilna: jis siunčia savo sertifikatą be tarpinio. Įdiekite serveryje visą grandinę (pvz., fullchain.pem) ir bandykite dar kartą.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Serverio sertifikatas skirtas kitam pavadinimui. IP adresas neatitinka sertifikato, išduoto domeno vardui: naudokite sertifikate nurodytą pavadinimą.</value>
+  </data>
 </root>

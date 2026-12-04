@@ -281,7 +281,9 @@ public abstract class StorageClient
         try { return await Http.SendAsync(request, HttpCompletionOption.ResponseContentRead, ct); }
         catch (HttpRequestException ex) when (Find<AuthenticationException>(ex) != null)
         {
-            throw new StorageException(StorageError.Tls, "the server's certificate was not accepted: " + Find<AuthenticationException>(ex)!.Message, 0, null, ex);
+            // Detail: what was wrong with it (StorageHttp): "chain" (no intermediate certificate sent), "name", ...
+            var fault = StorageHttp.CertificateFault(request.RequestUri?.IdnHost ?? "");
+            throw new StorageException(StorageError.Tls, "the server's certificate was not accepted" + (fault != null ? $" ({fault})" : "") + ": " + Find<AuthenticationException>(ex)!.Message, 0, fault, ex);
         }
         catch (HttpRequestException ex)
         {
@@ -356,4 +358,35 @@ public static class PlainHttp
         }
         return true;
     }
+}
+
+/// <summary>
+/// The HTTP client storage uses: certificates checked as always (nothing is let through that Windows would refuse), but
+/// what was wrong with one is kept per server, so a failed handshake can say why - a chain the server sent without its
+/// intermediate certificate (2026-12-04: a Synology NAS serving its *.mingdan.uk certificate alone), a name that does not
+/// match (an IP address against a certificate for a name), or another fault (expired, self-signed).
+/// </summary>
+public static class StorageHttp
+{
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> certificateFaults = new(StringComparer.OrdinalIgnoreCase);
+
+    public static HttpClient Create(TimeSpan timeout)
+    {
+        var handler = new SocketsHttpHandler();
+        handler.SslOptions.RemoteCertificateValidationCallback = (sender, certificate, chain, errors) =>
+        {
+            var host = (sender as System.Net.Security.SslStream)?.TargetHostName ?? "";
+            if (errors == System.Net.Security.SslPolicyErrors.None) { certificateFaults.TryRemove(host, out _); return true; }
+            certificateFaults[host] = (errors & System.Net.Security.SslPolicyErrors.RemoteCertificateNameMismatch) != 0 ? "name"
+                : chain?.ChainStatus.Any(s => s.Status == System.Security.Cryptography.X509Certificates.X509ChainStatusFlags.PartialChain) == true ? "chain"
+                : chain?.ChainStatus.Any(s => s.Status is System.Security.Cryptography.X509Certificates.X509ChainStatusFlags.NotTimeValid) == true ? "expired"
+                : "untrusted";
+            return false;
+        };
+        return new HttpClient(handler) { Timeout = timeout };
+    }
+
+    /// <summary>What was wrong with the host's certificate at the last handshake that failed: name, chain, expired,
+    /// untrusted; null when nothing was seen (another client, or the handshake failed before the certificate).</summary>
+    public static string? CertificateFault(string host) => certificateFaults.TryGetValue(host, out var f) ? f : null;
 }

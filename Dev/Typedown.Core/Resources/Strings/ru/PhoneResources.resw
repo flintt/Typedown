@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Облачное хранилище</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>По этому адресу папка не найдена. Проверьте адрес: заканчивается ли он именем общей папки и «/» (например, https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Цепочка сертификатов сервера неполная: он отправляет свой сертификат без промежуточного. Установите на сервере полную цепочку (например, fullchain.pem) и повторите попытку.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Сертификат сервера выдан для другого имени. IP-адрес не совпадает с сертификатом, выданным для доменного имени: используйте имя, указанное в сертификате.</value>
+  </data>
 </root>

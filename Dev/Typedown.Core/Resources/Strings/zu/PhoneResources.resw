@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Isitoreji samafu</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Ayikho ifolda etholakele kuleli kheli. Hlola ikheli: ingabe liphela ngegama lefolda eyabelwe kanye no-“/” (isibonelo https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Uchungechunge lwezitifiketi zeseva aluphelele: ithumela isitifiketi sayo ngaphandle kwesitifiketi esiphakathi. Faka uchungechunge oluphelele kuseva (isibonelo fullchain.pem), bese uzama futhi.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Isitifiketi seseva singesinye igama. Ikheli le-IP alihambisani nesitifiketi esikhishelwe igama lesizinda: sebenzisa igama elikusitifiketi.</value>
+  </data>
 </root>

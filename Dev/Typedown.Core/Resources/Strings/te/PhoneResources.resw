@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>క్లౌడ్ నిల్వ</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ఈ చిరునామాలో ఫోల్డర్ కనబడలేదు. చిరునామా తనిఖీ చేయండి: అది షేర్ చేసిన ఫోల్డర్ పేరు, "/"తో ముగుస్తుందా (ఉదా. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>సర్వర్ సర్టిఫికెట్ గొలుసు అసంపూర్ణం: ఇది మధ్యంతర సర్టిఫికెట్ లేకుండా తన సర్టిఫికెట్‌ను పంపుతుంది. సర్వర్‌లో పూర్తి గొలుసు (ఉదా. fullchain.pem) ఇన్‌స్టాల్ చేసి మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>సర్వర్ సర్టిఫికెట్ వేరే పేరుకు చెందినది. IP చిరునామా డొమైన్ పేరుకు జారీ చేసిన సర్టిఫికెట్‌తో సరిపోలదు: సర్టిఫికెట్‌లోని పేరు ఉపయోగించండి.</value>
+  </data>
 </root>

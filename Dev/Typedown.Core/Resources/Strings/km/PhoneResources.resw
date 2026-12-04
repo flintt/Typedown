@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>ទំហំផ្ទុកលើពពក</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>រកមិនឃើញថតនៅអាសយដ្ឋាននេះទេ។ សូមពិនិត្យអាសយដ្ឋាន៖ តើវាបញ្ចប់ដោយឈ្មោះថតដែលបានចែករំលែក និង "/" ឬទេ (ឧ. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ខ្សែវិញ្ញាបនបត្ររបស់ម៉ាស៊ីនមេមិនពេញលេញ៖ វាផ្ញើវិញ្ញាបនបត្ររបស់ខ្លួនដោយគ្មានវិញ្ញាបនបត្រកណ្ដាល។ សូមដំឡើងខ្សែពេញលេញនៅលើម៉ាស៊ីនមេ (ឧ. fullchain.pem) ហើយព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>វិញ្ញាបនបត្ររបស់ម៉ាស៊ីនមេគឺសម្រាប់ឈ្មោះផ្សេង។ អាសយដ្ឋាន IP មិនត្រូវនឹងវិញ្ញាបនបត្រដែលចេញសម្រាប់ឈ្មោះដែនទេ៖ សូមប្រើឈ្មោះក្នុងវិញ្ញាបនបត្រ។</value>
+  </data>
 </root>

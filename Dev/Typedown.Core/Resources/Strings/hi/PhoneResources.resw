@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>क्लाउड स्टोरेज</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>इस पते पर कोई फ़ोल्डर नहीं मिला। पता जाँचें: क्या यह साझा फ़ोल्डर के नाम और "/" पर ख़त्म होता है (जैसे https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>सर्वर की प्रमाणपत्र शृंखला अधूरी है: यह मध्यवर्ती प्रमाणपत्र के बिना अपना प्रमाणपत्र भेजता है। सर्वर पर पूरी शृंखला (जैसे fullchain.pem) इंस्टॉल करें, फिर से प्रयास करें।</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>सर्वर का प्रमाणपत्र किसी दूसरे नाम के लिए है। IP पता डोमेन नाम के लिए जारी प्रमाणपत्र से मेल नहीं खाता: प्रमाणपत्र वाला नाम इस्तेमाल करें।</value>
+  </data>
 </root>

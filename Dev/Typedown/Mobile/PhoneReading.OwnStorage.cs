@@ -34,7 +34,7 @@ namespace Typedown.Mobile
     /// </summary>
     internal static partial class PhoneReading
     {
-        private static readonly HttpClient storageHttp = new() { Timeout = TimeSpan.FromSeconds(60) };
+        private static readonly HttpClient storageHttp = StorageHttp.Create(TimeSpan.FromSeconds(60));
 
         /// <param name="Phone">Other credentials for the phones (recommended), or null: the PC's own go in the QR code.</param>
         private sealed record OwnInbox(StorageInbox Store, string ConnectionId, StorageConnection Connection, (string User, string Secret)? Phone);

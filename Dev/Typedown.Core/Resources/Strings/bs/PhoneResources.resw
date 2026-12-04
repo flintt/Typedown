@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Pohrana u oblaku</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Na ovoj adresi nije pronađen folder. Provjerite adresu: završava li nazivom dijeljenog foldera i „/“ (npr. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Lanac certifikata servera je nepotpun: šalje svoj certifikat bez posredničkog. Instalirajte cijeli lanac na server (npr. fullchain.pem) i pokušajte ponovo.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Certifikat servera je za drugo ime. IP adresa se ne poklapa s certifikatom izdatim za naziv domene: koristite ime iz certifikata.</value>
+  </data>
 </root>

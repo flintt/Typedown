@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Cloudlager</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Der blev ikke fundet nogen mappe på denne adresse. Tjek adressen: slutter den med den delte mappes navn og "/" (f.eks. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Serverens certifikatkæde er ufuldstændig: den sender sit certifikat uden mellemcertifikatet. Installer hele kæden på serveren (f.eks. fullchain.pem), og prøv igen.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Serverens certifikat er til et andet navn. En IP-adresse passer ikke til et certifikat udstedt til et domænenavn: brug navnet i certifikatet.</value>
+  </data>
 </root>

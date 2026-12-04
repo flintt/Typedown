@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>ਕਲਾਊਡ ਸਟੋਰੇਜ</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ਇਸ ਪਤੇ 'ਤੇ ਫੋਲਡਰ ਨਹੀਂ ਮਿਲਿਆ। ਪਤਾ ਜਾਂਚੋ: ਕੀ ਇਹ ਸਾਂਝੇ ਫੋਲਡਰ ਦੇ ਨਾਂ ਅਤੇ "/" ਨਾਲ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ (ਜਿਵੇਂ https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ਸਰਵਰ ਦੀ ਸਰਟੀਫ਼ਿਕੇਟ ਲੜੀ ਅਧੂਰੀ ਹੈ: ਇਹ ਵਿਚਕਾਰਲੇ ਸਰਟੀਫ਼ਿਕੇਟ ਬਿਨਾਂ ਆਪਣਾ ਸਰਟੀਫ਼ਿਕੇਟ ਭੇਜਦਾ ਹੈ। ਸਰਵਰ 'ਤੇ ਪੂਰੀ ਲੜੀ (ਜਿਵੇਂ fullchain.pem) ਇੰਸਟਾਲ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>ਸਰਵਰ ਦਾ ਸਰਟੀਫ਼ਿਕੇਟ ਕਿਸੇ ਹੋਰ ਨਾਂ ਲਈ ਹੈ। IP ਪਤਾ ਡੋਮੇਨ ਨਾਂ ਲਈ ਜਾਰੀ ਸਰਟੀਫ਼ਿਕੇਟ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ: ਸਰਟੀਫ਼ਿਕੇਟ ਵਾਲਾ ਨਾਂ ਵਰਤੋ।</value>
+  </data>
 </root>

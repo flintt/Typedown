@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Mākoņkrātuve</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Šajā adresē mape netika atrasta. Pārbaudiet adresi: vai tā beidzas ar koplietotās mapes nosaukumu un “/” (piemēram, https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Servera sertifikātu ķēde ir nepilnīga: tas sūta savu sertifikātu bez starpsertifikāta. Instalējiet serverī pilnu ķēdi (piemēram, fullchain.pem) un mēģiniet vēlreiz.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Servera sertifikāts ir citam nosaukumam. IP adrese neatbilst sertifikātam, kas izdots domēna nosaukumam: izmantojiet sertifikātā norādīto nosaukumu.</value>
+  </data>
 </root>

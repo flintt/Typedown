@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Almacenamiento en la nube</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>No se encontró la carpeta en esta dirección. Revisa la dirección: ¿termina con el nombre de la carpeta compartida y «/» (por ejemplo https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>La cadena de certificados del servidor está incompleta: envía su certificado sin el certificado intermedio. Instala la cadena completa en el servidor (por ejemplo fullchain.pem) y vuelve a intentarlo.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>El certificado del servidor es para otro nombre. Una dirección IP no coincide con un certificado emitido para un nombre de dominio: usa el nombre del certificado.</value>
+  </data>
 </root>

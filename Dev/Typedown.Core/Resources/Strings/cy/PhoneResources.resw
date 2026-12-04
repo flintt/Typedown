@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Storfa cwmwl</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Ni chafwyd ffolder yn y cyfeiriad hwn. Gwiriwch y cyfeiriad: ydy e’n gorffen gydag enw’r ffolder a rennir a “/” (er enghraifft https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Mae cadwyn tystysgrifau’r gweinydd yn anghyflawn: mae’n anfon ei dystysgrif heb y dystysgrif ganolraddol. Gosodwch y gadwyn lawn ar y gweinydd (er enghraifft fullchain.pem) a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Mae tystysgrif y gweinydd ar gyfer enw arall. Nid yw cyfeiriad IP yn cyfateb i dystysgrif ar gyfer enw parth: defnyddiwch yr enw sydd ar y dystysgrif.</value>
+  </data>
 </root>

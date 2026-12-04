@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>क्लाउड स्टोरेज</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>या पत्त्यावर फोल्डर सापडले नाही. पत्ता तपासा: तो शेअर केलेल्या फोल्डरच्या नावाने आणि "/" ने संपतो का (उदा. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>सर्व्हरची प्रमाणपत्र साखळी अपूर्ण आहे: तो मध्यवर्ती प्रमाणपत्राशिवाय स्वतःचे प्रमाणपत्र पाठवतो. सर्व्हरवर पूर्ण साखळी (उदा. fullchain.pem) इन्स्टॉल करून पुन्हा प्रयत्न करा.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>सर्व्हरचे प्रमाणपत्र दुसऱ्या नावासाठी आहे. IP पत्ता डोमेन नावासाठीच्या प्रमाणपत्राशी जुळत नाही: प्रमाणपत्रातील नाव वापरा.</value>
+  </data>
 </root>

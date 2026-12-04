@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>ক্লাউড স্টোরেজ</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>এই ঠিকানায় কোনো ফোল্ডার পাওয়া যায়নি। ঠিকানা পরীক্ষা করুন: এটি কি শেয়ার করা ফোল্ডারের নাম ও "/" দিয়ে শেষ হয় (যেমন https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>সার্ভারের সার্টিফিকেট চেইন অসম্পূর্ণ: এটি মধ্যবর্তী সার্টিফিকেট ছাড়া নিজের সার্টিফিকেট পাঠায়। সার্ভারে সম্পূর্ণ চেইন (যেমন fullchain.pem) ইনস্টল করে আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>সার্ভারের সার্টিফিকেট অন্য নামের জন্য। IP ঠিকানা ডোমেইন নামের সার্টিফিকেটের সঙ্গে মেলে না: সার্টিফিকেটের নামটি ব্যবহার করুন।</value>
+  </data>
 </root>

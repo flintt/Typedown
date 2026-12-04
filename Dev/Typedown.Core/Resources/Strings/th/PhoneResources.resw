@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>ที่เก็บข้อมูลบนคลาวด์</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ไม่พบโฟลเดอร์ที่ที่อยู่นี้ ตรวจสอบที่อยู่: ลงท้ายด้วยชื่อโฟลเดอร์ที่แชร์และ “/” หรือไม่ (เช่น https://nas:5006/share/)</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ห่วงโซ่ใบรับรองของเซิร์ฟเวอร์ไม่สมบูรณ์: เซิร์ฟเวอร์ส่งใบรับรองของตัวเองโดยไม่มีใบรับรองระดับกลาง ติดตั้งห่วงโซ่ทั้งหมดบนเซิร์ฟเวอร์ (เช่น fullchain.pem) แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>ใบรับรองของเซิร์ฟเวอร์ออกให้ชื่ออื่น ที่อยู่ IP ไม่ตรงกับใบรับรองที่ออกให้ชื่อโดเมน: ใช้ชื่อที่อยู่ในใบรับรอง</value>
+  </data>
 </root>

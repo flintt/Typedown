@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>雲端儲存空間</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>在這個位址找不到資料夾。請檢查位址：結尾是不是共用資料夾的名稱加「/」（例如 https://nas:5006/share/）？</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>伺服器的憑證鏈不完整：它只傳送了自己的憑證，沒有中繼憑證。請在伺服器上安裝完整憑證鏈（例如 fullchain.pem）後再試。</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>伺服器的憑證是給另一個名稱的。IP 位址和為網域名稱簽發的憑證對不上：請使用憑證對應的名稱。</value>
+  </data>
 </root>

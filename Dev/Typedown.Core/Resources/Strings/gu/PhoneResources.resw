@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>ક્લાઉડ સ્ટોરેજ</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>આ સરનામે ફોલ્ડર મળ્યું નથી. સરનામું તપાસો: શું તે શેર કરેલા ફોલ્ડરના નામ અને "/" થી પૂરું થાય છે (જેમ કે https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>સર્વરની પ્રમાણપત્ર શૃંખલા અધૂરી છે: તે મધ્યવર્તી પ્રમાણપત્ર વિના પોતાનું પ્રમાણપત્ર મોકલે છે. સર્વર પર પૂરી શૃંખલા (જેમ કે fullchain.pem) ઇન્સ્ટોલ કરીને ફરી પ્રયાસ કરો.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>સર્વરનું પ્રમાણપત્ર બીજા નામ માટે છે. IP સરનામું ડોમેન નામ માટેના પ્રમાણપત્ર સાથે મેળ ખાતું નથી: પ્રમાણપત્રમાંનું નામ વાપરો.</value>
+  </data>
 </root>

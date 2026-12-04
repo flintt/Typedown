@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Ħażna fil-cloud</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Ma nstab l-ebda folder f’dan l-indirizz. Iċċekkja l-indirizz: jispiċċa bl-isem tal-folder kondiviż u “/” (pereżempju https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Il-katina taċ-ċertifikati tas-server mhix kompluta: jibgħat iċ-ċertifikat tiegħu mingħajr iċ-ċertifikat intermedju. Installa l-katina sħiħa fuq is-server (pereżempju fullchain.pem) u erġa’ pprova.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Iċ-ċertifikat tas-server huwa għal isem ieħor. Indirizz IP ma jaqbilx ma’ ċertifikat maħruġ għal isem ta’ dominju: uża l-isem taċ-ċertifikat.</value>
+  </data>
 </root>

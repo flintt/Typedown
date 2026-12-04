@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>کلاؤڈ اسٹوریج</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>اس پتے پر کوئی فولڈر نہیں ملا۔ پتا چیک کریں: کیا یہ مشترکہ فولڈر کے نام اور "/" پر ختم ہوتا ہے (مثلاً https://nas:5006/share/)؟</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>سرور کی سرٹیفکیٹ زنجیر نامکمل ہے: یہ درمیانی سرٹیفکیٹ کے بغیر اپنا سرٹیفکیٹ بھیجتا ہے۔ سرور پر پوری زنجیر (مثلاً fullchain.pem) انسٹال کر کے دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>سرور کا سرٹیفکیٹ کسی اور نام کے لیے ہے۔ IP پتا ڈومین نام کے لیے جاری سرٹیفکیٹ سے میل نہیں کھاتا: سرٹیفکیٹ والا نام استعمال کریں۔</value>
+  </data>
 </root>

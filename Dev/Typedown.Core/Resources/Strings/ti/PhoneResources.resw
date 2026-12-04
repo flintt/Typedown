@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>ናይ ደመና መኽዘን</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ኣብዚ ኣድራሻ ማህደር ኣይተረኽበን። ኣድራሻ ኣረጋግጽ፦ ብስም እቲ ዝተኻፈለ ማህደርን “/”ን ድዩ ዝውዳእ (ንኣብነት https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ሰንሰለት ምስክር ወረቐት ናይቲ ሰርቨር ዘይምሉእ እዩ፦ ምስክር ወረቐቱ ብዘይ ማእከላይ ምስክር ወረቐት ይሰድድ። ምሉእ ሰንሰለት (ንኣብነት fullchain.pem) ኣብ ሰርቨር ኣእትውን ከም ብሓድሽ ፈትንን።</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>ምስክር ወረቐት ናይቲ ሰርቨር ንኻልእ ስም እዩ። IP ኣድራሻ ምስ ንስም ዶሜን ዝተዋህበ ምስክር ወረቐት ኣይሰማማዕን፦ ነቲ ኣብ ምስክር ወረቐት ዘሎ ስም ተጠቐም።</value>
+  </data>
 </root>

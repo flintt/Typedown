@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Rokiroki kapua</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Kāore i kitea he kōpaki i tēnei wāhitau. Tirohia te wāhitau: ka mutu ki te ingoa o te kōpaki tiritahi me te “/” (hei tauira https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Kāore i oti te mekameka tiwhikete o te tūmau: ka tukuna e ia tōna tiwhikete me te kore o te tiwhikete takawaenga. Tāutatia te mekameka katoa ki te tūmau (hei tauira fullchain.pem), ka whakamātau anō.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Ko te tiwhikete o te tūmau mō tētahi atu ingoa. Kāore te wāhitau IP e hāngai ki tētahi tiwhikete mō tētahi ingoa rohe: whakamahia te ingoa kei te tiwhikete.</value>
+  </data>
 </root>

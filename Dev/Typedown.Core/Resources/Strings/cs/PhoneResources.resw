@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Cloudové úložiště</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Na této adrese nebyla nalezena žádná složka. Zkontrolujte adresu: končí názvem sdílené složky a „/“ (například https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Řetěz certifikátů serveru je neúplný: server posílá svůj certifikát bez zprostředkujícího certifikátu. Nainstalujte na server celý řetěz (např. fullchain.pem) a zkuste to znovu.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Certifikát serveru je pro jiný název. IP adresa neodpovídá certifikátu vydanému pro doménové jméno: použijte název z certifikátu.</value>
+  </data>
 </root>

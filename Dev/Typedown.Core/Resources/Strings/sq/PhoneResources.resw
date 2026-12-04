@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Ruajtje në re</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Nuk u gjet asnjë dosje në këtë adresë. Kontrollo adresën: a mbaron me emrin e dosjes së ndarë dhe “/” (për shembull https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Zinxhiri i certifikatave të serverit është i paplotë: ai dërgon certifikatën e vet pa certifikatën e ndërmjetme. Instalo zinxhirin e plotë në server (për shembull fullchain.pem) dhe provo sërish.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Certifikata e serverit është për një emër tjetër. Një adresë IP nuk përputhet me një certifikatë të lëshuar për një emër domeni: përdor emrin e certifikatës.</value>
+  </data>
 </root>

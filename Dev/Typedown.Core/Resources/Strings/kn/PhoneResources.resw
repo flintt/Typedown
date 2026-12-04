@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆ</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ಈ ವಿಳಾಸದಲ್ಲಿ ಫೋಲ್ಡರ್ ಸಿಗಲಿಲ್ಲ. ವಿಳಾಸ ಪರಿಶೀಲಿಸಿ: ಅದು ಹಂಚಿದ ಫೋಲ್ಡರ್‌ನ ಹೆಸರು ಮತ್ತು "/" ನಿಂದ ಕೊನೆಗೊಳ್ಳುತ್ತದೆಯೇ (ಉದಾ. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ಸರ್ವರ್‌ನ ಪ್ರಮಾಣಪತ್ರ ಸರಪಳಿ ಅಪೂರ್ಣವಾಗಿದೆ: ಅದು ಮಧ್ಯಂತರ ಪ್ರಮಾಣಪತ್ರವಿಲ್ಲದೆ ತನ್ನ ಪ್ರಮಾಣಪತ್ರ ಕಳುಹಿಸುತ್ತದೆ. ಸರ್ವರ್‌ನಲ್ಲಿ ಪೂರ್ಣ ಸರಪಳಿ (ಉದಾ. fullchain.pem) ಸ್ಥಾಪಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>ಸರ್ವರ್‌ನ ಪ್ರಮಾಣಪತ್ರ ಬೇರೆ ಹೆಸರಿಗೆ. IP ವಿಳಾಸವು ಡೊಮೇನ್ ಹೆಸರಿಗೆ ನೀಡಿದ ಪ್ರಮಾಣಪತ್ರಕ್ಕೆ ಹೊಂದುವುದಿಲ್ಲ: ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿನ ಹೆಸರು ಬಳಸಿ.</value>
+  </data>
 </root>

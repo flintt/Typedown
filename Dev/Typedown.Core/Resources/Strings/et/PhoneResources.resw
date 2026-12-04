@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Pilvesalvestus</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Sellelt aadressilt kausta ei leitud. Kontrollige aadressi: kas see lõpeb jagatud kausta nime ja „/“-ga (nt https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Serveri sertifikaadiahel on puudulik: server saadab oma sertifikaadi ilma vahesertifikaadita. Paigaldage serverisse täielik ahel (nt fullchain.pem) ja proovige uuesti.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Serveri sertifikaat on teise nime jaoks. IP-aadress ei sobi domeeninimele väljastatud sertifikaadiga: kasutage sertifikaadis olevat nime.</value>
+  </data>
 </root>

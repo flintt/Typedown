@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>கிளவுட் சேமிப்பகம்</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>இந்த முகவரியில் கோப்புறை இல்லை. முகவரியைச் சரிபார்க்கவும்: அது பகிரப்பட்ட கோப்புறையின் பெயர் மற்றும் "/" உடன் முடிகிறதா (எ.கா. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>சேவையகத்தின் சான்றிதழ் சங்கிலி முழுமையற்றது: இடைநிலைச் சான்றிதழ் இல்லாமல் தன் சான்றிதழை அனுப்புகிறது. சேவையகத்தில் முழுச் சங்கிலியை (எ.கா. fullchain.pem) நிறுவி மீண்டும் முயலவும்.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>சேவையகத்தின் சான்றிதழ் வேறொரு பெயருக்கானது. IP முகவரி டொமைன் பெயருக்கான சான்றிதழுடன் பொருந்தாது: சான்றிதழில் உள்ள பெயரைப் பயன்படுத்தவும்.</value>
+  </data>
 </root>

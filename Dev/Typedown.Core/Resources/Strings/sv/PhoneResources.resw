@@ -492,4 +492,13 @@
   <data name="cloudEditTitle" xml:space="preserve">
     <value>Molnlagring</value>
   </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Ingen mapp hittades på den här adressen. Kontrollera adressen: slutar den med den delade mappens namn och ”/” (till exempel https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Serverns certifikatkedja är ofullständig: den skickar sitt certifikat utan mellanliggande certifikat. Installera hela kedjan på servern (till exempel fullchain.pem) och försök igen.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Serverns certifikat gäller ett annat namn. En IP-adress matchar inte ett certifikat för ett domännamn: använd namnet som certifikatet gäller.</value>
+  </data>
 </root>
