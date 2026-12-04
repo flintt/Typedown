@@ -39,42 +39,6 @@ internal static partial class Program
         ((ValuePattern)box.GetCurrentPattern(ValuePattern.Pattern)).SetValue(text);
     }
 
-    private static async Task<AutomationElement> ButtonNamed(IntPtr window, string text)
-    {
-        AutomationElement? button = null;
-        await Eventually(() => Task.FromResult((button = Deep.All(AutomationElement.FromHandle(window),
-            new AndCondition(new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button),
-                new PropertyCondition(AutomationElement.NameProperty, text))).Cast<AutomationElement>().LastOrDefault()) != null), 8000);
-        if (button == null) throw new CaseFailed($"no '{text}' button");
-        return button;
-    }
-
-    /// <summary>The interface in English for the texts the case reads (hp's test host follows its Chinese system,
-    /// job 856); the language it had, to put back.</summary>
-    private static async Task<string?> UseEnglish(Client c, string windowId)
-    {
-        var language = (string?)(await c.Call("test.settings.get", new { windowId, name = "Language" }))["value"];
-        if (language?.StartsWith("en") == true) return language;
-        await c.Call("test.window.navigate", new { windowId, route = "Settings" });
-        await Task.Delay(1000);
-        await c.Call("test.settings.set", new { windowId, name = "Language", value = "en-US" });
-        await Task.Delay(1500);
-        await c.Call("test.window.navigate", new { windowId, route = "Main" });
-        await Task.Delay(2000);
-        return language;
-    }
-
-    private static async Task RestoreLanguage(Client c, string windowId, string? language)
-    {
-        if (language?.StartsWith("en") == true) return;
-        await c.Call("test.window.navigate", new { windowId, route = "Settings" });
-        await Task.Delay(1000);
-        await c.Call("test.settings.set", new { windowId, name = "Language", value = language ?? "" });
-        await Task.Delay(1500);
-        await c.Call("test.window.navigate", new { windowId, route = "Main" });
-        await Task.Delay(1500);
-    }
-
     private static async Task<string> SendShown(Client c, IntPtr window, string documentId, string heading)
     {
         await c.Call("document.focus", new { documentId });
@@ -115,8 +79,6 @@ internal static partial class Program
         var folder = $"e2e/pr30-{run}/";
         var storage = new { t = "webdav", url = $"http://{StorageHost}:8780/dav/", dir = folder, user = "tl-phone", pass = "tl-phone-test-pass" };
         async Task Set(string name, string value = "") => await c.Call("test.edition.set", new { windowId, name, value });
-        var language = await UseEnglish(c, windowId);
-        window = await WindowOf(windowId, c);
         try
         {
             await Set("phone.consent", "given");
@@ -131,18 +93,19 @@ internal static partial class Program
             await Set("phone.storageSecret", "secret:wrong-password");
             Invoke(await WaitFor(window, "PhoneStorageTest"));
             var said = "";
-            await Eventually(() => Task.FromResult((said = FindIn(window, "PhoneStorageResult")?.Current.Name ?? "").Contains("did not accept")), 20000, 300);
-            Check(said.Contains("did not accept"), "Test connection with a wrong password says so: " + said);
+            async Task<bool> Said(string kind) => (said = await EditionGet(c, windowId, "phone.storageResult")) == kind;
+            await Eventually(() => Said("Unauthorized"), 20000, 300);
+            Check(said == "Unauthorized", $"Test connection with a wrong password says so: {said} - {FindIn(window, "PhoneStorageResult")?.Current.Name}");
             await Set("phone.storageSecret", "secret:tl-pc-test-pass");
             var creds = await WaitFor(window, "PhoneStoragePhoneCreds");
             ((TogglePattern)creds.GetCurrentPattern(TogglePattern.Pattern)).Toggle();
             await SetText(window, "PhoneStoragePhoneUser", "tl-phone");
             await Set("phone.storageSecret", "phone:tl-phone-test-pass");
             Invoke(await WaitFor(window, "PhoneStorageTest"));
-            await Eventually(() => Task.FromResult((said = FindIn(window, "PhoneStorageResult")?.Current.Name ?? "").StartsWith("Connected")), 20000, 300);
-            Check(said.StartsWith("Connected"), "Test connection with the right one: " + said);
+            await Eventually(() => Said("connected"), 20000, 300);
+            Check(said == "connected", $"Test connection with the right one: {said} - {FindIn(window, "PhoneStorageResult")?.Current.Name}");
             notes.Add("shot, the storage dialog: " + Screenshot("PR30-1-storage"));
-            Invoke(await ButtonNamed(window, "Save and use"));
+            Invoke(await WaitFor(window, "PhoneStorageSave"));
             // Phone reading again, now on the WebDAV folder.
             var where = "";
             await Eventually(() => Task.FromResult((where = FindIn(window, "PhoneWhere")?.Current.Name ?? "").Contains(":8780")), 20000, 300);
@@ -216,7 +179,6 @@ internal static partial class Program
                 notes.Add("back to the relay: " + await EditionGet(c, windowId, "phone.testPhone"));
             }
             catch (Exception ex) { notes.Add("not back to the relay: " + ex.Message); }
-            try { await RestoreLanguage(c, windowId, language); } catch { }
             try { await c.Call("document.close", new { documentId = idA }); } catch { }
             try { await c.Call("document.close", new { documentId = idB }); } catch { }
         }
@@ -241,8 +203,6 @@ internal static partial class Program
         var url = $"http://{StorageHost}:8781";
         var storage = new { t = "s3", url, region = "us-east-1", bucket = "tl-inbox", prefix, style = "path", akid = "tladmin", secret = "tladmin-test-secret" };
         async Task Set(string name, string value = "") => await c.Call("test.edition.set", new { windowId, name, value });
-        var language = await UseEnglish(c, windowId);
-        window = await WindowOf(windowId, c);
         try
         {
             await Set("phone.consent", "given");
@@ -294,7 +254,6 @@ internal static partial class Program
                 await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
             }
             catch (Exception ex) { notes.Add("not back to the relay: " + ex.Message); }
-            try { await RestoreLanguage(c, windowId, language); } catch { }
             try { await c.Call("document.close", new { documentId = idA }); } catch { }
             try { await c.Call("document.close", new { documentId = idB }); } catch { }
         }

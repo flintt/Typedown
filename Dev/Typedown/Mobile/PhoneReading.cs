@@ -129,6 +129,8 @@ namespace Typedown.Mobile
             name == "phone.consented" ? (window?.SettingsViewModel?.SendToPhoneConsented ?? false).ToString().ToLowerInvariant() :
             // The last own-storage QR code's text (locked by its passphrase): the stand-in phone scans it (PR30).
             name == "phone.qrText" ? lastQrText ?? "" :
+            // What the storage dialog said last, as a kind: connected, Unauthorized, NotFound, confirm, ...
+            name == "phone.storageResult" ? lastStorageResult ?? "" :
             // The inbox: its id and where ("relay" or the storage's description), for the cases to check against the server.
             name == "phone.inbox" ? InboxForTests() :
             null;

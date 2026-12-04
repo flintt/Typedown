@@ -222,6 +222,8 @@ namespace Typedown.Mobile
 #if AUTOMATION_TEST_HOST
         private static PasswordBox openSecretBox, openPhoneSecretBox, openPassphraseBox;
         private static AppContentDialog openDialog;
+        // What the storage dialog said last, as a kind (connected, Unauthorized, ...): the cases read it in any language.
+        private static string lastStorageResult;
 
         private static void SetStorageSecret(string value)
         {
@@ -354,8 +356,11 @@ namespace Typedown.Mobile
                 PathStyle = s3.IsChecked == true && pathStyle.IsChecked == true,
             }.Normalized();
             (string, string)? ReadPhone() => phoneCreds.IsChecked == true && phoneUser.Text.Trim().Length > 0 ? (phoneUser.Text.Trim(), phoneSecret.Password) : null;
-            void Say(string text, bool ok)
+            void Say(string text, bool ok, string kind = null)
             {
+#if AUTOMATION_TEST_HOST
+                lastStorageResult = kind ?? (ok ? "ok" : "error");
+#endif
                 result.Text = text;
                 if (ok) result.ClearValue(TextBlock.ForegroundProperty);
                 else if (Application.Current.Resources.TryGetValue("SystemFillColorCriticalBrush", out var brush) && brush is Microsoft.UI.Xaml.Media.Brush b) result.Foreground = b;
@@ -364,21 +369,21 @@ namespace Typedown.Mobile
             {
                 if (connection.Url.Length == 0 || connection.User.Length == 0 || connection.Secret.Length == 0 || (connection.Kind == StorageKind.S3 && connection.Bucket.Length == 0))
                 {
-                    Say(F("storageMissing"), false);
+                    Say(F("storageMissing"), false, "missing");
                     return null;
                 }
-                Say(F("storageTesting"), true);
+                Say(F("storageTesting"), true, "testing");
                 try
                 {
                     var client = StorageClient.Create(storageHttp, connection);
                     var r = await client.Test();
-                    Say(string.Format(F("storageOk"), (int)r.Elapsed.TotalMilliseconds), true);
+                    Say(string.Format(F("storageOk"), (int)r.Elapsed.TotalMilliseconds), true, "connected");
                     return client;
                 }
                 catch (Exception ex) when (ex is StorageException or InvalidOperationException or UriFormatException)
                 {
                     Log.WriteLocal("PhoneReading", "storage test: " + ex.Message);
-                    Say(ex is StorageException se ? ExplainStorage(se) : F("storageBadAddress"), false);
+                    Say(ex is StorageException se ? ExplainStorage(se) : F("storageBadAddress"), false, ex is StorageException k ? k.Kind.ToString() : "BadAddress");
                     return null;
                 }
             }
@@ -386,6 +391,7 @@ namespace Typedown.Mobile
 
             var dialog = AppContentDialog.Create(F("storageTitle"), scroll, F("cancel"), F("storageSave"));
             dialog.DefaultButton = ContentDialogButton.Primary;
+            dialog.Loaded += (_, _) => { if (dialog.PrimaryButton is { } save) AutomationProperties.SetAutomationId(save, "PhoneStorageSave"); };
             relayLink.Click += (_, _) => { useRelay = true; dialog.Hide(); };
             var saved = false;
             string confirmed = null;
@@ -423,7 +429,7 @@ namespace Typedown.Mobile
                     if (warning != null && confirmed != key)
                     {
                         confirmed = key;
-                        Say(warning, false);
+                        Say(warning, false, "confirm");
                         return;
                     }
                     var id = StorageConnectionStore.Save(current?.Id, current?.Name ?? "", connection);
