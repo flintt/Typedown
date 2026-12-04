@@ -7,17 +7,27 @@ Saat ini aplikasi ponsel hanya tersedia dalam bahasa Inggris dan Mandarin, jadi 
 ## Persiapan
 
 1. Pasang aplikasi **Typeleaf Markdown** di ponsel (Android 8.0 atau lebih baru). Tempat mendapatkannya (Google Play atau langsung APK): https://typeleaf.uk/phone
-2. Di PC, buka Typedown dan pilih **File → Ekspor → Membaca di ponsel…**: sebuah jendela menampilkan kode QR.
+2. Di PC, buka Typedown dan pilih **File → Ekspor → Membaca di ponsel…**. Jika belum ada ponsel yang ditambahkan, jendela langsung masuk ke **Tambahkan ponsel** dan menampilkan kode QR (kode kecil di bawahnya hanya membuka halaman unduhan aplikasi; bukan untuk pemasangan). Jika sudah ada ponsel yang ditambahkan, jendela menampilkan daftarnya terlebih dahulu; **Tambahkan ponsel** menampilkan kode QR.
 3. Di aplikasi ponsel, pilih **Scan pairing code** (Pindai kode pemasangan) lalu pindai kode QR di PC. Setelah ponsel menyatakan PC sudah ditambahkan dan jendela di PC menunjukkan ponsel telah ditambahkan, semuanya siap.
 
-Kode QR adalah kunci kotak masuk PC ini: kode disembunyikan setelah sekitar satu menit (**Kode baru** menampilkannya lagi) dan hanya berlaku sekali, selama 10 menit. Jangan mengambil tangkapan layarnya atau mengirimkannya kepada siapa pun.
+Kode QR adalah kunci kotak masuk PC ini: kode disembunyikan setelah sekitar satu menit (**Tampilkan kode QR baru** menampilkan kode lain) dan hanya berlaku sekali, selama 10 menit. Jangan mengambil tangkapan layarnya atau mengirimkannya kepada siapa pun. Kode QR dan kode pemasangan ditampilkan satu per satu, dan tautan di bawahnya untuk beralih; **Batal** kembali ke daftar ponsel.
 
 ### Jika ponsel tidak bisa memindai kode
 
-- **Kode pemasangan**: di jendela **Membaca di ponsel…** pada PC, pilih **Tidak bisa memindai? Gunakan kode pemasangan**; jendela menampilkan 8 huruf (misalnya `KQPM-TXRD`). Di ponsel, pilih **Enter pairing code** (Masukkan kode pemasangan) dan ketik huruf-huruf itu (huruf besar atau kecil sama saja; tanda hubung boleh dihilangkan). Kode pemasangan hanya berlaku sekali, selama 10 menit; satu kali salah ketik membuatnya hangus, dan Anda perlu mengambil kode baru di PC. Biarkan jendela di PC tetap terbuka selama pemasangan.
+- **Kode pemasangan**: di jendela **Membaca di ponsel…** pada PC, pilih **Tidak bisa memindai? Gunakan kode pemasangan**; kode QR digantikan oleh 8 huruf, misalnya `KQPM-TXRD` (**Gunakan kode QR saja** untuk kembali). Di ponsel, pilih **Enter pairing code** (Masukkan kode pemasangan) dan ketik huruf-huruf itu (huruf besar atau kecil sama saja; tanda hubung boleh dihilangkan). Kode pemasangan hanya berlaku sekali, selama 10 menit; satu kali salah ketik membuatnya hangus, dan Anda perlu mengambil kode baru di PC. Biarkan jendela di PC tetap terbuka selama pemasangan.
 - **Paste pairing text** (Tempel teks pemasangan): teks dari kode QR juga bisa dikirim ke ponsel dengan cara lain, lalu ditempel melalui **Paste pairing text**.
 
-Satu PC dapat menambahkan beberapa ponsel, dan satu ponsel dapat menambahkan beberapa PC (maksimal 8 perangkat per kotak masuk, termasuk PC-nya).
+Satu PC dapat menambahkan beberapa ponsel, dan satu ponsel dapat menambahkan beberapa PC (maksimal 8 perangkat per kotak masuk, termasuk PC-nya). Ikon pensil di samping ponsel dalam daftar dipakai untuk memberinya nama (hanya disimpan di PC ini).
+
+### Mengirim lewat penyimpanan awan sendiri
+
+Sebagai ganti relay bawaan, Anda dapat memakai penyimpanan WebDAV sendiri (Nextcloud, NAS, Jianguoyun, dan lain-lain) atau penyimpanan yang kompatibel dengan S3 (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, dan lain-lain):
+
+1. Di **Pengaturan → Penyimpanan awan**, pilih **Tambahkan penyimpanan awan…**, isi nama, alamat, nama pengguna, dan kata sandi (untuk S3: endpoint, wilayah, dan kunci akses), pilih **Uji koneksi**, lalu **Simpan**. Kata sandi dan kunci disimpan di Pengelola Kredensial Windows; menghapus koneksi di halaman itu tidak menghapus apa pun di penyimpanan.
+2. Di **Membaca di ponsel…**, pilih **Ubah…** di bagian atas, pilih penyimpanan itu di bawah **Ke mana dokumen dikirim**, isi folder untuk kotak masuk ponsel (untuk S3, juga bucket-nya) – sebaiknya ponsel memakai kredensial lain – lalu pilih **Simpan dan gunakan**. Jika belum ada penyimpanan yang ditambahkan, **Tambahkan penyimpanan awan…** membuka halaman pengaturan, dan setelah penyimpanan ditambahkan, **Kembali ke Membaca di ponsel** untuk melanjutkan.
+3. Saat menambahkan ponsel, Anda diminta membuat frasa sandi kode QR terlebih dahulu (minimal 6 karakter), lalu memilih **Tampilkan kode QR**; setelah memindai, ketik frasa sandi yang sama di ponsel. Kodenya rapat: jika ponsel tidak bisa membacanya, **Tampilkan lebih besar** (atau klik kodenya) membuat kode memenuhi jendela; klik di mana saja atau tekan Esc untuk menutupnya.
+
+Sebagian layanan membatasi jumlah permintaan (akun gratis Jianguoyun sekitar 600 per 30 menit) dan untuk sementara menjawab 503 jika batas itu terlampaui. PC memeriksa ada tidaknya ponsel baru setiap 5 detik, hanya selama kode QR atau kode pemasangan ditampilkan; jika mendapat 503, PC berhenti memeriksa, menjelaskan alasannya di bagian atas jendela, dan beberapa menit kemudian bisa dipakai lagi.
 
 ## Mengirim
 
@@ -51,7 +61,8 @@ Satu PC dapat menambahkan beberapa ponsel, dan satu ponsel dapat menambahkan beb
 
 ## Pemecahan masalah
 
-- **Kode sudah dipakai atau kedaluwarsa**: tampilkan kode QR baru atau ambil kode pemasangan baru di PC.
+- **Kode sudah dipakai atau kedaluwarsa**: pilih **Tampilkan kode QR baru** atau **Minta kode baru** di PC.
+- **Penyimpanan menolak permintaan untuk sementara (503)**: kemungkinan besar permintaan melebihi batas layanan; coba lagi beberapa menit kemudian.
 - **Ponsel menyatakan sebuah PC telah menghapusnya**: tampilkan kode QR lagi di PC itu dan pindai.
 - **Tidak ada yang masuk**: tarik daftar ke bawah untuk memeriksa lagi; jika masih tidak ada, pastikan PC menyatakan dokumen sudah terkirim dan ponsel ini masih ada di daftar **Membaca di ponsel…** pada PC.
 - **Ponsel menyatakan beberapa dokumen memerlukan pembaruan aplikasi**: PC menggunakan format yang lebih baru; perbarui aplikasi ponsel.

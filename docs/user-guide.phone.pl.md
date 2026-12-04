@@ -7,17 +7,27 @@ Aplikacja na telefon jest na razie dostępna tylko po angielsku i chińsku, dlat
 ## Przygotowanie
 
 1. Zainstaluj na telefonie aplikację **Typeleaf Markdown** (Android 8.0 lub nowszy). Gdzie ją pobrać (Google Play lub bezpośrednio APK): https://typeleaf.uk/phone
-2. Na komputerze otwórz Typedown i wybierz **Plik → Eksport → Czytanie na telefonie…**: pojawi się okno z kodem QR.
+2. Na komputerze otwórz Typedown i wybierz **Plik → Eksport → Czytanie na telefonie…**. Jeśli nie dodano jeszcze żadnego telefonu, okno od razu przechodzi do **Dodaj telefon** i pokazuje kod QR (mały kod pod nim tylko otwiera stronę pobierania aplikacji; nie służy do parowania). Jeśli telefony są już dodane, najpierw pokazuje ich listę; **Dodaj telefon** wyświetla kod QR.
 3. W aplikacji na telefonie wybierz **Scan pairing code** (Zeskanuj kod parowania) i zeskanuj kod QR z komputera. Gdy telefon potwierdzi dodanie, a okno na komputerze pokaże, że dodano telefon, wszystko jest gotowe.
 
-Kod QR to klucz do skrzynki tego komputera: chowa się po mniej więcej minucie (**Nowy kod** pokazuje go ponownie) i działa jeden raz, przez 10 minut. Nie rób jego zrzutu ekranu i nikomu go nie wysyłaj.
+Kod QR to klucz do skrzynki tego komputera: chowa się po mniej więcej minucie (**Pokaż nowy kod QR** pokazuje kolejny) i działa jeden raz, przez 10 minut. Nie rób jego zrzutu ekranu i nikomu go nie wysyłaj. Kod QR i kod parowania są wyświetlane pojedynczo, a link pod spodem przełącza między nimi; **Anuluj** wraca do listy telefonów.
 
 ### Jeśli telefon nie może zeskanować kodu
 
-- **Kod parowania**: w oknie **Czytanie na telefonie…** na komputerze wybierz **Nie możesz zeskanować? Użyj kodu parowania**; okno pokaże 8 liter (np. `KQPM-TXRD`). Na telefonie wybierz **Enter pairing code** (Wpisz kod parowania) i wpisz je (wielkość liter nie ma znaczenia, myślnik jest opcjonalny). Kod parowania działa jeden raz, przez 10 minut; jedna błędna próba go zużywa i trzeba pobrać nowy na komputerze. Podczas parowania nie zamykaj okna na komputerze.
+- **Kod parowania**: w oknie **Czytanie na telefonie…** na komputerze wybierz **Nie możesz zeskanować? Użyj kodu parowania**; zamiast kodu QR pojawi się 8 liter, np. `KQPM-TXRD` (**Użyj zamiast tego kodu QR** przełącza z powrotem). Na telefonie wybierz **Enter pairing code** (Wpisz kod parowania) i wpisz je (wielkość liter nie ma znaczenia, myślnik jest opcjonalny). Kod parowania działa jeden raz, przez 10 minut; jedna błędna próba go zużywa i trzeba pobrać nowy na komputerze. Podczas parowania nie zamykaj okna na komputerze.
 - **Paste pairing text** (Wklej tekst parowania): tekst kodu QR można też przekazać na telefon w inny sposób i wkleić przez **Paste pairing text**.
 
-Komputer może dodać kilka telefonów, a telefon kilka komputerów (do 8 urządzeń na skrzynkę, wliczając komputer).
+Komputer może dodać kilka telefonów, a telefon kilka komputerów (do 8 urządzeń na skrzynkę, wliczając komputer). Ołówek obok telefonu na liście pozwala nadać mu nazwę (zapisaną tylko na tym komputerze).
+
+### Wysyłanie przez własny magazyn w chmurze
+
+Zamiast domyślnego przekaźnika możesz użyć własnego magazynu WebDAV (Nextcloud, NAS, Jianguoyun…) lub zgodnego z S3 (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS…):
+
+1. W **Ustawienia → Magazyn w chmurze** wybierz **Dodaj magazyn w chmurze…**, wpisz nazwę, adres, nazwę użytkownika i hasło (dla S3: punkt końcowy, region i klucz dostępu), wybierz **Testuj połączenie**, a potem **Zapisz**. Hasła i klucze są przechowywane w Menedżerze poświadczeń systemu Windows; usunięcie połączenia na tej stronie niczego nie kasuje w samym magazynie.
+2. W oknie **Czytanie na telefonie…** wybierz u góry **Zmień…**, w sekcji **Dokąd trafiają dokumenty** wybierz ten magazyn, podaj folder skrzynki telefonów (dla S3 także zasobnik) – zalecane są osobne dane logowania dla telefonów – i wybierz **Zapisz i używaj**. Jeśli nie dodano jeszcze żadnego magazynu, **Dodaj magazyn w chmurze…** otwiera stronę ustawień, a po jego dodaniu **Wróć do czytania na telefonie** pozwala kontynuować.
+3. Przy dodawaniu telefonu najpierw ustalasz hasło kodu QR (co najmniej 6 znaków), a potem wybierasz **Pokaż kod QR**; po zeskanowaniu wpisujesz to samo hasło na telefonie. Kod jest gęsty: jeśli telefon nie może go odczytać, **Pokaż większy** (albo kliknięcie kodu) rozciąga go na całe okno; kliknięcie w dowolnym miejscu lub Esc go zamyka.
+
+Niektóre usługi ograniczają liczbę żądań (darmowe konta Jianguoyun – około 600 na 30 minut) i po przekroczeniu limitu przez jakiś czas odpowiadają kodem 503. Komputer co 5 sekund sprawdza, czy jest nowy telefon, ale tylko wtedy, gdy wyświetlany jest kod QR lub kod parowania; po odpowiedzi 503 przestaje, podaje przyczynę u góry okna, a po kilku minutach wszystko znów działa.
 
 ## Wysyłanie
 
@@ -51,7 +61,8 @@ Komputer może dodać kilka telefonów, a telefon kilka komputerów (do 8 urząd
 
 ## Rozwiązywanie problemów
 
-- **Kod został już użyty lub wygasł**: wyświetl nowy kod QR albo pobierz nowy kod parowania na komputerze.
+- **Kod został już użyty lub wygasł**: wybierz na komputerze **Pokaż nowy kod QR** albo **Pobierz nowy kod**.
+- **Magazyn chwilowo odrzuca żądania (503)**: najpewniej wysłano więcej żądań, niż pozwala limit usługi; spróbuj ponownie za kilka minut.
 - **Telefon informuje, że komputer go usunął**: wyświetl ponownie kod QR na tym komputerze i zeskanuj go.
 - **Nic nie przychodzi**: przeciągnij listę w dół, aby sprawdzić ponownie; jeśli nadal nic nie ma, upewnij się, że komputer potwierdził wysłanie i że ten telefon nadal jest na liście w **Czytanie na telefonie…** na komputerze.
 - **Telefon informuje, że niektóre dokumenty wymagają aktualizacji aplikacji**: komputer użył nowszego formatu; zaktualizuj aplikację na telefonie.

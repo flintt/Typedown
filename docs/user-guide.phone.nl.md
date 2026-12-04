@@ -7,17 +7,27 @@ De telefoonapp is voorlopig alleen in het Engels en Chinees beschikbaar, daarom 
 ## Voorbereiden
 
 1. Installeer de app **Typeleaf Markdown** op de telefoon (Android 8.0 of nieuwer). Waar je hem krijgt (Google Play of direct de APK): https://typeleaf.uk/phone
-2. Open Typedown op de pc en kies **Bestand → Exporteren → Lezen op telefoon…**: er verschijnt een venster met een QR-code.
+2. Open Typedown op de pc en kies **Bestand → Exporteren → Lezen op telefoon…**. Is er nog geen telefoon toegevoegd, dan gaat het venster meteen naar **Telefoon toevoegen** en toont het een QR-code (een kleine eronder opent alleen de downloadpagina van de app; die is niet om te koppelen). Zijn er al telefoons toegevoegd, dan staan die eerst in een lijst; **Telefoon toevoegen** toont de QR-code.
 3. Kies in de telefoonapp **Scan pairing code** (Koppelcode scannen) en scan de QR-code van de pc. Zodra de telefoon meldt dat de pc is toegevoegd en het venster op de pc laat zien dat er een telefoon is toegevoegd, ben je klaar.
 
-De QR-code is de sleutel tot de inbox van deze pc: hij verdwijnt na ongeveer een minuut (**Nieuwe code** toont hem opnieuw) en werkt één keer, 10 minuten lang. Maak er geen schermafbeelding van en stuur hem naar niemand.
+De QR-code is de sleutel tot de inbox van deze pc: hij verdwijnt na ongeveer een minuut (**Nieuwe QR-code tonen** toont een andere) en werkt één keer, 10 minuten lang. Maak er geen schermafbeelding van en stuur hem naar niemand. De QR-code en de koppelcode worden niet tegelijk getoond; de link eronder wisselt tussen de twee. **Annuleren** gaat terug naar de lijst met telefoons.
 
 ### Als de telefoon de code niet kan scannen
 
-- **Koppelcode**: kies in het venster **Lezen op telefoon…** op de pc **Kun je niet scannen? Gebruik een koppelcode**; het venster toont 8 letters (zoals `KQPM-TXRD`). Kies op de telefoon **Enter pairing code** (Koppelcode invoeren) en typ ze in (hoofd- of kleine letters maakt niet uit; het streepje mag je weglaten). Een koppelcode werkt één keer, 10 minuten lang; één verkeerde poging maakt hem ongeldig, en dan haal je op de pc een nieuwe. Houd het venster op de pc open tijdens het koppelen.
+- **Koppelcode**: kies in het venster **Lezen op telefoon…** op de pc **Kun je niet scannen? Gebruik een koppelcode**; in plaats van de QR-code verschijnen 8 letters, zoals `KQPM-TXRD` (**In plaats daarvan de QR-code gebruiken** gaat terug). Kies op de telefoon **Enter pairing code** (Koppelcode invoeren) en typ ze in (hoofd- of kleine letters maakt niet uit; het streepje mag je weglaten). Een koppelcode werkt één keer, 10 minuten lang; één verkeerde poging maakt hem ongeldig, en dan haal je op de pc een nieuwe. Houd het venster op de pc open tijdens het koppelen.
 - **Paste pairing text** (Koppeltekst plakken): de tekst van de QR-code kan ook op een andere manier op de telefoon komen en daar worden geplakt met **Paste pairing text**.
 
-Een pc kan meerdere telefoons toevoegen en een telefoon meerdere pc's (maximaal 8 apparaten per inbox, de pc meegerekend).
+Een pc kan meerdere telefoons toevoegen en een telefoon meerdere pc's (maximaal 8 apparaten per inbox, de pc meegerekend). Met het potlood naast een telefoon in de lijst geef je hem een naam (alleen op deze pc bewaard).
+
+### Versturen via je eigen cloudopslag
+
+In plaats van de standaardrelay kun je je eigen WebDAV-opslag (Nextcloud, een NAS, Jianguoyun …) of S3-compatibele opslag (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS …) gebruiken:
+
+1. Kies in **Instellingen → Cloudopslag** **Cloudopslag toevoegen…**, vul een naam, het adres, de gebruikersnaam en het wachtwoord in (bij S3: het eindpunt, de regio en de toegangssleutel), kies **Verbinding testen** en daarna **Opslaan**. Wachtwoorden en sleutels worden bewaard in Referentiebeheer van Windows; als je op die pagina een verbinding verwijdert, wordt er niets op de opslag gewist.
+2. Kies in **Lezen op telefoon…** bovenaan **Wijzigen…**, kies die opslag onder **Waar documenten heen gaan**, geef de map voor de inbox van de telefoons op (bij S3 ook de bucket) – andere inloggegevens voor de telefoons worden aangeraden – en kies **Opslaan en gebruiken**. Is er nog geen opslag toegevoegd, dan opent **Cloudopslag toevoegen…** de instellingenpagina, en met **Terug naar Lezen op telefoon** ga je verder zodra die is toegevoegd.
+3. Bij het toevoegen van een telefoon wordt eerst een wachtzin voor de QR-code gevraagd (minstens 6 tekens), daarna kies je **QR-code tonen**; na het scannen typ je dezelfde wachtzin op de telefoon. De code is erg dicht: kan de telefoon hem niet lezen, dan vult **Groter tonen** (of een klik op de code) het hele venster ermee; een klik ergens of Esc sluit hem.
+
+Sommige diensten beperken het aantal verzoeken (gratis Jianguoyun-accounts ongeveer 600 per 30 minuten) en antwoorden daarboven een tijdje met 503. De pc kijkt elke 5 seconden of er een nieuwe telefoon is, alleen zolang er een QR-code of koppelcode wordt getoond; krijgt hij 503, dan stopt hij, zegt bovenaan het venster waarom, en een paar minuten later werkt het weer.
 
 ## Versturen
 
@@ -51,7 +61,8 @@ Een pc kan meerdere telefoons toevoegen en een telefoon meerdere pc's (maximaal 
 
 ## Problemen oplossen
 
-- **De code is al gebruikt of verlopen**: toon een nieuwe QR-code of haal een nieuwe koppelcode op de pc.
+- **De code is al gebruikt of verlopen**: kies op de pc **Nieuwe QR-code tonen** of **Nieuwe code**.
+- **De opslag weigert voorlopig verzoeken (503)**: waarschijnlijk te veel verzoeken voor de limiet van de dienst; probeer het over een paar minuten opnieuw.
 - **De telefoon meldt dat een pc hem heeft verwijderd**: toon op die pc opnieuw een QR-code en scan die.
 - **Er komt niets binnen**: trek de lijst omlaag om opnieuw te controleren; komt er nog steeds niets, controleer dan of de pc meldde dat het document is verstuurd en of deze telefoon nog in de lijst van **Lezen op telefoon…** op de pc staat.
 - **De telefoon meldt dat sommige documenten een app-update nodig hebben**: de pc gebruikte een nieuwer formaat; werk de telefoonapp bij.

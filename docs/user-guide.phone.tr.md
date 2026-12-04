@@ -7,17 +7,27 @@ Telefon uygulaması şu anda yalnızca İngilizce ve Çince olduğundan düğmel
 ## Hazırlık
 
 1. Telefona **Typeleaf Markdown** uygulamasını yükleyin (Android 8.0 veya üzeri). Nereden alınır (Google Play ya da doğrudan APK): https://typeleaf.uk/phone
-2. Bilgisayarda Typedown'i açın ve **Dosya → Dışa aktar → Telefonda okuma…** seçeneğini seçin: bir pencerede QR kodu görünür.
+2. Bilgisayarda Typedown'i açın ve **Dosya → Dışa aktar → Telefonda okuma…** seçeneğini seçin. Henüz telefon eklenmemişse pencere doğrudan **Telefon ekle** adımına geçer ve bir QR kodu gösterir (altındaki küçük kod yalnızca uygulamanın indirme sayfasını açar; eşleştirme için değildir). Eklenmiş telefonlar varsa önce bunları listeler; **Telefon ekle** QR kodunu gösterir.
 3. Telefon uygulamasında **Scan pairing code** (Eşleştirme kodunu tara) seçeneğini seçin ve bilgisayardaki QR kodunu tarayın. Telefon bilgisayarın eklendiğini, bilgisayardaki pencere de bir telefonun eklendiğini gösterdiğinde hazırsınız.
 
-QR kodu bu bilgisayarın gelen kutusunun anahtarıdır: yaklaşık bir dakika sonra gizlenir (**Yeni kod** onu yeniden gösterir) ve 10 dakika içinde yalnızca bir kez kullanılabilir. Ekran görüntüsünü almayın ve kimseye göndermeyin.
+QR kodu bu bilgisayarın gelen kutusunun anahtarıdır: yaklaşık bir dakika sonra gizlenir (**Yeni QR kodu göster** başka bir kod gösterir) ve 10 dakika içinde yalnızca bir kez kullanılabilir. Ekran görüntüsünü almayın ve kimseye göndermeyin. QR kodu ve eşleştirme kodu aynı anda değil, tek tek gösterilir; aralarında alttaki bağlantıyla geçilir. **İptal** telefon listesine döner.
 
 ### Telefon kodu tarayamıyorsa
 
-- **Eşleştirme kodu**: bilgisayardaki **Telefonda okuma…** penceresinde **Tarayamıyor musunuz? Eşleştirme kodu kullanın** seçeneğini seçin; pencerede 8 harf görünür (örneğin `KQPM-TXRD`). Telefonda **Enter pairing code** (Eşleştirme kodunu gir) seçeneğini seçin ve bu harfleri yazın (büyük/küçük harf fark etmez; tire isteğe bağlıdır). Eşleştirme kodu 10 dakika içinde yalnızca bir kez kullanılabilir; tek bir hatalı deneme onu geçersiz kılar ve bilgisayardan yeni bir kod almanız gerekir. Eşleştirme sırasında bilgisayardaki pencereyi açık tutun.
+- **Eşleştirme kodu**: bilgisayardaki **Telefonda okuma…** penceresinde **Tarayamıyor musunuz? Eşleştirme kodu kullanın** seçeneğini seçin; QR kodunun yerinde 8 harf görünür, örneğin `KQPM-TXRD` (**Bunun yerine QR kodunu kullan** geri döner). Telefonda **Enter pairing code** (Eşleştirme kodunu gir) seçeneğini seçin ve bu harfleri yazın (büyük/küçük harf fark etmez; tire isteğe bağlıdır). Eşleştirme kodu 10 dakika içinde yalnızca bir kez kullanılabilir; tek bir hatalı deneme onu geçersiz kılar ve bilgisayardan yeni bir kod almanız gerekir. Eşleştirme sırasında bilgisayardaki pencereyi açık tutun.
 - **Paste pairing text** (Eşleştirme metnini yapıştır): QR kodunun metni telefona başka bir yolla da ulaştırılıp **Paste pairing text** ile yapıştırılabilir.
 
-Bir bilgisayara birden fazla telefon, bir telefona da birden fazla bilgisayar eklenebilir (bilgisayar dahil, gelen kutusu başına en fazla 8 cihaz).
+Bir bilgisayara birden fazla telefon, bir telefona da birden fazla bilgisayar eklenebilir (bilgisayar dahil, gelen kutusu başına en fazla 8 cihaz). Listede bir telefonun yanındaki kalem simgesiyle ona bir ad verebilirsiniz (ad yalnızca bu bilgisayarda saklanır).
+
+### Kendi bulut depolamanız üzerinden gönderme
+
+Varsayılan aktarıcı yerine kendi WebDAV (Nextcloud, NAS, Jianguoyun…) veya S3 uyumlu depolamanızı (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS…) kullanabilirsiniz:
+
+1. **Ayarlar → Bulut depolama** bölümünde **Bulut depolama ekle…** seçeneğini seçin; bir ad, adres, kullanıcı adı ve parola girin (S3 için: uç nokta, bölge ve erişim anahtarı), **Bağlantıyı sına** düğmesini, ardından **Kaydet** düğmesini seçin. Parolalar ve anahtarlar Windows Kimlik Bilgisi Yöneticisi'nde saklanır; bu sayfada bir bağlantıyı kaldırmak depolamadaki hiçbir şeyi silmez.
+2. **Telefonda okuma…** penceresinin üstünde **Değiştir…** düğmesini seçin, **Belgeler nereye gider** altında bu depolamayı seçin, telefonların gelen kutusu olacak klasörü girin (S3 için bucket'ı da) – telefonlar için başka kimlik bilgileri önerilir – ve **Kaydet ve kullan** düğmesini seçin. Henüz depolama eklenmemişse **Bulut depolama ekle…** ayarlar sayfasını açar; depolama eklendikten sonra **Telefonda okumaya dön** ile devam edersiniz.
+3. Telefon eklerken önce bir QR kodu geçiş ifadesi (en az 6 karakter) belirlenir, ardından **QR kodunu göster** seçilir; telefonda kodu taradıktan sonra aynı geçiş ifadesini yazarsınız. Kod oldukça sıktır: telefon okuyamazsa **Daha büyük göster** (veya koda tıklamak) kodu tüm pencereye yayar; herhangi bir yere tıklamak veya Esc tuşu onu kapatır.
+
+Bazı hizmetler istek sayısını sınırlar (Jianguoyun ücretsiz hesaplarında 30 dakikada yaklaşık 600) ve sınır aşılınca bir süre 503 yanıtı verir. Bilgisayar yalnızca QR kodu veya eşleştirme kodu gösterilirken her 5 saniyede bir yeni telefon olup olmadığına bakar; 503 alınca durur, nedenini pencerenin üstünde bildirir ve birkaç dakika sonra yeniden çalışır.
 
 ## Gönderme
 
@@ -51,7 +61,8 @@ Bir bilgisayara birden fazla telefon, bir telefona da birden fazla bilgisayar ek
 
 ## Sorun giderme
 
-- **Kod kullanılmış veya süresi dolmuş**: bilgisayarda yeni bir QR kodu gösterin veya yeni bir eşleştirme kodu alın.
+- **Kod kullanılmış veya süresi dolmuş**: bilgisayarda **Yeni QR kodu göster** veya **Yeni kod al** seçeneğini seçin.
+- **Depolama şimdilik istekleri reddediyor (503)**: büyük olasılıkla hizmetin sınırını aşan sayıda istek yapıldı; birkaç dakika sonra yeniden deneyin.
 - **Telefon bir bilgisayarın kendisini kaldırdığını söylüyor**: o bilgisayarda yeniden bir QR kodu gösterin ve tarayın.
 - **Hiçbir şey gelmiyor**: yeniden denetlemek için listeyi aşağı çekin; yine bir şey gelmiyorsa bilgisayarın gönderildiğini bildirdiğinden ve bu telefonun bilgisayardaki **Telefonda okuma…** listesinde hâlâ bulunduğundan emin olun.
 - **Telefon bazı belgeler için uygulama güncellemesi gerektiğini söylüyor**: bilgisayar daha yeni bir biçim kullandı; telefon uygulamasını güncelleyin.

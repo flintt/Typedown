@@ -7,17 +7,27 @@ Por ahora, la aplicación del teléfono solo está en inglés y chino, así que 
 ## Preparación
 
 1. Instala la aplicación **Typeleaf Markdown** en el teléfono (Android 8.0 o posterior). Dónde conseguirla (Google Play o el APK directamente): https://typeleaf.uk/phone
-2. En el PC, abre Typedown y elige **Archivo → Exportar → Lectura en el teléfono…**: se abre una ventana con un código QR.
+2. En el PC, abre Typedown y elige **Archivo → Exportar → Lectura en el teléfono…**. Si aún no has añadido ningún teléfono, la ventana pasa directamente a **Añadir un teléfono** y muestra un código QR (otro pequeño debajo solo abre la página de descarga de la aplicación; no sirve para vincular). Si ya hay teléfonos añadidos, primero los muestra en una lista; **Añadir un teléfono** muestra el código QR.
 3. En la aplicación del teléfono elige **Scan pairing code** (Escanear código de vinculación) y escanea el código QR del PC. Cuando el teléfono indique que se ha añadido y la ventana del PC muestre que se añadió un teléfono, ya está todo listo.
 
-El código QR es la llave del buzón de este PC: se oculta al cabo de un minuto más o menos (**Código nuevo** lo vuelve a mostrar) y funciona una sola vez, durante 10 minutos. No le hagas captura ni se lo envíes a nadie.
+El código QR es la llave del buzón de este PC: se oculta al cabo de un minuto más o menos (**Mostrar un código QR nuevo** muestra otro) y funciona una sola vez, durante 10 minutos. No le hagas captura ni se lo envíes a nadie. El código QR y el código de vinculación se muestran de uno en uno, y el enlace de debajo cambia de uno a otro; **Cancelar** vuelve a la lista de teléfonos.
 
 ### Si el teléfono no puede escanear el código
 
-- **Código de vinculación**: en la ventana **Lectura en el teléfono…** del PC elige **¿No puedes escanear? Usa un código de vinculación**; la ventana muestra 8 letras (por ejemplo, `KQPM-TXRD`). En el teléfono elige **Enter pairing code** (Introducir código de vinculación) y escríbelas (da igual mayúsculas o minúsculas; el guion es opcional). Un código de vinculación funciona una sola vez, durante 10 minutos; un solo intento fallido lo invalida, y tendrás que pedir uno nuevo en el PC. Mantén abierta la ventana del PC mientras se vincula.
+- **Código de vinculación**: en la ventana **Lectura en el teléfono…** del PC elige **¿No puedes escanear? Usa un código de vinculación**; en lugar del código QR aparecen 8 letras, por ejemplo `KQPM-TXRD` (**Usar el código QR** vuelve atrás). En el teléfono elige **Enter pairing code** (Introducir código de vinculación) y escríbelas (da igual mayúsculas o minúsculas; el guion es opcional). Un código de vinculación funciona una sola vez, durante 10 minutos; un solo intento fallido lo invalida, y tendrás que pedir uno nuevo en el PC. Mantén abierta la ventana del PC mientras se vincula.
 - **Paste pairing text** (Pegar texto de vinculación): el texto del código QR también puede llegar al teléfono por otra vía y pegarse con **Paste pairing text**.
 
-Un PC puede añadir varios teléfonos y un teléfono puede añadir varios PC (hasta 8 dispositivos por buzón, contando el PC).
+Un PC puede añadir varios teléfonos y un teléfono puede añadir varios PC (hasta 8 dispositivos por buzón, contando el PC). El lápiz junto a un teléfono de la lista le pone un nombre (solo se guarda en este PC).
+
+### Enviar a través de tu propio almacenamiento en la nube
+
+En lugar del servidor de retransmisión predeterminado puedes usar tu propio almacenamiento WebDAV (Nextcloud, un NAS, Jianguoyun…) o compatible con S3 (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS…):
+
+1. En **Configuración → Almacenamiento en la nube** elige **Añadir almacenamiento en la nube…**, escribe un nombre, la dirección, el usuario y la contraseña (en S3: el punto de conexión, la región y la clave de acceso), elige **Probar conexión** y luego **Guardar**. Las contraseñas y claves se guardan en el Administrador de credenciales de Windows; quitar una conexión en esa página no borra nada del almacenamiento.
+2. En **Lectura en el teléfono…** elige **Cambiar…** arriba, selecciona ese almacenamiento en **Adónde van los documentos**, indica la carpeta del buzón de los teléfonos (en S3, también el bucket) —se recomienda que los teléfonos usen otras credenciales— y elige **Guardar y usar**. Si aún no has añadido ningún almacenamiento, **Añadir almacenamiento en la nube…** abre la página de configuración, y **Volver a Lectura en el teléfono** te deja continuar una vez añadido.
+3. Al añadir un teléfono, primero se pide una frase de contraseña para el código QR (6 caracteres o más) y luego eliges **Mostrar código QR**; tras escanear, escribe la misma frase en el teléfono. El código es denso: si el teléfono no logra leerlo, **Ver más grande** (o un clic en el código) lo amplía a toda la ventana; un clic en cualquier sitio o Esc lo cierra.
+
+Algunos servicios limitan las solicitudes (las cuentas gratuitas de Jianguoyun, unas 600 cada 30 minutos) y, si se superan, responden 503 durante un tiempo. El PC busca un teléfono nuevo cada 5 segundos, solo mientras se muestra un código QR o un código de vinculación; si recibe un 503, se detiene, explica el motivo en la parte superior de la ventana y, al cabo de unos minutos, vuelve a funcionar.
 
 ## Envío
 
@@ -51,7 +61,8 @@ Un PC puede añadir varios teléfonos y un teléfono puede añadir varios PC (ha
 
 ## Solución de problemas
 
-- **El código ya se usó o ha caducado**: muestra un código QR nuevo u obtén un código de vinculación nuevo en el PC.
+- **El código ya se usó o ha caducado**: elige **Mostrar un código QR nuevo** u **Obtener un código nuevo** en el PC.
+- **El almacenamiento rechaza las solicitudes por ahora (503)**: lo más probable es que se hayan hecho más solicitudes de las que permite el servicio; vuelve a intentarlo dentro de unos minutos.
 - **El teléfono dice que un PC lo ha quitado**: vuelve a mostrar un código QR en ese PC y escanéalo.
 - **No llega nada**: desliza la lista hacia abajo para volver a comprobar; si sigue sin llegar nada, comprueba que el PC indicó que se envió y que este teléfono sigue en la lista de **Lectura en el teléfono…** del PC.
 - **El teléfono dice que algunos documentos necesitan actualizar la aplicación**: el PC usó un formato más reciente; actualiza la aplicación del teléfono.

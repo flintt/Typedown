@@ -7,17 +7,27 @@ Per ora l’app del telefono è disponibile solo in inglese e cinese, quindi qui
 ## Preparazione
 
 1. Installa l’app **Typeleaf Markdown** sul telefono (Android 8.0 o successivo). Dove trovarla (Google Play o direttamente l’APK): https://typeleaf.uk/phone
-2. Sul PC apri Typedown e scegli **File → Esporta → Lettura sul telefono…**: una finestra mostra un codice QR.
+2. Sul PC apri Typedown e scegli **File → Esporta → Lettura sul telefono…**. Se non hai ancora aggiunto nessun telefono, la finestra passa subito ad **Aggiungi un telefono** e mostra un codice QR (quello piccolo sotto apre solo la pagina di download dell’app; non serve per l’abbinamento). Se hai già aggiunto dei telefoni, prima li elenca; **Aggiungi un telefono** mostra il codice QR.
 3. Nell’app del telefono scegli **Scan pairing code** (Scansiona codice di abbinamento) e inquadra il codice QR del PC. Quando il telefono indica che il PC è stato aggiunto e la finestra sul PC mostra che è stato aggiunto un telefono, è tutto pronto.
 
-Il codice QR è la chiave della casella di questo PC: si nasconde dopo circa un minuto (**Nuovo codice** lo mostra di nuovo) e vale una sola volta, per 10 minuti. Non fotografarlo e non mandarlo a nessuno.
+Il codice QR è la chiave della casella di questo PC: si nasconde dopo circa un minuto (**Mostra un nuovo codice QR** ne mostra un altro) e vale una sola volta, per 10 minuti. Non fotografarlo e non mandarlo a nessuno. Il codice QR e il codice di abbinamento compaiono uno alla volta e il link sotto passa dall’uno all’altro; **Annulla** torna all’elenco dei telefoni.
 
 ### Se il telefono non riesce a scansionare il codice
 
-- **Codice di abbinamento**: nella finestra **Lettura sul telefono…** del PC scegli **Non riesci a scansionare? Usa un codice di abbinamento**; la finestra mostra 8 lettere (ad esempio `KQPM-TXRD`). Sul telefono scegli **Enter pairing code** (Inserisci codice di abbinamento) e digitale (maiuscole o minuscole indifferentemente; il trattino è facoltativo). Un codice di abbinamento vale una sola volta, per 10 minuti; basta un tentativo sbagliato per consumarlo, e ne ottieni uno nuovo sul PC. Tieni aperta la finestra del PC durante l’abbinamento.
+- **Codice di abbinamento**: nella finestra **Lettura sul telefono…** del PC scegli **Non riesci a scansionare? Usa un codice di abbinamento**; al posto del codice QR compaiono 8 lettere, ad esempio `KQPM-TXRD` (**Usa invece il codice QR** torna indietro). Sul telefono scegli **Enter pairing code** (Inserisci codice di abbinamento) e digitale (maiuscole o minuscole indifferentemente; il trattino è facoltativo). Un codice di abbinamento vale una sola volta, per 10 minuti; basta un tentativo sbagliato per consumarlo, e ne ottieni uno nuovo sul PC. Tieni aperta la finestra del PC durante l’abbinamento.
 - **Paste pairing text** (Incolla testo di abbinamento): il testo del codice QR può anche arrivare al telefono in un altro modo ed essere incollato con **Paste pairing text**.
 
-Un PC può aggiungere più telefoni e un telefono più PC (fino a 8 dispositivi per casella, PC compreso).
+Un PC può aggiungere più telefoni e un telefono più PC (fino a 8 dispositivi per casella, PC compreso). La matita accanto a un telefono nell’elenco gli dà un nome (salvato solo su questo PC).
+
+### Inviare tramite la tua archiviazione cloud
+
+Invece del relay predefinito puoi usare la tua archiviazione WebDAV (Nextcloud, un NAS, Jianguoyun…) o compatibile con S3 (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS…):
+
+1. In **Impostazioni → Archiviazione cloud** scegli **Aggiungi archiviazione cloud…**, inserisci un nome, l’indirizzo, il nome utente e la password (per S3: l’endpoint, la regione e la chiave di accesso), scegli **Prova connessione** e poi **Salva**. Password e chiavi sono conservate in Gestione credenziali di Windows; rimuovere una connessione da questa pagina non elimina nulla dall’archiviazione.
+2. In **Lettura sul telefono…** scegli **Cambia…** in alto, seleziona quell’archiviazione in **Dove vanno i documenti**, indica la cartella della casella dei telefoni (per S3 anche il bucket) – è consigliabile dare ai telefoni credenziali diverse – e scegli **Salva e usa**. Se non hai ancora aggiunto un’archiviazione, **Aggiungi archiviazione cloud…** apre la pagina delle impostazioni e, una volta aggiunta, **Torna a Lettura sul telefono** ti fa proseguire.
+3. Quando aggiungi un telefono ti viene chiesta prima una passphrase per il codice QR (almeno 6 caratteri), poi scegli **Mostra codice QR**; dopo la scansione digiti la stessa passphrase sul telefono. Il codice è fitto: se il telefono non riesce a leggerlo, **Mostra più grande** (o un clic sul codice) lo allarga a tutta la finestra; un clic in un punto qualsiasi o Esc lo chiude.
+
+Alcuni servizi limitano le richieste (gli account gratuiti di Jianguoyun circa 600 ogni 30 minuti) e oltre quel limite rispondono 503 per un po’. Il PC cerca un nuovo telefono ogni 5 secondi, solo mentre è mostrato un codice QR o un codice di abbinamento; se riceve 503 si ferma, ne spiega il motivo in cima alla finestra e dopo qualche minuto funziona di nuovo.
 
 ## Invio
 
@@ -51,7 +61,8 @@ Un PC può aggiungere più telefoni e un telefono più PC (fino a 8 dispositivi 
 
 ## Risoluzione dei problemi
 
-- **Il codice è già stato usato o è scaduto**: mostra un nuovo codice QR oppure ottieni un nuovo codice di abbinamento sul PC.
+- **Il codice è già stato usato o è scaduto**: scegli **Mostra un nuovo codice QR** oppure **Ottieni un nuovo codice** sul PC.
+- **L’archiviazione per ora rifiuta le richieste (503)**: molto probabilmente le richieste hanno superato il limite del servizio; riprova tra qualche minuto.
 - **Il telefono dice che un PC lo ha rimosso**: mostra di nuovo un codice QR su quel PC e scansionalo.
 - **Non arriva nulla**: trascina l’elenco verso il basso per controllare di nuovo; se ancora non arriva nulla, verifica che il PC abbia indicato l’invio e che questo telefono sia ancora nell’elenco di **Lettura sul telefono…** sul PC.
 - **Il telefono dice che alcuni documenti richiedono un aggiornamento dell’app**: il PC ha usato un formato più recente; aggiorna l’app del telefono.

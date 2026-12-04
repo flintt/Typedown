@@ -7,17 +7,27 @@ Die Handy-App gibt es derzeit nur auf Englisch und Chinesisch, daher sind ihre S
 ## Vorbereitung
 
 1. Installieren Sie die App **Typeleaf Markdown** auf dem Handy (Android 8.0 oder neuer). Wo es sie gibt (Google Play oder direkt als APK): https://typeleaf.uk/phone
-2. Öffnen Sie Typedown auf dem PC und wählen Sie **Datei → Exportieren → Auf dem Handy lesen…**: Ein Fenster zeigt einen QR-Code.
+2. Öffnen Sie Typedown auf dem PC und wählen Sie **Datei → Exportieren → Auf dem Handy lesen…**. Ist noch kein Handy hinzugefügt, wechselt das Fenster direkt zu **Handy hinzufügen** und zeigt einen QR-Code (ein kleiner darunter öffnet nur die Download-Seite der App; zum Koppeln ist er nicht gedacht). Sind schon Handys hinzugefügt, listet es zuerst diese auf; **Handy hinzufügen** zeigt den QR-Code.
 3. Wählen Sie in der Handy-App **Scan pairing code** (Kopplungscode scannen) und scannen Sie den QR-Code des PCs. Sobald das Handy meldet, dass der PC hinzugefügt ist, und das Fenster am PC anzeigt, dass ein Handy hinzugefügt wurde, ist alles bereit.
 
-Der QR-Code ist der Schlüssel zum Postfach dieses PCs: Er wird nach etwa einer Minute ausgeblendet (**Neuer Code** zeigt ihn wieder an) und gilt einmal, für 10 Minuten. Machen Sie keinen Screenshot davon und schicken Sie ihn niemandem.
+Der QR-Code ist der Schlüssel zum Postfach dieses PCs: Er wird nach etwa einer Minute ausgeblendet (**Neuen QR-Code anzeigen** zeigt einen anderen) und gilt einmal, für 10 Minuten. Machen Sie keinen Screenshot davon und schicken Sie ihn niemandem. QR-Code und Kopplungscode werden nur einzeln angezeigt, der Link darunter wechselt zwischen ihnen; **Abbrechen** führt zurück zur Liste der Handys.
 
 ### Wenn das Handy den Code nicht scannen kann
 
-- **Kopplungscode**: Wählen Sie im Fenster **Auf dem Handy lesen…** am PC **Kein Scannen möglich? Kopplungscode verwenden**; das Fenster zeigt 8 Buchstaben (etwa `KQPM-TXRD`). Wählen Sie auf dem Handy **Enter pairing code** (Kopplungscode eingeben) und tippen Sie sie ein (Groß- und Kleinschreibung egal, der Bindestrich ist optional). Ein Kopplungscode gilt einmal, für 10 Minuten; schon eine falsche Eingabe verbraucht ihn, und Sie holen sich am PC einen neuen. Lassen Sie das Fenster am PC während des Koppelns offen.
+- **Kopplungscode**: Wählen Sie im Fenster **Auf dem Handy lesen…** am PC **Kein Scannen möglich? Kopplungscode verwenden**; statt des QR-Codes erscheinen dann 8 Buchstaben, etwa `KQPM-TXRD` (**Stattdessen den QR-Code verwenden** wechselt zurück). Wählen Sie auf dem Handy **Enter pairing code** (Kopplungscode eingeben) und tippen Sie sie ein (Groß- und Kleinschreibung egal, der Bindestrich ist optional). Ein Kopplungscode gilt einmal, für 10 Minuten; schon eine falsche Eingabe verbraucht ihn, und Sie holen sich am PC einen neuen. Lassen Sie das Fenster am PC während des Koppelns offen.
 - **Paste pairing text** (Kopplungstext einfügen): Der Text des QR-Codes kann auch auf anderem Weg aufs Handy gelangen und dort mit **Paste pairing text** eingefügt werden.
 
-Ein PC kann mehrere Handys hinzufügen und ein Handy mehrere PCs (bis zu 8 Geräte pro Postfach, den PC mitgezählt).
+Ein PC kann mehrere Handys hinzufügen und ein Handy mehrere PCs (bis zu 8 Geräte pro Postfach, den PC mitgezählt). Mit dem Stift neben einem Handy in der Liste geben Sie ihm einen Namen (er wird nur auf diesem PC gespeichert).
+
+### Über Ihren eigenen Cloudspeicher senden
+
+Statt über das standardmäßige Relay können Sie über Ihren eigenen WebDAV-Speicher (Nextcloud, ein NAS, Jianguoyun …) oder einen S3-kompatiblen Speicher (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS …) senden:
+
+1. Wählen Sie unter **Einstellungen → Cloudspeicher** **Cloudspeicher hinzufügen…**, geben Sie einen Namen, die Adresse, den Benutzernamen und das Kennwort ein (bei S3: Endpunkt, Region und Zugriffsschlüssel), wählen Sie **Verbindung testen** und dann **Speichern**. Kennwörter und Schlüssel werden in der Windows-Anmeldeinformationsverwaltung abgelegt; entfernen Sie auf dieser Seite eine Verbindung, wird auf dem Speicher nichts gelöscht.
+2. Wählen Sie in **Auf dem Handy lesen…** oben **Ändern…**, wählen Sie unter **Wohin Dokumente gehen** diesen Speicher, geben Sie den Ordner für das Postfach der Handys an (bei S3 auch den Bucket) – eigene Zugangsdaten für die Handys sind empfehlenswert – und wählen Sie **Speichern und verwenden**. Ist noch kein Speicher hinzugefügt, öffnet **Cloudspeicher hinzufügen…** die Einstellungsseite, und mit **Zurück zum Lesen auf dem Handy** geht es weiter, sobald er hinzugefügt ist.
+3. Beim Hinzufügen eines Handys legen Sie zuerst eine Passphrase für den QR-Code fest (mindestens 6 Zeichen) und wählen dann **QR-Code anzeigen**; nach dem Scannen geben Sie auf dem Handy dieselbe Passphrase ein. Der Code ist sehr dicht: Kann das Handy ihn nicht lesen, füllt **Größer anzeigen** (oder ein Klick auf den Code) das ganze Fenster damit; ein Klick irgendwohin oder Esc schließt die Vergrößerung.
+
+Manche Dienste begrenzen die Zahl der Anfragen (kostenlose Jianguoyun-Konten etwa 600 in 30 Minuten) und antworten darüber hinaus eine Weile mit 503. Der PC sucht nur, solange ein QR-Code oder Kopplungscode angezeigt wird, alle 5 Sekunden nach einem neuen Handy; bei 503 hört er damit auf, nennt oben im Fenster den Grund, und ein paar Minuten später geht es wieder.
 
 ## Senden
 
@@ -51,7 +61,8 @@ Ein PC kann mehrere Handys hinzufügen und ein Handy mehrere PCs (bis zu 8 Gerä
 
 ## Fehlerbehebung
 
-- **Der Code ist verbraucht oder abgelaufen**: Zeigen Sie am PC einen neuen QR-Code an oder holen Sie sich einen neuen Kopplungscode.
+- **Der Code ist verbraucht oder abgelaufen**: Wählen Sie am PC **Neuen QR-Code anzeigen** oder **Neuen Code holen**.
+- **Der Speicher lehnt Anfragen vorerst ab (503)**: Wahrscheinlich wurden mehr Anfragen gestellt, als der Dienst zulässt; versuchen Sie es in ein paar Minuten erneut.
 - **Das Handy meldet, dass ein PC es entfernt hat**: Zeigen Sie an diesem PC erneut einen QR-Code an und scannen Sie ihn.
 - **Es kommt nichts an**: Ziehen Sie die Liste herunter, um erneut zu prüfen. Kommt immer noch nichts an, prüfen Sie, ob der PC das Senden bestätigt hat und ob dieses Handy am PC noch in **Auf dem Handy lesen…** aufgeführt ist.
 - **Das Handy meldet, dass einige Dokumente ein App-Update brauchen**: Der PC hat ein neueres Format verwendet; aktualisieren Sie die Handy-App.

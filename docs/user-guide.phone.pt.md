@@ -7,17 +7,27 @@ Por enquanto, a aplicação do telemóvel só está em inglês e chinês, por is
 ## Preparação
 
 1. Instale a aplicação **Typeleaf Markdown** no telemóvel (Android 8.0 ou posterior). Onde a obter (Google Play ou diretamente o APK): https://typeleaf.uk/phone
-2. No PC, abra o Typedown e escolha **Ficheiro → Exportar → Leitura no telemóvel…**: abre-se uma janela com um código QR.
+2. No PC, abra o Typedown e escolha **Ficheiro → Exportar → Leitura no telemóvel…**. Se ainda não tiver adicionado nenhum telemóvel, a janela passa diretamente para **Adicionar um telemóvel** e mostra um código QR (um pequeno por baixo serve apenas para abrir a página de transferência da aplicação; não é para emparelhar). Se já houver telemóveis adicionados, mostra primeiro a lista deles; **Adicionar um telemóvel** mostra o código QR.
 3. Na aplicação do telemóvel, escolha **Scan pairing code** (Ler código de emparelhamento) e leia o código QR do PC. Quando o telemóvel indicar que o PC foi adicionado e a janela do PC mostrar que foi adicionado um telemóvel, está tudo pronto.
 
-O código QR é a chave da caixa de entrada deste PC: esconde-se ao fim de cerca de um minuto (**Novo código** volta a mostrá-lo) e funciona uma única vez, durante 10 minutos. Não lhe tire uma captura de ecrã nem o envie a ninguém.
+O código QR é a chave da caixa de entrada deste PC: esconde-se ao fim de cerca de um minuto (**Mostrar um novo código QR** mostra outro) e funciona uma única vez, durante 10 minutos. Não lhe tire uma captura de ecrã nem o envie a ninguém. O código QR e o código de emparelhamento aparecem um de cada vez, e a ligação por baixo alterna entre eles; **Cancelar** volta à lista de telemóveis.
 
 ### Se o telemóvel não conseguir ler o código
 
-- **Código de emparelhamento**: na janela **Leitura no telemóvel…** do PC, escolha **Não consegue ler? Use um código de emparelhamento**; a janela mostra 8 letras (por exemplo, `KQPM-TXRD`). No telemóvel, escolha **Enter pairing code** (Introduzir código de emparelhamento) e escreva-as (maiúsculas ou minúsculas, tanto faz; o hífen é opcional). Um código de emparelhamento funciona uma única vez, durante 10 minutos; uma tentativa errada inutiliza-o, e terá de obter um novo no PC. Mantenha a janela do PC aberta durante o emparelhamento.
+- **Código de emparelhamento**: na janela **Leitura no telemóvel…** do PC, escolha **Não consegue ler? Use um código de emparelhamento**; o código QR dá lugar a 8 letras, por exemplo `KQPM-TXRD` (**Usar antes o código QR** volta atrás). No telemóvel, escolha **Enter pairing code** (Introduzir código de emparelhamento) e escreva-as (maiúsculas ou minúsculas, tanto faz; o hífen é opcional). Um código de emparelhamento funciona uma única vez, durante 10 minutos; uma tentativa errada inutiliza-o, e terá de obter um novo no PC. Mantenha a janela do PC aberta durante o emparelhamento.
 - **Paste pairing text** (Colar texto de emparelhamento): o texto do código QR também pode chegar ao telemóvel por outra via e ser colado com **Paste pairing text**.
 
-Um PC pode adicionar vários telemóveis e um telemóvel pode adicionar vários PCs (até 8 dispositivos por caixa de entrada, incluindo o PC).
+Um PC pode adicionar vários telemóveis e um telemóvel pode adicionar vários PCs (até 8 dispositivos por caixa de entrada, incluindo o PC). O lápis ao lado de um telemóvel na lista dá-lhe um nome (guardado apenas neste PC).
+
+### Enviar através do seu próprio armazenamento na nuvem
+
+Em vez do servidor de retransmissão predefinido, pode usar o seu próprio armazenamento WebDAV (Nextcloud, um NAS, Jianguoyun…) ou compatível com S3 (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS…):
+
+1. Em **Definições → Armazenamento na nuvem**, escolha **Adicionar armazenamento na nuvem…**, preencha um nome, o endereço, o nome de utilizador e a palavra-passe (no S3: o ponto final, a região e a chave de acesso), escolha **Testar ligação** e depois **Guardar**. As palavras-passe e as chaves ficam guardadas no Gestor de Credenciais do Windows; remover uma ligação nessa página não apaga nada no armazenamento.
+2. Em **Leitura no telemóvel…**, escolha **Alterar…** no topo, selecione esse armazenamento em **Para onde vão os documentos**, indique a pasta da caixa de entrada dos telemóveis (no S3, também o bucket) — recomenda-se que os telemóveis usem outras credenciais — e escolha **Guardar e usar**. Se ainda não tiver adicionado nenhum armazenamento, **Adicionar armazenamento na nuvem…** abre a página das definições, e **Voltar a Leitura no telemóvel** permite continuar depois de o adicionar.
+3. Ao adicionar um telemóvel, é pedida primeiro uma frase-passe para o código QR (6 caracteres ou mais) e depois escolhe **Mostrar código QR**; depois de ler o código, escreva a mesma frase-passe no telemóvel. O código é denso: se o telemóvel não o conseguir ler, **Mostrar maior** (ou um clique no código) fá-lo ocupar a janela toda; um clique em qualquer sítio ou Esc fecha-o.
+
+Alguns serviços limitam os pedidos (as contas gratuitas do Jianguoyun, cerca de 600 em 30 minutos) e, acima disso, respondem 503 durante algum tempo. O PC procura um novo telemóvel a cada 5 segundos, apenas enquanto estiver a ser mostrado um código QR ou um código de emparelhamento; ao receber 503, para, explica o motivo no topo da janela e, passados alguns minutos, volta a funcionar.
 
 ## Envio
 
@@ -51,7 +61,8 @@ Um PC pode adicionar vários telemóveis e um telemóvel pode adicionar vários 
 
 ## Resolução de problemas
 
-- **O código já foi usado ou expirou**: mostre um novo código QR ou obtenha um novo código de emparelhamento no PC.
+- **O código já foi usado ou expirou**: escolha **Mostrar um novo código QR** ou **Obter um novo código** no PC.
+- **O armazenamento está a recusar pedidos por agora (503)**: muito provavelmente, houve mais pedidos do que o serviço permite; tente novamente daqui a alguns minutos.
 - **O telemóvel indica que um PC o removeu**: volte a mostrar um código QR nesse PC e leia-o.
 - **Nada chega**: puxe a lista para baixo para verificar de novo; se continuar sem chegar nada, confirme que o PC indicou que o documento foi enviado e que este telemóvel ainda está na lista de **Leitura no telemóvel…** no PC.
 - **O telemóvel indica que alguns documentos precisam de uma atualização da aplicação**: o PC usou um formato mais recente; atualize a aplicação do telemóvel.
