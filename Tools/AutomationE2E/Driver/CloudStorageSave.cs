@@ -124,6 +124,7 @@ internal static partial class Program
             notes.Add($"slow save: {said} after {clock.Elapsed.TotalSeconds:0.0} s - {message}");
             notes.Add("shot, the save did not finish: " + Screenshot("PR41-3-timed-out"));
             Check(said == "SaveTimedOut", "a save slower than its limit says so: " + said);
+            Check(message.Contains("not saved") || message.Contains("还没有保存"), "the message says the connection is not saved: " + message);
             Check(clock.Elapsed < TimeSpan.FromSeconds(25), "within the limit (and the test before it): " + clock.Elapsed);
             Check(FindIn(window, "CloudStorageName") != null, "the dialog stays");
             var save = await WaitFor(window, "CloudStorageSave");
@@ -132,7 +133,9 @@ internal static partial class Program
             await Click(window, save);
             await WaitGone(window, "CloudStorageName", 20000);
             var again = await WaitFor(window, "CloudStorageSaved", 5000);
-            Check(again != null, "then it saves, and the page says so");
+            var againText = string.Join(" ", Deep.All(again, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text)).Cast<AutomationElement>().Select(e => e.Current.Name)) + " " + again.Current.Name;
+            notes.Add("then the page says: " + againText);
+            Check(againText.Contains(name), "then it saves, and the page says so by its name: " + againText);
             Check(ConnectionRow(window, name) == connection, "still one connection by that name, the same");
             notes.Add($"the window's slowest answer: {slowest} ms");
         }
@@ -198,7 +201,10 @@ internal static partial class Program
             await Set("phone.storageSecret", "secret:" + DavPass);
             await Click(window, await WaitFor(window, "CloudStorageSave"));
             await WaitGone(window, "CloudStorageName", 20000);
-            await WaitFor(window, "CloudStorageSaved", 5000);
+            var savedInfo = await WaitFor(window, "CloudStorageSaved", 5000);
+            var savedText = string.Join(" ", Deep.All(savedInfo, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text)).Cast<AutomationElement>().Select(e => e.Current.Name)) + " " + savedInfo.Current.Name;
+            notes.Add("the page says: " + savedText);
+            Check(savedText.Contains(name), "the page confirms the connection saved by its name: " + savedText);
             await WaitGone(window, "CloudStorageNeedsSecret-" + connection, 5000);
             Check(ReadQuietly(SecretsFile).Contains(connection), "the password kept in the secrets' file");
 

@@ -70,11 +70,20 @@ internal static partial class Program
             notes.Add("shot: " + Screenshot("PR40-1-locker-hung"));
             Check(unanswered == 0, $"the window answers Windows throughout while the credential locker does not answer (did not {unanswered} time(s), for up to {longest} ms)");
             Check(message != null, "Send to phone ends in a message (a dialog with Close) instead of a hang");
+            // What it says: the locker did not answer, try again later, Start over if it stays (PhoneResources
+            // phoneSecretsNoAnswer, English or Chinese as the test host runs).
+            var texts = Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
+                .Cast<AutomationElement>().Select(e => e.Current.Name).Where(t => t.Length > 0).ToList();
+            var said = texts.FirstOrDefault(t => t.Contains("Windows Credential Manager") || t.Contains("Windows 凭据管理器")) ?? "";
+            notes.Add("the message: " + said);
+            Check(said.Contains("does not answer") || said.Contains("没有回应"), "the message says Windows Credential Manager does not answer: " + said);
 
             // Closed: the app goes on as before; the locker answering again, the inbox is started over for the next runs.
             await c.Call("test.edition.set", new { windowId, name = "locker.hang", value = "off" });
             hung = false;
             if (message != null) Invoke(message);
+            await WaitGone(window, "CloseButton", 5000);
+            Check(Answers(window, 1000), "the window is still there and answers after the message is closed");
             Check(await c.Call("document.list", new { windowId }) != null, "the app answers the automation API after it");
         }
         finally
