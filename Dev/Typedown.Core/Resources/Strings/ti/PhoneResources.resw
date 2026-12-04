@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>ምስክር ወረቐት ናይቲ ሰርቨር ንኻልእ ስም እዩ። IP ኣድራሻ ምስ ንስም ዶሜን ዝተዋህበ ምስክር ወረቐት ኣይሰማማዕን፦ ነቲ ኣብ ምስክር ወረቐት ዘሎ ስም ተጠቐም።</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>ዓብዪ ጌርካ ኣርኢ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>ንምዕጻው ኣብ ዝኾነ ቦታ ጠውቕ ወይ Esc ጠውቕ</value>
+  </data>
 </root>

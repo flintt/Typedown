@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>سرور کا سرٹیفکیٹ کسی اور نام کے لیے ہے۔ IP پتا ڈومین نام کے لیے جاری سرٹیفکیٹ سے میل نہیں کھاتا: سرٹیفکیٹ والا نام استعمال کریں۔</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>بڑا دکھائیں</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>بند کرنے کے لیے کہیں بھی کلک کریں یا Esc دبائیں</value>
+  </data>
 </root>

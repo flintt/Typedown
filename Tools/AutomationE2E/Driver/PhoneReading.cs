@@ -307,7 +307,9 @@ internal static partial class Program
                 await c.Call("test.edition.set", new { windowId, name = "phone.pairing" });
                 // No phone: the dialog opens on adding one, the guide link below the list once that is put away.
                 await WaitFor(window, "PhoneWhere", 15000);
-                if (FindIn(window, "PhoneAddCancel") is { } cancelAdd) Invoke(cancelAdd);
+                // It goes on to adding a phone once it has read the list (none): put away, then the guide link.
+                var adding = await Eventually(async () => await EditionGet(c, windowId, "phone.mode") is "qr" or "passphrase", 15000, 200);
+                if (adding) Invoke(await WaitFor(window, "PhoneAddCancel", 5000));
                 Invoke(await WaitFor(window, "PhoneReadingGuide", 15000));
                 await WaitGone(window, "PhoneReadingGuide");
                 // (The English page opened earlier in this case is still open: the Chinese one is looked for, not the first.)

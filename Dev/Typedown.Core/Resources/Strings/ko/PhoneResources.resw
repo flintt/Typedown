@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>서버의 인증서가 다른 이름용입니다. IP 주소는 도메인 이름용 인증서와 일치하지 않습니다. 인증서의 이름을 사용하세요.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>크게 보기</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>아무 곳이나 클릭하거나 Esc 키를 눌러 닫기</value>
+  </data>
 </root>

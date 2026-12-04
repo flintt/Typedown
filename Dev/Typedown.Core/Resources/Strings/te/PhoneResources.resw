@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>సర్వర్ సర్టిఫికెట్ వేరే పేరుకు చెందినది. IP చిరునామా డొమైన్ పేరుకు జారీ చేసిన సర్టిఫికెట్‌తో సరిపోలదు: సర్టిఫికెట్‌లోని పేరు ఉపయోగించండి.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>పెద్దగా చూపించు</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>మూసివేయడానికి ఎక్కడైనా క్లిక్ చేయండి లేదా Esc నొక్కండి</value>
+  </data>
 </root>

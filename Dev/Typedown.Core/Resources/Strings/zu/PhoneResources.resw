@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Isitifiketi seseva singesinye igama. Ikheli le-IP alihambisani nesitifiketi esikhishelwe igama lesizinda: sebenzisa igama elikusitifiketi.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Bonisa kube kukhulu</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Chofoza noma kuphi noma ucindezele u-Esc ukuze uvale</value>
+  </data>
 </root>

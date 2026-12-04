@@ -171,6 +171,17 @@ internal static partial class Program
             Check(QrWhole(window, out var qrSays), "the own-storage QR code is whole inside the dialog: " + qrSays);
             Check(FindIn(window, "PhonePairingCode") == null && FindIn(window, "PhoneQrPassphrase") == null, "with the QR code up: no pairing code, no passphrase box");
             notes.Add("shot, the own-storage QR code: " + Screenshot("PR30-2a-qr"));
+            // Larger, over the window (the user, 1.4.5.7: too small and dense): a click on it; Esc closes it.
+            await Click(window, await WaitFor(window, "PhoneQrLarger"));
+            var large = await WaitFor(window, "PhoneQrLargeImage", 10000);
+            await Task.Delay(800);
+            var lr = large.Current.BoundingRectangle;
+            notes.Add($"the enlarged QR code: {lr.Width:0}x{lr.Height:0}");
+            Check(lr.Width > 450, "the enlarged QR code fills most of the window: " + lr.Width);
+            notes.Add("shot, the QR code enlarged: " + Screenshot("PR30-2b-qr-large"));
+            Chord("Esc");
+            await WaitGone(window, "PhoneQrLargeImage", 5000);
+            Check(FindIn(window, "PhoneQrImage") != null, "Esc closes the enlarged view, the dialog's QR code still up");
             var joined = await Standin("join", new { qr, passphrase = "pr30 passphrase", name = "PR30 stand-in" });
             var phone = (string)joined["device"]!;
             Check((string?)joined["t"] == "webdav", "the stand-in phone reads the locked QR code with the passphrase");

@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Serveri sertifikaat on teise nime jaoks. IP-aadress ei sobi domeeninimele väljastatud sertifikaadiga: kasutage sertifikaadis olevat nime.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Kuva suuremalt</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Sulgemiseks klõpsake kuhu tahes või vajutage Esc</value>
+  </data>
 </root>

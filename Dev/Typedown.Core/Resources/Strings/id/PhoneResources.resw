@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Sertifikat server untuk nama lain. Alamat IP tidak cocok dengan sertifikat yang diterbitkan untuk nama domain: gunakan nama yang tertera di sertifikat.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Tampilkan lebih besar</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Klik di mana saja atau tekan Esc untuk menutup</value>
+  </data>
 </root>

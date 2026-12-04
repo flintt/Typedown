@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Das Zertifikat des Servers gilt für einen anderen Namen. Eine IP-Adresse passt nicht zu einem für einen Domainnamen ausgestellten Zertifikat: Verwenden Sie den Namen, für den es gilt.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Größer anzeigen</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Zum Schließen irgendwo klicken oder Esc drücken</value>
+  </data>
 </root>

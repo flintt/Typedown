@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Serverens sertifikat er for et annet navn. En IP-adresse passer ikke med et sertifikat utstedt for et domenenavn: bruk navnet sertifikatet gjelder.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Vis større</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Klikk hvor som helst eller trykk Esc for å lukke</value>
+  </data>
 </root>

@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>A kiszolgáló tanúsítványa más névre szól. Egy IP-cím nem egyezik a tartománynévre kiállított tanúsítvánnyal: használja a tanúsítványban szereplő nevet.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Nagyobb nézet</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Bezárás: kattintson bárhová, vagy nyomja meg az Esc billentyűt</value>
+  </data>
 </root>

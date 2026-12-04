@@ -181,6 +181,10 @@ namespace Typedown.Mobile
             hiddenRow.Children.Add(newQr);
             qrStep.Children.Add(qrHint);
             qrStep.Children.Add(qrBox);
+            // Larger, over the whole window (the user, 2026-12-04, 1.4.5.7: own storage's code "太小太密", click to enlarge).
+            var larger = new HyperlinkButton { Content = F("showLarger"), Padding = new Thickness(0) };
+            AutomationProperties.SetAutomationId(larger, "PhoneQrLarger");
+            qrStep.Children.Add(larger);
             qrStep.Children.Add(hiddenRow);
             addArea.Children.Add(qrStep);
 
@@ -227,6 +231,7 @@ namespace Typedown.Mobile
             // ---- the states
 
             string lastQrPng = null; // the text of the QR code shown now, drawn again when the window's size changes
+            Popup largePopup = null; // the QR code enlarged over the window (ShowLargeAsync)
             var qrTimer = new DispatcherTimer { Interval = QrShown };
 
             void SetMode(AddMode next, string shown)
@@ -252,7 +257,8 @@ namespace Typedown.Mobile
                 useCode.Visibility = next == AddMode.Qr ? Visibility.Visible : Visibility.Collapsed;
                 useQr.Visibility = next == AddMode.Code ? Visibility.Visible : Visibility.Collapsed;
                 appRow.Visibility = adding && phoneCount == 0 ? Visibility.Visible : Visibility.Collapsed;
-                if (shown != "qr") { lastQrPng = null; qrTimer.Stop(); image.Source = null; }
+                larger.Visibility = shown == "qr" ? Visibility.Visible : Visibility.Collapsed;
+                if (shown != "qr") { lastQrPng = null; qrTimer.Stop(); image.Source = null; CloseLarge(); }
             }
 
             // The run of the code shown now stopped: its watcher, its pairing code's slot.
@@ -300,8 +306,10 @@ namespace Typedown.Mobile
             {
                 qrBox.Width = qrBox.Height = 1;
                 panel.UpdateLayout();
-                var view = scroller.ViewportHeight > 0 ? scroller.ViewportHeight : scroller.MaxHeight;
-                if (double.IsNaN(view) || double.IsInfinity(view) || view <= 0) view = 420;
+                // The most the view may be (Fit: the window's height less the dialog's title and buttons), not what it is
+                // now: it is as tall as what it holds, and measured with the code at one pixel it left the code ~160 (job 871).
+                var view = scroller.MaxHeight;
+                if (double.IsNaN(view) || double.IsInfinity(view) || view <= 0) view = scroller.ViewportHeight > 0 ? scroller.ViewportHeight : 420;
                 var others = panel.ActualHeight - 1;
                 var byHeight = view - others - 4;
                 var byWidth = panel.ActualWidth > 0 ? panel.ActualWidth : 400;
@@ -328,6 +336,53 @@ namespace Typedown.Mobile
                 qrBox.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = false });
                 Log.Debug($"phone reading: QR code {modules} modules, {perModule} px each, {side:0} wide");
             }
+
+            // The QR code over the whole window: as large as its shorter side allows less a margin, a whole number of screen
+            // pixels a module, its white quiet zone round it; a click anywhere or Esc closes it, and it goes with the code
+            // (its minute up, the code replaced, the dialog closed).
+            void CloseLarge()
+            {
+                if (largePopup == null) return;
+                largePopup.IsOpen = false;
+                largePopup = null;
+            }
+            async Task ShowLargeAsync()
+            {
+                if (lastQrPng is not { } text || scroller.XamlRoot is not { } root) return;
+                CloseLarge();
+                var scale = root.RasterizationScale;
+                var modules = QrImage.Modules(text);
+                var room = Math.Min(root.Size.Width, root.Size.Height) - 72;
+                var perModule = Math.Max(2, (int)Math.Floor(room * scale / modules));
+                var side = modules * perModule / scale;
+                var big = new Image { Width = side, Height = side, Stretch = Microsoft.UI.Xaml.Media.Stretch.Fill, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+                AutomationProperties.SetAutomationId(big, "PhoneQrLargeImage");
+                AutomationProperties.SetName(big, F("title"));
+                var source = await BitmapAsync(QrImage.Png(text, perModule));
+                if (lastQrPng != text) return;
+                big.Source = source;
+                var layer = new Grid
+                {
+                    Width = root.Size.Width, Height = root.Size.Height, IsTabStop = true,
+                    Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(global::Windows.UI.Color.FromArgb(0xE6, 0x10, 0x10, 0x10)),
+                };
+                AutomationProperties.SetAutomationId(layer, "PhoneQrLarge");
+                AutomationProperties.SetName(layer, F("largeClose"));
+                layer.Children.Add(big);
+                var note = new TextBlock { Text = F("largeClose"), Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.White), Opacity = 0.8, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 8) };
+                layer.Children.Add(note);
+                layer.Tapped += (_, _) => CloseLarge();
+                layer.KeyDown += (_, e) =>
+                {
+                    if (e.Key is global::Windows.System.VirtualKey.Escape or global::Windows.System.VirtualKey.Enter or global::Windows.System.VirtualKey.Space) { e.Handled = true; CloseLarge(); }
+                };
+                largePopup = new Popup { XamlRoot = root, Child = layer };
+                largePopup.IsOpen = true;
+                layer.Focus(FocusState.Programmatic);
+                Log.Debug($"phone reading: QR code enlarged, {perModule} px a module, {side:0} wide");
+            }
+            larger.Click += async (_, _) => await ShowLargeAsync();
+            image.Tapped += async (_, _) => await ShowLargeAsync();
 
             void HideQr()
             {
@@ -576,12 +631,12 @@ namespace Typedown.Mobile
                 catch (Exception ex) { add.IsEnabled = true; ShowProblem(ex); }
             }
 
-            // The view's height follows the window's (the dialog's title and buttons take ~180), and a QR code up is
+            // The view's height follows the window's (the dialog's title and buttons take ~180, a margin more), and a QR code up is
             // drawn again for it.
             void Fit()
             {
                 if (scroller.XamlRoot is not { } root) return;
-                scroller.MaxHeight = Math.Max(220, root.Size.Height - 180);
+                scroller.MaxHeight = Math.Max(220, root.Size.Height - 200);
                 panel.Width = Math.Max(280, Math.Min(560, root.Size.Width - 120));
             }
             var resizing = false;
@@ -599,6 +654,9 @@ namespace Typedown.Mobile
 
             var dialog = AppContentDialog.Create(F("title"), scroller, F("close"));
             dialog.Resources["ContentDialogMaxWidth"] = 660.0;
+            // As tall as the window (the view's own MaxHeight, Fit, is what limits it): the default 756 cut a code sized
+            // for a taller window.
+            dialog.Resources["ContentDialogMaxHeight"] = 4000.0;
             dialogRef = dialog;
 #if AUTOMATION_TEST_HOST
             openDialog = dialog;
@@ -611,6 +669,7 @@ namespace Typedown.Mobile
             finally
             {
                 qrTimer.Stop();
+                CloseLarge();
                 closing.Cancel();
 #if AUTOMATION_TEST_HOST
                 dialogMode = "";

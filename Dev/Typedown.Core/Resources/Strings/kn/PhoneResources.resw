@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>ಸರ್ವರ್‌ನ ಪ್ರಮಾಣಪತ್ರ ಬೇರೆ ಹೆಸರಿಗೆ. IP ವಿಳಾಸವು ಡೊಮೇನ್ ಹೆಸರಿಗೆ ನೀಡಿದ ಪ್ರಮಾಣಪತ್ರಕ್ಕೆ ಹೊಂದುವುದಿಲ್ಲ: ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿನ ಹೆಸರು ಬಳಸಿ.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>ದೊಡ್ಡದಾಗಿ ತೋರಿಸಿ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>ಮುಚ್ಚಲು ಎಲ್ಲಿಯಾದರೂ ಕ್ಲಿಕ್ ಮಾಡಿ ಅಥವಾ Esc ಒತ್ತಿ</value>
+  </data>
 </root>

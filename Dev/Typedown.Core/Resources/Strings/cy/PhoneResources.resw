@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Mae tystysgrif y gweinydd ar gyfer enw arall. Nid yw cyfeiriad IP yn cyfateb i dystysgrif ar gyfer enw parth: defnyddiwch yr enw sydd ar y dystysgrif.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Dangos yn fwy</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Cliciwch unrhyw le neu pwyswch Esc i gau</value>
+  </data>
 </root>

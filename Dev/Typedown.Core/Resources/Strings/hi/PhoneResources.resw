@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>सर्वर का प्रमाणपत्र किसी दूसरे नाम के लिए है। IP पता डोमेन नाम के लिए जारी प्रमाणपत्र से मेल नहीं खाता: प्रमाणपत्र वाला नाम इस्तेमाल करें।</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>बड़ा दिखाएँ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>बंद करने के लिए कहीं भी क्लिक करें या Esc दबाएँ</value>
+  </data>
 </root>

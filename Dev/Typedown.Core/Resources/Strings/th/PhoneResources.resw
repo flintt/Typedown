@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>ใบรับรองของเซิร์ฟเวอร์ออกให้ชื่ออื่น ที่อยู่ IP ไม่ตรงกับใบรับรองที่ออกให้ชื่อโดเมน: ใช้ชื่อที่อยู่ในใบรับรอง</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>แสดงให้ใหญ่ขึ้น</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>คลิกที่ใดก็ได้หรือกด Esc เพื่อปิด</value>
+  </data>
 </root>

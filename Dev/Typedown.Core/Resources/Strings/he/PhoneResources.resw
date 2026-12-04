@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>האישור של השרת שייך לשם אחר. כתובת IP לא מתאימה לאישור שהונפק לשם דומיין: השתמשו בשם שבאישור.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>הצגה בגודל גדול יותר</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>לסגירה לחצו במקום כלשהו או הקישו Esc</value>
+  </data>
 </root>

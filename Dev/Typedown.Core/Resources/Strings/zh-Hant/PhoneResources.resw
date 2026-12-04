@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>伺服器的憑證是給另一個名稱的。IP 位址和為網域名稱簽發的憑證對不上：請使用憑證對應的名稱。</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>放大顯示</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>點一下任意處或按 Esc 關閉</value>
+  </data>
 </root>

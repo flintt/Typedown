@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Το πιστοποιητικό του διακομιστή είναι για άλλο όνομα. Μια διεύθυνση IP δεν ταιριάζει με πιστοποιητικό για όνομα τομέα: χρησιμοποιήστε το όνομα του πιστοποιητικού.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Εμφάνιση σε μεγαλύτερο μέγεθος</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Κάντε κλικ οπουδήποτε ή πατήστε Esc για κλείσιμο</value>
+  </data>
 </root>

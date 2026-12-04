@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>સર્વરનું પ્રમાણપત્ર બીજા નામ માટે છે. IP સરનામું ડોમેન નામ માટેના પ્રમાણપત્ર સાથે મેળ ખાતું નથી: પ્રમાણપત્રમાંનું નામ વાપરો.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>મોટું બતાવો</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>બંધ કરવા ગમે ત્યાં ક્લિક કરો અથવા Esc દબાવો</value>
+  </data>
 </root>

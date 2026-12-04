@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>სერვერის სერტიფიკატი სხვა სახელისთვისაა. IP მისამართი არ ემთხვევა დომენის სახელზე გაცემულ სერტიფიკატს: გამოიყენეთ სერტიფიკატში მითითებული სახელი.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>გადიდებით ჩვენება</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>დასახურად დააწკაპუნეთ ნებისმიერ ადგილას ან დააჭირეთ Esc-ს</value>
+  </data>
 </root>

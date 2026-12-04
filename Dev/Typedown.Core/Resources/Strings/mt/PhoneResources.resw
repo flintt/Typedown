@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Iċ-ċertifikat tas-server huwa għal isem ieħor. Indirizz IP ma jaqbilx ma’ ċertifikat maħruġ għal isem ta’ dominju: uża l-isem taċ-ċertifikat.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Uri akbar</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Ikklikkja kullimkien jew agħfas Esc biex tagħlaq</value>
+  </data>
 </root>

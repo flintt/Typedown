@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Die bediener se sertifikaat is vir ’n ander naam. ’n IP-adres pas nie by ’n sertifikaat vir ’n domeinnaam nie: gebruik die naam waarvoor die sertifikaat is.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Wys groter</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Klik enige plek of druk Esc om toe te maak</value>
+  </data>
 </root>

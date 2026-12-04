@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>サーバーの証明書は別の名前用です。IP アドレスはドメイン名用に発行された証明書と一致しません。証明書の名前を使ってください。</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>拡大表示</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>どこかをクリックするか Esc キーで閉じます</value>
+  </data>
 </root>

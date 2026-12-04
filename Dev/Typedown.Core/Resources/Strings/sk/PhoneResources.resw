@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Certifikát servera je pre iný názov. IP adresa nezodpovedá certifikátu vydanému pre názov domény: použite názov z certifikátu.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Zobraziť väčší</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Kliknutím kamkoľvek alebo klávesom Esc zavriete</value>
+  </data>
 </root>

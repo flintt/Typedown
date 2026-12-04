@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>সার্ভারের সার্টিফিকেট অন্য নামের জন্য। IP ঠিকানা ডোমেইন নামের সার্টিফিকেটের সঙ্গে মেলে না: সার্টিফিকেটের নামটি ব্যবহার করুন।</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>বড় করে দেখান</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>বন্ধ করতে যেকোনো জায়গায় ক্লিক করুন বা Esc চাপুন</value>
+  </data>
 </root>

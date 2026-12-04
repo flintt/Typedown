@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>The server's certificate is for another name. An IP address does not match a certificate issued for a domain name: use the name the certificate is for.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Show larger</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Click anywhere or press Esc to close</value>
+  </data>
 </root>

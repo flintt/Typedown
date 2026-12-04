@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>സെർവറിന്റെ സർട്ടിഫിക്കറ്റ് മറ്റൊരു പേരിനുള്ളതാണ്. IP വിലാസം ഡൊമെയ്ൻ നാമത്തിനുള്ള സർട്ടിഫിക്കറ്റുമായി പൊരുത്തപ്പെടില്ല: സർട്ടിഫിക്കറ്റിലെ പേര് ഉപയോഗിക്കുക.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>വലുതാക്കി കാണിക്കുക</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>അടയ്‌ക്കാൻ എവിടെയെങ്കിലും ക്ലിക്ക് ചെയ്യുക അല്ലെങ്കിൽ Esc അമർത്തുക</value>
+  </data>
 </root>

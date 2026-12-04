@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>सर्व्हरचे प्रमाणपत्र दुसऱ्या नावासाठी आहे. IP पत्ता डोमेन नावासाठीच्या प्रमाणपत्राशी जुळत नाही: प्रमाणपत्रातील नाव वापरा.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>मोठे दाखवा</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>बंद करण्यासाठी कुठेही क्लिक करा किंवा Esc दाबा</value>
+  </data>
 </root>

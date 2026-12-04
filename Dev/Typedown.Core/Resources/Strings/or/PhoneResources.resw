@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>ସର୍ଭରର ସାର୍ଟିଫିକେଟ୍ ଅନ୍ୟ ନାମ ପାଇଁ। IP ଠିକଣା ଡୋମେନ୍ ନାମ ପାଇଁ ଦିଆଯାଇଥିବା ସାର୍ଟିଫିକେଟ୍ ସହ ମେଳ ଖାଏ ନାହିଁ: ସାର୍ଟିଫିକେଟ୍‌ର ନାମ ବ୍ୟବହାର କରନ୍ତୁ।</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>ବଡ଼ କରି ଦେଖାନ୍ତୁ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>ବନ୍ଦ କରିବାକୁ ଯେକୌଣସି ସ୍ଥାନରେ କ୍ଲିକ୍ କରନ୍ତୁ କିମ୍ବା Esc ଦବାନ୍ତୁ</value>
+  </data>
 </root>

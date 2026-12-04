@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Para sa ibang pangalan ang certificate ng server. Hindi tugma ang IP address sa certificate na ibinigay para sa domain name: gamitin ang pangalang nasa certificate.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Ipakita nang mas malaki</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Mag-click kahit saan o pindutin ang Esc para isara</value>
+  </data>
 </root>

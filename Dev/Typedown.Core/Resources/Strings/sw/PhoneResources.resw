@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Cheti cha seva ni cha jina jingine. Anwani ya IP hailingani na cheti kilichotolewa kwa jina la kikoa: tumia jina lililo kwenye cheti.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Onyesha kubwa zaidi</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Bofya popote au bonyeza Esc ili kufunga</value>
+  </data>
 </root>

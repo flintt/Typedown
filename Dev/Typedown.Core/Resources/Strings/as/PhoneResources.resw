@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>ছাৰ্ভাৰৰ প্ৰমাণপত্ৰ আন এটা নামৰ বাবে। IP ঠিকনা ডমেইন নামৰ বাবে দিয়া প্ৰমাণপত্ৰৰ সৈতে নিমিলে: প্ৰমাণপত্ৰৰ নামটো ব্যৱহাৰ কৰক।</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>ডাঙৰকৈ দেখুৱাওক</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>বন্ধ কৰিবলৈ য'তেই ক্লিক কৰক বা Esc টিপক</value>
+  </data>
 </root>

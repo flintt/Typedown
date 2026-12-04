@@ -225,6 +225,12 @@ internal static partial class Program
                     await Task.Delay(1500);
                     Shot("o3-qr");
                     QrInside(tag + " own");
+                    await Press(await WaitFor(window, "PhoneQrLarger"));
+                    await WaitFor(window, "PhoneQrLargeImage", 10000);
+                    await Task.Delay(800);
+                    Shot("o3b-qr-large");
+                    Chord("Esc");
+                    await WaitGone(window, "PhoneQrLargeImage", 5000);
                 });
                 await Step("own code", async () =>
                 {

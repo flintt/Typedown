@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Սերվերի վկայականը այլ անվան համար է։ IP հասցեն չի համապատասխանում տիրույթի անվան համար տրված վկայականին. օգտագործեք վկայականի անունը։</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Ցույց տալ ավելի մեծ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Փակելու համար սեղմեք ցանկացած տեղ կամ Esc</value>
+  </data>
 </root>

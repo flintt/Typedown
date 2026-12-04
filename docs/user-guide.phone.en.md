@@ -23,7 +23,7 @@ Instead of Typeleaf's relay you can use your own WebDAV (Nextcloud, a NAS, Jiang
 
 1. In **Settings → Cloud storage** choose **Add cloud storage…**, fill in a name, the address, the user name and password (S3: the endpoint, region and access key), **Test connection**, then **Save**. Passwords and keys are kept in Windows' credential locker; removing a connection there deletes nothing on the storage.
 2. In **Phone reading…** choose **Change…** at the top, pick that storage under **Where documents go**, give the folder for the phones' inbox (S3: the bucket too) - other credentials for the phones are recommended - and **Save and use**. With no storage added yet, **Add cloud storage…** opens the settings page, and **Back to Phone reading** continues once it is added.
-3. Adding a phone asks for a QR code passphrase first (6 characters or more), then **Show QR code**; the phone types the same passphrase after scanning.
+3. Adding a phone asks for a QR code passphrase first (6 characters or more), then **Show QR code**; the phone types the same passphrase after scanning. The code is dense: if the phone cannot read it, **Show larger** (or a click on the code) fills the window with it; a click anywhere or Esc closes it.
 
 Some services limit requests (Jianguoyun's free accounts about 600 in 30 minutes) and answer 503 for a while beyond that. The PC looks for a new phone every 5 seconds, only while a QR code or pairing code is shown; told 503 it stops, says why at the top of the window, and a few minutes later it works again.
 

@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Сертификат сервера выдан для другого имени. IP-адрес не совпадает с сертификатом, выданным для доменного имени: используйте имя, указанное в сертификате.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Показать крупнее</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Щёлкните в любом месте или нажмите Esc, чтобы закрыть</value>
+  </data>
 </root>

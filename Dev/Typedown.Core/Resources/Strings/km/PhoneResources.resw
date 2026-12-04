@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>វិញ្ញាបនបត្ររបស់ម៉ាស៊ីនមេគឺសម្រាប់ឈ្មោះផ្សេង។ អាសយដ្ឋាន IP មិនត្រូវនឹងវិញ្ញាបនបត្រដែលចេញសម្រាប់ឈ្មោះដែនទេ៖ សូមប្រើឈ្មោះក្នុងវិញ្ញាបនបត្រ។</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>បង្ហាញធំជាងនេះ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>ចុចកន្លែងណាក៏បាន ឬចុច Esc ដើម្បីបិទ</value>
+  </data>
 </root>

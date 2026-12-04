@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Certificatul serverului este pentru alt nume. O adresă IP nu se potrivește cu un certificat emis pentru un nume de domeniu: folosește numele din certificat.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Afișează mai mare</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Fă clic oriunde sau apasă Esc pentru a închide</value>
+  </data>
 </root>

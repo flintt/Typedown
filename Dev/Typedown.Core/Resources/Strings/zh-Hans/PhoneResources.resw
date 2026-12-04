@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>服务器的证书是给另一个名称的。IP 地址和为域名签发的证书对不上：请使用证书对应的域名。</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>放大显示</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>点击任意处或按 Esc 关闭</value>
+  </data>
 </root>

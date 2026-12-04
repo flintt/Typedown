@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>சேவையகத்தின் சான்றிதழ் வேறொரு பெயருக்கானது. IP முகவரி டொமைன் பெயருக்கான சான்றிதழுடன் பொருந்தாது: சான்றிதழில் உள்ள பெயரைப் பயன்படுத்தவும்.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>பெரிதாகக் காட்டு</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>மூட எங்கேனும் கிளிக் செய்யவும் அல்லது Esc அழுத்தவும்</value>
+  </data>
 </root>

@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>O certificado do servidor é para outro nome. Um endereço IP não corresponde a um certificado emitido para um nome de domínio: use o nome do certificado.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Mostrar maior</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Clique em qualquer lado ou prima Esc para fechar</value>
+  </data>
 </root>

@@ -501,4 +501,10 @@
   <data name="storageTlsName" xml:space="preserve">
     <value>Certyfikat serwera jest wystawiony na inną nazwę. Adres IP nie pasuje do certyfikatu wystawionego dla nazwy domeny: użyj nazwy z certyfikatu.</value>
   </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Pokaż większy</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Kliknij w dowolnym miejscu lub naciśnij Esc, aby zamknąć</value>
+  </data>
 </root>
