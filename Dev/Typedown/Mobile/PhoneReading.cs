@@ -132,6 +132,9 @@ namespace Typedown.Mobile
             // its text was a tab's close button too (PR31, job 856).
             // Every call into Windows' credential locker hangs ("on") until "off", as on hp, 2026-12-04 (PR41, PR42).
             else if (name == "locker.hang") CredentialLocker.TestHang = value == "on";
+            // The inboxes' secrets in the secrets' file forgotten, so the next use reads the locker, as the first one after
+            // the update from 1.4.5 does (PR40).
+            else if (name == "phone.forgetStore") { foreach (var n in SecretStore.Default.Names(VaultResource)) SecretStore.Default.Remove(VaultResource, n); }
             // Keeping a connection's secret takes this many ms (a store slower than Save's limit, PR41); "0" for none.
             else if (name == "cloud.secretDelay") Typedown.Core.Services.StorageConnectionStore.TestSecretDelay = TimeSpan.FromMilliseconds(double.Parse(value, System.Globalization.CultureInfo.InvariantCulture));
             // A connection as an earlier version left it: its secret in the credential locker only, not here (PR42), from
