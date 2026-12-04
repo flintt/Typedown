@@ -45,10 +45,8 @@ Un PC puede añadir varios teléfonos y un teléfono puede añadir varios PC (ha
 
 ## Límites
 
-- **Gratis**: un buzón admite hasta 5 MB aún no recogidos, guardados hasta 3 días; un documento (con sus imágenes) puede ocupar hasta 2 MB cifrado; hasta 20 documentos al día. Los usuarios de Typedown también pueden usar este nivel.
-- **Pro**: 25 MB, guardados 7 días; un documento de hasta 10 MB; hasta 100 al día.
-- **Store Plus** (próximamente): 50 MB, guardados 15 días; un documento de hasta 25 MB; hasta 200 al día.
-- **Durante la fase de prueba** (hasta finales de 2026) todos tienen al menos los límites de Pro.
+- **Gratis**: un buzón admite hasta 5 MB aún no recogidos, guardados hasta 3 días; un documento (con sus imágenes) puede ocupar hasta 2 MB cifrado; hasta 20 documentos al día.
+- Estos son los límites gratuitos; una edición que ofrezca límites mayores los describe en su propia guía.
 - Enviar y recibir requieren red; leer lo que ya ha llegado, no.
 
 ## Solución de problemas

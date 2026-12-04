@@ -45,10 +45,8 @@ Un PC peut ajouter plusieurs téléphones et un téléphone plusieurs PC (jusqu�
 
 ## Quotas
 
-- **Gratuit** : une boîte de réception contient jusqu’à 5 Mo non encore récupérés, conservés jusqu’à 3 jours ; un document (images comprises) peut atteindre 2 Mo une fois chiffré ; jusqu’à 20 documents par jour. Les utilisateurs de Typedown peuvent aussi utiliser ce niveau.
-- **Pro** : 25 Mo, conservés 7 jours ; un document jusqu’à 10 Mo ; jusqu’à 100 par jour.
-- **Store Plus** (bientôt disponible) : 50 Mo, conservés 15 jours ; un document jusqu’à 25 Mo ; jusqu’à 200 par jour.
-- **Pendant la phase de test** (jusqu’à fin 2026), tout le monde bénéficie au moins du quota Pro.
+- **Gratuit** : une boîte de réception contient jusqu’à 5 Mo non encore récupérés, conservés jusqu’à 3 jours ; un document (images comprises) peut atteindre 2 Mo une fois chiffré ; jusqu’à 20 documents par jour.
+- Ce sont les limites gratuites ; une édition qui en propose de plus grandes les décrit dans son propre guide.
 - L’envoi et la réception nécessitent une connexion réseau ; la lecture de ce qui est déjà arrivé, non.
 
 ## Dépannage

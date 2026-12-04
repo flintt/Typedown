@@ -45,10 +45,8 @@ Un PC può aggiungere più telefoni e un telefono più PC (fino a 8 dispositivi 
 
 ## Limiti
 
-- **Gratuito**: una casella contiene fino a 5 MB non ancora ritirati, conservati fino a 3 giorni; un documento (immagini comprese) può arrivare a 2 MB cifrato; fino a 20 documenti al giorno. Anche gli utenti di Typedown possono usare questo livello.
-- **Pro**: 25 MB, conservati 7 giorni; un documento fino a 10 MB; fino a 100 al giorno.
-- **Store Plus** (in arrivo): 50 MB, conservati 15 giorni; un documento fino a 25 MB; fino a 200 al giorno.
-- **Durante il periodo di prova** (fino alla fine del 2026) tutti hanno almeno i limiti Pro.
+- **Gratuito**: una casella contiene fino a 5 MB non ancora ritirati, conservati fino a 3 giorni; un documento (immagini comprese) può arrivare a 2 MB cifrato; fino a 20 documenti al giorno.
+- Questi sono i limiti gratuiti; un'edizione che ne offre di maggiori li descrive nella propria guida.
 - Inviare e ricevere richiedono la rete; leggere ciò che è già arrivato no.
 
 ## Risoluzione dei problemi

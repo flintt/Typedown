@@ -45,10 +45,8 @@ Một máy tính có thể thêm nhiều điện thoại, và một điện tho�
 
 ## Hạn mức
 
-- **Miễn phí**: mỗi hộp thư chứa tối đa 5 MB chưa được nhận, giữ tối đa 3 ngày; một tài liệu (kể cả hình ảnh) tối đa 2 MB sau khi mã hóa; tối đa 20 tài liệu mỗi ngày. Người dùng Typedown cũng có thể dùng mức này.
-- **Pro**: 25 MB, giữ 7 ngày; một tài liệu tối đa 10 MB; tối đa 100 mỗi ngày.
-- **Store Plus** (sắp ra mắt): 50 MB, giữ 15 ngày; một tài liệu tối đa 25 MB; tối đa 200 mỗi ngày.
-- **Trong thời gian thử nghiệm** (đến hết năm 2026) mọi người đều có ít nhất hạn mức Pro.
+- **Miễn phí**: mỗi hộp thư chứa tối đa 5 MB chưa được nhận, giữ tối đa 3 ngày; một tài liệu (kể cả hình ảnh) tối đa 2 MB sau khi mã hóa; tối đa 20 tài liệu mỗi ngày.
+- Đây là hạn mức miễn phí; phiên bản có hạn mức lớn hơn sẽ mô tả trong hướng dẫn riêng của mình.
 - Gửi và nhận cần có mạng; đọc những gì đã nhận thì không.
 
 ## Khắc phục sự cố

@@ -45,10 +45,8 @@ Satu PC dapat menambahkan beberapa ponsel, dan satu ponsel dapat menambahkan beb
 
 ## Kuota
 
-- **Gratis**: satu kotak masuk menampung hingga 5 MB yang belum diambil, disimpan hingga 3 hari; satu dokumen (termasuk gambar) maksimal 2 MB setelah dienkripsi; hingga 20 dokumen per hari. Pengguna Typedown juga dapat memakai tingkat ini.
-- **Pro**: 25 MB, disimpan 7 hari; satu dokumen maksimal 10 MB; hingga 100 per hari.
-- **Store Plus** (segera hadir): 50 MB, disimpan 15 hari; satu dokumen maksimal 25 MB; hingga 200 per hari.
-- **Selama masa uji** (sampai akhir 2026) semua orang mendapat setidaknya kuota Pro.
+- **Gratis**: satu kotak masuk menampung hingga 5 MB yang belum diambil, disimpan hingga 3 hari; satu dokumen (termasuk gambar) maksimal 2 MB setelah dienkripsi; hingga 20 dokumen per hari.
+- Ini adalah batas gratis; edisi yang menawarkan batas lebih besar menjelaskannya di panduannya sendiri.
 - Mengirim dan menerima memerlukan jaringan; membaca dokumen yang sudah diterima tidak.
 
 ## Pemecahan masalah

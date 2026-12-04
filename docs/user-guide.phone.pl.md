@@ -45,10 +45,8 @@ Komputer może dodać kilka telefonów, a telefon kilka komputerów (do 8 urząd
 
 ## Limity
 
-- **Bezpłatnie**: skrzynka mieści do 5 MB nieodebranych danych, przechowywanych do 3 dni; dokument (z obrazami) może mieć po zaszyfrowaniu do 2 MB; do 20 dokumentów dziennie. Z tego poziomu mogą korzystać także użytkownicy Typedown.
-- **Pro**: 25 MB, przechowywane 7 dni; dokument do 10 MB; do 100 dziennie.
-- **Store Plus** (wkrótce): 50 MB, przechowywane 15 dni; dokument do 25 MB; do 200 dziennie.
-- **W okresie testów** (do końca 2026 r.) wszyscy mają co najmniej limity Pro.
+- **Bezpłatnie**: skrzynka mieści do 5 MB nieodebranych danych, przechowywanych do 3 dni; dokument (z obrazami) może mieć po zaszyfrowaniu do 2 MB; do 20 dokumentów dziennie.
+- To są limity bezpłatne; edycja oferująca większe limity opisuje je we własnym przewodniku.
 - Wysyłanie i odbieranie wymagają sieci; czytanie tego, co już przyszło, nie.
 
 ## Rozwiązywanie problemów

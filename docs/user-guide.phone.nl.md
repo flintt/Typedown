@@ -45,10 +45,8 @@ Een pc kan meerdere telefoons toevoegen en een telefoon meerdere pc's (maximaal 
 
 ## Limieten
 
-- **Gratis**: een inbox bevat tot 5 MB nog niet opgehaalde gegevens, tot 3 dagen bewaard; een document (met afbeeldingen) mag versleuteld tot 2 MB zijn; tot 20 documenten per dag. Ook Typedown-gebruikers kunnen dit niveau gebruiken.
-- **Pro**: 25 MB, 7 dagen bewaard; een document tot 10 MB; tot 100 per dag.
-- **Store Plus** (binnenkort): 50 MB, 15 dagen bewaard; een document tot 25 MB; tot 200 per dag.
-- **Tijdens de testperiode** (tot eind 2026) heeft iedereen minstens de Pro-limieten.
+- **Gratis**: een inbox bevat tot 5 MB nog niet opgehaalde gegevens, tot 3 dagen bewaard; een document (met afbeeldingen) mag versleuteld tot 2 MB zijn; tot 20 documenten per dag.
+- Dit zijn de gratis limieten; een editie met grotere limieten beschrijft die in haar eigen handleiding.
 - Versturen en ontvangen hebben een netwerk nodig; lezen wat al binnen is niet.
 
 ## Problemen oplossen

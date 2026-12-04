@@ -43,10 +43,8 @@ A PC can add several phones and a phone can add several PCs (up to 8 devices per
 
 ## Allowances
 
-- **Free**: an inbox holds up to 5 MB not yet collected, kept up to 3 days; a document (pictures included) can be up to 2 MB encrypted; up to 20 documents a day. Typedown users can use this tier too.
-- **Pro**: 25 MB, kept 7 days; a document up to 10 MB; up to 100 a day.
-- **Store Plus** (coming soon): 50 MB, kept 15 days; a document up to 25 MB; up to 200 a day.
-- **During the test** (until the end of 2026) everyone has at least the Pro allowance.
+- **Free**: an inbox holds up to 5 MB not yet collected, kept up to 3 days; a document (pictures included) can be up to 2 MB encrypted; up to 20 documents a day.
+- These are the free allowances; an edition that offers larger ones describes them in its own guide.
 - Sending and receiving need a network; reading what has arrived does not.
 
 ## Troubleshooting

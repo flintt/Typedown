@@ -45,10 +45,8 @@ Bir bilgisayara birden fazla telefon, bir telefona da birden fazla bilgisayar ek
 
 ## Kotalar
 
-- **Ücretsiz**: bir gelen kutusu henüz alınmamış en fazla 5 MB tutar ve 3 güne kadar saklar; bir belge (resimler dahil) şifrelenmiş hâliyle en fazla 2 MB olabilir; günde en fazla 20 belge. Typedown kullanıcıları da bu katmanı kullanabilir.
-- **Pro**: 25 MB, 7 gün saklama; bir belge en fazla 10 MB; günde en fazla 100.
-- **Store Plus** (yakında): 50 MB, 15 gün saklama; bir belge en fazla 25 MB; günde en fazla 200.
-- **Test süresince** (2026 sonuna kadar) herkes en az Pro kotasına sahiptir.
+- **Ücretsiz**: bir gelen kutusu henüz alınmamış en fazla 5 MB tutar ve 3 güne kadar saklar; bir belge (resimler dahil) şifrelenmiş hâliyle en fazla 2 MB olabilir; günde en fazla 20 belge.
+- Bunlar ücretsiz sınırlardır; daha büyük sınırlar sunan bir sürüm bunları kendi kılavuzunda açıklar.
 - Gönderme ve alma ağ gerektirir; gelmiş belgeleri okumak gerektirmez.
 
 ## Sorun giderme

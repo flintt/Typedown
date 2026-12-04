@@ -45,10 +45,8 @@ Ein PC kann mehrere Handys hinzufügen und ein Handy mehrere PCs (bis zu 8 Gerä
 
 ## Kontingente
 
-- **Kostenlos**: Ein Postfach fasst bis zu 5 MB noch nicht Abgeholtes, aufbewahrt bis zu 3 Tage; ein Dokument (samt Bildern) darf verschlüsselt bis zu 2 MB groß sein; bis zu 20 Dokumente pro Tag. Auch Typedown-Nutzer können diese Stufe verwenden.
-- **Pro**: 25 MB, 7 Tage aufbewahrt; ein Dokument bis zu 10 MB; bis zu 100 pro Tag.
-- **Store Plus** (demnächst): 50 MB, 15 Tage aufbewahrt; ein Dokument bis zu 25 MB; bis zu 200 pro Tag.
-- **Während der Testphase** (bis Ende 2026) gilt für alle mindestens das Pro-Kontingent.
+- **Kostenlos**: Ein Postfach fasst bis zu 5 MB noch nicht Abgeholtes, aufbewahrt bis zu 3 Tage; ein Dokument (samt Bildern) darf verschlüsselt bis zu 2 MB groß sein; bis zu 20 Dokumente pro Tag.
+- Das sind die kostenlosen Kontingente; eine Ausgabe mit größeren Kontingenten beschreibt sie in ihrer eigenen Anleitung.
 - Senden und Empfangen brauchen eine Netzverbindung; das Lesen bereits empfangener Dokumente nicht.
 
 ## Fehlerbehebung

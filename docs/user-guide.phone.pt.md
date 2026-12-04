@@ -45,10 +45,8 @@ Um PC pode adicionar vários telemóveis e um telemóvel pode adicionar vários 
 
 ## Limites
 
-- **Gratuito**: uma caixa de entrada guarda até 5 MB ainda não recolhidos, durante até 3 dias; um documento (com imagens) pode ter até 2 MB cifrado; até 20 documentos por dia. Os utilizadores do Typedown também podem usar este nível.
-- **Pro**: 25 MB, guardados durante 7 dias; um documento até 10 MB; até 100 por dia.
-- **Store Plus** (brevemente): 50 MB, guardados durante 15 dias; um documento até 25 MB; até 200 por dia.
-- **Durante o período de teste** (até ao fim de 2026), todos têm pelo menos os limites Pro.
+- **Gratuito**: uma caixa de entrada guarda até 5 MB ainda não recolhidos, durante até 3 dias; um documento (com imagens) pode ter até 2 MB cifrado; até 20 documentos por dia.
+- Estes são os limites gratuitos; uma edição que ofereça limites maiores descreve-os no seu próprio guia.
 - Enviar e receber precisam de rede; ler o que já chegou, não.
 
 ## Resolução de problemas
