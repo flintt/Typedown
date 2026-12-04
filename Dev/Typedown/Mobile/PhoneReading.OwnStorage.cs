@@ -13,6 +13,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Typedown.Core;
 using Typedown.Core.Controls;
+using Typedown.Core.Utilities;
 using Typedown.Core.ViewModels;
 using Typedown.MobileProtocol;
 using Typedown.Storage;
@@ -219,12 +220,13 @@ namespace Typedown.Mobile
         // ------------------------------------------------------------------------------------------ the storage dialog
 
 #if AUTOMATION_TEST_HOST
-        private static PasswordBox openSecretBox, openPhoneSecretBox;
+        private static PasswordBox openSecretBox, openPhoneSecretBox, openPassphraseBox;
 
         private static void SetStorageSecret(string value)
         {
             var (which, text) = value.IndexOf(':') is var i and > 0 ? (value[..i], value[(i + 1)..]) : ("secret", value);
-            var box = which == "phone" ? openPhoneSecretBox : openSecretBox;
+            // "qr": the Phone reading dialog's QR code passphrase.
+            var box = which == "phone" ? openPhoneSecretBox : which == "qr" ? openPassphraseBox : openSecretBox;
             if (box != null) box.Password = text;
         }
 

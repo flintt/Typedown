@@ -774,6 +774,7 @@ namespace Typedown.Mobile
                 // A phone joining (by the QR code or a pairing code) shows here and in the notices, so the PC says so too.
                 var added = new InfoBar { Severity = InfoBarSeverity.Success, IsClosable = false, IsOpen = false, Title = F("codeDone") };
                 var useCode = new HyperlinkButton { Content = F("useCode"), Padding = new Thickness(0), IsEnabled = false };
+                AutomationProperties.SetAutomationId(useCode, "PhoneUseCode");
                 // Shown for a minute (R18): a code on the screen is the inbox's key.
                 var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(60) };
                 void HideQr() { timer.Stop(); qrBox.Visibility = Visibility.Collapsed; hidden.Visibility = Visibility.Visible; }
@@ -811,6 +812,9 @@ namespace Typedown.Mobile
                 // here and on the phone (protocol §7.0), and made only when asked for.
                 var passphrase = new PasswordBox { Header = F("qrPassphrase"), MaxWidth = 300, HorizontalAlignment = HorizontalAlignment.Left };
                 AutomationProperties.SetAutomationId(passphrase, "PhoneQrPassphrase");
+#if AUTOMATION_TEST_HOST
+                openPassphraseBox = passphrase;
+#endif
                 var showQr = new Button { Content = F("showQr"), IsEnabled = false };
                 AutomationProperties.SetAutomationId(showQr, "PhoneQrShow");
                 if (ownMode)
