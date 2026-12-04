@@ -141,6 +141,12 @@
 		<Content Include="..\..\docs\user-guide.phone*.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Guide\%(Filename)%(Extension)" />
 	</ItemGroup>
 
+	<!-- The user's own storage (WebDAV, S3; Dev/Typedown/Storage): connections for Send to phone, and later remote documents. -->
+	<ItemGroup>
+		<ProjectReference Include="..\Typedown.Storage\Typedown.Storage.csproj"
+		                  GlobalPropertiesToRemove="WindowsPackageType;GenerateAppxPackageOnBuild;AppxBundle;UapAppxPackageBuildMode;AppxPackageSigningEnabled;AppxPackageDir;PackageCertificateKeyFile;PackageCertificatePassword" />
+	</ItemGroup>
+
 	<!-- The phone companion's protocol, where the repository has it (the same packaging properties kept off it). -->
 	<ItemGroup Condition="'$(SendToPhone)' == 'true'">
 		<ProjectReference Include="..\Typedown.MobileProtocol\Typedown.MobileProtocol.csproj"

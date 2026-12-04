@@ -19,6 +19,7 @@ using Typedown.Core.Services;
 using Typedown.Core.Utilities;
 using Typedown.Core.ViewModels;
 using Typedown.MobileProtocol;
+using Typedown.Storage;
 using Windows.Security.Credentials;
 using Windows.Storage.Streams;
 
@@ -34,7 +35,7 @@ namespace Typedown.Mobile
     /// nothing reaches the relay before the reader has said yes once (ConsentAsync) - a PC that has an inbox already did.
     /// A build with SendToPhone=false has none of it (NO_SEND_TO_PHONE).
     /// </summary>
-    internal static class PhoneReading
+    internal static partial class PhoneReading
     {
         private static readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(120) };
         // The credential locker is the Windows user's, shared by every app, while each install keeps its state apart (a
@@ -106,6 +107,11 @@ namespace Typedown.Mobile
             else if (name == "phone.addTestPhone") _ = TestPhone(null);
             // The test phone removed again as the dialog's Remove does (PR28 leaves the inbox as it found it).
             else if (name == "phone.removeTestPhone") _ = TestPhone(value);
+            // Own storage set as the dialog's Save and use does, from JSON (PR31: S3 without typing it all), the folder
+            // taken over if another inbox is there; "reset" in phone.testPhone once done.
+            else if (name == "phone.storage") _ = TestStorage(value);
+            // The secret of the storage dialog open now (its password boxes take no automation value): "secret" or "phone".
+            else if (name == "phone.storageSecret") OnWindow(_ => SetStorageSecret(value));
             else return false;
             return true;
         }
@@ -118,6 +124,10 @@ namespace Typedown.Mobile
             name == "phone.watchers" ? Watchers.ToString(System.Globalization.CultureInfo.InvariantCulture) :
             // Whether the relay's consent is given ("true"/"false", PR29).
             name == "phone.consented" ? (window?.SettingsViewModel?.SendToPhoneConsented ?? false).ToString().ToLowerInvariant() :
+            // The last own-storage QR code's text (locked by its passphrase): the stand-in phone scans it (PR30).
+            name == "phone.qrText" ? lastQrText ?? "" :
+            // The inbox: its id and where ("relay" or the storage's description), for the cases to check against the server.
+            name == "phone.inbox" ? InboxForTests() :
             null;
 
         private static async Task TestPhone(string device)
@@ -140,12 +150,20 @@ namespace Typedown.Mobile
         /// </summary>
         internal static async Task<bool> ConsentAsync(AppViewModel app)
         {
+            // Sending through one's own storage asks nothing of the relay: its own dialog said what goes where.
+            if (OwnStorageState()) return true;
+            return await RelayConsentAsync(app, false);
+        }
+
+        /// <param name="always">Asked even with an inbox here (switching from own storage to the relay).</param>
+        private static async Task<bool> RelayConsentAsync(AppViewModel app, bool always)
+        {
             var settings = app.SettingsViewModel;
             if (settings.SendToPhoneConsented) return true;
 #if AUTOMATION_TEST_HOST
             if (!askWithInbox)
 #endif
-            if (File.Exists(StatePath)) { settings.SendToPhoneConsented = true; return true; }
+            if (!always && File.Exists(StatePath)) { settings.SendToPhoneConsented = true; return true; }
             var panel = new StackPanel { Spacing = 10, MaxWidth = 440 };
             AutomationProperties.SetAutomationId(panel, "PhoneConsent");
             var intro = new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("consentIntro") };
@@ -163,9 +181,18 @@ namespace Typedown.Mobile
             AutomationProperties.SetAutomationId(noWarranty, "PhoneConsentNoWarranty");
             panel.Children.Add(noWarranty);
             panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("consentOff"), Opacity = 0.8 });
-            var dialog = AppContentDialog.Create(F("consentTitle"), panel, F("consentLater"), F("consentOn"));
+            // Or one's own WebDAV or S3 instead: nothing reaches the relay then (its own dialog says what is stored where).
+            var dialog = always
+                ? AppContentDialog.Create(F("consentTitle"), panel, F("consentLater"), F("consentOn"))
+                : AppContentDialog.Create(F("consentTitle"), panel, F("consentLater"), F("consentOn"), F("consentOwn"));
             dialog.DefaultButton = ContentDialogButton.Primary;
-            var yes = await dialog.ShowAsync(app.XamlRoot) == ContentDialogResult.Primary;
+            var answer = await dialog.ShowAsync(app.XamlRoot);
+            if (answer == ContentDialogResult.Secondary)
+            {
+                Log.Debug("phone reading: own storage chosen at the first use");
+                return await StorageDialogAsync(app);
+            }
+            var yes = answer == ContentDialogResult.Primary;
             if (yes) settings.SendToPhoneConsented = true;
             Log.Debug("phone reading: consent " + (yes ? "given" : "not given"));
             return yes;
@@ -362,6 +389,8 @@ namespace Typedown.Mobile
         {
             RotationPendingException p => Explain(p.InnerException) + " " + F("removePending"),
             InboxLostException => F("lost"),
+            InboxReplacedException => F("storageReplaced"),
+            StorageException se => ExplainStorage(se),
             PhoneNotJoinedException => F("notJoined"),
             RelayException { Code: "file_too_large" } r => string.Format(F("tooLarge"), Number(r.Detail?["limit"]) / 1024 / 1024),
             RelayException { Code: "quota_exceeded" } => F("quota"),
@@ -387,7 +416,7 @@ namespace Typedown.Mobile
 
         /// <summary>The inbox is lost to this PC (its secrets, or its registration on the relay): only a new one helps.</summary>
         private static bool NeedsStartOver(Exception ex) =>
-            (ex is RotationPendingException ? ex.InnerException : ex) is InboxLostException or RelayException { Code: "unauthorized" or "revoked" or "no_inbox" };
+            (ex is RotationPendingException ? ex.InnerException : ex) is InboxLostException or InboxReplacedException or RelayException { Code: "unauthorized" or "revoked" or "no_inbox" };
 
         private static string Str(JsonNode node) => node is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 
@@ -452,10 +481,12 @@ namespace Typedown.Mobile
 
         // ---------------------------------------------------------------------------------------------- the inbox
 
-        private sealed record Inbox(string Url, string Id, string PcDevice, string KeyId, string Token, byte[] Key);
+        /// <param name="Own">The inbox on the user's own storage; null on the relay (Url, Token are the relay's then).</param>
+        private sealed record Inbox(string Url, string Id, string PcDevice, string KeyId, string Token, byte[] Key, OwnInbox Own = null);
 
-        // The token, the content key with its id (they change together), and a key change not finished yet.
-        private sealed record Secrets(string Token, byte[] Key, string KeyId, JsonObject Pending);
+        // The token, the content key with its id (they change together), and a key change not finished yet. An inbox on
+        // own storage has no token: Own then names its connection (StorageConnectionStore) and the phones' credentials.
+        private sealed record Secrets(string Token, byte[] Key, string KeyId, JsonObject Pending, JsonObject Own = null);
 
         // One change of the inbox at a time: opening it, a phone's removal (revoke and new key) and the retry of one left
         // half done would otherwise each start from the same old key, and two removals seal with a key already replaced.
@@ -546,9 +577,10 @@ namespace Typedown.Mobile
         private static Secrets ParseSecrets(string json)
         {
             var o = JsonNode.Parse(json) as JsonObject ?? throw new InvalidDataException("the locker's entry is not a JSON object");
-            var token = Str(o["token"]) ?? throw new InvalidDataException("the locker's entry has no token");
+            var own = o["own"]?.DeepClone() as JsonObject;
+            var token = Str(o["token"]) ?? (own != null ? "" : throw new InvalidDataException("the locker's entry has no token"));
             var key = Str(o["key"]) ?? throw new InvalidDataException("the locker's entry has no key");
-            return new Secrets(token, System.Buffers.Text.Base64Url.DecodeFromChars(key), Str(o["kid"]), o["pending"]?.DeepClone() as JsonObject);
+            return new Secrets(token, System.Buffers.Text.Base64Url.DecodeFromChars(key), Str(o["kid"]), o["pending"]?.DeepClone() as JsonObject, own);
         }
 
         // Add replaces the entry of the same resource and user name: no Remove first, which left no secrets at all when
@@ -557,6 +589,7 @@ namespace Typedown.Mobile
         {
             var o = new JsonObject { ["token"] = s.Token, ["key"] = System.Buffers.Text.Base64Url.EncodeToString(s.Key), ["kid"] = s.KeyId };
             if (s.Pending != null) o["pending"] = s.Pending.DeepClone();
+            if (s.Own != null) o["own"] = s.Own.DeepClone();
             new PasswordVault().Add(new PasswordCredential(VaultResource, inbox, o.ToJsonString()));
         }
 
@@ -585,6 +618,7 @@ namespace Typedown.Mobile
             try { s = ReadSecrets(id); }
             catch (Exception ex) { throw new InboxLostException("the credential locker failed: " + ex.Message, ex); }
             if (s == null) throw new InboxLostException($"no secrets for inbox {id} in the credential locker");
+            if (s.Own != null) return LoadOwnInbox(state, id, s);
             var inbox = new Inbox(Str(state["url"]) ?? RelayUri.ToString(), id, Str(state["pc"]) ?? s.Token.Split('.')[0],
                 s.KeyId ?? Str(state["kid"]), s.Token, s.Key);
             if (inbox.KeyId == null) throw new InboxLostException($"no key id for inbox {id}");
@@ -616,11 +650,17 @@ namespace Typedown.Mobile
             }
             catch (Exception ex) { throw new InboxLostException("the credential locker's entry cannot be read: " + ex.Message, ex); }
             if (s.KeyId == null) throw new InboxLostException("no state file, and the credential locker's entry has no key id");
-            var rebuilt = new JsonObject
-            {
-                ["v"] = 1, ["url"] = RelayUri.ToString(), ["inbox"] = c.UserName, ["pc"] = s.Token.Split('.')[0],
-                ["kid"] = s.KeyId, ["docs"] = new JsonObject(),
-            };
+            var rebuilt = s.Own != null
+                ? new JsonObject
+                {
+                    ["v"] = 1, ["t"] = Str(s.Own["t"]), ["connection"] = Str(s.Own["connection"]), ["inbox"] = c.UserName,
+                    ["pc"] = Str(s.Own["pc"]), ["kid"] = s.KeyId, ["docs"] = new JsonObject(),
+                }
+                : new JsonObject
+                {
+                    ["v"] = 1, ["url"] = RelayUri.ToString(), ["inbox"] = c.UserName, ["pc"] = s.Token.Split('.')[0],
+                    ["kid"] = s.KeyId, ["docs"] = new JsonObject(),
+                };
             Log.WriteLocal("PhoneReading", $"state rebuilt from the credential locker for inbox {c.UserName}");
             return WithStateLock(() =>
             {
@@ -655,7 +695,10 @@ namespace Typedown.Mobile
         internal static async Task ResetForTestsAsync()
         {
             if (!Typedown.Core.Config.IsAutomationTestHost) throw new InvalidOperationException("test host only");
-            await StartOverAsync();
+            // Always on the relay (PR28's test phone joins there), whatever an own-storage case left set.
+            await inboxLock.WaitAsync();
+            try { await OpenInboxAsync(); }
+            finally { inboxLock.Release(); }
         }
 
         /// <summary>The E2E cases' test phone removed as the dialog's Remove does (test host only).</summary>
@@ -694,7 +737,8 @@ namespace Typedown.Mobile
         private static async Task StartOverAsync()
         {
             await inboxLock.WaitAsync();
-            try { await OpenInboxAsync(); }
+            // Own storage: a new inbox in the same folder (protocol §6.3), the old one's files gone.
+            try { if (!await StartOverOwnAsync()) await OpenInboxAsync(); }
             finally { inboxLock.Release(); }
             Log.Debug("phone reading: started over with a new inbox");
         }
@@ -711,6 +755,9 @@ namespace Typedown.Mobile
         {
             while (true)
             {
+                // Own storage (a WebDAV or S3 folder) or the relay, as the state says now: Change… switches and opens this again.
+                var ownMode = OwnStorageState();
+                var changeStorage = false;
                 // The dialog first, at once; the inbox, the code and the list of phones fill it as they come (the relay
                 // is a round trip or three away). The QR code fades in over a ring.
                 var image = new Image { Width = 260, Height = 260, Opacity = 0, OpacityTransition = new ScalarTransition { Duration = TimeSpan.FromMilliseconds(250) } };
@@ -721,6 +768,7 @@ namespace Typedown.Mobile
                 var hidden = new TextBlock { Text = F("hidden"), Visibility = Visibility.Collapsed, TextWrapping = TextWrapping.Wrap };
                 var problem = new TextBlock { Visibility = Visibility.Collapsed, TextWrapping = TextWrapping.Wrap };
                 var startOver = new Button { Content = F("startOver"), Visibility = Visibility.Collapsed };
+                var startOverArmed = false;
                 AutomationProperties.SetAutomationId(startOver, "PhoneStartOver");
                 var devices = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch };
                 // A phone joining (by the QR code or a pairing code) shows here and in the notices, so the PC says so too.
@@ -732,9 +780,20 @@ namespace Typedown.Mobile
                 timer.Tick += (_, _) => HideQr();
                 var panel = new StackPanel { Spacing = 10, MaxWidth = 420 };
                 panel.Children.Add(added);
-                // What this is, in two sentences; the rest in the user guide's page on it.
-                panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("intro"), Opacity = 0.8 });
                 AppContentDialog dialogRef = null;
+                // Where documents go through, and Change… to choose (the relay, or one's own WebDAV or S3).
+                var where = new TextBlock { TextWrapping = TextWrapping.Wrap, Text = ownMode ? string.Format(F("whereOwn"), OwnStorageDescription()) : F("whereRelay") };
+                AutomationProperties.SetAutomationId(where, "PhoneWhere");
+                var change = new HyperlinkButton { Content = F("change"), Padding = new Thickness(0) };
+                AutomationProperties.SetAutomationId(change, "PhoneStorageChange");
+                change.Click += (_, _) => { changeStorage = true; dialogRef?.Hide(); };
+                var whereRow = new StackPanel { Spacing = 2 };
+                whereRow.Children.Add(where);
+                whereRow.Children.Add(change);
+                panel.Children.Add(whereRow);
+                // What this is, in two sentences; the rest in the user guide's page on it.
+                // (It says the relay cannot read them: on own storage the line above says where they go instead.)
+                if (!ownMode) panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("intro"), Opacity = 0.8 });
                 var guide = new HyperlinkButton { Content = F("guide"), Padding = new Thickness(0) };
                 AutomationProperties.SetAutomationId(guide, "PhoneReadingGuide");
                 guide.Click += async (_, _) => { dialogRef?.Hide(); await OpenGuideAsync(app); };
@@ -747,7 +806,22 @@ namespace Typedown.Mobile
                 void ShowAppRow(int phones) => appRow.Visibility = phones > 0 ? Visibility.Collapsed : Visibility.Visible;
                 ShowAppRow(WithStateLock(() => ReadState()?["phones"] as JsonArray)?.Count ?? 0);
                 panel.Children.Add(appRow);
-                panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("scan") });
+                panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = ownMode ? F("scanOwn") : F("scan") });
+                // Own storage: the QR code holds the storage's credentials, so it is always locked by a passphrase typed
+                // here and on the phone (protocol §7.0), and made only when asked for.
+                var passphrase = new PasswordBox { Header = F("qrPassphrase"), MaxWidth = 300, HorizontalAlignment = HorizontalAlignment.Left };
+                AutomationProperties.SetAutomationId(passphrase, "PhoneQrPassphrase");
+                var showQr = new Button { Content = F("showQr"), IsEnabled = false };
+                AutomationProperties.SetAutomationId(showQr, "PhoneQrShow");
+                if (ownMode)
+                {
+                    var passRow = new StackPanel { Spacing = 6 };
+                    passRow.Children.Add(passphrase);
+                    passRow.Children.Add(showQr);
+                    panel.Children.Add(passRow);
+                    qrBox.Visibility = Visibility.Collapsed;
+                    ring.IsActive = false;
+                }
                 panel.Children.Add(qrBox);
                 panel.Children.Add(hidden);
                 panel.Children.Add(problem);
@@ -783,9 +857,19 @@ namespace Typedown.Mobile
                     {
                         // Read afresh each time: removing a phone changes the inbox's key.
                         inbox = await EnsureInboxAsync();
+                        if (inbox.Own != null)
+                        {
+                            // The QR code waits for its passphrase (showQr); the pairing code and the phones are there now.
+                            showQr.IsEnabled = true;
+                            useCode.IsEnabled = true;
+                            devices.Content = await DevicesPanelAsync(app, inbox, KeyChanged, closing.Token);
+                            ShowAppRow((await DevicesOf(inbox, closing.Token)).Count(d => d.Kind == "phone"));
+                            startOver.Visibility = Visibility.Visible;
+                            return;
+                        }
                         relay = new RelayClient(http, new Uri(inbox.Url));
                         var codeTask = relay.NewCode(inbox.Id, inbox.Token, closing.Token);
-                        var devicesTask = DevicesPanelAsync(app, relay, inbox, KeyChanged, closing.Token);
+                        var devicesTask = DevicesPanelAsync(app, inbox, KeyChanged, closing.Token);
                         var (code, _) = await codeTask;
                         // The compact form for the default relay (a sparser QR code, protocol §7.1); the JSON one otherwise.
                         var payload = QrPayload(inbox, code);
@@ -825,7 +909,7 @@ namespace Typedown.Mobile
                         if (DateTimeOffset.Now > watchUntil) { watching = false; return; }
                         try
                         {
-                            var listed = await relay.Devices(inbox.Id, inbox.Token, closing.Token);
+                            var listed = await DevicesOf(inbox, closing.Token);
                             NotePhones(app, inbox, listed);
                             var now = ActivePhones(listed);
                             ShowAppRow(now.Count);
@@ -838,11 +922,12 @@ namespace Typedown.Mobile
                                 added.IsOpen = true;
                                 HideQr();
                                 hidden.Visibility = Visibility.Collapsed;
-                                devices.Content = await DevicesPanelAsync(app, relay, inbox, KeyChanged, closing.Token);
+                                devices.Content = await DevicesPanelAsync(app, inbox, KeyChanged, closing.Token);
                                 app.UIViewModel.ShowNotice(new Notice { Key = "phone-added", AutomationId = "PhoneAddedNotice", Text = F("codeDone") + " " + names, Timeout = TimeSpan.FromSeconds(10), InHistory = true });
                                 Log.Debug($"phone reading: {fresh.Count} phone(s) added");
                             }
-                            await Task.Delay(3000, closing.Token);
+                            // One's own storage every 2 seconds (protocol §8.3); the relay, which counts requests, every 3.
+                            await Task.Delay(inbox.Own != null ? 2000 : 3000, closing.Token);
                         }
                         catch (OperationCanceledException) when (closing.IsCancellationRequested) { return; }
                         // Asked to wait (the relay's per-inbox cap): no more looks from this dialog.
@@ -858,8 +943,48 @@ namespace Typedown.Mobile
                     finally { Interlocked.Decrement(ref watchers); }
                 }
 
+                // Own storage: Start over is always there (the only way to cut a phone off, protocol §6.3), and asks twice.
+                showQr.Click += async (_, _) =>
+                {
+                    if (passphrase.Password.Length < 6) { problem.Text = F("passphraseShort"); problem.Visibility = Visibility.Visible; return; }
+                    problem.Visibility = Visibility.Collapsed;
+                    showQr.IsEnabled = false;
+                    image.Opacity = 0;
+                    hidden.Visibility = Visibility.Collapsed;
+                    qrBox.Visibility = Visibility.Visible;
+                    ring.Visibility = Visibility.Visible;
+                    ring.IsActive = true;
+                    try
+                    {
+                        inbox = await EnsureInboxAsync();
+                        var text = await OwnQrTextAsync(inbox, passphrase.Password);
+                        image.Source = await BitmapAsync(QrImage.Png(text, 6));
+                        ring.IsActive = false;
+                        ring.Visibility = Visibility.Collapsed;
+                        image.Opacity = 1;
+                        timer.Stop();
+                        timer.Start();
+                        watchUntil = DateTimeOffset.Now.AddSeconds(90);
+                        if (!watching)
+                        {
+                            watching = true;
+                            _ = WatchForPhonesAsync();
+                        }
+                    }
+                    catch (Exception ex) { ShowProblem(ex); }
+                    finally { showQr.IsEnabled = true; }
+                };
+
                 startOver.Click += async (_, _) =>
                 {
+                    if (inbox?.Own != null && !startOverArmed)
+                    {
+                        startOverArmed = true;
+                        problem.Text = F("startOverConfirm");
+                        problem.Visibility = Visibility.Visible;
+                        return;
+                    }
+                    startOverArmed = false;
                     startOver.IsEnabled = false;
                     try
                     {
@@ -868,9 +993,12 @@ namespace Typedown.Mobile
                         startOver.Visibility = Visibility.Collapsed;
                         hidden.Visibility = Visibility.Collapsed;
                         image.Opacity = 0;
-                        ring.IsActive = true;
-                        ring.Visibility = Visibility.Visible;
-                        qrBox.Visibility = Visibility.Visible;
+                        if (!OwnStorageState())
+                        {
+                            ring.IsActive = true;
+                            ring.Visibility = Visibility.Visible;
+                            qrBox.Visibility = Visibility.Visible;
+                        }
                         await FillAsync();
                     }
                     catch (Exception ex) { ShowProblem(ex); }
@@ -887,7 +1015,8 @@ namespace Typedown.Mobile
                     var codeRing = new ProgressRing { IsActive = true, Width = 28, Height = 28 };
                     var status = new TextBlock { TextWrapping = TextWrapping.Wrap };
                     var at = panel.Children.IndexOf(qrBox);
-                    panel.Children.Insert(at, new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("codeHint") });
+                    AutomationProperties.SetAutomationId(codeText, "PhonePairingCode");
+                    panel.Children.Insert(at, new TextBlock { TextWrapping = TextWrapping.Wrap, Text = ownMode ? F("codeHintOwn") : F("codeHint") });
                     panel.Children.Insert(at + 1, codeRing);
                     panel.Children.Insert(at + 2, codeText);
                     panel.Children.Insert(at + 3, status);
@@ -896,15 +1025,22 @@ namespace Typedown.Mobile
                         // Read afresh: a phone removed since the dialog opened changed the key, and the new phone must get
                         // the new one. The bundle reads the dialog's inbox when it is sealed, so a removal meanwhile counts too.
                         inbox = await EnsureInboxAsync();
+                        if (inbox.Own != null)
+                        {
+                            await PairOwnByCodeAsync(inbox, code => { codeRing.Visibility = Visibility.Collapsed; codeText.Text = PairingCode.Display(code); }, closing.Token);
+                        }
+                        else
+                        {
                         var code = await RelayPairing.NewCodeAsync(relay, inbox.Id, inbox.Token, closing.Token)
                             ?? throw new RelayException(System.Net.HttpStatusCode.Conflict, "busy", null);
                         codeRing.Visibility = Visibility.Collapsed;
                         codeText.Text = PairingCode.Display(code);
                         await RelayPairing.RunPcAsync(relay, inbox.Id, inbox.Token, code, registration => QrPayload(inbox, registration), closing.Token);
+                        }
                         codeText.Opacity = 0.4;
                         status.Text = F("codeDone");
                         Log.Debug("phone reading: a phone added by pairing code");
-                        devices.Content = await DevicesPanelAsync(app, relay, inbox, KeyChanged, closing.Token);
+                        devices.Content = await DevicesPanelAsync(app, inbox, KeyChanged, closing.Token);
                     }
                     catch (OperationCanceledException) when (closing.IsCancellationRequested) { }
                     catch (Exception ex) when (ex is ProtocolRejectedException or RelayException { Code: "gone" })
@@ -934,14 +1070,20 @@ namespace Typedown.Mobile
                 var result = await shown;
                 timer.Stop();
                 closing.Cancel();
+                if (changeStorage)
+                {
+                    // Change…: the storage dialog (one dialog at a time), then this one again, on whatever was chosen.
+                    await StorageDialogAsync(app);
+                    continue;
+                }
                 if (result != ContentDialogResult.Primary) return;
             }
         }
 
-        private static async Task<UIElement> DevicesPanelAsync(AppViewModel app, RelayClient relay, Inbox inbox, Action<Inbox> keyChanged, CancellationToken ct)
+        private static async Task<UIElement> DevicesPanelAsync(AppViewModel app, Inbox inbox, Action<Inbox> keyChanged, CancellationToken ct)
         {
             var panel = new StackPanel { Spacing = 6 };
-            var phones = (await relay.Devices(inbox.Id, inbox.Token, ct)).Where(d => d.Kind == "phone" && !d.Revoked).ToList();
+            var phones = (await DevicesOf(inbox, ct)).Where(d => d.Kind == "phone" && !d.Revoked).ToList();
             panel.Children.Add(new TextBlock { Text = phones.Count == 0 ? F("noPhones") : string.Format(F("phones"), phones.Count), Opacity = 0.7 });
             var error = new TextBlock { TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
             var buttons = new List<Button>();
@@ -955,10 +1097,19 @@ namespace Typedown.Mobile
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                 // Silent for a month: perhaps reset or uninstalled (a phone whose data was cleared tells nobody).
                 var silentDays = DateTimeOffset.TryParse(p.Seen, out var seen) ? (int)(DateTimeOffset.UtcNow - seen).TotalDays : 0;
-                var label = new TextBlock { Text = string.Format(F("phone"), p.Device[..Math.Min(6, p.Device.Length)], Local(p.Seen)), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
-                if (silentDays >= 30) label.Text += "\n" + string.Format(F("phoneSilent"), silentDays);
+                // On own storage the phone's record has its name (sealed: only the inbox's devices read it), not when it was seen.
+                var label = new TextBlock
+                {
+                    Text = inbox.Own != null
+                        ? string.Format(F("ownPhone"), PhoneName(p.Device), Local(p.Added))
+                        : string.Format(F("phone"), p.Device[..Math.Min(6, p.Device.Length)], Local(p.Seen)),
+                    VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap,
+                };
+                AutomationProperties.SetAutomationId(label, "PhoneRow-" + p.Device);
+                if (silentDays >= 30 && inbox.Own == null) label.Text += "\n" + string.Format(F("phoneSilent"), silentDays);
                 row.Children.Add(label);
                 var remove = new Button { Content = F("remove") };
+                AutomationProperties.SetAutomationId(remove, "PhoneRemove-" + p.Device);
                 buttons.Add(remove);
                 remove.Click += async (_, _) =>
                 {
@@ -989,6 +1140,8 @@ namespace Typedown.Mobile
                 panel.Children.Add(row);
             }
             panel.Children.Add(error);
+            if (inbox.Own != null && phones.Count > 0)
+                panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("removeOwnHint"), Opacity = 0.7 });
             return panel;
         }
 
@@ -1003,6 +1156,8 @@ namespace Typedown.Mobile
             try
             {
                 var inbox = await LoadInboxAsync();
+                // Own storage: no key update (the removed phone keeps the credentials and would read it, protocol §6.3).
+                if (inbox.Own != null) return await RemoveOwnPhoneAsync(inbox, device);
                 var pending = new JsonObject
                 {
                     ["key"] = System.Buffers.Text.Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(32)), ["kid"] = Ids.ToText(Ids.New()),
@@ -1154,7 +1309,7 @@ namespace Typedown.Mobile
             app.UIViewModel.HideNotice("phone-sent");
             await PairingDialogAsync(app);
             var inbox = await EnsureInboxAsync();
-            if ((await new RelayClient(http, new Uri(inbox.Url)).Devices(inbox.Id, inbox.Token)).Any(d => d.Kind == "phone" && !d.Revoked))
+            if ((await DevicesOf(inbox)).Any(d => d.Kind == "phone" && !d.Revoked))
                 await SendAsync(app, rendered);
         }
 
@@ -1167,13 +1322,13 @@ namespace Typedown.Mobile
             app.UIViewModel.ShowNotice(new Notice { Key = "phone-sent", AutomationId = "PhoneSendingNotice", Text = F("sending"), Where = where }, popUp: true);
 
             var inbox = await EnsureInboxAsync();
-            var relay = new RelayClient(http, new Uri(inbox.Url));
+            var relay = inbox.Own == null ? new RelayClient(http, new Uri(inbox.Url)) : null;
             // The phones are asked for separately only when this PC knows of none (the first send, or after the last
             // was removed): otherwise the upload's answer lists them (a request less per document, S2b).
             var knownPhones = WithStateLock(() => ReadState()?["phones"] as JsonArray)?.Count ?? 0;
             if (knownPhones == 0)
             {
-                var devices = await relay.Devices(inbox.Id, inbox.Token);
+                var devices = await DevicesOf(inbox);
                 NotePhones(app, inbox, devices);
                 if (!devices.Any(d => d.Kind == "phone" && !d.Revoked)) return false;
             }
@@ -1208,8 +1363,11 @@ namespace Typedown.Mobile
                 var sealedObject = ObjectCodec.Seal(ObjectType.Package, Ids.FromText(inbox.Id), id, Ids.FromText(inbox.KeyId), inbox.Key, zip);
                 return (sealedObject, Ids.ToText(id), heading, resources.Count, left);
             });
-            var marker = await relay.Upload(inbox.Id, inbox.Token, objectId, blob);
-            if (RelayClient.Phones(marker) is { } phones)
+            if (inbox.Own != null)
+            {
+                if (!await UploadOwnAsync(app, inbox, objectId, blob, Str(known?["object"]))) return false;
+            }
+            else if (await relay.Upload(inbox.Id, inbox.Token, objectId, blob) is var marker && RelayClient.Phones(marker) is { } phones)
             {
                 NotePhones(app, inbox, phones.Select(d => new RelayDevice(d, "phone", "", "", false)));
                 // Every phone gone since this PC last looked: nobody will read it - deleted, and the pairing offered.
@@ -1230,13 +1388,14 @@ namespace Typedown.Mobile
                 UpdateState(inbox.Id, state =>
                 {
                     if (state["docs"] is not JsonObject docs) state["docs"] = docs = new JsonObject();
-                    docs[docKey] = new JsonObject { ["doc"] = doc, ["version"] = version, ["sha"] = sha };
+                    docs[docKey] = new JsonObject { ["doc"] = doc, ["version"] = version, ["sha"] = sha, ["object"] = objectId };
                 });
             }
             else
             {
                 known["version"] = version;
                 known["sha"] = sha;
+                known["object"] = objectId;
             }
             Log.Debug($"phone reading: sent {doc} v{version}, {blob.Length} bytes, {pictures} pictures, {skipped} left out");
             var text = string.Format(F("sent"), title, Math.Max(1, blob.Length / 1024));

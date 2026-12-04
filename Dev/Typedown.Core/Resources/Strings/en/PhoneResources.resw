@@ -286,9 +286,156 @@
     <value>The relay is run by Typeleaf, a version of this app published in the Microsoft Store; it is free to use within the limits below.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>It is offered as a convenience: it may not always be available, and its reliability is not guaranteed. Using your own WebDAV storage instead is planned.</value>
+    <value>It is offered as a convenience: it may not always be available, and its reliability is not guaranteed. You can use your own WebDAV or S3 storage instead.</value>
   </data>
   <data name="send" xml:space="preserve">
     <value>Send to phone</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Sent through Typeleaf's relay.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Sent through your storage: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Change…</value>
+  </data>
+  <data name="storageTitle" xml:space="preserve">
+    <value>Send through your own storage</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Send through your own WebDAV or S3 storage instead of Typeleaf's relay. Documents are encrypted on this PC and kept in the folder you choose until every phone has them; the phones read them from there. Nothing goes through Typeleaf's servers, and there are no limits but your storage's.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, a NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-compatible (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Endpoint</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>User name</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="storageFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Region (empty: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Access key ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Secret access key</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Path-style addresses (MinIO; not for Aliyun OSS or Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Phones use other credentials (recommended: ones that can only read and write this folder)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Phones' user name or access key ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Phones' password or secret key</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Test connection</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testing…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Connected: the folder can be written, read and listed ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Save and use</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Fill in the address, the user name and the password (and the bucket for S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>This folder already holds a phone inbox, from another PC or app. Choose Save and use again to replace it: the phones added to it stop receiving.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>The phones added so far must be added again after this change. Choose Save and use again to go on.</value>
+  </data>
+  <data name="useRelay" xml:space="preserve">
+    <value>Use Typeleaf's relay instead</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>The storage did not accept the user name and password (or the access key and secret).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>The storage does not allow these credentials to use this folder or bucket.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>The bucket or folder was not found on the storage.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>The storage cannot be reached. Check the address and the network, and try again.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>The storage's certificate was not accepted (expired, self-signed or for another name).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Plain http is only allowed on the local network. Use an https address.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>That is not a web address (it starts with https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>The bucket is in another region: {0}.</value>
+  </data>
+  <data name="storageError" xml:space="preserve">
+    <value>The storage answered: {0}</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>The storage folder now holds another inbox (started over from another PC or app), so the phones added here no longer receive from it.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>On the phone, scan this code, then type the passphrase. The code holds your storage's credentials and the inbox's key: it hides after a minute; do not take a screenshot of it or share it.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR code passphrase (at least 6 characters; you type it on the phone)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Show QR code</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>The passphrase needs at least 6 characters.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>On the phone, first add your storage by hand (the same address, folder and credentials), then choose Enter pairing code and type the code below. It works once, for 10 minutes; keep this window open until the phone is added.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, added {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Removing a phone only stops waiting for it: it keeps the storage's credentials and this inbox's key. To cut it off, change the password it uses, then Start over and add the other phones again.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Start over makes a new inbox in the same folder, with a new key; every phone must then be added again.</value>
+  </data>
+  <data name="startOverConfirm" xml:space="preserve">
+    <value>Choose Start over again to confirm: every phone must then be added again.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Use my own storage…</value>
   </data>
 </root>
