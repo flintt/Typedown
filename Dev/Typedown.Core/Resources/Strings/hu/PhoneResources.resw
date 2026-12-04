@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Bezárás</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Új kód</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Nyissa meg az olvasóalkalmazást a telefonon, és olvassa be ezt a kódot. Egyszer használható, 10 percig érvényes, és egy perc után elrejtődik; ne készítsen róla képernyőképet, és ne ossza meg.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>A kód el van rejtve. Válassza az Új kód lehetőséget, hogy újra megjelenjen egy.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Még nincs telefon hozzáadva.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} napja nem jelentkezett: talán visszaállították vagy eltávolították az alkalmazást. Ha már nem használja, távolítsa el.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Még nincs meg a telefonos alkalmazás? Olvassa be ezt a kódot a telefonjával, vagy nyissa meg az alábbi oldalt, és töltse le a Typeleaf Markdown Android-alkalmazást.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>A továbbítószerver karbantartás alatt áll. Próbálja újra később.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Módosítás…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Küldés saját tárhelyen keresztül</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Küldjön saját WebDAV- vagy S3-tárhelyén keresztül a Typeleaf továbbítószervere helyett. A dokumentumok ezen a gépen titkosítva lesznek, és a választott mappában maradnak, amíg minden telefon meg nem kapja őket; a telefonok onnan olvassák be őket. Semmi sem halad át a Typeleaf szerverein, és csak a tárhelye korlátai érvényesek.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Jelszó</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Mappa</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>A módosítás után az eddig hozzáadott telefonokat újra hozzá kell adni. A folytatáshoz válassza újra a Mentés és használat lehetőséget.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Inkább a Typeleaf továbbítószerverét használom</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>A tárhely nem fogadta el a felhasználónevet és a jelszót (vagy a hozzáférési kulcsot és a titkos kulcsot).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Az Újrakezdés új postafiókot hoz létre ugyanabban a mappában, új kulccsal; utána minden telefont újra hozzá kell adni.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>A megerősítéshez válassza újra az Újrakezdés lehetőséget: utána minden telefont újra hozzá kell adni.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Saját tárhely használata…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Telefon hozzáadása</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Inkább QR-kód</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>A QR-kód el van rejtve: egyszerre csak egy percig látható.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Új QR-kód megjelenítése</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>A QR-kód a tárhely hitelesítő adatait tartalmazza, ezért jelmondattal zároljuk: itt válasszon egyet, és a beolvasás után írja be a telefonon.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Még nincs alkalmazás a telefonon? Töltse le a Typeleaf Markdownt Androidra:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ez a kis kód csak a letöltési oldalt nyitja meg; nem adja hozzá a telefont.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Átnevezés</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Új kód kérése</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>A tárhely most elutasítja a kéréseket ({0}), valószínűleg mert túl sok volt belőlük: egyes szolgáltatások, például a Jianguoyun, fiókonként korlátozzák a kérések számát. Próbálja újra {1} perc múlva.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>A WebDAV- és S3-tárhelyei, egyszer elmentve mindenhez, ami használja őket (egyelőre a Küldés telefonra). A jelszavakat és titkos kulcsokat a Windows hitelesítőadat-kezelője őrzi. Egy kapcsolat itteni eltávolítása semmit nem töröl a tárhelyről.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Még nincs felhőtárhely hozzáadva.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Felhőtárhely hozzáadása…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Szerkesztés</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Név (ahogy itt látszik)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Bejelentkezve ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Eltávolítja ezt: „{0}”? A tárhelyről semmi sem törlődik; a rajta keresztüli küldés (Küldés telefonra) leáll, amíg nem választ másikat.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Vissza az Olvasás telefonon részhez</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Hová kerülnek a dokumentumok</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>A Typeleaf továbbítója (ingyenes, nincs mit beállítani)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Az Ön felhőtárhelye</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Még nincs felhőtárhely hozzáadva: adjon hozzá egyet a Beállítások &gt; Felhőtárhely alatt.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>A telefonok beérkező mappája</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Felhőtárhely</value>
   </data>
 </root>

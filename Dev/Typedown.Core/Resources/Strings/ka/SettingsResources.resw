@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>დოკუმენტების ტელეფონზე კითხვა შუამავალი სერვერით: ფაილი &gt; ექსპორტი &gt; ტელეფონზე გაგზავნა, ჩანართისა და ფაილის მენიუები და სტატუსის ზოლი. გამორთულია: ყველა დამალულია და შუამავალ სერვერზე არაფერი იგზავნება.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ღრუბლოვანი საცავი</value>
+  </data>
 </root>

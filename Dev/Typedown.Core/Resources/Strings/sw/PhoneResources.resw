@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Funga</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Msimbo mpya</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Sawa</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Kwenye simu, fungua programu ya kusoma na uchanganue msimbo huu. Unafanya kazi mara moja, kwa dakika 10, na hufichwa baada ya dakika moja; usiupige picha ya skrini wala kuushiriki.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Msimbo umefichwa. Chagua Msimbo mpya ili kuonyesha mwingine.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Bado hakuna simu.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Haijaonekana kwa siku {0}: huenda imewekwa upya au programu imeondolewa. Iondoe ikiwa haitumiki tena.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Bado huna programu kwenye simu? Changanua msimbo huu kwa simu yako, au fungua ukurasa ulio hapa chini, ili upate Typeleaf Markdown ya Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Seva ya kati iko katika matengenezo. Tafadhali jaribu tena baadaye.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Badilisha…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Tuma kupitia hifadhi yako mwenyewe</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Tuma kupitia hifadhi yako mwenyewe ya WebDAV au S3 badala ya seva ya kati ya Typeleaf. Hati husimbwa fiche kwenye kompyuta hii na kuhifadhiwa kwenye folda unayochagua hadi kila simu iwe imezipata; simu huzisoma kutoka hapo. Hakuna kinachopita kwenye seva za Typeleaf, na hakuna vikomo isipokuwa vya hifadhi yako.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Nenosiri</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Folda</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Ndoo (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Simu zilizoongezwa hadi sasa lazima ziongezwe tena baada ya badiliko hili. Chagua Hifadhi na utumie tena ili kuendelea.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Tumia seva ya kati ya Typeleaf badala yake</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Hifadhi haikukubali jina la mtumiaji na nenosiri (au ufunguo wa ufikiaji na siri).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Anza upya hufungua kikasha kipya kwenye folda ileile, chenye ufunguo mpya; kisha kila simu itabidi iongezwe tena.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Chagua Anza upya tena ili kuthibitisha: kisha kila simu itabidi iongezwe tena.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Tumia hifadhi yangu mwenyewe…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Ongeza simu</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Tumia msimbo wa QR badala yake</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Msimbo wa QR umefichwa: unaonyeshwa kwa dakika moja tu kila mara.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Onyesha msimbo mpya wa QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Msimbo wa QR una vitambulisho vya hifadhi yako, kwa hiyo unafungwa kwa kaulisiri: chagua moja hapa, kisha uiandike kwenye simu baada ya kuchanganua.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Bado huna programu kwenye simu? Pata Typeleaf Markdown kwa Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Msimbo huu mdogo hufungua ukurasa wa kupakua tu; hauongezi simu.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Badilisha jina</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Pata msimbo mpya</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Hifadhi yako inakataa maombi kwa sasa ({0}), huenda kwa sababu yalikuwa mengi mno: baadhi ya huduma, kama Jianguoyun, hupunguza idadi ya maombi kwa kila akaunti. Jaribu tena baada ya dakika {1}.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Hifadhi zako za WebDAV na S3, zimehifadhiwa mara moja kwa kila kinachozitumia (kwa sasa Tuma kwa simu). Manenosiri na funguo za siri huwekwa katika kidhibiti cha vitambulisho cha Windows. Kuondoa muunganisho hapa hakufuti chochote kwenye hifadhi.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Bado hakuna hifadhi ya wingu iliyoongezwa.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Ongeza hifadhi ya wingu…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Hariri</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Jina (kama linavyoonyeshwa hapa)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Umeingia ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Ungependa kuondoa “{0}”? Hakuna kinachofutwa kwenye hifadhi; kutuma kupitia hiyo (Tuma kwa simu) kunasimama hadi uchague nyingine.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Rudi kwenye Kusoma kwenye simu</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Hifadhi</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Hati zinaenda wapi</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Kipitisho cha Typeleaf (bila malipo, hakuna cha kuweka)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Hifadhi yako ya wingu</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Bado hakuna hifadhi ya wingu iliyoongezwa: ongeza moja katika Mipangilio &gt; Hifadhi ya wingu.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Folda ya kikasha cha simu</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Hifadhi ya wingu</value>
   </data>
 </root>

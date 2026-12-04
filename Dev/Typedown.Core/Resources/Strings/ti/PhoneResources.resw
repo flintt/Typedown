@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>ዕጸው</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>ሓድሽ ኮድ</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ሕራይ</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ኣብ ተሌፎን፡ ኣንባቢ ኣፕ ክፈት እሞ ነዚ ኮድ ስካን ግበሮ። ሓንሳብ ጥራይ፡ ኣብ ውሽጢ 10 ደቒቕ ይሰርሕ፡ ድሕሪ ሓደ ደቒቕ ድማ ይሕባእ፤ ስክሪንሾት ኣይተውስዶ ወይ ኣይተካፍሎ።</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>እቲ ኮድ ተሓቢኡ ኣሎ። ካልእ ንምርኣይ ሓድሽ ኮድ ምረጽ።</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>ገና ተሌፎን የለን።</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>ን{0} መዓልታት ኣይተራእየን፦ ምናልባት ዳግም ተቐሚጡ ወይ ተሰሪዙ ይኸውን። ድሕሪ ሕጂ ዘይጥቀመሉ እንተኾይኑ ኣወግዶ።</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ገና ኣብ ተሌፎን ኣፕ የብልካን? Typeleaf Markdown ን Android ንምርካብ ነዚ ኮድ ብተሌፎንካ ስካን ግበሮ፡ ወይ ነቲ ኣብ ታሕቲ ዘሎ ገጽ ክፈቶ።</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>እቲ መመሓላለፊ ሰርቨር ኣብ ጽገና እዩ ዘሎ። በጃኻ ጸኒሕካ እንደገና ፈትን።</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>ቀይር…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>ብናይ ገዛእ ርእስኻ መኽዘን ስደድ</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>ኣብ ክንዳ መመሓላለፊ ሰርቨር Typeleaf፡ ብናይ ገዛእ ርእስኻ WebDAV ወይ S3 መኽዘን ስደድ። ሰነዳት ኣብዚ PC ይምስጠሩ፡ ነፍሲ ወከፍ ተሌፎን ክሳብ ዝረኽቦም ድማ ኣብቲ ዝመረጽካዮ ማህደር ይጸንሑ፤ ተሌፎናት ካብኡ የንብብዎም። ዋላ ሓደ ነገር ብሰርቨራት Typeleaf ኣይሓልፍን፡ ብዘይካ ናይ መኽዘንካ ደረት ድማ ካልእ ደረት የለን።</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>መሕለፊ ቃል</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>ማህደር</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>ባልዲ (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ድሕሪ እዚ ለውጢ፡ እተን ክሳብ ሕጂ ዝተወሰኻ ተሌፎናት እንደገና ክውሰኻ ኣለወን። ንምቕጻል ዕቅብ እሞ ተጠቐም እንደገና ምረጽ።</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>ኣብ ክንዳኡ መመሓላለፊ ሰርቨር Typeleaf ተጠቐም</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>እቲ መኽዘን ነቲ ስም ተጠቃሚን መሕለፊ ቃልን (ወይ መፍትሕ ኣተዓዳድማን ምስጢርን) ኣይተቐበሎን።</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>እንደገና ጀምር ኣብቲ ሓደ ማህደር ብሓድሽ መፍትሕ ሓድሽ መእተዊ ሳጹን ይፈጥር፤ ድሕሪኡ ነፍሲ ወከፍ ተሌፎን እንደገና ክውሰኽ ኣለዎ።</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>ንምርግጋጽ እንደገና ጀምር ደጊምካ ምረጽ፦ ድሕሪኡ ነፍሲ ወከፍ ተሌፎን እንደገና ክውሰኽ ኣለዎ።</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>ናይ ገዛእ ርእሰይ መኽዘን ተጠቐም…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ተሌፎን ወስኽ</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>ኣብ ክንድኡ QR ኮድ ተጠቐም</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>እቲ QR ኮድ ተሓቢኡ ኣሎ፤ ኣብ ሓደ ግዜ ንሓደ ደቒቕ ጥራይ ይርአ።</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>ሓድሽ QR ኮድ ኣርኢ</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>እቲ QR ኮድ ናይ መኽዘንካ መረጋገጺታት ሒዙ ስለ ዘሎ ብምስጢራዊ ሓረግ ይዕጾ፦ ኣብዚ ሓደ ምረጽ፡ ድሕሪ ስካን ድማ ኣብ ተሌፎን ጸሓፎ።</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ኣብ ተሌፎን ገና ኣፕ የለን? Typeleaf Markdown ን Android ርኸብ፦</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>እዚ ንእሽቶ ኮድ ገጽ ምውራድ ጥራይ ይኸፍት፤ ተሌፎን ኣይውስኽን።</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>ስም ቀይር</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>ሓድሽ ኮድ ርኸብ</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>መኽዘንካ ሕጂ ሕቶታት ይነጽግ ኣሎ ({0})፡ ብዙሕ ግዜ ሕቶታት ስለ ዝበዝሑ እዩ፦ ገለ ኣገልግሎታት ከም Jianguoyun ንሓደ ሕሳብ ዝግበር ሕቶታት ይደርቱ። ድሕሪ {1} ደቒቕ ከም ብሓድሽ ፈትን።</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>ናይ WebDAV ከምኡ’ውን S3 መኽዘናትካ፡ ንዝጥቀመሎም ኩሉ ሓደ ግዜ ዝተዓቀቡ (ሕጂ ናብ ተሌፎን ስደድ)። ቃላት ምሕላፍን ምስጢራዊ መፍትሕታትን ኣብ ናይ Windows ኣመሓዳሪ መረጋገጺታት ይቕመጡ። ኣብዚ ምትእስሳር ምእላይ ኣብ መኽዘን ዝኾነ ነገር ኣይድምስስን።</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>ገና ናይ ደመና መኽዘን ኣይተወሰኸን።</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>ናይ ደመና መኽዘን ወስኽ…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>ኣርትዕ</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>ስም (ከምቲ ኣብዚ ዝርአ)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>ኣቲኻ ኣለኻ ({0} ms)።</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>“{0}” ይእለ? ኣብ መኽዘን ዝድምሰስ የለን፤ ብኡ ምስዳድ (ናብ ተሌፎን ስደድ) ካልእ ክሳዕ ትመርጽ ይቋረጽ።</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ናብ ኣብ ተሌፎን ምንባብ ተመለስ</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>ዓቅብ</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>ሰነዳት ናበይ ይኸዱ</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>ናይ Typeleaf ሪለይ (ብናጻ፡ ዝቕረጽ የብሉን)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>ናይ ደመና መኽዘንካ</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>ገና ናይ ደመና መኽዘን ኣይተወሰኸን፦ ኣብ ቅጥዕታት &gt; ናይ ደመና መኽዘን ወስኽ።</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ናይ ተሌፎናት ኣታዊ ሳጹን ማህደር</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ናይ ደመና መኽዘን</value>
   </data>
 </root>

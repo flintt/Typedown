@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Zapri</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nova koda</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>V redu</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>V telefonu odprite bralnik in skenirajte to kodo. Deluje enkrat, 10 minut, in se po minuti skrije; ne zajemajte posnetka zaslona in je ne delite.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Koda je skrita. Izberite Nova koda, da prikažete novo.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Še ni telefonov.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Ni bil viden {0} dni: morda je bil ponastavljen ali odstranjen. Odstranite ga, če se ne uporablja več.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>V telefonu še nimate aplikacije? Skenirajte to kodo s telefonom ali odprite spodnjo stran, da dobite Typeleaf Markdown za Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Na posredniku poteka vzdrževanje. Poskusite znova pozneje.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Spremeni…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Pošiljanje prek lastne shrambe</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Pošiljajte prek lastne shrambe WebDAV ali S3 namesto prek posrednika Typeleaf. Dokumenti so šifrirani na tem računalniku in shranjeni v izbrani mapi, dokler jih ne prejme vsak telefon; telefoni jih berejo od tam. Nič ne gre prek strežnikov Typeleaf, edine omejitve pa so omejitve vaše shrambe.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Geslo</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Mapa</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Vedro</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Doslej dodane telefone je treba po tej spremembi dodati znova. Za nadaljevanje znova izberite Shrani in uporabi.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Raje uporabi posrednika Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Shramba ni sprejela uporabniškega imena in gesla (ali ključa za dostop in skrivnega ključa).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Začni znova ustvari nov nabiralnik v isti mapi z novim ključem; nato je treba vsak telefon dodati znova.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Za potrditev znova izberite Začni znova: nato je treba vsak telefon dodati znova.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Uporabi lastno shrambo…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Dodaj telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Namesto tega uporabi kodo QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Koda QR je skrita: prikaže se le za minuto naenkrat.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Pokaži novo kodo QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Koda QR vsebuje poverilnice vaše shrambe, zato je zaklenjena z geslom: izberite ga tukaj in ga po skeniranju vtipkajte v telefon.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>V telefonu še nimate aplikacije? Prenesite Typeleaf Markdown za Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ta majhna koda le odpre stran za prenos; telefona ne doda.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Preimenuj</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Pridobi novo kodo</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Shramba trenutno zavrača zahteve ({0}), najverjetneje ker jih je bilo preveč: nekatere storitve, na primer Jianguoyun, omejujejo število zahtev na račun. Poskusite znova čez {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Vaše shrambe WebDAV in S3, shranjene enkrat za vse, kar jih uporablja (zaenkrat Pošlji v telefon). Gesla in skrivni ključi so v upravitelju poverilnic Windows. Odstranitev povezave tukaj v shrambi ne izbriše ničesar.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Shramba v oblaku še ni dodana.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Dodaj shrambo v oblaku…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Uredi</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Ime (kot je prikazano tukaj)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Prijavljeni ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Želite odstraniti »{0}«? V shrambi se nič ne izbriše; pošiljanje prek nje (Pošlji v telefon) se ustavi, dokler ne izberete druge.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Nazaj na Branje v telefonu</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Shrani</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Kam gredo dokumenti</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleafov posrednik (brezplačno, nič za nastaviti)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Vaša shramba v oblaku</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Shramba v oblaku še ni dodana: dodajte jo v Nastavitve &gt; Shramba v oblaku.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Mapa za nabiralnik telefonov</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Shramba v oblaku</value>
   </data>
 </root>

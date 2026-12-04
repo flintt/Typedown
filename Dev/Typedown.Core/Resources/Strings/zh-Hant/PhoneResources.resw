@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>關閉</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>換一個 QR 碼</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>確定</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>在手機上開啟閱讀 App，掃描這個 QR 碼。它 10 分鐘內有效、只能用一次，約 1 分鐘後自動隱藏；請勿截圖，也不要傳給別人。</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>QR 碼已隱藏。按「換一個 QR 碼」重新顯示一個。</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>還沒有加入手機。</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>已 {0} 天沒有連線，可能已重設或解除安裝；不再使用可以移除。</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>手機上還沒有 App？用手機掃描這個 QR 碼，或開啟下面的網頁，下載 Android 版 Typeleaf Markdown。</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>中繼伺服器正在維護，請稍後再試。</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>變更…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>透過你自己的儲存空間傳送</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>不經過 Typeleaf 的中繼伺服器，改用你自己的 WebDAV 或 S3 儲存空間傳送。文件在這台電腦上加密，存放在你選的資料夾裡，直到每支手機都收到；手機從那裡讀取。不經過 Typeleaf 的任何伺服器，除了你的儲存空間本身，沒有額度限制。</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>密碼</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>資料夾</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>儲存貯體</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>這樣變更後，之前加入的手機都要重新加入。再點一次「儲存並使用」繼續。</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>改用 Typeleaf 的中繼伺服器</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>儲存空間不接受這個使用者名稱和密碼（或存取金鑰和秘密金鑰）。</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>「重新開始」會在同一個資料夾裡新建一個收件匣，使用新的金鑰；之後每支手機都要重新加入。</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>再點一次「重新開始」確認：之後每支手機都要重新加入。</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>使用我自己的儲存空間…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>新增手機</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>改用 QR 碼</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR 碼已隱藏：每次只顯示 1 分鐘。</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>顯示新的 QR 碼</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR 碼裡有你的儲存空間憑證，所以要用通關密語加密：在這裡設定一個，手機掃描後輸入同一個通關密語。</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>手機上還沒有 App？先安裝 Android 版 Typeleaf Markdown：</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>這個小 QR 碼只會開啟下載頁面，不是用來新增手機的。</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>重新命名</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>換一個配對碼</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>儲存空間暫時拒絕要求（{0}），很可能是要求太多了：有些服務（例如堅果雲）會限制每個帳號的要求次數。請 {1} 分鐘後再試。</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>你的 WebDAV 和 S3 儲存空間，儲存一次，所有用到的地方都能用（目前是傳送到手機）。密碼和秘密存取金鑰保存在 Windows 認證保管庫中。在這裡移除連線不會刪除儲存空間上的任何檔案。</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>還沒有新增雲端儲存空間。</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>新增雲端儲存空間…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>編輯</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>名稱（在這裡顯示）</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>已登入（{0} 毫秒）。</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>移除「{0}」？儲存空間上的檔案不會被刪除；透過它傳送（傳送到手機）會停止，直到另選一個。</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>返回手機閱讀</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>文件傳到哪裡</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf 的中繼（免費，無需設定）</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>你的雲端儲存空間</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>還沒有新增雲端儲存空間：請在「設定 &gt; 雲端儲存空間」中新增。</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>手機收件匣所在的資料夾</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>雲端儲存空間</value>
   </data>
 </root>

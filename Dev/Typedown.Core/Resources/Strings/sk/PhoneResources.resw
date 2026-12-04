@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Zavrieť</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nový kód</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>V telefóne otvorte čítačku a naskenujte tento kód. Funguje raz, 10 minút, a po minúte sa skryje; nerobte si jeho snímku obrazovky ani ho nikomu neposielajte.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kód je skrytý. Ak ho chcete znova zobraziť, vyberte Nový kód.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Zatiaľ žiadne telefóny.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Nevidený {0} dní: možno bol resetovaný alebo odinštalovaný. Ak sa už nepoužíva, odstráňte ho.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Ešte nemáte aplikáciu v telefóne? Naskenujte tento kód telefónom alebo otvorte stránku nižšie a získajte Typeleaf Markdown pre Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Na relé prebieha údržba. Skúste to neskôr.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Zmeniť…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Odosielať cez vlastné úložisko</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Odosielajte cez vlastné úložisko WebDAV alebo S3 namiesto relé Typeleaf. Dokumenty sa šifrujú na tomto PC a uchovávajú sa v zvolenom priečinku, kým ich nemá každý telefón; telefóny ich čítajú odtiaľ. Nič neprechádza cez servery Typeleaf a jediné obmedzenia sú tie, ktoré má vaše úložisko.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Heslo</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Priečinok</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Kontajner (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Doteraz pridané telefóny bude po tejto zmene treba pridať znova. Ak chcete pokračovať, znova vyberte Uložiť a používať.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Namiesto toho použiť relé Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Úložisko neprijalo používateľské meno a heslo (ani prístupový kľúč a tajný kľúč).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Začať odznova vytvorí v tom istom priečinku novú schránku s novým kľúčom; potom treba znova pridať každý telefón.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Na potvrdenie znova vyberte Začať odznova: potom treba znova pridať každý telefón.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Použiť vlastné úložisko…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Pridať telefón</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Použiť radšej kód QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Kód QR je skrytý: zobrazuje sa vždy len na minútu.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Zobraziť nový kód QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Kód QR obsahuje prihlasovacie údaje k vášmu úložisku, preto je zamknutý prístupovou frázou: zvoľte ju tu a po naskenovaní ju zadajte v telefóne.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ešte nemáte aplikáciu v telefóne? Stiahnite si Typeleaf Markdown pre Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Tento malý kód len otvorí stránku na stiahnutie; telefón nepridá.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Premenovať</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Získať nový kód</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Úložisko teraz odmieta požiadavky ({0}), najskôr preto, že ich bolo priveľa: niektoré služby, napr. Jianguoyun, obmedzujú počet požiadaviek na účet. Skúste to znova o {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Vaše úložiská WebDAV a S3, uložené raz pre všetko, čo ich používa (zatiaľ Odoslať do telefónu). Heslá a tajné kľúče sú v Správcovi poverení systému Windows. Odstránenie pripojenia tu na úložisku nič nevymaže.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Zatiaľ ste nepridali žiadne cloudové úložisko.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Pridať cloudové úložisko…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Upraviť</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Názov (ako sa tu zobrazí)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Prihlásené ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Odstrániť „{0}“? Na úložisku sa nič nevymaže; odosielanie cez neho (Odoslať do telefónu) sa zastaví, kým nevyberiete iné.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Späť na Čítanie v telefóne</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Uložiť</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Kam idú dokumenty</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Prenosový server Typeleaf (zadarmo, bez nastavenia)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Vaše cloudové úložisko</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Zatiaľ ste nepridali žiadne cloudové úložisko: pridajte ho v Nastaveniach &gt; Cloudové úložisko.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Priečinok pre doručenú poštu telefónov</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Cloudové úložisko</value>
   </data>
 </root>

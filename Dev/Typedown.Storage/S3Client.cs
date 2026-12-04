@@ -75,6 +75,27 @@ public sealed class S3Client(HttpClient http, StorageConnection connection) : St
             : failure;
     }
 
+    /// <summary>The service's buckets (ListBuckets at the endpoint): what Test connection asks before a bucket is chosen.
+    /// A key that may not list them (403 AccessDenied) is signed in all the same: an empty list then.</summary>
+    public async Task<IReadOnlyList<string>> ListBuckets(CancellationToken ct = default)
+    {
+        var endpoint = new Uri(Connection.Url);
+        using var request = Signed(HttpMethod.Get, new Uri($"{endpoint.Scheme}://{endpoint.Authority}/"), null);
+        using var response = await SendAsync(request, ct);
+        if (!response.IsSuccessStatusCode)
+        {
+            var failure = await FailureOf(response, "listing the buckets", ct);
+            if (failure.Kind == StorageError.Forbidden) return [];
+            throw failure;
+        }
+        try
+        {
+            var root = XDocument.Parse(await response.Content.ReadAsStringAsync(ct)).Root;
+            return root?.Descendants().Where(e => e.Name.LocalName == "Name").Select(e => e.Value).ToList() ?? [];
+        }
+        catch (System.Xml.XmlException) { throw new StorageException(StorageError.Unexpected, "listing the buckets: the answer is not S3's", (int)response.StatusCode); }
+    }
+
     public override async Task<IReadOnlyList<StorageEntry>> List(string folder, CancellationToken ct = default)
     {
         var prefix = Connection.Folder + folder;

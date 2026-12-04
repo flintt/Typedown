@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Đóng</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Mã mới</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Trên điện thoại, mở ứng dụng đọc và quét mã này. Mã chỉ dùng được một lần trong 10 phút và tự ẩn sau một phút; đừng chụp màn hình hay chia sẻ mã.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Mã đã bị ẩn. Chọn “Mã mới” để hiện mã khác.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Chưa có điện thoại nào.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Đã {0} ngày không liên lạc: có thể đã đặt lại hoặc gỡ cài đặt. Hãy gỡ nếu không còn dùng.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Điện thoại chưa có ứng dụng? Quét mã này bằng điện thoại hoặc mở trang bên dưới để tải Typeleaf Markdown cho Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Máy chuyển tiếp đang bảo trì. Vui lòng thử lại sau.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Thay đổi…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Gửi qua bộ lưu trữ của riêng bạn</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Gửi qua bộ lưu trữ WebDAV hoặc S3 của riêng bạn thay cho máy chuyển tiếp của Typeleaf. Tài liệu được mã hóa trên máy tính này và giữ trong thư mục bạn chọn cho đến khi mọi điện thoại đều nhận được; điện thoại đọc chúng từ đó. Không có gì đi qua máy chủ của Typeleaf, và giới hạn duy nhất là giới hạn của bộ lưu trữ của bạn.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Mật khẩu</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Thư mục</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Sau thay đổi này, các điện thoại đã thêm đến nay phải được thêm lại. Chọn Lưu và dùng lần nữa để tiếp tục.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Dùng máy chuyển tiếp của Typeleaf thay thế</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Bộ lưu trữ không chấp nhận tên người dùng và mật khẩu (hoặc khóa truy cập và khóa bí mật).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>“Bắt đầu lại” sẽ tạo một hộp thư mới trong cùng thư mục, với khóa mới; sau đó phải thêm lại từng điện thoại.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Chọn Bắt đầu lại lần nữa để xác nhận: sau đó phải thêm lại từng điện thoại.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Dùng bộ lưu trữ của riêng tôi…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Thêm điện thoại</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Dùng mã QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Mã QR đã được ẩn: mỗi lần chỉ hiện một phút.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Hiện mã QR mới</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Mã QR chứa thông tin đăng nhập bộ lưu trữ của bạn nên được khóa bằng cụm mật khẩu: chọn một cụm ở đây, rồi nhập nó trên điện thoại sau khi quét.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Điện thoại chưa có ứng dụng? Tải Typeleaf Markdown cho Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Mã nhỏ này chỉ mở trang tải xuống; nó không thêm điện thoại.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Đổi tên</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Lấy mã mới</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Bộ lưu trữ đang tạm từ chối yêu cầu ({0}), nhiều khả năng vì có quá nhiều yêu cầu: một số dịch vụ như Jianguoyun giới hạn số yêu cầu của mỗi tài khoản. Hãy thử lại sau {1} phút.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Bộ lưu trữ WebDAV và S3 của bạn, lưu một lần cho mọi thứ dùng đến (hiện là Gửi tới điện thoại). Mật khẩu và khóa bí mật được giữ trong Trình quản lý thông tin xác thực của Windows. Xóa một kết nối ở đây không xóa gì trên bộ lưu trữ.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Chưa thêm lưu trữ đám mây nào.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Thêm lưu trữ đám mây…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Tên (hiển thị ở đây)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Đã đăng nhập ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Xóa “{0}”? Không có gì trên bộ lưu trữ bị xóa; việc gửi qua nó (Gửi tới điện thoại) sẽ dừng cho đến khi bạn chọn cái khác.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Quay lại Đọc trên điện thoại</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Tài liệu được gửi tới đâu</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Máy chuyển tiếp của Typeleaf (miễn phí, không cần cài đặt)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Lưu trữ đám mây của bạn</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Chưa thêm lưu trữ đám mây nào: hãy thêm trong Cài đặt &gt; Lưu trữ đám mây.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Thư mục hộp thư đến của điện thoại</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Lưu trữ đám mây</value>
   </data>
 </root>

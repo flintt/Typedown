@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Închide</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Cod nou</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Pe telefon, deschide aplicația de citire și scanează acest cod. Funcționează o singură dată, timp de 10 minute, și se ascunde după un minut; nu face captură de ecran și nu-l trimite nimănui.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Codul este ascuns. Alege Cod nou pentru a afișa altul.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Niciun telefon încă.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Nevăzut de {0} zile: poate a fost resetat sau dezinstalat. Elimină-l dacă nu mai este folosit.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Nu ai încă aplicația pe telefon? Scanează acest cod cu telefonul sau deschide pagina de mai jos pentru a obține Typeleaf Markdown pentru Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Releul este în mentenanță. Încearcă din nou mai târziu.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Schimbă…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Trimite prin propriul spațiu de stocare</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Trimite prin propriul spațiu de stocare WebDAV sau S3 în loc de releul Typeleaf. Documentele sunt criptate pe acest PC și păstrate în folderul ales până când le are fiecare telefon; telefoanele le citesc de acolo. Nimic nu trece prin serverele Typeleaf și singurele limite sunt cele ale spațiului tău de stocare.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Parolă</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Folder</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Telefoanele adăugate până acum trebuie adăugate din nou după această schimbare. Alege din nou Salvează și folosește pentru a continua.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Folosește în schimb releul Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Spațiul de stocare nu a acceptat numele de utilizator și parola (sau cheia de acces și secretul).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Ia de la capăt creează o nouă căsuță în același folder, cu o cheie nouă; apoi fiecare telefon trebuie adăugat din nou.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Alege din nou Ia de la capăt pentru a confirma: apoi fiecare telefon trebuie adăugat din nou.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Folosește propriul spațiu de stocare…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Adaugă un telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Folosește codul QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Codul QR este ascuns: se afișează doar câte un minut.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Afișează un cod QR nou</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Codul QR conține datele de acces la spațiul tău de stocare, așa că este blocat cu o frază de acces: alege-o aici și tasteaz-o pe telefon după scanare.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Nu ai încă aplicația pe telefon? Descarcă Typeleaf Markdown pentru Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Acest cod mic deschide doar pagina de descărcare; nu adaugă telefonul.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Redenumește</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Obține un cod nou</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Spațiul de stocare refuză momentan cererile ({0}), cel mai probabil pentru că au fost prea multe: unele servicii, precum Jianguoyun, limitează numărul de cereri pe cont. Încearcă din nou peste {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Spațiile tale de stocare WebDAV și S3, salvate o dată pentru tot ce le folosește (deocamdată Trimite pe telefon). Parolele și cheile secrete sunt păstrate în managerul de acreditări Windows. Eliminarea unei conexiuni aici nu șterge nimic din stocare.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Nu ai adăugat încă stocare în cloud.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Adaugă stocare în cloud…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Editează</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nume (cum apare aici)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Conectat ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Elimini „{0}”? Nu se șterge nimic din stocare; trimiterea prin ea (Trimite pe telefon) se oprește până alegi alta.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Înapoi la Citire pe telefon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Unde ajung documentele</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Releul Typeleaf (gratuit, nimic de configurat)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Stocarea ta în cloud</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Nu ai adăugat încă stocare în cloud: adaugă una în Setări &gt; Stocare în cloud.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Dosarul de mesaje primite al telefoanelor</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Stocare în cloud</value>
   </data>
 </root>

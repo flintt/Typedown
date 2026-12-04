@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Cau</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Cod newydd</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Iawn</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Ar y ffôn, agorwch yr ap darllen a sganiwch y cod hwn. Mae'n gweithio unwaith, am 10 munud, ac yn cuddio ar ôl munud; peidiwch â thynnu sgrinlun ohono na'i rannu.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Mae'r cod wedi'i guddio. Dewiswch Cod newydd i ddangos un eto.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Dim ffonau eto.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Heb ei weld ers {0} diwrnod: efallai iddo gael ei ailosod neu ei ddadosod. Tynnwch ef os nad yw'n cael ei ddefnyddio mwyach.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Dim ap ffôn eto? Sganiwch y cod hwn gyda'ch ffôn, neu agorwch y dudalen isod, i gael Typeleaf Markdown ar gyfer Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Mae gwaith cynnal a chadw ar y gweinydd cyfnewid. Rhowch gynnig arall arni nes ymlaen.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Newid…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Anfon drwy eich storfa eich hun</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Anfonwch drwy eich storfa WebDAV neu S3 eich hun yn lle gweinydd cyfnewid Typeleaf. Caiff dogfennau eu hamgryptio ar y PC hwn a'u cadw yn y ffolder a ddewiswch nes bod pob ffôn wedi'u cael; mae'r ffonau'n eu darllen oddi yno. Does dim yn mynd drwy weinyddion Typeleaf, a does dim terfynau heblaw rhai eich storfa.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Cyfrinair</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Ffolder</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bwced</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Rhaid ychwanegu'r ffonau a ychwanegwyd hyd yma eto ar ôl y newid hwn. Dewiswch Cadw a defnyddio eto i barhau.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Defnyddio gweinydd cyfnewid Typeleaf yn lle hynny</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Ni dderbyniodd y storfa'r enw defnyddiwr a'r cyfrinair (na'r allwedd mynediad a'r allwedd gyfrinachol).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Mae Dechrau eto yn creu mewnflwch newydd yn yr un ffolder, gydag allwedd newydd; wedyn rhaid ychwanegu pob ffôn eto.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Dewiswch Dechrau eto unwaith eto i gadarnhau: wedyn rhaid ychwanegu pob ffôn eto.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Defnyddio fy storfa fy hun…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Ychwanegu ffôn</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Defnyddio’r cod QR yn lle hynny</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Mae’r cod QR wedi’i guddio: dim ond am funud ar y tro y caiff ei ddangos.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Dangos cod QR newydd</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Mae’r cod QR yn cynnwys manylion mewngofnodi eich storfa, felly mae wedi’i gloi â chyfrinymadrodd: dewiswch un yma, a’i deipio ar y ffôn ar ôl sganio.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Dim ap ar y ffôn eto? Cael Typeleaf Markdown ar gyfer Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Dim ond agor y dudalen lwytho i lawr mae’r cod bach hwn; nid yw’n ychwanegu’r ffôn.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Ailenwi</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Cael cod newydd</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Mae eich storfa’n gwrthod ceisiadau am y tro ({0}), yn fwyaf tebyg am fod gormod ohonynt: mae rhai gwasanaethau, fel Jianguoyun, yn cyfyngu ar faint y caiff cyfrif eu gwneud. Rhowch gynnig arall arni ymhen {1} munud.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Eich storfeydd WebDAV ac S3, wedi’u cadw unwaith ar gyfer popeth sy’n eu defnyddio (Anfon i’r ffôn am y tro). Caiff cyfrineiriau ac allweddi cyfrinachol eu cadw yn rheolwr manylion Windows. Nid yw tynnu cysylltiad yma’n dileu dim ar y storfa.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Dim storfa cwmwl wedi’i hychwanegu eto.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Ychwanegu storfa cwmwl…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Golygu</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Enw (fel y’i dangosir yma)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Wedi mewngofnodi ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Tynnu “{0}”? Ni chaiff dim ei ddileu ar y storfa; mae anfon drwyddi (Anfon i’r ffôn) yn peidio nes dewis un arall.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Yn ôl i Ddarllen ar y ffôn</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Cadw</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>I ble mae dogfennau’n mynd</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Ras gyfnewid Typeleaf (am ddim, dim i’w osod)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Eich storfa cwmwl</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Dim storfa cwmwl wedi’i hychwanegu eto: ychwanegwch un yn Gosodiadau &gt; Storfa cwmwl.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Ffolder mewnflwch y ffonau</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Storfa cwmwl</value>
   </data>
 </root>

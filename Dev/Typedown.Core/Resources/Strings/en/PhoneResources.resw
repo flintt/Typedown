@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Close</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>New code</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>On the phone, open the reader and scan this code. It works once, for 10 minutes, and hides after a minute; do not take a screenshot of it or share it.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>The code is hidden. Choose New code to show one again.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>No phones yet.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Not seen for {0} days: perhaps reset or uninstalled. Remove it if it is no longer used.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>No phone app yet? Scan this code with your phone, or open the page below, to get Typeleaf Markdown for Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>The relay is under maintenance. Please try again later.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Change…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Send through your own storage</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Send through your own WebDAV or S3 storage instead of Typeleaf's relay. Documents are encrypted on this PC and kept in the folder you choose until every phone has them; the phones read them from there. Nothing goes through Typeleaf's servers, and there are no limits but your storage's.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Password</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Folder</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>The phones added so far must be added again after this change. Choose Save and use again to go on.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Use Typeleaf's relay instead</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>The storage did not accept the user name and password (or the access key and secret).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Start over makes a new inbox in the same folder, with a new key; every phone must then be added again.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Choose Start over again to confirm: every phone must then be added again.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Use my own storage…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Add a phone</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Use the QR code instead</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>The QR code is hidden: it is shown for a minute at a time.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Show a new QR code</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>The QR code holds your storage's credentials, so it is locked with a passphrase: choose one here, and type it on the phone after scanning.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>No app on the phone yet? Get Typeleaf Markdown for Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>This small code only opens the download page; it does not add the phone.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Get a new code</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Your storage is refusing requests for now ({0}), most likely because there were too many: some services, such as Jianguoyun, limit how many an account may make. Try again in {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Your WebDAV and S3 storage, saved once for everything that uses it (Send to phone for now). Passwords and secret keys are kept in Windows' credential locker. Removing a connection here deletes nothing on the storage.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>No cloud storage added yet.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Add cloud storage…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Name (as shown here)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Signed in ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Remove “{0}”? Nothing on the storage is deleted; sending through it (Send to phone) stops until another is chosen.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Back to Phone reading</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Where documents go</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf's relay (free, nothing to set up)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Your cloud storage</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>No cloud storage added yet: add one in Settings &gt; Cloud storage.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Folder for the phones' inbox</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Cloud storage</value>
   </data>
 </root>

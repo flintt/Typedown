@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>रिले सर्वर के माध्यम से अपने फ़ोन पर दस्तावेज़ पढ़ें: फ़ाइल &gt; निर्यात करें &gt; फ़ोन पर भेजें, टैब और फ़ाइल मेनू, और स्टेटस बार। बंद: सब छिपा रहता है, और रिले सर्वर को कुछ नहीं भेजा जाता।</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>क्लाउड स्टोरेज</value>
+  </data>
 </root>

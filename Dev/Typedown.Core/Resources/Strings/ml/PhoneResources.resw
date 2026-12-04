@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>അടയ്ക്കുക</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>പുതിയ കോഡ്</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ശരി</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ഫോണിൽ റീഡർ തുറന്ന് ഈ കോഡ് സ്കാൻ ചെയ്യുക. ഇത് ഒരു തവണ മാത്രം, 10 മിനിറ്റ് വരെ പ്രവർത്തിക്കും, ഒരു മിനിറ്റിന് ശേഷം മറയും; ഇതിന്റെ സ്ക്രീൻഷോട്ട് എടുക്കുകയോ പങ്കിടുകയോ ചെയ്യരുത്.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>കോഡ് മറച്ചിരിക്കുന്നു. വീണ്ടും കാണിക്കാൻ പുതിയ കോഡ് തിരഞ്ഞെടുക്കുക.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>ഇതുവരെ ഫോണുകളൊന്നുമില്ല.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} ദിവസമായി കണ്ടിട്ടില്ല: ഒരുപക്ഷേ റീസെറ്റ് ചെയ്തതോ അൺഇൻസ്റ്റാൾ ചെയ്തതോ ആകാം. ഇനി ഉപയോഗിക്കുന്നില്ലെങ്കിൽ നീക്കം ചെയ്യുക.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ഇതുവരെ ഫോൺ ആപ്പ് ഇല്ലേ? Android-നുള്ള Typeleaf Markdown ലഭിക്കാൻ ഈ കോഡ് ഫോൺ ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക, അല്ലെങ്കിൽ താഴെയുള്ള പേജ് തുറക്കുക.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>റിലേ അറ്റകുറ്റപ്പണിയിലാണ്. ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>മാറ്റുക…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>നിങ്ങളുടെ സ്വന്തം സംഭരണം വഴി അയയ്ക്കുക</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Typeleaf-ന്റെ റിലേയ്ക്ക് പകരം നിങ്ങളുടെ സ്വന്തം WebDAV അല്ലെങ്കിൽ S3 സംഭരണം വഴി അയയ്ക്കുക. ഡോക്യുമെന്റുകൾ ഈ PC-യിൽ എൻക്രിപ്റ്റ് ചെയ്ത്, എല്ലാ ഫോണുകൾക്കും ലഭിക്കുന്നതുവരെ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ഫോൾഡറിൽ സൂക്ഷിക്കുന്നു; ഫോണുകൾ അവിടെനിന്ന് വായിക്കുന്നു. ഒന്നും Typeleaf-ന്റെ സെർവറുകളിലൂടെ പോകുന്നില്ല, നിങ്ങളുടെ സംഭരണത്തിന്റേതല്ലാതെ മറ്റ് പരിധികളില്ല.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>പാസ്‌വേഡ്</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>ഫോൾഡർ</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>ബക്കറ്റ്</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ഈ മാറ്റത്തിന് ശേഷം ഇതുവരെ ചേർത്ത ഫോണുകൾ വീണ്ടും ചേർക്കണം. തുടരാൻ സംരക്ഷിച്ച് ഉപയോഗിക്കുക വീണ്ടും തിരഞ്ഞെടുക്കുക.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>പകരം Typeleaf-ന്റെ റിലേ ഉപയോഗിക്കുക</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>സംഭരണം ഉപയോക്തൃനാമവും പാസ്‌വേഡും (അല്ലെങ്കിൽ ആക്‌സസ് കീയും രഹസ്യ കീയും) സ്വീകരിച്ചില്ല.</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>വീണ്ടും തുടങ്ങുക അതേ ഫോൾഡറിൽ പുതിയ കീയോടെ ഒരു പുതിയ ഇൻബോക്സ് ഉണ്ടാക്കുന്നു; തുടർന്ന് എല്ലാ ഫോണുകളും വീണ്ടും ചേർക്കണം.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>സ്ഥിരീകരിക്കാൻ വീണ്ടും തുടങ്ങുക വീണ്ടും തിരഞ്ഞെടുക്കുക: തുടർന്ന് എല്ലാ ഫോണുകളും വീണ്ടും ചേർക്കണം.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>എന്റെ സ്വന്തം സംഭരണം ഉപയോഗിക്കുക…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ഫോൺ ചേർക്കുക</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>പകരം QR കോഡ് ഉപയോഗിക്കുക</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR കോഡ് മറച്ചു: ഒരു സമയം ഒരു മിനിറ്റ് മാത്രമേ ഇത് കാണിക്കൂ.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>പുതിയ QR കോഡ് കാണിക്കുക</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR കോഡിൽ നിങ്ങളുടെ സംഭരണത്തിന്റെ ക്രെഡൻഷ്യലുകൾ ഉള്ളതിനാൽ അത് പാസ്‌ഫ്രേസ് കൊണ്ട് ലോക്ക് ചെയ്യുന്നു: ഇവിടെ ഒന്ന് തിരഞ്ഞെടുക്കുക, സ്കാൻ ചെയ്ത ശേഷം ഫോണിൽ ടൈപ്പ് ചെയ്യുക.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ഫോണിൽ ഇതുവരെ ആപ്പ് ഇല്ലേ? Android-നുള്ള Typeleaf Markdown നേടുക:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>ഈ ചെറിയ കോഡ് ഡൗൺലോഡ് പേജ് മാത്രമേ തുറക്കൂ; ഇത് ഫോൺ ചേർക്കുന്നില്ല.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>പേരുമാറ്റുക</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>പുതിയ കോഡ് നേടുക</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>നിങ്ങളുടെ സംഭരണം ഇപ്പോൾ അഭ്യർത്ഥനകൾ നിരസിക്കുന്നു ({0}), അഭ്യർത്ഥനകൾ കൂടിപ്പോയതാകാം കാരണം: Jianguoyun പോലുള്ള ചില സേവനങ്ങൾ ഓരോ അക്കൗണ്ടിന്റെയും അഭ്യർത്ഥനകൾ പരിമിതപ്പെടുത്തുന്നു. {1} മിനിറ്റിനു ശേഷം വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>നിങ്ങളുടെ WebDAV, S3 സംഭരണങ്ങൾ, അവ ഉപയോഗിക്കുന്ന എല്ലാറ്റിനും ഒരിക്കൽ സംരക്ഷിച്ചത് (ഇപ്പോൾ ഫോണിലേക്ക് അയയ്‌ക്കുക). പാസ്‌വേഡുകളും രഹസ്യ കീകളും Windows ക്രെഡൻഷ്യൽ മാനേജറിൽ സൂക്ഷിക്കുന്നു. ഇവിടെ കണക്ഷൻ നീക്കിയാൽ സംഭരണത്തിൽ ഒന്നും ഇല്ലാതാകില്ല.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>ഇതുവരെ ക്ലൗഡ് സംഭരണം ചേർത്തിട്ടില്ല.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>ക്ലൗഡ് സംഭരണം ചേർക്കുക…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>എഡിറ്റ് ചെയ്യുക</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>പേര് (ഇവിടെ കാണിക്കുന്നത്)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>സൈൻ ഇൻ ചെയ്തു ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" നീക്കണോ? സംഭരണത്തിൽ ഒന്നും ഇല്ലാതാകില്ല; അതുവഴിയുള്ള അയയ്‌ക്കൽ (ഫോണിലേക്ക് അയയ്‌ക്കുക) മറ്റൊന്ന് തിരഞ്ഞെടുക്കുന്നതുവരെ നിൽക്കും.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ഫോണിൽ വായനയിലേക്ക് മടങ്ങുക</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>സംരക്ഷിക്കുക</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>പ്രമാണങ്ങൾ എവിടേക്ക് പോകുന്നു</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf റിലേ (സൗജന്യം, ഒന്നും സജ്ജമാക്കേണ്ട)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>നിങ്ങളുടെ ക്ലൗഡ് സംഭരണം</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>ഇതുവരെ ക്ലൗഡ് സംഭരണം ചേർത്തിട്ടില്ല: ക്രമീകരണങ്ങൾ &gt; ക്ലൗഡ് സംഭരണത്തിൽ ചേർക്കുക.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ഫോണുകളുടെ ഇൻബോക്സ് ഫോൾഡർ</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ക്ലൗഡ് സംഭരണം</value>
   </data>
 </root>

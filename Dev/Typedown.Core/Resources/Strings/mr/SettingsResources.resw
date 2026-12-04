@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>रिलेद्वारे फोनवर दस्तऐवज वाचा: फाइल &gt; निर्यात &gt; फोनवर पाठवा, टॅब आणि फाइल मेनू आणि स्टेटस बार. बंद: हे सर्व लपवले जाते आणि रिलेवर काहीही पाठवले जात नाही.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>क्लाउड स्टोरेज</value>
+  </data>
 </root>

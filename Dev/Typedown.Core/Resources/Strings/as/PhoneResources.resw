@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>বন্ধ কৰক</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>নতুন ক'ড</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ঠিক আছে</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ফোনত পঢ়া এপটো খুলি এই ক'ডটো স্কেন কৰক। ই এবাৰহে, 10 মিনিটৰ বাবে কাম কৰে আৰু এক মিনিটৰ পিছত লুকুৱাই ৰখা হয়; ইয়াৰ স্ক্ৰীণশ্বট নল'ব বা কাকো নিদিব।</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>ক'ডটো লুকুওৱা হৈছে। আকৌ এটা দেখুৱাবলৈ নতুন ক'ড বাছনি কৰক।</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>এতিয়াও কোনো ফোন নাই।</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} দিন ধৰি দেখা নাই: হয়তো ৰিছেট বা আনইনষ্টল কৰা হৈছে। আৰু ব্যৱহাৰ নকৰিলে আঁতৰাওক।</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ফোনত এতিয়াও এপটো নাই নেকি? Android-ৰ বাবে Typeleaf Markdown পাবলৈ ফোনেৰে এই ক'ডটো স্কেন কৰক, বা তলৰ পৃষ্ঠাটো খোলক।</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>ৰিলে চাৰ্ভাৰৰ ৰক্ষণাবেক্ষণ চলি আছে। অনুগ্ৰহ কৰি পিছত আকৌ চেষ্টা কৰক।</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>সলনি কৰক…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>নিজৰ ষ্ট'ৰেজৰ জৰিয়তে পঠিয়াওক</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Typeleaf-ৰ ৰিলে চাৰ্ভাৰৰ সলনি নিজৰ WebDAV বা S3 ষ্ট'ৰেজৰ জৰিয়তে পঠিয়াওক। নথিবোৰ এই পিচিতে এনক্ৰিপ্ট কৰা হয় আৰু প্ৰতিটো ফোনে নোপোৱালৈকে আপুনি বাছনি কৰা ফ'ল্ডাৰত ৰখা হয়; ফোনবোৰে তাৰ পৰাই পঢ়ে। Typeleaf-ৰ চাৰ্ভাৰৰ মাজেৰে একো নাযায়, আৰু আপোনাৰ ষ্ট'ৰেজৰ সীমাৰ বাহিৰে আন কোনো সীমা নাই।</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>পাছৱৰ্ড</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>ফ'ল্ডাৰ</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>বাকেট</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>এই সলনিৰ পিছত এতিয়ালৈকে যোগ কৰা ফোনবোৰ আকৌ যোগ কৰিব লাগিব। আগবাঢ়িবলৈ আকৌ ছেভ কৰি ব্যৱহাৰ কৰক বাছনি কৰক।</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>ইয়াৰ সলনি Typeleaf-ৰ ৰিলে চাৰ্ভাৰ ব্যৱহাৰ কৰক</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>ষ্ট'ৰেজে ব্যৱহাৰকাৰীৰ নাম আৰু পাছৱৰ্ড (বা এক্সেছ কী আৰু গোপন কী) গ্ৰহণ নকৰিলে।</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>আকৌ আৰম্ভ কৰিলে একেটা ফ'ল্ডাৰতে নতুন কীৰ সৈতে এটা নতুন ইনবক্স বনায়; তাৰ পিছত প্ৰতিটো ফোন আকৌ যোগ কৰিব লাগিব।</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>নিশ্চিত কৰিবলৈ পুনৰ আকৌ আৰম্ভ কৰক বাছনি কৰক: তাৰ পিছত প্ৰতিটো ফোন আকৌ যোগ কৰিব লাগিব।</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>মোৰ নিজৰ ষ্ট'ৰেজ ব্যৱহাৰ কৰক…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ফোন যোগ কৰক</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>তাৰ সলনি QR ক'ড ব্যৱহাৰ কৰক</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR ক'ডটো লুকুওৱা হৈছে: ইয়াক এবাৰত মাত্ৰ এক মিনিট দেখুওৱা হয়।</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>নতুন QR ক'ড দেখুৱাওক</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR ক'ডত আপোনাৰ ষ্ট'ৰেজৰ ক্ৰেডেনচিয়েল থাকে, সেয়ে ইয়াক পাছফ্ৰেজেৰে লক কৰা হয়: ইয়াত এটা বাছক, আৰু স্কেন কৰাৰ পিছত ফোনত টাইপ কৰক।</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ফোনত এতিয়াও এপ নাই? Android ৰ বাবে Typeleaf Markdown লওক:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>এই সৰু ক'ডটোৱে কেৱল ডাউনল'ড পৃষ্ঠা খোলে; ই ফোন যোগ নকৰে।</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>নাম সলনি কৰক</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>নতুন ক'ড লওক</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>আপোনাৰ ষ্ট'ৰেজে এতিয়া অনুৰোধ অগ্ৰাহ্য কৰিছে ({0}), সম্ভৱতঃ অনুৰোধ অতি বেছি হোৱাৰ বাবে: Jianguoyun ৰ দৰে কিছুমান সেৱাই এটা একাউণ্টৰ অনুৰোধৰ সংখ্যা সীমিত কৰে। {1} মিনিট পিছত আকৌ চেষ্টা কৰক।</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>আপোনাৰ WebDAV আৰু S3 ষ্ট'ৰেজ, ব্যৱহাৰ কৰা সকলোৰে বাবে এবাৰ ছেভ কৰা (এতিয়াৰ বাবে ফোনলৈ পঠিয়াওক)। পাছৱৰ্ড আৰু গোপন কী Windows ৰ ক্ৰেডেনচিয়েল মেনেজাৰত ৰখা হয়। ইয়াত সংযোগ আঁতৰালে ষ্ট'ৰেজৰ একো মচা নহয়।</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>এতিয়ালৈকে কোনো ক্লাউড ষ্ট'ৰেজ যোগ কৰা হোৱা নাই।</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>ক্লাউড ষ্ট'ৰেজ যোগ কৰক…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>সম্পাদনা কৰক</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>নাম (ইয়াত দেখুওৱা ধৰণে)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>ছাইন ইন হ'ল ({0} ms)।</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" আঁতৰাবনে? ষ্ট'ৰেজৰ একো মচা নহয়; ইয়াৰ জৰিয়তে পঠোৱা (ফোনলৈ পঠিয়াওক) আন এটা বাছনি নকৰালৈকে বন্ধ থাকে।</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ফোনত পঢ়ালৈ উভতি যাওক</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>ছেভ কৰক</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>নথিবোৰ ক'লৈ যায়</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf ৰ ৰিলে (বিনামূলীয়া, একো ছেট আপ কৰিব নালাগে)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>আপোনাৰ ক্লাউড ষ্ট'ৰেজ</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>এতিয়ালৈকে কোনো ক্লাউড ষ্ট'ৰেজ যোগ কৰা হোৱা নাই: ছেটিংছ &gt; ক্লাউড ষ্ট'ৰেজত যোগ কৰক।</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ফোনৰ ইনবক্সৰ ফ'ল্ডাৰ</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ক্লাউড ষ্ট'ৰেজ</value>
   </data>
 </root>

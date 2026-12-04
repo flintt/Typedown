@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Sluiten</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nieuwe code</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Open op de telefoon de leesapp en scan deze code. Hij werkt één keer, 10 minuten lang, en verdwijnt na een minuut; maak er geen schermafbeelding van en deel hem niet.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>De code is verborgen. Kies Nieuwe code om er weer een te tonen.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Nog geen telefoons.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Al {0} dagen niet gezien: misschien gereset of verwijderd. Verwijder hem als hij niet meer wordt gebruikt.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Nog geen app op je telefoon? Scan deze code met je telefoon of open de pagina hieronder om Typeleaf Markdown voor Android te krijgen.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>De relay is in onderhoud. Probeer het later opnieuw.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Wijzigen…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Verzenden via je eigen opslag</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Verzend via je eigen WebDAV- of S3-opslag in plaats van via de relay van Typeleaf. Documenten worden op deze pc versleuteld en bewaard in de map die je kiest, tot elke telefoon ze heeft; de telefoons lezen ze daar. Niets gaat via de servers van Typeleaf, en de enige limieten zijn die van je opslag.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Wachtwoord</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Map</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>De tot nu toe toegevoegde telefoons moeten na deze wijziging opnieuw worden toegevoegd. Kies nogmaals ‘Opslaan en gebruiken’ om door te gaan.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>In plaats daarvan de relay van Typeleaf gebruiken</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>De opslag heeft de gebruikersnaam en het wachtwoord (of de toegangssleutel en het geheim) niet geaccepteerd.</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>‘Opnieuw beginnen’ maakt een nieuwe inbox in dezelfde map, met een nieuwe sleutel; daarna moet elke telefoon opnieuw worden toegevoegd.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Kies nogmaals ‘Opnieuw beginnen’ om te bevestigen: daarna moet elke telefoon opnieuw worden toegevoegd.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Mijn eigen opslag gebruiken…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Telefoon toevoegen</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>In plaats daarvan de QR-code gebruiken</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>De QR-code is verborgen: hij wordt telkens maar een minuut getoond.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Nieuwe QR-code tonen</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>De QR-code bevat de inloggegevens van je opslag en is daarom vergrendeld met een wachtzin: kies die hier en typ hem na het scannen op de telefoon.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Nog geen app op de telefoon? Download Typeleaf Markdown voor Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Deze kleine code opent alleen de downloadpagina; hij voegt de telefoon niet toe.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Naam wijzigen</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Nieuwe code</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Je opslag weigert op dit moment verzoeken ({0}), waarschijnlijk omdat het er te veel waren: sommige diensten, zoals Jianguoyun, beperken het aantal per account. Probeer het over {1} min. opnieuw.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Je WebDAV- en S3-opslag, één keer opgeslagen voor alles wat ze gebruikt (voorlopig Naar telefoon sturen). Wachtwoorden en geheime sleutels staan in de Windows-referentiekluis. Een verbinding hier verwijderen wist niets op de opslag.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Nog geen cloudopslag toegevoegd.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Cloudopslag toevoegen…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Bewerken</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Naam (zoals hier getoond)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Aangemeld ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" verwijderen? Er wordt niets op de opslag gewist; versturen via deze opslag (Naar telefoon sturen) stopt tot je een andere kiest.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Terug naar Lezen op telefoon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Waar documenten heen gaan</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>De relay van Typeleaf (gratis, niets in te stellen)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Je cloudopslag</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Nog geen cloudopslag toegevoegd: voeg er een toe via Instellingen &gt; Cloudopslag.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Map voor de inbox van de telefoons</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Cloudopslag</value>
   </data>
 </root>

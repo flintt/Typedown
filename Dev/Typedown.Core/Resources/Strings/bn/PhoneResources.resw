@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>বন্ধ করুন</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>নতুন কোড</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ঠিক আছে</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ফোনে রিডার অ্যাপটি খুলে এই কোডটি স্ক্যান করুন। এটি একবারই, 10 মিনিটের জন্য কাজ করে এবং এক মিনিট পরে লুকিয়ে যায়; এর স্ক্রিনশট নেবেন না বা কারও সঙ্গে শেয়ার করবেন না।</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>কোডটি লুকানো আছে। আবার দেখাতে নতুন কোড বেছে নিন।</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>এখনও কোনো ফোন নেই।</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} দিন দেখা যায়নি: হয়তো রিসেট বা আনইনস্টল করা হয়েছে। আর ব্যবহার না হলে সরিয়ে দিন।</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ফোনে এখনও অ্যাপ নেই? Android-এর জন্য Typeleaf Markdown পেতে ফোন দিয়ে এই কোডটি স্ক্যান করুন, অথবা নিচের পৃষ্ঠাটি খুলুন।</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>রিলে সার্ভারে রক্ষণাবেক্ষণ চলছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>পরিবর্তন করুন…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>নিজের স্টোরেজের মাধ্যমে পাঠান</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Typeleaf-এর রিলে সার্ভারের বদলে নিজের WebDAV বা S3 স্টোরেজের মাধ্যমে পাঠান। নথিগুলো এই পিসিতে এনক্রিপ্ট করা হয় এবং প্রতিটি ফোন সেগুলো না পাওয়া পর্যন্ত আপনার বেছে নেওয়া ফোল্ডারে রাখা হয়; ফোনগুলো সেখান থেকেই সেগুলো পড়ে। Typeleaf-এর সার্ভার দিয়ে কিছুই যায় না, আর আপনার স্টোরেজের সীমা ছাড়া অন্য কোনো সীমা নেই।</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>পাসওয়ার্ড</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>ফোল্ডার</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>বাকেট</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>এই পরিবর্তনের পরে এখন পর্যন্ত যোগ করা ফোনগুলো আবার যোগ করতে হবে। চালিয়ে যেতে আবার সংরক্ষণ করে ব্যবহার করুন বেছে নিন।</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>তার বদলে Typeleaf-এর রিলে সার্ভার ব্যবহার করুন</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>স্টোরেজ ব্যবহারকারীর নাম ও পাসওয়ার্ড (বা অ্যাক্সেস কী ও গোপন কী) গ্রহণ করেনি।</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>আবার শুরু করলে একই ফোল্ডারে নতুন কী সহ একটি নতুন ইনবক্স তৈরি হয়; তারপর প্রতিটি ফোন আবার যোগ করতে হবে।</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>নিশ্চিত করতে আবার আবার শুরু করুন বেছে নিন: তারপর প্রতিটি ফোন আবার যোগ করতে হবে।</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>নিজের স্টোরেজ ব্যবহার করুন…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ফোন যোগ করুন</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>বরং QR কোড ব্যবহার করুন</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR কোডটি লুকানো হয়েছে: এটি প্রতিবার মাত্র এক মিনিট দেখানো হয়।</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>নতুন QR কোড দেখান</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR কোডে আপনার স্টোরেজের ক্রেডেনশিয়াল থাকে, তাই এটি পাসফ্রেজ দিয়ে লক করা হয়: এখানে একটি বেছে নিন, এবং স্ক্যান করার পরে ফোনে টাইপ করুন।</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ফোনে এখনও অ্যাপ নেই? Android-এর জন্য Typeleaf Markdown নিন:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>এই ছোট কোডটি শুধু ডাউনলোড পৃষ্ঠা খোলে; এটি ফোন যোগ করে না।</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>নাম বদলান</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>নতুন কোড নিন</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>আপনার স্টোরেজ এখন অনুরোধ প্রত্যাখ্যান করছে ({0}), খুব সম্ভবত অনুরোধ বেশি হয়ে যাওয়ায়: Jianguoyun-এর মতো কিছু পরিষেবা একটি অ্যাকাউন্টের অনুরোধের সংখ্যা সীমিত করে। {1} মিনিট পরে আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>আপনার WebDAV ও S3 স্টোরেজ, যা কিছু ব্যবহার করে তার সবার জন্য একবার সেভ করা (আপাতত ফোনে পাঠান)। পাসওয়ার্ড ও সিক্রেট কী Windows-এর ক্রেডেনশিয়াল ম্যানেজারে রাখা হয়। এখানে সংযোগ সরালে স্টোরেজের কিছুই মোছে না।</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>এখনও কোনো ক্লাউড স্টোরেজ যোগ করা হয়নি।</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>ক্লাউড স্টোরেজ যোগ করুন…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>সম্পাদনা</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>নাম (এখানে যেমন দেখায়)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>সাইন ইন হয়েছে ({0} ms)।</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" সরাবেন? স্টোরেজের কিছুই মোছা হয় না; এর মাধ্যমে পাঠানো (ফোনে পাঠান) অন্যটি বেছে না নেওয়া পর্যন্ত বন্ধ থাকবে।</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ফোনে পড়ায় ফিরে যান</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>সেভ করুন</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>নথিগুলো কোথায় যাবে</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf-এর রিলে (বিনামূল্যে, কিছু সেট আপ করতে হয় না)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>আপনার ক্লাউড স্টোরেজ</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>এখনও কোনো ক্লাউড স্টোরেজ যোগ করা হয়নি: সেটিংস &gt; ক্লাউড স্টোরেজে যোগ করুন।</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ফোনগুলোর ইনবক্সের ফোল্ডার</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ক্লাউড স্টোরেজ</value>
   </data>
 </root>

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>ປິດ</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>ລະຫັດໃໝ່</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ຕົກລົງ</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ໃນໂທລະສັບ, ເປີດແອັບອ່ານ ແລ້ວສະແກນລະຫັດນີ້. ມັນໃຊ້ໄດ້ເທື່ອດຽວ, ພາຍໃນ 10 ນາທີ, ແລະ ຈະເຊື່ອງຫຼັງຈາກໜຶ່ງນາທີ; ຢ່າຖ່າຍຮູບໜ້າຈໍ ຫຼື ແບ່ງປັນມັນ.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>ລະຫັດຖືກເຊື່ອງແລ້ວ. ເລືອກ ລະຫັດໃໝ່ ເພື່ອສະແດງອີກຄັ້ງ.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>ຍັງບໍ່ມີໂທລະສັບເທື່ອ.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>ບໍ່ເຫັນມາ {0} ມື້ແລ້ວ: ອາດຈະຖືກຣີເຊັດ ຫຼື ຖອນການຕິດຕັ້ງ. ເອົາອອກຖ້າບໍ່ໃຊ້ແລ້ວ.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ຍັງບໍ່ມີແອັບໂທລະສັບບໍ? ສະແກນລະຫັດນີ້ດ້ວຍໂທລະສັບຂອງທ່ານ ຫຼື ເປີດໜ້າຂ້າງລຸ່ມນີ້ ເພື່ອຮັບ Typeleaf Markdown ສຳລັບ Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>ເຊີບເວີສົ່ງຕໍ່ກຳລັງບຳລຸງຮັກສາ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>ປ່ຽນ…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>ສົ່ງຜ່ານບ່ອນເກັບຂໍ້ມູນຂອງທ່ານເອງ</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>ສົ່ງຜ່ານບ່ອນເກັບຂໍ້ມູນ WebDAV ຫຼື S3 ຂອງທ່ານເອງແທນເຊີບເວີສົ່ງຕໍ່ຂອງ Typeleaf. ເອກະສານຖືກເຂົ້າລະຫັດຢູ່ຄອມພິວເຕີນີ້ ແລະ ເກັບໄວ້ໃນໂຟນເດີທີ່ທ່ານເລືອກຈົນກວ່າໂທລະສັບທຸກເຄື່ອງຈະໄດ້ຮັບ; ໂທລະສັບອ່ານມັນຈາກບ່ອນນັ້ນ. ບໍ່ມີຫຍັງຜ່ານເຊີບເວີຂອງ Typeleaf, ແລະ ບໍ່ມີຂີດຈຳກັດນອກຈາກຂອງບ່ອນເກັບຂໍ້ມູນທ່ານເອງ.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>ລະຫັດຜ່ານ</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>ໂຟນເດີ</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>ບັກເກັດ</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ຫຼັງຈາກການປ່ຽນແປງນີ້ ໂທລະສັບທີ່ເພີ່ມໄວ້ແລ້ວຕ້ອງເພີ່ມໃໝ່. ເລືອກ ບັນທຶກ ແລະ ໃຊ້ ອີກຄັ້ງເພື່ອດຳເນີນຕໍ່.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>ໃຊ້ເຊີບເວີສົ່ງຕໍ່ຂອງ Typeleaf ແທນ</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>ບ່ອນເກັບຂໍ້ມູນບໍ່ຍອມຮັບຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານ (ຫຼື ກະແຈເຂົ້າເຖິງ ແລະ ກະແຈລັບ).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>ເລີ່ມໃໝ່ ຈະສ້າງກ່ອງຂາເຂົ້າໃໝ່ໃນໂຟນເດີດຽວກັນ, ດ້ວຍກະແຈໃໝ່; ຫຼັງຈາກນັ້ນໂທລະສັບທຸກເຄື່ອງຕ້ອງເພີ່ມໃໝ່.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>ເລືອກ ເລີ່ມໃໝ່ ອີກຄັ້ງເພື່ອຢືນຢັນ: ຫຼັງຈາກນັ້ນໂທລະສັບທຸກເຄື່ອງຕ້ອງເພີ່ມໃໝ່.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>ໃຊ້ບ່ອນເກັບຂໍ້ມູນຂອງຂ້ອຍເອງ…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ເພີ່ມໂທລະສັບ</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>ໃຊ້ QR ໂຄດແທນ</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR ໂຄດຖືກເຊື່ອງແລ້ວ: ມັນສະແດງເທື່ອລະໜຶ່ງນາທີເທົ່ານັ້ນ.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>ສະແດງ QR ໂຄດໃໝ່</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR ໂຄດມີຂໍ້ມູນເຂົ້າສູ່ລະບົບຂອງບ່ອນເກັບຂໍ້ມູນຂອງທ່ານ, ຈຶ່ງຖືກລັອກດ້ວຍວະລີລະຫັດຜ່ານ: ເລືອກວະລີຢູ່ນີ້, ແລ້ວພິມມັນໃນໂທລະສັບຫຼັງສະແກນ.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ໂທລະສັບຍັງບໍ່ມີແອັບບໍ? ດາວໂຫຼດ Typeleaf Markdown ສຳລັບ Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>ໂຄດນ້ອຍນີ້ພຽງແຕ່ເປີດໜ້າດາວໂຫຼດ; ມັນບໍ່ໄດ້ເພີ່ມໂທລະສັບ.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>ປ່ຽນຊື່</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>ຂໍໂຄດໃໝ່</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຂອງທ່ານກຳລັງປະຕິເສດຄຳຂໍຊົ່ວຄາວ ({0}), ອາດເປັນເພາະມີຄຳຂໍຫຼາຍເກີນໄປ: ບາງບໍລິການ ເຊັ່ນ Jianguoyun ຈຳກັດຈຳນວນຄຳຂໍຂອງແຕ່ລະບັນຊີ. ລອງໃໝ່ໃນອີກ {1} ນາທີ.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນ WebDAV ແລະ S3 ຂອງທ່ານ, ບັນທຶກເທື່ອດຽວສຳລັບທຸກຢ່າງທີ່ໃຊ້ (ຕອນນີ້ແມ່ນ ສົ່ງໄປໂທລະສັບ). ລະຫັດຜ່ານ ແລະ ກະແຈລັບຖືກເກັບໄວ້ໃນຕົວຈັດການຂໍ້ມູນປະຈຳຕົວຂອງ Windows. ການລຶບການເຊື່ອມຕໍ່ຢູ່ນີ້ບໍ່ລຶບຫຍັງໃນບ່ອນເກັບຂໍ້ມູນ.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>ຍັງບໍ່ໄດ້ເພີ່ມບ່ອນເກັບຂໍ້ມູນຄລາວ.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>ເພີ່ມບ່ອນເກັບຂໍ້ມູນຄລາວ…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>ແກ້ໄຂ</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>ຊື່ (ຕາມທີ່ສະແດງຢູ່ນີ້)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>ເຂົ້າສູ່ລະບົບແລ້ວ ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>ລຶບ "{0}" ບໍ? ບໍ່ມີຫຍັງໃນບ່ອນເກັບຂໍ້ມູນຖືກລຶບ; ການສົ່ງຜ່ານມັນ (ສົ່ງໄປໂທລະສັບ) ຈະຢຸດຈົນກວ່າຈະເລືອກອັນອື່ນ.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ກັບໄປທີ່ການອ່ານໃນໂທລະສັບ</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>ບັນທຶກ</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>ເອກະສານໄປໃສ</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>ຣີເລຂອງ Typeleaf (ຟຣີ, ບໍ່ຕ້ອງຕັ້ງຄ່າ)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວຂອງທ່ານ</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>ຍັງບໍ່ໄດ້ເພີ່ມບ່ອນເກັບຂໍ້ມູນຄລາວ: ເພີ່ມໃນ ການຕັ້ງຄ່າ &gt; ບ່ອນເກັບຂໍ້ມູນຄລາວ.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ໂຟນເດີກ່ອງຂາເຂົ້າຂອງໂທລະສັບ</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວ</value>
   </data>
 </root>

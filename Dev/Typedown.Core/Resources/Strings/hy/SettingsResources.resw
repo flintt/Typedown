@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Կարդացեք փաստաթղթերը հեռախոսում միջնորդ սերվերի միջոցով՝ Ֆայլ &gt; Արտահանել &gt; Ուղարկել հեռախոսին, ներդիրի և ֆայլի ցանկերը և կարգավիճակի տողը։ Անջատված՝ բոլորը թաքցված են, և ոչինչ չի ուղարկվում միջնորդ սերվերին։</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Ամպային պահոց</value>
+  </data>
 </root>

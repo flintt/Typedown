@@ -82,51 +82,100 @@ internal static partial class Program
         try
         {
             await Set("phone.consent", "given");
+            // Where documents go: Change… in Phone reading. With no cloud storage saved it says so, and its "Add cloud
+            // storage…" opens Settings > Cloud storage (the user, 2026-12-04: storage is set up there, on its own).
             await Set("phone.pairing");
-            Invoke(await WaitFor(window, "PhoneStorageChange", 15000));
-            // The storage dialog: WebDAV, its fields.
+            await Click(window, await WaitFor(window, "PhoneStorageChange", 15000));
+            await WaitFor(window, "PhoneWhereRelay", 10000);
+            notes.Add("shot, where documents go: " + Screenshot("PR30-0-where"));
+            if (FindIn(window, "PhoneWhereNoCloud") != null)
+            {
+                await Click(window, await WaitFor(window, "PhoneWhereAddCloud"));
+                await WaitFor(window, "CloudStorageBack", 10000);
+                notes.Add("no cloud storage yet: Add cloud storage… opened Settings > Cloud storage, with a way back");
+            }
+            else
+            {
+                notes.Add("cloud storage saved before (another case): to Settings > Cloud storage directly");
+                await Set("phone.closeDialog");
+                await WaitGone(window, "PhoneWhereRelay", 5000);
+                await c.Call("test.window.navigate", new { windowId, route = "Settings/CloudStorage" });
+            }
+            // Settings > Cloud storage: a WebDAV connection added, a wrong password told by Test connection.
+            await Click(window, await WaitFor(window, "CloudStorageAdd", 10000));
+            var name = $"PR30 dav {run}";
+            await SetText(window, "CloudStorageName", name);
             var webdav = await WaitFor(window, "PhoneStorageWebDav", 10000);
             ((SelectionItemPattern)webdav.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
             await SetText(window, "PhoneStorageUrl", $"http://{StorageHost}:8780/dav/");
             await SetText(window, "PhoneStorageUser", "tl-pc");
-            await SetText(window, "PhoneStorageFolder", folder);
             await Set("phone.storageSecret", "secret:wrong-password");
-            Invoke(await WaitFor(window, "PhoneStorageTest"));
+            await Click(window, await WaitFor(window, "PhoneStorageTest"));
             var said = "";
             async Task<bool> Said(string kind) => (said = await EditionGet(c, windowId, "phone.storageResult")) == kind;
             await Eventually(() => Said("Unauthorized"), 20000, 300);
             Check(said == "Unauthorized", $"Test connection with a wrong password says so: {said} - {FindIn(window, "PhoneStorageResult")?.Current.Name}");
             await Set("phone.storageSecret", "secret:tl-pc-test-pass");
+            await Click(window, await WaitFor(window, "PhoneStorageTest"));
+            await Eventually(() => Said("connected"), 20000, 300);
+            Check(said == "connected", $"Test connection with the right one: {said} - {FindIn(window, "PhoneStorageResult")?.Current.Name}");
+            notes.Add("shot, the connection: " + Screenshot("PR30-1-connection"));
+            Invoke(await WaitFor(window, "CloudStorageSave"));
+            await WaitGone(window, "CloudStorageName", 15000);
+            var listed = await Eventually(() => Task.FromResult(Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
+                .Cast<AutomationElement>().Any(e => e.Current.AutomationId.StartsWith("CloudStorageRow-") && e.Current.Name == name)), 10000, 300);
+            Check(listed, "Settings > Cloud storage lists the connection by its name");
+            notes.Add("shot, Settings > Cloud storage: " + Screenshot("PR30-1b-cloud-storage"));
+
+            // Back to Phone reading: where documents go, the connection chosen, its folder, the phones' own credentials.
+            if (FindIn(window, "CloudStorageBack") is { } back) await Click(window, back);
+            else { await c.Call("test.window.navigate", new { windowId, route = "Main" }); await Set("phone.pairing"); await Click(window, await WaitFor(window, "PhoneStorageChange", 15000)); }
+            AutomationElement? option = null;
+            await Eventually(() => Task.FromResult((option = Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.RadioButton))
+                .Cast<AutomationElement>().FirstOrDefault(e => e.Current.AutomationId.StartsWith("PhoneWhereCloud-") && e.Current.Name.Contains(name))) != null), 15000, 300);
+            Check(option != null, "where documents go offers the saved connection");
+            await Click(window, option!);
+            await SetText(window, "PhoneStorageFolder", folder);
             var creds = await WaitFor(window, "PhoneStoragePhoneCreds");
             ((TogglePattern)creds.GetCurrentPattern(TogglePattern.Pattern)).Toggle();
             await SetText(window, "PhoneStoragePhoneUser", "tl-phone");
             await Set("phone.storageSecret", "phone:tl-phone-test-pass");
-            Invoke(await WaitFor(window, "PhoneStorageTest"));
-            await Eventually(() => Said("connected"), 20000, 300);
-            Check(said == "connected", $"Test connection with the right one: {said} - {FindIn(window, "PhoneStorageResult")?.Current.Name}");
-            notes.Add("shot, the storage dialog: " + Screenshot("PR30-1-storage"));
+            notes.Add("shot, the connection chosen: " + Screenshot("PR30-1c-where-chosen"));
             Invoke(await WaitFor(window, "PhoneStorageSave"));
             // Phone reading again, now on the WebDAV folder.
             var where = "";
             await Eventually(() => Task.FromResult((where = FindIn(window, "PhoneWhere")?.Current.Name ?? "").Contains(":8780")), 20000, 300);
-            Check(where.Contains(folder), "Phone reading sends through the folder now: " + where);
+            Check(where.Contains(folder) && where.Contains(name), "Phone reading sends through the folder now, the connection named: " + where);
             var inbox = JObject.Parse(await EditionGet(c, windowId, "phone.inbox"));
             Check((string?)inbox["t"] == "webdav", "the inbox is on WebDAV: " + inbox);
             var files = await StorageFiles(storage);
             Check(files.Contains("tlm-inbox.json") && files.Count(f => f.StartsWith("devices/")) == 2, "the folder has tlm-inbox.json and the PC's record: " + string.Join(", ", files));
 
-            // The QR code, locked: the stand-in phone scans it and types the passphrase.
+            // No phone yet: the QR code's passphrase first, as a step of its own; the QR code, locked, whole in the
+            // dialog; the stand-in phone scans it and types the passphrase.
+            Check(await EditionGet(c, windowId, "phone.mode") == "passphrase", "own storage, no phone: the passphrase step first: " + await EditionGet(c, windowId, "phone.mode"));
             await Set("phone.storageSecret", "qr:pr30 passphrase");
-            Invoke(await WaitFor(window, "PhoneQrShow"));
+            await Click(window, await WaitFor(window, "PhoneQrShow"));
             var qr = "";
             await Eventually(async () => (qr = await EditionGet(c, windowId, "phone.qrText")).Length > 0, 20000, 300);
             Check(qr.StartsWith("typeleaf-pair:1:"), "a QR code is shown: " + qr.Substring(0, Math.Min(20, qr.Length)));
+            await Eventually(() => Task.FromResult(QrWhole(window, out _)), 10000, 300);
+            Check(QrWhole(window, out var qrSays), "the own-storage QR code is whole inside the dialog: " + qrSays);
+            Check(FindIn(window, "PhonePairingCode") == null && FindIn(window, "PhoneQrPassphrase") == null, "with the QR code up: no pairing code, no passphrase box");
+            notes.Add("shot, the own-storage QR code: " + Screenshot("PR30-2a-qr"));
             var joined = await Standin("join", new { qr, passphrase = "pr30 passphrase", name = "PR30 stand-in" });
             var phone = (string)joined["device"]!;
             Check((string?)joined["t"] == "webdav", "the stand-in phone reads the locked QR code with the passphrase");
             var row = await Eventually(() => Task.FromResult((FindIn(window, "PhoneRow-" + phone)?.Current.Name ?? "").Contains("PR30 stand-in")), 20000, 300);
             Check(row, "the dialog lists the new phone by its name");
+            Check(FindIn(window, "PhoneQrImage") == null, "the phone added: the QR code goes");
             notes.Add("shot, a phone added: " + Screenshot("PR30-2-phone"));
+            // Renamed here: the list shows the name given.
+            await Click(window, await WaitFor(window, "PhoneRename-" + phone));
+            await SetText(window, "PhoneNameBox-" + phone, "Kitchen tablet");
+            await Click(window, await WaitFor(window, "PhoneRename-" + phone));
+            var renamed = await Eventually(() => Task.FromResult((FindIn(window, "PhoneRow-" + phone)?.Current.Name ?? "").Contains("Kitchen tablet")), 5000, 200);
+            Check(renamed, "a phone renamed shows by the name given: " + FindIn(window, "PhoneRow-" + phone)?.Current.Name);
             await Set("phone.closeDialog");
             await WaitGone(window, "PhoneWhere", 5000);
 
@@ -155,15 +204,17 @@ internal static partial class Program
 
             // A second phone by the 8-letter code (its storage typed by hand), then removed.
             await Set("phone.pairing");
-            Invoke(await WaitFor(window, "PhoneUseCode", 15000));
+            await Click(window, await WaitFor(window, "PhoneAdd", 15000));
+            await Click(window, await WaitFor(window, "PhoneUseCode", 10000));
             var code = "";
             await Eventually(() => Task.FromResult((code = FindIn(window, "PhonePairingCode")?.Current.Name ?? "").Length == 9), 20000, 300);
             Check(code.Length == 9, "a pairing code is shown: " + code);
+            Check(FindIn(window, "PhoneQrImage") == null && FindIn(window, "PhoneQrShow") == null, "with the pairing code up, no QR code and no way to show one but the link back");
             var paired = (string)(await Standin("pair", new { storage, code, name = "PR30 code phone" }))["device"]!;
-            var listed = await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + paired) != null), 20000, 300);
-            Check(listed, "the phone added by the code is listed");
+            var listedByCode = await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + paired) != null), 20000, 300);
+            Check(listedByCode, "the phone added by the code is listed");
             notes.Add("shot, two phones: " + Screenshot("PR30-3-two-phones"));
-            Invoke(await WaitFor(window, "PhoneRemove-" + paired));
+            await Click(window, await WaitFor(window, "PhoneRemove-" + paired));
             var removed = await Eventually(async () => !(await StorageFiles(storage)).Any(f => f.Contains(paired)), 15000, 500);
             Check(removed, "Remove deletes the phone's record from the server");
             await Set("phone.closeDialog");
@@ -233,9 +284,9 @@ internal static partial class Program
 
             // Start over, asked twice: a new inbox in the same prefix, the old phone told.
             await Set("phone.pairing");
-            Invoke(await WaitFor(window, "PhoneStartOver", 15000));
-            await Task.Delay(500);
-            Invoke(await WaitFor(window, "PhoneStartOver"));
+            await Click(window, await WaitFor(window, "PhoneStartOver", 15000));
+            // Asked first, at the top, with the button that does it.
+            await Click(window, await WaitFor(window, "PhoneStartOverConfirm", 5000));
             var emptied = await Eventually(async () => (await StorageFiles(storage)).Count(f => f.StartsWith("devices/")) == 2
                 && !(await StorageFiles(storage)).Any(f => f.StartsWith("objects/")), 20000, 1000);
             var files = await StorageFiles(storage);
@@ -256,6 +307,85 @@ internal static partial class Program
             catch (Exception ex) { notes.Add("not back to the relay: " + ex.Message); }
             try { await c.Call("document.close", new { documentId = idA }); } catch { }
             try { await c.Call("document.close", new { documentId = idB }); } catch { }
+        }
+    }
+
+    /// <summary>
+    /// PR33 (2026-12-04: the user's WebDAV answered 503 after a minute of the dialog - Jianguoyun's request limit): own
+    /// storage asked gently. Through a proxy on the test machine that counts the requests and can answer 503 (busy_proxy.py): while
+    /// the QR code is up a phone is looked for every 5 seconds (not every one or two); told 503 with a Retry-After, the
+    /// dialog says what happened (503, too many requests, try again in a few minutes) in its one place for problems,
+    /// takes the code down, and no request reaches the server before that time - not even when the QR code is asked for
+    /// again.
+    /// </summary>
+    private static async Task PR33(List<string> notes)
+    {
+        using var c = await Session("e2e PR33");
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var id = await Open(c, Fixture($"pr33-{run}.md", "# PR33\n\nbusy storage\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task Set(string name, string value = "") => await c.Call("test.edition.set", new { windowId, name, value });
+        async Task<JObject> Ctl(string query) => JObject.Parse(await standinHttp.GetStringAsync($"http://{StorageHost}:8784/_ctl{query}"));
+        async Task<int> Count() => (int)(await Ctl(""))["count"]!;
+        try
+        {
+            await Ctl("?busy=0");
+            await Set("phone.consent", "given");
+            await Set("phone.storage", new JObject
+            {
+                ["kind"] = "webdav", ["url"] = $"http://{StorageHost}:8784/dav/", ["folder"] = $"e2e/pr33-{run}/", ["user"] = "tl-pc",
+                ["secret"] = "tl-pc-test-pass", ["name"] = $"PR33 busy {run}",
+            }.ToString());
+            await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
+            Check(await EditionGet(c, windowId, "phone.testPhone") == "reset", "own storage through the proxy: " + await EditionGet(c, windowId, "phone.testPhone"));
+            await Set("phone.pairing");
+            await WaitFor(window, "PhoneQrPassphrase", 15000);
+            await Set("phone.storageSecret", "qr:pr33 passphrase");
+            await Click(window, await WaitFor(window, "PhoneQrShow"));
+            await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "qr", 20000, 300);
+
+            // Every 5 seconds while the QR code is up: a listing of devices/ each time, nothing else.
+            await Ctl("?reset=1");
+            await Task.Delay(21000);
+            var looks = await Count();
+            notes.Add($"requests in 21 s with the QR code up: {looks}");
+            Check(looks >= 2 && looks <= 6, $"a phone looked for every 5 s while the QR code is up ({looks} requests in 21 s)");
+
+            // 503 with Retry-After: said in the dialog's one place for problems, the code taken down, nothing asked again.
+            await Ctl("?busy=1&retry=120");
+            bool Says503() => Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
+                .Cast<AutomationElement>().Any(e => e.Current.Name.Contains("503"));
+            var said = await Eventually(() => Task.FromResult(Says503()), 20000, 300);
+            Check(said, "the dialog says the storage refused requests (503)");
+            Check(await EditionGet(c, windowId, "phone.mode") == "idle", "the QR code is taken down: " + await EditionGet(c, windowId, "phone.mode"));
+            notes.Add("shot, 503: " + Screenshot("PR33-1-busy"));
+            var atRefusal = await Count();
+            await Task.Delay(20000);
+            var later = await Count();
+            Check(later == atRefusal, $"no request for the Retry-After's time after a 503 ({atRefusal} then {later})");
+            // The QR code asked for again within that time: refused at once, still nothing sent.
+            await Click(window, await WaitFor(window, "PhoneAdd", 5000));
+            await Click(window, await WaitFor(window, "PhoneQrShow", 5000));
+            await Eventually(() => Task.FromResult(Says503() && FindIn(window, "PhoneQrImage") == null), 20000, 300);
+            await Task.Delay(6000);
+            Check(await Count() == later, $"asked again within the Retry-After: no request goes out ({await Count()} after {later})");
+            notes.Add("shot, asked again: " + Screenshot("PR33-2-busy-again"));
+            await Set("phone.closeDialog");
+            await WaitGone(window, "PhoneWhere", 5000);
+            Check(await Eventually(async () => await EditionGet(c, windowId, "phone.watchers") == "0", 8000), "nothing left watching");
+        }
+        finally
+        {
+            try { await Ctl("?busy=0"); } catch { }
+            try { await Set("phone.closeDialog"); } catch { }
+            try
+            {
+                await Set("phone.reset");
+                await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
+            }
+            catch (Exception ex) { notes.Add("not back to the relay: " + ex.Message); }
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }
 }

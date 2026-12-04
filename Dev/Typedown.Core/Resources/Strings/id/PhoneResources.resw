@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Tutup</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Kode baru</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Di ponsel, buka aplikasi pembaca dan pindai kode ini. Kode berlaku sekali selama 10 menit dan disembunyikan setelah satu menit; jangan tangkap layar atau bagikan kode ini.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kode disembunyikan. Pilih Kode baru untuk menampilkan yang lain.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Belum ada ponsel.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Tidak terlihat selama {0} hari: mungkin direset atau aplikasinya dicopot. Hapus jika tidak dipakai lagi.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Belum ada aplikasinya di ponsel? Pindai kode ini dengan ponsel, atau buka halaman di bawah, untuk mendapatkan Typeleaf Markdown untuk Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Relay sedang dalam pemeliharaan. Coba lagi nanti.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Ubah…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Kirim melalui penyimpanan Anda sendiri</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Kirim melalui penyimpanan WebDAV atau S3 milik Anda sendiri, bukan relay Typeleaf. Dokumen dienkripsi di PC ini dan disimpan di folder pilihan Anda sampai setiap ponsel menerimanya; ponsel membacanya dari sana. Tidak ada yang melewati server Typeleaf, dan batasnya hanya batas penyimpanan Anda.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Kata sandi</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Folder</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Setelah perubahan ini, ponsel yang sudah ditambahkan harus ditambahkan lagi. Pilih “Simpan dan gunakan” lagi untuk melanjutkan.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Gunakan relay Typeleaf saja</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Penyimpanan tidak menerima nama pengguna dan kata sandi (atau kunci akses dan rahasianya).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>“Mulai dari awal” membuat kotak masuk baru di folder yang sama, dengan kunci baru; setelah itu setiap ponsel harus ditambahkan lagi.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Pilih “Mulai dari awal” lagi untuk mengonfirmasi: setelah itu setiap ponsel harus ditambahkan lagi.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Gunakan penyimpanan saya sendiri…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Tambahkan ponsel</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Gunakan kode QR saja</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Kode QR disembunyikan: kode hanya ditampilkan satu menit setiap kali.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Tampilkan kode QR baru</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Kode QR berisi kredensial penyimpanan Anda, jadi dikunci dengan frasa sandi: pilih di sini, lalu ketikkan di ponsel setelah memindai.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Belum ada aplikasinya di ponsel? Dapatkan Typeleaf Markdown untuk Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Kode kecil ini hanya membuka halaman unduhan; kode ini tidak menambahkan ponsel.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Ganti nama</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Minta kode baru</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Penyimpanan Anda sedang menolak permintaan ({0}), kemungkinan besar karena terlalu banyak: beberapa layanan, seperti Jianguoyun, membatasi jumlah permintaan per akun. Coba lagi dalam {1} menit.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Penyimpanan WebDAV dan S3 Anda, disimpan sekali untuk semua yang memakainya (untuk saat ini Kirim ke ponsel). Kata sandi dan kunci rahasia disimpan di Pengelola Kredensial Windows. Menghapus koneksi di sini tidak menghapus apa pun di penyimpanan.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Belum ada penyimpanan awan yang ditambahkan.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Tambahkan penyimpanan awan…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nama (seperti ditampilkan di sini)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Berhasil masuk ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Hapus “{0}”? Tidak ada yang dihapus di penyimpanan; pengiriman melaluinya (Kirim ke ponsel) berhenti sampai yang lain dipilih.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Kembali ke Membaca di ponsel</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Ke mana dokumen dikirim</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Relai Typeleaf (gratis, tanpa pengaturan)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Penyimpanan awan Anda</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Belum ada penyimpanan awan: tambahkan di Pengaturan &gt; Penyimpanan awan.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Folder kotak masuk ponsel</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Penyimpanan awan</value>
   </data>
 </root>

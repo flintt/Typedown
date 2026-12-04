@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>ปิด</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>รหัสใหม่</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ตกลง</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>เปิดแอปอ่านบนโทรศัพท์แล้วสแกนรหัสนี้ ใช้ได้ครั้งเดียวภายใน 10 นาที และจะซ่อนหลังจากหนึ่งนาที อย่าจับภาพหน้าจอหรือแชร์รหัสนี้</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>รหัสถูกซ่อนแล้ว เลือก รหัสใหม่ เพื่อแสดงรหัสอีกครั้ง</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>ยังไม่มีโทรศัพท์</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>ไม่พบมา {0} วัน: อาจถูกรีเซ็ตหรือถอนการติดตั้ง เอาออกหากไม่ได้ใช้แล้ว</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ยังไม่มีแอปบนโทรศัพท์? สแกนรหัสนี้ด้วยโทรศัพท์ หรือเปิดหน้าด้านล่าง เพื่อรับ Typeleaf Markdown สำหรับ Android</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>เซิร์ฟเวอร์ส่งต่ออยู่ระหว่างการบำรุงรักษา โปรดลองอีกครั้งในภายหลัง</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>เปลี่ยน…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>ส่งผ่านพื้นที่จัดเก็บของคุณเอง</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>ส่งผ่านพื้นที่จัดเก็บ WebDAV หรือ S3 ของคุณเองแทนเซิร์ฟเวอร์ส่งต่อของ Typeleaf เอกสารจะถูกเข้ารหัสบนพีซีเครื่องนี้และเก็บไว้ในโฟลเดอร์ที่คุณเลือกจนกว่าโทรศัพท์ทุกเครื่องจะได้รับ โทรศัพท์จะอ่านจากที่นั่น ไม่มีอะไรผ่านเซิร์ฟเวอร์ของ Typeleaf และไม่มีขีดจำกัดอื่นนอกจากของพื้นที่จัดเก็บของคุณ</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>รหัสผ่าน</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>โฟลเดอร์</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>บักเก็ต</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>หลังการเปลี่ยนแปลงนี้ ต้องเพิ่มโทรศัพท์ที่เพิ่มไว้แล้วทั้งหมดใหม่ เลือก บันทึกและใช้ อีกครั้งเพื่อดำเนินการต่อ</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>ใช้เซิร์ฟเวอร์ส่งต่อของ Typeleaf แทน</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>พื้นที่จัดเก็บไม่ยอมรับชื่อผู้ใช้และรหัสผ่าน (หรือคีย์การเข้าถึงและคีย์ลับ)</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>เริ่มใหม่ จะสร้างกล่องรับใหม่ในโฟลเดอร์เดิม พร้อมคีย์ใหม่ จากนั้นต้องเพิ่มโทรศัพท์ทุกเครื่องใหม่</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>เลือก เริ่มใหม่ อีกครั้งเพื่อยืนยัน จากนั้นต้องเพิ่มโทรศัพท์ทุกเครื่องใหม่</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>ใช้พื้นที่จัดเก็บของฉันเอง…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>เพิ่มโทรศัพท์</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>ใช้คิวอาร์โค้ดแทน</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>ซ่อนคิวอาร์โค้ดแล้ว: แสดงครั้งละหนึ่งนาทีเท่านั้น</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>แสดงคิวอาร์โค้ดใหม่</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>คิวอาร์โค้ดมีข้อมูลรับรองของพื้นที่จัดเก็บของคุณ จึงล็อกด้วยวลีรหัสผ่าน: ตั้งวลีที่นี่ แล้วพิมพ์บนโทรศัพท์หลังสแกน</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ยังไม่มีแอปในโทรศัพท์ใช่ไหม ดาวน์โหลด Typeleaf Markdown สำหรับ Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>โค้ดเล็กนี้เปิดแค่หน้าดาวน์โหลด ไม่ได้เพิ่มโทรศัพท์</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>เปลี่ยนชื่อ</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>ขอรหัสใหม่</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>พื้นที่จัดเก็บกำลังปฏิเสธคำขอชั่วคราว ({0}) อาจเป็นเพราะคำขอมากเกินไป: บางบริการ เช่น Jianguoyun จำกัดจำนวนคำขอต่อบัญชี ลองอีกครั้งใน {1} นาที</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>ที่เก็บข้อมูล WebDAV และ S3 ของคุณ บันทึกครั้งเดียวใช้ได้กับทุกส่วนที่ใช้ (ตอนนี้คือส่งไปยังโทรศัพท์) รหัสผ่านและคีย์ลับเก็บในตัวจัดการข้อมูลประจำตัวของ Windows การลบการเชื่อมต่อที่นี่ไม่ลบสิ่งใดในที่เก็บข้อมูล</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>ยังไม่ได้เพิ่มที่เก็บข้อมูลบนคลาวด์</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>เพิ่มที่เก็บข้อมูลบนคลาวด์…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>แก้ไข</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>ชื่อ (ที่แสดงที่นี่)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้แล้ว ({0} มิลลิวินาที)</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>ลบ “{0}” หรือไม่ ไม่มีสิ่งใดในที่เก็บข้อมูลถูกลบ การส่งผ่านที่นี่ (ส่งไปยังโทรศัพท์) จะหยุดจนกว่าจะเลือกที่อื่น</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>กลับไปที่การอ่านบนโทรศัพท์</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>เอกสารจะส่งไปที่ใด</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>รีเลย์ของ Typeleaf (ฟรี ไม่ต้องตั้งค่า)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>ที่เก็บข้อมูลบนคลาวด์ของคุณ</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>ยังไม่ได้เพิ่มที่เก็บข้อมูลบนคลาวด์: เพิ่มได้ใน การตั้งค่า &gt; ที่เก็บข้อมูลบนคลาวด์</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>โฟลเดอร์กล่องจดหมายของโทรศัพท์</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ที่เก็บข้อมูลบนคลาวด์</value>
   </data>
 </root>

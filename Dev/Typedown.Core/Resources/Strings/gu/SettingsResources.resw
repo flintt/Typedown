@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>રિલે સર્વર મારફતે તમારા ફોન પર દસ્તાવેજો વાંચો: ફાઈલ &gt; નિકાસ કરો &gt; ફોન પર મોકલો, ટૅબ અને ફાઈલ મેનૂ અને સ્ટેટસ બાર. બંધ: બધું છુપાયેલું, અને રિલે સર્વરને કશું મોકલાતું નથી.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ક્લાઉડ સ્ટોરેજ</value>
+  </data>
 </root>

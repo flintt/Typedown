@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Zatvori</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Novi kôd</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>U redu</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Na telefonu otvorite čitač i skenirajte ovaj kôd. Vrijedi jednom, 10 minuta, i skriva se nakon minute; nemojte ga snimati zaslonom ni dijeliti.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kôd je skriven. Odaberite Novi kôd da biste ponovno prikazali kôd.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Još nema telefona.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Nije se javio {0} dana: možda je vraćen na zadano ili deinstaliran. Uklonite ga ako se više ne upotrebljava.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Još nemate aplikaciju na telefonu? Skenirajte ovaj kôd telefonom ili otvorite stranicu u nastavku da biste preuzeli Typeleaf Markdown za Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Posrednički poslužitelj je u održavanju. Pokušajte ponovno kasnije.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Promijeni…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Slanje preko vlastite pohrane</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Šaljite preko vlastite WebDAV ili S3 pohrane umjesto preko Typeleafova posredničkog poslužitelja. Dokumenti se šifriraju na ovom računalu i čuvaju u mapi koju odaberete dok ih svaki telefon ne preuzme; telefoni ih čitaju odande. Ništa ne prolazi kroz Typeleafove poslužitelje, a jedina su ograničenja ona vaše pohrane.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Lozinka</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Mapa</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Spremnik (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Nakon ove promjene dosad dodane telefone treba ponovno dodati. Za nastavak ponovno odaberite Spremi i koristi.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Umjesto toga koristi Typeleafov posrednički poslužitelj</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Pohrana nije prihvatila korisničko ime i lozinku (ili pristupni ključ i tajnu).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Počni ispočetka stvara novi pretinac u istoj mapi, s novim ključem; nakon toga svaki telefon treba ponovno dodati.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Za potvrdu ponovno odaberite Počni ispočetka: nakon toga svaki telefon treba ponovno dodati.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Koristi vlastitu pohranu…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Dodaj telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Umjesto toga upotrijebi QR kôd</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR kôd je skriven: prikazuje se samo po minutu.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Prikaži novi QR kôd</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR kôd sadrži pristupne podatke vaše pohrane pa je zaključan lozinkom: odaberite je ovdje i upišite je na telefonu nakon skeniranja.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Još nemate aplikaciju na telefonu? Preuzmite Typeleaf Markdown za Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ovaj mali kôd samo otvara stranicu za preuzimanje; ne dodaje telefon.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Preimenuj</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Novi kôd</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Pohrana trenutačno odbija zahtjeve ({0}), najvjerojatnije jer ih je bilo previše: neke usluge, poput Jianguoyuna, ograničavaju broj zahtjeva po računu. Pokušajte ponovno za {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Vaše WebDAV i S3 pohrane, spremljene jednom za sve što ih koristi (zasad Pošalji na telefon). Lozinke i tajni ključevi čuvaju se u Windows upravitelju vjerodajnica. Uklanjanje veze ovdje ne briše ništa na pohrani.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Još nije dodana pohrana u oblaku.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Dodaj pohranu u oblaku…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Uredi</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Naziv (kako se ovdje prikazuje)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Prijavljeni ste ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Ukloniti „{0}”? Na pohrani se ništa ne briše; slanje preko nje (Pošalji na telefon) staje dok ne odaberete drugu.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Natrag na Čitanje na telefonu</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Spremi</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Kamo idu dokumenti</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleafov relej (besplatno, bez postavljanja)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Vaša pohrana u oblaku</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Još nije dodana pohrana u oblaku: dodajte je u Postavke &gt; Pohrana u oblaku.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Mapa za ulaznu poštu telefona</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Pohrana u oblaku</value>
   </data>
 </root>

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Tanca</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Codi nou</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>D'acord</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Al telèfon, obriu l'aplicació de lectura i escanegeu aquest codi. Funciona una vegada, durant 10 minuts, i s'amaga al cap d'un minut; no en feu cap captura de pantalla ni el compartiu.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>El codi està amagat. Trieu Codi nou per tornar-ne a mostrar un.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Encara no hi ha cap telèfon.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Fa {0} dies que no es veu: potser s'ha restablert o desinstal·lat. Elimineu-lo si ja no s'utilitza.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Encara no teniu l'aplicació al telèfon? Escanegeu aquest codi amb el telèfon, o obriu la pàgina de sota, per obtenir Typeleaf Markdown per a Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>El servidor intermediari està en manteniment. Torneu-ho a provar més tard.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Canvia…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Envia a través del vostre propi emmagatzematge</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Envieu a través del vostre propi emmagatzematge WebDAV o S3 en lloc del servidor intermediari de Typeleaf. Els documents es xifren en aquest PC i es guarden a la carpeta que trieu fins que tots els telèfons els tenen; els telèfons els llegeixen d'allà. Res no passa pels servidors de Typeleaf i no hi ha més límits que els del vostre emmagatzematge.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Contrasenya</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Carpeta</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Contenidor (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Després d'aquest canvi caldrà tornar a afegir els telèfons afegits fins ara. Trieu Desa i utilitza de nou per continuar.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Utilitza el servidor intermediari de Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>L'emmagatzematge no ha acceptat el nom d'usuari i la contrasenya (o la clau d'accés i la clau secreta).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Torna a començar crea una safata d'entrada nova a la mateixa carpeta, amb una clau nova; després caldrà tornar a afegir cada telèfon.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Trieu Torna a començar de nou per confirmar-ho: després caldrà tornar a afegir cada telèfon.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Utilitza el meu propi emmagatzematge…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Afegeix un telèfon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Utilitza el codi QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>El codi QR s'ha amagat: només es mostra un minut cada vegada.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Mostra un codi QR nou</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>El codi QR conté les credencials del vostre emmagatzematge, per això es bloqueja amb una frase de contrasenya: trieu-ne una aquí i escriviu-la al telèfon després d'escanejar.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Encara no teniu l'aplicació al telèfon? Obteniu Typeleaf Markdown per a Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Aquest codi petit només obre la pàgina de baixada; no afegeix el telèfon.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Canvia el nom</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Obtén un codi nou</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>L'emmagatzematge rebutja sol·licituds de moment ({0}), segurament perquè n'hi ha hagut massa: alguns serveis, com Jianguoyun, limiten les sol·licituds per compte. Torneu-ho a provar d'aquí a {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Els vostres emmagatzematges WebDAV i S3, desats una vegada per a tot el que els fa servir (de moment, Envia al telèfon). Les contrasenyes i claus secretes es guarden a l'administrador de credencials de Windows. Treure aquí una connexió no esborra res de l'emmagatzematge.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Encara no heu afegit cap emmagatzematge al núvol.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Afegeix emmagatzematge al núvol…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Edita</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nom (com es mostra aquí)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Sessió iniciada ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Voleu treure «{0}»? No s'esborra res de l'emmagatzematge; l'enviament a través seu (Envia al telèfon) s'atura fins que en trieu un altre.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Torna a Lectura al telèfon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Desa</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>On van els documents</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>El repetidor de Typeleaf (gratuït, res a configurar)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>El vostre emmagatzematge al núvol</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Encara no heu afegit cap emmagatzematge al núvol: afegiu-ne un a Configuració &gt; Emmagatzematge al núvol.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Carpeta de la safata d'entrada dels telèfons</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Emmagatzematge al núvol</value>
   </data>
 </root>

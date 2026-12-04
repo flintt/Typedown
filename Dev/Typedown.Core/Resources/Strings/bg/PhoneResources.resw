@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Затвори</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Нов код</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Отворете приложението за четене на телефона и сканирайте този код. Работи веднъж, в рамките на 10 минути, и се скрива след минута; не правете екранна снимка и не го споделяйте.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Кодът е скрит. Изберете „Нов код“, за да се покаже отново.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Все още няма телефони.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Не е виждан от {0} дни: може би е нулиран или деинсталиран. Премахнете го, ако вече не се използва.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Още нямате приложението за телефон? Сканирайте този код с телефона си или отворете страницата по-долу, за да изтеглите Typeleaf Markdown за Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Препращащият сървър е в профилактика. Моля, опитайте отново по-късно.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Промени…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Изпращане чрез собствено хранилище</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Изпращайте чрез собственото си WebDAV или S3 хранилище вместо чрез препращащия сървър на Typeleaf. Документите се шифроват на този компютър и се пазят в избраната от вас папка, докато всеки телефон ги получи; телефоните ги четат оттам. Нищо не минава през сървърите на Typeleaf и няма други ограничения освен тези на вашето хранилище.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Парола</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Папка</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Контейнер (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Добавените досега телефони трябва да бъдат добавени отново след тази промяна. Изберете отново „Запази и използвай“, за да продължите.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Използвай препращащия сървър на Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Хранилището не прие потребителското име и паролата (или ключа за достъп и тайния ключ).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>„Започни отначало“ създава нова входяща кутия в същата папка с нов ключ; след това всеки телефон трябва да бъде добавен отново.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Изберете отново „Започни отначало“, за да потвърдите: след това всеки телефон трябва да бъде добавен отново.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Използвай собственото ми хранилище…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Добавяне на телефон</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Използвайте QR кода</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR кодът е скрит: показва се само за минута.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Покажи нов QR код</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR кодът съдържа данните за достъп до хранилището ви, затова е заключен с парола: изберете я тук и я въведете на телефона след сканиране.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Още нямате приложението на телефона? Изтеглете Typeleaf Markdown за Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Този малък код само отваря страницата за изтегляне; той не добавя телефона.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Преименуване</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Нов код</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Хранилището в момента отказва заявки ({0}), най-вероятно защото са били твърде много: някои услуги, като Jianguoyun, ограничават заявките на акаунт. Опитайте отново след {1} мин.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Вашите хранилища WebDAV и S3, запазени веднъж за всичко, което ги използва (засега Изпращане към телефона). Паролите и тайните ключове се пазят в диспечера на идентификационни данни на Windows. Премахването на връзка тук не изтрива нищо в хранилището.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Още няма добавено облачно хранилище.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Добавяне на облачно хранилище…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Редактиране</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Име (както се показва тук)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Влизането е успешно ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Да се премахне ли „{0}“? Нищо в хранилището не се изтрива; изпращането през него (Изпращане към телефона) спира, докато не изберете друго.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Назад към Четене на телефона</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Запиши</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Къде отиват документите</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Препращащият сървър на Typeleaf (безплатно, без настройка)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Вашето облачно хранилище</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Още няма добавено облачно хранилище: добавете в Настройки &gt; Облачно хранилище.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Папка за входящите на телефоните</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Облачно хранилище</value>
   </data>
 </root>

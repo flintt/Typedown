@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Lestu skjöl í símanum um milliþjón: Skrá &gt; Flytja út &gt; Senda í síma, flipa- og skráavalmyndir og stöðustikan. Slökkt: allt þetta falið og ekkert sent á milliþjóninn.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Skýjageymsla</value>
+  </data>
 </root>

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Закрити</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Новий код</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Відкрийте на телефоні застосунок для читання й відскануйте цей код. Він діє один раз протягом 10 хвилин і ховається за хвилину; не робіть його знімок екрана й нікому не пересилайте.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Код приховано. Виберіть «Новий код», щоб показати новий.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Телефонів ще немає.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Не на зв’язку {0} дн.: можливо, скинуто або видалено застосунок. Видаліть його, якщо він більше не використовується.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Ще немає застосунку на телефоні? Відскануйте цей код телефоном або відкрийте сторінку нижче, щоб отримати Typeleaf Markdown для Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>На ретрансляторі тривають технічні роботи. Спробуйте пізніше.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Змінити…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Надсилати через власне сховище</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Надсилайте через власне сховище WebDAV або S3 замість ретранслятора Typeleaf. Документи шифруються на цьому ПК і зберігаються у вибраній вами папці, доки їх не отримає кожен телефон; телефони читають їх звідти. Ніщо не проходить через сервери Typeleaf, а обмеження — лише ті, що має ваше сховище.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Пароль</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Папка</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Бакет</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Після цієї зміни всі додані досі телефони доведеться додати знову. Виберіть «Зберегти й використовувати» ще раз, щоб продовжити.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Використовувати натомість ретранслятор Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Сховище не прийняло ім’я користувача й пароль (або ключ доступу й секретний ключ).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>«Почати заново» створює нову скриньку в тій самій папці з новим ключем; після цього кожен телефон доведеться додати знову.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Виберіть «Почати заново» ще раз для підтвердження: після цього кожен телефон доведеться додати знову.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Використовувати власне сховище…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Додати телефон</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Натомість використати QR-код</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-код приховано: він показується лише хвилину.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Показати новий QR-код</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-код містить облікові дані вашого сховища, тому його захищено парольною фразою: задайте її тут і введіть на телефоні після сканування.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>На телефоні ще немає застосунку? Установіть Typeleaf Markdown для Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Цей маленький код лише відкриває сторінку завантаження; він не додає телефон.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Перейменувати</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Отримати новий код</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Сховище зараз відхиляє запити ({0}), найімовірніше, тому що їх було забагато: деякі сервіси, як-от Jianguoyun, обмежують кількість запитів для облікового запису. Спробуйте ще раз через {1} хв.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Ваші сховища WebDAV і S3, збережені один раз для всього, що ними користується (поки що надсилання на телефон). Паролі й секретні ключі зберігаються в диспетчері облікових даних Windows. Видалення підключення тут нічого не видаляє в сховищі.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Хмарне сховище ще не додано.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Додати хмарне сховище…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Змінити</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Назва (як показано тут)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Вхід виконано ({0} мс).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Видалити «{0}»? У сховищі нічого не видаляється; надсилання через нього (Надіслати на телефон) зупиниться, доки не буде вибрано інше.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Назад до читання на телефоні</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Зберегти</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Куди надсилати документи</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Ретранслятор Typeleaf (безкоштовно, без налаштування)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Ваше хмарне сховище</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Хмарне сховище ще не додано: додайте його в «Параметри &gt; Хмарне сховище».</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Папка для вхідних телефонів</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Хмарне сховище</value>
   </data>
 </root>

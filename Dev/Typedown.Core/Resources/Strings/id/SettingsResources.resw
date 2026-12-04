@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Baca dokumen di ponsel melalui relay: File &gt; Ekspor &gt; Kirim ke ponsel, menu tab dan file, serta bilah status. Nonaktif: semuanya disembunyikan dan tidak ada yang dikirim ke relay.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Penyimpanan awan</value>
+  </data>
 </root>

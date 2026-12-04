@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Sulge</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Uus kood</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Avage telefonis lugemisrakendus ja skannige see kood. See töötab üks kord ja 10 minutit ning peidetakse minuti pärast; ärge tehke sellest kuvatõmmist ega jagage seda.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kood on peidetud. Uue kuvamiseks valige Uus kood.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Telefone veel pole.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Pole {0} päeva ühendust võtnud: võib-olla lähtestatud või desinstallitud. Eemaldage see, kui seda enam ei kasutata.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Telefonirakendust veel pole? Skannige see kood telefoniga või avage allolev leht, et hankida Androidile Typeleaf Markdown.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Vahendusserveris on hooldus. Proovige hiljem uuesti.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Muuda…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Saatmine oma salvestusruumi kaudu</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Saatke Typeleafi vahendusserveri asemel oma WebDAV- või S3-salvestusruumi kaudu. Dokumendid krüptitakse selles arvutis ja hoitakse teie valitud kaustas, kuni kõik telefonid on need kätte saanud; telefonid loevad need sealt. Midagi ei liigu läbi Typeleafi serverite ja ainsad piirangud on teie salvestusruumi omad.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Parool</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Kaust</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Ämber</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Seni lisatud telefonid tuleb pärast seda muudatust uuesti lisada. Jätkamiseks valige uuesti Salvesta ja kasuta.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Kasuta hoopis Typeleafi vahendusserverit</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Salvestusruum ei aktsepteerinud kasutajanime ja parooli (või juurdepääsuvõtit ja saladust).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Alusta uuesti loob samasse kausta uue postkasti uue võtmega; seejärel tuleb kõik telefonid uuesti lisada.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Kinnitamiseks valige uuesti Alusta uuesti: seejärel tuleb kõik telefonid uuesti lisada.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Kasuta oma salvestusruumi…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Lisa telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Kasuta hoopis QR-koodi</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-kood on peidetud: seda näidatakse korraga ainult minut.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Kuva uus QR-kood</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-kood sisaldab teie salvestusruumi mandaate, seepärast lukustatakse see paroolifraasiga: valige see siin ja tippige pärast skannimist telefonis.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Telefonis pole veel rakendust? Hankige Typeleaf Markdown Androidile:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>See väike kood avab ainult allalaadimislehe; telefoni see ei lisa.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Nimeta ümber</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Hangi uus kood</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Salvestusruum keeldub praegu päringutest ({0}), tõenäoliselt liiga paljude päringute tõttu: mõni teenus, näiteks Jianguoyun, piirab konto päringute arvu. Proovige uuesti {1} min pärast.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Teie WebDAV- ja S3-salvestusruumid, salvestatud üks kord kõige jaoks, mis neid kasutab (praegu Saada telefoni). Paroolid ja salavõtmed hoitakse Windowsi mandaatide halduris. Ühenduse eemaldamine siin ei kustuta salvestusruumist midagi.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Pilvesalvestust pole veel lisatud.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Lisa pilvesalvestus…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Muuda</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nimi (nagu siin kuvatakse)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Sisse logitud ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Kas eemaldada „{0}”? Salvestusruumist ei kustutata midagi; selle kaudu saatmine (Saada telefoni) peatub, kuni valite teise.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Tagasi telefonis lugemise juurde</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Salvesta</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Kuhu dokumendid lähevad</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleafi relee (tasuta, midagi pole vaja seadistada)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Teie pilvesalvestus</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Pilvesalvestust pole veel lisatud: lisage see jaotises Sätted &gt; Pilvesalvestus.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Telefonide postkasti kaust</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Pilvesalvestus</value>
   </data>
 </root>

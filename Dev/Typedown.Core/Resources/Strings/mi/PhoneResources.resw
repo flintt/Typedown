@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Katia</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Waehere hou</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Ka pai</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>I te waea, whakatuwherahia te pānui, ka matawai i tēnei waehere. Kotahi noa te whakamahinga, mō te 10 meneti, ā, ka huna i muri i te kotahi meneti; kaua e tango whakaahua mata, kaua hoki e tiri.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kua hunaia te waehere. Kōwhiria te Waehere hou kia whakaaturia anō tētahi.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Kāore anō he waea.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Kāore i kitea mō ngā rā {0}: kua tautuhi anō pea, kua wetetāuta rānei. Tangohia mēnā kua kore e whakamahia.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Kāore anō he taupānga waea? Matawaitia tēnei waehere ki tō waea, whakatuwherahia rānei te whārangi i raro, kia whiwhi ai i te Typeleaf Markdown mō Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Kei te tiakina te tūmau takawaenga. Whakamātau anō ā muri ake.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Huri…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Tukuna mā tō ake rokiroki</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Tukuna mā tō ake rokiroki WebDAV, S3 rānei, kaua mā te tūmau takawaenga o Typeleaf. Ka whakamunatia ngā tuhinga i tēnei rorohiko, ka puritia ki te kōpaki ka kōwhiria e koe kia riro rā anō i ia waea; ka pānui ngā waea i reira. Kāore he mea e haere mā ngā tūmau o Typeleaf, ā, ko ngā tepe anake ko ērā o tō rokiroki.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Kupuhipa</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Kōpaki</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Pākete</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Me tāpiri anō ngā waea kua tāpiritia i muri i tēnei panonitanga. Kōwhiria anō te Tiaki ka whakamahi kia haere tonu.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Whakamahia kē te tūmau takawaenga o Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Kāore te rokiroki i whakaae ki te ingoa kaiwhakamahi me te kupuhipa (ki te kī uru me te kī muna rānei).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Mā te Tīmata anō ka hangaia he pouaka whakaurunga hou ki te kōpaki ōrite, me tētahi kī hou; me tāpiri anō ia waea ā muri ake.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Kōwhiria anō te Tīmata anō hei whakaū: me tāpiri anō ia waea ā muri ake.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Whakamahia tōku ake rokiroki…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Tāpiri waea</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Whakamahia kē te waehere QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Kua hunaia te waehere QR: kotahi meneti noa iho ia whakaaturanga.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Whakaaturia he waehere QR hou</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Kei roto i te waehere QR ngā taipitopito takiuru o tō rokiroki, nā reira ka rakaina ki tētahi kīanga huna: kōwhiria tētahi i konei, ka pato ai ki te waea i muri i te matawai.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Kāore anō kia whai taupānga i te waea? Tikina a Typeleaf Markdown mō Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ka huaki noa tēnei waehere iti i te whārangi tikiake; kāore e tāpiri i te waea.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Tapa anō</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Tikina he waehere hou</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Kei te whakakāhore tō rokiroki i ngā tono mō tēnei wā ({0}), tērā pea nā te maha rawa: ka herea e ētahi ratonga, pērā i a Jianguoyun, te maha o ngā tono mā ia pūkete. Whakamātau anō ā te {1} meneti.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Ō rokiroki WebDAV me S3, kua tiakina kotahi te wā mō ngā mea katoa e whakamahi ana (mō nāianei, Tukuna ki te waea). Ka puritia ngā kupuhipa me ngā kī matatapu ki te kaiwhakahaere taipitopito tuakiri o Windows. Ki te tangohia he hononga i konei, kāore he mea e mukua i te rokiroki.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Kāore anō he rokiroki kapua kia tāpirihia.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Tāpiri rokiroki kapua…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Whakatika</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Ingoa (pērā i tōna whakaaturanga i konei)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Kua takiuru ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Tangohia a “{0}”? Kāore he mea e mukua i te rokiroki; ka mutu te tuku mā reira (Tukuna ki te waea) kia kōwhiria he mea kē.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Hoki ki te Pānui i te waea</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Tiaki</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Ka haere ngā tuhinga ki hea</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Te tukutuku a Typeleaf (koreutu, kāore he whakaritenga)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Tō rokiroki kapua</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Kāore anō he rokiroki kapua kia tāpirihia: tāpirihia tētahi i Ngā tautuhinga &gt; Rokiroki kapua.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Kōpaki pouakauru o ngā waea</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Rokiroki kapua</value>
   </data>
 </root>

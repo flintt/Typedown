@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Zamknij</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nowy kod</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Na telefonie otwórz aplikację do czytania i zeskanuj ten kod. Działa jeden raz przez 10 minut i znika po minucie; nie rób mu zrzutu ekranu i nikomu go nie wysyłaj.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kod jest ukryty. Wybierz Nowy kod, aby pokazać kolejny.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Nie ma jeszcze telefonów.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Brak kontaktu od {0} dni: może zresetowany lub odinstalowany. Usuń go, jeśli nie jest już używany.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Nie masz jeszcze aplikacji w telefonie? Zeskanuj ten kod telefonem lub otwórz stronę poniżej, aby pobrać Typeleaf Markdown na Androida.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Przekaźnik jest w trakcie konserwacji. Spróbuj ponownie później.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Zmień…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Wysyłanie przez własny magazyn</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Wysyłaj przez własny magazyn WebDAV lub S3 zamiast przez przekaźnik Typeleaf. Dokumenty są szyfrowane na tym komputerze i przechowywane w wybranym folderze, dopóki nie odbierze ich każdy telefon; telefony odczytują je stamtąd. Nic nie przechodzi przez serwery Typeleaf, a jedyne limity to limity Twojego magazynu.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Hasło</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Folder</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Zasobnik</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Po tej zmianie dotychczas dodane telefony trzeba dodać ponownie. Wybierz ponownie „Zapisz i używaj”, aby kontynuować.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Zamiast tego użyj przekaźnika Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Magazyn nie zaakceptował nazwy użytkownika i hasła (ani klucza dostępu i tajnego klucza).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>„Zacznij od nowa” tworzy nową skrzynkę w tym samym folderze, z nowym kluczem; potem każdy telefon trzeba dodać ponownie.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Wybierz ponownie „Zacznij od nowa”, aby potwierdzić: potem każdy telefon trzeba dodać ponownie.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Użyj własnego magazynu…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Dodaj telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Użyj zamiast tego kodu QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Kod QR jest ukryty: jest wyświetlany tylko przez minutę.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Pokaż nowy kod QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Kod QR zawiera dane logowania do Twojego magazynu, dlatego jest zablokowany hasłem: wybierz je tutaj i wpisz na telefonie po zeskanowaniu.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Nie masz jeszcze aplikacji na telefonie? Pobierz Typeleaf Markdown na Androida:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ten mały kod otwiera tylko stronę pobierania; nie dodaje telefonu.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Zmień nazwę</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Pobierz nowy kod</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Magazyn odrzuca teraz żądania ({0}), najpewniej dlatego, że było ich za dużo: niektóre usługi, np. Jianguoyun, ograniczają liczbę żądań na konto. Spróbuj ponownie za {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Twoje magazyny WebDAV i S3, zapisane raz dla wszystkiego, co z nich korzysta (na razie Wyślij na telefon). Hasła i klucze tajne są przechowywane w menedżerze poświadczeń systemu Windows. Usunięcie tu połączenia nie usuwa niczego z magazynu.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Nie dodano jeszcze magazynu w chmurze.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Dodaj magazyn w chmurze…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Edytuj</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nazwa (wyświetlana tutaj)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Zalogowano ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Usunąć „{0}”? Nic nie zostanie usunięte z magazynu; wysyłanie przez niego (Wyślij na telefon) zatrzyma się, dopóki nie wybierzesz innego.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Wróć do czytania na telefonie</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Dokąd trafiają dokumenty</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Przekaźnik Typeleaf (bezpłatny, bez konfiguracji)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Twój magazyn w chmurze</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Nie dodano jeszcze magazynu w chmurze: dodaj go w Ustawienia &gt; Magazyn w chmurze.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Folder skrzynki odbiorczej telefonów</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Magazyn w chmurze</value>
   </data>
 </root>

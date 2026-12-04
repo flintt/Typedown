@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>중계 서버를 통해 휴대폰에서 문서를 읽습니다: 파일 &gt; 내보내기 &gt; 휴대폰으로 보내기, 탭 및 파일 메뉴, 상태 표시줄. 끄면 모두 숨겨지고 중계 서버로 아무것도 보내지 않습니다.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>클라우드 저장소</value>
+  </data>
 </root>

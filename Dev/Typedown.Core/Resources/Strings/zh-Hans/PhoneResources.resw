@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>关闭</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>换一个二维码</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>好</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>在手机上打开阅读 App，扫描这个二维码。它 10 分钟内有效、只能用一次，约 1 分钟后自动隐藏；不要截图，也不要发给别人。</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>二维码已隐藏。点“换一个二维码”重新显示一个。</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>还没有添加手机。</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>已 {0} 天没有联系，可能已重置或卸载；不再使用可以移除。</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>手机上还没有 App？用手机扫这个码，或打开下面的网页，下载 Android 版 Typeleaf Markdown。</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>中转服务正在维护，请稍后再试。</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>更改…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>通过你自己的存储发送</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>不经过 Typeleaf 的中转，改用你自己的 WebDAV 或 S3 存储发送。文档在这台电脑上加密，保存在你选的文件夹里，直到每部手机都收到；手机从那里读取。不经过 Typeleaf 的任何服务器，除了你的存储本身，没有额度限制。</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>密码</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>文件夹</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>存储桶</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>这样更改后，之前添加的手机都要重新添加。再点一次“保存并使用”继续。</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>改用 Typeleaf 的中转</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>存储不接受这个用户名和密码（或访问密钥 ID 和 Secret）。</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>“重新开始”会在同一个文件夹里新建一个收件箱，使用新的密钥；之后每部手机都要重新添加。</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>再点一次“重新开始”确认：之后每部手机都要重新添加。</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>使用我自己的存储…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>添加手机</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>改用二维码</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>二维码已隐藏：每次只显示 1 分钟。</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>显示新的二维码</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>二维码里有你的存储凭据，所以要用口令加密：在这里设一个口令，手机扫码后输入同一个口令。</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>手机上还没有 App？先安装 Android 版 Typeleaf Markdown：</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>这个小二维码只打开下载页面，不是用来添加手机的。</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>换一个配对码</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>存储暂时拒绝请求（{0}），很可能是请求太多了：有些服务（例如坚果云）限制每个账号的请求次数。请 {1} 分钟后再试。</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>你的 WebDAV 和 S3 存储，保存一次，所有用到的地方都能用（目前是发送到手机）。密码和秘密访问密钥保存在 Windows 凭据保管库中。在这里移除连接不会删除存储上的任何文件。</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>还没有添加云端存储。</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>添加云端存储…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>名称（在这里显示）</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>已登录（{0} 毫秒）。</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>移除“{0}”？存储上的文件不会被删除；通过它发送（发送到手机）会停止，直到另选一个。</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>返回手机阅读</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>文档发到哪里</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf 的中转（免费，无需设置）</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>你的云端存储</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>还没有添加云端存储：请在“设置 &gt; 云端存储”中添加。</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>手机收件箱所在的文件夹</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>云端存储</value>
   </data>
 </root>

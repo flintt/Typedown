@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>ዝጋ</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>አዲስ ኮድ</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>እሺ</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>በስልኩ ላይ የንባብ መተግበሪያውን ይክፈቱና ይህን ኮድ ይቃኙ። አንድ ጊዜ ብቻ፣ ለ10 ደቂቃ ይሠራል፤ ከአንድ ደቂቃ በኋላ ይደበቃል። ቅጽበታዊ ገጽ እይታ አያንሱት፣ ለሌሎችም አያጋሩት።</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>ኮዱ ተደብቋል። እንደገና ለማሳየት አዲስ ኮድ የሚለውን ይምረጡ።</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>እስካሁን ምንም ስልክ የለም።</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>ለ{0} ቀናት አልታየም፦ ምናልባት ዳግም ተጀምሯል ወይም ተራግፏል። ከእንግዲህ ጥቅም ላይ ካልዋለ ያስወግዱት።</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>የስልክ መተግበሪያው ገና የለዎትም? ለAndroid የሚሆነውን Typeleaf Markdown ለማግኘት ይህን ኮድ በስልክዎ ይቃኙ፣ ወይም ከታች ያለውን ገጽ ይክፈቱ።</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>አስተላላፊው በጥገና ላይ ነው። እባክዎ ቆይተው እንደገና ይሞክሩ።</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>ቀይር…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>በራስዎ ማከማቻ በኩል ይላኩ</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>ከTypeleaf አስተላላፊ ይልቅ በራስዎ WebDAV ወይም S3 ማከማቻ በኩል ይላኩ። ሰነዶች በዚህ ኮምፒውተር ላይ ይመሰጠራሉ፤ እያንዳንዱ ስልክ እስኪቀበላቸው ድረስ በመረጡት አቃፊ ውስጥ ይቀመጣሉ፤ ስልኮቹ ከዚያ ያነቧቸዋል። ምንም ነገር በTypeleaf አገልጋዮች በኩል አያልፍም፤ ከማከማቻዎ ገደቦች በስተቀር ሌላ ገደብ የለም።</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>የይለፍ ቃል</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>አቃፊ</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>ባልዲ (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>እስካሁን የታከሉት ስልኮች ከዚህ ለውጥ በኋላ እንደገና መታከል አለባቸው። ለመቀጠል አስቀምጥና ተጠቀም የሚለውን እንደገና ይምረጡ።</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>በምትኩ የTypeleaf አስተላላፊን ተጠቀም</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>ማከማቻው የተጠቃሚ ስሙንና የይለፍ ቃሉን (ወይም የመዳረሻ ቁልፉንና ሚስጥራዊ ቁልፉን) አልተቀበለም።</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>እንደገና ጀምር በዚያው አቃፊ ውስጥ በአዲስ ቁልፍ አዲስ የገቢ ሳጥን ይፈጥራል፤ ከዚያ እያንዳንዱ ስልክ እንደገና መታከል አለበት።</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>ለማረጋገጥ እንደገና ጀምር የሚለውን ዳግም ይምረጡ፦ ከዚያ እያንዳንዱ ስልክ እንደገና መታከል አለበት።</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>የራሴን ማከማቻ ተጠቀም…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ስልክ አክል</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>በምትኩ QR ኮዱን ይጠቀሙ</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR ኮዱ ተደብቋል፤ በአንድ ጊዜ ለአንድ ደቂቃ ብቻ ይታያል።</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>አዲስ QR ኮድ አሳይ</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR ኮዱ የማከማቻዎን ምስክርነቶች ይዟል፤ ስለዚህ በይለፍ ሐረግ ይቆለፋል፦ እዚህ አንዱን ይምረጡ፣ ከቃኙ በኋላ በስልኩ ላይ ይተይቡት።</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>በስልኩ ላይ መተግበሪያው ገና የለም? Typeleaf Markdownን ለAndroid ያግኙ፦</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>ይህ ትንሽ ኮድ የማውረጃ ገጹን ብቻ ይከፍታል፤ ስልኩን አያክልም።</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>እንደገና ሰይም</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>አዲስ ኮድ ያግኙ</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>ማከማቻዎ ለጊዜው ጥያቄዎችን እየከለከለ ነው ({0})፤ ምናልባት ጥያቄዎቹ በጣም ብዙ ስለነበሩ ነው፦ እንደ Jianguoyun ያሉ አንዳንድ አገልግሎቶች አንድ መለያ የሚያደርጋቸውን ጥያቄዎች ይገድባሉ። ከ{1} ደቂቃ በኋላ እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>የእርስዎ WebDAV እና S3 ማከማቻዎች፣ ለሚጠቀማቸው ሁሉ አንድ ጊዜ የተቀመጡ (ለአሁኑ ወደ ስልክ ላክ)። የይለፍ ቃላትና ሚስጥራዊ ቁልፎች በWindows የምስክርነት አስተዳዳሪ ውስጥ ይቀመጣሉ። እዚህ ግንኙነት ማስወገድ በማከማቻው ላይ ምንም አይሰርዝም።</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>እስካሁን የደመና ማከማቻ አልታከለም።</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>የደመና ማከማቻ አክል…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>አርትዕ</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>ስም (እዚህ እንደሚታየው)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>ገብተዋል ({0} ሚሴ)።</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>“{0}” ይወገድ? በማከማቻው ላይ ምንም አይሰረዝም፤ በእሱ በኩል መላክ (ወደ ስልክ ላክ) ሌላ እስኪመረጥ ይቆማል።</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ወደ በስልክ ማንበብ ተመለስ</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>አስቀምጥ</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>ሰነዶች የሚሄዱበት</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>የTypeleaf ማስተላለፊያ (ነፃ፣ ምንም ማዋቀር የለም)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>የእርስዎ የደመና ማከማቻ</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>እስካሁን የደመና ማከማቻ አልታከለም፦ በቅንብሮች &gt; የደመና ማከማቻ ውስጥ ያክሉ።</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>የስልኮቹ ገቢ ሳጥን አቃፊ</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>የደመና ማከማቻ</value>
   </data>
 </root>

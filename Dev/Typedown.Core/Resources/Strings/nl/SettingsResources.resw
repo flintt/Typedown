@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Lees documenten op je telefoon via een relay: Bestand &gt; Exporteren &gt; Naar telefoon sturen, de tab- en bestandsmenu's en de statusbalk. Uit: alles verborgen en niets naar de relay gestuurd.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Cloudopslag</value>
+  </data>
 </root>

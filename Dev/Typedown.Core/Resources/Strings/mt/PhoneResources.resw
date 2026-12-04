@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Agħlaq</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Kodiċi ġdid</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Fuq il-mowbajl, iftaħ l-app tal-qari u skennja dan il-kodiċi. Jaħdem darba biss, għal 10 minuti, u jinħeba wara minuta; tiħux screenshot tiegħu u taqsmux ma' ħaddieħor.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Il-kodiċi huwa moħbi. Agħżel Kodiċi ġdid biex turi wieħed ieħor.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Għad m'hemm l-ebda mowbajl.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Ilu ma jidher {0} jiem: forsi ġie rrisettjat jew diżinstallat. Neħħih jekk m'għadux jintuża.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>M'għandekx l-app fuq il-mowbajl? Skennja dan il-kodiċi bil-mowbajl tiegħek, jew iftaħ il-paġna hawn taħt, biex tikseb Typeleaf Markdown għal Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Ir-relay qed jgħaddi minn manutenzjoni. Jekk jogħġbok erġa' pprova aktar tard.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Ibdel…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Ibgħat permezz tal-ħażna tiegħek</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Ibgħat permezz tal-ħażna WebDAV jew S3 tiegħek minflok ir-relay ta' Typeleaf. Id-dokumenti jiġu kriptati fuq dan il-PC u jinżammu fil-folder li tagħżel sakemm kull mowbajl ikollu kopja; il-mowbajls jaqrawhom minn hemm. Xejn ma jgħaddi mis-servers ta' Typeleaf, u m'hemmx limiti għajr dawk tal-ħażna tiegħek.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Password</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Folder</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Barmil</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Il-mowbajls miżjuda s'issa jridu jiżdiedu mill-ġdid wara din il-bidla. Agħżel Issejvja u uża għal darb'oħra biex tkompli.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Uża r-relay ta' Typeleaf minflok</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Il-ħażna ma aċċettatx l-isem tal-utent u l-password (jew iċ-ċavetta tal-aċċess u ċ-ċavetta sigrieta).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Ibda mill-ġdid toħloq inbox ġdida fl-istess folder, b'ċavetta ġdida; imbagħad kull mowbajl irid jiżdied mill-ġdid.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Agħżel Ibda mill-ġdid għal darb'oħra biex tikkonferma: imbagħad kull mowbajl irid jiżdied mill-ġdid.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Uża l-ħażna tiegħi…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Żid mowbajl</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Uża l-kodiċi QR minflok</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Il-kodiċi QR huwa moħbi: jintwera biss għal minuta kull darba.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Uri kodiċi QR ġdid</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Il-kodiċi QR fih il-kredenzjali tal-ħażna tiegħek, għalhekk jissakkar b’passphrase: agħżel waħda hawn, u iktibha fuq il-mowbajl wara li tiskennja.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Għad m’għandekx l-app fuq il-mowbajl? Ikseb Typeleaf Markdown għal Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Dan il-kodiċi żgħir jiftaħ biss il-paġna tat-tniżżil; ma jżidx il-mowbajl.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Ibdel l-isem</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Ikseb kodiċi ġdid</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Il-ħażna tiegħek qed tirrifjuta t-talbiet għalissa ({0}), x’aktarx għax kienu wisq: xi servizzi, bħal Jianguoyun, jillimitaw kemm jista’ jagħmel kont. Erġa’ pprova fi żmien {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Il-ħażniet WebDAV u S3 tiegħek, issejvjati darba għal kull ma jużahom (għalissa Ibgħat lill-mowbajl). Il-passwords u ċ-ċwievet sigrieti jinżammu fil-maniġer tal-kredenzjali ta’ Windows. Jekk tneħħi konnessjoni hawn, xejn ma jitħassar fil-ħażna.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Għadha ma ġiet miżjuda l-ebda ħażna fil-cloud.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Żid ħażna fil-cloud…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Editja</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Isem (kif jidher hawn)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Dħalt ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Tneħħi “{0}”? Xejn ma jitħassar fil-ħażna; il-bgħit permezz tagħha (Ibgħat lill-mowbajl) jieqaf sakemm tagħżel oħra.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Lura għal Qari fuq il-mowbajl</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Issejvja</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Fejn imorru d-dokumenti</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Ir-relay ta’ Typeleaf (b’xejn, xejn x’tissettja)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Il-ħażna tiegħek fil-cloud</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Għadha ma ġiet miżjuda l-ebda ħażna fil-cloud: żid waħda f’Settings &gt; Ħażna fil-cloud.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Folder tal-inbox tal-mowbajls</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Ħażna fil-cloud</value>
   </data>
 </root>

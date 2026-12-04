@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>ອ່ານເອກະສານໃນໂທລະສັບຂອງທ່ານຜ່ານເຊີບເວີສົ່ງຕໍ່: ໄຟລ໌ &gt; ການສົ່ງອອກ &gt; ສົ່ງໄປໂທລະສັບ, ເມນູແຖບ ແລະ ໄຟລ໌, ແລະ ແຖບສະຖານະ. ປິດ: ທັງໝົດຖືກເຊື່ອງ ແລະ ບໍ່ມີຫຍັງຖືກສົ່ງໄປເຊີບເວີສົ່ງຕໍ່.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວ</value>
+  </data>
 </root>

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Mbyll</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Kod i ri</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Në telefon, hap aplikacionin e leximit dhe skano këtë kod. Funksionon një herë, për 10 minuta, dhe fshihet pas një minute; mos i bëj pamje ekrani dhe mos ia jep askujt.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kodi është i fshehur. Zgjidh Kod i ri për të shfaqur një tjetër.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Ende asnjë telefon.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Nuk është parë prej {0} ditësh: ndoshta është rivendosur ose çinstaluar. Hiqe nëse nuk përdoret më.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Nuk e ke ende aplikacionin në telefon? Skano këtë kod me telefonin ose hap faqen më poshtë për të marrë Typeleaf Markdown për Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Serveri ndërmjetës është në mirëmbajtje. Provo sërish më vonë.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Ndrysho…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Dërgo përmes hapësirës tënde ruajtëse</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Dërgo përmes hapësirës tënde ruajtëse WebDAV ose S3 në vend të serverit ndërmjetës të Typeleaf. Dokumentet shifrohen në këtë PC dhe mbahen në dosjen që zgjedh derisa t'i ketë çdo telefon; telefonat i lexojnë prej andej. Asgjë nuk kalon përmes serverëve të Typeleaf dhe kufijtë e vetëm janë ata të hapësirës tënde ruajtëse.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Fjalëkalimi</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Dosja</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Kova (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Telefonat e shtuar deri tani duhen shtuar sërish pas këtij ndryshimi. Zgjidh sërish Ruaj dhe përdor për të vazhduar.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Përdor më mirë serverin ndërmjetës të Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Hapësira ruajtëse nuk e pranoi emrin e përdoruesit dhe fjalëkalimin (ose çelësin e qasjes dhe sekretin).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Fillo nga e para krijon një kuti të re hyrëse në të njëjtën dosje, me një çelës të ri; pastaj çdo telefon duhet shtuar sërish.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Zgjidh sërish Fillo nga e para për ta konfirmuar: pastaj çdo telefon duhet shtuar sërish.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Përdor hapësirën time ruajtëse…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Shto një telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Përdor kodin QR në vend të saj</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Kodi QR është fshehur: shfaqet vetëm një minutë herë pas here.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Shfaq një kod të ri QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Kodi QR përmban kredencialet e hapësirës tënde ruajtëse, ndaj kyçet me një frazëkalim: zgjidh një këtu dhe shkruaje në telefon pas skanimit.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ende pa aplikacion në telefon? Merr Typeleaf Markdown për Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ky kod i vogël hap vetëm faqen e shkarkimit; nuk e shton telefonin.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Riemërto</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Merr një kod të ri</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Hapësira ruajtëse po refuzon kërkesat për momentin ({0}), ka shumë gjasa sepse ishin shumë: disa shërbime, si Jianguoyun, kufizojnë sa kërkesa mund të bëjë një llogari. Provo sërish pas {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Hapësirat e tua ruajtëse WebDAV dhe S3, të ruajtura një herë për gjithçka që i përdor (tani për tani Dërgo në telefon). Fjalëkalimet dhe çelësat sekretë mbahen në menaxherin e kredencialeve të Windows. Heqja e një lidhjeje këtu nuk fshin asgjë në hapësirën ruajtëse.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Ende nuk është shtuar ruajtje në re.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Shto ruajtje në re…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Redakto</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Emri (siç shfaqet këtu)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>U identifikove ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Të hiqet “{0}”? Asgjë nuk fshihet në hapësirën ruajtëse; dërgimi përmes saj (Dërgo në telefon) ndalet derisa të zgjedhësh një tjetër.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Kthehu te Leximi në telefon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Ruaj</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Ku shkojnë dokumentet</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Releja e Typeleaf (falas, pa konfigurim)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Ruajtja jote në re</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Ende nuk është shtuar ruajtje në re: shto një te Cilësimet &gt; Ruajtje në re.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Dosja e kutisë hyrëse të telefonave</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Ruajtje në re</value>
   </data>
 </root>

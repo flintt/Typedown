@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>बन्द गर्नुहोस्</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>नयाँ कोड</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ठिक छ</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>फोनमा पढ्ने एप खोलेर यो कोड स्क्यान गर्नुहोस्। यो एक पटक मात्र, 10 मिनेटसम्म चल्छ र एक मिनेटपछि लुक्छ; यसको स्क्रिनसट नलिनुहोस् र कसैलाई नदिनुहोस्।</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>कोड लुकाइएको छ। फेरि देखाउन नयाँ कोड छान्नुहोस्।</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>अहिलेसम्म कुनै फोन छैन।</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} दिनदेखि देखिएको छैन: सायद रिसेट वा अनइन्स्टल गरिएको। अब प्रयोग नहुने भए हटाउनुहोस्।</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>फोनमा एप छैन? Android का लागि Typeleaf Markdown पाउन यो कोड फोनले स्क्यान गर्नुहोस्, वा तलको पृष्ठ खोल्नुहोस्।</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>रिलेको मर्मत भइरहेको छ। कृपया पछि फेरि प्रयास गर्नुहोस्।</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>परिवर्तन गर्नुहोस्…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>आफ्नै भण्डारणमार्फत पठाउनुहोस्</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Typeleaf को रिलेको सट्टा आफ्नै WebDAV वा S3 भण्डारणमार्फत पठाउनुहोस्। कागजातहरू यही पीसीमा इन्क्रिप्ट हुन्छन् र हरेक फोनले नपाउँदासम्म तपाईंले छानेको फोल्डरमा राखिन्छन्; फोनहरूले त्यहीँबाट पढ्छन्। केही पनि Typeleaf का सर्भरहरूबाट जाँदैन, र तपाईंको भण्डारणको बाहेक अरू कुनै सीमा छैन।</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>पासवर्ड</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>फोल्डर</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>बकेट</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>यो परिवर्तनपछि अहिलेसम्म थपिएका फोनहरू फेरि थप्नुपर्छ। अगाडि बढ्न फेरि ‘सेभ गरेर प्रयोग गर्नुहोस्’ छान्नुहोस्।</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>बरु Typeleaf को रिले प्रयोग गर्नुहोस्</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>भण्डारणले प्रयोगकर्ता नाम र पासवर्ड (वा पहुँच कुञ्जी र गोप्य कुञ्जी) स्वीकार गरेन।</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>फेरि सुरु गर्दा उही फोल्डरमा नयाँ कुञ्जीसहित नयाँ इनबक्स बन्छ; त्यसपछि हरेक फोन फेरि थप्नुपर्छ।</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>पुष्टि गर्न फेरि ‘फेरि सुरु गर्नुहोस्’ छान्नुहोस्: त्यसपछि हरेक फोन फेरि थप्नुपर्छ।</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>मेरो आफ्नै भण्डारण प्रयोग गर्नुहोस्…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>फोन थप्नुहोस्</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>बरु QR कोड प्रयोग गर्नुहोस्</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR कोड लुकाइयो: यो एक पटकमा एक मिनेट मात्र देखाइन्छ।</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>नयाँ QR कोड देखाउनुहोस्</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR कोडमा तपाईंको भण्डारणको प्रमाणहरू हुन्छन्, त्यसैले यसलाई पासफ्रेजले लक गरिन्छ: यहाँ एउटा छान्नुहोस्, र स्क्यान गरेपछि फोनमा टाइप गर्नुहोस्।</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>फोनमा अझै एप छैन? Android का लागि Typeleaf Markdown लिनुहोस्:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>यो सानो कोडले डाउनलोड पृष्ठ मात्र खोल्छ; यसले फोन थप्दैन।</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>नाम बदल्नुहोस्</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>नयाँ कोड लिनुहोस्</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>तपाईंको भण्डारणले अहिले अनुरोधहरू अस्वीकार गरिरहेको छ ({0}), सम्भवतः अनुरोध धेरै भएकाले: Jianguoyun जस्ता केही सेवाले प्रत्येक खाताको अनुरोध सीमित गर्छन्। {1} मिनेटपछि फेरि प्रयास गर्नुहोस्।</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>तपाईंका WebDAV र S3 भण्डारण, प्रयोग गर्ने सबैका लागि एक पटक सुरक्षित गरिएका (अहिलेलाई फोनमा पठाउनुहोस्)। पासवर्ड र गोप्य कुञ्जीहरू Windows को क्रेडेन्सियल म्यानेजरमा राखिन्छन्। यहाँ जडान हटाउँदा भण्डारणमा केही मेटिँदैन।</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>अहिलेसम्म कुनै क्लाउड भण्डारण थपिएको छैन।</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>क्लाउड भण्डारण थप्नुहोस्…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>सम्पादन गर्नुहोस्</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>नाम (यहाँ देखिने)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>साइन इन भयो ({0} ms)।</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" हटाउने? भण्डारणमा केही मेटिँदैन; यसबाट पठाउने काम (फोनमा पठाउनुहोस्) अर्को नछानेसम्म रोकिन्छ।</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>फोनमा पढ्नेमा फर्कनुहोस्</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>सुरक्षित गर्नुहोस्</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>कागजातहरू कहाँ जान्छन्</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf को रिले (निःशुल्क, केही सेट गर्नु पर्दैन)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>तपाईंको क्लाउड भण्डारण</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>अहिलेसम्म कुनै क्लाउड भण्डारण थपिएको छैन: सेटिङ &gt; क्लाउड भण्डारणमा थप्नुहोस्।</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>फोनहरूको इनबक्सको फोल्डर</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>क्लाउड भण्डारण</value>
   </data>
 </root>

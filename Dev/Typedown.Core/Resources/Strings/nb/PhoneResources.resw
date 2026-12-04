@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Lukk</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Ny kode</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Åpne leseappen på telefonen og skann denne koden. Den virker én gang, i 10 minutter, og skjules etter ett minutt. Ikke ta skjermbilde av den eller del den.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Koden er skjult. Velg Ny kode for å vise en ny.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Ingen telefoner ennå.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Ikke sett på {0} dager: kanskje tilbakestilt eller avinstallert. Fjern den hvis den ikke brukes lenger.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Har du ikke appen på telefonen ennå? Skann denne koden med telefonen, eller åpne siden nedenfor, for å få Typeleaf Markdown for Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Reléet er under vedlikehold. Prøv igjen senere.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Endre…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Send via din egen lagring</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Send via din egen WebDAV- eller S3-lagring i stedet for Typeleafs relé. Dokumentene krypteres på denne PC-en og ligger i mappen du velger, til alle telefonene har hentet dem; telefonene leser dem derfra. Ingenting går via Typeleafs servere, og det finnes ingen grenser utover lagringens egne.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Passord</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Mappe</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bøtte</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Telefonene som er lagt til hittil, må legges til på nytt etter denne endringen. Velg Lagre og bruk igjen for å fortsette.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Bruk Typeleafs relé i stedet</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Lagringen godtok ikke brukernavnet og passordet (eller tilgangsnøkkelen og den hemmelige nøkkelen).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Start på nytt oppretter en ny innboks i samme mappe, med en ny nøkkel. Alle telefoner må da legges til på nytt.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Velg Start på nytt igjen for å bekrefte: alle telefoner må da legges til på nytt.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Bruk min egen lagring…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Legg til en telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Bruk QR-koden i stedet</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-koden er skjult: den vises bare ett minutt om gangen.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Vis en ny QR-kode</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-koden inneholder påloggingsinformasjonen til lagringen din, så den låses med en passordfrase: velg en her, og skriv den inn på telefonen etter skanningen.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ingen app på telefonen ennå? Hent Typeleaf Markdown for Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Denne lille koden åpner bare nedlastingssiden; den legger ikke til telefonen.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Gi nytt navn</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Hent en ny kode</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Lagringen avviser forespørsler for øyeblikket ({0}), mest sannsynlig fordi det var for mange: noen tjenester, som Jianguoyun, begrenser antallet per konto. Prøv igjen om {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>WebDAV- og S3-lagringen din, lagret én gang for alt som bruker den (foreløpig Send til telefon). Passord og hemmelige nøkler oppbevares i Windows' legitimasjonsbehandling. Å fjerne en tilkobling her sletter ingenting på lagringen.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Ingen skylagring er lagt til ennå.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Legg til skylagring…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Rediger</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Navn (slik det vises her)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Logget på ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Fjerne «{0}»? Ingenting slettes på lagringen; sending gjennom den (Send til telefon) stopper til en annen velges.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Tilbake til Lesing på telefon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Lagre</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Hvor dokumentene går</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleafs relé (gratis, ingenting å sette opp)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Skylagringen din</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Ingen skylagring er lagt til ennå: legg til en under Innstillinger &gt; Skylagring.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Mappe for telefonenes innboks</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Skylagring</value>
   </data>
 </root>

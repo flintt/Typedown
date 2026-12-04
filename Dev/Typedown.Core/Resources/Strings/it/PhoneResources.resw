@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Chiudi</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nuovo codice</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Sul telefono apri l’app di lettura e scansiona questo codice. Vale una sola volta, per 10 minuti, e si nasconde dopo un minuto; non farne uno screenshot e non condividerlo.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Il codice è nascosto. Scegli Nuovo codice per mostrarne un altro.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Ancora nessun telefono.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Non visto da {0} giorni: forse reimpostato o disinstallato. Rimuovilo se non è più in uso.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Non hai ancora l’app sul telefono? Scansiona questo codice con il telefono o apri la pagina qui sotto per avere Typeleaf Markdown per Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Il relay è in manutenzione. Riprova più tardi.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Cambia…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Invia tramite il tuo spazio di archiviazione</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Invia tramite il tuo spazio di archiviazione WebDAV o S3 invece che tramite il relay di Typeleaf. I documenti sono cifrati su questo PC e restano nella cartella che scegli finché tutti i telefoni non li hanno ricevuti; i telefoni li leggono da lì. Niente passa dai server di Typeleaf e non ci sono limiti oltre a quelli del tuo spazio di archiviazione.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Password</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Cartella</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Dopo questa modifica i telefoni aggiunti finora andranno aggiunti di nuovo. Scegli di nuovo «Salva e usa» per continuare.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Usa invece il relay di Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Lo spazio di archiviazione non ha accettato nome utente e password (o chiave di accesso e chiave segreta).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>«Ricomincia» crea una nuova casella nella stessa cartella, con una nuova chiave; poi ogni telefono andrà aggiunto di nuovo.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Scegli di nuovo «Ricomincia» per confermare: poi ogni telefono andrà aggiunto di nuovo.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Usa il mio spazio di archiviazione…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Aggiungi un telefono</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Usa invece il codice QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Il codice QR è nascosto: viene mostrato per un minuto alla volta.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Mostra un nuovo codice QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Il codice QR contiene le credenziali del tuo spazio di archiviazione, quindi è bloccato da una passphrase: sceglila qui e digitala sul telefono dopo la scansione.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Non hai ancora l'app sul telefono? Scarica Typeleaf Markdown per Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Questo piccolo codice apre solo la pagina di download; non aggiunge il telefono.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Rinomina</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Ottieni un nuovo codice</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Lo spazio di archiviazione rifiuta le richieste per ora ({0}), molto probabilmente perché sono state troppe: alcuni servizi, come Jianguoyun, limitano le richieste per account. Riprova tra {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>I tuoi spazi WebDAV e S3, salvati una volta per tutto ciò che li usa (per ora, Invia al telefono). Password e chiavi segrete sono conservate nell'archivio credenziali di Windows. Rimuovere qui una connessione non elimina nulla dallo spazio di archiviazione.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Nessuna archiviazione cloud aggiunta.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Aggiungi archiviazione cloud…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nome (come mostrato qui)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Accesso effettuato ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Rimuovere «{0}»? Nulla viene eliminato dallo spazio di archiviazione; l'invio tramite esso (Invia al telefono) si ferma finché non ne scegli un altro.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Torna a Lettura sul telefono</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Dove vanno i documenti</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Il relay di Typeleaf (gratuito, nulla da configurare)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>La tua archiviazione cloud</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Nessuna archiviazione cloud aggiunta: aggiungine una in Impostazioni &gt; Archiviazione cloud.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Cartella della posta in arrivo dei telefoni</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Archiviazione cloud</value>
   </data>
 </root>

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Cerrar</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Código nuevo</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Aceptar</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>En el teléfono, abre la aplicación de lectura y escanea este código. Funciona una sola vez, durante 10 minutos, y se oculta al cabo de un minuto; no le hagas una captura de pantalla ni lo compartas.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>El código está oculto. Elige Código nuevo para mostrar otro.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Todavía no hay teléfonos.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Sin conexión desde hace {0} días: quizá se restableció o desinstaló. Quítalo si ya no se usa.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>¿Aún no tienes la app en el teléfono? Escanea este código con el teléfono o abre la página de abajo para obtener Typeleaf Markdown para Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>El relé está en mantenimiento. Vuelve a intentarlo más tarde.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Cambiar…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Enviar a través de tu propio almacenamiento</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Envía a través de tu propio almacenamiento WebDAV o S3 en lugar del relé de Typeleaf. Los documentos se cifran en este PC y se guardan en la carpeta que elijas hasta que todos los teléfonos los tengan; los teléfonos los leen desde ahí. Nada pasa por los servidores de Typeleaf y no hay más límites que los de tu almacenamiento.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Contraseña</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Carpeta</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Tras este cambio habrá que volver a añadir los teléfonos añadidos hasta ahora. Elige «Guardar y usar» otra vez para continuar.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Usar el relé de Typeleaf en su lugar</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>El almacenamiento no aceptó el nombre de usuario y la contraseña (o la clave de acceso y el secreto).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>«Empezar de nuevo» crea una bandeja de entrada nueva en la misma carpeta, con una clave nueva; después habrá que añadir de nuevo cada teléfono.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Elige «Empezar de nuevo» otra vez para confirmar: después habrá que añadir de nuevo cada teléfono.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Usar mi propio almacenamiento…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Añadir un teléfono</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Usar el código QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>El código QR está oculto: solo se muestra durante un minuto cada vez.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Mostrar un código QR nuevo</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>El código QR contiene las credenciales de tu almacenamiento, así que se bloquea con una frase de contraseña: elige una aquí y escríbela en el teléfono después de escanear.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>¿Aún no tienes la aplicación en el teléfono? Descarga Typeleaf Markdown para Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Este código pequeño solo abre la página de descarga; no añade el teléfono.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Cambiar nombre</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Obtener un código nuevo</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Tu almacenamiento rechaza las solicitudes por ahora ({0}), seguramente porque hubo demasiadas: algunos servicios, como Jianguoyun, limitan cuántas puede hacer una cuenta. Vuelve a intentarlo dentro de {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Tus almacenamientos WebDAV y S3, guardados una vez para todo lo que los usa (por ahora, enviar al teléfono). Las contraseñas y claves secretas se guardan en el almacén de credenciales de Windows. Quitar una conexión aquí no borra nada del almacenamiento.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Aún no has añadido almacenamiento en la nube.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Añadir almacenamiento en la nube…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nombre (como se muestra aquí)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Sesión iniciada ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>¿Quitar «{0}»? No se borra nada del almacenamiento; el envío a través de él (Enviar al teléfono) se detiene hasta que elijas otro.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Volver a Lectura en el teléfono</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Adónde van los documentos</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>El relé de Typeleaf (gratis, sin configurar nada)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Tu almacenamiento en la nube</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Aún no has añadido almacenamiento en la nube: añade uno en Configuración &gt; Almacenamiento en la nube.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Carpeta de la bandeja de entrada de los teléfonos</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Almacenamiento en la nube</value>
   </data>
 </root>

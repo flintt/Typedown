@@ -16,6 +16,7 @@ namespace Typedown.Core.Pages
         public static Type GetSettingsPageType(string name) => name switch
         {
             "About" => typeof(AboutPage),
+            "CloudStorage" => typeof(CloudStoragePage),
             "Editor" => typeof(EditorPage),
             "ExportConfig" => typeof(ExportConfigPage),
             "Export" => typeof(ExportPage),
@@ -30,7 +31,7 @@ namespace Typedown.Core.Pages
 
         /// <summary>The name a settings section is reached by (the reverse of <see cref="GetSettingsPageType"/>), or null.</summary>
         public static string GetSettingsPageName(Type type) =>
-            new[] { "About", "Editor", "ExportConfig", "Export", "General", "Image", "ImageUpload", "Shortcut", "UploadConfig", "View" }
+            new[] { "About", "CloudStorage", "Editor", "ExportConfig", "Export", "General", "Image", "ImageUpload", "Shortcut", "UploadConfig", "View" }
                 .FirstOrDefault(name => GetSettingsPageType(name) == type);
     }
 }

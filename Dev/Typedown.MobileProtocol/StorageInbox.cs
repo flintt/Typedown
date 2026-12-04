@@ -55,7 +55,7 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
     /// </summary>
     public static async Task<StorageInbox> Create(StorageClient storage, string inbox, DateTimeOffset now, CancellationToken ct = default)
     {
-        await storage.CreateFolder("", ct);
+        await storage.EnsureFolder("", ct);
         foreach (var folder in new[] { "objects/", "devices/", "acks/", "pair/" })
             await storage.DeleteFolder(folder, ct);
         await storage.Put(InboxFile, CanonicalJson.Serialize(new JsonObject { ["v"] = 1, ["inbox"] = inbox, ["created"] = PackageWriter.Time(now) }), ct);
@@ -298,7 +298,16 @@ public static class OwnStorageQr
 /// </summary>
 public static class StoragePairing
 {
-    public static readonly TimeSpan Poll = TimeSpan.FromSeconds(1), Lifetime = TimeSpan.FromMinutes(10);
+    /// <summary>How often the PC looks (protocol §8.3, 2026-12-04): every 5 seconds while it waits for the phone to type the
+    /// code or to register; every 2 for the first half minute after it wrote its own part (the phone answers at once
+    /// then). It was every second, 600 requests in the 10 minutes a code is valid - a free Jianguoyun account's limit for
+    /// half an hour.</summary>
+    public static readonly TimeSpan Poll = TimeSpan.FromSeconds(5), QuickPoll = TimeSpan.FromSeconds(2), QuickFor = TimeSpan.FromSeconds(30),
+        Lifetime = TimeSpan.FromMinutes(10);
+
+    /// <summary>The pause before the next look: quick for a while after the PC's own write (<paramref name="wrote"/>).</summary>
+    public static TimeSpan PauseAfter(DateTimeOffset? wrote, DateTimeOffset now) =>
+        wrote is { } w && now - w < QuickFor ? QuickPoll : Poll;
 
     /// <summary>A new code whose slot is free (nothing under pair/&lt;slot&gt;/), its folder made; null if none after a few tries.</summary>
     public static async Task<string?> NewCodeAsync(StorageInbox inbox, CancellationToken ct = default)
@@ -314,13 +323,13 @@ public static class StoragePairing
         return null;
     }
 
-    static async Task<byte[]> Wait(StorageInbox inbox, string slot, string file, DateTimeOffset until, CancellationToken ct)
+    static async Task<byte[]> Wait(StorageInbox inbox, string slot, string file, DateTimeOffset until, DateTimeOffset? wrote, CancellationToken ct)
     {
         while (true)
         {
             if (await inbox.Storage.Get($"pair/{slot}/{file}", ct) is { } data) return data;
             if (DateTimeOffset.Now > until) throw new ProtocolRejectedException("pairing code expired");
-            await Task.Delay(Poll, ct);
+            await Task.Delay(PauseAfter(wrote, DateTimeOffset.Now), ct);
         }
     }
 
@@ -333,20 +342,22 @@ public static class StoragePairing
         try
         {
             var spake = new Spake2(Spake2.Role.B, PairingCode.W(slot, secret), Spake2.PhoneId, Spake2.PcId, PairingCode.Aad(slot));
-            var pA = await Wait(inbox, slot, "a", until, ct);
+            var pA = await Wait(inbox, slot, "a", until, null, ct);
             await inbox.Storage.Put($"pair/{slot}/b", spake.Message, ct);
+            var wrote = DateTimeOffset.Now;
             var keys = spake.Finish(pA);
-            var cA = await Wait(inbox, slot, "ca", until, ct);
+            var cA = await Wait(inbox, slot, "ca", until, wrote, ct);
             if (!spake.CheckPeer(keys, cA)) throw new ProtocolRejectedException("wrong pairing code");
             await inbox.Storage.Put($"pair/{slot}/cb", spake.MyConfirmation(keys), ct);
             var before = await inbox.DeviceIds(ct);
             await inbox.Storage.Put($"pair/{slot}/k", KeyBundle.Seal(keys.Ke, slot, bundle), ct);
+            wrote = DateTimeOffset.Now;
             while (true)
             {
                 var fresh = (await inbox.DeviceIds(ct)).Except(before).FirstOrDefault();
                 if (fresh != null) return fresh;
                 if (DateTimeOffset.Now > until) throw new PhoneNotJoinedException();
-                await Task.Delay(Poll, ct);
+                await Task.Delay(PauseAfter(wrote, DateTimeOffset.Now), ct);
             }
         }
         finally

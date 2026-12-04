@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Kapat</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Yeni kod</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Tamam</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Telefonda okuyucu uygulamayı açın ve bu kodu tarayın. Kod 10 dakika boyunca yalnızca bir kez çalışır ve bir dakika sonra gizlenir; ekran görüntüsünü almayın, kimseyle paylaşmayın.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kod gizlendi. Başka bir kod göstermek için Yeni kod'u seçin.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Henüz telefon yok.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} gündür görülmedi: sıfırlanmış ya da kaldırılmış olabilir. Artık kullanılmıyorsa kaldırın.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Telefonda henüz uygulama yok mu? Bu kodu telefonla tarayın ya da aşağıdaki sayfayı açarak Android için Typeleaf Markdown'ı edinin.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Aktarıcı bakımda. Lütfen daha sonra yeniden deneyin.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Değiştir…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Kendi depolamanız üzerinden gönderin</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Typeleaf'in aktarıcısı yerine kendi WebDAV veya S3 depolamanız üzerinden gönderin. Belgeler bu bilgisayarda şifrelenir ve her telefon alana kadar seçtiğiniz klasörde tutulur; telefonlar onları oradan okur. Hiçbir şey Typeleaf'in sunucularından geçmez ve depolamanızınkiler dışında sınır yoktur.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Parola</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Klasör</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Bu değişiklikten sonra şimdiye kadar eklenen telefonların yeniden eklenmesi gerekir. Devam etmek için yeniden Kaydet ve kullan'ı seçin.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Bunun yerine Typeleaf'in aktarıcısını kullan</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Depolama kullanıcı adını ve parolayı (veya erişim anahtarını ve gizli anahtarı) kabul etmedi.</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>“Baştan başla” aynı klasörde yeni bir anahtarla yeni bir gelen kutusu oluşturur; ardından her telefonun yeniden eklenmesi gerekir.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Onaylamak için yeniden Baştan başla'yı seçin: ardından her telefonun yeniden eklenmesi gerekir.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Kendi depolamamı kullan…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Telefon ekle</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Bunun yerine QR kodunu kullan</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR kodu gizlendi: her seferinde yalnızca bir dakika gösterilir.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Yeni QR kodu göster</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR kodu depolamanızın kimlik bilgilerini içerir, bu yüzden bir geçiş ifadesiyle kilitlenir: burada bir tane seçin ve taradıktan sonra telefonda yazın.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Telefonda henüz uygulama yok mu? Android için Typeleaf Markdown'ı edinin:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Bu küçük kod yalnızca indirme sayfasını açar; telefonu eklemez.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Yeniden adlandır</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Yeni kod al</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Depolamanız şu an istekleri reddediyor ({0}); büyük olasılıkla çok fazla istek yapıldı: Jianguoyun gibi bazı hizmetler hesap başına istek sayısını sınırlar. {1} dakika sonra yeniden deneyin.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>WebDAV ve S3 depolamalarınız; bir kez kaydedilir, kullanan her şey için geçerlidir (şimdilik Telefona gönder). Parolalar ve gizli anahtarlar Windows Kimlik Bilgileri Yöneticisi'nde tutulur. Burada bir bağlantıyı kaldırmak depolamadaki hiçbir şeyi silmez.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Henüz bulut depolama eklenmedi.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Bulut depolama ekle…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Ad (burada gösterildiği gibi)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Oturum açıldı ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" kaldırılsın mı? Depolamadaki hiçbir şey silinmez; onun üzerinden gönderme (Telefona gönder) başka biri seçilene kadar durur.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Telefonda okumaya dön</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Belgeler nereye gider</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf'in aktarıcısı (ücretsiz, ayar gerektirmez)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Bulut depolamanız</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Henüz bulut depolama eklenmedi: Ayarlar &gt; Bulut depolama bölümünden ekleyin.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Telefonların gelen kutusu klasörü</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Bulut depolama</value>
   </data>
 </root>

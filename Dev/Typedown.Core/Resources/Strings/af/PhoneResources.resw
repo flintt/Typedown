@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Maak toe</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nuwe kode</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Maak die leesprogram op die foon oop en skandeer hierdie kode. Dit werk een keer, vir 10 minute, en word ná 'n minuut versteek; moenie 'n skermskoot daarvan neem of dit deel nie.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Die kode is versteek. Kies Nuwe kode om weer een te wys.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Nog geen fone nie.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} dae nie gesien nie: dalk teruggestel of gedeïnstalleer. Verwyder dit as dit nie meer gebruik word nie.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Nog nie die toep op jou foon nie? Skandeer hierdie kode met jou foon, of maak die bladsy hieronder oop, om Typeleaf Markdown vir Android te kry.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Die aanstuurbediener word tans onderhou. Probeer asseblief later weer.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Verander…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Stuur via jou eie berging</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Stuur via jou eie WebDAV- of S3-berging in plaas van Typeleaf se aanstuurbediener. Dokumente word op hierdie rekenaar geënkripteer en in die vouer wat jy kies gehou totdat elke foon dit het; die fone lees dit van daar af. Niks gaan deur Typeleaf se bedieners nie, en daar is geen ander perke as dié van jou berging nie.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Wagwoord</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Vouer</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Emmer (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Die fone wat tot dusver bygevoeg is, moet ná hierdie verandering weer bygevoeg word. Kies weer Stoor en gebruik om voort te gaan.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Gebruik eerder Typeleaf se aanstuurbediener</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Die berging het nie die gebruikersnaam en wagwoord (of die toegangsleutel en geheime sleutel) aanvaar nie.</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Begin oor maak 'n nuwe inkassie in dieselfde vouer, met 'n nuwe sleutel; elke foon moet dan weer bygevoeg word.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Kies weer Begin oor om te bevestig: elke foon moet dan weer bygevoeg word.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Gebruik my eie berging…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Voeg ’n foon by</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Gebruik eerder die QR-kode</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Die QR-kode is versteek: dit word net ’n minuut op ’n slag gewys.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Wys ’n nuwe QR-kode</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Die QR-kode bevat jou berging se aanmeldbewyse, so dit word met ’n wagfrase gesluit: kies een hier en tik dit op die foon ná die skandering.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Nog geen app op die foon nie? Kry Typeleaf Markdown vir Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Hierdie klein kode maak net die aflaaibladsy oop; dit voeg nie die foon by nie.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Hernoem</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Kry ’n nuwe kode</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Jou berging weier tans versoeke ({0}), heel waarskynlik omdat daar te veel was: sommige dienste, soos Jianguoyun, beperk hoeveel ’n rekening mag maak. Probeer weer oor {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Jou WebDAV- en S3-berging, een keer gestoor vir alles wat dit gebruik (vir nou Stuur na foon). Wagwoorde en geheime sleutels word in Windows se bewyskluis gehou. As jy ’n verbinding hier verwyder, word niks op die berging uitgevee nie.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Nog geen wolkberging bygevoeg nie.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Voeg wolkberging by…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Wysig</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Naam (soos hier gewys)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Aangemeld ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Verwyder “{0}”? Niks op die berging word uitgevee nie; stuur daardeur (Stuur na foon) stop totdat ’n ander gekies word.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Terug na Lees op foon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Stoor</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Waarheen dokumente gaan</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf se aflos (gratis, niks om op te stel nie)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Jou wolkberging</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Nog geen wolkberging bygevoeg nie: voeg een by in Instellings &gt; Wolkberging.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Gids vir die fone se inkassie</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Wolkberging</value>
   </data>
 </root>

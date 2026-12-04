@@ -76,7 +76,7 @@ public sealed class WebDavClient : StorageClient
     {
         var status = await PutOnce(path, data, ct);
         // The folder it goes in is not there (409; some servers say 404 or 403): made, and the file written again.
-        if (status is HttpStatusCode.Conflict or HttpStatusCode.NotFound or HttpStatusCode.Forbidden && path.Contains('/'))
+        if (status is HttpStatusCode.Conflict or HttpStatusCode.NotFound or HttpStatusCode.Forbidden && (path.Contains('/') || Connection.Folder.Length > 0))
         {
             await CreateFolder(path[..(path.LastIndexOf('/') + 1)], ct);
             status = await PutOnce(path, data, ct);
@@ -121,22 +121,63 @@ public sealed class WebDavClient : StorageClient
 
     public override async Task<bool> CreateFolder(string folder, CancellationToken ct = default)
     {
-        // From the top: each folder of the root's path and then of the folder's (MKCOL makes one level at a time).
+        // The folder itself first, then up only as far as missing (MKCOL makes one level at a time and says 409 when the
+        // one above is not there), then down again: one request when only the last level is new, not one per level of
+        // the whole path each time (2026-12-04: every pairing code made "Typeleaf Inbox/", "pair/" and its slot again).
         var full = StorageConnection.NormalizeFolder(Connection.Folder + folder);
         var parts = full.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        var level = parts.Length;
         var made = false;
-        for (var i = 1; i <= parts.Length; i++)
+        while (level > 0)
         {
-            var uri = new Uri(Connection.Url + EncodePath(string.Join('/', parts[..i])) + "/");
-            using var request = new HttpRequestMessage(Mkcol, uri);
-            request.Headers.Authorization = auth;
-            using var response = await SendAsync(request, ct);
+            var status = await MakeCollection(parts, level, ct);
+            if (status == HttpStatusCode.Created) { made = true; break; }
             // 405: there already (also what most servers say for a file of that name).
-            if (response.StatusCode == HttpStatusCode.Created) made = true;
-            else if (response.StatusCode != HttpStatusCode.MethodNotAllowed && !response.IsSuccessStatusCode)
-                throw Failure(response.StatusCode, "making the folder " + string.Join('/', parts[..i]));
+            if (status == HttpStatusCode.MethodNotAllowed) break;
+            // The level above is missing (409; some servers say 404 or 403).
+            if (status is HttpStatusCode.Conflict or HttpStatusCode.NotFound or HttpStatusCode.Forbidden && level > 1) { level--; continue; }
+            throw Failure(status, "making the folder " + string.Join('/', parts[..level]));
+        }
+        for (level++; level <= parts.Length; level++)
+        {
+            var status = await MakeCollection(parts, level, ct);
+            if (status == HttpStatusCode.Created) made = true;
+            else if (status != HttpStatusCode.MethodNotAllowed && (int)status is < 200 or > 299)
+                throw Failure(status, "making the folder " + string.Join('/', parts[..level]));
         }
         return made;
+    }
+
+    async Task<HttpStatusCode> MakeCollection(string[] parts, int level, CancellationToken ct)
+    {
+        var uri = new Uri(Connection.Url + EncodePath(string.Join('/', parts[..level])) + "/");
+        using var request = new HttpRequestMessage(Mkcol, uri);
+        request.Headers.Authorization = auth;
+        using var response = await SendAsync(request, ct);
+        return response.StatusCode;
+    }
+
+    /// <summary>Throws unless the folder is there (and readable as this user): a PROPFIND, depth 0.</summary>
+    public async Task EnsureFolderExists(string folder, CancellationToken ct = default)
+    {
+        using var request = Request(Propfind, StorageConnection.NormalizeFolder(folder), new StringContent(PropfindBody, Encoding.UTF8, "application/xml"));
+        request.Headers.Add("Depth", "0");
+        using var response = await SendAsync(request, ct);
+        if ((int)response.StatusCode != 207) throw Failure(response.StatusCode, "looking at " + Connection.Url);
+    }
+
+    public override async Task<bool> EnsureFolder(string folder, CancellationToken ct = default)
+    {
+        // PROPFIND depth 0: a folder there answers 207, and nothing is made.
+        using (var request = Request(Propfind, StorageConnection.NormalizeFolder(folder), new StringContent(PropfindBody, Encoding.UTF8, "application/xml")))
+        {
+            request.Headers.Add("Depth", "0");
+            using var response = await SendAsync(request, ct);
+            if ((int)response.StatusCode == 207) return false;
+            if (response.StatusCode is not (HttpStatusCode.NotFound or HttpStatusCode.Conflict))
+                throw Failure(response.StatusCode, "looking for the folder " + Shown(StorageConnection.NormalizeFolder(folder)));
+        }
+        return await CreateFolder(folder, ct);
     }
 
     string Shown(string path) => Connection.Folder + path;

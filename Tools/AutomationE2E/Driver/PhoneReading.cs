@@ -83,6 +83,22 @@ internal static partial class Program
             await Task.Delay(1500);
             notes.Add("watchers with the dialog open: " + await EditionGet(c, windowId, "phone.watchers"));
             notes.Add("shot, the dialog: " + Screenshot("PR28-1-dialog"));
+            // A phone not added yet: the dialog opens on adding one, its QR code whole in the dialog and no pairing code
+            // beside it (the user, 2026-12-04: both were offered, the code cut off).
+            Check(await EditionGet(c, windowId, "phone.mode") == "qr", "no phone yet: the dialog shows the QR code: " + await EditionGet(c, windowId, "phone.mode"));
+            Check(QrWhole(window, out var qrSays), "the QR code is whole inside the dialog: " + qrSays);
+            Check(FindIn(window, "PhonePairingCode") == null && FindIn(window, "PhoneUseQr") == null, "no pairing code beside the QR code");
+            // The pairing code instead, by a real click on its link: the QR code goes, a way back to it is offered.
+            await Click(window, await WaitFor(window, "PhoneUseCode"));
+            var code = "";
+            await Eventually(() => Task.FromResult((code = FindIn(window, "PhonePairingCode")?.Current.Name ?? "").Length == 9), 20000, 300);
+            Check(code.Length == 9, "Use a pairing code shows one: " + code);
+            Check(FindIn(window, "PhoneQrImage") == null && FindIn(window, "PhoneUseCode") == null, "with the pairing code up, no QR code and no second link to one");
+            Check(FindIn(window, "PhoneUseQr") != null, "a link back to the QR code");
+            notes.Add("shot, the pairing code: " + Screenshot("PR28-1b-code"));
+            await Click(window, await WaitFor(window, "PhoneUseQr"));
+            await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "qr" && FindIn(window, "PhoneQrImage") != null, 15000, 300);
+            Check(FindIn(window, "PhonePairingCode") == null, "back to the QR code: the pairing code is gone");
 
             // A phone joins the inbox on the relay: the dialog's watcher sees it and the app's row goes.
             await c.Call("test.edition.set", new { windowId, name = "phone.addTestPhone" });
@@ -231,12 +247,12 @@ internal static partial class Program
             await WaitFor(window, "PhoneConsentNoWarranty", 15000);
             // (The question's panel is not in the automation tree - a layout panel - its link and text are.)
             Check(FindIn(window, "PhoneConsentText") != null, "the question says what the relay is, and that it is not guaranteed");
-            Check(FindIn(window, "PhoneReadingGuide") == null, "no Phone reading dialog before the answer");
+            Check(FindIn(window, "PhoneWhere") == null, "no Phone reading dialog before the answer");
             notes.Add("shot, the question: " + Screenshot("PR29-1-consent"));
             Invoke(await DialogButton("Not now"));
             await WaitGone(window, "PhoneConsentNoWarranty", 5000);
             await Task.Delay(1500);
-            Check(FindIn(window, "PhoneReadingGuide") == null, "Not now: no Phone reading dialog");
+            Check(FindIn(window, "PhoneWhere") == null, "Not now: no Phone reading dialog");
             Check(await EditionGet(c, windowId, "phone.watchers") == "0", "Not now: nothing watches the relay");
             Check(await Consented() == "false", "Not now: not agreed");
 
@@ -244,10 +260,10 @@ internal static partial class Program
             await c.Call("test.edition.set", new { windowId, name = "phone.pairing" });
             await WaitFor(window, "PhoneConsentNoWarranty", 15000);
             Invoke(await DialogButton("Turn on"));
-            await WaitFor(window, "PhoneReadingGuide", 15000);
+            await WaitFor(window, "PhoneWhere", 15000);
             Check(await Consented() == "true", "Turn on: agreed, once");
-            Invoke(await WaitFor(window, "PhoneReadingGuide"));
-            await WaitGone(window, "PhoneReadingGuide");
+            await c.Call("test.edition.set", new { windowId, name = "phone.closeDialog", value = "" });
+            await WaitGone(window, "PhoneWhere");
             await Eventually(async () => await EditionGet(c, windowId, "phone.watchers") == "0", 8000);
 
             // The switch, on the settings page: off takes the entries away.
@@ -259,7 +275,7 @@ internal static partial class Program
             Check(await Eventually(() => Task.FromResult(FindIn(window, "SendToPhoneStatus") == null), 3000), "off: no phone icon in the status bar");
             await c.Call("test.edition.set", new { windowId, name = "phone.pairing" });
             await Task.Delay(2000);
-            Check(FindIn(window, "PhoneReadingGuide") == null && FindIn(window, "PhoneConsentNoWarranty") == null, "off: an entry used anyway opens nothing");
+            Check(FindIn(window, "PhoneWhere") == null && FindIn(window, "PhoneConsentNoWarranty") == null, "off: an entry used anyway opens nothing");
             notes.Add("shot, switched off: " + Screenshot("PR29-2-off"));
 
             // On again: back.
@@ -289,6 +305,9 @@ internal static partial class Program
                 // The guide in the language switched to, not the one the app started with (the user, 2026-12-03: English
                 // chosen on a Chinese system, the Chinese page opened).
                 await c.Call("test.edition.set", new { windowId, name = "phone.pairing" });
+                // No phone: the dialog opens on adding one, the guide link below the list once that is put away.
+                await WaitFor(window, "PhoneWhere", 15000);
+                if (FindIn(window, "PhoneAddCancel") is { } cancelAdd) Invoke(cancelAdd);
                 Invoke(await WaitFor(window, "PhoneReadingGuide", 15000));
                 await WaitGone(window, "PhoneReadingGuide");
                 // (The English page opened earlier in this case is still open: the Chinese one is looked for, not the first.)

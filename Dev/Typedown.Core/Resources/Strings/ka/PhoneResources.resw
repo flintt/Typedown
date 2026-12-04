@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>დახურვა</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>ახალი კოდი</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>კარგი</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ტელეფონზე გახსენით წამკითხველი და დაასკანერეთ ეს კოდი. ის მოქმედებს ერთხელ, 10 წუთის განმავლობაში, და ერთ წუთში იმალება; ნუ გადაუღებთ ეკრანის სურათს და ნუ გაუზიარებთ სხვას.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>კოდი დამალულია. აირჩიეთ „ახალი კოდი“, რომ ისევ გამოჩნდეს.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>ტელეფონები ჯერ არ არის.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} დღეა არ გამოჩენილა: შესაძლოა გადაყენდა ან აპი წაიშალა. წაშალეთ, თუ აღარ გამოიყენება.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ტელეფონის აპი ჯერ არ გაქვთ? დაასკანერეთ ეს კოდი ტელეფონით ან გახსენით ქვემოთ მოცემული გვერდი, რომ მიიღოთ Typeleaf Markdown Android-ისთვის.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>შუამავალ სერვერზე ტექნიკური სამუშაოები მიმდინარეობს. გთხოვთ, სცადოთ მოგვიანებით.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>შეცვლა…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>გაგზავნა საკუთარი საცავით</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>გაგზავნეთ საკუთარი WebDAV ან S3 საცავით Typeleaf-ის შუამავალი სერვერის ნაცვლად. დოკუმენტები ამ კომპიუტერზე იშიფრება და თქვენ მიერ არჩეულ საქაღალდეში ინახება, სანამ ყველა ტელეფონი არ მიიღებს; ტელეფონები მათ იქიდან კითხულობენ. არაფერი გადის Typeleaf-ის სერვერებზე და შეზღუდვები მხოლოდ თქვენი საცავისაა.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>პაროლი</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>საქაღალდე</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>ბაკეტი</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ამ ცვლილების შემდეგ აქამდე დამატებული ტელეფონები ხელახლა უნდა დაემატოს. გასაგრძელებლად კვლავ აირჩიეთ „შენახვა და გამოყენება“.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>ნაცვლად Typeleaf-ის შუამავალი სერვერის გამოყენება</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>საცავმა არ მიიღო მომხმარებლის სახელი და პაროლი (ან წვდომის გასაღები და საიდუმლო).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>„თავიდან დაწყება“ იმავე საქაღალდეში ახალ საფოსტო ყუთს ქმნის ახალი გასაღებით; შემდეგ ყველა ტელეფონი ხელახლა უნდა დაემატოს.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>დასადასტურებლად კვლავ აირჩიეთ „თავიდან დაწყება“: შემდეგ ყველა ტელეფონი ხელახლა უნდა დაემატოს.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>ჩემი საკუთარი საცავის გამოყენება…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ტელეფონის დამატება</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>ამის ნაცვლად QR კოდის გამოყენება</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR კოდი დამალულია: ის ერთ ჯერზე მხოლოდ ერთი წუთით ჩანს.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>ახალი QR კოდის ჩვენება</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR კოდი შეიცავს თქვენი საცავის მონაცემებს, ამიტომ ის საიდუმლო ფრაზით იკეტება: აირჩიეთ აქ და სკანირების შემდეგ აკრიფეთ ტელეფონზე.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ტელეფონზე ჯერ აპი არ გაქვთ? ჩამოტვირთეთ Typeleaf Markdown Android-ისთვის:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>ეს პატარა კოდი მხოლოდ ჩამოტვირთვის გვერდს ხსნის; ტელეფონს არ ამატებს.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>გადარქმევა</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>ახალი კოდის მიღება</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>საცავი ახლა უარყოფს მოთხოვნებს ({0}), დიდი ალბათობით იმიტომ, რომ ძალიან ბევრი იყო: ზოგი სერვისი, მაგალითად Jianguoyun, ზღუდავს ერთი ანგარიშის მოთხოვნებს. სცადეთ ხელახლა {1} წუთში.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>თქვენი WebDAV და S3 საცავები, ერთხელ შენახული ყველაფრისთვის, რაც მათ იყენებს (ჯერჯერობით — ტელეფონზე გაგზავნა). პაროლები და საიდუმლო გასაღებები ინახება Windows-ის სერთიფიკატების მენეჯერში. აქ კავშირის წაშლა საცავში არაფერს შლის.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>ღრუბლოვანი საცავი ჯერ არ დამატებულა.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>ღრუბლოვანი საცავის დამატება…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>რედაქტირება</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>სახელი (როგორც აქ ჩანს)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>შესული ხართ ({0} მწმ).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>წაიშალოს „{0}“? საცავში არაფერი წაიშლება; მისი მეშვეობით გაგზავნა (ტელეფონზე გაგზავნა) შეწყდება, სანამ სხვას არ აირჩევთ.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ტელეფონზე კითხვაზე დაბრუნება</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>შენახვა</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>სად მიდის დოკუმენტები</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf-ის რელე (უფასო, არაფრის დაყენება არ სჭირდება)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>თქვენი ღრუბლოვანი საცავი</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>ღრუბლოვანი საცავი ჯერ არ დამატებულა: დაამატეთ პარამეტრები &gt; ღრუბლოვანი საცავი.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ტელეფონების შემოსულების საქაღალდე</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ღრუბლოვანი საცავი</value>
   </data>
 </root>

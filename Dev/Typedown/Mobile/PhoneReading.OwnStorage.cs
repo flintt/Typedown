@@ -13,6 +13,8 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Typedown.Core;
 using Typedown.Core.Controls;
+using Typedown.Core.Pages.SettingPages;
+using Typedown.Core.Services;
 using Typedown.Core.Utilities;
 using Typedown.Core.ViewModels;
 using Typedown.MobileProtocol;
@@ -24,9 +26,11 @@ namespace Typedown.Mobile
 {
     /// <summary>
     /// Send to phone through the user's own WebDAV or S3 (protocol §6-§8.3; free in every edition, the user 2026-12-03):
-    /// the inbox is a folder of their storage, its connection one of StorageConnectionStore's (shared with remote
-    /// documents later), its key and the phones' credentials in the credential locker as the relay's secrets are. The
-    /// relay stays the default; Phone reading's Change… (or the first use's "Use my own storage…") switches.
+    /// the inbox is a location - a folder, or a bucket and prefix - under one of the connections saved in Settings > Cloud
+    /// storage (StorageConnectionStore, docs/remote-storage-design.md §1: connections and locations; 2026-12-04, the
+    /// user: storage is set up there, not inside Send to phone), its key and the phones' credentials in the credential
+    /// locker as the relay's secrets are. The relay stays the default; Phone reading's Change… (or the first use's "Use my
+    /// own storage…") chooses.
     /// </summary>
     internal static partial class PhoneReading
     {
@@ -48,9 +52,27 @@ namespace Typedown.Mobile
 
         private static string OwnStorageDescription()
         {
-            var id = WithStateLock(() => Str(ReadState()?["connection"]));
-            return id == null ? "" : StorageConnectionStore.All().FirstOrDefault(e => e.Id == id)?.Connection.Describe() ?? "";
+            var state = WithStateLock(ReadState);
+            return state == null ? "" : OwnStorageDescriptionUnlocked(state);
         }
+
+        /// <summary>"name: where" for the state's location (the connection's name, then the folder's address).</summary>
+        private static string OwnStorageDescriptionUnlocked(JsonObject state)
+        {
+            try
+            {
+                if (Str(state["connection"]) is not { } id || StorageConnectionStore.All().FirstOrDefault(e => e.Id == id) is not { } entry) return "";
+                var where = LocationOf(state, null, entry).On(entry.Connection).Describe();
+                return entry.Name is { Length: > 0 } name ? name + ": " + where : where;
+            }
+            catch (Exception ex) { Log.WriteLocal("PhoneReading", "describing the storage: " + ex.Message); return ""; }
+        }
+
+        /// <summary>The inbox's location: the state's (or the locker entry's), else - an inbox set before locations
+        /// (1.4.5.x) - the folder and bucket its connection was saved with.</summary>
+        private static StorageLocation LocationOf(JsonObject state, JsonObject own, StorageConnectionStore.Entry entry) =>
+            StorageLocation.FromJson(state?["location"]) ?? StorageLocation.FromJson(own?["location"])
+            ?? new StorageLocation(entry.Id, entry.Connection.Bucket, entry.Connection.Folder);
 
         /// <summary>The inbox on own storage the state and the locker name (with the inbox lock held).</summary>
         private static Inbox LoadOwnInbox(JsonObject state, string id, Secrets s)
@@ -60,10 +82,12 @@ namespace Typedown.Mobile
             try { entry = StorageConnectionStore.Get(connectionId); }
             catch (Exception ex) { throw new InboxLostException("the credential locker failed: " + ex.Message, ex); }
             if (entry == null) throw new InboxLostException($"the storage connection {connectionId} is gone");
-            var client = StorageClient.Create(storageHttp, entry.Connection);
+            var location = LocationOf(state, s.Own, entry);
+            var connection = location.On(entry.Connection);
+            var client = StorageClient.Create(storageHttp, connection);
             var keyId = s.KeyId ?? Str(state["kid"]) ?? throw new InboxLostException($"no key id for inbox {id}");
-            return new Inbox(entry.Connection.Describe(), id, Str(s.Own["pc"]) ?? Str(state["pc"]), keyId, "", s.Key,
-                new OwnInbox(new StorageInbox(client, id), entry.Id, entry.Connection, PhoneCredentials(s.Own)));
+            return new Inbox(connection.Describe(), id, Str(s.Own["pc"]) ?? Str(state["pc"]), keyId, "", s.Key,
+                new OwnInbox(new StorageInbox(client, id), entry.Id, connection, PhoneCredentials(s.Own)));
         }
 
         private static (string, string)? PhoneCredentials(JsonObject own) =>
@@ -73,8 +97,10 @@ namespace Typedown.Mobile
         /// A new inbox in the connection's folder (with the inbox lock held): whatever was there removed (the caller has
         /// asked when another inbox was), tlm-inbox.json and this PC's record written, the key in the locker.
         /// </summary>
-        private static async Task<Inbox> OpenOwnInboxAsync(string connectionId, StorageConnection connection, (string User, string Secret)? phone)
+        private static async Task<Inbox> OpenOwnInboxAsync(StorageLocation location, StorageConnection saved, (string User, string Secret)? phone)
         {
+            var connectionId = location.ConnectionId;
+            var connection = location.On(saved);
             var client = StorageClient.Create(storageHttp, connection);
             var inbox = Ids.ToText(Ids.New());
             var pc = Ids.ToText(Ids.New());
@@ -84,7 +110,7 @@ namespace Typedown.Mobile
             var store = await StorageInbox.Create(client, inbox, now);
             await store.WriteDevice(pc, "pc", PcName, keyId, key, now);
             var t = connection.Kind == StorageKind.WebDav ? "webdav" : "s3";
-            var own = new JsonObject { ["t"] = t, ["connection"] = connectionId, ["pc"] = pc };
+            var own = new JsonObject { ["t"] = t, ["connection"] = connectionId, ["pc"] = pc, ["location"] = location.ToJson() };
             if (phone is { } p) { own["phoneUser"] = p.User; own["phoneSecret"] = p.Secret; }
             WriteSecrets(inbox, new Secrets("", key, keyId, null, own));
             try
@@ -93,7 +119,7 @@ namespace Typedown.Mobile
                 foreach (var old in AllSecrets().Where(c => c.UserName != inbox).ToList()) vault.Remove(old);
             }
             catch (Exception ex) { Log.WriteLocal("PhoneReading", "removing old inboxes from the credential locker: " + ex.Message); }
-            var state = new JsonObject { ["v"] = 1, ["t"] = t, ["connection"] = connectionId, ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject() };
+            var state = new JsonObject { ["v"] = 1, ["t"] = t, ["connection"] = connectionId, ["location"] = location.ToJson(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject() };
             WithStateLock(() => { WriteState(state); return true; });
             Log.Debug($"phone reading: inbox {inbox} opened on own storage ({t})");
             return new Inbox(connection.Describe(), inbox, pc, keyId, "", key, new OwnInbox(store, connectionId, connection, phone));
@@ -108,7 +134,7 @@ namespace Typedown.Mobile
             var connectionId = Str(s?.Own?["connection"]) ?? Str(state["connection"]);
             var entry = connectionId == null ? null : StorageConnectionStore.Get(connectionId);
             if (entry == null) throw new InboxLostException("the storage connection is gone");
-            await OpenOwnInboxAsync(entry.Id, entry.Connection, PhoneCredentials(s?.Own));
+            await OpenOwnInboxAsync(LocationOf(state, s?.Own, entry), entry.Connection, PhoneCredentials(s?.Own));
             return true;
         }
 
@@ -204,23 +230,12 @@ namespace Typedown.Mobile
             return true;
         }
 
-        private static string ExplainStorage(StorageException e) => e.Kind switch
-        {
-            StorageError.Unauthorized => F("storageUnauthorized"),
-            StorageError.Forbidden => F("storageForbidden"),
-            StorageError.NotFound => F("storageNotFound"),
-            StorageError.Unreachable => F("storageUnreachable"),
-            StorageError.Tls => F("storageTls"),
-            StorageError.InsecureAddress => F("storageInsecure"),
-            StorageError.BadAddress => F("storageBadAddress"),
-            StorageError.WrongRegion => string.Format(F("storageWrongRegion"), e.Detail ?? "?"),
-            _ => string.Format(F("storageError"), e.Message),
-        };
+        private static string ExplainStorage(StorageException e) => CloudStorageEditor.Explain(e);
 
         // ------------------------------------------------------------------------------------------ the storage dialog
 
 #if AUTOMATION_TEST_HOST
-        private static PasswordBox openSecretBox, openPhoneSecretBox, openPassphraseBox;
+        private static PasswordBox openPhoneSecretBox, openPassphraseBox;
         private static AppContentDialog openDialog;
         // What the storage dialog said last, as a kind (connected, Unauthorized, ...): the cases read it in any language.
         private static string lastStorageResult;
@@ -229,7 +244,7 @@ namespace Typedown.Mobile
         {
             var (which, text) = value.IndexOf(':') is var i and > 0 ? (value[..i], value[(i + 1)..]) : ("secret", value);
             // "qr": the Phone reading dialog's QR code passphrase.
-            var box = which == "phone" ? openPhoneSecretBox : which == "qr" ? openPassphraseBox : openSecretBox;
+            var box = which == "phone" ? openPhoneSecretBox : which == "qr" ? openPassphraseBox : CloudStorageEditor.OpenSecretBox;
             if (box != null) box.Password = text;
         }
 
@@ -241,9 +256,6 @@ namespace Typedown.Mobile
             return new JsonObject { ["inbox"] = Str(state["inbox"]), ["t"] = t, ["where"] = t == "relay" ? Str(state["url"]) : OwnStorageDescriptionUnlocked(state) }.ToJsonString();
         });
 
-        private static string OwnStorageDescriptionUnlocked(JsonObject state) =>
-            Str(state["connection"]) is { } id ? StorageConnectionStore.All().FirstOrDefault(e => e.Id == id)?.Connection.Describe() ?? "" : "";
-
         /// <summary>Own storage set from JSON as the dialog's Save and use does (the folder taken over).</summary>
         private static async Task TestStorage(string json)
         {
@@ -252,10 +264,11 @@ namespace Typedown.Mobile
             {
                 var o = JsonNode.Parse(json) as JsonObject ?? throw new InvalidDataException("not a JSON object");
                 var connection = StorageConnection.FromJson(o, Str(o["secret"]) ?? "");
-                var id = StorageConnectionStore.Save(null, "", connection);
+                // The connection as Settings > Cloud storage saves it (no folder, no bucket), the inbox a location under it.
+                var id = StorageConnectionStore.Save(null, Str(o["name"]) ?? "", connection with { Folder = "", Bucket = "" });
                 (string, string)? phone = Str(o["phoneUser"]) is { Length: > 0 } u ? (u, Str(o["phoneSecret"]) ?? "") : null;
                 await inboxLock.WaitAsync();
-                try { await OpenOwnInboxAsync(id, StorageConnectionStore.Get(id).Connection, phone); }
+                try { await OpenOwnInboxAsync(new StorageLocation(id, connection.Bucket, connection.Folder), StorageConnectionStore.Get(id).Connection, phone); }
                 finally { inboxLock.Release(); }
                 testPhone = "reset";
             }
@@ -264,98 +277,103 @@ namespace Typedown.Mobile
 #endif
 
         /// <summary>
-        /// "Send through your own storage": WebDAV or S3, its fields, the phones' own credentials (recommended), Test
-        /// connection, Save and use - which tests first and says what failed, and asks (by a second Save) before taking
-        /// over a folder that holds another inbox or leaving phones behind. With own storage set already, "Use Typeleaf's
-        /// relay instead" goes back. True when something was chosen.
+        /// Where documents go (Phone reading's Change…, the first use's "Use my own storage…"): Typeleaf's relay, or a
+        /// location under one of the connections saved in Settings > Cloud storage - its folder (S3: its bucket and the
+        /// prefix in it), and the phones' own credentials (recommended). "Save and use" tries the location as it will be
+        /// used (written, read, listed, deleted) and asks - by a second click - before taking over a folder that holds
+        /// another inbox or leaving phones behind. None saved yet: "Add cloud storage…" opens Settings > Cloud storage,
+        /// whose "Back to Phone reading" comes back here. True when something else was chosen.
         /// </summary>
-        private static async Task<bool> StorageDialogAsync(AppViewModel app)
+        private static async Task<bool> WhereDialogAsync(AppViewModel app)
         {
-            // What is set now: the fields filled in from it (the secret too, masked).
             var state = WithStateLock(ReadState);
             var isOwn = Str(state?["t"]) is "webdav" or "s3";
-            StorageConnectionStore.Entry current = null;
             JsonObject currentOwn = null;
+            StorageLocation currentLocation = null;
             if (isOwn)
             {
                 try
                 {
-                    current = Str(state["connection"]) is { } cid ? StorageConnectionStore.Get(cid) : null;
                     currentOwn = Str(state["inbox"]) is { } iid ? ReadSecrets(iid)?.Own : null;
+                    if (Str(state["connection"]) is { } cid && StorageConnectionStore.All().FirstOrDefault(e => e.Id == cid) is { } e)
+                        currentLocation = LocationOf(state, currentOwn, e);
                 }
                 catch (Exception ex) { Log.WriteLocal("PhoneReading", "reading the storage settings: " + ex.Message); }
             }
-            var c = current?.Connection ?? new StorageConnection { Kind = StorageKind.WebDav, Folder = Typedown.Automation.Brand.Name + " Inbox/" };
+            var entries = StorageConnectionStore.All();
 
-            TextBox Field(string header, string id, string text, string placeholder = null)
+            var panel = new StackPanel { Spacing = 8 };
+            var relay = new RadioButton { Content = F("whereRelayOption"), GroupName = "phone-where", IsChecked = !isOwn };
+            AutomationProperties.SetAutomationId(relay, "PhoneWhereRelay");
+            panel.Children.Add(relay);
+            var options = new List<(RadioButton Button, StorageConnectionStore.Entry Entry)>();
+            panel.Children.Add(new TextBlock { Text = F("whereCloud"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, Margin = new Thickness(0, 8, 0, 0) });
+            foreach (var entry in entries.OrderBy(e => e.Shown, StringComparer.CurrentCultureIgnoreCase))
             {
-                var box = new TextBox { Header = header, Text = text ?? "", PlaceholderText = placeholder ?? "" };
+                var option = new RadioButton
+                {
+                    Content = entry.Shown + "  ·  " + (entry.Connection.Kind == StorageKind.WebDav ? "WebDAV" : "S3"),
+                    GroupName = "phone-where", IsChecked = currentLocation?.ConnectionId == entry.Id,
+                };
+                AutomationProperties.SetAutomationId(option, "PhoneWhereCloud-" + entry.Id);
+                options.Add((option, entry));
+                panel.Children.Add(option);
+            }
+            if (entries.Count == 0)
+            {
+                var none = new TextBlock { Text = F("whereNoCloud"), TextWrapping = TextWrapping.Wrap, Opacity = 0.75 };
+                AutomationProperties.SetAutomationId(none, "PhoneWhereNoCloud");
+                panel.Children.Add(none);
+            }
+            var addCloud = new HyperlinkButton { Content = F("cloudAdd"), Padding = new Thickness(0) };
+            AutomationProperties.SetAutomationId(addCloud, "PhoneWhereAddCloud");
+            panel.Children.Add(addCloud);
+
+            // The location under the connection chosen.
+            var locationPanel = new StackPanel { Spacing = 8, Margin = new Thickness(0, 8, 0, 0) };
+            locationPanel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("storageIntro"), Opacity = 0.75 });
+            TextBox Field(string header, string id, string text)
+            {
+                var box = new TextBox { Header = header, Text = text ?? "" };
                 AutomationProperties.SetAutomationId(box, id);
                 AutomationProperties.SetName(box, header);
                 return box;
             }
-            PasswordBox Secret(string header, string id, string text)
-            {
-                var box = new PasswordBox { Header = header, Password = text ?? "" };
-                AutomationProperties.SetAutomationId(box, id);
-                AutomationProperties.SetName(box, header);
-                return box;
-            }
-            var panel = new StackPanel { Spacing = 8, MaxWidth = 440 };
-            panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = F("storageIntro"), Opacity = 0.8 });
-            var webdav = new RadioButton { Content = F("storageKindWebDav"), GroupName = "phone-storage-kind", IsChecked = c.Kind == StorageKind.WebDav };
-            var s3 = new RadioButton { Content = F("storageKindS3"), GroupName = "phone-storage-kind", IsChecked = c.Kind == StorageKind.S3 };
-            AutomationProperties.SetAutomationId(webdav, "PhoneStorageWebDav");
-            AutomationProperties.SetAutomationId(s3, "PhoneStorageS3");
-            panel.Children.Add(webdav);
-            panel.Children.Add(s3);
-            var url = Field(F("storageUrl"), "PhoneStorageUrl", c.Url, "https://");
-            var bucket = Field(F("storageBucket"), "PhoneStorageBucket", c.Bucket);
-            var region = Field(F("storageRegion"), "PhoneStorageRegion", c.Region);
-            var user = Field(F("storageUser"), "PhoneStorageUser", c.User);
-            var secret = Secret(F("storagePassword"), "PhoneStorageSecret", c.Secret);
-            var folder = Field(F("storageFolder"), "PhoneStorageFolder", c.Folder);
-            var pathStyle = new CheckBox { Content = F("storagePathStyle"), IsChecked = c.PathStyle };
-            AutomationProperties.SetAutomationId(pathStyle, "PhoneStoragePathStyle");
+            var bucket = Field(F("storageBucket"), "PhoneStorageBucket", currentLocation?.Bucket);
+            var folder = Field(F("whereFolder"), "PhoneStorageFolder", currentLocation?.Folder ?? Typedown.Automation.Brand.Name + " Inbox/");
             var phoneOwn = PhoneCredentials(currentOwn);
             var phoneCreds = new CheckBox { Content = F("storagePhoneCreds"), IsChecked = phoneOwn != null };
             AutomationProperties.SetAutomationId(phoneCreds, "PhoneStoragePhoneCreds");
             var phoneUser = Field(F("storagePhoneUser"), "PhoneStoragePhoneUser", phoneOwn?.Item1);
-            var phoneSecret = Secret(F("storagePhoneSecret"), "PhoneStoragePhoneSecret", phoneOwn?.Item2);
-            foreach (var e in new UIElement[] { url, bucket, region, user, secret, folder, pathStyle, phoneCreds, phoneUser, phoneSecret }) panel.Children.Add(e);
+            var phoneSecret = new PasswordBox { Header = F("storagePhoneSecret"), Password = phoneOwn?.Item2 ?? "" };
+            AutomationProperties.SetAutomationId(phoneSecret, "PhoneStoragePhoneSecret");
+            AutomationProperties.SetName(phoneSecret, F("storagePhoneSecret"));
+            foreach (var e in new UIElement[] { bucket, folder, phoneCreds, phoneUser, phoneSecret }) locationPanel.Children.Add(e);
+            panel.Children.Add(locationPanel);
+            var result = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+            AutomationProperties.SetAutomationId(result, "PhoneStorageResult");
+            panel.Children.Add(result);
+
+            StorageConnectionStore.Entry Chosen() => options.FirstOrDefault(o => o.Button.IsChecked == true).Entry;
             void Follow()
             {
-                var isS3 = s3.IsChecked == true;
-                url.Header = isS3 ? F("storageEndpoint") : F("storageUrl");
-                user.Header = isS3 ? F("storageAccessKey") : F("storageUser");
-                secret.Header = isS3 ? F("storageSecretKey") : F("storagePassword");
-                foreach (var e in new UIElement[] { bucket, region, pathStyle }) e.Visibility = isS3 ? Visibility.Visible : Visibility.Collapsed;
+                var chosen = Chosen();
+                locationPanel.Visibility = chosen != null ? Visibility.Visible : Visibility.Collapsed;
+                bucket.Visibility = chosen?.Connection.Kind == StorageKind.S3 ? Visibility.Visible : Visibility.Collapsed;
                 phoneUser.Visibility = phoneSecret.Visibility = phoneCreds.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
             }
-            webdav.Checked += (_, _) => Follow();
-            s3.Checked += (_, _) => Follow();
+            relay.Checked += (_, _) => Follow();
+            foreach (var (button, _) in options) button.Checked += (_, _) => Follow();
             phoneCreds.Checked += (_, _) => Follow();
             phoneCreds.Unchecked += (_, _) => Follow();
             Follow();
-            var test = new Button { Content = F("storageTest") };
-            AutomationProperties.SetAutomationId(test, "PhoneStorageTest");
-            var result = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
-            AutomationProperties.SetAutomationId(result, "PhoneStorageResult");
-            panel.Children.Add(test);
-            panel.Children.Add(result);
-            var useRelay = false;
-            var relayLink = new HyperlinkButton { Content = F("useRelay"), Padding = new Thickness(0), Visibility = isOwn ? Visibility.Visible : Visibility.Collapsed };
-            AutomationProperties.SetAutomationId(relayLink, "PhoneStorageUseRelay");
-            panel.Children.Add(relayLink);
-            var scroll = new ScrollViewer { Content = panel, MaxHeight = 520, Padding = new Thickness(0, 0, 14, 0) };
 
-            StorageConnection Read() => new StorageConnection
-            {
-                Kind = s3.IsChecked == true ? StorageKind.S3 : StorageKind.WebDav, Url = url.Text, User = user.Text, Secret = secret.Password,
-                Folder = folder.Text, Bucket = s3.IsChecked == true ? bucket.Text : "", Region = s3.IsChecked == true ? region.Text : "",
-                PathStyle = s3.IsChecked == true && pathStyle.IsChecked == true,
-            }.Normalized();
-            (string, string)? ReadPhone() => phoneCreds.IsChecked == true && phoneUser.Text.Trim().Length > 0 ? (phoneUser.Text.Trim(), phoneSecret.Password) : null;
+            var scroll = new ScrollViewer { Content = panel, Padding = new Thickness(0, 0, 14, 0) };
+            void FitScroll() { if (scroll.XamlRoot is { } root) scroll.MaxHeight = Math.Max(220, root.Size.Height - 180); }
+            void OnRootChanged(XamlRoot sender, XamlRootChangedEventArgs e) => FitScroll();
+            scroll.Loaded += (_, _) => { FitScroll(); if (scroll.XamlRoot is { } r) r.Changed += OnRootChanged; };
+            scroll.Unloaded += (_, _) => { if (scroll.XamlRoot is { } r) r.Changed -= OnRootChanged; };
+
             void Say(string text, bool ok, string kind = null)
             {
 #if AUTOMATION_TEST_HOST
@@ -364,56 +382,58 @@ namespace Typedown.Mobile
                 result.Text = text;
                 if (ok) result.ClearValue(TextBlock.ForegroundProperty);
                 else if (Application.Current.Resources.TryGetValue("SystemFillColorCriticalBrush", out var brush) && brush is Microsoft.UI.Xaml.Media.Brush b) result.Foreground = b;
+                result.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = false });
             }
-            async Task<StorageClient> Tested(StorageConnection connection)
-            {
-                if (connection.Url.Length == 0 || connection.User.Length == 0 || connection.Secret.Length == 0 || (connection.Kind == StorageKind.S3 && connection.Bucket.Length == 0))
-                {
-                    Say(F("storageMissing"), false, "missing");
-                    return null;
-                }
-                Say(F("storageTesting"), true, "testing");
-                try
-                {
-                    var client = StorageClient.Create(storageHttp, connection);
-                    var r = await client.Test();
-                    Say(string.Format(F("storageOk"), (int)r.Elapsed.TotalMilliseconds), true, "connected");
-                    return client;
-                }
-                catch (Exception ex) when (ex is StorageException or InvalidOperationException or UriFormatException)
-                {
-                    Log.WriteLocal("PhoneReading", "storage test: " + ex.Message);
-                    Say(ex is StorageException se ? ExplainStorage(se) : F("storageBadAddress"), false, ex is StorageException k ? k.Kind.ToString() : "BadAddress");
-                    return null;
-                }
-            }
-            test.Click += async (_, _) => { test.IsEnabled = false; try { await Tested(Read()); } finally { test.IsEnabled = true; } };
 
-            var dialog = AppContentDialog.Create(F("storageTitle"), scroll, F("cancel"), F("storageSave"));
+            var dialog = AppContentDialog.Create(F("whereTitle"), scroll, F("cancel"), F("storageSave"));
             dialog.DefaultButton = ContentDialogButton.Primary;
             dialog.Loaded += (_, _) => { if (dialog.PrimaryButton is { } save) AutomationProperties.SetAutomationId(save, "PhoneStorageSave"); };
-            relayLink.Click += (_, _) => { useRelay = true; dialog.Hide(); };
+            var goToSettings = false;
+            addCloud.Click += (_, _) => { goToSettings = true; dialog.Hide(); };
             var saved = false;
+            var useRelay = false;
             string confirmed = null;
             dialog.PrimaryButtonClick += async (_, e) =>
             {
                 // Kept open while it works (the click's own answer is synchronous): closed by Hide once saved.
                 e.Cancel = true;
+                if (relay.IsChecked == true)
+                {
+                    useRelay = isOwn;
+                    dialog.Hide();
+                    return;
+                }
+                var chosen = Chosen();
+                if (chosen == null) { Say(F("whereNoCloud"), false, "missing"); return; }
                 dialog.IsPrimaryButtonEnabled = false;
                 try
                 {
-                    var connection = Read();
-                    var phone = ReadPhone();
-                    var client = await Tested(connection);
-                    if (client == null) return;
+                    var entry = StorageConnectionStore.Get(chosen.Id) ?? throw new InvalidOperationException("the connection is gone");
+                    var location = new StorageLocation(entry.Id, entry.Connection.Kind == StorageKind.S3 ? bucket.Text.Trim() : "", folder.Text);
+                    if (entry.Connection.Kind == StorageKind.S3 && location.Bucket.Length == 0) { Say(F("storageMissing"), false, "missing"); return; }
+                    (string, string)? phone = phoneCreds.IsChecked == true && phoneUser.Text.Trim().Length > 0 ? (phoneUser.Text.Trim(), phoneSecret.Password) : null;
+                    var connection = location.On(entry.Connection);
+                    Say(F("storageTesting"), true, "testing");
+                    StorageClient client;
+                    try
+                    {
+                        client = StorageClient.Create(storageHttp, connection);
+                        var r = await client.Test();
+                        Say(string.Format(F("storageOk"), (int)r.Elapsed.TotalMilliseconds), true, "connected");
+                    }
+                    catch (Exception ex) when (ex is StorageException or InvalidOperationException or UriFormatException)
+                    {
+                        Log.WriteLocal("PhoneReading", "storage test: " + ex.Message);
+                        Say(ex is StorageException se ? ExplainStorage(se) : F("storageBadAddress"), false, ex is StorageException k ? k.Kind.ToString() : "BadAddress");
+                        return;
+                    }
                     var found = await StorageInbox.ReadId(client);
-                    var sameFolder = current != null && current.Connection.Kind == connection.Kind && current.Connection.Url == connection.Url
-                        && current.Connection.Bucket == connection.Bucket && current.Connection.Folder == connection.Folder;
+                    var sameFolder = currentLocation != null && currentLocation.ConnectionId == location.ConnectionId
+                        && (currentLocation.Bucket ?? "") == location.Bucket && StorageConnection.NormalizeFolder(currentLocation.Folder) == StorageConnection.NormalizeFolder(location.Folder);
                     var ownInbox = Str(state?["inbox"]);
                     if (sameFolder && found != null && found == ownInbox)
                     {
-                        // The same inbox: new credentials kept, nothing else changes.
-                        StorageConnectionStore.Save(current.Id, current.Name, connection);
+                        // The same inbox: the phones' credentials kept as given, nothing else changes.
                         var s = ReadSecrets(ownInbox);
                         var own = (JsonObject)s.Own.DeepClone();
                         own.Remove("phoneUser"); own.Remove("phoneSecret");
@@ -425,16 +445,15 @@ namespace Typedown.Mobile
                     }
                     var phones = (state?["phones"] as JsonArray)?.Count ?? 0;
                     var warning = found != null && found != ownInbox ? F("storageReplace") : phones > 0 ? F("storageSwitch") : null;
-                    var key = connection.ToJson().ToJsonString();
+                    var key = location.ToJson().ToJsonString();
                     if (warning != null && confirmed != key)
                     {
                         confirmed = key;
                         Say(warning, false, "confirm");
                         return;
                     }
-                    var id = StorageConnectionStore.Save(current?.Id, current?.Name ?? "", connection);
                     await inboxLock.WaitAsync();
-                    try { await OpenOwnInboxAsync(id, connection, phone); }
+                    try { await OpenOwnInboxAsync(location, entry.Connection, phone); }
                     finally { inboxLock.Release(); }
                     saved = true;
                     dialog.Hide();
@@ -448,15 +467,23 @@ namespace Typedown.Mobile
             };
 #if AUTOMATION_TEST_HOST
             openDialog = dialog;
-            openSecretBox = secret;
             openPhoneSecretBox = phoneSecret;
 #endif
             try { await dialog.ShowAsync(app.XamlRoot); }
             finally
             {
 #if AUTOMATION_TEST_HOST
-                openSecretBox = openPhoneSecretBox = null;
+                openPhoneSecretBox = null;
 #endif
+            }
+            if (goToSettings)
+            {
+                // Settings > Cloud storage, with a way back here (and on to Phone reading).
+                CloudStoragePage.ReturnTo = (F("cloudBack"), () => RunAllowed(app, () => PairingDialogAsync(app, chooseWhere: true)));
+                WhereLeftForSettings = true;
+                app.NavigateCommand.Execute("Settings/CloudStorage");
+                Log.Debug("phone reading: to Settings > Cloud storage to add one");
+                return false;
             }
             if (useRelay)
             {

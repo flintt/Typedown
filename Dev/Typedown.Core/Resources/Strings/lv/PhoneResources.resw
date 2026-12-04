@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Aizvērt</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Jauns kods</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Labi</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Tālrunī atveriet lasītāju un noskenējiet šo kodu. Tas darbojas vienu reizi, 10 minūtes, un pēc minūtes tiek paslēpts; neveidojiet tā ekrānuzņēmumu un nekopīgojiet to.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kods ir paslēpts. Izvēlieties “Jauns kods”, lai atkal parādītu kodu.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Vēl nav neviena tālruņa.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Nav redzēts {0} dienas: iespējams, atiestatīts vai atinstalēts. Noņemiet to, ja tas vairs netiek lietots.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Vēl nav tālruņa lietotnes? Noskenējiet šo kodu ar tālruni vai atveriet tālāk norādīto lapu, lai iegūtu Typeleaf Markdown Android ierīcēm.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Starpniekserverim notiek apkope. Lūdzu, mēģiniet vēlāk.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Mainīt…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Sūtīt caur savu krātuvi</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Sūtiet caur savu WebDAV vai S3 krātuvi, nevis caur Typeleaf starpniekserveri. Dokumenti tiek šifrēti šajā datorā un glabāti jūsu izvēlētajā mapē, līdz tos saņēmuši visi tālruņi; tālruņi tos lasa no turienes. Nekas neiet caur Typeleaf serveriem, un vienīgie ierobežojumi ir jūsu krātuves ierobežojumi.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Parole</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Mape</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Spainis</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Pēc šīs izmaiņas līdz šim pievienotie tālruņi jāpievieno no jauna. Lai turpinātu, vēlreiz izvēlieties “Saglabāt un izmantot”.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Tā vietā izmantot Typeleaf starpniekserveri</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Krātuve nepieņēma lietotājvārdu un paroli (vai piekļuves atslēgu un slepeno atslēgu).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>“Sākt no jauna” izveido jaunu pastkasti tajā pašā mapē ar jaunu atslēgu; pēc tam katrs tālrunis jāpievieno no jauna.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Lai apstiprinātu, vēlreiz izvēlieties “Sākt no jauna”: pēc tam katrs tālrunis būs jāpievieno no jauna.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Izmantot savu krātuvi…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Pievienot tālruni</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Tā vietā izmantot QR kodu</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR kods ir paslēpts: tas tiek rādīts tikai minūti.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Rādīt jaunu QR kodu</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR kodā ir jūsu krātuves akreditācijas dati, tāpēc tas tiek bloķēts ar ieejas frāzi: izvēlieties to šeit un pēc skenēšanas ievadiet tālrunī.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Tālrunī vēl nav lietotnes? Iegūstiet Typeleaf Markdown operētājsistēmai Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Šis mazais kods tikai atver lejupielādes lapu; tas nepievieno tālruni.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Pārdēvēt</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Iegūt jaunu kodu</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Krātuve pašlaik noraida pieprasījumus ({0}), visticamāk, tāpēc, ka to bija par daudz: dažus pakalpojumus, piemēram, Jianguoyun, ierobežo pieprasījumu skaitu kontam. Mēģiniet vēlreiz pēc {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Jūsu WebDAV un S3 krātuves, saglabātas vienreiz visam, kas tās izmanto (pagaidām — Sūtīt uz tālruni). Paroles un slepenās atslēgas glabājas Windows akreditācijas datu pārvaldniekā. Savienojuma noņemšana šeit krātuvē neko neizdzēš.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Mākoņkrātuve vēl nav pievienota.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Pievienot mākoņkrātuvi…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Rediģēt</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nosaukums (kā redzams šeit)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Pieteicies ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Vai noņemt “{0}”? Krātuvē nekas netiek izdzēsts; sūtīšana caur to (Sūtīt uz tālruni) apstāsies, līdz izvēlēsieties citu.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Atpakaļ uz Lasīšanu tālrunī</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Saglabāt</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Kur nonāk dokumenti</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf retranslators (bez maksas, nekas nav jāiestata)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Jūsu mākoņkrātuve</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Mākoņkrātuve vēl nav pievienota: pievienojiet to sadaļā Iestatījumi &gt; Mākoņkrātuve.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Tālruņu iesūtnes mape</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Mākoņkrātuve</value>
   </data>
 </root>

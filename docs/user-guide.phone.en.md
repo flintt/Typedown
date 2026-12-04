@@ -5,17 +5,27 @@ Typedown can send the Markdown document you are editing to your phone for readin
 ## Getting ready
 
 1. Install the **Typeleaf Markdown** app on the phone (Android 8.0 or later). Where to get it (Google Play, or the APK directly): https://typeleaf.uk/phone
-2. On the PC, open Typedown and choose **File → Export → Phone reading…**: a window shows a QR code.
+2. On the PC, open Typedown and choose **File → Export → Phone reading…**. With no phone added yet the window goes straight to **Add a phone** and shows a QR code (a small one below it only opens the app's download page; it is not for pairing). With phones added it lists them first; **Add a phone** shows the QR code.
 3. In the phone app choose **Scan pairing code** and scan the PC's QR code. When the phone says it is added and the PC's window shows that a phone was added, you are set.
 
-The QR code is the key to this PC's inbox: it hides after about a minute (**New code** shows it again) and works once, for 10 minutes. Do not take a screenshot of it or send it to anyone.
+The QR code is the key to this PC's inbox: it hides after about a minute (**Show a new QR code** shows another) and works once, for 10 minutes. Do not take a screenshot of it or send it to anyone. The QR code and the pairing code are shown one at a time, the link below switches; **Cancel** goes back to the list of phones.
 
 ### If the phone cannot scan the code
 
-- **Pairing code**: in the PC's **Phone reading…** window choose **Cannot scan? Use a pairing code**; the window shows 8 letters (such as `KQPM-TXRD`). On the phone choose **Enter pairing code** and type them (any case; the dash is optional). A pairing code works once, for 10 minutes; one wrong try spends it, and you get a new one on the PC. Keep the PC's window open while pairing.
+- **Pairing code**: in the PC's **Phone reading…** window choose **Cannot scan? Use a pairing code**; 8 letters (such as `KQPM-TXRD`) take the QR code's place (**Use the QR code instead** goes back). On the phone choose **Enter pairing code** and type them (any case; the dash is optional). A pairing code works once, for 10 minutes; one wrong try spends it, and you get a new one on the PC. Keep the PC's window open while pairing.
 - **Paste pairing text**: the QR code's text can also reach the phone some other way and be pasted with **Paste pairing text**.
 
-A PC can add several phones and a phone can add several PCs (up to 8 devices per inbox, the PC included).
+A PC can add several phones and a phone can add several PCs (up to 8 devices per inbox, the PC included). The pencil beside a phone in the list gives it a name (kept on this PC only).
+
+### Sending through your own cloud storage
+
+Instead of Typeleaf's relay you can use your own WebDAV (Nextcloud, a NAS, Jianguoyun, ...) or S3-compatible storage (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, ...):
+
+1. In **Settings → Cloud storage** choose **Add cloud storage…**, fill in a name, the address, the user name and password (S3: the endpoint, region and access key), **Test connection**, then **Save**. Passwords and keys are kept in Windows' credential locker; removing a connection there deletes nothing on the storage.
+2. In **Phone reading…** choose **Change…** at the top, pick that storage under **Where documents go**, give the folder for the phones' inbox (S3: the bucket too) - other credentials for the phones are recommended - and **Save and use**. With no storage added yet, **Add cloud storage…** opens the settings page, and **Back to Phone reading** continues once it is added.
+3. Adding a phone asks for a QR code passphrase first (6 characters or more), then **Show QR code**; the phone types the same passphrase after scanning.
+
+Some services limit requests (Jianguoyun's free accounts about 600 in 30 minutes) and answer 503 for a while beyond that. The PC looks for a new phone every 5 seconds, only while a QR code or pairing code is shown; told 503 it stops, says why at the top of the window, and a few minutes later it works again.
 
 ## Sending
 
@@ -49,7 +59,8 @@ A PC can add several phones and a phone can add several PCs (up to 8 devices per
 
 ## Troubleshooting
 
-- **The code is used or expired**: show a new QR code or get a new pairing code on the PC.
+- **The code is used or expired**: **Show a new QR code** or **Get a new code** on the PC.
+- **The storage refuses requests for now (503)**: most likely too many requests for the service's limit; try again in a few minutes.
 - **The phone says a PC has removed it**: show a QR code on that PC again and scan it.
 - **Nothing arrives**: pull the list down to check again; if still nothing, check that the PC said the document was sent and that this phone is still listed in the PC's **Phone reading…** window.
 - **The phone says some documents need an app update**: the PC used a newer format; update the phone app.

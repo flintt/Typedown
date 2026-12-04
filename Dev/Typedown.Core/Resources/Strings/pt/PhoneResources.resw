@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Fechar</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Novo código</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>No telemóvel, abra a aplicação de leitura e leia este código QR. Funciona uma única vez, durante 10 minutos, e desaparece ao fim de um minuto; não faça capturas de ecrã nem o partilhe.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>O código está oculto. Escolha Novo código para mostrar outro.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Ainda não há telemóveis.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Sem contacto há {0} dias: talvez reposto ou desinstalado. Remova-o se já não for usado.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Ainda não tem a aplicação no telemóvel? Leia este código com o telemóvel ou abra a página abaixo para obter o Typeleaf Markdown para Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>O servidor de retransmissão está em manutenção. Tente novamente mais tarde.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Alterar…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Enviar através do seu próprio armazenamento</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Envie através do seu próprio armazenamento WebDAV ou S3 em vez do servidor de retransmissão do Typeleaf. Os documentos são cifrados neste PC e guardados na pasta que escolher até todos os telemóveis os terem; os telemóveis leem-nos a partir daí. Nada passa pelos servidores do Typeleaf, e os únicos limites são os do seu armazenamento.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Palavra-passe</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Pasta</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Os telemóveis adicionados até agora terão de ser adicionados novamente após esta alteração. Escolha «Guardar e usar» novamente para continuar.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Usar antes o servidor de retransmissão do Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>O armazenamento não aceitou o nome de utilizador e a palavra-passe (ou a chave de acesso e o segredo).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>«Recomeçar» cria uma nova caixa de entrada na mesma pasta, com uma nova chave; depois, cada telemóvel terá de ser adicionado novamente.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Escolha «Recomeçar» novamente para confirmar: depois, cada telemóvel terá de ser adicionado novamente.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Usar o meu próprio armazenamento…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Adicionar um telemóvel</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Usar antes o código QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>O código QR está oculto: só é mostrado durante um minuto de cada vez.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Mostrar um novo código QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>O código QR contém as credenciais do seu armazenamento, por isso é bloqueado com uma frase-passe: escolha-a aqui e escreva-a no telemóvel depois de ler o código.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ainda não tem a aplicação no telemóvel? Obtenha o Typeleaf Markdown para Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Este código pequeno só abre a página de transferência; não adiciona o telemóvel.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Mudar o nome</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Obter um novo código</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>O armazenamento está a recusar pedidos por agora ({0}), muito provavelmente por terem sido demasiados: alguns serviços, como o Jianguoyun, limitam os pedidos por conta. Tente novamente dentro de {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Os seus armazenamentos WebDAV e S3, guardados uma vez para tudo o que os usa (por agora, Enviar para o telemóvel). As palavras-passe e chaves secretas ficam no cofre de credenciais do Windows. Remover aqui uma ligação não apaga nada no armazenamento.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Ainda não adicionou armazenamento na nuvem.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Adicionar armazenamento na nuvem…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nome (como aparece aqui)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Sessão iniciada ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Remover “{0}”? Nada é apagado no armazenamento; o envio através dele (Enviar para o telemóvel) para até escolher outro.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Voltar a Leitura no telemóvel</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Para onde vão os documentos</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>O retransmissor da Typeleaf (grátis, nada a configurar)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>O seu armazenamento na nuvem</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Ainda não adicionou armazenamento na nuvem: adicione um em Definições &gt; Armazenamento na nuvem.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Pasta da caixa de entrada dos telemóveis</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Armazenamento na nuvem</value>
   </data>
 </root>

@@ -1,0 +1,284 @@
+using System;
+using System.Linq;
+using System.Net.Http;
+using System.Threading.Tasks;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Controls;
+using Typedown.Core.Controls;
+using Typedown.Core.Services;
+using Typedown.Core.Utilities;
+using Typedown.Core.ViewModels;
+using Typedown.Storage;
+
+namespace Typedown.Core.Pages.SettingPages
+{
+    /// <summary>
+    /// Settings > Cloud storage (the user, 2026-12-04: "云端存储应该是独立的…设置页面里面提供一个独立入口"): the saved
+    /// WebDAV and S3 connections - docs/remote-storage-design.md §1's "存储连接": where the service is and as whom, the
+    /// secret in the credential locker - each with a name; Add, Edit (Test connection there), Remove (the files on the
+    /// storage are kept). What uses one picks it where it is used and keeps its own location under it (Send to phone: the
+    /// inbox's folder, or bucket and prefix), so one connection serves several.
+    /// </summary>
+    [Locale("CloudStorage.Title")]
+    public sealed partial class CloudStoragePage : Page
+    {
+        /// <summary>Set by what sent the reader here to add a connection (Send to phone's "Add cloud storage…"): the
+        /// page offers a way back, which runs it (after going back to the editor).</summary>
+        public static (string Text, Action Back)? ReturnTo { get; set; }
+
+        private static string P(string key) => Locale.GetString(key, Locale.ResourceSource.PhoneResources) ?? key;
+
+        public AppViewModel ViewModel => DataContext as AppViewModel;
+
+        public CloudStoragePage()
+        {
+            InitializeComponent();
+            Loaded += (_, _) => { StorageConnectionStore.Changed += OnChanged; Fill(); };
+            Unloaded += (_, _) => StorageConnectionStore.Changed -= OnChanged;
+        }
+
+        private void OnChanged() => DispatcherQueue.TryEnqueue(Fill);
+
+        private static Border Card(UIElement child)
+        {
+            var card = new Border { Padding = new Thickness(16, 12, 16, 12), CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(1), Child = child };
+            if (Application.Current.Resources.TryGetValue("CardBackgroundFillColorDefaultBrush", out var bg) && bg is Microsoft.UI.Xaml.Media.Brush b) card.Background = b;
+            if (Application.Current.Resources.TryGetValue("CardStrokeColorDefaultBrush", out var st) && st is Microsoft.UI.Xaml.Media.Brush s) card.BorderBrush = s;
+            return card;
+        }
+
+        private void Fill()
+        {
+            Root.Children.Clear();
+            Root.Children.Add(new TextBlock { Text = P("cloudIntro"), TextWrapping = TextWrapping.Wrap, Opacity = 0.8 });
+            if (ReturnTo is { } back)
+            {
+                var button = new Button { Content = back.Text };
+                AutomationProperties.SetAutomationId(button, "CloudStorageBack");
+                button.Click += (_, _) =>
+                {
+                    ReturnTo = null;
+                    ViewModel?.NavigateCommand.Execute("Main");
+                    back.Back();
+                };
+                Root.Children.Add(button);
+            }
+            var all = StorageConnectionStore.All();
+            if (all.Count == 0)
+            {
+                var empty = new TextBlock { Text = P("cloudEmpty"), Opacity = 0.7 };
+                AutomationProperties.SetAutomationId(empty, "CloudStorageEmpty");
+                Root.Children.Add(empty);
+            }
+            foreach (var entry in all.OrderBy(e => e.Shown, StringComparer.CurrentCultureIgnoreCase))
+            {
+                var grid = new Grid { ColumnSpacing = 8 };
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                var icon = new FontIcon { Glyph = "", FontSize = 20, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
+                grid.Children.Add(icon);
+                var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+                var name = new TextBlock { Text = entry.Shown, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+                AutomationProperties.SetAutomationId(name, "CloudStorageRow-" + entry.Id);
+                text.Children.Add(name);
+                text.Children.Add(new TextBlock { Text = (entry.Connection.Kind == StorageKind.WebDav ? "WebDAV · " : "S3 · ") + entry.Connection.Url + (entry.Connection.User.Length > 0 ? " · " + entry.Connection.User : ""), Opacity = 0.7, TextWrapping = TextWrapping.Wrap, FontSize = 12 });
+                Grid.SetColumn(text, 1);
+                grid.Children.Add(text);
+                var edit = new Button { Content = P("cloudEdit"), VerticalAlignment = VerticalAlignment.Center };
+                AutomationProperties.SetAutomationId(edit, "CloudStorageEdit-" + entry.Id);
+                edit.Click += async (_, _) => await CloudStorageEditor.EditAsync(XamlRoot, entry.Id);
+                Grid.SetColumn(edit, 2);
+                grid.Children.Add(edit);
+                var remove = new Button { Content = P("remove"), VerticalAlignment = VerticalAlignment.Center };
+                AutomationProperties.SetAutomationId(remove, "CloudStorageRemove-" + entry.Id);
+                remove.Click += async (_, _) => await RemoveAsync(entry);
+                Grid.SetColumn(remove, 3);
+                grid.Children.Add(remove);
+                Root.Children.Add(Card(grid));
+            }
+            var add = new Button { Content = P("cloudAdd") };
+            if (Application.Current.Resources.TryGetValue("AccentButtonStyle", out var accent) && accent is Style accentStyle) add.Style = accentStyle;
+            AutomationProperties.SetAutomationId(add, "CloudStorageAdd");
+            add.Click += async (_, _) => await CloudStorageEditor.EditAsync(XamlRoot, null);
+            Root.Children.Add(add);
+        }
+
+        private async Task RemoveAsync(StorageConnectionStore.Entry entry)
+        {
+            var dialog = AppContentDialog.Create(P("remove"), string.Format(P("cloudRemoveAsk"), entry.Shown), P("cancel"), P("remove"));
+            dialog.DefaultButton = ContentDialogButton.Close;
+            if (await dialog.ShowAsync(XamlRoot) != ContentDialogResult.Primary) return;
+            try { StorageConnectionStore.Remove(entry.Id); }
+            catch (Exception ex) { Log.WriteLocal("CloudStorage", "removing a connection: " + ex.Message); }
+        }
+    }
+
+    /// <summary>
+    /// A connection added or changed: a name, WebDAV or S3, the address (S3: the endpoint, its region and addressing), the
+    /// user name or access key and the password or secret key. Test connection signs in without writing anything
+    /// (StorageClient.TestAccount); Save tests first and says what failed - a second Save keeps it all the same (set up
+    /// offline, say). The folder, or the bucket and prefix, is chosen where the connection is used (a location).
+    /// </summary>
+    public static class CloudStorageEditor
+    {
+        private static readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(30) };
+        private static string P(string key) => Locale.GetString(key, Locale.ResourceSource.PhoneResources) ?? key;
+
+        /// <summary>The editor open now's secret box (a password box takes no automation value: the test host's hook sets it).</summary>
+        public static PasswordBox OpenSecretBox { get; private set; }
+        /// <summary>What the editor said last, as a kind (connected, Unauthorized, ...): the cases read it in any language.</summary>
+        public static string LastResult { get; private set; }
+        /// <summary>The editor open now, closed by the test host's hook as its Close button does.</summary>
+        public static AppContentDialog OpenDialog { get; private set; }
+
+        /// <returns>The id saved, or null.</returns>
+        public static async Task<string> EditAsync(XamlRoot root, string id)
+        {
+            StorageConnectionStore.Entry current = null;
+            if (id != null)
+            {
+                try { current = StorageConnectionStore.Get(id); }
+                catch (Exception ex) { Log.WriteLocal("CloudStorage", "reading a connection: " + ex.Message); }
+            }
+            var c = current?.Connection ?? new StorageConnection { Kind = StorageKind.WebDav };
+
+            TextBox Field(string header, string automationId, string text, string placeholder = null)
+            {
+                var box = new TextBox { Header = header, Text = text ?? "", PlaceholderText = placeholder ?? "" };
+                AutomationProperties.SetAutomationId(box, automationId);
+                AutomationProperties.SetName(box, header);
+                return box;
+            }
+            var panel = new StackPanel { Spacing = 8 };
+            var name = Field(P("cloudName"), "CloudStorageName", current?.Name);
+            var webdav = new RadioButton { Content = P("storageKindWebDav"), GroupName = "cloud-storage-kind", IsChecked = c.Kind == StorageKind.WebDav };
+            var s3 = new RadioButton { Content = P("storageKindS3"), GroupName = "cloud-storage-kind", IsChecked = c.Kind == StorageKind.S3 };
+            AutomationProperties.SetAutomationId(webdav, "PhoneStorageWebDav");
+            AutomationProperties.SetAutomationId(s3, "PhoneStorageS3");
+            var url = Field(P("storageUrl"), "PhoneStorageUrl", c.Url, "https://");
+            var region = Field(P("storageRegion"), "PhoneStorageRegion", c.Region);
+            var pathStyle = new CheckBox { Content = P("storagePathStyle"), IsChecked = c.PathStyle };
+            AutomationProperties.SetAutomationId(pathStyle, "PhoneStoragePathStyle");
+            var user = Field(P("storageUser"), "PhoneStorageUser", c.User);
+            var secret = new PasswordBox { Header = P("storagePassword"), Password = c.Secret ?? "" };
+            AutomationProperties.SetAutomationId(secret, "PhoneStorageSecret");
+            AutomationProperties.SetName(secret, P("storagePassword"));
+            foreach (var e in new UIElement[] { name, webdav, s3, url, region, pathStyle, user, secret }) panel.Children.Add(e);
+            void Follow()
+            {
+                var isS3 = s3.IsChecked == true;
+                url.Header = isS3 ? P("storageEndpoint") : P("storageUrl");
+                user.Header = isS3 ? P("storageAccessKey") : P("storageUser");
+                secret.Header = isS3 ? P("storageSecretKey") : P("storagePassword");
+                region.Visibility = pathStyle.Visibility = isS3 ? Visibility.Visible : Visibility.Collapsed;
+            }
+            webdav.Checked += (_, _) => Follow();
+            s3.Checked += (_, _) => Follow();
+            Follow();
+            var test = new Button { Content = P("storageTest") };
+            AutomationProperties.SetAutomationId(test, "PhoneStorageTest");
+            var result = new TextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+            AutomationProperties.SetAutomationId(result, "PhoneStorageResult");
+            panel.Children.Add(test);
+            panel.Children.Add(result);
+            var scroll = new ScrollViewer { Content = panel, Padding = new Thickness(0, 0, 14, 0) };
+            void Fit() { if (scroll.XamlRoot is { } r) scroll.MaxHeight = Math.Max(220, r.Size.Height - 180); }
+            void OnRootChanged(XamlRoot sender, XamlRootChangedEventArgs e) => Fit();
+            scroll.Loaded += (_, _) => { Fit(); if (scroll.XamlRoot is { } r) r.Changed += OnRootChanged; };
+            scroll.Unloaded += (_, _) => { if (scroll.XamlRoot is { } r) r.Changed -= OnRootChanged; };
+
+            StorageConnection Read() => new StorageConnection
+            {
+                Kind = s3.IsChecked == true ? StorageKind.S3 : StorageKind.WebDav, Url = url.Text, User = user.Text, Secret = secret.Password,
+                Region = s3.IsChecked == true ? region.Text : "", PathStyle = s3.IsChecked == true && pathStyle.IsChecked == true,
+                // What an older entry had (Send to phone saved its inbox's folder with the connection): kept as it was.
+                Folder = c.Folder, Bucket = c.Bucket,
+            }.Normalized();
+            void Say(string text, bool ok, string kind)
+            {
+                LastResult = kind;
+                result.Text = text;
+                if (ok) result.ClearValue(TextBlock.ForegroundProperty);
+                else if (Application.Current.Resources.TryGetValue("SystemFillColorCriticalBrush", out var brush) && brush is Microsoft.UI.Xaml.Media.Brush b) result.Foreground = b;
+                result.StartBringIntoView(new BringIntoViewOptions { AnimationDesired = false });
+            }
+            async Task<bool> Tested(StorageConnection connection)
+            {
+                if (connection.Url.Length == 0 || connection.User.Length == 0 || connection.Secret.Length == 0)
+                {
+                    Say(P("storageMissing"), false, "missing");
+                    return false;
+                }
+                Say(P("storageTesting"), true, "testing");
+                try
+                {
+                    var took = await StorageClient.TestAccount(http, connection);
+                    Say(string.Format(P("cloudAccountOk"), (int)took.TotalMilliseconds), true, "connected");
+                    return true;
+                }
+                catch (Exception ex) when (ex is StorageException or InvalidOperationException or UriFormatException)
+                {
+                    Log.WriteLocal("CloudStorage", "test: " + ex.Message);
+                    Say(ex is StorageException se ? Explain(se) : P("storageBadAddress"), false, ex is StorageException k ? k.Kind.ToString() : "BadAddress");
+                    return false;
+                }
+            }
+            test.Click += async (_, _) => { test.IsEnabled = false; try { await Tested(Read()); } finally { test.IsEnabled = true; } };
+
+            var dialog = AppContentDialog.Create(P("cloudEditTitle"), scroll, P("cancel"), P("cloudSave"));
+            dialog.DefaultButton = ContentDialogButton.Primary;
+            dialog.Loaded += (_, _) => { if (dialog.PrimaryButton is { } save) AutomationProperties.SetAutomationId(save, "CloudStorageSave"); };
+            string saved = null;
+            string failedOnce = null;
+            dialog.PrimaryButtonClick += async (_, e) =>
+            {
+                e.Cancel = true;
+                dialog.IsPrimaryButtonEnabled = false;
+                try
+                {
+                    var connection = Read();
+                    var key = connection.ToJson().ToJsonString() + "\n" + connection.Secret.Length;
+                    if (!await Tested(connection) && failedOnce != key)
+                    {
+                        // Said why; Save again keeps it all the same.
+                        failedOnce = key;
+                        return;
+                    }
+                    var shownName = name.Text.Trim();
+                    saved = StorageConnectionStore.Save(current?.Id, shownName, connection);
+                    dialog.Hide();
+                }
+                catch (Exception ex)
+                {
+                    Log.WriteLocal("CloudStorage", "saving a connection: " + ex);
+                    Say(ex.Message, false, "error");
+                }
+                finally { dialog.IsPrimaryButtonEnabled = true; }
+            };
+            OpenSecretBox = secret;
+            OpenDialog = dialog;
+            try { await dialog.ShowAsync(root); }
+            finally { OpenSecretBox = null; OpenDialog = null; }
+            return saved;
+        }
+
+        /// <summary>What a storage's failure means for the reader (shared with Send to phone's dialogs).</summary>
+        public static string Explain(StorageException e) => e.Kind switch
+        {
+            StorageError.Unauthorized => P("storageUnauthorized"),
+            StorageError.Forbidden => P("storageForbidden"),
+            StorageError.NotFound => P("storageNotFound"),
+            StorageError.Unreachable => P("storageUnreachable"),
+            StorageError.Tls => P("storageTls"),
+            StorageError.InsecureAddress => P("storageInsecure"),
+            StorageError.BadAddress => P("storageBadAddress"),
+            StorageError.WrongRegion => string.Format(P("storageWrongRegion"), e.Detail ?? "?"),
+            // 503 or 429: most likely the service's limit on requests (Jianguoyun's free accounts, 2026-12-04).
+            StorageError.Busy => string.Format(P("storageBusy"), e.Status, Math.Max(1, (int)Math.Ceiling((e.RetryAfter ?? StorageClient.DefaultBackOff).TotalMinutes))),
+            _ => string.Format(P("storageError"), e.Message),
+        };
+    }
+}

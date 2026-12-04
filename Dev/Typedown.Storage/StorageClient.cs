@@ -75,6 +75,23 @@ public sealed record StorageConnection
     };
 }
 
+/// <summary>
+/// A place under a saved connection (docs/remote-storage-design.md §1, §9 "StorageLocation"): the connection's id, and
+/// under it a folder (WebDAV) or a bucket and prefix (S3). One connection serves several locations (Send to phone's inbox
+/// now; the side bar's remote folders later). The connection itself holds where the service is and as whom.
+/// </summary>
+public sealed record StorageLocation(string ConnectionId, string Bucket, string Folder)
+{
+    /// <summary>The connection with this location's bucket and folder: what a <see cref="StorageClient"/> is made from.</summary>
+    public StorageConnection On(StorageConnection connection) =>
+        (connection with { Bucket = connection.Kind == StorageKind.S3 ? (Bucket ?? "").Trim() : "", Folder = StorageConnection.NormalizeFolder(Folder) }).Normalized();
+
+    public JsonObject ToJson() => new() { ["connection"] = ConnectionId, ["bucket"] = Bucket ?? "", ["folder"] = StorageConnection.NormalizeFolder(Folder) };
+
+    public static StorageLocation? FromJson(JsonNode? node) => node is JsonObject o && (string?)o["connection"] is { Length: > 0 } id
+        ? new StorageLocation(id, (string?)o["bucket"] ?? "", (string?)o["folder"] ?? "") : null;
+}
+
 /// <summary>An entry of a folder: a file with its size and time, or a folder.</summary>
 public sealed record StorageEntry(string Name, long Size, DateTimeOffset? Modified, bool IsFolder);
 
@@ -97,12 +114,18 @@ public enum StorageError
     WrongRegion,
     /// <summary>The server answered something this client cannot use (not WebDAV, a login page, an error of its own).</summary>
     Unexpected,
+    /// <summary>The server refuses requests for now (503, 429): most likely too many of them - Jianguoyun allows a free
+    /// account about 600 in 30 minutes and answers 503 beyond (2026-12-04). <see cref="StorageException.RetryAfter"/> says
+    /// how long; no request goes to that server before then (<see cref="StorageClient"/>'s back-off).</summary>
+    Busy,
 }
 
-public sealed class StorageException(StorageError kind, string message, int status = 0, string? detail = null, Exception? inner = null)
-    : Exception(message, inner)
+public sealed class StorageException(StorageError kind, string message, int status = 0, string? detail = null, Exception? inner = null,
+    TimeSpan? retryAfter = null) : Exception(message, inner)
 {
     public StorageError Kind { get; } = kind;
+    /// <summary><see cref="StorageError.Busy"/>: how long until the server is asked again.</summary>
+    public TimeSpan? RetryAfter { get; } = retryAfter;
     /// <summary>The HTTP status, 0 when there was no answer.</summary>
     public int Status { get; } = status;
     /// <summary>The server's own code or the region it named, when it gave one.</summary>
@@ -155,6 +178,9 @@ public abstract class StorageClient
     /// <summary>Makes the folder and those above it, up to the root (WebDAV MKCOL; nothing on S3); true if one was made.</summary>
     public abstract Task<bool> CreateFolder(string folder, CancellationToken ct = default);
 
+    /// <summary>The folder made only if it is not there (WebDAV: one PROPFIND when it is); true if one was made.</summary>
+    public virtual Task<bool> EnsureFolder(string folder, CancellationToken ct = default) => CreateFolder(folder, ct);
+
     /// <summary>
     /// The connection tried as it will be used: the root made if it is not there, a small file written, read back,
     /// listed and deleted. Throws a <see cref="StorageException"/> saying what failed.
@@ -162,7 +188,9 @@ public abstract class StorageClient
     public async Task<StorageTestResult> Test(CancellationToken ct = default)
     {
         var clock = System.Diagnostics.Stopwatch.StartNew();
-        var created = await CreateFolder("", ct);
+        // Made only when it is not there: a test run again (and again) asks once whether it is (2026-12-04: a WebDAV with
+        // a request limit saw MKCOL for every level of the folder at each test).
+        var created = await EnsureFolder("", ct);
         var name = "tlm-test-" + Guid.NewGuid().ToString("N")[..12] + ".tmp";
         var probe = System.Text.Encoding.UTF8.GetBytes("typeleaf storage test " + DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
         await Put(name, probe, ct);
@@ -182,8 +210,73 @@ public abstract class StorageClient
         return new StorageTestResult(clock.Elapsed, created);
     }
 
-    /// <summary>A request sent, network failures told as <see cref="StorageException"/>s.</summary>
+    /// <summary>How long a server that said 503 or 429 without a Retry-After is left alone.</summary>
+    public static readonly TimeSpan DefaultBackOff = TimeSpan.FromSeconds(60);
+
+    // Per server (scheme, host and port): until when it is not asked again, and what it said. Shared by every client of
+    // the process - the dialog's watcher, a send, the clean-up - so one refusal stops them all, not only the one that met it.
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (DateTimeOffset Until, int Status)> backOff = new();
+
+    static string ServerOf(Uri? uri) => uri == null ? "" : uri.GetLeftPart(UriPartial.Authority).ToLowerInvariant();
+
+    /// <summary>The time left before this connection's server is asked again (zero when it may be now).</summary>
+    public TimeSpan BackOffLeft(DateTimeOffset? now = null) =>
+        backOff.TryGetValue(ServerOf(Uri.TryCreate(Connection.Url, UriKind.Absolute, out var u) ? u : null), out var b) && b.Until > (now ?? DateTimeOffset.UtcNow)
+            ? b.Until - (now ?? DateTimeOffset.UtcNow) : TimeSpan.Zero;
+
+    /// <summary>Forgets every server's back-off (the tests).</summary>
+    public static void ClearBackOff() => backOff.Clear();
+
+    /// <summary>The wait a 503 or 429 asks for: its Retry-After (seconds or a date), else <see cref="DefaultBackOff"/>;
+    /// at least 5 seconds and at most an hour.</summary>
+    public static TimeSpan RetryAfterOf(HttpResponseMessage response, DateTimeOffset now)
+    {
+        var wait = response.Headers.RetryAfter is { } r
+            ? r.Delta ?? (r.Date is { } date ? date - now : DefaultBackOff)
+            : DefaultBackOff;
+        return wait < TimeSpan.FromSeconds(5) ? TimeSpan.FromSeconds(5) : wait > TimeSpan.FromHours(1) ? TimeSpan.FromHours(1) : wait;
+    }
+
+    /// <summary>
+    /// The connection alone, before any location is chosen (Settings > Cloud storage's Test connection): signed in at the
+    /// service - WebDAV a PROPFIND (depth 0) of its address, S3 the list of buckets. Nothing is written. An S3 key limited
+    /// to one bucket may not list them (403 AccessDenied): signed in all the same; its bucket is tested where it is used.
+    /// </summary>
+    public static async Task<TimeSpan> TestAccount(HttpClient http, StorageConnection connection, CancellationToken ct = default)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var c = connection.Normalized();
+        if (c.Kind == StorageKind.WebDav) await new WebDavClient(http, c with { Folder = "" }).EnsureFolderExists("", ct);
+        else await new S3Client(http, c with { Bucket = "", Folder = "" }).ListBuckets(ct);
+        return clock.Elapsed;
+    }
+
+    /// <summary>A request sent, network failures told as <see cref="StorageException"/>s. A server that said 503 or 429 is
+    /// not asked again before the time it gave (or a minute): until then every request fails at once as
+    /// <see cref="StorageError.Busy"/>, without going out.</summary>
     protected async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        var server = ServerOf(request.RequestUri);
+        var now = DateTimeOffset.UtcNow;
+        if (backOff.TryGetValue(server, out var held) && held.Until > now)
+        {
+            throw new StorageException(StorageError.Busy, $"{server} refused requests ({held.Status}); not asked again for {(int)(held.Until - now).TotalSeconds} s",
+                held.Status, null, null, held.Until - now);
+        }
+        var response = await SendOnceAsync(request, ct);
+        if ((int)response.StatusCode is 503 or 429)
+        {
+            var wait = RetryAfterOf(response, now);
+            var status = (int)response.StatusCode;
+            backOff[server] = (now + wait, status);
+            response.Dispose();
+            throw new StorageException(StorageError.Busy, $"{request.Method} {Uri.UnescapeDataString(request.RequestUri?.AbsolutePath ?? "")}: {status}, asked to wait {(int)wait.TotalSeconds} s",
+                status, null, null, wait);
+        }
+        return response;
+    }
+
+    async Task<HttpResponseMessage> SendOnceAsync(HttpRequestMessage request, CancellationToken ct)
     {
         try { return await Http.SendAsync(request, HttpCompletionOption.ResponseContentRead, ct); }
         catch (HttpRequestException ex) when (Find<AuthenticationException>(ex) != null)

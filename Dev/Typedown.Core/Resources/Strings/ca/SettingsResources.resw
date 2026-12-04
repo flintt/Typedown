@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Llegiu documents al telèfon a través d'un servidor intermediari: Fitxer &gt; Exporta &gt; Envia al telèfon, els menús de la pestanya i del fitxer i la barra d'estat. Desactivat: tot amagat i no s'envia res al servidor intermediari.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Emmagatzematge al núvol</value>
+  </data>
 </root>

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Vala</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Ikhodi entsha</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Kulungile</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Efonini, vula i-app yokufunda bese uskena le khodi. Isebenza kanye, imizuzu eyi-10, bese iyafihlwa ngemuva komzuzu; ungayithathi isithombe-skrini noma uyabelane ngayo.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Ikhodi ifihliwe. Khetha Ikhodi entsha ukuze ubonise enye.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Awekho amafoni okwamanje.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Ayibonwanga izinsuku ezingu-{0}: mhlawumbe isethwe kabusha noma i-app ikhishiwe. Yisuse uma ingasasetshenziswa.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Ayikho i-app efonini okwamanje? Skena le khodi ngefoni yakho, noma uvule ikhasi elingezansi, ukuze uthole i-Typeleaf Markdown ye-Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Iseva edlulisayo isalungiswa. Sicela uzame futhi emuva kwesikhathi.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Shintsha…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Thumela ngesitoreji sakho</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Thumela ngesitoreji sakho se-WebDAV noma se-S3 esikhundleni seseva edlulisayo ye-Typeleaf. Amadokhumenti abethelwa kule PC futhi agcinwa kufolda oyikhethayo kuze kube yilapho yonke ifoni isiwatholile; amafoni awafunda khona. Akukho okudlula kumaseva e-Typeleaf, futhi ayikho imikhawulo ngaphandle kweyesitoreji sakho.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Iphasiwedi</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Ifolda</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Ibhakede (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Amafoni afakwe kuze kube manje kumele afakwe kabusha ngemuva kwalolu shintsho. Khetha u-Londoloza futhi usebenzise futhi ukuze uqhubeke.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Sebenzisa iseva edlulisayo ye-Typeleaf esikhundleni salokho</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Isitoreji asilamukelanga igama lomsebenzisi nephasiwedi (noma ukhiye wokufinyelela nemfihlo).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Qala kabusha kwenza ibhokisi lokungenayo elisha kufolda efanayo, elinokhiye omusha; bese yonke ifoni kumele ifakwe kabusha.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Khetha u-Qala kabusha futhi ukuze uqinisekise: bese yonke ifoni kumele ifakwe kabusha.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Sebenzisa isitoreji sami…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Engeza ifoni</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Sebenzisa ikhodi ye-QR esikhundleni salokho</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Ikhodi ye-QR ifihliwe: iboniswa umzuzu owodwa kuphela ngesikhathi.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Bonisa ikhodi entsha ye-QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Ikhodi ye-QR iqukethe imininingwane yokungena yesitoreji sakho, ngakho ikhiywa ngomusho wokungena: khetha owodwa lapha, bese uwuthayipha efonini ngemva kokuskena.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ayikho i-app efonini okwamanje? Thola i-Typeleaf Markdown ye-Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Le khodi encane ivula ikhasi lokulanda kuphela; ayiyengezi ifoni.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Qamba kabusha</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Thola ikhodi entsha</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Isitoreji sakho senqaba izicelo okwamanje ({0}), cishe ngoba bezibe ziningi kakhulu: ezinye izinsizakalo, njenge-Jianguoyun, zikhawulela inani lezicelo ze-akhawunti ngayinye. Zama futhi emizuzwini engu-{1}.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Izitoreji zakho ze-WebDAV ne-S3, zilondolozwe kanye kukho konke okuzisebenzisayo (okwamanje Thumela efonini). Amagama ayimfihlo nokhiye abayimfihlo bagcinwa kumphathi wemininingwane yokungena we-Windows. Ukususa uxhumano lapha akususi lutho esitorejini.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Asikakengezwa isitoreji samafu.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Engeza isitoreji samafu…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Hlela</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Igama (njengoba liboniswa lapha)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Ungene ngemvume ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Susa “{0}”? Akukho okususwayo esitorejini; ukuthumela ngakho (Thumela efonini) kuyama kuze kukhethwe esinye.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Buyela ekufundeni efonini</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Londoloza</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Amadokhumenti aya kuphi</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>I-relay ye-Typeleaf (mahhala, akukho okusethwayo)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Isitoreji sakho samafu</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Asikakengezwa isitoreji samafu: engeza esisodwa ku-Izilungiselelo &gt; Isitoreji samafu.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Ifolda yebhokisi lokungenayo lamafoni</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Isitoreji samafu</value>
   </data>
 </root>

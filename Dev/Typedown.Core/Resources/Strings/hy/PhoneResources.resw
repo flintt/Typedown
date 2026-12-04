@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Փակել</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Նոր կոդ</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Լավ</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Հեռախոսում բացեք ընթերցիչը և սկանավորեք այս կոդը։ Այն գործում է մեկ անգամ, 10 րոպե, և մեկ րոպե անց թաքնվում է․ մի՛ արեք դրա սքրինշոթը և մի՛ կիսվեք այն։</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Կոդը թաքցված է։ Ընտրեք «Նոր կոդ»՝ նորից կոդ ցուցադրելու համար։</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Հեռախոսներ դեռ չկան։</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Չի երևացել {0} օր․ հնարավոր է՝ վերակայվել կամ ապատեղադրվել է։ Հեռացրեք այն, եթե այլևս չի օգտագործվում։</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Հեռախոսի հավելվածը դեռ չունե՞ք։ Սկանավորեք այս կոդը հեռախոսով կամ բացեք ստորև նշված էջը՝ Android-ի համար Typeleaf Markdown-ը ստանալու համար։</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Միջնորդ սերվերում տեխնիկական աշխատանքներ են ընթանում։ Խնդրում ենք փորձել ավելի ուշ։</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Փոխել…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Ուղարկել ձեր սեփական պահոցի միջոցով</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Ուղարկեք ձեր սեփական WebDAV կամ S3 պահոցի միջոցով՝ Typeleaf-ի միջնորդ սերվերի փոխարեն։ Փաստաթղթերը գաղտնագրվում են այս համակարգչում և պահվում ձեր ընտրած թղթապանակում, մինչև բոլոր հեռախոսները ստանան դրանք․ հեռախոսները դրանք կարդում են այնտեղից։ Ոչինչ չի անցնում Typeleaf-ի սերվերներով, և սահմանափակումները միայն ձեր պահոցինն են։</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Գաղտնաբառ</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Թղթապանակ</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Բաքեթ</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Այս փոփոխությունից հետո մինչ այժմ ավելացված հեռախոսները պետք է նորից ավելացվեն։ Շարունակելու համար նորից ընտրեք «Պահպանել և օգտագործել»։</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Փոխարենը օգտագործել Typeleaf-ի միջնորդ սերվերը</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Պահոցը չընդունեց օգտանունը և գաղտնաբառը (կամ մուտքի բանալին և գաղտնի բանալին)։</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>«Սկսել նորից»-ը նույն թղթապանակում նոր փոստարկղ է ստեղծում՝ նոր բանալիով․ դրանից հետո բոլոր հեռախոսները պետք է նորից ավելացվեն։</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Հաստատելու համար նորից ընտրեք «Սկսել նորից»․ դրանից հետո բոլոր հեռախոսները պետք է նորից ավելացվեն։</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Օգտագործել իմ սեփական պահոցը…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Ավելացնել հեռախոս</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Փոխարենը օգտագործել QR կոդը</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR կոդը թաքցված է․ այն ցուցադրվում է միայն մեկ րոպե։</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Ցույց տալ նոր QR կոդ</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR կոդը պարունակում է ձեր պահոցի մուտքի տվյալները, ուստի կողպվում է գաղտնափրազով․ ընտրեք այն այստեղ և սկանավորելուց հետո մուտքագրեք հեռախոսում։</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Հեռախոսում դեռ հավելված չկա՞։ Ստացեք Typeleaf Markdown-ը Android-ի համար․</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Այս փոքր կոդը միայն բացում է ներբեռնման էջը, հեռախոսը չի ավելացնում։</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Վերանվանել</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Ստանալ նոր կոդ</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Պահոցը հիմա մերժում է հարցումները ({0}), ամենայն հավանականությամբ՝ չափազանց շատ լինելու պատճառով․ որոշ ծառայություններ, օրինակ՝ Jianguoyun-ը, սահմանափակում են հաշվի հարցումների քանակը։ Փորձեք կրկին {1} րոպեից։</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Ձեր WebDAV և S3 պահոցները՝ պահված մեկ անգամ այն ամենի համար, ինչ օգտագործում է դրանք (առայժմ՝ Ուղարկել հեռախոսին)։ Գաղտնաբառերն ու գաղտնի բանալիները պահվում են Windows-ի հավատարմագրերի կառավարիչում։ Կապն այստեղ հեռացնելը պահոցում ոչինչ չի ջնջում։</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Ամպային պահոց դեռ չի ավելացվել։</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Ավելացնել ամպային պահոց…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Խմբագրել</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Անուն (ինչպես ցուցադրվում է այստեղ)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Մուտք է գործված ({0} մվ)։</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Հեռացնե՞լ «{0}»-ը։ Պահոցում ոչինչ չի ջնջվում, դրանով ուղարկելը (Ուղարկել հեռախոսին) կդադարի, մինչև այլ բան ընտրեք։</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Վերադառնալ Հեռախոսով կարդալուն</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Պահել</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Ուր են գնում փաստաթղթերը</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf-ի ռելեն (անվճար, կարգավորում պետք չէ)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Ձեր ամպային պահոցը</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Ամպային պահոց դեռ չի ավելացվել. ավելացրեք Կարգավորումներ &gt; Ամպային պահոց բաժնում։</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Հեռախոսների մուտքի արկղի թղթապանակ</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Ամպային պահոց</value>
   </data>
 </root>

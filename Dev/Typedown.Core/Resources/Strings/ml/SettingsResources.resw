@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>ഒരു റിലേ വഴി ഫോണിൽ ഡോക്യുമെന്റുകൾ വായിക്കുക: ഫയല് &gt; കയറ്റുമതി &gt; ഫോണിലേക്ക് അയയ്ക്കുക, ടാബ്, ഫയൽ മെനുകൾ, സ്റ്റാറ്റസ് ബാർ. ഓഫ്: എല്ലാം മറയ്ക്കുന്നു, റിലേയിലേക്ക് ഒന്നും അയയ്ക്കില്ല.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ക്ലൗഡ് സംഭരണം</value>
+  </data>
 </root>

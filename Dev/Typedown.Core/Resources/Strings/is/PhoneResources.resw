@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Loka</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nýr kóði</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Í lagi</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Opnaðu lesforritið í símanum og skannaðu þennan kóða. Hann virkar einu sinni, í 10 mínútur, og hverfur eftir mínútu; ekki taka skjámynd af honum eða deila honum.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kóðinn er falinn. Veldu Nýr kóði til að birta nýjan.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Engir símar enn.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Hefur ekki sést í {0} daga: hefur kannski verið endurstilltur eða forritið fjarlægt. Fjarlægðu hann ef hann er ekki lengur í notkun.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Ertu ekki með símaforritið? Skannaðu þennan kóða með símanum eða opnaðu síðuna hér fyrir neðan til að fá Typeleaf Markdown fyrir Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Unnið er að viðhaldi á milliþjóninum. Reyndu aftur síðar.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Breyta…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Senda í gegnum eigin geymslu</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Sendu í gegnum þína eigin WebDAV- eða S3-geymslu í stað milliþjóns Typeleaf. Skjöl eru dulkóðuð á þessari tölvu og geymd í möppunni sem þú velur þar til allir símar hafa fengið þau; símarnir lesa þau þaðan. Ekkert fer um netþjóna Typeleaf og engin takmörk gilda önnur en takmörk geymslunnar þinnar.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Lykilorð</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Mappa</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Fata (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Eftir þessa breytingu þarf að tengja aftur þá síma sem þegar hafa verið tengdir. Veldu Vista og nota aftur til að halda áfram.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Nota frekar milliþjón Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Geymslan samþykkti ekki notandanafnið og lykilorðið (eða aðgangslykilinn og leynilykilinn).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Byrja upp á nýtt býr til nýtt innhólf í sömu möppu, með nýjum lykli; þá þarf að tengja alla síma aftur.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Veldu Byrja upp á nýtt aftur til að staðfesta: þá þarf að tengja alla síma aftur.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Nota mína eigin geymslu…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Bæta við síma</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Nota QR-kóðann í staðinn</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-kóðinn er falinn: hann er aðeins sýndur í eina mínútu í senn.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Sýna nýjan QR-kóða</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-kóðinn geymir innskráningarupplýsingar geymslunnar þinnar og er því læstur með lykilfrasa: veldu hann hér og sláðu hann inn í símanum eftir skönnun.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ekkert forrit í símanum enn? Sæktu Typeleaf Markdown fyrir Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Þessi litli kóði opnar aðeins niðurhalssíðuna; hann bætir símanum ekki við.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Endurnefna</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Fá nýjan kóða</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Geymslan hafnar beiðnum í bili ({0}), líklega vegna þess að þær voru of margar: sumar þjónustur, svo sem Jianguoyun, takmarka fjölda beiðna á hvern aðgang. Reyndu aftur eftir {1} mín.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>WebDAV- og S3-geymslurnar þínar, vistaðar einu sinni fyrir allt sem notar þær (í bili Senda í síma). Lykilorð og leynilyklar eru geymd í auðkennastjórnun Windows. Að fjarlægja tengingu hér eyðir engu í geymslunni.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Engri skýjageymslu hefur verið bætt við enn.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Bæta við skýjageymslu…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Breyta</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Heiti (eins og það birtist hér)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Innskráð ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Fjarlægja „{0}“? Engu er eytt í geymslunni; sending í gegnum hana (Senda í síma) stöðvast þar til önnur er valin.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Aftur í Lestur í síma</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Vista</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Hvert skjölin fara</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Endurvarpi Typeleaf (ókeypis, ekkert að setja upp)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Skýjageymslan þín</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Engri skýjageymslu hefur verið bætt við enn: bættu við einni í Stillingar &gt; Skýjageymsla.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Mappa fyrir innhólf símanna</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Skýjageymsla</value>
   </data>
 </root>

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>بستن</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>کد جدید</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>خوب</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>در تلفن، برنامهٔ خواندن را باز کنید و این کد را اسکن کنید. این کد فقط یک بار و برای ۱۰ دقیقه کار می‌کند و پس از یک دقیقه پنهان می‌شود؛ از آن عکس صفحه نگیرید و آن را با کسی شریک نسازید.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>کد پنهان شده است. برای نمایش دوباره، «کد جدید» را انتخاب کنید.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>هنوز هیچ تلفنی نیست.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} روز است که دیده نشده: شاید بازنشانی یا حذف نصب شده باشد. اگر دیگر استفاده نمی‌شود، آن را حذف کنید.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>هنوز برنامهٔ تلفن را ندارید؟ برای دریافت Typeleaf Markdown برای Android، این کد را با تلفن خود اسکن کنید یا صفحهٔ زیر را باز کنید.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>رله در حال ترمیم است. لطفاً بعداً دوباره کوشش کنید.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>تغییر…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>فرستادن از طریق فضای ذخیره‌سازی خودتان</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>به جای رلهٔ Typeleaf، از طریق فضای ذخیره‌سازی WebDAV یا S3 خودتان بفرستید. اسناد در همین کمپیوتر رمزگذاری می‌شوند و تا وقتی همهٔ تلفن‌ها آن‌ها را بگیرند در پوشه‌ای که انتخاب می‌کنید نگه داشته می‌شوند؛ تلفن‌ها آن‌ها را از همان‌جا می‌خوانند. هیچ چیزی از سرورهای Typeleaf نمی‌گذرد و تنها محدودیت‌ها، محدودیت‌های فضای ذخیره‌سازی خودتان است.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>رمز عبور</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>پوشه</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>سطل (bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>پس از این تغییر، تلفن‌هایی که تاکنون افزوده شده‌اند باید دوباره افزوده شوند. برای ادامه دوباره «ذخیره و استفاده» را انتخاب کنید.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>به جای آن از رلهٔ Typeleaf استفاده شود</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>فضای ذخیره‌سازی نام کاربری و رمز عبور (یا کلید دسترسی و کلید محرمانه) را نپذیرفت.</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>«شروع دوباره» یک صندوق دریافت جدید با کلید جدید در همان پوشه می‌سازد؛ پس از آن هر تلفن باید دوباره افزوده شود.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>برای تأیید دوباره «شروع دوباره» را انتخاب کنید: پس از آن هر تلفن باید دوباره افزوده شود.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>استفاده از فضای ذخیره‌سازی خودم…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>افزودن تلفن</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>به جای آن از کد QR استفاده کنید</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>کد QR پنهان شد: هر بار فقط یک دقیقه نشان داده می‌شود.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>نمایش کد QR نو</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>کد QR معلومات ورود فضای ذخیره‌سازی شما را دارد، پس با یک عبارت عبور قفل می‌شود: اینجا یکی را انتخاب کنید و بعد از اسکن آن را در تلفن تایپ کنید.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>هنوز برنامه در تلفن نیست؟ Typeleaf Markdown را برای Android بگیرید:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>این کد کوچک فقط صفحهٔ دانلود را باز می‌کند؛ تلفن را اضافه نمی‌کند.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>تغییر نام</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>گرفتن کد نو</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>فضای ذخیره‌سازی فعلاً درخواست‌ها را رد می‌کند ({0})، به احتمال زیاد چون درخواست‌ها بسیار زیاد بوده‌اند: برخی خدمات مانند Jianguoyun تعداد درخواست‌های هر حساب را محدود می‌کنند. {1} دقیقه بعد دوباره امتحان کنید.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>فضاهای ذخیره‌سازی WebDAV و S3 شما، یک بار ذخیره‌شده برای هر چیزی که از آن‌ها استفاده می‌کند (فعلاً ارسال به تلفن). رمزها و کلیدهای مخفی در مدیر اعتبارنامهٔ Windows نگه داشته می‌شوند. حذف یک اتصال در اینجا چیزی را در فضای ذخیره‌سازی پاک نمی‌کند.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>هنوز فضای ذخیره‌سازی ابری اضافه نشده است.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>افزودن فضای ذخیره‌سازی ابری…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>ویرایش</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>نام (طوری که اینجا نشان داده می‌شود)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>وارد شدید ({0} میلی‌ثانیه).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>«{0}» حذف شود؟ چیزی در فضای ذخیره‌سازی پاک نمی‌شود؛ ارسال از طریق آن (ارسال به تلفن) تا انتخاب گزینهٔ دیگر متوقف می‌شود.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>بازگشت به خواندن در تلفن</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>ذخیره</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>سندها به کجا می‌روند</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>رله‌ی Typeleaf (رایگان، بدون تنظیم)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>فضای ذخیره‌سازی ابری شما</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>هنوز فضای ذخیره‌سازی ابری اضافه نشده است: از تنظیمات &gt; فضای ذخیره‌سازی ابری یکی اضافه کنید.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>پوشهٔ صندوق ورودی تلفن‌ها</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>فضای ذخیره‌سازی ابری</value>
   </data>
 </root>

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>మూసివేయి</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>కొత్త కోడ్</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>సరే</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ఫోన్‌లో రీడర్ యాప్ తెరిచి ఈ కోడ్‌ను స్కాన్ చేయండి. ఇది 10 నిమిషాలలో ఒక్కసారి మాత్రమే పనిచేస్తుంది, ఒక నిమిషం తర్వాత దాగిపోతుంది; దీని స్క్రీన్‌షాట్ తీయవద్దు, ఎవరితోనూ పంచుకోవద్దు.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>కోడ్ దాచబడింది. మళ్లీ చూపించడానికి కొత్త కోడ్ ఎంచుకోండి.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>ఇంకా ఫోన్‌లు లేవు.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} రోజులుగా కనిపించలేదు: రీసెట్ చేయబడి ఉండవచ్చు లేదా అన్‌ఇన్‌స్టాల్ చేయబడి ఉండవచ్చు. ఇక ఉపయోగించకపోతే తీసివేయండి.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ఫోన్‌లో ఇంకా యాప్ లేదా? Android కోసం Typeleaf Markdown పొందడానికి ఈ కోడ్‌ను మీ ఫోన్‌తో స్కాన్ చేయండి, లేదా కింది పేజీని తెరవండి.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>రిలే నిర్వహణలో ఉంది. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>మార్చు…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>మీ సొంత నిల్వ ద్వారా పంపండి</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Typeleaf రిలేకు బదులుగా మీ సొంత WebDAV లేదా S3 నిల్వ ద్వారా పంపండి. పత్రాలు ఈ PCలోనే గుప్తీకరించబడి, ప్రతి ఫోన్ అందుకునే వరకు మీరు ఎంచుకున్న ఫోల్డర్‌లో ఉంచబడతాయి; ఫోన్‌లు వాటిని అక్కడి నుండే చదువుతాయి. ఏదీ Typeleaf సర్వర్‌ల గుండా వెళ్లదు, మీ నిల్వ పరిమితులు తప్ప వేరే పరిమితులు లేవు.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>పాస్‌వర్డ్</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>ఫోల్డర్</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>బకెట్</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ఈ మార్పు తర్వాత ఇప్పటివరకు జోడించిన ఫోన్‌లను మళ్లీ జోడించాలి. కొనసాగించడానికి మళ్లీ సేవ్ చేసి ఉపయోగించు ఎంచుకోండి.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>బదులుగా Typeleaf రిలేను ఉపయోగించు</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>నిల్వ వినియోగదారు పేరు, పాస్‌వర్డ్‌ను (లేదా యాక్సెస్ కీ, రహస్యాన్ని) అంగీకరించలేదు.</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>మళ్లీ ప్రారంభించు అదే ఫోల్డర్‌లో కొత్త కీతో కొత్త ఇన్‌బాక్స్‌ను సృష్టిస్తుంది; తర్వాత ప్రతి ఫోన్‌ను మళ్లీ జోడించాలి.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>నిర్ధారించడానికి మళ్లీ ప్రారంభించు మరోసారి ఎంచుకోండి: తర్వాత ప్రతి ఫోన్‌ను మళ్లీ జోడించాలి.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>నా సొంత నిల్వను ఉపయోగించు…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ఫోన్‌ను జోడించండి</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>బదులుగా QR కోడ్ ఉపయోగించండి</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR కోడ్ దాచబడింది: ఇది ఒక్కోసారి ఒక నిమిషం మాత్రమే చూపబడుతుంది.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>కొత్త QR కోడ్ చూపించు</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR కోడ్‌లో మీ నిల్వ ఆధారాలు ఉంటాయి, కాబట్టి దాన్ని పాస్‌ఫ్రేజ్‌తో లాక్ చేస్తారు: ఇక్కడ ఒకటి ఎంచుకోండి, స్కాన్ చేసిన తర్వాత ఫోన్‌లో టైప్ చేయండి.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ఫోన్‌లో ఇంకా యాప్ లేదా? Android కోసం Typeleaf Markdown పొందండి:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>ఈ చిన్న కోడ్ డౌన్‌లోడ్ పేజీని మాత్రమే తెరుస్తుంది; ఇది ఫోన్‌ను జోడించదు.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>పేరు మార్చు</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>కొత్త కోడ్ పొందండి</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>మీ నిల్వ ప్రస్తుతం అభ్యర్థనలను తిరస్కరిస్తోంది ({0}), బహుశా అభ్యర్థనలు ఎక్కువ కావడం వల్ల: Jianguoyun వంటి కొన్ని సేవలు ఒక్కో ఖాతా అభ్యర్థనలను పరిమితం చేస్తాయి. {1} నిమిషాల తర్వాత మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>మీ WebDAV, S3 నిల్వలు, వాటిని వాడే అన్నింటి కోసం ఒకసారి సేవ్ చేసినవి (ప్రస్తుతానికి ఫోన్‌కు పంపు). పాస్‌వర్డ్‌లు, రహస్య కీలు Windows క్రెడెన్షియల్ మేనేజర్‌లో ఉంచబడతాయి. ఇక్కడ కనెక్షన్ తీసివేస్తే నిల్వలో ఏదీ తొలగించబడదు.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>ఇంకా క్లౌడ్ నిల్వ ఏదీ జోడించలేదు.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>క్లౌడ్ నిల్వను జోడించు…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>సవరించు</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>పేరు (ఇక్కడ చూపినట్లు)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>సైన్ ఇన్ అయింది ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}"ను తీసివేయాలా? నిల్వలో ఏదీ తొలగించబడదు; దాని ద్వారా పంపడం (ఫోన్‌కు పంపు) వేరొకటి ఎంచుకునే వరకు ఆగుతుంది.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ఫోన్‌లో చదవడానికి తిరిగి వెళ్లు</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>సేవ్ చేయి</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>పత్రాలు ఎక్కడికి వెళ్తాయి</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf రిలే (ఉచితం, ఏమీ సెటప్ చేయనక్కర్లేదు)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>మీ క్లౌడ్ నిల్వ</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>ఇంకా క్లౌడ్ నిల్వ ఏదీ జోడించలేదు: సెట్టింగ్‌లు &gt; క్లౌడ్ నిల్వలో జోడించండి.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ఫోన్‌ల ఇన్‌బాక్స్ ఫోల్డర్</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>క్లౌడ్ నిల్వ</value>
   </data>
 </root>

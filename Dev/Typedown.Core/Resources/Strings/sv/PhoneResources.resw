@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Stäng</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Ny kod</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Öppna läsaren på telefonen och skanna den här koden. Den fungerar en gång, i 10 minuter, och döljs efter en minut. Ta ingen skärmbild av den och dela den inte.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Koden är dold. Välj Ny kod för att visa en ny.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Inga telefoner än.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Inte sedd på {0} dagar: kanske återställd eller avinstallerad. Ta bort den om den inte används längre.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Har du ingen app på telefonen än? Skanna den här koden med telefonen eller öppna sidan nedan för att hämta Typeleaf Markdown för Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Reläet underhålls. Försök igen senare.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Ändra…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Skicka via din egen lagring</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Skicka via din egen WebDAV- eller S3-lagring i stället för Typeleafs relä. Dokumenten krypteras på den här datorn och sparas i mappen du väljer tills alla telefoner har fått dem; telefonerna läser dem därifrån. Inget går via Typeleafs servrar, och de enda gränserna är din lagrings.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Lösenord</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Mapp</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Telefonerna som lagts till hittills måste läggas till igen efter den här ändringen. Välj Spara och använd igen för att fortsätta.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Använd Typeleafs relä i stället</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Lagringen godtog inte användarnamnet och lösenordet (eller åtkomstnyckeln och hemligheten).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Börja om skapar en ny inkorg i samma mapp, med en ny nyckel. Därefter måste varje telefon läggas till igen.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Välj Börja om igen för att bekräfta: därefter måste varje telefon läggas till igen.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Använd min egen lagring…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Lägg till en telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Använd QR-koden i stället</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-koden är dold: den visas bara en minut i taget.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Visa en ny QR-kod</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-koden innehåller inloggningsuppgifterna till din lagring och låses därför med en lösenfras: välj en här och skriv den på telefonen efter skanningen.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ingen app på telefonen än? Hämta Typeleaf Markdown för Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Den här lilla koden öppnar bara nedladdningssidan; den lägger inte till telefonen.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Byt namn</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Hämta en ny kod</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Lagringen avvisar begäranden just nu ({0}), troligen för att de var för många: vissa tjänster, som Jianguoyun, begränsar antalet per konto. Försök igen om {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Din WebDAV- och S3-lagring, sparad en gång för allt som använder den (för närvarande Skicka till telefon). Lösenord och hemliga nycklar sparas i Windows autentiseringshanterare. Att ta bort en anslutning här raderar ingenting i lagringen.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Ingen molnlagring har lagts till ännu.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Lägg till molnlagring…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Redigera</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Namn (som det visas här)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Inloggad ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Ta bort ”{0}”? Ingenting raderas i lagringen; att skicka genom den (Skicka till telefon) stoppas tills en annan väljs.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Tillbaka till Läsning på telefon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Spara</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Vart dokumenten går</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleafs relä (gratis, inget att ställa in)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Din molnlagring</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Ingen molnlagring har lagts till ännu: lägg till en under Inställningar &gt; Molnlagring.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Mapp för telefonernas inkorg</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Molnlagring</value>
   </data>
 </root>

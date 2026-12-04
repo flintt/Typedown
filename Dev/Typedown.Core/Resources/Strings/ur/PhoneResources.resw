@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>بند کریں</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>نیا کوڈ</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ٹھیک ہے</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>فون پر ریڈر ایپ کھولیں اور یہ کوڈ اسکین کریں۔ یہ 10 منٹ کے اندر صرف ایک بار کام کرتا ہے اور ایک منٹ بعد چھپ جاتا ہے؛ اس کا اسکرین شاٹ نہ لیں اور نہ ہی کسی سے شیئر کریں۔</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>کوڈ چھپا دیا گیا ہے۔ دوبارہ دکھانے کے لیے نیا کوڈ منتخب کریں۔</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>ابھی کوئی فون نہیں۔</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} دن سے نہیں دیکھا گیا: شاید ری سیٹ یا ان انسٹال ہو گیا ہے۔ اگر اب استعمال نہیں ہوتا تو اسے ہٹا دیں۔</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>فون پر ابھی ایپ نہیں ہے؟ Android کے لیے Typeleaf Markdown حاصل کرنے کے لیے یہ کوڈ اپنے فون سے اسکین کریں، یا نیچے دیا گیا صفحہ کھولیں۔</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>ریلے کی دیکھ بھال جاری ہے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>تبدیل کریں…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>اپنے اسٹوریج کے ذریعے بھیجیں</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Typeleaf کے ریلے کے بجائے اپنے WebDAV یا S3 اسٹوریج کے ذریعے بھیجیں۔ دستاویزات اسی PC پر خفیہ کی جاتی ہیں اور آپ کے منتخب کردہ فولڈر میں تب تک رکھی جاتی ہیں جب تک ہر فون انہیں حاصل نہ کر لے؛ فون انہیں وہیں سے پڑھتے ہیں۔ کچھ بھی Typeleaf کے سرورز سے نہیں گزرتا، اور آپ کے اسٹوریج کی حدود کے سوا کوئی حد نہیں۔</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>پاس ورڈ</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>فولڈر</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>بکٹ</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>اس تبدیلی کے بعد اب تک شامل کیے گئے فونز کو دوبارہ شامل کرنا ہوگا۔ جاری رکھنے کے لیے دوبارہ محفوظ کریں اور استعمال کریں منتخب کریں۔</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>اس کے بجائے Typeleaf کا ریلے استعمال کریں</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>اسٹوریج نے صارف نام اور پاس ورڈ (یا رسائی کلید اور خفیہ کلید) قبول نہیں کیے۔</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>دوبارہ شروع کریں اسی فولڈر میں نئی کلید کے ساتھ نیا ان باکس بناتا ہے؛ اس کے بعد ہر فون کو دوبارہ شامل کرنا ہوگا۔</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>تصدیق کے لیے دوبارہ شروع کریں کو پھر منتخب کریں: اس کے بعد ہر فون کو دوبارہ شامل کرنا ہوگا۔</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>اپنا اسٹوریج استعمال کریں…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>فون شامل کریں</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>اس کے بجائے QR کوڈ استعمال کریں</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR کوڈ چھپا دیا گیا: یہ ایک وقت میں صرف ایک منٹ دکھایا جاتا ہے۔</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>نیا QR کوڈ دکھائیں</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR کوڈ میں آپ کے اسٹوریج کی اسناد ہیں، اس لیے اسے پاس فریز سے لاک کیا جاتا ہے: یہاں ایک منتخب کریں، اور اسکین کرنے کے بعد فون پر ٹائپ کریں۔</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>فون پر ابھی ایپ نہیں؟ Android کے لیے Typeleaf Markdown حاصل کریں:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>یہ چھوٹا کوڈ صرف ڈاؤن لوڈ صفحہ کھولتا ہے؛ یہ فون شامل نہیں کرتا۔</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>نام بدلیں</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>نیا کوڈ لیں</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>آپ کا اسٹوریج فی الحال درخواستیں رد کر رہا ہے ({0})، غالباً اس لیے کہ درخواستیں بہت زیادہ تھیں: Jianguoyun جیسی کچھ سروسز ہر اکاؤنٹ کی درخواستیں محدود کرتی ہیں۔ {1} منٹ بعد دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>آپ کے WebDAV اور S3 اسٹوریج، انہیں استعمال کرنے والی ہر چیز کے لیے ایک بار محفوظ (فی الحال فون پر بھیجیں)۔ پاس ورڈ اور خفیہ کلیدیں Windows کے کریڈینشل مینیجر میں رکھی جاتی ہیں۔ یہاں کنکشن ہٹانے سے اسٹوریج پر کچھ حذف نہیں ہوتا۔</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>ابھی تک کوئی کلاؤڈ اسٹوریج شامل نہیں کیا گیا۔</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>کلاؤڈ اسٹوریج شامل کریں…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>ترمیم کریں</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>نام (جیسا یہاں دکھتا ہے)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>سائن ان ہو گیا ({0} ms)۔</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" ہٹائیں؟ اسٹوریج پر کچھ حذف نہیں ہوگا؛ اس کے ذریعے بھیجنا (فون پر بھیجیں) دوسرا منتخب کرنے تک رک جائے گا۔</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>فون پر پڑھنے پر واپس جائیں</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>محفوظ کریں</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>دستاویزات کہاں جاتی ہیں</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf کا ریلے (مفت، کچھ سیٹ اپ نہیں کرنا)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>آپ کا کلاؤڈ اسٹوریج</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>ابھی تک کوئی کلاؤڈ اسٹوریج شامل نہیں کیا گیا: ترتیبات &gt; کلاؤڈ اسٹوریج میں شامل کریں۔</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>فونز کے ان باکس کا فولڈر</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>کلاؤڈ اسٹوریج</value>
   </data>
 </root>

@@ -248,7 +248,7 @@ public class StorageTests
         var phone = new Spake2(Spake2.Role.A, PairingCode.W(slot, secret), Spake2.PhoneId, Spake2.PcId, PairingCode.Aad(slot));
         async Task<byte[]> Wait(string file)
         {
-            var until = DateTime.UtcNow.AddSeconds(wrong ? 3 : 60);
+            var until = DateTime.UtcNow.AddSeconds(wrong ? 12 : 60); // the PC looks every 5 s at first (StoragePairing.Poll)
             while (DateTime.UtcNow < until)
             {
                 if (await storage.Get($"pair/{slot}/{file}") is { } data) return data;

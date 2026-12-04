@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>ବନ୍ଦ କରନ୍ତୁ</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>ନୂଆ କୋଡ୍</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ଠିକ୍ ଅଛି</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ଫୋନ୍‌ରେ ପଢ଼ିବା ଆପ୍ ଖୋଲି ଏହି କୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ। ଏହା କେବଳ ଥରେ, 10 ମିନିଟ୍ ପାଇଁ କାମ କରେ ଏବଂ ଏକ ମିନିଟ୍ ପରେ ଲୁଚିଯାଏ; ଏହାର ସ୍କ୍ରିନସଟ୍ ନିଅନ୍ତୁ ନାହିଁ କିମ୍ବା କାହାକୁ ଦିଅନ୍ତୁ ନାହିଁ।</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>କୋଡ୍ ଲୁଚି ଯାଇଛି। ପୁଣି ଦେଖାଇବାକୁ ନୂଆ କୋଡ୍ ବାଛନ୍ତୁ।</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଫୋନ୍ ନାହିଁ।</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} ଦିନ ହେଲା ଦେଖାଯାଇନାହିଁ: ହୁଏତ ରିସେଟ୍ ବା ଅନଇନଷ୍ଟଲ୍ ହୋଇଛି। ଆଉ ବ୍ୟବହାର ନହେଲେ କାଢ଼ିଦିଅନ୍ତୁ।</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ଫୋନ୍‌ରେ ଆପ୍ ନାହିଁ? Android ପାଇଁ Typeleaf Markdown ପାଇବାକୁ ଫୋନ୍‌ରେ ଏହି କୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ, କିମ୍ବା ତଳ ପୃଷ୍ଠାଟି ଖୋଲନ୍ତୁ।</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>ରିଲେର ରକ୍ଷଣାବେକ୍ଷଣ ଚାଲିଛି। ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>ବଦଳାନ୍ତୁ…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>ନିଜ ଷ୍ଟୋରେଜ୍ ମାଧ୍ୟମରେ ପଠାନ୍ତୁ</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Typeleafର ରିଲେ ବଦଳରେ ଆପଣଙ୍କ ନିଜ WebDAV କିମ୍ବା S3 ଷ୍ଟୋରେଜ୍ ମାଧ୍ୟମରେ ପଠାନ୍ତୁ। ଡକ୍ୟୁମେଣ୍ଟ୍‌ଗୁଡ଼ିକ ଏହି PCରେ ଏନକ୍ରିପ୍ଟ ହୁଏ ଏବଂ ପ୍ରତ୍ୟେକ ଫୋନ୍ ପାଇବା ପର୍ଯ୍ୟନ୍ତ ଆପଣ ବାଛିଥିବା ଫୋଲ୍ଡରରେ ରହେ; ଫୋନ୍‌ଗୁଡ଼ିକ ସେଠାରୁ ପଢ଼ନ୍ତି। Typeleafର ସର୍ଭର ଦେଇ କିଛି ଯାଏ ନାହିଁ, ଏବଂ ଆପଣଙ୍କ ଷ୍ଟୋରେଜ୍‌ର ସୀମା ଛଡ଼ା ଆଉ କୌଣସି ସୀମା ନାହିଁ।</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>ପାସୱାର୍ଡ</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>ଫୋଲ୍ଡର</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>ବକେଟ୍</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ଏହି ପରିବର୍ତ୍ତନ ପରେ ଏପର୍ଯ୍ୟନ୍ତ ଯୋଡ଼ାଯାଇଥିବା ଫୋନ୍‌ଗୁଡ଼ିକୁ ପୁଣି ଯୋଡ଼ିବାକୁ ପଡ଼ିବ। ଆଗକୁ ବଢ଼ିବା ପାଇଁ ପୁଣି ‘ସେଭ୍ କରି ବ୍ୟବହାର କରନ୍ତୁ’ ବାଛନ୍ତୁ।</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>ଏହା ବଦଳରେ Typeleafର ରିଲେ ବ୍ୟବହାର କରନ୍ତୁ</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>ଷ୍ଟୋରେଜ୍ ୟୁଜର୍ ନାମ ଓ ପାସୱାର୍ଡ (କିମ୍ବା ଆକ୍ସେସ୍ କି ଓ ଗୋପନ କି) ଗ୍ରହଣ କଲା ନାହିଁ।</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>ପୁଣି ଆରମ୍ଭ କଲେ ସେହି ଫୋଲ୍ଡରରେ ନୂଆ କି ସହ ଏକ ନୂଆ ଇନବକ୍ସ ତିଆରି ହୁଏ; ତା’ପରେ ପ୍ରତ୍ୟେକ ଫୋନ୍ ପୁଣି ଯୋଡ଼ିବାକୁ ପଡ଼ିବ।</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>ନିଶ୍ଚିତ କରିବାକୁ ପୁଣି ‘ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ’ ବାଛନ୍ତୁ: ତା’ପରେ ପ୍ରତ୍ୟେକ ଫୋନ୍ ପୁଣି ଯୋଡ଼ିବାକୁ ପଡ଼ିବ।</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>ମୋ ନିଜ ଷ୍ଟୋରେଜ୍ ବ୍ୟବହାର କରନ୍ତୁ…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ଫୋନ୍ ଯୋଡ଼ନ୍ତୁ</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>ଏହା ବଦଳରେ QR କୋଡ୍ ବ୍ୟବହାର କରନ୍ତୁ</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR କୋଡ୍ ଲୁଚାଯାଇଛି: ଏହା ଥରକେ କେବଳ ଏକ ମିନିଟ୍ ଦେଖାଯାଏ।</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>ନୂଆ QR କୋଡ୍ ଦେଖାନ୍ତୁ</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR କୋଡ୍‌ରେ ଆପଣଙ୍କ ଷ୍ଟୋରେଜ୍‌ର କ୍ରେଡେନସିଆଲ୍ ଅଛି, ତେଣୁ ଏହାକୁ ପାସଫ୍ରେଜ୍ ଦ୍ୱାରା ଲକ୍ କରାଯାଏ: ଏଠାରେ ଗୋଟିଏ ବାଛନ୍ତୁ, ଏବଂ ସ୍କାନ୍ ପରେ ଫୋନ୍‌ରେ ଟାଇପ୍ କରନ୍ତୁ।</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ଫୋନ୍‌ରେ ଏପର୍ଯ୍ୟନ୍ତ ଆପ୍ ନାହିଁ? Android ପାଇଁ Typeleaf Markdown ପାଆନ୍ତୁ:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>ଏହି ଛୋଟ କୋଡ୍ କେବଳ ଡାଉନଲୋଡ୍ ପୃଷ୍ଠା ଖୋଲେ; ଏହା ଫୋନ୍ ଯୋଡ଼େ ନାହିଁ।</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>ନାମ ବଦଳାନ୍ତୁ</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>ନୂଆ କୋଡ୍ ପାଆନ୍ତୁ</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ଷ୍ଟୋରେଜ୍ ବର୍ତ୍ତମାନ ଅନୁରୋଧ ପ୍ରତ୍ୟାଖ୍ୟାନ କରୁଛି ({0}), ସମ୍ଭବତଃ ଅନୁରୋଧ ଅଧିକ ହୋଇଯିବାରୁ: Jianguoyun ଭଳି କିଛି ସେବା ପ୍ରତି ଆକାଉଣ୍ଟ୍‌ର ଅନୁରୋଧ ସୀମିତ କରନ୍ତି। {1} ମିନିଟ୍ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>ଆପଣଙ୍କ WebDAV ଓ S3 ଷ୍ଟୋରେଜ୍, ଏହାକୁ ବ୍ୟବହାର କରୁଥିବା ସବୁ ପାଇଁ ଥରେ ସେଭ୍ କରାଯାଇଛି (ବର୍ତ୍ତମାନ ଫୋନ୍‌କୁ ପଠାନ୍ତୁ)। ପାସୱାର୍ଡ ଓ ଗୁପ୍ତ କି Windows କ୍ରେଡେନସିଆଲ୍ ମ୍ୟାନେଜର୍‌ରେ ରଖାଯାଏ। ଏଠାରେ ସଂଯୋଗ ହଟାଇଲେ ଷ୍ଟୋରେଜ୍‌ରୁ କିଛି ଡିଲିଟ୍ ହୁଏ ନାହିଁ।</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ ଯୋଡ଼ାଯାଇନାହିଁ।</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ ଯୋଡ଼ନ୍ତୁ…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>ଏଡିଟ୍ କରନ୍ତୁ</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>ନାମ (ଏଠାରେ ଯେପରି ଦେଖାଯାଏ)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>ସାଇନ୍ ଇନ୍ ହେଲା ({0} ms)।</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" ହଟାଇବେ? ଷ୍ଟୋରେଜ୍‌ରୁ କିଛି ଡିଲିଟ୍ ହୁଏ ନାହିଁ; ଏହା ଦେଇ ପଠାଇବା (ଫୋନ୍‌କୁ ପଠାନ୍ତୁ) ଅନ୍ୟ ଏକ ବାଛିବା ପର୍ଯ୍ୟନ୍ତ ବନ୍ଦ ରହିବ।</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ଫୋନ୍‌ରେ ପଢ଼ିବାକୁ ଫେରନ୍ତୁ</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>ସେଭ୍ କରନ୍ତୁ</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>ଦସ୍ତାବିଜ୍ କେଉଁଠିକୁ ଯାଏ</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf ର ରିଲେ (ମାଗଣା, କିଛି ସେଟ୍ କରିବାକୁ ନାହିଁ)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>ଆପଣଙ୍କ କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ ଯୋଡ଼ାଯାଇନାହିଁ: ସେଟିଂସ୍ &gt; କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍‌ରେ ଯୋଡ଼ନ୍ତୁ।</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ଫୋନ୍‌ଗୁଡ଼ିକର ଇନବକ୍ସ ଫୋଲ୍ଡର୍</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍</value>
   </data>
 </root>

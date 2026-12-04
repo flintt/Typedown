@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Leia documentos no telemóvel através de um servidor de retransmissão: Ficheiro &gt; Exportar &gt; Enviar para o telemóvel, os menus do separador e do ficheiro e a barra de estado. Desativado: tudo oculto e nada enviado para o servidor de retransmissão.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Armazenamento na nuvem</value>
+  </data>
 </root>

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Isara</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Bagong code</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Sa telepono, buksan ang reader at i-scan ang code na ito. Isang beses lang ito gagana, sa loob ng 10 minuto, at itatago pagkalipas ng isang minuto; huwag itong i-screenshot o ibahagi.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Nakatago ang code. Piliin ang Bagong code para magpakita ulit ng isa.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Wala pang telepono.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Hindi nakita sa loob ng {0} araw: baka na-reset o na-uninstall. Alisin ito kung hindi na ginagamit.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Wala pang app sa telepono? I-scan ang code na ito gamit ang iyong telepono, o buksan ang page sa ibaba, para makuha ang Typeleaf Markdown para sa Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Kasalukuyang mina-maintain ang relay. Pakisubukan ulit mamaya.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Baguhin…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Magpadala sa sarili mong storage</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Magpadala sa sarili mong WebDAV o S3 storage sa halip na sa relay ng Typeleaf. Ine-encrypt ang mga dokumento sa PC na ito at itinatago sa folder na pipiliin mo hanggang matanggap ng bawat telepono; doon ito binabasa ng mga telepono. Walang dumadaan sa mga server ng Typeleaf, at walang limitasyon maliban sa sa iyong storage.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Password</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Folder</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Bucket</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Kailangang idagdag ulit ang mga teleponong naidagdag na pagkatapos ng pagbabagong ito. Piliin ulit ang I-save at gamitin para magpatuloy.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Gamitin na lang ang relay ng Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Hindi tinanggap ng storage ang username at password (o ang access key at lihim na key).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Ang Magsimula ulit ay gagawa ng bagong inbox sa parehong folder, na may bagong key; pagkatapos ay kailangang idagdag ulit ang bawat telepono.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Piliin ulit ang Magsimula ulit para kumpirmahin: pagkatapos ay kailangang idagdag ulit ang bawat telepono.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Gamitin ang sarili kong storage…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Magdagdag ng telepono</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Gamitin na lang ang QR code</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Nakatago ang QR code: isang minuto lang ito ipinapakita bawat beses.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Magpakita ng bagong QR code</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Nasa QR code ang mga credential ng iyong storage, kaya naka-lock ito ng passphrase: pumili ng isa rito, at i-type ito sa telepono pagkatapos mag-scan.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Wala pang app sa telepono? Kunin ang Typeleaf Markdown para sa Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Binubuksan lang ng maliit na code na ito ang download page; hindi nito idinadagdag ang telepono.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Palitan ang pangalan</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Kumuha ng bagong code</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Tumatanggi muna ang storage mo sa mga request ({0}), malamang dahil sobrang dami: may mga serbisyo, gaya ng Jianguoyun, na naglilimita sa dami ng request ng bawat account. Subukan ulit pagkalipas ng {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Ang iyong WebDAV at S3 storage, na-save nang isang beses para sa lahat ng gumagamit nito (sa ngayon, Ipadala sa telepono). Nakatago ang mga password at secret key sa Credential Manager ng Windows. Walang nabubura sa storage kapag inalis dito ang isang koneksyon.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Wala pang naidagdag na cloud storage.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Magdagdag ng cloud storage…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>I-edit</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Pangalan (gaya ng ipinapakita rito)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Naka-sign in ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Alisin ang “{0}”? Walang mabubura sa storage; titigil ang pagpapadala sa pamamagitan nito (Ipadala sa telepono) hanggang pumili ng iba.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Bumalik sa Pagbasa sa telepono</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>I-save</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Saan napupunta ang mga dokumento</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Ang relay ng Typeleaf (libre, walang ise-set up)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Ang iyong cloud storage</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Wala pang naidagdag na cloud storage: magdagdag sa Settings &gt; Cloud storage.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Folder ng inbox ng mga telepono</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Cloud storage</value>
   </data>
 </root>

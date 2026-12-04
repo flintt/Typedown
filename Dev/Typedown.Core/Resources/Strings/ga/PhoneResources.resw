@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Dún</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Cód nua</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Ar an bhfón, oscail an léitheoir agus scan an cód seo. Oibríonn sé uair amháin, ar feadh 10 nóiméad, agus ceiltear é tar éis nóiméid; ná glac gabháil scáileáin de agus ná comhroinn é.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Tá an cód ceilte. Roghnaigh Cód nua chun ceann eile a thaispeáint.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Níl aon fhón ann fós.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Gan feiceáil le {0} lá: b'fhéidir gur athshocraíodh nó gur díshuiteáladh é. Bain é mura n-úsáidtear é a thuilleadh.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Níl aip fóin agat fós? Scan an cód seo le d'fhón, nó oscail an leathanach thíos, chun Typeleaf Markdown do Android a fháil.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Tá obair chothabhála ar siúl ar an bhfreastalaí athsheachadta. Bain triail eile as ar ball.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Athraigh…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Seol trí do stóras féin</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Seol trí do stóras WebDAV nó S3 féin in ionad fhreastalaí athsheachadta Typeleaf. Criptítear doiciméid ar an ríomhaire seo agus coinnítear iad san fhillteán a roghnaíonn tú go dtí go mbeidh siad ag gach fón; léann na fóin as sin iad. Ní théann aon ní trí fhreastalaithe Typeleaf, agus níl aon teorainn ann ach teorainneacha do stórais.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Pasfhocal</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Fillteán</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Buicéad</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Caithfear na fóin a cuireadh leis go dtí seo a chur leis arís tar éis an athraithe seo. Roghnaigh Sábháil agus úsáid arís chun leanúint ar aghaidh.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Úsáid freastalaí athsheachadta Typeleaf ina ionad</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Níor ghlac an stóras leis an ainm úsáideora agus an pasfhocal (nó leis an eochair rochtana agus an rún).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Cruthaíonn Tosaigh as an nua bosca isteach nua san fhillteán céanna, le heochair nua; ansin caithfear gach fón a chur leis arís.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Roghnaigh Tosaigh as an nua arís chun deimhniú: ansin caithfear gach fón a chur leis arís.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Úsáid mo stóras féin…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Cuir fón leis</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Úsáid an cód QR ina ionad</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Tá an cód QR i bhfolach: ní thaispeántar é ach ar feadh nóiméid ag an am.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Taispeáin cód QR nua</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Tá dintiúir do stórais sa chód QR, mar sin tá sé faoi ghlas le pasfhrása: roghnaigh ceann anseo, agus clóscríobh ar an bhfón é tar éis scanadh.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Níl an aip ar an bhfón fós? Faigh Typeleaf Markdown do Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ní osclaíonn an cód beag seo ach an leathanach íoslódála; ní chuireann sé an fón leis.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Athainmnigh</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Faigh cód nua</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Tá do stóras ag diúltú d’iarratais faoi láthair ({0}), is dóigh mar go raibh an iomarca acu ann: cuireann seirbhísí áirithe, ar nós Jianguoyun, teorainn leis an líon is féidir le cuntas a dhéanamh. Bain triail eile as i gceann {1} nóim.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Do stórais WebDAV agus S3, sábháilte uair amháin do gach rud a úsáideann iad (Seol chuig an bhfón faoi láthair). Coinnítear pasfhocail agus eochracha rúnda i mbainisteoir dintiúr Windows. Ní scriostar aon rud ar an stóras má bhaintear nasc anseo.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Níl aon stóras scamaill curtha leis fós.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Cuir stóras scamaill leis…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Cuir in eagar</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Ainm (mar a thaispeántar anseo)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Sínithe isteach ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Bain “{0}”? Ní scriostar aon rud ar an stóras; stopann seoladh tríd (Seol chuig an bhfón) go roghnaítear ceann eile.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Ar ais chuig Léamh ar an bhfón</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Sábháil</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Cá dtéann doiciméid</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Athsheachadán Typeleaf (saor in aisce, gan socrú)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Do stóras scamaill</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Níl aon stóras scamaill curtha leis fós: cuir ceann leis i Socruithe &gt; Stóras scamaill.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Fillteán bhosca isteach na bhfón</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Stóras scamaill</value>
   </data>
 </root>

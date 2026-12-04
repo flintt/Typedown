@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Жабу</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Жаңа код</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Жарайды</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Телефонда оқу қолданбасын ашып, осы кодты сканерлеңіз. Ол бір рет, 10 минут ішінде жарамды және бір минуттан кейін жасырылады; оның скриншотын түсірмеңіз және ешкімге бермеңіз.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Код жасырылды. Қайта көрсету үшін «Жаңа код» түймесін таңдаңыз.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Әзірге телефон жоқ.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} күн бойы көрінбеді: қалпына келтірілген немесе жойылған болуы мүмкін. Енді пайдаланылмаса, жойыңыз.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Телефон қолданбасы әлі жоқ па? Android үшін Typeleaf Markdown алу үшін осы кодты телефонмен сканерлеңіз немесе төмендегі бетті ашыңыз.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Аралық серверде техникалық қызмет көрсетілуде. Кейінірек қайталап көріңіз.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Өзгерту…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Өз қоймаңыз арқылы жіберу</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Typeleaf аралық серверінің орнына өз WebDAV немесе S3 қоймаңыз арқылы жіберіңіз. Құжаттар осы компьютерде шифрланып, әр телефон алғанша сіз таңдаған қалтада сақталады; телефондар оларды сол жерден оқиды. Ештеңе Typeleaf серверлері арқылы өтпейді, ал шектеулер тек қоймаңыздікі.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Құпиясөз</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Қалта</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Бакет</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Бұл өзгерістен кейін осы уақытқа дейін қосылған телефондарды қайта қосу керек. Жалғастыру үшін «Сақтау және пайдалану» тармағын қайта таңдаңыз.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Оның орнына Typeleaf аралық серверін пайдалану</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Қойма пайдаланушы аты мен құпиясөзді (не қатынас кілті мен құпия кілтті) қабылдамады.</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>«Қайта бастау» сол қалтада жаңа кілтпен жаңа кіріс жәшігін жасайды; содан кейін әр телефонды қайта қосу керек.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Растау үшін «Қайта бастау» тармағын қайта таңдаңыз: содан кейін әр телефонды қайта қосу керек.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Өз қоймамды пайдалану…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Телефон қосу</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Оның орнына QR кодын пайдалану</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR коды жасырылды: ол бір мезгілде тек бір минут көрсетіледі.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Жаңа QR кодын көрсету</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR кодында қоймаңыздың тіркелгі деректері бар, сондықтан ол құпия фразамен құлыпталады: оны осында таңдап, сканерлегеннен кейін телефонда теріңіз.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Телефонда әлі қолданба жоқ па? Android үшін Typeleaf Markdown алыңыз:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Бұл кішкентай код тек жүктеп алу бетін ашады; ол телефонды қоспайды.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Атын өзгерту</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Жаңа код алу</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Қойма қазір сұрауларды қабылдамай тұр ({0}), бәлкім, олар тым көп болғандықтан: Jianguoyun сияқты кейбір қызметтер бір тіркелгінің сұрау санын шектейді. {1} минуттан кейін қайталап көріңіз.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>WebDAV және S3 қоймаларыңыз, оларды пайдаланатын бәрі үшін бір рет сақталған (әзірге «Телефонға жіберу»). Құпия сөздер мен құпия кілттер Windows тіркелгі деректері реттегішінде сақталады. Мұнда қосылымды жою қоймадағы ештеңені жоймайды.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Бұлттық қойма әлі қосылмаған.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Бұлттық қойма қосу…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Өңдеу</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Атауы (осында көрсетілгендей)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Кіру орындалды ({0} мс).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>«{0}» жойылсын ба? Қоймада ештеңе жойылмайды; ол арқылы жіберу (Телефонға жіберу) басқасы таңдалғанша тоқтайды.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Телефонда оқуға оралу</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Сақтау</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Құжаттар қайда барады</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf релесі (тегін, баптау қажет емес)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Бұлттық қоймаңыз</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Бұлттық қойма әлі қосылмаған: Параметрлер &gt; Бұлттық қойма бөлімінде қосыңыз.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Телефондардың кіріс жәшігі қалтасы</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Бұлттық қойма</value>
   </data>
 </root>

@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Lasiet dokumentus tālrunī, izmantojot starpniekserveri: Fails &gt; Eksportēt &gt; Sūtīt uz tālruni, cilnes un faila izvēlnes un statusa josla. Izslēgts: viss paslēpts, un uz starpniekserveri nekas netiek sūtīts.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Mākoņkrātuve</value>
+  </data>
 </root>

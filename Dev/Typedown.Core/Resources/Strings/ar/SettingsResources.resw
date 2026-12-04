@@ -1128,4 +1128,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>اقرأ المستندات على هاتفك عبر خادم ترحيل: الملف &gt; تصدير &gt; إرسال إلى الهاتف، وقائمتا علامة التبويب والملف، وشريط الحالة. عند الإيقاف: يُخفى كل ذلك ولا يُرسَل أي شيء إلى خادم الترحيل.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>التخزين السحابي</value>
+  </data>
 </root>

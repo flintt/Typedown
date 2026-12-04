@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Затвори</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Нов код</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Во ред</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>На телефонот отворете го читачот и скенирајте го овој код. Работи еднаш, 10 минути, и се крие по една минута; не правете снимка од екранот и не го споделувајте.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Кодот е скриен. Изберете „Нов код“ за повторно да се прикаже.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Сè уште нема телефони.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Не е виден {0} дена: можеби е ресетиран или апликацијата е деинсталирана. Отстранете го ако повеќе не се користи.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Сè уште немате апликација за телефон? Скенирајте го овој код со телефонот или отворете ја страницата подолу за да го добиете Typeleaf Markdown за Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Посредничкиот сервер е во одржување. Обидете се подоцна.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Промени…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Испраќај преку сопствено складиште</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Испраќајте преку сопствено WebDAV или S3 складиште наместо преку посредничкиот сервер на Typeleaf. Документите се шифрираат на овој компјутер и се чуваат во папката што ќе ја изберете додека не ги добие секој телефон; телефоните ги читаат оттаму. Ништо не минува преку серверите на Typeleaf, а единствените ограничувања се оние на вашето складиште.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Лозинка</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Папка</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Корпа</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Телефоните додадени досега мора повторно да се додадат по оваа промена. Изберете „Зачувај и користи“ повторно за да продолжите.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Наместо тоа, користи го посредничкиот сервер на Typeleaf</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Складиштето не ги прифати корисничкото име и лозинката (или клучот за пристап и тајниот клуч).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>„Почни одново“ создава ново сандаче во истата папка, со нов клуч; потоа секој телефон мора повторно да се додаде.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Изберете „Почни одново“ повторно за да потврдите: потоа секој телефон мора повторно да се додаде.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Користи сопствено складиште…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Додај телефон</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Наместо тоа користи QR-код</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-кодот е скриен: се прикажува само по една минута.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Прикажи нов QR-код</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-кодот ги содржи податоците за пристап до вашето складиште, па е заклучен со лозинска фраза: изберете ја тука и внесете ја на телефонот по скенирањето.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Уште немате апликација на телефонот? Преземете Typeleaf Markdown за Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Овој мал код само ја отвора страницата за преземање; не го додава телефонот.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Преименувај</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Земи нов код</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Складиштето моментално одбива барања ({0}), најверојатно затоа што ги имало премногу: некои услуги, како Jianguoyun, го ограничуваат бројот на барања по сметка. Обидете се повторно за {1} мин.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Вашите WebDAV и S3 складишта, зачувани еднаш за сè што ги користи (засега Испрати на телефон). Лозинките и тајните клучеви се чуваат во управникот со акредитиви на Windows. Отстранувањето врска тука не брише ништо во складиштето.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Сè уште нема додадено складиште во облак.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Додај складиште во облак…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Уреди</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Име (како што се прикажува тука)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Најавени сте ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Да се отстрани „{0}“? Ништо не се брише во складиштето; испраќањето преку него (Испрати на телефон) запира додека не изберете друго.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Назад кон Читање на телефон</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Зачувај</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Каде одат документите</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Релејот на Typeleaf (бесплатно, без поставување)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Вашето складиште во облак</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Сè уште нема додадено складиште во облак: додајте во Поставки &gt; Складиште во облак.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Папка за приемното сандаче на телефоните</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Складиште во облак</value>
   </data>
 </root>

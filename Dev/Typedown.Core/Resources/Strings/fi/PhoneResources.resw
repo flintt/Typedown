@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Sulje</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Uusi koodi</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Avaa puhelimessa lukusovellus ja skannaa tämä koodi. Se toimii kerran 10 minuutin ajan ja piilotetaan minuutin kuluttua. Älä ota siitä kuvakaappausta äläkä jaa sitä.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Koodi on piilotettu. Näytä uusi valitsemalla Uusi koodi.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Ei vielä puhelimia.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Ei yhteyttä {0} päivään: ehkä palautettu tehdasasetuksiin tai poistettu. Poista se, jos sitä ei enää käytetä.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Eikö puhelinsovellusta ole vielä? Skannaa tämä koodi puhelimella tai avaa alla oleva sivu ja hanki Typeleaf Markdown Androidille.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Välityspalvelinta huolletaan. Yritä myöhemmin uudelleen.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Muuta…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Lähetä oman tallennustilan kautta</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Lähetä oman WebDAV- tai S3-tallennustilasi kautta Typeleafin välityspalvelimen sijaan. Asiakirjat salataan tällä tietokoneella ja säilytetään valitsemassasi kansiossa, kunnes jokainen puhelin on saanut ne; puhelimet lukevat ne sieltä. Mikään ei kulje Typeleafin palvelimien kautta, eikä rajoja ole muita kuin tallennustilasi omat.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Salasana</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Kansio</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Säilö</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Tähän mennessä lisätyt puhelimet on lisättävä uudelleen tämän muutoksen jälkeen. Jatka valitsemalla Tallenna ja käytä uudelleen.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Käytä sen sijaan Typeleafin välityspalvelinta</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Tallennustila ei hyväksynyt käyttäjänimeä ja salasanaa (tai käyttöavainta ja salaisuutta).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Aloita alusta luo samaan kansioon uuden saapuneiden kansion uudella avaimella; sen jälkeen kaikki puhelimet on lisättävä uudelleen.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Vahvista valitsemalla Aloita alusta uudelleen: sen jälkeen kaikki puhelimet on lisättävä uudelleen.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Käytä omaa tallennustilaa…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Lisää puhelin</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Käytä mieluummin QR-koodia</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-koodi on piilotettu: se näytetään kerrallaan vain minuutin.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Näytä uusi QR-koodi</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-koodissa on tallennustilasi tunnistetiedot, joten se lukitaan tunnuslauseella: valitse se tässä ja kirjoita se puhelimeen skannauksen jälkeen.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Eikö puhelimessa ole vielä sovellusta? Hanki Typeleaf Markdown Androidille:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Tämä pieni koodi avaa vain lataussivun; se ei lisää puhelinta.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Nimeä uudelleen</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Hae uusi koodi</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Tallennustila torjuu nyt pyyntöjä ({0}), luultavasti koska niitä oli liikaa: jotkin palvelut, kuten Jianguoyun, rajoittavat tilin pyyntöjen määrää. Yritä uudelleen {1} min kuluttua.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>WebDAV- ja S3-tallennustilasi, tallennettuna kerran kaikelle, mikä niitä käyttää (toistaiseksi Lähetä puhelimeen). Salasanat ja salaiset avaimet säilytetään Windowsin tunnistetietojen hallinnassa. Yhteyden poistaminen täältä ei poista tallennustilasta mitään.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Pilvitallennusta ei ole vielä lisätty.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Lisää pilvitallennus…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Muokkaa</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nimi (tässä näkyvä)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Kirjautunut ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Poistetaanko ”{0}”? Tallennustilasta ei poisteta mitään; sen kautta lähettäminen (Lähetä puhelimeen) pysähtyy, kunnes valitset toisen.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Takaisin puhelimella lukemiseen</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Tallenna</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Minne asiakirjat menevät</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleafin välityspalvelu (ilmainen, ei asetuksia)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Pilvitallennuksesi</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Pilvitallennusta ei ole vielä lisätty: lisää se kohdassa Asetukset &gt; Pilvitallennus.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Puhelinten saapuneiden kansio</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Pilvitallennus</value>
   </data>
 </root>

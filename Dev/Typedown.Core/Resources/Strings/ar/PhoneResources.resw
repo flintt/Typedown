@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>إغلاق</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>رمز جديد</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>موافق</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>على الهاتف، افتح تطبيق القراءة وامسح هذا الرمز. يعمل مرة واحدة لمدة 10 دقائق، ويُخفى بعد دقيقة؛ لا تلتقط لقطة شاشة له ولا تشاركه.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>الرمز مخفي. اختر «رمز جديد» لعرض رمز آخر.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>لا توجد هواتف بعد.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>لم يظهر منذ {0} يومًا: ربما أُعيد ضبطه أو أُلغي تثبيته. أزله إن لم يعد مستخدمًا.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ليس لديك تطبيق الهاتف بعد؟ امسح هذا الرمز بهاتفك، أو افتح الصفحة أدناه، للحصول على Typeleaf Markdown لنظام Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>خادم الترحيل قيد الصيانة. يرجى المحاولة مرة أخرى لاحقًا.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>تغيير…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>الإرسال عبر مساحة التخزين الخاصة بك</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>أرسل عبر مساحة تخزين WebDAV أو S3 الخاصة بك بدلًا من خادم الترحيل الخاص بـ Typeleaf. تُشفَّر المستندات على هذا الكمبيوتر وتُحفَظ في المجلد الذي تختاره حتى تستلمها كل الهواتف؛ وتقرؤها الهواتف من هناك. لا يمر شيء عبر خوادم Typeleaf، ولا حدود سوى حدود مساحة التخزين الخاصة بك.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>كلمة المرور</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>المجلد</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>الحاوية (Bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>يجب إضافة الهواتف المضافة حتى الآن من جديد بعد هذا التغيير. اختر «حفظ واستخدام» مرة أخرى للمتابعة.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>استخدام خادم الترحيل الخاص بـ Typeleaf بدلًا من ذلك</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>لم تقبل مساحة التخزين اسم المستخدم وكلمة المرور (أو مفتاح الوصول والمفتاح السري).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>يُنشئ «البدء من جديد» صندوق وارد جديدًا في المجلد نفسه بمفتاح جديد، ويجب بعدها إضافة كل هاتف من جديد.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>اختر «البدء من جديد» مرة أخرى للتأكيد: يجب بعدها إضافة كل هاتف من جديد.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>استخدام مساحة التخزين الخاصة بي…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>إضافة هاتف</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>استخدم رمز QR بدلاً من ذلك</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>رمز QR مخفي: يُعرض لمدة دقيقة واحدة في كل مرة.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>إظهار رمز QR جديد</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>يحتوي رمز QR على بيانات اعتماد مساحة التخزين الخاصة بك، لذا يُقفل بعبارة مرور: اخترها هنا واكتبها على الهاتف بعد المسح.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ألا يوجد التطبيق على الهاتف بعد؟ احصل على Typeleaf Markdown لنظام Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>هذا الرمز الصغير يفتح صفحة التنزيل فقط؛ ولا يضيف الهاتف.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>إعادة التسمية</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>الحصول على رمز جديد</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>ترفض مساحة التخزين الطلبات حاليًا ({0})، على الأرجح لأنها كانت كثيرة جدًا: بعض الخدمات، مثل Jianguoyun، تحدّ من عدد طلبات كل حساب. حاول مرة أخرى بعد {1} دقيقة.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>مساحات تخزين WebDAV وS3 الخاصة بك، تُحفظ مرة واحدة لكل ما يستخدمها (حاليًا الإرسال إلى الهاتف). تُحفظ كلمات المرور والمفاتيح السرية في مدير بيانات الاعتماد في Windows. إزالة اتصال هنا لا تحذف أي شيء من التخزين.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>لم تتم إضافة تخزين سحابي بعد.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>إضافة تخزين سحابي…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>تحرير</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>الاسم (كما يظهر هنا)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>تم تسجيل الدخول ({0} مللي ثانية).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>إزالة "{0}"؟ لن يُحذف أي شيء من التخزين؛ ويتوقف الإرسال عبره (الإرسال إلى الهاتف) حتى تختار غيره.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>العودة إلى القراءة على الهاتف</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>أين تذهب المستندات</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>مرحّل Typeleaf (مجاني، دون إعداد)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>تخزينك السحابي</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>لم تتم إضافة تخزين سحابي بعد: أضف واحدًا من الإعدادات &gt; التخزين السحابي.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>مجلد صندوق الوارد للهواتف</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>التخزين السحابي</value>
   </data>
 </root>

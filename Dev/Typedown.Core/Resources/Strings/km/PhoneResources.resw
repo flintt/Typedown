@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>បិទ</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>កូដថ្មី</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>យល់ព្រម</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>នៅលើទូរសព្ទ សូមបើកកម្មវិធីអាន ហើយស្កេនកូដនេះ។ វាប្រើបានតែម្ដង ក្នុងរយៈពេល 10 នាទី ហើយនឹងលាក់បន្ទាប់ពីមួយនាទី។ កុំថតរូបអេក្រង់ ឬចែករំលែកវា។</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>កូដត្រូវបានលាក់។ ជ្រើស «កូដថ្មី» ដើម្បីបង្ហាញកូដម្ដងទៀត។</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>មិនទាន់មានទូរសព្ទនៅឡើយទេ។</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>មិនបានឃើញរយៈពេល {0} ថ្ងៃ៖ ប្រហែលជាត្រូវបានកំណត់ឡើងវិញ ឬលុបកម្មវិធីចេញ។ សូមដកវាចេញ ប្រសិនបើលែងប្រើ។</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>មិនទាន់មានកម្មវិធីទូរសព្ទមែនទេ? ស្កេនកូដនេះដោយទូរសព្ទរបស់អ្នក ឬបើកទំព័រខាងក្រោម ដើម្បីទាញយក Typeleaf Markdown សម្រាប់ Android។</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>ម៉ាស៊ីនបញ្ជូនតកំពុងថែទាំ។ សូមព្យាយាមម្ដងទៀតពេលក្រោយ។</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>ផ្លាស់ប្ដូរ…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>ផ្ញើតាមទំហំផ្ទុកផ្ទាល់ខ្លួនរបស់អ្នក</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>ផ្ញើតាមទំហំផ្ទុក WebDAV ឬ S3 ផ្ទាល់ខ្លួនរបស់អ្នក ជំនួសឱ្យម៉ាស៊ីនបញ្ជូនតរបស់ Typeleaf។ ឯកសារត្រូវបានអ៊ិនគ្រីបនៅលើកុំព្យូទ័រនេះ ហើយរក្សាទុកក្នុងថតដែលអ្នកជ្រើស រហូតដល់ទូរសព្ទទាំងអស់ទទួលបាន ហើយទូរសព្ទអានវាពីទីនោះ។ គ្មានអ្វីឆ្លងកាត់ម៉ាស៊ីនមេរបស់ Typeleaf ទេ ហើយគ្មានដែនកំណត់អ្វីក្រៅពីដែនកំណត់នៃទំហំផ្ទុករបស់អ្នកឡើយ។</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>ពាក្យសម្ងាត់</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>ថត</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>ធុង (Bucket)</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>ក្រោយការផ្លាស់ប្ដូរនេះ ទូរសព្ទដែលបានបន្ថែមរហូតមកដល់ពេលនេះត្រូវបន្ថែមម្ដងទៀត។ សូមជ្រើស «រក្សាទុក និងប្រើ» ម្ដងទៀត ដើម្បីបន្ត។</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>ប្រើម៉ាស៊ីនបញ្ជូនតរបស់ Typeleaf ជំនួសវិញ</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>ទំហំផ្ទុកមិនទទួលយកឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ (ឬកូនសោចូលប្រើ និងកូនសោសម្ងាត់) ទេ។</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>«ចាប់ផ្ដើមឡើងវិញ» នឹងបង្កើតប្រអប់សំបុត្រថ្មីក្នុងថតដដែល ជាមួយកូនសោថ្មី ហើយបន្ទាប់មក ទូរសព្ទទាំងអស់ត្រូវបន្ថែមម្ដងទៀត។</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>សូមជ្រើស «ចាប់ផ្ដើមឡើងវិញ» ម្ដងទៀត ដើម្បីបញ្ជាក់៖ បន្ទាប់មក ទូរសព្ទទាំងអស់ត្រូវបន្ថែមម្ដងទៀត។</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>ប្រើទំហំផ្ទុកផ្ទាល់ខ្លួនរបស់ខ្ញុំ…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>បន្ថែមទូរសព្ទ</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>ប្រើកូដ QR ជំនួសវិញ</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>កូដ QR ត្រូវបានលាក់៖ វាបង្ហាញតែមួយនាទីក្នុងមួយលើក។</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>បង្ហាញកូដ QR ថ្មី</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>កូដ QR មានព័ត៌មានសម្គាល់ចូលនៃទំហំផ្ទុករបស់អ្នក ដូច្នេះវាត្រូវបានចាក់សោដោយឃ្លាសម្ងាត់៖ ជ្រើសរើសមួយនៅទីនេះ ហើយវាយវានៅលើទូរសព្ទក្រោយស្កេន។</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ទូរសព្ទមិនទាន់មានកម្មវិធីទេឬ? ទាញយក Typeleaf Markdown សម្រាប់ Android៖</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>កូដតូចនេះគ្រាន់តែបើកទំព័រទាញយក វាមិនបន្ថែមទូរសព្ទទេ។</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>ប្ដូរឈ្មោះ</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>យកកូដថ្មី</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>ទំហំផ្ទុករបស់អ្នកកំពុងបដិសេធសំណើបណ្ដោះអាសន្ន ({0}) ប្រហែលជាដោយសារសំណើច្រើនពេក៖ សេវាមួយចំនួនដូចជា Jianguoyun កំណត់ចំនួនសំណើរបស់គណនីនីមួយៗ។ សូមព្យាយាមម្ដងទៀតក្នុងរយៈពេល {1} នាទី។</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>ទំហំផ្ទុក WebDAV និង S3 របស់អ្នក រក្សាទុកម្ដងសម្រាប់អ្វីៗទាំងអស់ដែលប្រើវា (បច្ចុប្បន្នគឺ ផ្ញើទៅទូរសព្ទ)។ ពាក្យសម្ងាត់ និងកូនសោសម្ងាត់ត្រូវបានរក្សាក្នុងកម្មវិធីគ្រប់គ្រងព័ត៌មានសម្គាល់របស់ Windows។ ការដកការតភ្ជាប់នៅទីនេះមិនលុបអ្វីលើទំហំផ្ទុកទេ។</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>មិនទាន់បានបន្ថែមទំហំផ្ទុកលើពពកនៅឡើយទេ។</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>បន្ថែមទំហំផ្ទុកលើពពក…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>កែ</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>ឈ្មោះ (ដូចបង្ហាញនៅទីនេះ)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>បានចូលហើយ ({0} ms)។</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>ដក "{0}" ឬ? គ្មានអ្វីលើទំហំផ្ទុកត្រូវបានលុបទេ ការផ្ញើតាមវា (ផ្ញើទៅទូរសព្ទ) នឹងឈប់រហូតដល់ជ្រើសមួយផ្សេង។</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ត្រឡប់ទៅការអានលើទូរសព្ទ</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>រក្សាទុក</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>ឯកសារទៅណា</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>ឧបករណ៍បញ្ជូនបន្តរបស់ Typeleaf (ឥតគិតថ្លៃ មិនបាច់កំណត់)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>ទំហំផ្ទុកលើពពករបស់អ្នក</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>មិនទាន់បានបន្ថែមទំហំផ្ទុកលើពពកទេ៖ បន្ថែមនៅក្នុង ការកំណត់ &gt; ទំហំផ្ទុកលើពពក។</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ថតប្រអប់ទទួលរបស់ទូរសព្ទ</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ទំហំផ្ទុកលើពពក</value>
   </data>
 </root>

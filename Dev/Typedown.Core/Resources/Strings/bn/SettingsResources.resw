@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>একটি রিলে সার্ভারের মাধ্যমে ফোনে নথি পড়ুন: ফাইল &gt; এক্সপোর্ট &gt; ফোনে পাঠান, ট্যাব ও ফাইল মেনু এবং স্ট্যাটাস বার। বন্ধ: সবকিছু লুকানো থাকে এবং রিলে সার্ভারে কিছুই পাঠানো হয় না।</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ক্লাউড স্টোরেজ</value>
+  </data>
 </root>

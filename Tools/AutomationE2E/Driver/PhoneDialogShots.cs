@@ -32,6 +32,19 @@ internal static partial class Program
         catch (Exception e) { return "no screenshot: " + e.Message; }
     }
 
+    /// <summary>Whether the Phone reading dialog's QR code is whole inside the dialog's view (and says where both are).</summary>
+    private static bool QrWhole(IntPtr window, out string says)
+    {
+        var qr = FindIn(window, "PhoneQrImage");
+        var view = FindIn(window, "PhoneDialogContent");
+        if (qr == null || view == null) { says = $"QR {(qr == null ? "not found" : "found")}, view {(view == null ? "not found" : "found")}"; return false; }
+        var q = qr.Current.BoundingRectangle;
+        var v = view.Current.BoundingRectangle;
+        var inside = q.Width > 50 && q.Left >= v.Left - 1 && q.Top >= v.Top - 1 && q.Right <= v.Right + 1 && q.Bottom <= v.Bottom + 1;
+        says = $"QR {q.Width:0}x{q.Height:0} at {q.Left:0},{q.Top:0}; view {v.Left:0},{v.Top:0}-{v.Right:0},{v.Bottom:0}: {(inside ? "whole" : "CUT")}";
+        return inside;
+    }
+
     private static async Task PR32(List<string> notes)
     {
         using var c = await Session("e2e PR32");
@@ -54,6 +67,13 @@ internal static partial class Program
             await Task.Delay(800);
             await Eventually(async () => await Get("phone.watchers") == "0", 8000);
         }
+        // A real click where it can be made; one out of reach (below the fold) is noted - a finding - and invoked instead.
+        async Task Press(AutomationElement element)
+        {
+            try { await Click(window, element); }
+            catch (CaseFailed ex) { notes.Add($"not clickable, invoked: {element.Current.AutomationId} ({ex.Message})"); Invoke(element); }
+        }
+        void QrInside(string tag) { QrWhole(window, out var says); notes.Add(tag + ": " + says); }
         async Task<bool> TestPhoneDone() => await Eventually(async () => (await Get("phone.testPhone")) != "", 30000, 300);
         try
         {
@@ -100,13 +120,15 @@ internal static partial class Program
                     await WaitFor(window, "PhoneWhere", 15000);
                     await Task.Delay(3500);
                     Shot("r2-qr");
+                    QrInside(tag + " relay");
                 });
                 await Step("relay code", async () =>
                 {
-                    await Click(window, await WaitFor(window, "PhoneUseCode", 5000));
+                    await Press(await WaitFor(window, "PhoneUseCode", 5000));
                     await Eventually(() => Task.FromResult((FindIn(window, "PhonePairingCode")?.Current.Name ?? "").Length == 9), 20000, 300);
                     await Task.Delay(500);
                     Shot("r3-code");
+                    notes.Add($"{tag}: while the code is up, a QR code shown: {FindIn(window, "PhoneQrImage") != null}");
                     // What else is there to click while the code is up (the user: the QR code could be asked for again).
                     var qrAgain = FindIn(window, "PhoneUseQr");
                     notes.Add($"{tag}: while the code is up, a way back to the QR code: {(qrAgain != null ? "PhoneUseQr" : "none by id")}");
@@ -124,7 +146,7 @@ internal static partial class Program
                     await WaitFor(window, "PhoneRemove-" + phone, 20000);
                     await Task.Delay(1500);
                     Shot("r4-phones");
-                    await Click(window, await WaitFor(window, "PhoneRemove-" + phone));
+                    await Press(await WaitFor(window, "PhoneRemove-" + phone));
                     await Task.Delay(3000);
                     Shot("r5-removed");
                 });
@@ -132,27 +154,52 @@ internal static partial class Program
 
                 // Own storage: the storage dialog, Test connection failing and passing.
                 var folder = $"e2e/pr32-{run}-{tag}/";
-                await Step("storage dialog", async () =>
+                await Step("cloud storage", async () =>
                 {
-                    await Set("phone.pairing");
-                    await Click(window, await WaitFor(window, "PhoneStorageChange", 15000));
+                    // Settings > Cloud storage: the list, a connection added (Test connection failing, then passing).
+                    await c.Call("test.window.navigate", new { windowId, route = "Settings/CloudStorage" });
+                    await WaitFor(window, "CloudStorageAdd", 10000);
+                    await Task.Delay(800);
+                    Shot("s0-cloud-storage");
+                    await Press(await WaitFor(window, "CloudStorageAdd"));
                     var webdav = await WaitFor(window, "PhoneStorageWebDav", 10000);
                     ((SelectionItemPattern)webdav.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
                     await Task.Delay(500);
-                    Shot("s1-storage");
+                    Shot("s1-editor");
+                    await SetText(window, "CloudStorageName", $"PR32 {tag}");
                     await SetText(window, "PhoneStorageUrl", $"http://{StorageHost}:8780/dav/");
                     await SetText(window, "PhoneStorageUser", "tl-pc");
-                    await SetText(window, "PhoneStorageFolder", folder);
                     await Set("phone.storageSecret", "secret:wrong-password");
-                    await Click(window, await WaitFor(window, "PhoneStorageTest"));
+                    await Press(await WaitFor(window, "PhoneStorageTest"));
                     await Eventually(async () => await Get("phone.storageResult") == "Unauthorized", 20000, 300);
                     await Task.Delay(400);
                     Shot("s2-test-failed");
                     await Set("phone.storageSecret", "secret:tl-pc-test-pass");
-                    await Click(window, await WaitFor(window, "PhoneStorageTest"));
+                    await Press(await WaitFor(window, "PhoneStorageTest"));
                     await Eventually(async () => await Get("phone.storageResult") == "connected", 20000, 300);
                     await Task.Delay(400);
                     Shot("s3-test-ok");
+                    Invoke(await WaitFor(window, "CloudStorageSave"));
+                    await WaitGone(window, "CloudStorageName", 15000);
+                    await Task.Delay(800);
+                    Shot("s4-cloud-list");
+                });
+                await Step("where documents go", async () =>
+                {
+                    await c.Call("test.window.navigate", new { windowId, route = "Main" });
+                    await Task.Delay(1000);
+                    await Set("phone.pairing");
+                    await Press(await WaitFor(window, "PhoneStorageChange", 15000));
+                    await WaitFor(window, "PhoneWhereRelay", 10000);
+                    await Task.Delay(600);
+                    Shot("w1-where");
+                    var option = Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.RadioButton))
+                        .Cast<AutomationElement>().FirstOrDefault(e => e.Current.AutomationId.StartsWith("PhoneWhereCloud-") && e.Current.Name.Contains($"PR32 {tag}"));
+                    if (option == null) throw new CaseFailed("the connection is not offered");
+                    await Press(option);
+                    await SetText(window, "PhoneStorageFolder", folder);
+                    await Task.Delay(400);
+                    Shot("w2-where-chosen");
                     Invoke(await WaitFor(window, "PhoneStorageSave"));
                     await Eventually(() => Task.FromResult((FindIn(window, "PhoneWhere")?.Current.Name ?? "").Contains(":8780")), 20000, 300);
                     await Task.Delay(1500);
@@ -167,20 +214,21 @@ internal static partial class Program
                     {
                         // The new flow: "Add a phone" first.
                         var add = FindIn(window, "PhoneAdd");
-                        if (add != null) await Click(window, add);
+                        if (add != null) await Press(add);
                         await WaitFor(window, "PhoneQrPassphrase", 5000);
                     }
                     await Set("phone.storageSecret", "qr:pr32 passphrase");
                     await Task.Delay(300);
                     Shot("o2-passphrase");
-                    await Click(window, await WaitFor(window, "PhoneQrShow"));
+                    await Press(await WaitFor(window, "PhoneQrShow"));
                     await Eventually(async () => (await Get("phone.qrText")).Length > 0, 20000, 300);
                     await Task.Delay(1500);
                     Shot("o3-qr");
+                    QrInside(tag + " own");
                 });
                 await Step("own code", async () =>
                 {
-                    await Click(window, await WaitFor(window, "PhoneUseCode", 5000));
+                    await Press(await WaitFor(window, "PhoneUseCode", 5000));
                     await Eventually(() => Task.FromResult((FindIn(window, "PhonePairingCode")?.Current.Name ?? "").Length == 9), 20000, 300);
                     await Task.Delay(500);
                     Shot("o4-code");
@@ -197,11 +245,11 @@ internal static partial class Program
                     if (startOver == null)
                     {
                         var more = FindIn(window, "PhoneMore");
-                        if (more != null) await Click(window, more);
+                        if (more != null) await Press(more);
                         await Task.Delay(500);
                         startOver = await WaitFor(window, "PhoneStartOver", 3000);
                     }
-                    await Click(window, startOver);
+                    await Press(startOver);
                     await Task.Delay(800);
                     Shot("o6-start-over-asked");
                 });

@@ -3,18 +3,21 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json.Nodes;
-using Typedown.Core;
+using Typedown.Storage;
 using Windows.Security.Credentials;
 
-namespace Typedown.Storage
+namespace Typedown.Core.Services
 {
     /// <summary>
     /// The user's storage connections (WebDAV, S3), one set for everything that uses them (docs/remote-storage-design.md
-    /// §1: Send to phone through own storage now, opening and saving remote documents later): where and as whom in
-    /// storage-connections.json, the password or secret key in Windows' credential locker - never in a file, a log or the
-    /// settings. Each install keeps its own (the locker's resource name says which, as Phone reading's does).
+    /// §1 "存储连接": Send to phone's inbox now, opening and saving remote documents later), managed in Settings > Cloud
+    /// storage (2026-12-04): where the service is and as whom in storage-connections.json, the password or secret key in
+    /// Windows' credential locker - never in a file, a log or the settings (§8). What uses one keeps a
+    /// <see cref="StorageLocation"/> (the connection's id, a folder or a bucket and prefix) of its own. Each install keeps
+    /// its own (the locker's resource name says which, as Phone reading's does). Moved from the app to the core with the
+    /// settings page (Typedown has it too).
     /// </summary>
-    internal static class StorageConnectionStore
+    public static class StorageConnectionStore
     {
         private static string FilePath => Path.Combine(Config.LocalAppDataFolder, "storage-connections.json");
 
@@ -25,7 +28,15 @@ namespace Typedown.Storage
         private const int VaultNotFound = unchecked((int)0x80070490);
         private static readonly object fileLock = new();
 
-        public sealed record Entry(string Id, string Name, StorageConnection Connection);
+        public sealed record Entry(string Id, string Name, StorageConnection Connection)
+        {
+            /// <summary>Its name, or where it points when it has none (one saved by Send to phone before names).</summary>
+            public string Shown => Name is { Length: > 0 } ? Name : Connection.Kind == StorageKind.WebDav
+                ? Connection.Url : $"{(Uri.TryCreate(Connection.Url, UriKind.Absolute, out var u) ? u.Authority : Connection.Url)} (S3)";
+        }
+
+        /// <summary>Raised on the thread that saved or removed one: the lists showing them read them again.</summary>
+        public static event Action Changed;
 
         private static JsonObject Read()
         {
@@ -85,6 +96,7 @@ namespace Typedown.Storage
                 o["v"] = 1;
                 Write(o);
             }
+            Changed?.Invoke();
             return id;
         }
 
@@ -103,6 +115,7 @@ namespace Typedown.Storage
                 (o["connections"] as JsonObject)?.Remove(id);
                 Write(o);
             }
+            Changed?.Invoke();
         }
     }
 }

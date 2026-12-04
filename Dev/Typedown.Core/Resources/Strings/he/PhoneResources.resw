@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>סגירה</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>קוד חדש</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>אישור</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>בטלפון, פתחו את אפליקציית הקריאה וסרקו את הקוד הזה. הוא פועל פעם אחת, למשך 10 דקות, ומוסתר אחרי דקה; אל תצלמו אותו במסך ואל תשתפו אותו.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>הקוד מוסתר. בחרו 'קוד חדש' כדי להציג קוד נוסף.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>עדיין אין טלפונים.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>לא נראה {0} ימים: אולי אופס או הוסר. הסירו אותו אם הוא כבר לא בשימוש.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>אין עדיין אפליקציה בטלפון? סרקו את הקוד הזה בטלפון, או פתחו את הדף שלמטה, כדי להוריד את Typeleaf Markdown ל-Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>שרת הממסר בתחזוקה. נסו שוב מאוחר יותר.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>שינוי…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>שליחה דרך אחסון משלכם</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>שלחו דרך אחסון WebDAV או S3 משלכם במקום דרך שרת הממסר של Typeleaf. המסמכים מוצפנים במחשב הזה ונשמרים בתיקייה שתבחרו עד שכל הטלפונים יקבלו אותם; הטלפונים קוראים אותם משם. שום דבר לא עובר דרך השרתים של Typeleaf, ואין מגבלות מלבד אלה של האחסון שלכם.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>סיסמה</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>תיקייה</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>דלי</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>אחרי השינוי הזה יש להוסיף מחדש את הטלפונים שנוספו עד כה. בחרו שוב 'שמירה ושימוש' כדי להמשיך.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>שימוש בשרת הממסר של Typeleaf במקום זאת</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>האחסון לא קיבל את שם המשתמש והסיסמה (או את מפתח הגישה והסוד).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>'התחלה מחדש' יוצרת תיבת דואר נכנס חדשה באותה תיקייה, עם מפתח חדש; לאחר מכן יש להוסיף מחדש כל טלפון.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>בחרו שוב 'התחלה מחדש' כדי לאשר: לאחר מכן יש להוסיף מחדש כל טלפון.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>שימוש באחסון משלי…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>הוספת טלפון</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>שימוש בקוד QR במקום</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>קוד ה-QR הוסתר: הוא מוצג דקה אחת בכל פעם.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>הצגת קוד QR חדש</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>קוד ה-QR מכיל את פרטי הגישה לאחסון שלכם, ולכן הוא נעול במשפט סיסמה: בחרו אחד כאן והקלידו אותו בטלפון אחרי הסריקה.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>עדיין אין אפליקציה בטלפון? הורידו את Typeleaf Markdown ל-Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>הקוד הקטן הזה רק פותח את דף ההורדה; הוא לא מוסיף את הטלפון.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>שינוי שם</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>קבלת קוד חדש</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>האחסון שלכם דוחה בקשות כרגע ({0}), כנראה כי היו יותר מדי: יש שירותים, כמו Jianguoyun, שמגבילים את מספר הבקשות לכל חשבון. נסו שוב בעוד {1} דק'.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>אחסוני WebDAV ו-S3 שלכם, נשמרים פעם אחת לכל מה שמשתמש בהם (בינתיים שליחה לטלפון). סיסמאות ומפתחות סודיים נשמרים במנהל האישורים של Windows. הסרת חיבור כאן לא מוחקת דבר באחסון.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>עדיין לא נוסף אחסון בענן.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>הוספת אחסון בענן…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>עריכה</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>שם (כפי שמוצג כאן)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>מחוברים ({0} אלפיות שנייה).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>להסיר את "{0}"? שום דבר לא נמחק באחסון; השליחה דרכו (שליחה לטלפון) נעצרת עד שתבחרו אחר.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>חזרה לקריאה בטלפון</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>שמירה</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>לאן המסמכים נשלחים</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>הממסר של Typeleaf (חינם, בלי הגדרות)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>האחסון שלכם בענן</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>עדיין לא נוסף אחסון בענן: הוסיפו בהגדרות &gt; אחסון בענן.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>תיקיית תיבת הדואר הנכנס של הטלפונים</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>אחסון בענן</value>
   </data>
 </root>

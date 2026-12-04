@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Uždaryti</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Naujas kodas</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Gerai</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Telefone atidarykite skaitytuvą ir nuskaitykite šį kodą. Jis veikia vieną kartą, 10 minučių, ir po minutės pasislepia; nedarykite jo ekrano kopijos ir niekam nesiųskite.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kodas paslėptas. Pasirinkite „Naujas kodas“, kad vėl būtų parodytas.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Telefonų dar nėra.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Nematytas {0} d.: galbūt atkurtas arba programa pašalinta. Pašalinkite jį, jei nebenaudojamas.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Dar neturite telefono programėlės? Nuskaitykite šį kodą telefonu arba atidarykite toliau nurodytą puslapį, kad gautumėte Typeleaf Markdown, skirtą Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Tarpinis serveris šiuo metu prižiūrimas. Bandykite vėliau.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Keisti…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Siųsti per savo saugyklą</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Siųskite per savo WebDAV arba S3 saugyklą, o ne per Typeleaf tarpinį serverį. Dokumentai šifruojami šiame kompiuteryje ir laikomi jūsų pasirinktame aplanke, kol juos gauna visi telefonai; telefonai juos skaito iš ten. Niekas neina per Typeleaf serverius, o vienintelės ribos – jūsų saugyklos.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Slaptažodis</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Aplankas</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Talpykla</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Po šio pakeitimo iki šiol pridėtus telefonus reikės pridėti iš naujo. Norėdami tęsti, dar kartą pasirinkite „Įrašyti ir naudoti“.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Vietoj to naudoti Typeleaf tarpinį serverį</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Saugykla nepriėmė naudotojo vardo ir slaptažodžio (arba prieigos rakto ir slaptojo rakto).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Pradėjus iš naujo, tame pačiame aplanke sukuriama nauja pašto dėžutė su nauju raktu; tada visus telefonus reikia pridėti iš naujo.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Norėdami patvirtinti, dar kartą pasirinkite „Pradėti iš naujo“: tada visus telefonus reikės pridėti iš naujo.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Naudoti savo saugyklą…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Pridėti telefoną</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Verčiau naudoti QR kodą</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR kodas paslėptas: jis rodomas tik po minutę.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Rodyti naują QR kodą</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR kode yra jūsų saugyklos prisijungimo duomenys, todėl jis užrakinamas slaptafraze: pasirinkite ją čia ir nuskaitę įveskite telefone.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Telefone dar nėra programėlės? Gaukite „Typeleaf Markdown“, skirtą „Android“:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Šis mažas kodas tik atveria atsisiuntimo puslapį; jis nepriduria telefono.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Pervardyti</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Gauti naują kodą</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Saugykla šiuo metu atmeta užklausas ({0}), greičiausiai todėl, kad jų buvo per daug: kai kurios paslaugos, pvz., Jianguoyun, riboja paskyros užklausų skaičių. Bandykite dar kartą po {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Jūsų WebDAV ir S3 saugyklos, įrašytos vieną kartą viskam, kas jas naudoja (kol kas – Siųsti į telefoną). Slaptažodžiai ir slaptieji raktai laikomi „Windows“ kredencialų tvarkytuvėje. Pašalinus ryšį čia, saugykloje niekas neištrinama.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Dar nepridėta jokia debesų saugykla.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Pridėti debesų saugyklą…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Redaguoti</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Pavadinimas (kaip rodomas čia)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Prisijungta ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Pašalinti „{0}“? Saugykloje niekas neištrinama; siuntimas per ją (Siųsti į telefoną) sustos, kol pasirinksite kitą.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Atgal į Skaitymą telefone</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Įrašyti</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Kur keliauja dokumentai</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>„Typeleaf“ retransliatorius (nemokamai, nieko nereikia nustatyti)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Jūsų debesų saugykla</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Dar nepridėta jokia debesų saugykla: pridėkite skiltyje Nustatymai &gt; Debesų saugykla.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Telefonų gautųjų aplankas</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Debesų saugykla</value>
   </data>
 </root>

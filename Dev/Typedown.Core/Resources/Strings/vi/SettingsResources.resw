@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Đọc tài liệu trên điện thoại qua một máy chuyển tiếp: Tệp &gt; Xuất &gt; Gửi sang điện thoại, menu thẻ và menu tệp, và thanh trạng thái. Tắt: ẩn tất cả và không gửi gì tới máy chuyển tiếp.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Lưu trữ đám mây</value>
+  </data>
 </root>

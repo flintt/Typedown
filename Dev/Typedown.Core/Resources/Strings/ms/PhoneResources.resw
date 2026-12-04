@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Tutup</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Kod baharu</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Pada telefon, buka pembaca dan imbas kod ini. Kod ini berfungsi sekali sahaja, selama 10 minit, dan disembunyikan selepas seminit; jangan ambil tangkapan skrin atau kongsikannya.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kod disembunyikan. Pilih Kod baharu untuk memaparkan kod sekali lagi.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Belum ada telefon.</value>
@@ -252,9 +246,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Tidak dilihat selama {0} hari: mungkin ditetapkan semula atau dinyahpasang. Alih keluar jika tidak lagi digunakan.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Belum ada aplikasi telefon? Imbas kod ini dengan telefon anda, atau buka halaman di bawah, untuk mendapatkan Typeleaf Markdown untuk Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Geganti sedang diselenggara. Sila cuba lagi nanti.</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="change" xml:space="preserve">
     <value>Tukar…</value>
   </data>
-  <data name="storageTitle" xml:space="preserve">
-    <value>Hantar melalui storan anda sendiri</value>
-  </data>
   <data name="storageIntro" xml:space="preserve">
     <value>Hantar melalui storan WebDAV atau S3 anda sendiri dan bukan melalui geganti Typeleaf. Dokumen disulitkan pada PC ini dan disimpan dalam folder yang anda pilih sehingga setiap telefon menerimanya; telefon membacanya dari situ. Tiada apa-apa yang melalui pelayan Typeleaf, dan tiada had selain had storan anda sendiri.</value>
   </data>
@@ -323,9 +311,6 @@
   </data>
   <data name="storagePassword" xml:space="preserve">
     <value>Kata laluan</value>
-  </data>
-  <data name="storageFolder" xml:space="preserve">
-    <value>Folder</value>
   </data>
   <data name="storageBucket" xml:space="preserve">
     <value>Baldi</value>
@@ -374,9 +359,6 @@
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Telefon yang telah ditambah perlu ditambah semula selepas perubahan ini. Pilih Simpan dan guna sekali lagi untuk meneruskan.</value>
-  </data>
-  <data name="useRelay" xml:space="preserve">
-    <value>Gunakan geganti Typeleaf sebagai ganti</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>Storan tidak menerima nama pengguna dan kata laluan (atau kunci akses dan kunci rahsia).</value>
@@ -432,10 +414,82 @@
   <data name="startOverOwnHint" xml:space="preserve">
     <value>Mula semula membuat peti masuk baharu dalam folder yang sama, dengan kunci baharu; selepas itu setiap telefon perlu ditambah semula.</value>
   </data>
-  <data name="startOverConfirm" xml:space="preserve">
-    <value>Pilih Mula semula sekali lagi untuk mengesahkan: selepas itu setiap telefon perlu ditambah semula.</value>
-  </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Gunakan storan saya sendiri…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Tambah telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Gunakan kod QR sebaliknya</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Kod QR disembunyikan: ia hanya ditunjukkan seminit setiap kali.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Tunjukkan kod QR baharu</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Kod QR mengandungi kelayakan storan anda, jadi ia dikunci dengan frasa laluan: pilih satu di sini dan taipkannya pada telefon selepas mengimbas.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Belum ada aplikasi pada telefon? Dapatkan Typeleaf Markdown untuk Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Kod kecil ini hanya membuka halaman muat turun; ia tidak menambah telefon.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Namakan semula</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Dapatkan kod baharu</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Storan anda menolak permintaan buat masa ini ({0}), kemungkinan besar kerana terlalu banyak: sesetengah perkhidmatan, seperti Jianguoyun, mengehadkan permintaan bagi setiap akaun. Cuba lagi dalam {1} minit.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Storan WebDAV dan S3 anda, disimpan sekali untuk semua yang menggunakannya (buat masa ini Hantar ke telefon). Kata laluan dan kunci rahsia disimpan dalam Pengurus Kelayakan Windows. Mengalih keluar sambungan di sini tidak memadamkan apa-apa pada storan.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Belum ada storan awan ditambah.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Tambah storan awan…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nama (seperti ditunjukkan di sini)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Telah log masuk ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Alih keluar “{0}”? Tiada apa-apa dipadam pada storan; penghantaran melaluinya (Hantar ke telefon) berhenti sehingga yang lain dipilih.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Kembali ke Membaca di telefon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Ke mana dokumen dihantar</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Geganti Typeleaf (percuma, tiada persediaan)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Storan awan anda</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Belum ada storan awan ditambah: tambah satu dalam Tetapan &gt; Storan awan.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Folder peti masuk telefon</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Storan awan</value>
   </data>
 </root>

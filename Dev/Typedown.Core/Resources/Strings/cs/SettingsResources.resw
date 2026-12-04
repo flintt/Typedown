@@ -1122,4 +1122,7 @@
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Čtení dokumentů v telefonu přes přenosový server: Soubor &gt; Exportovat &gt; Odeslat do telefonu, nabídky karet a souborů a stavový řádek. Vypnuto: vše je skryté a na přenosový server se nic neodesílá.</value>
   </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Cloudové úložiště</value>
+  </data>
 </root>
