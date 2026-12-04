@@ -1,0 +1,7 @@
+{
+  "comment": "The own-storage test servers (start.sh on a Linux test machine): test accounts only, LAN. Set TYPELEAF_STORAGE_HOST to that machine's address; host below is only the fallback.",
+  "host": "127.0.0.1",
+  "webdav": {"url": "http://{host}:8780/dav/", "user": "tl-pc", "pass": "tl-pc-test-pass", "phone_user": "tl-phone", "phone_pass": "tl-phone-test-pass"},
+  "s3": {"url": "http://{host}:8781", "region": "us-east-1", "bucket": "tl-inbox", "akid": "tladmin", "secret": "tladmin-test-secret", "style": "path"},
+  "standin": "http://{host}:8783/"
+}

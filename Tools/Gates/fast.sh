@@ -33,6 +33,9 @@ gate "every icon is in Windows 10's icon font too" python3 Tools/Icons/check-gly
 export TZ=UTC
 gate "automation unit tests" "$DOTNET" test Dev/Typedown.Automation.Tests/Typedown.Automation.Tests.csproj -nologo -v q
 gate "reliability tests" "$DOTNET" test Tests/Typedown.ReliabilityTests/Typedown.ReliabilityTests.csproj -nologo -v q
+# The phone protocol and own storage (WebDAV, S3) against the vectors and in memory; the live part needs
+# TYPELEAF_STORAGE_E2E=1 and the test servers (Tools/MobileProtocol/storage-test) and is skipped here otherwise.
+[ -f Tests/Typedown.MobileProtocolTests/Typedown.MobileProtocolTests.csproj ] && gate "phone protocol and own storage tests" "$DOTNET" test Tests/Typedown.MobileProtocolTests/Typedown.MobileProtocolTests.csproj -nologo -v q
 [ -f Tests/Typeleaf.WordExportTests/Typeleaf.WordExportTests.csproj ] && gate "Word export tests" "$DOTNET" test Tests/Typeleaf.WordExportTests/Typeleaf.WordExportTests.csproj -nologo -v q
 [ -f Tests/Typeleaf.WritingStatsTests/Typeleaf.WritingStatsTests.csproj ] && gate "writing statistics tests" "$DOTNET" test Tests/Typeleaf.WritingStatsTests/Typeleaf.WritingStatsTests.csproj -nologo -v q
 # The editor's unit tests need its packages; a checkout without them fails here rather than passing unseen (the
