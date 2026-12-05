@@ -145,12 +145,15 @@ internal static partial class Program
         var records = JObject.Parse(await EditionGet(c, windowId, "phone.records"));
         Check((string?)records[plain]?["name"] == "Kitchen　tablet" && ((string?)records[plain]?["sha"])?.Length == 64,
             "the state keeps its name and the record's SHA-256: " + records[plain]);
+        // The log is written in batches: its line of this read waited for first.
+        await Eventually(() => Task.FromResult(LogLines($"phone {plain[..4]}'s record read").Count > 0), 15000, 500);
+        await Task.Delay(3000);
         var logged = LogLines($"phone {plain[..4]}'s record read").Count;
         await set("phone.closeDialog", "");
         await WaitGone(window, "PhoneWhere", 5000);
         await OpenPhoneDialog(window);
         await PhoneRowText(window, plain, t => t.StartsWith("Kitchen"));
-        await Task.Delay(1500);
+        await Task.Delay(5000);
         Check(LogLines($"phone {plain[..4]}'s record read").Count == logged, "the record is not fetched again while its SHA-256 is the same");
         notes.Add("shot, the name from its record: " + Screenshot("PR46-2-record-name"));
 
@@ -276,11 +279,15 @@ internal static partial class Program
             await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
             Check(await EditionGet(c, windowId, "phone.testPhone") == "reset", "own storage set");
 
+            string? alphaId = null;
             async Task<string> ShowQr(bool compact)
             {
                 await Set("phone.pairing");
-                await Eventually(async () => await EditionGet(c, windowId, "phone.mode") is "passphrase" or "idle", 15000, 300);
-                if (await EditionGet(c, windowId, "phone.mode") == "idle") await Click(window, await WaitFor(window, "PhoneAdd", 10000));
+                // No phone yet: straight to the passphrase; with phones the list first ("idle" is also what it shows while
+                // it loads), Add phone then.
+                if (!await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "passphrase" || FindIn(window, "PhoneRemove-" + (alphaId ?? "-")) != null, 15000, 300)
+                    || await EditionGet(c, windowId, "phone.mode") != "passphrase")
+                    await Click(window, await WaitFor(window, "PhoneAdd", 10000));
                 await WaitFor(window, "PhoneQrPassphrase", 10000);
                 var before = await EditionGet(c, windowId, "phone.qrText");
                 await Set("phone.storageSecret", "qr:pr49 passphrase");
@@ -310,6 +317,7 @@ internal static partial class Program
             Chord("Esc");
             await WaitGone(window, "PhoneQrLargeImage", 5000);
             var alpha = (string)(await Standin("join", new { qr = small, passphrase = "pr49 passphrase", name = "PR49 Alpha", features = new[] { "to" } }))["device"]!;
+            alphaId = alpha;
             var row = await PhoneRowText(window, alpha, t => t.Contains("PR49 Alpha"));
             Check(row.Contains("PR49 Alpha"), "the stand-in phone read the smaller code and is listed by its name: " + row);
             await Set("phone.closeDialog");

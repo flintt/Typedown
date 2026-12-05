@@ -81,11 +81,7 @@ namespace Typedown.Mobile
                 changed = true;
                 Log.Debug($"phone reading: phone {d.Device[..4]}'s record {(name != null ? "read" : "not readable")}");
             }
-            foreach (var gone in records.Select(p => p.Key).Where(k => !phones.Any(p => p.Device == k)).ToList())
-            {
-                records.Remove(gone);
-                changed = true;
-            }
+            // A phone no longer listed keeps its entry until NotePhones has said it by its name (it prunes them).
             if (!changed) return;
             await UpdateStateAsync(inbox.Id, s => { s["records"] = records.DeepClone(); s["features"] = features.DeepClone(); }, "the phones' records");
         }
@@ -95,7 +91,7 @@ namespace Typedown.Mobile
         {
             var state = ReadStateQuietly();
             if (state == null || Str(state["inbox"]) != inbox.Id) return;
-            var records = new JsonObject();
+            var records = RecordsOf(state);
             foreach (var d in phones) records[d.Device] = RecordEntry(d.RecordSha ?? "", d.Name, d.Features);
             if (state["records"]?.ToJsonString() == records.ToJsonString()) return;
             await UpdateStateAsync(inbox.Id, s => s["records"] = records.DeepClone(), "the phones' records");
@@ -219,10 +215,10 @@ namespace Typedown.Mobile
         /// The object is deleted at once.</summary>
         private sealed class RecipientsNotTakenException() : Exception("the relay's answer has no 'to': the object was for every phone and is deleted");
 
-        /// <summary>Every phone chosen has left the inbox (409 unknown_recipients, the list read again).</summary>
-        private sealed class ChosenPhonesGoneException(IReadOnlyList<string> phones) : Exception("the chosen phones are not in the inbox: " + string.Join(", ", phones))
+        /// <summary>Every phone chosen has left the inbox (409 unknown_recipients, the list read again): their names.</summary>
+        private sealed class ChosenPhonesGoneException(IReadOnlyList<string> names) : Exception($"none of the {names.Count} chosen phone(s) is in the inbox any more")
         {
-            public IReadOnlyList<string> Phones { get; } = phones;
+            public IReadOnlyList<string> Names { get; } = names;
         }
 
         /// <summary>No choice of phones where documents go now (said as the dialog says it).</summary>
@@ -233,7 +229,7 @@ namespace Typedown.Mobile
 
         /// <summary>
         /// An upload for the chosen phones (none: every phone). 409 unknown_recipients: the phones listed again, those
-        /// no longer there dropped (<paramref name="dropped"/>), sent once more to the rest - or, none left, said. The
+        /// no longer there dropped (their names in <paramref name="dropped"/>, taken before the list forgets them), sent once more to the rest - or, none left, said. The
         /// answer must say the same phones ("to"): else the relay did not do it, and the object goes at once.
         /// </summary>
         private static async Task<JsonObject> UploadToChosenAsync(AppViewModel app, Inbox inbox, string objectId, byte[] blob, List<string> chosen, List<string> dropped)
@@ -243,11 +239,12 @@ namespace Typedown.Mobile
             catch (RelayException r) when (chosen is { Count: > 0 } && r.Code == "unknown_recipients")
             {
                 var unknown = RelayClient.UnknownRecipients(r);
+                var names = chosen.ToDictionary(d => d, DisplayName);
                 var devices = await DevicesOf(inbox);
                 await NotePhones(app, inbox, devices);
                 var active = ActivePhones(devices);
                 var left = chosen.Where(d => active.Contains(d) && !unknown.Contains(d)).ToList();
-                dropped.AddRange(chosen.Except(left));
+                dropped.AddRange(chosen.Except(left).Select(d => names[d]));
                 Log.Debug($"phone reading: {dropped.Count} chosen phone(s) not in the inbox any more, {left.Count} left");
                 if (left.Count == 0) throw new ChosenPhonesGoneException(dropped);
                 chosen.Clear();

@@ -516,7 +516,7 @@ namespace Typedown.Mobile
             RelayException { Code: "too_many_devices" } => F("tooManyPhones"),
             // Chosen phones (protocol §4.6): the relay did not take the choice; none of them is left; no choice here.
             RecipientsNotTakenException => F("recipientsIgnored"),
-            ChosenPhonesGoneException g => string.Format(F("recipientsGone"), NamesOf(g.Phones)),
+            ChosenPhonesGoneException g => string.Format(F("recipientsGone"), string.Join(", ", g.Names)),
             ChoiceUnavailableException u => u.Said,
             RelayException { Code: "gone" } => F("codeExpired"),
             RelayException { Code: "exists" } => F("exists"),
@@ -562,9 +562,15 @@ namespace Typedown.Mobile
             var state = ReadStateQuietly();
             if (state == null || Str(state["inbox"]) != inbox.Id) return;
             var gone = (state["phones"] as JsonArray)?.Select(Str).Where(d => d != null && !now.Contains(d)).ToList();
-            await UpdateStateAsync(inbox.Id, s => s["phones"] = new JsonArray(now.Select(d => (JsonNode)d).ToArray()), "known phones");
+            // Said by their names, taken before their records' entries go with them.
+            var names = gone is { Count: > 0 } ? NamesOf(gone) : null;
+            await UpdateStateAsync(inbox.Id, s =>
+            {
+                s["phones"] = new JsonArray(now.Select(d => (JsonNode)d).ToArray());
+                if (s["records"] is JsonObject records)
+                    foreach (var old in records.Select(p => p.Key).Where(d => !now.Contains(d)).ToList()) records.Remove(old);
+            }, "known phones");
             if (gone is not { Count: > 0 }) return;
-            var names = NamesOf(gone);
             app.UIViewModel.ShowNotice(new Notice { Key = "phone-gone", AutomationId = "PhoneGoneNotice", Text = string.Format(F("phoneGoneNamed"), names), Timeout = TimeSpan.FromSeconds(12), InHistory = true });
             Log.Debug($"phone reading: {gone.Count} phone(s) removed this PC on the phone");
         }
@@ -1324,7 +1330,7 @@ namespace Typedown.Mobile
             Log.Debug($"phone reading: sent {doc} v{version}, {blob.Length} bytes, {pictures} pictures, {shrunk} made smaller, {skipped} left out{(chosen is { Count: > 0 } ? $", to {chosen.Count} chosen phone(s)" : "")}");
             var text = string.Format(F("sent"), title, Math.Max(1, blob.Length / 1024));
             if (chosen is { Count: > 0 }) text += "\n" + string.Format(F("sentOnlyTo"), NamesOf(chosen));
-            if (dropped.Count > 0) text += "\n" + string.Format(F("sentDropped"), NamesOf(dropped));
+            if (dropped.Count > 0) text += "\n" + string.Format(F("sentDropped"), string.Join(", ", dropped));
             if (shrunk > 0) text += "\n" + string.Format(F("shrunk"), shrunk);
             if (skipped > 0) text += "\n" + string.Format(F("skipped"), skipped);
             // A card in the notices, as an export's (it goes by itself and stays in the bell's list), not a dialog.
