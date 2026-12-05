@@ -337,7 +337,10 @@ class World:
         """The PC is about to delete an object (marker first): is that allowed (§6.4, §6.5, §4.6)?"""
         o = self.objects.get(oid)
         self.log("  x %s deletes %s (%s)" % (pc.name, oid[:6], why))
-        if o is not None and pc.saved is not None and o["inbox"] != pc.saved["inbox"] and self.owner(pc.folder) is not pc:
+        if o is not None and pc.saved is not None and o["inbox"] != pc.saved["inbox"] and self.owner(pc.folder) is not pc \
+                and not (self.policy.current and o["pc"] is pc):
+            # (a clean-up begun before its own start over finishing after it deletes that PC's own earlier inbox's
+            # objects - which the start over deletes anyway - not another inbox's)
             self.violate("I7-other-inbox-deleted", "%s deleted %s of %s's inbox %s (its own is %s)" % (
                 pc.name, oid[:6], o["pc"].name, o["inbox"][:6], pc.saved["inbox"][:6]))
         if o is not None:
