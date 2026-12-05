@@ -75,6 +75,18 @@ internal static partial class Program
         }
     }
 
+    /// <summary>Phone reading's dialog closed as its Close button does - asked again when a phone just added keeps it
+    /// busy a moment (PR49, job 912).</summary>
+    private static async Task CloseDialogs(IntPtr window, Func<string, string, Task> set)
+    {
+        for (var i = 0; i < 3 && FindIn(window, "PhoneWhere") != null; i++)
+        {
+            await set("phone.closeDialog", "");
+            if (await Eventually(() => Task.FromResult(FindIn(window, "PhoneWhere") == null), 8000, 300)) return;
+        }
+        await WaitGone(window, "PhoneWhere", 2000);
+    }
+
     private static async Task<string> PhoneRowText(IntPtr window, string phone, Func<string, bool> until, int ms = 20000)
     {
         var text = "";
@@ -321,8 +333,7 @@ internal static partial class Program
             alphaId = alpha;
             var row = await PhoneRowText(window, alpha, t => t.Contains("PR49 Alpha"));
             Check(row.Contains("PR49 Alpha"), "the stand-in phone read the smaller code and is listed by its name: " + row);
-            await Set("phone.closeDialog");
-            await WaitGone(window, "PhoneWhere", 5000);
+            await CloseDialogs(window, Set);
 
             // Remembered: the next QR code is the smaller one at once; switched off, the JSON form (an older phone's).
             var again = await ShowQr(true);
@@ -331,8 +342,7 @@ internal static partial class Program
             Check(json.StartsWith("typeleaf-pair:1:"), "switched off: the JSON form: " + json[..Math.Min(16, json.Length)]);
             var beta = (string)(await Standin("join", new { qr = json, passphrase = "pr49 passphrase", name = "PR49 Beta" }))["device"]!;
             await PhoneRowText(window, beta, t => t.Contains("PR49 Beta"));
-            await Set("phone.closeDialog");
-            await WaitGone(window, "PhoneWhere", 5000);
+            await CloseDialogs(window, Set);
 
             // Beta's record says nothing of "to" (a phone before 0.9.19): no choice; the dialog names it.
             await Set("phone.pick");
