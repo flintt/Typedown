@@ -92,7 +92,9 @@ namespace Typedown.Mobile
             var state = ReadStateQuietly();
             if (state == null || Str(state["inbox"]) != inbox.Id) return;
             var records = RecordsOf(state);
-            foreach (var d in phones) records[d.Device] = RecordEntry(d.RecordSha ?? "", d.Name, d.Features);
+            // A record that does not open now keeps the name it had (shown by it), not its features (V2-a).
+            foreach (var d in phones)
+                records[d.Device] = RecordEntry(d.RecordSha ?? "", d.Name is { Length: > 0 } n ? n : Str(records[d.Device]?["name"]), d.Features);
             if (state["records"]?.ToJsonString() == records.ToJsonString()) return;
             await UpdateStateAsync(inbox.Id, s => s["records"] = records.DeepClone(), "the phones' records");
         }

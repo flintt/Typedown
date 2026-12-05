@@ -126,7 +126,7 @@ namespace Typedown.Mobile
             if (phone is { } p) { own["phoneUser"] = p.User; own["phoneSecret"] = p.Secret; }
             WriteSecrets(inbox, new Secrets("", key, keyId, null, own));
             RemoveOtherSecrets(inbox);
-            var state = new JsonObject { ["v"] = 1, ["t"] = t, ["connection"] = connectionId, ["connectionName"] = connectionName, ["location"] = location.ToJson(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject(), ["phones"] = new JsonArray() };
+            var state = new JsonObject { ["v"] = 1, ["t"] = t, ["connection"] = connectionId, ["connectionName"] = connectionName, ["location"] = location.ToJson(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = CarriedDocs(), ["phones"] = new JsonArray() };
             WithStateLock(() => { WriteState(state); return true; });
             Log.Debug($"phone reading: inbox {inbox} opened on own storage ({t})");
             return new Inbox(connection.Describe(), inbox, pc, keyId, "", key, new OwnInbox(store, connectionId, connection, phone));
@@ -161,11 +161,24 @@ namespace Typedown.Mobile
                 return look.Devices;
             }
             var kid = Ids.FromText(inbox.KeyId);
-            var devices = await inbox.Own.Store.Devices(id => id.AsSpan().SequenceEqual(kid) ? inbox.Key : null, ct, ownRecords);
+            var unreadable = new List<string>();
+            var devices = await inbox.Own.Store.Devices(id => id.AsSpan().SequenceEqual(kid) ? inbox.Key : null, ct, ownRecords, unreadable);
             foreach (var d in devices) ownRecords[d.Device] = d;
-            await NoteOwnRecordsAsync(inbox, devices.Where(d => d.Kind == "phone"));
-            return devices.Select(d => new RelayDevice(d.Device, d.Kind, d.Added, d.Added, false)).ToList();
+            // A listed device whose record does not open now (a phone rewriting it, a PUT cut off) is still a phone of the
+            // inbox: waited for, not taken for removed (the own-storage simulation's B1). Shown by the name it had, but
+            // taken not to read "to" until its record opens again (V2-a).
+            var phones = devices.Where(d => d.Kind == "phone" && d.Device != inbox.PcDevice).ToList();
+            foreach (var id in unreadable.Where(id => id != inbox.PcDevice))
+                phones.Add(new StorageDevice(id, "phone", ownRecords.TryGetValue(id, out var before) ? before.Name : "", before?.Added ?? "",
+                    new HashSet<string>(), RecordSha: ""));
+            await NoteOwnRecordsAsync(inbox, phones);
+            return devices.Where(d => d.Kind != "phone" || d.Device == inbox.PcDevice).Concat(phones)
+                .Select(d => new RelayDevice(d.Device, d.Device == inbox.PcDevice ? "pc" : d.Kind, d.Added, d.Added, false)).ToList();
         }
+
+        /// <summary>The devices an object on own storage waits for (§6.4): every listed device but this PC, readable or not.</summary>
+        private static HashSet<string> WaitedFor(Inbox inbox, IEnumerable<RelayDevice> devices) =>
+            devices.Where(d => d.Kind == "phone" && !d.Revoked && d.Device != inbox.PcDevice).Select(d => d.Device).ToHashSet();
 
         /// <summary>A phone removed on own storage: its record and acks deleted, nothing waits for it. The key stays: it
         /// keeps the credentials and would read a key update (protocol §6.3); the panel says how to cut it off.</summary>
@@ -230,13 +243,22 @@ namespace Typedown.Mobile
         {
             var store = inbox.Own.Store;
             await store.CheckId();
+            if (to is { Count: > 0 })
+            {
+                // "to" only while every phone listed NOW reads it (§4.6): one that joined since, or whose record does not
+                // open, would take the document anyway (V2-a, V2-b) - so no choice then, said as the dialog says it.
+                await NotePhones(app, inbox, await DevicesOf(inbox));
+                if (ChoiceNow() is { Possible: false } no) throw new ChoiceUnavailableException(no.Why);
+            }
             await store.Upload(objectId, blob, DateTimeOffset.UtcNow, to);
             var devices = await DevicesOf(inbox);
             await NotePhones(app, inbox, devices);
-            var phones = ActivePhones(devices);
+            var phones = WaitedFor(inbox, devices);
             if (phones.Count == 0)
             {
                 try { await store.DeleteObject(objectId, []); } catch (Exception ex) { Log.WriteLocal("PhoneReading", "delete unread: " + ex.Message); }
+                // No phone left: the clean-up still runs (what expired, what was left half written, old slots).
+                CleanUpOwnLater(inbox, "no phone");
                 return false;
             }
             // The previous version goes only when this one is for everyone it was for (§4.6: sent to A, then to B, A's stays).
@@ -245,16 +267,70 @@ namespace Typedown.Mobile
                 try { await store.DeleteObject(previousObject); }
                 catch (Exception ex) { Log.WriteLocal("PhoneReading", "the previous version: " + ex.Message); }
             }
+            CleanUpOwnLater(inbox, "after a send");
+            return true;
+        }
+
+        // ------------------------------------------------------------------------------------------- the clean-up
+
+        // A clean-up running now, and the loop that repeats it every 30 minutes while objects wait (one each per process).
+        private static int cleaning, cleanupLoop;
+        private static readonly TimeSpan CleanupEvery = TimeSpan.FromMinutes(30), CleanupAfterStart = TimeSpan.FromMinutes(1);
+
+        /// <summary>
+        /// Own storage's clean-up (protocol §6.5), on the thread pool: after a send, when the Phone reading dialog opens,
+        /// a minute after the app starts, and every 30 minutes while objects still wait - with no phone left too (two
+        /// phones acknowledged and nothing more sent: the files stayed for good, Jianguoyun 2026-12-05). The folder's
+        /// tlm-inbox.json is checked first: one that holds another inbox now is left alone. Never two at once.
+        /// </summary>
+        private static void CleanUpOwnLater(Inbox inbox, string why) => _ = Task.Run(() => CleanUpOwnAsync(inbox, why));
+
+        private static async Task<bool> CleanUpOwnAsync(Inbox inbox, string why)
+        {
+            if (inbox?.Own == null || Interlocked.CompareExchange(ref cleaning, 1, 0) != 0) return false;
+            try
+            {
+                var store = inbox.Own.Store;
+                var unreadable = new List<string>();
+                var kid = Ids.FromText(inbox.KeyId);
+                var devices = await store.Devices(id => id.AsSpan().SequenceEqual(kid) ? inbox.Key : null, default, ownRecords, unreadable);
+                var phones = devices.Where(d => d.Kind == "phone").Select(d => d.Device).Concat(unreadable).Where(d => d != inbox.PcDevice).ToHashSet();
+                var r = await store.Cleanup(phones, DateTimeOffset.UtcNow, activeSlots.Keys.ToList());
+                if (r.NotOurs) { Log.Debug($"phone reading: own storage clean-up ({why}): the folder holds another inbox now, left alone"); return false; }
+                Log.Debug($"phone reading: own storage cleaned up ({why}: {r.Objects} read or expired, {r.Partial} half written, {r.Acks} acks, {r.Slots} slots; {r.Left} waiting)");
+                if (r.Left > 0) StartCleanupLoop(TimeSpan.Zero);
+                return r.Left > 0;
+            }
+            catch (Exception ex) { Log.WriteLocal("PhoneReading", $"cleaning up own storage ({why}): " + ex.Message); return true; }
+            finally { Volatile.Write(ref cleaning, 0); }
+        }
+
+        /// <summary>The clean-up a minute after the app starts (Injection), then every 30 minutes while objects wait on own
+        /// storage; it ends when none waits (a send, the dialog start it again).</summary>
+        internal static void StartCleanupLoop() => StartCleanupLoop(CleanupAfterStart);
+
+        private static void StartCleanupLoop(TimeSpan first)
+        {
+            if (Interlocked.CompareExchange(ref cleanupLoop, 1, 0) != 0) return;
             _ = Task.Run(async () =>
             {
                 try
                 {
-                    var r = await store.Cleanup(phones, DateTimeOffset.UtcNow, activeSlots.Keys.ToList());
-                    Log.Debug($"phone reading: own storage cleaned up ({r.Objects} read, {r.Partial} half written, {r.Acks} acks, {r.Slots} slots)");
+                    await Task.Delay(first == TimeSpan.Zero ? CleanupEvery : first);
+                    while (true)
+                    {
+                        if (!OwnStorageState()) return;
+                        Inbox inbox;
+                        try { inbox = await EnsureInboxAsync(); }
+                        catch (Exception ex) { Log.WriteLocal("PhoneReading", "the clean-up's inbox: " + ex.Message); return; }
+                        Volatile.Write(ref cleanupLoop, 1);
+                        var more = await CleanUpOwnAsync(inbox, "every 30 minutes");
+                        if (!more) return;
+                        await Task.Delay(CleanupEvery);
+                    }
                 }
-                catch (Exception ex) { Log.WriteLocal("PhoneReading", "cleaning up own storage: " + ex.Message); }
+                finally { Volatile.Write(ref cleanupLoop, 0); }
             });
-            return true;
         }
 
         private static string ExplainStorage(StorageException e) => CloudStorageEditor.Explain(e);

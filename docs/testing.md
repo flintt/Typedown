@@ -269,6 +269,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | PR47 | Send to chosen phones… (staging relay): two phones listed by name, one ticked off - the notice says to whom, the relay lists it to the chosen phone only; Send to phone after it reaches both and replaces the one-phone version |
 | PR48 | a chosen phone removed behind this PC's back (staging relay, 409 unknown_recipients): the phones listed again, it dropped, the rest sent to and the notice says so; the only one chosen gone: nothing sent, the message names it |
 | PR49 | own storage (WsgiDAV, stand-in phone): the smaller QR code TLP2:L: when switched on (remembered, enlarges) read by the stand-in, the JSON form when off; a phone whose record lacks "to": no choice and the dialog names it; once it says "to", sent to one phone: its marker has "to", only that phone takes it |
+| PR50 | own storage (WsgiDAV, stand-in phone): a document acknowledged and nothing more sent - opening Phone reading (File > Export, real clicks) cleans up its content, marker and ack on the server |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |

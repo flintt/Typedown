@@ -90,6 +90,8 @@ internal static partial class Program
         try
         {
             await Set("phone.consent", "given");
+            // The QR code in its JSON form, the default (a case before may have left the smaller one on).
+            await Set("phone.qrCompact", "off");
             // Where documents go: Change… in Phone reading. With no cloud storage saved it says so, and its "Add cloud
             // storage…" opens Settings > Cloud storage (the user, 2026-12-04: storage is set up there, on its own).
             await Set("phone.pairing");

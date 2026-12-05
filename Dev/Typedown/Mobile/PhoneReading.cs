@@ -145,6 +145,8 @@ namespace Typedown.Mobile
             // A test phone revoked on the relay behind this PC's back (as when another PC removed it): the state still
             // lists it, so a send chosen for it meets 409 unknown_recipients (PR48).
             else if (name == "phone.revokeBehind") _ = TestRun(async () => { var inbox = await EnsureInboxAsync(); await new RelayClient(http, new Uri(inbox.Url)).Revoke(inbox.Id, inbox.Token, value); return "revoked"; });
+            // Own storage's QR code in its smaller form ("on") or the JSON one ("off"), as the dialog's switch keeps it (PR49).
+            else if (name == "phone.qrCompact") { if (window.SettingsViewModel is { } settings) settings.PhoneQrCompact = value == "on"; }
             // Send to chosen phones… as File > Export opens it (PR47-PR49).
             else if (name == "phone.pick") OnWindow(app => RunAllowed(app, () => SendToChosenAsync(app)));
             // New inboxes on this relay (the staging relay for the second revision's cases); "" for the build's own.
@@ -1004,12 +1006,27 @@ namespace Typedown.Mobile
             // Older inboxes' entries go (after a start over): with one entry only, a lost state file can be rebuilt from it.
             RemoveOtherSecrets(inbox);
             // A new inbox has no phone: said in the state, so Send to phone opens the dialog at once (SendAsync).
-            var state = new JsonObject { ["v"] = 1, ["url"] = relay.BaseUri.ToString(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject(), ["phones"] = new JsonArray() };
+            var state = new JsonObject { ["v"] = 1, ["url"] = relay.BaseUri.ToString(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = CarriedDocs(), ["phones"] = new JsonArray() };
             // The relay's limits for it, when it says them (protocol §9).
             if (opened.Limits is { } limits) state["limits"] = limits.ToJson();
             WithStateLock(() => { WriteState(state); return true; });
             Log.Debug($"phone reading: inbox {inbox} opened on {relay.BaseUri}");
             return new Inbox(relay.BaseUri.ToString(), inbox, pc, keyId, token, key);
+        }
+
+        /// <summary>
+        /// The documents' ids and versions carried over to a new inbox (a start over, or another place): a phone paired again
+        /// that still has a document from the old inbox takes the next version as the same document, not a second copy
+        /// (the own-storage simulation's G4; versions go on, never back). Their objects stay with the old inbox.
+        /// </summary>
+        private static JsonObject CarriedDocs()
+        {
+            var docs = new JsonObject();
+            if (ReadStateQuietly()?["docs"] is not JsonObject before) return docs;
+            foreach (var (key, value) in before)
+                if (value is JsonObject d && Str(d["doc"]) is { } doc && Number(d["version"]) is { } version)
+                    docs[key] = new JsonObject { ["doc"] = doc, ["version"] = version, ["sha"] = Str(d["sha"]) };
+            return docs;
         }
 
         private static async Task StartOverAsync()
@@ -1243,6 +1260,23 @@ namespace Typedown.Mobile
             var previousSha = Str(known?["sha"]);
             var previousObject = Str(known?["object"]);
             var previousTo = (known?["to"] as JsonArray)?.Select(Str).Where(d => d != null).ToList();
+            // The document's id and this version written down BEFORE anything is uploaded: a send that fails after its upload
+            // (a 503 listing the devices, the app closed) must not reuse the number for other content next time (the
+            // own-storage simulation's B2; a phone takes a version it has seen for a duplicate). The object and the list
+            // are noted once it is there.
+            if (docKey != null)
+                await UpdateStateAsync(inbox.Id, state =>
+                {
+                    if (state["docs"] is not JsonObject docs) state["docs"] = docs = new JsonObject();
+                    if (docs[docKey] is not JsonObject entry) docs[docKey] = entry = new JsonObject();
+                    entry["doc"] = doc;
+                    entry["version"] = version;
+                }, "the document's version, before its upload");
+            else
+            {
+                known["doc"] = doc;
+                known["version"] = version;
+            }
             if (rendered != null) await rendered();
             var fallbackTitle = filePath != null ? Path.GetFileNameWithoutExtension(filePath) : F("untitled");
             var machine = PcName;

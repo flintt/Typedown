@@ -705,6 +705,8 @@ namespace Typedown.Mobile
                     inbox = await EnsureInboxAsync();
                     await RefreshPhonesAsync(closing.Token);
                     DoneLoading();
+                    // Own storage: what the phones have acknowledged goes now too, not only after the next send (§6.5).
+                    if (inbox.Own != null) CleanUpOwnLater(inbox, "the dialog opened");
                     // No phone yet: straight to adding one.
                     if (phoneCount == 0) StartQr();
                 }

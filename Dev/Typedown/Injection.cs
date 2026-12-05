@@ -37,6 +37,8 @@ namespace Typedown
                     catch (System.Exception ex) { Core.Utilities.Log.WriteLocal("CloudStorage", "moving secrets from the credential locker: " + ex.Message); }
 #if !NO_SEND_TO_PHONE
                     Mobile.PhoneReading.MoveSecretsFromLocker();
+                    // Own storage's clean-up a minute after the start, then every 30 minutes while objects wait.
+                    Mobile.PhoneReading.StartCleanupLoop();
 #endif
                 });
             }

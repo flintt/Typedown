@@ -312,7 +312,8 @@ internal static partial class Program
             notes.Add("shot, the smaller QR code: " + Screenshot("PR49-1-compact-qr"));
             await Click(window, await WaitFor(window, "PhoneQrLarger"));
             var large = await WaitFor(window, "PhoneQrLargeImage", 10000);
-            Check(large.Current.BoundingRectangle.Width > 300, "the smaller code enlarges too");
+            await Task.Delay(800);
+            Check(large.Current.BoundingRectangle.Width > 300, "the smaller code enlarges too: " + large.Current.BoundingRectangle.Width);
             notes.Add("shot, the smaller code enlarged: " + Screenshot("PR49-2-compact-large"));
             Chord("Esc");
             await WaitGone(window, "PhoneQrLargeImage", 5000);
@@ -365,6 +366,72 @@ internal static partial class Program
         {
             try { await Set("phone.closeDialog"); } catch { }
             try { await c.Call("test.dialog.press", new { windowId, button = "close" }); } catch { }
+            // The JSON form again, as by default (the other cases read it).
+            try { await Set("phone.qrCompact", "off"); } catch { }
+            try { await Set("phone.reset"); } catch { }
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
+}
+
+internal static partial class Program
+{
+    /// <summary>
+    /// PR50 (the own-storage simulation's G1, Jianguoyun 2026-12-05): a document sent through own storage (the test
+    /// WsgiDAV) and acknowledged by the stand-in phone, nothing more sent - opening Phone reading (File > Export, real
+    /// clicks) cleans it up: its content, marker and ack are gone from the server.
+    /// </summary>
+    private static async Task PR50(List<string> notes)
+    {
+        using var c = await Session("e2e PR50");
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var heading = $"PR50 acknowledged {run}";
+        var id = await Open(c, Fixture($"pr50-{run}.md", $"# {heading}\n\nread on the phone, then nothing more sent\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        var folder = $"e2e/pr50-{run}/";
+        var storage = new { t = "webdav", url = DavUrl, dir = folder, user = DavUser, pass = DavPass };
+        async Task Set(string name, string value = "") => await c.Call("test.edition.set", new { windowId, name, value });
+        try
+        {
+            await Set("phone.consent", "given");
+            await Set("phone.storage", new JObject { ["kind"] = "webdav", ["url"] = DavUrl, ["folder"] = folder, ["user"] = DavUser, ["secret"] = DavPass, ["name"] = $"PR50 dav {run}" }.ToString());
+            await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
+            Check(await EditionGet(c, windowId, "phone.testPhone") == "reset", "own storage set");
+            await Set("phone.pairing");
+            await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "passphrase", 15000, 300);
+            var before = await EditionGet(c, windowId, "phone.qrText");
+            await Set("phone.storageSecret", "qr:pr50 passphrase");
+            await Click(window, await WaitFor(window, "PhoneQrShow"));
+            var qr = "";
+            await Eventually(async () => (qr = await EditionGet(c, windowId, "phone.qrText")).Length > 0 && qr != before, 20000, 300);
+            var phone = (string)(await Standin("join", new { qr, passphrase = "pr50 passphrase", name = "PR50 phone", features = new[] { "to" } }))["device"]!;
+            await PhoneRowText(window, phone, t => t.Contains("PR50 phone"));
+            await Set("phone.closeDialog");
+            await WaitGone(window, "PhoneWhere", 5000);
+
+            await SendShown(c, window, id, heading);
+            var got = (JArray)(await Standin("receive", new { device = phone }))["received"]!;
+            Check(got.Count == 1 && (string?)got[0]["title"] == heading, "the stand-in phone receives and acknowledges it: " + got);
+            var files = await StorageFiles(storage);
+            notes.Add("after the ack: " + string.Join(", ", files.Where(f => !f.StartsWith("devices/"))));
+            Check(files.Any(f => f.StartsWith("objects/")) && files.Any(f => f.StartsWith("acks/")), "the object and its ack are on the server, nothing else sent");
+
+            // Phone reading opened as a person does: File > Export > Phone reading….
+            await ClickInPopup(window, await MenuEntry(window, "MenuBarFileItem", "ExportSubMenu", "PhoneReading"));
+            await WaitFor(window, "PhoneListHeading", 15000);
+            var gone = await Eventually(async () => !(await StorageFiles(storage)).Any(f => f.StartsWith("objects/") || f.StartsWith("acks/")), 30000, 1000);
+            files = await StorageFiles(storage);
+            notes.Add("after the dialog opened: " + string.Join(", ", files));
+            notes.Add("shot, the dialog after its clean-up: " + Screenshot("PR50-1-cleaned"));
+            Check(gone, "opening the dialog cleaned up the acknowledged object, its marker and ack: " + string.Join(", ", files));
+            Check(files.Contains("tlm-inbox.json") && files.Count(f => f.StartsWith("devices/")) == 4, "the inbox and its devices stay: " + string.Join(", ", files));
+            Check(LogLines("own storage cleaned up (the dialog opened").Count > 0 || await Eventually(() => Task.FromResult(LogLines("own storage cleaned up (the dialog opened").Count > 0), 15000, 1000),
+                "the log says the dialog's clean-up");
+        }
+        finally
+        {
+            try { await Set("phone.closeDialog"); } catch { }
             try { await Set("phone.reset"); } catch { }
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
