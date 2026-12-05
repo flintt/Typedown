@@ -1,4 +1,23 @@
 {
+ "base45": {
+  "AB": "BB8",
+  "Hello!!": "%69 VD92EX0",
+  "base-45": "UJCLQE7W581",
+  "ietf!": "QED8WEX0"
+ },
+ "batch_ack": {
+  "answer_text": "{\"results\":[{\"deleted\":true,\"id\":\"74adf3xdhl6l2hyg4ejrb6n7wy\"},{\"deleted\":false,\"id\":\"5mcypc3ej7tgawcnboedg7fu2q\"}]}",
+  "ids": [
+   "74adf3xdhl6l2hyg4ejrb6n7wy",
+   "5mcypc3ej7tgawcnboedg7fu2q",
+   "74adf3xdhl6l2hyg4ejrb6n7wy"
+  ],
+  "request": {
+   "body": "{\"ids\":[\"74adf3xdhl6l2hyg4ejrb6n7wy\",\"5mcypc3ej7tgawcnboedg7fu2q\"]}",
+   "method": "POST",
+   "path": "/v1/inboxes/wrhuhjozmecm56ralgivxwoxb4/acks"
+  }
+ },
  "command_recall": {
   "body": {
    "at": "2026-12-01T08:00:00Z",
@@ -25,6 +44,35 @@
   "object_b64u": "VExNMQEDtE9DpdlhBM76IFmRW9nXDxVwmWBs-9VLC94lNL349-4qAb6CRxszpXNVT72tZ_Eep3xrj6QYXORtZGCZDnCccKTiSY6sHjDjyGM36PB09Kf3ZECFjUPiw0nwZdmXkMp2ulGwdXp7l9feSxjCj8nSmNveMf4iq7chJaZ3XsWNXk8pjcZnmSeoqodhfhjUaIpIWtHeZIggV-uzgYSQcYi0CdHOyWB-Krz45oh7pExAVGFZaCKM9_wo7Hv66U3JTF7meK3Zn0xIrqY",
   "object_id_text": "cvyjsydm7pkuwc66eu2l36hx5y",
   "salt_hex": "a77c6b8fa4185ce46d6460990e709c70"
+ },
+ "device_record": {
+  "body_text": "{\"added\":\"2026-12-01T08:00:00Z\",\"device\":\"sxpnya6g2zgs67v7cv5fdfrfy4\",\"features\":[\"to\"],\"kind\":\"phone\",\"name\":\"Pixel 8 Pro　(工作)\",\"v\":1}",
+  "display": {
+   "control_characters": "手机 ORTT",
+   "with_record": "Pixel 8 Pro　(工作)",
+   "without_record": "Phone RZLP"
+  },
+  "name_typed_text": "  Pixel 8 Pro　(工作)  ",
+  "nonce_hex": "08874d31a0f6e0afeaac6c7e",
+  "object_b64u": "VExNMQEDtE9DpdlhBM76IFmRW9nXD5Xe3APG1k0vfr8VelGWJccqAb6CRxszpXNVT72tZ_EernQymtxw8TyqHgUTnjnENgiHTTGg9uCv6qxsfoF3LFs09IhniTECdf8NMnw2Hz677Kn8B1ahYEgANnCi8t1eKd0beHaq9LeuarRqFeU8YL3hVQN0uiNjqfB-N-Y4mvhipPFoHntndlQ7yiMu3KYQaacnCRiB_aJ5lZQKkk0sTm6n6rnq_WohktNy3EeJYiOjlZARaSuES1zt-qp1YWI4kkNeJUGxeByHbhRVtJu-6yUr7ewqFkzYPGA",
+  "own_paths": {
+   "marker": "devices/sxpnya6g2zgs67v7cv5fdfrfy4.json",
+   "record": "devices/sxpnya6g2zgs67v7cv5fdfrfy4.tlm"
+  },
+  "relay_put": {
+   "headers": {
+    "content-length": "239",
+    "x-content-sha256": "d97e01fc30c29edb0a5eba023e423bd8ded525a02ebcbc4d9acda195d6fea862"
+   },
+   "method": "PUT",
+   "path": "/v1/inboxes/wrhuhjozmecm56ralgivxwoxb4/devices/me/record"
+  },
+  "relay_refuses": {
+   "another device's id": "wrong_header",
+   "too large": "file_too_large",
+   "type 1": "not_an_object"
+  },
+  "salt_hex": "ae74329adc70f13caa1e05139e39c436"
  },
  "ids": {
   "content_key_hex": "1e1e615a47b012ec9c4c8d9731ace7fc01296bd57f5993f08df050644ef8959c",
@@ -194,6 +242,106 @@
    "v": 1
   },
   "webdav_text": "typeleaf-pair:1:eyJkaXIiOiJUeXBlbGVhZiBJbmJveC8iLCJpbmJveCI6IndyaHVoam96bWVjbTU2cmFsZ2l2eHdveGI0Iiwia2V5IjoiSGg1aFdrZXdFdXljVEkyWE1hem5fQUVwYTlWX1daUHdqZkJRWkU3NGxadyIsImtpZCI6ImZpYTM1YXNoZG16Mms0MnZqNjYyMno3cmR5IiwibmFtZSI6Ik5BUyIsInBhc3MiOiJhcHAtcGFzc3dvcmQtMSIsInQiOiJ3ZWJkYXYiLCJ1cmwiOiJodHRwczovL25hcy5leGFtcGxlL2Rhdi8iLCJ1c2VyIjoicGhvbmUxIiwidiI6MX0"
+ },
+ "qr_own_compact": {
+  "argon2id_key_hex": "ed4c9a8d7fe99fccaf054c70f8480ac8811039a8e4541133fa3c4640bc0f2b21",
+  "extra": {
+   "inner_hex": "01b44f43a5d96104cefa2059915bd9d70f2a01be82471b33a573554fbdad67f11e1e1e615a47b012ec9c4c8d9731ace7fc01296bd57f5993f08df050644ef8959c01034e4153021868747470733a2f2f6e61732e6578616d706c652f6461762f030c50686f6e6520496e626f782f040670686f6e6531050e6170702d70617373776f72642d310f197b2268696e74223a226b65707420696e20746167203135227d",
+   "payload": {
+    "dir": "Phone Inbox/",
+    "hint": "kept in tag 15",
+    "inbox": "wrhuhjozmecm56ralgivxwoxb4",
+    "key": "Hh5hWkewEuycTI2XMazn_AEpa9V_WZPwjfBQZE74lZw",
+    "kid": "fia35ashdmz2k42vj6622z7rdy",
+    "name": "NAS",
+    "pass": "app-password-1",
+    "t": "webdav",
+    "url": "https://nas.example/dav/",
+    "user": "phone1",
+    "v": 1
+   }
+  },
+  "m": 65536,
+  "nonce_hex": "233c80b78024e890780046cd",
+  "p": 1,
+  "passphrase_text": "correct horse",
+  "s3": {
+   "inner_hex": "02b44f43a5d96104cefa2059915bd9d70f2a01be82471b33a573554fbdad67f11e1e1e615a47b012ec9c4c8d9731ace7fc01296bd57f5993f08df050644ef8959c01094445534b544f502d31022568747470733a2f2f73332e65752d63656e7472616c2d312e616d617a6f6e6177732e636f6d030c70686f6e652d696e626f782f0410414b49414558414d504c4550484f4e45050e70686f6e652d7365637265742d3106086d792d6e6f746573070c65752d63656e7472616c2d310804686f7374",
+   "payload": {
+    "akid": "AKIAEXAMPLEPHONE",
+    "bucket": "my-notes",
+    "inbox": "wrhuhjozmecm56ralgivxwoxb4",
+    "key": "Hh5hWkewEuycTI2XMazn_AEpa9V_WZPwjfBQZE74lZw",
+    "kid": "fia35ashdmz2k42vj6622z7rdy",
+    "name": "DESKTOP-1",
+    "prefix": "phone-inbox/",
+    "region": "eu-central-1",
+    "secret": "phone-secret-1",
+    "style": "host",
+    "t": "s3",
+    "url": "https://s3.eu-central-1.amazonaws.com",
+    "v": 1
+   },
+   "text": "TLP2:L:Y50V50V50W00X KK6TN8F9 GJ C -T/544/G8T7-8N/T4*BIP10$.PP2M7:UBWR2R9K3HMO4HPT-IM-DA0HESJP8:HZ7R3IK3+J/3O95MY.O61H2/9A2KL+M-32:ASJWRS+L4OSR60SMH/GD$+U.20A5B:5LEKK0V5M/D:Y6EHHDV0A+P3WLQIJUTR+MNAIO8TVDXA9087XB53JHVL AWTRRL2HP45%LK6ZHUME9-EE3DIX4B$7O3I3H2XGGG4HZ$7$%9$TCP1M*/6/K1V34IL2UZVO+V6$0CTM IO1O72R3J8C:UH85K+XRY%IZ3F%2GOZTN48WILI6JFMCABMPQTH:K0SMOZAS7EQ8E6OV L3.HD"
+  },
+  "salt_hex": "20a4a9e687782684ed6553ecbe20b086",
+  "t": 3,
+  "webdav": {
+   "inner_hex": "01b44f43a5d96104cefa2059915bd9d70f2a01be82471b33a573554fbdad67f11e1e1e615a47b012ec9c4c8d9731ace7fc01296bd57f5993f08df050644ef8959c01034e4153021868747470733a2f2f6e61732e6578616d706c652f6461762f030c50686f6e6520496e626f782f040670686f6e6531050e6170702d70617373776f72642d31",
+   "payload": {
+    "dir": "Phone Inbox/",
+    "inbox": "wrhuhjozmecm56ralgivxwoxb4",
+    "key": "Hh5hWkewEuycTI2XMazn_AEpa9V_WZPwjfBQZE74lZw",
+    "kid": "fia35ashdmz2k42vj6622z7rdy",
+    "name": "NAS",
+    "pass": "app-password-1",
+    "t": "webdav",
+    "url": "https://nas.example/dav/",
+    "user": "phone1",
+    "v": 1
+   },
+   "text": "TLP2:L:Y50V50V50W00X KK6TN8F9 GJ C -T/544/G8T7-8N/T4*BIP10+.PP2M7:UBWR2R9K3HMO4HPT-IM-DA0HESJP8:HZ7R3IK3+J/3O95MY.O61H2/9A2KL+M-32:ASJWRS+L4OSR60SMH/GD$+U.2005B9+L4JKVCCYG98ZEU2J8/B.1ST9OI5QAYGFGMQTOI6WD/1-IACA357RM6T6WTMXRL6SS10*%KROS-O68T2YJEEFC9/7-WGCHF5%KNDW80T11J O5E5UUTKAQSP$PM0"
+  }
+ },
+ "recipients": {
+  "marker_text": "{\"created\":\"2026-12-01T08:00:00Z\",\"expires\":\"2026-12-04T08:00:00Z\",\"id\":\"74adf3xdhl6l2hyg4ejrb6n7wy\",\"sha256\":\"dd6acf65a9c4d1fca74233748079cbfac0629ed7d454100912d78706aac09c2f\",\"size\":1952,\"to\":[\"rzlp2lshr2ursivebbm5gxupxi\",\"sxpnya6g2zgs67v7cv5fdfrfy4\"],\"v\":1}",
+  "marker_without_to_text": "{\"created\":\"2026-12-01T08:00:00Z\",\"expires\":\"2026-12-04T08:00:00Z\",\"id\":\"74adf3xdhl6l2hyg4ejrb6n7wy\",\"sha256\":\"dd6acf65a9c4d1fca74233748079cbfac0629ed7d454100912d78706aac09c2f\",\"size\":1952,\"v\":1}",
+  "may_delete": {
+   "listed phones all removed": true,
+   "listed phones both acked": true,
+   "no list, no phones": false,
+   "no list, two of three acked": false,
+   "one listed phone acked": false
+  },
+  "phones": [
+   "sxpnya6g2zgs67v7cv5fdfrfy4",
+   "rzlp2lshr2ursivebbm5gxupxi",
+   "ortt5iv5uu7oha2t6vk4bgslha"
+  ],
+  "relay_put": {
+   "headers": {
+    "content-length": "1952",
+    "x-content-sha256": "dd6acf65a9c4d1fca74233748079cbfac0629ed7d454100912d78706aac09c2f",
+    "x-recipients": "rzlp2lshr2ursivebbm5gxupxi,sxpnya6g2zgs67v7cv5fdfrfy4"
+   },
+   "method": "PUT",
+   "path": "/v1/inboxes/wrhuhjozmecm56ralgivxwoxb4/objects/74adf3xdhl6l2hyg4ejrb6n7wy"
+  },
+  "replaces": {
+   "all after one": true,
+   "one after all": false,
+   "other phone": false,
+   "superset": true
+  },
+  "to": [
+   "rzlp2lshr2ursivebbm5gxupxi",
+   "sxpnya6g2zgs67v7cv5fdfrfy4"
+  ],
+  "visible": {
+   "ortt5iv5uu7oha2t6vk4bgslha": false,
+   "rzlp2lshr2ursivebbm5gxupxi": true,
+   "sxpnya6g2zgs67v7cv5fdfrfy4": true
+  }
  },
  "storage": {
   "ack_text": "{\"at\":\"2026-12-01T08:00:00Z\",\"v\":1}",
