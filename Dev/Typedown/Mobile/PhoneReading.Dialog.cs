@@ -117,9 +117,10 @@ namespace Typedown.Mobile
             void DoneLoading() { loadingRing.IsActive = false; loading.Visibility = Visibility.Collapsed; }
 
             // Opened by Send to phone with no phone here: the document is sent once one is added.
+            TextBlock sendAfterText = null;
             if (sendAfter)
             {
-                var sendAfterText = Text(F("sendAfterPhone"), 1, "PhoneSendAfter");
+                sendAfterText = Text(F("sendAfterPhone"), 1, "PhoneSendAfter");
                 sendAfterText.FontWeight = Microsoft.UI.Text.FontWeights.SemiBold;
                 panel.Children.Add(sendAfterText);
             }
@@ -466,6 +467,9 @@ namespace Typedown.Mobile
                 var phones = listed.Where(d => d.Kind == "phone" && !d.Revoked).ToList();
                 phoneCount = phones.Count;
                 listedPhones = phones.Select(p => p.Device).ToHashSet();
+                // "No phone added yet" never over a list of phones (the real check's BUG2): the document goes once the
+                // dialog is closed (SendAsync sends when the inbox has a phone).
+                if (sendAfterText != null) sendAfterText.Visibility = phoneCount > 0 ? Visibility.Collapsed : Visibility.Visible;
                 FillPhones(app, inbox, phones, phoneList, phonesHeading, removeOwnHint, KeyChanged, ShowProblem,
                     name => Say(string.Format(F("phoneRemoved"), name), InfoBarSeverity.Success));
                 phonesHeading.Visibility = Visibility.Visible;
@@ -488,6 +492,21 @@ namespace Typedown.Mobile
             async Task AddedAsync(IEnumerable<string> fresh)
             {
                 var ids = fresh.ToList();
+                // The relay: a phone uploads its record just after it joins - looked for a few seconds, so the notice says
+                // its name, not "Phone XXXX" (the real check: the record came 2 s after the join was seen).
+                if (inbox?.Own == null && (ReadStateQuietly()?["features"] as JsonArray)?.Any(f => Str(f) == Features.Records) == true)
+                {
+                    for (var i = 0; i < 4 && ids.Any(d => Str((ReadStateQuietly()?["records"] as JsonObject)?[d]?["name"]) == null); i++)
+                    {
+                        try
+                        {
+                            await Task.Delay(1500, closing.Token);
+                            await DevicesOf(inbox, closing.Token);
+                        }
+                        catch (OperationCanceledException) { break; }
+                        catch (Exception ex) { Log.WriteLocal("PhoneReading", "a new phone's record: " + ex.Message); break; }
+                    }
+                }
                 // One this PC removed before, joining again by the code shown: no longer to be removed again (§6.3).
                 await ForgetRemovedAsync(inbox, ids);
                 await RefreshPhonesAsync(closing.Token);

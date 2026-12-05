@@ -1191,6 +1191,10 @@ namespace Typedown.Mobile
             // phones were sent to only after "no phone added yet").
             var state = ReadStateQuietly();
             var noPhoneHere = Str(state?["inbox"]) != null && state["phones"] is JsonArray { Count: 0 };
+            // The state may be behind: a phone that finished joining after the dialog stopped watching for it (2026-12-06,
+            // the real check's BUG2: "No phone added yet" over a list of one phone, nothing sent). One look at the inbox's
+            // devices first, off the window's thread and a few seconds at most; phones there - noted, and sent to.
+            if (noPhoneHere && await PhonesAfterAllAsync(app)) noPhoneHere = false;
             if (noPhoneHere)
             {
                 Volatile.Write(ref sending, 0);
@@ -1218,6 +1222,40 @@ namespace Typedown.Mobile
             await NotePhones(app, inbox, devices);
             if (devices.Any(d => d.Kind == "phone" && !d.Revoked))
                 await SendAsync(app, rendered, to);
+        }
+
+        /// <summary>How long Send to phone looks for phones the state does not know before it opens the dialog instead.</summary>
+        private static readonly TimeSpan PhonesLookLimit = TimeSpan.FromSeconds(6);
+
+        /// <summary>One look at the inbox's devices (relay or own storage), on the thread pool and within
+        /// <see cref="PhonesLookLimit"/>: true when it has a phone - the state's list updated. False when none, or the look
+        /// did not answer in time (the dialog then, as before).</summary>
+        private static async Task<bool> PhonesAfterAllAsync(AppViewModel app)
+        {
+            try
+            {
+                var look = Task.Run(async () =>
+                {
+                    var inbox = await EnsureInboxAsync();
+                    return (inbox, devices: await DevicesOf(inbox));
+                });
+                if (await Task.WhenAny(look, Task.Delay(PhonesLookLimit)) != look)
+                {
+                    Log.Debug($"phone reading: send: the phones not listed within {PhonesLookLimit.TotalSeconds:0} s, the dialog first");
+                    _ = look.ContinueWith(t => _ = t.Exception, TaskScheduler.Default);
+                    return false;
+                }
+                var (inbox, devices) = await look;
+                await NotePhones(app, inbox, devices);
+                var any = ActivePhones(devices).Count > 0;
+                Log.Debug("phone reading: send: " + (any ? "phones found that this PC had not noted yet: sending" : "no phone in the inbox, the dialog first"));
+                return any;
+            }
+            catch (Exception ex)
+            {
+                Log.WriteLocal("PhoneReading", "send: looking for phones: " + ex.Message);
+                return false;
+            }
         }
 
         /// <summary>The document sealed and uploaded; false (nothing sent) when the inbox has no phone yet.</summary>

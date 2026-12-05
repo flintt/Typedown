@@ -449,3 +449,63 @@ internal static partial class Program
         }
     }
 }
+
+internal static partial class Program
+{
+    /// <summary>
+    /// PR51 (the real check's BUG2, 2026-12-06): on own storage a phone finishes pairing after Phone reading stopped
+    /// watching (the dialog closed with the QR code up); this PC's state still knows no phone. Send to phone from the
+    /// status bar (real click) looks once, finds it and sends - no "No phone added yet" - and the stand-in phone receives
+    /// the document.
+    /// </summary>
+    private static async Task PR51(List<string> notes)
+    {
+        using var c = await Session("e2e PR51");
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var heading = $"PR51 after a late join {run}";
+        var id = await Open(c, Fixture($"pr51-{run}.md", $"# {heading}\n\nthe phone joined after the dialog stopped looking\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        var folder = $"e2e/pr51-{run}/";
+        async Task Set(string name, string value = "") => await c.Call("test.edition.set", new { windowId, name, value });
+        try
+        {
+            await Set("phone.consent", "given");
+            await Set("phone.qrCompact", "off");
+            await Set("phone.storage", new JObject { ["kind"] = "webdav", ["url"] = DavUrl, ["folder"] = folder, ["user"] = DavUser, ["secret"] = DavPass, ["name"] = $"PR51 dav {run}" }.ToString());
+            await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
+            Check(await EditionGet(c, windowId, "phone.testPhone") == "reset", "own storage set");
+            await Set("phone.pairing");
+            await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "passphrase", 15000, 300);
+            var before = await EditionGet(c, windowId, "phone.qrText");
+            await Set("phone.storageSecret", "qr:pr51 passphrase");
+            await Click(window, await WaitFor(window, "PhoneQrShow"));
+            var qr = "";
+            await Eventually(async () => (qr = await EditionGet(c, windowId, "phone.qrText")).Length > 0 && qr != before, 20000, 300);
+            // The dialog closed before the phone joins: nothing is watching for it any more.
+            await CloseDialogs(window, Set);
+            Check(await Eventually(async () => await EditionGet(c, windowId, "phone.watchers") == "0", 8000), "nothing watching once the dialog is closed");
+            var phone = (string)(await Standin("join", new { qr, passphrase = "pr51 passphrase", name = "PR51 late phone", features = new[] { "to" } }))["device"]!;
+            notes.Add("the stand-in phone joined after the dialog closed: " + phone[..6]);
+
+            await Click(window, await WaitFor(window, "SendToPhoneStatus", 10000));
+            var text = "";
+            var sent = await Eventually(() => Task.FromResult((text = FindIn(window, "PhoneSentNoticeText")?.Current.Name ?? "").Contains(heading)), 60000, 300);
+            notes.Add("after the click: " + (sent ? text : "no sent notice; dialog: " + (FindIn(window, "PhoneSendAfter")?.Current.Name ?? "none")));
+            notes.Add("shot, after the send: " + Screenshot("PR51-1-sent"));
+            Check(sent, "the status bar's send reaches the phone that joined late: " + text);
+            Check(FindIn(window, "PhoneSendAfter") == null, "no \"No phone added yet\"");
+            Check(LogLines("phones found that this PC had not noted yet").Count > 0 || await Eventually(() => Task.FromResult(LogLines("phones found that this PC had not noted yet").Count > 0), 15000, 1000),
+                "the log says the phones were looked for and found");
+            var got = (JArray)(await Standin("receive", new { device = phone }))["received"]!;
+            Check(got.Count == 1 && (string?)got[0]["title"] == heading, "the stand-in phone receives it: " + got);
+        }
+        finally
+        {
+            try { await Set("phone.closeDialog"); } catch { }
+            try { await c.Call("test.dialog.press", new { windowId, button = "close" }); } catch { }
+            try { await Set("phone.reset"); } catch { }
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
+}
