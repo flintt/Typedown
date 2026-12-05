@@ -732,6 +732,14 @@ namespace Typedown.Mobile
                     inbox = await EnsureInboxAsync();
                     await RefreshPhonesAsync(closing.Token);
                     DoneLoading();
+                    // Opened by a send because this PC knew no phone, and there is one after all (it finished joining after
+                    // the last look, BUG2): closed at once, and the send goes on to it (SendAsync).
+                    if (sendAfter && phoneCount > 0)
+                    {
+                        Log.Debug("phone reading: send: phones found that this PC had not noted yet: sending");
+                        dialogRef?.Hide();
+                        return;
+                    }
                     // Own storage: what the phones have acknowledged goes now too, not only after the next send (§6.5).
                     if (inbox.Own != null) CleanUpOwnLater(inbox, "the dialog opened");
                     // No phone yet: straight to adding one.
