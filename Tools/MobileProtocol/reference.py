@@ -617,10 +617,22 @@ def waited_for(listed_devices, own_device) -> set:
     return set(listed_devices) - {own_device}
 
 
-def remove_again(listed_devices, removed, code_shown: bool) -> set:
-    """§6.3 (2026-12-05): the devices the PC removed whose records are listed again (a rename crossed the removal) are
-    removed again - never while a QR code or pairing code is shown (the same phone may be joining again)."""
-    return set() if code_shown else set(listed_devices) & set(removed)
+def remove_again(listed_devices, removed: dict, records: dict) -> tuple:
+    """§6.3 (2026-12-06): the devices the PC removed whose records are listed again. removed: id -> (removed_at, added
+    then or None); records: id -> the 'added' of its record now (None: it does not open). A record with another 'added'
+    (or, that not known, one later than the removal) paired again; any other is removed again. -> (again, rejoined)."""
+    again, rejoined = set(), set()
+    for d in set(listed_devices) & set(removed):
+        at, then = removed[d]
+        added = records.get(d)
+        paired = bool(added) and (added != then if then is not None else parse_rfc3339(added) > at)
+        (rejoined if paired else again).add(d)
+    return again, rejoined
+
+
+def parse_rfc3339(text: str) -> float:
+    import datetime as _dt
+    return _dt.datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc).timestamp()
 
 
 def relay_put_request(inbox_text: str, object_text: str, blob: bytes, to=None) -> dict:
@@ -1148,8 +1160,12 @@ def check_v2(v: dict, inbox: bytes, keys: dict):
     expect(recall_recipients([[a], [b]]) == sorted([a, b]) and recall_recipients([[a], []]) == [],
            "a recall goes to every list the document was sent to, or to every phone (V2-c)")
     expect(waited_for([a, b, c], c) == {a, b}, "an object waits for every listed device but the PC's own (B1)")
-    expect(remove_again([a, b], [b], False) == {b} and remove_again([a, b], [b], True) == set(),
-           "a removed phone whose record came back is removed again, not while a code is shown")
+    t0, t1 = "2026-12-05T08:00:00Z", "2026-12-06T08:00:00Z"
+    removed = {b: (parse_rfc3339(t1) - 60, t0)}
+    expect(remove_again([a, b], removed, {b: t0}) == ({b}, set()) and remove_again([a, b], removed, {b: t1}) == (set(), {b})
+           and remove_again([a, b], removed, {b: None}) == ({b}, set())
+           and remove_again([b], {b: (parse_rfc3339(t0), None)}, {b: t1}) == (set(), {b}),
+           "a removed phone's record back: the same 'added' (a rename) removed again, another (paired again) kept")
     ids = v["ids"]
     dr = v["device_record"]
     rec = read_device_record(unb64u(dr["object_b64u"]), keys, inbox, ids["phone_device_text"])

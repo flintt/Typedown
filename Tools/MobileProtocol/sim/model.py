@@ -256,6 +256,11 @@ class Pc:
             yield from c.delete_folder(f)
         if not self.policy.startover_id_first:
             yield from c.put("tlm-inbox.json", ref.inbox_file(inbox, rfc3339(self.now())))
+        if self.policy.current:
+            try:
+                yield from c.mkcol("acks/")       # a phone's first ack one PUT (2026-12-06)
+            except StorageError:
+                pass
 
     def write_device(self, inbox, device, kid, key):
         c = self.client()
@@ -299,9 +304,13 @@ class Pc:
             o = json.loads(plain)
             if o.get("device") != i:
                 continue
-            out.append({"device": i, "kind": o.get("kind", ""), "name": o.get("name", ""), "features": o.get("features", [])})
+            out.append({"device": i, "kind": o.get("kind", ""), "name": o.get("name", ""), "features": o.get("features", []),
+                        "added": o.get("added")})
         if self.policy.current:
-            again = self.returned_removed(set(d["device"] for d in out) | unreadable)
+            again, rejoined = self.returned_removed(set(d["device"] for d in out) | unreadable,
+                                                    {d["device"]: d.get("added") for d in out})
+            if rejoined:
+                self.forget_removed(rejoined)           # paired again: a phone of the inbox
             if again:
                 # only in our own inbox: a folder taken over holds another inbox's phones (perhaps the same one)
                 found = yield from c.get("tlm-inbox.json")
@@ -323,10 +332,10 @@ class Pc:
         self.last_unreadable = unreadable - {self.saved["pc"]}
         return out
 
-    def returned_removed(self, listed):
-        """§6.3: the phones this PC removed (180 days) listed again - none while a code is shown."""
-        removed = {d for d, t in (self.saved.get("removed") or {}).items() if self.now() - t < 180 * DAY}
-        return ref.remove_again(listed, removed, self.codes_up > 0)
+    def returned_removed(self, listed, records):
+        """§6.3 (2026-12-06): the phones this PC removed (180 days) listed again, decided by their records' 'added'."""
+        removed = {d: (v["at"], v.get("added")) for d, v in (self.saved.get("removed") or {}).items() if self.now() - v["at"] < 180 * DAY}
+        return ref.remove_again(listed, removed, records)
 
     def forget_removed(self, devices):
         if self.saved and self.saved.get("removed"):
@@ -602,7 +611,8 @@ class Pc:
         self.save(lambda st: st.__setitem__("phones", [d for d in st["phones"] if d != device]))
         if self.policy.current:
             now = self.now()
-            self.save(lambda st: st.setdefault("removed", {}).__setitem__(device, now))
+            then = next((d.get("added") for d in self.last_devices if d["device"] == device), None)
+            self.save(lambda st: st.setdefault("removed", {}).__setitem__(device, {"at": now, "added": then}))
         self.world.event("pc-removed", pc=self.name, device=device)
 
     def recall(self, path):
@@ -645,9 +655,7 @@ class Pc:
         failure = None
         self.codes_up += 1
         try:
-            fresh = yield from self._pair_steps(c, slot)
-            if fresh:
-                self.forget_removed(fresh)
+            yield from self._pair_steps(c, slot)
         except StorageError as e:
             failure = e
         finally:
@@ -728,6 +736,7 @@ class Phone:
         self.vault = {}         # inbox -> {"kid": {kid: keyhex}, "root", "pc"}
         self.gone = {}          # "<inbox>" removed, "<inbox>/restarted", "<inbox>/missing" -> since
         self.records = {}       # inbox -> print of the record written
+        self.joined_at = {}     # inbox -> the 'added' its record says (when it joined; kept by rewrites)
         self.library = Library()
         self.parked = {}
         self.dormant = False    # never comes back
@@ -763,8 +772,12 @@ class Phone:
             return "MISSING" if folder else "NO_FOLDER"
         return "SAME" if json.loads(raw).get("inbox") == inbox else "OTHER"
 
-    def register(self, c, inbox, kid, key):
-        body = ref.device_record_body(self.device, "phone", self.display, rfc3339(self.wall()), self.features or None)
+    def register(self, c, inbox, kid, key, joining=False):
+        """The device record. 'added' is when it joined this inbox: a rewrite (rename, features, key) keeps it (§4.5,
+        2026-12-06), a join (again) takes the time now."""
+        if joining or inbox not in self.joined_at:
+            self.joined_at[inbox] = rfc3339(self.wall())
+        body = ref.device_record_body(self.device, "phone", self.display, self.joined_at[inbox], self.features or None)
         blob = ref.seal_object("device", ref.id_bytes(inbox), ref.id_bytes(self.device), ref.id_bytes(kid), key,
                                self.world.rand(16), self.world.rand(12), body)
         yield from c.put("devices/%s.tlm" % self.device, blob)
@@ -816,7 +829,7 @@ class Phone:
         root = yield from self.check_root(c, inbox)
         if root != "SAME":
             return "root-" + root
-        yield from self.register(c, inbox, qr["kid"], bytes.fromhex(qr["key"]))
+        yield from self.register(c, inbox, qr["kid"], bytes.fromhex(qr["key"]), joining=True)
         yield ("local", "registered, vault not saved")
         for other in [i for i, v in self.vault.items() if v["root"] == qr["root"] and i != inbox]:
             del self.vault[other]

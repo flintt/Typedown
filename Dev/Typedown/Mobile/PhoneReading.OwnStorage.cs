@@ -183,36 +183,49 @@ namespace Typedown.Mobile
                 .Select(d => new RelayDevice(d.Device, d.Device == inbox.PcDevice ? "pc" : d.Kind, d.Added, d.Added, false)).ToList();
         }
 
-        /// <summary>The phones removed on this own-storage inbox in the last 180 days (the state's "removed": no secret).</summary>
-        private static HashSet<string> RemovedPhones(Inbox inbox)
+        /// <summary>The phones removed on this own-storage inbox in the last 180 days (the state's "removed": when, and the
+        /// "added" their record said then; no secret).</summary>
+        private static Dictionary<string, StorageInbox.RemovedPhone> RemovedPhones(Inbox inbox)
         {
+            var result = new Dictionary<string, StorageInbox.RemovedPhone>();
             var state = ReadStateQuietly();
-            if (Str(state?["inbox"]) != inbox.Id || state["removed"] is not JsonObject removed) return new HashSet<string>();
-            return removed.Where(p => DateTimeOffset.TryParse(Str(p.Value), out var at) && DateTimeOffset.UtcNow - at < StorageInbox.RemovedKept)
-                .Select(p => p.Key).ToHashSet();
+            if (Str(state?["inbox"]) != inbox.Id || state["removed"] is not JsonObject removed) return result;
+            foreach (var (device, value) in removed)
+            {
+                var at = Str(value) ?? Str(value?["at"]);
+                if (DateTimeOffset.TryParse(at, out var when) && DateTimeOffset.UtcNow - when < StorageInbox.RemovedKept)
+                    result[device] = new StorageInbox.RemovedPhone(when, Str(value?["added"]));
+            }
+            return result;
         }
 
         /// <summary>
-        /// Protocol §6.3 (2026-12-05): a phone this PC removed whose record is listed again - it rewrote it (a rename) in
-        /// the moment it was removed - removed again, so it finds itself missing and stops. Not while a QR code or pairing
-        /// code is up (a dialog's watcher runs): the same phone may be joining again, and is taken off the list once it has.
+        /// Protocol §6.3 (2026-12-05/06): a phone this PC removed whose record is listed again. Its record decides: added
+        /// again (paired again, by a QR code or a pairing code, however late) - off the removed list, a phone of the inbox;
+        /// otherwise (a rename that crossed the removal) removed again, and it finds itself missing and stops. Returns
+        /// the ones removed again.
         /// </summary>
         private static async Task<IReadOnlyCollection<string>> RemoveReturnedAsync(Inbox inbox, IEnumerable<string> listed)
         {
-            if (Watchers > 0) return Array.Empty<string>();
             var removed = RemovedPhones(inbox);
             if (removed.Count == 0) return Array.Empty<string>();
-            var again = await inbox.Own.Store.RemoveAgain(removed, listed);
+            var kid = Ids.FromText(inbox.KeyId);
+            var (again, rejoined) = await inbox.Own.Store.RemoveAgain(removed, listed, id => id.AsSpan().SequenceEqual(kid) ? inbox.Key : null);
             if (again.Count > 0) Log.Debug($"phone reading: {again.Count} removed phone(s) had written their record again: removed again");
+            if (rejoined.Count > 0)
+            {
+                Log.Debug($"phone reading: {rejoined.Count} removed phone(s) paired again: kept");
+                await ForgetRemovedAsync(inbox, rejoined);
+            }
             return again;
         }
 
-        /// <summary>A phone that joined (again) while a code was up: off the removed list.</summary>
+        /// <summary>A phone that paired again: off the removed list.</summary>
         private static async Task ForgetRemovedAsync(Inbox inbox, IEnumerable<string> joined)
         {
             var ids = joined.ToList();
-            if (inbox?.Own == null || !RemovedPhones(inbox).Overlaps(ids)) return;
-            await UpdateStateAsync(inbox.Id, state => { if (state["removed"] is JsonObject removed) foreach (var id in ids) removed.Remove(id); }, "a removed phone joined again");
+            if (inbox?.Own == null || !ids.Any(RemovedPhones(inbox).ContainsKey)) return;
+            await UpdateStateAsync(inbox.Id, state => { if (state["removed"] is JsonObject removed) foreach (var id in ids) removed.Remove(id); }, "a removed phone paired again");
         }
 
         /// <summary>The devices an object on own storage waits for (§6.4): every listed device but this PC, readable or not.</summary>
@@ -223,6 +236,7 @@ namespace Typedown.Mobile
         /// keeps the credentials and would read a key update (protocol §6.3); the panel says how to cut it off.</summary>
         private static async Task<Inbox> RemoveOwnPhoneAsync(Inbox inbox, string device)
         {
+            var addedThen = ownRecords.TryGetValue(device, out var record) && record.Added is { Length: > 0 } a ? a : null;
             await inbox.Own.Store.RemoveDevice(device);
             try
             {
@@ -231,8 +245,9 @@ namespace Typedown.Mobile
                     if (state["phones"] is JsonArray known) state["phones"] = new JsonArray(known.Select(Str).Where(d => d != null && d != device).Select(d => (JsonNode)d).ToArray());
                     // Remembered (180 days, or until a start over): its record is removed again if it comes back (§6.3).
                     if (state["removed"] is not JsonObject removed) state["removed"] = removed = new JsonObject();
-                    removed[device] = PackageWriter.Time(DateTimeOffset.UtcNow);
-                    foreach (var old in removed.Where(p => !DateTimeOffset.TryParse(Str(p.Value), out var at) || DateTimeOffset.UtcNow - at >= StorageInbox.RemovedKept).Select(p => p.Key).ToList())
+                    // With the "added" its record said: a record back with another one is the phone paired again.
+                    removed[device] = new JsonObject { ["at"] = PackageWriter.Time(DateTimeOffset.UtcNow), ["added"] = addedThen };
+                    foreach (var old in removed.Where(p => !DateTimeOffset.TryParse(Str(p.Value) ?? Str(p.Value?["at"]), out var at) || DateTimeOffset.UtcNow - at >= StorageInbox.RemovedKept).Select(p => p.Key).ToList())
                         removed.Remove(old);
                 });
             }

@@ -463,8 +463,6 @@ class World:
         pc.codes_up += 1                 # the PC shows its QR code meanwhile
         try:
             r = yield from ph.join(pc.qr())
-            if r == "joined":
-                pc.forget_removed([ph.device])   # its watcher saw it join
         finally:
             pc.codes_up -= 1
         self.joining.discard(ph.name)

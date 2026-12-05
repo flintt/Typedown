@@ -82,6 +82,9 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
         await storage.Put(InboxFile, CanonicalJson.Serialize(new JsonObject { ["v"] = 1, ["inbox"] = inbox, ["created"] = PackageWriter.Time(now) }), ct);
         foreach (var folder in new[] { "objects/", "devices/", "acks/", "pair/" })
             await storage.DeleteFolder(folder, ct);
+        // acks/ made now (WebDAV): a phone's first acknowledgement is one PUT, not a 409, MKCOLs and the PUT again.
+        try { await storage.CreateFolder("acks/", ct); }
+        catch (StorageException) { }
         return new StorageInbox(storage, inbox);
     }
 
@@ -191,25 +194,54 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
     /// <summary>How long the PC remembers a phone it removed (§6.3): its record deleted again if it comes back meanwhile.</summary>
     public static readonly TimeSpan RemovedKept = TimeSpan.FromDays(180);
 
+    /// <summary>A phone this PC removed (§6.3): when, and the "added" its record said then (null if not known).</summary>
+    public sealed record RemovedPhone(DateTimeOffset At, string? Added);
+
     /// <summary>
-    /// The phones this PC removed whose records are back in devices/ (a phone that rewrote its record - a rename - just
-    /// as it was removed: its GET found it still there, its PUT came after the removal; protocol §6.3, 2026-12-05):
-    /// removed again, so the phone finds itself missing and stops. Not while a QR code or pairing code is up - the same
-    /// phone may be joining again then (the caller takes it off its list once it has) - and only while the folder's
-    /// tlm-inbox.json still names this inbox. Returns the ids removed again.
+    /// The phones this PC removed whose records are back in devices/ (protocol §6.3, 2026-12-05/06), decided by the record
+    /// itself: one that opens and says it was added after the removal - another "added" than the one it had, or (that not
+    /// known) later than the removal - paired again (Rejoined: the caller takes it off its list); any other (a rename
+    /// that crossed the removal keeps its "added", §4.5; a record that does not open) is removed again (Again), so the
+    /// phone finds itself missing and stops. Only while the folder's tlm-inbox.json still names this inbox: a folder
+    /// another PC or install took over holds its own phones, perhaps the same one.
     /// </summary>
-    public async Task<IReadOnlyList<string>> RemoveAgain(IReadOnlyCollection<string> removed, IEnumerable<string> listed, CancellationToken ct = default)
+    public async Task<(IReadOnlyList<string> Again, IReadOnlyList<string> Rejoined)> RemoveAgain(IReadOnlyDictionary<string, RemovedPhone> removed,
+        IEnumerable<string> listed, Func<byte[], byte[]?> keyFor, CancellationToken ct = default)
     {
         var again = new List<string>();
-        var returned = listed.Where(removed.Contains).Distinct().ToList();
-        // Only in our own inbox: a folder another PC or install took over holds its phones, perhaps the same one.
-        if (returned.Count == 0 || await ReadId(Storage, ct) != Id) return again;
+        var rejoined = new List<string>();
+        var returned = listed.Where(removed.ContainsKey).Distinct().ToList();
+        if (returned.Count == 0 || await ReadId(Storage, ct) != Id) return (again, rejoined);
         foreach (var id in returned)
         {
+            string? added = null;
+            try
+            {
+                var marker = await Storage.Get(DeviceMarkerPath(id), ct);
+                var blob = await Storage.Get(DevicePath(id), ct);
+                if (marker != null && blob != null)
+                {
+                    ReadyMarker.Check(marker, Ids.FromText(id), blob);
+                    added = DeviceRecord.Read(blob, keyFor, Ids.FromText(Id), id).Added;
+                }
+            }
+            catch (ProtocolRejectedException) { }
+            catch (StorageException) { continue; }
+            if (PairedAgain(removed[id], added)) { rejoined.Add(id); continue; }
             try { await RemoveDevice(id, ct); again.Add(id); }
             catch (StorageException) { }
         }
-        return again;
+        return (again, rejoined);
+    }
+
+    /// <summary>A removed phone's record says it paired again: another "added" than the one it had when removed, or -
+    /// that not known - one later than the removal.</summary>
+    public static bool PairedAgain(RemovedPhone removed, string? added)
+    {
+        if (string.IsNullOrEmpty(added)) return false;
+        if (removed.Added != null) return added != removed.Added;
+        return DateTimeOffset.TryParse(added, System.Globalization.CultureInfo.InvariantCulture,
+            System.Globalization.DateTimeStyles.AssumeUniversal, out var t) && t > removed.At;
     }
 
     /// <summary>

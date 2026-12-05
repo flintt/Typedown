@@ -452,7 +452,9 @@ namespace Typedown.Mobile
             {
                 qrTimer.Stop();
                 if (mode != AddMode.Qr) return;
-                NewRun();
+                // The relay's code stays valid 10 minutes after it is hidden: a phone that read it may still join, and is
+                // watched for (WatchAsync) while the dialog is open. Own storage's code has no end; its watcher stops here.
+                if (ownMode) NewRun();
                 SetMode(AddMode.Qr, ownMode ? "passphrase" : "hidden");
                 if (ownMode) Say(F("hiddenNote"), InfoBarSeverity.Informational);
             }
@@ -504,7 +506,10 @@ namespace Typedown.Mobile
                 Interlocked.Increment(ref watchers);
                 try
                 {
-                    var until = DateTimeOffset.Now + QrShown + TimeSpan.FromSeconds(30);
+                    // The relay: as long as the registration code shown is valid (10 minutes); own storage: while the code
+                    // is up and a little after (a phone that re-pairs later is told apart by its record, §6.3).
+                    var started = DateTimeOffset.Now;
+                    var until = started + (inbox?.Own == null ? RelayCodeValid : QrShown + TimeSpan.FromSeconds(30));
                     // On the relay; own storage's listing has the PC's own record too, so its first look stands.
                     var known = listedPhones != null && inbox?.Own == null ? new HashSet<string>(listedPhones) : null;
                     while (!ct.IsCancellationRequested && DateTimeOffset.Now < until)
@@ -520,7 +525,8 @@ namespace Typedown.Mobile
                                 await AddedAsync(fresh);
                                 return;
                             }
-                            await Task.Delay(inbox.Own != null ? OwnWatchEvery : RelayWatchEvery, ct);
+                            // The relay every 3 s while the code is on the screen, every 10 s after (it counts requests).
+                            await Task.Delay(inbox.Own != null ? OwnWatchEvery : DateTimeOffset.Now - started < QrShown ? RelayWatchEvery : RelayWatchLater, ct);
                         }
                         catch (OperationCanceledException) when (ct.IsCancellationRequested) { return; }
                         catch (Exception ex) when (ex is StorageException { Kind: StorageError.Busy } or RelayException { Status: (System.Net.HttpStatusCode)429 })
@@ -768,7 +774,9 @@ namespace Typedown.Mobile
 
         // How often a QR code's phone is looked for: own storage (a listing of devices/) every 5 seconds - a free
         // Jianguoyun account answers 503 beyond ~600 requests in 30 minutes (2026-12-04) - the relay every 3.
-        private static readonly TimeSpan OwnWatchEvery = TimeSpan.FromSeconds(5), RelayWatchEvery = TimeSpan.FromSeconds(3);
+        private static readonly TimeSpan OwnWatchEvery = TimeSpan.FromSeconds(5), RelayWatchEvery = TimeSpan.FromSeconds(3), RelayWatchLater = TimeSpan.FromSeconds(10);
+        // How long the relay's one-time registration code in a QR code is valid (the relay's NewCode: about 10 minutes).
+        private static readonly TimeSpan RelayCodeValid = TimeSpan.FromMinutes(10);
 
         /// <summary>The phones' rows: each by its name, when it was added or last seen, Rename (a name this PC keeps)
         /// and Remove.</summary>
