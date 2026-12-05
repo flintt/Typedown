@@ -70,6 +70,9 @@ internal static partial class Program
                 // Closed without a question about anything an earlier case left unsaved in another window (as KU01).
                 await c.Call("test.settings.set", new { windowId, name = "KeepUnsavedOnClose", value = true });
                 await ClickEditorText(c, windowId, window, "first words");
+                // To the line's end first: the click lands inside the words (job 907 typed "first w editedords").
+                Chord("End");
+                await Task.Delay(200);
                 TypeText(" edited");
                 await Task.Delay(500);
                 Chord("Ctrl+S");
