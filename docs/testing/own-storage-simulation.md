@@ -189,18 +189,19 @@ No I1, I2, I3-version-reused, I3-duplicate, I4-stale-content, I7, I10, I11 or I1
 narrowed to what the PC can keep: I3-not-for-me does not count a phone the PC had not listed when it wrote the object
 (V2-b, documented), and a deletion in a folder that another inbox took over meanwhile is not an early one.
 
-**With the phone fixed as well (0.9.19 final: P1, P2, P3 and a malformed `to` read as "not for me"; the model's Phone
-updated to it), a failed send deleting what it left, and a removed phone's returned record removed again (§6.3),
-2026-12-05 night:** 11 topologies × 200 seeds × 300 steps, 2200 runs, about 1.38 million storage requests, 14,000 sends,
-59,000 pulls, 10,000 crashes, 23,000 faulted requests: **no violation in any run.** (Before the last fix, five seeds had
-the race left: a rename whose GET found the phone's marker and whose PUT came after the PC removed it. Its first version
-also deleted another inbox's record of the same phone when two PCs shared a folder - the removal again is done only
-while the folder's `tlm-inbox.json` names this inbox.) The world now counts the outcome for that race
-(I6-removal-unnoticed), not the racing PUT itself.
+**Latest (2026-12-06, after the real PC + phone check's BUG1):** a removed phone's returning record judged by its
+`added`, `acks/` made with the inbox, Remove checking `tlm-inbox.json` first (the matrix found a PC whose shared folder
+another PC had taken over removing that inbox's record of the same phone). Python model, today's PC and the fixed phone
+(which keeps its record's `added` over rewrites), 11 topologies × 200 seeds × 300 steps: **no PC violation**; one seed
+in case-insensitive (I6-stopped-wrongly, seed 29) is the phone's: two folders that are one on a case-insensitive server,
+the phone joined the new inbox there and then left the old one - its leaving deleted `devices/<own id>`, which is also
+its record in the new inbox (a phone fix: before deleting its record on leaving, check that `tlm-inbox.json` still names
+the inbox it leaves). C# (SIM_SEEDS=300): with the phone as it will be, no violation in 1 PC × 3 phones nor 2 PCs ×
+2 phones; with 0.9.19 before P2, only I3-ack-unkept (5 of 300); the project 77 passed, 7 skipped.
 
-C# (real `StorageInbox`, SIM_SEEDS=300, 150 steps), the same evening: with the phone as it will be, no violation in
-1 PC × 3 phones nor 2 PCs × 2 phones; with 0.9.19 before P2, only I3-ack-unkept (3 of 300). The project: 75 passed,
-7 skipped (the live-server tests and the phone's P2 case).
+Before that (2026-12-05 night): with the phone fixed and a removed phone's returned record removed again (then by "is a
+code shown"), 2200 runs without a violation; earlier five seeds had the rename/removal race, and the first version of
+the fix crossed inboxes on a shared folder.
 
 Earlier the same day, C# (real `StorageInbox`, SIM_SEEDS=300, 150 steps): with the phone as it will be (P2 fixed) no violation in 1 PC × 3
 phones nor 2 PCs × 2 phones; with today's phone (0.9.19) only I3-ack-unkept (24 of 300, P2); the former PC order
