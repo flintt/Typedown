@@ -196,7 +196,8 @@ class PcPolicy:
         self.phones_from = phones_from
         self.version_first = version_first
         self.v2 = v2
-        self.recall = recall or v2
+        # the PC as it is has no recall (no UI yet): "current" sends none
+        self.recall = (recall or v2) and not current
 
     @classmethod
     def today(cls):
@@ -399,6 +400,7 @@ class Pc:
                     contents.pop(oid, None)
                 except StorageError:
                     pass
+        gone_now = set()
         for oid, mtime in sorted(contents.items()):
             if oid not in markers and mtime is not None and now - mtime > PARTIAL_AGE:
                 if self.policy.current:
@@ -410,9 +412,11 @@ class Pc:
                 try:
                     self.world.deleting(self, oid, "half-written")
                     yield from c.delete("objects/%s.tlm" % oid)
+                    if self.policy.current:
+                        gone_now.add(oid)                          # its acks go in the same round
                 except StorageError:
                     pass
-        present = markers | set(contents)
+        present = (markers | set(contents)) - gone_now
         for obj, by in sorted(acks.items()):
             for d in sorted(by):
                 if obj not in present or d not in devices:

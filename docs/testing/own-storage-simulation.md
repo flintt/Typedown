@@ -16,7 +16,13 @@ promises (docs/mobile-protocol.md §6, §4.5, §4.6, §8.3) after every request 
 | Phone, real code (Kotlin) | In the phone app's repository (typeleaf-android): `protocol/src/test/kotlin/uk/typeleaf/protocol/OwnStorageSimTest.kt`, run by its simulation script under `tools/` (the server's address only from `TL_SIM_URL` / `-Dtl.sim.url`); the copy that was here is gone | The real `OwnInbox` and `StorageClient` (OkHttp, WebDAV and S3) with `Sync.kt`'s pull ported around them, against `server.py`; the PC is the Python model through `/_sim/pc` |
 | Oracle | `reference.py` | Sealing/opening, markers, `for_me`, `may_delete`, `replaces` (§4.6) for the v2 PC |
 
-**PC policies** (`run.py`), to tell which change fixes which failure: `today` (the code as it is); `cleanup-on-open`
+**2026-12-05, later: the PC's findings are fixed** (branch feat/proto-v2-pc, see §4.1). `today` is now the PC as it is
+after the fixes (all of `fixed`, the second revision, and G3, G4, G5, V2-a/b/c, the clean-up reading `tlm-inbox.json`
+first; no recall: the PC has no recall yet); the former code is `before`. The C# harness likewise: `Policy.Today` is the
+fixed code's order, `Policy.Old` the former one.
+
+**PC policies** (`run.py`), to tell which change fixes which failure: `today` (the code as it is); `before` (the code
+before the fixes, 2026-12-05 morning); `cleanup-on-open`
 (also when the Phone reading dialog opens / the app starts); `phones-from-listing` (wait for every listed device id
 but the PC's own, readable record or not); `version-first` (the document's id and version saved before the upload);
 `fixed` = all of those + clean-up with no phone + `tlm-inbox.json` written first on a start over; `v2` = `fixed` + the
@@ -138,6 +144,52 @@ switch in the model (and the C# harness) makes the codes disappear in every seed
 Nothing else failed: no early deletion with the fixes, no mixed inboxes (I3-mixed-inbox), no PC touching another
 folder (I7-folder-crossed), no leftover after quiescence that is not one of the above.
 
+
+### 4.1 Fixed on the PC and in the spec (2026-12-05, feat/proto-v2-pc)
+
+| # | Fix | Where |
+| --- | --- | --- |
+| G1 | Clean-up after a send (also with no phone left), when Phone reading opens, a minute after the start, every 30 min while objects wait; `tlm-inbox.json` read first, another inbox's folder left alone | §6.5; `PhoneReading.OwnStorage.cs` (`CleanUpOwnAsync`, `StartCleanupLoop`), `StorageInbox.Cleanup` (`NotOurs`, `Left`) |
+| B1 | Wait for every listed device but the PC's own, its record readable or not; shown by the name it had; not "removed on the phone" | §6.3, §6.4; `StorageInbox.Devices(unreadable)`, `DevicesOf`, `WaitedFor` |
+| B2 | Doc id and version saved before the upload (relay and own storage) | §6.4; `SendOnceAsync` |
+| B5 | `StorageInbox.Create` writes `tlm-inbox.json` first. A start over cut off after it leaves a folder the PC no longer owns: it says so (Start over again) and touches nothing there meanwhile | §6.3 |
+| B6 | `CanonicalJson.ParseObject` / `ReadyMarker.Check` refuse a file that does not parse as `ProtocolRejectedException` | §4.4 |
+| G3 | A marker that does not parse expires at its file's time + 30 days | §6.5 |
+| G4 | The documents' ids and versions carried over a start over (and a switch of relay / storage) | §6.3; `CarriedDocs` |
+| G5 | A `.tlm` without a listed marker: its marker GET first, kept if there | §6.5 |
+| — | The acks of a `.tlm` deleted as half written go in the same round (found while re-running: I2-orphan-ack) | `StorageInbox.Cleanup` |
+| V2-a | A listed phone whose record does not open counts as not reading `to` | §4.6; `DevicesOf`, `ChoiceNow` |
+| V2-b | Spec: old phones joining later see `to` objects; the PC checks the listing again before writing `to` and stops offering it | §4.6; `UploadOwnAsync` |
+| V2-c | Spec: a recall to the union of the lists (the PC has no recall yet) | §4.6; `reference.recall_recipients` |
+
+Left to the phone (being fixed there): P1 (I6-re-registered-after-removal, I6-removal-unnoticed), P2 (I3-ack-unkept and
+the I4-lost / I4-not-delivered that follow from it), P3 (I6-stopped-wrongly); and a malformed `to` read as "not for me".
+
+**Results after the fixes (2026-12-05 evening).** Python model, `today`, 200 seeds × 300 steps per topology (the test machine):
+every code left is a phone's —
+
+| Topology | Codes (seeds out of 200) |
+| --- | --- |
+| a-1pc-3phones | I3-ack-unkept 3 (P2), I6-re-registered-after-removal 6, I6-removal-unnoticed 4 (P1) |
+| b-2pcs-both | I3-ack-unkept 2, I4-lost 1 (with I3, P2); I6-re-registered 5, I6-removal-unnoticed 4 (P1) |
+| c-2pcs-one-only | I3-ack-unkept 3, I4-lost 1 (P2); I6-re-registered 6, I6-removal-unnoticed 3 (P1) |
+| d-two-installs | I3-ack-unkept 2, I4-lost 1 (P2); I6-re-registered 6, I6-removal-unnoticed 4 (P1) |
+| e-same-folder | I3-ack-unkept 1 (P2); I6-re-registered 1 (P1) |
+| f-startover-repair | I3-ack-unkept 1 (P2); I6-re-registered 2, I6-removal-unnoticed 1 (P1); I6-stopped-wrongly 1 (P3) |
+| g-mixed-versions | I3-ack-unkept 3, I4-lost 1 (P2); I6-re-registered 5, I6-removal-unnoticed 4 (P1) |
+| g2-old-phone-later | I3-ack-unkept 2, I4-lost 1 (P2); I6-re-registered 7, I6-removal-unnoticed 6 (P1); I6-stopped-wrongly 1 (P3) |
+| skew | I3-ack-unkept 1 (P2); I6-re-registered 8, I6-removal-unnoticed 6 (P1) |
+| case-insensitive | I6-re-registered 2, I6-removal-unnoticed 1 (P1) |
+| atomic-puts | I6-re-registered 1, I6-removal-unnoticed 1 (P1); I6-stopped-wrongly 1 (P3) |
+
+No I1, I2, I3-version-reused, I3-duplicate, I4-stale-content, I7, I10, I11 or I12 in any seed. Two invariants were
+narrowed to what the PC can keep: I3-not-for-me does not count a phone the PC had not listed when it wrote the object
+(V2-b, documented), and a deletion in a folder that another inbox took over meanwhile is not an early one.
+
+C# (real `StorageInbox`, SIM_SEEDS=300, 150 steps): with the phone as it will be (P2 fixed) no violation in 1 PC × 3
+phones nor 2 PCs × 2 phones; with today's phone (0.9.19) only I3-ack-unkept (24 of 300, P2); the former PC order
+(`Policy.Old`) fails only its known ways. The whole MobileProtocolTests project: 73 passed, 7 skipped (the live-server
+tests and the phone's P2). E2E PR50: opening Phone reading cleans up an acknowledged object on the test WsgiDAV.
 
 ## 5. Not covered
 

@@ -322,9 +322,9 @@ class World:
             if method == "GET" and rel.startswith("objects/") and rel.endswith(".tlm") and outcome == "200":
                 o = self.objects.get(rel[8:-4])
                 if o is not None and o["to"] and phone.device not in o["to"] \
-                        and not (self.policy.current and not phone.features and phone.name not in (o.get("present") or ())):
-                    # (§4.6, V2-b: an old phone - no "to" in its features - that joined after the object was written takes
-                    # it: documented, the PC no longer offers "to" once it is there)
+                        and not (self.policy.current and phone.name not in (o.get("present") or ())):
+                    # (§4.6, V2-b: a phone the PC had not listed when it wrote the object - an old one that joined after
+                    # takes it: documented, the PC no longer offers "to" once it is there - is not the PC's to keep out)
                     self.violate("I3-not-for-me", "%s (features %s) downloaded %s meant for %s" % (
                         phone.name, phone.features or "none", rel[8:14], ",".join(self.phone_of(d) for d in o["to"])))
             if method == "PUT" and applied and rel.startswith("devices/") and rel.endswith(".json") \
@@ -351,6 +351,8 @@ class World:
             return
         if why == "expired" or why == "recalled":
             return
+        if self.policy.current and self.folder_inbox(pc.folder) != o["inbox"]:
+            return      # the folder was started over meanwhile (another inbox's now): nobody can take the old one
         if why.startswith("replaced:"):
             new = self.objects.get(why.split(":", 1)[1])
             if new is not None and self.store.files.get(self.store.key(pc.folder + "objects/%s.json" % why.split(":", 1)[1])):

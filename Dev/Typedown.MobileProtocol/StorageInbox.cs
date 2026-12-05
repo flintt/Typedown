@@ -244,6 +244,7 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
                 contents.Remove(id);
             }
         }
+        var gone = new HashSet<string>();
         foreach (var (id, e) in contents)
         {
             if (markers.Contains(id) || e.Modified is not { } t || now - t <= PartialAge) continue;
@@ -251,9 +252,10 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
             // looked for first, so a ready object's content is never taken for half written (G5).
             try { if (await Storage.Get(MarkerPath(id), ct) != null) continue; }
             catch (StorageException) { continue; }
-            if (await Try(async () => { await Storage.Delete(ObjectPath(id), ct); return true; })) partial++;
+            if (await Try(async () => { await Storage.Delete(ObjectPath(id), ct); return true; })) { partial++; gone.Add(id); }
         }
-        var present = markers.Union(contents.Keys).ToHashSet();
+        // Acks of what went just now (half written, its marker deleted before) go in the same round.
+        var present = markers.Union(contents.Keys).Except(gone).ToHashSet();
         foreach (var (obj, by) in acks)
             foreach (var d in by)
                 if ((!present.Contains(obj) || !devices.Contains(d)) && await Try(async () => { await Storage.Delete(AckPath(obj, d), ct); return true; }))
