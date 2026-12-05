@@ -37,6 +37,10 @@ namespace Typedown.Mobile
     {
         private enum AddMode { Idle, Qr, Code }
 
+        /// <summary>The pairing QR code's largest side in the dialog (layout units, about 6-7 cm on a common screen);
+        /// smaller when the view leaves less, never growing with the window beyond it.</summary>
+        private const double QrMaxSide = 240;
+
 #if AUTOMATION_TEST_HOST
         // What the dialog shows now, for the cases: idle, passphrase, qr, hidden, code (none when closed).
         private static string dialogMode = "";
@@ -370,12 +374,15 @@ namespace Typedown.Mobile
                 var modules = QrImage.Modules(text);
                 // Pixel for pixel: a whole number of the screen's pixels a module (a code scaled by the layout blurs), 2 at
                 // least; the image's size in the layout's units is what that comes to.
-                var room = QrRoom();
+                // At most QrMaxSide: a phone scans a code of about 6 cm easily, and a bigger one only crowds the dialog and
+                // grows with the window (the user, 2026-12-05: "配对用的二维码太大了，而且还会随窗口大小变大"); a click shows
+                // it over the whole window when a bigger one is wanted.
+                var room = Math.Min(QrRoom(), QrMaxSide);
                 // Three screen pixels a module at least where the view allows (the rest scrolls, the code brought into view
                 // whole): what the rest left was ~210 at 1280x800 (job 870), two pixels a module for own storage's code.
                 var view = double.IsInfinity(scroller.MaxHeight) || double.IsNaN(scroller.MaxHeight) ? 420 : scroller.MaxHeight;
                 var widest = panel.ActualWidth > 0 ? panel.ActualWidth : 400;
-                if (room * scale / modules < 3) room = Math.Min(Math.Min(view - 8, widest), Math.Max(room, 3 * modules / scale));
+                if (room * scale / modules < 3) room = Math.Min(Math.Min(Math.Min(view - 8, widest), QrMaxSide), Math.Max(room, 3 * modules / scale));
                 var perModule = Math.Max(2, (int)Math.Floor(room * scale / modules));
                 var side = modules * perModule / scale;
                 qrBox.Width = qrBox.Height = side;
