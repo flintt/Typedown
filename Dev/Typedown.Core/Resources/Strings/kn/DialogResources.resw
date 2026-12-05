@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>ಉಳಿಸದೆ ಮುಚ್ಚಲಾಗಿದೆ; ಉಳಿಸದ ಬದಲಾವಣೆಗಳನ್ನು ತ್ಯಜಿಸಲಾಗಿದೆ.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>ಪೂರ್ಣಗೊಳ್ಳದ ಉಳಿಸುವಿಕೆಯಿಂದ {0} ಅನ್ನು ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ.</value>
+  </data>
 </root>

@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Zamknięto bez zapisywania; niezapisane zmiany zostały odrzucone.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Plik {0} został przywrócony z zapisu, który się nie zakończył.</value>
+  </data>
 </root>

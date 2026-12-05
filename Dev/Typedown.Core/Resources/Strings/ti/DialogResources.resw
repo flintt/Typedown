@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>ከይተዓቀበ ተዓጽዩ፤ ዘይተዓቀቡ ለውጥታት ተደርብዮም።</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} ካብ ዘይተዛዘመ ምዕቃብ ተመሊሱ።</value>
+  </data>
 </root>

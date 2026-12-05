@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>जतन न करता बंद केले; जतन न केलेले बदल टाकून दिले.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>पूर्ण न झालेल्या जतनातून {0} पुनर्संचयित केले.</value>
+  </data>
 </root>

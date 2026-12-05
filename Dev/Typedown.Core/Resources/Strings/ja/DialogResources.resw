@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>保存せずに閉じました。未保存の変更は破棄されました。</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} を、完了しなかった保存から復元しました。</value>
+  </data>
 </root>

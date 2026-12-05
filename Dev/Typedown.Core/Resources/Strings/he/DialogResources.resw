@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>נסגר ללא שמירה; השינויים שלא נשמרו נזרקו.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} שוחזר משמירה שלא הסתיימה.</value>
+  </data>
 </root>

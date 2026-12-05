@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>ปิดโดยไม่บันทึก การเปลี่ยนแปลงที่ยังไม่ได้บันทึกถูกทิ้งไป</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>กู้คืน {0} จากการบันทึกที่ไม่เสร็จสมบูรณ์แล้ว</value>
+  </data>
 </root>

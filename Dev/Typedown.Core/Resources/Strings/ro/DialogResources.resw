@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Închis fără salvare; modificările nesalvate au fost renunțate.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} a fost restaurat dintr-o salvare care nu s-a terminat.</value>
+  </data>
 </root>

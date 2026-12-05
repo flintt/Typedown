@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Fermé sans enregistrer ; les modifications non enregistrées ont été abandonnées.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} a été restauré à partir d'un enregistrement qui ne s'est pas terminé.</value>
+  </data>
 </root>

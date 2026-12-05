@@ -451,6 +451,8 @@ namespace Typedown.Core.ViewModels
                     _ = AppViewModel.XamlRoot?.Content?.DispatcherQueue?.RunIdleAsync(() => { PInvoke.SetForegroundWindow(window); });
                     return false;
                 }
+                // A file not there whose save was cut off part way is put back from what the save left beside it.
+                if (!File.Exists(path)) await PutBackUnfinishedSave(path);
                 // A recent file that is not there stays in the list (greyed out): a network drive or a USB stick may only
                 // be unplugged. The reader removes it if it is gone for good.
                 if (!File.Exists(path))
@@ -786,6 +788,67 @@ namespace Typedown.Core.ViewModels
                 Log.Debug($"save: '{path}' could not be read to compare before writing ({ex.GetType().Name}); written as before");
                 return null;
             }
+        }
+
+        /// <summary>
+        /// A file that is not there, put back from what a save of it cut off part way left beside it (SafeFile.
+        /// RecoverUnfinishedSave: the power gone or the app ended between the replace's two renames), and said so.
+        /// </summary>
+        private async Task PutBackUnfinishedSave(string path)
+        {
+            var recovered = SafeFile.RecoverUnfinishedSave(path, Log.Debug);
+            if (recovered != null) await NoteSaveRecovered(recovered);
+        }
+
+        // A kept copy's label: the content before a save that did not finish.
+        private const string KeptBeforeSave = "before the save";
+
+        /// <summary>
+        /// A notice that a file was put back from a save that did not finish, naming it. The content before that save,
+        /// when it was left aside (in doubt which is whole), goes to a kept copy (AutoBackup.KeepCopy) - not left beside the
+        /// file under the system's "~RF" name - and the notice says where.
+        /// </summary>
+        private async Task NoteSaveRecovered(SafeFile.SaveRecovery recovered)
+        {
+            string copied = null;
+            var copyFailed = false;
+            if (recovered.KeptAside != null)
+            {
+                try
+                {
+                    var (text, _) = await TextFileFormat.ReadAsync(recovered.KeptAside);
+                    copied = await AutoBackup.KeepCopy(recovered.Path, text, KeptBeforeSave);
+                    if (copied != null) File.Delete(recovered.KeptAside);
+                }
+                catch (Exception ex) { Log.Debug($"save recovery: {Path.GetFileName(recovered.KeptAside)}: not kept as a copy: {ex.Message}"); }
+                copyFailed = copied == null;
+                Log.Debug(copied != null
+                    ? $"save recovery: the content before the save of '{Path.GetFileName(recovered.Path)}' kept as '{Path.GetFileName(copied)}'"
+                    : $"save recovery: the content before the save of '{Path.GetFileName(recovered.Path)}' left beside it as '{Path.GetFileName(recovered.KeptAside)}'");
+            }
+            var ui = AppViewModel?.UIViewModel;
+            if (ui == null) return;
+            var name = Path.GetFileName(recovered.Path);
+            var line = string.Format(Locale.GetDialogString("FileNotice.SaveRecovered") ?? "{0} was restored from a save that did not finish.", name);
+            var also = copied != null
+                ? string.Format(Locale.GetDialogString("FileNotice.CopyKept") ?? "The other version was saved as {0}.", Path.GetFileName(copied))
+                : copyFailed ? Locale.GetDialogString("FileNotice.CopyFailed") ?? "The other version could not be saved as a copy." : null;
+            // Sentences in Chinese and Japanese end in a full stop of their own and go on without a space.
+            if (also != null) line += (line.EndsWith("。") ? "" : " ") + also;
+            ui.ShowNotice(new Notice
+            {
+                Key = "saveRecovered:" + recovered.Path,
+                AutomationId = "SaveRecoveredNotice",
+                Text = line,
+                Where = name,
+                Actions = copied == null ? Array.Empty<NoticeAction>() : new[]
+                {
+                    new NoticeAction { Text = Locale.GetString("Open"), AutomationId = "SaveRecoveredNoticeOpenCopy", Run = () => ui.OpenPath(copied, Common.OpenFile) },
+                    new NoticeAction { Text = Locale.GetString("OpenFileLocation"), AutomationId = "SaveRecoveredNoticeCopyFolder", Run = () => ui.OpenPath(copied, Common.OpenFileLocation) },
+                },
+                InHistory = true,
+                Repeats = true,
+            });
         }
 
         /// <summary>A copy of one version, kept for good (AutoBackup.KeepCopy), the log saying where.</summary>
@@ -1342,6 +1405,9 @@ namespace Typedown.Core.ViewModels
         private async Task<bool> RestoreSession()
         {
             var session = SessionMemory.Load();
+            // The session's files whose save was cut off part way, put back as the session was looked at (SessionMemory).
+            foreach (var recovered in SessionMemory.TakeRecovered())
+                await NoteSaveRecovered(recovered);
             if (session == null || TabsViewModel == null) return false;
             var files = session.Files.Where(f => !TryGetOpenedWindow(f, out _)).ToList();
             // Closed on an untitled document kept from its backup (Keep unsaved changes when closing): it is the document the
@@ -1438,6 +1504,7 @@ namespace Typedown.Core.ViewModels
             var path = tab.FilePath;
             // The tab read into (Services.DocumentOperation): closed meanwhile, or given another file, it takes nothing.
             var op = DocumentOperation.Of(TabsViewModel, tab);
+            if (!File.Exists(path)) await PutBackUnfinishedSave(path);
             if (!File.Exists(path)) throw new FileNotFoundException("File does not exist.", path);
             var (text, format) = await TextFileFormat.ReadAsync(path);
             var fileHash = Common.SimpleHash(text);
@@ -1498,7 +1565,7 @@ namespace Typedown.Core.ViewModels
                 {
                     case Enums.FileStartupAction.OpenLast:
                         await AccessHistory.EnsureInitialized();
-                        if (AccessHistory.FileRecentlyOpened.FirstOrDefault() is string lastFile && !TryGetOpenedWindow(lastFile, out _) && File.Exists(lastFile))
+                        if (AccessHistory.FileRecentlyOpened.FirstOrDefault() is string lastFile && !TryGetOpenedWindow(lastFile, out _) && (File.Exists(lastFile) || SafeFile.HasUnfinishedSave(lastFile)))
                             await LoadFile(lastFile, true);
                         break;
                     case Enums.FileStartupAction.RestoreSession:

@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>సేవ్ చేయకుండా మూసివేయబడింది; సేవ్ చేయని మార్పులు విస్మరించబడ్డాయి.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>పూర్తి కాని సేవ్ నుండి {0} పునరుద్ధరించబడింది.</value>
+  </data>
 </root>

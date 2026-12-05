@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Փակվեց առանց պահելու. չպահված փոփոխությունները մերժվեցին։</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0}-ը վերականգնվեց չավարտված պահպանումից։</value>
+  </data>
 </root>

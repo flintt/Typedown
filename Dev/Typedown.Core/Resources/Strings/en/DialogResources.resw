@@ -437,6 +437,10 @@
     <value>The other version could not be saved as a copy.</value>
     <comment>通知中心的一行，接在上面几句后/没保留的那份没能存成副本</comment>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} was restored from a save that did not finish.</value>
+    <comment>通知/打开文件时文件名下没有文件（上次保存在中途断电或崩溃），从保存留下的临时文件放回原名；{0} 文件名</comment>
+  </data>
   <data name="FileNotice.SavedAsUtf8" xml:space="preserve">
     <value>Saved as UTF-8; the characters shown as � are gone from the file.</value>
     <comment>通知中心的一行/编码没读准的文件按 UTF-8 保存了，显示为 � 的字符从文件里没了</comment>

@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>محفوظ کیے بغیر بند کیا گیا؛ غیر محفوظ تبدیلیاں ترک کر دی گئیں۔</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} کو ایک نامکمل محفوظ کاری سے بحال کیا گیا۔</value>
+  </data>
 </root>

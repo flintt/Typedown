@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>સાચવ્યા વગર બંધ કર્યું; સાચવ્યા વગરના ફેરફારો કાઢી નાખ્યા.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>પૂર્ણ ન થયેલા સેવમાંથી {0} પુનઃસ્થાપિત કરવામાં આવ્યું.</value>
+  </data>
 </root>

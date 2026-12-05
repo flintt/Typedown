@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Закрыто без сохранения; несохранённые изменения отброшены.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Файл {0} восстановлен из незавершённого сохранения.</value>
+  </data>
 </root>

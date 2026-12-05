@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>បានបិទដោយមិនរក្សាទុក; ការផ្លាស់ប្ដូរដែលមិនទាន់រក្សាទុកត្រូវបានបោះបង់។</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} ត្រូវបានស្ដារពីការរក្សាទុកដែលមិនបានបញ្ចប់។</value>
+  </data>
 </root>

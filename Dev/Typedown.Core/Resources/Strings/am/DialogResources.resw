@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>ሳይቀመጥ ተዘግቷል፤ ያልተቀመጡ ለውጦች ተጥለዋል።</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} ካልተጠናቀቀ ማስቀመጥ ተመልሷል።</value>
+  </data>
 </root>

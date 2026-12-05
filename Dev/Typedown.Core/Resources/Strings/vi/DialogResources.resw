@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Đã đóng mà không lưu; các thay đổi chưa lưu đã bị bỏ.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Đã khôi phục {0} từ một lần lưu chưa hoàn tất.</value>
+  </data>
 </root>

@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Suljettu tallentamatta; tallentamattomat muutokset hylättiin.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} palautettiin keskeneräisestä tallennuksesta.</value>
+  </data>
 </root>

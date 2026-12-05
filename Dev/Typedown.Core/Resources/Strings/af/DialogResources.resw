@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Gesluit sonder om te stoor; die ongestoorde veranderinge is weggegooi.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} is herstel uit 'n stoorproses wat nie voltooi is nie.</value>
+  </data>
 </root>

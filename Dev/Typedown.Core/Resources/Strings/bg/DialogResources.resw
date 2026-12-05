@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Затворено без запазване; незапазените промени са отхвърлени.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} беше възстановен от запис, който не завърши.</value>
+  </data>
 </root>

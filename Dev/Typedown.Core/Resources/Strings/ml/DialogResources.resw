@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>സംരക്ഷിക്കാതെ അടച്ചു; സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ ഉപേക്ഷിച്ചു.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>പൂർത്തിയാകാത്ത ഒരു സംരക്ഷണത്തിൽ നിന്ന് {0} പുനഃസ്ഥാപിച്ചു.</value>
+  </data>
 </root>

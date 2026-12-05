@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>সংৰক্ষণ নকৰাকৈ বন্ধ কৰা হ'ল; সংৰক্ষণ নকৰা সলনিবোৰ বাদ দিয়া হ'ল।</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>সম্পূৰ্ণ নোহোৱা এটা সংৰক্ষণৰ পৰা {0} পুনৰুদ্ধাৰ কৰা হ'ল।</value>
+  </data>
 </root>

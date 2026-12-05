@@ -428,4 +428,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>已關閉且未儲存；未儲存的修改已捨棄。</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} 上次儲存沒有完成，已從儲存留下的檔案還原。</value>
+  </data>
 </root>

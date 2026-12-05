@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>I katia me te kore tiaki; i whakarērea ngā panoni kāore anō kia tiakina.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>I whakahokia mai a {0} i tētahi tiaki kāore i oti.</value>
+  </data>
 </root>

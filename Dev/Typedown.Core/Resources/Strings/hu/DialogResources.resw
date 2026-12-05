@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Bezárva mentés nélkül; a nem mentett módosítások elvetve.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>A(z) {0} helyreállítva egy be nem fejeződött mentésből.</value>
+  </data>
 </root>

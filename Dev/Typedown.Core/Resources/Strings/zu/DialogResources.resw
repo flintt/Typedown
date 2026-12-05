@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Kuvalwe ngaphandle kokulondoloza; izinguquko ezingalondolozwanga zilahliwe.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>I-{0} ibuyiswe kusukela ekulondolozeni okungaqedwanga.</value>
+  </data>
 </root>

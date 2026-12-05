@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Stängd utan att spara; de osparade ändringarna kastades.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} återställdes från en sparning som inte slutfördes.</value>
+  </data>
 </root>

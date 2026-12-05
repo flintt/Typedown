@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>U mbyll pa u ruajtur; ndryshimet e paruajtura u hodhën poshtë.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} u rikthye nga një ruajtje që nuk përfundoi.</value>
+  </data>
 </root>

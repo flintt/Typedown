@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>सेभ नगरी बन्द गरियो; सेभ नगरिएका परिवर्तनहरू खारेज गरिए।</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>पूरा नभएको सुरक्षणबाट {0} पुनर्स्थापित गरियो।</value>
+  </data>
 </root>

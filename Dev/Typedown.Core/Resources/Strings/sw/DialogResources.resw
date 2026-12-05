@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Imefungwa bila kuhifadhi; mabadiliko ambayo hayajahifadhiwa yametupwa.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} imerejeshwa kutoka kwa uhifadhi ambao haukukamilika.</value>
+  </data>
 </root>

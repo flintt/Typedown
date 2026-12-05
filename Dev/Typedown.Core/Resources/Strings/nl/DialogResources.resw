@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Gesloten zonder opslaan; de niet-opgeslagen wijzigingen zijn verworpen.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} is hersteld uit een opslag die niet is voltooid.</value>
+  </data>
 </root>

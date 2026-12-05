@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Gorde gabe itxi da; gorde gabeko aldaketak baztertu dira.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} amaitu ez zen gordetze batetik leheneratu da.</value>
+  </data>
 </root>

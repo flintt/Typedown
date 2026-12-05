@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Cerrado sin guardar; se descartaron los cambios sin guardar.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Se restauró {0} a partir de un guardado que no terminó.</value>
+  </data>
 </root>

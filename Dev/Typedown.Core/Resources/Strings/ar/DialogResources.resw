@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>أُغلق دون حفظ؛ تم تجاهل التغييرات غير المحفوظة.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>تمت استعادة {0} من عملية حفظ لم تكتمل.</value>
+  </data>
 </root>

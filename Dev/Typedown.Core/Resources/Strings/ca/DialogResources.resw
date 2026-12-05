@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Tancat sense desar; s’han descartat els canvis sense desar.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>S'ha restaurat {0} a partir d'un desament que no va acabar.</value>
+  </data>
 </root>

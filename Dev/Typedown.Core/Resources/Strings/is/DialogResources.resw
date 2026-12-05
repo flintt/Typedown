@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Lokað án þess að vista; óvistuðum breytingum var hent.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} var endurheimt úr vistun sem lauk ekki.</value>
+  </data>
 </root>

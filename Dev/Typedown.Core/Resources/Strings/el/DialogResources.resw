@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Έκλεισε χωρίς αποθήκευση· οι μη αποθηκευμένες αλλαγές απορρίφθηκαν.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Το {0} επαναφέρθηκε από μια αποθήκευση που δεν ολοκληρώθηκε.</value>
+  </data>
 </root>

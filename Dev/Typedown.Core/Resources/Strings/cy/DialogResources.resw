@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Caewyd heb gadw; taflwyd y newidiadau heb eu cadw.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Cafodd {0} ei adfer o gadw na orffennodd.</value>
+  </data>
 </root>

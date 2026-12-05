@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Magħluq mingħajr ma ġie ssejvjat; il-bidliet mhux issejvjati twarrbu.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} ġie rrestawrat minn salvataġġ li ma tlestiex.</value>
+  </data>
 </root>

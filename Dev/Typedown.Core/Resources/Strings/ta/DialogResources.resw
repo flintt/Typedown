@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>சேமிக்காமல் மூடப்பட்டது; சேமிக்கப்படாத மாற்றங்கள் கைவிடப்பட்டன.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>முடிவடையாத சேமிப்பிலிருந்து {0} மீட்டமைக்கப்பட்டது.</value>
+  </data>
 </root>

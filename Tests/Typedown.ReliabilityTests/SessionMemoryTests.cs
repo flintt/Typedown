@@ -71,4 +71,30 @@ public class SessionMemoryTests
         CollectionAssert.AreEqual(new[] { a }, session!.Files);
         Assert.AreEqual(0, session.ActiveIndex);
     }
+
+    // A session file whose save was cut off between the replace's two renames (not there; the content before the save
+    // aside as "~RF", the new content in the save's temp) is put back as the session is read, stays in it, and is handed
+    // to the window to say so - it was dropped as gone.
+    [TestMethod]
+    public void ASessionFileOfASaveCutOffIsPutBackAndKept()
+    {
+        var cut = Path.Combine(dir, "cut.md");
+        var other = Path.Combine(dir, "other.md");
+        File.WriteAllText(other, "x");
+        File.WriteAllText(cut + "~RF1f.TMP", "before\n");
+        File.SetLastWriteTimeUtc(cut + "~RF1f.TMP", DateTime.UtcNow.AddMinutes(-3));
+        File.WriteAllText(Path.Combine(dir, ".cut.md." + Guid.NewGuid().ToString("N") + ".tmp"), "new\n");
+        SessionMemory.Save(new[] { cut, other }, activeIndex: 0);
+        SessionMemory.TakeRecovered();
+
+        var session = SessionMemory.Load();
+
+        CollectionAssert.AreEqual(new[] { cut, other }, session!.Files);
+        Assert.AreEqual(0, session.ActiveIndex);
+        Assert.AreEqual("new\n", File.ReadAllText(cut));
+        var recovered = SessionMemory.TakeRecovered();
+        Assert.AreEqual(1, recovered.Count);
+        Assert.AreEqual(cut, recovered[0].Path);
+        Assert.AreEqual(0, SessionMemory.TakeRecovered().Count, "handed over once");
+    }
 }

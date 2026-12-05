@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Isinara nang hindi sine-save; itinapon ang mga hindi na-save na pagbabago.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Naibalik ang {0} mula sa isang pag-save na hindi natapos.</value>
+  </data>
 </root>

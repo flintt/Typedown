@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Zavřeno bez uložení; neuložené změny byly zahozeny.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Soubor {0} byl obnoven z ukládání, které nebylo dokončeno.</value>
+  </data>
 </root>
