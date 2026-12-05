@@ -486,6 +486,8 @@ namespace Typedown.Mobile
             async Task AddedAsync(IEnumerable<string> fresh)
             {
                 var ids = fresh.ToList();
+                // One this PC removed before, joining again by the code shown: no longer to be removed again (§6.3).
+                await ForgetRemovedAsync(inbox, ids);
                 await RefreshPhonesAsync(closing.Token);
                 var names = string.Join(", ", ids.Select(DisplayName));
                 NewRun();

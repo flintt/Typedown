@@ -617,6 +617,12 @@ def waited_for(listed_devices, own_device) -> set:
     return set(listed_devices) - {own_device}
 
 
+def remove_again(listed_devices, removed, code_shown: bool) -> set:
+    """§6.3 (2026-12-05): the devices the PC removed whose records are listed again (a rename crossed the removal) are
+    removed again - never while a QR code or pairing code is shown (the same phone may be joining again)."""
+    return set() if code_shown else set(listed_devices) & set(removed)
+
+
 def relay_put_request(inbox_text: str, object_text: str, blob: bytes, to=None) -> dict:
     """An upload (§9.1): the body is the .tlm as before; the recipients, when chosen, in the header X-Recipients."""
     headers = {"content-length": str(len(blob)), "x-content-sha256": hashlib.sha256(blob).hexdigest()}
@@ -1142,6 +1148,8 @@ def check_v2(v: dict, inbox: bytes, keys: dict):
     expect(recall_recipients([[a], [b]]) == sorted([a, b]) and recall_recipients([[a], []]) == [],
            "a recall goes to every list the document was sent to, or to every phone (V2-c)")
     expect(waited_for([a, b, c], c) == {a, b}, "an object waits for every listed device but the PC's own (B1)")
+    expect(remove_again([a, b], [b], False) == {b} and remove_again([a, b], [b], True) == set(),
+           "a removed phone whose record came back is removed again, not while a code is shown")
     ids = v["ids"]
     dr = v["device_record"]
     rec = read_device_record(unb64u(dr["object_b64u"]), keys, inbox, ids["phone_device_text"])

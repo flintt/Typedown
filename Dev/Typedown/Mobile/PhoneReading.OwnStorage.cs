@@ -163,6 +163,13 @@ namespace Typedown.Mobile
             var kid = Ids.FromText(inbox.KeyId);
             var unreadable = new List<string>();
             var devices = await inbox.Own.Store.Devices(id => id.AsSpan().SequenceEqual(kid) ? inbox.Key : null, ct, ownRecords, unreadable);
+            // A phone removed here whose record came back (a rename crossing the removal): removed again, not listed.
+            var again = await RemoveReturnedAsync(inbox, devices.Select(d => d.Device).Concat(unreadable));
+            if (again.Count > 0)
+            {
+                devices = devices.Where(d => !again.Contains(d.Device)).ToList();
+                unreadable.RemoveAll(again.Contains);
+            }
             foreach (var d in devices) ownRecords[d.Device] = d;
             // A listed device whose record does not open now (a phone rewriting it, a PUT cut off) is still a phone of the
             // inbox: waited for, not taken for removed (the own-storage simulation's B1). Shown by the name it had, but
@@ -176,6 +183,38 @@ namespace Typedown.Mobile
                 .Select(d => new RelayDevice(d.Device, d.Device == inbox.PcDevice ? "pc" : d.Kind, d.Added, d.Added, false)).ToList();
         }
 
+        /// <summary>The phones removed on this own-storage inbox in the last 180 days (the state's "removed": no secret).</summary>
+        private static HashSet<string> RemovedPhones(Inbox inbox)
+        {
+            var state = ReadStateQuietly();
+            if (Str(state?["inbox"]) != inbox.Id || state["removed"] is not JsonObject removed) return new HashSet<string>();
+            return removed.Where(p => DateTimeOffset.TryParse(Str(p.Value), out var at) && DateTimeOffset.UtcNow - at < StorageInbox.RemovedKept)
+                .Select(p => p.Key).ToHashSet();
+        }
+
+        /// <summary>
+        /// Protocol §6.3 (2026-12-05): a phone this PC removed whose record is listed again - it rewrote it (a rename) in
+        /// the moment it was removed - removed again, so it finds itself missing and stops. Not while a QR code or pairing
+        /// code is up (a dialog's watcher runs): the same phone may be joining again, and is taken off the list once it has.
+        /// </summary>
+        private static async Task<IReadOnlyCollection<string>> RemoveReturnedAsync(Inbox inbox, IEnumerable<string> listed)
+        {
+            if (Watchers > 0) return Array.Empty<string>();
+            var removed = RemovedPhones(inbox);
+            if (removed.Count == 0) return Array.Empty<string>();
+            var again = await inbox.Own.Store.RemoveAgain(removed, listed);
+            if (again.Count > 0) Log.Debug($"phone reading: {again.Count} removed phone(s) had written their record again: removed again");
+            return again;
+        }
+
+        /// <summary>A phone that joined (again) while a code was up: off the removed list.</summary>
+        private static async Task ForgetRemovedAsync(Inbox inbox, IEnumerable<string> joined)
+        {
+            var ids = joined.ToList();
+            if (inbox?.Own == null || !RemovedPhones(inbox).Overlaps(ids)) return;
+            await UpdateStateAsync(inbox.Id, state => { if (state["removed"] is JsonObject removed) foreach (var id in ids) removed.Remove(id); }, "a removed phone joined again");
+        }
+
         /// <summary>The devices an object on own storage waits for (§6.4): every listed device but this PC, readable or not.</summary>
         private static HashSet<string> WaitedFor(Inbox inbox, IEnumerable<RelayDevice> devices) =>
             devices.Where(d => d.Kind == "phone" && !d.Revoked && d.Device != inbox.PcDevice).Select(d => d.Device).ToHashSet();
@@ -185,7 +224,18 @@ namespace Typedown.Mobile
         private static async Task<Inbox> RemoveOwnPhoneAsync(Inbox inbox, string device)
         {
             await inbox.Own.Store.RemoveDevice(device);
-            try { UpdateState(inbox.Id, state => { if (state["phones"] is JsonArray known) state["phones"] = new JsonArray(known.Select(Str).Where(d => d != null && d != device).Select(d => (JsonNode)d).ToArray()); }); }
+            try
+            {
+                UpdateState(inbox.Id, state =>
+                {
+                    if (state["phones"] is JsonArray known) state["phones"] = new JsonArray(known.Select(Str).Where(d => d != null && d != device).Select(d => (JsonNode)d).ToArray());
+                    // Remembered (180 days, or until a start over): its record is removed again if it comes back (§6.3).
+                    if (state["removed"] is not JsonObject removed) state["removed"] = removed = new JsonObject();
+                    removed[device] = PackageWriter.Time(DateTimeOffset.UtcNow);
+                    foreach (var old in removed.Where(p => !DateTimeOffset.TryParse(Str(p.Value), out var at) || DateTimeOffset.UtcNow - at >= StorageInbox.RemovedKept).Select(p => p.Key).ToList())
+                        removed.Remove(old);
+                });
+            }
             catch (Exception ex) { Log.WriteLocal("PhoneReading", "known phones: " + ex.Message); }
             Log.Debug($"phone reading: phone {device} removed from the own-storage inbox");
             return inbox;
@@ -301,6 +351,9 @@ namespace Typedown.Mobile
                 var unreadable = new List<string>();
                 var kid = Ids.FromText(inbox.KeyId);
                 var devices = await store.Devices(id => id.AsSpan().SequenceEqual(kid) ? inbox.Key : null, default, ownRecords, unreadable);
+                var again = await RemoveReturnedAsync(inbox, devices.Select(d => d.Device).Concat(unreadable));
+                devices = devices.Where(d => !again.Contains(d.Device)).ToList();
+                unreadable.RemoveAll(again.Contains);
                 var phones = devices.Where(d => d.Kind == "phone").Select(d => d.Device).Concat(unreadable).Where(d => d != inbox.PcDevice).ToHashSet();
                 var r = await store.Cleanup(phones, DateTimeOffset.UtcNow, activeSlots.Keys.ToList());
                 if (r.NotOurs) { Log.Debug($"phone reading: own storage clean-up ({why}): the folder holds another inbox now, left alone"); return false; }

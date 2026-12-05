@@ -117,7 +117,7 @@ public sealed class OwnStorageSimTests
             if (!Objects.TryGetValue(oid, out var o) || o.Deleted != null) return;
             o.Deleted = pc.Reason ?? "?";
             Trace.Add($"  x {who} deletes {oid[..6]} ({o.Deleted})");
-            if (o.Eligible == null || pc.Reason is "replaced" or "start-over") return;
+            if (o.Eligible == null || pc.Reason is "replaced" or "start-over" or "failed-send") return;
             if (pc.Reason == "cleanup" && o.Expires < pc.Now) return;
             var missing = Current(pc).Where(ph => o.Eligible.Contains(ph.Name) && !ph.Got(o) && !Present(pc.Root + StorageInbox.AckPath(oid, ph.Device))).Select(ph => ph.Name).ToList();
             if (missing.Count > 0) Violate("I1-early-delete", $"{who} deleted {oid[..6]} ({o.Path} v{o.Version}, {pc.Reason}) before {string.Join(",", missing)} had it");
@@ -231,6 +231,8 @@ public sealed class OwnStorageSimTests
     {
         public Dictionary<string, (string Doc, int Version, string? Object)> Docs { get; init; } = [];
         public HashSet<string> Phones { get; init; } = [];
+        /// <summary>The phones it removed (§6.3): their records removed again if they come back.</summary>
+        public HashSet<string> Removed { get; init; } = [];
     }
 
     sealed class Pc(World w, string name, string root)
@@ -239,6 +241,8 @@ public sealed class OwnStorageSimTests
         public PcState? State;
         public string? Reason;
         public bool Busy;
+        /// <summary>QR codes or pairing codes shown now: no removing again meanwhile.</summary>
+        public int CodesUp;
         public HashSet<string> Listed = [];
         public DateTimeOffset Now => w.Account.Now;
         StorageInbox Inbox => new(new SimStorage(w.Account, Root, Name), State!.Inbox);
@@ -283,6 +287,13 @@ public sealed class OwnStorageSimTests
         {
             var devices = await Inbox.Devices(KeyFor);
             Listed = await Inbox.DeviceIds();
+            if (w.Policy.KeepDocs && CodesUp == 0 && State!.Removed.Count > 0)
+            {
+                // RemoveReturnedAsync: a removed phone's record back (a rename crossed the removal) - removed again.
+                var again = await Inbox.RemoveAgain(State.Removed, Listed);
+                Listed.ExceptWith(again);
+                devices = devices.Where(d => !again.Contains(d.Device)).ToList();
+            }
             var phones = w.Policy.PhonesFromListing ? Listed.Where(d => d != State!.Pc).ToHashSet()
                 : devices.Where(d => d.Kind == "phone").Select(d => d.Device).ToHashSet();
             foreach (var gone in State!.Phones.Except(phones))
@@ -306,7 +317,14 @@ public sealed class OwnStorageSimTests
             var store = Inbox;
             await store.CheckId();
             w.Sent(this, oid, doc, version, content, path);
-            await store.Upload(oid, blob, Now);
+            try { await store.Upload(oid, blob, Now); }
+            catch (StorageException) when (w.Policy.KeepDocs)
+            {
+                // UploadOwnAsync: a send that failed deletes what it left (a cut-off marker no phone can read).
+                Reason = "failed-send";
+                try { await store.DeleteObject(oid, []); } catch (StorageException) { }
+                throw;
+            }
             w.MarkerWritten(this, oid);
             var phones = await PhonesNow();
             if (phones.Count == 0)
@@ -352,6 +370,7 @@ public sealed class OwnStorageSimTests
         {
             await Inbox.RemoveDevice(device);
             State = State! with { Phones = State.Phones.Where(d => d != device).ToHashSet() };
+            if (w.Policy.KeepDocs) State.Removed.Add(device);
         }
     }
 
@@ -381,6 +400,7 @@ public sealed class OwnStorageSimTests
         public async Task JoinQuietly(Pc pc)
         {
             if (pc.State == null) return;
+            pc.CodesUp++; // the PC shows its QR code meanwhile
             try
             {
                 var s = pc.State!;
@@ -392,9 +412,11 @@ public sealed class OwnStorageSimTests
                 Vault[s.Inbox] = (pc.Root, s.KeyId, s.Key);
                 records[s.Inbox] = Print(s.KeyId);
                 gone.Remove(s.Inbox); gone.Remove(s.Inbox + "/restarted"); gone.Remove(s.Inbox + "/missing");
+                pc.State?.Removed.Remove(Device); // its watcher saw it join: off the removed list
                 w.Trace.Add($"{Name} joined {pc.Name}");
             }
             catch (Exception e) when (e is StorageException or ProtocolRejectedException or PhoneCrash) { devicesListed = []; }
+            finally { pc.CodesUp--; }
         }
 
         public void PullQuietly()
@@ -632,8 +654,8 @@ public sealed class OwnStorageSimTests
         Assert.AreEqual(files, string.Join(",", w.Account.Files.Keys.OrderBy(k => k)), "the PC of the old inbox touched the folder");
     }
 
-    /// <summary>G3: a ready marker that does not parse (a PUT cut off on a server that keeps partial files) goes at its
-    /// file's time + 30 days; the phone as it will be skips it until then (P2), never acknowledging it.</summary>
+    /// <summary>G3: a ready marker that does not parse (a PUT cut off on a server that keeps partial files, and the failed
+    /// send's own deletion of it refused) goes at its file's time + 30 days; the phone as it will be skips it until then (P2), never acknowledging it.</summary>
     [TestMethod]
     public async Task ATruncatedMarker_ExpiresByItsFileTime()
     {
@@ -641,6 +663,8 @@ public sealed class OwnStorageSimTests
         w.CrashRate = w.InterleaveRate = 0;
         var pc = w.Pcs[0];
         w.Account.Scheduled.Add(((who, method, path) => who == pc.Name && method == "PUT" && path.Contains("/objects/") && path.EndsWith(".json"), SimAccount.Fault.Partial));
+        // ... and the failed send's own clean-up of it refused too (a 503): the leftover stays.
+        w.Account.Scheduled.Add(((who, method, path) => who == pc.Name && method == "DELETE" && path.Contains("/objects/") && path.EndsWith(".json"), SimAccount.Fault.Busy));
         await pc.Run("send", () => pc.Send("a.md", "one"));
         w.Phones[0].PullQuietly();
         Assert.IsFalse(w.Has("I3-ack-unkept"), Report(w));
@@ -682,6 +706,58 @@ public sealed class OwnStorageSimTests
         foreach (var key in w.Account.Files.Keys.Where(k => k == tlm).ToList()) w.Account.Files[key].ListedFrom = w.Account.Now - TimeSpan.FromDays(1.5);
         await pc.Run("open", pc.Open);
         Assert.IsTrue(w.Account.Files.ContainsKey(tlm), "the content of a ready object was deleted as half written");
+    }
+
+    /// <summary>§6.3 (the race left once the phone was fixed): a phone renames itself in the moment the PC removes it -
+    /// its GET found its marker, its PUT of the new record came after the removal. The PC removes it again at its next
+    /// look, and the phone, finding itself missing twice a minute apart, stops; while a QR code is shown it is left (it may
+    /// be joining again), and a phone that does join again is no longer removed.</summary>
+    [TestMethod]
+    public async Task ARenameCrossingTheRemoval_IsRemovedAgain_AndThePhoneStops()
+    {
+        var w = await NewWorld(11, Policy.Today, phones: 2);
+        w.CrashRate = w.InterleaveRate = 0;
+        var pc = w.Pcs[0];
+        var (a, b) = (w.Phones[0], w.Phones[1]);
+        var inbox = pc.State!.Inbox;
+        await pc.Run("remove", () => pc.Remove(b.Device));
+        // The rename's PUT lands after the removal: b's record is back.
+        await new StorageInbox(new SimStorage(w.Account, pc.Root, b.Name), inbox).WriteDevice(b.Device, "phone", "b renamed", pc.State.KeyId, pc.State.Key, w.Account.Now);
+        Assert.IsTrue(w.Present(pc.Root + StorageInbox.DeviceMarkerPath(b.Device)), "the record came back");
+        // While a QR code is up the PC leaves it: it may be joining again.
+        pc.CodesUp++;
+        await pc.Run("open", pc.Open);
+        Assert.IsTrue(w.Present(pc.Root + StorageInbox.DeviceMarkerPath(b.Device)), "removed again while a code was shown");
+        pc.CodesUp--;
+        await pc.Run("open", pc.Open);
+        Assert.IsFalse(w.Present(pc.Root + StorageInbox.DeviceMarkerPath(b.Device)), "the returned record is removed again");
+        Assert.IsFalse(pc.State!.Phones.Contains(b.Device));
+        b.PullQuietly();
+        w.Account.Now += TimeSpan.FromMinutes(2);
+        b.PullQuietly();
+        Assert.IsTrue(b.Removed(inbox), "the phone finds itself removed and stops");
+        a.PullQuietly();
+        Assert.IsFalse(a.Removed(inbox));
+        // Joining again by the QR code: off the list, kept.
+        await b.JoinQuietly(pc);
+        await pc.Run("open", pc.Open);
+        Assert.IsTrue(w.Present(pc.Root + StorageInbox.DeviceMarkerPath(b.Device)), "a phone that joined again is not removed again");
+    }
+
+    /// <summary>A send whose marker PUT is cut off (the content written): the PC deletes what it left, so no marker no
+    /// phone can read sits in the folder for 30 days.</summary>
+    [TestMethod]
+    public async Task AFailedSend_LeavesNothingBehind()
+    {
+        var w = await NewWorld(12, Policy.Today, phones: 1);
+        w.CrashRate = w.InterleaveRate = 0;
+        var pc = w.Pcs[0];
+        w.Account.Scheduled.Add(((who, method, path) => who == pc.Name && method == "PUT" && path.Contains("/objects/") && path.EndsWith(".json"), SimAccount.Fault.Partial));
+        await pc.Run("send", () => pc.Send("a.md", "one"));
+        Assert.IsFalse(w.Account.Files.Keys.Any(k => k.Contains("/objects/")), "left: " + string.Join(", ", w.Account.Files.Keys.Where(k => k.Contains("/objects/"))));
+        await pc.Run("send", () => pc.Send("a.md", "two"));
+        w.Phones[0].PullQuietly();
+        Assert.IsTrue(w.Phones[0].Docs.Values.Any(d => d.Content == "two"), "the next send goes through");
     }
 
     /// <summary>G4: after a start over the documents' ids and versions go on, so a phone paired again takes the next

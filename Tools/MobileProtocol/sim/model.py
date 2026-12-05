@@ -223,6 +223,7 @@ class Pc:
     # in memory only
     def restart(self):
         self.hold_until = -1e18
+        self.codes_up = 0           # QR codes / pairing codes shown now (memory only)
         self.active_slots = set()
         self.notices = []
         self.last_listed = set()
@@ -299,9 +300,29 @@ class Pc:
             if o.get("device") != i:
                 continue
             out.append({"device": i, "kind": o.get("kind", ""), "name": o.get("name", ""), "features": o.get("features", [])})
+        if self.policy.current:
+            again = self.returned_removed(set(d["device"] for d in out) | unreadable)
+            for i in sorted(again):
+                try:
+                    yield from self.remove_device(i)        # §6.3: removed again
+                    self.world.event("pc-removed-again", pc=self.name, device=i)
+                except StorageError:
+                    pass
+            out = [d for d in out if d["device"] not in again]
+            unreadable -= again
+            self.last_listed -= again
         self.last_devices = out
         self.last_unreadable = unreadable - {self.saved["pc"]}
         return out
+
+    def returned_removed(self, listed):
+        """§6.3: the phones this PC removed (180 days) listed again - none while a code is shown."""
+        removed = {d for d, t in (self.saved.get("removed") or {}).items() if self.now() - t < 180 * DAY}
+        return ref.remove_again(listed, removed, self.codes_up > 0)
+
+    def forget_removed(self, devices):
+        if self.saved and self.saved.get("removed"):
+            self.save(lambda st: [st["removed"].pop(d, None) for d in devices])
 
     def reads_to_everywhere(self):
         """V2-a: every listed phone's record opened and says 'to' (an unreadable one counts as not)."""
@@ -456,6 +477,8 @@ class Pc:
         """The phones the PC waits for: today from the opened records; 'listing': every listed device but itself."""
         if self.policy.phones_from == "listing":
             ids = yield from self.device_ids()
+            if self.policy.current:
+                ids -= self.returned_removed(ids)
             return sorted(i for i in ids if i != self.saved["pc"])
         return sorted(d["device"] for d in devices if d["kind"] == "phone")
 
@@ -571,6 +594,9 @@ class Pc:
         """RemoveOwnPhoneAsync."""
         yield from self.remove_device(device)
         self.save(lambda st: st.__setitem__("phones", [d for d in st["phones"] if d != device]))
+        if self.policy.current:
+            now = self.now()
+            self.save(lambda st: st.setdefault("removed", {}).__setitem__(device, now))
         self.world.event("pc-removed", pc=self.name, device=device)
 
     def recall(self, path):
@@ -611,10 +637,15 @@ class Pc:
         yield from c.mkcol("pair/%s/" % slot)
         self.active_slots.add(slot)
         failure = None
+        self.codes_up += 1
         try:
-            yield from self._pair_steps(c, slot)
+            fresh = yield from self._pair_steps(c, slot)
+            if fresh:
+                self.forget_removed(fresh)
         except StorageError as e:
             failure = e
+        finally:
+            self.codes_up -= 1
         try:
             yield from c.delete_folder("pair/%s/" % slot)
         except StorageError:
@@ -639,7 +670,10 @@ class Pc:
         before = yield from self.device_ids()
         s = self.saved
         yield from c.put("pair/%s/k" % slot, json.dumps({"inbox": s["inbox"], "kid": s["kid"], "key": s["key"]}).encode())
-        while not ((yield from self.device_ids()) - before):
+        while True:
+            fresh = (yield from self.device_ids()) - before
+            if fresh:
+                return fresh
             if self.mono() > until:
                 return
             yield ("wait", 2)

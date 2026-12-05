@@ -328,7 +328,9 @@ class World:
                     self.violate("I3-not-for-me", "%s (features %s) downloaded %s meant for %s" % (
                         phone.name, phone.features or "none", rel[8:14], ",".join(self.phone_of(d) for d in o["to"])))
             if method == "PUT" and applied and rel.startswith("devices/") and rel.endswith(".json") \
-                    and (pc.saved["inbox"], phone.device) in self.removed and phone.name not in self.joining:
+                    and (pc.saved["inbox"], phone.device) in self.removed and phone.name not in self.joining \
+                    and not self.policy.current:
+                # (the PC as it is removes such a record again, §6.3: what counts then is the outcome, I6-removal-unnoticed)
                 self.violate("I6-re-registered-after-removal", "%s wrote its record again after %s removed it" % (phone.name, pc.name))
 
     def deleting(self, pc, oid, why):
@@ -458,7 +460,13 @@ class World:
     # ----------------------------------------------------------------------------------------- the actions
     def join(self, ph, pc):
         self.joining.add(ph.name)
-        r = yield from ph.join(pc.qr())
+        pc.codes_up += 1                 # the PC shows its QR code meanwhile
+        try:
+            r = yield from ph.join(pc.qr())
+            if r == "joined":
+                pc.forget_removed([ph.device])   # its watcher saw it join
+        finally:
+            pc.codes_up -= 1
         self.joining.discard(ph.name)
         return r
 

@@ -188,6 +188,26 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
             if (by.Contains(device)) await Storage.Delete(AckPath(obj, device), ct);
     }
 
+    /// <summary>How long the PC remembers a phone it removed (§6.3): its record deleted again if it comes back meanwhile.</summary>
+    public static readonly TimeSpan RemovedKept = TimeSpan.FromDays(180);
+
+    /// <summary>
+    /// The phones this PC removed whose records are back in devices/ (a phone that rewrote its record - a rename - just
+    /// as it was removed: its GET found it still there, its PUT came after the removal; protocol §6.3, 2026-12-05):
+    /// removed again, so the phone finds itself missing and stops. Not while a QR code or pairing code is up - the same
+    /// phone may be joining again then (the caller takes it off its list once it has). Returns the ids removed again.
+    /// </summary>
+    public async Task<IReadOnlyList<string>> RemoveAgain(IReadOnlyCollection<string> removed, IEnumerable<string> listed, CancellationToken ct = default)
+    {
+        var again = new List<string>();
+        foreach (var id in listed.Where(removed.Contains).Distinct().ToList())
+        {
+            try { await RemoveDevice(id, ct); again.Add(id); }
+            catch (StorageException) { }
+        }
+        return again;
+    }
+
     /// <summary>
     /// The PC's clean-up (protocol §6.5: after a send, when the Phone reading dialog opens, a minute after the app starts
     /// and every 30 minutes while objects wait): first tlm-inbox.json checked - a folder that holds another inbox now is
