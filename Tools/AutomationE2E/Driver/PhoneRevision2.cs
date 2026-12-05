@@ -131,7 +131,7 @@ internal static partial class Program
         var namedRow = await PhoneRowText(window, named, t => t.StartsWith("PR46 Pixel"));
         Check(namedRow.StartsWith("PR46 Pixel, last seen "), "a phone with its record shows by its name: " + namedRow);
         notes.Add("shot, names: " + Screenshot("PR46-1-names"));
-        await set("phone.closeDialog");
+        await set("phone.closeDialog", "");
         await WaitGone(window, "PhoneWhere", 5000);
 
         // The first one uploads its record now (as a phone updated to 0.9.19 does at its next pull).
@@ -146,7 +146,7 @@ internal static partial class Program
         Check((string?)records[plain]?["name"] == "Kitchen　tablet" && ((string?)records[plain]?["sha"])?.Length == 64,
             "the state keeps its name and the record's SHA-256: " + records[plain]);
         var logged = LogLines($"phone {plain[..4]}'s record read").Count;
-        await set("phone.closeDialog");
+        await set("phone.closeDialog", "");
         await WaitGone(window, "PhoneWhere", 5000);
         await OpenPhoneDialog(window);
         await PhoneRowText(window, plain, t => t.StartsWith("Kitchen"));
@@ -172,7 +172,7 @@ internal static partial class Program
         // The names known (the dialog lists them), then the File menu offers the choice.
         await OpenPhoneDialog(window);
         await PhoneRowText(window, beta, t => t.StartsWith("PR47 Beta"));
-        await set("phone.closeDialog");
+        await set("phone.closeDialog", "");
         await WaitGone(window, "PhoneWhere", 5000);
         var entry = await MenuEntry(window, "MenuBarFileItem", "ExportSubMenu", "SendToChosenPhones");
         Check(entry != null, "File > Export has Send to chosen phones… with two phones");
@@ -223,7 +223,7 @@ internal static partial class Program
         }
         await OpenPhoneDialog(window);
         await PhoneRowText(window, three, t => t.StartsWith("PR48 Three"));
-        await set("phone.closeDialog");
+        await set("phone.closeDialog", "");
         await WaitGone(window, "PhoneWhere", 5000);
 
         // One and Two chosen; Two leaves while the dialog is up.
