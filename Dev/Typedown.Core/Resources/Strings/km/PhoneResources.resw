@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>ទំហំផ្ទុកលើពពកដែលបានដកចេញ</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ឯកសារនេះមានទំហំ {0} MB រួមទាំងរូបភាព។ ម៉ាស៊ីនបញ្ជូនតទទួលបានរហូតដល់ {1} MB ក្នុងមួយឯកសារ{2}។ សូមប្រើរូបភាពតិចជាងនេះ ឬតូចជាងនេះ ឬបំបែកឯកសារ។</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>ម៉ាស៊ីនបញ្ជូនតទទួលបានរហូតដល់ {0} ឯកសារក្នុងមួយថ្ងៃ៖ សូមព្យាយាមម្ដងទៀតនៅថ្ងៃស្អែក។</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ទំហំសម្រាប់ទូរសព្ទរបស់អ្នកនៅលើម៉ាស៊ីនបញ្ជូនតពេញហើយ៖ នៅសល់ {0} MB ក្នុងចំណោម {1} MB។ ទូរសព្ទដែលបានអានឯកសារ នឹងបញ្ចេញទំហំនៅពេលពួកវាបញ្ជាក់ថាបានទទួល។ ឯកសារផុតកំណត់បន្ទាប់ពី {2} ថ្ងៃ។</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>ម៉ាស៊ីនបញ្ជូនត៖ រហូតដល់ {0} MB ក្នុងមួយឯកសារ រក្សាទុក {1} ថ្ងៃ។</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>ម៉ាស៊ីនបញ្ជូនត៖ រហូតដល់ {0} MB ក្នុងមួយឯកសារ រក្សាទុក {1} ថ្ងៃ រហូតដល់ {2}។</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>រូបភាពចំនួន {0} ត្រូវបានបង្រួម ដើម្បីឱ្យសមនឹងដែនកំណត់របស់ម៉ាស៊ីនបញ្ជូនត។</value>
+  </data>
 </root>

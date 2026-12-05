@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>काढलेले क्लाउड स्टोरेज</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>हा दस्तऐवज चित्रांसह {0} MB आहे; रिले प्रत्येक दस्तऐवजासाठी {1} MB{2} पर्यंत घेतो. कमी किंवा लहान चित्रे वापरा, किंवा दस्तऐवज विभागा.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>रिले दिवसाला {0} दस्तऐवजांपर्यंत घेतो: उद्या पुन्हा प्रयत्न करा.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>रिलेवरील तुमच्या फोनसाठीची जागा भरली आहे: {1} MB पैकी {0} MB शिल्लक. दस्तऐवज वाचलेले फोन मिळाल्याची पुष्टी करतात तेव्हा जागा मोकळी होते; दस्तऐवज {2} दिवसांनी कालबाह्य होतात.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>रिले: प्रत्येक दस्तऐवजासाठी {0} MB पर्यंत, {1} दिवस ठेवला जातो.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>रिले: प्रत्येक दस्तऐवजासाठी {0} MB पर्यंत, {1} दिवस ठेवला जातो, {2} पर्यंत.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>रिलेच्या मर्यादेत बसवण्यासाठी {0} चित्रे लहान केली.</value>
+  </data>
 </root>

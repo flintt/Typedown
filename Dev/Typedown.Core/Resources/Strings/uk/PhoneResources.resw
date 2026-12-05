@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>видалене хмарне сховище</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Цей документ разом із зображеннями займає {0} МБ; ретранслятор приймає до {1} МБ на документ{2}. Використайте менше зображень або менші зображення чи розділіть документ.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Ретранслятор приймає до {0} документів на день: спробуйте завтра.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Місце для ваших телефонів на ретрансляторі заповнено: залишилось {0} МБ із {1} МБ. Телефони, що прочитали документи, звільняють місце, коли підтверджують отримання; строк зберігання документів спливає через {2} дн.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Ретранслятор: до {0} МБ на документ, зберігається {1} дн.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Ретранслятор: до {0} МБ на документ, зберігається {1} дн., до {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Зменшено зображень, щоб вкластися в ліміт ретранслятора: {0}.</value>
+  </data>
 </root>

@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>제거된 클라우드 저장소</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>이 문서는 이미지를 포함해 {0} MB입니다. 중계 서버는 문서당 최대 {1} MB{2}까지 받습니다. 이미지 수를 줄이거나 더 작은 이미지를 쓰거나 문서를 나누세요.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>중계 서버는 하루에 문서를 최대 {0}개까지 받습니다. 내일 다시 시도하세요.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>중계 서버의 휴대폰용 공간이 가득 찼습니다. {1} MB 중 {0} MB 남음. 휴대폰이 읽은 문서는 수신을 확인하면 공간이 비워지고, 문서는 {2}일 뒤 만료됩니다.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>중계 서버: 문서당 최대 {0} MB, {1}일 보관.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>중계 서버: 문서당 최대 {0} MB, {1}일 보관, {2}까지.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>중계 서버 한도에 맞추려고 이미지 {0}개를 줄였습니다.</value>
+  </data>
 </root>

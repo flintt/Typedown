@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>odstranjena shramba v oblaku</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ta dokument ima s slikami {0} MB; posrednik sprejme do {1} MB na dokument{2}. Uporabite manj ali manjše slike ali pa dokument razdelite.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Posrednik sprejme do {0} dokumentov na dan: poskusite znova jutri.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Prostor za vaše telefone na posredniku je poln: ostaja {0} MB od {1} MB. Telefoni, ki so dokumente prebrali, sprostijo prostor, ko potrdijo prejem; dokumenti potečejo po {2} dneh.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Posrednik: do {0} MB na dokument, hrani se {1} dni.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Posrednik: do {0} MB na dokument, hrani se {1} dni, do {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Pomanjšane slike, da ustrezajo omejitvi posrednika: {0}.</value>
+  </data>
 </root>

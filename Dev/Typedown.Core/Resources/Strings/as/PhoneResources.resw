@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>আঁতৰোৱা ক্লাউড ষ্ট'ৰেজ</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>এই নথিখন ছবিসহ {0} MB; ৰিলে চাৰ্ভাৰে প্ৰতিখন নথিত {1} MB{2} লৈকে লয়। কম বা সৰু ছবি ব্যৱহাৰ কৰক, নাইবা নথিখন ভাগ কৰক।</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>ৰিলে চাৰ্ভাৰে দিনে {0}খন নথিলৈকে লয়: কাইলৈ আকৌ চেষ্টা কৰক।</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ৰিলে চাৰ্ভাৰত আপোনাৰ ফোনৰ বাবে থকা ঠাই ভৰি পৰিছে: {1} MB ৰ ভিতৰত {0} MB বাকী। নথি পঢ়া ফোনে পোৱাৰ কথা নিশ্চিত কৰিলে ঠাই খালী হয়; নথিৰ ম্যাদ {2} দিনৰ পিছত উকলে।</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>ৰিলে: প্ৰতিখন নথিত {0} MB লৈকে, {1} দিন ৰখা হয়।</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>ৰিলে: প্ৰতিখন নথিত {0} MB লৈকে, {1} দিন ৰখা হয়, {2} লৈকে।</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ৰিলেৰ সীমাৰ ভিতৰত ৰাখিবলৈ {0} খন ছবি সৰু কৰা হ'ল।</value>
+  </data>
 </root>

@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>հեռացված ամպային պահոց</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Այս փաստաթուղթը պատկերներով {0} ՄԲ է, իսկ միջնորդ սերվերն ընդունում է մինչև {1} ՄԲ մեկ փաստաթղթի համար{2}։ Օգտագործեք ավելի քիչ կամ ավելի փոքր պատկերներ, կամ բաժանեք փաստաթուղթը։</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Միջնորդ սերվերն օրական ընդունում է մինչև {0} փաստաթուղթ․ փորձեք կրկին վաղը։</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Միջնորդ սերվերում ձեր հեռախոսների տարածքը լցված է․ {1} ՄԲ-ից մնացել է {0} ՄԲ։ Փաստաթղթերը կարդացած հեռախոսներն ազատում են տեղը, երբ հաստատում են ստացումը, իսկ փաստաթղթերի ժամկետը լրանում է {2} օր հետո։</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Միջնորդ սերվեր՝ մինչև {0} ՄԲ մեկ փաստաթղթի համար, պահվում է {1} օր։</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Միջնորդ սերվեր՝ մինչև {0} ՄԲ մեկ փաստաթղթի համար, պահվում է {1} օր, մինչև {2}։</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Միջնորդ սերվերի սահմանաչափին համապատասխանելու համար փոքրացվել է {0} պատկեր։</value>
+  </data>
 </root>

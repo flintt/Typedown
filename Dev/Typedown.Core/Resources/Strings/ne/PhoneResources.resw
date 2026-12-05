@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>हटाइएको क्लाउड भण्डारण</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>यो कागजात तस्बिरसहित {0} MB छ; रिलेले प्रति कागजात {1} MB{2} सम्म लिन्छ। कम वा साना तस्बिर प्रयोग गर्नुहोस्, वा कागजात छुट्याउनुहोस्।</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>रिलेले दिनमा {0} वटा कागजातसम्म लिन्छ: भोलि फेरि प्रयास गर्नुहोस्।</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>रिलेमा तपाईंका फोनका लागि ठाउँ भरियो: {1} MB मध्ये {0} MB बाँकी। कागजात पढेका फोनले प्राप्ति पुष्टि गर्दा ठाउँ खाली हुन्छ; कागजातको म्याद {2} दिनपछि सकिन्छ।</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>रिले: प्रति कागजात {0} MB सम्म, {1} दिन राखिन्छ।</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>रिले: प्रति कागजात {0} MB सम्म, {1} दिन राखिन्छ, {2} सम्म।</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>रिलेको सीमाभित्र पार्न {0} वटा तस्बिर साना बनाइए।</value>
+  </data>
 </root>

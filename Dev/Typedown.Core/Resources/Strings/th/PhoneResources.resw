@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>ที่เก็บข้อมูลบนคลาวด์ที่ถูกนำออกแล้ว</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>เอกสารนี้มีขนาด {0} MB รวมรูปภาพ เซิร์ฟเวอร์ส่งต่อรับได้สูงสุด {1} MB ต่อเอกสาร{2} ใช้รูปภาพน้อยลงหรือเล็กลง หรือแบ่งเอกสาร</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อรับได้สูงสุด {0} เอกสารต่อวัน: ลองอีกครั้งพรุ่งนี้</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>พื้นที่สำหรับโทรศัพท์ของคุณบนเซิร์ฟเวอร์ส่งต่อเต็มแล้ว: เหลือ {0} MB จาก {1} MB โทรศัพท์ที่อ่านเอกสารแล้วจะคืนพื้นที่เมื่อยืนยันการรับ เอกสารจะหมดอายุหลังจาก {2} วัน</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อ: สูงสุด {0} MB ต่อเอกสาร เก็บไว้ {1} วัน</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อ: สูงสุด {0} MB ต่อเอกสาร เก็บไว้ {1} วัน ถึง {2}</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ย่อรูปภาพ {0} รูปเพื่อให้อยู่ในขีดจำกัดของเซิร์ฟเวอร์ส่งต่อ</value>
+  </data>
 </root>

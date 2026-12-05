@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>un almacenamento na nube quitado</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Este documento ocupa {0} MB coas súas imaxes; o servidor intermediario admite ata {1} MB por documento{2}. Usa menos imaxes ou máis pequenas, ou divide o documento.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>O servidor intermediario admite ata {0} documentos ao día: téntao de novo mañá.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>O espazo para os teus teléfonos no servidor intermediario está cheo: quedan {0} MB de {1} MB. Os teléfonos que leron documentos liberan espazo ao confirmar que os recibiron; os documentos caducan aos {2} días.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Servidor intermediario: ata {0} MB por documento, consérvase {1} días.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Servidor intermediario: ata {0} MB por documento, consérvase {1} días, ata o {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Reducíronse {0} imaxes para que caiban no límite do servidor intermediario.</value>
+  </data>
 </root>

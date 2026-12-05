@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>odstránené cloudové úložisko</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Tento dokument má aj s obrázkami {0} MB; relé prijme najviac {1} MB na dokument{2}. Použite menej alebo menšie obrázky, prípadne dokument rozdeľte.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Relé prijme najviac {0} dokumentov denne: skúste to znova zajtra.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Miesto pre vaše telefóny na relé je plné: zostáva {0} MB z {1} MB. Telefóny, ktoré dokumenty prečítali, uvoľnia miesto, keď potvrdia ich prijatie; platnosť dokumentov vyprší po {2} dňoch.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relé: najviac {0} MB na dokument, uchováva sa {1} dní.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relé: najviac {0} MB na dokument, uchováva sa {1} dní, do {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Zmenšené obrázky, aby sa zmestili do limitu relé: {0}.</value>
+  </data>
 </root>

@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>he rokiroki kapua kua tangohia</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>He {0} MB tēnei tuhinga me ōna pikitia; ka tango te tūmau takawaenga kia {1} MB mō ia tuhinga{2}. Whakamahia kia iti iho ngā pikitia, kia iti iho rānei te rahi, wehea rānei te tuhinga.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Ka tango te tūmau takawaenga kia {0} tuhinga i te rā: me whakamātau anō āpōpō.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Kua kī te wāhi mō ō waea i te tūmau takawaenga: {0} MB e toe ana o te {1} MB. Ka wātea he wāhi i ngā waea kua pānui i ngā tuhinga ina whakaū rātou kua tae mai; ka mōnehu ngā tuhinga i muri i te {2} rā.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Tūmau takawaenga: kia {0} MB mō ia tuhinga, ka puritia mō te {1} rā.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Tūmau takawaenga: kia {0} MB mō ia tuhinga, ka puritia mō te {1} rā, tae noa ki te {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} ngā pikitia i whakaitihia kia uru ki te tepe o te tūmau takawaenga.</value>
+  </data>
 </root>

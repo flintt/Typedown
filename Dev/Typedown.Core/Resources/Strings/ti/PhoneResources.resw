@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>ዝተኣለየ ናይ ደመና መኽዘን</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>እዚ ሰነድ ምስ ስእልታቱ {0} MB እዩ፤ መመሓላለፊ ሰርቨር ንሓደ ሰነድ ክሳብ {1} MB{2} ይቕበል። ውሑድ ወይ ንኣሽቱ ስእልታት ተጠቐም፡ ወይ ነቲ ሰነድ ምቀሎ።</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>መመሓላለፊ ሰርቨር ኣብ መዓልቲ ክሳብ {0} ሰነዳት ይቕበል፦ ጽባሕ እንደገና ፈትን።</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ኣብ መመሓላለፊ ሰርቨር ንተሌፎናትካ ዘሎ ቦታ መሊኡ ኣሎ፦ ካብ {1} MB {0} MB ተሪፉ። ሰነዳት ዘንበባ ተሌፎናት ምቕባለን ምስ ኣረጋገጻ ቦታ ይለቕቓ፤ ግዜ ሰነዳት ድሕሪ {2} መዓልታት ይሓልፍ።</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>መመሓላለፊ ሰርቨር፦ ንሓደ ሰነድ ክሳብ {0} MB፡ ን{1} መዓልታት ይዕቀብ።</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>መመሓላለፊ ሰርቨር፦ ንሓደ ሰነድ ክሳብ {0} MB፡ ን{1} መዓልታት ይዕቀብ፡ ክሳብ {2}።</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ኣብ ደረት መመሓላለፊ ሰርቨር ንክኣትዋ {0} ስእልታት ተነኣኢሰን።</value>
+  </data>
 </root>

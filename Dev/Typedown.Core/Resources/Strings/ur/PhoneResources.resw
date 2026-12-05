@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>ہٹایا گیا کلاؤڈ اسٹوریج</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>یہ دستاویز تصاویر سمیت {0} MB ہے؛ ریلے فی دستاویز {1} MB{2} تک لیتا ہے۔ کم یا چھوٹی تصاویر استعمال کریں، یا دستاویز کو تقسیم کریں۔</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>ریلے دن میں {0} دستاویزات تک لیتا ہے: کل دوبارہ کوشش کریں۔</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ریلے پر آپ کے فونز کے لیے جگہ بھر گئی ہے: {1} MB میں سے {0} MB باقی۔ دستاویزات پڑھ لینے والے فون وصولی کی تصدیق کرنے پر جگہ خالی کرتے ہیں؛ دستاویزات کی میعاد {2} دن بعد ختم ہو جاتی ہے۔</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>ریلے: فی دستاویز {0} MB تک، {1} دن رکھی جاتی ہے۔</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>ریلے: فی دستاویز {0} MB تک، {1} دن رکھی جاتی ہے، {2} تک۔</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ریلے کی حد میں لانے کے لیے {0} تصاویر چھوٹی کی گئیں۔</value>
+  </data>
 </root>

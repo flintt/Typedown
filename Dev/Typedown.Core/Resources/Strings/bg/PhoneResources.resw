@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>премахнато облачно хранилище</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Този документ е {0} MB с изображенията си; препращащият сървър приема до {1} MB на документ{2}. Използвайте по-малко или по-малки изображения или разделете документа.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Препращащият сървър приема до {0} документа на ден: опитайте отново утре.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Мястото за телефоните ви на препращащия сървър е запълнено: остават {0} MB от {1} MB. Телефоните, прочели документи, освобождават място, когато потвърдят получаването; документите изтичат след {2} дни.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Препращащ сървър: до {0} MB на документ, пази се {1} дни.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Препращащ сървър: до {0} MB на документ, пази се {1} дни, до {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Изображения, намалени, за да се съберат в лимита на препращащия сървър: {0}.</value>
+  </data>
 </root>

@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>usunięty magazyn w chmurze</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ten dokument razem z obrazami ma {0} MB; przekaźnik przyjmuje do {1} MB na dokument{2}. Użyj mniej lub mniejszych obrazów albo podziel dokument.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Przekaźnik przyjmuje do {0} dokumentów dziennie: spróbuj ponownie jutro.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Miejsce dla Twoich telefonów na przekaźniku jest pełne: zostało {0} MB z {1} MB. Telefony, które przeczytały dokumenty, zwalniają miejsce, gdy potwierdzą ich odbiór; dokumenty wygasają po {2} dniach.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Przekaźnik: do {0} MB na dokument, przechowywany {1} dni.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Przekaźnik: do {0} MB na dokument, przechowywany {1} dni, do {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Zmniejszono obrazy, aby zmieścić się w limicie przekaźnika: {0}.</value>
+  </data>
 </root>

@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>isang cloud storage na inalis na</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ang dokumentong ito ay {0} MB kasama ang mga larawan nito; tumatanggap ang relay ng hanggang {1} MB bawat dokumento{2}. Gumamit ng mas kaunti o mas maliliit na larawan, o hatiin ang dokumento.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Tumatanggap ang relay ng hanggang {0} dokumento bawat araw: subukang muli bukas.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Puno na ang espasyo para sa iyong mga telepono sa relay: {0} MB ang natitira sa {1} MB. Nagbabakante ng espasyo ang mga teleponong nakabasa ng mga dokumento kapag kinumpirma nilang natanggap ang mga ito; nag-e-expire ang mga dokumento pagkalipas ng {2} araw.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relay: hanggang {0} MB bawat dokumento, itinatago nang {1} araw.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relay: hanggang {0} MB bawat dokumento, itinatago nang {1} araw, hanggang {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} larawan ang pinaliit para magkasya sa limitasyon ng relay.</value>
+  </data>
 </root>

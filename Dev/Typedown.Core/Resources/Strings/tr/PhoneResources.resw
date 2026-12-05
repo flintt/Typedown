@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>kaldırılmış bir bulut depolama</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Bu belge resimleriyle birlikte {0} MB; aktarıcı belge başına en çok {1} MB alıyor{2}. Daha az veya daha küçük resim kullanın ya da belgeyi bölün.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Aktarıcı günde en çok {0} belge alıyor: yarın yeniden deneyin.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Aktarıcıda telefonlarınıza ayrılan alan doldu: {1} MB'nin {0} MB'si kaldı. Belgeleri okumuş telefonlar alındığını onayladığında yer açılır; belgelerin süresi {2} gün sonra dolar.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Aktarıcı: belge başına en çok {0} MB, {1} gün saklanır.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Aktarıcı: belge başına en çok {0} MB, {1} gün saklanır, {2} tarihine kadar.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Aktarıcının sınırına sığması için {0} resim küçültüldü.</value>
+  </data>
 </root>

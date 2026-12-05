@@ -48,6 +48,16 @@ public sealed record RelayLimits(string Tier, long DocumentBytes, long StoredByt
                 System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal, out var when) ? when : null;
         return new RelayLimits(tier, document, stored, (int)days, (int)perDay, until);
     }
+
+    /// <summary>As the relay says them (its "limits" object): kept in the PC's state, read back by <see cref="From"/>
+    /// (given an object with this under "limits").</summary>
+    public JsonObject ToJson()
+    {
+        // All as longs: From reads a number built in memory (not parsed) only as the type it was given.
+        var o = new JsonObject { ["tier"] = Tier, ["document_bytes"] = DocumentBytes, ["stored_bytes"] = StoredBytes, ["days"] = (long)Days, ["per_day"] = (long)PerDay };
+        if (Until is { } until) o["until"] = PackageWriter.Time(until);
+        return o;
+    }
 }
 
 /// <summary>An inbox opened: the PC's token and the inbox's limits (null from a relay that does not say them).</summary>

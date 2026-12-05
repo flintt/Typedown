@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>отстрането складиште во облак</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Овој документ со сликите има {0} MB; посредничкиот сервер прима до {1} MB по документ{2}. Користете помалку или помали слики, или поделете го документот.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Посредничкиот сервер прима до {0} документи дневно: обидете се повторно утре.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Просторот за вашите телефони на посредничкиот сервер е полн: преостануваат {0} MB од {1} MB. Телефоните што ги прочитале документите ослободуваат простор кога ќе го потврдат приемот; документите истекуваат по {2} дена.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Посреднички сервер: до {0} MB по документ, се чува {1} дена.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Посреднички сервер: до {0} MB по документ, се чува {1} дена, до {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Намалени слики за да се вклопат во ограничувањето на посредничкиот сервер: {0}.</value>
+  </data>
 </root>

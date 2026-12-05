@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>isitoreji samafu esisusiwe</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Lo mbhalo ungu-{0} MB kanye nezithombe zawo; iseva edlulisayo yamukela kuze kufike ku-{1} MB ngombhalo ngamunye{2}. Sebenzisa izithombe ezimbalwa noma ezincane, noma uhlukanise umbhalo.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Iseva edlulisayo yamukela kuze kufike emibhalweni engu-{0} ngosuku: zama futhi kusasa.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Isikhala samafoni akho kuseva edlulisayo sigcwele: kusele u-{0} MB ku-{1} MB. Amafoni afunde imibhalo akhulula isikhala lapho eqinisekisa ukuyithola; imibhalo iphelelwa yisikhathi ngemuva kwezinsuku ezingu-{2}.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Iseva edlulisayo: kuze kufike ku-{0} MB ngombhalo ngamunye, igcinwa izinsuku ezingu-{1}.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Iseva edlulisayo: kuze kufike ku-{0} MB ngombhalo ngamunye, igcinwa izinsuku ezingu-{1}, kuze kube ngu-{2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Izithombe ezingu-{0} zenziwe zaba zincane ukuze zingene emkhawulweni weseva edlulisayo.</value>
+  </data>
 </root>

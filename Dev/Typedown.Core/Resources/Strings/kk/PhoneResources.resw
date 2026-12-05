@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>жойылған бұлттық қойма</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Бұл құжат суреттерімен бірге {0} МБ; аралық сервер бір құжатқа {1} МБ-қа дейін қабылдайды{2}. Суреттерді азайтыңыз не кішірейтіңіз немесе құжатты бөліңіз.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Аралық сервер күніне {0} құжатқа дейін қабылдайды: ертең қайталап көріңіз.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Аралық сервердегі телефондарыңызға арналған орын толды: {1} МБ-тан {0} МБ қалды. Құжаттарды оқыған телефондар алғанын растағанда орын босатады; құжаттардың мерзімі {2} күннен кейін өтеді.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Аралық сервер: бір құжатқа {0} МБ-қа дейін, {1} күн сақталады.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Аралық сервер: бір құжатқа {0} МБ-қа дейін, {1} күн сақталады, {2} дейін.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Аралық сервер шегіне сыю үшін кішірейтілген суреттер: {0}.</value>
+  </data>
 </root>

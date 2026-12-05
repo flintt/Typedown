@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>một lưu trữ đám mây đã bị xóa</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Tài liệu này có dung lượng {0} MB kèm ảnh; máy chuyển tiếp nhận tối đa {1} MB mỗi tài liệu{2}. Hãy dùng ít ảnh hơn hoặc ảnh nhỏ hơn, hoặc chia nhỏ tài liệu.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Máy chuyển tiếp nhận tối đa {0} tài liệu mỗi ngày: hãy thử lại vào ngày mai.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Dung lượng dành cho điện thoại của bạn trên máy chuyển tiếp đã đầy: còn {0} MB trên {1} MB. Điện thoại đã đọc tài liệu sẽ giải phóng dung lượng khi xác nhận đã nhận; tài liệu hết hạn sau {2} ngày.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Máy chuyển tiếp: tối đa {0} MB mỗi tài liệu, lưu {1} ngày.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Máy chuyển tiếp: tối đa {0} MB mỗi tài liệu, lưu {1} ngày, đến {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Đã thu nhỏ {0} ảnh để vừa giới hạn của máy chuyển tiếp.</value>
+  </data>
 </root>

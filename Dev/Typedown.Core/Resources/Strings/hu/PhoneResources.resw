@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>egy eltávolított felhőtárhely</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ez a dokumentum a képeivel együtt {0} MB; a továbbítószerver dokumentumonként legfeljebb {1} MB-ot fogad{2}. Használjon kevesebb vagy kisebb képet, vagy ossza fel a dokumentumot.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>A továbbítószerver naponta legfeljebb {0} dokumentumot fogad: próbálja újra holnap.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>A telefonjai helye a továbbítószerveren megtelt: {1} MB-ból {0} MB maradt. A dokumentumokat elolvasó telefonok helyet szabadítanak fel, amikor nyugtázzák az átvételt; a dokumentumok {2} nap után lejárnak.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Továbbítószerver: dokumentumonként legfeljebb {0} MB, {1} napig tárolva.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Továbbítószerver: dokumentumonként legfeljebb {0} MB, {1} napig tárolva, eddig: {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} kép kicsinyítve, hogy beférjen a továbbítószerver korlátjába.</value>
+  </data>
 </root>

@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>stóras scamaill a baineadh</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Tá an doiciméad seo {0} MB lena chuid íomhánna; glacann an freastalaí athsheachadta le suas le {1} MB in aghaidh an doiciméid{2}. Úsáid níos lú íomhánna nó íomhánna níos lú, nó roinn an doiciméad.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Glacann an freastalaí athsheachadta le suas le {0} doiciméad sa lá: bain triail eile as amárach.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Tá an spás do d'fhóin ar an bhfreastalaí athsheachadta lán: {0} MB fágtha as {1} MB. Saorann fóin a léigh doiciméid spás nuair a dhearbhaíonn siad go bhfuair siad iad; téann doiciméid in éag tar éis {2} lá.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Freastalaí athsheachadta: suas le {0} MB in aghaidh an doiciméid, coinnítear é {1} lá.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Freastalaí athsheachadta: suas le {0} MB in aghaidh an doiciméid, coinnítear é {1} lá, go dtí {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Íomhánna a laghdaíodh le go luífidís le teorainn an fhreastalaí athsheachadta: {0}.</value>
+  </data>
 </root>

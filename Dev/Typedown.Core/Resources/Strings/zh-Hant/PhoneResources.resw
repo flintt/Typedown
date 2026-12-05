@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>已移除的雲端儲存空間</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>這份文件連同圖片有 {0} MB；中繼伺服器每份最多接收 {1} MB{2}。請減少圖片、改用較小的圖片，或把文件拆開傳送。</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value>（{0}）</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>中繼伺服器每天最多接收 {0} 份文件，請明天再試。</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>中繼伺服器上留給你手機的空間已滿：{1} MB 中還剩 {0} MB。手機讀過的文件在確認收到後會騰出空間；文件 {2} 天後到期刪除。</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>中繼伺服器：每份最多 {0} MB，保留 {1} 天。</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>中繼伺服器：每份最多 {0} MB，保留 {1} 天，到 {2} 為止。</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>為符合中繼伺服器的上限，有 {0} 張圖片已縮小。</value>
+  </data>
 </root>

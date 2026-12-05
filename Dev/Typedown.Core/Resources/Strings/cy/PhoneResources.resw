@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>storfa cwmwl a dynnwyd</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Mae'r ddogfen hon yn {0} MB gyda'i lluniau; mae'r gweinydd cyfnewid yn derbyn hyd at {1} MB y ddogfen{2}. Defnyddiwch lai o luniau neu luniau llai, neu rhannwch y ddogfen.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Mae'r gweinydd cyfnewid yn derbyn hyd at {0} dogfen y dydd: rhowch gynnig arall arni yfory.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Mae'r lle i'ch ffonau ar y gweinydd cyfnewid yn llawn: {0} MB ar ôl o {1} MB. Mae ffonau sydd wedi darllen dogfennau'n rhyddhau lle pan fyddan nhw'n cadarnhau eu derbyn; mae dogfennau'n dod i ben ar ôl {2} diwrnod.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Gweinydd cyfnewid: hyd at {0} MB y ddogfen, cedwir am {1} diwrnod.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Gweinydd cyfnewid: hyd at {0} MB y ddogfen, cedwir am {1} diwrnod, tan {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Lluniau a wnaed yn llai i ffitio terfyn y gweinydd cyfnewid: {0}.</value>
+  </data>
 </root>

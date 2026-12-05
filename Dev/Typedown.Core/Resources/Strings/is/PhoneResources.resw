@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>fjarlægð skýjageymsla</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Þetta skjal er {0} MB með myndum; milliþjónninn tekur við allt að {1} MB á skjal{2}. Notaðu færri eða minni myndir, eða skiptu skjalinu upp.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Milliþjónninn tekur við allt að {0} skjölum á dag: reyndu aftur á morgun.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Plássið fyrir símana þína á milliþjóninum er fullt: {0} MB eftir af {1} MB. Símar sem hafa lesið skjöl losa pláss þegar þeir staðfesta móttöku; skjöl renna út eftir {2} daga.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Milliþjónn: allt að {0} MB á skjal, geymt í {1} daga.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Milliþjónn: allt að {0} MB á skjal, geymt í {1} daga, til {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Myndir minnkaðar til að rúmast innan marka milliþjónsins: {0}.</value>
+  </data>
 </root>

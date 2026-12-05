@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>hifadhi ya wingu iliyoondolewa</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Hati hii ni MB {0} pamoja na picha zake; seva ya kati inapokea hadi MB {1} kwa kila hati{2}. Tumia picha chache au ndogo zaidi, au igawanye hati.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Seva ya kati inapokea hadi hati {0} kwa siku: jaribu tena kesho.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Nafasi ya simu zako kwenye seva ya kati imejaa: zimebaki MB {0} kati ya MB {1}. Simu zilizosoma hati huachilia nafasi zinapothibitisha kuzipokea; muda wa hati huisha baada ya siku {2}.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Seva ya kati: hadi MB {0} kwa kila hati, huhifadhiwa siku {1}.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Seva ya kati: hadi MB {0} kwa kila hati, huhifadhiwa siku {1}, hadi {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Picha {0} zimepunguzwa ukubwa ili zitoshee kikomo cha seva ya kati.</value>
+  </data>
 </root>

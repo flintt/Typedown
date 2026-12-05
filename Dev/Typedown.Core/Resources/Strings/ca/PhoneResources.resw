@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>un emmagatzematge al núvol suprimit</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Aquest document fa {0} MB amb les imatges; el servidor intermediari admet fins a {1} MB per document{2}. Feu servir menys imatges o més petites, o dividiu el document.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>El servidor intermediari admet fins a {0} documents al dia: torneu-ho a provar demà.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>L'espai per als vostres telèfons al servidor intermediari és ple: queden {0} MB de {1} MB. Els telèfons que han llegit documents alliberen espai quan en confirmen la recepció; els documents caduquen al cap de {2} dies.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Servidor intermediari: fins a {0} MB per document, es conserva {1} dies.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Servidor intermediari: fins a {0} MB per document, es conserva {1} dies, fins al {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>S'han reduït {0} imatges perquè càpiguen dins el límit del servidor intermediari.</value>
+  </data>
 </root>

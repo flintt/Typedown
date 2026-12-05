@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>ħażna fil-cloud li tneħħiet</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dan id-dokument huwa {0} MB bl-istampi tiegħu; ir-relay jaċċetta sa {1} MB kull dokument{2}. Uża inqas stampi jew stampi iżgħar, jew aqsam id-dokument.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Ir-relay jaċċetta sa {0} dokumenti kuljum: erġa' pprova għada.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>L-ispazju għall-mowbajls tiegħek fuq ir-relay mimli: fadal {0} MB minn {1} MB. Il-mowbajls li qraw id-dokumenti jeħilsu spazju meta jikkonfermaw li rċevewhom; id-dokumenti jiskadu wara {2} jiem.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relay: sa {0} MB kull dokument, jinżamm {1} jiem.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relay: sa {0} MB kull dokument, jinżamm {1} jiem, sa {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Stampi li ċċekknu biex jidħlu fil-limitu tar-relay: {0}.</value>
+  </data>
 </root>

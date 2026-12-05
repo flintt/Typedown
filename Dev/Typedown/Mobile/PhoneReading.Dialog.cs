@@ -136,6 +136,17 @@ namespace Typedown.Mobile
             var intro = Text(ownMode ? "" : F("intro"), 0.75);
             if (ownMode) intro.Visibility = Visibility.Collapsed;
             panel.Children.Add(intro);
+            // The relay's allowance for this inbox, small and factual, as it last said it (none from an older relay).
+            var allowance = Text("", 0.75, "PhoneRelayLimits");
+            allowance.FontSize = 12;
+            allowance.Visibility = Visibility.Collapsed;
+            panel.Children.Add(allowance);
+            void ShowAllowance()
+            {
+                var limits = ownMode ? null : KnownLimits();
+                allowance.Text = limits == null ? "" : AllowanceText(limits);
+                allowance.Visibility = limits == null || mode != AddMode.Idle ? Visibility.Collapsed : Visibility.Visible;
+            }
 
             // ---- the phones
             var phonesSection = new StackPanel { Spacing = 6 };
@@ -273,6 +284,7 @@ namespace Typedown.Mobile
                 addArea.Visibility = adding ? Visibility.Visible : Visibility.Collapsed;
                 footer.Visibility = adding ? Visibility.Collapsed : Visibility.Visible;
                 intro.Visibility = adding || ownMode ? Visibility.Collapsed : Visibility.Visible;
+                allowance.Visibility = adding || ownMode || allowance.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
                 // (Change… stays: where documents go is chosen before a phone is added, the code put away for it.)
                 passStep.Visibility = shown == "passphrase" ? Visibility.Visible : Visibility.Collapsed;
                 qrStep.Visibility = shown is "qr" or "hidden" ? Visibility.Visible : Visibility.Collapsed;
@@ -442,8 +454,10 @@ namespace Typedown.Mobile
                 FillPhones(app, inbox, phones, phoneList, phonesHeading, removeOwnHint, KeyChanged, ShowProblem);
                 phonesHeading.Visibility = Visibility.Visible;
                 DoneLoading();
-                // Noted in the state after the list is shown (a file write under the state's lock).
-                NotePhones(app, inbox, listed);
+                // The list's answer had the relay's limits (kept by DevicesOf, in memory at once).
+                ShowAllowance();
+                // Noted in the state after the list is shown (in memory; the file written on the thread pool).
+                await NotePhones(app, inbox, listed);
                 add.IsEnabled = true;
             }
 
@@ -708,6 +722,7 @@ namespace Typedown.Mobile
             openDialog = dialog;
 #endif
             SetMode(AddMode.Idle, "idle");
+            ShowAllowance();
             // Filled once it is on the screen: a dialog waiting behind another one asks nothing.
             var filled = false;
             dialog.Loaded += (_, _) => { if (filled) return; filled = true; _ = FillAsync(); };
@@ -835,18 +850,15 @@ namespace Typedown.Mobile
         private static void SetLocalName(Inbox inbox, string device, string name)
         {
             name = name?.Trim();
-            try
+            // In memory at once (the row shows it next), written on the thread pool.
+            _ = UpdateStateAsync(inbox.Id, state =>
             {
-                UpdateState(inbox.Id, state =>
-                {
-                    var names = state["names"] as JsonObject ?? new JsonObject();
-                    // The phone's own name, or none given: nothing kept.
-                    if (string.IsNullOrEmpty(name) || name == PhoneName(device)) names.Remove(device);
-                    else names[device] = name;
-                    state["names"] = names;
-                });
-            }
-            catch (Exception ex) { Log.WriteLocal("PhoneReading", "a phone's name: " + ex.Message); }
+                var names = state["names"] as JsonObject ?? new JsonObject();
+                // The phone's own name, or none given: nothing kept.
+                if (string.IsNullOrEmpty(name) || name == PhoneName(device)) names.Remove(device);
+                else names[device] = name;
+                state["names"] = names;
+            }, "a phone's name");
         }
 
         /// <summary>"No app on the phone yet?": a small QR code of <see cref="AppPage"/>, said not to be the pairing code,

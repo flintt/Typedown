@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>poistettu pilvitallennus</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Tämä asiakirja on kuvineen {0} Mt; välityspalvelin ottaa vastaan enintään {1} Mt asiakirjaa kohti{2}. Käytä vähemmän tai pienempiä kuvia tai jaa asiakirja osiin.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Välityspalvelin ottaa vastaan enintään {0} asiakirjaa päivässä: yritä huomenna uudelleen.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Puhelimiesi tila välityspalvelimella on täynnä: {1} Mt:stä jäljellä {0} Mt. Asiakirjat lukeneet puhelimet vapauttavat tilaa, kun ne kuittaavat vastaanoton; asiakirjat vanhenevat {2} päivän kuluttua.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Välityspalvelin: enintään {0} Mt asiakirjaa kohti, säilytetään {1} päivää.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Välityspalvelin: enintään {0} Mt asiakirjaa kohti, säilytetään {1} päivää, {2} asti.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Välityspalvelimen rajaan mahtumiseksi pienennetyt kuvat: {0}.</value>
+  </data>
 </root>

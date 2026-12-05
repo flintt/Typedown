@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>verwijderde cloudopslag</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dit document is {0} MB met de afbeeldingen; de relay neemt tot {1} MB per document{2}. Gebruik minder of kleinere afbeeldingen, of splits het document.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>De relay neemt tot {0} documenten per dag: probeer het morgen opnieuw.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>De ruimte voor je telefoons op de relay is vol: nog {0} MB van {1} MB. Telefoons die documenten hebben gelezen, maken ruimte vrij zodra ze de ontvangst bevestigen; documenten verlopen na {2} dagen.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relay: tot {0} MB per document, {1} dagen bewaard.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relay: tot {0} MB per document, {1} dagen bewaard, tot {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} afbeeldingen zijn verkleind om binnen de limiet van de relay te passen.</value>
+  </data>
 </root>

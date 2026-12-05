@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>kendutako hodeiko biltegiratze bat</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dokumentu honek {0} MB ditu irudiekin; tarteko zerbitzariak gehienez {1} MB onartzen ditu dokumentuko{2}. Erabili irudi gutxiago edo txikiagoak, edo zatitu dokumentua.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Tarteko zerbitzariak gehienez {0} dokumentu onartzen ditu egunean: saiatu berriro bihar.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Tarteko zerbitzarian zure telefonoentzako tokia beteta dago: {0} MB geratzen dira {1} MB-tik. Dokumentuak irakurri dituzten telefonoek tokia askatzen dute jaso dituztela berresten dutenean; dokumentuak {2} egunen buruan iraungitzen dira.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Tarteko zerbitzaria: gehienez {0} MB dokumentuko, {1} egunez gordeta.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Tarteko zerbitzaria: gehienez {0} MB dokumentuko, {1} egunez gordeta, {2} arte.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Tarteko zerbitzariaren mugan sartzeko txikitutako irudiak: {0}.</value>
+  </data>
 </root>

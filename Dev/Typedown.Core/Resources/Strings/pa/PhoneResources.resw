@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>ਹਟਾਈ ਗਈ ਕਲਾਊਡ ਸਟੋਰੇਜ</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ਇਹ ਦਸਤਾਵੇਜ਼ ਤਸਵੀਰਾਂ ਸਮੇਤ {0} MB ਹੈ; ਰਿਲੇ ਪ੍ਰਤੀ ਦਸਤਾਵੇਜ਼ {1} MB{2} ਤੱਕ ਲੈਂਦਾ ਹੈ। ਘੱਟ ਜਾਂ ਛੋਟੀਆਂ ਤਸਵੀਰਾਂ ਵਰਤੋ, ਜਾਂ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਵੰਡੋ।</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>ਰਿਲੇ ਦਿਨ ਵਿੱਚ {0} ਦਸਤਾਵੇਜ਼ਾਂ ਤੱਕ ਲੈਂਦਾ ਹੈ: ਕੱਲ੍ਹ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ਰਿਲੇ ਉੱਤੇ ਤੁਹਾਡੇ ਫ਼ੋਨਾਂ ਲਈ ਥਾਂ ਭਰ ਗਈ ਹੈ: {1} MB ਵਿੱਚੋਂ {0} MB ਬਾਕੀ। ਦਸਤਾਵੇਜ਼ ਪੜ੍ਹ ਚੁੱਕੇ ਫ਼ੋਨ ਪ੍ਰਾਪਤੀ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ 'ਤੇ ਥਾਂ ਖਾਲੀ ਕਰਦੇ ਹਨ; ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਮਿਆਦ {2} ਦਿਨਾਂ ਬਾਅਦ ਪੁੱਗ ਜਾਂਦੀ ਹੈ।</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>ਰਿਲੇ: ਪ੍ਰਤੀ ਦਸਤਾਵੇਜ਼ {0} MB ਤੱਕ, {1} ਦਿਨ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>ਰਿਲੇ: ਪ੍ਰਤੀ ਦਸਤਾਵੇਜ਼ {0} MB ਤੱਕ, {1} ਦਿਨ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ, {2} ਤੱਕ।</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ਰਿਲੇ ਦੀ ਸੀਮਾ ਵਿੱਚ ਲਿਆਉਣ ਲਈ {0} ਤਸਵੀਰਾਂ ਛੋਟੀਆਂ ਕੀਤੀਆਂ ਗਈਆਂ।</value>
+  </data>
 </root>

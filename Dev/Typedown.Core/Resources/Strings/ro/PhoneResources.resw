@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>o stocare în cloud eliminată</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Acest document are {0} MB cu imaginile; releul acceptă până la {1} MB pe document{2}. Folosește mai puține imagini sau imagini mai mici ori împarte documentul.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Releul acceptă până la {0} documente pe zi: încearcă din nou mâine.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Spațiul pentru telefoanele tale pe releu este plin: au rămas {0} MB din {1} MB. Telefoanele care au citit documentele eliberează spațiu când confirmă primirea; documentele expiră după {2} zile.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Releu: până la {0} MB pe document, păstrat {1} zile.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Releu: până la {0} MB pe document, păstrat {1} zile, până la {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Imagini micșorate pentru a se încadra în limita releului: {0}.</value>
+  </data>
 </root>

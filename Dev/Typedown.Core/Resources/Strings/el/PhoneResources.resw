@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>ένας χώρος αποθήκευσης cloud που καταργήθηκε</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Αυτό το έγγραφο είναι {0} MB μαζί με τις εικόνες του· ο διακομιστής αναμετάδοσης δέχεται έως {1} MB ανά έγγραφο{2}. Χρησιμοποιήστε λιγότερες ή μικρότερες εικόνες ή χωρίστε το έγγραφο.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Ο διακομιστής αναμετάδοσης δέχεται έως {0} έγγραφα την ημέρα: δοκιμάστε ξανά αύριο.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Ο χώρος για τα τηλέφωνά σας στον διακομιστή αναμετάδοσης γέμισε: απομένουν {0} MB από {1} MB. Τα τηλέφωνα που διάβασαν έγγραφα ελευθερώνουν χώρο όταν επιβεβαιώνουν τη λήψη· τα έγγραφα λήγουν μετά από {2} ημέρες.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Διακομιστής αναμετάδοσης: έως {0} MB ανά έγγραφο, διατηρείται {1} ημέρες.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Διακομιστής αναμετάδοσης: έως {0} MB ανά έγγραφο, διατηρείται {1} ημέρες, έως {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Εικόνες που μικρύνθηκαν για να χωρέσουν στο όριο του διακομιστή αναμετάδοσης: {0}.</value>
+  </data>
 </root>

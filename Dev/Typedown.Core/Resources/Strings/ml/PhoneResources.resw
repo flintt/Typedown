@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>നീക്കംചെയ്ത ക്ലൗഡ് സംഭരണം</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ഈ പ്രമാണം ചിത്രങ്ങൾ ഉൾപ്പെടെ {0} MB ആണ്; റിലേ ഓരോ പ്രമാണത്തിനും {1} MB{2} വരെ സ്വീകരിക്കും. കുറച്ചോ ചെറുതോ ആയ ചിത്രങ്ങൾ ഉപയോഗിക്കുക, അല്ലെങ്കിൽ പ്രമാണം വിഭജിക്കുക.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>റിലേ ദിവസം {0} പ്രമാണങ്ങൾ വരെ സ്വീകരിക്കും: നാളെ വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>റിലേയിൽ നിങ്ങളുടെ ഫോണുകൾക്കുള്ള സ്ഥലം നിറഞ്ഞു: {1} MB-യിൽ {0} MB ശേഷിക്കുന്നു. പ്രമാണങ്ങൾ വായിച്ച ഫോണുകൾ ലഭിച്ചതായി സ്ഥിരീകരിക്കുമ്പോൾ സ്ഥലം ഒഴിയും; പ്രമാണങ്ങളുടെ കാലാവധി {2} ദിവസത്തിന് ശേഷം കഴിയും.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>റിലേ: ഓരോ പ്രമാണത്തിനും {0} MB വരെ, {1} ദിവസം സൂക്ഷിക്കും.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>റിലേ: ഓരോ പ്രമാണത്തിനും {0} MB വരെ, {1} ദിവസം സൂക്ഷിക്കും, {2} വരെ.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>റിലേയുടെ പരിധിയിൽ ഒതുക്കാൻ {0} ചിത്രങ്ങൾ ചെറുതാക്കി.</value>
+  </data>
 </root>

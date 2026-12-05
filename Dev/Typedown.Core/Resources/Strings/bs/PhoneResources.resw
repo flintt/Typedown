@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>uklonjena pohrana u oblaku</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ovaj dokument sa slikama ima {0} MB; posrednički server prima do {1} MB po dokumentu{2}. Koristite manje slika ili manje slike, ili podijelite dokument.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Posrednički server prima do {0} dokumenata dnevno: pokušajte ponovo sutra.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Prostor za vaše telefone na posredničkom serveru je popunjen: preostalo {0} MB od {1} MB. Telefoni koji su pročitali dokumente oslobađaju prostor kada potvrde prijem; dokumenti ističu nakon {2} dana.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Posrednički server: do {0} MB po dokumentu, čuva se {1} dana.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Posrednički server: do {0} MB po dokumentu, čuva se {1} dana, do {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Smanjeno slika da stanu u ograničenje posredničkog servera: {0}.</value>
+  </data>
 </root>

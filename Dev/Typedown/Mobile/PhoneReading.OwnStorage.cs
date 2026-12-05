@@ -149,7 +149,13 @@ namespace Typedown.Mobile
         /// <summary>The devices of the inbox as the relay lists them: on own storage from their sealed records (their names kept).</summary>
         private static async Task<IReadOnlyList<RelayDevice>> DevicesOf(Inbox inbox, CancellationToken ct = default)
         {
-            if (inbox.Own == null) return await new RelayClient(http, new Uri(inbox.Url)).Devices(inbox.Id, inbox.Token, ct);
+            if (inbox.Own == null)
+            {
+                // With the inbox's limits (kept when they changed: the dialog says them).
+                var (listed, limits) = await new RelayClient(http, new Uri(inbox.Url)).DevicesAndLimits(inbox.Id, inbox.Token, ct);
+                NoteLimits(inbox, limits);
+                return listed;
+            }
             var kid = Ids.FromText(inbox.KeyId);
             var devices = await inbox.Own.Store.Devices(id => id.AsSpan().SequenceEqual(kid) ? inbox.Key : null, ct);
             foreach (var d in devices) phoneNames[d.Device] = d.Name;
@@ -214,7 +220,7 @@ namespace Typedown.Mobile
             await store.CheckId();
             await store.Upload(objectId, blob, DateTimeOffset.UtcNow);
             var devices = await DevicesOf(inbox);
-            NotePhones(app, inbox, devices);
+            await NotePhones(app, inbox, devices);
             var phones = ActivePhones(devices);
             if (phones.Count == 0)
             {
@@ -261,13 +267,14 @@ namespace Typedown.Mobile
             if (box != null) box.Password = text;
         }
 
-        private static string InboxForTests() => WithStateLock(() =>
+        private static string InboxForTests()
         {
-            var state = ReadState();
+            // As the windows see it (no lock: never waited for where a test asks from).
+            var state = ReadStateQuietly();
             if (state == null) return "";
             var t = Str(state["t"]) ?? "relay";
             return new JsonObject { ["inbox"] = Str(state["inbox"]), ["t"] = t, ["where"] = t == "relay" ? Str(state["url"]) : OwnStorageDescriptionUnlocked(state) }.ToJsonString();
-        });
+        }
 
         /// <summary>Own storage set from JSON as the dialog's Save and use does (the folder taken over).</summary>
         private static async Task TestStorage(string json)
@@ -281,7 +288,7 @@ namespace Typedown.Mobile
                 var id = StorageConnectionStore.Save(null, Str(o["name"]) ?? "", connection with { Folder = "", Bucket = "" });
                 (string, string)? phone = Str(o["phoneUser"]) is { Length: > 0 } u ? (u, Str(o["phoneSecret"]) ?? "") : null;
                 await inboxLock.WaitAsync();
-                try { await OpenOwnInboxAsync(new StorageLocation(id, connection.Bucket, connection.Folder), StorageConnectionStore.Get(id).Connection, phone); }
+                try { await Task.Run(() => OpenOwnInboxAsync(new StorageLocation(id, connection.Bucket, connection.Folder), StorageConnectionStore.Get(id).Connection, phone)); }
                 finally { inboxLock.Release(); }
                 testPhone = "reset";
             }

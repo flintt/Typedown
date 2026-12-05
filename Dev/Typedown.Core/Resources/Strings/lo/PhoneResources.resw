@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>ບ່ອນເກັບຂໍ້ມູນຄລາວທີ່ຖືກລຶບອອກ</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ເອກະສານນີ້ມີຂະໜາດ {0} MB ລວມຮູບພາບ; ເຊີບເວີສົ່ງຕໍ່ຮັບໄດ້ສູງສຸດ {1} MB ຕໍ່ເອກະສານ{2}. ໃຊ້ຮູບພາບໜ້ອຍລົງ ຫຼື ນ້ອຍລົງ, ຫຼື ແບ່ງເອກະສານ.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>ເຊີບເວີສົ່ງຕໍ່ຮັບໄດ້ສູງສຸດ {0} ເອກະສານຕໍ່ມື້: ລອງໃໝ່ມື້ອື່ນ.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ພື້ນທີ່ສຳລັບໂທລະສັບຂອງທ່ານໃນເຊີບເວີສົ່ງຕໍ່ເຕັມແລ້ວ: ເຫຼືອ {0} MB ຈາກ {1} MB. ໂທລະສັບທີ່ອ່ານເອກະສານແລ້ວຈະປ່ອຍພື້ນທີ່ເມື່ອຢືນຢັນການຮັບ; ເອກະສານໝົດອາຍຸຫຼັງຈາກ {2} ມື້.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>ເຊີບເວີສົ່ງຕໍ່: ສູງສຸດ {0} MB ຕໍ່ເອກະສານ, ເກັບໄວ້ {1} ມື້.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>ເຊີບເວີສົ່ງຕໍ່: ສູງສຸດ {0} MB ຕໍ່ເອກະສານ, ເກັບໄວ້ {1} ມື້, ຈົນຮອດ {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ຫຍໍ້ຮູບພາບ {0} ຮູບລົງ ເພື່ອໃຫ້ພໍດີກັບຂີດຈຳກັດຂອງເຊີບເວີສົ່ງຕໍ່.</value>
+  </data>
 </root>

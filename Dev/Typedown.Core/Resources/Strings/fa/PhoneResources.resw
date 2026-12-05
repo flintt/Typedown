@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>فضای ذخیره‌سازی ابری حذف‌شده</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>حجم این سند همراه تصاویرش {0} مگابایت است؛ سرور واسط برای هر سند تا {1} مگابایت می‌پذیرد{2}. تصاویر کمتر یا کوچک‌تری به کار ببرید، یا سند را تقسیم کنید.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>سرور واسط روزانه تا {0} سند می‌پذیرد: فردا دوباره امتحان کنید.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>فضای تلفن‌های شما روی سرور واسط پر شده است: {0} مگابایت از {1} مگابایت مانده است. تلفن‌هایی که سندها را خوانده‌اند با تأیید دریافت، فضا را آزاد می‌کنند؛ مهلت سندها پس از {2} روز تمام می‌شود.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>سرور واسط: تا {0} مگابایت برای هر سند، نگهداری {1} روز.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>سرور واسط: تا {0} مگابایت برای هر سند، نگهداری {1} روز، تا {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} تصویر کوچک شد تا در محدودیت سرور واسط جا شود.</value>
+  </data>
 </root>

@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>’n verwyderde wolkberging</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Hierdie dokument is {0} MB met sy prente; die aanstuurbediener neem tot {1} MB per dokument{2}. Gebruik minder of kleiner prente, of verdeel die dokument.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Die aanstuurbediener neem tot {0} dokumente per dag: probeer môre weer.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Die aanstuurbediener se spasie vir jou fone is vol: {0} MB oor van {1} MB. Fone wat dokumente gelees het, maak spasie vry wanneer hulle dit bevestig; dokumente verval ná {2} dae.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Aanstuurbediener: tot {0} MB per dokument, {1} dae gehou.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Aanstuurbediener: tot {0} MB per dokument, {1} dae gehou, tot {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} prente is kleiner gemaak om binne die aanstuurbediener se perk te pas.</value>
+  </data>
 </root>

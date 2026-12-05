@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>un almacenamiento en la nube que se quitó</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Este documento ocupa {0} MB con sus imágenes; el relé admite hasta {1} MB por documento{2}. Usa menos imágenes o más pequeñas, o divide el documento.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>El relé admite hasta {0} documentos al día: vuelve a intentarlo mañana.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>El espacio para tus teléfonos en el relé está lleno: quedan {0} MB de {1} MB. Los teléfonos que han leído documentos liberan espacio al confirmar que los recibieron; los documentos caducan a los {2} días.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relé: hasta {0} MB por documento, se conserva {1} días.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relé: hasta {0} MB por documento, se conserva {1} días, hasta el {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Se redujeron {0} imágenes para que el documento quepa en el límite del relé.</value>
+  </data>
 </root>

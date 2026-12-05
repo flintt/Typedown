@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>తొలగించిన క్లౌడ్ నిల్వ</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ఈ పత్రం చిత్రాలతో కలిపి {0} MB; రిలే ఒక్కో పత్రానికి {1} MB{2} వరకు తీసుకుంటుంది. తక్కువ లేదా చిన్న చిత్రాలను వాడండి, లేదా పత్రాన్ని విభజించండి.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>రిలే రోజుకు {0} పత్రాల వరకు తీసుకుంటుంది: రేపు మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>రిలేలో మీ ఫోన్‌ల కోసం ఉన్న స్థలం నిండిపోయింది: {1} MB లో {0} MB మిగిలి ఉంది. పత్రాలు చదివిన ఫోన్‌లు అందుకున్నట్లు నిర్ధారించినప్పుడు స్థలం ఖాళీ అవుతుంది; పత్రాల గడువు {2} రోజుల తర్వాత ముగుస్తుంది.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>రిలే: ఒక్కో పత్రానికి {0} MB వరకు, {1} రోజులు ఉంచబడుతుంది.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>రిలే: ఒక్కో పత్రానికి {0} MB వరకు, {1} రోజులు ఉంచబడుతుంది, {2} వరకు.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>రిలే పరిమితిలో సరిపోయేలా {0} చిత్రాలు చిన్నవి చేయబడ్డాయి.</value>
+  </data>
 </root>

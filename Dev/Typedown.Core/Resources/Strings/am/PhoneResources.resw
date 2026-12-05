@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>የተወገደ የደመና ማከማቻ</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ይህ ሰነድ ከምስሎቹ ጋር {0} MB ነው፤ አስተላላፊው በአንድ ሰነድ እስከ {1} MB{2} ብቻ ይቀበላል። ያነሱ ወይም ትናንሽ ምስሎችን ይጠቀሙ፣ ወይም ሰነዱን ይከፋፍሉ።</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>አስተላላፊው በቀን እስከ {0} ሰነዶች ይቀበላል፤ ነገ እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>በአስተላላፊው ላይ ለስልኮችዎ ያለው ቦታ ሞልቷል፦ ከ{1} MB {0} MB ቀርቷል። ሰነዶችን ያነበቡ ስልኮች መቀበላቸውን ሲያረጋግጡ ቦታ ይለቀቃል፤ ሰነዶች ከ{2} ቀናት በኋላ ጊዜያቸው ያልፋል።</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>አስተላላፊ፦ በአንድ ሰነድ እስከ {0} MB፣ ለ{1} ቀናት ይቆያል።</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>አስተላላፊ፦ በአንድ ሰነድ እስከ {0} MB፣ ለ{1} ቀናት ይቆያል፣ እስከ {2}።</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ከአስተላላፊው ገደብ ጋር እንዲስማሙ {0} ምስሎች ተቀንሰዋል።</value>
+  </data>
 </root>

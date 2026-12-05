@@ -44,7 +44,18 @@ namespace Typedown.Mobile
         private static async Task<JsonObject> UploadToRelayAsync(Inbox inbox, string objectId, byte[] blob)
         {
             using var limit = new CancellationTokenSource(RelayUploadLimit(blob.Length));
-            try { return await new RelayClient(uploadHttp, new Uri(inbox.Url)).Upload(inbox.Id, inbox.Token, objectId, blob, limit.Token); }
+            try
+            {
+                var marker = await new RelayClient(uploadHttp, new Uri(inbox.Url)).Upload(inbox.Id, inbox.Token, objectId, blob, limit.Token);
+                NoteLimits(inbox, RelayLimits.From(marker));
+                return marker;
+            }
+            // A refusal of a limit says the limits too: kept for the next send (and said with them, Explain).
+            catch (RelayException ex) when (RelayLimits.From(ex.Detail) is { } told)
+            {
+                NoteLimits(inbox, told);
+                throw;
+            }
             catch (OperationCanceledException ex) when (limit.IsCancellationRequested)
             {
                 // Said as the relay not reached (Explain); how long it was given, in the log.
@@ -73,6 +84,9 @@ namespace Typedown.Mobile
         private const long MaxPictureBytes = 8L * 1024 * 1024;
         // All the pictures of a document together: the relay takes 10 MB an object, and the page and its source need room.
         private const long PictureBudget = 9L * 1024 * 1024;
+        // With the relay's limits known the pictures are made smaller to fit (PhoneReading.Limits): read up to these.
+        private const long MaxPictureBytesFitted = 40L * 1024 * 1024;
+        private const long PictureBudgetFitted = 120L * 1024 * 1024;
         private static string StatePath => Path.Combine(Config.LocalAppDataFolder, "phone-reading.json");
         private static string F(string key) => (Locale.GetString(key, Locale.ResourceSource.PhoneResources) ?? key).Replace("{name}", Typedown.Automation.Brand.Name);
 
@@ -144,6 +158,10 @@ namespace Typedown.Mobile
                 var o = JsonNode.Parse(value) as JsonObject;
                 testPhone = Typedown.Core.Services.StorageConnectionStore.Save(null, Str(o?["name"]) ?? "", new StorageConnection { Kind = StorageKind.WebDav, Url = Str(o?["url"]) ?? "", User = Str(o?["user"]) ?? "", Secret = "" });
             }
+            // The relay taken to have said these limits (its "limits" object as JSON; "" for its own): small ones (PR45).
+            else if (name == "phone.limits") SetTestLimits(value);
+            // The object last sent, downloaded and opened as the test phone (PR45): its summary in phone.testPhone.
+            else if (name == "phone.fetchSent") _ = FetchSentForTests();
             // The Phone reading dialog (or the storage dialog) closed as its Close button does: a dialog's button found by
             // its text was a tab's close button too (PR31, job 856).
             else if (name == "phone.closeDialog") OnWindow(_ => { if (Typedown.Core.Pages.SettingPages.CloudStorageEditor.OpenDialog is { } editor) editor.Close(); else openDialog?.Close(); });
@@ -444,6 +462,9 @@ namespace Typedown.Mobile
             InboxReplacedException => F("storageReplaced"),
             StorageException se => ExplainStorage(se),
             PhoneNotJoinedException => F("notJoined"),
+            DocumentTooLargeException d => TooLargeText(d.Bytes, d.Limits),
+            // With the relay's limits in it: said with its numbers (per document, per day, its space).
+            RelayException r when LimitRefusal(r) is { } said => said,
             RelayException { Code: "file_too_large" } r => string.Format(F("tooLarge"), Number(r.Detail?["limit"]) / 1024 / 1024),
             RelayException { Code: "quota_exceeded" } => F("quota"),
             RelayException { Code: "service_full" } => F("serviceFull"),
@@ -489,20 +510,15 @@ namespace Typedown.Mobile
         /// did not remove was removed on the phone (it tells the relay since 0.9.0), so the PC says so once, in the
         /// notices. A phone whose data was cleared tells nobody: the device list shows how long it has been silent.
         /// </summary>
-        private static void NotePhones(AppViewModel app, Inbox inbox, IEnumerable<RelayDevice> devices)
+        private static async Task NotePhones(AppViewModel app, Inbox inbox, IEnumerable<RelayDevice> devices)
         {
             var now = ActivePhones(devices);
-            List<string> gone = null;
-            try
-            {
-                UpdateState(inbox.Id, state =>
-                {
-                    var before = (state["phones"] as JsonArray)?.Select(Str).Where(d => d != null).ToHashSet();
-                    gone = before?.Where(d => !now.Contains(d)).ToList();
-                    state["phones"] = new JsonArray(now.Select(d => (JsonNode)d).ToArray());
-                });
-            }
-            catch (Exception ex) { Log.WriteLocal("PhoneReading", "known phones: " + ex.Message); return; }
+            // The phones known before, from the state in memory (a window's thread waits on no file and no lock); the new
+            // list written on the thread pool.
+            var state = ReadStateQuietly();
+            if (state == null || Str(state["inbox"]) != inbox.Id) return;
+            var gone = (state["phones"] as JsonArray)?.Select(Str).Where(d => d != null && !now.Contains(d)).ToList();
+            await UpdateStateAsync(inbox.Id, s => s["phones"] = new JsonArray(now.Select(d => (JsonNode)d).ToArray()), "known phones");
             if (gone is not { Count: > 0 }) return;
             var names = string.Join(", ", gone.Select(d => d[..Math.Min(6, d.Length)]));
             app.UIViewModel.ShowNotice(new Notice { Key = "phone-gone", AutomationId = "PhoneGoneNotice", Text = string.Format(F("phoneGone"), names), Timeout = TimeSpan.FromSeconds(12), InHistory = true });
@@ -573,19 +589,23 @@ namespace Typedown.Mobile
         private static string StateMutexName =>
             @"Local\phone-reading-" + Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(StatePath.ToLowerInvariant())))[..16];
 
+        private static bool OnWindowThread => Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread() != null;
+
         // The state file is shared by every window and every running copy: each change is read, made and written under
-        // one named mutex, so none writes back a copy read minutes ago over another's change.
+        // one named mutex, so none writes back a copy read minutes ago over another's change. Taken on the thread pool
+        // only (UpdateStateAsync, the inbox's own work), and there 3 s at most: a copy of the app hung while holding it
+        // once kept the File menu from opening (2026-12-04, hp). A window's thread never waits for it: one that gets here
+        // (a bug, said in the log) goes on at once without it.
         private static T WithStateLock<T>(Func<T> action)
         {
             using var mutex = new Mutex(false, StateMutexName);
             var owned = false;
             try
             {
-                // A window's thread waits a moment at most (a copy of the app hung while holding it once kept the File menu
-                // from opening, 2026-12-04, hp); other threads up to 10 s.
-                var onUi = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread() != null;
-                var wait = onUi ? TimeSpan.FromMilliseconds(500) : TimeSpan.FromSeconds(10);
-                try { owned = mutex.WaitOne(wait); } // ui-wait-ok: 0.5 s at most on a window thread
+                var onUi = OnWindowThread;
+                if (onUi) Log.Debug("phone reading: the state file's lock asked for on a window's thread - not waited for");
+                var wait = onUi ? TimeSpan.Zero : StateLockWait;
+                try { owned = mutex.WaitOne(wait); } // ui-wait-ok: off the window's thread (3 s at most); on one it does not wait (0)
                 catch (AbandonedMutexException) { owned = true; }
                 if (!owned) Log.WriteLocal("PhoneReading", $"state file: not locked after {wait.TotalSeconds} s{(onUi ? " (a window's thread)" : "")}, going on without the lock");
                 return action();
@@ -596,15 +616,45 @@ namespace Typedown.Mobile
             }
         }
 
+        private static readonly TimeSpan StateLockWait = TimeSpan.FromSeconds(3);
+        // How long a window waits for a change of the state file to be written before it goes on (the change is in memory
+        // already, and the write goes on by itself): the lock's 3 s, a slow disk's few more.
+        private static readonly TimeSpan StateWriteLimit = TimeSpan.FromSeconds(8);
+
+        // The state as this process last read or wrote it, with its own changes not written yet: what a window reads (the
+        // menus, the status bar, the dialog), so nothing on a window's thread reads the file once it has been read (at the
+        // start, off the window's thread: MoveSecretsFromLocker) and nothing there sees a change go missing while its
+        // write is under way. Read again from the file on the thread pool (the inbox's own work), where another copy of the
+        // app's change is taken up.
+        private static readonly object memGate = new();
+        private static JsonObject memState;
+        private static bool memLoaded;
+        // Changes made in memory whose write is not done: until then the memory is newer than the file.
+        private static int pendingWrites;
+
+        private static void Remember(JsonObject state)
+        {
+            lock (memGate) { memState = state?.DeepClone() as JsonObject; memLoaded = true; }
+        }
+
         /// <summary>
-        /// The state as it is on disk, without the lock: it is only ever replaced whole (written beside and moved over), so
-        /// a read never sees half of one. What only reads it - the menus, the status bar, a dialog's first look - waits on
-        /// nothing (2026-12-04, hp: "Application Hang" with the File menu opening).
+        /// The state without the lock: on a window's thread the one in memory (the file only when none has been read yet);
+        /// elsewhere the file, which is only ever replaced whole (written beside and moved over), so a read never sees half
+        /// of one - unless a change of this process's is still being written, when memory is newer. A copy: the caller may
+        /// change it. What only reads it - the menus, the status bar, a dialog's first look - waits on nothing (2026-12-04,
+        /// hp: "Application Hang" with the File menu opening).
         /// </summary>
         private static JsonObject ReadStateQuietly()
         {
-            try { return File.Exists(StatePath) ? JsonNode.Parse(File.ReadAllText(StatePath)) as JsonObject : null; }
+            lock (memGate)
+            {
+                if (memLoaded && (OnWindowThread || Volatile.Read(ref pendingWrites) > 0)) return memState?.DeepClone() as JsonObject;
+            }
+            JsonObject state;
+            try { state = File.Exists(StatePath) ? JsonNode.Parse(File.ReadAllText(StatePath)) as JsonObject : null; }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException) { return null; }
+            if (Volatile.Read(ref pendingWrites) == 0) Remember(state);
+            return state;
         }
 
         // With the lock held. A file that is not a JSON object is put aside as .bad (to look at later) and counts as none.
@@ -623,24 +673,63 @@ namespace Typedown.Mobile
         }
 
         // With the lock held. Written beside and moved over the old one: a PC stopping half way leaves the old file whole.
-        private static void WriteState(JsonObject state)
+        // A whole new state (an inbox opened, rebuilt) is what memory holds from now; a change's write only while no other
+        // change waits to be written (memory has that one's already).
+        private static void WriteState(JsonObject state, bool change = false)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(StatePath)!);
             var temp = StatePath + ".tmp";
             File.WriteAllText(temp, state.ToJsonString());
             File.Move(temp, StatePath, overwrite: true);
+            if (!change || Volatile.Read(ref pendingWrites) <= 1) Remember(state);
         }
 
-        /// <summary>The state as it is on disk now, changed and written back; nothing when it no longer names this inbox
-        /// (started over meanwhile).</summary>
-        private static void UpdateState(string inbox, Action<JsonObject> change) => WithStateLock(() =>
+        /// <summary>The state as it is on disk now, changed and written back, and the one in memory changed too; nothing
+        /// when it no longer names this inbox (started over meanwhile). Off the window's thread (the lock); from a window,
+        /// <see cref="UpdateStateAsync"/>.</summary>
+        private static void UpdateState(string inbox, Action<JsonObject> change, bool inMemoryDone = false)
         {
-            var state = ReadState();
-            if (state == null || Str(state["inbox"]) != inbox) return false;
-            change(state);
-            WriteState(state);
-            return true;
-        });
+            if (!inMemoryDone) ChangeInMemory(inbox, change, "a change");
+            WithStateLock(() =>
+            {
+                var state = ReadState();
+                if (state == null || Str(state["inbox"]) != inbox) return false;
+                change(state);
+                WriteState(state, change: true);
+                return true;
+            });
+        }
+
+        private static void ChangeInMemory(string inbox, Action<JsonObject> change, string what)
+        {
+            lock (memGate)
+            {
+                if (memState == null || Str(memState["inbox"]) != inbox) return;
+                try { change(memState); }
+                catch (Exception ex) { Log.WriteLocal("PhoneReading", $"{what} (in memory): {ex.Message}"); }
+            }
+        }
+
+        /// <summary>
+        /// A change of the state from a window (after a relay request, a rename): made in memory at once - what the window
+        /// shows next reads it - and written on the thread pool under the lock; the window waits for the write
+        /// <see cref="StateWriteLimit"/> at most (it goes on by itself after that) and never for the lock. The change is
+        /// made twice (memory, then the file as it is then), so it sets values rather than adding to them. A failed write
+        /// is logged, never thrown: the state is a cache of what the relay and the secrets say.
+        /// </summary>
+        private static async Task UpdateStateAsync(string inbox, Action<JsonObject> change, string what)
+        {
+            ChangeInMemory(inbox, change, what);
+            Interlocked.Increment(ref pendingWrites);
+            var write = Task.Run(() =>
+            {
+                try { UpdateState(inbox, change, inMemoryDone: true); }
+                catch (Exception ex) { Log.WriteLocal("PhoneReading", $"{what}: {ex.Message}"); }
+                finally { Interlocked.Decrement(ref pendingWrites); }
+            });
+            try { await write.WaitAsync(StateWriteLimit); }
+            catch (TimeoutException) { Log.WriteLocal("PhoneReading", $"{what}: the state file not written in {StateWriteLimit.TotalSeconds} s, going on (written later)"); }
+        }
 
         // The secrets: sealed for the Windows user in the app's secrets' file (SecretStore), never in the state file -
         // Windows' credential locker until 1.4.5.8, whose calls never came back on one PC (2026-12-04, hp). Null when there
@@ -813,13 +902,17 @@ namespace Typedown.Mobile
             using var content = new StringContent(body.ToJsonString(), System.Text.Encoding.UTF8, "application/json");
             using var response = await http.PostAsync(new Uri(new Uri(inbox.Url), $"v1/inboxes/{inbox.Id}/redeem"), content);
             if (!response.IsSuccessStatusCode) throw new InvalidOperationException("redeem: " + (int)response.StatusCode);
+#if AUTOMATION_TEST_HOST
+            // Its token, for phone.fetchSent (the stand-in phone's download).
+            testPhoneToken = Str((JsonNode.Parse(await response.Content.ReadAsStringAsync()) as JsonObject)?["token"]);
+#endif
             // Known here as a phone added through the dialog is (its watcher notes it): a send then goes to it.
-            UpdateState(inbox.Id, state =>
+            await UpdateStateAsync(inbox.Id, state =>
             {
                 var known = (state["phones"] as JsonArray)?.Select(Str).Where(d => d != null).ToList() ?? new List<string>();
                 if (!known.Contains(device)) known.Add(device);
                 state["phones"] = new JsonArray(known.Select(d => (JsonNode)d).ToArray());
-            });
+            }, "the test phone");
             return device;
         }
 
@@ -831,7 +924,7 @@ namespace Typedown.Mobile
             if (!Typedown.Core.Config.IsAutomationTestHost) throw new InvalidOperationException("test host only");
             // Always on the relay (PR28's test phone joins there), whatever an own-storage case left set.
             await inboxLock.WaitAsync();
-            try { await OpenInboxAsync(); }
+            try { await Task.Run(OpenInboxAsync); }
             finally { inboxLock.Release(); }
         }
 
@@ -853,12 +946,15 @@ namespace Typedown.Mobile
             var pc = Ids.ToText(Ids.New());
             var keyId = Ids.ToText(Ids.New());
             var key = RandomNumberGenerator.GetBytes(32);
-            var token = await relay.OpenInbox(inbox, pc);
+            var opened = await relay.Open(inbox, pc);
+            var token = opened.Token;
             WriteSecrets(inbox, new Secrets(token, key, keyId, null));
             // Older inboxes' entries go (after a start over): with one entry only, a lost state file can be rebuilt from it.
             RemoveOtherSecrets(inbox);
             // A new inbox has no phone: said in the state, so Send to phone opens the dialog at once (SendAsync).
             var state = new JsonObject { ["v"] = 1, ["url"] = relay.BaseUri.ToString(), ["inbox"] = inbox, ["pc"] = pc, ["kid"] = keyId, ["docs"] = new JsonObject(), ["phones"] = new JsonArray() };
+            // The relay's limits for it, when it says them (protocol §9).
+            if (opened.Limits is { } limits) state["limits"] = limits.ToJson();
             WithStateLock(() => { WriteState(state); return true; });
             Log.Debug($"phone reading: inbox {inbox} opened on {relay.BaseUri}");
             return new Inbox(relay.BaseUri.ToString(), inbox, pc, keyId, token, key);
@@ -1049,7 +1145,7 @@ namespace Typedown.Mobile
             }
             // The dialog said what went wrong already; nothing more after it is closed.
             catch (Exception ex) when (noPhoneHere) { Log.Debug($"phone reading: send: after the dialog, no inbox: {ex.GetType().Name}: {ex.Message}"); return; }
-            NotePhones(app, inbox, devices);
+            await NotePhones(app, inbox, devices);
             if (devices.Any(d => d.Kind == "phone" && !d.Revoked))
                 await SendAsync(app, rendered);
         }
@@ -1070,7 +1166,7 @@ namespace Typedown.Mobile
             if (knownPhones == 0)
             {
                 var devices = await DevicesOf(inbox);
-                NotePhones(app, inbox, devices);
+                await NotePhones(app, inbox, devices);
                 if (!devices.Any(d => d.Kind == "phone" && !d.Revoked)) return false;
             }
             var editor = app.EditorViewModel;
@@ -1093,44 +1189,69 @@ namespace Typedown.Mobile
             if (rendered != null) await rendered();
             var fallbackTitle = filePath != null ? Path.GetFileNameWithoutExtension(filePath) : F("untitled");
             var machine = PcName;
+            // The relay's limit per document as last told (none from an older relay, none on own storage): the pictures
+            // packed smaller to fit it, else said before anything is uploaded.
+            var limits = inbox.Own == null ? KnownLimits() : null;
             // Off the UI thread: reading the pictures, zipping and sealing take a while for a long document with many.
-            var (blob, objectId, title, pictures, skipped) = await Task.Run(() =>
+            var (html, toc, resources, skipped, title) = await Task.Run(() =>
             {
-                var (html, toc, resources, left) = Prepare(xhtml, filePath);
-                var heading = toc.FirstOrDefault(t => t.Level == 1).Text ?? fallbackTitle;
-                var (zip, _) = PackageWriter.Build(new PackageInput(doc, version, previous, previousSha, heading, filePath,
-                    inbox.PcDevice, machine, DateTimeOffset.Now, toc, html, source, resources));
-                var id = Ids.New();
-                var sealedObject = ObjectCodec.Seal(ObjectType.Package, Ids.FromText(inbox.Id), id, Ids.FromText(inbox.KeyId), inbox.Key, zip);
-                return (sealedObject, Ids.ToText(id), heading, resources.Count, left);
+                var (page, outline, found, left) = Prepare(xhtml, filePath, fitted: limits != null);
+                return (page, outline, found, left, outline.FirstOrDefault(t => t.Level == 1).Text ?? fallbackTitle);
             });
+            var pictures = resources.Count;
+            var id = Ids.New();
+            var objectId = Ids.ToText(id);
+            byte[] Seal(string page, IReadOnlyList<PackageResource> packed)
+            {
+                var (zip, _) = PackageWriter.Build(new PackageInput(doc, version, previous, previousSha, title, filePath,
+                    inbox.PcDevice, machine, DateTimeOffset.Now, toc, page, source, packed));
+                return ObjectCodec.Seal(ObjectType.Package, Ids.FromText(inbox.Id), id, Ids.FromText(inbox.KeyId), inbox.Key, zip);
+            }
+            Task<(byte[] Sealed, int Shrunk)> Fit(RelayLimits to) => Task.Run(() => FitAsync(html, resources, to, Seal));
+            var (blob, shrunk) = await Fit(limits);
             if (inbox.Own != null)
             {
                 if (!await UploadOwnAsync(app, inbox, objectId, blob, Str(known?["object"]))) return false;
             }
-            else if (await UploadToRelayAsync(inbox, objectId, blob) is var marker && RelayClient.Phones(marker) is { } phones)
+            else
             {
-                NotePhones(app, inbox, phones.Select(d => new RelayDevice(d, "phone", "", "", false)));
-                // Every phone gone since this PC last looked: nobody will read it - deleted, and the pairing offered.
-                if (phones.Count == 0)
+                JsonObject marker;
+                try { marker = await UploadToRelayAsync(inbox, objectId, blob); }
+                catch (RelayException r) when (r.Code == "file_too_large" && RelayLimits.From(r.Detail) is { } told && told.DocumentBytes < blob.Length)
                 {
-                    try { await relay.DeleteObject(inbox.Id, inbox.Token, objectId); } catch (Exception ex) { Log.WriteLocal("PhoneReading", "delete unread: " + ex.Message); }
-                    return false;
+                    // Limits not known here yet (a state from before them), or changed since: fitted to the refusal's,
+                    // once, and sent again - or said with the document's size.
+                    Log.Debug($"phone reading: refused at {blob.Length} bytes, the relay takes {told.DocumentBytes}: fitted again");
+                    (blob, shrunk) = await Fit(told);
+                    marker = await UploadToRelayAsync(inbox, objectId, blob);
                 }
-            }
-            else if (knownPhones > 0)
-            {
-                // An older relay (no phones in the answer): the separate look, as before.
-                NotePhones(app, inbox, await relay.Devices(inbox.Id, inbox.Token));
+#if AUTOMATION_TEST_HOST
+                lastSentObject = objectId;
+#endif
+                if (RelayClient.Phones(marker) is { } phones)
+                {
+                    await NotePhones(app, inbox, phones.Select(d => new RelayDevice(d, "phone", "", "", false)));
+                    // Every phone gone since this PC last looked: nobody will read it - deleted, and the pairing offered.
+                    if (phones.Count == 0)
+                    {
+                        try { await relay.DeleteObject(inbox.Id, inbox.Token, objectId); } catch (Exception ex) { Log.WriteLocal("PhoneReading", "delete unread: " + ex.Message); }
+                        return false;
+                    }
+                }
+                else if (knownPhones > 0)
+                {
+                    // An older relay (no phones in the answer): the separate look, as before.
+                    await NotePhones(app, inbox, await DevicesOf(inbox));
+                }
             }
             var sha = Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(source)));
             if (docKey != null)
             {
-                UpdateState(inbox.Id, state =>
+                await UpdateStateAsync(inbox.Id, state =>
                 {
                     if (state["docs"] is not JsonObject docs) state["docs"] = docs = new JsonObject();
                     docs[docKey] = new JsonObject { ["doc"] = doc, ["version"] = version, ["sha"] = sha, ["object"] = objectId };
-                });
+                }, "the document's version");
             }
             else
             {
@@ -1138,8 +1259,9 @@ namespace Typedown.Mobile
                 known["sha"] = sha;
                 known["object"] = objectId;
             }
-            Log.Debug($"phone reading: sent {doc} v{version}, {blob.Length} bytes, {pictures} pictures, {skipped} left out");
+            Log.Debug($"phone reading: sent {doc} v{version}, {blob.Length} bytes, {pictures} pictures, {shrunk} made smaller, {skipped} left out");
             var text = string.Format(F("sent"), title, Math.Max(1, blob.Length / 1024));
+            if (shrunk > 0) text += "\n" + string.Format(F("shrunk"), shrunk);
             if (skipped > 0) text += "\n" + string.Format(F("skipped"), skipped);
             // A card in the notices, as an export's (it goes by itself and stays in the bell's list), not a dialog.
             app.UIViewModel.ShowNotice(new Notice
@@ -1156,8 +1278,12 @@ namespace Typedown.Mobile
 
         /// <summary>The rendered body as the package's HTML: local pictures put in the package (assets/), headings given an
         /// id where they lack one, the outline read off them (protocol §5).</summary>
-        private static (string Html, List<(int Level, string Text, string Anchor)> Toc, List<PackageResource> Resources, int Skipped) Prepare(string xhtml, string documentPath)
+        /// <param name="fitted">The relay's limits are known: the pictures are made smaller to fit them (FitAsync), so they
+        /// are read up to a larger budget (a phone photo of 12 MB is not left out); else the fixed budget below.</param>
+        private static (string Html, List<(int Level, string Text, string Anchor)> Toc, List<PackageResource> Resources, int Skipped) Prepare(string xhtml, string documentPath, bool fitted = false)
         {
+            var maxPicture = fitted ? MaxPictureBytesFitted : MaxPictureBytes;
+            var budget = fitted ? PictureBudgetFitted : PictureBudget;
             // PreserveWhitespace: without it the parse drops whitespace-only text between elements - every space and line
             // break between a code block's highlighted tokens, and the space between two links or pictures.
             var root = XDocument.Parse(xhtml, LoadOptions.PreserveWhitespace).Root!;
@@ -1183,7 +1309,7 @@ namespace Typedown.Mobile
                     {
                         var info = new FileInfo(path);
                         // Past the budget a picture is left out (and counted), not the whole document refused by the relay.
-                        if (!info.Exists || info.Length > MaxPictureBytes || total + info.Length > PictureBudget) { skipped++; img.SetAttributeValue("src", null); continue; }
+                        if (!info.Exists || info.Length > maxPicture || total + info.Length > budget) { skipped++; img.SetAttributeValue("src", null); continue; }
                         var ext = info.Extension.ToLowerInvariant();
                         inPackage = $"assets/{resources.Count + 1}{ext}";
                         var bytes = File.ReadAllBytes(path);

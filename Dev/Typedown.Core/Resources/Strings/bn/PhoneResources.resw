@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>সরানো একটি ক্লাউড স্টোরেজ</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>এই নথিটি ছবিসহ {0} MB; রিলে সার্ভার প্রতি নথিতে {1} MB{2} পর্যন্ত নেয়। কম বা ছোট ছবি ব্যবহার করুন, অথবা নথিটি ভাগ করুন।</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>রিলে সার্ভার দিনে {0}টি নথি পর্যন্ত নেয়: আগামীকাল আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>রিলে সার্ভারে আপনার ফোনের জন্য জায়গা ভরে গেছে: {1} MB-এর মধ্যে {0} MB বাকি। নথি পড়া ফোনগুলো প্রাপ্তি নিশ্চিত করলে জায়গা খালি হয়; নথির মেয়াদ {2} দিন পরে শেষ হয়।</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>রিলে: প্রতি নথিতে {0} MB পর্যন্ত, {1} দিন রাখা হয়।</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>রিলে: প্রতি নথিতে {0} MB পর্যন্ত, {1} দিন রাখা হয়, {2} পর্যন্ত।</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>রিলের সীমায় আঁটাতে {0}টি ছবি ছোট করা হয়েছে।</value>
+  </data>
 </root>

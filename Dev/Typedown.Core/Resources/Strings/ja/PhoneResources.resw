@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>削除されたクラウド ストレージ</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>この文書は画像を含めて {0} MB です。中継サーバーが受け付けるのは 1 文書あたり {1} MB まで{2}です。画像を減らすか小さくするか、文書を分けてください。</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value>（{0}）</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>中継サーバーが受け付けるのは 1 日 {0} 文書までです。明日もう一度お試しください。</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>中継サーバー上のスマートフォン用の容量がいっぱいです（{1} MB 中、残り {0} MB）。読み終えた文書はスマートフォンが受信を確認すると空きます。文書は {2} 日後に期限切れになります。</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>中継サーバー: 1 文書あたり最大 {0} MB、{1} 日間保存。</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>中継サーバー: 1 文書あたり最大 {0} MB、{1} 日間保存（{2} まで）。</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>中継サーバーの上限に収めるため、画像 {0} 枚を小さくしました。</value>
+  </data>
 </root>

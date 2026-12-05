@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>un stockage cloud supprimé</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ce document fait {0} Mo avec ses images ; le relais accepte jusqu’à {1} Mo par document{2}. Utilisez moins d’images ou des images plus petites, ou divisez le document.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Le relais accepte jusqu’à {0} documents par jour : réessayez demain.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>L’espace de vos téléphones sur le relais est plein : il reste {0} Mo sur {1} Mo. Les téléphones qui ont lu des documents libèrent de l’espace en confirmant leur réception ; les documents expirent au bout de {2} jours.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relais : jusqu’à {0} Mo par document, conservé {1} jours.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relais : jusqu’à {0} Mo par document, conservé {1} jours, jusqu’au {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} images ont été réduites pour respecter la limite du relais.</value>
+  </data>
 </root>

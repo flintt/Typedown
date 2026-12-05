@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>تخزين سحابي تمت إزالته</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>حجم هذا المستند مع صوره {0} ميغابايت؛ يقبل خادم الترحيل حتى {1} ميغابايت لكل مستند{2}. استخدم صورًا أقل أو أصغر، أو قسّم المستند.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>يقبل خادم الترحيل حتى {0} مستندًا في اليوم: حاول مجددًا غدًا.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>امتلأت مساحة هواتفك على خادم الترحيل: تبقّى {0} ميغابايت من {1} ميغابايت. تتحرر المساحة عندما تؤكد الهواتف استلام المستندات التي قرأتها؛ وتنتهي صلاحية المستندات بعد {2} أيام.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>خادم الترحيل: حتى {0} ميغابايت لكل مستند، يُحتفظ به {1} أيام.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>خادم الترحيل: حتى {0} ميغابايت لكل مستند، يُحتفظ به {1} أيام، حتى {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>تم تصغير {0} من الصور لتناسب حد خادم الترحيل.</value>
+  </data>
 </root>

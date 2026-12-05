@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>noņemta mākoņkrātuve</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Šis dokuments kopā ar attēliem ir {0} MB; starpniekserveris pieņem līdz {1} MB vienam dokumentam{2}. Izmantojiet mazāk vai mazākus attēlus vai sadaliet dokumentu.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Starpniekserveris pieņem līdz {0} dokumentiem dienā: mēģiniet vēlreiz rīt.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Vieta jūsu tālruņiem starpniekserverī ir pilna: atlikuši {0} MB no {1} MB. Tālruņi, kas izlasījuši dokumentus, atbrīvo vietu, kad apstiprina saņemšanu; dokumentiem derīgums beidzas pēc {2} dienām.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Starpniekserveris: līdz {0} MB vienam dokumentam, glabā {1} dienas.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Starpniekserveris: līdz {0} MB vienam dokumentam, glabā {1} dienas, līdz {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Samazināti attēli, lai iekļautos starpniekservera ierobežojumā: {0}.</value>
+  </data>
 </root>

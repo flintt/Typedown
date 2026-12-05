@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>ein entfernter Cloudspeicher</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dieses Dokument ist mit seinen Bildern {0} MB groß; das Relay nimmt bis zu {1} MB pro Dokument{2}. Verwenden Sie weniger oder kleinere Bilder, oder teilen Sie das Dokument.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Das Relay nimmt bis zu {0} Dokumente pro Tag: Versuchen Sie es morgen erneut.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Der Platz für Ihre Handys auf dem Relay ist voll: {0} MB von {1} MB frei. Handys, die Dokumente gelesen haben, geben Platz frei, wenn sie den Empfang bestätigen; Dokumente laufen nach {2} Tagen ab.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relay: bis zu {0} MB pro Dokument, {1} Tage aufbewahrt.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relay: bis zu {0} MB pro Dokument, {1} Tage aufbewahrt, bis {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} Bilder wurden verkleinert, damit das Dokument in das Limit des Relays passt.</value>
+  </data>
 </root>

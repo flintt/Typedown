@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>storan awan yang telah dialih keluar</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dokumen ini bersaiz {0} MB bersama gambarnya; geganti menerima sehingga {1} MB bagi setiap dokumen{2}. Gunakan lebih sedikit gambar atau gambar yang lebih kecil, atau pecahkan dokumen.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Geganti menerima sehingga {0} dokumen sehari: cuba lagi esok.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Ruang untuk telefon anda pada geganti sudah penuh: tinggal {0} MB daripada {1} MB. Telefon yang telah membaca dokumen mengosongkan ruang apabila mengesahkan penerimaannya; dokumen tamat tempoh selepas {2} hari.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Geganti: sehingga {0} MB bagi setiap dokumen, disimpan {1} hari.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Geganti: sehingga {0} MB bagi setiap dokumen, disimpan {1} hari, hingga {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} gambar dikecilkan supaya muat dalam had geganti.</value>
+  </data>
 </root>

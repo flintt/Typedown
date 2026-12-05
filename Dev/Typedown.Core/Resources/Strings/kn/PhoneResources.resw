@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>ತೆಗೆದುಹಾಕಿದ ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆ</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ಈ ಡಾಕ್ಯುಮೆಂಟ್ ಚಿತ್ರಗಳ ಸಹಿತ {0} MB ಇದೆ; ರಿಲೇ ಪ್ರತಿ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ {1} MB{2} ವರೆಗೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. ಕಡಿಮೆ ಅಥವಾ ಚಿಕ್ಕ ಚಿತ್ರಗಳನ್ನು ಬಳಸಿ, ಅಥವಾ ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ವಿಭಜಿಸಿ.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>ರಿಲೇ ದಿನಕ್ಕೆ {0} ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳವರೆಗೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ: ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ರಿಲೇಯಲ್ಲಿ ನಿಮ್ಮ ಫೋನ್‌ಗಳಿಗಾಗಿ ಇರುವ ಸ್ಥಳ ತುಂಬಿದೆ: {1} MB ನಲ್ಲಿ {0} MB ಉಳಿದಿದೆ. ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಓದಿದ ಫೋನ್‌ಗಳು ಸ್ವೀಕಾರವನ್ನು ದೃಢೀಕರಿಸಿದಾಗ ಸ್ಥಳ ಖಾಲಿಯಾಗುತ್ತದೆ; ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳ ಅವಧಿ {2} ದಿನಗಳ ನಂತರ ಮುಗಿಯುತ್ತದೆ.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>ರಿಲೇ: ಪ್ರತಿ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ {0} MB ವರೆಗೆ, {1} ದಿನ ಇರಿಸಲಾಗುತ್ತದೆ.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>ರಿಲೇ: ಪ್ರತಿ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ {0} MB ವರೆಗೆ, {1} ದಿನ ಇರಿಸಲಾಗುತ್ತದೆ, {2} ವರೆಗೆ.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ರಿಲೇಯ ಮಿತಿಯೊಳಗೆ ಹೊಂದಿಸಲು {0} ಚಿತ್ರಗಳನ್ನು ಚಿಕ್ಕದಾಗಿಸಲಾಗಿದೆ.</value>
+  </data>
 </root>

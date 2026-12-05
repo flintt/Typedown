@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>pašalinta debesų saugykla</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Šis dokumentas su paveikslėliais užima {0} MB; tarpinis serveris priima iki {1} MB vienam dokumentui{2}. Naudokite mažiau arba mažesnių paveikslėlių arba padalykite dokumentą.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Tarpinis serveris per dieną priima iki {0} dokumentų: bandykite rytoj.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Jūsų telefonams skirta vieta tarpiniame serveryje pilna: liko {0} MB iš {1} MB. Dokumentus perskaitę telefonai atlaisvina vietą, kai patvirtina gavimą; dokumentų galiojimas baigiasi po {2} d.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Tarpinis serveris: iki {0} MB vienam dokumentui, saugoma {1} d.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Tarpinis serveris: iki {0} MB vienam dokumentui, saugoma {1} d., iki {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Sumažinta paveikslėlių, kad tilptų į tarpinio serverio ribą: {0}.</value>
+  </data>
 </root>

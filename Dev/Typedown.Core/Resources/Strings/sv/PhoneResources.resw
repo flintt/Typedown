@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>en borttagen molnlagring</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Det här dokumentet är {0} MB med bilderna; reläet tar emot upp till {1} MB per dokument{2}. Använd färre eller mindre bilder, eller dela upp dokumentet.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Reläet tar emot upp till {0} dokument per dag: försök igen i morgon.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Utrymmet för dina telefoner på reläet är fullt: {0} MB kvar av {1} MB. Telefoner som har läst dokument frigör utrymme när de bekräftar mottagandet; dokument går ut efter {2} dagar.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relä: upp till {0} MB per dokument, sparas i {1} dagar.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relä: upp till {0} MB per dokument, sparas i {1} dagar, till {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} bilder gjordes mindre för att rymmas inom reläets gräns.</value>
+  </data>
 </root>

@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>அகற்றப்பட்ட கிளவுட் சேமிப்பகம்</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>இந்த ஆவணம் படங்களுடன் {0} MB; ரிலே ஒரு ஆவணத்திற்கு {1} MB{2} வரை ஏற்கும். குறைவான அல்லது சிறிய படங்களைப் பயன்படுத்துங்கள், அல்லது ஆவணத்தைப் பிரியுங்கள்.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>ரிலே ஒரு நாளில் {0} ஆவணங்கள் வரை ஏற்கும்: நாளை மீண்டும் முயலவும்.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ரிலேயில் உங்கள் ஃபோன்களுக்கான இடம் நிரம்பிவிட்டது: {1} MB இல் {0} MB மீதம். ஆவணங்களைப் படித்த ஃபோன்கள் பெற்றதை உறுதிசெய்யும்போது இடம் விடுபடும்; ஆவணங்கள் {2} நாட்களுக்குப் பிறகு காலாவதியாகும்.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>ரிலே: ஒரு ஆவணத்திற்கு {0} MB வரை, {1} நாட்கள் வைக்கப்படும்.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>ரிலே: ஒரு ஆவணத்திற்கு {0} MB வரை, {1} நாட்கள் வைக்கப்படும், {2} வரை.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ரிலேயின் வரம்பிற்குள் பொருந்த {0} படங்கள் சிறிதாக்கப்பட்டன.</value>
+  </data>
 </root>

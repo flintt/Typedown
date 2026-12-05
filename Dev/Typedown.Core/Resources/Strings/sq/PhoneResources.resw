@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>një ruajtje në re e hequr</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ky dokument është {0} MB me figurat e tij; serveri ndërmjetës pranon deri në {1} MB për dokument{2}. Përdor më pak figura ose figura më të vogla, ose ndaje dokumentin.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Serveri ndërmjetës pranon deri në {0} dokumente në ditë: provo sërish nesër.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Hapësira për telefonat e tu në serverin ndërmjetës është plot: kanë mbetur {0} MB nga {1} MB. Telefonat që i kanë lexuar dokumentet lirojnë hapësirë kur konfirmojnë marrjen; dokumentet skadojnë pas {2} ditësh.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Serveri ndërmjetës: deri në {0} MB për dokument, ruhet {1} ditë.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Serveri ndërmjetës: deri në {0} MB për dokument, ruhet {1} ditë, deri më {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} figura u zvogëluan për të hyrë në kufirin e serverit ndërmjetës.</value>
+  </data>
 </root>

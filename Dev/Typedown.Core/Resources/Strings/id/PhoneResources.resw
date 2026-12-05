@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>penyimpanan awan yang telah dihapus</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dokumen ini berukuran {0} MB beserta gambarnya; relay menerima hingga {1} MB per dokumen{2}. Gunakan lebih sedikit gambar atau gambar yang lebih kecil, atau pecah dokumennya.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Relay menerima hingga {0} dokumen per hari: coba lagi besok.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Ruang untuk ponsel Anda di relay sudah penuh: tersisa {0} MB dari {1} MB. Ponsel yang telah membaca dokumen mengosongkan ruang saat mengonfirmasi penerimaannya; dokumen kedaluwarsa setelah {2} hari.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relay: hingga {0} MB per dokumen, disimpan {1} hari.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relay: hingga {0} MB per dokumen, disimpan {1} hari, sampai {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} gambar diperkecil agar muat dalam batas relay.</value>
+  </data>
 </root>

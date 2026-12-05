@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>um armazenamento na nuvem removido</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Este documento tem {0} MB com as imagens; o servidor de retransmissão aceita até {1} MB por documento{2}. Use menos imagens ou imagens mais pequenas, ou divida o documento.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>O servidor de retransmissão aceita até {0} documentos por dia: tente novamente amanhã.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>O espaço para os seus telemóveis no servidor de retransmissão está cheio: restam {0} MB de {1} MB. Os telemóveis que leram documentos libertam espaço quando confirmam a receção; os documentos expiram ao fim de {2} dias.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Servidor de retransmissão: até {0} MB por documento, guardado {1} dias.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Servidor de retransmissão: até {0} MB por documento, guardado {1} dias, até {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} imagens foram reduzidas para caber no limite do servidor de retransmissão.</value>
+  </data>
 </root>

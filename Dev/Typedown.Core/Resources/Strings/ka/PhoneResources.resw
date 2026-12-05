@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>წაშლილი ღრუბლოვანი საცავი</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ეს დოკუმენტი სურათებთან ერთად {0} მბ-ია; შუამავალი სერვერი ერთ დოკუმენტზე {1} მბ-მდე იღებს{2}. გამოიყენეთ ნაკლები ან უფრო პატარა სურათები, ან დაყავით დოკუმენტი.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>შუამავალი სერვერი დღეში {0} დოკუმენტამდე იღებს: სცადეთ ხვალ.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>შუამავალ სერვერზე თქვენი ტელეფონების ადგილი სავსეა: {1} მბ-დან დარჩა {0} მბ. ტელეფონები, რომლებმაც დოკუმენტები წაიკითხეს, ადგილს ათავისუფლებენ მიღების დადასტურებისას; დოკუმენტებს ვადა {2} დღეში გასდით.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>შუამავალი სერვერი: დოკუმენტზე {0} მბ-მდე, ინახება {1} დღე.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>შუამავალი სერვერი: დოკუმენტზე {0} მბ-მდე, ინახება {1} დღე, {2}-მდე.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>შუამავალი სერვერის ზღვარში ჩასატევად შემცირდა სურათები: {0}.</value>
+  </data>
 </root>

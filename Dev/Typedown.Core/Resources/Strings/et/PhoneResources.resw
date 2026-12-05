@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>eemaldatud pilvesalvestus</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>See dokument on koos piltidega {0} MB; vahendusserver võtab vastu kuni {1} MB dokumendi kohta{2}. Kasutage vähem või väiksemaid pilte või jagage dokument osadeks.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Vahendusserver võtab vastu kuni {0} dokumenti päevas: proovige homme uuesti.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Teie telefonide ruum vahendusserveris on täis: {1} MB-st on alles {0} MB. Dokumente lugenud telefonid vabastavad ruumi, kui nad kättesaamist kinnitavad; dokumendid aeguvad {2} päeva pärast.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Vahendusserver: kuni {0} MB dokumendi kohta, hoitakse {1} päeva.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Vahendusserver: kuni {0} MB dokumendi kohta, hoitakse {1} päeva, kuni {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Vahendusserveri piiri sisse mahtumiseks vähendatud pilte: {0}.</value>
+  </data>
 </root>

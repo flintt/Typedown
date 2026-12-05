@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>ହଟାଯାଇଥିବା କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ଏହି ଡକ୍ୟୁମେଣ୍ଟ ଛବି ସହିତ {0} MB; ରିଲେ ପ୍ରତି ଡକ୍ୟୁମେଣ୍ଟରେ {1} MB{2} ପର୍ଯ୍ୟନ୍ତ ନିଏ। କମ୍ କିମ୍ବା ଛୋଟ ଛବି ବ୍ୟବହାର କରନ୍ତୁ, କିମ୍ବା ଡକ୍ୟୁମେଣ୍ଟଟିକୁ ଭାଗ କରନ୍ତୁ।</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>ରିଲେ ଦିନକୁ {0}ଟି ଡକ୍ୟୁମେଣ୍ଟ ପର୍ଯ୍ୟନ୍ତ ନିଏ: ଆସନ୍ତାକାଲି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ରିଲେରେ ଆପଣଙ୍କ ଫୋନ୍ ପାଇଁ ସ୍ଥାନ ପୂର୍ଣ୍ଣ: {1} MB ରୁ {0} MB ବାକି। ଡକ୍ୟୁମେଣ୍ଟ ପଢ଼ିଥିବା ଫୋନ୍ ପ୍ରାପ୍ତି ନିଶ୍ଚିତ କଲେ ସ୍ଥାନ ଖାଲି ହୁଏ; ଡକ୍ୟୁମେଣ୍ଟର ମିଆଦ {2} ଦିନ ପରେ ସରେ।</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>ରିଲେ: ପ୍ରତି ଡକ୍ୟୁମେଣ୍ଟରେ {0} MB ପର୍ଯ୍ୟନ୍ତ, {1} ଦିନ ରଖାଯାଏ।</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>ରିଲେ: ପ୍ରତି ଡକ୍ୟୁମେଣ୍ଟରେ {0} MB ପର୍ଯ୍ୟନ୍ତ, {1} ଦିନ ରଖାଯାଏ, {2} ପର୍ଯ୍ୟନ୍ତ।</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ରିଲେର ସୀମା ଭିତରେ ରଖିବାକୁ {0}ଟି ଛବି ଛୋଟ କରାଗଲା।</value>
+  </data>
 </root>

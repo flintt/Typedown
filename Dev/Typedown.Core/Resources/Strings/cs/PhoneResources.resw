@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>odebrané cloudové úložiště</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Tento dokument má i s obrázky {0} MB; přenosový server přijme nejvýše {1} MB na dokument{2}. Použijte méně nebo menší obrázky, nebo dokument rozdělte.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Přenosový server přijme nejvýše {0} dokumentů denně: zkuste to znovu zítra.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Místo pro vaše telefony na přenosovém serveru je plné: zbývá {0} MB z {1} MB. Telefony, které dokumenty přečetly, uvolní místo, když potvrdí jejich přijetí; dokumenty vyprší po {2} dnech.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Přenosový server: nejvýše {0} MB na dokument, uchováno {1} dní.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Přenosový server: nejvýše {0} MB na dokument, uchováno {1} dní, do {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Zmenšené obrázky, aby se vešly do limitu přenosového serveru: {0}.</value>
+  </data>
 </root>

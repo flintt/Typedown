@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>en fjernet skylagring</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dette dokumentet er {0} MB med bildene; reléet tar imot opptil {1} MB per dokument{2}. Bruk færre eller mindre bilder, eller del opp dokumentet.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Reléet tar imot opptil {0} dokumenter per dag: prøv igjen i morgen.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Plassen til telefonene dine på reléet er full: {0} MB igjen av {1} MB. Telefoner som har lest dokumenter, frigjør plass når de bekrefter mottaket; dokumenter utløper etter {2} dager.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relé: opptil {0} MB per dokument, lagres i {1} dager.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relé: opptil {0} MB per dokument, lagres i {1} dager, til {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} bilder ble gjort mindre for å passe innenfor reléets grense.</value>
+  </data>
 </root>

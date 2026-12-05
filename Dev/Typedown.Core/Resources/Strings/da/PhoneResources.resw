@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>et fjernet cloudlager</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dette dokument er {0} MB med billeder; relæserveren tager op til {1} MB pr. dokument{2}. Brug færre eller mindre billeder, eller del dokumentet op.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Relæserveren tager op til {0} dokumenter om dagen: prøv igen i morgen.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Pladsen til dine telefoner på relæserveren er fuld: {0} MB tilbage af {1} MB. Telefoner, der har læst dokumenter, frigør plads, når de bekræfter modtagelsen; dokumenter udløber efter {2} dage.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relæserver: op til {0} MB pr. dokument, gemmes i {1} dage.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relæserver: op til {0} MB pr. dokument, gemmes i {1} dage, indtil {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} billeder blev gjort mindre for at passe til relæserverens grænse.</value>
+  </data>
 </root>

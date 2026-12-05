@@ -570,4 +570,25 @@
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>אחסון בענן שהוסר</value>
   </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>גודל המסמך הזה עם התמונות שלו הוא {0} MB; שרת הממסר מקבל עד {1} MB למסמך{2}. השתמשו בפחות תמונות או בתמונות קטנות יותר, או פצלו את המסמך.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>שרת הממסר מקבל עד {0} מסמכים ביום: נסו שוב מחר.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>השטח לטלפונים שלכם בשרת הממסר מלא: נותרו {0} MB מתוך {1} MB. טלפונים שקראו מסמכים מפנים מקום כשהם מאשרים שקיבלו אותם; תוקף המסמכים פג אחרי {2} ימים.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>שרת ממסר: עד {0} MB למסמך, נשמר {1} ימים.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>שרת ממסר: עד {0} MB למסמך, נשמר {1} ימים, עד {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>תמונות שהוקטנו כדי להתאים למגבלת שרת הממסר: {0}.</value>
+  </data>
 </root>
