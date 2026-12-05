@@ -186,6 +186,15 @@ No I1, I2, I3-version-reused, I3-duplicate, I4-stale-content, I7, I10, I11 or I1
 narrowed to what the PC can keep: I3-not-for-me does not count a phone the PC had not listed when it wrote the object
 (V2-b, documented), and a deletion in a folder that another inbox took over meanwhile is not an early one.
 
+**With the phone fixed as well (0.9.19 final: P1, P2, P3 and a malformed `to` read as "not for me"; the model's Phone
+updated to it, 2026-12-05 night), and a failed send deleting what it left:** 11 topologies × 200 seeds, 2200 runs,
+about 1.4 million storage requests: no violation in 8 topologies; I6-re-registered-after-removal in 5 seeds (b 2, c 2,
+skew 1) and I6-removal-unnoticed in 3 of them. Every one is the same race: the PC removes the phone while that phone,
+in one pull, has just confirmed its own marker (GET) and then rewrites its record (a rename) - the rewrite lands after
+the removal. No GET-before-PUT closes it; a fix needs the PC to delete a removed device's record again when it
+reappears (not while a QR code or pairing code is up, when the same device may legitimately join again), or the phone
+to check once more after writing and delete what it wrote if its record had gone meanwhile.
+
 C# (real `StorageInbox`, SIM_SEEDS=300, 150 steps): with the phone as it will be (P2 fixed) no violation in 1 PC × 3
 phones nor 2 PCs × 2 phones; with today's phone (0.9.19) only I3-ack-unkept (24 of 300, P2); the former PC order
 (`Policy.Old`) fails only its known ways. The whole MobileProtocolTests project: 73 passed, 7 skipped (the live-server
