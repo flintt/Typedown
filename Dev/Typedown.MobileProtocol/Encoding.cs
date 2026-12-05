@@ -123,8 +123,14 @@ public static class CanonicalJson
         sb.Append('"');
     }
 
-    public static JsonObject ParseObject(ReadOnlySpan<byte> utf8) =>
-        JsonNode.Parse(utf8) as JsonObject ?? throw new ProtocolRejectedException("not a JSON object");
+    /// <summary>A JSON object, or <see cref="ProtocolRejectedException"/> for anything else - a file cut off, a stray file:
+    /// one such file is refused like any file that does not check, never an exception of the parser's that breaks a whole
+    /// send or list (the own-storage simulation, B6).</summary>
+    public static JsonObject ParseObject(ReadOnlySpan<byte> utf8)
+    {
+        try { return JsonNode.Parse(utf8) as JsonObject ?? throw new ProtocolRejectedException("not a JSON object"); }
+        catch (System.Text.Json.JsonException) { throw new ProtocolRejectedException("not JSON"); }
+    }
 }
 
 static class Bytes

@@ -18,8 +18,12 @@ from .model import PcPolicy
 from .world import World, INVARIANTS, TOPOLOGIES
 
 POLICIES = {
-    # today's PC: clean-up only after a send, phones from the records that open, the version saved after the upload
-    "today": PcPolicy(),
+    # the PC as it is now (2026-12-05, feat/proto-v2-pc): every fix and the second revision (see PcPolicy.current)
+    "today": PcPolicy(cleanup_on=("send", "open", "start"), phones_from="listing", version_first=True, v2=True,
+                      cleanup_without_phones=True, startover_id_first=True, current=True),
+    # the PC before the fixes: clean-up only after a send, phones from the records that open, the version saved after
+    # the upload
+    "before": PcPolicy(),
     # one change each, to tell which failure each one fixes
     "cleanup-on-open": PcPolicy(cleanup_on=("send", "open", "start")),
     "phones-from-listing": PcPolicy(cleanup_on=("send", "open", "start"), phones_from="listing"),
@@ -113,7 +117,7 @@ def main():
         return 1 if w.codes else 0
     runs = []
     if a.matrix:
-        for policy in ("today", "cleanup-on-open", "phones-from-listing", "version-first", "fixed", "v2"):
+        for policy in ("today", "before", "fixed", "v2"):
             for shape in TOPOLOGIES:
                 runs.append(sweep(policy, shape, a.seeds, a.steps, a.first_seed, minimize=not a.no_min))
                 report(runs[-1])

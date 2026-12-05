@@ -590,6 +590,23 @@ def replaces(previous_to, new_to) -> bool:
     return set(previous_to) <= set(new_to)
 
 
+def recall_recipients(sent_lists) -> list:
+    """§4.6 (2026-12-05, V2-c): a recall goes to the union of every list the document was sent to; if any send had no
+    list (every phone), the recall has none either."""
+    out = set()
+    for to in sent_lists:
+        if not to:
+            return []
+        out |= set(to)
+    return normalize_recipients(out)
+
+
+def waited_for(listed_devices, own_device) -> set:
+    """§6.4 (2026-12-05, B1): an own-storage object waits for every device listed in devices/ but the PC's own, its record
+    readable or not (a phone rewriting its record is still there)."""
+    return set(listed_devices) - {own_device}
+
+
 def relay_put_request(inbox_text: str, object_text: str, blob: bytes, to=None) -> dict:
     """An upload (§9.1): the body is the .tlm as before; the recipients, when chosen, in the header X-Recipients."""
     headers = {"content-length": str(len(blob)), "x-content-sha256": hashlib.sha256(blob).hexdigest()}
@@ -1111,6 +1128,10 @@ def refused(fn, *args):
 
 
 def check_v2(v: dict, inbox: bytes, keys: dict):
+    a, b, c = id_text(fixed("device phone 2", 16)), id_text(fixed("device phone 3", 16)), id_text(fixed("device pc", 16))
+    expect(recall_recipients([[a], [b]]) == sorted([a, b]) and recall_recipients([[a], []]) == [],
+           "a recall goes to every list the document was sent to, or to every phone (V2-c)")
+    expect(waited_for([a, b, c], c) == {a, b}, "an object waits for every listed device but the PC's own (B1)")
     ids = v["ids"]
     dr = v["device_record"]
     rec = read_device_record(unb64u(dr["object_b64u"]), keys, inbox, ids["phone_device_text"])

@@ -183,7 +183,13 @@ class PcPolicy:
     """
 
     def __init__(self, cleanup_on=("send",), phones_from="records", version_first=False, v2=False, recall=False,
-                 cleanup_without_phones=False, startover_id_first=False):
+                 cleanup_without_phones=False, startover_id_first=False, current=False):
+        # current: the PC as it is now (2026-12-05, feat/proto-v2-pc): besides the fixes above, every clean-up reads
+        # tlm-inbox.json first and leaves another inbox's folder alone; a marker that does not parse expires by its file's
+        # time + 30 days (G3); a ".tlm" without a listed marker has its marker looked for before it goes (G5); the
+        # documents' ids and versions go on over a start over (G4); "to" only while every listed phone's record opens
+        # and says "to", checked again before the send (V2-a, V2-b); a recall to the union of the lists (V2-c).
+        self.current = current
         self.cleanup_on = tuple(cleanup_on)
         self.cleanup_without_phones = cleanup_without_phones
         self.startover_id_first = startover_id_first
@@ -209,6 +215,7 @@ class Pc:
         self.world, self.name, self.folder, self.policy, self.skew = world, name, folder, policy, skew
         self.machine = name
         self.last_devices = []
+        self.last_unreadable = set()
         self.saved = None          # {"inbox", "pc", "kid", "key"(hex), "docs": {path: {...}}, "phones": [...]}
         self.restart()
 
@@ -267,28 +274,40 @@ class Pc:
         return out
 
     def devices(self):
-        """StorageInbox.Devices: listed ids whose record opens; a StorageError propagates."""
+        """StorageInbox.Devices: listed ids whose record opens; a StorageError propagates. last_unreadable: the others."""
         c = self.client()
         out = []
+        unreadable = set()
         inbox = self.saved["inbox"]
         for i in sorted((yield from self.device_ids())):
             marker = yield from c.get("devices/%s.json" % i)
             blob = yield from c.get("devices/%s.tlm" % i)
             if marker is None or blob is None:
+                unreadable.add(i)
                 continue
             try:
-                marker_check(marker, i, blob, pc=True)
+                marker_check(marker, i, blob, pc=not self.policy.current)   # B6 fixed now: refused like any other
                 kind, _, _, plain = ref.open_object(blob, self.keys(), ref.id_bytes(inbox), ref.id_bytes(i))
-            except (Rejected, ref.Rejected):
+            except (Rejected, ref.Rejected, ValueError):
+                unreadable.add(i)
                 continue
             if kind != "device":
+                unreadable.add(i)
                 continue
             o = json.loads(plain)
             if o.get("device") != i:
                 continue
             out.append({"device": i, "kind": o.get("kind", ""), "name": o.get("name", ""), "features": o.get("features", [])})
         self.last_devices = out
+        self.last_unreadable = unreadable - {self.saved["pc"]}
         return out
+
+    def reads_to_everywhere(self):
+        """V2-a: every listed phone's record opened and says 'to' (an unreadable one counts as not)."""
+        phones = [d for d in self.last_devices if d["kind"] == "phone"]
+        opened = {d["device"] for d in self.last_devices}
+        unopened = self.last_unreadable | {i for i in self.last_listed if i not in opened and i != self.saved["pc"]}
+        return bool(phones) and not unopened and all("to" in (d.get("features") or []) for d in phones)
 
     def acks(self):
         acks = {}
@@ -318,14 +337,23 @@ class Pc:
     def cleanup(self, phones, now, keep_slots, markers_to=None):
         """StorageInbox.Cleanup, line by line (plus §4.6's rule when the PC is v2: markers_to)."""
         c = self.client()
+        if self.policy.current:
+            found = yield from c.get("tlm-inbox.json")
+            try:
+                fid = json.loads(found)["inbox"] if found else None
+            except (ValueError, KeyError, TypeError):
+                fid = None
+            if fid != self.saved["inbox"]:
+                return
         entries = yield from c.list("objects/")
-        markers, contents = set(), {}
+        markers, contents, marker_times = set(), {}, {}
         for (name, size, mtime, is_dir) in entries:
             p = split_name(name)
             if not p:
                 continue
             if p[1] == "json":
                 markers.add(p[0])
+                marker_times[p[0]] = mtime
             else:
                 contents[p[0]] = mtime
         acks = yield from self.acks()
@@ -354,9 +382,13 @@ class Pc:
                     raw = None
                 try:
                     exp = json.loads(raw)["expires"] if raw else None
+                    unparsable = False
                 except Exception:
                     exp = None
+                    unparsable = raw is not None
                 done = exp is not None and parse_time(exp) < now
+                if not done and self.policy.current and unparsable and marker_times.get(oid) is not None:
+                    done = marker_times[oid] + RETENTION < now      # G3
                 why = "expired"
             else:
                 why = "acknowledged"
@@ -369,6 +401,12 @@ class Pc:
                     pass
         for oid, mtime in sorted(contents.items()):
             if oid not in markers and mtime is not None and now - mtime > PARTIAL_AGE:
+                if self.policy.current:
+                    try:
+                        if (yield from c.get("objects/%s.json" % oid)) is not None:
+                            continue                               # G5: ready, its marker not listed yet
+                    except StorageError:
+                        continue
                 try:
                     self.world.deleting(self, oid, "half-written")
                     yield from c.delete("objects/%s.tlm" % oid)
@@ -403,7 +441,11 @@ class Pc:
         yield from self.create(inbox)
         yield from self.write_device(inbox, pc, kid, key)
         yield ("local", "before saving the new inbox")
-        self.saved = {"inbox": inbox, "pc": pc, "kid": kid, "key": key.hex(), "docs": {}, "phones": [], "seq": 0}
+        docs = {}
+        if self.policy.current and self.saved:
+            # G4: the documents' ids and versions go on; their objects stay with the old inbox
+            docs = {p: {"doc": d["doc"], "version": d["version"]} for p, d in self.saved.get("docs", {}).items() if d.get("doc")}
+        self.saved = {"inbox": inbox, "pc": pc, "kid": kid, "key": key.hex(), "docs": docs, "phones": [], "seq": 0}
         self.world.event("pc-inbox", pc=self.name, inbox=inbox)
 
     def phones_now(self, devices):
@@ -460,6 +502,12 @@ class Pc:
         fid = json.loads(found)["inbox"] if found else None
         if fid != inbox:
             raise InboxReplaced(fid)
+        if to and self.policy.current:
+            # V2-b: checked again against the listing now; a phone that does not read 'to' (or whose record does not
+            # open) is there: no choice - the send is refused, as the PC's dialog says
+            yield from self.devices_of()
+            if not self.reads_to_everywhere():
+                return "no-choice"
         self.world.sending(self, oid, doc, version, content, path, to)
         yield from c.put("objects/%s.tlm" % oid, blob)
         marker = ref.marker_v2(ref.id_bytes(oid), blob, rfc3339(self.now()), rfc3339(self.now() + RETENTION), to) \
@@ -485,7 +533,9 @@ class Pc:
             self.world.spawn(self, "cleanup", self.cleanup_task(phones))
         yield ("local", "before saving the version")
         sha = hashlib.sha256(content.encode()).hexdigest()
-        self.save(lambda st: st["docs"].__setitem__(path, {"doc": doc, "version": version, "sha": sha, "object": oid, "to": to}))
+        tos = list((known or {}).get("tos") or []) + [to or []]
+        self.save(lambda st: st["docs"].__setitem__(path, {"doc": doc, "version": version, "sha": sha, "object": oid, "to": to,
+                                                             "tos": tos[-20:]}))
         self.world.event("pc-sent", pc=self.name, oid=oid, doc=doc, version=version)
         return "sent"
 
@@ -518,6 +568,11 @@ class Pc:
             return
         oid = self.world.new_id()
         to = known.get("to")
+        if self.policy.current:
+            found = yield from self.client().get("tlm-inbox.json")
+            if (json.loads(found)["inbox"] if found else None) != s["inbox"]:
+                raise InboxReplaced(None)
+            to = ref.recall_recipients(known.get("tos") or [to or []]) or None     # V2-c
         plain = ref.compact_json({"v": 1, "cmd": "recall", "doc": known["doc"], "up_to": known["version"], "at": rfc3339(self.now())})
         blob = ref.seal_object("command", ref.id_bytes(s["inbox"]), ref.id_bytes(oid), ref.id_bytes(s["kid"]),
                                bytes.fromhex(s["key"]), self.world.rand(16), self.world.rand(12), plain)

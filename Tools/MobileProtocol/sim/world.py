@@ -203,6 +203,10 @@ class World:
         for pc in cands:
             if pc.saved["inbox"] == cur:
                 return pc
+        if self.policy.current:
+            # an inbox no PC has (a start over that wrote tlm-inbox.json, then failed): the PC is told the folder holds
+            # another inbox and asked to start over; it touches nothing there meanwhile
+            return None
         return cands[0] if cands else None
 
     def pc_of_path(self, path):
@@ -303,16 +307,24 @@ class World:
             oid = rel[8:-5]
             o = self.objects.get(oid)
             if o is not None and o["eligible"] is None:
-                eligible = set()
+                eligible, present = set(), set()
                 for ph in self.current_phones(pc):
-                    if self.record_listed(pc, ph.device) and (not o["to"] or ph.device in o["to"]):
-                        eligible.add(ph.name)
+                    if self.record_listed(pc, ph.device):
+                        present.add(ph.name)
+                        if not o["to"] or ph.device in o["to"]:
+                            eligible.add(ph.name)
                 o["eligible"] = eligible
+                # what the PC could know of when it chose 'to': the phones it listed last (a phone whose record was not
+                # listed to it yet joined, as far as it can tell, after)
+                o["present"] = {ph.name for ph in self.current_phones(pc) if ph.device in pc.last_listed}
         phone = next((p for p in self.phones if p.name == who), None)
         if phone is not None:
             if method == "GET" and rel.startswith("objects/") and rel.endswith(".tlm") and outcome == "200":
                 o = self.objects.get(rel[8:-4])
-                if o is not None and o["to"] and phone.device not in o["to"]:
+                if o is not None and o["to"] and phone.device not in o["to"] \
+                        and not (self.policy.current and not phone.features and phone.name not in (o.get("present") or ())):
+                    # (§4.6, V2-b: an old phone - no "to" in its features - that joined after the object was written takes
+                    # it: documented, the PC no longer offers "to" once it is there)
                     self.violate("I3-not-for-me", "%s (features %s) downloaded %s meant for %s" % (
                         phone.name, phone.features or "none", rel[8:14], ",".join(self.phone_of(d) for d in o["to"])))
             if method == "PUT" and applied and rel.startswith("devices/") and rel.endswith(".json") \
@@ -462,6 +474,8 @@ class World:
         phones = [d for d in pc.last_devices if d["kind"] == "phone"]
         if not phones or any("to" not in (d.get("features") or []) for d in phones) or self.rng.random() < 0.4:
             return None
+        if self.policy.current and not pc.reads_to_everywhere():
+            return None     # V2-a: a listed phone whose record does not open counts as not reading 'to'
         k = self.rng.randint(1, len(phones))
         return ref.normalize_recipients([d["device"] for d in self.rng.sample(phones, k)])
 

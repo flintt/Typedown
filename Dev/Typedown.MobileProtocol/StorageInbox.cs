@@ -9,8 +9,9 @@ namespace Typedown.MobileProtocol;
 /// marker names (a record read again only when that changes).</summary>
 public sealed record StorageDevice(string Device, string Kind, string Name, string Added, IReadOnlySet<string>? Features = null, string? RecordSha = null);
 
-/// <summary>What one clean-up removed (protocol §6.5).</summary>
-public sealed record CleanupResult(int Objects, int Partial, int Acks, int Slots);
+/// <summary>What one clean-up removed (protocol §6.5); <paramref name="Left"/> objects still waiting (for a phone, or
+/// their expiry); <paramref name="NotOurs"/>: the folder holds another inbox now, nothing was touched.</summary>
+public sealed record CleanupResult(int Objects, int Partial, int Acks, int Slots, int Left = 0, bool NotOurs = false);
 
 /// <summary>
 /// An inbox in a folder of the user's WebDAV or S3 (protocol §6): the relay's operations as PhoneReading uses them -
@@ -61,22 +62,26 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
         JsonObject o;
         try { o = CanonicalJson.ParseObject(raw); }
         catch (Exception) { throw new ProtocolRejectedException("tlm-inbox.json is not the protocol's"); }
-        if ((int?)o["v"] != 1) throw new ProtocolRejectedException("inbox file version: update the app");
-        var id = (string?)o["inbox"] ?? throw new ProtocolRejectedException("tlm-inbox.json names no inbox");
+        if (!(o["v"] is JsonValue v && v.TryGetValue<int>(out var version))) throw new ProtocolRejectedException("tlm-inbox.json is not the protocol's");
+        if (version != 1) throw new ProtocolRejectedException("inbox file version: update the app");
+        var id = o["inbox"] is JsonValue i && i.TryGetValue<string>(out var text) ? text : throw new ProtocolRejectedException("tlm-inbox.json names no inbox");
         Ids.FromText(id);
         return id;
     }
 
     /// <summary>
-    /// A new inbox in the folder (the first one, or a start over): whatever an earlier inbox left there - objects, devices,
-    /// acks, pairing slots - deleted, then tlm-inbox.json written with the new id.
+    /// A new inbox in the folder (the first one, or a start over): tlm-inbox.json written with the new id FIRST, then
+    /// whatever an earlier inbox left there - objects, devices, acks, pairing slots - deleted. In that order a start over
+    /// cut off half way (a 503, the PC closed) still tells the phones "started over, pair again" (another inbox id), not
+    /// "removed" (their records gone under the same id) - the own-storage simulation's B5; and the old inbox's PC, which
+    /// checks the id before it cleans up, leaves the folder alone from the first request on.
     /// </summary>
     public static async Task<StorageInbox> Create(StorageClient storage, string inbox, DateTimeOffset now, CancellationToken ct = default)
     {
         await storage.EnsureFolder("", ct);
+        await storage.Put(InboxFile, CanonicalJson.Serialize(new JsonObject { ["v"] = 1, ["inbox"] = inbox, ["created"] = PackageWriter.Time(now) }), ct);
         foreach (var folder in new[] { "objects/", "devices/", "acks/", "pair/" })
             await storage.DeleteFolder(folder, ct);
-        await storage.Put(InboxFile, CanonicalJson.Serialize(new JsonObject { ["v"] = 1, ["inbox"] = inbox, ["created"] = PackageWriter.Time(now) }), ct);
         return new StorageInbox(storage, inbox);
     }
 
@@ -121,8 +126,10 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
     /// out. <paramref name="known"/>: what an earlier look read, by device - a record whose marker names the same SHA-256
     /// is not downloaded again (a request less a device, protocol §6.5 "requests are few").
     /// </summary>
+    /// <param name="unreadable">Filled with the listed devices whose record does not open or check now (being rewritten,
+    /// another key, cut off): still devices of the inbox - the PC waits for them (§6.4) - only not shown by their records.</param>
     public async Task<IReadOnlyList<StorageDevice>> Devices(Func<byte[], byte[]?> keyFor, CancellationToken ct = default,
-        IReadOnlyDictionary<string, StorageDevice>? known = null)
+        IReadOnlyDictionary<string, StorageDevice>? known = null, ICollection<string>? unreadable = null)
     {
         var list = new List<StorageDevice>();
         foreach (var id in await DeviceIds(ct))
@@ -130,7 +137,7 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
             try
             {
                 var marker = await Storage.Get(DeviceMarkerPath(id), ct);
-                if (marker == null) continue;
+                if (marker == null) { unreadable?.Add(id); continue; }
                 var sha = TryParse(marker)?["sha256"] is System.Text.Json.Nodes.JsonValue v && v.TryGetValue<string>(out var text) ? text : null;
                 if (sha != null && known != null && known.TryGetValue(id, out var before) && before.RecordSha == sha)
                 {
@@ -138,12 +145,12 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
                     continue;
                 }
                 var blob = await Storage.Get(DevicePath(id), ct);
-                if (blob == null) continue;
+                if (blob == null) { unreadable?.Add(id); continue; }
                 ReadyMarker.Check(marker, Ids.FromText(id), blob);
                 var r = DeviceRecord.Read(blob, keyFor, Ids.FromText(Id), id);
                 list.Add(new StorageDevice(id, r.Kind, r.Name, r.Added, r.Features, sha));
             }
-            catch (ProtocolRejectedException) { }
+            catch (ProtocolRejectedException) { unreadable?.Add(id); }
         }
         return list;
     }
@@ -182,23 +189,31 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
     }
 
     /// <summary>
-    /// The PC's clean-up after a send (protocol §6.5): objects every phone acknowledged (those for some phones only: every
-    /// one of them still here, or none of them left, §4.6) or past their expiry, content left
-    /// without a marker for a day, acks of objects or devices no longer there, pairing slots older than 10 minutes (but
-    /// <paramref name="keepSlots"/>, this PC's own under way). A failure of one deletion is left for the next time.
+    /// The PC's clean-up (protocol §6.5: after a send, when the Phone reading dialog opens, a minute after the app starts
+    /// and every 30 minutes while objects wait): first tlm-inbox.json checked - a folder that holds another inbox now is
+    /// not touched (NotOurs). Then objects every phone waited for acknowledged (<paramref name="phones"/>: every listed
+    /// device but this PC's own, its record readable or not; those for some phones only: every one of them still here, or
+    /// none of them left, §4.6) or past their expiry (a marker that does not parse: its file's time + 30 days), content
+    /// left without a marker for a day (its marker looked for first: a send that stalled between the two), acks of objects
+    /// or devices no longer there, pairing slots older than 10 minutes (but <paramref name="keepSlots"/>, this PC's own
+    /// under way). With no phone at all only the expired and the leftovers go. A failure of one deletion is left for the
+    /// next time.
     /// </summary>
     public async Task<CleanupResult> Cleanup(IReadOnlyCollection<string> phones, DateTimeOffset now, IReadOnlyCollection<string>? keepSlots = null,
         CancellationToken ct = default)
     {
+        if (await ReadId(Storage, ct) != Id) return new CleanupResult(0, 0, 0, 0, NotOurs: true);
         int objects = 0, partial = 0, ackCount = 0, slots = 0;
         var entries = await Storage.List("objects/", ct);
         var markers = new HashSet<string>();
+        var markerEntries = new Dictionary<string, StorageEntry>();
         var contents = new Dictionary<string, StorageEntry>();
         foreach (var e in entries)
         {
             var m = FileName().Match(e.Name);
             if (!m.Success) continue;
-            if (m.Groups[2].Value == "json") markers.Add(m.Groups[1].Value); else contents[m.Groups[1].Value] = e;
+            if (m.Groups[2].Value == "json") { markers.Add(m.Groups[1].Value); markerEntries[m.Groups[1].Value] = e; }
+            else contents[m.Groups[1].Value] = e;
         }
         var acks = await Acks(ct);
         var devices = await DeviceIds(ct);
@@ -218,6 +233,9 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
                 var expires = parsed?["expires"] is System.Text.Json.Nodes.JsonValue e && e.TryGetValue<string>(out var et) ? et : null;
                 done = done || expires != null && DateTimeOffset.TryParse(expires, System.Globalization.CultureInfo.InvariantCulture,
                     System.Globalization.DateTimeStyles.AssumeUniversal, out var until) && until < now;
+                // A marker that does not parse (cut off on a server that keeps partial files) never says when it expires:
+                // its file's time and the PC's retention instead (G3).
+                if (!done && marker != null && parsed == null && markerEntries[id].Modified is { } written && written + Retention < now) done = true;
             }
             if (done && await Try(async () => { await DeleteObject(id, by ?? [], ct); return true; }))
             {
@@ -227,8 +245,14 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
             }
         }
         foreach (var (id, e) in contents)
-            if (!markers.Contains(id) && e.Modified is { } t && now - t > PartialAge && await Try(async () => { await Storage.Delete(ObjectPath(id), ct); return true; }))
-                partial++;
+        {
+            if (markers.Contains(id) || e.Modified is not { } t || now - t <= PartialAge) continue;
+            // Its marker may be there and not listed yet (a send that stalled a day between the two, a listing that lags):
+            // looked for first, so a ready object's content is never taken for half written (G5).
+            try { if (await Storage.Get(MarkerPath(id), ct) != null) continue; }
+            catch (StorageException) { continue; }
+            if (await Try(async () => { await Storage.Delete(ObjectPath(id), ct); return true; })) partial++;
+        }
         var present = markers.Union(contents.Keys).ToHashSet();
         foreach (var (obj, by) in acks)
             foreach (var d in by)
@@ -242,7 +266,7 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
             if ((newest == null || now - newest > SlotAge) && await Try(async () => { await Storage.DeleteFolder($"pair/{slot.Name}/", ct); return true; }))
                 slots++;
         }
-        return new CleanupResult(objects, partial, ackCount, slots);
+        return new CleanupResult(objects, partial, ackCount, slots, markers.Count - objects);
     }
 
     static JsonObject? TryParse(byte[] raw)

@@ -14,8 +14,11 @@ namespace Typedown.MobileProtocolTests.OwnStorageSim;
 /// with lag, faults and crashes, with phones that pull, acknowledge, rename (rewriting their record) and crash. The
 /// invariants are checked as deletions happen and at quiescence.
 ///
-/// Known gaps and bugs found are kept as tests that fail on today's code; they are skipped (Inconclusive) unless
-/// SIM_KNOWN=1, so the suite stays green until each is decided. SIM_SEEDS sets the random runs' seeds (default 150).
+/// The PC's gaps and bugs it found (G1, B1, B2, B5, B6, G3, G4, G5: docs/testing/own-storage-simulation.md §4) are
+/// fixed (2026-12-05, branch feat/proto-v2-pc): their tests are plain tests now, and the PC below is the fixed code's
+/// order (Policy.Today; Policy.Old keeps the former order for comparison). What is left known is the phone's (P2: a cut
+/// off marker refused for good), skipped (Inconclusive) unless SIM_KNOWN=1. SIM_SEEDS sets the random runs' seeds
+/// (default 150).
 /// </summary>
 [TestClass]
 public sealed class OwnStorageSimTests
@@ -29,11 +32,16 @@ public sealed class OwnStorageSimTests
     }
 
     // ------------------------------------------------------------------------------------------------ the policy
-    /// <summary>What the PC does: today's code (all false) or with one change, to see what each change fixes.</summary>
-    public sealed record Policy(bool CleanupOnOpen = false, bool PhonesFromListing = false, bool VersionFirst = false, bool CleanupWithoutPhones = false)
+    /// <summary>What the PC does: the code as it is now (Today: clean-up also when the dialog opens and at the start, with
+    /// no phone too; the phones waited for from the listing; the version saved before the upload; the documents' ids kept
+    /// over a start over), or the order before the fixes (Old; the fixes inside StorageInbox - B5, B6, G3, G5 - apply to
+    /// both).</summary>
+    public sealed record Policy(bool CleanupOnOpen = false, bool PhonesFromListing = false, bool VersionFirst = false, bool CleanupWithoutPhones = false,
+        bool KeepDocs = false)
     {
-        public static readonly Policy Today = new();
-        public static readonly Policy Fixed = new(true, true, true, true);
+        public static readonly Policy Old = new();
+        public static readonly Policy Today = new(true, true, true, true, true);
+        public static readonly Policy Fixed = Today;
     }
 
     sealed class PcCrash : Exception;
@@ -52,6 +60,9 @@ public sealed class OwnStorageSimTests
         public readonly Dictionary<string, Sent> Objects = [];
         public readonly Dictionary<(string Inbox, string Doc, int Version), string> Versions = [];
         public double CrashRate = 0.01, InterleaveRate = 0.15;
+        /// <summary>The phone as it will be (P2 fixed: a marker that does not parse is skipped and tried again, as one not
+        /// there); false: Typeleaf Markdown 0.9.19, which refuses and acknowledges it.</summary>
+        public bool PhoneP2Fixed = true;
         bool inHook;
         public int Steps;
 
@@ -173,6 +184,9 @@ public sealed class OwnStorageSimTests
             foreach (var pc in Pcs)
             {
                 if (pc.State == null) continue;
+                // A start over cut off after its tlm-inbox.json (written first, B5): the folder holds an inbox this PC
+                // does not have - it says so (Start over again) and touches nothing there meanwhile.
+                if (Account.Files.TryGetValue(pc.Root + StorageInbox.InboxFile, out var id) && !System.Text.Encoding.UTF8.GetString(id.Data).Contains(pc.State.Inbox)) continue;
                 var files = Account.Files.Keys.Where(k => k.StartsWith(pc.Root, StringComparison.Ordinal)).Select(k => k[pc.Root.Length..]).ToHashSet();
                 var devices = files.Where(f => f.StartsWith("devices/") && f.EndsWith(".json")).Select(f => f[8..^5]).Where(d => d != pc.State.Pc).ToHashSet();
                 foreach (var m in files.Where(f => f.StartsWith("objects/") && f.EndsWith(".json")))
@@ -259,7 +273,9 @@ public sealed class OwnStorageSimTests
             var key = new byte[32];
             w.Rng.NextBytes(key);
             await new StorageInbox(store, inbox).WriteDevice(pc, "pc", Name, kid, key, Now);
-            State = new PcState(inbox, pc, kid, key);
+            // CarriedDocs: the documents' ids and versions go on in the new inbox (G4), their objects stay with the old one.
+            var docs = w.Policy.KeepDocs && State != null ? State.Docs.ToDictionary(d => d.Key, d => (d.Value.Doc, d.Value.Version, (string?)null)) : [];
+            State = new PcState(inbox, pc, kid, key) { Docs = docs };
         }
 
         /// <summary>DevicesOf + NotePhones (the 'removed on the phone' notice, checked against the truth).</summary>
@@ -298,6 +314,11 @@ public sealed class OwnStorageSimTests
                 Reason = "no-phone";
                 try { await store.DeleteObject(oid, []); } catch (StorageException) { }
                 NoPhone();
+                if (w.Policy.CleanupWithoutPhones)
+                {
+                    Reason = "cleanup";
+                    try { await store.Cleanup(phones, Now, []); } catch (StorageException) { }
+                }
                 return;
             }
             if (known.Object is { } previous && previous != oid)
@@ -350,6 +371,8 @@ public sealed class OwnStorageSimTests
         Dictionary<string, DateTimeOffset> devicesListed = [];
 
         public bool Stopped(string inbox) => gone.ContainsKey(inbox) || gone.ContainsKey(inbox + "/restarted");
+        /// <summary>Took itself for removed by the PC (its record gone twice a minute apart), not for an inbox started over.</summary>
+        public bool Removed(string inbox) => gone.ContainsKey(inbox);
         public bool Got(Sent o) => highest.TryGetValue(o.Doc, out var v) && v >= o.Version;
         string Print(string kid) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(kid + "\n" + Display + "\nto")));
         StorageInbox Of(string inbox) => new(new SimStorage(w.Account, Vault[inbox].Root, Name), inbox);
@@ -419,7 +442,11 @@ public sealed class OwnStorageSimTests
                         if (marker == null) continue;
                         JsonObject? m = null;
                         try { m = JsonNode.Parse(marker) as JsonObject; } catch (Exception) { }
-                        if (m == null) { seen.Add(oid); await store.Ack(oid, Device, now); Refused(inbox, oid); continue; } // Kotlin: "bad marker" is REFUSED
+                        if (m == null)
+                        {
+                            if (w.PhoneP2Fixed) continue; // as a marker not there yet: next time
+                            seen.Add(oid); await store.Ack(oid, Device, now); Refused(inbox, oid); continue; // 0.9.19: "bad marker" is REFUSED (P2)
+                        }
                         var blob = await store.Storage.Get(StorageInbox.ObjectPath(oid));
                         if (blob == null) continue;
                         try { ReadyMarker.Check(marker, Ids.FromText(oid), blob); } catch (ProtocolRejectedException) { continue; } // MARKER: next time
@@ -472,17 +499,17 @@ public sealed class OwnStorageSimTests
     static string Report(World w) => string.Join("\n", w.Violations.Distinct().Take(20)) + "\n--- trace\n" + string.Join("\n", w.Trace.TakeLast(60));
 
     // --------------------------------------------------------------------------------- the random interleavings
-    /// <summary>The codes today's PC is known to fail (docs/testing/own-storage-simulation.md, findings G1, B1, B2, P2).</summary>
-    static readonly HashSet<string> KnownToday = ["I2-acked-object-stays", "I2-expired-stays", "I1-early-delete", "I10-false-phone-gone", "I11-false-no-phone",
+    /// <summary>The codes the PC before the fixes failed (docs/testing/own-storage-simulation.md: G1, B1, B2, B6, G3).</summary>
+    static readonly HashSet<string> KnownOld = ["I2-acked-object-stays", "I2-expired-stays", "I1-early-delete", "I10-false-phone-gone", "I11-false-no-phone",
         "I3-version-reused", "I4-stale-content", "I4-lost", "I3-ack-unkept", "I4-not-delivered", "I12-unreadable-file-breaks-pc"];
-    static readonly HashSet<string> KnownFixed = ["I3-ack-unkept", "I4-not-delivered", "I4-lost", "I12-unreadable-file-breaks-pc", "I2-expired-stays"];
 
-    static async Task<Dictionary<string, (int Count, int Seed)>> Sweep(Policy policy, int pcs, int phones)
+    static async Task<Dictionary<string, (int Count, int Seed)>> Sweep(Policy policy, int pcs, int phones, bool phoneP2Fixed = true)
     {
         var found = new Dictionary<string, (int Count, int Seed)>();
         for (var seed = 0; seed < Seeds; seed++)
         {
             var w = await NewWorld(seed, policy, phones, pcs);
+            w.PhoneP2Fixed = phoneP2Fixed;
             for (var i = 0; i < 150; i++) await w.Step();
             await w.Quiesce();
             w.Account.Now += TimeSpan.FromDays(31);
@@ -491,78 +518,81 @@ public sealed class OwnStorageSimTests
             foreach (var code in w.Violations.Select(v => v[..v.IndexOf(':')]).Distinct())
                 found[code] = found.TryGetValue(code, out var f) ? (f.Count + 1, f.Seed) : (1, seed);
         }
-        Console.WriteLine($"own-storage simulation ({policy}, {pcs} PC, {phones} phones): {Seeds} seeds x 150 steps: " +
-            string.Join(", ", found.OrderBy(f => f.Key).Select(f => $"{f.Key} {f.Value.Count} (first seed {f.Value.Seed})")));
+        Console.WriteLine($"own-storage simulation ({policy}, phone P2 {(phoneP2Fixed ? "fixed" : "as 0.9.19")}, {pcs} PC, {phones} phones): {Seeds} seeds x 150 steps: " +
+            (found.Count == 0 ? "no violation" : string.Join(", ", found.OrderBy(f => f.Key).Select(f => $"{f.Key} {f.Value.Count} (first seed {f.Value.Seed})"))));
         return found;
     }
 
+    /// <summary>The PC as it is now, with the phone as it will be: no invariant broken in any seed.</summary>
     [TestMethod]
-    public async Task RandomInterleavings_TodaysPc_FailOnlyTheKnownWays()
+    public async Task RandomInterleavings_ThePc_KeepsTheInvariants()
     {
         foreach (var (pcs, phones) in new[] { (1, 3), (2, 2) })
         {
             var found = await Sweep(Policy.Today, pcs, phones);
-            CollectionAssert.IsSubsetOf(found.Keys.ToList(), KnownToday.ToList(), "a new way to fail: " + string.Join(", ", found.Keys.Except(KnownToday)));
+            Assert.AreEqual(0, found.Count, "broken: " + string.Join(", ", found.Select(f => $"{f.Key} (seed {f.Value.Seed}, SIM_TRACE_SEED shows it)")));
         }
     }
 
+    /// <summary>The PC as it is now with today's phone (0.9.19): only the phone's P2 codes (a cut-off marker refused and
+    /// acknowledged: the document never shown, then deleted as acknowledged).</summary>
     [TestMethod]
-    public async Task RandomInterleavings_WithTheFixes_KeepTheInvariants()
+    public async Task RandomInterleavings_WithTodaysPhone_FailOnlyThePhonesWay()
     {
-        foreach (var (pcs, phones) in new[] { (1, 3), (2, 2) })
-        {
-            var found = await Sweep(Policy.Fixed, pcs, phones);
-            CollectionAssert.IsSubsetOf(found.Keys.ToList(), KnownFixed.ToList(), "with the fixes: " + string.Join(", ", found.Keys.Except(KnownFixed)));
-        }
+        HashSet<string> phones2 = ["I3-ack-unkept", "I4-lost", "I4-not-delivered"];
+        var found = await Sweep(Policy.Today, 1, 3, phoneP2Fixed: false);
+        CollectionAssert.IsSubsetOf(found.Keys.ToList(), phones2.ToList(), "a PC failure: " + string.Join(", ", found.Keys.Except(phones2)));
     }
 
-    // ------------------------------------------------------------------------------- the known gaps and bugs
+    /// <summary>The former order, for comparison (what the fixes in PhoneReading changed): fails only the known ways.</summary>
+    [TestMethod]
+    public async Task RandomInterleavings_TheFormerPc_FailedOnlyTheKnownWays()
+    {
+        var found = await Sweep(Policy.Old, 1, 3, phoneP2Fixed: false);
+        CollectionAssert.IsSubsetOf(found.Keys.ToList(), KnownOld.ToList(), "a new way to fail: " + string.Join(", ", found.Keys.Except(KnownOld)));
+    }
+
+    // ---------------------------------------------------------------------------- the gaps and bugs found, fixed
     /// <summary>G1 (the gap that prompted this suite, Jianguoyun 2026-12-05): two phones acknowledged a document, the PC
-    /// sends nothing more - the files stay for good, as the clean-up runs only after a send (§6.5).</summary>
+    /// sends nothing more - the dialog opening (or the app's start, its 30-minute repeat) cleans up now (§6.5).</summary>
     [TestMethod]
-    public async Task KnownGap_TwoPhonesAcknowledged_NothingElseSent_TheFilesStay()
+    public async Task TwoPhonesAcknowledged_NothingElseSent_TheDialogCleansUp()
     {
-        Known("gap G1");
         var w = await NewWorld(1, Policy.Today, phones: 2);
         w.CrashRate = w.InterleaveRate = 0;
         var pc = w.Pcs[0];
         await pc.Run("send", () => pc.Send("a.md", "hello"));
         foreach (var ph in w.Phones) ph.PullQuietly();
-        await pc.Run("open", pc.Open); // the dialog opened, the app restarted: no clean-up today
+        await pc.Run("open", pc.Open);
+        Assert.IsFalse(w.Account.Files.Keys.Any(k => k.Contains("/objects/") || k.Contains("/acks/")), "gone at the dialog's opening: " + string.Join(", ", w.Account.Files.Keys));
         await w.Quiesce();
         Assert.IsFalse(w.Has("I2-acked-object-stays"), Report(w));
     }
 
     /// <summary>B1: a phone rewriting its device record (a rename, an app update's features, §4.5) is between its two
-    /// PUTs - or the second one failed (a 503) - when the PC lists the devices: the record does not check against its
-    /// marker, Devices() leaves the phone out, and the clean-up deletes what the other phone acknowledged though this
-    /// one never had it (§6.4 "every current phone"; §6.1 says to treat such a record as absent).</summary>
+    /// PUTs - or the second one failed (a 503) - when the PC lists the devices: it is still a listed device, so the PC
+    /// waits for it (§6.4: every listed device but the PC's own) and does not say it was removed.</summary>
     [TestMethod]
-    public async Task KnownBug_APhoneRewritingItsRecord_IsLeftOut_AndLosesTheDocument()
+    public async Task APhoneRewritingItsRecord_IsStillWaitedFor()
     {
-        Known("bug B1");
         var w = await NewWorld(2, Policy.Today, phones: 2);
         w.CrashRate = w.InterleaveRate = 0;
         var pc = w.Pcs[0];
         var (a, b) = (w.Phones[0], w.Phones[1]);
         await pc.Run("send", () => pc.Send("a.md", "one"));
         a.PullQuietly();
-        // b renames: its new record's content is written, its marker's PUT refused (503) - the next pull would redo it
         b.Display = "renamed";
         w.Account.Scheduled.Add(((who, method, path) => who == b.Name && method == "PUT" && path.EndsWith(b.Device + ".json"), SimAccount.Fault.Busy));
         b.PullQuietly();
-        await pc.Run("send", () => pc.Send("b.md", "two")); // the clean-up after it: b is not a phone now
+        await pc.Run("send", () => pc.Send("b.md", "two"));
         Assert.IsFalse(w.Has("I1-early-delete") || w.Has("I10-false-phone-gone"), Report(w));
     }
 
-    /// <summary>B2: the send fails after the upload (a 503 listing the devices, the app closed) - the document's version
-    /// is saved only after it. The next send of the file reuses the number with other content: a phone that had the
-    /// first takes the second for a duplicate (§4.4 4) and keeps the old text; a first send repeated gets a new doc id,
-    /// shown twice.</summary>
+    /// <summary>B2: the send fails after the upload (a 503 listing the devices, the app closed): the version was saved
+    /// before it, so the next send of the file takes the next number.</summary>
     [TestMethod]
-    public async Task KnownBug_AFailureAfterTheUpload_ReusesTheVersion()
+    public async Task AFailureAfterTheUpload_DoesNotReuseTheVersion()
     {
-        Known("bug B2");
         var w = await NewWorld(3, Policy.Today, phones: 1);
         w.CrashRate = w.InterleaveRate = 0;
         var pc = w.Pcs[0];
@@ -578,13 +608,11 @@ public sealed class OwnStorageSimTests
         Assert.IsFalse(w.Has("I3-version-reused") || w.Has("I4-stale-content"), Report(w));
     }
 
-    /// <summary>B5: a start over cut off half way (StorageInbox.Create deletes objects/, devices/, acks/, pair/ first and
-    /// writes tlm-inbox.json last): the phones find their records gone with the same inbox id and take themselves for
-    /// removed, not for "started over"; the PC still uses the old inbox, its documents gone.</summary>
+    /// <summary>B5: a start over cut off half way: tlm-inbox.json is written first now, so the phones are told "started
+    /// over" (pair again), never "removed".</summary>
     [TestMethod]
-    public async Task KnownBug_AStartOverCutOffHalfWay_TellsThePhonesTheyWereRemoved()
+    public async Task AStartOverCutOffHalfWay_TellsThePhonesItStartedOver()
     {
-        Known("bug B5");
         var w = await NewWorld(4, Policy.Today, phones: 1);
         w.CrashRate = w.InterleaveRate = 0;
         var pc = w.Pcs[0];
@@ -596,23 +624,81 @@ public sealed class OwnStorageSimTests
         ph.PullQuietly();
         w.Account.Now += TimeSpan.FromMinutes(2);
         ph.PullQuietly();
-        Assert.IsFalse(ph.Stopped(old), "the phone took itself for removed by the PC, which removed nobody");
+        Assert.IsTrue(ph.Stopped(old), "the phone stops on the old inbox");
+        Assert.IsFalse(ph.Removed(old), "told it was started over, not that it was removed");
+        // The old PC's clean-up leaves the folder alone: it is another inbox's now.
+        var files = string.Join(",", w.Account.Files.Keys.OrderBy(k => k));
+        await pc.Run("open", pc.Open);
+        Assert.AreEqual(files, string.Join(",", w.Account.Files.Keys.OrderBy(k => k)), "the PC of the old inbox touched the folder");
     }
 
-    /// <summary>G3: a ready marker that does not parse (a PUT cut off on a server that keeps partial files) never
-    /// expires - Cleanup cannot read its 'expires' - and the phones refuse and acknowledge it for good (Kotlin
-    /// readMarker: REFUSED), so the document is never shown.</summary>
+    /// <summary>G3: a ready marker that does not parse (a PUT cut off on a server that keeps partial files) goes at its
+    /// file's time + 30 days; the phone as it will be skips it until then (P2), never acknowledging it.</summary>
     [TestMethod]
-    public async Task KnownGap_ATruncatedMarker_IsRefusedForGood_AndNeverExpires()
+    public async Task ATruncatedMarker_ExpiresByItsFileTime()
     {
-        Known("gap G3 / phone bug P2");
-        var w = await NewWorld(5, Policy.Fixed, phones: 1);
+        var w = await NewWorld(5, Policy.Today, phones: 1);
         w.CrashRate = w.InterleaveRate = 0;
         var pc = w.Pcs[0];
         w.Account.Scheduled.Add(((who, method, path) => who == pc.Name && method == "PUT" && path.Contains("/objects/") && path.EndsWith(".json"), SimAccount.Fault.Partial));
         await pc.Run("send", () => pc.Send("a.md", "one"));
         w.Phones[0].PullQuietly();
         Assert.IsFalse(w.Has("I3-ack-unkept"), Report(w));
+        await pc.Run("open", pc.Open);
+        Assert.IsTrue(w.Account.Files.Keys.Any(k => k.Contains("/objects/") && k.EndsWith(".json")), "kept until it expires");
+        w.Account.Now += TimeSpan.FromDays(31);
+        await pc.Run("open", pc.Open);
+        Assert.IsFalse(w.Account.Files.Keys.Any(k => k.Contains("/objects/")), "gone after 30 days: " + string.Join(", ", w.Account.Files.Keys));
+    }
+
+    /// <summary>P2 (the phone's, being fixed there): Typeleaf Markdown 0.9.19 refuses a cut-off marker and acknowledges
+    /// it, so the document is never shown.</summary>
+    [TestMethod]
+    public async Task KnownPhoneBug_ATruncatedMarker_IsRefusedForGood()
+    {
+        Known("phone bug P2");
+        var w = await NewWorld(5, Policy.Today, phones: 1);
+        w.PhoneP2Fixed = false;
+        w.CrashRate = w.InterleaveRate = 0;
+        var pc = w.Pcs[0];
+        w.Account.Scheduled.Add(((who, method, path) => who == pc.Name && method == "PUT" && path.Contains("/objects/") && path.EndsWith(".json"), SimAccount.Fault.Partial));
+        await pc.Run("send", () => pc.Send("a.md", "one"));
+        w.Phones[0].PullQuietly();
+        Assert.IsFalse(w.Has("I3-ack-unkept"), Report(w));
+    }
+
+    /// <summary>G5: content whose marker is there but not listed yet (a send that stalled a day between the two, listing
+    /// lag) is not taken for half written.</summary>
+    [TestMethod]
+    public async Task ContentWhoseMarkerIsNotListedYet_IsNotTakenForHalfWritten()
+    {
+        var w = await NewWorld(9, Policy.Today, phones: 1);
+        w.CrashRate = w.InterleaveRate = 0;
+        var pc = w.Pcs[0];
+        w.Account.ListLag = TimeSpan.FromDays(2);
+        await pc.Run("send", () => pc.Send("a.md", "one"));
+        var tlm = w.Account.Files.Keys.Single(k => k.Contains("/objects/") && k.EndsWith(".tlm"));
+        w.Account.Now += TimeSpan.FromDays(1.5);
+        foreach (var key in w.Account.Files.Keys.Where(k => k == tlm).ToList()) w.Account.Files[key].ListedFrom = w.Account.Now - TimeSpan.FromDays(1.5);
+        await pc.Run("open", pc.Open);
+        Assert.IsTrue(w.Account.Files.ContainsKey(tlm), "the content of a ready object was deleted as half written");
+    }
+
+    /// <summary>G4: after a start over the documents' ids and versions go on, so a phone paired again takes the next
+    /// version as the same document.</summary>
+    [TestMethod]
+    public async Task AStartOver_KeepsTheDocumentsIdsAndVersions()
+    {
+        var w = await NewWorld(10, Policy.Today, phones: 1);
+        w.CrashRate = w.InterleaveRate = 0;
+        var pc = w.Pcs[0];
+        await pc.Run("send", () => pc.Send("a.md", "one"));
+        var before = pc.State!.Docs["a.md"];
+        await pc.Run("start over", pc.Setup);
+        var after = pc.State!.Docs["a.md"];
+        Assert.AreEqual(before.Doc, after.Doc);
+        Assert.AreEqual(before.Version, after.Version);
+        Assert.IsNull(after.Object, "its object stays with the old inbox");
     }
 
     // ------------------------------------------------------------------------------------------ what holds today

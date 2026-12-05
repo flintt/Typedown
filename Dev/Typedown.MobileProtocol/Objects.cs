@@ -91,9 +91,10 @@ public static class ReadyMarker
     public static void Check(byte[] marker, byte[] objectId, byte[] blob)
     {
         var m = CanonicalJson.ParseObject(marker);
-        if ((int?)m["v"] != 1) throw new ProtocolRejectedException("marker version: update the app");
-        if ((string?)m["id"] != Ids.ToText(objectId) || (long?)m["size"] != blob.Length
-            || (string?)m["sha256"] != Convert.ToHexStringLower(SHA256.HashData(blob)))
+        if (!(m["v"] is JsonValue v && v.TryGetValue<int>(out var version)) || version != 1) throw new ProtocolRejectedException("marker version: update the app");
+        static string? Text(JsonNode? n) => n is JsonValue x && x.TryGetValue<string>(out var t) ? t : null;
+        if (Text(m["id"]) != Ids.ToText(objectId) || !(m["size"] is JsonValue sv && sv.TryGetValue<long>(out var size) && size == blob.Length)
+            || Text(m["sha256"]) != Convert.ToHexStringLower(SHA256.HashData(blob)))
             throw new ProtocolRejectedException("object does not match its marker");
     }
 }
