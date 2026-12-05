@@ -44,6 +44,24 @@ namespace Typedown.ReliabilityTests
             Assert.AreEqual("new\n", await File.ReadAllTextAsync(path));
         }
 
+        // A temp whose file is not there may be the only copy of the last save (one cut off between the system's replace's
+        // two renames: the file aside as "~RF", the new content in the temp): a week old or not, the cleanup leaves it.
+        [TestMethod]
+        public async Task AnOldTempWhoseFileIsNotThereStays()
+        {
+            using var directory = new TestDirectory();
+            var path = directory.File("document.md");
+            var only = directory.File(".document.md.0123456789abcdef.tmp");
+            await File.WriteAllTextAsync(only, "the last save\n");
+            File.SetLastWriteTimeUtc(only, DateTime.UtcNow.AddDays(-8));
+
+            await SafeFile.WriteAllTextAtomicAsync(path, "new\n");
+
+            Assert.IsTrue(File.Exists(only), "the temp of a file that was not there is not cleaned away");
+            Assert.AreEqual("the last save\n", await File.ReadAllTextAsync(only));
+            Assert.AreEqual("new\n", await File.ReadAllTextAsync(path));
+        }
+
         // The typography designer, version history and writing statistics wait for the write on the window's thread
         // (GetResult). A write completing later must not need that thread to go on: the window hung for good when it did
         // (the user's x280, 2026-11-05). Here a thread whose context runs nothing it is handed while it waits, as a
