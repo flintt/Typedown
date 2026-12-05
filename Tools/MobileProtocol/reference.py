@@ -562,8 +562,18 @@ def marker_v2(object_id: bytes, blob: bytes, created: str, expires: str, to=None
 
 
 def for_me(marker: dict, device_text: str) -> bool:
-    """A reader takes an object only if it has no 'to' or 'to' names it (own storage: the phone; relay: the server)."""
-    to = marker.get("to")
+    """A reader takes an object only if it has no 'to' or 'to' names it (own storage: the phone; relay: the server).
+    A 'to' that is not a list of canonical id strings makes the marker invalid: not for anyone (§4.6, 2026-12-05)."""
+    if "to" not in marker or marker["to"] is None:
+        return True
+    to = marker["to"]
+    if not isinstance(to, list) or not all(isinstance(x, str) for x in to):
+        return False
+    try:
+        for x in to:
+            id_bytes(x)
+    except Exception:
+        return False
     return not to or device_text in to
 
 

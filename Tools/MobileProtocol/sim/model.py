@@ -744,7 +744,9 @@ class Phone:
         try:
             m = json.loads(raw)
         except Exception:
-            raise Rejected("REFUSED", "marker not JSON")
+            return None                 # 0.9.19 fixed (P2): a marker cut off is as one not there yet - next time
+        if not isinstance(m, dict):
+            return None
         if m.get("id") != oid:
             raise Rejected("REFUSED", "marker of another object")
         if "to" in self.features and not ref.for_me(m, self.device):
@@ -792,19 +794,30 @@ class Phone:
         if listed_at is not None and self.mono() - listed_at < 60:
             return (yield from self.rename_if_needed(c, inbox))
         self.devices_listed[inbox] = self.mono()
-        if not (yield from self.registered(c)):
-            now = self.wall()
-            since = self.gone.get(mk, 0)
-            if since == 0 or now < since:
-                self.gone[mk] = now
-            elif now - since >= 60:
-                self.gone.pop(mk, None)
-                self.gone[inbox] = True
-                self.world.event("phone-removed-seen", phone=self.name, inbox=inbox)
-                return False
-            return True
-        self.gone.pop(mk, None)
+        # 0.9.19 fixed (OwnInbox.stillHere, P1/P3): listed and not missing -> here; otherwise its own marker asked for
+        # (read after write, not the listing): there -> here, absent -> the missing timer
+        if (yield from self.registered(c)) and mk not in self.gone:
+            return (yield from self.rename_if_needed(c, inbox))
+        if not (yield from self.still_here(c, inbox)):
+            return mk in self.gone
         return (yield from self.rename_if_needed(c, inbox))
+
+    def still_here(self, c, inbox):
+        """GET devices/<own>.json: there -> the missing timer cleared, True; absent -> the timer started (or removed when
+        it has run 60 s), False."""
+        mk = inbox + "/missing"
+        if (yield from c.get("devices/%s.json" % self.device)) is not None:
+            self.gone.pop(mk, None)
+            return True
+        now = self.wall()
+        since = self.gone.get(mk, 0)
+        if since == 0 or now < since:
+            self.gone[mk] = now
+        elif now - since >= 60:
+            self.gone.pop(mk, None)
+            self.gone[inbox] = True
+            self.world.event("phone-removed-seen", phone=self.name, inbox=inbox)
+        return False
 
     def rename_if_needed(self, c, inbox):
         if (inbox + "/missing") in self.gone:
@@ -812,6 +825,10 @@ class Phone:
         kid = list(self.vault[inbox]["kid"])[-1]
         p = self.print_for(kid)
         if self.records.get(inbox) != p:
+            # 0.9.19 fixed (P1): its record still there before it is written again - a phone the PC removed does not
+            # register itself back
+            if not (yield from self.still_here(c, inbox)):
+                return inbox not in self.gone
             yield from self.register(c, inbox, kid, bytes.fromhex(self.vault[inbox]["kid"][kid]))
             self.records[inbox] = p
         return True
