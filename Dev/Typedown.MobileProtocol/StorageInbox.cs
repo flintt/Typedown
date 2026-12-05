@@ -195,12 +195,16 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
     /// The phones this PC removed whose records are back in devices/ (a phone that rewrote its record - a rename - just
     /// as it was removed: its GET found it still there, its PUT came after the removal; protocol §6.3, 2026-12-05):
     /// removed again, so the phone finds itself missing and stops. Not while a QR code or pairing code is up - the same
-    /// phone may be joining again then (the caller takes it off its list once it has). Returns the ids removed again.
+    /// phone may be joining again then (the caller takes it off its list once it has) - and only while the folder's
+    /// tlm-inbox.json still names this inbox. Returns the ids removed again.
     /// </summary>
     public async Task<IReadOnlyList<string>> RemoveAgain(IReadOnlyCollection<string> removed, IEnumerable<string> listed, CancellationToken ct = default)
     {
         var again = new List<string>();
-        foreach (var id in listed.Where(removed.Contains).Distinct().ToList())
+        var returned = listed.Where(removed.Contains).Distinct().ToList();
+        // Only in our own inbox: a folder another PC or install took over holds its phones, perhaps the same one.
+        if (returned.Count == 0 || await ReadId(Storage, ct) != Id) return again;
+        foreach (var id in returned)
         {
             try { await RemoveDevice(id, ct); again.Add(id); }
             catch (StorageException) { }

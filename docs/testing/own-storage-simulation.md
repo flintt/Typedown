@@ -158,6 +158,8 @@ folder (I7-folder-crossed), no leftover after quiescence that is not one of the 
 | G4 | The documents' ids and versions carried over a start over (and a switch of relay / storage) | §6.3; `CarriedDocs` |
 | G5 | A `.tlm` without a listed marker: its marker GET first, kept if there | §6.5 |
 | — | The acks of a `.tlm` deleted as half written go in the same round (found while re-running: I2-orphan-ack) | `StorageInbox.Cleanup` |
+| — | A send that fails writing its content or marker deletes what it left (a cut-off marker no phone can read otherwise stays 30 days) | `UploadOwnAsync`; C# `AFailedSend_LeavesNothingBehind` |
+| — | A removed phone whose record comes back (a rename whose GET found its marker and whose PUT came after the removal) is removed again at the next listing or clean-up - not while a QR code or pairing code is shown; one that joins again then is taken off the list. The PC keeps the removed ids 180 days or until a start over | §6.3; `StorageInbox.RemoveAgain`, `RemoveReturnedAsync`; `reference.remove_again`; C# `ARenameCrossingTheRemoval_IsRemovedAgain_AndThePhoneStops` |
 | V2-a | A listed phone whose record does not open counts as not reading `to` | §4.6; `DevicesOf`, `ChoiceNow` |
 | V2-b | Spec: old phones joining later see `to` objects; the PC checks the listing again before writing `to` and stops offering it | §4.6; `UploadOwnAsync` |
 | V2-c | Spec: a recall to the union of the lists (the PC has no recall yet) | §4.6; `reference.recall_recipients` |

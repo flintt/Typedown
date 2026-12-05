@@ -302,6 +302,14 @@ class Pc:
             out.append({"device": i, "kind": o.get("kind", ""), "name": o.get("name", ""), "features": o.get("features", [])})
         if self.policy.current:
             again = self.returned_removed(set(d["device"] for d in out) | unreadable)
+            if again:
+                # only in our own inbox: a folder taken over holds another inbox's phones (perhaps the same one)
+                found = yield from c.get("tlm-inbox.json")
+                try:
+                    if (json.loads(found)["inbox"] if found else None) != inbox:
+                        again = set()
+                except (ValueError, KeyError, TypeError):
+                    again = set()
             for i in sorted(again):
                 try:
                     yield from self.remove_device(i)        # §6.3: removed again
@@ -477,8 +485,6 @@ class Pc:
         """The phones the PC waits for: today from the opened records; 'listing': every listed device but itself."""
         if self.policy.phones_from == "listing":
             ids = yield from self.device_ids()
-            if self.policy.current:
-                ids -= self.returned_removed(ids)
             return sorted(i for i in ids if i != self.saved["pc"])
         return sorted(d["device"] for d in devices if d["kind"] == "phone")
 
