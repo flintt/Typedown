@@ -189,15 +189,19 @@ narrowed to what the PC can keep: I3-not-for-me does not count a phone the PC ha
 (V2-b, documented), and a deletion in a folder that another inbox took over meanwhile is not an early one.
 
 **With the phone fixed as well (0.9.19 final: P1, P2, P3 and a malformed `to` read as "not for me"; the model's Phone
-updated to it, 2026-12-05 night), and a failed send deleting what it left:** 11 topologies × 200 seeds, 2200 runs,
-about 1.4 million storage requests: no violation in 8 topologies; I6-re-registered-after-removal in 5 seeds (b 2, c 2,
-skew 1) and I6-removal-unnoticed in 3 of them. Every one is the same race: the PC removes the phone while that phone,
-in one pull, has just confirmed its own marker (GET) and then rewrites its record (a rename) - the rewrite lands after
-the removal. No GET-before-PUT closes it; a fix needs the PC to delete a removed device's record again when it
-reappears (not while a QR code or pairing code is up, when the same device may legitimately join again), or the phone
-to check once more after writing and delete what it wrote if its record had gone meanwhile.
+updated to it), a failed send deleting what it left, and a removed phone's returned record removed again (§6.3),
+2026-12-05 night:** 11 topologies × 200 seeds × 300 steps, 2200 runs, about 1.38 million storage requests, 14,000 sends,
+59,000 pulls, 10,000 crashes, 23,000 faulted requests: **no violation in any run.** (Before the last fix, five seeds had
+the race left: a rename whose GET found the phone's marker and whose PUT came after the PC removed it. Its first version
+also deleted another inbox's record of the same phone when two PCs shared a folder - the removal again is done only
+while the folder's `tlm-inbox.json` names this inbox.) The world now counts the outcome for that race
+(I6-removal-unnoticed), not the racing PUT itself.
 
-C# (real `StorageInbox`, SIM_SEEDS=300, 150 steps): with the phone as it will be (P2 fixed) no violation in 1 PC × 3
+C# (real `StorageInbox`, SIM_SEEDS=300, 150 steps), the same evening: with the phone as it will be, no violation in
+1 PC × 3 phones nor 2 PCs × 2 phones; with 0.9.19 before P2, only I3-ack-unkept (3 of 300). The project: 75 passed,
+7 skipped (the live-server tests and the phone's P2 case).
+
+Earlier the same day, C# (real `StorageInbox`, SIM_SEEDS=300, 150 steps): with the phone as it will be (P2 fixed) no violation in 1 PC × 3
 phones nor 2 PCs × 2 phones; with today's phone (0.9.19) only I3-ack-unkept (24 of 300, P2); the former PC order
 (`Policy.Old`) fails only its known ways. The whole MobileProtocolTests project: 73 passed, 7 skipped (the live-server
 tests and the phone's P2). E2E PR50: opening Phone reading cleans up an acknowledged object on the test WsgiDAV.
