@@ -189,6 +189,13 @@ No I1, I2, I3-version-reused, I3-duplicate, I4-stale-content, I7, I10, I11 or I1
 narrowed to what the PC can keep: I3-not-for-me does not count a phone the PC had not listed when it wrote the object
 (V2-b, documented), and a deletion in a folder that another inbox took over meanwhile is not an early one.
 
+**Final (2026-12-06):** the phone as merged in typeleaf-android main (its record's `added` kept over rewrites; on
+leaving, its record deleted only while `tlm-inbox.json` still names the inbox it leaves), the model's phone the same;
+today's PC: 11 topologies × 200 seeds × 300 steps, 2200 runs, about 1.32 million storage requests - **no violation in
+any run.** C# (SIM_SEEDS=300, on the test machine): no violation with the phone as it is; 0.9.19 before P2 only
+I3-ack-unkept (5 of 300). (One more invariant narrowed: a PC deleting its own earlier inbox's object - a clean-up begun
+before its start over, finishing after it - is not I7.)
+
 **Latest (2026-12-06, after the real PC + phone check's BUG1):** a removed phone's returning record judged by its
 `added`, `acks/` made with the inbox, Remove checking `tlm-inbox.json` first (the matrix found a PC whose shared folder
 another PC had taken over removing that inbox's record of the same phone). Python model, today's PC and the fixed phone
