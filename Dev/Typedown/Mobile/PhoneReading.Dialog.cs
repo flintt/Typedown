@@ -800,8 +800,10 @@ namespace Typedown.Mobile
         }
 
         // How often a QR code's phone is looked for: own storage (a listing of devices/) every 5 seconds - a free
-        // Jianguoyun account answers 503 beyond ~600 requests in 30 minutes (2026-12-04) - the relay every 3.
-        private static readonly TimeSpan OwnWatchEvery = TimeSpan.FromSeconds(5), RelayWatchEvery = TimeSpan.FromSeconds(3), RelayWatchLater = TimeSpan.FromSeconds(10);
+        // Jianguoyun account answers 503 beyond ~600 requests in 30 minutes (2026-12-04) - the relay every 3 while the QR
+        // is shown, then every 30 s for the rest of the code's 10 minutes: about 40 looks a dialog, well inside the relay's
+        // 300 requests an hour a device (CAP) even when the dialog is opened several times an hour (2026-12-06).
+        private static readonly TimeSpan OwnWatchEvery = TimeSpan.FromSeconds(5), RelayWatchEvery = TimeSpan.FromSeconds(3), RelayWatchLater = TimeSpan.FromSeconds(30);
         // How long the relay's one-time registration code in a QR code is valid (the relay's NewCode: about 10 minutes).
         private static readonly TimeSpan RelayCodeValid = TimeSpan.FromMinutes(10);
 
