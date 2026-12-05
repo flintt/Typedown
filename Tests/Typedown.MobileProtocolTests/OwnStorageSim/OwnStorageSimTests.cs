@@ -372,6 +372,7 @@ public sealed class OwnStorageSimTests
         public async Task Remove(string device)
         {
             var then = LastDevices.FirstOrDefault(d => d.Device == device)?.Added;
+            if (w.Policy.KeepDocs) await Inbox.CheckId();
             await Inbox.RemoveDevice(device);
             State = State! with { Phones = State.Phones.Where(d => d != device).ToHashSet() };
             if (w.Policy.KeepDocs) State.Removed[device] = new StorageInbox.RemovedPhone(Now, then);

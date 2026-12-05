@@ -607,6 +607,11 @@ class Pc:
 
     def remove_phone(self, device):
         """RemoveOwnPhoneAsync."""
+        if self.policy.current:
+            found = yield from self.client().get("tlm-inbox.json")
+            fid = json.loads(found)["inbox"] if found else None
+            if fid != self.saved["inbox"]:
+                raise InboxReplaced(fid)          # another inbox's folder now: not touched
         yield from self.remove_device(device)
         self.save(lambda st: st.__setitem__("phones", [d for d in st["phones"] if d != device]))
         if self.policy.current:

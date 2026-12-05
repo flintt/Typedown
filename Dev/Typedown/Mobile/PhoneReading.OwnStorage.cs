@@ -237,6 +237,8 @@ namespace Typedown.Mobile
         private static async Task<Inbox> RemoveOwnPhoneAsync(Inbox inbox, string device)
         {
             var addedThen = ownRecords.TryGetValue(device, out var record) && record.Added is { Length: > 0 } a ? a : null;
+            // Only in our own inbox: a folder another PC or install took over has its phones - perhaps this very one.
+            await inbox.Own.Store.CheckId();
             await inbox.Own.Store.RemoveDevice(device);
             try
             {
