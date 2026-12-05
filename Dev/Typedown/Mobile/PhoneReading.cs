@@ -41,12 +41,13 @@ namespace Typedown.Mobile
         private static readonly HttpClient http = StorageHttp.Create(TimeSpan.FromSeconds(30));
         private static readonly HttpClient uploadHttp = StorageHttp.Create(System.Threading.Timeout.InfiniteTimeSpan);
 
-        private static async Task<JsonObject> UploadToRelayAsync(Inbox inbox, string objectId, byte[] blob)
+        /// <param name="to">The phones it is for (X-Recipients, protocol §4.6); null or none: every phone.</param>
+        private static async Task<JsonObject> UploadToRelayAsync(Inbox inbox, string objectId, byte[] blob, IReadOnlyList<string> to = null)
         {
             using var limit = new CancellationTokenSource(RelayUploadLimit(blob.Length));
             try
             {
-                var marker = await new RelayClient(uploadHttp, new Uri(inbox.Url)).Upload(inbox.Id, inbox.Token, objectId, blob, limit.Token);
+                var marker = await new RelayClient(uploadHttp, new Uri(inbox.Url)).Upload(inbox.Id, inbox.Token, objectId, blob, to, limit.Token);
                 NoteLimits(inbox, RelayLimits.From(marker));
                 return marker;
             }
@@ -134,7 +135,20 @@ namespace Typedown.Mobile
             // A new test inbox, as the dialog's Start over (PR28 starts from it); "reset" in phone.testPhone once done.
             else if (name == "phone.reset") _ = TestPhone("reset");
             // A test phone joins this PC's inbox on the relay (PR28); the device id lands in phone.testPhone.
-            else if (name == "phone.addTestPhone") _ = TestPhone(null);
+            // With a name: its device record uploaded too, as a phone of the second revision does (PR46); without, none (an
+            // older phone).
+            else if (name == "phone.addTestPhone") _ = TestPhone(null, value);
+            // A test phone's record uploaded (JSON {"device","name"}): a phone renamed, or one that writes it late (PR46).
+            else if (name == "phone.testRecord") _ = TestRun(() => TestRecordAsync(value));
+            // The objects the relay lists to a test phone (its own token): their ids, JSON, in phone.testPhone (PR47).
+            else if (name == "phone.visibleTo") _ = TestRun(() => VisibleToAsync(value));
+            // A test phone revoked on the relay behind this PC's back (as when another PC removed it): the state still
+            // lists it, so a send chosen for it meets 409 unknown_recipients (PR48).
+            else if (name == "phone.revokeBehind") _ = TestRun(async () => { var inbox = await EnsureInboxAsync(); await new RelayClient(http, new Uri(inbox.Url)).Revoke(inbox.Id, inbox.Token, value); return "revoked"; });
+            // Send to chosen phones… as File > Export opens it (PR47-PR49).
+            else if (name == "phone.pick") OnWindow(app => RunAllowed(app, () => SendToChosenAsync(app)));
+            // New inboxes on this relay (the staging relay for the second revision's cases); "" for the build's own.
+            else if (name == "phone.relay") testRelay = string.IsNullOrEmpty(value) ? null : new Uri(value);
             // The test phone removed again as the dialog's Remove does (PR28 leaves the inbox as it found it).
             else if (name == "phone.removeTestPhone") _ = TestPhone(value);
             // Own storage set as the dialog's Save and use does, from JSON (PR31: S3 without typing it all), the folder
@@ -185,15 +199,26 @@ namespace Typedown.Mobile
             name == "phone.inbox" ? InboxForTests() :
             // What the Phone reading dialog shows: idle, passphrase, qr, hidden, code; "" with none open.
             name == "phone.mode" ? dialogMode :
+            // The object last sent (PR47).
+            name == "phone.lastSent" ? lastSentObject ?? "" :
+            // The phones' records as the state keeps them (PR46).
+            name == "phone.records" ? ReadStateQuietly()?["records"]?.ToJsonString() ?? "" :
             null;
 
-        private static async Task TestPhone(string device)
+        private static async Task TestRun(Func<Task<string>> action)
+        {
+            testPhone = null;
+            try { testPhone = await action(); }
+            catch (Exception ex) { testPhone = "error: " + ex.Message; }
+        }
+
+        private static async Task TestPhone(string device, string phoneName = null)
         {
             testPhone = null;
             try
             {
                 if (device == "reset") { await ResetForTestsAsync(); testPhone = "reset"; }
-                else if (device == null) testPhone = await AddTestPhoneAsync();
+                else if (device == null) testPhone = await AddTestPhoneAsync(phoneName);
                 else { await RemoveTestPhoneAsync(device); testPhone = "removed"; }
             }
             catch (Exception ex) { testPhone = "error: " + ex.Message; }
@@ -264,10 +289,16 @@ namespace Typedown.Mobile
             var send = new MenuFlyoutItem { Text = F("send") };
             AutomationProperties.SetAutomationId(send, "SendToPhone");
             send.Click += (_, _) => RunAllowed(app, () => SendAsync(app));
+            // To some of the phones only (protocol §4.6): offered while this PC knows two at least - looked at each time
+            // the menu opens (it is built once).
+            var chosen = new MenuFlyoutItem { Text = F("sendChosen"), Visibility = ChoiceOffered() ? Visibility.Visible : Visibility.Collapsed };
+            AutomationProperties.SetAutomationId(chosen, "SendToChosenPhones");
+            chosen.Loaded += (_, _) => chosen.Visibility = ChoiceOffered() ? Visibility.Visible : Visibility.Collapsed;
+            chosen.Click += (_, _) => RunAllowed(app, () => SendToChosenAsync(app));
             var pair = new MenuFlyoutItem { Text = F("pairing") };
             AutomationProperties.SetAutomationId(pair, "PhoneReading");
             pair.Click += (_, _) => RunAllowed(app, () => PairingDialogAsync(app));
-            return new MenuFlyoutItemBase[] { new MenuFlyoutSeparator(), send, pair };
+            return new MenuFlyoutItemBase[] { new MenuFlyoutSeparator(), send, chosen, pair };
         }
 
         /// <summary>
@@ -286,10 +317,19 @@ namespace Typedown.Mobile
             var send = new MenuFlyoutItem { Text = F("send"), Icon = new FontIcon { Glyph = "\uE8EA" } };
             AutomationProperties.SetAutomationId(send, target.Tab != null ? "TabSendToPhoneItem" : "TreeSendToPhoneItem");
             send.Click += (_, _) => RunAllowed(app, () => SendDocumentAsync(app, target));
-            return new MenuFlyoutItemBase[] { send };
+            if (!ChoiceOffered()) return new MenuFlyoutItemBase[] { send };
+            var chosen = new MenuFlyoutItem { Text = F("sendChosen") };
+            AutomationProperties.SetAutomationId(chosen, target.Tab != null ? "TabSendToChosenPhonesItem" : "TreeSendToChosenPhonesItem");
+            chosen.Click += (_, _) => RunAllowed(app, async () =>
+            {
+                var what = target.Tab != null && app.TabsViewModel?.ActiveTab == target.Tab ? app.FileViewModel?.FileName : null;
+                what ??= target.FilePath is { Length: > 0 } path ? Path.GetFileName(path) : F("untitled");
+                if (await PickPhonesAsync(app, what) is { } to) await SendDocumentAsync(app, target, to);
+            });
+            return new MenuFlyoutItemBase[] { send, chosen };
         }
 
-        private static async Task SendDocumentAsync(AppViewModel app, EditionHooks.DocumentMenuTarget target)
+        private static async Task SendDocumentAsync(AppViewModel app, EditionHooks.DocumentMenuTarget target, List<string> to = null)
         {
             var tabs = app.TabsViewModel;
             // The reader stays where they were (the user, 2026-12-03): the document is shown only while the editor renders
@@ -326,7 +366,7 @@ namespace Typedown.Mobile
             var editor = app.EditorViewModel;
             var clock = System.Diagnostics.Stopwatch.StartNew();
             while (editor != null && editor.ConfirmedLoadId < editor.LoadId && clock.ElapsedMilliseconds < 10000) await Task.Delay(50);
-            try { await SendAsync(app, Restore); }
+            try { await SendAsync(app, Restore, to); }
             finally { await Restore(); }
         }
 
@@ -474,6 +514,10 @@ namespace Typedown.Mobile
                 : Str(r.Detail?["retry_after"]) != null ? F("rateLimited") : F("rateLimitedLater"),
             RelayException { Code: "unauthorized" or "revoked" or "no_inbox" } => F("unauthorized"),
             RelayException { Code: "too_many_devices" } => F("tooManyPhones"),
+            // Chosen phones (protocol §4.6): the relay did not take the choice; none of them is left; no choice here.
+            RecipientsNotTakenException => F("recipientsIgnored"),
+            ChosenPhonesGoneException g => string.Format(F("recipientsGone"), NamesOf(g.Phones)),
+            ChoiceUnavailableException u => u.Said,
             RelayException { Code: "gone" } => F("codeExpired"),
             RelayException { Code: "exists" } => F("exists"),
             RelayException { Code: "upgrade_required" } => F("upgrade"),
@@ -520,8 +564,8 @@ namespace Typedown.Mobile
             var gone = (state["phones"] as JsonArray)?.Select(Str).Where(d => d != null && !now.Contains(d)).ToList();
             await UpdateStateAsync(inbox.Id, s => s["phones"] = new JsonArray(now.Select(d => (JsonNode)d).ToArray()), "known phones");
             if (gone is not { Count: > 0 }) return;
-            var names = string.Join(", ", gone.Select(d => d[..Math.Min(6, d.Length)]));
-            app.UIViewModel.ShowNotice(new Notice { Key = "phone-gone", AutomationId = "PhoneGoneNotice", Text = string.Format(F("phoneGone"), names), Timeout = TimeSpan.FromSeconds(12), InHistory = true });
+            var names = NamesOf(gone);
+            app.UIViewModel.ShowNotice(new Notice { Key = "phone-gone", AutomationId = "PhoneGoneNotice", Text = string.Format(F("phoneGoneNamed"), names), Timeout = TimeSpan.FromSeconds(12), InHistory = true });
             Log.Debug($"phone reading: {gone.Count} phone(s) removed this PC on the phone");
         }
 
@@ -891,7 +935,7 @@ namespace Typedown.Mobile
         /// <summary>The E2E cases' (test host only): a test phone joins this PC's inbox on the relay by a code, as a
         /// phone does with an 8-letter code but without its key exchange - the relay's list then has a phone, which the
         /// dialog sees (PR28: the phone app's row goes once a phone is added). Returns the phone's device id.</summary>
-        internal static async Task<string> AddTestPhoneAsync()
+        internal static async Task<string> AddTestPhoneAsync(string phoneName = null)
         {
             if (!Typedown.Core.Config.IsAutomationTestHost) throw new InvalidOperationException("test host only");
             var inbox = await EnsureInboxAsync();
@@ -905,6 +949,8 @@ namespace Typedown.Mobile
 #if AUTOMATION_TEST_HOST
             // Its token, for phone.fetchSent (the stand-in phone's download).
             testPhoneToken = Str((JsonNode.Parse(await response.Content.ReadAsStringAsync()) as JsonObject)?["token"]);
+            testPhoneTokens[device] = testPhoneToken;
+            if (!string.IsNullOrEmpty(phoneName)) await PutTestRecordAsync(inbox, device, phoneName);
 #endif
             // Known here as a phone added through the dialog is (its watcher notes it): a send then goes to it.
             await UpdateStateAsync(inbox.Id, state =>
@@ -937,7 +983,7 @@ namespace Typedown.Mobile
 
         private static async Task<Inbox> OpenInboxAsync()
         {
-            var relay = new RelayClient(http, RelayUri);
+            var relay = new RelayClient(http, NewInboxRelay);
             // The E2E cases' test host opens a test inbox: its id starts with 777, which the admin page leaves out of the
             // count of real PCs (a real one, random, starts so once in 32,768).
             var inboxId = Ids.New();
@@ -1104,7 +1150,8 @@ namespace Typedown.Mobile
 
         /// <param name="rendered">Called once the document is rendered and read (the window is free again: a right-click
         /// send goes back to the reader's document).</param>
-        private static async Task SendAsync(AppViewModel app, Func<Task> rendered = null)
+        /// <param name="to">The phones chosen (protocol §4.6); null or none: every phone.</param>
+        private static async Task SendAsync(AppViewModel app, Func<Task> rendered = null, List<string> to = null)
         {
             if (Interlocked.CompareExchange(ref sending, 1, 0) != 0)
             {
@@ -1129,7 +1176,7 @@ namespace Typedown.Mobile
             }
             else
             {
-                try { sent = await SendOnceAsync(app, rendered); }
+                try { sent = await SendOnceAsync(app, rendered, to is { Count: > 0 } ? new List<string>(to) : null); }
                 finally { Volatile.Write(ref sending, 0); }
             }
             if (sent) return;
@@ -1147,12 +1194,14 @@ namespace Typedown.Mobile
             catch (Exception ex) when (noPhoneHere) { Log.Debug($"phone reading: send: after the dialog, no inbox: {ex.GetType().Name}: {ex.Message}"); return; }
             await NotePhones(app, inbox, devices);
             if (devices.Any(d => d.Kind == "phone" && !d.Revoked))
-                await SendAsync(app, rendered);
+                await SendAsync(app, rendered, to);
         }
 
         /// <summary>The document sealed and uploaded; false (nothing sent) when the inbox has no phone yet.</summary>
-        private static async Task<bool> SendOnceAsync(AppViewModel app, Func<Task> rendered = null)
+        private static async Task<bool> SendOnceAsync(AppViewModel app, Func<Task> rendered = null, List<string> chosen = null)
         {
+            // Chosen phones only where they can be (the dialog of phones said so already; the state may have changed).
+            if (chosen != null && ChoiceNow() is { Possible: false } no) throw new ChoiceUnavailableException(no.Why);
             // The document this send is about, named now: by the time it is done the reader may be in another one.
             var where = app.FileViewModel?.FileName;
             // At once: rendering and the relay take a few seconds, and nothing else says the click was taken.
@@ -1186,6 +1235,8 @@ namespace Typedown.Mobile
             var previous = (int?)Number(known?["version"]);
             var version = (previous ?? 0) + 1;
             var previousSha = Str(known?["sha"]);
+            var previousObject = Str(known?["object"]);
+            var previousTo = (known?["to"] as JsonArray)?.Select(Str).Where(d => d != null).ToList();
             if (rendered != null) await rendered();
             var fallbackTitle = filePath != null ? Path.GetFileNameWithoutExtension(filePath) : F("untitled");
             var machine = PcName;
@@ -1209,21 +1260,23 @@ namespace Typedown.Mobile
             }
             Task<(byte[] Sealed, int Shrunk)> Fit(RelayLimits to) => Task.Run(() => FitAsync(html, resources, to, Seal));
             var (blob, shrunk) = await Fit(limits);
+            // The chosen phones the relay said were no longer in the inbox (dropped, the rest sent to).
+            var dropped = new List<string>();
             if (inbox.Own != null)
             {
-                if (!await UploadOwnAsync(app, inbox, objectId, blob, Str(known?["object"]))) return false;
+                if (!await UploadOwnAsync(app, inbox, objectId, blob, previousObject, previousTo, chosen)) return false;
             }
             else
             {
                 JsonObject marker;
-                try { marker = await UploadToRelayAsync(inbox, objectId, blob); }
+                try { marker = await UploadToChosenAsync(app, inbox, objectId, blob, chosen, dropped); }
                 catch (RelayException r) when (r.Code == "file_too_large" && RelayLimits.From(r.Detail) is { } told && told.DocumentBytes < blob.Length)
                 {
                     // Limits not known here yet (a state from before them), or changed since: fitted to the refusal's,
                     // once, and sent again - or said with the document's size.
                     Log.Debug($"phone reading: refused at {blob.Length} bytes, the relay takes {told.DocumentBytes}: fitted again");
                     (blob, shrunk) = await Fit(told);
-                    marker = await UploadToRelayAsync(inbox, objectId, blob);
+                    marker = await UploadToChosenAsync(app, inbox, objectId, blob, chosen, dropped);
                 }
 #if AUTOMATION_TEST_HOST
                 lastSentObject = objectId;
@@ -1243,6 +1296,13 @@ namespace Typedown.Mobile
                     // An older relay (no phones in the answer): the separate look, as before.
                     await NotePhones(app, inbox, await DevicesOf(inbox));
                 }
+                // The document's previous version goes, now that this one is there for everyone it went to (protocol §6.4,
+                // §4.6: not when it went to a phone this one does not).
+                if (previousObject != null && previousObject != objectId && Recipients.Replaces(previousTo, chosen))
+                {
+                    try { await relay.DeleteObject(inbox.Id, inbox.Token, previousObject); }
+                    catch (Exception ex) { Log.WriteLocal("PhoneReading", "the previous version: " + ex.Message); }
+                }
             }
             var sha = Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(source)));
             if (docKey != null)
@@ -1251,6 +1311,7 @@ namespace Typedown.Mobile
                 {
                     if (state["docs"] is not JsonObject docs) state["docs"] = docs = new JsonObject();
                     docs[docKey] = new JsonObject { ["doc"] = doc, ["version"] = version, ["sha"] = sha, ["object"] = objectId };
+                    if (chosen is { Count: > 0 }) docs[docKey]["to"] = new JsonArray(chosen.Select(d => (JsonNode)d).ToArray());
                 }, "the document's version");
             }
             else
@@ -1258,9 +1319,12 @@ namespace Typedown.Mobile
                 known["version"] = version;
                 known["sha"] = sha;
                 known["object"] = objectId;
+                known["to"] = chosen is { Count: > 0 } ? new JsonArray(chosen.Select(d => (JsonNode)d).ToArray()) : null;
             }
-            Log.Debug($"phone reading: sent {doc} v{version}, {blob.Length} bytes, {pictures} pictures, {shrunk} made smaller, {skipped} left out");
+            Log.Debug($"phone reading: sent {doc} v{version}, {blob.Length} bytes, {pictures} pictures, {shrunk} made smaller, {skipped} left out{(chosen is { Count: > 0 } ? $", to {chosen.Count} chosen phone(s)" : "")}");
             var text = string.Format(F("sent"), title, Math.Max(1, blob.Length / 1024));
+            if (chosen is { Count: > 0 }) text += "\n" + string.Format(F("sentOnlyTo"), NamesOf(chosen));
+            if (dropped.Count > 0) text += "\n" + string.Format(F("sentDropped"), NamesOf(dropped));
             if (shrunk > 0) text += "\n" + string.Format(F("shrunk"), shrunk);
             if (skipped > 0) text += "\n" + string.Format(F("skipped"), skipped);
             // A card in the notices, as an export's (it goes by itself and stays in the bell's list), not a dialog.

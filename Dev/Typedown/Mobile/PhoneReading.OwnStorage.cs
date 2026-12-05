@@ -38,8 +38,9 @@ namespace Typedown.Mobile
         /// <param name="Phone">Other credentials for the phones (recommended), or null: the PC's own go in the QR code.</param>
         private sealed record OwnInbox(StorageInbox Store, string ConnectionId, StorageConnection Connection, (string User, string Secret)? Phone);
 
-        // The phones' names from their sealed records (own storage only: the relay keeps none), for the device list.
-        private static readonly ConcurrentDictionary<string, string> phoneNames = new();
+        // The devices' records as last read on own storage, by device: one whose marker names the same SHA-256 is not
+        // downloaded again (StorageInbox.Devices).
+        private static readonly ConcurrentDictionary<string, StorageDevice> ownRecords = new();
         // This PC's pairing slots under way: the clean-up after a send leaves them alone.
         private static readonly ConcurrentDictionary<string, byte> activeSlots = new();
 
@@ -151,19 +152,20 @@ namespace Typedown.Mobile
         {
             if (inbox.Own == null)
             {
-                // With the inbox's limits (kept when they changed: the dialog says them).
-                var (listed, limits) = await new RelayClient(http, new Uri(inbox.Url)).DevicesAndLimits(inbox.Id, inbox.Token, ct);
-                NoteLimits(inbox, limits);
-                return listed;
+                // With the inbox's limits (kept when they changed: the dialog says them), what of the second revision the
+                // relay does, and the phones' records fetched where they changed (their names, protocol §4.5).
+                var relay = new RelayClient(http, new Uri(inbox.Url));
+                var look = await relay.Look(inbox.Id, inbox.Token, ct);
+                NoteLimits(inbox, look.Limits);
+                await NoteRelayRecordsAsync(inbox, relay, look, ct);
+                return look.Devices;
             }
             var kid = Ids.FromText(inbox.KeyId);
-            var devices = await inbox.Own.Store.Devices(id => id.AsSpan().SequenceEqual(kid) ? inbox.Key : null, ct);
-            foreach (var d in devices) phoneNames[d.Device] = d.Name;
+            var devices = await inbox.Own.Store.Devices(id => id.AsSpan().SequenceEqual(kid) ? inbox.Key : null, ct, ownRecords);
+            foreach (var d in devices) ownRecords[d.Device] = d;
+            await NoteOwnRecordsAsync(inbox, devices.Where(d => d.Kind == "phone"));
             return devices.Select(d => new RelayDevice(d.Device, d.Kind, d.Added, d.Added, false)).ToList();
         }
-
-        private static string PhoneName(string device) =>
-            phoneNames.TryGetValue(device, out var name) && name.Length > 0 ? name : device[..Math.Min(6, device.Length)];
 
         /// <summary>A phone removed on own storage: its record and acks deleted, nothing waits for it. The key stays: it
         /// keeps the credentials and would read a key update (protocol §6.3); the panel says how to cut it off.</summary>
@@ -184,10 +186,17 @@ namespace Typedown.Mobile
 #endif
 
         /// <summary>The QR code's text for own storage, locked by the passphrase (Argon2id: a second or so, off the UI thread).</summary>
-        private static async Task<string> OwnQrTextAsync(Inbox inbox, string passphrase)
+        /// <param name="compact">The smaller form (TLP2:L:, protocol §7.2), when the payload can be written so (no value
+        /// over 255 bytes); else, and by default, the JSON form every phone reads.</param>
+        private static async Task<string> OwnQrTextAsync(Inbox inbox, string passphrase, bool compact = false)
         {
             var payload = OwnPayload(inbox);
-            var text = await Task.Run(() => PairingQr.EncodeLocked(payload, passphrase));
+            var text = await Task.Run(() =>
+            {
+                if (compact && OwnCompactQr.Encode(payload, passphrase) is { } smaller) return smaller;
+                if (compact) Log.Debug("phone reading: the smaller QR code cannot hold this storage's settings: the JSON form");
+                return PairingQr.EncodeLocked(payload, passphrase);
+            });
 #if AUTOMATION_TEST_HOST
             lastQrText = text;
 #endif
@@ -214,11 +223,14 @@ namespace Typedown.Mobile
         /// false; the document's previous object deleted (a newer version replaces it, protocol §6.4); the clean-up the
         /// relay's server would do run in the background (§6.5).
         /// </summary>
-        private static async Task<bool> UploadOwnAsync(AppViewModel app, Inbox inbox, string objectId, byte[] blob, string previousObject)
+        /// <param name="to">The phones chosen (the marker's "to", protocol §4.6; only when every phone reads it, ChoiceNow);
+        /// null: every phone.</param>
+        private static async Task<bool> UploadOwnAsync(AppViewModel app, Inbox inbox, string objectId, byte[] blob, string previousObject,
+            IReadOnlyList<string> previousTo = null, IReadOnlyList<string> to = null)
         {
             var store = inbox.Own.Store;
             await store.CheckId();
-            await store.Upload(objectId, blob, DateTimeOffset.UtcNow);
+            await store.Upload(objectId, blob, DateTimeOffset.UtcNow, to);
             var devices = await DevicesOf(inbox);
             await NotePhones(app, inbox, devices);
             var phones = ActivePhones(devices);
@@ -227,7 +239,8 @@ namespace Typedown.Mobile
                 try { await store.DeleteObject(objectId, []); } catch (Exception ex) { Log.WriteLocal("PhoneReading", "delete unread: " + ex.Message); }
                 return false;
             }
-            if (previousObject != null && previousObject != objectId)
+            // The previous version goes only when this one is for everyone it was for (§4.6: sent to A, then to B, A's stays).
+            if (previousObject != null && previousObject != objectId && Recipients.Replaces(previousTo, to))
             {
                 try { await store.DeleteObject(previousObject); }
                 catch (Exception ex) { Log.WriteLocal("PhoneReading", "the previous version: " + ex.Message); }

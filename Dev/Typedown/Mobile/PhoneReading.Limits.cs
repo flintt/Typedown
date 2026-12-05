@@ -31,7 +31,41 @@ namespace Typedown.Mobile
         // The test phone's token and the object last sent, for phone.fetchSent (the stand-in phone's download).
         private static string testPhoneToken;
         private static string lastSentObject;
+        // Every test phone's token, by device (PR46-PR48: two phones, each looking with its own).
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> testPhoneTokens = new();
+        // phone.relay: new inboxes on this relay rather than the build's (the second revision is on the staging relay).
+        private static Uri testRelay;
+
+        /// <summary>A test phone's device record (protocol §4.5), sealed with the inbox's key and uploaded with its token.</summary>
+        private static async Task PutTestRecordAsync(Inbox inbox, string device, string name)
+        {
+            var body = DeviceRecord.Body(device, "phone", name, PackageWriter.Time(DateTimeOffset.UtcNow), new[] { Features.To });
+            var blob = ObjectCodec.Seal(ObjectType.Device, Ids.FromText(inbox.Id), Ids.FromText(device), Ids.FromText(inbox.KeyId), inbox.Key, body);
+            await new RelayClient(http, new Uri(inbox.Url)).PutRecord(inbox.Id, testPhoneTokens[device], blob);
+        }
+
+        private static async Task<string> TestRecordAsync(string json)
+        {
+            var o = JsonNode.Parse(json) as JsonObject ?? throw new InvalidOperationException("not a JSON object");
+            await PutTestRecordAsync(await EnsureInboxAsync(), Str(o["device"]), Str(o["name"]) ?? "");
+            return "recorded";
+        }
+
+        /// <summary>The ids of the objects the relay lists to a test phone, with its own token (JSON array).</summary>
+        private static async Task<string> VisibleToAsync(string device)
+        {
+            var inbox = await EnsureInboxAsync();
+            var objects = await new RelayClient(http, new Uri(inbox.Url)).Objects(inbox.Id, testPhoneTokens[device]);
+            return new JsonArray(objects.Select(o => (JsonNode)Str(o["id"])).ToArray()).ToJsonString();
+        }
 #endif
+
+        /// <summary>The relay a new inbox is opened on: the build's; in the test host, phone.relay's when set.</summary>
+        private static Uri NewInboxRelay =>
+#if AUTOMATION_TEST_HOST
+            testRelay ??
+#endif
+            RelayUri;
 
         /// <summary>The relay inbox's limits as last told (the state, in memory on a window's thread); null on own storage,
         /// or from a relay that has not said them.</summary>

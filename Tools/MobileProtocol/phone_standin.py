@@ -210,7 +210,7 @@ def list_all(storage, folder=""):
 
 
 class Phone:
-    def __init__(self, payload, device=None, name="Stand-in phone", processed=None, docs=None):
+    def __init__(self, payload, device=None, name="Stand-in phone", processed=None, docs=None, features=None):
         self.payload = payload
         self.storage = storage_of(payload)
         self.inbox = R.id_bytes(payload["inbox"])
@@ -219,10 +219,12 @@ class Phone:
         self.name = name
         self.processed = set(processed or [])
         self.docs = docs or []
+        # What its reader honours (protocol 4.5, second revision): ["to"] skips objects for other phones; none - an older phone.
+        self.features = list(features or [])
 
     def state(self):
         return {"payload": self.payload, "device": self.device, "name": self.name, "processed": sorted(self.processed),
-                "docs": self.docs}
+                "docs": self.docs, "features": self.features}
 
     def check_inbox(self):
         raw = self.storage.get("tlm-inbox.json")
@@ -237,7 +239,7 @@ class Phone:
     def join(self):
         """The device record (sealed, its object id the device id) and its marker (§6.3)."""
         self.check_inbox()
-        body = R.compact_json({"v": 1, "device": self.device, "kind": "phone", "name": self.name, "added": now_text()})
+        body = R.device_record_body(self.device, "phone", self.name, now_text(), self.features)
         oid = R.id_bytes(self.device)
         kid = next(iter(self.keys))
         blob = R.seal_object("device", self.inbox, oid, kid, self.keys[kid], secrets.token_bytes(16), secrets.token_bytes(12), body)
@@ -266,6 +268,12 @@ class Phone:
             if marker is None or blob is None:
                 continue  # listed but not there (yet or any more): next time
             mk = json.loads(marker)
+            if "to" in self.features:
+                to = mk.get("to")
+                if to is not None and not (isinstance(to, list) and all(isinstance(x, str) for x in to)):
+                    continue  # a malformed list: not for it (protocol 4.6)
+                if not R.for_me(mk, self.device):
+                    continue  # for other phones: not downloaded, not acknowledged
             if mk["id"] != oid_text or mk["size"] != len(blob) or mk["sha256"] != hashlib.sha256(blob).hexdigest():
                 got.append({"object": oid_text, "rejected": "does not match its marker"})
                 continue
@@ -340,7 +348,7 @@ class Phones:
         if path and os.path.exists(path):
             for d, s in json.load(open(path, encoding="utf-8")).items():
                 try:
-                    self.phones[d] = Phone(s["payload"], d, s["name"], s["processed"], s["docs"])
+                    self.phones[d] = Phone(s["payload"], d, s["name"], s["processed"], s["docs"], s.get("features"))
                 except Exception as e:  # a payload of an older run that no longer opens
                     print("dropped", d, e, flush=True)
 
@@ -378,7 +386,7 @@ def handler_for(phones):
                 route = self.path.rstrip("/")
                 if route == "/join":
                     payload = R.qr_read(req["qr"], req.get("passphrase"))
-                    phone = Phone(payload, name=req.get("name") or "Stand-in phone")
+                    phone = Phone(payload, name=req.get("name") or "Stand-in phone", features=req.get("features"))
                     phone.join()
                     phones.add(phone)
                     return self.reply(200, {"device": phone.device, "t": payload["t"]})
@@ -391,6 +399,20 @@ def handler_for(phones):
                         got = phone.receive()
                         phones.save()
                     return self.reply(200, {"received": got, "registered": phone.registered()})
+                if route == "/record":
+                    # The phone's record written again: renamed, or updated to a version that reads "to" (4.5).
+                    phone = phones.phones[req["device"]]
+                    with phones.lock:
+                        if "name" in req:
+                            phone.name = req["name"]
+                        if "features" in req:
+                            phone.features = list(req["features"])
+                        phone.join()
+                        phones.save()
+                    return self.reply(200, {"device": phone.device, "features": phone.features})
+                if route == "/get":
+                    data = storage_of(req["storage"]).get(req["path"])
+                    return self.reply(200 if data is not None else 404, {"text": data.decode("utf-8", "replace") if data is not None else None})
                 if route == "/leave":
                     phones.phones[req["device"]].leave()
                     return self.reply(200, {"left": True})

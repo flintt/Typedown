@@ -226,6 +226,11 @@ namespace Typedown.Mobile
             var larger = new HyperlinkButton { Content = F("showLarger"), Padding = new Thickness(0) };
             AutomationProperties.SetAutomationId(larger, "PhoneQrLarger");
             qrStep.Children.Add(larger);
+            // Own storage: the smaller code (protocol §7.2) - fewer, larger modules, easier on a poor camera - which phones
+            // before 0.9.19 cannot read; the JSON form by default for now, and either kept on offer (the user, 2026-12-05).
+            var compactQr = new CheckBox { Content = F("qrCompact"), IsChecked = app.SettingsViewModel?.PhoneQrCompact == true, Visibility = Visibility.Collapsed };
+            AutomationProperties.SetAutomationId(compactQr, "PhoneQrCompact");
+            qrStep.Children.Add(compactQr);
             qrStep.Children.Add(hiddenRow);
             addArea.Children.Add(qrStep);
 
@@ -301,6 +306,7 @@ namespace Typedown.Mobile
                 useQr.Visibility = next == AddMode.Code ? Visibility.Visible : Visibility.Collapsed;
                 appRow.Visibility = adding && phoneCount == 0 ? Visibility.Visible : Visibility.Collapsed;
                 larger.Visibility = shown == "qr" ? Visibility.Visible : Visibility.Collapsed;
+                compactQr.Visibility = shown == "qr" && ownMode ? Visibility.Visible : Visibility.Collapsed;
                 if (shown != "qr") { lastQrPng = null; qrTimer.Stop(); image.Source = null; CloseLarge(); }
             }
 
@@ -458,7 +464,8 @@ namespace Typedown.Mobile
                 var phones = listed.Where(d => d.Kind == "phone" && !d.Revoked).ToList();
                 phoneCount = phones.Count;
                 listedPhones = phones.Select(p => p.Device).ToHashSet();
-                FillPhones(app, inbox, phones, phoneList, phonesHeading, removeOwnHint, KeyChanged, ShowProblem);
+                FillPhones(app, inbox, phones, phoneList, phonesHeading, removeOwnHint, KeyChanged, ShowProblem,
+                    name => Say(string.Format(F("phoneRemoved"), name), InfoBarSeverity.Success));
                 phonesHeading.Visibility = Visibility.Visible;
                 DoneLoading();
                 // The list's answer had the relay's limits (kept by DevicesOf, in memory at once).
@@ -571,7 +578,7 @@ namespace Typedown.Mobile
                 try
                 {
                     inbox = await EnsureInboxAsync();
-                    var text = await OwnQrTextAsync(inbox, passphrase.Password);
+                    var text = await OwnQrTextAsync(inbox, passphrase.Password, compactQr.IsChecked == true);
                     if (ct.IsCancellationRequested) return;
                     SetMode(AddMode.Qr, "qr");
                     await DrawQrAsync(text);
@@ -668,6 +675,15 @@ namespace Typedown.Mobile
             add.Click += (_, _) => StartQr();
             cancelAdd.Click += (_, _) => { NewRun(); Quiet(); SetMode(AddMode.Idle, "idle"); };
             showQr.Click += async (_, _) => await ShowOwnQrAsync();
+            // The other form at once, with the same passphrase (still in its box), the choice remembered.
+            async void CompactChanged()
+            {
+                if (app.SettingsViewModel is { } settings) settings.PhoneQrCompact = compactQr.IsChecked == true;
+                Log.Debug("phone reading: the own-storage QR code " + (compactQr.IsChecked == true ? "smaller (TLP2:L:)" : "in its JSON form"));
+                if (mode == AddMode.Qr && lastQrPng != null && passphrase.Password.Length >= MinPassphrase) await ShowOwnQrAsync();
+            }
+            compactQr.Checked += (_, _) => CompactChanged();
+            compactQr.Unchecked += (_, _) => CompactChanged();
             passphrase.KeyDown += async (_, e) => { if (e.Key == global::Windows.System.VirtualKey.Enter) { e.Handled = true; await ShowOwnQrAsync(); } };
             newQr.Click += (_, _) => StartQr();
             useCode.Click += async (_, _) => await StartCodeAsync();
@@ -753,7 +769,7 @@ namespace Typedown.Mobile
         /// <summary>The phones' rows: each by its name, when it was added or last seen, Rename (a name this PC keeps)
         /// and Remove.</summary>
         private static void FillPhones(AppViewModel app, Inbox inbox, List<RelayDevice> phones, StackPanel list, TextBlock heading,
-            TextBlock removeOwnHint, Action<Inbox> keyChanged, Action<Exception> problem)
+            TextBlock removeOwnHint, Action<Inbox> keyChanged, Action<Exception> problem, Action<string> removed)
         {
             list.Children.Clear();
             heading.Text = phones.Count == 0 ? F("noPhones") : string.Format(F("phones"), phones.Count);
@@ -820,11 +836,14 @@ namespace Typedown.Mobile
                     foreach (var b in buttons) b.IsEnabled = false;
                     try
                     {
+                        // Said by the name it had (the name given here goes with it).
+                        var name = DisplayName(p.Device);
                         keyChanged(await RemovePhoneAsync(p.Device));
                         SetLocalName(inbox, p.Device, null);
                         list.Children.Remove(row);
                         buttons.Remove(rename);
                         buttons.Remove(remove);
+                        removed(name);
                     }
                     catch (Exception ex) { problem(ex); }
                     finally { foreach (var b in buttons) b.IsEnabled = true; }
@@ -833,21 +852,19 @@ namespace Typedown.Mobile
             }
         }
 
-        /// <summary>A phone's line: its name and when it was added (own storage) or last seen (the relay).</summary>
+        /// <summary>A phone's line: its name (the one given here, else its record's, else "Phone XXXX") and when it was
+        /// added (own storage) or last seen (the relay).</summary>
         private static string PhoneLine(Inbox inbox, RelayDevice p)
         {
-            var local = LocalName(p.Device);
-            if (inbox.Own != null) return string.Format(F("ownPhone"), local ?? PhoneName(p.Device), Local(p.Added));
-            var text = local != null
-                ? string.Format(F("ownPhone"), local, Local(p.Added))
-                : string.Format(F("phone"), p.Device[..Math.Min(6, p.Device.Length)], Local(p.Seen));
+            if (inbox.Own != null) return string.Format(F("ownPhone"), DisplayName(p.Device), Local(p.Added));
+            var text = string.Format(F("phoneSeen"), DisplayName(p.Device), Local(p.Seen));
             // Silent for a month: perhaps reset or uninstalled (a phone whose data was cleared tells nobody).
             var silentDays = DateTimeOffset.TryParse(p.Seen, out var seen) ? (int)(DateTimeOffset.UtcNow - seen).TotalDays : 0;
             if (silentDays >= 30) text += "\n" + string.Format(F("phoneSilent"), silentDays);
             return text;
         }
 
-        /// <summary>A phone's name: the one given here, else its own (own storage), else the start of its id.</summary>
+        /// <summary>A phone's name: the one given here, else its own (its device record, protocol §4.5), else "Phone XXXX".</summary>
         private static string DisplayName(string device) => LocalName(device) ?? PhoneName(device);
 
         /// <summary>The name this PC gave a phone (the state's "names"), or null.</summary>

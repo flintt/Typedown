@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} pictures were made smaller to fit the relay's limit.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, last seen {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} has removed this PC (on the phone, or by clearing its data). It no longer receives from this PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} is removed.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Send to chosen phones…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Send to phones</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Send “{0}” to:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>This relay cannot send to chosen phones: the document goes to all of them.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>To send to chosen phones only, first update Typeleaf Markdown to 0.9.19 or later on: {0}. Until then the document goes to all phones.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>The relay did not take the choice of phones, so nothing was sent (it would have gone to every phone). Send to phone sends to all of them.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} is no longer in this inbox, so nothing was sent.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Only to: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Not to {0}: no longer in this inbox.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Smaller code (needs Typeleaf Markdown 0.9.19 or later)</value>
+  </data>
 </root>
