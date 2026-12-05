@@ -250,7 +250,14 @@ namespace Typedown.Mobile
                 await NotePhones(app, inbox, await DevicesOf(inbox));
                 if (ChoiceNow() is { Possible: false } no) throw new ChoiceUnavailableException(no.Why);
             }
-            await store.Upload(objectId, blob, DateTimeOffset.UtcNow, to);
+            try { await store.Upload(objectId, blob, DateTimeOffset.UtcNow, to); }
+            catch (Exception)
+            {
+                // A send that failed leaves nothing behind where it can: a marker cut off half way is one no phone can read
+                // (until it expires, 30 days later).
+                try { await store.DeleteObject(objectId, []); } catch (Exception ex) { Log.WriteLocal("PhoneReading", "the failed send's object: " + ex.Message); }
+                throw;
+            }
             var devices = await DevicesOf(inbox);
             await NotePhones(app, inbox, devices);
             var phones = WaitedFor(inbox, devices);

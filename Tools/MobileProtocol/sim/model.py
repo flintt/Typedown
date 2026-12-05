@@ -513,10 +513,19 @@ class Pc:
             if not self.reads_to_everywhere():
                 return "no-choice"
         self.world.sending(self, oid, doc, version, content, path, to)
-        yield from c.put("objects/%s.tlm" % oid, blob)
         marker = ref.marker_v2(ref.id_bytes(oid), blob, rfc3339(self.now()), rfc3339(self.now() + RETENTION), to) \
             if to else ref.ready_marker(ref.id_bytes(oid), blob, rfc3339(self.now()), rfc3339(self.now() + RETENTION))
-        yield from c.put("objects/%s.json" % oid, marker)
+        try:
+            yield from c.put("objects/%s.tlm" % oid, blob)
+            yield from c.put("objects/%s.json" % oid, marker)
+        except StorageError:
+            if self.policy.current:
+                # the failed send's leftovers deleted where it can (a cut-off marker no phone can read)
+                try:
+                    yield from self.delete_object(oid, set(), why="failed-send")
+                except StorageError:
+                    pass
+            raise
         self.world.uploaded(self, oid)
         devices, phones = yield from self.devices_of()
         self.note_phones(phones)

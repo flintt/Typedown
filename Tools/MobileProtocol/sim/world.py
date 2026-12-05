@@ -349,7 +349,7 @@ class World:
         o["deleted"] = why
         if o["eligible"] is None:
             return
-        if why == "expired" or why == "recalled":
+        if why in ("expired", "recalled", "failed-send"):
             return
         if self.policy.current and self.folder_inbox(pc.folder) != o["inbox"]:
             return      # the folder was started over meanwhile (another inbox's now): nobody can take the old one
@@ -745,6 +745,14 @@ class World:
                     if pc.saved["docs"].get(o["path"], {}).get("recalled", 0) >= o["version"]:
                         continue
                     if oid in markers:
+                        try:
+                            readable = isinstance(json.loads(rel["objects/%s.json" % oid]), dict)
+                        except ValueError:
+                            readable = False
+                        if not readable and self.policy.current:
+                            # a marker cut off by a send that failed (the user was told) and whose clean-up of it failed
+                            # too: no phone can read it; it expires by its file's time (G3)
+                            continue
                         self.violate("I4-not-delivered", "%s lacks %s v%d (%s), still in the inbox" % (ph.name, o["path"], o["version"], oid[:6]))
                     elif o["deleted"] in (None, "acknowledged", "no-phone", "half-written") and not after_expiry:
                         # deleted for no reason the spec gives: I1 said so when it happened; liveness lost here too
