@@ -338,6 +338,8 @@ internal static partial class Program
             // Remembered: the next QR code is the smaller one at once; switched off, the JSON form (an older phone's).
             var again = await ShowQr(true);
             Check(again.StartsWith("TLP2:L:"), "the choice is remembered");
+            // One dialog at a time: the next is opened afresh (a second one waits behind the first, job 913).
+            await CloseDialogs(window, Set);
             var json = await ShowQr(false);
             Check(json.StartsWith("typeleaf-pair:1:"), "switched off: the JSON form: " + json[..Math.Min(16, json.Length)]);
             var beta = (string)(await Standin("join", new { qr = json, passphrase = "pr49 passphrase", name = "PR49 Beta" }))["device"]!;
