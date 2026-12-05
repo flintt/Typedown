@@ -378,9 +378,12 @@ namespace Typedown.Core.Models
         // tree stayed in it: the user, 2026-11-15; FN03).
         private static bool IsThere(string path) => File.Exists(path) || Directory.Exists(path);
 
-        // A file a save writes first and renames ("." name ".tmp", Utilities' atomic save): no row, and no wait on its
-        // attributes, gone by the time they are read (a FileNotFoundException logged every 100 ms).
-        private static bool IsSaveTemporary(string name) => name != null && name.StartsWith('.') && name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase);
+        // A file a save writes first and renames ("." name ".tmp", Utilities' atomic save), or the name the file saved has
+        // for an instant while the system's replace puts the new content in its place (name "~RF" hex ".TMP"): no row, and
+        // no wait on its attributes, gone by the time they are read (a FileNotFoundException logged every 100 ms). The
+        // file renamed to that name keeps its row; it has its own name back at once.
+        private static bool IsSaveTemporary(string name) => name != null && name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) &&
+            (name.StartsWith('.') || name.Contains("~RF", StringComparison.Ordinal));
 
         private void OnFileCreated(FileSystemEventArgs e, FileAttributes attr)
         {

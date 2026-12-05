@@ -9,8 +9,8 @@ namespace Typedown.Core.Utilities
     {
         /// <summary>
         /// Writes <paramref name="text"/> to <paramref name="path"/> without ever leaving a truncated file behind:
-        /// the content goes to a temporary file in the same directory, is flushed to disk, and then replaces the
-        /// target in one step. A crash or power loss mid-write leaves the previous version intact (upstream #56).
+        /// the content goes to a temporary file in the same directory, is flushed to disk, and then takes the
+        /// target's place. A crash or power loss mid-write leaves the previous version intact (upstream #56).
         /// Falls back to a direct write where the replace step is not supported (some network/virtual file systems).
         /// </summary>
         public static Task WriteAllTextAtomicAsync(string path, string text, Encoding encoding = null) =>
@@ -40,6 +40,59 @@ namespace Typedown.Core.Utilities
             catch { return false; }
         }
 
+        // The system's replace of a file that is there (what Word's save does on Windows): the file is renamed aside (to
+        // "<name>~RF<hex>.TMP"), the new content renamed into its name, and the one aside deleted - with
+        // REPLACEFILE_IGNORE_MERGE_ERRORS | REPLACEFILE_IGNORE_ACL_ERRORS and no backup kept.
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", EntryPoint = "ReplaceFileW", SetLastError = true, CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern bool ReplaceFile(string replaced, string replacement, string backup, uint flags, IntPtr exclude, IntPtr reserved);
+
+        // ERROR_UNABLE_TO_MOVE_REPLACEMENT_2: the file was renamed aside, and the new content could not take its name.
+        private const int ReplacedMovedAside = 1177;
+
+        /// <summary>
+        /// The finished temp file put in the target's place. A file that is there is replaced by the system's replace
+        /// first: a file on the desktop that the temp was renamed over kept its content but not its place - Explorer saw
+        /// it deleted and a new file take its name, and gave that one the first free place on the desktop, with Auto
+        /// arrange off (the user, 2026-12-05; on Windows 10 from 546,410 to 166,206, a second or two after the save).
+        /// Renamed aside instead, the file is never deleted under its own name, and its icon stays where it was. It also
+        /// keeps what is its own rather than its content's: its permissions, alternate streams (where a download came
+        /// from), creation time and attributes. The name it has aside shows for an instant (the watchers here take it for
+        /// the save's own, as they take the temp's) and is gone when the replace ends.
+        /// Where that replace fails (not Windows, a file system without it, the file locked) the temp is renamed over
+        /// the target as before: the system's replace leaves the temp under its own name whatever went wrong and, when it
+        /// had moved the file aside already, the target's name free for it.
+        /// </summary>
+        private static void Replace(string tempPath, string path)
+        {
+            var error = 0;
+            try
+            {
+                if (File.Exists(path))
+                {
+                    if (ReplaceFile(path, tempPath, null, 0x2 | 0x4, IntPtr.Zero, IntPtr.Zero)) return;
+                    error = System.Runtime.InteropServices.Marshal.GetLastWin32Error();
+                }
+            }
+            catch { }
+            if (!MoveReplace(tempPath, path))
+            {
+                if (File.Exists(path))
+                    File.Replace(tempPath, path, null, ignoreMetadataErrors: true);
+                else
+                    File.Move(tempPath, path);
+            }
+            // The file the replace had moved aside, left under its "~RF" name when the new content could not follow it:
+            // the new content is in place now, so it goes rather than stay beside the file for a sync drive to upload.
+            if (error == ReplacedMovedAside)
+                try
+                {
+                    var folder = Path.GetDirectoryName(Path.GetFullPath(path));
+                    foreach (var aside in Directory.EnumerateFiles(folder, Path.GetFileName(path) + "~RF*.TMP"))
+                        try { File.Delete(aside); } catch { }
+                }
+                catch { }
+        }
+
         public static async Task WriteAllBytesAtomicAsync(string path, byte[] bytes)
         {
             var directory = Path.GetDirectoryName(path);
@@ -66,17 +119,12 @@ namespace Typedown.Core.Utilities
                 try { File.SetAttributes(tempPath, FileAttributes.Hidden | FileAttributes.Temporary); } catch { }
                 try
                 {
-                    // Replace atomically, and without the ~RF….TMP backup file File.Replace leaves on Windows —
-                    // which a sync drive would upload and could leave behind after a crash. MoveFileEx with
-                    // REPLACE_EXISTING is the same-volume atomic rename with no backup; the managed fallbacks
-                    // cover other file systems.
-                    if (!MoveReplace(tempPath, path))
-                    {
-                        if (File.Exists(path))
-                            File.Replace(tempPath, path, null, ignoreMetadataErrors: true);
-                        else
-                            File.Move(tempPath, path);
-                    }
+                    // In the target's place (Replace): the system's replace for a file that is there, so that it keeps
+                    // its place on the desktop and what is its own; MoveFileEx with REPLACE_EXISTING, the same-volume
+                    // atomic rename, for a new file and where that replace fails; the managed fallbacks for other file
+                    // systems. No backup is kept beside the file: File.Replace with one left "~RF….TMP" files a sync
+                    // drive uploaded (the system's replace without one deletes it as it ends).
+                    Replace(tempPath, path);
                 }
                 catch (PlatformNotSupportedException)
                 {
@@ -110,13 +158,7 @@ namespace Typedown.Core.Utilities
                         await Task.Delay(75).ConfigureAwait(false);
                         try
                         {
-                            if (!MoveReplace(tempPath, path))
-                            {
-                                if (File.Exists(path))
-                                    File.Replace(tempPath, path, null, ignoreMetadataErrors: true);
-                                else
-                                    File.Move(tempPath, path);
-                            }
+                            Replace(tempPath, path);
                             RestoreAttributes(path, previous);
                             return;
                         }
