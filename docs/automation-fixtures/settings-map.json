@@ -813,6 +813,12 @@
       ]
     },
     {
+      "reason": "a view choice of Phone reading's own-storage QR code (the smaller form or the JSON one), switched beside the code itself; no document or editor behaviour depends on it",
+      "windows": [
+        "PhoneQrCompact"
+      ]
+    },
+    {
       "reason": "security: the automation switch itself; only the person at the settings page turns automation on or off",
       "windows": [
         "AllowLocalAutomation"
