@@ -968,6 +968,14 @@ class Phone:
         self.vault.pop(inbox, None)
         self.records.pop(inbox, None)
         self.world.event("phone-left", phone=self.name, inbox=inbox)
+        # 0.9.19 (5a7a1dc): only while the folder still holds the inbox it leaves - on a case-insensitive server, or
+        # after a start over, the same file may be its record in the inbox it is in now
+        found = yield from c.get("tlm-inbox.json")
+        try:
+            if (json.loads(found)["inbox"] if found else None) != inbox:
+                return
+        except (ValueError, KeyError, TypeError):
+            return
         yield from c.delete("devices/%s.json" % self.device)
         yield from c.delete("devices/%s.tlm" % self.device)
 
