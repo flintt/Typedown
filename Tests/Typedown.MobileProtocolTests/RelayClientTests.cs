@@ -30,6 +30,47 @@ public class RelayClientTests
     }
 
     [TestMethod]
+    public async Task SecondRevisionAnswers()
+    {
+        // Protocol §9.1: the list of devices with each record's description and the relay's features; X-Recipients sent
+        // with an upload for some phones only; a record fetched, none (404) as null; 409 unknown_recipients's ids.
+        var inbox = Ids.ToText(Ids.New());
+        var sha = new string('a', 64);
+        HttpRequestMessage? seen = null;
+        var answers = new Dictionary<string, (HttpStatusCode, string, string)>
+        {
+            ["GET /devices"] = (HttpStatusCode.OK, "{\"devices\":[{\"device\":\"p1\",\"kind\":\"phone\",\"revoked\":false,\"record\":{\"sha256\":\"" + sha + "\",\"size\":239,\"updated\":\"2026-12-05T08:00:00Z\"}},{\"device\":\"p2\",\"kind\":\"phone\",\"revoked\":false}],\"features\":[\"acks\",\"records\",\"to\"]}", "application/json"),
+            ["PUT /objects/o"] = (HttpStatusCode.OK, "{\"id\":\"o\",\"to\":[\"p1\"],\"phones\":[\"p1\",\"p2\"]}", "application/json"),
+            ["GET /devices/p1/record"] = (HttpStatusCode.OK, "TLM1", "application/octet-stream"),
+            ["GET /devices/p2/record"] = (HttpStatusCode.NotFound, "{\"error\":\"not_found\"}", "application/json"),
+            ["PUT /objects/x"] = (HttpStatusCode.Conflict, "{\"error\":\"unknown_recipients\",\"unknown\":[\"p9\"]}", "application/json"),
+        };
+        var relay = new RelayClient(new HttpClient(new Handler(r =>
+        {
+            seen = r;
+            var key = r.Method.Method + " " + r.RequestUri!.AbsolutePath[("/v1/inboxes/" + inbox).Length..];
+            var (status, body, type) = answers[key];
+            return Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, type) });
+        })), new Uri("https://relay.test/"));
+        var look = await relay.Look(inbox, "t");
+        Assert.IsTrue(look.Features.Contains(Features.To));
+        Assert.AreEqual(sha, look.Devices[0].Record!.Sha256);
+        Assert.AreEqual(239, look.Devices[0].Record!.Size);
+        Assert.IsNull(look.Devices[1].Record);
+        var p1 = Ids.ToText(Ids.New());
+        var marker = await relay.Upload(inbox, "t", "o", [1, 2, 3], [p1]);
+        Assert.AreEqual(p1, seen!.Headers.GetValues("X-Recipients").Single());
+        CollectionAssert.AreEqual(new[] { "p1" }, Recipients.OfMarker(marker));
+        await relay.Upload(inbox, "t", "o", [1, 2, 3]);
+        Assert.IsFalse(seen!.Headers.Contains("X-Recipients"), "every phone: no header");
+        CollectionAssert.AreEqual("TLM1"u8.ToArray(), await relay.Record(inbox, "t", "p1"));
+        Assert.IsNull(await relay.Record(inbox, "t", "p2"));
+        var conflict = await Assert.ThrowsExceptionAsync<RelayException>(() => relay.Upload(inbox, "t", "x", [1], [p1]));
+        Assert.AreEqual("unknown_recipients", conflict.Code);
+        CollectionAssert.AreEqual(new[] { "p9" }, RelayClient.UnknownRecipients(conflict).ToArray());
+    }
+
+    [TestMethod]
     public async Task APageInsteadOfTheRelaysAnswerIsAnUnexpectedResponse()
     {
         var portal = Client(HttpStatusCode.OK, "<html><body>Sign in to the Wi-Fi</body></html>");

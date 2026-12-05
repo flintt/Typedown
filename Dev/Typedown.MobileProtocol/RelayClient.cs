@@ -22,7 +22,17 @@ public sealed class RelayException(HttpStatusCode status, string code, JsonObjec
 /// failed to redeem it (too many phones, say), which the PC cannot see.</summary>
 public sealed class PhoneNotJoinedException() : Exception("no phone joined in time");
 
-public sealed record RelayDevice(string Device, string Kind, string Added, string Seen, bool Revoked);
+/// <param name="Record">Its device record as the relay lists it (protocol §9.1, the second revision): its SHA-256, size and
+/// when it was written; null when it has none, or from a relay that keeps none.</param>
+public sealed record RelayDevice(string Device, string Kind, string Added, string Seen, bool Revoked, RelayRecordInfo? Record = null);
+
+/// <summary>A device record on the relay, as the list of devices describes it (protocol §9.1): fetched again only when its
+/// SHA-256 changes.</summary>
+public sealed record RelayRecordInfo(string Sha256, long Size, string Updated);
+
+/// <summary>The PC's look at its inbox (GET …/devices, which writes nothing): the devices, the limits and what of the
+/// second revision the relay does (none from an older relay).</summary>
+public sealed record RelayLook(IReadOnlyList<RelayDevice> Devices, RelayLimits? Limits, IReadOnlySet<string> Features);
 
 /// <summary>
 /// The inbox's effective limits as the relay tells them (protocol §9, "limits"; relay since 2026-12-04): the largest
@@ -63,8 +73,7 @@ public sealed record RelayLimits(string Tier, long DocumentBytes, long StoredByt
 /// <summary>An inbox opened: the PC's token and the inbox's limits (null from a relay that does not say them).</summary>
 public sealed record RelayOpened(string Token, RelayLimits? Limits);
 
-/// <summary>The PC's side of the Typeleaf relay (Tools/Relay, protocol §9). Typeleaf only: leave this file out when the
-/// protocol library goes to Typedown, which uses the user's own storage instead.</summary>
+/// <summary>The PC's side of the relay (Tools/Relay, protocol §9).</summary>
 public sealed class RelayClient(HttpClient http, Uri baseUri)
 {
     public Uri BaseUri { get; } = baseUri;
@@ -189,14 +198,31 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
     /// <summary>Uploads a sealed object; returns its completion marker (with "phones" and "limits": see
     /// <see cref="Phones"/>, <see cref="RelayLimits.From"/>). A refusal of a limit (413, 429, 507) has the limits in its
     /// <see cref="RelayException.Detail"/>.</summary>
-    public async Task<JsonObject> Upload(string inbox, string token, string objectId, byte[] blob, CancellationToken ct = default)
+    public Task<JsonObject> Upload(string inbox, string token, string objectId, byte[] blob, CancellationToken ct = default) =>
+        Upload(inbox, token, objectId, blob, null, ct);
+
+    /// <summary>
+    /// Uploads a sealed object for these phones only (protocol §4.6, §9.1: X-Recipients; null or none - every phone).
+    /// Send recipients only to a relay whose "features" has "to": an older one takes the object for every phone, so the
+    /// caller checks the answer's "to" (<see cref="Recipients.OfMarker"/>). A phone listed that is not in the inbox (any
+    /// more) is 409 unknown_recipients, its ids in <see cref="UnknownRecipients"/>.
+    /// </summary>
+    public async Task<JsonObject> Upload(string inbox, string token, string objectId, byte[] blob, IEnumerable<string>? to, CancellationToken ct = default)
     {
         var content = new ByteArrayContent(blob);
         content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
-        var marker = await Send(HttpMethod.Put, Inbox(inbox, "/objects/" + objectId), token, content, ct,
-            request => request.Headers.Add("X-Content-SHA256", Convert.ToHexStringLower(SHA256.HashData(blob))));
+        var recipients = Recipients.Header(to);
+        var marker = await Send(HttpMethod.Put, Inbox(inbox, "/objects/" + objectId), token, content, ct, request =>
+        {
+            request.Headers.Add("X-Content-SHA256", Convert.ToHexStringLower(SHA256.HashData(blob)));
+            if (recipients != null) request.Headers.Add("X-Recipients", recipients);
+        });
         return OptionalText(marker, "id") != null ? marker : throw Unexpected();
     }
+
+    /// <summary>The phones a 409 unknown_recipients named ("unknown"): not in the inbox, or not phones.</summary>
+    public static IReadOnlyList<string> UnknownRecipients(RelayException e) =>
+        e.Detail?["unknown"] is JsonArray a ? a.Select(n => n is JsonValue v && v.TryGetValue<string>(out var d) ? d : null).OfType<string>().ToList() : [];
 
     /// <summary>The inbox's phones as an upload's answer lists them (relay since 2026-12-02), or null from an older relay.</summary>
     public static IReadOnlyList<string>? Phones(JsonObject marker) =>
@@ -219,15 +245,66 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
     /// opens, which writes nothing on the relay.</summary>
     public async Task<(IReadOnlyList<RelayDevice> Devices, RelayLimits? Limits)> DevicesAndLimits(string inbox, string token, CancellationToken ct = default)
     {
+        var look = await Look(inbox, token, ct);
+        return (look.Devices, look.Limits);
+    }
+
+    /// <summary>The inbox's devices (each with its record's description when it has one), its limits and the relay's
+    /// "features" (protocol §9.1): what the PC's dialog and its sends go by. Writes nothing on the relay.</summary>
+    public async Task<RelayLook> Look(string inbox, string token, CancellationToken ct = default)
+    {
         var answer = await Send(HttpMethod.Get, Inbox(inbox, "/devices"), token, null, ct);
         var devices = Array(answer, "devices").Select(n =>
         {
             var d = n as JsonObject ?? throw Unexpected();
             var revoked = d["revoked"] is JsonValue r && r.TryGetValue<bool>(out var b) ? b : throw Unexpected();
-            return new RelayDevice(Text(d, "device"), Text(d, "kind"), OptionalText(d, "added") ?? "", OptionalText(d, "seen") ?? "", revoked);
+            // A record's description, or nothing (none, or a relay of the first revision; an older relay of the second
+            // said only "record": true there - ignored, as anything not understood).
+            RelayRecordInfo? record = d["record"] is JsonObject rec && OptionalText(rec, "sha256") is { Length: 64 } sha
+                ? new RelayRecordInfo(sha, rec["size"] is JsonValue sv && sv.TryGetValue<long>(out var size) ? size : 0, OptionalText(rec, "updated") ?? "")
+                : null;
+            return new RelayDevice(Text(d, "device"), Text(d, "kind"), OptionalText(d, "added") ?? "", OptionalText(d, "seen") ?? "", revoked, record);
         }).ToList();
-        return (devices, RelayLimits.From(answer));
+        return new RelayLook(devices, RelayLimits.From(answer), Features.Of(answer));
     }
+
+    /// <summary>A device's record (protocol §4.5, §9.1): the sealed object as it uploaded it, or null when it has none
+    /// (404 not_found: none written yet, an old phone, or a relay that keeps none).</summary>
+    public async Task<byte[]?> Record(string inbox, string token, string device, CancellationToken ct = default)
+    {
+        var uri = Inbox(inbox, $"/devices/{device}/record");
+        CheckHold(uri, HttpMethod.Get);
+        using var get = new HttpRequestMessage(HttpMethod.Get, uri);
+        Tag(get);
+        get.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        using var response = await StorageHttp.SendAsync(http, get, ct);
+        if (response.StatusCode == HttpStatusCode.NotFound) return null;
+        if (!response.IsSuccessStatusCode)
+        {
+            var refused = ParseObject(await response.Content.ReadAsStringAsync(ct));
+            NoteHold(uri, response, refused);
+            throw Failure(response.StatusCode, refused);
+        }
+        if (response.Content.Headers.ContentType?.MediaType is { } type && type != "application/octet-stream") throw Unexpected();
+        var blob = await response.Content.ReadAsByteArrayAsync(ct);
+        return blob.Length <= DeviceRecord.RelayMax ? blob : throw Unexpected();
+    }
+
+    /// <summary>This device's own record uploaded (PUT …/devices/me/record): {"sha256","size","updated"}. The phones' (and the
+    /// E2E cases' stand-in phone's); the PC need not write its own on the relay (protocol §4.5).</summary>
+    public async Task<JsonObject> PutRecord(string inbox, string token, byte[] blob, CancellationToken ct = default)
+    {
+        var content = new ByteArrayContent(blob);
+        content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+        return await Send(HttpMethod.Put, Inbox(inbox, "/devices/me/record"), token, content, ct,
+            request => request.Headers.Add("X-Content-SHA256", Convert.ToHexStringLower(SHA256.HashData(blob))));
+    }
+
+    /// <summary>A phone's batch acknowledgement (POST …/acks, protocol §9.1): each id and whether it is deleted now. An
+    /// older relay answers 404 not_found (acknowledge one by one then).</summary>
+    public async Task<IReadOnlyList<(string Id, bool Deleted)>> Ack(string inbox, string token, IEnumerable<string> ids, CancellationToken ct = default) =>
+        BatchAck.Results(await Send(HttpMethod.Post, Inbox(inbox, "/acks"), token,
+            new StringContent(BatchAck.Body(ids), Encoding.UTF8, "application/json"), ct));
 
     public Task Revoke(string inbox, string token, string device, CancellationToken ct = default) =>
         Send(HttpMethod.Delete, Inbox(inbox, "/devices/" + device), token, null, ct);

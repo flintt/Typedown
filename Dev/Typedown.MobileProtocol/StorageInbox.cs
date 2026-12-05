@@ -4,8 +4,10 @@ using Typedown.Storage;
 
 namespace Typedown.MobileProtocol;
 
-/// <summary>A device of an inbox on own storage, from its sealed record (protocol §4.3, §6.3).</summary>
-public sealed record StorageDevice(string Device, string Kind, string Name, string Added);
+/// <summary>A device of an inbox on own storage, from its sealed record (protocol §4.3, §6.3); its "features" (§4.5, the
+/// second revision: what its reader honours, "to" - it skips what is not for it) and the SHA-256 of the record the
+/// marker names (a record read again only when that changes).</summary>
+public sealed record StorageDevice(string Device, string Kind, string Name, string Added, IReadOnlySet<string>? Features = null, string? RecordSha = null);
 
 /// <summary>What one clean-up removed (protocol §6.5).</summary>
 public sealed record CleanupResult(int Objects, int Partial, int Acks, int Slots);
@@ -86,16 +88,24 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
     }
 
     /// <summary>This object and its ready marker: the content first, the marker last (protocol §6.1).</summary>
-    public async Task Upload(string objectId, byte[] blob, DateTimeOffset now, CancellationToken ct = default)
+    public Task Upload(string objectId, byte[] blob, DateTimeOffset now, CancellationToken ct = default) => Upload(objectId, blob, now, null, ct);
+
+    /// <summary>For these phones only (the marker's "to", protocol §4.6; none - every phone): write it only when every
+    /// phone of the inbox reads "to" (their records' features), as one that does not takes it anyway.</summary>
+    public async Task Upload(string objectId, byte[] blob, DateTimeOffset now, IEnumerable<string>? to, CancellationToken ct = default)
     {
         await Storage.Put(ObjectPath(objectId), blob, ct);
-        await Storage.Put(MarkerPath(objectId), ReadyMarker.Create(Ids.FromText(objectId), blob, PackageWriter.Time(now), PackageWriter.Time(now + Retention)), ct);
+        await Storage.Put(MarkerPath(objectId), ReadyMarker.Create(Ids.FromText(objectId), blob, PackageWriter.Time(now), PackageWriter.Time(now + Retention), to), ct);
     }
 
     /// <summary>A device's record (protocol §6.3): sealed with the content key, its object id the device id.</summary>
-    public async Task WriteDevice(string device, string kind, string name, string keyId, byte[] key, DateTimeOffset now, CancellationToken ct = default)
+    public Task WriteDevice(string device, string kind, string name, string keyId, byte[] key, DateTimeOffset now, CancellationToken ct = default) =>
+        WriteDevice(device, kind, name, keyId, key, now, null, ct);
+
+    /// <param name="features">What its reader honours (protocol §4.5): a phone's; none for the PC's own.</param>
+    public async Task WriteDevice(string device, string kind, string name, string keyId, byte[] key, DateTimeOffset now, IEnumerable<string>? features, CancellationToken ct = default)
     {
-        var body = CanonicalJson.Serialize(new JsonObject { ["v"] = 1, ["device"] = device, ["kind"] = kind, ["name"] = name, ["added"] = PackageWriter.Time(now) });
+        var body = DeviceRecord.Body(device, kind, name, PackageWriter.Time(now), features);
         var blob = ObjectCodec.Seal(ObjectType.Device, Ids.FromText(Id), Ids.FromText(device), Ids.FromText(keyId), key, body);
         await Storage.Put(DevicePath(device), blob, ct);
         await Storage.Put(DeviceMarkerPath(device), ReadyMarker.Create(Ids.FromText(device), blob, PackageWriter.Time(now), PackageWriter.Time(now.AddYears(10))), ct);
@@ -106,8 +116,13 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
         (await Storage.List("devices/", ct)).Select(e => FileName().Match(e.Name)).Where(m => m.Success && m.Groups[2].Value == "json")
             .Select(m => m.Groups[1].Value).ToHashSet();
 
-    /// <summary>The devices whose records open with a key of this inbox; any that do not (half written, another key, altered) left out.</summary>
-    public async Task<IReadOnlyList<StorageDevice>> Devices(Func<byte[], byte[]?> keyFor, CancellationToken ct = default)
+    /// <summary>
+    /// The devices whose records open with a key of this inbox; any that do not (half written, another key, altered) left
+    /// out. <paramref name="known"/>: what an earlier look read, by device - a record whose marker names the same SHA-256
+    /// is not downloaded again (a request less a device, protocol §6.5 "requests are few").
+    /// </summary>
+    public async Task<IReadOnlyList<StorageDevice>> Devices(Func<byte[], byte[]?> keyFor, CancellationToken ct = default,
+        IReadOnlyDictionary<string, StorageDevice>? known = null)
     {
         var list = new List<StorageDevice>();
         foreach (var id in await DeviceIds(ct))
@@ -115,14 +130,18 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
             try
             {
                 var marker = await Storage.Get(DeviceMarkerPath(id), ct);
+                if (marker == null) continue;
+                var sha = TryParse(marker)?["sha256"] is System.Text.Json.Nodes.JsonValue v && v.TryGetValue<string>(out var text) ? text : null;
+                if (sha != null && known != null && known.TryGetValue(id, out var before) && before.RecordSha == sha)
+                {
+                    list.Add(before);
+                    continue;
+                }
                 var blob = await Storage.Get(DevicePath(id), ct);
-                if (marker == null || blob == null) continue;
+                if (blob == null) continue;
                 ReadyMarker.Check(marker, Ids.FromText(id), blob);
-                var opened = ObjectCodec.Open(blob, keyFor, Ids.FromText(Id), Ids.FromText(id));
-                if (opened.Type != ObjectType.Device) continue;
-                var o = CanonicalJson.ParseObject(opened.Plaintext);
-                if ((string?)o["device"] != id) continue;
-                list.Add(new StorageDevice(id, (string?)o["kind"] ?? "", (string?)o["name"] ?? "", (string?)o["added"] ?? ""));
+                var r = DeviceRecord.Read(blob, keyFor, Ids.FromText(Id), id);
+                list.Add(new StorageDevice(id, r.Kind, r.Name, r.Added, r.Features, sha));
             }
             catch (ProtocolRejectedException) { }
         }
@@ -163,7 +182,8 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
     }
 
     /// <summary>
-    /// The PC's clean-up after a send (protocol §6.5): objects every phone acknowledged or past their expiry, content left
+    /// The PC's clean-up after a send (protocol §6.5): objects every phone acknowledged (those for some phones only: every
+    /// one of them still here, or none of them left, §4.6) or past their expiry, content left
     /// without a marker for a day, acks of objects or devices no longer there, pairing slots older than 10 minutes (but
     /// <paramref name="keepSlots"/>, this PC's own under way). A failure of one deletion is left for the next time.
     /// </summary>
@@ -189,8 +209,14 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
             if (!done)
             {
                 var marker = await Try(() => Storage.Get(MarkerPath(id), ct));
-                var expires = marker == null ? null : (string?)TryParse(marker)?["expires"];
-                done = expires != null && DateTimeOffset.TryParse(expires, System.Globalization.CultureInfo.InvariantCulture,
+                var parsed = marker == null ? null : TryParse(marker);
+                // For some phones only (protocol §4.6): done when those still here have it, or none of them is left.
+                List<string>? to = null;
+                try { to = parsed == null ? null : Recipients.OfMarker(parsed); }
+                catch (ProtocolRejectedException) { }
+                if (to is { Count: > 0 }) done = Recipients.MayDelete(to, phones, (IEnumerable<string>?)by ?? []);
+                var expires = parsed?["expires"] is System.Text.Json.Nodes.JsonValue e && e.TryGetValue<string>(out var et) ? et : null;
+                done = done || expires != null && DateTimeOffset.TryParse(expires, System.Globalization.CultureInfo.InvariantCulture,
                     System.Globalization.DateTimeStyles.AssumeUniversal, out var until) && until < now;
             }
             if (done && await Try(async () => { await DeleteObject(id, by ?? [], ct); return true; }))

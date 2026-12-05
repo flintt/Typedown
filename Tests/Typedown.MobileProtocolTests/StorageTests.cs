@@ -129,6 +129,52 @@ public class StorageTests
     }
 
     [TestMethod]
+    public async Task RecipientsOnOwnStorage()
+    {
+        // Protocol §4.6: an object for some phones waits for those only; once they are all gone it may go too.
+        var f = await NewInbox();
+        var a = Ids.ToText(Ids.New());
+        await f.Inbox.WriteDevice(a, "phone", "A", f.KeyId, f.Key, f.Storage.Now, [Features.To]);
+        var b = await f.AddPhone("B");
+        var devices = await f.Inbox.Devices(f.KeyFor);
+        Assert.IsTrue(devices.Single(d => d.Device == a).Features!.Contains(Features.To));
+        Assert.AreEqual(0, devices.Single(d => d.Device == b).Features!.Count, "a record without features: none");
+
+        var id = Ids.ToText(Ids.New());
+        var blob = ObjectCodec.Seal(ObjectType.Package, Ids.FromText(f.Inbox.Id), Ids.FromText(id), Ids.FromText(f.KeyId), f.Key, "for A"u8.ToArray());
+        await f.Inbox.Upload(id, blob, f.Storage.Now, [a]);
+        var marker = CanonicalJson.ParseObject(f.Storage.Files[StorageInbox.MarkerPath(id)].Data);
+        CollectionAssert.AreEqual(new[] { a }, Recipients.OfMarker(marker));
+        Assert.AreEqual(0, (await f.Inbox.Cleanup(await f.Phones(), f.Storage.Now)).Objects, "A has not read it: kept");
+        await f.Inbox.Ack(id, a, f.Storage.Now);
+        Assert.AreEqual(1, (await f.Inbox.Cleanup(await f.Phones(), f.Storage.Now)).Objects, "A has it; B never waited for: deleted");
+
+        var second = Ids.ToText(Ids.New());
+        await f.Inbox.Upload(second, blob, f.Storage.Now, [a]);
+        await f.Inbox.RemoveDevice(a);
+        Assert.AreEqual(1, (await f.Inbox.Cleanup(await f.Phones(), f.Storage.Now)).Objects, "its only phone removed: nobody can take it");
+    }
+
+    [TestMethod]
+    public async Task RecordsReadAgainOnlyWhenTheyChange()
+    {
+        var f = await NewInbox();
+        var a = await f.AddPhone("Pixel 8");
+        var first = await f.Inbox.Devices(f.KeyFor);
+        var known = first.ToDictionary(d => d.Device);
+        var before = f.Storage.Requests;
+        var again = await f.Inbox.Devices(f.KeyFor, default, known);
+        Assert.AreEqual(1 + first.Count, f.Storage.Requests - before, "the listing and each marker, no record downloaded");
+        Assert.AreEqual("Pixel 8", again.Single(d => d.Device == a).Name);
+        // Renamed on the phone: the marker changes, the record is read again.
+        f.Storage.Now = f.Storage.Now.AddSeconds(5);
+        await f.Inbox.WriteDevice(a, "phone", "Kitchen", f.KeyId, f.Key, f.Storage.Now, [Features.To]);
+        var renamed = (await f.Inbox.Devices(f.KeyFor, default, known)).Single(d => d.Device == a);
+        Assert.AreEqual("Kitchen", renamed.Name);
+        Assert.IsTrue(renamed.Features!.Contains(Features.To));
+    }
+
+    [TestMethod]
     public async Task ObjectsGoOnceEveryPhoneHasThem()
     {
         var f = await NewInbox();

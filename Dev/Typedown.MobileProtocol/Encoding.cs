@@ -1,5 +1,4 @@
 using System.Buffers.Binary;
-using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -50,43 +49,78 @@ public static class Ids
     }
 }
 
-/// <summary>JSON as the protocol writes it: compact, keys in ordinal order, non-ASCII as UTF-8 (protocol §2).</summary>
+/// <summary>JSON as the protocol writes it: compact, keys in ordinal order, non-ASCII as UTF-8 (protocol §2) - as the
+/// reference's json.dumps(ensure_ascii=False, sort_keys=True) writes it, byte for byte: only '"', '\\' and the control
+/// characters below U+0020 escaped. (The relaxed JavaScript encoder escaped U+3000 and other spaces, which a device
+/// name may have: the second revision's vector caught it.)</summary>
 public static class CanonicalJson
 {
-    static readonly JsonWriterOptions Options = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
-
     public static byte[] Serialize(JsonNode node)
     {
-        using var stream = new MemoryStream();
-        using (var writer = new Utf8JsonWriter(stream, Options)) Write(writer, node);
-        return stream.ToArray();
+        var sb = new System.Text.StringBuilder();
+        Write(sb, node);
+        return System.Text.Encoding.UTF8.GetBytes(sb.ToString());
     }
 
-    static void Write(Utf8JsonWriter writer, JsonNode? node)
+    static void Write(System.Text.StringBuilder sb, JsonNode? node)
     {
         switch (node)
         {
             case JsonObject obj:
-                writer.WriteStartObject();
+                sb.Append('{');
+                var first = true;
                 foreach (var (key, value) in obj.OrderBy(p => p.Key, StringComparer.Ordinal))
                 {
-                    writer.WritePropertyName(key);
-                    Write(writer, value);
+                    if (!first) sb.Append(',');
+                    first = false;
+                    String(sb, key);
+                    sb.Append(':');
+                    Write(sb, value);
                 }
-                writer.WriteEndObject();
+                sb.Append('}');
                 break;
             case JsonArray array:
-                writer.WriteStartArray();
-                foreach (var item in array) Write(writer, item);
-                writer.WriteEndArray();
+                sb.Append('[');
+                for (var i = 0; i < array.Count; i++)
+                {
+                    if (i > 0) sb.Append(',');
+                    Write(sb, array[i]);
+                }
+                sb.Append(']');
                 break;
             case null:
-                writer.WriteNullValue();
+                sb.Append("null");
+                break;
+            case JsonValue v when v.TryGetValue<string>(out var text):
+                String(sb, text);
                 break;
             default:
-                node.WriteTo(writer);
+                sb.Append(node.ToJsonString());
                 break;
         }
+    }
+
+    static void String(System.Text.StringBuilder sb, string text)
+    {
+        sb.Append('"');
+        foreach (var c in text)
+        {
+            switch (c)
+            {
+                case '"': sb.Append("\\\""); break;
+                case '\\': sb.Append("\\\\"); break;
+                case '\n': sb.Append("\\n"); break;
+                case '\r': sb.Append("\\r"); break;
+                case '\t': sb.Append("\\t"); break;
+                case '\b': sb.Append("\\b"); break;
+                case '\f': sb.Append("\\f"); break;
+                default:
+                    if (c < ' ') sb.Append("\\u").Append(((int)c).ToString("x4"));
+                    else sb.Append(c);
+                    break;
+            }
+        }
+        sb.Append('"');
     }
 
     public static JsonObject ParseObject(ReadOnlySpan<byte> utf8) =>
