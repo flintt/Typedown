@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Pomanjšane slike, da ustrezajo omejitvi posrednika: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, nazadnje viden {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} je odstranil ta računalnik (v telefonu ali z izbrisom podatkov). Od tega računalnika ne prejema več ničesar.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} je odstranjen.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Pošlji v izbrane telefone…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Pošiljanje v telefone</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Pošlji »{0}« v:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Pošlji</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ta posrednik ne more pošiljati v izbrane telefone: dokument gre v vse.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Če želite pošiljati samo v izbrane telefone, najprej posodobite Typeleaf Markdown na različico 0.9.19 ali novejšo v: {0}. Do takrat gre dokument v vse telefone.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Posrednik ni sprejel izbire telefonov, zato ni bilo poslano nič (dokument bi šel v vsak telefon). »Pošlji v telefon« pošlje v vse.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ni več v tem nabiralniku, zato ni bilo poslano nič.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Samo v: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ne v: {0} – ni več v tem nabiralniku.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Manjša koda (zahteva Typeleaf Markdown 0.9.19 ali novejši)</value>
+  </data>
 </root>

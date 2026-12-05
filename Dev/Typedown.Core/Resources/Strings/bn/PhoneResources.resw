@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>রিলের সীমায় আঁটাতে {0}টি ছবি ছোট করা হয়েছে।</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ফোন</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, শেষ দেখা {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} এই পিসিটি সরিয়ে দিয়েছে (ফোনে, অথবা এর ডেটা মুছে)। এটি আর এই পিসি থেকে কিছু পায় না।</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} সরানো হয়েছে।</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>বাছাই করা ফোনে পাঠান…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ফোনে পাঠান</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” পাঠান:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>পাঠান</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>এই রিলে বাছাই করা ফোনে পাঠাতে পারে না: নথিটি সব ফোনে যাবে।</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>শুধু বাছাই করা ফোনে পাঠাতে, প্রথমে এই ফোনগুলিতে Typeleaf Markdown 0.9.19 বা পরবর্তী সংস্করণে আপডেট করুন: {0}। ততদিন নথিটি সব ফোনে যাবে।</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>রিলে ফোন বাছাই গ্রহণ করেনি, তাই কিছু পাঠানো হয়নি (এটি প্রতিটি ফোনে চলে যেত)। “ফোনে পাঠান” সব ফোনে পাঠায়।</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} আর এই ইনবক্সে নেই, তাই কিছু পাঠানো হয়নি।</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>শুধু: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0}-এ নয়: আর এই ইনবক্সে নেই।</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>ছোট কোড (Typeleaf Markdown 0.9.19 বা পরবর্তী সংস্করণ লাগবে)</value>
+  </data>
 </root>

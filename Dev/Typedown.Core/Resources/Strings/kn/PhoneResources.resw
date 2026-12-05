@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>ರಿಲೇಯ ಮಿತಿಯೊಳಗೆ ಹೊಂದಿಸಲು {0} ಚಿತ್ರಗಳನ್ನು ಚಿಕ್ಕದಾಗಿಸಲಾಗಿದೆ.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ಫೋನ್</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, ಕೊನೆಯದಾಗಿ ಕಂಡದ್ದು {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ಈ PC ಯನ್ನು ತೆಗೆದುಹಾಕಿದೆ (ಫೋನ್‌ನಲ್ಲಿ ಅಥವಾ ಅದರ ಡೇಟಾ ಅಳಿಸುವ ಮೂಲಕ). ಅದು ಇನ್ನು ಈ PC ಯಿಂದ ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} ತೆಗೆದುಹಾಕಲಾಗಿದೆ.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ಆಯ್ದ ಫೋನ್‌ಗಳಿಗೆ ಕಳುಹಿಸಿ…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ಫೋನ್‌ಗಳಿಗೆ ಕಳುಹಿಸಿ</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” ಕಳುಹಿಸಿ:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ಕಳುಹಿಸಿ</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ಈ ರಿಲೇ ಆಯ್ದ ಫೋನ್‌ಗಳಿಗೆ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ: ಡಾಕ್ಯುಮೆಂಟ್ ಎಲ್ಲ ಫೋನ್‌ಗಳಿಗೂ ಹೋಗುತ್ತದೆ.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>ಆಯ್ದ ಫೋನ್‌ಗಳಿಗೆ ಮಾತ್ರ ಕಳುಹಿಸಲು, ಮೊದಲು ಇವುಗಳಲ್ಲಿ Typeleaf Markdown ಅನ್ನು 0.9.19 ಅಥವಾ ನಂತರದ ಆವೃತ್ತಿಗೆ ನವೀಕರಿಸಿ: {0}. ಅಲ್ಲಿಯವರೆಗೆ ಡಾಕ್ಯುಮೆಂಟ್ ಎಲ್ಲ ಫೋನ್‌ಗಳಿಗೂ ಹೋಗುತ್ತದೆ.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>ರಿಲೇ ಫೋನ್‌ಗಳ ಆಯ್ಕೆಯನ್ನು ಸ್ವೀಕರಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗಿಲ್ಲ (ಅದು ಪ್ರತಿ ಫೋನ್‌ಗೂ ಹೋಗುತ್ತಿತ್ತು). “ಫೋನ್‌ಗೆ ಕಳುಹಿಸಿ” ಎಲ್ಲ ಫೋನ್‌ಗಳಿಗೂ ಕಳುಹಿಸುತ್ತದೆ.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ಇನ್ನು ಈ ಇನ್‌ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗಿಲ್ಲ.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>ಇವುಗಳಿಗೆ ಮಾತ್ರ: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0} ಗೆ ಅಲ್ಲ: ಇನ್ನು ಈ ಇನ್‌ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಇಲ್ಲ.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>ಚಿಕ್ಕ ಕೋಡ್ (Typeleaf Markdown 0.9.19 ಅಥವಾ ನಂತರದ್ದು ಬೇಕು)</value>
+  </data>
 </root>

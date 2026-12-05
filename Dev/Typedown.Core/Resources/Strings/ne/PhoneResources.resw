@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>रिलेको सीमाभित्र पार्न {0} वटा तस्बिर साना बनाइए।</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>फोन</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, पछिल्लो पटक देखिएको {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ले यो पीसी हटाएको छ (फोनमै, वा त्यसको डाटा मेटाएर)। अब यसले यो पीसीबाट केही पाउँदैन।</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} हटाइयो।</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>छानिएका फोनमा पठाउनुहोस्…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>फोनहरूमा पठाउनुहोस्</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” पठाउनुहोस्:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>पठाउनुहोस्</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>यो रिलेले छानिएका फोनमा मात्र पठाउन सक्दैन: कागजात सबै फोनमा जान्छ।</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>छानिएका फोनमा मात्र पठाउन, पहिले यी फोनमा Typeleaf Markdown 0.9.19 वा पछिल्लो संस्करणमा अपडेट गर्नुहोस्: {0}। त्यतिन्जेल कागजात सबै फोनमा जान्छ।</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>रिलेले फोनको छनोट स्वीकार गरेन, त्यसैले केही पठाइएन (यो हरेक फोनमा जाने थियो)। “फोनमा पठाउनुहोस्” ले सबै फोनमा पठाउँछ।</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} अब यो इनबक्समा छैन, त्यसैले केही पठाइएन।</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>मात्र: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0} मा होइन: अब यो इनबक्समा छैन।</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>सानो कोड (Typeleaf Markdown 0.9.19 वा पछिल्लो चाहिन्छ)</value>
+  </data>
 </root>

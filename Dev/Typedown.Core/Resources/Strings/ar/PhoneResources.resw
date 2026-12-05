@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>تم تصغير {0} من الصور لتناسب حد خادم الترحيل.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>الهاتف</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}، آخر ظهور {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>أزال {0} هذا الكمبيوتر (من الهاتف، أو بمسح بياناته). لم يعد يستقبل من هذا الكمبيوتر.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>تمت إزالة {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>إرسال إلى هواتف محددة…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>إرسال إلى الهواتف</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>إرسال «{0}» إلى:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>لا يستطيع خادم الترحيل هذا الإرسال إلى هواتف محددة: سيصل المستند إلى جميعها.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>للإرسال إلى الهواتف المحددة فقط، حدِّث أولًا Typeleaf Markdown إلى 0.9.19 أو أحدث على: {0}. وحتى ذلك الحين يصل المستند إلى جميع الهواتف.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>لم يقبل خادم الترحيل اختيار الهواتف، لذا لم يُرسَل شيء (كان سيصل إلى كل الهواتف). «إرسال إلى الهاتف» يرسل إليها جميعًا.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>لم يعد {0} في صندوق الوارد هذا، لذا لم يُرسَل شيء.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>إلى هذه فقط: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>لم يُرسَل إلى {0}: لم يعد في صندوق الوارد هذا.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>رمز أصغر (يتطلب Typeleaf Markdown 0.9.19 أو أحدث)</value>
+  </data>
 </root>

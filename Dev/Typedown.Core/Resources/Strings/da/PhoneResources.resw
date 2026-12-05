@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} billeder blev gjort mindre for at passe til relæserverens grænse.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, sidst set {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} har fjernet denne pc (på telefonen eller ved at rydde dens data). Den modtager ikke længere fra denne pc.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} er fjernet.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Send til valgte telefoner…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Send til telefoner</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Send »{0}« til:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Denne relæserver kan ikke sende til valgte telefoner: dokumentet går til dem alle.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>For kun at sende til valgte telefoner skal du først opdatere Typeleaf Markdown til 0.9.19 eller nyere på: {0}. Indtil da går dokumentet til alle telefoner.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Relæserveren tog ikke imod valget af telefoner, så intet blev sendt (det ville være gået til alle telefoner). »Send til telefon« sender til dem alle.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} er ikke længere i denne indbakke, så intet blev sendt.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Kun til: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ikke til {0}: ikke længere i denne indbakke.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mindre kode (kræver Typeleaf Markdown 0.9.19 eller nyere)</value>
+  </data>
 </root>

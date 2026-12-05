@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} kép kicsinyítve, hogy beférjen a továbbítószerver korlátjába.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, utoljára látva: {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>A(z) {0} eltávolította ezt a gépet (a telefonon vagy az adatai törlésével). Már nem fogad küldeményt erről a gépről.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>A(z) {0} eltávolítva.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Küldés kiválasztott telefonokra…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Küldés telefonokra</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>„{0}” küldése ide:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Küldés</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ez a továbbítószerver nem tud kiválasztott telefonokra küldeni: a dokumentum mindegyikre eljut.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Ha csak a kiválasztott telefonokra szeretne küldeni, először frissítse a Typeleaf Markdownt 0.9.19-es vagy újabb verzióra ezeken: {0}. Addig a dokumentum minden telefonra eljut.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>A továbbítószerver nem fogadta el a telefonok kiválasztását, ezért semmi sem lett elküldve (minden telefonra eljutott volna). A „Küldés telefonra” mindegyikre küld.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>A(z) {0} már nincs ebben a postafiókban, ezért semmi sem lett elküldve.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Csak ide: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Nem ide: {0} – már nincs ebben a postafiókban.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kisebb kód (Typeleaf Markdown 0.9.19 vagy újabb szükséges)</value>
+  </data>
 </root>

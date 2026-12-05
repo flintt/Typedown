@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Välityspalvelimen rajaan mahtumiseksi pienennetyt kuvat: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Puhelin</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, viimeksi nähty {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} on poistanut tämän tietokoneen (puhelimessa tai tyhjentämällä tietonsa). Se ei enää vastaanota tältä tietokoneelta.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} on poistettu.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Lähetä valittuihin puhelimiin…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Lähetä puhelimiin</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Lähetä ”{0}” kohteisiin:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Lähetä</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Tämä välityspalvelin ei voi lähettää valittuihin puhelimiin: asiakirja menee kaikkiin.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Jos haluat lähettää vain valittuihin puhelimiin, päivitä ensin Typeleaf Markdown versioon 0.9.19 tai uudempaan näissä: {0}. Siihen asti asiakirja menee kaikkiin puhelimiin.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Välityspalvelin ei hyväksynyt puhelinten valintaa, joten mitään ei lähetetty (se olisi mennyt jokaiseen puhelimeen). ”Lähetä puhelimeen” lähettää kaikkiin.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ei ole enää tässä saapuneiden kansiossa, joten mitään ei lähetetty.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Vain: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ei: {0} – ei ole enää tässä saapuneiden kansiossa.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Pienempi koodi (vaatii Typeleaf Markdown 0.9.19:n tai uudemman)</value>
+  </data>
 </root>

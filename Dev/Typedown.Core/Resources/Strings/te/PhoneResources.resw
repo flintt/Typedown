@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>రిలే పరిమితిలో సరిపోయేలా {0} చిత్రాలు చిన్నవి చేయబడ్డాయి.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ఫోన్</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, చివరిగా కనిపించింది {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ఈ PCని తీసివేసింది (ఫోన్‌లో, లేదా దాని డేటాను క్లియర్ చేయడం ద్వారా). ఇది ఇక ఈ PC నుండి ఏమీ అందుకోదు.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} తీసివేయబడింది.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ఎంచుకున్న ఫోన్‌లకు పంపండి…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ఫోన్‌లకు పంపండి</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}”ని వీటికి పంపండి:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>పంపండి</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ఈ రిలే ఎంచుకున్న ఫోన్‌లకు మాత్రమే పంపలేదు: పత్రం అన్ని ఫోన్‌లకు వెళ్తుంది.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>ఎంచుకున్న ఫోన్‌లకు మాత్రమే పంపడానికి, ముందుగా వీటిలో Typeleaf Markdownను 0.9.19 లేదా తర్వాతి వెర్షన్‌కు అప్‌డేట్ చేయండి: {0}. అప్పటివరకు పత్రం అన్ని ఫోన్‌లకు వెళ్తుంది.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>రిలే ఫోన్‌ల ఎంపికను స్వీకరించలేదు, కాబట్టి ఏమీ పంపలేదు (అది ప్రతి ఫోన్‌కు వెళ్లేది). “ఫోన్‌కు పంపండి” అన్ని ఫోన్‌లకు పంపుతుంది.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ఇక ఈ ఇన్‌బాక్స్‌లో లేదు, కాబట్టి ఏమీ పంపలేదు.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>వీటికి మాత్రమే: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0}కి కాదు: ఇక ఈ ఇన్‌బాక్స్‌లో లేదు.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>చిన్న కోడ్ (Typeleaf Markdown 0.9.19 లేదా తర్వాతిది అవసరం)</value>
+  </data>
 </root>

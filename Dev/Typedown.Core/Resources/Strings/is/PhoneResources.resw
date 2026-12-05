@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Myndir minnkaðar til að rúmast innan marka milliþjónsins: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Sími</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, síðast séður {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} hefur fjarlægt þessa tölvu (í símanum eða með því að hreinsa gögnin). Hann tekur ekki lengur á móti frá þessari tölvu.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} hefur verið fjarlægður.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Senda í valda síma…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Senda í síma</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Senda „{0}“ í:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Senda</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Þessi milliþjónn getur ekki sent í valda síma: skjalið fer í þá alla.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Til að senda aðeins í valda síma skaltu fyrst uppfæra Typeleaf Markdown í 0.9.19 eða nýrri á: {0}. Þangað til fer skjalið í alla síma.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Milliþjónninn tók ekki við vali á símum, svo ekkert var sent (það hefði farið í alla síma). „Senda í síma“ sendir í þá alla.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} er ekki lengur í þessu innhólfi, svo ekkert var sent.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Aðeins í: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ekki í: {0} – ekki lengur í þessu innhólfi.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Minni kóði (krefst Typeleaf Markdown 0.9.19 eða nýrra)</value>
+  </data>
 </root>

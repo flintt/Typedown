@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} imagens foram reduzidas para caber no limite do servidor de retransmissão.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telemóvel</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, visto pela última vez {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} removeu este PC (no telemóvel ou ao apagar os dados). Já não recebe nada deste PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} foi removido.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Enviar para os telemóveis escolhidos…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Enviar para telemóveis</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Enviar «{0}» para:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Este servidor de retransmissão não consegue enviar para os telemóveis escolhidos: o documento vai para todos.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Para enviar apenas para os telemóveis escolhidos, atualize primeiro o Typeleaf Markdown para a versão 0.9.19 ou posterior em: {0}. Até lá, o documento vai para todos os telemóveis.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>O servidor de retransmissão não aceitou a escolha de telemóveis, por isso nada foi enviado (teria ido para todos os telemóveis). «Enviar para o telemóvel» envia para todos.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} já não está nesta caixa de entrada, por isso nada foi enviado.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Apenas para: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Não para {0}: já não está nesta caixa de entrada.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Código mais pequeno (requer Typeleaf Markdown 0.9.19 ou posterior)</value>
+  </data>
 </root>

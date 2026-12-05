@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Sumažinta paveikslėlių, kad tilptų į tarpinio serverio ribą: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefonas</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, paskutinį kartą matytas {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} pašalino šį kompiuterį (telefone arba išvalęs savo duomenis). Jis nebegauna nieko iš šio kompiuterio.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} pašalintas.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Siųsti į pasirinktus telefonus…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Siųsti į telefonus</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Siųsti „{0}“ į:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Siųsti</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Šis tarpinis serveris negali siųsti į pasirinktus telefonus: dokumentas keliauja į visus.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Norėdami siųsti tik į pasirinktus telefonus, pirmiausia atnaujinkite „Typeleaf Markdown“ į 0.9.19 ar naujesnę versiją šiuose telefonuose: {0}. Iki tol dokumentas keliauja į visus telefonus.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Tarpinis serveris nepriėmė telefonų pasirinkimo, todėl niekas neišsiųsta (būtų nukeliavę į kiekvieną telefoną). „Siųsti į telefoną“ siunčia į visus.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} nebėra šioje pašto dėžutėje, todėl niekas neišsiųsta.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Tik: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ne: {0} – nebėra šioje pašto dėžutėje.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mažesnis kodas (reikia „Typeleaf Markdown“ 0.9.19 ar naujesnės)</value>
+  </data>
 </root>

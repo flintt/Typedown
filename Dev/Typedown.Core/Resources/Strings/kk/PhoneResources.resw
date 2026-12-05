@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Аралық сервер шегіне сыю үшін кішірейтілген суреттер: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Телефон</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, соңғы рет көрінген: {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} бұл компьютерді жойды (телефонда немесе деректерін тазалау арқылы). Ол енді бұл компьютерден ештеңе алмайды.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} жойылды.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Таңдалған телефондарға жіберу…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Телефондарға жіберу</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>«{0}» жіберу:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Жіберу</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Бұл аралық сервер таңдалған телефондарға жібере алмайды: құжат бәріне барады.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Тек таңдалған телефондарға жіберу үшін алдымен Typeleaf Markdown-ды 0.9.19 немесе одан кейінгі нұсқаға жаңартыңыз: {0}. Оған дейін құжат барлық телефонға барады.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Аралық сервер телефондарды таңдауды қабылдамады, сондықтан ештеңе жіберілмеді (құжат әр телефонға барар еді). «Телефонға жіберу» бәріне жібереді.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} енді бұл кіріс жәшігінде жоқ, сондықтан ештеңе жіберілмеді.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Тек: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Жіберілмеді: {0} — енді бұл кіріс жәшігінде жоқ.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Кішірек код (Typeleaf Markdown 0.9.19 немесе жаңарағы қажет)</value>
+  </data>
 </root>

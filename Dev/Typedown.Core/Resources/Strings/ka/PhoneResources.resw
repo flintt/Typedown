@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>შუამავალი სერვერის ზღვარში ჩასატევად შემცირდა სურათები: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ტელეფონი</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, ბოლოს ნანახი: {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0}-მა წაშალა ეს კომპიუტერი (ტელეფონზე ან მონაცემების გასუფთავებით). ის აღარ იღებს ამ კომპიუტერიდან.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} წაიშალა.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>არჩეულ ტელეფონებზე გაგზავნა…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ტელეფონებზე გაგზავნა</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>„{0}“-ის გაგზავნა:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>გაგზავნა</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ეს შუამავალი სერვერი ვერ აგზავნის არჩეულ ტელეფონებზე: დოკუმენტი ყველას მიდის.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>მხოლოდ არჩეულ ტელეფონებზე გასაგზავნად ჯერ განაახლეთ Typeleaf Markdown 0.9.19 ან უფრო ახალ ვერსიამდე: {0}. მანამდე დოკუმენტი ყველა ტელეფონს მიდის.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>შუამავალმა სერვერმა არ მიიღო ტელეფონების არჩევანი, ამიტომ არაფერი გაიგზავნა (ყველა ტელეფონს მივიდოდა). „ტელეფონზე გაგზავნა“ ყველას უგზავნის.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} აღარ არის ამ საფოსტო ყუთში, ამიტომ არაფერი გაიგზავნა.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>მხოლოდ: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>არა: {0} — აღარ არის ამ საფოსტო ყუთში.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>უფრო პატარა კოდი (საჭიროა Typeleaf Markdown 0.9.19 ან უფრო ახალი)</value>
+  </data>
 </root>

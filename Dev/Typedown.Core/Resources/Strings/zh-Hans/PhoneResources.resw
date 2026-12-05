@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>为符合中转的上限，有 {0} 张图片已缩小。</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>手机</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}，最近一次连接：{1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} 已在手机上移除了这台电脑（或清除了数据），不再接收这台电脑发送的文档。</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>已移除{0}。</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>发送到选定的手机…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>发送到手机</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>将“{0}”发送到：</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>这个中转不支持只发给选定的手机：文档会发给所有手机。</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>要只发给选定的手机，请先在以下手机上把 Typeleaf Markdown 更新到 0.9.19 或更高版本：{0}。在此之前，文档会发给所有手机。</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>中转没有接受所选的手机，所以没有发送（否则会发给每部手机）。“发送到手机”会发给所有手机。</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} 已不在这个收件箱里，所以没有发送。</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>仅发给：{0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>未发给 {0}：已不在这个收件箱里。</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>更小的二维码（需要 Typeleaf Markdown 0.9.19 或更高版本）</value>
+  </data>
 </root>

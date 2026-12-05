@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>ৰিলেৰ সীমাৰ ভিতৰত ৰাখিবলৈ {0} খন ছবি সৰু কৰা হ'ল।</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ফোন</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, শেষবাৰ দেখা গৈছিল {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0}এ এই পিচিটো আঁতৰাইছে (ফোনত, বা ইয়াৰ ডেটা মচি)। ই এই পিচিৰ পৰা আৰু একো নাপায়।</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} আঁতৰোৱা হ'ল।</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>বাছনি কৰা ফোনলৈ পঠিয়াওক…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ফোনলৈ পঠিয়াওক</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” পঠিয়াওক:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>পঠিয়াওক</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>এই ৰিলেই বাছনি কৰা ফোনলৈ পঠিয়াব নোৱাৰে: নথিখন সকলো ফোনলৈ যাব।</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>কেৱল বাছনি কৰা ফোনলৈ পঠিয়াবলৈ, প্ৰথমে এই ফোনসমূহত Typeleaf Markdown 0.9.19 বা পিছৰ সংস্কৰণলৈ আপডেট কৰক: {0}। তেতিয়ালৈকে নথিখন সকলো ফোনলৈ যাব।</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>ৰিলেই ফোন বাছনি গ্ৰহণ নকৰিলে, সেয়ে একো পঠিওৱা নহ'ল (ই সকলো ফোনলৈ গ'লহেঁতেন)। “ফোনলৈ পঠিয়াওক” সকলো ফোনলৈ পঠিয়ায়।</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} এই ইনবক্সত আৰু নাই, সেয়ে একো পঠিওৱা নহ'ল।</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>কেৱল: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0}লৈ নহয়: এই ইনবক্সত আৰু নাই।</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>সৰু ক'ড (Typeleaf Markdown 0.9.19 বা পিছৰ সংস্কৰণ লাগিব)</value>
+  </data>
 </root>

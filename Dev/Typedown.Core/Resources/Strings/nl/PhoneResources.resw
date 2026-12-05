@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} afbeeldingen zijn verkleind om binnen de limiet van de relay te passen.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefoon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, laatst gezien {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} heeft deze pc verwijderd (op de telefoon of door de gegevens te wissen). Hij ontvangt niets meer van deze pc.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} is verwijderd.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Naar gekozen telefoons sturen…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Naar telefoons sturen</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>‘{0}’ sturen naar:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Sturen</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Deze relay kan niet naar gekozen telefoons sturen: het document gaat naar alle telefoons.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Om alleen naar gekozen telefoons te sturen, werkt u eerst Typeleaf Markdown bij naar 0.9.19 of later op: {0}. Tot dan gaat het document naar alle telefoons.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>De relay heeft de keuze van telefoons niet overgenomen, dus er is niets verstuurd (het zou naar elke telefoon zijn gegaan). ‘Naar telefoon sturen’ stuurt naar alle telefoons.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} zit niet meer in deze inbox, dus er is niets verstuurd.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Alleen naar: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Niet naar {0}: niet meer in deze inbox.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kleinere code (vereist Typeleaf Markdown 0.9.19 of later)</value>
+  </data>
 </root>

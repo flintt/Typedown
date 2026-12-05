@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Picha {0} zimepunguzwa ukubwa ili zitoshee kikomo cha seva ya kati.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Simu</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, ilionekana mwisho {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} imeondoa kompyuta hii (kwenye simu, au kwa kufuta data yake). Haipokei tena kutoka kwenye kompyuta hii.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} imeondolewa.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Tuma kwa simu ulizochagua…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Tuma kwa simu</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Tuma “{0}” kwa:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Tuma</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Seva hii ya kati haiwezi kutuma kwa simu ulizochagua: hati inaenda kwa simu zote.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Ili kutuma kwa simu ulizochagua pekee, kwanza sasisha Typeleaf Markdown hadi 0.9.19 au mpya zaidi kwenye: {0}. Hadi wakati huo hati inaenda kwa simu zote.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Seva ya kati haikukubali chaguo la simu, kwa hivyo hakuna kilichotumwa (kingeenda kwa kila simu). “Tuma kwa simu” hutuma kwa simu zote.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} haipo tena kwenye kikasha hiki, kwa hivyo hakuna kilichotumwa.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Kwa hizi tu: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Si kwa {0}: haipo tena kwenye kikasha hiki.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Msimbo mdogo zaidi (unahitaji Typeleaf Markdown 0.9.19 au mpya zaidi)</value>
+  </data>
 </root>

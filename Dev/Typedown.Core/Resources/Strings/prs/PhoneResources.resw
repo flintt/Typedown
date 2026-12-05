@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} تصویر کوچک شد تا در محدودیت رله جا شود.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>تلفن</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}، آخرین بار دیده شده {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} این کمپیوتر را حذف کرده است (در خود تلفن، یا با پاک کردن داده‌هایش). دیگر از این کمپیوتر چیزی دریافت نمی‌کند.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} حذف شد.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ارسال به تلفن‌های انتخاب‌شده…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ارسال به تلفن‌ها</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>ارسال «{0}» به:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ارسال</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>این رله نمی‌تواند به تلفن‌های انتخاب‌شده ارسال کند: سند به همهٔ تلفن‌ها می‌رود.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>برای ارسال فقط به تلفن‌های انتخاب‌شده، نخست Typeleaf Markdown را به نسخهٔ 0.9.19 یا بالاتر تازه کنید در: {0}. تا آن وقت سند به همهٔ تلفن‌ها می‌رود.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>رله انتخاب تلفن‌ها را نپذیرفت، بنابراین چیزی ارسال نشد (به هر تلفن می‌رفت). «ارسال به تلفن» به همهٔ تلفن‌ها ارسال می‌کند.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} دیگر در این صندوق دریافت نیست، بنابراین چیزی ارسال نشد.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>فقط به: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>نه به {0}: دیگر در این صندوق دریافت نیست.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>کد کوچک‌تر (به Typeleaf Markdown 0.9.19 یا بالاتر نیاز دارد)</value>
+  </data>
 </root>

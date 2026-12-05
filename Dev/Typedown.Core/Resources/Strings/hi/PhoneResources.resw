@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>रिले की सीमा में लाने के लिए {0} चित्र छोटे किए गए।</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>फ़ोन</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, अंतिम बार देखा गया {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ने इस PC को हटा दिया है (फ़ोन पर, या उसका डेटा साफ़ करके)। अब यह इस PC से कुछ नहीं पाता।</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} हटा दिया गया।</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>चुने हुए फ़ोन पर भेजें…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>फ़ोन पर भेजें</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” भेजें:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>भेजें</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>यह रिले चुने हुए फ़ोन पर नहीं भेज सकता: दस्तावेज़ सभी फ़ोन पर जाता है।</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>केवल चुने हुए फ़ोन पर भेजने के लिए, पहले इन पर Typeleaf Markdown को 0.9.19 या बाद के संस्करण में अपडेट करें: {0}। तब तक दस्तावेज़ सभी फ़ोन पर जाता है।</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>रिले ने फ़ोन का चुनाव स्वीकार नहीं किया, इसलिए कुछ नहीं भेजा गया (यह हर फ़ोन पर चला जाता)। “फ़ोन पर भेजें” सभी फ़ोन पर भेजता है।</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} अब इस इनबॉक्स में नहीं है, इसलिए कुछ नहीं भेजा गया।</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>केवल: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0} को नहीं: अब इस इनबॉक्स में नहीं है।</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>छोटा कोड (Typeleaf Markdown 0.9.19 या बाद का चाहिए)</value>
+  </data>
 </root>

@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Vahendusserveri piiri sisse mahtumiseks vähendatud pilte: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, viimati nähtud {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} on selle arvuti eemaldanud (telefonis või andmed kustutades). See ei võta sellest arvutist enam midagi vastu.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} on eemaldatud.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Saada valitud telefonidesse…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Saada telefonidesse</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Saada „{0}“:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Saada</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>See vahendusserver ei saa saata valitud telefonidesse: dokument läheb kõigisse.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Ainult valitud telefonidesse saatmiseks värskendage esmalt Typeleaf Markdown versioonile 0.9.19 või uuemale: {0}. Seni läheb dokument kõigisse telefonidesse.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Vahendusserver ei võtnud telefonide valikut vastu, seega midagi ei saadetud (see oleks läinud igasse telefoni). „Saada telefoni“ saadab kõigisse.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} pole enam selles postkastis, seega midagi ei saadetud.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Ainult: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Mitte: {0} – pole enam selles postkastis.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Väiksem kood (vajab Typeleaf Markdown 0.9.19 või uuemat)</value>
+  </data>
 </root>

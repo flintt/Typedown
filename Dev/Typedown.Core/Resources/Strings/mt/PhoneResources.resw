@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Stampi li ċċekknu biex jidħlu fil-limitu tar-relay: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Mowbajl</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, l-aħħar darba li deher {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} neħħa dan il-PC (fuq il-mowbajl, jew billi ħassar id-data tiegħu). M'għadux jirċievi minn dan il-PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} tneħħa.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Ibgħat lill-mowbajls magħżula…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Ibgħat lill-mowbajls</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Ibgħat “{0}” lil:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Ibgħat</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Dan ir-relay ma jistax jibgħat lill-mowbajls magħżula: id-dokument imur għand kollha.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Biex tibgħat lill-mowbajls magħżula biss, l-ewwel aġġorna Typeleaf Markdown għal 0.9.19 jew aktar ġdid fuq: {0}. Sa dakinhar id-dokument imur għand il-mowbajls kollha.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Ir-relay ma aċċettax l-għażla tal-mowbajls, għalhekk ma ntbagħat xejn (kien imur għand kull mowbajl). “Ibgħat lill-mowbajl” jibgħat lil kollha.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} m'għadux f'din l-inbox, għalhekk ma ntbagħat xejn.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Biss lil: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Mhux lil {0}: m'għadux f'din l-inbox.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kodiċi iżgħar (jeħtieġ Typeleaf Markdown 0.9.19 jew aktar ġdid)</value>
+  </data>
 </root>

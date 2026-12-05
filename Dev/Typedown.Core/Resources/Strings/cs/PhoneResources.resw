@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Zmenšené obrázky, aby se vešly do limitu přenosového serveru: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, naposledy připojen {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} odebral tento počítač (v telefonu nebo vymazáním dat). Z tohoto počítače už nic nepřijímá.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} je odebrán.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Odeslat do vybraných telefonů…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Odeslat do telefonů</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Odeslat „{0}“ do:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Odeslat</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Tento přenosový server neumí odesílat do vybraných telefonů: dokument dostanou všechny.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Chcete-li odesílat jen do vybraných telefonů, nejprve aktualizujte Typeleaf Markdown na verzi 0.9.19 nebo novější v: {0}. Do té doby dokument dostanou všechny telefony.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Přenosový server nepřijal výběr telefonů, takže nic nebylo odesláno (dokument by dostal každý telefon). „Odeslat do telefonu“ odesílá do všech.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} už v této schránce není, takže nic nebylo odesláno.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Pouze do: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ne do: {0} – už v této schránce není.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Menší kód (vyžaduje Typeleaf Markdown 0.9.19 nebo novější)</value>
+  </data>
 </root>

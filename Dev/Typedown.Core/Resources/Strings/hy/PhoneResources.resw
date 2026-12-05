@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Միջնորդ սերվերի սահմանաչափին համապատասխանելու համար փոքրացվել է {0} պատկեր։</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Հեռախոս</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, վերջին անգամ՝ {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0}-ը հեռացրել է այս համակարգիչը (հեռախոսում կամ տվյալները մաքրելով)։ Այն այլևս չի ստանում այս համակարգչից։</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0}-ը հեռացված է։</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Ուղարկել ընտրված հեռախոսներին…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Ուղարկել հեռախոսներին</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Ուղարկել «{0}»-ը՝</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Ուղարկել</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Այս միջնորդ սերվերը չի կարող ուղարկել ընտրված հեռախոսներին․ փաստաթուղթը գնում է բոլորին։</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Միայն ընտրված հեռախոսներին ուղարկելու համար նախ թարմացրեք Typeleaf Markdown-ը 0.9.19 կամ ավելի նոր տարբերակի՝ {0}։ Մինչ այդ փաստաթուղթը գնում է բոլոր հեռախոսներին։</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Միջնորդ սերվերը չընդունեց հեռախոսների ընտրությունը, ուստի ոչինչ չուղարկվեց (այն կգնար բոլոր հեռախոսներին)։ «Ուղարկել հեռախոսին»-ը ուղարկում է բոլորին։</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0}-ն այլևս այս փոստարկղում չէ, ուստի ոչինչ չուղարկվեց։</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Միայն՝ {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ոչ՝ {0}․ այլևս այս փոստարկղում չէ։</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Ավելի փոքր կոդ (պահանջում է Typeleaf Markdown 0.9.19 կամ ավելի նոր)</value>
+  </data>
 </root>

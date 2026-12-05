@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} prente is kleiner gemaak om binne die aanstuurbediener se perk te pas.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Foon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, laas gesien {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} het hierdie rekenaar verwyder (op die foon, of deur sy data uit te vee). Dit ontvang nie meer van hierdie rekenaar nie.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} is verwyder.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Stuur na gekose fone…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Stuur na fone</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Stuur “{0}” na:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Stuur</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Hierdie aanstuurbediener kan nie na gekose fone stuur nie: die dokument gaan na almal.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Om net na gekose fone te stuur, werk eers Typeleaf Markdown op na 0.9.19 of later op: {0}. Tot dan gaan die dokument na alle fone.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Die aanstuurbediener het nie die keuse van fone aanvaar nie, dus is niks gestuur nie (dit sou na elke foon gegaan het). “Stuur na foon” stuur na almal.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} is nie meer in hierdie inkassie nie, dus is niks gestuur nie.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Net na: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Nie na {0} nie: nie meer in hierdie inkassie nie.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kleiner kode (vereis Typeleaf Markdown 0.9.19 of later)</value>
+  </data>
 </root>

@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} larawan ang pinaliit para magkasya sa limitasyon ng relay.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telepono</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, huling nakita {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>Inalis ng {0} ang PC na ito (sa telepono, o sa pag-clear ng data nito). Hindi na ito tumatanggap mula sa PC na ito.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Naalis na ang {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Ipadala sa mga piniling telepono…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Ipadala sa mga telepono</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Ipadala ang “{0}” sa:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Ipadala</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Hindi makapagpadala ang relay na ito sa mga piniling telepono: mapupunta ang dokumento sa lahat.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Para magpadala lang sa mga piniling telepono, i-update muna ang Typeleaf Markdown sa 0.9.19 o mas bago sa: {0}. Hanggang doon, mapupunta ang dokumento sa lahat ng telepono.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Hindi tinanggap ng relay ang pagpili ng mga telepono, kaya walang naipadala (mapupunta sana ito sa bawat telepono). Ang “Ipadala sa telepono” ay nagpapadala sa lahat.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>Wala na ang {0} sa inbox na ito, kaya walang naipadala.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Sa mga ito lang: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Hindi sa {0}: wala na sa inbox na ito.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mas maliit na code (kailangan ang Typeleaf Markdown 0.9.19 o mas bago)</value>
+  </data>
 </root>

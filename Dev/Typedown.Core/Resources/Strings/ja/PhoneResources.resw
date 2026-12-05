@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>中継サーバーの上限に収めるため、画像 {0} 枚を小さくしました。</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>スマートフォン</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}、最終接続：{1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} がこの PC を削除しました（スマートフォン側の操作、またはデータの消去）。この PC からはもう受信しません。</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} を削除しました。</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>選んだスマートフォンに送る…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>スマートフォンに送る</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>「{0}」の送信先:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>この中継サーバーは選んだスマートフォンだけに送れません。文書はすべてのスマートフォンに届きます。</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>選んだスマートフォンだけに送るには、まず次のスマートフォンで Typeleaf Markdown を 0.9.19 以降に更新してください: {0}。それまでは文書はすべてのスマートフォンに届きます。</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>中継サーバーがスマートフォンの選択を受け付けなかったため、何も送信していません（すべてのスマートフォンに届いてしまうため）。「スマートフォンに送る」はすべてに送ります。</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} はもうこの受信箱にないため、何も送信していません。</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>送信先は次のみ: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0} には送信していません: もうこの受信箱にありません。</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>小さいコード（Typeleaf Markdown 0.9.19 以降が必要）</value>
+  </data>
 </root>

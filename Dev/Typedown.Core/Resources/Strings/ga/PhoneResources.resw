@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Íomhánna a laghdaíodh le go luífidís le teorainn an fhreastalaí athsheachadta: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Fón</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, le feiceáil go deireanach {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>Bhain {0} an ríomhaire seo (ar an bhfón, nó trína shonraí a ghlanadh). Ní fhaigheann sé aon rud ón ríomhaire seo a thuilleadh.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Baineadh {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Seol chuig fóin roghnaithe…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Seol chuig fóin</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Seol “{0}” chuig:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Seol</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ní féidir leis an bhfreastalaí athsheachadta seo seoladh chuig fóin roghnaithe: téann an doiciméad chuig gach ceann acu.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Chun seoladh chuig fóin roghnaithe amháin, nuashonraigh Typeleaf Markdown go 0.9.19 nó níos déanaí ar dtús ar: {0}. Go dtí sin téann an doiciméad chuig gach fón.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Níor ghlac an freastalaí athsheachadta leis an rogha fón, mar sin níor seoladh aon rud (rachadh sé chuig gach fón). Seolann “Seol chuig an bhfón” chuig gach ceann acu.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>Níl {0} sa bhosca isteach seo a thuilleadh, mar sin níor seoladh aon rud.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Chuig seo amháin: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ní chuig {0}: níl sé sa bhosca isteach seo a thuilleadh.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Cód níos lú (teastaíonn Typeleaf Markdown 0.9.19 nó níos déanaí)</value>
+  </data>
 </root>

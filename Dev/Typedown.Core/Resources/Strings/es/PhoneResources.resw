@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Se redujeron {0} imágenes para que el documento quepa en el límite del relé.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Teléfono</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, visto por última vez {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ha quitado este PC (en el teléfono o borrando sus datos). Ya no recibe nada de este PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Se ha quitado {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Enviar a los teléfonos elegidos…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Enviar a teléfonos</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Enviar «{0}» a:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Este relé no puede enviar a los teléfonos elegidos: el documento llega a todos.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Para enviar solo a los teléfonos elegidos, primero actualiza Typeleaf Markdown a la versión 0.9.19 o posterior en: {0}. Hasta entonces, el documento llega a todos los teléfonos.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>El relé no aceptó la elección de teléfonos, así que no se envió nada (habría llegado a todos los teléfonos). «Enviar al teléfono» envía a todos.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ya no está en esta bandeja de entrada, así que no se envió nada.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Solo a: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>No a {0}: ya no está en esta bandeja de entrada.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Código más pequeño (requiere Typeleaf Markdown 0.9.19 o posterior)</value>
+  </data>
 </root>

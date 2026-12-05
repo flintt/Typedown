@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Lluniau a wnaed yn llai i ffitio terfyn y gweinydd cyfnewid: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Ffôn</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, gwelwyd ddiwethaf {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>Mae {0} wedi tynnu'r PC hwn (ar y ffôn, neu drwy glirio ei ddata). Nid yw'n derbyn o'r PC hwn mwyach.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Mae {0} wedi'i dynnu.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Anfon i ffonau dewisol…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Anfon i ffonau</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Anfon “{0}” i:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Anfon</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ni all y gweinydd cyfnewid hwn anfon i ffonau dewisol: mae'r ddogfen yn mynd i bob un.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>I anfon i ffonau dewisol yn unig, diweddarwch Typeleaf Markdown i 0.9.19 neu'n hwyrach yn gyntaf ar: {0}. Tan hynny mae'r ddogfen yn mynd i bob ffôn.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Ni dderbyniodd y gweinydd cyfnewid y dewis o ffonau, felly ni anfonwyd dim (byddai wedi mynd i bob ffôn). Mae “Anfon i'r ffôn” yn anfon i bob un.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>Nid yw {0} yn y mewnflwch hwn mwyach, felly ni anfonwyd dim.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>I'r rhain yn unig: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Nid i {0}: nid yw yn y mewnflwch hwn mwyach.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Cod llai (angen Typeleaf Markdown 0.9.19 neu'n hwyrach)</value>
+  </data>
 </root>

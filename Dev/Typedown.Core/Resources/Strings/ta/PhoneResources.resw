@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>ரிலேயின் வரம்பிற்குள் பொருந்த {0} படங்கள் சிறிதாக்கப்பட்டன.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ஃபோன்</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, கடைசியாகப் பார்த்தது {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} இந்த PC-ஐ அகற்றிவிட்டது (ஃபோனில், அல்லது அதன் தரவை அழித்ததன் மூலம்). அது இனி இந்த PC-யிலிருந்து எதையும் பெறாது.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} அகற்றப்பட்டது.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>தேர்ந்தெடுத்த ஃபோன்களுக்கு அனுப்பு…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ஃபோன்களுக்கு அனுப்பு</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” ஐ அனுப்ப வேண்டியவை:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>அனுப்பு</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>இந்த ரிலே தேர்ந்தெடுத்த ஃபோன்களுக்கு மட்டும் அனுப்ப முடியாது: ஆவணம் எல்லா ஃபோன்களுக்கும் செல்லும்.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>தேர்ந்தெடுத்த ஃபோன்களுக்கு மட்டும் அனுப்ப, முதலில் இவற்றில் Typeleaf Markdown-ஐ 0.9.19 அல்லது அதற்குப் பிந்தைய பதிப்புக்குப் புதுப்பிக்கவும்: {0}. அதுவரை ஆவணம் எல்லா ஃபோன்களுக்கும் செல்லும்.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>ரிலே ஃபோன்களின் தேர்வை ஏற்கவில்லை, எனவே எதுவும் அனுப்பப்படவில்லை (அது ஒவ்வொரு ஃபோனுக்கும் சென்றிருக்கும்). “ஃபோனுக்கு அனுப்பு” எல்லா ஃபோன்களுக்கும் அனுப்பும்.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} இனி இந்த இன்பாக்ஸில் இல்லை, எனவே எதுவும் அனுப்பப்படவில்லை.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>இவற்றுக்கு மட்டும்: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0} க்கு அல்ல: இனி இந்த இன்பாக்ஸில் இல்லை.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>சிறிய குறியீடு (Typeleaf Markdown 0.9.19 அல்லது பிந்தையது தேவை)</value>
+  </data>
 </root>

@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} Bilder wurden verkleinert, damit das Dokument in das Limit des Relays passt.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Handy</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, zuletzt gesehen {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} hat diesen PC entfernt (auf dem Handy oder durch Löschen seiner Daten). Es empfängt nichts mehr von diesem PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} wurde entfernt.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>An ausgewählte Handys senden…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>An Handys senden</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>„{0}“ senden an:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Senden</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Dieses Relay kann nicht an ausgewählte Handys senden: Das Dokument geht an alle.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Um nur an ausgewählte Handys zu senden, aktualisieren Sie zuerst Typeleaf Markdown auf 0.9.19 oder neuer auf: {0}. Bis dahin geht das Dokument an alle Handys.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Das Relay hat die Auswahl der Handys nicht übernommen, daher wurde nichts gesendet (es wäre an jedes Handy gegangen). „An Handy senden“ sendet an alle.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ist nicht mehr in diesem Posteingang, daher wurde nichts gesendet.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Nur an: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Nicht an {0}: nicht mehr in diesem Posteingang.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kleinerer Code (erfordert Typeleaf Markdown 0.9.19 oder neuer)</value>
+  </data>
 </root>

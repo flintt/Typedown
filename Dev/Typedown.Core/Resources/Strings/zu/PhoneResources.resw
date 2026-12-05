@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Izithombe ezingu-{0} zenziwe zaba zincane ukuze zingene emkhawulweni weseva edlulisayo.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Ifoni</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, igcine ukubonwa {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} isusile le PC (efonini, noma ngokusula idatha yayo). Ayisamukeli lutho kule PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} isusiwe.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Thumela kumafoni akhethiwe…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Thumela kumafoni</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Thumela “{0}” ku:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Thumela</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Le seva edlulisayo ayikwazi ukuthumela kumafoni akhethiwe: umbhalo uya kuwo wonke.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Ukuze uthumele kumafoni akhethiwe kuphela, qala ubuyekeze i-Typeleaf Markdown ibe ngu-0.9.19 noma entsha kakhulu ku: {0}. Kuze kube yileso sikhathi umbhalo uya kuwo wonke amafoni.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Iseva edlulisayo ayizange iyamukele ukukhetha kwamafoni, ngakho akukho okuthunyelwe (bekuzoya kuyo yonke ifoni). Okuthi “Thumela kufoni” kuthumela kuwo wonke.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ayisekho kuleli bhokisi lokungenayo, ngakho akukho okuthunyelwe.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Kuphela ku: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Hhayi ku-{0}: ayisekho kuleli bhokisi lokungenayo.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Ikhodi encane (idinga i-Typeleaf Markdown 0.9.19 noma entsha kakhulu)</value>
+  </data>
 </root>

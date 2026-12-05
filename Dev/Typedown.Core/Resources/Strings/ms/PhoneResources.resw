@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} gambar dikecilkan supaya muat dalam had geganti.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, kali terakhir dilihat {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} telah mengalih keluar PC ini (pada telefon, atau dengan mengosongkan datanya). Ia tidak lagi menerima daripada PC ini.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} telah dialih keluar.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Hantar ke telefon pilihan…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Hantar ke telefon</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Hantar “{0}” ke:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Hantar</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Geganti ini tidak dapat menghantar ke telefon pilihan: dokumen pergi ke semua telefon.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Untuk menghantar ke telefon pilihan sahaja, kemas kini Typeleaf Markdown kepada 0.9.19 atau lebih baharu dahulu pada: {0}. Sehingga itu, dokumen pergi ke semua telefon.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Geganti tidak menerima pilihan telefon, jadi tiada apa-apa dihantar (dokumen akan pergi ke setiap telefon). “Hantar ke telefon” menghantar ke semua telefon.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} tiada lagi dalam peti masuk ini, jadi tiada apa-apa dihantar.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Hanya kepada: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Bukan kepada {0}: tiada lagi dalam peti masuk ini.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kod lebih kecil (perlukan Typeleaf Markdown 0.9.19 atau lebih baharu)</value>
+  </data>
 </root>

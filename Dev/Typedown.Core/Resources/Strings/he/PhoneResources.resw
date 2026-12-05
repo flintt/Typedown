@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>תמונות שהוקטנו כדי להתאים למגבלת שרת הממסר: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>טלפון</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, נראה לאחרונה {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} הסיר את המחשב הזה (בטלפון, או על ידי מחיקת הנתונים שלו). הוא כבר לא מקבל דבר מהמחשב הזה.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} הוסר.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>שליחה לטלפונים נבחרים…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>שליחה לטלפונים</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>שליחת ”{0}” אל:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>שליחה</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>שרת הממסר הזה לא יכול לשלוח לטלפונים נבחרים: המסמך נשלח לכולם.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>כדי לשלוח רק לטלפונים נבחרים, יש לעדכן תחילה את Typeleaf Markdown לגרסה 0.9.19 ואילך ב: {0}. עד אז המסמך נשלח לכל הטלפונים.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>שרת הממסר לא קיבל את בחירת הטלפונים, לכן לא נשלח דבר (המסמך היה מגיע לכל טלפון). ”שליחה לטלפון” שולחת לכולם.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} כבר לא בתיבת הדואר הנכנס הזו, לכן לא נשלח דבר.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>רק אל: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>לא אל {0}: כבר לא בתיבת הדואר הנכנס הזו.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>קוד קטן יותר (נדרש Typeleaf Markdown 0.9.19 ואילך)</value>
+  </data>
 </root>

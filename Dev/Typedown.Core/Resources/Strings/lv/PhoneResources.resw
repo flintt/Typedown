@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Samazināti attēli, lai iekļautos starpniekservera ierobežojumā: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Tālrunis</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, pēdējoreiz redzēts {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ir noņēmis šo datoru (tālrunī vai notīrot tā datus). Tas vairs nesaņem no šī datora.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} ir noņemts.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Sūtīt uz izvēlētajiem tālruņiem…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Sūtīt uz tālruņiem</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Sūtīt “{0}” uz:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Sūtīt</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Šis starpniekserveris nevar sūtīt uz izvēlētajiem tālruņiem: dokuments nonāk visos.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Lai sūtītu tikai uz izvēlētajiem tālruņiem, vispirms atjauniniet Typeleaf Markdown uz 0.9.19 vai jaunāku versiju šeit: {0}. Līdz tam dokuments nonāk visos tālruņos.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Starpniekserveris nepieņēma tālruņu izvēli, tāpēc nekas netika nosūtīts (tas būtu nonācis katrā tālrunī). “Sūtīt uz tālruni” sūta uz visiem.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} vairs nav šajā pastkastē, tāpēc nekas netika nosūtīts.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Tikai: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ne: {0} — vairs nav šajā pastkastē.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mazāks kods (nepieciešama Typeleaf Markdown 0.9.19 vai jaunāka versija)</value>
+  </data>
 </root>

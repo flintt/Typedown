@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>റിലേയുടെ പരിധിയിൽ ഒതുക്കാൻ {0} ചിത്രങ്ങൾ ചെറുതാക്കി.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ഫോൺ</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, അവസാനം കണ്ടത് {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ഈ PC നീക്കം ചെയ്തു (ഫോണിൽ, അല്ലെങ്കിൽ അതിന്റെ ഡാറ്റ മായ്ച്ചുകൊണ്ട്). അത് ഇനി ഈ PC-യിൽ നിന്ന് സ്വീകരിക്കില്ല.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} നീക്കം ചെയ്തു.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്ത ഫോണുകളിലേക്ക് അയയ്ക്കുക…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ഫോണുകളിലേക്ക് അയയ്ക്കുക</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” അയയ്ക്കേണ്ടത്:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>അയയ്ക്കുക</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ഈ റിലേയ്ക്ക് തിരഞ്ഞെടുത്ത ഫോണുകളിലേക്ക് മാത്രം അയയ്ക്കാനാവില്ല: പ്രമാണം എല്ലാ ഫോണുകളിലേക്കും പോകും.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്ത ഫോണുകളിലേക്ക് മാത്രം അയയ്ക്കാൻ, ആദ്യം ഇവയിൽ Typeleaf Markdown 0.9.19 അല്ലെങ്കിൽ പുതിയതിലേക്ക് അപ്ഡേറ്റ് ചെയ്യുക: {0}. അതുവരെ പ്രമാണം എല്ലാ ഫോണുകളിലേക്കും പോകും.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>റിലേ ഫോണുകളുടെ തിരഞ്ഞെടുപ്പ് സ്വീകരിച്ചില്ല, അതിനാൽ ഒന്നും അയച്ചില്ല (അത് എല്ലാ ഫോണിലേക്കും പോകുമായിരുന്നു). “ഫോണിലേക്ക് അയയ്ക്കുക” എല്ലാ ഫോണുകളിലേക്കും അയയ്ക്കുന്നു.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ഇനി ഈ ഇൻബോക്സിൽ ഇല്ല, അതിനാൽ ഒന്നും അയച്ചില്ല.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>ഇവയിലേക്ക് മാത്രം: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0}-ലേക്ക് അല്ല: ഇനി ഈ ഇൻബോക്സിൽ ഇല്ല.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>ചെറിയ കോഡ് (Typeleaf Markdown 0.9.19 അല്ലെങ്കിൽ പുതിയത് ആവശ്യമാണ്)</value>
+  </data>
 </root>

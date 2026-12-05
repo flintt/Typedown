@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>ຫຍໍ້ຮູບພາບ {0} ຮູບລົງ ເພື່ອໃຫ້ພໍດີກັບຂີດຈຳກັດຂອງເຊີບເວີສົ່ງຕໍ່.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ໂທລະສັບ</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, ເຫັນຫຼ້າສຸດ {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ໄດ້ເອົາຄອມພິວເຕີນີ້ອອກແລ້ວ (ໃນໂທລະສັບ ຫຼື ໂດຍການລຶບຂໍ້ມູນຂອງມັນ). ມັນບໍ່ຮັບຈາກຄອມພິວເຕີນີ້ອີກແລ້ວ.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>ເອົາ {0} ອອກແລ້ວ.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ສົ່ງໄປໂທລະສັບທີ່ເລືອກ…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ສົ່ງໄປໂທລະສັບ</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>ສົ່ງ “{0}” ໄປ:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ສົ່ງ</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ເຊີບເວີສົ່ງຕໍ່ນີ້ບໍ່ສາມາດສົ່ງໄປໂທລະສັບທີ່ເລືອກໄດ້: ເອກະສານຈະໄປທຸກເຄື່ອງ.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>ເພື່ອສົ່ງໄປສະເພາະໂທລະສັບທີ່ເລືອກ, ໃຫ້ອັບເດດ Typeleaf Markdown ເປັນ 0.9.19 ຫຼື ໃໝ່ກວ່າກ່ອນໃນ: {0}. ຈົນກວ່າຈະຮອດຕອນນັ້ນ ເອກະສານຈະໄປໂທລະສັບທຸກເຄື່ອງ.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>ເຊີບເວີສົ່ງຕໍ່ບໍ່ຮັບການເລືອກໂທລະສັບ, ຈຶ່ງບໍ່ໄດ້ສົ່ງຫຍັງ (ມັນຈະໄປໂທລະສັບທຸກເຄື່ອງ). “ສົ່ງໄປໂທລະສັບ” ຈະສົ່ງໄປທຸກເຄື່ອງ.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ບໍ່ຢູ່ໃນກ່ອງຂາເຂົ້ານີ້ອີກແລ້ວ, ຈຶ່ງບໍ່ໄດ້ສົ່ງຫຍັງ.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>ສະເພາະ: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>ບໍ່ສົ່ງໄປ {0}: ບໍ່ຢູ່ໃນກ່ອງຂາເຂົ້ານີ້ອີກແລ້ວ.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>ລະຫັດນ້ອຍລົງ (ຕ້ອງການ Typeleaf Markdown 0.9.19 ຫຼື ໃໝ່ກວ່າ)</value>
+  </data>
 </root>

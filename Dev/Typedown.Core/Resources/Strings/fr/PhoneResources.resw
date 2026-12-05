@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} images ont été réduites pour respecter la limite du relais.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Téléphone</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, vu pour la dernière fois {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} a retiré ce PC (sur le téléphone ou en effaçant ses données). Il ne reçoit plus rien de ce PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} est retiré.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Envoyer aux téléphones choisis…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Envoyer aux téléphones</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Envoyer « {0} » à :</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ce relais ne peut pas envoyer aux téléphones choisis : le document part vers tous.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Pour n’envoyer qu’aux téléphones choisis, mettez d’abord à jour Typeleaf Markdown en version 0.9.19 ou ultérieure sur : {0}. D’ici là, le document part vers tous les téléphones.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Le relais n’a pas pris en compte le choix des téléphones : rien n’a été envoyé (le document serait parti vers tous les téléphones). « Envoyer au téléphone » envoie à tous.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} n’est plus dans cette boîte de réception : rien n’a été envoyé.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Uniquement à : {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Pas à {0} : n’est plus dans cette boîte de réception.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Code plus petit (nécessite Typeleaf Markdown 0.9.19 ou ultérieur)</value>
+  </data>
 </root>

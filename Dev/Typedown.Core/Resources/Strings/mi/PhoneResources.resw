@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} ngā pikitia i whakaitihia kia uru ki te tepe o te tūmau takawaenga.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Waea</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, i kitea whakamutunga {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>Kua tangohia e {0} tēnei rorohiko (i te waea, mā te ūkui rānei i ōna raraunga). Kua kore e whiwhi mai i tēnei rorohiko.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Kua tangohia a {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Tukua ki ngā waea kua tīpakohia…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Tukua ki ngā waea</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Tukua a “{0}” ki:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Tukua</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Kāore e taea e tēnei tūmau takawaenga te tuku ki ngā waea kua tīpakohia: ka tae te tuhinga ki ngā waea katoa.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Kia tukua ki ngā waea kua tīpakohia anake, me whakahou tuatahi a Typeleaf Markdown ki te 0.9.19, ki tētahi putanga hou ake rānei i: {0}. Tae noa ki taua wā, ka tae te tuhinga ki ngā waea katoa.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Kāore te tūmau takawaenga i whakaae ki ngā waea i tīpakohia, nō reira kāore he mea i tukua (ka tae kē ki ia waea). Ka tuku a “Tukua ki te waea” ki ngā waea katoa.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>Kua kore a {0} i tēnei pouaka whakaurunga, nō reira kāore he mea i tukua.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Ki ēnei anake: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ehara i a {0}: kua kore i tēnei pouaka whakaurunga.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Waehere iti ake (me whai Typeleaf Markdown 0.9.19, hou ake rānei)</value>
+  </data>
 </root>

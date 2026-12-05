@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>為符合中繼伺服器的上限，有 {0} 張圖片已縮小。</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>手機</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}，最近一次連線：{1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} 已在手機上移除了這台電腦（或清除了資料），不再接收這台電腦傳送的文件。</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>已移除{0}。</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>傳送到選定的手機…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>傳送到手機</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>將「{0}」傳送到：</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>傳送</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>這個中繼伺服器不支援只傳給選定的手機：文件會傳給所有手機。</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>要只傳給選定的手機，請先在以下手機上把 Typeleaf Markdown 更新到 0.9.19 或更新版本：{0}。在此之前，文件會傳給所有手機。</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>中繼伺服器沒有接受所選的手機，所以沒有傳送（否則會傳給每支手機）。「傳送到手機」會傳給所有手機。</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} 已不在這個收件匣裡，所以沒有傳送。</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>僅傳給：{0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>未傳給 {0}：已不在這個收件匣裡。</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>更小的 QR 碼（需要 Typeleaf Markdown 0.9.19 或更新版本）</value>
+  </data>
 </root>

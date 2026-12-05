@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>ኣብ ደረት መመሓላለፊ ሰርቨር ንክኣትዋ {0} ስእልታት ተነኣኢሰን።</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ተሌፎን</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}፡ ናይ መወዳእታ ዝተራእየሉ {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ነዚ PC ኣወጊዱዎ (ኣብ ተሌፎን፡ ወይ ዳታኡ ብምድምሳስ)። ድሕሪ ሕጂ ካብዚ PC ኣይቕበልን።</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} ተወጊዱ።</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ናብ ዝተመርጹ ተሌፎናት ስደድ…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ናብ ተሌፎናት ስደድ</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>«{0}» ስደድ ናብ፦</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ስደድ</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>እዚ መመሓላለፊ ሰርቨር ናብ ዝተመርጹ ተሌፎናት ጥራይ ክሰድድ ኣይክእልን፦ እቲ ሰነድ ናብ ኩሎም ይኸይድ።</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>ናብ ዝተመርጹ ተሌፎናት ጥራይ ንምስዳድ፡ መጀመርታ Typeleaf Markdown ናብ 0.9.19 ወይ ዝሓደሰ ኣሐድሶ ኣብ፦ {0}። ክሳብ ሽዑ እቲ ሰነድ ናብ ኩሎም ተሌፎናት ይኸይድ።</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>እቲ መመሓላለፊ ሰርቨር ምርጫ ተሌፎናት ኣይተቐበለን፡ ስለዚ ዋላ ሓንቲ ኣይተሰደደን (ናብ ኩሉ ተሌፎን ምኸደ ነይሩ)። «ናብ ተሌፎን ስደድ» ናብ ኩሎም ይሰድድ።</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ድሕሪ ሕጂ ኣብዚ መእተዊ ሳጹን የለን፡ ስለዚ ዋላ ሓንቲ ኣይተሰደደን።</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>ናብዚኦም ጥራይ፦ {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>ናብ {0} ኣይተሰደደን፦ ድሕሪ ሕጂ ኣብዚ መእተዊ ሳጹን የለን።</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>ዝነኣሰ ኮድ (Typeleaf Markdown 0.9.19 ወይ ዝሓደሰ የድሊ)</value>
+  </data>
 </root>

@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Zmenšené obrázky, aby sa zmestili do limitu relé: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefón</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, naposledy videný {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} odstránil toto PC (v telefóne alebo vymazaním údajov). Z tohto PC už nič nedostáva.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} je odstránený.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Odoslať do vybraných telefónov…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Odoslať do telefónov</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Odoslať „{0}“ do:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Odoslať</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Toto relé nevie odosielať do vybraných telefónov: dokument dostanú všetky.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Ak chcete odosielať len do vybraných telefónov, najprv aktualizujte Typeleaf Markdown na verziu 0.9.19 alebo novšiu v: {0}. Dovtedy dokument dostanú všetky telefóny.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Relé neprijalo výber telefónov, preto sa nič neodoslalo (dokument by dostal každý telefón). „Odoslať do telefónu“ odosiela do všetkých.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} už nie je v tejto schránke, preto sa nič neodoslalo.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Iba do: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Nie do: {0} – už nie je v tejto schránke.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Menší kód (vyžaduje Typeleaf Markdown 0.9.19 alebo novší)</value>
+  </data>
 </root>

@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>रिलेच्या मर्यादेत बसवण्यासाठी {0} चित्रे लहान केली.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>फोन</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, शेवटचा दिसला {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ने हा PC काढला आहे (फोनवर, किंवा त्याचा डेटा साफ करून). तो आता या PC कडून काहीही स्वीकारत नाही.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} काढला.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>निवडलेल्या फोनवर पाठवा…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>फोनवर पाठवा</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” पाठवा:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>पाठवा</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>हा रिले निवडलेल्या फोनवर पाठवू शकत नाही: दस्तऐवज सर्व फोनवर जातो.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>फक्त निवडलेल्या फोनवर पाठवण्यासाठी, आधी या फोनवर Typeleaf Markdown 0.9.19 किंवा नंतरच्या आवृत्तीवर अपडेट करा: {0}. तोपर्यंत दस्तऐवज सर्व फोनवर जातो.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>रिलेने फोनची निवड स्वीकारली नाही, म्हणून काहीही पाठवले नाही (तो प्रत्येक फोनवर गेला असता). “फोनवर पाठवा” सर्व फोनवर पाठवते.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} आता या इनबॉक्समध्ये नाही, म्हणून काहीही पाठवले नाही.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>फक्त: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0} ला नाही: आता या इनबॉक्समध्ये नाही.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>लहान कोड (Typeleaf Markdown 0.9.19 किंवा नंतरचे आवश्यक)</value>
+  </data>
 </root>

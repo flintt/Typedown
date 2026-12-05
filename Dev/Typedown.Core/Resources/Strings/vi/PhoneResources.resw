@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Đã thu nhỏ {0} ảnh để vừa giới hạn của máy chuyển tiếp.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Điện thoại</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, kết nối lần cuối {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} đã gỡ máy tính này (trên điện thoại hoặc do xóa dữ liệu). Điện thoại không còn nhận tài liệu từ máy tính này.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Đã gỡ {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Gửi sang điện thoại đã chọn…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Gửi sang điện thoại</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Gửi “{0}” đến:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Gửi</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Máy chuyển tiếp này không gửi được đến điện thoại đã chọn: tài liệu sẽ đến tất cả điện thoại.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Để chỉ gửi đến điện thoại đã chọn, trước tiên hãy cập nhật Typeleaf Markdown lên 0.9.19 trở lên trên: {0}. Cho đến lúc đó, tài liệu sẽ đến tất cả điện thoại.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Máy chuyển tiếp không nhận lựa chọn điện thoại, nên chưa gửi gì (nếu gửi thì tài liệu sẽ đến mọi điện thoại). “Gửi sang điện thoại” gửi đến tất cả.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} không còn trong hộp thư này, nên chưa gửi gì.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Chỉ đến: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Không đến {0}: không còn trong hộp thư này.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mã nhỏ hơn (cần Typeleaf Markdown 0.9.19 trở lên)</value>
+  </data>
 </root>

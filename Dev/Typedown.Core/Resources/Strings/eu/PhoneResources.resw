@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Tarteko zerbitzariaren mugan sartzeko txikitutako irudiak: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefono</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, azken konexioa: {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} gailuak PC hau kendu du (telefonoan edo datuak garbituta). Ez du PC honetatik ezer jasotzen jada.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} kendu da.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Bidali aukeratutako telefonoetara…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Bidali telefonoetara</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Bidali «{0}» hona:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Bidali</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Tarteko zerbitzari honek ezin du aukeratutako telefonoetara bidali: dokumentua guztietara doa.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Aukeratutako telefonoetara soilik bidaltzeko, eguneratu lehenik Typeleaf Markdown 0.9.19 bertsiora edo berriagora hauetan: {0}. Bitartean, dokumentua telefono guztietara doa.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Tarteko zerbitzariak ez du telefonoen aukera onartu; beraz, ez da ezer bidali (telefono guztietara joango zen). «Bidali telefonora» aukerak guztietara bidaltzen du.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ez dago jada sarrera-ontzi honetan; beraz, ez da ezer bidali.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Hauetara soilik: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ez hauetara: {0} (ez dago jada sarrera-ontzi honetan).</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kode txikiagoa (Typeleaf Markdown 0.9.19 edo berriagoa behar da)</value>
+  </data>
 </root>

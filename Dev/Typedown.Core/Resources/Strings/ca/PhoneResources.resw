@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>S'han reduït {0} imatges perquè càpiguen dins el límit del servidor intermediari.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telèfon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, vist per última vegada {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ha eliminat aquest PC (al telèfon, o esborrant-ne les dades). Ja no rep res d'aquest PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>S'ha eliminat {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Envia als telèfons triats…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Envia als telèfons</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Envia «{0}» a:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Envia</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Aquest servidor intermediari no pot enviar a telèfons triats: el document arriba a tots.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Per enviar només als telèfons triats, primer actualitzeu Typeleaf Markdown a la versió 0.9.19 o posterior a: {0}. Fins aleshores el document arriba a tots els telèfons.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>El servidor intermediari no ha acceptat la tria de telèfons, de manera que no s'ha enviat res (hauria arribat a tots els telèfons). «Envia al telèfon» envia a tots.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ja no és en aquesta safata d'entrada, de manera que no s'ha enviat res.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Només a: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>No a {0}: ja no és en aquesta safata d'entrada.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Codi més petit (cal Typeleaf Markdown 0.9.19 o posterior)</value>
+  </data>
 </root>

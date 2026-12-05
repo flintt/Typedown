@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>ਰਿਲੇ ਦੀ ਸੀਮਾ ਵਿੱਚ ਲਿਆਉਣ ਲਈ {0} ਤਸਵੀਰਾਂ ਛੋਟੀਆਂ ਕੀਤੀਆਂ ਗਈਆਂ।</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ਫ਼ੋਨ</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, ਆਖਰੀ ਵਾਰ ਦੇਖਿਆ {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ਨੇ ਇਹ PC ਹਟਾ ਦਿੱਤਾ ਹੈ (ਫ਼ੋਨ 'ਤੇ, ਜਾਂ ਇਸ ਦਾ ਡਾਟਾ ਮਿਟਾ ਕੇ)। ਇਹ ਹੁਣ ਇਸ PC ਤੋਂ ਕੁਝ ਨਹੀਂ ਲੈਂਦਾ।</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} ਹਟਾਇਆ ਗਿਆ।</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ਚੁਣੇ ਹੋਏ ਫ਼ੋਨਾਂ 'ਤੇ ਭੇਜੋ…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ਫ਼ੋਨਾਂ 'ਤੇ ਭੇਜੋ</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” ਭੇਜੋ:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ਭੇਜੋ</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ਇਹ ਰਿਲੇ ਚੁਣੇ ਹੋਏ ਫ਼ੋਨਾਂ 'ਤੇ ਨਹੀਂ ਭੇਜ ਸਕਦਾ: ਦਸਤਾਵੇਜ਼ ਸਾਰੇ ਫ਼ੋਨਾਂ 'ਤੇ ਜਾਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਚੁਣੇ ਹੋਏ ਫ਼ੋਨਾਂ 'ਤੇ ਭੇਜਣ ਲਈ, ਪਹਿਲਾਂ ਇਨ੍ਹਾਂ 'ਤੇ Typeleaf Markdown ਨੂੰ 0.9.19 ਜਾਂ ਬਾਅਦ ਵਾਲੇ ਸੰਸਕਰਣ 'ਤੇ ਅੱਪਡੇਟ ਕਰੋ: {0}। ਤਦ ਤੱਕ ਦਸਤਾਵੇਜ਼ ਸਾਰੇ ਫ਼ੋਨਾਂ 'ਤੇ ਜਾਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>ਰਿਲੇ ਨੇ ਫ਼ੋਨਾਂ ਦੀ ਚੋਣ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤੀ, ਇਸ ਲਈ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ (ਇਹ ਹਰ ਫ਼ੋਨ 'ਤੇ ਚਲਾ ਜਾਂਦਾ)। “ਫ਼ੋਨ 'ਤੇ ਭੇਜੋ” ਸਾਰੇ ਫ਼ੋਨਾਂ 'ਤੇ ਭੇਜਦਾ ਹੈ।</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ਹੁਣ ਇਸ ਇਨਬਾਕਸ ਵਿੱਚ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ।</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>ਸਿਰਫ਼: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0} ਨੂੰ ਨਹੀਂ: ਹੁਣ ਇਸ ਇਨਬਾਕਸ ਵਿੱਚ ਨਹੀਂ ਹੈ।</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>ਛੋਟਾ ਕੋਡ (Typeleaf Markdown 0.9.19 ਜਾਂ ਬਾਅਦ ਵਾਲਾ ਚਾਹੀਦਾ ਹੈ)</value>
+  </data>
 </root>

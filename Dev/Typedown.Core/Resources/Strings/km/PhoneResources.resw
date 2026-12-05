@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>រូបភាពចំនួន {0} ត្រូវបានបង្រួម ដើម្បីឱ្យសមនឹងដែនកំណត់របស់ម៉ាស៊ីនបញ្ជូនត។</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ទូរសព្ទ</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0} ឃើញចុងក្រោយ {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} បានដកកុំព្យូទ័រនេះចេញ (នៅលើទូរសព្ទ ឬដោយសម្អាតទិន្នន័យរបស់វា)។ វាលែងទទួលពីកុំព្យូទ័រនេះទៀតហើយ។</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>បានដក {0} ចេញ។</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ផ្ញើទៅទូរសព្ទដែលបានជ្រើស…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ផ្ញើទៅទូរសព្ទ</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>ផ្ញើ «{0}» ទៅ៖</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ផ្ញើ</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ម៉ាស៊ីនបញ្ជូនតនេះមិនអាចផ្ញើទៅទូរសព្ទដែលបានជ្រើសបានទេ៖ ឯកសារនឹងទៅទូរសព្ទទាំងអស់។</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>ដើម្បីផ្ញើទៅតែទូរសព្ទដែលបានជ្រើស សូមធ្វើបច្ចុប្បន្នភាព Typeleaf Markdown ទៅ 0.9.19 ឬថ្មីជាងនេះជាមុនសិននៅលើ៖ {0}។ រហូតដល់ពេលនោះ ឯកសារនឹងទៅទូរសព្ទទាំងអស់។</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>ម៉ាស៊ីនបញ្ជូនតមិនបានទទួលការជ្រើសទូរសព្ទទេ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ (វានឹងទៅទូរសព្ទគ្រប់គ្រឿង)។ «ផ្ញើទៅទូរសព្ទ» ផ្ញើទៅទាំងអស់។</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} លែងនៅក្នុងប្រអប់សំបុត្រនេះហើយ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ។</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>តែទៅ៖ {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>មិនទៅ {0}៖ លែងនៅក្នុងប្រអប់សំបុត្រនេះហើយ។</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>កូដតូចជាង (ត្រូវការ Typeleaf Markdown 0.9.19 ឬថ្មីជាងនេះ)</value>
+  </data>
 </root>

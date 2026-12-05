@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Imagini micșorate pentru a se încadra în limita releului: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, văzut ultima dată {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} a eliminat acest PC (pe telefon sau prin ștergerea datelor). Nu mai primește nimic de la acest PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} a fost eliminat.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Trimite pe telefoanele alese…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Trimite pe telefoane</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Trimite „{0}” pe:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Trimite</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Acest releu nu poate trimite pe telefoanele alese: documentul ajunge pe toate.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Pentru a trimite doar pe telefoanele alese, actualizează mai întâi Typeleaf Markdown la 0.9.19 sau mai nou pe: {0}. Până atunci documentul ajunge pe toate telefoanele.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Releul nu a preluat alegerea telefoanelor, așa că nu s-a trimis nimic (ar fi ajuns pe fiecare telefon). „Trimite pe telefon” trimite pe toate.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} nu mai este în această căsuță, așa că nu s-a trimis nimic.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Doar pe: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Nu pe {0}: nu mai este în această căsuță.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Cod mai mic (necesită Typeleaf Markdown 0.9.19 sau mai nou)</value>
+  </data>
 </root>

@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Зменшено зображень, щоб вкластися в ліміт ретранслятора: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Телефон</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, востаннє на зв’язку {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} видалив цей ПК (на самому телефоні або через очищення даних). Він більше не отримує нічого з цього ПК.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} видалено.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Надіслати на вибрані телефони…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Надсилання на телефони</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Надіслати «{0}» на:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Надіслати</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Цей ретранслятор не може надсилати на вибрані телефони: документ отримають усі.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Щоб надсилати лише на вибрані телефони, спершу оновіть Typeleaf Markdown до версії 0.9.19 або новішої на: {0}. Доти документ отримують усі телефони.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Ретранслятор не прийняв вибір телефонів, тому нічого не надіслано (документ отримав би кожен телефон). «Надіслати на телефон» надсилає на всі.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} більше немає в цій скриньці, тому нічого не надіслано.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Лише на: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Не надіслано: {0} — більше немає в цій скриньці.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Менший код (потрібен Typeleaf Markdown 0.9.19 або новіший)</value>
+  </data>
 </root>

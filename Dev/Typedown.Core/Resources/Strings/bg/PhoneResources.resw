@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Изображения, намалени, за да се съберат в лимита на препращащия сървър: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Телефон</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, последно видян {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} е премахнал този компютър (на телефона или чрез изчистване на данните си). Той вече не получава от този компютър.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} е премахнат.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Изпращане към избрани телефони…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Изпращане към телефони</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Изпращане на „{0}“ към:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Изпрати</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Този препращащ сървър не може да изпраща към избрани телефони: документът отива до всички.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>За да изпращате само към избрани телефони, първо обновете Typeleaf Markdown до 0.9.19 или по-нова версия на: {0}. Дотогава документът отива до всички телефони.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Препращащият сървър не прие избора на телефони, затова нищо не е изпратено (щеше да отиде до всеки телефон). „Изпращане към телефона“ изпраща до всички.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} вече не е в тази входяща кутия, затова нищо не е изпратено.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Само до: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Не до {0}: вече не е в тази входяща кутия.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>По-малък код (изисква Typeleaf Markdown 0.9.19 или по-нова версия)</value>
+  </data>
 </root>

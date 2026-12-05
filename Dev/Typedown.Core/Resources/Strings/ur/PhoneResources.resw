@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>ریلے کی حد میں لانے کے لیے {0} تصاویر چھوٹی کی گئیں۔</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>فون</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}، آخری بار دیکھا گیا {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} نے اس PC کو ہٹا دیا ہے (فون پر، یا اس کا ڈیٹا صاف کر کے)۔ اب یہ اس PC سے کچھ وصول نہیں کرتا۔</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} ہٹا دیا گیا۔</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>منتخب فونز پر بھیجیں…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>فونز پر بھیجیں</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” بھیجیں:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>بھیجیں</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>یہ ریلے منتخب فونز پر نہیں بھیج سکتا: دستاویز سب فونز پر جاتی ہے۔</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>صرف منتخب فونز پر بھیجنے کے لیے، پہلے ان پر Typeleaf Markdown کو 0.9.19 یا بعد کے ورژن پر اپ ڈیٹ کریں: {0}۔ تب تک دستاویز سب فونز پر جاتی ہے۔</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>ریلے نے فونز کا انتخاب قبول نہیں کیا، اس لیے کچھ نہیں بھیجا گیا (یہ ہر فون پر چلی جاتی)۔ “فون پر بھیجیں” سب فونز پر بھیجتا ہے۔</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} اب اس ان باکس میں نہیں ہے، اس لیے کچھ نہیں بھیجا گیا۔</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>صرف: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0} کو نہیں: اب اس ان باکس میں نہیں ہے۔</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>چھوٹا کوڈ (Typeleaf Markdown 0.9.19 یا بعد کا درکار ہے)</value>
+  </data>
 </root>

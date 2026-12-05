@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>ย่อรูปภาพ {0} รูปเพื่อให้อยู่ในขีดจำกัดของเซิร์ฟเวอร์ส่งต่อ</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>โทรศัพท์</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0} เห็นล่าสุด {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ได้เอาพีซีเครื่องนี้ออกแล้ว (บนโทรศัพท์ หรือโดยการล้างข้อมูล) จึงไม่รับจากพีซีเครื่องนี้อีก</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>เอา {0} ออกแล้ว</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ส่งไปยังโทรศัพท์ที่เลือก…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ส่งไปยังโทรศัพท์</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>ส่ง “{0}” ไปยัง:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ส่ง</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อนี้ส่งไปยังโทรศัพท์ที่เลือกไม่ได้ เอกสารจะไปถึงโทรศัพท์ทุกเครื่อง</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>หากต้องการส่งไปยังโทรศัพท์ที่เลือกเท่านั้น ให้อัปเดต Typeleaf Markdown เป็น 0.9.19 ขึ้นไปก่อนบน: {0} ระหว่างนี้เอกสารจะไปถึงโทรศัพท์ทุกเครื่อง</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งต่อไม่รับการเลือกโทรศัพท์ จึงไม่ได้ส่งอะไรเลย (มิฉะนั้นจะไปถึงโทรศัพท์ทุกเครื่อง) “ส่งไปยังโทรศัพท์” จะส่งไปทุกเครื่อง</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ไม่อยู่ในกล่องรับนี้แล้ว จึงไม่ได้ส่งอะไรเลย</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>เฉพาะ: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>ไม่ได้ส่งถึง {0}: ไม่อยู่ในกล่องรับนี้แล้ว</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>โค้ดเล็กลง (ต้องใช้ Typeleaf Markdown 0.9.19 ขึ้นไป)</value>
+  </data>
 </root>

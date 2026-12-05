@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>중계 서버 한도에 맞추려고 이미지 {0}개를 줄였습니다.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>휴대폰</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, 마지막 연결: {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0}에서 이 PC를 제거했습니다(휴대폰에서 직접 또는 데이터 삭제). 더 이상 이 PC에서 받지 않습니다.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0}을(를) 제거했습니다.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>선택한 휴대폰으로 보내기…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>휴대폰으로 보내기</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>‘{0}’ 보낼 곳:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>보내기</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>이 중계 서버는 선택한 휴대폰으로만 보낼 수 없습니다. 문서는 모든 휴대폰으로 갑니다.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>선택한 휴대폰으로만 보내려면 먼저 다음 휴대폰에서 Typeleaf Markdown을 0.9.19 이상으로 업데이트하세요: {0}. 그때까지는 문서가 모든 휴대폰으로 갑니다.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>중계 서버가 휴대폰 선택을 받아들이지 않아 아무것도 보내지 않았습니다(모든 휴대폰으로 갔을 것입니다). ‘휴대폰으로 보내기’는 모든 휴대폰으로 보냅니다.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0}이(가) 더 이상 이 받은편지함에 없어 아무것도 보내지 않았습니다.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>다음에만 보냄: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0}에는 보내지 않음: 더 이상 이 받은편지함에 없습니다.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>더 작은 코드(Typeleaf Markdown 0.9.19 이상 필요)</value>
+  </data>
 </root>

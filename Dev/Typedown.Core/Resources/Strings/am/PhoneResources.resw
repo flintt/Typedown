@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>ከአስተላላፊው ገደብ ጋር እንዲስማሙ {0} ምስሎች ተቀንሰዋል።</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ስልክ</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}፣ ለመጨረሻ ጊዜ የታየው {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ይህን ኮምፒውተር አስወግዷል (በስልኩ ላይ፣ ወይም ውሂቡን በማጽዳት)። ከእንግዲህ ከዚህ ኮምፒውተር አይቀበልም።</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} ተወግዷል።</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ወደ የተመረጡ ስልኮች ላክ…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ወደ ስልኮች ላክ</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>«{0}»ን ላክ ወደ፦</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ላክ</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ይህ አስተላላፊ ወደ የተመረጡ ስልኮች ብቻ መላክ አይችልም፦ ሰነዱ ወደ ሁሉም ይሄዳል።</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>ወደ የተመረጡ ስልኮች ብቻ ለመላክ፣ መጀመሪያ Typeleaf Markdownን ወደ 0.9.19 ወይም ከዚያ በኋላ ያዘምኑ በ፦ {0}። እስከዚያ ድረስ ሰነዱ ወደ ሁሉም ስልኮች ይሄዳል።</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>አስተላላፊው የስልኮችን ምርጫ አልተቀበለም፤ ስለዚህ ምንም አልተላከም (ወደ ሁሉም ስልኮች ይሄድ ነበር)። «ወደ ስልክ ላክ» ወደ ሁሉም ይልካል።</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ከእንግዲህ በዚህ የገቢ ሳጥን ውስጥ የለም፤ ስለዚህ ምንም አልተላከም።</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>ወደ፦ {0} ብቻ</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>ወደ {0} አልተላከም፦ ከእንግዲህ በዚህ የገቢ ሳጥን ውስጥ የለም።</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>ያነሰ ኮድ (Typeleaf Markdown 0.9.19 ወይም ከዚያ በኋላ ያስፈልጋል)</value>
+  </data>
 </root>

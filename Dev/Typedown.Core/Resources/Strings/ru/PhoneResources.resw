@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Уменьшено изображений, чтобы уложиться в лимит ретранслятора: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Телефон</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, последнее подключение {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} удалил этот компьютер (на телефоне или очисткой данных). Он больше не получает документы с этого компьютера.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} удалён.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Отправить на выбранные телефоны…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Отправка на телефоны</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Отправить «{0}» на:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Отправить</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Этот ретранслятор не может отправлять на выбранные телефоны: документ получат все.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Чтобы отправлять только на выбранные телефоны, сначала обновите Typeleaf Markdown до версии 0.9.19 или новее на: {0}. До тех пор документ получают все телефоны.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Ретранслятор не принял выбор телефонов, поэтому ничего не отправлено (документ получил бы каждый телефон). «Отправить на телефон» отправляет на все.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} больше нет в этом почтовом ящике, поэтому ничего не отправлено.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Только на: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Не отправлено: {0} — больше нет в этом почтовом ящике.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Код поменьше (нужен Typeleaf Markdown 0.9.19 или новее)</value>
+  </data>
 </root>

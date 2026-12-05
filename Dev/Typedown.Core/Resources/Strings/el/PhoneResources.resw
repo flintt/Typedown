@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>Εικόνες που μικρύνθηκαν για να χωρέσουν στο όριο του διακομιστή αναμετάδοσης: {0}.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Τηλέφωνο</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, τελευταία σύνδεση {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>Το {0} κατάργησε αυτόν τον υπολογιστή (στο τηλέφωνο ή διαγράφοντας τα δεδομένα του). Δεν λαμβάνει πλέον από αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Το {0} καταργήθηκε.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Αποστολή σε επιλεγμένα τηλέφωνα…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Αποστολή σε τηλέφωνα</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Αποστολή του «{0}» σε:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Αποστολή</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Αυτός ο διακομιστής αναμετάδοσης δεν μπορεί να στείλει σε επιλεγμένα τηλέφωνα: το έγγραφο πηγαίνει σε όλα.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Για αποστολή μόνο σε επιλεγμένα τηλέφωνα, ενημερώστε πρώτα το Typeleaf Markdown στην έκδοση 0.9.19 ή νεότερη στα: {0}. Μέχρι τότε το έγγραφο πηγαίνει σε όλα τα τηλέφωνα.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Ο διακομιστής αναμετάδοσης δεν δέχτηκε την επιλογή τηλεφώνων, οπότε δεν στάλθηκε τίποτα (θα πήγαινε σε κάθε τηλέφωνο). Η «Αποστολή στο τηλέφωνο» στέλνει σε όλα.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>Το {0} δεν είναι πλέον σε αυτή τη θυρίδα εισερχομένων, οπότε δεν στάλθηκε τίποτα.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Μόνο σε: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Όχι σε: {0} (δεν είναι πλέον σε αυτή τη θυρίδα εισερχομένων).</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Μικρότερος κωδικός (απαιτεί Typeleaf Markdown 0.9.19 ή νεότερο)</value>
+  </data>
 </root>

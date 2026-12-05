@@ -591,4 +591,49 @@
   <data name="shrunk" xml:space="preserve">
     <value>{0} bilder gjordes mindre för att rymmas inom reläets gräns.</value>
   </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, senast sedd {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} har tagit bort den här datorn (på telefonen eller genom att rensa dess data). Den tar inte längre emot något från den här datorn.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} har tagits bort.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Skicka till valda telefoner…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Skicka till telefoner</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Skicka ”{0}” till:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Skicka</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Det här reläet kan inte skicka till valda telefoner: dokumentet går till alla.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>För att bara skicka till valda telefoner måste du först uppdatera Typeleaf Markdown till 0.9.19 eller senare på: {0}. Till dess går dokumentet till alla telefoner.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Reläet tog inte emot valet av telefoner, så inget skickades (det hade gått till alla telefoner). ”Skicka till telefonen” skickar till alla.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} finns inte längre i den här inkorgen, så inget skickades.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Bara till: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Inte till {0}: finns inte längre i den här inkorgen.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mindre kod (kräver Typeleaf Markdown 0.9.19 eller senare)</value>
+  </data>
 </root>
