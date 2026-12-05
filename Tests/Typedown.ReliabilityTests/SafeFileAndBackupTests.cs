@@ -73,6 +73,58 @@ namespace Typedown.ReliabilityTests
             public override void Send(SendOrPostCallback d, object state) { }
         }
 
+        // A file on the desktop, saved, had its icon somewhere else on the desktop (the user, 2026-12-05): the temp file
+        // renamed over it made Explorer see the file deleted and a new one take its name, and the new one got the first free
+        // place. Moved aside by name instead (the system's replace), the file is never deleted under its own name, and its
+        // icon stays where it was (E2E DESK01). Its attributes, alternate streams (where a download came from) and creation
+        // time are the file's own still; nothing is left beside it.
+        [TestMethod]
+        public async Task ASaveNeverDeletesTheFileUnderItsOwnName()
+        {
+            if (!OperatingSystem.IsWindows())
+                Assert.Inconclusive("The replace that keeps the file's place is Windows'.");
+
+            using var directory = new TestDirectory();
+            var path = directory.File("desktop.md");
+            await File.WriteAllTextAsync(path, "old\n");
+            var created = DateTime.UtcNow.AddDays(-30);
+            File.SetCreationTimeUtc(path, created);
+            File.SetAttributes(path, FileAttributes.Archive);
+            await File.WriteAllTextAsync(path + ":Zone.Identifier", "[ZoneTransfer]\r\nZoneId=3\r\n");
+            var events = new List<string>();
+            using (var watcher = new FileSystemWatcher(directory.Path) { NotifyFilter = NotifyFilters.FileName, EnableRaisingEvents = true })
+            {
+                watcher.Deleted += (_, e) => { lock (events) events.Add("deleted " + e.Name); };
+                watcher.Renamed += (_, e) => { lock (events) events.Add("renamed " + e.OldName + " > " + e.Name); };
+
+                await SafeFile.WriteAllTextAtomicAsync(path, "new\n");
+                await Task.Delay(500);
+            }
+
+            lock (events)
+                Assert.IsFalse(events.Contains("deleted desktop.md"), "the file was deleted under its own name: " + string.Join("; ", events));
+            Assert.AreEqual("new\n", await File.ReadAllTextAsync(path));
+            CollectionAssert.AreEqual(new[] { path }, Directory.GetFiles(directory.Path), "nothing left beside it");
+            Assert.AreEqual(FileAttributes.Archive, File.GetAttributes(path));
+            Assert.AreEqual(created, File.GetCreationTimeUtc(path), "its creation time");
+            Assert.IsTrue((await File.ReadAllTextAsync(path + ":Zone.Identifier")).Contains("ZoneId=3"), "its alternate stream");
+        }
+
+        // A new file (nothing to replace) and a file saved twice in a row: written whole, nothing left beside them.
+        [TestMethod]
+        public async Task ANewFileAndASecondSaveLeaveNothingBeside()
+        {
+            using var directory = new TestDirectory();
+            var path = directory.File("new.md");
+
+            await SafeFile.WriteAllTextAtomicAsync(path, "one\n");
+            await SafeFile.WriteAllTextAtomicAsync(path, "two\n");
+            await SafeFile.WriteAllTextAtomicAsync(path, "three\n");
+
+            Assert.AreEqual("three\n", await File.ReadAllTextAsync(path));
+            CollectionAssert.AreEqual(new[] { path }, Directory.GetFiles(directory.Path));
+        }
+
         [TestMethod]
         public async Task FailedTemporaryWriteLeavesTheOriginalUntouched()
         {
