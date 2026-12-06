@@ -19,12 +19,13 @@ internal static partial class Program
         await Eventually(() => Task.FromResult(PhoneStatusText(window).Contains("The phone is added") && PhoneStatusText(window).Contains(name)), ms, 300);
 
     /// <summary>The dialog opened again (the hook, as File > Export > Phone reading… does; the menu's own clicks are
-    /// PR28's), once the one before is gone (job 959: the menu right after a send left no dialog).</summary>
+    /// PR28's), once the one before is gone.</summary>
     private static async Task ReopenPhoneDialog(IntPtr window, Func<string, string, Task> set)
     {
         await WaitGone(window, "PhoneWhere", 8000);
         await set("phone.pairing", "");
-        await WaitFor(window, "PhoneListHeading", 15000);
+        // With no phone left it opens on the QR code, without the list's heading (job 962).
+        await WaitFor(window, "PhoneWhere", 15000);
     }
 
     private static bool AddedNoticeShown(IntPtr window, string name) =>
