@@ -7,7 +7,8 @@ using System.Windows.Automation;
 
 /// <summary>
 /// XM07 (the 2026-11-11 menu report; the user, 2026-11-13): the editor's context menu in languages of long words (German,
-/// French, Russian, Portuguese; Polish and Turkish since their texts were reviewed, 2026-12-06) with the shortcut hints: how wide it is, its widest entry, a screenshot of each, against
+/// French, Russian, Portuguese; Polish and Turkish since their texts were reviewed, 2026-12-06;
+/// Finnish, Greek and Hungarian since their common words were, the same day) with the shortcut hints: how wide it is, its widest entry, a screenshot of each, against
 /// English. The menu is read in a window opened after the language is set (a window's menus are built in the language
 /// it had then). A menu wider than half the screen fails.
 /// </summary>
@@ -26,7 +27,7 @@ internal static partial class Program
         var widths = new Dictionary<string, double>();
         try
         {
-            var languages = new[] { "en", "de", "fr", "ru", "pt", "pl", "tr" };
+            var languages = new[] { "en", "de", "fr", "ru", "pt", "pl", "tr", "fi", "el", "hu" };
             foreach (var lang in languages)
             {
                 await c.Call("test.settings.set", new { windowId, name = "Language", value = lang });
