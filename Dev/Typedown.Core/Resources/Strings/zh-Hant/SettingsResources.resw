@@ -122,11 +122,11 @@
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
-    <value>應用商店頁面</value>
+    <value>Microsoft Store 頁面</value>
     <comment>关于/应用商店页面</comment>
   </data>
   <data name="About.BasedOnOpenSourceSoftware" xml:space="preserve">
-    <value>基於開源軟體</value>
+    <value>基於開放原始碼軟體</value>
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
@@ -134,7 +134,7 @@
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
-    <value>發送反饋</value>
+    <value>傳送意見回饋</value>
     <comment>关于/发送反馈</comment>
   </data>
   <data name="About.Title" xml:space="preserve">
@@ -142,35 +142,35 @@
     <comment>关于/关于</comment>
   </data>
   <data name="Editor.AutoPairBracket.Description" xml:space="preserve">
-    <value>輸入左括號時自動補全右括弧</value>
+    <value>輸入左括號時自動補上右括號</value>
     <comment>编辑器/输入左括号时自动补全右括号</comment>
   </data>
   <data name="Editor.AutoPairBracket.Title" xml:space="preserve">
-    <value>自動補全括弧</value>
+    <value>自動補上括號</value>
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>自動補全匹配的 Markdown 標記</value>
+    <value>自動補上成對的 Markdown 標記</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>自動補全 Markdown 標記</value>
+    <value>自動補上 Markdown 標記</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
-    <value>輸入左引號時自動補全右引號</value>
+    <value>輸入左引號時自動補上右引號</value>
     <comment>编辑器/输入左引号时自动补全右引号</comment>
   </data>
   <data name="Editor.AutoPairQuote.Title" xml:space="preserve">
-    <value>自動補全引號</value>
+    <value>自動補上引號</value>
     <comment>编辑器/自动补全引号</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Description" xml:space="preserve">
-    <value>選擇預設的複製/剪切內容</value>
+    <value>選擇預設的複製/剪下內容</value>
     <comment>编辑器/选择默认的复制/剪切内容</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Title" xml:space="preserve">
-    <value>默認複製/剪切內容</value>
+    <value>預設複製/剪下內容</value>
     <comment>编辑器/默认复制/剪切内容</comment>
   </data>
   <data name="Editor.EditorAreaWidth.Description" xml:space="preserve">
@@ -182,7 +182,7 @@
     <comment>编辑器/内容宽度</comment>
   </data>
   <data name="Editor.Extension" xml:space="preserve">
-    <value>擴展</value>
+    <value>擴充功能</value>
     <comment>编辑器/扩展</comment>
   </data>
   <data name="Editor.FontSize.Description" xml:space="preserve">
@@ -190,15 +190,15 @@
     <comment>编辑器/编辑器默认字号</comment>
   </data>
   <data name="Editor.FontSize.Title" xml:space="preserve">
-    <value>字體大小</value>
+    <value>字型大小</value>
     <comment>编辑器/字体大小</comment>
   </data>
   <data name="Editor.FontFamily.Description" xml:space="preserve">
-    <value>編輯器使用的字體</value>
+    <value>編輯器內容使用的字型。留空則使用預設字型。</value>
     <comment>编辑器/编辑器使用的字体</comment>
   </data>
   <data name="Editor.FontFamily.Title" xml:space="preserve">
-    <value>字體</value>
+    <value>字型</value>
     <comment>编辑器/字体</comment>
   </data>
   <data name="Editor.LineHeight.Description" xml:space="preserve">
@@ -210,11 +210,11 @@
     <comment>编辑器/行高</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Description" xml:space="preserve">
-    <value>查找並高亮語法錯誤</value>
+    <value>尋找並標示拼字錯誤</value>
     <comment>编辑器/查找并高亮语法错误</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Auto" xml:space="preserve">
-    <value>自動檢測語言</value>
+    <value>自動偵測語言</value>
     <comment>编辑器/自动检测语言</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Title" xml:space="preserve">
@@ -222,7 +222,7 @@
     <comment>编辑器/语言</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Title" xml:space="preserve">
-    <value>拼寫檢查</value>
+    <value>拼字檢查</value>
     <comment>编辑器/拼写检查</comment>
   </data>
   <data name="Editor.Style" xml:space="preserve">
@@ -230,11 +230,11 @@
     <comment>编辑器/样式</comment>
   </data>
   <data name="Editor.TabSize.Description" xml:space="preserve">
-    <value>調整引用和清單的預設縮進空格</value>
+    <value>調整引用和清單的預設縮排空格</value>
     <comment>编辑器/调整引用和列表的默认缩进空格</comment>
   </data>
   <data name="Editor.TabSize.Title" xml:space="preserve">
-    <value>默認縮進</value>
+    <value>預設縮排</value>
     <comment>编辑器/默认缩进</comment>
   </data>
   <data name="Editor.Title" xml:space="preserve">
@@ -242,15 +242,15 @@
     <comment>编辑器/编辑器</comment>
   </data>
   <data name="Export.AddConfig.Description" xml:space="preserve">
-    <value>自定義匯出格式、樣式</value>
+    <value>自訂匯出格式、樣式</value>
     <comment>导出/自定义导出格式、样式</comment>
   </data>
   <data name="Export.AddConfig.Title" xml:space="preserve">
-    <value>添加匯出配置</value>
+    <value>新增匯出設定檔</value>
     <comment>导出/添加导出配置</comment>
   </data>
   <data name="Export.Configs" xml:space="preserve">
-    <value>匯出配置</value>
+    <value>匯出設定檔</value>
     <comment>导出/导出配置</comment>
   </data>
   <data name="Export.ExportFileType" xml:space="preserve">
@@ -258,7 +258,7 @@
     <comment>导出文件类型</comment>
   </data>
   <data name="Export.OpenFolderAfterExport.Title" xml:space="preserve">
-    <value>匯出完成後打開所在資料夾</value>
+    <value>匯出完成後開啟所在資料夾</value>
     <comment>导出/导出完成后打开所在文件夹</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Landscape" xml:space="preserve">
@@ -266,11 +266,11 @@
     <comment>导出/横向</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Portrait" xml:space="preserve">
-    <value>縱向</value>
+    <value>直向</value>
     <comment>导出/纵向</comment>
   </data>
   <data name="Export.PDFConfigModel.Footer" xml:space="preserve">
-    <value>頁腳</value>
+    <value>頁尾</value>
     <comment>导出/页脚</comment>
   </data>
   <data name="Export.PDFConfigModel.Header" xml:space="preserve">
@@ -278,7 +278,7 @@
     <comment>导出/页首</comment>
   </data>
   <data name="Export.PDFConfigModel.HeaderAndFooter.Text" xml:space="preserve">
-    <value>頁首和頁腳</value>
+    <value>頁首和頁尾</value>
     <comment>导出/页首和页脚</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Bottom" xml:space="preserve">
@@ -294,7 +294,7 @@
     <comment>导出/右</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Text" xml:space="preserve">
-    <value>邊距</value>
+    <value>邊界</value>
     <comment>导出/边距</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Top" xml:space="preserve">
@@ -326,27 +326,27 @@
     <comment>导出/导出格式</comment>
   </data>
   <data name="Export.Types.HTML" xml:space="preserve">
-    <value>.HTML</value>
+    <value>HTML</value>
     <comment>导出/HTML</comment>
   </data>
   <data name="Export.Types.Image" xml:space="preserve">
-    <value>Image</value>
+    <value>圖片</value>
     <comment>导出/Image</comment>
   </data>
   <data name="Export.Types.PDF" xml:space="preserve">
-    <value>.PDF</value>
+    <value>PDF</value>
     <comment>导出/PDF</comment>
   </data>
   <data name="General.Application" xml:space="preserve">
-    <value>應用</value>
+    <value>應用程式</value>
     <comment>通用/应用</comment>
   </data>
   <data name="General.AutoSave.Description" xml:space="preserve">
-    <value>打開後應用會在文件發生修改時自動保存</value>
+    <value>開啟後，檔案有修改時會自動儲存</value>
     <comment>通用/打开后应用会在文件发生修改时自动保存</comment>
   </data>
   <data name="General.AutoSave.Title" xml:space="preserve">
-    <value>自動保存</value>
+    <value>自動儲存</value>
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.AutoReload.Description" xml:space="preserve">
@@ -370,19 +370,19 @@
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
-    <value>數據</value>
+    <value>資料</value>
     <comment>通用/数据</comment>
   </data>
   <data name="General.KeepRun.Description" xml:space="preserve">
-    <value>關閉視窗後是否保留進程加速下次啟動</value>
+    <value>關閉視窗後保留處理程序，加快下次啟動</value>
     <comment>通用/关闭窗口后是否保留进程加速下次启动</comment>
   </data>
   <data name="General.KeepRun.Title" xml:space="preserve">
-    <value>保持運行</value>
+    <value>保持執行</value>
     <comment>通用/保持运行</comment>
   </data>
   <data name="General.GlobalNewFromClipboard.Description" xml:space="preserve">
-    <value>在任何程式裡按「從剪貼簿新增」的快速鍵，視窗會切到前面，剪貼簿裡的文字放進一個新分頁。需要本應用程式在執行；按鍵在「快速鍵」裡設定，開啟後其他程式就收不到這個鍵了。</value>
+    <value>在任何程式裡按「從剪貼簿新增」的快速鍵，視窗會切到前面，剪貼簿裡的文字放進一個新索引標籤。需要本應用程式在執行；按鍵在「快速鍵」裡設定，開啟後其他程式就收不到這個鍵了。</value>
     <comment>通用/在任何程序里按快捷键从剪贴板新建</comment>
   </data>
   <data name="General.GlobalNewFromClipboard.Title" xml:space="preserve">
@@ -394,7 +394,7 @@
     <comment>通用/暂存区开关</comment>
   </data>
   <data name="General.Scratchpad.Description" xml:space="preserve">
-    <value>一個小視窗，暫時放一些文字，所有視窗和分頁共用一份。用「檢視 &gt; 暫存區」或它的快速鍵顯示和隱藏。</value>
+    <value>一個小視窗，暫時放一些文字，所有視窗和索引標籤共用一份。用「檢視 &gt; 暫存區」或它的快速鍵顯示和隱藏。</value>
     <comment>通用/暂存区开关的说明</comment>
   </data>
   <data name="General.ReleaseMemoryWhenMinimized.Description" xml:space="preserve">
@@ -406,7 +406,7 @@
     <comment>通用/最小化时释放内存</comment>
   </data>
   <data name="General.Language.Description" xml:space="preserve">
-    <value>應用顯示的語言</value>
+    <value>應用程式顯示的語言</value>
     <comment>通用/应用显示的语言</comment>
   </data>
   <data name="General.Language.Title" xml:space="preserve">
@@ -414,15 +414,15 @@
     <comment>通用/语言</comment>
   </data>
   <data name="General.RestoreDefault.Description" xml:space="preserve">
-    <value>還原應用預設設置</value>
+    <value>還原應用程式預設設定</value>
     <comment>通用/还原应用默认设置</comment>
   </data>
   <data name="General.RestoreDefault.Title" xml:space="preserve">
-    <value>重置應用</value>
+    <value>重設應用程式</value>
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
-    <value>自定義快速鍵</value>
+    <value>自訂快速鍵</value>
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
@@ -430,27 +430,27 @@
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
-    <value>當應用啟動時進行的操作</value>
+    <value>應用程式啟動時執行的動作</value>
     <comment>通用/当应用启动时进行的操作</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.NewFile" xml:space="preserve">
-    <value>新建檔</value>
+    <value>開啟新檔案</value>
     <comment>通用/新建文件</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.OpenLast" xml:space="preserve">
-    <value>打開上次使用的檔</value>
+    <value>還原上次關閉的檔案</value>
     <comment>通用/打开上次使用的文件</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenFolder" xml:space="preserve">
-    <value>打開指定資料夾</value>
+    <value>開啟指定資料夾</value>
     <comment>通用/打开指定文件夹</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenLast" xml:space="preserve">
-    <value>打開上次使用的資料夾</value>
+    <value>還原上次關閉的資料夾</value>
     <comment>通用/打开上次使用的文件夹</comment>
   </data>
   <data name="General.StartupAction.Title" xml:space="preserve">
-    <value>啟動操作</value>
+    <value>啟動時</value>
     <comment>通用/启动操作</comment>
   </data>
   <data name="General.Title" xml:space="preserve">
@@ -470,19 +470,19 @@
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
-    <value>添加上傳配置</value>
+    <value>新增上傳設定檔</value>
     <comment>图片/添加上传配置</comment>
   </data>
   <data name="ImageUpload.Configs" xml:space="preserve">
-    <value>上傳配置</value>
+    <value>上傳設定檔</value>
     <comment>图片/上传配置</comment>
   </data>
   <data name="ImageUpload.DeleteConfig" xml:space="preserve">
-    <value>刪除此配置</value>
+    <value>刪除此設定檔</value>
     <comment>删除此配置</comment>
   </data>
   <data name="ImageUpload.ImportFromFile" xml:space="preserve">
-    <value>從檔案導入</value>
+    <value>從檔案匯入</value>
     <comment>从文件导入</comment>
   </data>
   <data name="ImageUpload.Method" xml:space="preserve">
@@ -514,7 +514,7 @@
     <comment>选择文件</comment>
   </data>
   <data name="ImageUpload.SaveToFile" xml:space="preserve">
-    <value>保存到檔案</value>
+    <value>儲存到檔案</value>
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
@@ -526,7 +526,7 @@
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
-    <value>重啟應用後生效</value>
+    <value>重新啟動應用程式後生效</value>
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
@@ -534,7 +534,7 @@
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>上傳配置</value>
+    <value>上傳設定</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -542,15 +542,15 @@
     <comment>视图/关闭可获得更快的响应速度</comment>
   </data>
   <data name="View.AnimationEnable.Title" xml:space="preserve">
-    <value>窗口動畫</value>
+    <value>視窗動畫</value>
     <comment>视图/窗口动画</comment>
   </data>
   <data name="View.AppCompactMode.Description" xml:space="preserve">
-    <value>功能表列與標題在同一行顯示</value>
+    <value>選單列與標題在同一行顯示</value>
     <comment>视图/菜单栏与标题在同一行显示</comment>
   </data>
   <data name="View.AppCompactMode.Title" xml:space="preserve">
-    <value>緊湊模式</value>
+    <value>精簡模式</value>
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
@@ -558,7 +558,7 @@
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
-    <value>選擇要顯示的應用主題</value>
+    <value>選擇要顯示的應用程式主題</value>
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
@@ -566,15 +566,15 @@
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
-    <value>應用主題</value>
+    <value>應用程式主題</value>
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
-    <value>相對路徑前添加 “./”</value>
+    <value>在相對路徑前加上 "./"</value>
     <comment>图片/相对路径前添加 "./"</comment>
   </data>
   <data name="View.Image.AutoCopyRelativePathImage.Description" xml:space="preserve">
-    <value>另存為檔時自動複製使用相對路徑的圖片</value>
+    <value>另存新檔時自動複製使用相對路徑的圖片</value>
     <comment>图片/另存为文件时自动复制使用相对路径的图片</comment>
   </data>
   <data name="View.Image.AutoCopyRelativePathImage.Title" xml:space="preserve">
@@ -582,47 +582,47 @@
     <comment>图片/自动复制图片</comment>
   </data>
   <data name="View.Image.AutoEncodeImageURL.Description" xml:space="preserve">
-    <value>自動對URL中的特殊字元進行編碼</value>
+    <value>自動對 URL 中的特殊字元進行編碼</value>
     <comment>图片/自动对URL中的特殊字符进行编码</comment>
   </data>
   <data name="View.Image.AutoEncodeImageURL.Title" xml:space="preserve">
-    <value>插入時自動轉義圖片URL</value>
+    <value>插入時自動逸出圖片 URL</value>
     <comment>图片/插入时自动转义图片URL</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Description" xml:space="preserve">
-    <value>未儲存檔或剪貼簿圖片預設使用的圖片根目錄</value>
+    <value>未儲存的檔案或剪貼簿圖片預設使用的圖片根目錄</value>
     <comment>图片/未保存文件或剪贴板图片默认使用的图片根目录</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Title" xml:space="preserve">
-    <value>默認圖片根目錄</value>
+    <value>預設圖片根目錄</value>
     <comment>图片/默认图片根目录</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.CopyPath.Title" xml:space="preserve">
-    <value>複製剪貼板圖片到</value>
+    <value>複製剪貼簿圖片到</value>
     <comment>图片/复制剪贴板图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Description" xml:space="preserve">
-    <value>不包括剪貼板圖片檔與網路圖片</value>
+    <value>不包括剪貼簿中的圖片檔案與網路圖片</value>
     <comment>图片/不包括剪贴板图片文件</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Title" xml:space="preserve">
-    <value>剪貼板圖片</value>
+    <value>剪貼簿圖片</value>
     <comment>图片/剪贴板图片</comment>
   </data>
   <data name="View.Image.InsertAction.Description" xml:space="preserve">
-    <value>當插入圖片時執行的操作</value>
+    <value>插入圖片時執行的動作</value>
     <comment>图片/当插入图片时执行的操作</comment>
   </data>
   <data name="View.Image.InsertAction.Local.CopyPath.Title" xml:space="preserve">
-    <value>複製本地圖片到</value>
+    <value>複製本機圖片到</value>
     <comment>图片/复制本地图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Local.Title" xml:space="preserve">
-    <value>本地圖片</value>
+    <value>本機圖片</value>
     <comment>图片/本地图片</comment>
   </data>
   <data name="View.Image.InsertAction.Title" xml:space="preserve">
-    <value>圖片插入操作</value>
+    <value>插入圖片時的動作</value>
     <comment>图片/图片插入操作</comment>
   </data>
   <data name="View.Image.InsertAction.Web.CopyPath.Title" xml:space="preserve">
@@ -646,23 +646,23 @@
     <comment>图片/图片上传</comment>
   </data>
   <data name="View.Image.UploadConfigs.Description" xml:space="preserve">
-    <value>設置圖片上傳方式</value>
+    <value>設定圖片上傳方式</value>
     <comment>图片/设置图片上传方式</comment>
   </data>
   <data name="View.Image.UploadConfigs.Title" xml:space="preserve">
-    <value>圖片上傳配置</value>
+    <value>圖片上傳設定檔</value>
     <comment>图片/图片上传配置</comment>
   </data>
   <data name="View.Layout" xml:space="preserve">
-    <value>佈局</value>
+    <value>版面配置</value>
     <comment>视图/布局</comment>
   </data>
   <data name="View.SidePaneOpen.Description" xml:space="preserve">
-    <value>選擇是否顯示側欄</value>
+    <value>選擇是否顯示側邊欄</value>
     <comment>视图/选择是否显示侧栏</comment>
   </data>
   <data name="View.SidePaneOpen.Title" xml:space="preserve">
-    <value>顯示側欄</value>
+    <value>顯示側邊欄</value>
     <comment>视图/显示侧栏</comment>
   </data>
   <data name="View.StatusBarOpen.Description" xml:space="preserve">
@@ -678,7 +678,7 @@
     <comment>视图/外观</comment>
   </data>
   <data name="View.Topmost.Description" xml:space="preserve">
-    <value>使視窗始終在頂部</value>
+    <value>讓視窗永遠顯示在最上層</value>
     <comment>视图/使窗口始终在顶部</comment>
   </data>
   <data name="View.Topmost.Title" xml:space="preserve">
@@ -686,7 +686,7 @@
     <comment>视图/置于顶层</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Description" xml:space="preserve">
-    <value>側欄和標籤列顯示雲母效果，編輯區保持主題的純色</value>
+    <value>側邊欄和索引標籤列顯示雲母效果，編輯區保持主題的純色</value>
     <comment>视图/开启后编辑区域具有云母背景效果</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Title" xml:space="preserve">
@@ -706,11 +706,11 @@
     <comment>视图/窗口</comment>
   </data>
   <data name="Editor.ListIndentation.Title" xml:space="preserve">
-    <value>列表縮進</value>
+    <value>清單縮排</value>
     <comment>编辑器/列表缩进</comment>
   </data>
   <data name="Editor.ListIndentation.Description" xml:space="preserve">
-    <value>嵌套列表項寫入原始碼時的縮進；4 個空格與 Obsidian 等編輯器一致</value>
+    <value>巢狀清單項目寫入原始碼時的縮排；4 個空格與 Obsidian 等編輯器一致</value>
     <comment>编辑器/嵌套列表项写入源码时的缩进；4 个空格与 Obsidian 等编辑器一致</comment>
   </data>
   <data name="Editor.ListIndentation.Spaces1" xml:space="preserve">
@@ -726,23 +726,23 @@
     <comment>编辑器/标记后 4 个空格</comment>
   </data>
   <data name="Editor.ListIndentation.Dfm" xml:space="preserve">
-    <value>4 空格縮進（Markdown 標準）</value>
+    <value>4 空格縮排（Markdown 標準）</value>
     <comment>编辑器/4 空格缩进（Markdown 标准）</comment>
   </data>
   <data name="Editor.PreferLooseListItem.Title" xml:space="preserve">
-    <value>寬鬆列表</value>
+    <value>寬鬆清單</value>
     <comment>编辑器/宽松列表</comment>
   </data>
   <data name="Editor.PreferLooseListItem.Description" xml:space="preserve">
-    <value>新建列表項時在原始碼中用空行分隔</value>
+    <value>新增清單項目時在原始碼中用空行分隔</value>
     <comment>编辑器/新建列表项时在源码中用空行分隔</comment>
   </data>
   <data name="Editor.TableAlignColumns.Title" xml:space="preserve">
-    <value>對齊表格列</value>
+    <value>對齊表格欄</value>
     <comment>编辑器/对齐表格列</comment>
   </data>
   <data name="Editor.TableAlignColumns.Description" xml:space="preserve">
-    <value>在 Markdown 原始碼中用空格填充儲存格使各列對齊；關閉則保持緊湊（餵給 AI 時佔用更少 token）</value>
+    <value>在 Markdown 原始碼中用空格填充儲存格使各欄對齊；關閉則保持緊湊（餵給 AI 時佔用更少 token）</value>
     <comment>编辑器/对齐表格列说明</comment>
   </data>
   <data name="Editor.ShowParagraphMarker.Title" xml:space="preserve">
@@ -790,19 +790,19 @@
     <comment>外观/自定义样式示例</comment>
   </data>
   <data name="View.AlwaysShowTabBar.Title" xml:space="preserve">
-    <value>總是顯示標籤列</value>
+    <value>一律顯示索引標籤列</value>
     <comment>外观/总是显示标签栏</comment>
   </data>
   <data name="View.AlwaysShowTabBar.Description" xml:space="preserve">
-    <value>只開啟一個文件時也顯示標籤列</value>
+    <value>只開啟一個文件時也顯示索引標籤列</value>
     <comment>外观/只有一个文档时也显示标签栏</comment>
   </data>
   <data name="General.OpenFilesInNewTab.Title" xml:space="preserve">
-    <value>在標籤頁中開啟檔案</value>
+    <value>在索引標籤中開啟檔案</value>
     <comment>常规/在标签页中打开文件</comment>
   </data>
   <data name="General.OpenFilesInNewTab.Description" xml:space="preserve">
-    <value>從檔案總管開啟的檔案進入目前視窗的新標籤頁；關閉則每次開啟新視窗</value>
+    <value>從檔案總管開啟的檔案會成為目前視窗的新索引標籤；關閉則每次開啟新視窗</value>
     <comment>常规/从资源管理器打开的文件进入当前窗口的标签页</comment>
   </data>
   <data name="HedgeDocShare.Section" xml:space="preserve">
@@ -836,7 +836,7 @@
     <value>測試</value>
   </data>
   <data name="General.StartupAction.FileStartupAction.RestoreSession" xml:space="preserve">
-    <value>恢復上次開啟的所有文件</value>
+    <value>還原上次開啟的所有文件</value>
   </data>
   <data name="Editor.FontFamily.Placeholder" xml:space="preserve">
     <value>預設</value>
@@ -901,7 +901,7 @@
     <value>上傳方式</value>
   </data>
   <data name="View.Image.UploadWith.Description" xml:space="preserve">
-    <value>用於插入動作為「上傳圖片」的圖片，以及 檔 &gt; 上傳本地圖片 的上傳配置</value>
+    <value>用於插入動作為「上傳圖片」的圖片，以及「檔案 &gt; 上傳本機圖片」的上傳設定檔</value>
   </data>
   <data name="ImageUpload.S3.KeyPrefix" xml:space="preserve">
     <value>Bucket 中的資料夾</value>
@@ -913,13 +913,13 @@
     <value>路徑樣式位址（MinIO 及部分服務商）</value>
   </data>
   <data name="ImageUpload.S3.Incomplete" xml:space="preserve">
-    <value>S3 配置不完整：請填寫 Endpoint、Bucket、Access Key ID 和 Secret Access Key。</value>
+    <value>S3 設定檔不完整：請填寫 Endpoint、Bucket、Access Key ID 和 Secret Access Key。</value>
   </data>
   <data name="View.Image.UploadHistory.Title" xml:space="preserve">
     <value>上傳記錄</value>
   </data>
   <data name="View.Image.UploadHistory.Description" xml:space="preserve">
-    <value>已用相同配置上傳過的圖片不會再次上傳，而是沿用之前的位址（已記錄 {0} 筆）。刪除已上傳的檔案後請清除此記錄。</value>
+    <value>已用相同設定檔上傳過的圖片不會再次上傳，而是沿用之前的位址（已記錄 {0} 筆）。刪除已上傳的檔案後請清除此記錄。</value>
   </data>
   <data name="Editor.PlantUmlServer.Title" xml:space="preserve">
     <value>PlantUML 伺服器</value>
@@ -980,7 +980,7 @@
     <value>記錄最近開啟的檔案</value>
   </data>
   <data name="General.RecordRecent.Description" xml:space="preserve">
-    <value>開啟過的檔案和資料夾會列在「檔案 → 開啟最近」和首頁中。關閉後不再記錄新的項目。</value>
+    <value>開啟過的檔案和資料夾會列在「檔案 &gt; 開啟最近使用的檔案」和首頁中。關閉後不再記錄新的項目。</value>
   </data>
   <data name="General.ClearRecent.Title" xml:space="preserve">
     <value>清除最近記錄</value>
@@ -1016,16 +1016,16 @@
     <value>長文件開啟時先顯示上次閱讀的位置，其餘部分在背景補齊。若開啟長文件時顯示異常，可關閉此項，改為一次繪製整篇</value>
   </data>
   <data name="View.SidePaneOnRight.Title" xml:space="preserve">
-    <value>側欄顯示在右側</value>
+    <value>側邊欄顯示在右側</value>
   </data>
   <data name="View.SidePaneOnRight.Description" xml:space="preserve">
-    <value>將側欄顯示在文件右側，而不是左側</value>
+    <value>將側邊欄顯示在文件右側，而不是左側</value>
   </data>
   <data name="General.KeepUnsavedOnClose.Title" xml:space="preserve">
     <value>關閉時保留未儲存的修改</value>
   </data>
   <data name="General.KeepUnsavedOnClose.Description" xml:space="preserve">
-    <value>關閉時不再詢問是否儲存：未儲存的文件下次開啟時原樣還原，仍標示為未儲存，並還原上次開啟的分頁</value>
+    <value>關閉時不再詢問是否儲存：未儲存的文件下次開啟時原樣還原，仍標示為未儲存，並還原上次開啟的索引標籤</value>
   </data>
   <data name="Editor.ShowMarkdownMarks.Title" xml:space="preserve">
     <value>一律顯示 Markdown 標記</value>
@@ -1040,10 +1040,10 @@
     <value>長文件分段轉譯時，依文字排版算出尚未顯示部分的高度，而不是估算，捲軸和大綱跳轉更準確。實驗性功能</value>
   </data>
   <data name="General.TabWheelWraps.Title" xml:space="preserve">
-    <value>滾輪切換分頁時首尾循環</value>
+    <value>滾輪切換索引標籤時首尾循環</value>
   </data>
   <data name="General.TabWheelWraps.Description" xml:space="preserve">
-    <value>在最後一個分頁上繼續捲動會回到第一個，反之亦然；關閉則停在第一個和最後一個分頁</value>
+    <value>在最後一個索引標籤上繼續捲動會回到第一個，反之亦然；關閉則停在第一個和最後一個索引標籤</value>
   </data>
   <data name="Editor.MermaidRenderer.Title" xml:space="preserve">
     <value>Mermaid 圖表的繪製方式</value>
@@ -1149,7 +1149,7 @@
     <value>傳送到手機</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>透過中繼伺服器把文件傳到手機上閱讀：檔案 → 匯出 → 傳送到手機、標籤和檔案的右鍵選單、狀態列圖示。關閉後全部隱藏，也不會再向中繼伺服器傳送任何內容。</value>
+    <value>透過中繼伺服器把文件傳到手機上閱讀：檔案 &gt; 匯出 &gt; 傳送到手機、索引標籤和檔案的右鍵選單、狀態列圖示。關閉後全部隱藏，也不會再向中繼伺服器傳送任何內容。</value>
   </data>
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>雲端儲存空間</value>

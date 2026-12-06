@@ -319,7 +319,7 @@
     <value>存取金鑰 ID</value>
   </data>
   <data name="storageSecretKey" xml:space="preserve">
-    <value>秘密存取金鑰</value>
+    <value>祕密存取金鑰</value>
   </data>
   <data name="storagePathStyle" xml:space="preserve">
     <value>路徑形式的位址（MinIO 用；Aliyun OSS、Tencent COS 請勿勾選）</value>
@@ -331,7 +331,7 @@
     <value>手機的使用者名稱或存取金鑰 ID</value>
   </data>
   <data name="storagePhoneSecret" xml:space="preserve">
-    <value>手機的密碼或秘密金鑰</value>
+    <value>手機的密碼或祕密存取金鑰</value>
   </data>
   <data name="storageTest" xml:space="preserve">
     <value>測試連線</value>
@@ -358,7 +358,7 @@
     <value>這樣變更後，之前加入的手機都要重新加入。再點一次「儲存並使用」繼續。</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
-    <value>儲存空間不接受這個使用者名稱和密碼（或存取金鑰和秘密金鑰）。</value>
+    <value>儲存空間不接受這個使用者名稱和密碼（或存取金鑰和祕密存取金鑰）。</value>
   </data>
   <data name="storageForbidden" xml:space="preserve">
     <value>儲存空間不允許這組憑證使用這個資料夾或儲存貯體。</value>
@@ -472,7 +472,7 @@
     <value>文件傳到哪裡</value>
   </data>
   <data name="whereRelayOption" xml:space="preserve">
-    <value>Typeleaf 的中繼（免費，無需設定）</value>
+    <value>Typeleaf 的中繼伺服器（免費，無需設定）</value>
   </data>
   <data name="whereCloud" xml:space="preserve">
     <value>你的雲端儲存空間</value>
@@ -562,7 +562,7 @@
     <value>正在載入…</value>
   </data>
   <data name="sendAfterPhone" xml:space="preserve">
-    <value>尚未新增手機。新增一部後，這份文件就會傳送過去。</value>
+    <value>尚未新增手機。新增一支後，這份文件就會傳送過去。</value>
   </data>
   <data name="phoneStorageGone" xml:space="preserve">
     <value>手機閱讀用來傳送的雲端儲存空間 {0} 已被移除。按「變更…」另選一個儲存空間或改用中繼伺服器。</value>
