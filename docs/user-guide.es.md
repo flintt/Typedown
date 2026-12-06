@@ -34,11 +34,11 @@ Esta guía corresponde a la versión 1.4. Los nombres de menús y opciones apare
 
 **Aplicación predeterminada**: el instalador te deja elegir si los archivos `.md` se abren con esta aplicación de forma predeterminada; en cualquier caso aparece en «Abrir con» y en Aplicaciones predeterminadas de Windows. Al desinstalarla, desaparece de ahí.
 
-El menú **Ayuda**: **Guía del usuario** (esta guía), **Atajos** (la página de atajos de la configuración), los comentarios (consulta la sección 8) y **Acerca de**.
+El menú **Ayuda**: **Guía del usuario** (esta guía), **Métodos abreviados** (la página de métodos abreviados de la configuración), los comentarios (consulta la sección 8) y **Acerca de**.
 
-**Página de inicio**: una pestaña en blanco muestra la página de inicio: un documento nuevo, abrir un archivo o una carpeta, tus favoritos y los archivos y carpetas que abriste recientemente. Basta con empezar a escribir para hacerlo en el documento en blanco. Archivo → Inicio (Ctrl+Shift+H) o el ⌂ de la izquierda de la barra de pestañas la vuelve a mostrar sin cerrar nada. Se puede desactivar en Configuración → General → Inicio.
+**Página de inicio**: una pestaña en blanco muestra la página de inicio: un documento nuevo, abrir un archivo o una carpeta, tus favoritos y los archivos y carpetas que abriste recientemente. Basta con empezar a escribir para hacerlo en el documento en blanco. Archivo → Inicio (Ctrl+Shift+H) o el ⌂ de la izquierda de la barra de pestañas la vuelve a mostrar sin cerrar nada. Se puede desactivar en Configuración → General → Al iniciar.
 
-**Archivos recientes y favoritos**: Archivo → Abrir reciente lista archivos y, en su submenú Carpetas, carpetas. Cada entrada muestra el nombre y la carpeta en la que está; pasa el puntero por encima para ver la ruta completa. Un archivo o una carpeta que ya no existe aparece atenuado. Haz clic derecho en una entrada (o pulsa Delete) para quitarla; **Limpiar archivos recientes**, y **Borrar carpetas recientes** en el submenú Carpetas, vacían las dos listas por separado. En **Configuración → General** puedes desactivar **Recordar archivos abiertos recientemente** o vaciar ambas listas a la vez con **Borrar archivos y carpetas recientes**. Haz clic derecho en un archivo o una carpeta de la barra lateral, o en una pestaña, para añadirlo a tus favoritos, que aparecen encima del árbol de archivos; para la carpeta que muestra el árbol, haz clic derecho en el espacio libre del árbol o en el nombre de la carpeta en la parte superior de la barra lateral → **Agregar a favoritos**. Un archivo o una carpeta que eliminas del árbol (clic derecho → **Eliminar**) va a la Papelera de reciclaje y desaparece del árbol, aunque sea un documento abierto. El nombre de la carpeta en la parte superior de la barra lateral abre un menú para subir un nivel, ir a una carpeta superior o a una carpeta favorita o reciente.
+**Archivos recientes y favoritos**: Archivo → Abrir reciente lista archivos y, en su submenú Carpetas, carpetas. Cada entrada muestra el nombre y la carpeta en la que está; pasa el puntero por encima para ver la ruta completa. Un archivo o una carpeta que ya no existe aparece atenuado. Haz clic derecho en una entrada (o pulsa Delete) para quitarla; **Borrar archivos recientes**, y **Borrar carpetas recientes** en el submenú Carpetas, vacían las dos listas por separado. En **Configuración → General** puedes desactivar **Recordar archivos abiertos recientemente** o vaciar ambas listas a la vez con **Borrar archivos y carpetas recientes**. Haz clic derecho en un archivo o una carpeta de la barra lateral, o en una pestaña, para añadirlo a tus favoritos, que aparecen encima del árbol de archivos; para la carpeta que muestra el árbol, haz clic derecho en el espacio libre del árbol o en el nombre de la carpeta en la parte superior de la barra lateral → **Agregar a favoritos**. Un archivo o una carpeta que eliminas del árbol (clic derecho → **Eliminar**) va a la Papelera de reciclaje y desaparece del árbol, aunque sea un documento abierto. El nombre de la carpeta en la parte superior de la barra lateral abre un menú para subir un nivel, ir a una carpeta superior o a una carpeta favorita o reciente.
 
 **Otras opciones que conviene conocer**:
 
@@ -55,7 +55,7 @@ El menú **Ayuda**: **Guía del usuario** (esta guía), **Atajos** (la página d
 |---|---|---|
 | Edición visual | Predeterminado | WYSIWYG: escribes directamente sobre la página con formato |
 | Modo de código fuente | Ver → Modo de código fuente, Ctrl+/ | Editar el Markdown sin procesar |
-| Modo lectura | Ver → Modo lectura, Ctrl+Shift+R | Solo lectura, para que nada cambie por accidente; aun así puedes seleccionar y copiar |
+| Modo de lectura | Ver → Modo de lectura, Ctrl+Shift+R | Solo lectura, para que nada cambie por accidente; aun así puedes seleccionar y copiar |
 | Modo de enfoque / Modo de máquina de escribir | F8 / F9 | El modo de enfoque atenúa los demás párrafos; el modo de máquina de escribir mantiene la línea actual en el centro de la pantalla |
 
 En los archivos de texto sin formato (`.txt`, `.text`, `.log`, y los de configuración y datos: `.ini`, `.cfg`, `.conf`, `.json`, `.toml`, `.yaml`, `.yml`, `.xml`, `.csv`, `.tsv`) no se interpreta el Markdown: en la edición visual se presentan como prosa (sin números de línea) y en el modo de código fuente como código (con números de línea), sin resaltar `#` ni `*` en ninguno de los dos, y se cambia entre ambos como de costumbre; se guardan exactamente como estaban, salvo lo que cambies. Una parte delimitada con ` ```md ` o ` ```markdown ` se dibuja como Markdown en la edición visual, y sus líneas vuelven a mostrarse cuando el cursor entra en ella; para poner un bloque de código dentro, delimita la parte con una valla más larga (` ````md `) o con virgulillas (`~~~md`).
@@ -71,7 +71,7 @@ En **Configuración → Editor**, algunas opciones cambian lo que ves:
 - **Mostrar las líneas en blanco adicionales**: las líneas vacías entre párrafos ocupan espacio en el modo lectura y también en las exportaciones a HTML y PDF, igual que al editar; el archivo en sí no cambia
 - **Unir las líneas de un párrafo**: cómo se muestra un salto de línea simple dentro de un párrafo (hecho con Shift+Enter, por ejemplo) en el modo lectura y en todas las exportaciones (HTML, PDF, imagen, Copiar como HTML). Desactivado (lo predeterminado), sigue siendo un salto de línea, como lo ves al editar; activado, se muestra como un espacio, tal como especifica Markdown, sin espacio entre caracteres chinos o japoneses. En ambos casos, para mantener un salto, termina la línea con dos espacios o una barra invertida. Al editar, las líneas siempre se muestran como están en el archivo, y el archivo no cambia
 - **\( \) y \[ \] como delimitadores de fórmulas**: además de `$…$` y `$$…$$`, el `\(…\)` de LaTeX (en línea) y `\[…\]` (un bloque: `\[` y `\]` en líneas propias, o una línea entera `\[ … \]`) también se muestran como fórmulas y se exportan como fórmulas; al guardar se conservan los delimitadores tal como se escribieron. Desactivado de forma predeterminada: entonces `\(` y `\[` son corchetes escapados, como en Markdown. Una fórmula sin ningún delimitador (copiada de un OCR, por ejemplo) no se puede distinguir del texto: añade `$$` o `\[ \]` a su alrededor
-- **Nuevo desde el portapapeles** (menú Archivo, Alt+Shift+N): una pestaña nueva con el texto del portapapeles pegado, mostrado - pegado como lo pega Ctrl+V (el formato de una página web, como Markdown); si no hay texto en el portapapeles, lo indica y no crea ninguna pestaña. Configuración > General > «Nuevo desde el portapapeles» también en otros programas (desactivado de forma predeterminada): la tecla funciona entonces en cualquier programa, y la ventana pasa al frente; la tecla se cambia en Atajos, y se avisa si otro programa ya la ocupa. La aplicación tiene que estar en ejecución (sin ninguna ventana abierta, activa Mantener ejecución)
+- **Nuevo desde el portapapeles** (menú Archivo, Alt+Shift+N): una pestaña nueva con el texto del portapapeles pegado, mostrado - pegado como lo pega Ctrl+V (el formato de una página web, como Markdown); si no hay texto en el portapapeles, lo indica y no crea ninguna pestaña. Configuración > General > «Nuevo desde el portapapeles» también en otros programas (desactivado de forma predeterminada): la tecla funciona entonces en cualquier programa, y la ventana pasa al frente; la tecla se cambia en Métodos abreviados, y se avisa si otro programa ya la ocupa. La aplicación tiene que estar en ejecución (sin ninguna ventana abierta, activa Seguir en ejecución)
 - **Buscar actualizaciones** (Configuración > Acerca de): si hay una versión más reciente, con su página de descarga; no se descarga ni se instala nada. «Buscar actualizaciones automáticamente (una vez al día)» está desactivado de forma predeterminada; si lo activas, al iniciar se comprueba una vez al día y una versión más reciente se anuncia en la parte inferior derecha de la ventana. Solo en las compilaciones con canal de publicación; una instalada desde Microsoft Store se actualiza a través de la Store y no muestra nada de esto
 - **Números de línea en los bloques de código**: números junto a las líneas de un bloque de código. Con ellos activados, una línea larga de un bloque de código ya no se ajusta; se desplaza hacia los lados. Los números no se escriben en el archivo, ni se copian ni se imprimen
 - **Desplazar más allá del final**: la página sigue desplazándose hasta que la última línea queda en el centro de la ventana, para que no se quede pegada abajo mientras escribes (el modo de máquina de escribir ya lo hace)
@@ -89,8 +89,8 @@ Al editar, el menú contextual también tiene **Copiar como Markdown** (Ctrl+Shi
 
 **La barra de estado** (en la parte inferior de la ventana; Ver → Barra de estado la activa y desactiva):
 
-- **Botón de modo**: su icono muestra el modo actual (visual, código fuente, lectura); un clic lista los modos. El ojo que hay a su lado pasa al modo lectura con un clic, y la etiqueta «Modo lectura» te devuelve al modo del que venías (el modo de código fuente, si estabas en él)
-- **Encabezado actual**: el encabezado bajo el que está el cursor; un clic abre el esquema
+- **Botón de modo**: su icono muestra el modo actual (visual, código fuente, lectura); un clic lista los modos. El ojo que hay a su lado pasa al modo lectura con un clic, y la etiqueta «Modo de lectura» te devuelve al modo del que venías (el modo de código fuente, si estabas en él)
+- **Título actual**: el encabezado bajo el que está el cursor; un clic abre el esquema
 - **Codificación y finales de línea**: por ejemplo «UTF-8 · LF». Un clic te permite cambiar los finales de línea (LF / CRLF), convertir el archivo a UTF-8 o volver a abrir un archivo sin BOM con otra codificación, como GB18030 o Big5 (no mientras haya cambios sin guardar). Oculto de forma predeterminada: haz clic derecho en la barra de estado para mostrarlo
 - **Estado de guardado**: Guardado / Sin guardar / Guardado automático en pausa. Pasa el puntero por encima para ver por qué se pausó el guardado automático (por ejemplo, un archivo que no se pudo leer sin pérdidas); un clic guarda
 - **Recuento de palabras**: se cuenta sobre el texto que ves en la página (sin marcado Markdown ni direcciones de enlaces; cada carácter han o kana cuenta como una palabra); con una selección, muestra la parte seleccionada. Un clic muestra los detalles: caracteres con y sin espacios, caracteres CJK, párrafos, encabezados, imágenes, enlaces y un tiempo de lectura estimado, y te deja elegir si la barra de estado muestra caracteres o palabras
@@ -116,8 +116,8 @@ En la edición visual, la sintaxis de Markdown que escribes se convierte en form
 
 | Acción | Atajo |
 |---|---|
-| Encabezado 1–6 / Párrafo | Ctrl+1 … Ctrl+6 / Ctrl+0 |
-| Subir / bajar nivel de encabezado | Ctrl+= / Ctrl+- |
+| Título 1–6 / Párrafo | Ctrl+1 … Ctrl+6 / Ctrl+0 |
+| Aumentar / disminuir nivel de título | Ctrl+= / Ctrl+- |
 | Negrita / cursiva / subrayado | Ctrl+B / Ctrl+I / Ctrl+U |
 | Tachado | Alt+Shift+5 |
 | Código en línea | Ctrl+Shift+` |
@@ -135,7 +135,7 @@ En la edición visual, la sintaxis de Markdown que escribes se convierte en form
 | Última pestaña usada / pestaña 1–9 | Alt+0 / Alt+1 … Alt+9 |
 | Imprimir | Alt+Shift+P |
 
-Puedes cambiar todos los atajos en **Configuración → General → Atajos**. Para ir a una pestaña por su posición, solo eliges las teclas modificadoras; los dígitos son siempre 1–9.
+Puedes cambiar todos los atajos en **Configuración → General → Métodos abreviados**. Para ir a una pestaña por su posición, solo eliges las teclas modificadoras; los dígitos son siempre 1–9.
 
 El último grupo de la página de atajos es **Teclas de edición (no se recomienda cambiarlas)**: aumentar sangría / celda siguiente de la tabla (Tab), reducir sangría / celda anterior de la tabla (Shift+Tab), salto de línea dentro de un párrafo (Shift+Enter), salto de línea en una celda de tabla (Alt+Enter), ir al principio / final del documento (Ctrl+Home / Ctrl+End), cerrar la barra de búsqueda, un cuadro de diálogo o un panel (Esc), vista previa de la imagen seleccionada (Space), abrir un enlace (Ctrl+clic al editar; solo eliges las teclas modificadoras que se mantienen pulsadas al hacer clic, y en el modo lectura un clic normal lo abre) y salir de una tabla (Ctrl+Enter; la misma tecla que **Insertar párrafo después** de forma predeterminada, y cambiar una deja la otra como estaba). También puedes cambiarlas, incluso a una sola tecla sin modificadores; el selector avisa entonces «Esta tecla se usa a menudo al editar. Cambiarla puede entrar en conflicto con tus costumbres o con otros programas.» y aun así te deja confirmar; **Restaurar valor predeterminado** en el selector devuelve la tecla original (todos los atajos lo tienen). Una vez que deshacer, rehacer, seleccionar todo y similares tienen otras teclas, los antiguos Ctrl+Z, Ctrl+Y y Ctrl+A dejan de hacer nada.
 
@@ -214,7 +214,7 @@ Al elegir «Copiar a ruta», aparece debajo un cuadro para la carpeta; el valor 
 
 - **Directorio raíz de imágenes predeterminado**: se usa como base de las rutas relativas mientras el documento aún no se ha guardado; las imágenes del portapapeles también van aquí cuando su acción es «Ninguna acción». El valor predeterminado es `Imágenes\Typedown`.
 - **Priorizar el uso de ruta relativa**: cuando la acción para las imágenes locales es «Ninguna acción», las rutas absolutas se reescriben como relativas al documento. Útil cuando las imágenes y los documentos están en la misma carpeta, que mueves entera o guardas en Git.
-- **Añadir "./" antes de una ruta relativa**: pone `./` delante de las rutas relativas de la opción anterior.
+- **Agregar "./" antes de una ruta relativa**: pone `./` delante de las rutas relativas de la opción anterior.
 
 > Los espacios de una ruta se escriben como `%20`; los caracteres no ASCII, como el chino, se mantienen tal cual, por ejemplo `![](./images/我的%20截图.png)`.
 
@@ -254,8 +254,8 @@ Al hacer clic en una imagen aparece una barra de herramientas flotante: Editar, 
 
 ### 5.1 Configuración en tres pasos
 
-1. **Configuración → Imagen → Configuraciones de carga de imágenes → Agregar**: ponle un nombre y elige un método de subida
-2. Rellena los parámetros en la página de la configuración y luego haz clic en **Probar carga → Seleccionar archivo** y elige una imagen para probarla. Si funciona, se muestra la dirección subida. (Cuando el interruptor «Activar» de la parte superior de la página de la configuración está desactivado, la configuración no aparece en los menús de subida)
+1. **Configuración → Imagen → Configuraciones de subida de imágenes → Agregar**: ponle un nombre y elige un método de subida
+2. Rellena los parámetros en la página de la configuración y luego haz clic en **Probar subida → Seleccionar archivo** y elige una imagen para probarla. Si funciona, se muestra la dirección subida. (Cuando el interruptor «Activar» de la parte superior de la página de la configuración está desactivado, la configuración no aparece en los menús de subida)
 3. De vuelta en **Configuración → Imagen**, elige esta configuración en **Subir con**
 
 A partir de entonces:
@@ -274,7 +274,7 @@ Para almacenamiento de objetos con una API de S3: Cloudflare R2, Amazon S3, Alib
 
 - Una conexión S3 guardada en **Configuración → Almacenamiento en la nube**: el Endpoint, la Region, las claves de acceso y la opción de estilo de ruta son los de la conexión; la página solo pide **Bucket**, **Carpeta en el bucket** y **URL pública**
 - «La configuración propia de esta subida (abajo)»: rellena todos los campos de abajo, como antes
-- **Añadir almacenamiento en la nube…** abre **Configuración → Almacenamiento en la nube**; una vez añadido uno, haz clic en **Volver a la subida de imágenes** en la parte superior de esa página y quedará elegida la conexión que añadiste
+- **Agregar almacenamiento en la nube…** abre **Configuración → Almacenamiento en la nube**; una vez añadido uno, haz clic en **Volver a la subida de imágenes** en la parte superior de esa página y quedará elegida la conexión que añadiste
 
 La primera vez que se inicia una versión con Almacenamiento en la nube, cada configuración de subida S3 que esté completa se convierte en una conexión guardada (con el nombre de la configuración y su clave secreta guardada en este PC, cifrada para tu cuenta de Windows) y la usa a partir de entonces; sus propios campos se conservan, así que si vuelves a una versión anterior, la subida sigue funcionando. Si la misma cuenta ya está guardada, se usa esa en lugar de crear una segunda. Una configuración cuyo Endpoint es una dirección `http://` sin cifrar en internet (ni https ni de la red local) no se convierte y conserva sus propios campos.
 
@@ -330,7 +330,7 @@ Sube las imágenes a una conexión WebDAV guardada en **Configuración → Almac
 
 | Campo | Descripción |
 |---|---|
-| Almacenamiento en la nube | Una conexión WebDAV guardada; si aún no tienes ninguna, haz clic en **Añadir almacenamiento en la nube…**, añade una y luego haz clic en **Volver a la subida de imágenes** |
+| Almacenamiento en la nube | Una conexión WebDAV guardada; si aún no tienes ninguna, haz clic en **Agregar almacenamiento en la nube…**, añade una y luego haz clic en **Volver a la subida de imágenes** |
 | Carpeta para las imágenes | La carpeta bajo la dirección de la conexión, por ejemplo `images/${year}/${month}`; las mismas variables que en 4.2; las carpetas que falten se crean |
 | URL pública | **Obligatoria.** Una dirección donde estos archivos se puedan leer sin iniciar sesión, por ejemplo `https://img.example.com/` |
 
@@ -428,7 +428,7 @@ Sube todas las **imágenes locales** del documento actual y sustituye su direcci
 - La sustitución se hace en un solo paso, así que **un solo deshacer (Ctrl+Z) recupera todas las rutas locales**
 - Las imágenes que no se pueden subir se quedan como estaban, y los motivos se listan al final
 
-**Historial de subidas**: una imagen ya subida con la misma configuración no se vuelve a subir; se usa su dirección anterior. Si eliminas archivos de tu servicio de alojamiento de imágenes, ve a **Configuración → Imagen → Historial de subidas** y haz clic en «Limpiar» para que se vuelvan a subir la próxima vez.
+**Historial de subidas**: una imagen ya subida con la misma configuración no se vuelve a subir; se usa su dirección anterior. Si eliminas archivos de tu servicio de alojamiento de imágenes, ve a **Configuración → Imagen → Historial de subidas** y haz clic en «Borrar» para que se vuelvan a subir la próxima vez.
 
 Cuando usas **Compartir en HedgeDoc** con un documento que tiene imágenes locales, Typedown pregunta primero si quieres subirlas: los lectores de la nota no pueden ver los archivos de tu equipo.
 
@@ -456,7 +456,7 @@ Cambia de tema en **Ver → Tema**: Claro, Oscuro, Negro (OLED), además de vari
 
 Lee en tu teléfono el documento que estás editando: en el PC elige **Archivo → Exportar → Enviar al teléfono** (o el icono del teléfono en la barra de estado), y la aplicación Typeleaf Markdown del teléfono lo recibe. Las fórmulas y los diagramas se componen en el PC antes de enviarse, así que el teléfono los muestra sin conexión.
 
-- **Añadir un teléfono**: **Archivo → Exportar → Lectura en el teléfono…** muestra un código QR; escanéalo con la aplicación del teléfono. Si el teléfono no puede escanearlo, elige **¿No puedes escanear? Usa un código de vinculación** y escribe las 8 letras en el teléfono. El código QR se oculta al cabo de un minuto más o menos y funciona una sola vez, durante 10 minutos.
+- **Agregar un teléfono**: **Archivo → Exportar → Lectura en el teléfono…** muestra un código QR; escanéalo con la aplicación del teléfono. Si el teléfono no puede escanearlo, elige **¿No puedes escanear? Usa un código de vinculación** y escribe las 8 letras en el teléfono. El código QR se oculta al cabo de un minuto más o menos y funciona una sola vez, durante 10 minutos.
 - **Cifrado**: los documentos se cifran en el PC y pasan por el servidor de retransmisión de Typeleaf, que solo guarda texto cifrado y lo elimina en cuanto todos los teléfonos lo tienen, como mucho al cabo de 15 días.
 - **Antes del primer envío**: el servidor de retransmisión lo gestiona Typeleaf (una versión de esta aplicación publicada en Microsoft Store) y es gratuito dentro de sus límites, pero no se garantiza ni su disponibilidad ni su fiabilidad; está previsto poder usar tu propio almacenamiento WebDAV. La primera vez, la aplicación te lo indica y solo se conecta cuando eliges **Activar**.
 - **Varias versiones en un mismo PC** (Typedown y Typeleaf, o la del instalador y la de la Store): cada una tiene su propio buzón y sus propias vinculaciones, independientes de las demás; el mismo teléfono puede añadir cada una y las muestra como PC distintos.
@@ -476,7 +476,7 @@ Cómo instalar la aplicación del teléfono, cómo funcionan el envío y la rece
 
 **La subida de imágenes falla**
 
-- Prueba primero **Probar carga** en la página de la configuración y lee el mensaje de error
+- Prueba primero **Probar subida** en la página de la configuración y lee el mensaje de error
 - Asegúrate de que el interruptor «Activar» de la configuración está activado y de que está elegida en **Configuración → Imagen → Subir con**
 - S3: comprueba el Endpoint, la Region, los permisos de las claves y la lectura pública del bucket; con una conexión guardada, usa **Editar → Probar conexión** en **Configuración → Almacenamiento en la nube**
 - WebDAV: si dice que no se encontró la carpeta, comprueba que la dirección de la conexión termina con el nombre de la carpeta compartida y `/` (por ejemplo `https://nas:5006/share/`); si el servidor está rechazando solicitudes por ahora, vuelve a intentarlo pasado el tiempo que indica

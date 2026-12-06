@@ -175,10 +175,10 @@
     <value>¿No puedes escanear? Usa un código de vinculación</value>
   </data>
   <data name="codeHint" xml:space="preserve">
-    <value>En el teléfono, elige «Introducir código de vinculación» y escribe el código de abajo. Sirve una vez, durante 10 minutos; deja esta ventana abierta hasta que se añada el teléfono.</value>
+    <value>En el teléfono, elige «Introducir código de vinculación» y escribe el código de abajo. Sirve una vez, durante 10 minutos; deja esta ventana abierta hasta que se agregue el teléfono.</value>
   </data>
   <data name="codeDone" xml:space="preserve">
-    <value>Se ha añadido el teléfono.</value>
+    <value>Se ha agregado el teléfono.</value>
   </data>
   <data name="codeFailed" xml:space="preserve">
     <value>El código se escribió mal o ha caducado, así que ya no sirve. Obtén un código nuevo e inténtalo de nuevo.</value>
@@ -190,10 +190,10 @@
     <value>Empezar de nuevo</value>
   </data>
   <data name="startOverHint" xml:space="preserve">
-    <value>«Empezar de nuevo» abre una bandeja de entrada nueva en el relé; después habrá que añadir de nuevo cada teléfono.</value>
+    <value>«Empezar de nuevo» abre una bandeja de entrada nueva en el relé; después habrá que agregar de nuevo cada teléfono.</value>
   </data>
   <data name="lost" xml:space="preserve">
-    <value>La configuración de lectura en el teléfono de este PC falta o no se puede leer, así que ya no puede llegar a los teléfonos añadidos antes.</value>
+    <value>La configuración de lectura en el teléfono de este PC falta o no se puede leer, así que ya no puede llegar a los teléfonos agregados antes.</value>
   </data>
   <data name="removePending" xml:space="preserve">
     <value>No se terminó de quitar el teléfono; se volverá a intentar la próxima vez que envíes o abras Lectura en el teléfono.</value>
@@ -352,10 +352,10 @@
     <value>Rellena la dirección, el nombre de usuario y la contraseña (y el bucket para S3).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Esta carpeta ya contiene la bandeja del teléfono de otro PC o aplicación. Elegir de nuevo «Guardar y usar» la toma: los teléfonos añadidos allí dejan de recibir de ese PC y hay que añadirlos de nuevo aquí. Para conservar ambos, elige otra carpeta para este PC.</value>
+    <value>Esta carpeta ya contiene la bandeja del teléfono de otro PC o aplicación. Elegir de nuevo «Guardar y usar» la toma: los teléfonos agregados allí dejan de recibir de ese PC y hay que agregarlos de nuevo aquí. Para conservar ambos, elige otra carpeta para este PC.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
-    <value>Tras este cambio habrá que volver a añadir los teléfonos añadidos hasta ahora. Elige «Guardar y usar» otra vez para continuar.</value>
+    <value>Tras este cambio habrá que volver a agregar los teléfonos agregados hasta ahora. Elige «Guardar y usar» otra vez para continuar.</value>
   </data>
   <data name="storageUnauthorized" xml:space="preserve">
     <value>El almacenamiento no aceptó el nombre de usuario y la contraseña (o la clave de acceso y el secreto).</value>
@@ -382,7 +382,7 @@
     <value>El bucket está en otra región: {0}.</value>
   </data>
   <data name="storageReplaced" xml:space="preserve">
-    <value>La carpeta del almacenamiento contiene ahora otra bandeja de entrada (se empezó de nuevo desde otro PC u otra aplicación), así que los teléfonos añadidos aquí ya no reciben de ella.</value>
+    <value>La carpeta del almacenamiento contiene ahora otra bandeja de entrada (se empezó de nuevo desde otro PC u otra aplicación), así que los teléfonos agregados aquí ya no reciben de ella.</value>
   </data>
   <data name="scanOwn" xml:space="preserve">
     <value>En el teléfono, escanea este código y escribe la frase de contraseña. El código contiene las credenciales de tu almacenamiento y la clave de la bandeja de entrada: se oculta al cabo de un minuto; no le hagas una captura de pantalla ni lo compartas.</value>
@@ -397,22 +397,22 @@
     <value>La frase de contraseña debe tener al menos 6 caracteres.</value>
   </data>
   <data name="codeHintOwn" xml:space="preserve">
-    <value>En el teléfono, añade primero tu almacenamiento a mano (la misma dirección, carpeta y credenciales), luego elige «Introducir código de vinculación» y escribe el código de abajo. Sirve una vez, durante 10 minutos; deja esta ventana abierta hasta que se añada el teléfono.</value>
+    <value>En el teléfono, agrega primero tu almacenamiento a mano (la misma dirección, carpeta y credenciales), luego elige «Introducir código de vinculación» y escribe el código de abajo. Sirve una vez, durante 10 minutos; deja esta ventana abierta hasta que se agregue el teléfono.</value>
   </data>
   <data name="ownPhone" xml:space="preserve">
-    <value>{0}, añadido {1}</value>
+    <value>{0}, agregado {1}</value>
   </data>
   <data name="removeOwnHint" xml:space="preserve">
-    <value>Quitar un teléfono solo deja de esperarlo: conserva las credenciales del almacenamiento y la clave de esta bandeja de entrada. Para cortarle el acceso, cambia la contraseña que usa, luego elige «Empezar de nuevo» y vuelve a añadir los demás teléfonos.</value>
+    <value>Quitar un teléfono solo deja de esperarlo: conserva las credenciales del almacenamiento y la clave de esta bandeja de entrada. Para cortarle el acceso, cambia la contraseña que usa, luego elige «Empezar de nuevo» y vuelve a agregar los demás teléfonos.</value>
   </data>
   <data name="startOverOwnHint" xml:space="preserve">
-    <value>«Empezar de nuevo» crea una bandeja de entrada nueva en la misma carpeta, con una clave nueva; después habrá que añadir de nuevo cada teléfono.</value>
+    <value>«Empezar de nuevo» crea una bandeja de entrada nueva en la misma carpeta, con una clave nueva; después habrá que agregar de nuevo cada teléfono.</value>
   </data>
   <data name="consentOwn" xml:space="preserve">
     <value>Usar mi propio almacenamiento…</value>
   </data>
   <data name="addPhone" xml:space="preserve">
-    <value>Añadir un teléfono</value>
+    <value>Agregar un teléfono</value>
   </data>
   <data name="useQr" xml:space="preserve">
     <value>Usar el código QR</value>
@@ -430,7 +430,7 @@
     <value>¿Aún no tienes la aplicación en el teléfono? Descarga Typeleaf Markdown para Android:</value>
   </data>
   <data name="appQrNote" xml:space="preserve">
-    <value>Este código pequeño solo abre la página de descarga; no añade el teléfono.</value>
+    <value>Este código pequeño solo abre la página de descarga; no agrega el teléfono.</value>
   </data>
   <data name="renamePhone" xml:space="preserve">
     <value>Cambiar nombre</value>
@@ -445,10 +445,10 @@
     <value>Tus almacenamientos WebDAV y S3, guardados una vez para todo lo que los usa (Enviar al teléfono, subida de imágenes). Las contraseñas y las claves secretas se guardan en este PC, cifradas para tu cuenta de Windows. Quitar una conexión aquí no borra nada del almacenamiento.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
-    <value>Aún no has añadido almacenamiento en la nube.</value>
+    <value>Aún no has agregado almacenamiento en la nube.</value>
   </data>
   <data name="cloudAdd" xml:space="preserve">
-    <value>Añadir almacenamiento en la nube…</value>
+    <value>Agregar almacenamiento en la nube…</value>
   </data>
   <data name="cloudEdit" xml:space="preserve">
     <value>Editar</value>
@@ -478,7 +478,7 @@
     <value>Tu almacenamiento en la nube</value>
   </data>
   <data name="whereNoCloud" xml:space="preserve">
-    <value>Aún no has añadido almacenamiento en la nube: añade uno en Configuración &gt; Almacenamiento en la nube.</value>
+    <value>Aún no has agregado almacenamiento en la nube: agrega uno en Configuración &gt; Almacenamiento en la nube.</value>
   </data>
   <data name="whereFolder" xml:space="preserve">
     <value>Carpeta de la bandeja de entrada de los teléfonos</value>
@@ -544,7 +544,7 @@
     <value>No se pudo escribir la conexión en este PC, así que no se ha guardado. Haz clic en Guardar para volver a intentarlo.</value>
   </data>
   <data name="cloudAdded" xml:space="preserve">
-    <value>Se añadió «{0}».</value>
+    <value>Se agregó «{0}».</value>
   </data>
   <data name="cloudSavedOne" xml:space="preserve">
     <value>Se guardó «{0}».</value>
@@ -553,7 +553,7 @@
     <value>Vuelve a escribir la contraseña: estaba en el Administrador de credenciales de Windows, que no responde. Haz clic en Editar.</value>
   </data>
   <data name="phoneSecretsNoAnswer" xml:space="preserve">
-    <value>Las claves de la lectura en el teléfono siguen en el Administrador de credenciales de Windows, que no responde. Inténtalo más tarde o después de reiniciar el PC. Si sigue igual, haz clic en Empezar de nuevo y vuelve a añadir tus teléfonos.</value>
+    <value>Las claves de la lectura en el teléfono siguen en el Administrador de credenciales de Windows, que no responde. Inténtalo más tarde o después de reiniciar el PC. Si sigue igual, haz clic en Empezar de nuevo y vuelve a agregar tus teléfonos.</value>
   </data>
   <data name="phoneStorageNeedsSecret" xml:space="preserve">
     <value>Hay que volver a escribir la contraseña del almacenamiento en la nube usado para enviar: en Configuración &gt; Almacenamiento en la nube, haz clic en Editar.</value>
@@ -562,7 +562,7 @@
     <value>Cargando…</value>
   </data>
   <data name="sendAfterPhone" xml:space="preserve">
-    <value>Todavía no hay ningún teléfono. Añade uno y este documento se le enviará.</value>
+    <value>Todavía no hay ningún teléfono. Agrega uno y este documento se le enviará.</value>
   </data>
   <data name="phoneStorageGone" xml:space="preserve">
     <value>Se quitó el almacenamiento en la nube usado para enviar, {0}. Haz clic en Cambiar… para elegir otro almacenamiento o el relé.</value>

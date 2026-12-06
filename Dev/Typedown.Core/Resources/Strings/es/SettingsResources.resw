@@ -118,11 +118,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>Sobre la aplicación</value>
+    <value>Acerca de la aplicación</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
-    <value>Página de la Tienda Microsoft</value>
+    <value>Página de Microsoft Store</value>
     <comment>关于/应用商店页面</comment>
   </data>
   <data name="About.BasedOnOpenSourceSoftware" xml:space="preserve">
@@ -142,7 +142,7 @@
     <comment>关于/关于</comment>
   </data>
   <data name="Editor.AutoPairBracket.Description" xml:space="preserve">
-    <value>Completar automáticamente el corchete derecho cuando se ingresa el corchete izquierdo</value>
+    <value>Completar automáticamente el corchete derecho al escribir el izquierdo</value>
     <comment>编辑器/输入左括号时自动补全右括号</comment>
   </data>
   <data name="Editor.AutoPairBracket.Title" xml:space="preserve">
@@ -158,7 +158,7 @@
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
-    <value>Completar automáticamente la comilla derecha cuando se ingresa la comilla izquierda</value>
+    <value>Completar automáticamente la comilla derecha al escribir la izquierda</value>
     <comment>编辑器/输入左引号时自动补全右引号</comment>
   </data>
   <data name="Editor.AutoPairQuote.Title" xml:space="preserve">
@@ -194,7 +194,7 @@
     <comment>编辑器/字体大小</comment>
   </data>
   <data name="Editor.FontFamily.Description" xml:space="preserve">
-    <value>Fuente utilizada en el editor</value>
+    <value>Fuente que se usa en el contenido del editor. Déjalo vacío para usar la fuente predeterminada.</value>
     <comment>编辑器/编辑器使用的字体</comment>
   </data>
   <data name="Editor.FontFamily.Title" xml:space="preserve">
@@ -202,11 +202,11 @@
     <comment>编辑器/字体</comment>
   </data>
   <data name="Editor.LineHeight.Description" xml:space="preserve">
-    <value>Múltiple de altura de línea del editor</value>
+    <value>Interlineado del editor (múltiplo del tamaño de fuente)</value>
     <comment>编辑器/编辑器行高倍数</comment>
   </data>
   <data name="Editor.LineHeight.Title" xml:space="preserve">
-    <value>Altura de línea</value>
+    <value>Interlineado</value>
     <comment>编辑器/行高</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Description" xml:space="preserve">
@@ -222,7 +222,7 @@
     <comment>编辑器/语言</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Title" xml:space="preserve">
-    <value>Verificación ortográfica</value>
+    <value>Revisión ortográfica</value>
     <comment>编辑器/拼写检查</comment>
   </data>
   <data name="Editor.Style" xml:space="preserve">
@@ -230,7 +230,7 @@
     <comment>编辑器/样式</comment>
   </data>
   <data name="Editor.TabSize.Description" xml:space="preserve">
-    <value>Ajustar el espacio de sangría predeterminado para las comillas y listas</value>
+    <value>Ajustar el espacio de sangría predeterminado de las citas y las listas</value>
     <comment>编辑器/调整引用和列表的默认缩进空格</comment>
   </data>
   <data name="Editor.TabSize.Title" xml:space="preserve">
@@ -262,11 +262,11 @@
     <comment>导出/导出完成后打开所在文件夹</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Landscape" xml:space="preserve">
-    <value>Paisaje</value>
+    <value>Horizontal</value>
     <comment>导出/横向</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Portrait" xml:space="preserve">
-    <value>Retrato</value>
+    <value>Vertical</value>
     <comment>导出/纵向</comment>
   </data>
   <data name="Export.PDFConfigModel.Footer" xml:space="preserve">
@@ -282,15 +282,15 @@
     <comment>导出/页首和页脚</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Bottom" xml:space="preserve">
-    <value>Abajo</value>
+    <value>Inferior</value>
     <comment>导出/下</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Left" xml:space="preserve">
-    <value>Izquierda</value>
+    <value>Izquierdo</value>
     <comment>导出/左</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Right" xml:space="preserve">
-    <value>Derecha</value>
+    <value>Derecho</value>
     <comment>导出/右</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Text" xml:space="preserve">
@@ -298,11 +298,11 @@
     <comment>导出/边距</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Top" xml:space="preserve">
-    <value>Arriba</value>
+    <value>Superior</value>
     <comment>导出/上</comment>
   </data>
   <data name="Export.PDFConfigModel.Orientation.Text" xml:space="preserve">
-    <value>Dirección</value>
+    <value>Orientación</value>
     <comment>导出/方向</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Height" xml:space="preserve">
@@ -342,11 +342,11 @@
     <comment>通用/应用</comment>
   </data>
   <data name="General.AutoSave.Description" xml:space="preserve">
-    <value>Guardar automáticamente cuando el archivo es modificado</value>
+    <value>Guardar automáticamente cuando se modifica el archivo</value>
     <comment>通用/打开后应用会在文件发生修改时自动保存</comment>
   </data>
   <data name="General.AutoSave.Title" xml:space="preserve">
-    <value>Auto guardar</value>
+    <value>Guardado automático</value>
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
@@ -358,15 +358,15 @@
     <comment>通用/数据</comment>
   </data>
   <data name="General.KeepRun.Description" xml:space="preserve">
-    <value>Mantener proceso ejecutándose después de cerrar la ventana</value>
+    <value>Mantener el proceso en ejecución después de cerrar la ventana</value>
     <comment>通用/关闭窗口后是否保留进程加速下次启动</comment>
   </data>
   <data name="General.KeepRun.Title" xml:space="preserve">
-    <value>Mantener ejecución</value>
+    <value>Seguir en ejecución</value>
     <comment>通用/保持运行</comment>
   </data>
   <data name="General.GlobalNewFromClipboard.Description" xml:space="preserve">
-    <value>Pulse el atajo de «Nuevo desde el portapapeles» en cualquier programa: la ventana pasa al frente con el texto del portapapeles en una pestaña nueva. La aplicación debe estar abierta; la tecla se define en Atajos, y los demás programas no la reciben mientras esto esté activado.</value>
+    <value>Pulsa el método abreviado de «Nuevo desde el portapapeles» en cualquier programa: la ventana pasa al frente con el texto del portapapeles en una pestaña nueva. La aplicación debe estar abierta; la tecla se define en Métodos abreviados, y los demás programas no la reciben mientras esto esté activado.</value>
     <comment>通用/在任何程序里按快捷键从剪贴板新建</comment>
   </data>
   <data name="General.GlobalNewFromClipboard.Title" xml:space="preserve">
@@ -378,7 +378,7 @@
     <comment>通用/暂存区开关</comment>
   </data>
   <data name="General.Scratchpad.Description" xml:space="preserve">
-    <value>Una ventana pequeña para guardar texto un rato, la misma en todas las ventanas y pestañas. Ver &gt; Bloc de notas o su atajo la muestra y la oculta.</value>
+    <value>Una ventana pequeña para guardar texto un rato, la misma en todas las ventanas y pestañas. Ver &gt; Bloc de notas o su método abreviado la muestra y la oculta.</value>
     <comment>通用/暂存区开关的说明</comment>
   </data>
   <data name="General.ReleaseMemoryWhenMinimized.Description" xml:space="preserve">
@@ -406,11 +406,11 @@
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
-    <value>Atajos personalizados</value>
+    <value>Métodos abreviados personalizados</value>
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Atajos</value>
+    <value>Métodos abreviados</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -418,7 +418,7 @@
     <comment>通用/当应用启动时进行的操作</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.NewFile" xml:space="preserve">
-    <value>Abrir nuevo archivo</value>
+    <value>Abrir un archivo nuevo</value>
     <comment>通用/新建文件</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.OpenLast" xml:space="preserve">
@@ -434,7 +434,7 @@
     <comment>通用/打开上次使用的文件夹</comment>
   </data>
   <data name="General.StartupAction.Title" xml:space="preserve">
-    <value>Inicio</value>
+    <value>Al iniciar</value>
     <comment>通用/启动操作</comment>
   </data>
   <data name="General.Title" xml:space="preserve">
@@ -454,11 +454,11 @@
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
-    <value>Agregar configuración de carga</value>
+    <value>Agregar configuración de subida</value>
     <comment>图片/添加上传配置</comment>
   </data>
   <data name="ImageUpload.Configs" xml:space="preserve">
-    <value>Configuraciones de carga</value>
+    <value>Configuraciones de subida</value>
     <comment>图片/上传配置</comment>
   </data>
   <data name="ImageUpload.DeleteConfig" xml:space="preserve">
@@ -470,7 +470,7 @@
     <comment>从文件导入</comment>
   </data>
   <data name="ImageUpload.Method" xml:space="preserve">
-    <value>Método de carga</value>
+    <value>Método de subida</value>
     <comment>图片/上传方式</comment>
   </data>
   <data name="ImageUpload.Methods.FTP" xml:space="preserve">
@@ -502,11 +502,11 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>Probar carga</value>
+    <value>Probar subida</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
-    <value>Cargar imágenes</value>
+    <value>Subida de imágenes</value>
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
@@ -514,15 +514,15 @@
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>Atajos</value>
+    <value>Métodos abreviados</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Configuraciones de carga</value>
+    <value>Configuración de subida</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
-    <value>Cerrar para una respuesta más rápida</value>
+    <value>Desactívalo para que responda más rápido</value>
     <comment>视图/关闭可获得更快的响应速度</comment>
   </data>
   <data name="View.AnimationEnable.Title" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>Oscuridad</value>
+    <value>Oscuro</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Luz</value>
+    <value>Claro</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -554,7 +554,7 @@
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
-    <value>Añadir "./" antes de una ruta relativa</value>
+    <value>Agregar "./" antes de una ruta relativa</value>
     <comment>图片/相对路径前添加 "./"</comment>
   </data>
   <data name="View.Image.AutoCopyRelativePathImage.Description" xml:space="preserve">
@@ -574,7 +574,7 @@
     <comment>图片/插入时自动转义图片URL</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Description" xml:space="preserve">
-    <value>Directorio raíz de imágenes por defecto para archivos no guardados o imágenes en el portapapeles.</value>
+    <value>Directorio raíz de imágenes predeterminado para archivos sin guardar o imágenes del portapapeles</value>
     <comment>图片/未保存文件或剪贴板图片默认使用的图片根目录</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Title" xml:space="preserve">
@@ -626,15 +626,15 @@
     <comment>图片/优先使用相对路径</comment>
   </data>
   <data name="View.Image.Upload" xml:space="preserve">
-    <value>Carga de imágenes</value>
+    <value>Subida de imágenes</value>
     <comment>图片/图片上传</comment>
   </data>
   <data name="View.Image.UploadConfigs.Description" xml:space="preserve">
-    <value>Establecer el método de carga de imágenes</value>
+    <value>Establecer el método de subida de imágenes</value>
     <comment>图片/设置图片上传方式</comment>
   </data>
   <data name="View.Image.UploadConfigs.Title" xml:space="preserve">
-    <value>Configuraciones de carga de imágenes</value>
+    <value>Configuraciones de subida de imágenes</value>
     <comment>图片/图片上传配置</comment>
   </data>
   <data name="View.Layout" xml:space="preserve">
@@ -662,27 +662,27 @@
     <comment>视图/外观</comment>
   </data>
   <data name="View.Topmost.Description" xml:space="preserve">
-    <value>Hacer que la ventana siempre esté en la parte superior</value>
+    <value>Mantener la ventana siempre encima de las demás</value>
     <comment>视图/使窗口始终在顶部</comment>
   </data>
   <data name="View.Topmost.Title" xml:space="preserve">
-    <value>En la parte superior</value>
+    <value>Siempre visible</value>
     <comment>视图/置于顶层</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Description" xml:space="preserve">
-    <value>El panel lateral y la barra de pestañas muestran el efecto mica; el área de edición mantiene el color sólido del tema</value>
+    <value>El panel lateral y la barra de pestañas muestran el efecto Mica; el área de edición mantiene el color sólido del tema</value>
     <comment>视图/开启后编辑区域具有云母背景效果</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Title" xml:space="preserve">
-    <value>Usar material mica alrededor del área de edición</value>
+    <value>Usar material Mica alrededor del área de edición</value>
     <comment>视图/编辑区域使用云母材质</comment>
   </data>
   <data name="View.UseMicaMaterial.Description" xml:space="preserve">
-    <value>Habilitar el efecto de fondo de mica para el fondo de la ventana</value>
+    <value>Dar a la ventana un fondo Mica (requiere Windows 11)</value>
     <comment>视图/开启后窗口背景具有云母背景效果</comment>
   </data>
   <data name="View.UseMicaMaterial.Title" xml:space="preserve">
-    <value>Usar material de mica</value>
+    <value>Usar material Mica</value>
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
@@ -813,10 +813,10 @@
     <value>Contraseña</value>
   </data>
   <data name="HedgeDocShare.Publish.Title" xml:space="preserve">
-    <value>Publicar también un enlace de solo lectura</value>
+    <value>Publicar también un vínculo de solo lectura</value>
   </data>
   <data name="HedgeDocShare.Publish.Description" xml:space="preserve">
-    <value>Publica la nota (/s/…) para que el enlace compartido no se pueda editar</value>
+    <value>Publica la nota (/s/…) para que el vínculo compartido no se pueda editar</value>
   </data>
   <data name="HedgeDocShare.TestTitle" xml:space="preserve">
     <value>Probar la conexión</value>
@@ -872,7 +872,7 @@
     <value>Subir con</value>
   </data>
   <data name="View.Image.UploadWith.Description" xml:space="preserve">
-    <value>Configuración de carga que se usa para las imágenes insertadas cuya acción es Subir imagen, y en Archivo &gt; Subir imágenes locales</value>
+    <value>Configuración de subida que se usa para las imágenes insertadas cuya acción es Subir imagen, y en Archivo &gt; Subir imágenes locales</value>
   </data>
   <data name="ImageUpload.S3.KeyPrefix" xml:space="preserve">
     <value>Carpeta en el bucket</value>
@@ -884,7 +884,7 @@
     <value>Direcciones de estilo de ruta (MinIO y algunos proveedores)</value>
   </data>
   <data name="ImageUpload.S3.Incomplete" xml:space="preserve">
-    <value>La configuración de S3 está incompleta: rellene Endpoint, Bucket, Access Key ID y Secret Access Key.</value>
+    <value>La configuración de S3 está incompleta: rellena Endpoint, Bucket, Access Key ID y Secret Access Key.</value>
   </data>
   <data name="View.Image.UploadHistory.Title" xml:space="preserve">
     <value>Historial de subidas</value>
@@ -902,7 +902,7 @@
     <value>Teclas de Vim</value>
   </data>
   <data name="Editor.VimMode.Description" xml:space="preserve">
-    <value>Vim en modo código fuente (:w guarda, :q cierra la pestaña); j/k, gg/G, ]] y / para desplazarse en modo lectura. No disponible en el editor visual.</value>
+    <value>Vim en el modo de código fuente (:w guarda, :q cierra la pestaña); j/k, gg/G, ]] y / para desplazarse en el modo de lectura. No disponible en el editor visual.</value>
   </data>
   <data name="About.OpenLogFolder" xml:space="preserve">
     <value>Abrir carpeta de registros</value>
@@ -916,7 +916,7 @@
     <comment>关于/正在检查更新</comment>
   </data>
   <data name="About.UpToDate" xml:space="preserve">
-    <value>Tiene la versión más reciente ({0}).</value>
+    <value>Tienes la versión más reciente ({0}).</value>
     <comment>关于/已是最新版本，{0} 是版本号</comment>
   </data>
   <data name="About.UpdateFound" xml:space="preserve">
@@ -951,7 +951,7 @@
     <value>Recordar archivos abiertos recientemente</value>
   </data>
   <data name="General.RecordRecent.Description" xml:space="preserve">
-    <value>Los archivos y carpetas que abres aparecen en Archivo &gt; Abrir reciente y en la página de inicio. Desactivado, no se añade nada nuevo.</value>
+    <value>Los archivos y carpetas que abres aparecen en Archivo &gt; Abrir reciente y en la página de inicio. Si se desactiva, no se agrega nada nuevo.</value>
   </data>
   <data name="General.ClearRecent.Title" xml:space="preserve">
     <value>Borrar archivos y carpetas recientes</value>
@@ -984,7 +984,7 @@
     <value>Dibujar documentos largos progresivamente</value>
   </data>
   <data name="Editor.ProgressiveRendering.Description" xml:space="preserve">
-    <value>Un documento largo se abre en el punto donde lo dejó y el resto se dibuja en segundo plano. Desactívelo si algo no se ve bien mientras se abre un documento largo: entonces se dibuja todo de una vez</value>
+    <value>Un documento largo se abre en el punto donde lo dejaste y el resto se dibuja en segundo plano. Desactívalo si algo no se ve bien mientras se abre un documento largo: entonces se dibuja todo de una vez</value>
   </data>
   <data name="View.SidePaneOnRight.Title" xml:space="preserve">
     <value>Barra lateral a la derecha</value>
@@ -1002,7 +1002,7 @@
     <value>Mostrar siempre las marcas de Markdown</value>
   </data>
   <data name="Editor.ShowMarkdownMarks.Description" xml:space="preserve">
-    <value>Mostrar las marcas de Markdown (**, #, la dirección de un enlace) en todos los párrafos, no solo donde está el cursor</value>
+    <value>Mostrar las marcas de Markdown (**, #, la dirección de un vínculo) en todos los párrafos, no solo donde está el cursor</value>
   </data>
   <data name="Editor.PredictHeights.Title" xml:space="preserve">
     <value>Predecir el diseño de los documentos largos (experimental)</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Si está activado, un salto de línea simple dentro de un párrafo se muestra como un espacio en el modo de lectura y en las exportaciones, como indica Markdown (sin espacio entre caracteres chinos o japoneses). Si está desactivado (predeterminado), se mantiene como salto de línea, como al editar. Para conservar un salto en ambos casos, termine la línea con dos espacios o una barra invertida</value>
+    <value>Si está activado, un salto de línea simple dentro de un párrafo se muestra como un espacio en el modo de lectura y en las exportaciones, como indica Markdown (sin espacio entre caracteres chinos o japoneses). Si está desactivado (predeterminado), se mantiene como salto de línea, como al editar. Para conservar un salto en ambos casos, termina la línea con dos espacios o una barra invertida</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Números de línea en los bloques de código</value>
@@ -1058,7 +1058,7 @@
     <value>Avisar cuando la primera edición en modo visual pueda reescribir contenido</value>
   </data>
   <data name="Editor.FirstEditNotice.Description" xml:space="preserve">
-    <value>Un aviso cuando editar en modo visual puede cambiar parte del texto, los enlaces o el HTML de un documento; el modo de código fuente lo mantiene tal cual</value>
+    <value>Un aviso cuando editar en modo visual puede cambiar parte del texto, los vínculos o el HTML de un documento; el modo de código fuente lo mantiene tal cual</value>
   </data>
   <data name="Image.InsertActions.Base64" xml:space="preserve">
     <value>Incrustar en el documento (base64)</value>
@@ -1129,7 +1129,7 @@
     <value>La configuración propia de esta subida (abajo)</value>
   </data>
   <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
-    <value>Aún no hay ningún almacenamiento WebDAV guardado: añade uno con «Añadir almacenamiento en la nube…».</value>
+    <value>Aún no hay ningún almacenamiento WebDAV guardado: agrega uno con «Agregar almacenamiento en la nube…».</value>
   </data>
   <data name="ImageUpload.Storage.Missing" xml:space="preserve">
     <value>El almacenamiento en la nube que usa esta subida ya no está guardado: elige otro en su configuración.</value>
@@ -1144,7 +1144,7 @@
     <value>Carpeta para las imágenes</value>
   </data>
   <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
-    <value>Obligatorio: el editor y tus lectores abren las imágenes sin tu contraseña de WebDAV, así que un enlace a la dirección WebDAV no se vería. Escribe una dirección donde los mismos archivos se puedan leer sin iniciar sesión (un servidor web o un recurso compartido público); el enlace es esta dirección, luego la carpeta y el nombre del archivo.</value>
+    <value>Obligatorio: el editor y tus lectores abren las imágenes sin tu contraseña de WebDAV, así que un vínculo a la dirección WebDAV no se vería. Escribe una dirección donde los mismos archivos se puedan leer sin iniciar sesión (un servidor web o un recurso compartido público); el vínculo es esta dirección, luego la carpeta y el nombre del archivo.</value>
   </data>
   <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
     <value>Subir a WebDAV requiere un almacenamiento WebDAV guardado y una URL pública.</value>
