@@ -597,10 +597,11 @@ namespace Typedown.Mobile
                     if (ct.IsCancellationRequested) return;
                     // The compact form for the default relay (a sparser QR code, protocol §7.1); the JSON one otherwise.
                     var payload = QrPayload(inbox, code);
+                    await DrawQrAsync(PairingQr.EncodeCompact(payload, RelayClient.DefaultUri.ToString()) ?? PairingQr.Encode(payload));
 #if AUTOMATION_TEST_HOST
+                    // Once it is on the screen, as a phone would see it.
                     lastRelayQr = (JsonObject)payload.DeepClone();
 #endif
-                    await DrawQrAsync(PairingQr.EncodeCompact(payload, RelayClient.DefaultUri.ToString()) ?? PairingQr.Encode(payload));
                     qrTimer.Start();
                     _ = WatchAsync(ct);
                 }

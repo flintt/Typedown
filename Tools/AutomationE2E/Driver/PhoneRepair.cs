@@ -28,6 +28,15 @@ internal static partial class Program
         await WaitFor(window, "PhoneWhere", 15000);
     }
 
+    /// <summary>The relay QR code the dialog draws now is another one than [before] (the mode says "qr" before its code
+    /// is there: joining at once took the last one, used already - redeem 401, job 965).</summary>
+    private static async Task NewRelayCode(Client c, string windowId, string before)
+    {
+        var now = "";
+        Check(await Eventually(async () => (now = await EditionGet(c, windowId, "phone.relayCode")).Length > 0 && now != before, 20000, 300),
+            "a new relay code on the screen");
+    }
+
     private static bool AddedNoticeShown(IntPtr window, string name) =>
         ((FindIn(window, "PhoneAddedNoticeText") ?? FindAnywhereInHost(window, "PhoneAddedNoticeText"))?.Current.Name ?? "").Contains(name);
 
@@ -37,6 +46,8 @@ internal static partial class Program
         // The relay: the dialog as a person opens it, the phone listed by its name.
         await OpenPhoneDialog(window);
         await PhoneRowText(window, phone, t => t.Contains("PR54 Pixel"));
+        // The code shown last, before anything here can show another (the dialog shows one at once when its last phone goes).
+        var codeBefore = await EditionGet(c, windowId, "phone.relayCode");
         await Click(window, await WaitFor(window, "PhoneRemove-" + phone, 10000));
         Check(await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + phone) == null), 15000, 300), "Remove takes it off the list");
         Check(await Eventually(() => Task.FromResult(LogLines("key changed after removing " + phone).Count > 0), 15000, 500), "the removal changed the key");
@@ -46,7 +57,7 @@ internal static partial class Program
         if (await EditionGet(c, windowId, "phone.mode") != "qr")
             await Click(window, await WaitFor(window, "PhoneAdd", 10000));
         Check(await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "qr" && FindIn(window, "PhoneQrImage") != null, 20000, 300), "a QR code in the same dialog");
-        await Task.Delay(500);
+        await NewRelayCode(c, windowId, codeBefore);
         await set("phone.joinShown", new JObject { ["device"] = phone, ["name"] = "PR54 Pixel" }.ToString());
         var said = "";
         await Eventually(async () => (said = await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
@@ -69,6 +80,7 @@ internal static partial class Program
         // Reopened: still listed. Removed again, the dialog closed and opened again, paired again from that one.
         await ReopenPhoneDialog(window, set);
         Check((await PhoneRowText(window, phone, t => t.Contains("PR54 Pixel"))).Contains("PR54 Pixel"), "reopened, the dialog lists it");
+        codeBefore = await EditionGet(c, windowId, "phone.relayCode");
         await Click(window, await WaitFor(window, "PhoneRemove-" + phone, 10000));
         Check(await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + phone) == null), 15000, 300), "removed again");
         await CloseDialogs(window, set);
@@ -77,7 +89,7 @@ internal static partial class Program
         if (await EditionGet(c, windowId, "phone.mode") != "qr")
             await Click(window, await WaitFor(window, "PhoneAdd", 10000));
         Check(await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "qr" && FindIn(window, "PhoneQrImage") != null, 20000, 300), "a QR code in the dialog opened again");
-        await Task.Delay(500);
+        await NewRelayCode(c, windowId, codeBefore);
         await set("phone.joinShown", new JObject { ["device"] = phone, ["name"] = "PR54 Pixel" }.ToString());
         await Eventually(async () => (said = await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
         Check(said == phone, "joined again from the reopened dialog: " + said);

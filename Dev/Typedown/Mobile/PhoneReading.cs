@@ -197,6 +197,8 @@ namespace Typedown.Mobile
             name == "phone.consented" ? (window?.SettingsViewModel?.SendToPhoneConsented ?? false).ToString().ToLowerInvariant() :
             // The last own-storage QR code's text (locked by its passphrase): the stand-in phone scans it (PR30).
             name == "phone.qrText" ? lastQrText ?? "" :
+            // The one-time code of the relay QR code drawn last (PR54 waits for a new one before joining by it).
+            name == "phone.relayCode" ? Str(lastRelayQr?["code"]) ?? "" :
             // What the storage dialog said last, as a kind: connected, Unauthorized, NotFound, confirm, ...
             name == "phone.storageResult" ? (Typedown.Core.Pages.SettingPages.CloudStorageEditor.OpenDialog != null ? Typedown.Core.Pages.SettingPages.CloudStorageEditor.LastResult : lastStorageResult) ?? "" :
             // The inbox: its id and where ("relay" or the storage's description), for the cases to check against the server.
