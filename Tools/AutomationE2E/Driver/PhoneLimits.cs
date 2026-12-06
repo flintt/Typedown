@@ -8,6 +8,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
+using Typedown.Automation;
 
 /// <summary>
 /// PR45 (1.4.6, the relay's limits on the PC, protocol §9 "limits"): the Phone reading dialog says the relay's allowance
@@ -106,8 +107,11 @@ internal static partial class Program
             var small = await Allowance();
             notes.Add("the allowance with the test limits: " + small);
             var mb = Math.Round(limit / (1024.0 * 1024.0), 1).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
-            Check(small.Contains($"up to {mb} MB per document, kept 2 days") && small.Contains("until "),
-                $"the dialog says the limits it has ({mb} MB, 2 days, until a date): {small}");
+            // The allowance's end only in an edition: Typedown's relay allowance is the free one, with no end to say
+            // (PhoneReading.Limits.cs, AllowanceText).
+            var untilSaid = Brand.Name == "Typedown" ? !small.Contains("until ") : small.Contains("until ");
+            Check(small.Contains($"up to {mb} MB per document, kept 2 days") && untilSaid,
+                $"the dialog says the limits it has ({mb} MB, 2 days{(Brand.Name == "Typedown" ? ", no end" : ", until a date")}): {small}");
             await Set("phone.closeDialog");
             await WaitGone(window, "PhoneWhere", 5000);
 
@@ -131,7 +135,8 @@ internal static partial class Program
                     await Eventually(() => Task.FromResult((row = FindIn(window, "PhoneRow-" + phone)?.Current.Name ?? "").Length > 0), 10000, 200);
                     notes.Add($"{tag}: the allowance \"{said}\", the phone's row \"{row}\"");
                     if (tag == "zh-Hans") notes.Add("shot, the dialog in Chinese: " + Screenshot("PR45-1b-zh-Hans"));
-                    Check(said.Contains(until), $"{tag}: the allowance's end written as {until}: {said}");
+                    if (Brand.Name == "Typedown") Check(!said.Contains(until), $"{tag}: no allowance's end in Typedown: {said}");
+                    else Check(said.Contains(until), $"{tag}: the allowance's end written as {until}: {said}");
                     Check(row.Contains(today), $"{tag}: the phone's last look written as {today}: {row}");
                     await Set("phone.closeDialog");
                     await WaitGone(window, "PhoneWhere", 5000);
