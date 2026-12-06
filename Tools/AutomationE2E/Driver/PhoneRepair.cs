@@ -18,6 +18,15 @@ internal static partial class Program
     private static async Task<bool> AddedSaid(IntPtr window, string name, int ms = 15000) =>
         await Eventually(() => Task.FromResult(PhoneStatusText(window).Contains("The phone is added") && PhoneStatusText(window).Contains(name)), ms, 300);
 
+    /// <summary>The dialog opened again (the hook, as File > Export > Phone reading… does; the menu's own clicks are
+    /// PR28's), once the one before is gone (job 959: the menu right after a send left no dialog).</summary>
+    private static async Task ReopenPhoneDialog(IntPtr window, Func<string, string, Task> set)
+    {
+        await WaitGone(window, "PhoneWhere", 8000);
+        await set("phone.pairing", "");
+        await WaitFor(window, "PhoneListHeading", 15000);
+    }
+
     private static bool AddedNoticeShown(IntPtr window, string name) =>
         ((FindIn(window, "PhoneAddedNoticeText") ?? FindAnywhereInHost(window, "PhoneAddedNoticeText"))?.Current.Name ?? "").Contains(name);
 
@@ -57,12 +66,12 @@ internal static partial class Program
         var objects = await VisibleTo(c, windowId, phone);
         Check(objects.Count >= 1, "the relay lists the document to the phone paired again: " + objects.Count);
         // Reopened: still listed. Removed again, the dialog closed and opened again, paired again from that one.
-        await OpenPhoneDialog(window);
+        await ReopenPhoneDialog(window, set);
         Check((await PhoneRowText(window, phone, t => t.Contains("PR54 Pixel"))).Contains("PR54 Pixel"), "reopened, the dialog lists it");
         await Click(window, await WaitFor(window, "PhoneRemove-" + phone, 10000));
         Check(await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + phone) == null), 15000, 300), "removed again");
         await CloseDialogs(window, set);
-        await OpenPhoneDialog(window);
+        await ReopenPhoneDialog(window, set);
         addedBefore = LogLines("phone(s) added").Count;
         if (await EditionGet(c, windowId, "phone.mode") != "qr")
             await Click(window, await WaitFor(window, "PhoneAdd", 10000));
@@ -131,7 +140,7 @@ internal static partial class Program
         await CloseDialogs(window, set);
 
         // Reopened: kept (its record not taken for one back from a rename), still on the server; a send reaches it.
-        await OpenPhoneDialog(window);
+        await ReopenPhoneDialog(window, set);
         Check((await PhoneRowText(window, phone, t => t.Contains("PR54 Own"))).Contains("PR54 Own"), "own storage: reopened, the dialog lists it");
         await Task.Delay(3000);
         Check((await StorageFiles(storage)).Any(f => f == $"devices/{phone}.json"), "own storage: its record stays on the server");
