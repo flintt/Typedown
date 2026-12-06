@@ -44,6 +44,9 @@ internal static partial class Program
         var phones = new List<string>();
         try
         {
+            // A start over an earlier case began in its clean-up and did not wait for, finished first: it would replace
+            // the staging inbox made here (job 958: PR54 after PR51 got the build's relay).
+            await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 15000, 300);
             await Set("phone.consent", "given");
             await Set("phone.relay", stagingRelay);
             await Set("phone.reset");
@@ -380,7 +383,7 @@ internal static partial class Program
             try { await c.Call("test.dialog.press", new { windowId, button = "close" }); } catch { }
             // The JSON form again, as by default (the other cases read it).
             try { await Set("phone.qrCompact", "off"); } catch { }
-            try { await Set("phone.reset"); } catch { }
+            try { await Set("phone.reset"); await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 60000, 300); } catch { }
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }
@@ -444,7 +447,7 @@ internal static partial class Program
         finally
         {
             try { await Set("phone.closeDialog"); } catch { }
-            try { await Set("phone.reset"); } catch { }
+            try { await Set("phone.reset"); await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 60000, 300); } catch { }
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }
@@ -504,7 +507,7 @@ internal static partial class Program
         {
             try { await Set("phone.closeDialog"); } catch { }
             try { await c.Call("test.dialog.press", new { windowId, button = "close" }); } catch { }
-            try { await Set("phone.reset"); } catch { }
+            try { await Set("phone.reset"); await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 60000, 300); } catch { }
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }
