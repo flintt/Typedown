@@ -182,11 +182,11 @@
     <comment>对话框/快捷键已被其他程序占用，{0} 是按键</comment>
   </data>
   <data name="PleasePressTheKeyCombination" xml:space="preserve">
-    <value>응용 프로그램 기본 설정을 복원하려면 키 조합을 누르세요</value>
+    <value>키 조합을 누르세요</value>
     <comment>请按下组合键</comment>
   </data>
   <data name="ReadErrorTitle" xml:space="preserve">
-    <value>로드하지 못했습니다</value>
+    <value>불러오지 못했습니다</value>
     <comment>打开文件对话框/读取失败</comment>
   </data>
   <data name="Recover" xml:space="preserve">
@@ -202,11 +202,11 @@
     <comment>恢复文件对话框/是否要恢复文件？</comment>
   </data>
   <data name="ResizeTableTitle" xml:space="preserve">
-    <value>표 조정</value>
+    <value>표 크기 조정</value>
     <comment>表格对话框/调整表格</comment>
   </data>
   <data name="RestoreSettingsContent" xml:space="preserve">
-    <value>확인?</value>
+    <value>앱 기본 설정을 복원하시겠습니까?</value>
     <comment>确定恢复应用默认设置？</comment>
   </data>
   <data name="Save" xml:space="preserve">
@@ -218,7 +218,7 @@
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
-    <value>바로 가기 설정</value>
+    <value>바로 가기 키 설정</value>
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
@@ -370,7 +370,7 @@
     <comment>关窗口时，有未保存修改的标签切不过去（编辑页没有交出上一个文档的内容），没法问是否保存；窗口不关。{0} 是标签名</comment>
   </data>
   <data name="Image.Base64.TooLarge" xml:space="preserve">
-    <value>이 그림은 {0} KB로 포함 한도 {1} KB(설정 &gt; 그림)를 넘어 포함하지 않고 삽입했습니다.</value>
+    <value>이 이미지는 {0} KB로 포함 한도 {1} KB(설정 &gt; 이미지)를 넘어 포함하지 않고 삽입했습니다.</value>
   </data>
   <data name="DeleteConfigConfirm" xml:space="preserve">
     <value>"{0}"을(를) 삭제할까요? 되돌릴 수 없습니다.</value>

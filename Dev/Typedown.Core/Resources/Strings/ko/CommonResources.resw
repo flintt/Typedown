@@ -138,7 +138,7 @@
     <comment>全部</comment>
   </data>
   <data name="Application" xml:space="preserve">
-    <value>응용 프로그램</value>
+    <value>앱</value>
     <comment>应用程序</comment>
   </data>
   <data name="Auto" xml:space="preserve">
@@ -150,7 +150,7 @@
     <comment>返回</comment>
   </data>
   <data name="Browse" xml:space="preserve">
-    <value>찾아보기 ...</value>
+    <value>찾아보기...</value>
     <comment>浏览...</comment>
   </data>
   <data name="BrowseFolder" xml:space="preserve">
@@ -166,7 +166,7 @@
     <comment>对话框/取消</comment>
   </data>
   <data name="CaseSensitive" xml:space="preserve">
-    <value>대소 문자 구분</value>
+    <value>대/소문자 구분</value>
     <comment>编辑/查找和替换/选项/区分大小写</comment>
   </data>
   <data name="Character" xml:space="preserve">
@@ -194,7 +194,7 @@
     <comment>文件/打开最近文件/清除最近文件</comment>
   </data>
   <data name="ClickToAddAnImage" xml:space="preserve">
-    <value>이미지 추가를 클릭</value>
+    <value>클릭하여 이미지 추가</value>
     <comment>点击添加一张图片</comment>
   </data>
   <data name="Close" xml:space="preserve">
@@ -226,7 +226,7 @@
     <comment>编辑/复制为 Markdown</comment>
   </data>
   <data name="CopyAsPath" xml:space="preserve">
-    <value>파일 경로로 복사</value>
+    <value>경로로 복사</value>
     <comment>文件浏览框/复制文件地址</comment>
   </data>
   <data name="CopyAsPlainText" xml:space="preserve">
@@ -242,7 +242,7 @@
     <comment>复制图片到...</comment>
   </data>
   <data name="CopyPasteAs" xml:space="preserve">
-    <value>복사 / 붙여 넣기 ...</value>
+    <value>복사/붙여넣기...</value>
     <comment>编辑/复制/粘贴为...</comment>
   </data>
   <data name="CopyToPath" xml:space="preserve">
@@ -250,7 +250,7 @@
     <comment>操作/复制到路径</comment>
   </data>
   <data name="Create" xml:space="preserve">
-    <value>생성</value>
+    <value>만들기</value>
     <comment>创建</comment>
   </data>
   <data name="CtrlAndClickOpenLink" xml:space="preserve">
@@ -258,19 +258,19 @@
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>사용자 정의</value>
+    <value>사용자 지정</value>
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
-    <value>사용자 정의 바로 가기 키</value>
+    <value>사용자 지정 바로 가기 키</value>
     <comment>自定义快捷键</comment>
   </data>
   <data name="Cut" xml:space="preserve">
-    <value>잘라 내기</value>
+    <value>잘라내기</value>
     <comment>编辑/剪切</comment>
   </data>
   <data name="Dark" xml:space="preserve">
-    <value>다크</value>
+    <value>어둡게</value>
     <comment>应用主题/深色</comment>
   </data>
   <data name="Data" xml:space="preserve">
@@ -278,7 +278,7 @@
     <comment>数据</comment>
   </data>
   <data name="DecreaseHeadingLevel" xml:space="preserve">
-    <value>제목 레벨 감소</value>
+    <value>제목 수준 내리기</value>
     <comment>段落/降低标题级别</comment>
   </data>
   <data name="Default" xml:space="preserve">
@@ -314,7 +314,7 @@
     <comment>编辑器</comment>
   </data>
   <data name="EditorInitErrorMessage" xml:space="preserve">
-    <value>에디터 초기화에 실패했습니다. Microsoft WebView2 Runtime을 최신 버전으로 업데이트해보세요. 여전히 정상적으로 사용할 수 없는 경우, 피드백을 제출할 수 있습니다.</value>
+    <value>편집기 초기화에 실패했습니다. Microsoft WebView2 Runtime을 최신 버전으로 업데이트해 보세요. 여전히 정상적으로 사용할 수 없는 경우, 피드백을 제출할 수 있습니다.</value>
     <comment>编辑器初始化失败，请尝试更新 Microsoft WebView2 Runtime 到最新版本，如果仍然无法正常使用，可以向我们提交反馈。</comment>
   </data>
   <data name="EmbedLink" xml:space="preserve">
@@ -322,7 +322,7 @@
     <comment>嵌入链接</comment>
   </data>
   <data name="Emphasis" xml:space="preserve">
-    <value>이탤릭체</value>
+    <value>기울임꼴</value>
     <comment>格式/斜体</comment>
   </data>
   <data name="Enable" xml:space="preserve">
@@ -374,7 +374,7 @@
     <comment>编辑/查找和替换/查找上一个</comment>
   </data>
   <data name="FlowChart" xml:space="preserve">
-    <value>플로우 차트</value>
+    <value>순서도</value>
     <comment>Flow Chart</comment>
   </data>
   <data name="FocusMode" xml:space="preserve">
@@ -402,11 +402,11 @@
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
-    <value>포맷</value>
+    <value>서식</value>
     <comment>格式</comment>
   </data>
   <data name="FormatCode" xml:space="preserve">
-    <value>코드 포맷</value>
+    <value>코드 서식 지정</value>
     <comment>代码块/格式化代码</comment>
   </data>
   <data name="General" xml:space="preserve">
@@ -450,7 +450,7 @@
     <comment>应用程序帮助</comment>
   </data>
   <data name="Highlight" xml:space="preserve">
-    <value>강조</value>
+    <value>형광펜</value>
     <comment>格式/高亮</comment>
   </data>
   <data name="HorizontalLine" xml:space="preserve">
@@ -478,7 +478,7 @@
     <comment>文件/导入</comment>
   </data>
   <data name="IncreaseHeadingLevel" xml:space="preserve">
-    <value>헤딩 레벨 높이기</value>
+    <value>제목 수준 올리기</value>
     <comment>段落/提升标题级别</comment>
   </data>
   <data name="Inline" xml:space="preserve">
@@ -494,7 +494,7 @@
     <comment>格式/内联公式</comment>
   </data>
   <data name="InputFootnoteDefine" xml:space="preserve">
-    <value>주석 정의 입력...</value>
+    <value>각주 정의 입력...</value>
     <comment>输入脚注定义...</comment>
   </data>
   <data name="InputLanguageIdentifier" xml:space="preserve">
@@ -546,11 +546,11 @@
     <comment>了解更多</comment>
   </data>
   <data name="Light" xml:space="preserve">
-    <value>라이트</value>
+    <value>밝게</value>
     <comment>应用主题/浅色</comment>
   </data>
   <data name="Line" xml:space="preserve">
-    <value>라인</value>
+    <value>줄</value>
     <comment>行(单数)</comment>
   </data>
   <data name="LineHeight" xml:space="preserve">
@@ -558,7 +558,7 @@
     <comment>设置/行高</comment>
   </data>
   <data name="Lines" xml:space="preserve">
-    <value>라인</value>
+    <value>줄</value>
     <comment>行(复数)</comment>
   </data>
   <data name="LinkReference" xml:space="preserve">
@@ -566,7 +566,7 @@
     <comment>段落/链接引用</comment>
   </data>
   <data name="LoadImageFail" xml:space="preserve">
-    <value>이미지 로드 실패</value>
+    <value>이미지를 불러오지 못함</value>
     <comment>加载图片失败</comment>
   </data>
   <data name="Math" xml:space="preserve">
@@ -582,7 +582,7 @@
     <comment>窗口/最大化</comment>
   </data>
   <data name="MenuBar" xml:space="preserve">
-    <value>메뉴 바</value>
+    <value>메뉴 모음</value>
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
@@ -710,7 +710,7 @@
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
-    <value>순서있는 목록</value>
+    <value>번호 매기기 목록</value>
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
@@ -718,7 +718,7 @@
     <comment>侧栏/大纲</comment>
   </data>
   <data name="Paragraph" xml:space="preserve">
-    <value>문단</value>
+    <value>단락</value>
     <comment>段落</comment>
   </data>
   <data name="Paste" xml:space="preserve">
@@ -770,7 +770,7 @@
     <comment>编辑/查找和替换/替换全部</comment>
   </data>
   <data name="ResizeTable" xml:space="preserve">
-    <value>테이블 크기 조정</value>
+    <value>표 크기 조정</value>
     <comment>表格/调整表格大小</comment>
   </data>
   <data name="Restore" xml:space="preserve">
@@ -810,7 +810,7 @@
     <comment>选择文件</comment>
   </data>
   <data name="SequenceDiagram" xml:space="preserve">
-    <value>순서도</value>
+    <value>시퀀스 다이어그램</value>
     <comment>Sequence Diagram</comment>
   </data>
   <data name="Settings" xml:space="preserve">
@@ -870,7 +870,7 @@
     <comment>总计</comment>
   </data>
   <data name="TurnInto" xml:space="preserve">
-    <value>전환</value>
+    <value>변환</value>
     <comment>转换为</comment>
   </data>
   <data name="TypewriterMode" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>순서 없는 목록</value>
+    <value>글머리 기호 목록</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -894,7 +894,7 @@
     <comment>应用程序更新</comment>
   </data>
   <data name="UploadImage" xml:space="preserve">
-    <value>이미지 업로드하기</value>
+    <value>이미지 업로드</value>
     <comment>上传图片</comment>
   </data>
   <data name="UseRegexp" xml:space="preserve">
@@ -918,7 +918,7 @@
     <comment>网站</comment>
   </data>
   <data name="WholeWord" xml:space="preserve">
-    <value>전체 단어</value>
+    <value>단어 단위로</value>
     <comment>编辑/查找和替换/选项/全字匹配</comment>
   </data>
   <data name="Window" xml:space="preserve">
@@ -1077,7 +1077,7 @@
     <value>한중일 외 단어</value>
   </data>
   <data name="Stats.Paragraphs" xml:space="preserve">
-    <value>문단</value>
+    <value>단락</value>
   </data>
   <data name="Stats.Headings" xml:space="preserve">
     <value>제목</value>
@@ -1384,10 +1384,10 @@
     <comment>“打开最近”里条目的提示：右键看更多操作，按 Delete 从列表中移除</comment>
   </data>
   <data name="ImageMenu.ExtractToFolder" xml:space="preserve">
-    <value>그림 폴더에 저장</value>
+    <value>이미지 폴더에 저장</value>
   </data>
   <data name="ImageMenu.Replace" xml:space="preserve">
-    <value>그림 바꾸기…</value>
+    <value>이미지 바꾸기…</value>
   </data>
   <data name="ImageMenu.EmbedAsBase64" xml:space="preserve">
     <value>문서에 포함(base64)</value>
@@ -1420,7 +1420,7 @@
     <value>{0}번째 줄</value>
   </data>
   <data name="DocumentCheck.MissingImage" xml:space="preserve">
-    <value>그림을 찾을 수 없음</value>
+    <value>이미지를 찾을 수 없음</value>
   </data>
   <data name="DocumentCheck.MissingFile" xml:space="preserve">
     <value>링크된 파일을 찾을 수 없음</value>
@@ -1487,23 +1487,23 @@
     <value>프로그램 또는 스크립트이며 실행됩니다.</value>
   </data>
   <data name="Marks" xml:space="preserve">
-    <value>표시</value>
+    <value>책갈피</value>
     <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
   </data>
   <data name="ToggleMark" xml:space="preserve">
-    <value>표시 설정/해제</value>
+    <value>책갈피 설정/해제</value>
     <comment>编辑/标记/添加或取消光标所在块的标记</comment>
   </data>
   <data name="NextMark" xml:space="preserve">
-    <value>다음 표시</value>
+    <value>다음 책갈피</value>
     <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
   </data>
   <data name="PreviousMark" xml:space="preserve">
-    <value>이전 표시</value>
+    <value>이전 책갈피</value>
     <comment>编辑/标记/跳到上一个标记</comment>
   </data>
   <data name="ClearMarks" xml:space="preserve">
-    <value>이 문서의 모든 표시 지우기</value>
+    <value>이 문서의 책갈피 모두 지우기</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
 </root>
