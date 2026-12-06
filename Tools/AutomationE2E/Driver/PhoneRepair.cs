@@ -56,9 +56,24 @@ internal static partial class Program
         await SentNotice(window, heading);
         var objects = await VisibleTo(c, windowId, phone);
         Check(objects.Count >= 1, "the relay lists the document to the phone paired again: " + objects.Count);
-        // Reopened: still listed.
+        // Reopened: still listed. Removed again, the dialog closed and opened again, paired again from that one.
         await OpenPhoneDialog(window);
         Check((await PhoneRowText(window, phone, t => t.Contains("PR54 Pixel"))).Contains("PR54 Pixel"), "reopened, the dialog lists it");
+        await Click(window, await WaitFor(window, "PhoneRemove-" + phone, 10000));
+        Check(await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + phone) == null), 15000, 300), "removed again");
+        await CloseDialogs(window, set);
+        await OpenPhoneDialog(window);
+        addedBefore = LogLines("phone(s) added").Count;
+        if (await EditionGet(c, windowId, "phone.mode") != "qr")
+            await Click(window, await WaitFor(window, "PhoneAdd", 10000));
+        Check(await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "qr" && FindIn(window, "PhoneQrImage") != null, 20000, 300), "a QR code in the dialog opened again");
+        await Task.Delay(500);
+        await set("phone.joinShown", new JObject { ["device"] = phone, ["name"] = "PR54 Pixel" }.ToString());
+        await Eventually(async () => (said = await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
+        Check(said == phone, "joined again from the reopened dialog: " + said);
+        Check(await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + phone) != null), 15000, 300), "after reopening: listed again");
+        Check(await AddedSaid(window, "PR54 Pixel"), "after reopening: the dialog says it is added: " + PhoneStatusText(window));
+        Check(LogLines("phone(s) added").Count > addedBefore, "after reopening: the log says a phone was added");
         await CloseDialogs(window, set);
 
         // Left as found on the relay before own storage's half (OnStaging removes only what is still listed).
