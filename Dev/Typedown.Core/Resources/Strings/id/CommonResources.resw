@@ -122,15 +122,15 @@
     <comment>添加</comment>
   </data>
   <data name="AlignCenter" xml:space="preserve">
-    <value>Pusat</value>
+    <value>Rata Tengah</value>
     <comment>段落/居中对齐</comment>
   </data>
   <data name="AlignLeft" xml:space="preserve">
-    <value>Meratakan ke kiri</value>
+    <value>Rata Kiri</value>
     <comment>段落/左对齐</comment>
   </data>
   <data name="AlignRight" xml:space="preserve">
-    <value>Sejajarkan ke Kanan</value>
+    <value>Rata Kanan</value>
     <comment>段落/右对齐</comment>
   </data>
   <data name="All" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>返回</comment>
   </data>
   <data name="Browse" xml:space="preserve">
-    <value>Ramban...</value>
+    <value>Telusuri...</value>
     <comment>浏览...</comment>
   </data>
   <data name="BrowseFolder" xml:space="preserve">
-    <value>Jelajahi Folder</value>
+    <value>Telusuri Folder</value>
     <comment>浏览文件夹</comment>
   </data>
   <data name="BrowseLocalFiles" xml:space="preserve">
@@ -170,7 +170,7 @@
     <comment>编辑/查找和替换/选项/区分大小写</comment>
   </data>
   <data name="Character" xml:space="preserve">
-    <value>Watak</value>
+    <value>Karakter</value>
     <comment>字符(单数)</comment>
   </data>
   <data name="Characters" xml:space="preserve">
@@ -258,7 +258,7 @@
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Adat</value>
+    <value>Kustom</value>
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
@@ -278,7 +278,7 @@
     <comment>数据</comment>
   </data>
   <data name="DecreaseHeadingLevel" xml:space="preserve">
-    <value>Mengurangi Tingkat Judul</value>
+    <value>Turunkan Tingkat Judul</value>
     <comment>段落/降低标题级别</comment>
   </data>
   <data name="Default" xml:space="preserve">
@@ -286,7 +286,7 @@
     <comment>默认</comment>
   </data>
   <data name="Delete" xml:space="preserve">
-    <value>Menghapus</value>
+    <value>Hapus</value>
     <comment>删除</comment>
   </data>
   <data name="DeleteImageFile" xml:space="preserve">
@@ -318,7 +318,7 @@
     <comment>编辑器初始化失败，请尝试更新 Microsoft WebView2 Runtime 到最新版本，如果仍然无法正常使用，可以向我们提交反馈。</comment>
   </data>
   <data name="EmbedLink" xml:space="preserve">
-    <value>Sematkan Link</value>
+    <value>Sematkan Tautan</value>
     <comment>嵌入链接</comment>
   </data>
   <data name="Emphasis" xml:space="preserve">
@@ -326,7 +326,7 @@
     <comment>格式/斜体</comment>
   </data>
   <data name="Enable" xml:space="preserve">
-    <value>Mengaktifkan</value>
+    <value>Aktifkan</value>
     <comment>启用</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -366,7 +366,7 @@
     <comment>编辑/查找和替换</comment>
   </data>
   <data name="FindNext" xml:space="preserve">
-    <value>Temukan Lebih Lanjut</value>
+    <value>Temukan Berikutnya</value>
     <comment>编辑/查找和替换/查找下一个</comment>
   </data>
   <data name="FindPrevious" xml:space="preserve">
@@ -382,7 +382,7 @@
     <comment>视图/专注模式</comment>
   </data>
   <data name="Folder" xml:space="preserve">
-    <value>Map</value>
+    <value>Folder</value>
     <comment>文件夹</comment>
   </data>
   <data name="Font" xml:space="preserve">
@@ -390,7 +390,7 @@
     <comment>设置/字体</comment>
   </data>
   <data name="FontSize" xml:space="preserve">
-    <value>Ukuran Huruf</value>
+    <value>Ukuran Font</value>
     <comment>设置/字体大小</comment>
   </data>
   <data name="Footnote" xml:space="preserve">
@@ -406,7 +406,7 @@
     <comment>格式</comment>
   </data>
   <data name="FormatCode" xml:space="preserve">
-    <value>Kode Format</value>
+    <value>Format Kode</value>
     <comment>代码块/格式化代码</comment>
   </data>
   <data name="General" xml:space="preserve">
@@ -478,7 +478,7 @@
     <comment>文件/导入</comment>
   </data>
   <data name="IncreaseHeadingLevel" xml:space="preserve">
-    <value>Meningkatkan Tingkat Judul</value>
+    <value>Naikkan Tingkat Judul</value>
     <comment>段落/提升标题级别</comment>
   </data>
   <data name="Inline" xml:space="preserve">
@@ -494,27 +494,27 @@
     <comment>格式/内联公式</comment>
   </data>
   <data name="InputFootnoteDefine" xml:space="preserve">
-    <value>Masukan Definisi Catatan Kaki...</value>
+    <value>Masukkan Definisi Catatan Kaki...</value>
     <comment>输入脚注定义...</comment>
   </data>
   <data name="InputLanguageIdentifier" xml:space="preserve">
-    <value>Pengenal Bahasa Input...</value>
+    <value>Masukkan Pengenal Bahasa...</value>
     <comment>输入语言标识符...</comment>
   </data>
   <data name="InputMathFormula" xml:space="preserve">
-    <value>Masukan Matematika...</value>
+    <value>Masukkan Rumus...</value>
     <comment>输入数学公式...</comment>
   </data>
   <data name="InputYAMLFrontMatter" xml:space="preserve">
-    <value>Masukan YAML Front Matter...</value>
+    <value>Masukkan YAML Front Matter...</value>
     <comment>输入 YAML Front Matter...</comment>
   </data>
   <data name="InsertColumnLeft" xml:space="preserve">
-    <value>Menyisipkan Kolom ke Kiri</value>
+    <value>Sisipkan Kolom di Kiri</value>
     <comment>在左边插入列</comment>
   </data>
   <data name="InsertColumnRight" xml:space="preserve">
-    <value>Sisipkan Kolom ke Kanan</value>
+    <value>Sisipkan Kolom di Kanan</value>
     <comment>在右边插入列</comment>
   </data>
   <data name="InsertImage" xml:space="preserve">
@@ -522,19 +522,19 @@
     <comment>格式/插入图像</comment>
   </data>
   <data name="InsertParagraphAfter" xml:space="preserve">
-    <value>Menyisipkan paragraf setelahnya</value>
+    <value>Sisipkan Paragraf Sesudahnya</value>
     <comment>段落/在下方插入段落</comment>
   </data>
   <data name="InsertParagraphBefore" xml:space="preserve">
-    <value>Menyisipkan paragraf sebelumnya</value>
+    <value>Sisipkan Paragraf Sebelumnya</value>
     <comment>段落/在上方插入段落</comment>
   </data>
   <data name="InsertRowAbove" xml:space="preserve">
-    <value>Sisipkan baris di atas</value>
+    <value>Sisipkan Baris di Atas</value>
     <comment>段落/在上方插入行</comment>
   </data>
   <data name="InsertRowBelow" xml:space="preserve">
-    <value>Sisipkan baris di bawah</value>
+    <value>Sisipkan Baris di Bawah</value>
     <comment>段落/在下方插入行</comment>
   </data>
   <data name="Language" xml:space="preserve">
@@ -550,11 +550,11 @@
     <comment>应用主题/浅色</comment>
   </data>
   <data name="Line" xml:space="preserve">
-    <value>Garis</value>
+    <value>Baris</value>
     <comment>行(单数)</comment>
   </data>
   <data name="LineHeight" xml:space="preserve">
-    <value>Tinggi Garis</value>
+    <value>Tinggi Baris</value>
     <comment>设置/行高</comment>
   </data>
   <data name="Lines" xml:space="preserve">
@@ -578,7 +578,7 @@
     <comment>公式块</comment>
   </data>
   <data name="Maximize" xml:space="preserve">
-    <value>Memaksimalkan</value>
+    <value>Maksimalkan</value>
     <comment>窗口/最大化</comment>
   </data>
   <data name="MenuBar" xml:space="preserve">
@@ -586,11 +586,11 @@
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
-    <value>Putri duyung</value>
+    <value>Mermaid</value>
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
-    <value>Meminimalkan</value>
+    <value>Minimalkan</value>
     <comment>窗口/最小化</comment>
   </data>
   <data name="Minutes" xml:space="preserve">
@@ -658,7 +658,7 @@
     <comment>无图片上传配置</comment>
   </data>
   <data name="None" xml:space="preserve">
-    <value>Tidak</value>
+    <value>Tidak ada</value>
     <comment>无</comment>
   </data>
   <data name="NoRecentFiles" xml:space="preserve">
@@ -674,7 +674,7 @@
     <comment>开关/关</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>OKE</value>
+    <value>OK</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="On" xml:space="preserve">
@@ -710,7 +710,7 @@
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
-    <value>Daftar Pesanan</value>
+    <value>Daftar Bernomor</value>
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
@@ -730,11 +730,11 @@
     <comment>编辑/粘贴为纯文本</comment>
   </data>
   <data name="Path" xml:space="preserve">
-    <value>Jalan</value>
+    <value>Jalur</value>
     <comment>文件/路径</comment>
   </data>
   <data name="PlantUMLDiagram" xml:space="preserve">
-    <value>PlantUML Diagram</value>
+    <value>Diagram PlantUML</value>
     <comment>PlantUML Diagram</comment>
   </data>
   <data name="Print" xml:space="preserve">
@@ -818,7 +818,7 @@
     <comment>设置</comment>
   </data>
   <data name="ShortcutKey" xml:space="preserve">
-    <value>Cara pintas</value>
+    <value>Pintasan</value>
     <comment>快捷键</comment>
   </data>
   <data name="SidePane" xml:space="preserve">
@@ -858,7 +858,7 @@
     <comment>应用程序主题</comment>
   </data>
   <data name="Title" xml:space="preserve">
-    <value>Titel</value>
+    <value>Judul</value>
     <comment>标题</comment>
   </data>
   <data name="Toc" xml:space="preserve">
@@ -866,11 +866,11 @@
     <comment>内容目录</comment>
   </data>
   <data name="Total" xml:space="preserve">
-    <value>Seluruh</value>
+    <value>Total</value>
     <comment>总计</comment>
   </data>
   <data name="TurnInto" xml:space="preserve">
-    <value>berubah menjadi</value>
+    <value>Ubah Menjadi</value>
     <comment>转换为</comment>
   </data>
   <data name="TypewriterMode" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>Peluru</value>
+    <value>Poin</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -938,7 +938,7 @@
     <comment>词(复数)</comment>
   </data>
   <data name="YAMLFrontMatter" xml:space="preserve">
-    <value>YAML Materi Depan</value>
+    <value>YAML Front Matter</value>
     <comment>YAML Front Matter</comment>
   </data>
   <data name="Zoom" xml:space="preserve">
@@ -946,20 +946,20 @@
     <comment>字体缩放</comment>
   </data>
   <data name="FolderPane.NoFolderOpen" xml:space="preserve">
-    <value>Tidak ada folder terbuka. Buka berkas atau folder untuk menelusurinya di sini.</value>
+    <value>Tidak ada folder terbuka. Buka file atau folder untuk menelusurinya di sini.</value>
   </data>
   <data name="FolderPane.TooManyEntries" xml:space="preserve">
     <value>Folder ini berisi {0} item — terlalu banyak untuk ditampilkan di sini.</value>
     <comment>文件夹/条目过多</comment>
   </data>
   <data name="FolderPane.NoMarkdownFiles" xml:space="preserve">
-    <value>Tidak ada berkas Markdown di folder ini.</value>
+    <value>Tidak ada file Markdown di folder ini.</value>
   </data>
   <data name="FolderPane.NotFound" xml:space="preserve">
     <value>Folder ini sudah tidak ada.</value>
   </data>
   <data name="FolderPane.RevealCurrentFile" xml:space="preserve">
-    <value>Tampilkan folder berkas saat ini</value>
+    <value>Tampilkan folder file saat ini</value>
   </data>
   <data name="FolderSearch.InFolderPlaceholder" xml:space="preserve">
     <value>Cari di folder…</value>
@@ -1034,7 +1034,7 @@
     <comment>大纲/拖动标题：拖进了它自己的章节，未移动</comment>
   </data>
   <data name="TocPane.ExpandAll" xml:space="preserve">
-    <value>Bentangkan semua</value>
+    <value>Perluas semua</value>
   </data>
   <data name="Untitled" xml:space="preserve">
     <value>Tanpa judul</value>
@@ -1119,7 +1119,7 @@
     <value>Dokumen kosong, tetapi file di disk tidak, dan tidak ada suntingan yang mengosongkannya, jadi simpan otomatis tidak menimpa file.</value>
   </data>
   <data name="SaveState.EncodingHeldBack" xml:space="preserve">
-    <value>File ini tidak dapat dibaca tanpa kehilangan data (encoding selain UTF-8?), jadi simpan otomatis tidak menimpanya. Simpan sendiri hanya jika teks yang ditampilkan sudah benar.</value>
+    <value>File ini tidak dapat dibaca tanpa kehilangan data (pengodean selain UTF-8?), jadi simpan otomatis tidak menimpanya. Simpan sendiri hanya jika teks yang ditampilkan sudah benar.</value>
   </data>
   <data name="SaveState.WriteFailed" xml:space="preserve">
     <value>Gagal menulis file: {0}</value>
@@ -1128,13 +1128,13 @@
     <value>{0} dari {1} {2} dipilih</value>
   </data>
   <data name="Encoding.Tip" xml:space="preserve">
-    <value>Encoding dan akhir baris</value>
+    <value>Pengodean dan akhir baris</value>
   </data>
   <data name="Encoding.ConvertToUtf8" xml:space="preserve">
     <value>Konversi ke UTF-8</value>
   </data>
   <data name="Encoding.ReopenWith" xml:space="preserve">
-    <value>Buka ulang dengan encoding</value>
+    <value>Buka ulang dengan pengodean</value>
   </data>
   <data name="StatusBarItem.CurrentHeading" xml:space="preserve">
     <value>Judul saat ini</value>
@@ -1200,7 +1200,7 @@
     <value>Membuka…</value>
   </data>
   <data name="FolderSearch.NamesHeader" xml:space="preserve">
-    <value>Nama berkas ({0})</value>
+    <value>Nama file ({0})</value>
   </data>
   <data name="FolderSearch.ContentsHeader" xml:space="preserve">
     <value>Isi ({0})</value>
@@ -1215,10 +1215,10 @@
     <value>Folder</value>
   </data>
   <data name="FolderSearch.SearchingContents" xml:space="preserve">
-    <value>Nama berkas: {0} · Mencari di isi…</value>
+    <value>Nama file: {0} · Mencari di isi…</value>
   </data>
   <data name="FolderSearch.Summary" xml:space="preserve">
-    <value>Nama berkas: {0} · Isi: {1} · Berkas yang dicari: {2}</value>
+    <value>Nama file: {0} · Isi: {1} · File yang dicari: {2}</value>
   </data>
   <data name="FindResults.ShowAll" xml:space="preserve">
     <value>Tampilkan semua hasil</value>
@@ -1453,7 +1453,7 @@
     <value>Belum disimpan ke file</value>
   </data>
   <data name="Encoding.ReopenHasBom" xml:space="preserve">
-    <value>File menyebutkan enkodenya sendiri</value>
+    <value>File menyebutkan pengodeannya sendiri</value>
   </data>
   <data name="Encoding.ReopenUnsaved" xml:space="preserve">
     <value>Simpan perubahan terlebih dahulu</value>

@@ -19,22 +19,22 @@ Panduan ini membahas versi 1.4. Nama menu dan pengaturan ditulis sebagaimana tam
 
 **Membuka file**: File → Buka (Ctrl+O), atau seret file `.md` ke jendela. Setiap dokumen mendapat tabnya sendiri; berpindah tab dengan Ctrl+Tab / Ctrl+Shift+Tab dan tutup tab dengan Ctrl+W. Roda mouse di atas bilah tab juga berpindah tab: setelah tab terakhir, kembali ke tab pertama; jika **Pengaturan → Umum → Roda mouse berputar mengelilingi tab** dimatikan, perpindahan berhenti di kedua ujung.
 
-**Membuka folder**: File → Buka Folder. Bilah samping di kiri (Ctrl+Shift+L menampilkan/menyembunyikannya; **Pengaturan → Tampilan → Bilah samping di kanan** memindahkannya ke kanan) memiliki dua halaman:
+**Membuka folder**: File → Buka Folder. Bilah samping di kiri (Ctrl+Shift+L menampilkan/menyembunyikannya; **Pengaturan → Penampilan → Bilah samping di kanan** memindahkannya ke kanan) memiliki dua halaman:
 
 - **File**: dokumen di dalam folder. Satu klik mempratinjau file (tabnya diganti saat Anda membuka file lain); klik dua kali membukanya sungguhan. Kaca pembesar di bagian atas bilah samping mencari di seluruh folder (Ctrl+Shift+F): nama file dan folder dicantumkan lebih dulu, di bawah Nama berkas, lalu file yang teksnya memuat kata-kata tersebut, di bawah Isi, seiring ditemukan. File yang nama dan teksnya sama-sama cocok dicantumkan sekali, di bawah Nama berkas, dengan tanda "Isinya juga cocok". Nama berkas menampilkan lima hasil sampai Anda memilih Tampilkan semua; judul sebuah grup melipatnya. Mengklik folder menampilkannya di pohon File; mengklik file membukanya, dan menemukan kata-kata itu di dalamnya jika teksnya cocok. Pencarian lebih dulu melihat folder dokumen yang sedang di depan, lalu folder yang ditampilkan pohon File; jika dokumen tidak berada di folder itu, file-file di sebelahnya dicantumkan dengan nama foldernya di depan
 - **Kerangka**: judul-judul dokumen saat ini; klik salah satunya untuk melompat ke sana. Saat Anda menulis (juga dalam mode kode sumber), judul tempat Anda berada disorot
 
-**Menyimpan**: Ctrl+S; Simpan Sebagai adalah Ctrl+Shift+S. Perubahan yang belum disimpan dicadangkan secara berkala, dan jika aplikasi tertutup secara tak terduga, perubahan itu dipulihkan saat aplikasi dibuka berikutnya. Saat aplikasi dimulai lagi, tab yang terakhir terbuka kembali secara otomatis. Menutup dokumen yang memiliki perubahan belum disimpan akan menanyakan apakah perubahan itu ingin disimpan; jika **Pengaturan → Umum → Simpan perubahan yang belum disimpan saat menutup** aktif, aplikasi tidak bertanya, dan dokumen yang belum disimpan kembali seperti semula, tetap bertanda belum disimpan.
+**Menyimpan**: Ctrl+S; Simpan Sebagai adalah Ctrl+Shift+S. Perubahan yang belum disimpan dicadangkan secara berkala, dan jika aplikasi tertutup secara tak terduga, perubahan itu dipulihkan saat aplikasi dibuka berikutnya. Saat aplikasi dimulai lagi, tab yang terakhir terbuka kembali secara otomatis. Menutup dokumen yang memiliki perubahan belum disimpan akan menanyakan apakah perubahan itu ingin disimpan; jika **Pengaturan → Umum → Pertahankan perubahan yang belum disimpan saat menutup** aktif, aplikasi tidak bertanya, dan dokumen yang belum disimpan kembali seperti semula, tetap bertanda belum disimpan.
 
 **File yang diubah oleh program lain**: file dimuat ulang (**Muat ulang otomatis saat ada perubahan dari luar**), setelah bertanya lebih dulu (**Tanya sebelum memuat ulang**). Jika opsi bertanya dimatikan, dokumen tanpa perubahan Anda yang belum disimpan langsung dimuat dari disk tanpa jendela apa pun; jika ada perubahan yang belum disimpan, aplikasi tetap bertanya lebih dulu, sehingga tidak ada teks Anda yang hilang. Untuk tetap memuat versi dari disk bahkan dalam keadaan itu, tanpa pertanyaan, aktifkan **Muat ulang file yang berubah di disk meski ada perubahan yang belum disimpan** (nonaktif secara default): perubahan Anda disimpan sebagai salinan yang dapat dikembalikan dengan Ctrl+Z. Jika pertanyaan muncul dan Anda punya perubahan sendiri, tidak ada versi yang hilang: **Pertahankan milik saya** adalah pilihan default (Enter), dan versi di disk disimpan sebagai salinan; dengan **Muat ulang**, versi Anda disimpan sebagai salinan dan Ctrl+Z mengembalikannya. Salinan-salinan itu ada di folder Backup\Kept di data aplikasi; pertanyaannya menampilkan jalur lengkapnya. Penyimpanan yang mendapati file telah diubah program lain tanpa disadari (misalnya saat **Muat ulang otomatis saat ada perubahan dari luar** sedang nonaktif) juga bertanya lebih dulu alih-alih menimpanya, dan simpan otomatis tidak menulis apa pun selama Anda ditanya. Dokumen yang Anda buka lagi kembali ke posisi terakhir Anda menyunting (**Ingat posisi kursor**). Ketiganya ada di **Pengaturan → Umum**.
 
-**Enkode file**: file tanpa BOM dibaca dengan enkode yang ditunjukkan isinya: UTF-8, GBK / GB18030, Big5, Shift-JIS, EUC-KR, Windows-1251 / 1252, atau UTF-16 tanpa penanda. File yang tidak dapat dibaca kembali secara persis tidak pernah ditimpa oleh simpan otomatis, dan penyimpanan manual lebih dulu menanyakan apakah file disimpan sebagai UTF-8; item enkode di bilah status membukanya kembali dengan enkode lain.
+**Pengodean file**: file tanpa BOM dibaca dengan pengodean yang ditunjukkan isinya: UTF-8, GBK / GB18030, Big5, Shift-JIS, EUC-KR, Windows-1251 / 1252, atau UTF-16 tanpa penanda. File yang tidak dapat dibaca kembali secara persis tidak pernah ditimpa oleh simpan otomatis, dan penyimpanan manual lebih dulu menanyakan apakah file disimpan sebagai UTF-8; item enkode di bilah status membukanya kembali dengan pengodean lain.
 
 **Pengaturan**: Ctrl+, atau ikon roda gigi di pojok kanan atas jendela.
 
 **Aplikasi default**: penginstal memungkinkan Anda memilih apakah file `.md` dibuka dengan aplikasi ini secara default; apa pun pilihannya, aplikasi tercantum di "Buka dengan" dan di Aplikasi default Windows. Menghapus instalasi akan menghapusnya dari sana.
 
-Menu **Bantuan**: **Panduan pengguna** (panduan ini), **Cara pintas** (halaman pintasan di pengaturan), umpan balik (lihat bagian 8), dan **Tentang**.
+Menu **Bantuan**: **Panduan pengguna** (panduan ini), **Pintasan** (halaman pintasan di pengaturan), umpan balik (lihat bagian 8), dan **Tentang**.
 
 **Beranda**: tab kosong menampilkan beranda: dokumen baru, buka file atau folder, favorit Anda, serta file dan folder yang baru-baru ini dibuka. Langsung saja mengetik untuk menulis di dokumen kosong. File → Beranda (Ctrl+Shift+H) atau ⌂ di kiri bilah tab menampilkannya kembali tanpa menutup apa pun. Beranda dapat dimatikan di Pengaturan → Umum → Startup.
 
@@ -42,8 +42,8 @@ Menu **Bantuan**: **Panduan pengguna** (panduan ini), **Cara pintas** (halaman p
 
 **Pengaturan lain yang perlu diketahui**:
 
-- **Pengaturan → Tampilan → Mode kompak**: bilah menu dan judul dalam satu baris
-- **Pengaturan → Tampilan → Animasi jendela** (nonaktif secara default): jika nonaktif, halaman, bilah samping, dan menu langsung muncul, dan pengaturan terbuka serta tertutup lebih cepat; jika aktif, halaman bergeser masuk dan menu memudar
+- **Pengaturan → Penampilan → Mode kompak**: bilah menu dan judul dalam satu baris
+- **Pengaturan → Penampilan → Animasi jendela** (nonaktif secara default): jika nonaktif, halaman, bilah samping, dan menu langsung muncul, dan pengaturan terbuka serta tertutup lebih cepat; jika aktif, halaman bergeser masuk dan menu memudar
 - **Pengaturan → Umum → Izinkan otomatisasi lokal** (nonaktif secara default): program yang Anda jalankan di komputer ini dapat membaca dan menyunting dokumen yang terbuka; judul jendela menunjukkan saat ada program yang terhubung. **Sorot perubahan yang dibuat oleh program** menyorot sebentar teks yang diubah oleh program semacam itu
 - **Pengaturan → Umum → Lepaskan memori saat diminimalkan** (nonaktif secara default): editor di jendela yang diminimalkan mengembalikan memori yang bisa dilepasnya (sekitar 1 GB untuk dokumen panjang); jendela mungkin perlu sedikit lebih lama untuk muncul kembali
 
@@ -91,7 +91,7 @@ Saat menyunting, menu klik kanan juga berisi **Salin sebagai Markdown** (Ctrl+Sh
 
 - **Tombol mode**: ikonnya menunjukkan mode saat ini (visual, kode sumber, baca); klik untuk melihat daftar mode. Ikon mata di sebelahnya masuk ke Mode baca dengan satu klik, dan label "Mode baca" membawa Anda kembali ke mode sebelumnya (Mode Kode Sumber jika Anda berada di sana)
 - **Judul saat ini**: judul tempat kursor berada; klik untuk membuka kerangka
-- **Enkode dan akhir baris**: misalnya "UTF-8 · LF". Klik untuk mengubah akhir baris (LF / CRLF), mengonversi file ke UTF-8, atau membuka kembali file tanpa BOM dengan enkode lain seperti GB18030 atau Big5 (tidak bisa saat ada perubahan yang belum disimpan). Tersembunyi secara default: klik kanan bilah status untuk menampilkannya
+- **Pengodean dan akhir baris**: misalnya "UTF-8 · LF". Klik untuk mengubah akhir baris (LF / CRLF), mengonversi file ke UTF-8, atau membuka kembali file tanpa BOM dengan pengodean lain seperti GB18030 atau Big5 (tidak bisa saat ada perubahan yang belum disimpan). Tersembunyi secara default: klik kanan bilah status untuk menampilkannya
 - **Status simpan**: Disimpan / Belum disimpan / Simpan otomatis dijeda. Arahkan penunjuk ke sana untuk melihat mengapa simpan otomatis dijeda (misalnya file yang tidak dapat dibaca tanpa kehilangan data); klik untuk menyimpan
 - **Jumlah kata**: dihitung dari teks yang Anda lihat di halaman (tanpa markah Markdown atau alamat tautan; setiap karakter Han atau kana dihitung sebagai satu kata); jika ada pilihan, yang ditampilkan adalah bagian yang dipilih. Klik untuk melihat rinciannya: karakter dengan dan tanpa spasi, karakter CJK, paragraf, judul, gambar, tautan, dan perkiraan waktu baca, serta untuk memilih apakah bilah status menampilkan karakter atau kata
 - **Pemberitahuan** (ikon lonceng): pemberitahuan yang tampil di kanan bawah selama sesi ini - ekspor yang selesai ditulis, salinan yang gagal dibuat, penulisan ulang pada penyuntingan pertama, rilis yang lebih baru - yang terbaru lebih dulu, beserta tombol-tombolnya (misalnya Buka Lokasi File); titik pada lonceng menandakan ada yang belum dibaca. Pemberitahuan yang Anda matikan ("Jangan tampilkan lagi untuk dokumen ini") tidak tampil lagi, tetapi tetap tercantum di sini. Disimpan sampai aplikasi ditutup.
@@ -123,7 +123,7 @@ Dalam penyuntingan visual, sintaks Markdown yang diketik langsung berubah menjad
 | Kode sebaris | Ctrl+Shift+` |
 | Tautan / gambar | Ctrl+K / Ctrl+Shift+I |
 | Hapus format | Ctrl+\ |
-| Daftar bernomor / butir / daftar tugas | Ctrl+Shift+[ / Ctrl+Shift+] / Ctrl+Shift+X |
+| Daftar bernomor / poin / daftar tugas | Ctrl+Shift+[ / Ctrl+Shift+] / Ctrl+Shift+X |
 | Kutipan / blok kode / blok matematika / tabel | Ctrl+Shift+Q / Ctrl+Shift+K / Ctrl+Shift+M / Ctrl+Shift+T |
 | Sisipkan paragraf sebelum / sesudah | Ctrl+Shift+Enter / Ctrl+Enter |
 | Tabel: tambah baris di bawah / jeda baris di sel / keluar dari tabel | Enter / Shift+Enter atau Alt+Enter / Ctrl+Enter |
@@ -135,9 +135,9 @@ Dalam penyuntingan visual, sintaks Markdown yang diketik langsung berubah menjad
 | Tab terakhir dipakai / tab 1–9 | Alt+0 / Alt+1 … Alt+9 |
 | Cetak | Alt+Shift+P |
 
-Semua pintasan dapat diubah di **Pengaturan → Umum → Cara pintas**. Untuk berpindah ke tab menurut posisinya, Anda hanya memilih tombol pengubahnya; angkanya selalu 1–9.
+Semua pintasan dapat diubah di **Pengaturan → Umum → Pintasan**. Untuk berpindah ke tab menurut posisinya, Anda hanya memilih tombol pengubahnya; angkanya selalu 1–9.
 
-Grup terakhir di halaman pintasan adalah **Tombol penyuntingan (tidak disarankan diubah)**: menjorok / sel tabel berikutnya (Tab), kurangi jorok / sel tabel sebelumnya (Shift+Tab), jeda baris di dalam paragraf (Shift+Enter), jeda baris di sel tabel (Alt+Enter), ke awal / akhir dokumen (Ctrl+Home / Ctrl+End), menutup bilah pencarian, dialog, atau panel (Esc), mempratinjau gambar yang dipilih (Space), membuka tautan (Ctrl+klik saat menyunting; Anda hanya memilih tombol pengubah yang ditahan saat mengklik, dan di mode baca klik biasa sudah membukanya), serta keluar dari tabel (Ctrl+Enter; secara default sama dengan tombol **Menyisipkan paragraf setelahnya**, dan mengubah salah satunya tidak mengubah yang lain). Tombol-tombol ini juga dapat diubah, bahkan menjadi satu tombol tanpa pengubah; pemilih tombol lalu memperingatkan "Tombol ini sering dipakai saat menyunting. Mengubahnya dapat bentrok dengan kebiasaan Anda atau program lain." dan tetap mengizinkan Anda mengonfirmasi; **Pulihkan default** di pemilih tombol mengembalikan tombol semula (setiap pintasan memilikinya). Setelah urungkan, ulangi, pilih semua, dan sejenisnya diberi tombol lain, Ctrl+Z, Ctrl+Y, dan Ctrl+A yang lama tidak berfungsi lagi.
+Grup terakhir di halaman pintasan adalah **Tombol penyuntingan (tidak disarankan diubah)**: menjorok / sel tabel berikutnya (Tab), kurangi jorok / sel tabel sebelumnya (Shift+Tab), jeda baris di dalam paragraf (Shift+Enter), jeda baris di sel tabel (Alt+Enter), ke awal / akhir dokumen (Ctrl+Home / Ctrl+End), menutup bilah pencarian, dialog, atau panel (Esc), mempratinjau gambar yang dipilih (Space), membuka tautan (Ctrl+klik saat menyunting; Anda hanya memilih tombol pengubah yang ditahan saat mengklik, dan di mode baca klik biasa sudah membukanya), serta keluar dari tabel (Ctrl+Enter; secara default sama dengan tombol **Sisipkan Paragraf Sesudahnya**, dan mengubah salah satunya tidak mengubah yang lain). Tombol-tombol ini juga dapat diubah, bahkan menjadi satu tombol tanpa pengubah; pemilih tombol lalu memperingatkan "Tombol ini sering dipakai saat menyunting. Mengubahnya dapat bentrok dengan kebiasaan Anda atau program lain." dan tetap mengizinkan Anda mengonfirmasi; **Pulihkan default** di pemilih tombol mengembalikan tombol semula (setiap pintasan memilikinya). Setelah urungkan, ulangi, pilih semua, dan sejenisnya diberi tombol lain, Ctrl+Z, Ctrl+Y, dan Ctrl+A yang lama tidak berfungsi lagi.
 
 **Cari di dokumen**: bilah pencarian menunjukkan kecocokan ke berapa yang sedang aktif dan berapa jumlah seluruhnya. Tombol "Tampilkan semua hasil" di bilah itu membuka halaman Cari di dokumen di bilah samping: jumlah kecocokan dan teks di sekitar masing-masing (hingga 500; jika lebih, Anda diminta terus mengetik). Klik salah satunya, atau pilih dengan tombol panah lalu tekan Enter, untuk pergi ke sana dengan kecocokan itu terpilih. Tombol tutup halaman itu mengembalikan bilah samping ke halaman sebelumnya (atau menutupnya lagi jika tadinya tertutup); menutup bilah pencarian juga menutup halaman itu.
 
@@ -147,7 +147,7 @@ Grup terakhir di halaman pintasan adalah **Tombol penyuntingan (tidak disarankan
 - Selama Anda menyunting, tanda tetap menempel pada bloknya (paragraf ditambahkan atau dihapus di atasnya, teksnya sendiri diubah). Jika file diubah di tempat lain, tanda-tandanya ditemukan kembali berdasarkan teksnya saat file dibuka, dan tanda yang teksnya sudah tidak ada akan dibuang.
 - Dokumen baru yang belum pernah disimpan juga dapat memiliki tanda, yang dipertahankan saat Anda menyimpannya; tetapi berpindah ke tab lain lalu kembali sebelum menyimpan akan menghilangkannya.
 
-Menu **Paragraf** juga memungkinkan Anda menyisipkan diagram (Diagram Alir, Diagram Urutan, Mermaid, PlantUML Diagram, Bagan Vega), catatan kaki, garis horizontal, front matter YAML, dan lainnya.
+Menu **Paragraf** juga memungkinkan Anda menyisipkan diagram (Diagram Alir, Diagram Urutan, Mermaid, Diagram PlantUML, Bagan Vega), catatan kaki, garis horizontal, front matter YAML, dan lainnya.
 
 **Blok yang dapat dilipat (`<details>`)**: ditulis seperti cara GitHub menulisnya - `<details>`, satu baris `<summary>Judul</summary>`, baris kosong, Markdown di dalamnya, baris kosong, `</details>` - blok ini tampil sebagai blok yang dapat dibuka dan ditutup, dengan daftar, kutipan, kode, tabel, dan gambar di dalamnya ditampilkan dan disunting seperti di tempat lain.
 
@@ -172,22 +172,22 @@ Diagram Mermaid digambar oleh Pele: jauh lebih cepat (sekitar satu milidetik per
 | Menempel tangkapan layar | Gambar di papan klip (dari alat tangkapan layar, "Salin gambar" di peramban, dan sebagainya): tekan Ctrl+V |
 | Menempel file gambar | Salin file gambar di File Explorer, lalu tekan Ctrl+V |
 | Menyeret | Seret file gambar ke jendela; jika beberapa diseret sekaligus, masing-masing mendapat paragrafnya sendiri secara berurutan, dan satu kali urungkan menghapus semuanya |
-| Menu | Format → Gambar (Ctrl+Shift+I); di dialog "Edit Gambar", ketik jalur atau klik "Ramban..." (Anda dapat memilih beberapa file) |
+| Menu | Format → Gambar (Ctrl+Shift+I); di dialog "Edit Gambar", ketik jalur atau klik "Telusuri..." (Anda dapat memilih beberapa file) |
 | Manual | Ketik `![说明文字](路径)` |
 
 Format gambar yang didukung: `.png .jpg .jpeg .gif .svg .webp .jfif`.
 
 ### 4.2 Apa yang terjadi pada gambar saat disisipkan
 
-Buka **Pengaturan → Citra → Tindakan sisipkan gambar**. Gambar terbagi menjadi tiga jenis, dan Anda memilih tindakan terpisah untuk masing-masing:
+Buka **Pengaturan → Gambar → Tindakan sisipkan gambar**. Gambar terbagi menjadi tiga jenis, dan Anda memilih tindakan terpisah untuk masing-masing:
 
-- **Gambar Clipboard**: tangkapan layar dan sejenisnya; bukan file gambar yang disalin dan bukan gambar web
+- **Gambar Papan Klip**: tangkapan layar dan sejenisnya; bukan file gambar yang disalin dan bukan gambar web
 - **Gambar Lokal**: file gambar di komputer Anda (ditempel, diseret, atau dipilih di dialog)
 - **Gambar Web**: alamat gambar yang diawali `http(s)://`
 
-| Tindakan | Gambar Clipboard | Gambar Lokal | Gambar Web |
+| Tindakan | Gambar Papan Klip | Gambar Lokal | Gambar Web |
 |---|---|---|---|
-| **Tidak ada tindakan** (default) | Disimpan sebagai PNG di "Direktori root gambar default"; dokumen mendapat jalur absolut (`file:///...`) | Dokumen merujuk ke file aslinya | Dokumen merujuk ke alamat web |
+| **Tidak ada tindakan** (default) | Disimpan sebagai PNG di "Folder akar gambar default"; dokumen mendapat jalur absolut (`file:///...`) | Dokumen merujuk ke file aslinya | Dokumen merujuk ke alamat web |
 | **Salin ke jalur** | Disimpan sebagai PNG di folder yang Anda pilih | Salinannya masuk ke folder yang Anda pilih | Diunduh ke folder yang Anda pilih |
 | **Unggah gambar** | Diunggah ke layanan hosting gambar Anda; dokumen mendapat alamat web | Diunggah; dokumen mendapat alamat web | Diunduh, lalu diunggah; dokumen mendapat alamat web |
 
@@ -212,8 +212,8 @@ Saat Anda memilih "Salin ke jalur", kotak folder muncul di bawahnya; defaultnya 
 
 **Pengaturan terkait lainnya** (di halaman yang sama):
 
-- **Direktori root gambar default**: dipakai sebagai dasar jalur relatif selama dokumen belum disimpan; gambar dari papan klip juga disimpan di sini jika tindakannya "Tidak ada tindakan". Defaultnya `Pictures\Typedown`.
-- **Prioritaskan menggunakan jalur relatif**: jika tindakan untuk gambar lokal adalah "Tidak ada tindakan", jalur absolut ditulis ulang relatif terhadap dokumen. Berguna jika gambar dan dokumen berada di folder yang sama yang Anda pindahkan sebagai satu kesatuan atau simpan di Git.
+- **Folder akar gambar default**: dipakai sebagai dasar jalur relatif selama dokumen belum disimpan; gambar dari papan klip juga disimpan di sini jika tindakannya "Tidak ada tindakan". Defaultnya `Pictures\Typedown`.
+- **Utamakan jalur relatif**: jika tindakan untuk gambar lokal adalah "Tidak ada tindakan", jalur absolut ditulis ulang relatif terhadap dokumen. Berguna jika gambar dan dokumen berada di folder yang sama yang Anda pindahkan sebagai satu kesatuan atau simpan di Git.
 - **Tambahkan "./" sebelum jalur relatif**: menaruh `./` di depan jalur relatif dari pengaturan sebelumnya.
 
 > Spasi dalam jalur ditulis sebagai `%20`; karakter non-ASCII seperti huruf Tionghoa dibiarkan apa adanya, misalnya `![](./images/我的%20截图.png)`.
@@ -222,7 +222,7 @@ Saat Anda memilih "Salin ke jalur", kotak folder muncul di bawahnya; defaultnya 
 
 **Catatan yang disimpan secara lokal atau di folder sinkronisasi (OneDrive, Nutstore, dan sebagainya)**: gambar ikut berpindah bersama dokumen.
 
-- Gambar Clipboard: Salin ke jalur, `./${filename}.assets`
+- Gambar Papan Klip: Salin ke jalur, `./${filename}.assets`
 - Gambar Lokal: Salin ke jalur, `./${filename}.assets`
 - Gambar Web: Tidak ada tindakan
 
@@ -246,7 +246,7 @@ Klik kanan gambar → **Gambar**:
 
 Di mode baca hanya **Simpan Gambar Sebagai** dan **Buka Lokasi Gambar** yang tersedia; item yang mengubah dokumen atau file tidak tersedia.
 
-Mengklik gambar menampilkan bilah alat mengambang: Edit, Inline / Meratakan ke kiri / Pusat / Sejajarkan ke Kanan, Zoom (25%–200%), dan Hapus. Perataan dan zoom menulis gambar sebagai tag `<img>`.
+Mengklik gambar menampilkan bilah alat mengambang: Edit, Inline / Rata Kiri / Rata Tengah / Rata Kanan, Zoom (25%–200%), dan Hapus. Perataan dan zoom menulis gambar sebagai tag `<img>`.
 
 ---
 
@@ -254,9 +254,9 @@ Mengklik gambar menampilkan bilah alat mengambang: Edit, Inline / Meratakan ke k
 
 ### 5.1 Penyiapan dalam tiga langkah
 
-1. **Pengaturan → Citra → Konfigurasi upload gambar → Tambah**: beri nama dan pilih metode unggah
-2. Isi parameter di halaman konfigurasi, lalu klik **Uji unggahan → File Pemilih** dan pilih gambar untuk mencobanya. Jika berhasil, alamat hasil unggahan ditampilkan. (Jika sakelar "Mengaktifkan" di bagian atas halaman konfigurasi nonaktif, konfigurasi itu tidak muncul di menu unggah)
-3. Kembali di **Pengaturan → Citra**, pilih konfigurasi ini di **Unggah dengan**
+1. **Pengaturan → Gambar → Konfigurasi unggahan gambar → Tambah**: beri nama dan pilih metode unggah
+2. Isi parameter di halaman konfigurasi, lalu klik **Uji unggahan → Pilih File** dan pilih gambar untuk mencobanya. Jika berhasil, alamat hasil unggahan ditampilkan. (Jika sakelar "Aktifkan" di bagian atas halaman konfigurasi nonaktif, konfigurasi itu tidak muncul di menu unggah)
+3. Kembali di **Pengaturan → Gambar**, pilih konfigurasi ini di **Unggah dengan**
 
 Sejak saat itu:
 
@@ -358,7 +358,7 @@ Hal yang perlu diketahui:
 - Setiap gambar mendapat waktu paling lama 60 detik; melewati batas waktu dihitung sebagai kegagalan
 - Hanya baris keluaran terakhir yang tidak kosong yang diambil sebagai alamat; apa pun yang dicetak sebelumnya diabaikan
 - Untuk melaporkan kesalahan, biarkan skrip melempar exception (`throw "..."`); pesannya muncul di dialog kesalahan
-- Gunakan **Impor Dari File / Simpan ke File** untuk mengelola skrip
+- Gunakan **Impor dari File / Simpan ke File** untuk mengelola skrip
 
 **Contoh 1: baris perintah PicGo**
 
@@ -428,7 +428,7 @@ Mengunggah setiap **gambar lokal** di dokumen saat ini dan mengganti alamatnya d
 - Penggantian dilakukan dalam satu langkah, sehingga **satu kali urungkan (Ctrl+Z) mengembalikan semua jalur lokal**
 - Gambar yang gagal diunggah tetap seperti semula, dan alasannya dicantumkan di akhir
 
-**Riwayat unggahan**: gambar yang sudah diunggah dengan konfigurasi yang sama tidak diunggah lagi; alamat sebelumnya yang dipakai. Jika Anda menghapus file di layanan hosting gambar, buka **Pengaturan → Citra → Riwayat unggahan** dan klik "Bersihkan" agar file-file itu diunggah lagi lain kali.
+**Riwayat unggahan**: gambar yang sudah diunggah dengan konfigurasi yang sama tidak diunggah lagi; alamat sebelumnya yang dipakai. Jika Anda menghapus file di layanan hosting gambar, buka **Pengaturan → Gambar → Riwayat unggahan** dan klik "Bersihkan" agar file-file itu diunggah lagi lain kali.
 
 Saat Anda **Bagikan ke HedgeDoc** dokumen yang berisi gambar lokal, Typedown lebih dulu menanyakan apakah gambar-gambar itu akan diunggah: pembaca catatan tidak dapat melihat file di komputer Anda.
 
@@ -438,10 +438,10 @@ Saat Anda **Bagikan ke HedgeDoc** dokumen yang berisi gambar lokal, Typedown leb
 
 Ganti tema di **Tampilan → Tema**: Terang, Gelap, Hitam (OLED), ditambah beberapa skema warna bawaan (Sepia, Solarized Light, Solarized Dark, Nord, Dracula, Gruvbox Dark).
 
-**Tema khusus**:
+**Tema kustom**:
 
-- **Tampilan → Tema → Tema khusus…** membuka perancang tema; sesuaikan warnanya dan ekspor CSS-nya
-- Taruh file CSS di folder tema (untuk versi penginstal dan portabel, folder ini adalah `文档\Typedown\themes\`, yaitu `Dokumen\Typedown\themes\`; versi Store menyimpannya di data aplikasinya di `LocalState\themes\`; **Pengaturan → Tampilan → Buka folder tema** langsung membukanya), lalu klik **Tampilan → Tema → Muat ulang tema** dan tema baru muncul di menu
+- **Tampilan → Tema → Tema kustom…** membuka perancang tema; sesuaikan warnanya dan ekspor CSS-nya
+- Taruh file CSS di folder tema (untuk versi penginstal dan portabel, folder ini adalah `文档\Typedown\themes\`, yaitu `Dokumen\Typedown\themes\`; versi Store menyimpannya di data aplikasinya di `LocalState\themes\`; **Pengaturan → Penampilan → Buka folder tema** langsung membukanya), lalu klik **Tampilan → Tema → Muat ulang tema** dan tema baru muncul di menu
 - Warna aksen yang ditetapkan dalam tema juga dipakai untuk tanda pilihan di kerangka dan pohon file, serta untuk sakelar, tombol, dan kotak centang di pengaturan dan dialog; tema tanpa warna aksen memakai warna aksen Windows
 
 ---
@@ -471,13 +471,13 @@ Memasang aplikasi ponsel, cara kerja pengiriman dan penerimaan, batas, dan pemec
 
 **Gambar tidak tampil**
 
-- Gambar lokal: periksa apakah jalurnya benar relatif terhadap folder dokumen; selama dokumen belum disimpan, jalur relatif didasarkan pada "Direktori root gambar default"
+- Gambar lokal: periksa apakah jalurnya benar relatif terhadap folder dokumen; selama dokumen belum disimpan, jalur relatif didasarkan pada "Folder akar gambar default"
 - Gambar web: periksa apakah alamatnya bisa dibuka di peramban
 
 **Unggah gambar gagal**
 
 - Coba dulu **Uji unggahan** di halaman konfigurasi dan baca pesan kesalahannya
-- Pastikan sakelar "Mengaktifkan" pada konfigurasi aktif dan konfigurasi itu dipilih di **Pengaturan → Citra → Unggah dengan**
+- Pastikan sakelar "Aktifkan" pada konfigurasi aktif dan konfigurasi itu dipilih di **Pengaturan → Gambar → Unggah dengan**
 - S3: periksa Endpoint, Region, izin kunci, dan pengaturan baca publik bucket; dengan koneksi tersimpan, gunakan **Edit → Uji koneksi** di **Pengaturan → Penyimpanan awan**
 - WebDAV: jika pesannya menyebut folder tidak ditemukan, periksa apakah alamat koneksi diakhiri dengan nama folder bersama dan `/` (misalnya `https://nas:5006/share/`); jika server untuk sementara menolak permintaan, coba lagi setelah waktu yang disebutkannya
 - Jika pesannya menyebut penyimpanan awan yang dipakai unggahan ini sudah tidak tersimpan: koneksi itu telah dihapus di **Pengaturan → Penyimpanan awan**; pilih koneksi lain di konfigurasi unggahan

@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>Editor penurunan harga WYSIWYG</value>
+    <value>Editor Markdown WYSIWYG</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -142,35 +142,35 @@
     <comment>关于/关于</comment>
   </data>
   <data name="Editor.AutoPairBracket.Description" xml:space="preserve">
-    <value>Selesaikan braket kanan secara otomatis saat braket kiri dimasukkan</value>
+    <value>Lengkapi kurung tutup secara otomatis saat kurung buka diketik</value>
     <comment>编辑器/输入左括号时自动补全右括号</comment>
   </data>
   <data name="Editor.AutoPairBracket.Title" xml:space="preserve">
-    <value>Tanda kurung lengkap otomatis</value>
+    <value>Lengkapi tanda kurung otomatis</value>
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>Tag markdown pencocokan lengkap otomatis</value>
+    <value>Lengkapi otomatis tanda Markdown yang berpasangan</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>Tag penurunan harga lengkap otomatis</value>
+    <value>Lengkapi tanda Markdown otomatis</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
-    <value>Lengkapi otomatis kutipan kanan saat kutipan kiri dimasukkan</value>
+    <value>Lengkapi tanda kutip tutup secara otomatis saat tanda kutip buka diketik</value>
     <comment>编辑器/输入左引号时自动补全右引号</comment>
   </data>
   <data name="Editor.AutoPairQuote.Title" xml:space="preserve">
-    <value>Kutipan lengkap otomatis</value>
+    <value>Lengkapi tanda kutip otomatis</value>
     <comment>编辑器/自动补全引号</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Description" xml:space="preserve">
-    <value>Pilih salin/potong konten default</value>
+    <value>Pilih konten default untuk salin/potong</value>
     <comment>编辑器/选择默认的复制/剪切内容</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Title" xml:space="preserve">
-    <value>Salin/potong konten default</value>
+    <value>Konten salin/potong default</value>
     <comment>编辑器/默认复制/剪切内容</comment>
   </data>
   <data name="Editor.EditorAreaWidth.Description" xml:space="preserve">
@@ -194,7 +194,7 @@
     <comment>编辑器/字体大小</comment>
   </data>
   <data name="Editor.FontFamily.Description" xml:space="preserve">
-    <value>Font yang digunakan di editor</value>
+    <value>Font yang digunakan untuk konten editor. Biarkan kosong untuk memakai font default.</value>
     <comment>编辑器/编辑器使用的字体</comment>
   </data>
   <data name="Editor.FontFamily.Title" xml:space="preserve">
@@ -202,11 +202,11 @@
     <comment>编辑器/字体</comment>
   </data>
   <data name="Editor.LineHeight.Description" xml:space="preserve">
-    <value>Editor tinggi garis beberapa</value>
+    <value>Kelipatan tinggi baris editor</value>
     <comment>编辑器/编辑器行高倍数</comment>
   </data>
   <data name="Editor.LineHeight.Title" xml:space="preserve">
-    <value>Tinggi garis</value>
+    <value>Tinggi baris</value>
     <comment>编辑器/行高</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Description" xml:space="preserve">
@@ -214,7 +214,7 @@
     <comment>编辑器/查找并高亮语法错误</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Auto" xml:space="preserve">
-    <value>Bahasa deteksi otomatis</value>
+    <value>Deteksi bahasa otomatis</value>
     <comment>编辑器/自动检测语言</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Title" xml:space="preserve">
@@ -246,15 +246,15 @@
     <comment>导出/自定义导出格式、样式</comment>
   </data>
   <data name="Export.AddConfig.Title" xml:space="preserve">
-    <value>Menambahkan konfigurasi ekspor</value>
+    <value>Tambahkan konfigurasi ekspor</value>
     <comment>导出/添加导出配置</comment>
   </data>
   <data name="Export.Configs" xml:space="preserve">
-    <value>Mengekspor konfigurasi</value>
+    <value>Konfigurasi ekspor</value>
     <comment>导出/导出配置</comment>
   </data>
   <data name="Export.ExportFileType" xml:space="preserve">
-    <value>Ekspor jenis file</value>
+    <value>Jenis file ekspor</value>
     <comment>导出文件类型</comment>
   </data>
   <data name="Export.OpenFolderAfterExport.Title" xml:space="preserve">
@@ -282,7 +282,7 @@
     <comment>导出/页首和页脚</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Bottom" xml:space="preserve">
-    <value>Dasar</value>
+    <value>Bawah</value>
     <comment>导出/下</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Left" xml:space="preserve">
@@ -298,11 +298,11 @@
     <comment>导出/边距</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Top" xml:space="preserve">
-    <value>Puncak</value>
+    <value>Atas</value>
     <comment>导出/上</comment>
   </data>
   <data name="Export.PDFConfigModel.Orientation.Text" xml:space="preserve">
-    <value>Arah</value>
+    <value>Orientasi</value>
     <comment>导出/方向</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Height" xml:space="preserve">
@@ -326,15 +326,15 @@
     <comment>导出/导出格式</comment>
   </data>
   <data name="Export.Types.HTML" xml:space="preserve">
-    <value>.HTML</value>
+    <value>HTML</value>
     <comment>导出/HTML</comment>
   </data>
   <data name="Export.Types.Image" xml:space="preserve">
-    <value>Citra</value>
+    <value>Gambar</value>
     <comment>导出/Image</comment>
   </data>
   <data name="Export.Types.PDF" xml:space="preserve">
-    <value>.PDF</value>
+    <value>PDF</value>
     <comment>导出/PDF</comment>
   </data>
   <data name="General.Application" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Adat</value>
+    <value>Kustom</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -402,7 +402,7 @@
     <comment>通用/还原应用默认设置</comment>
   </data>
   <data name="General.RestoreDefault.Title" xml:space="preserve">
-    <value>Setel Ulang Aplikasi</value>
+    <value>Atur Ulang Aplikasi</value>
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
@@ -410,7 +410,7 @@
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Cara pintas</value>
+    <value>Pintasan</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -422,7 +422,7 @@
     <comment>通用/新建文件</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.OpenLast" xml:space="preserve">
-    <value>Memulihkan file yang terakhir ditutup</value>
+    <value>Pulihkan file yang terakhir ditutup</value>
     <comment>通用/打开上次使用的文件</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenFolder" xml:space="preserve">
@@ -430,7 +430,7 @@
     <comment>通用/打开指定文件夹</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenLast" xml:space="preserve">
-    <value>Memulihkan folder yang terakhir ditutup</value>
+    <value>Pulihkan folder yang terakhir ditutup</value>
     <comment>通用/打开上次使用的文件夹</comment>
   </data>
   <data name="General.StartupAction.Title" xml:space="preserve">
@@ -450,15 +450,15 @@
     <comment>图片/上传图片</comment>
   </data>
   <data name="Image.Title" xml:space="preserve">
-    <value>Citra</value>
+    <value>Gambar</value>
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
-    <value>Menambahkan konfigurasi upload</value>
+    <value>Tambahkan konfigurasi unggahan</value>
     <comment>图片/添加上传配置</comment>
   </data>
   <data name="ImageUpload.Configs" xml:space="preserve">
-    <value>Konfigurasi upload</value>
+    <value>Konfigurasi unggahan</value>
     <comment>图片/上传配置</comment>
   </data>
   <data name="ImageUpload.DeleteConfig" xml:space="preserve">
@@ -466,11 +466,11 @@
     <comment>删除此配置</comment>
   </data>
   <data name="ImageUpload.ImportFromFile" xml:space="preserve">
-    <value>Impor Dari File</value>
+    <value>Impor dari File</value>
     <comment>从文件导入</comment>
   </data>
   <data name="ImageUpload.Method" xml:space="preserve">
-    <value>Metode upload</value>
+    <value>Metode unggahan</value>
     <comment>图片/上传方式</comment>
   </data>
   <data name="ImageUpload.Methods.FTP" xml:space="preserve">
@@ -494,7 +494,7 @@
     <comment>图片/SCP</comment>
   </data>
   <data name="ImageUpload.PickerFile" xml:space="preserve">
-    <value>File Pemilih</value>
+    <value>Pilih File</value>
     <comment>选择文件</comment>
   </data>
   <data name="ImageUpload.SaveToFile" xml:space="preserve">
@@ -510,19 +510,19 @@
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
-    <value>Mulai Ulang Aplikasi diperlukan agar perubahan diterapkan</value>
+    <value>Mulai ulang aplikasi agar perubahan diterapkan</value>
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>Cara pintas</value>
+    <value>Pintasan</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Pengaturan Upload</value>
+    <value>Pengaturan Unggahan</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
-    <value>Tutup untuk respons yang lebih cepat</value>
+    <value>Matikan untuk respons yang lebih cepat</value>
     <comment>视图/关闭可获得更快的响应速度</comment>
   </data>
   <data name="View.AnimationEnable.Title" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Ringan</value>
+    <value>Terang</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -558,7 +558,7 @@
     <comment>图片/相对路径前添加 "./"</comment>
   </data>
   <data name="View.Image.AutoCopyRelativePathImage.Description" xml:space="preserve">
-    <value>Secara otomatis menyalin gambar yang digunakan dalam jalur relatif saat menyimpan sebagai file</value>
+    <value>Salin otomatis gambar yang memakai jalur relatif saat menyimpan sebagai file</value>
     <comment>图片/另存为文件时自动复制使用相对路径的图片</comment>
   </data>
   <data name="View.Image.AutoCopyRelativePathImage.Title" xml:space="preserve">
@@ -566,35 +566,35 @@
     <comment>图片/自动复制图片</comment>
   </data>
   <data name="View.Image.AutoEncodeImageURL.Description" xml:space="preserve">
-    <value>Secara otomatis mengkodekan karakter khusus di URL</value>
+    <value>Kodekan karakter khusus di URL secara otomatis</value>
     <comment>图片/自动对URL中的特殊字符进行编码</comment>
   </data>
   <data name="View.Image.AutoEncodeImageURL.Title" xml:space="preserve">
-    <value>Secara otomatis lolos dari URL gambar saat menyisipkan</value>
+    <value>Kodekan URL gambar secara otomatis saat menyisipkan</value>
     <comment>图片/插入时自动转义图片URL</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Description" xml:space="preserve">
-    <value>Direktori root gambar default untuk file yang belum disimpan atau gambar clipboard</value>
+    <value>Folder akar gambar default untuk file yang belum disimpan atau gambar dari papan klip</value>
     <comment>图片/未保存文件或剪贴板图片默认使用的图片根目录</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Title" xml:space="preserve">
-    <value>Direktori root gambar default</value>
+    <value>Folder akar gambar default</value>
     <comment>图片/默认图片根目录</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.CopyPath.Title" xml:space="preserve">
-    <value>Salin gambar clipboard ke</value>
+    <value>Salin gambar papan klip ke</value>
     <comment>图片/复制剪贴板图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Description" xml:space="preserve">
-    <value>Tidak termasuk file gambar dan gambar web di clipboard</value>
+    <value>Tidak termasuk file gambar dan gambar web di papan klip</value>
     <comment>图片/不包括剪贴板图片文件</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Title" xml:space="preserve">
-    <value>Gambar Clipboard</value>
+    <value>Gambar Papan Klip</value>
     <comment>图片/剪贴板图片</comment>
   </data>
   <data name="View.Image.InsertAction.Description" xml:space="preserve">
-    <value>Tindakan yang harus dijalankan saat menyisipkan gambar</value>
+    <value>Tindakan saat menyisipkan gambar</value>
     <comment>图片/当插入图片时执行的操作</comment>
   </data>
   <data name="View.Image.InsertAction.Local.CopyPath.Title" xml:space="preserve">
@@ -618,11 +618,11 @@
     <comment>图片/网络图片</comment>
   </data>
   <data name="View.Image.PreferRelativeImagePaths.Description" xml:space="preserve">
-    <value>Lebih suka menggunakan jalur relatif saat menyisipkan gambar</value>
+    <value>Utamakan jalur relatif saat menyisipkan gambar</value>
     <comment>图片/插入图片时优先采用相对路径</comment>
   </data>
   <data name="View.Image.PreferRelativeImagePaths.Title" xml:space="preserve">
-    <value>Prioritaskan menggunakan jalur relatif</value>
+    <value>Utamakan jalur relatif</value>
     <comment>图片/优先使用相对路径</comment>
   </data>
   <data name="View.Image.Upload" xml:space="preserve">
@@ -634,7 +634,7 @@
     <comment>图片/设置图片上传方式</comment>
   </data>
   <data name="View.Image.UploadConfigs.Title" xml:space="preserve">
-    <value>Konfigurasi upload gambar</value>
+    <value>Konfigurasi unggahan gambar</value>
     <comment>图片/图片上传配置</comment>
   </data>
   <data name="View.Layout" xml:space="preserve">
@@ -642,23 +642,23 @@
     <comment>视图/布局</comment>
   </data>
   <data name="View.SidePaneOpen.Description" xml:space="preserve">
-    <value>Memilih apakah akan menampilkan bar samping</value>
+    <value>Pilih apakah bilah samping ditampilkan</value>
     <comment>视图/选择是否显示侧栏</comment>
   </data>
   <data name="View.SidePaneOpen.Title" xml:space="preserve">
-    <value>Perlihatkan Bilah Samping</value>
+    <value>Tampilkan Bilah Samping</value>
     <comment>视图/显示侧栏</comment>
   </data>
   <data name="View.StatusBarOpen.Description" xml:space="preserve">
-    <value>Memilih apakah akan menampilkan bilah status bawah</value>
+    <value>Pilih apakah bilah status di bawah ditampilkan</value>
     <comment>视图/选择是否显示底部状态栏</comment>
   </data>
   <data name="View.StatusBarOpen.Title" xml:space="preserve">
-    <value>Perlihatkan Bilah Status</value>
+    <value>Tampilkan Bilah Status</value>
     <comment>视图/显示状态栏</comment>
   </data>
   <data name="View.Title" xml:space="preserve">
-    <value>Tampilan</value>
+    <value>Penampilan</value>
     <comment>视图/外观</comment>
   </data>
   <data name="View.Topmost.Description" xml:space="preserve">
@@ -666,23 +666,23 @@
     <comment>视图/使窗口始终在顶部</comment>
   </data>
   <data name="View.Topmost.Title" xml:space="preserve">
-    <value>Paling atas</value>
+    <value>Selalu di atas</value>
     <comment>视图/置于顶层</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Description" xml:space="preserve">
-    <value>Panel samping dan bilah tab menampilkan efek mika; area pengeditan tetap memakai warna solid tema</value>
+    <value>Bilah samping dan bilah tab menampilkan efek Mika; area pengeditan tetap memakai warna solid tema</value>
     <comment>视图/开启后编辑区域具有云母背景效果</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Title" xml:space="preserve">
-    <value>Gunakan bahan mika di sekitar area pengeditan</value>
+    <value>Gunakan material Mika di sekitar area pengeditan</value>
     <comment>视图/编辑区域使用云母材质</comment>
   </data>
   <data name="View.UseMicaMaterial.Description" xml:space="preserve">
-    <value>Mengaktifkan efek latar belakang mika untuk latar belakang jendela</value>
+    <value>Beri jendela latar belakang Mika (memerlukan Windows 11)</value>
     <comment>视图/开启后窗口背景具有云母背景效果</comment>
   </data>
   <data name="View.UseMicaMaterial.Title" xml:space="preserve">
-    <value>Gunakan bahan mika</value>
+    <value>Gunakan material Mika</value>
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
@@ -690,7 +690,7 @@
     <comment>视图/窗口</comment>
   </data>
   <data name="Editor.FontFamily.Placeholder" xml:space="preserve">
-    <value>Bawaan</value>
+    <value>Default</value>
   </data>
   <data name="Editor.ListIndentation.Description" xml:space="preserve">
     <value>Indentasi yang ditulis untuk item daftar bersarang. 4 spasi sesuai dengan Obsidian dan kebanyakan editor lain</value>
@@ -744,22 +744,22 @@
     <value>Arah teks</value>
   </data>
   <data name="General.AskBeforeReload.Description" xml:space="preserve">
-    <value>Jika mati, muat ulang tanpa bertanya kecuali ada perubahan yang belum disimpan</value>
+    <value>Jika nonaktif, muat ulang tanpa bertanya kecuali ada perubahan yang belum disimpan</value>
   </data>
   <data name="General.AskBeforeReload.Title" xml:space="preserve">
     <value>Tanya sebelum memuat ulang</value>
   </data>
   <data name="General.AutoReload.Description" xml:space="preserve">
-    <value>Pantau berkas yang terbuka dan segarkan saat program lain mengubahnya</value>
+    <value>Pantau file yang terbuka dan segarkan saat program lain mengubahnya</value>
   </data>
   <data name="General.AutoReload.Title" xml:space="preserve">
     <value>Muat ulang otomatis saat ada perubahan dari luar</value>
   </data>
   <data name="General.OpenFilesInNewTab.Description" xml:space="preserve">
-    <value>Berkas yang dibuka dari Explorer terbuka sebagai tab di jendela saat ini; mati membuka jendela baru</value>
+    <value>File yang dibuka dari Explorer terbuka sebagai tab di jendela saat ini; jika nonaktif, membuka jendela baru</value>
   </data>
   <data name="General.OpenFilesInNewTab.Title" xml:space="preserve">
-    <value>Buka berkas dalam tab</value>
+    <value>Buka file dalam tab</value>
   </data>
   <data name="General.RememberCursorPosition.Description" xml:space="preserve">
     <value>Buka dokumen dari tempat Anda berhenti</value>
@@ -816,16 +816,16 @@
     <value>mis. .markdown-body h1 { color: #c00; }  atau  :root { --editorBgColor: #111; }</value>
   </data>
   <data name="View.CustomCss.Title" xml:space="preserve">
-    <value>CSS khusus</value>
+    <value>CSS kustom</value>
   </data>
   <data name="View.CustomTheme.Description" xml:space="preserve">
-    <value>Tema adalah satu berkas CSS di folder tema; lihat docs/custom-theme.md</value>
+    <value>Tema adalah satu file CSS di folder tema; lihat docs/custom-theme.md</value>
   </data>
   <data name="View.CustomTheme.Document" xml:space="preserve">
     <value>Cara menulisnya</value>
   </data>
   <data name="View.CustomTheme.Folder" xml:space="preserve">
-    <value>Tema adalah berkas CSS di folder ini; dokumen menjelaskan formatnya.</value>
+    <value>Tema adalah file CSS di folder ini; dokumen menjelaskan formatnya.</value>
   </data>
   <data name="View.CustomTheme.None" xml:space="preserve">
     <value>(tidak ada)</value>
@@ -837,16 +837,16 @@
     <value>Muat ulang tema</value>
   </data>
   <data name="View.CustomTheme.Title" xml:space="preserve">
-    <value>Tema khusus</value>
+    <value>Tema kustom</value>
   </data>
   <data name="View.Image.CopyPath.Placeholder" xml:space="preserve">
     <value>mis. ./${filename}.assets — variabel: ${filename} ${filedir} ${year} ${month} ${day}</value>
   </data>
   <data name="View.SidePaneDefaultPage.Description" xml:space="preserve">
-    <value>Halaman yang ditampilkan panel samping saat aplikasi dimulai</value>
+    <value>Halaman yang ditampilkan bilah samping saat aplikasi dimulai</value>
   </data>
   <data name="View.SidePaneDefaultPage.Title" xml:space="preserve">
-    <value>Halaman bawaan panel samping</value>
+    <value>Halaman default bilah samping</value>
   </data>
   <data name="General.LocalAutomation.Title" xml:space="preserve">
     <value>Izinkan otomatisasi lokal</value>
@@ -872,7 +872,7 @@
     <value>Unggah dengan</value>
   </data>
   <data name="View.Image.UploadWith.Description" xml:space="preserve">
-    <value>Konfigurasi unggahan yang digunakan untuk gambar yang disisipkan dengan tindakan Unggah, dan oleh Arsip &gt; Unggah gambar lokal</value>
+    <value>Konfigurasi unggahan yang digunakan untuk gambar yang disisipkan dengan tindakan Unggah, dan oleh File &gt; Unggah gambar lokal</value>
   </data>
   <data name="ImageUpload.S3.KeyPrefix" xml:space="preserve">
     <value>Folder di bucket</value>
@@ -993,7 +993,7 @@
     <value>Tampilkan bilah samping di sebelah kanan dokumen, bukan di kiri</value>
   </data>
   <data name="General.KeepUnsavedOnClose.Title" xml:space="preserve">
-    <value>Simpan perubahan yang belum disimpan saat menutup</value>
+    <value>Pertahankan perubahan yang belum disimpan saat menutup</value>
   </data>
   <data name="General.KeepUnsavedOnClose.Description" xml:space="preserve">
     <value>Tutup tanpa menanyakan untuk menyimpan: dokumen yang belum disimpan kembali seperti semula, tetap belum disimpan, bersama tab sesi terakhir</value>
@@ -1014,7 +1014,7 @@
     <value>Roda mouse berputar mengelilingi tab</value>
   </data>
   <data name="General.TabWheelWraps.Description" xml:space="preserve">
-    <value>Menggulir melewati tab terakhir akan ke tab pertama, dan sebaliknya; mati berhenti di tab pertama dan terakhir</value>
+    <value>Menggulir melewati tab terakhir akan ke tab pertama, dan sebaliknya; jika nonaktif, berhenti di tab pertama dan terakhir</value>
   </data>
   <data name="Editor.MermaidRenderer.Title" xml:space="preserve">
     <value>Gambar diagram Mermaid dengan</value>
@@ -1026,7 +1026,7 @@
     <value>Gabungkan baris paragraf</value>
   </data>
   <data name="Editor.BracketMath.Description" xml:space="preserve">
-    <value>Selain $ dan $$, \( … \) dan \[ … \] milik LaTeX juga dibaca sebagai rumus, di editor dan saat ekspor; penulisan di berkas tetap.</value>
+    <value>Selain $ dan $$, \( … \) dan \[ … \] milik LaTeX juga dibaca sebagai rumus, di editor dan saat ekspor; penulisan di file tetap.</value>
     <comment>编辑器/除了 $ 和 $$，LaTeX 的 \( … \) 和 \[ … \] 也当作公式显示和导出；文件里的写法不变</comment>
   </data>
   <data name="Editor.BracketMath.Title" xml:space="preserve">
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Jika aktif, satu jeda baris di dalam paragraf ditampilkan sebagai spasi dalam mode baca dan dalam ekspor, sebagaimana ditetapkan Markdown (tanpa spasi di antara karakter Tionghoa atau Jepang). Jika nonaktif (bawaan), tetap menjadi jeda baris, seperti saat menyunting. Untuk mempertahankan jeda baris dalam kedua kasus, akhiri baris dengan dua spasi atau garis miring terbalik</value>
+    <value>Jika aktif, satu jeda baris di dalam paragraf ditampilkan sebagai spasi dalam mode baca dan dalam ekspor, sebagaimana ditetapkan Markdown (tanpa spasi di antara karakter Tionghoa atau Jepang). Jika nonaktif (default), tetap menjadi jeda baris, seperti saat menyunting. Untuk mempertahankan jeda baris dalam kedua kasus, akhiri baris dengan dua spasi atau garis miring terbalik</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Nomor baris di blok kode</value>
@@ -1096,7 +1096,7 @@
     <value>Tampilkan file dan kerangka bersamaan</value>
   </data>
   <data name="View.SidePaneStacked.Description" xml:space="preserve">
-    <value>Panel samping menampilkan file di atas dan kerangka di bawah, masing-masing bisa dilipat hingga judulnya, alih-alih dua tab.</value>
+    <value>Bilah samping menampilkan file di atas dan kerangka di bawah, masing-masing bisa dilipat hingga judulnya, alih-alih dua tab.</value>
   </data>
   <data name="Editor.TableColumnWidths.Title" xml:space="preserve">
     <value>Lebar kolom tabel</value>
@@ -1108,13 +1108,13 @@
     <value>Blok &lt;details&gt; yang dapat dilipat</value>
   </data>
   <data name="Editor.DetailsBlocks.Description" xml:space="preserve">
-    <value>Blok &lt;details&gt;, ringkasannya, dan Markdown di dalamnya ditampilkan sebagai satu blok yang dapat dibuka dan ditutup; teks berkas tetap seperti ditulis.</value>
+    <value>Blok &lt;details&gt;, ringkasannya, dan Markdown di dalamnya ditampilkan sebagai satu blok yang dapat dibuka dan ditutup; teks file tetap seperti ditulis.</value>
   </data>
   <data name="General.ReloadUnsavedWithoutAsking.Title" xml:space="preserve">
     <value>Muat ulang file yang berubah di disk meski ada perubahan yang belum disimpan</value>
   </data>
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
-    <value>Saat “Tanya sebelum memuat ulang” mati: versi di disk dimuat tanpa bertanya meski ada perubahan yang belum disimpan; perubahan itu disimpan sebagai salinan dan bisa kembali dengan satu urungkan</value>
+    <value>Saat “Tanya sebelum memuat ulang” nonaktif: versi di disk dimuat tanpa bertanya meski ada perubahan yang belum disimpan; perubahan itu disimpan sebagai salinan dan bisa kembali dengan satu urungkan</value>
   </data>
   <data name="Export.SendToPhone.Title" xml:space="preserve">
     <value>Kirim ke ponsel</value>
