@@ -140,6 +140,8 @@ namespace Typedown.Mobile
             else if (name == "phone.addTestPhone") _ = TestPhone(null, value);
             // A test phone's record uploaded (JSON {"device","name"}): a phone renamed, or one that writes it late (PR46).
             else if (name == "phone.testRecord") _ = TestRun(() => TestRecordAsync(value));
+            // A test phone joins by the relay QR code shown (JSON {"device", "name"}; the device one removed before: PR54).
+            else if (name == "phone.joinShown") _ = TestRun(() => JoinShownAsync(value));
             // The objects the relay lists to a test phone (its own token): their ids, JSON, in phone.testPhone (PR47).
             else if (name == "phone.visibleTo") _ = TestRun(() => VisibleToAsync(value));
             // A test phone revoked on the relay behind this PC's back (as when another PC removed it): the state still

@@ -386,7 +386,8 @@ def handler_for(phones):
                 route = self.path.rstrip("/")
                 if route == "/join":
                     payload = R.qr_read(req["qr"], req.get("passphrase"))
-                    phone = Phone(payload, name=req.get("name") or "Stand-in phone", features=req.get("features"))
+                    # "device": one that was removed pairing again with its own id (PR54); else a new one.
+                    phone = Phone(payload, device=req.get("device"), name=req.get("name") or "Stand-in phone", features=req.get("features"))
                     phone.join()
                     phones.add(phone)
                     return self.reply(200, {"device": phone.device, "t": payload["t"]})

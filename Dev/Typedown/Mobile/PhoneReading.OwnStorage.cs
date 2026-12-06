@@ -220,6 +220,20 @@ namespace Typedown.Mobile
             return again;
         }
 
+        /// <summary>Of the device ids a code's watcher found new on own storage: those not removed here, and those removed
+        /// whose record says they paired again (§6.3) - not one back from a rename that crossed its removal, nor one whose
+        /// record does not open yet (being written: looked at again next time).</summary>
+        private static async Task<List<string>> PairedNowAsync(Inbox inbox, List<string> fresh, CancellationToken ct)
+        {
+            var removed = RemovedPhones(inbox);
+            if (!fresh.Any(removed.ContainsKey)) return fresh;
+            var kid = Ids.FromText(inbox.KeyId);
+            var records = (await inbox.Own.Store.Devices(id => id.AsSpan().SequenceEqual(kid) ? inbox.Key : null, ct, ownRecords))
+                .ToDictionary(d => d.Device);
+            return fresh.Where(id => !removed.TryGetValue(id, out var r)
+                || records.TryGetValue(id, out var d) && StorageInbox.PairedAgain(r, d.Added)).ToList();
+        }
+
         /// <summary>A phone that paired again: off the removed list.</summary>
         private static async Task ForgetRemovedAsync(Inbox inbox, IEnumerable<string> joined)
         {

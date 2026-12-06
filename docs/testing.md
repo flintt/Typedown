@@ -271,6 +271,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | PR49 | own storage (WsgiDAV, stand-in phone): the smaller QR code TLP2:L: when switched on (remembered, enlarges) read by the stand-in, the JSON form when off; a phone whose record lacks "to": no choice and the dialog names it; once it says "to", sent to one phone: its marker has "to", only that phone takes it |
 | PR50 | own storage (WsgiDAV, stand-in phone): a document acknowledged and nothing more sent - opening Phone reading (File > Export, real clicks) cleans up its content, marker and ack on the server |
 | PR51 | own storage: a phone that finished pairing after Phone reading stopped watching - Send to phone from the status bar looks once, finds it and sends (no "No phone added yet"), the stand-in phone receives it |
+| PR54 | a phone removed in Phone reading's dialog and paired again at once by the QR code the same dialog shows (staging relay and own storage WsgiDAV, the stand-in with the same device id): the dialog says it is added by its name, the notice too, it is listed within seconds; it stays (reopened; own storage: its record is not removed again) and a document sent reaches it |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |

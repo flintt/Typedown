@@ -51,6 +51,34 @@ namespace Typedown.Mobile
             return "recorded";
         }
 
+        // The relay QR code the dialog showed last (its payload), for phone.joinShown (PR54).
+        private static JsonObject lastRelayQr;
+
+        /// <summary>A test phone joins by the relay QR code the dialog shows, as a phone scanning it does - with the device
+        /// id given (one removed before, pairing again: PR54) or a new one - and uploads its record. Returns its id.</summary>
+        private static async Task<string> JoinShownAsync(string json)
+        {
+            var o = (string.IsNullOrEmpty(json) ? null : JsonNode.Parse(json) as JsonObject) ?? new JsonObject();
+            var qr = lastRelayQr ?? throw new InvalidOperationException("no relay QR code shown");
+            var device = Str(o["device"]) ?? Ids.ToText(Ids.New());
+            var body = new JsonObject { ["code"] = Str(qr["code"]), ["device"] = device, ["kind"] = "phone" };
+            using var content = new System.Net.Http.StringContent(body.ToJsonString(), System.Text.Encoding.UTF8, "application/json");
+            using var response = await http.PostAsync(new Uri(new Uri(Str(qr["url"])), $"v1/inboxes/{Str(qr["inbox"])}/redeem"), content);
+            if (!response.IsSuccessStatusCode) throw new InvalidOperationException("redeem: " + (int)response.StatusCode);
+            testPhoneToken = Str((JsonNode.Parse(await response.Content.ReadAsStringAsync()) as JsonObject)?["token"]);
+            testPhoneTokens[device] = testPhoneToken;
+            // Sealed with the key the code gave (the one after a removal's change).
+            var name = Str(o["name"]) ?? "";
+            if (name.Length > 0)
+            {
+                var record = DeviceRecord.Body(device, "phone", name, PackageWriter.Time(DateTimeOffset.UtcNow), new[] { Features.To });
+                var blob = ObjectCodec.Seal(ObjectType.Device, Ids.FromText(Str(qr["inbox"])), Ids.FromText(device), Ids.FromText(Str(qr["kid"])),
+                    System.Buffers.Text.Base64Url.DecodeFromChars(Str(qr["key"])), record);
+                await new RelayClient(http, new Uri(Str(qr["url"]))).PutRecord(Str(qr["inbox"]), testPhoneToken, blob);
+            }
+            return device;
+        }
+
         /// <summary>The ids of the objects the relay lists to a test phone, with its own token (JSON array).</summary>
         private static async Task<string> VisibleToAsync(string device)
         {

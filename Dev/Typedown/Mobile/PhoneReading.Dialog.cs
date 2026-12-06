@@ -85,6 +85,9 @@ namespace Typedown.Mobile
             // The phones the dialog last listed: a code's watcher counts a phone new against these, not against its own first
             // look - a phone that joined before that look was never seen as added (PR28, job 895).
             HashSet<string> listedPhones = null;
+            // The phones removed in this dialog: joining again by a code shown now is being added, also for a watcher whose
+            // first look still had them (the user, 2026-12-06: removed and re-scanned at once, no "added", not listed).
+            var removedHere = new HashSet<string>();
             var mode = AddMode.Idle;
 
             TextBlock Text(string text, double opacity = 1, string id = null)
@@ -481,9 +484,11 @@ namespace Typedown.Mobile
                 add.IsEnabled = true;
             }
 
-            void KeyChanged(Inbox changed)
+            void KeyChanged(Inbox changed, string device)
             {
                 inbox = changed;
+                listedPhones?.Remove(device);
+                removedHere.Add(device);
                 phoneCount = Math.Max(0, phoneCount - 1);
                 phonesHeading.Text = phoneCount == 0 ? F("noPhones") : string.Format(F("phones"), phoneCount);
             }
@@ -538,11 +543,21 @@ namespace Typedown.Mobile
                             var now = inbox.Own != null
                                 ? await inbox.Own.Store.DeviceIds(ct)
                                 : ActivePhones(await DevicesOf(inbox, ct));
-                            if (known == null) known = now;
-                            else if (now.Where(d => !known.Contains(d)).ToList() is { Count: > 0 } fresh)
+                            // Own storage's first look: a phone removed here is not known (its record may be back from a
+                            // rename that crossed the removal); it counts once its record says it paired again (§6.3).
+                            if (known == null) { known = now; if (inbox.Own != null) known.ExceptWith(RemovedPhones(inbox).Keys); }
+                            else
                             {
-                                await AddedAsync(fresh);
-                                return;
+                                // Removed in this dialog since the first look: joining again is being added.
+                                known.ExceptWith(removedHere);
+                                var fresh = now.Where(d => !known.Contains(d)).ToList();
+                                if (inbox.Own != null && fresh.Count > 0) fresh = await PairedNowAsync(inbox, fresh, ct);
+                                if (fresh.Count > 0)
+                                {
+                                    removedHere.ExceptWith(fresh);
+                                    await AddedAsync(fresh);
+                                    return;
+                                }
                             }
                             // The relay every 3 s while the code is on the screen, every 10 s after (it counts requests).
                             await Task.Delay(inbox.Own != null ? OwnWatchEvery : DateTimeOffset.Now - started < QrShown ? RelayWatchEvery : RelayWatchLater, ct);
@@ -582,6 +597,9 @@ namespace Typedown.Mobile
                     if (ct.IsCancellationRequested) return;
                     // The compact form for the default relay (a sparser QR code, protocol §7.1); the JSON one otherwise.
                     var payload = QrPayload(inbox, code);
+#if AUTOMATION_TEST_HOST
+                    lastRelayQr = (JsonObject)payload.DeepClone();
+#endif
                     await DrawQrAsync(PairingQr.EncodeCompact(payload, RelayClient.DefaultUri.ToString()) ?? PairingQr.Encode(payload));
                     qrTimer.Start();
                     _ = WatchAsync(ct);
@@ -658,7 +676,13 @@ namespace Typedown.Mobile
                     }
                     Log.Debug("phone reading: a phone added by pairing code");
                     var after = inbox.Own != null ? await inbox.Own.Store.DeviceIds(ct) : ActivePhones(await DevicesOf(inbox, ct));
-                    await AddedAsync(after.Where(d => !before.Contains(d)));
+                    // A phone removed here (in this dialog, or on own storage with its record back) is being added again.
+                    before.ExceptWith(removedHere);
+                    if (inbox.Own != null) before.ExceptWith(RemovedPhones(inbox).Keys);
+                    var joined = after.Where(d => !before.Contains(d)).ToList();
+                    if (inbox.Own != null && joined.Count > 0) joined = await PairedNowAsync(inbox, joined, ct);
+                    removedHere.ExceptWith(joined);
+                    await AddedAsync(joined);
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested) { }
                 catch (Exception ex) when (ex is ProtocolRejectedException or RelayException { Code: "gone" } or PhoneNotJoinedException)
@@ -810,7 +834,7 @@ namespace Typedown.Mobile
         /// <summary>The phones' rows: each by its name, when it was added or last seen, Rename (a name this PC keeps)
         /// and Remove.</summary>
         private static void FillPhones(AppViewModel app, Inbox inbox, List<RelayDevice> phones, StackPanel list, TextBlock heading,
-            TextBlock removeOwnHint, Action<Inbox> keyChanged, Action<Exception> problem, Action<string> removed)
+            TextBlock removeOwnHint, Action<Inbox, string> keyChanged, Action<Exception> problem, Action<string> removed)
         {
             list.Children.Clear();
             heading.Text = phones.Count == 0 ? F("noPhones") : string.Format(F("phones"), phones.Count);
@@ -879,7 +903,7 @@ namespace Typedown.Mobile
                     {
                         // Said by the name it had (the name given here goes with it).
                         var name = DisplayName(p.Device);
-                        keyChanged(await RemovePhoneAsync(p.Device));
+                        keyChanged(await RemovePhoneAsync(p.Device), p.Device);
                         SetLocalName(inbox, p.Device, null);
                         list.Children.Remove(row);
                         buttons.Remove(rename);

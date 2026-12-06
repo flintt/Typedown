@@ -1,0 +1,135 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
+
+/// <summary>
+/// PR54 (the user on a clean test PC, 2026-12-06, Store 1.4.5.16 on the relay): a phone removed in Phone reading's dialog and
+/// paired again at once with the QR code the same dialog shows - the PC said nothing and did not list it (it was only
+/// there after reopening the dialog): the dialog's watcher took the removed phone for one it already knew. Now, on the
+/// staging relay and on own storage (WsgiDAV): add a phone, Remove it in the dialog (real click), Add phone in the same
+/// dialog, the stand-in phone joins with the same device id - the dialog says it is added (its name), the notice says
+/// so, it is listed within seconds; the server keeps it (own storage: its record is not removed again when the dialog
+/// opens next) and a document sent then reaches it.
+/// </summary>
+internal static partial class Program
+{
+    private static async Task<bool> AddedSaid(IntPtr window, string name, int ms = 15000) =>
+        await Eventually(() => Task.FromResult(PhoneStatusText(window).Contains("The phone is added") && PhoneStatusText(window).Contains(name)), ms, 300);
+
+    private static bool AddedNoticeShown(IntPtr window, string name) =>
+        ((FindIn(window, "PhoneAddedNoticeText") ?? FindAnywhereInHost(window, "PhoneAddedNoticeText"))?.Current.Name ?? "").Contains(name);
+
+    private static Task PR54(List<string> notes) => OnStaging("PR54", notes, new string?[] { "PR54 Pixel" }, async (c, windowId, window, heading, phones, set) =>
+    {
+        var phone = phones[0];
+        // The relay: the dialog as a person opens it, the phone listed by its name.
+        await OpenPhoneDialog(window);
+        await PhoneRowText(window, phone, t => t.Contains("PR54 Pixel"));
+        await Click(window, await WaitFor(window, "PhoneRemove-" + phone, 10000));
+        Check(await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + phone) == null), 15000, 300), "Remove takes it off the list");
+        Check(await Eventually(() => Task.FromResult(LogLines("key changed after removing " + phone).Count > 0), 15000, 500), "the removal changed the key");
+        var addedBefore = LogLines("phone(s) added").Count;
+
+        // Add phone in the same dialog: a new QR code; the same phone joins by it (its device id kept, as the app's).
+        if (await EditionGet(c, windowId, "phone.mode") != "qr")
+            await Click(window, await WaitFor(window, "PhoneAdd", 10000));
+        Check(await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "qr" && FindIn(window, "PhoneQrImage") != null, 20000, 300), "a QR code in the same dialog");
+        await Task.Delay(500);
+        await set("phone.joinShown", new JObject { ["device"] = phone, ["name"] = "PR54 Pixel" }.ToString());
+        var said = "";
+        await Eventually(async () => (said = await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
+        Check(said == phone, "the same phone joined by the code shown: " + said);
+        var t0 = DateTime.UtcNow;
+        var listed = await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + phone) != null), 15000, 300);
+        notes.Add($"relay: listed again after {(DateTime.UtcNow - t0).TotalSeconds:0.0} s; the dialog says: " + PhoneStatusText(window));
+        notes.Add("shot, the relay's phone paired again: " + Screenshot("PR54-1-relay-again"));
+        Check(listed, "the phone paired again is listed in the same dialog");
+        Check(await AddedSaid(window, "PR54 Pixel"), "the dialog says it is added, by its name: " + PhoneStatusText(window));
+        Check(AddedNoticeShown(window, "PR54 Pixel") || await Eventually(() => Task.FromResult(AddedNoticeShown(window, "PR54 Pixel")), 5000, 300), "the notice says it is added");
+        Check(LogLines("phone(s) added").Count > addedBefore, "the log says a phone was added");
+        await CloseDialogs(window, set);
+
+        // The relay has it as a phone of the inbox: a document sent reaches it.
+        await Click(window, await WaitFor(window, "SendToPhoneStatus", 10000));
+        await SentNotice(window, heading);
+        var objects = await VisibleTo(c, windowId, phone);
+        Check(objects.Count >= 1, "the relay lists the document to the phone paired again: " + objects.Count);
+        // Reopened: still listed.
+        await OpenPhoneDialog(window);
+        Check((await PhoneRowText(window, phone, t => t.Contains("PR54 Pixel"))).Contains("PR54 Pixel"), "reopened, the dialog lists it");
+        await CloseDialogs(window, set);
+
+        // Left as found on the relay before own storage's half (OnStaging removes only what is still listed).
+        await set("phone.removeTestPhone", phone);
+        await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
+        phones.Clear();
+        await PR54Own(c, windowId, window, notes, set);
+    });
+
+    /// <summary>The same on own storage (WsgiDAV, the stand-in phone), in the same session.</summary>
+    private static async Task PR54Own(Client c, string windowId, IntPtr window, List<string> notes, Func<string, string, Task> set)
+    {
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var folder = $"e2e/pr54-{run}/";
+        var storage = new { t = "webdav", url = DavUrl, dir = folder, user = DavUser, pass = DavPass };
+        await set("phone.qrCompact", "off");
+        await set("phone.storage", new JObject { ["kind"] = "webdav", ["url"] = DavUrl, ["folder"] = folder, ["user"] = DavUser, ["secret"] = DavPass, ["name"] = $"PR54 dav {run}" }.ToString());
+        await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
+        Check(await EditionGet(c, windowId, "phone.testPhone") == "reset", "own storage set");
+
+        async Task<string> ShowQr()
+        {
+            if (!await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "passphrase", 3000, 300))
+                await Click(window, await WaitFor(window, "PhoneAdd", 15000));
+            await WaitFor(window, "PhoneQrPassphrase", 10000);
+            var before = await EditionGet(c, windowId, "phone.qrText");
+            await set("phone.storageSecret", "qr:pr54 passphrase");
+            await Click(window, await WaitFor(window, "PhoneQrShow"));
+            var qr = "";
+            await Eventually(async () => (qr = await EditionGet(c, windowId, "phone.qrText")).Length > 0 && qr != before, 20000, 300);
+            return qr;
+        }
+
+        await set("phone.pairing", "");
+        var first = await ShowQr();
+        var phone = (string)(await Standin("join", new { qr = first, passphrase = "pr54 passphrase", name = "PR54 Own", features = new[] { "to" } }))["device"]!;
+        await PhoneRowText(window, phone, t => t.Contains("PR54 Own"));
+        await Click(window, await WaitFor(window, "PhoneRemove-" + phone, 10000));
+        Check(await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + phone) == null), 15000, 300), "own storage: Remove takes it off the list");
+        Check(await Eventually(async () => !(await StorageFiles(storage)).Any(f => f.Contains(phone)), 15000, 500), "own storage: Remove deletes its record");
+        var addedBefore = LogLines("phone(s) added").Count;
+
+        // Add phone in the same dialog; the same phone joins again (a new record, its "added" now).
+        var second = await ShowQr();
+        var again = (string)(await Standin("join", new { qr = second, passphrase = "pr54 passphrase", name = "PR54 Own", device = phone, features = new[] { "to" } }))["device"]!;
+        Check(again == phone, "the stand-in joined with the same device id");
+        var t0 = DateTime.UtcNow;
+        var listed = await Eventually(() => Task.FromResult(FindIn(window, "PhoneRow-" + phone) != null), 20000, 300);
+        notes.Add($"own storage: listed again after {(DateTime.UtcNow - t0).TotalSeconds:0.0} s; the dialog says: " + PhoneStatusText(window));
+        notes.Add("shot, own storage's phone paired again: " + Screenshot("PR54-2-own-again"));
+        Check(listed, "own storage: the phone paired again is listed in the same dialog");
+        Check(await AddedSaid(window, "PR54 Own"), "own storage: the dialog says it is added, by its name: " + PhoneStatusText(window));
+        Check(AddedNoticeShown(window, "PR54 Own") || await Eventually(() => Task.FromResult(AddedNoticeShown(window, "PR54 Own")), 5000, 300), "own storage: the notice says it is added");
+        Check(LogLines("phone(s) added").Count > addedBefore, "own storage: the log says a phone was added");
+        await CloseDialogs(window, set);
+
+        // Reopened: kept (its record not taken for one back from a rename), still on the server; a send reaches it.
+        await OpenPhoneDialog(window);
+        Check((await PhoneRowText(window, phone, t => t.Contains("PR54 Own"))).Contains("PR54 Own"), "own storage: reopened, the dialog lists it");
+        await Task.Delay(3000);
+        Check((await StorageFiles(storage)).Any(f => f == $"devices/{phone}.json"), "own storage: its record stays on the server");
+        Check(LogLines("removed phone(s) had written their record again").Count == 0, "own storage: not removed again");
+        await CloseDialogs(window, set);
+        var heading = $"PR54 own {run}";
+        var id = await Open(c, Fixture($"pr54-own-{run}.md", $"# {heading}\n\nto the phone paired again\n"));
+        try
+        {
+            await SendShown(c, window, id, heading);
+            var got = (JArray)(await Standin("receive", new { device = phone }))["received"]!;
+            Check(got.Count == 1 && (string?)got[0]["title"] == heading, "own storage: the phone paired again receives it: " + got);
+        }
+        finally { try { await c.Call("document.close", new { documentId = id }); } catch { } }
+    }
+}
