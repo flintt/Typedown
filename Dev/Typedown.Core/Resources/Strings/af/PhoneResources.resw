@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Kleiner kode (vereis Typeleaf Markdown 0.9.19 of later)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Die oplaai is halfpad afgesny ('n stadige of onbestendige verbinding). Probeer weer.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Die oplaai is afgesny na {0} van {1} ('n stadige of onbestendige verbinding). Probeer weer.</value>
+  </data>
 </root>

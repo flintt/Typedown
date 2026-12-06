@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Mindre kode (krever Typeleaf Markdown 0.9.19 eller nyere)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Opplastingen ble avbrutt underveis (treg eller ustabil forbindelse). Prøv igjen.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Opplastingen ble avbrutt etter {0} av {1} (treg eller ustabil forbindelse). Prøv igjen.</value>
+  </data>
 </root>

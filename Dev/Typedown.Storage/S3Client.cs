@@ -38,7 +38,7 @@ public sealed class S3Client(HttpClient http, StorageConnection connection) : St
         var request = new HttpRequestMessage(method, uri);
         if (body != null)
         {
-            request.Content = new ByteArrayContent(body);
+            request.Content = new CountedContent(body);
             request.Content.Headers.ContentType = new MediaTypeHeaderValue(contentType);
         }
         var hash = body == null ? EmptyHash : Convert.ToHexStringLower(SHA256.HashData(body));

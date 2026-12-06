@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>નાનો કોડ (Typeleaf Markdown 0.9.19 કે પછીનું જરૂરી)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>અપલોડ અધવચ્ચે અટકી ગયું (ધીમું કે અસ્થિર જોડાણ). ફરી પ્રયાસ કરો.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>{1}માંથી {0} મોકલ્યા પછી અપલોડ અટકી ગયું (ધીમું કે અસ્થિર જોડાણ). ફરી પ્રયાસ કરો.</value>
+  </data>
 </root>

@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>ລະຫັດນ້ອຍລົງ (ຕ້ອງການ Typeleaf Markdown 0.9.19 ຫຼື ໃໝ່ກວ່າ)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>ການອັບໂຫລດຖືກຕັດກາງທາງ (ການເຊື່ອມຕໍ່ຊ້າ ຫຼື ບໍ່ສະຖຽນ). ລອງໃໝ່ອີກຄັ້ງ.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>ການອັບໂຫລດຖືກຕັດຫຼັງຈາກສົ່ງ {0} ຈາກ {1} (ການເຊື່ອມຕໍ່ຊ້າ ຫຼື ບໍ່ສະຖຽນ). ລອງໃໝ່ອີກຄັ້ງ.</value>
+  </data>
 </root>

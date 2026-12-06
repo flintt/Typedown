@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>更小的 QR 碼（需要 Typeleaf Markdown 0.9.19 或更新版本）</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>上傳到一半中斷了（網路慢或不穩定）。請再試一次。</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>傳了 {0} / {1} 時上傳中斷了（網路慢或不穩定）。請再試一次。</value>
+  </data>
 </root>

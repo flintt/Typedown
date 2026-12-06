@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Mažesnis kodas (reikia „Typeleaf Markdown“ 0.9.19 ar naujesnės)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Įkėlimas nutrūko pusiaukelėje (lėtas arba nestabilus ryšys). Bandykite dar kartą.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Įkėlimas nutrūko po {0} iš {1} (lėtas arba nestabilus ryšys). Bandykite dar kartą.</value>
+  </data>
 </root>

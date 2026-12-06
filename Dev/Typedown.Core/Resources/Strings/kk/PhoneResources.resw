@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Кішірек код (Typeleaf Markdown 0.9.19 немесе жаңарағы қажет)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Жүктеп салу жарты жолда үзілді (баяу немесе тұрақсыз байланыс). Қайталап көріңіз.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Жүктеп салу {1} ішінен {0} жіберілгенде үзілді (баяу немесе тұрақсыз байланыс). Қайталап көріңіз.</value>
+  </data>
 </root>

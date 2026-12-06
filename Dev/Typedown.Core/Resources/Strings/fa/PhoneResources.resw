@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>کد کوچک‌تر (به Typeleaf Markdown 0.9.19 یا بالاتر نیاز دارد)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>بارگذاری در میانه راه قطع شد (اتصال کند یا ناپایدار). دوباره امتحان کنید.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>بارگذاری پس از ارسال {0} از {1} قطع شد (اتصال کند یا ناپایدار). دوباره امتحان کنید.</value>
+  </data>
 </root>

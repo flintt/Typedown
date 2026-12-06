@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Kisebb kód (Typeleaf Markdown 0.9.19 vagy újabb szükséges)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>A feltöltés félúton megszakadt (lassú vagy instabil kapcsolat). Próbálja újra.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>A feltöltés {0} / {1} után megszakadt (lassú vagy instabil kapcsolat). Próbálja újra.</value>
+  </data>
 </root>

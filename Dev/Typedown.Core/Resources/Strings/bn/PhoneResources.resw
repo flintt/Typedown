@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>ছোট কোড (Typeleaf Markdown 0.9.19 বা পরবর্তী সংস্করণ লাগবে)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>আপলোড মাঝপথে বিচ্ছিন্ন হয়েছে (ধীর বা অস্থির সংযোগ)। আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>{1}-এর মধ্যে {0} পাঠানোর পর আপলোড বিচ্ছিন্ন হয়েছে (ধীর বা অস্থির সংযোগ)। আবার চেষ্টা করুন।</value>
+  </data>
 </root>

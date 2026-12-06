@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>កូដតូចជាង (ត្រូវការ Typeleaf Markdown 0.9.19 ឬថ្មីជាងនេះ)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>ការផ្ទុកឡើងត្រូវបានកាត់ផ្ដាច់ពាក់កណ្ដាលទី (ការតភ្ជាប់យឺត ឬមិនស្ថិតស្ថេរ)។ សូមព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>ការផ្ទុកឡើងត្រូវបានកាត់ផ្ដាច់បន្ទាប់ពីផ្ញើ {0} នៃ {1} (ការតភ្ជាប់យឺត ឬមិនស្ថិតស្ថេរ)។ សូមព្យាយាមម្ដងទៀត។</value>
+  </data>
 </root>

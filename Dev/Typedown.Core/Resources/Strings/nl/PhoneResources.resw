@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Kleinere code (vereist Typeleaf Markdown 0.9.19 of later)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Het uploaden werd halverwege afgebroken (een trage of onstabiele verbinding). Probeer het opnieuw.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Het uploaden werd afgebroken na {0} van {1} (een trage of onstabiele verbinding). Probeer het opnieuw.</value>
+  </data>
 </root>

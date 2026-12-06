@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Manjša koda (zahteva Typeleaf Markdown 0.9.19 ali novejši)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Nalaganje se je prekinilo na pol poti (počasna ali nestabilna povezava). Poskusite znova.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Nalaganje se je prekinilo po {0} od {1} (počasna ali nestabilna povezava). Poskusite znova.</value>
+  </data>
 </root>

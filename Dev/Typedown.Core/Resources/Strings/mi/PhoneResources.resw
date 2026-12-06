@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Waehere iti ake (me whai Typeleaf Markdown 0.9.19, hou ake rānei)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>I motuhia te tukuake i waenganui (he hononga pōturi, he hononga kore pūmau rānei). Whakamātauria anō.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>I motuhia te tukuake i muri i te {0} o te {1} (he hononga pōturi, he hononga kore pūmau rānei). Whakamātauria anō.</value>
+  </data>
 </root>

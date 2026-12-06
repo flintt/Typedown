@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Kodiċi iżgħar (jeħtieġ Typeleaf Markdown 0.9.19 jew aktar ġdid)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>It-tlugħ inqata' f'nofs triq (konnessjoni bil-mod jew instabbli). Erġa' pprova.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>It-tlugħ inqata' wara {0} minn {1} (konnessjoni bil-mod jew instabbli). Erġa' pprova.</value>
+  </data>
 </root>

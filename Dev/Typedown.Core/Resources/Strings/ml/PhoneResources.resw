@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>ചെറിയ കോഡ് (Typeleaf Markdown 0.9.19 അല്ലെങ്കിൽ പുതിയത് ആവശ്യമാണ്)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>അപ്‌ലോഡ് പാതിവഴിയിൽ മുറിഞ്ഞു (വേഗം കുറഞ്ഞതോ സ്ഥിരതയില്ലാത്തതോ ആയ കണക്ഷൻ). വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>{1}-ൽ {0} അയച്ചശേഷം അപ്‌ലോഡ് മുറിഞ്ഞു (വേഗം കുറഞ്ഞതോ സ്ഥിരതയില്ലാത്തതോ ആയ കണക്ഷൻ). വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
 </root>

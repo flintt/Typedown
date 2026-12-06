@@ -520,6 +520,9 @@ namespace Typedown.Mobile
             RelayException r when r.Code.StartsWith("http_5", StringComparison.Ordinal) => F("unavailable"),
             // A code this PC does not know: the relay's problem, said plainly (the code is in the log).
             RelayException r => Logged(r, F("unavailable")),
+            // Reached, and cut off part way (a slow line, a proxy that gave up): how far it got, and try again - not "can't
+            // connect" (2026-12-05, 1.4.5.10 on a test PC through a PAC proxy).
+            UploadInterruptedException u => Logged(u, Typedown.Core.Pages.SettingPages.CloudStorageEditor.Interrupted(u.Sent, u.Total)),
             HttpRequestException or OperationCanceledException or IOException => Logged(ex, F("unreachable")),
             // Ours, already in the reader's words (the page did not render in time).
             TimeoutException t => t.Message,

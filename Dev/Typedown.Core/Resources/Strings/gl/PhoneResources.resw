@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Código máis pequeno (require Typeleaf Markdown 0.9.19 ou posterior)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>A subida cortouse a medio camiño (unha conexión lenta ou inestable). Téntao de novo.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>A subida cortouse despois de {0} de {1} (unha conexión lenta ou inestable). Téntao de novo.</value>
+  </data>
 </root>

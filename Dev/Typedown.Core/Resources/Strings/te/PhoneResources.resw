@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>చిన్న కోడ్ (Typeleaf Markdown 0.9.19 లేదా తర్వాతిది అవసరం)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>అప్‌లోడ్ మధ్యలోనే తెగిపోయింది (నెమ్మదిగా లేదా అస్థిరంగా ఉన్న కనెక్షన్). మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>{1}లో {0} పంపిన తర్వాత అప్‌లోడ్ తెగిపోయింది (నెమ్మదిగా లేదా అస్థిరంగా ఉన్న కనెక్షన్). మళ్లీ ప్రయత్నించండి.</value>
+  </data>
 </root>

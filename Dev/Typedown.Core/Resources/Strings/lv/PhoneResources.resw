@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Mazāks kods (nepieciešama Typeleaf Markdown 0.9.19 vai jaunāka versija)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Augšupielāde pārtrūka pusceļā (lēns vai nestabils savienojums). Mēģiniet vēlreiz.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Augšupielāde pārtrūka pēc {0} no {1} (lēns vai nestabils savienojums). Mēģiniet vēlreiz.</value>
+  </data>
 </root>

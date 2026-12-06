@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Менший код (потрібен Typeleaf Markdown 0.9.19 або новіший)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Завантаження обірвалося на півдорозі (повільне або нестабільне з'єднання). Спробуйте ще раз.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Завантаження обірвалося після {0} з {1} (повільне або нестабільне з'єднання). Спробуйте ще раз.</value>
+  </data>
 </root>

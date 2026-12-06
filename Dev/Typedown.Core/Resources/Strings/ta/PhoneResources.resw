@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>சிறிய குறியீடு (Typeleaf Markdown 0.9.19 அல்லது பிந்தையது தேவை)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>பதிவேற்றம் பாதியில் துண்டிக்கப்பட்டது (மெதுவான அல்லது நிலையற்ற இணைப்பு). மீண்டும் முயலவும்.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>{1} இல் {0} அனுப்பிய பின் பதிவேற்றம் துண்டிக்கப்பட்டது (மெதுவான அல்லது நிலையற்ற இணைப்பு). மீண்டும் முயலவும்.</value>
+  </data>
 </root>

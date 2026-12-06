@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Mas maliit na code (kailangan ang Typeleaf Markdown 0.9.19 o mas bago)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Naputol ang pag-upload sa kalagitnaan (mabagal o pabago-bagong koneksyon). Subukang muli.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Naputol ang pag-upload pagkatapos ng {0} sa {1} (mabagal o pabago-bagong koneksyon). Subukang muli.</value>
+  </data>
 </root>

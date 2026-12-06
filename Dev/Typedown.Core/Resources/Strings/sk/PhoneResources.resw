@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Menší kód (vyžaduje Typeleaf Markdown 0.9.19 alebo novší)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Nahrávanie sa v polovici prerušilo (pomalé alebo nestabilné pripojenie). Skúste to znova.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Nahrávanie sa prerušilo po {0} z {1} (pomalé alebo nestabilné pripojenie). Skúste to znova.</value>
+  </data>
 </root>

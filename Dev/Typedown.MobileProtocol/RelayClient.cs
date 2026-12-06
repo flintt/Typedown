@@ -209,14 +209,25 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
     /// </summary>
     public async Task<JsonObject> Upload(string inbox, string token, string objectId, byte[] blob, IEnumerable<string>? to, CancellationToken ct = default)
     {
-        var content = new ByteArrayContent(blob);
+        var content = new CountedContent(blob);
         content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
         var recipients = Recipients.Header(to);
-        var marker = await Send(HttpMethod.Put, Inbox(inbox, "/objects/" + objectId), token, content, ct, request =>
+        JsonObject marker;
+        try
         {
-            request.Headers.Add("X-Content-SHA256", Convert.ToHexStringLower(SHA256.HashData(blob)));
-            if (recipients != null) request.Headers.Add("X-Recipients", recipients);
-        });
+            marker = await Send(HttpMethod.Put, Inbox(inbox, "/objects/" + objectId), token, content, ct, request =>
+            {
+                request.Headers.Add("X-Content-SHA256", Convert.ToHexStringLower(SHA256.HashData(blob)));
+                if (recipients != null) request.Headers.Add("X-Recipients", recipients);
+            });
+        }
+        // Reached, and cut off part way (reset, ended, the caller's time for it out while the body went): said as that,
+        // with how far it got, not as the relay not reached (2026-12-05).
+        catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException
+            && Transfer.Classify(ex, content.Sent) == TransferFailure.Interrupted)
+        {
+            throw new UploadInterruptedException(content.Sent, blob.Length, ex);
+        }
         return OptionalText(marker, "id") != null ? marker : throw Unexpected();
     }
 

@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Cód níos lú (teastaíonn Typeleaf Markdown 0.9.19 nó níos déanaí)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Gearradh an t-uaslódáil i lár báire (nasc mall nó éagobhsaí). Bain triail eile as.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Gearradh an t-uaslódáil tar éis {0} as {1} (nasc mall nó éagobhsaí). Bain triail eile as.</value>
+  </data>
 </root>

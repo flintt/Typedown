@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>लहान कोड (Typeleaf Markdown 0.9.19 किंवा नंतरचे आवश्यक)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>अपलोड मध्येच तुटले (मंद किंवा अस्थिर कनेक्शन). पुन्हा प्रयत्न करा.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>{1} पैकी {0} पाठवल्यानंतर अपलोड तुटले (मंद किंवा अस्थिर कनेक्शन). पुन्हा प्रयत्न करा.</value>
+  </data>
 </root>

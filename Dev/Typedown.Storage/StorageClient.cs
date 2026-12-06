@@ -118,6 +118,10 @@ public enum StorageError
     /// account about 600 in 30 minutes and answers 503 beyond (2026-12-04). <see cref="StorageException.RetryAfter"/> says
     /// how long; no request goes to that server before then (<see cref="StorageClient"/>'s back-off).</summary>
     Busy,
+    /// <summary>Reached, and an upload cut off part way (the connection reset or ended while the body went, or its time ran
+    /// out): <see cref="StorageException.Sent"/> of <see cref="StorageException.Total"/> bytes had gone. Not "can't connect"
+    /// (2026-12-05, Transfer.Classify).</summary>
+    Interrupted,
 }
 
 public sealed class StorageException(StorageError kind, string message, int status = 0, string? detail = null, Exception? inner = null,
@@ -136,6 +140,9 @@ public sealed class StorageException(StorageError kind, string message, int stat
     public string? Server { get; init; }
     /// <summary><see cref="StorageError.Unreachable"/> with "timeout": how long it was waited for.</summary>
     public TimeSpan? Waited { get; init; }
+    /// <summary><see cref="StorageError.Interrupted"/>: the bytes of the body handed to the connection, and all of them.</summary>
+    public long Sent { get; init; }
+    public long Total { get; init; }
 
     /// <summary>The host and port of an address, as said to the reader and logged.</summary>
     public static string ServerOf(string? url) =>
@@ -323,7 +330,7 @@ public abstract class StorageClient
         // the first got no answer: a kept-alive connection the server or a gateway dropped without a word is reused by
         // the pool and only fails at a time-out or a reset (2026-12-04, Jianguoyun: Test connection fine, Save then hung).
         try { response = await SendOnceAsync(request, ct); }
-        catch (StorageException e) when (e.Kind == StorageError.Unreachable && StorageHttp.Idempotent(request.Method) && !ct.IsCancellationRequested)
+        catch (StorageException e) when (e.Kind is StorageError.Unreachable or StorageError.Interrupted && StorageHttp.Idempotent(request.Method) && !ct.IsCancellationRequested)
         {
             // Copied once it is needed (the body is still there: HttpClient leaves a request's content undisposed).
             var again = await StorageHttp.CopyOf(request);
@@ -386,6 +393,15 @@ public abstract class StorageClient
         try { return await Task.Run(() => Http.SendAsync(request, HttpCompletionOption.ResponseContentRead, ct), ct); }
         // Cancelled by the caller (a test's limit, its Stop): theirs to say.
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+        // Reached, and the upload cut off part way (reset, ended, or its time out while the body went): not "no answer"
+        // (2026-12-05) - how far it got, and try again.
+        catch (Exception ex) when (request.Content is CountedContent body && ex is HttpRequestException or IOException or SocketException or OperationCanceledException
+            && Transfer.Classify(ex, body.Sent) == TransferFailure.Interrupted)
+        {
+            var sent = body.Sent;
+            throw new StorageException(StorageError.Interrupted, $"the upload to {server} was cut off after {sent} of {body.Length} bytes in {(int)clock.Elapsed.TotalSeconds} s: {Find<SocketException>(ex)?.Message ?? ex.Message}", 0, null, ex)
+            { Server = server, Sent = sent, Total = body.Length };
+        }
         // The connection's or the client's time-out: a server that accepts the connection and never answers (2026-12-04:
         // a TLS port that never completed the handshake left Add cloud storage "testing" for minutes, then an IOException
         // nothing caught).
@@ -520,7 +536,9 @@ public static class StorageHttp
     {
         var copy = new HttpRequestMessage(request.Method, request.RequestUri) { Version = request.Version };
         foreach (var h in request.Headers) copy.Headers.TryAddWithoutValidation(h.Key, h.Value);
-        if (request.Content != null)
+        if (request.Content is CountedContent counted)
+            copy.Content = counted.Again(); // counted on, from nothing (Transfer)
+        else if (request.Content != null)
         {
             var body = await request.Content.ReadAsByteArrayAsync();
             copy.Content = new ByteArrayContent(body);

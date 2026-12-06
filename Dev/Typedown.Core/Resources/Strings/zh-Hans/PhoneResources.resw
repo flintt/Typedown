@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>更小的二维码（需要 Typeleaf Markdown 0.9.19 或更高版本）</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>上传到一半断开了（网络慢或不稳定）。请再试一次。</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>传了 {0} / {1} 时上传中断了（网络慢或不稳定）。请再试一次。</value>
+  </data>
 </root>

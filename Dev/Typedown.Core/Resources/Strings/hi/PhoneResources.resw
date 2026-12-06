@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>छोटा कोड (Typeleaf Markdown 0.9.19 या बाद का चाहिए)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>अपलोड बीच में ही कट गया (धीमा या अस्थिर कनेक्शन)। फिर से कोशिश करें।</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>{1} में से {0} भेजने के बाद अपलोड कट गया (धीमा या अस्थिर कनेक्शन)। फिर से कोशिश करें।</value>
+  </data>
 </root>

@@ -102,7 +102,7 @@ public sealed class WebDavClient : StorageClient
 
     async Task<HttpStatusCode> PutOnce(string path, byte[] data, string contentType, bool onlyNew, CancellationToken ct)
     {
-        var content = new ByteArrayContent(data);
+        var content = new CountedContent(data);
         content.Headers.ContentType = new MediaTypeHeaderValue(contentType);
         using var request = Request(HttpMethod.Put, path, content);
         if (onlyNew) request.Headers.TryAddWithoutValidation("If-None-Match", "*");

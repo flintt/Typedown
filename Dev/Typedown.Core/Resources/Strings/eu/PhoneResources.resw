@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Kode txikiagoa (Typeleaf Markdown 0.9.19 edo berriagoa behar da)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Igoera erdibidean eten da (konexio motela edo ezegonkorra). Saiatu berriro.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Igoera eten da {1}(e)tik {0} bidali ondoren (konexio motela edo ezegonkorra). Saiatu berriro.</value>
+  </data>
 </root>

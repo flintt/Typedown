@@ -494,6 +494,8 @@ namespace Typedown.Core.Pages.SettingPages
             // A server that took the connection and never answered: where, and for how long (2026-12-04).
             StorageError.Unreachable when e.Detail == "timeout" => string.Format(P("storageNoAnswer"), e.Server ?? "?", Math.Max(1, (int)Math.Round((e.Waited ?? TimeSpan.Zero).TotalSeconds))),
             StorageError.Unreachable => P("storageUnreachable"),
+            // Reached, and an upload cut off part way: how far it got, and try again (not "can't connect", 2026-12-05).
+            StorageError.Interrupted => Interrupted(e.Sent, e.Total),
             // The server sends its certificate without the intermediate one; or the name does not match (an IP address).
             StorageError.Tls when e.Detail == "chain" => P("storageTlsChain"),
             StorageError.Tls when e.Detail == "name" => P("storageTlsName"),
@@ -508,11 +510,18 @@ namespace Typedown.Core.Pages.SettingPages
             _ => P("storageUnexpected"),
         };
 
+        /// <summary>An upload cut off part way, to own storage or the relay: "cut off after 1.2 MB of 2.2 MB" when some of
+        /// it went and not all, sizes in the interface language's way; try again.</summary>
+        public static string Interrupted(long sent, long total) => Transfer.HasPart(sent, total)
+            ? string.Format(P("uploadInterruptedAt"), Transfer.Size(sent, Locale.Culture), Transfer.Size(total, Locale.Culture))
+            : P("uploadInterrupted");
+
         /// <summary>Anything else that went wrong, said plainly; the details in the log.</summary>
         public static string ExplainOther(Exception ex)
         {
             Log.Debug($"storage: said to the reader: {ex.GetType().Name}: {ex.Message}");
-            return ex is OperationCanceledException or System.IO.IOException or HttpRequestException ? P("storageUnreachable")
+            return ex is UploadInterruptedException u ? Interrupted(u.Sent, u.Total)
+                : ex is OperationCanceledException or System.IO.IOException or HttpRequestException ? P("storageUnreachable")
                 : ex is InvalidOperationException or UriFormatException ? P("storageBadAddress") : P("somethingWrong");
         }
     }

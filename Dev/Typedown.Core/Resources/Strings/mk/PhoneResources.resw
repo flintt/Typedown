@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Помал код (бара Typeleaf Markdown 0.9.19 или понов)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Подигнувањето прекина на пола пат (бавна или нестабилна врска). Обидете се повторно.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Подигнувањето прекина по {0} од {1} (бавна или нестабилна врска). Обидете се повторно.</value>
+  </data>
 </root>

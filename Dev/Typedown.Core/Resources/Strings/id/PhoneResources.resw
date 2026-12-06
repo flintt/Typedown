@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Kode lebih kecil (perlu Typeleaf Markdown 0.9.19 atau yang lebih baru)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Unggahan terputus di tengah jalan (koneksi lambat atau tidak stabil). Coba lagi.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Unggahan terputus setelah {0} dari {1} (koneksi lambat atau tidak stabil). Coba lagi.</value>
+  </data>
 </root>

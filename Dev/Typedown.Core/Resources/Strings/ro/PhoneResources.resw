@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Cod mai mic (necesită Typeleaf Markdown 0.9.19 sau mai nou)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Încărcarea s-a întrerupt la jumătatea drumului (o conexiune lentă sau instabilă). Încercați din nou.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Încărcarea s-a întrerupt după {0} din {1} (o conexiune lentă sau instabilă). Încercați din nou.</value>
+  </data>
 </root>

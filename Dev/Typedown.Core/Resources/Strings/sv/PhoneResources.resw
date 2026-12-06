@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Mindre kod (kräver Typeleaf Markdown 0.9.19 eller senare)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Uppladdningen avbröts halvvägs (en långsam eller instabil anslutning). Försök igen.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Uppladdningen avbröts efter {0} av {1} (en långsam eller instabil anslutning). Försök igen.</value>
+  </data>
 </root>

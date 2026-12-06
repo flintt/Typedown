@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Codi més petit (cal Typeleaf Markdown 0.9.19 o posterior)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>La pujada s'ha interromput a mig camí (una connexió lenta o inestable). Torneu-ho a provar.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>La pujada s'ha interromput després de {0} de {1} (una connexió lenta o inestable). Torneu-ho a provar.</value>
+  </data>
 </root>

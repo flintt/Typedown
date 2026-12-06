@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Ikhodi encane (idinga i-Typeleaf Markdown 0.9.19 noma entsha kakhulu)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Ukulayisha kunqamuke phakathi nendawo (ukuxhumana okuhamba kancane noma okungazinzile). Zama futhi.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Ukulayisha kunqamuke ngemva kuka-{0} kokungu-{1} (ukuxhumana okuhamba kancane noma okungazinzile). Zama futhi.</value>
+  </data>
 </root>

@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>رمز أصغر (يتطلب Typeleaf Markdown 0.9.19 أو أحدث)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>انقطع الرفع في منتصفه (اتصال بطيء أو غير مستقر). حاول مرة أخرى.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>انقطع الرفع بعد إرسال {0} من {1} (اتصال بطيء أو غير مستقر). حاول مرة أخرى.</value>
+  </data>
 </root>

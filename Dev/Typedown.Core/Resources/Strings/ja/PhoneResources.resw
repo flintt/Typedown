@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>小さいコード（Typeleaf Markdown 0.9.19 以降が必要）</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>アップロードが途中で切れました（回線が遅いか不安定です）。もう一度お試しください。</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>{1} のうち {0} を送ったところでアップロードが切れました（回線が遅いか不安定です）。もう一度お試しください。</value>
+  </data>
 </root>

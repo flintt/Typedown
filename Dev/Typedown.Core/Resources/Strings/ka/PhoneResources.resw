@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>უფრო პატარა კოდი (საჭიროა Typeleaf Markdown 0.9.19 ან უფრო ახალი)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>ატვირთვა შუა გზაზე შეწყდა (ნელი ან არასტაბილური კავშირი). სცადეთ ხელახლა.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>ატვირთვა შეწყდა {1}-დან {0}-ის გაგზავნის შემდეგ (ნელი ან არასტაბილური კავშირი). სცადეთ ხელახლა.</value>
+  </data>
 </root>

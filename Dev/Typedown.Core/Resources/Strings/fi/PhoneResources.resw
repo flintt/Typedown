@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Pienempi koodi (vaatii Typeleaf Markdown 0.9.19:n tai uudemman)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Lataus palvelimelle katkesi kesken (hidas tai epävakaa yhteys). Yritä uudelleen.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Lataus palvelimelle katkesi, kun {0} / {1} oli lähetetty (hidas tai epävakaa yhteys). Yritä uudelleen.</value>
+  </data>
 </root>

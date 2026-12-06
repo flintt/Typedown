@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Daha küçük kod (Typeleaf Markdown 0.9.19 veya üstü gerekir)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Yükleme yarıda kesildi (yavaş veya kararsız bağlantı). Yeniden deneyin.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Yükleme {1} içinden {0} gönderildikten sonra kesildi (yavaş veya kararsız bağlantı). Yeniden deneyin.</value>
+  </data>
 </root>

@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Kod më i vogël (kërkon Typeleaf Markdown 0.9.19 ose më të ri)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Ngarkimi u ndërpre në mes (lidhje e ngadaltë ose e paqëndrueshme). Provoni përsëri.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Ngarkimi u ndërpre pas {0} nga {1} (lidhje e ngadaltë ose e paqëndrueshme). Provoni përsëri.</value>
+  </data>
 </root>

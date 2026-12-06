@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Kod lebih kecil (perlukan Typeleaf Markdown 0.9.19 atau lebih baharu)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Muat naik terputus di tengah jalan (sambungan perlahan atau tidak stabil). Cuba lagi.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Muat naik terputus selepas {0} daripada {1} (sambungan perlahan atau tidak stabil). Cuba lagi.</value>
+  </data>
 </root>

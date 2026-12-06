@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Mã nhỏ hơn (cần Typeleaf Markdown 0.9.19 trở lên)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Quá trình tải lên bị ngắt giữa chừng (kết nối chậm hoặc không ổn định). Hãy thử lại.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Quá trình tải lên bị ngắt sau {0} trên {1} (kết nối chậm hoặc không ổn định). Hãy thử lại.</value>
+  </data>
 </root>

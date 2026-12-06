@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>קוד קטן יותר (נדרש Typeleaf Markdown 0.9.19 ואילך)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>ההעלאה נקטעה באמצע (חיבור איטי או לא יציב). נסו שוב.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>ההעלאה נקטעה אחרי {0} מתוך {1} (חיבור איטי או לא יציב). נסו שוב.</value>
+  </data>
 </root>

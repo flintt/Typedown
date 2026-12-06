@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Mniejszy kod (wymaga Typeleaf Markdown 0.9.19 lub nowszego)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Przesyłanie zostało przerwane w połowie (wolne lub niestabilne połączenie). Spróbuj ponownie.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Przesyłanie zostało przerwane po {0} z {1} (wolne lub niestabilne połączenie). Spróbuj ponownie.</value>
+  </data>
 </root>

@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>ଛୋଟ କୋଡ୍ (Typeleaf Markdown 0.9.19 କିମ୍ବା ପରବର୍ତ୍ତୀ ଦରକାର)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>ଅପଲୋଡ୍ ମଝିରେ କଟିଗଲା (ମନ୍ଥର କିମ୍ବା ଅସ୍ଥିର ସଂଯୋଗ)। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>{1} ମଧ୍ୟରୁ {0} ପଠାଇବା ପରେ ଅପଲୋଡ୍ କଟିଗଲା (ମନ୍ଥର କିମ୍ବା ଅସ୍ଥିର ସଂଯୋଗ)। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
 </root>

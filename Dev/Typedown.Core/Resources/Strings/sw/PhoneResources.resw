@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>Msimbo mdogo zaidi (unahitaji Typeleaf Markdown 0.9.19 au mpya zaidi)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Upakiaji ulikatika katikati (muunganisho wa polepole au usio thabiti). Jaribu tena.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Upakiaji ulikatika baada ya {0} kati ya {1} (muunganisho wa polepole au usio thabiti). Jaribu tena.</value>
+  </data>
 </root>

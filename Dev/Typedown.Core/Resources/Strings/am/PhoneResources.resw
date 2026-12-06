@@ -636,4 +636,10 @@
   <data name="qrCompact" xml:space="preserve">
     <value>ያነሰ ኮድ (Typeleaf Markdown 0.9.19 ወይም ከዚያ በኋላ ያስፈልጋል)</value>
   </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>መስቀሉ በመሀል ተቋርጧል (ቀርፋፋ ወይም ያልተረጋጋ ግንኙነት)። እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>መስቀሉ ከ{1} ውስጥ {0} ከተላከ በኋላ ተቋርጧል (ቀርፋፋ ወይም ያልተረጋጋ ግንኙነት)። እንደገና ይሞክሩ።</value>
+  </data>
 </root>
