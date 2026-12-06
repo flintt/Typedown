@@ -126,11 +126,11 @@
     <comment>未保存对话框/是否要保存更改？</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>বাতিল কৰা</value>
+    <value>বাতিল কৰক</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="Confirm" xml:space="preserve">
-    <value>হ'ব</value>
+    <value>ঠিক আছে</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="CreateDocErrorTitle" xml:space="preserve">
@@ -170,7 +170,7 @@
     <comment>环境检查对话框/立即安装</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>হ'ব</value>
+    <value>ঠিক আছে</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="NoClipboardText" xml:space="preserve">

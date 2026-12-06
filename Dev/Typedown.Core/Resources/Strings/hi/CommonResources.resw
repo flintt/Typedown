@@ -162,7 +162,7 @@
     <comment>浏览本地文件</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>रद्द करना</value>
+    <value>रद्द करें</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="CaseSensitive" xml:space="preserve">
@@ -222,7 +222,7 @@
     <comment>编辑/复制为 HTML 代码</comment>
   </data>
   <data name="CopyAsMarkdown" xml:space="preserve">
-    <value>मार्कडाउन के रूप में प्रतिलिपि बनाएँ</value>
+    <value>Markdown के रूप में प्रतिलिपि बनाएँ</value>
     <comment>编辑/复制为 Markdown</comment>
   </data>
   <data name="CopyAsPath" xml:space="preserve">
@@ -258,7 +258,7 @@
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>परम्परा</value>
+    <value>कस्टम</value>
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
@@ -282,11 +282,11 @@
     <comment>段落/降低标题级别</comment>
   </data>
   <data name="Default" xml:space="preserve">
-    <value>चूक</value>
+    <value>डिफ़ॉल्ट</value>
     <comment>默认</comment>
   </data>
   <data name="Delete" xml:space="preserve">
-    <value>मिटाना</value>
+    <value>हटाएँ</value>
     <comment>删除</comment>
   </data>
   <data name="DeleteImageFile" xml:space="preserve">
@@ -326,11 +326,11 @@
     <comment>格式/斜体</comment>
   </data>
   <data name="Enable" xml:space="preserve">
-    <value>योग्य बनाना</value>
+    <value>सक्षम करें</value>
     <comment>启用</comment>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>भूल</value>
+    <value>त्रुटि</value>
     <comment>错误</comment>
   </data>
   <data name="Export" xml:space="preserve">
@@ -398,7 +398,7 @@
     <comment>脚注</comment>
   </data>
   <data name="FootnoteNotFound" xml:space="preserve">
-    <value>फ़ुटनोट मार्कर नहीं मिला [^{पहचानकर्ता}]:</value>
+    <value>फ़ुटनोट मार्कर नहीं मिला [^{identifier}]:</value>
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
@@ -586,7 +586,7 @@
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
-    <value>जलपरी</value>
+    <value>Mermaid</value>
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
@@ -702,7 +702,7 @@
     <comment>文件/在新窗口中打开</comment>
   </data>
   <data name="OpenRecent" xml:space="preserve">
-    <value>हाल ही में खोलें</value>
+    <value>हाल ही का खोलें</value>
     <comment>文件/打开最近</comment>
   </data>
   <data name="OpenSourceSoftware" xml:space="preserve">
@@ -710,7 +710,7 @@
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
-    <value>आदेशित सूची</value>
+    <value>क्रमांकित सूची</value>
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
@@ -782,11 +782,11 @@
     <comment>插入表格/行数</comment>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>रक्षा कर</value>
+    <value>सहेजें</value>
     <comment>文件/保存</comment>
   </data>
   <data name="SaveAs" xml:space="preserve">
-    <value>के रूप में सहेजें</value>
+    <value>इस रूप में सहेजें</value>
     <comment>文件/另存为</comment>
   </data>
   <data name="Saved" xml:space="preserve">
@@ -906,7 +906,7 @@
     <comment>使用系统设置</comment>
   </data>
   <data name="VegaChart" xml:space="preserve">
-    <value>वेगा चार्ट</value>
+    <value>Vega चार्ट</value>
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
@@ -938,7 +938,7 @@
     <comment>词(复数)</comment>
   </data>
   <data name="YAMLFrontMatter" xml:space="preserve">
-    <value>वाईएएमएल फ्रंट मामला</value>
+    <value>YAML फ्रंट मैटर</value>
     <comment>YAML Front Matter</comment>
   </data>
   <data name="Zoom" xml:space="preserve">

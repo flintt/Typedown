@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>প্ৰয়োগৰ বিষয়ে</value>
+    <value>এপ্লিকেচনৰ বিষয়ে</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>এজন ৱাইএছআইৱাইজি মাৰ্কডাউন সম্পাদক</value>
+    <value>এজন WYSIWYG Markdown সম্পাদক</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>স্বয়ং সম্পূৰ্ণ মিলা মাৰ্কডাউন টেগ</value>
+    <value>মিলা Markdown টেগ স্বয়ংক্ৰিয়ভাৱে সম্পূৰ্ণ কৰক</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>স্বয়ং সম্পূৰ্ণ মাৰ্কডাউন টেগসমূহ</value>
+    <value>Markdown টেগসমূহ স্বয়ংক্ৰিয়ভাৱে সম্পূৰ্ণ কৰক</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>আন্ধাৰ</value>
+    <value>গাঢ়</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -686,7 +686,7 @@
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
-    <value>খিৰিকী</value>
+    <value>উইন্ডো</value>
     <comment>视图/窗口</comment>
   </data>
   <data name="Editor.FontFamily.Placeholder" xml:space="preserve">

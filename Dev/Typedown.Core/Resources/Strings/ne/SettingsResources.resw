@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>एक डब्ल्यूवाईएसआईडब्ल्यूवाईजी मार्कडाउन संपादक</value>
+    <value>एक WYSIWYG Markdown सम्पादक</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>स्वत: मिल्दो मार्कडाउन ट्याग पूरा गर्नुहोस्</value>
+    <value>मिल्दो Markdown ट्याग स्वत: पूरा गर्नुहोस्</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>पूर्ण मार्कडाउन ट्याग स्वत: गर्नुहोस्</value>
+    <value>Markdown ट्यागहरू स्वत: पूरा गर्नुहोस्</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -218,7 +218,7 @@
     <comment>编辑器/自动检测语言</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Title" xml:space="preserve">
-    <value>भाषा[सम्पादन गर्ने]</value>
+    <value>भाषा</value>
     <comment>编辑器/语言</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Title" xml:space="preserve">
@@ -302,7 +302,7 @@
     <comment>导出/上</comment>
   </data>
   <data name="Export.PDFConfigModel.Orientation.Text" xml:space="preserve">
-    <value>निर्देशन[सम्पादन गर्ने]</value>
+    <value>अभिमुखीकरण</value>
     <comment>导出/方向</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Height" xml:space="preserve">
@@ -394,7 +394,7 @@
     <comment>通用/应用显示的语言</comment>
   </data>
   <data name="General.Language.Title" xml:space="preserve">
-    <value>भाषा[सम्पादन गर्ने]</value>
+    <value>भाषा</value>
     <comment>通用/语言</comment>
   </data>
   <data name="General.RestoreDefault.Description" xml:space="preserve">
@@ -422,7 +422,7 @@
     <comment>通用/新建文件</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.OpenLast" xml:space="preserve">
-    <value>अन्तिम बन्द गरिएको फाइल पुनस्र्थापना गर्नुहोस्</value>
+    <value>अन्तिम बन्द गरिएको फाइल पुनर्स्थापना गर्नुहोस्</value>
     <comment>通用/打开上次使用的文件</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenFolder" xml:space="preserve">
@@ -438,7 +438,7 @@
     <comment>通用/启动操作</comment>
   </data>
   <data name="General.Title" xml:space="preserve">
-    <value>जनरल</value>
+    <value>सामान्य</value>
     <comment>通用/常规</comment>
   </data>
   <data name="Image.InsertActions.CopyToPath" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>प्रकाश</value>
+    <value>हल्का</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -658,7 +658,7 @@
     <comment>视图/显示状态栏</comment>
   </data>
   <data name="View.Title" xml:space="preserve">
-    <value>उपस्थिति[सम्पादन गर्ने]</value>
+    <value>रूप</value>
     <comment>视图/外观</comment>
   </data>
   <data name="View.Topmost.Description" xml:space="preserve">

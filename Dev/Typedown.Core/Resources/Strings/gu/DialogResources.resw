@@ -126,7 +126,7 @@
     <comment>未保存对话框/是否要保存更改？</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>રદ્દ</value>
+    <value>રદ કરો</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="Confirm" xml:space="preserve">
@@ -146,7 +146,7 @@
     <comment>恢复文件对话框/删除</comment>
   </data>
   <data name="Don'tSave" xml:space="preserve">
-    <value>સંગ્રહ કરો નહિં</value>
+    <value>સાચવો નહીં</value>
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -190,7 +190,7 @@
     <comment>打开文件对话框/读取失败</comment>
   </data>
   <data name="Recover" xml:space="preserve">
-    <value>પુન:સંગ્રહ કરો</value>
+    <value>પુનઃસ્થાપિત કરો</value>
     <comment>恢复文件对话框/恢复</comment>
   </data>
   <data name="RecoverContent" xml:space="preserve">
@@ -198,7 +198,7 @@
     <comment>恢复文件对话框/您尚未保存此文件</comment>
   </data>
   <data name="RecoverTitle" xml:space="preserve">
-    <value>શું તમે ફાઈલ પુનઃસંગ્રહવા માંગો છો?</value>
+    <value>શું તમે ફાઈલ પુનઃસ્થાપિત કરવા માંગો છો?</value>
     <comment>恢复文件对话框/是否要恢复文件？</comment>
   </data>
   <data name="ResizeTableTitle" xml:space="preserve">
@@ -206,11 +206,11 @@
     <comment>表格对话框/调整表格</comment>
   </data>
   <data name="RestoreSettingsContent" xml:space="preserve">
-    <value>કાર્યક્રમને મૂળભૂત સુયોજનો પુનઃસંગ્રહવા માટે બરાબર</value>
+    <value>કાર્યક્રમના મૂળભૂત સુયોજનો પુનઃસ્થાપિત કરવા માટે બરાબર</value>
     <comment>确定恢复应用默认设置？</comment>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>સંગ્રહો</value>
+    <value>સાચવો</value>
     <comment>文件保存对话框/保存</comment>
   </data>
   <data name="SaveErrorTitle" xml:space="preserve">

@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>WYSIWYG ಮಾರ್ಕ್ ಡೌನ್ ಸಂಪಾದಕ</value>
+    <value>WYSIWYG Markdown ಸಂಪಾದಕ</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>ಮ್ಯಾಚಿಂಗ್ ಮಾರ್ಕ್ ಡೌನ್ ಟ್ಯಾಗ್ ಅನ್ನು ಸ್ವಯಂ ಪೂರ್ಣಗೊಳಿಸಿ</value>
+    <value>ಹೊಂದಾಣಿಕೆಯ Markdown ಟ್ಯಾಗ್ ಅನ್ನು ಸ್ವಯಂ ಪೂರ್ಣಗೊಳಿಸಿ</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>ಮಾರ್ಕ್ ಡೌನ್ ಟ್ಯಾಗ್ ಗಳನ್ನು ಸ್ವಯಂ ಪೂರ್ಣಗೊಳಿಸಿ</value>
+    <value>Markdown ಟ್ಯಾಗ್‌ಗಳನ್ನು ಸ್ವಯಂ ಪೂರ್ಣಗೊಳಿಸಿ</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>ಗ್ರಾಹಕೀಯ</value>
+    <value>ಕಸ್ಟಮ್</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>ಬೆಳಕು</value>
+    <value>ತಿಳಿ</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -686,7 +686,7 @@
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
-    <value>ಕಿಟಕಿ</value>
+    <value>ವಿಂಡೋ</value>
     <comment>视图/窗口</comment>
   </data>
   <data name="Editor.FontFamily.Placeholder" xml:space="preserve">

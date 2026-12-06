@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>કાર્યક્રમ વિશે</value>
+    <value>એપ્લિકેશન વિશે</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>WYSIWYG માર્કડાઉન સંપાદક</value>
+    <value>WYSIWYG Markdown સંપાદક</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>આપમેળે બંધબેસતા માર્કડાઉન ટેગને સમાપ્ત કરો</value>
+    <value>આપમેળે બંધબેસતા Markdown ટેગને સમાપ્ત કરો</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>આપોઆપ માર્કડાઉન ટેગો ને પૂર્ણ કરો</value>
+    <value>આપોઆપ Markdown ટેગો ને પૂર્ણ કરો</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -346,11 +346,11 @@
     <comment>通用/打开后应用会在文件发生修改时自动保存</comment>
   </data>
   <data name="General.AutoSave.Title" xml:space="preserve">
-    <value>આપમેળે સંગ્રહો</value>
+    <value>આપમેળે સાચવો</value>
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>રિવાજ</value>
+    <value>કસ્ટમ</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -398,7 +398,7 @@
     <comment>通用/语言</comment>
   </data>
   <data name="General.RestoreDefault.Description" xml:space="preserve">
-    <value>કાર્યક્રમ મૂળભૂત સુયોજનોને પુન:સંગ્રહો</value>
+    <value>એપ્લિકેશનના મૂળભૂત સુયોજનો પુનઃસ્થાપિત કરો</value>
     <comment>通用/还原应用默认设置</comment>
   </data>
   <data name="General.RestoreDefault.Title" xml:space="preserve">
@@ -422,7 +422,7 @@
     <comment>通用/新建文件</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.OpenLast" xml:space="preserve">
-    <value>છેલ્લી બંધ થયેલ ફાઇલને પુન:સંગ્રહો</value>
+    <value>છેલ્લી બંધ થયેલ ફાઇલ પુનઃસ્થાપિત કરો</value>
     <comment>通用/打开上次使用的文件</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenFolder" xml:space="preserve">
@@ -430,7 +430,7 @@
     <comment>通用/打开指定文件夹</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenLast" xml:space="preserve">
-    <value>છેલ્લે બંધ થયેલ ફોલ્ડરને પુન:સંગ્રહો</value>
+    <value>છેલ્લે બંધ થયેલ ફોલ્ડર પુનઃસ્થાપિત કરો</value>
     <comment>通用/打开上次使用的文件夹</comment>
   </data>
   <data name="General.StartupAction.Title" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>દીપ</value>
+    <value>આછો</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">

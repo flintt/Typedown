@@ -146,11 +146,11 @@
     <comment>恢复文件对话框/删除</comment>
   </data>
   <data name="Don'tSave" xml:space="preserve">
-    <value>बचत मत करो</value>
+    <value>न सहेजें</value>
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>भूल</value>
+    <value>त्रुटि</value>
     <comment>对话框/错误</comment>
   </data>
   <data name="ExportErrorTitle" xml:space="preserve">
@@ -308,7 +308,7 @@
     <value>इस दस्तावेज़ में कोई स्थानीय छवि नहीं है।</value>
   </data>
   <data name="UploadImages.NoConfig" xml:space="preserve">
-    <value>कोई अपलोड कॉन्फ़िगरेशन चुना नहीं गया है। सेटिंग्स &gt; प्रतिबिंब &gt; इससे अपलोड करें में एक चुनें।</value>
+    <value>कोई अपलोड कॉन्फ़िगरेशन चुना नहीं गया है। सेटिंग्स &gt; छवि &gt; इससे अपलोड करें में एक चुनें।</value>
   </data>
   <data name="UploadImages.OpenSettings" xml:space="preserve">
     <value>सेटिंग्स खोलें</value>

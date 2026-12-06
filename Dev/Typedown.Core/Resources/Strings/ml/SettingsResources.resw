@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>ഓട്ടോ കംപ്ലീറ്റ് മാച്ചിംഗ് മാർക്ക്ഡൗൺ ടാഗ്</value>
+    <value>പൊരുത്തപ്പെടുന്ന Markdown ടാഗ് സ്വയം പൂർത്തിയാക്കുക</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>ഓട്ടോ സമ്പൂർണ്ണ മാർക്ക്ഡൗൺ ടാഗുകൾ</value>
+    <value>Markdown ടാഗുകൾ സ്വയം പൂർത്തിയാക്കുക</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>അന്ധകാരം</value>
+    <value>ഇരുണ്ട</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,11 +546,11 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>വെളിച്ചം</value>
+    <value>ഇളം</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
-    <value>ആപ്പ് പ്രമേയം</value>
+    <value>ആപ്പ് തീം</value>
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
