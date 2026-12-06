@@ -361,9 +361,15 @@ namespace Typedown.Mobile
 
         // ------------------------------------------------------------------------------------------- the clean-up
 
-        // A clean-up running now, and the loop that repeats it every 30 minutes while objects wait (one each per process).
+        // A clean-up running now, and the loop that repeats it while objects wait (one each per process): every 30 minutes,
+        // longer while nothing changes (CleanupBackoff: up to 6 h); a send or the dialog brings it back to 30 minutes and
+        // wakes the loop (cleanupWake).
         private static int cleaning, cleanupLoop;
-        private static readonly TimeSpan CleanupEvery = TimeSpan.FromMinutes(30), CleanupAfterStart = TimeSpan.FromMinutes(1);
+        private static readonly TimeSpan CleanupAfterStart = TimeSpan.FromMinutes(1);
+        private const string CleanupLoopWhy = "while objects wait";
+        private static TimeSpan cleanupWait = CleanupBackoff.First;
+        private static string cleanupSeen;
+        private static TaskCompletionSource cleanupWake = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
         /// <summary>
         /// Own storage's clean-up (protocol §6.5), on the thread pool: after a send, when the Phone reading dialog opens,
@@ -388,7 +394,14 @@ namespace Typedown.Mobile
                 var phones = devices.Where(d => d.Kind == "phone").Select(d => d.Device).Concat(unreadable).Where(d => d != inbox.PcDevice).ToHashSet();
                 var r = await store.Cleanup(phones, DateTimeOffset.UtcNow, activeSlots.Keys.ToList());
                 if (r.NotOurs) { Log.Debug($"phone reading: own storage clean-up ({why}): the folder holds another inbox now, left alone"); return false; }
-                Log.Debug($"phone reading: own storage cleaned up ({why}: {r.Objects} read or expired, {r.Partial} half written, {r.Acks} acks, {r.Slots} slots; {r.Left} waiting)");
+                // The loop's own round that saw what the one before saw waits longer next time; anything else - a send,
+                // the dialog, something removed or new - brings it back to 30 minutes, and wakes a loop that waits longer.
+                var changed = why != CleanupLoopWhy || CleanupBackoff.Changed(r, cleanupSeen);
+                var before = cleanupWait;
+                cleanupWait = CleanupBackoff.Next(cleanupWait, changed);
+                cleanupSeen = r.Seen;
+                Log.Debug($"phone reading: own storage cleaned up ({why}: {r.Objects} read or expired, {r.Partial} half written, {r.Acks} acks, {r.Slots} slots; {r.Left} waiting{(r.Left > 0 ? $", next in {cleanupWait.TotalMinutes:0} min" : "")})");
+                if (cleanupWait < before) Interlocked.Exchange(ref cleanupWake, new(TaskCreationOptions.RunContinuationsAsynchronously)).TrySetResult();
                 if (r.Left > 0) StartCleanupLoop(TimeSpan.Zero);
                 return r.Left > 0;
             }
@@ -407,7 +420,8 @@ namespace Typedown.Mobile
             {
                 try
                 {
-                    await Task.Delay(first == TimeSpan.Zero ? CleanupEvery : first);
+                    if (first != TimeSpan.Zero) await Task.Delay(first);
+                    else await CleanupPauseAsync();
                     while (true)
                     {
                         if (!OwnStorageState()) return;
@@ -415,13 +429,23 @@ namespace Typedown.Mobile
                         try { inbox = await EnsureInboxAsync(); }
                         catch (Exception ex) { Log.WriteLocal("PhoneReading", "the clean-up's inbox: " + ex.Message); return; }
                         Volatile.Write(ref cleanupLoop, 1);
-                        var more = await CleanUpOwnAsync(inbox, "every 30 minutes");
+                        var more = await CleanUpOwnAsync(inbox, CleanupLoopWhy);
                         if (!more) return;
-                        await Task.Delay(CleanupEvery);
+                        await CleanupPauseAsync();
                     }
                 }
                 finally { Volatile.Write(ref cleanupLoop, 0); }
             });
+        }
+
+        /// <summary>The loop's wait (cleanupWait), started again from its beginning when a round shortens it.</summary>
+        private static async Task CleanupPauseAsync()
+        {
+            while (true)
+            {
+                var wake = Volatile.Read(ref cleanupWake).Task;
+                if (await Task.WhenAny(Task.Delay(cleanupWait), wake) != wake) return;
+            }
         }
 
         private static string ExplainStorage(StorageException e) => CloudStorageEditor.Explain(e);

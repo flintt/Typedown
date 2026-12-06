@@ -11,7 +11,39 @@ public sealed record StorageDevice(string Device, string Kind, string Name, stri
 
 /// <summary>What one clean-up removed (protocol §6.5); <paramref name="Left"/> objects still waiting (for a phone, or
 /// their expiry); <paramref name="NotOurs"/>: the folder holds another inbox now, nothing was touched.</summary>
-public sealed record CleanupResult(int Objects, int Partial, int Acks, int Slots, int Left = 0, bool NotOurs = false);
+/// <param name="Seen">What the round found (the objects, their acks, the devices), as one string: the same in two
+/// rounds - nothing changed between them (CleanupBackoff).</param>
+public sealed record CleanupResult(int Objects, int Partial, int Acks, int Slots, int Left = 0, bool NotOurs = false, string Seen = "")
+{
+    /// <summary>The round deleted something (an object, a half-written one, an ack, a pairing slot).</summary>
+    public bool Removed => Objects + Partial + Acks + Slots > 0;
+}
+
+/// <summary>
+/// How long the PC waits before the next clean-up round while objects wait on own storage (network measurement,
+/// 2026-12-06: a round is five requests or more, every 30 minutes for as long as a phone does not read): 30 minutes,
+/// then - each round that found the same as the one before and removed nothing - 1 h, 2 h, 4 h, 6 h at most. Back to
+/// 30 minutes after a send, when the dialog opens, or a round that removed something or saw anything new (an ack, a
+/// phone). Expired objects still go, at the round after their expiry.
+/// </summary>
+public static class CleanupBackoff
+{
+    public static readonly TimeSpan First = TimeSpan.FromMinutes(30);
+    static readonly TimeSpan[] Steps = { First, TimeSpan.FromHours(1), TimeSpan.FromHours(2), TimeSpan.FromHours(4), TimeSpan.FromHours(6) };
+
+    /// <summary>The wait after a round: [current] the wait before it; [changed] it removed something or saw something
+    /// new (or it was not the loop's own round: a send, the dialog).</summary>
+    public static TimeSpan Next(TimeSpan current, bool changed)
+    {
+        if (changed) return First;
+        foreach (var step in Steps)
+            if (step > current) return step;
+        return Steps[^1];
+    }
+
+    /// <summary>Whether a round saw anything other than the one before (null: no round before).</summary>
+    public static bool Changed(CleanupResult round, string? before) => round.Removed || before == null || round.Seen != before;
+}
 
 /// <summary>
 /// An inbox in a folder of the user's WebDAV or S3 (protocol §6): the relay's operations as PhoneReading uses them -
@@ -263,6 +295,7 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
         var entries = await Storage.List("objects/", ct);
         var markers = new HashSet<string>();
         var markerEntries = new Dictionary<string, StorageEntry>();
+        var deleted = new HashSet<string>();
         var contents = new Dictionary<string, StorageEntry>();
         foreach (var e in entries)
         {
@@ -298,6 +331,7 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
                 objects++;
                 acks.Remove(id);
                 contents.Remove(id);
+                deleted.Add(id);
             }
         }
         var gone = new HashSet<string>();
@@ -324,7 +358,11 @@ public sealed partial class StorageInbox(StorageClient storage, string inbox)
             if ((newest == null || now - newest > SlotAge) && await Try(async () => { await Storage.DeleteFolder($"pair/{slot.Name}/", ct); return true; }))
                 slots++;
         }
-        return new CleanupResult(objects, partial, ackCount, slots, markers.Count - objects);
+        // What this round saw (CleanupBackoff): the objects left, their acks and the devices.
+        var seen = string.Join(";", markers.Except(deleted).Order(StringComparer.Ordinal)) + "|"
+            + string.Join(";", acks.SelectMany(a => a.Value.Select(d => a.Key + "." + d)).Order(StringComparer.Ordinal)) + "|"
+            + string.Join(";", devices.Order(StringComparer.Ordinal));
+        return new CleanupResult(objects, partial, ackCount, slots, markers.Count - objects, Seen: seen);
     }
 
     static JsonObject? TryParse(byte[] raw)

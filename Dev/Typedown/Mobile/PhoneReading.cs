@@ -1261,6 +1261,7 @@ namespace Typedown.Mobile
             var previousSha = Str(known?["sha"]);
             var previousObject = Str(known?["object"]);
             var previousTo = (known?["to"] as JsonArray)?.Select(Str).Where(d => d != null).ToList();
+            var previousExpires = Str(known?["expires"]);
             // The document's id and this version written down BEFORE anything is uploaded: a send that fails after its upload
             // (a 503 listing the devices, the app closed) must not reuse the number for other content next time (the
             // own-storage simulation's B2; a phone takes a version it has seen for a duplicate). The object and the list
@@ -1303,6 +1304,7 @@ namespace Typedown.Mobile
             var (blob, shrunk) = await Fit(limits);
             // The chosen phones the relay said were no longer in the inbox (dropped, the rest sent to).
             var dropped = new List<string>();
+            string sentExpires = null;
             if (inbox.Own != null)
             {
                 if (!await UploadOwnAsync(app, inbox, objectId, blob, previousObject, previousTo, chosen)) return false;
@@ -1341,9 +1343,15 @@ namespace Typedown.Mobile
                 // §4.6: not when it went to a phone this one does not).
                 if (previousObject != null && previousObject != objectId && Recipients.Replaces(previousTo, chosen))
                 {
-                    try { await relay.DeleteObject(inbox.Id, inbox.Token, previousObject); }
-                    catch (Exception ex) { Log.WriteLocal("PhoneReading", "the previous version: " + ex.Message); }
+                    // Not asked for when it is known gone (past its expiry: the relay has deleted it).
+                    if (!Recipients.PreviousMayRemain(previousExpires, DateTimeOffset.UtcNow)) Log.Debug("phone reading: the previous version expired: not deleted again");
+                    else
+                    {
+                        try { await relay.DeleteObject(inbox.Id, inbox.Token, previousObject); }
+                        catch (Exception ex) { Log.WriteLocal("PhoneReading", "the previous version: " + ex.Message); }
+                    }
                 }
+                sentExpires = Str(marker["expires"]);
             }
             var sha = Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(source)));
             if (docKey != null)
@@ -1352,6 +1360,8 @@ namespace Typedown.Mobile
                 {
                     if (state["docs"] is not JsonObject docs) state["docs"] = docs = new JsonObject();
                     docs[docKey] = new JsonObject { ["doc"] = doc, ["version"] = version, ["sha"] = sha, ["object"] = objectId };
+                    // The relay's: when it deletes this version by itself (Recipients.PreviousMayRemain).
+                    if (sentExpires != null) docs[docKey]["expires"] = sentExpires;
                     if (chosen is { Count: > 0 }) docs[docKey]["to"] = new JsonArray(chosen.Select(d => (JsonNode)d).ToArray());
                 }, "the document's version");
             }
@@ -1360,6 +1370,7 @@ namespace Typedown.Mobile
                 known["version"] = version;
                 known["sha"] = sha;
                 known["object"] = objectId;
+                known["expires"] = sentExpires;
                 known["to"] = chosen is { Count: > 0 } ? new JsonArray(chosen.Select(d => (JsonNode)d).ToArray()) : null;
             }
             Log.Debug($"phone reading: sent {doc} v{version}, {blob.Length} bytes, {pictures} pictures, {shrunk} made smaller, {skipped} left out{(chosen is { Count: > 0 } ? $", to {chosen.Count} chosen phone(s)" : "")}");

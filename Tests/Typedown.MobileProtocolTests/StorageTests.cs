@@ -156,6 +156,48 @@ public class StorageTests
     }
 
     [TestMethod]
+    public async Task CleanupWaitsLongerWhileNothingChanges()
+    {
+        // Network measurement, 2026-12-06 (P6b): a document one phone does not take kept the PC cleaning up every
+        // 30 minutes. A round that sees what the one before saw waits longer: 30 min, 1 h, 2 h, 4 h, 6 h at most.
+        var f = await NewInbox();
+        var a = await f.AddPhone("A");
+        var b = await f.AddPhone("B");
+        var id = await f.Send("for both");
+        var first = await f.Inbox.Cleanup(await f.Phones(), f.Storage.Now);
+        Assert.AreEqual(1, first.Left);
+        Assert.IsTrue(CleanupBackoff.Changed(first, null), "the first round: nothing before it");
+        var same = await f.Inbox.Cleanup(await f.Phones(), f.Storage.Now);
+        Assert.IsFalse(CleanupBackoff.Changed(same, first.Seen), "nothing changed");
+        var wait = CleanupBackoff.First;
+        var waits = new List<double>();
+        for (var i = 0; i < 6; i++) waits.Add((wait = CleanupBackoff.Next(wait, false)).TotalHours);
+        CollectionAssert.AreEqual(new[] { 1.0, 2, 4, 6, 6, 6 }, waits);
+        Assert.AreEqual(CleanupBackoff.First, CleanupBackoff.Next(TimeSpan.FromHours(6), true), "a change: 30 minutes again");
+
+        // A's ack (the object still waits for B): new - back to 30 minutes.
+        await f.Inbox.Ack(id, a, f.Storage.Now);
+        var acked = await f.Inbox.Cleanup(await f.Phones(), f.Storage.Now);
+        Assert.AreEqual(0, acked.Objects);
+        Assert.IsTrue(CleanupBackoff.Changed(acked, same.Seen), "a new ack");
+        // A phone more: new.
+        await f.AddPhone("C");
+        var phone = await f.Inbox.Cleanup(await f.Phones(), f.Storage.Now);
+        Assert.IsTrue(CleanupBackoff.Changed(phone, acked.Seen), "a new phone");
+        // A send: new.
+        await f.Send("another");
+        var sent = await f.Inbox.Cleanup(await f.Phones(), f.Storage.Now);
+        Assert.IsTrue(CleanupBackoff.Changed(sent, phone.Seen), "a new object");
+        // Expiry still applies: past it the object goes, which is a change too.
+        var late = await f.Inbox.Cleanup(await f.Phones(), f.Storage.Now + TimeSpan.FromDays(40));
+        Assert.AreEqual(2, late.Objects, "expired: deleted, however long the wait");
+        Assert.IsTrue(late.Removed && CleanupBackoff.Changed(late, sent.Seen));
+        var after = await f.Inbox.Cleanup(await f.Phones(), f.Storage.Now + TimeSpan.FromDays(40));
+        Assert.IsFalse(CleanupBackoff.Changed(after, late.Seen), "the round after a removal sees what it left: unchanged");
+        _ = b;
+    }
+
+    [TestMethod]
     public async Task RecordsReadAgainOnlyWhenTheyChange()
     {
         var f = await NewInbox();

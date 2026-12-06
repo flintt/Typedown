@@ -169,6 +169,17 @@ public static class Recipients
         if (previousTo is not { Count: > 0 }) return false;
         return previousTo.All(newTo.Contains);
     }
+
+    /// <summary>
+    /// Whether the previous version may still be on the relay, so a new version that replaces it deletes it (network
+    /// measurement, 2026-12-06: a DELETE each time a document is sent again). Known gone: past the expiry its upload's
+    /// marker gave ([expires], RFC 3339) - the relay has deleted it. Anything else (no expiry noted, one that does not
+    /// parse, not yet past) - may be there: deleted, correctness first (the relay answers no PC request with which
+    /// objects the phones have acknowledged).
+    /// </summary>
+    public static bool PreviousMayRemain(string? expires, DateTimeOffset now) =>
+        !(DateTimeOffset.TryParse(expires, System.Globalization.CultureInfo.InvariantCulture,
+            System.Globalization.DateTimeStyles.AssumeUniversal, out var until) && until < now);
 }
 
 /// <summary>Batch acknowledgement on the relay (§9.1): POST …/acks {"ids":[…]}, 1 to <see cref="Max"/> ids.</summary>

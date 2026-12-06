@@ -124,6 +124,14 @@ public class Revision2Tests
         Assert.AreEqual((bool)rep["superset"]!, Recipients.Replaces([phones[0]], to));
         Assert.AreEqual((bool)rep["other phone"]!, Recipients.Replaces([phones[0]], [phones[1]]));
 
+        // The previous version's DELETE (network measurement, 2026-12-06): skipped only when it is known gone - past
+        // the expiry its upload gave; unknown (none noted, unreadable) or not yet past: deleted.
+        var now = DateTimeOffset.Parse("2026-12-06T12:00:00Z");
+        Assert.IsFalse(Recipients.PreviousMayRemain("2026-12-06T11:59:59Z", now), "expired: the relay deleted it");
+        Assert.IsTrue(Recipients.PreviousMayRemain("2026-12-13T12:00:00Z", now), "not yet expired");
+        Assert.IsTrue(Recipients.PreviousMayRemain(null, now), "not known (a state from before)");
+        Assert.IsTrue(Recipients.PreviousMayRemain("soon", now), "unreadable");
+
         // Refused: a bad id, more than 8.
         Assert.ThrowsException<ProtocolRejectedException>(() => Recipients.ParseHeader("abc," + to[0]));
         Assert.ThrowsException<ProtocolRejectedException>(() => Recipients.Normalize(Enumerable.Range(0, 9).Select(i => Ids.ToText(SHA256.HashData([(byte)i])[..16]))));
