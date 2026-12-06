@@ -54,9 +54,9 @@ Le menu **Aide** : **Guide de l'utilisateur** (ce guide), **Raccourcis** (la pag
 | Mode | Comment l’activer | À quoi il sert |
 |---|---|---|
 | Édition visuelle | Par défaut | WYSIWYG : vous écrivez directement sur la page mise en forme |
-| Mode code source | Afficher → Mode code source, Ctrl+/ | Modifier le Markdown brut |
-| Mode lecture | Afficher → Mode lecture, Ctrl+Shift+R | Lecture seule, pour que rien ne change par accident ; vous pouvez toujours sélectionner et copier |
-| Mode Focus / Mode machine à écrire | F8 / F9 | Le mode Focus estompe les autres paragraphes ; le mode machine à écrire garde la ligne en cours au milieu de l’écran |
+| Mode code source | Affichage → Mode code source, Ctrl+/ | Modifier le Markdown brut |
+| Mode lecture | Affichage → Mode lecture, Ctrl+Shift+R | Lecture seule, pour que rien ne change par accident ; vous pouvez toujours sélectionner et copier |
+| Mode focus / Mode machine à écrire | F8 / F9 | Le mode focus estompe les autres paragraphes ; le mode machine à écrire garde la ligne en cours au milieu de l’écran |
 
 Dans les fichiers texte brut (`.txt`, `.text`, `.log`, et les fichiers de configuration et de données : `.ini`, `.cfg`, `.conf`, `.json`, `.toml`, `.yaml`, `.yml`, `.xml`, `.csv`, `.tsv`), aucun Markdown n’est interprété : en édition visuelle, ils sont présentés comme de la prose (sans numéros de ligne), en mode code source comme du code (avec numéros de ligne), sans `#` ni `*` mis en évidence dans l’un ou l’autre, et vous passez de l’un à l’autre comme d’habitude ; ils sont enregistrés exactement tels qu’ils étaient, à part ce que vous modifiez. Une partie délimitée par ` ```md ` ou ` ```markdown ` est rendue en Markdown en édition visuelle, ses lignes réapparaissant quand le curseur y entre ; pour y mettre un bloc de code, délimitez la partie avec une clôture plus longue (` ````md `) ou des tildes (`~~~md`).
 
@@ -87,7 +87,7 @@ Pendant l’édition, le menu contextuel propose aussi **Copier en Markdown** (C
 
 **Copier les diagrammes, les formules et les tableaux** : survolez un diagramme, un bloc mathématique ou un tableau, et un bouton de copie apparaît en haut à droite. Un diagramme est copié comme une image : une image dans Word, et de nouveau son Markdown quand il est recollé ici. Une formule collée dans Word est une équation que vous pouvez continuer à modifier ; un tableau collé dans Word ou dans un autre éditeur de texte enrichi est un tableau. Un clic droit sur un tableau propose aussi **Copier le tableau** (pas en mode code source).
 
-**La barre d’état** (en bas de la fenêtre ; Afficher → Barre d'état l’active et la désactive) :
+**La barre d’état** (en bas de la fenêtre ; Affichage → Barre d'état l’active et la désactive) :
 
 - **Bouton de mode** : son icône indique le mode en cours (visuel, code source, lecture) ; un clic liste les modes. L’œil à côté passe en mode lecture en un clic, et l’étiquette « Mode lecture » vous ramène au mode d’où vous veniez (le mode code source si c’est là que vous étiez)
 - **Titre en cours** : le titre sous lequel se trouve le curseur ; un clic ouvre le plan
@@ -172,7 +172,7 @@ Les diagrammes Mermaid sont dessinés par Pele : beaucoup plus vite (environ une
 | Coller une capture d’écran | Une image dans le presse-papiers (d’un outil de capture, de la commande « Copier l’image » d’un navigateur, etc.) : appuyez sur Ctrl+V |
 | Coller un fichier image | Copiez le fichier image dans l’Explorateur de fichiers, puis appuyez sur Ctrl+V |
 | La faire glisser | Faites glisser des fichiers image dans la fenêtre ; faites-en glisser plusieurs à la fois et chacun reçoit son propre paragraphe, dans l’ordre, et une seule annulation les retire tous |
-| Menu | Format → Image (Ctrl+Shift+I) ; dans la boîte de dialogue « Modifier l'image », tapez un chemin ou cliquez sur « Naviguer... » (vous pouvez choisir plusieurs fichiers) |
+| Menu | Format → Image (Ctrl+Shift+I) ; dans la boîte de dialogue « Modifier l'image », tapez un chemin ou cliquez sur « Parcourir... » (vous pouvez choisir plusieurs fichiers) |
 | À la main | Tapez `![说明文字](路径)` |
 
 Formats d’image pris en charge : `.png .jpg .jpeg .gif .svg .webp .jfif`.
@@ -181,15 +181,15 @@ Formats d’image pris en charge : `.png .jpg .jpeg .gif .svg .webp .jfif`.
 
 Ouvrez **Paramètres → Image → Action d'insertion d'image**. Les images se répartissent en trois catégories, et vous choisissez une action distincte pour chacune :
 
-- **Presse-papiers Image** : les captures d’écran et autres ; pas les fichiers image copiés ni les images web
-- **Image Locale** : les fichiers image de votre ordinateur (collés, glissés ou choisis dans une boîte de dialogue)
-- **Image Web** : les adresses d’images commençant par `http(s)://`
+- **Image du presse-papiers** : les captures d’écran et autres ; pas les fichiers image copiés ni les images web
+- **Image locale** : les fichiers image de votre ordinateur (collés, glissés ou choisis dans une boîte de dialogue)
+- **Image web** : les adresses d’images commençant par `http(s)://`
 
-| Action | Presse-papiers Image | Image Locale | Image Web |
+| Action | Image du presse-papiers | Image locale | Image web |
 |---|---|---|---|
-| **Aucune action** (par défaut) | Enregistrée en PNG dans le « Répertoire racine d'image par défaut » ; le document reçoit un chemin absolu (`file:///...`) | Le document pointe vers le fichier d’origine | Le document pointe vers l’adresse web |
+| **Aucune action** (par défaut) | Enregistrée en PNG dans le « Dossier racine des images par défaut » ; le document reçoit un chemin absolu (`file:///...`) | Le document pointe vers le fichier d’origine | Le document pointe vers l’adresse web |
 | **Copier vers le chemin** | Enregistrée en PNG dans le dossier que vous choisissez | Une copie va dans le dossier que vous choisissez | Téléchargée dans le dossier que vous choisissez |
-| **Télécharger une image** | Mise en ligne sur votre hébergeur d’images ; le document reçoit l’adresse web | Mise en ligne ; le document reçoit l’adresse web | Téléchargée, puis mise en ligne ; le document reçoit l’adresse web |
+| **Mettre l'image en ligne** | Mise en ligne sur votre hébergeur d’images ; le document reçoit l’adresse web | Mise en ligne ; le document reçoit l’adresse web | Téléchargée, puis mise en ligne ; le document reçoit l’adresse web |
 
 Quand vous choisissez « Copier vers le chemin », un champ de dossier apparaît en dessous ; la valeur par défaut est `./images`. Un chemin relatif est relatif **au dossier qui contient le document**. Vous pouvez utiliser ces variables :
 
@@ -212,8 +212,8 @@ Quand vous choisissez « Copier vers le chemin », un champ de dossier apparaît
 
 **Autres paramètres liés** (même page) :
 
-- **Répertoire racine d'image par défaut** : sert de base aux chemins relatifs tant que le document n’a pas encore été enregistré ; les images du presse-papiers y vont aussi quand leur action est « Aucune action ». La valeur par défaut est `Images\Typedown`.
-- **Donner la priorité à l'utilisation du chemin relatif** : quand l’action pour les images locales est « Aucune action », les chemins absolus sont réécrits relativement au document. Pratique quand les images et les documents se trouvent dans un même dossier que vous déplacez d’un bloc ou que vous gardez dans Git.
+- **Dossier racine des images par défaut** : sert de base aux chemins relatifs tant que le document n’a pas encore été enregistré ; les images du presse-papiers y vont aussi quand leur action est « Aucune action ». La valeur par défaut est `Images\Typedown`.
+- **Privilégier les chemins relatifs** : quand l’action pour les images locales est « Aucune action », les chemins absolus sont réécrits relativement au document. Pratique quand les images et les documents se trouvent dans un même dossier que vous déplacez d’un bloc ou que vous gardez dans Git.
 - **Ajouter "./" avant un chemin relatif** : ajoute `./` devant les chemins relatifs du paramètre précédent.
 
 > Les espaces d’un chemin sont écrites `%20` ; les caractères non ASCII, comme le chinois, sont conservés tels quels, par exemple `![](./images/我的%20截图.png)`.
@@ -222,13 +222,13 @@ Quand vous choisissez « Copier vers le chemin », un champ de dossier apparaît
 
 **Notes conservées localement ou dans un dossier synchronisé (OneDrive, Nutstore, etc.)** : les images voyagent avec le document.
 
-- Presse-papiers Image : Copier vers le chemin, `./${filename}.assets`
+- Image du presse-papiers : Copier vers le chemin, `./${filename}.assets`
 - Image Locale : Copier vers le chemin, `./${filename}.assets`
 - Image Web : Aucune action
 
 **Blog ou publication en ligne** : mettez toutes les images sur un hébergeur d’images (voir la section 5).
 
-- Choisissez « Télécharger une image » pour les trois catégories
+- Choisissez « Mettre l'image en ligne » pour les trois catégories
 - Ou écrivez avec la configuration ci-dessus et, avant de publier, utilisez **Fichier → Mettre en ligne les images locales** pour tout mettre en ligne d’un coup
 
 ### 4.4 Le menu contextuel d’une image
@@ -240,7 +240,7 @@ Clic droit sur une image → **Image** :
 | Enregistrer l'image sous... | Enregistre une copie ; le document reste tel quel |
 | Copier et mettre à jour le lien... | La copie à l’endroit de votre choix, **et le document pointe désormais vers le nouvel emplacement** |
 | Déplacer et mettre à jour le lien... | Comme ci-dessus, et supprime le fichier d’origine (images locales uniquement) |
-| Télécharger l'image | Choisissez une configuration de mise en ligne ; met en ligne cette image et remplace son adresse par l’adresse web |
+| Mettre l'image en ligne | Choisissez une configuration de mise en ligne ; met en ligne cette image et remplace son adresse par l’adresse web |
 | Ouvrir l'emplacement de l'image | Ouvre le dossier de l’image dans l’Explorateur de fichiers (images locales uniquement) |
 | Supprimer le fichier image... | Supprime le fichier image et retire l’image du document (images locales uniquement) |
 
@@ -254,15 +254,15 @@ Un clic sur une image affiche une barre d’outils flottante : Modifier, Inline 
 
 ### 5.1 Configuration en trois étapes
 
-1. **Paramètres → Image → Configuration de téléchargement d'image → Ajouter** : donnez-lui un nom et choisissez une méthode de mise en ligne
-2. Remplissez les paramètres sur la page de configuration, puis cliquez sur **Test de téléchargement → Sélectionner un fichier** et choisissez une image pour essayer. En cas de succès, l’adresse mise en ligne s’affiche. (Quand l’interrupteur « Activer » en haut de la page de configuration est désactivé, la configuration n’apparaît pas dans les menus de mise en ligne)
+1. **Paramètres → Image → Configurations de mise en ligne d'images → Ajouter** : donnez-lui un nom et choisissez une méthode de mise en ligne
+2. Remplissez les paramètres sur la page de configuration, puis cliquez sur **Tester la mise en ligne → Sélectionner un fichier** et choisissez une image pour essayer. En cas de succès, l’adresse mise en ligne s’affiche. (Quand l’interrupteur « Activer » en haut de la page de configuration est désactivé, la configuration n’apparaît pas dans les menus de mise en ligne)
 3. De retour dans **Paramètres → Image**, choisissez cette configuration sous **Mettre en ligne avec**
 
 Désormais :
 
-- Les images dont l’action d’insertion est « Télécharger une image » sont mises en ligne dès que vous les insérez
+- Les images dont l’action d’insertion est « Mettre l'image en ligne » sont mises en ligne dès que vous les insérez
 - **Fichier → Mettre en ligne les images locales** met en ligne d’un coup toutes les images locales du document en cours
-- Clic droit sur une image → Image → Télécharger l'image ne met en ligne que celle-ci
+- Clic droit sur une image → Image → Mettre l'image en ligne ne met en ligne que celle-ci
 
 Trois méthodes de mise en ligne sont disponibles aujourd’hui : **S3 / R2 / OSS / COS** (stockage objet compatible S3), **WebDAV** (un NAS, Nextcloud, etc.) et **PowerShell** (votre propre script, qui peut dialoguer avec n’importe quel hébergeur d’images). S3 et WebDAV peuvent utiliser un compte enregistré dans **Paramètres → Stockage cloud** : le même compte sert à la mise en ligne des images et à Envoyer au téléphone, et son mot de passe ou ses clés ne sont conservés que dans le coffre d’identifiants de Windows.
 
@@ -273,8 +273,8 @@ Pour le stockage objet doté d’une API S3 : Cloudflare R2, Amazon S3, Alibaba 
 **Stockage cloud**, en haut de la page de configuration, choisit le compte utilisé par cette mise en ligne :
 
 - Une connexion S3 enregistrée dans **Paramètres → Stockage cloud** : l’Endpoint, la Region, les clés d’accès et le réglage des adresses de type chemin sont ceux de la connexion ; la page ne demande que **Bucket**, **Dossier dans le bucket** et **URL publique**
-- « Les réglages propres à cet envoi (ci-dessous) » : remplissez tous les champs ci-dessous, comme avant
-- **Ajouter un stockage cloud…** ouvre **Paramètres → Stockage cloud** ; une fois un stockage ajouté, cliquez sur **Retour à l’envoi d’images** en haut de cette page, et la connexion ajoutée est sélectionnée
+- « Les paramètres propres à cette mise en ligne (ci-dessous) » : remplissez tous les champs ci-dessous, comme avant
+- **Ajouter un stockage cloud…** ouvre **Paramètres → Stockage cloud** ; une fois un stockage ajouté, cliquez sur **Retour à la mise en ligne d’images** en haut de cette page, et la connexion ajoutée est sélectionnée
 
 Au premier démarrage d’une version dotée du stockage cloud, chaque configuration de mise en ligne S3 entièrement remplie devient une connexion enregistrée (nommée comme la configuration, sa clé secrète conservée sur ce PC, chiffrée pour votre compte Windows) et l’utilise désormais ; ses propres champs sont conservés, si bien qu’en revenant à une version plus ancienne la mise en ligne fonctionne toujours. Quand le même compte est déjà enregistré, c’est celui-là qui est utilisé plutôt qu’un second. Une configuration dont l’Endpoint est une simple adresse `http://` sur Internet (ni https, ni réseau local) n’est pas convertie et garde ses propres champs.
 
@@ -330,7 +330,7 @@ Place les images sur une connexion WebDAV enregistrée dans **Paramètres → St
 
 | Champ | Description |
 |---|---|
-| Stockage cloud | Une connexion WebDAV enregistrée ; s’il n’y en a pas encore, cliquez sur **Ajouter un stockage cloud…**, ajoutez-en une, puis cliquez sur **Retour à l’envoi d’images** |
+| Stockage cloud | Une connexion WebDAV enregistrée ; s’il n’y en a pas encore, cliquez sur **Ajouter un stockage cloud…**, ajoutez-en une, puis cliquez sur **Retour à la mise en ligne d’images** |
 | Dossier des images | Le dossier sous l’adresse de la connexion, par exemple `images/${year}/${month}` ; mêmes variables qu’en 4.2 ; les dossiers manquants sont créés |
 | URL publique | **Obligatoire.** Une adresse où ces fichiers peuvent être lus sans connexion, par exemple `https://img.example.com/` |
 
@@ -358,7 +358,7 @@ function Upload-Image($FilePath)
 - Chaque image dispose de 60 secondes au maximum ; un dépassement compte comme un échec
 - Seule la dernière ligne non vide de la sortie est prise comme adresse ; tout ce qui est affiché avant est ignoré
 - Pour signaler une erreur, faites lever une exception au script (`throw "..."`) ; le message apparaît dans la boîte de dialogue d’erreur
-- Utilisez **Importer à partir du fichier / Enregistrer dans un fichier** pour gérer le script
+- Utilisez **Importer à partir d'un fichier / Enregistrer dans un fichier** pour gérer le script
 
 **Exemple 1 : PicGo en ligne de commande**
 
@@ -436,12 +436,12 @@ Quand vous utilisez **Partager sur HedgeDoc** pour un document qui contient des 
 
 ## 6. Thèmes
 
-Changez de thème dans **Afficher → Thème** : Clair, Sombre, Noir (OLED), ainsi que plusieurs palettes de couleurs intégrées (Sepia, Solarized Light, Solarized Dark, Nord, Dracula, Gruvbox Dark).
+Changez de thème dans **Affichage → Thème** : Clair, Sombre, Noir (OLED), ainsi que plusieurs palettes de couleurs intégrées (Sepia, Solarized Light, Solarized Dark, Nord, Dracula, Gruvbox Dark).
 
 **Thèmes personnalisés** :
 
-- **Afficher → Thème → Thème personnalisé…** ouvre le concepteur de thèmes ; réglez les couleurs et exportez le CSS
-- Placez le fichier CSS dans le dossier des thèmes (pour les versions avec programme d’installation et portable, il s’agit de `文档\Typedown\themes\`, c’est-à-dire `Documents\Typedown\themes\` ; la version du Store le garde dans ses données d’application, sous `LocalState\themes\` ; **Paramètres → Apparence → Ouvrir le dossier des thèmes** l’ouvre directement), puis cliquez sur **Afficher → Thème → Recharger les thèmes** et le nouveau thème apparaît dans le menu
+- **Affichage → Thème → Thème personnalisé…** ouvre le concepteur de thèmes ; réglez les couleurs et exportez le CSS
+- Placez le fichier CSS dans le dossier des thèmes (pour les versions avec programme d’installation et portable, il s’agit de `文档\Typedown\themes\`, c’est-à-dire `Documents\Typedown\themes\` ; la version du Store le garde dans ses données d’application, sous `LocalState\themes\` ; **Paramètres → Apparence → Ouvrir le dossier des thèmes** l’ouvre directement), puis cliquez sur **Affichage → Thème → Recharger les thèmes** et le nouveau thème apparaît dans le menu
 - La couleur d’accentuation définie dans un thème sert aussi aux marques de sélection du plan et de l’arborescence des fichiers, ainsi qu’aux interrupteurs, boutons et cases à cocher des paramètres et des boîtes de dialogue ; un thème qui n’en définit pas utilise la couleur d’accentuation de Windows
 
 ---
@@ -471,12 +471,12 @@ Installer l’application du téléphone, fonctionnement de l’envoi et de la r
 
 **Les images ne s’affichent pas**
 
-- Images locales : vérifiez que le chemin est correct par rapport au dossier du document ; tant que le document n’a pas été enregistré, les chemins relatifs partent du « Répertoire racine d'image par défaut »
+- Images locales : vérifiez que le chemin est correct par rapport au dossier du document ; tant que le document n’a pas été enregistré, les chemins relatifs partent du « Dossier racine des images par défaut »
 - Images web : vérifiez que l’adresse s’ouvre dans un navigateur
 
 **La mise en ligne des images échoue**
 
-- Essayez d’abord **Test de téléchargement** sur la page de configuration et lisez le message d’erreur
+- Essayez d’abord **Tester la mise en ligne** sur la page de configuration et lisez le message d’erreur
 - Vérifiez que l’interrupteur « Activer » de la configuration est activé et qu’elle est sélectionnée sous **Paramètres → Image → Mettre en ligne avec**
 - S3 : vérifiez l’Endpoint, la Region, les autorisations des clés et le réglage de lecture publique du bucket ; avec une connexion enregistrée, utilisez **Modifier → Tester la connexion** dans **Paramètres → Stockage cloud**
 - WebDAV : quand le message indique que le dossier est introuvable, vérifiez que l’adresse de la connexion se termine par le nom du dossier partagé et `/` (par exemple `https://nas:5006/share/`) ; quand le serveur refuse les requêtes pour l’instant, réessayez après le délai indiqué

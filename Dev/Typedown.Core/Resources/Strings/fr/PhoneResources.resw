@@ -193,7 +193,7 @@
     <value>« Recommencer » ouvre une nouvelle boîte de réception sur le relais ; chaque téléphone devra ensuite être ajouté de nouveau.</value>
   </data>
   <data name="lost" xml:space="preserve">
-    <value>Les réglages de lecture sur téléphone de ce PC sont absents ou illisibles : il ne peut plus joindre les téléphones ajoutés auparavant.</value>
+    <value>Les paramètres de lecture sur téléphone de ce PC sont absents ou illisibles : il ne peut plus joindre les téléphones ajoutés auparavant.</value>
   </data>
   <data name="removePending" xml:space="preserve">
     <value>Le retrait du téléphone n’est pas terminé ; il sera retenté au prochain envoi ou à la prochaine ouverture de Lecture sur téléphone.</value>
@@ -442,7 +442,7 @@
     <value>Votre stockage refuse les requêtes pour le moment ({0}), très probablement parce qu’il y en a eu trop : certains services, comme Jianguoyun, limitent le nombre de requêtes par compte. Réessayez dans {1} min.</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>Vos stockages WebDAV et S3, enregistrés une fois pour tout ce qui les utilise (Envoyer au téléphone, envoi d’images). Les mots de passe et les clés secrètes sont conservés sur ce PC, chiffrés pour votre compte Windows. Supprimer une connexion ici n’efface rien sur le stockage.</value>
+    <value>Vos stockages WebDAV et S3, enregistrés une fois pour tout ce qui les utilise (Envoyer au téléphone, mise en ligne d’images). Les mots de passe et les clés secrètes sont conservés sur ce PC, chiffrés pour votre compte Windows. Supprimer une connexion ici n’efface rien sur le stockage.</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>Aucun stockage cloud ajouté pour l’instant.</value>
@@ -460,7 +460,7 @@
     <value>Connecté ({0} ms).</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>Supprimer « {0} » ? Rien n’est effacé sur le stockage ; l’envoi par ce stockage (Envoyer au téléphone, envoi d’images) s’arrête jusqu’à ce qu’un autre soit choisi.</value>
+    <value>Supprimer « {0} » ? Rien n’est effacé sur le stockage ; Envoyer au téléphone et la mise en ligne d’images par ce stockage s’arrêtent jusqu’à ce qu’un autre soit choisi.</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>Retour à la lecture sur téléphone</value>

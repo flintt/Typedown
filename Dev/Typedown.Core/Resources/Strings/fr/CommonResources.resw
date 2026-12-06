@@ -150,15 +150,15 @@
     <comment>返回</comment>
   </data>
   <data name="Browse" xml:space="preserve">
-    <value>Naviguer...</value>
+    <value>Parcourir...</value>
     <comment>浏览...</comment>
   </data>
   <data name="BrowseFolder" xml:space="preserve">
-    <value>Naviguer vers le dossier</value>
+    <value>Parcourir les dossiers</value>
     <comment>浏览文件夹</comment>
   </data>
   <data name="BrowseLocalFiles" xml:space="preserve">
-    <value>Naviguer vers le fichier local</value>
+    <value>Parcourir les fichiers locaux</value>
     <comment>浏览本地文件</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -246,7 +246,7 @@
     <comment>编辑/复制/粘贴为...</comment>
   </data>
   <data name="CopyToPath" xml:space="preserve">
-    <value>Copier vers le chemin d'accès</value>
+    <value>Copier vers le chemin</value>
     <comment>操作/复制到路径</comment>
   </data>
   <data name="Create" xml:space="preserve">
@@ -258,11 +258,11 @@
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Personnaliser</value>
+    <value>Personnalisé</value>
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
-    <value>Touches personnalisées</value>
+    <value>Raccourcis personnalisés</value>
     <comment>自定义快捷键</comment>
   </data>
   <data name="Cut" xml:space="preserve">
@@ -278,7 +278,7 @@
     <comment>数据</comment>
   </data>
   <data name="DecreaseHeadingLevel" xml:space="preserve">
-    <value>Réduire le niveau d'en-tête</value>
+    <value>Diminuer le niveau de titre</value>
     <comment>段落/降低标题级别</comment>
   </data>
   <data name="Default" xml:space="preserve">
@@ -366,11 +366,11 @@
     <comment>编辑/查找和替换</comment>
   </data>
   <data name="FindNext" xml:space="preserve">
-    <value>Trouver le suivant</value>
+    <value>Rechercher le suivant</value>
     <comment>编辑/查找和替换/查找下一个</comment>
   </data>
   <data name="FindPrevious" xml:space="preserve">
-    <value>Trouver le précédent</value>
+    <value>Rechercher le précédent</value>
     <comment>编辑/查找和替换/查找上一个</comment>
   </data>
   <data name="FlowChart" xml:space="preserve">
@@ -378,7 +378,7 @@
     <comment>Flow Chart</comment>
   </data>
   <data name="FocusMode" xml:space="preserve">
-    <value>Mode Focus</value>
+    <value>Mode focus</value>
     <comment>视图/专注模式</comment>
   </data>
   <data name="Folder" xml:space="preserve">
@@ -458,7 +458,7 @@
     <comment>水平分割线</comment>
   </data>
   <data name="Hyperlink" xml:space="preserve">
-    <value>Hyperlien</value>
+    <value>Lien hypertexte</value>
     <comment>格式/超链接</comment>
   </data>
   <data name="Image" xml:space="preserve">
@@ -470,7 +470,7 @@
     <comment>Img标签Alt属性</comment>
   </data>
   <data name="ImageUploadSettings" xml:space="preserve">
-    <value>Paramètres de téléchargement d'image</value>
+    <value>Paramètres de mise en ligne d'images</value>
     <comment>图片上传设置</comment>
   </data>
   <data name="Import" xml:space="preserve">
@@ -482,7 +482,7 @@
     <comment>段落/提升标题级别</comment>
   </data>
   <data name="Inline" xml:space="preserve">
-    <value>Inline</value>
+    <value>En ligne</value>
     <comment>内联</comment>
   </data>
   <data name="InlineCode" xml:space="preserve">
@@ -490,7 +490,7 @@
     <comment>格式/内联代码</comment>
   </data>
   <data name="InlineMath" xml:space="preserve">
-    <value>Math en ligne</value>
+    <value>Formule en ligne</value>
     <comment>格式/内联公式</comment>
   </data>
   <data name="InputFootnoteDefine" xml:space="preserve">
@@ -502,11 +502,11 @@
     <comment>输入语言标识符...</comment>
   </data>
   <data name="InputMathFormula" xml:space="preserve">
-    <value>Entrer une formule mathématique...</value>
+    <value>Saisir une formule...</value>
     <comment>输入数学公式...</comment>
   </data>
   <data name="InputYAMLFrontMatter" xml:space="preserve">
-    <value>Entrer les en-têtes YAML...</value>
+    <value>Saisir l'en-tête YAML...</value>
     <comment>输入 YAML Front Matter...</comment>
   </data>
   <data name="InsertColumnLeft" xml:space="preserve">
@@ -566,7 +566,7 @@
     <comment>段落/链接引用</comment>
   </data>
   <data name="LoadImageFail" xml:space="preserve">
-    <value>Echec du chargement de l'image</value>
+    <value>Échec du chargement de l'image</value>
     <comment>加载图片失败</comment>
   </data>
   <data name="Math" xml:space="preserve">
@@ -574,15 +574,15 @@
     <comment>数学</comment>
   </data>
   <data name="MathBlock" xml:space="preserve">
-    <value>Bloc mathématique</value>
+    <value>Bloc de formule</value>
     <comment>公式块</comment>
   </data>
   <data name="Maximize" xml:space="preserve">
-    <value>Maximiser</value>
+    <value>Agrandir</value>
     <comment>窗口/最大化</comment>
   </data>
   <data name="MenuBar" xml:space="preserve">
-    <value>Barre de menu</value>
+    <value>Barre de menus</value>
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
@@ -590,7 +590,7 @@
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
-    <value>Minimiser</value>
+    <value>Réduire</value>
     <comment>窗口/最小化</comment>
   </data>
   <data name="Minutes" xml:space="preserve">
@@ -654,7 +654,7 @@
     <comment>无导出配置</comment>
   </data>
   <data name="NoImageUploadConfiguration" xml:space="preserve">
-    <value>Aucune configuration de téléchargement d'image</value>
+    <value>Aucune configuration de mise en ligne d'images</value>
     <comment>无图片上传配置</comment>
   </data>
   <data name="None" xml:space="preserve">
@@ -726,7 +726,7 @@
     <comment>编辑/粘贴</comment>
   </data>
   <data name="PasteAsPlainText" xml:space="preserve">
-    <value>Coller en tant que texte brut</value>
+    <value>Coller en texte brut</value>
     <comment>编辑/粘贴为纯文本</comment>
   </data>
   <data name="Path" xml:space="preserve">
@@ -770,7 +770,7 @@
     <comment>编辑/查找和替换/替换全部</comment>
   </data>
   <data name="ResizeTable" xml:space="preserve">
-    <value>Redimensionner la table</value>
+    <value>Redimensionner le tableau</value>
     <comment>表格/调整表格大小</comment>
   </data>
   <data name="Restore" xml:space="preserve">
@@ -802,11 +802,11 @@
     <comment>搜索</comment>
   </data>
   <data name="SelectAll" xml:space="preserve">
-    <value>Sélectionner tout</value>
+    <value>Tout sélectionner</value>
     <comment>全选</comment>
   </data>
   <data name="SelectFile" xml:space="preserve">
-    <value>Sélectionner fichier</value>
+    <value>Sélectionner un fichier</value>
     <comment>选择文件</comment>
   </data>
   <data name="SequenceDiagram" xml:space="preserve">
@@ -850,7 +850,7 @@
     <comment>段落/表格</comment>
   </data>
   <data name="TaskList" xml:space="preserve">
-    <value>Liste des tâches</value>
+    <value>Liste de tâches</value>
     <comment>段落/任务列表</comment>
   </data>
   <data name="Theme" xml:space="preserve">
@@ -894,7 +894,7 @@
     <comment>应用程序更新</comment>
   </data>
   <data name="UploadImage" xml:space="preserve">
-    <value>Télécharger l'image</value>
+    <value>Mettre l'image en ligne</value>
     <comment>上传图片</comment>
   </data>
   <data name="UseRegexp" xml:space="preserve">
@@ -910,11 +910,11 @@
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
-    <value>Afficher</value>
+    <value>Affichage</value>
     <comment>查看</comment>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>Site Web</value>
+    <value>Site web</value>
     <comment>网站</comment>
   </data>
   <data name="WholeWord" xml:space="preserve">
@@ -938,7 +938,7 @@
     <comment>词(复数)</comment>
   </data>
   <data name="YAMLFrontMatter" xml:space="preserve">
-    <value>Matière d'en-tête YAML</value>
+    <value>En-tête YAML</value>
     <comment>YAML Front Matter</comment>
   </data>
   <data name="Zoom" xml:space="preserve">
@@ -956,7 +956,7 @@
     <comment>视图/隐藏整项删除线和已勾选的任务（阅读和可视编辑都管）</comment>
   </data>
   <data name="Scratchpad" xml:space="preserve">
-    <value>Bloc-notes</value>
+    <value>Brouillon</value>
     <comment>视图/暂存区（独立小窗口，所有窗口和标签共用）；也是它的窗口标题</comment>
   </data>
   <data name="ScratchpadTopmost" xml:space="preserve">
@@ -968,7 +968,7 @@
     <comment>暂存区文本框空着时的提示</comment>
   </data>
   <data name="PutInScratchpad" xml:space="preserve">
-    <value>Mettre dans le bloc-notes</value>
+    <value>Mettre dans le brouillon</value>
     <comment>编辑器右键：把选中内容放到暂存区末尾</comment>
   </data>
   <data name="HideDoneRun" xml:space="preserve">
@@ -1332,11 +1332,11 @@
     <comment>标签页右键菜单：在侧栏文件树中显示这个文件</comment>
   </data>
   <data name="UploadImageLocalOnly" xml:space="preserve">
-    <value>Seules les images de cet ordinateur peuvent être envoyées</value>
+    <value>Seules les images de cet ordinateur peuvent être mises en ligne</value>
     <comment>图片右键菜单“上传图片”子菜单里的说明（不可点）：网络图片等不是本机文件的图片不能上传</comment>
   </data>
   <data name="CopyAsMenu" xml:space="preserve">
-    <value>Copier en tant que</value>
+    <value>Copier en</value>
     <comment>编辑区右键菜单的子菜单名：复制为（纯文本 / Markdown / HTML）</comment>
   </data>
   <data name="PlainTextFormat" xml:space="preserve">
