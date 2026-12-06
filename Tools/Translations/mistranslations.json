@@ -751,6 +751,54 @@
   ],
   "Light": [
    "Licht"
+  ],
+  "CustomShortcutKeys": [
+   "Benutzerdefinierte Verknüpfungen"
+  ],
+  "ImageUploadSettings": [
+   "Bildeinstellungen hochladen"
+  ],
+  "Line": [
+   "Linie"
+  ],
+  "OrderedList": [
+   "Sortierte Liste"
+  ],
+  "UnorderedList": [
+   "Unsortierte Liste"
+  ],
+  "Outline": [
+   "Übersicht"
+  ],
+  "Theme": [
+   "Thema"
+  ],
+  "Editor.DefaultCopyCutFormat.Title": [
+   "Standard-Kopier-/Ausschnitt-Inhalt"
+  ],
+  "Editor.DefaultCopyCutFormat.Description": [
+   "Standard-Kopier-/Ausschnitt-Inhalt auswählen"
+  ],
+  "Editor.TabSize.Description": [
+   "Standard-Einzug für Anführungszeichen und Listen anpassen"
+  ],
+  "View.AnimationEnable.Description": [
+   "Schließen für eine schnellere Reaktionsgeschwindigkeit"
+  ],
+  "View.Image.AutoEncodeImageURL.Title": [
+   "Automatisch entkommen Bild-URLs beim Einfügen"
+  ],
+  "View.Image.InsertAction.Local.CopyPath.Title": [
+   "Lokale Bilder in Zwischenablage kopieren"
+  ],
+  "Export.PDFConfigModel.Orientation.Text": [
+   "Richtung"
+  ],
+  "typography": [
+   "Typografie-Vorlagen"
+  ],
+  "typography.folder": [
+   "Vorlagenordner öffnen"
   ]
  },
  "el": {
@@ -895,6 +943,51 @@
   ],
   "Off": [
    "Cerrar"
+  ],
+  "View.AppTheme.Dark": [
+   "Oscuridad"
+  ],
+  "View.AppTheme.Light": [
+   "Luz"
+  ],
+  "Export.PDFConfig.Orientations.Landscape": [
+   "Paisaje"
+  ],
+  "Export.PDFConfig.Orientations.Portrait": [
+   "Retrato"
+  ],
+  "Export.PDFConfigModel.Orientation.Text": [
+   "Dirección"
+  ],
+  "CustomShortcutKeys": [
+   "Accesos directos personalizados"
+  ],
+  "ShortcutKeyIsOccupied": [
+   "Las claves de acceso directo están ocupadas"
+  ],
+  "SetShortcutKeyTitle": [
+   "Establecer tecla de acceso directo"
+  ],
+  "InputLanguageIdentifier": [
+   "Identificador de idioma de entrada..."
+  ],
+  "Editor.TabSize.Description": [
+   "Ajustar el espacio de sangría predeterminado para las comillas y listas"
+  ],
+  "View.AnimationEnable.Description": [
+   "Cerrar para una respuesta más rápida"
+  ],
+  "View.Topmost.Title": [
+   "En la parte superior"
+  ],
+  "FormatCode": [
+   "Formato de código"
+  ],
+  "typography": [
+   "Ajustes tipográficos"
+  ],
+  "designer.allSettings": [
+   "Todos los ajustes…"
   ]
  },
  "et": {
@@ -1396,6 +1489,78 @@
   ],
   "Underline": [
    "Souligner"
+  ],
+  "UploadImage": [
+   "Télécharger l'image"
+  ],
+  "Image.InsertActions.Upload": [
+   "Télécharger une image"
+  ],
+  "ImageUploadSettings": [
+   "Paramètres de téléchargement d'image"
+  ],
+  "NoImageUploadConfiguration": [
+   "Aucune configuration de téléchargement d'image"
+  ],
+  "UploadSuccessfulTitle": [
+   "Téléchargement réussi"
+  ],
+  "ImageUpload.AddConfig.Title": [
+   "Ajouter une configuration de téléchargement"
+  ],
+  "ImageUpload.Configs": [
+   "Configurations de téléchargement"
+  ],
+  "ImageUpload.Method": [
+   "Mode de téléchargement"
+  ],
+  "ImageUpload.TestUpload": [
+   "Test de téléchargement"
+  ],
+  "ImageUpload.Title": [
+   "Téléchargement d'images"
+  ],
+  "UploadConfig.Title": [
+   "Paramètres de téléchargement"
+  ],
+  "View.Image.Upload": [
+   "Téléchargement d'images"
+  ],
+  "View.Image.UploadConfigs.Description": [
+   "Définir la méthode de téléchargement d'images"
+  ],
+  "View.Image.UploadConfigs.Title": [
+   "Configuration de téléchargement d'image"
+  ],
+  "Browse": [
+   "Naviguer..."
+  ],
+  "BrowseFolder": [
+   "Naviguer vers le dossier"
+  ],
+  "BrowseLocalFiles": [
+   "Naviguer vers le fichier local"
+  ],
+  "View.Image.AutoEncodeImageURL.Title": [
+   "Échapper automatiquement aux URL d'images lors de l'insertion"
+  ],
+  "View.AnimationEnable.Description": [
+   "Fermer pour une réponse plus rapide"
+  ],
+  "View.Topmost.Title": [
+   "En haut"
+  ],
+  "CustomShortcutKeys": [
+   "Touches personnalisées"
+  ],
+  "YAMLFrontMatter": [
+   "Matière d'en-tête YAML"
+  ],
+  "Scratchpad": [
+   "Bloc-notes"
+  ],
+  "General.Scratchpad.Title": [
+   "Bloc-notes"
   ]
  },
  "ga": {
@@ -2281,6 +2446,78 @@
   ],
   "Create": [
    "Menciptakan"
+  ],
+  "Character": [
+   "Watak"
+  ],
+  "Custom": [
+   "Adat"
+  ],
+  "General.Custom": [
+   "Adat"
+  ],
+  "Path": [
+   "Jalan"
+  ],
+  "Mermaid": [
+   "Putri duyung"
+  ],
+  "OrderedList": [
+   "Daftar Pesanan"
+  ],
+  "UnorderedList": [
+   "Peluru"
+  ],
+  "Don'tSave": [
+   "Jangan Menabung"
+  ],
+  "About.Introduction": [
+   "Editor penurunan harga WYSIWYG"
+  ],
+  "Editor.AutoPairMarkdownSyntax.Title": [
+   "Tag penurunan harga lengkap otomatis"
+  ],
+  "AppName": [
+   "Jenis huruf"
+  ],
+  "View.AppTheme.Light": [
+   "Ringan"
+  ],
+  "Export.PDFConfigModel.Margins.Bottom": [
+   "Dasar"
+  ],
+  "Export.PDFConfigModel.Margins.Top": [
+   "Puncak"
+  ],
+  "Line": [
+   "Garis"
+  ],
+  "LineHeight": [
+   "Tinggi Garis"
+  ],
+  "Editor.LineHeight.Title": [
+   "Tinggi garis"
+  ],
+  "Editor.LineHeight.Description": [
+   "Editor tinggi garis beberapa"
+  ],
+  "View.AnimationEnable.Description": [
+   "Tutup untuk respons yang lebih cepat"
+  ],
+  "View.Image.AutoEncodeImageURL.Title": [
+   "Secara otomatis lolos dari URL gambar saat menyisipkan"
+  ],
+  "Folder": [
+   "Map"
+  ],
+  "Export.Configs": [
+   "Mengekspor konfigurasi"
+  ],
+  "FindNext": [
+   "Temukan Lebih Lanjut"
+  ],
+  "Browse": [
+   "Ramban..."
   ]
  },
  "is": {
@@ -2408,6 +2645,33 @@
   ],
   "Heading": [
    "Intestazione"
+  ],
+  "View.AppTheme.Light": [
+   "Luce"
+  ],
+  "View.Image.AutoEncodeImageURL.Title": [
+   "Esci automaticamente dagli URL delle immagini durante l'inserimento"
+  ],
+  "View.AnimationEnable.Description": [
+   "Chiudi per una risposta più rapida"
+  ],
+  "Export.PDFConfig.Orientations.Landscape": [
+   "Paesaggio"
+  ],
+  "YAMLFrontMatter": [
+   "Materia frontale YAML"
+  ],
+  "typography.folder": [
+   "Apri la cartella delle impostazioni"
+  ],
+  "designer.builtIn": [
+   "Un'impostazione predefinita: la prima modifica ne crea una tua copia e va lì."
+  ],
+  "General.RestoreDefault.Title": [
+   "Reset App"
+  ],
+  "View.Topmost.Title": [
+   "In cima"
   ]
  },
  "ja": {
@@ -2422,6 +2686,57 @@
   ],
   "Light": [
    "明るい"
+  ],
+  "Rows": [
+   "ライン"
+  ],
+  "PleasePressTheKeyCombination": [
+   "アプリケーションの初期設定に戻すには、キーの組み合わせを押してください"
+  ],
+  "RestoreSettingsContent": [
+   "OK?"
+  ],
+  "Format": [
+   "形式"
+  ],
+  "FormatCode": [
+   "形式コード"
+  ],
+  "InputLanguageIdentifier": [
+   "入力言語識別子..."
+  ],
+  "ReviewRejectHere": [
+   "この変更を元に戻す"
+  ],
+  "review.rejectAll": [
+   "すべて元に戻す"
+  ],
+  "review.reject": [
+   "元に戻す（Alt+Backspace）"
+  ],
+  "history.namedKind": [
+   "名前を付けて保存"
+  ],
+  "General.KeepRun.Title": [
+   "起動し続ける"
+  ],
+  "View.SidePaneOpen.Title": [
+   "表示される側面バー"
+  ],
+  "Editor.SpellcheckEnabled.Description": [
+   "構文エラーを検索して強調表示する"
+  ],
+  "ImageUpload.PickerFile": [
+   "ピッカーファイル"
+  ],
+  "View.AnimationEnable.Description": [
+   "より高速なレスポンスのために閉じる"
+  ],
+  "preset.default": [
+   "既定に戻す"
+  ],
+  "View.Topmost.Title": [
+   "最上位"
   ]
  },
  "ka": {
@@ -2561,6 +2876,45 @@
   ],
   "OpenRecent": [
    "최근에 열기"
+  ],
+  "SequenceDiagram": [
+   "순서도"
+  ],
+  "PleasePressTheKeyCombination": [
+   "응용 프로그램 기본 설정을 복원하려면 키 조합을 누르세요"
+  ],
+  "RestoreSettingsContent": [
+   "확인?"
+  ],
+  "View.Image.InsertAction.Clipboard.Description": [
+   "클립보드에 이미지 파일 및 웹 이미지를 포함하지 않습니다."
+  ],
+  "View.AnimationEnable.Description": [
+   "더 빠른 응답을 위해 닫기"
+  ],
+  "Export.PDFConfigModel.Footer": [
+   "하단"
+  ],
+  "Export.PDFConfigModel.Header": [
+   "상단"
+  ],
+  "InputFootnoteDefine": [
+   "주석 정의 입력..."
+  ],
+  "Marks": [
+   "표시"
+  ],
+  "ToggleMark": [
+   "표시 설정/해제"
+  ],
+  "NextMark": [
+   "다음 표시"
+  ],
+  "PreviousMark": [
+   "이전 표시"
+  ],
+  "ClearMarks": [
+   "이 문서의 모든 표시 지우기"
   ]
  },
  "lo": {
@@ -3266,6 +3620,33 @@
   ],
   "Characters": [
    "Karakters"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Snelkoppelingen"
+  ],
+  "General.ShortcutKeys.Description": [
+   "Aangepaste snelkoppelingen"
+  ],
+  "View.AnimationEnable.Description": [
+   "Sluiten voor snellere reactie"
+  ],
+  "Editor.LineHeight.Description": [
+   "Meervoudige regelhoogte van de editor"
+  ],
+  "Editor.SpellcheckEnabled.Description": [
+   "Syntaxfouten vinden en markeren"
+  ],
+  "Character": [
+   "Karakter"
+  ],
+  "Line": [
+   "Lijn"
+  ],
+  "View.Topmost.Title": [
+   "Bovenste"
+  ],
+  "Export.PDFConfigModel.Orientation.Text": [
+   "Richting"
   ]
  },
  "or": {
@@ -3431,6 +3812,108 @@
   ],
   "Stop": [
    "Zatrzymać"
+  ],
+  "General.KeepRun.Title": [
+   "Oby tak dalej"
+  ],
+  "General.StartupAction.Title": [
+   "Startup"
+  ],
+  "Mermaid": [
+   "Syrena"
+  ],
+  "Minutes": [
+   "Protokół"
+  ],
+  "Custom": [
+   "Zwyczaj"
+  ],
+  "General.Custom": [
+   "Zwyczaj"
+  ],
+  "Editor": [
+   "Redaktor"
+  ],
+  "Heading1": [
+   "Dział 1"
+  ],
+  "Heading2": [
+   "Dział 2"
+  ],
+  "Heading3": [
+   "Dział 3"
+  ],
+  "Heading4": [
+   "Dział 4"
+  ],
+  "Heading5": [
+   "Dział 5"
+  ],
+  "Heading6": [
+   "Dział 6"
+  ],
+  "InlineMath": [
+   "Matematyka liniowa"
+  ],
+  "CodeFences": [
+   "Ogrodzenia kodu"
+  ],
+  "LinkReference": [
+   "Dokumentacja linku"
+  ],
+  "Editor.AutoPairBracket.Title": [
+   "Automatyczne uzupełnianie wsporników"
+  ],
+  "Editor.AutoPairMarkdownSyntax.Title": [
+   "Tagi autouzupełniania znaczników"
+  ],
+  "Editor.AutoPairQuote.Title": [
+   "Automatyczne uzupełnianie cytatów"
+  ],
+  "Export.Configs": [
+   "Eksportowanie konfiguracji"
+  ],
+  "ImageUpload.Configs": [
+   "Przesyłanie konfiguracji"
+  ],
+  "Export.PDFConfig.Orientations.Landscape": [
+   "Krajobraz"
+  ],
+  "Export.PDFConfig.Orientations.Portrait": [
+   "Portret"
+  ],
+  "Export.PDFConfigModel.Margins.Bottom": [
+   "Dno"
+  ],
+  "Export.PDFConfigModel.Margins.Top": [
+   "Do góry"
+  ],
+  "View.AppTheme.Light": [
+   "Światło"
+  ],
+  "View.Topmost.Title": [
+   "Najwyższej"
+  ],
+  "View.AnimationEnable.Description": [
+   "Zamknij dla szybszej reakcji"
+  ],
+  "View.Image.InsertAction.Clipboard.Description": [
+   "Nie dołącza plików obrazów i obrazów internetowych do schowka"
+  ],
+  "View.Image.PreferRelativeImagePaths.Title": [
+   "Ustalanie priorytetów przy użyciu ścieżki względnej"
+  ],
+  "ImageUpload.PickerFile": [
+   "Plik selektora"
+  ],
+  "AppName": [
+   "Pisanie"
+  ],
+  "Enable": [
+   "Umożliwiać"
+  ],
+  "AlignCenter": [
+   "Centrum"
   ]
  },
  "prs": {
@@ -3492,6 +3975,18 @@
   ],
   "Find": [
    "Encontrar"
+  ],
+  "AppName": [
+   "Digitação"
+  ],
+  "storageEndpoint": [
+   "Ponto final"
+  ],
+  "FootnoteNotFound": [
+   "Marcador de nota de rodapé não encontrado [^{identificador}]:"
+  ],
+  "CodeFences": [
+   "Cercas de código"
   ]
  },
  "ro": {
@@ -3634,6 +4129,54 @@
   ],
   "MenuBar": [
    "Меню"
+  ],
+  "Shortcut.Title": [
+   "Ярлыки"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Ярлыки"
+  ],
+  "General.ShortcutKeys.Description": [
+   "Пользовательские ярлыки"
+  ],
+  "SetShortcutKeyTitle": [
+   "Настройка ярлыков"
+  ],
+  "Export.Configs": [
+   "Экспорт конфигураций"
+  ],
+  "ImageUpload.Configs": [
+   "Загрузка конфигураций"
+  ],
+  "View.AnimationEnable.Description": [
+   "Закрыть для более быстрого ответа"
+  ],
+  "View.Image.InsertAction.Clipboard.Description": [
+   "Не включает файлы изображений и веб-изображения в буфер обмена"
+  ],
+  "docx.exportedBy": [
+   "Экспортировано из Markdown в {0}"
+  ],
+  "LinkReference": [
+   "Ссылочная ссылка"
+  ],
+  "FlowChart": [
+   "Диаграмма потока"
+  ],
+  "Highlight": [
+   "Выделить"
+  ],
+  "View.UseMicaMaterial.Title": [
+   "Использовать материал мусковита"
+  ],
+  "View.UseMicaMaterial.Description": [
+   "Включить эффект мусковита для фона окна"
+  ],
+  "Edit": [
+   "Изменить"
+  ],
+  "View": [
+   "Просмотр"
   ]
  },
  "sk": {
@@ -4478,6 +5021,90 @@
   ],
   "Website": [
    "İnternet Sitesi"
+  ],
+  "Custom": [
+   "Töre"
+  ],
+  "General.Custom": [
+   "Töre"
+  ],
+  "Default": [
+   "Temerrüt"
+  ],
+  "Mermaid": [
+   "Denizkızı"
+  ],
+  "Minutes": [
+   "Tutanak"
+  ],
+  "None": [
+   "Hiç kimse"
+  ],
+  "TurnInto": [
+   "Sapmak"
+  ],
+  "UnorderedList": [
+   "Mermi"
+  ],
+  "ClearFormat": [
+   "Net Biçim"
+  ],
+  "LineHeight": [
+   "Çizgi Yüksekliği"
+  ],
+  "Editor.LineHeight.Title": [
+   "Çizgi yüksekliği"
+  ],
+  "Export.Title": [
+   "Ihracat"
+  ],
+  "Export.Configs": [
+   "Yapılandırmaları dışa aktarma"
+  ],
+  "Export.ExportFileType": [
+   "Dosya türünü dışa aktarma"
+  ],
+  "Export.PDFConfig.Orientations.Landscape": [
+   "Manzara"
+  ],
+  "Export.PDFConfig.Orientations.Portrait": [
+   "Portre"
+  ],
+  "Export.PDFConfigModel.Margins.Bottom": [
+   "Dip"
+  ],
+  "ImageUpload.Methods.Git": [
+   "Aptal"
+  ],
+  "ImageUpload.Methods.PowerShell": [
+   "PowerShell (Vücut T"
+  ],
+  "AppName": [
+   "Yazı tipi"
+  ],
+  "View.AppTheme.Light": [
+   "Işık"
+  ],
+  "Editor.AutoPairQuote.Title": [
+   "Otomatik tamamlama teklifleri"
+  ],
+  "Editor.AutoPairQuote.Description": [
+   "Sol tırnak girildiğinde sağ teklifi otomatik tamamlama"
+  ],
+  "View.Image.AutoEncodeImageURL.Title": [
+   "Resim URL'leri eklerken otomatik olarak çıkış yapın"
+  ],
+  "General.KeepRun.Title": [
+   "Çalışmaya devam edin"
+  ],
+  "View.Image.InsertAction.Title": [
+   "Resim eylemi ekleme"
+  ],
+  "View.Topmost.Title": [
+   "En üst -teki"
+  ],
+  "ImageUpload.PickerFile": [
+   "Seçici Dosya"
   ]
  },
  "uk": {
@@ -4715,6 +5342,126 @@
   ],
   "Font": [
    "Phông"
+  ],
+  "AlignCenter": [
+   "Trung tâm"
+  ],
+  "Auto": [
+   "Xe ô tô"
+  ],
+  "Character": [
+   "Nhân vật"
+  ],
+  "Custom": [
+   "Phong tục"
+  ],
+  "General.Custom": [
+   "Phong tục"
+  ],
+  "Editor": [
+   "Biên tập viên"
+  ],
+  "Heading1": [
+   "Phần mở đầu 1"
+  ],
+  "Heading2": [
+   "Phần mở đầu 2"
+  ],
+  "Heading3": [
+   "Phần mở đầu 3"
+  ],
+  "Heading4": [
+   "Phần mở đầu 4"
+  ],
+  "Heading5": [
+   "Phần mở đầu 5"
+  ],
+  "Minimize": [
+   "Giảm thiểu"
+  ],
+  "Minutes": [
+   "Biên bản"
+  ],
+  "None": [
+   "Không ai"
+  ],
+  "Path": [
+   "Con đường"
+  ],
+  "UnorderedList": [
+   "Đạn"
+  ],
+  "Export.Title": [
+   "Xuất khẩu"
+  ],
+  "Export.Configs": [
+   "Xuất cấu hình"
+  ],
+  "ImageUpload.Configs": [
+   "Tải lên cấu hình"
+  ],
+  "Export.PDFConfig.Orientations.Landscape": [
+   "Phong cảnh"
+  ],
+  "Export.PDFConfig.Orientations.Portrait": [
+   "Chân dung"
+  ],
+  "Export.PDFConfigModel.Header": [
+   "Tiêu đề"
+  ],
+  "Export.PDFConfigModel.Footer": [
+   "Chân"
+  ],
+  "Export.PDFConfigModel.Margins.Top": [
+   "Đỉnh"
+  ],
+  "Export.PDFConfigModel.Margins.Bottom": [
+   "Đáy"
+  ],
+  "Editor.AutoPairQuote.Title": [
+   "Tự động hoàn thành báo giá"
+  ],
+  "Editor.AutoPairQuote.Description": [
+   "Tự động hoàn thành báo giá bên phải khi nhập báo giá bên trái"
+  ],
+  "Editor.AutoPairBracket.Title": [
+   "Tự động hoàn thành dấu ngoặc vuông"
+  ],
+  "View.Image.InsertAction.Local.Title": [
+   "Hình ảnh địa phương"
+  ],
+  "View.Image.InsertAction.Title": [
+   "Chèn hành động hình ảnh"
+  ],
+  "View.Image.AutoEncodeImageURL.Title": [
+   "Tự động thoát khỏi URL hình ảnh khi chèn"
+  ],
+  "View.AnimationEnable.Description": [
+   "Đóng để phản hồi nhanh hơn"
+  ],
+  "View.AppTheme.Light": [
+   "Ánh sáng"
+  ],
+  "WebView2RuntimeNotInstalledTitle": [
+   "Thời gian chạy WebView2 chưa được cài đặt"
+  ],
+  "InputMathFormula": [
+   "Toán đầu vào..."
+  ],
+  "InputFootnoteDefine": [
+   "Định nghĩa chú thích đầu vào..."
+  ],
+  "FormatCode": [
+   "Mã định dạng"
+  ],
+  "Editor.Extension": [
+   "Phần mở rộng"
+  ],
+  "AppName": [
+   "Đánh máy"
+  ],
+  "typography.folder": [
+   "Mở thư mục mẫu"
   ]
  },
  "zh-Hant": {
@@ -4819,6 +5566,30 @@
   ],
   "Toc": [
    "內容目錄"
+  ],
+  "CtrlAndClickOpenLink": [
+   "Ctrl+按兩下 打開連結"
+  ],
+  "Columns": [
+   "列"
+  ],
+  "InsertColumnLeft": [
+   "在左邊插入列"
+  ],
+  "InsertColumnRight": [
+   "在右邊插入列"
+  ],
+  "RemoveColumn": [
+   "刪除列"
+  ],
+  "Export.Types.Image": [
+   "Image"
+  ],
+  "preset.default": [
+   "還原預設"
+  ],
+  "feedback.rate": [
+   "在市集中評分和評論"
   ]
  },
  "zu": {
