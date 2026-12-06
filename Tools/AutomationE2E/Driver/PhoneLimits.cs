@@ -111,6 +111,42 @@ internal static partial class Program
             await Set("phone.closeDialog");
             await WaitGone(window, "PhoneWhere", 5000);
 
+            // The dates in the interface language's way, not the Windows region's (1.4.5.10 on a test PC, 2026-12-05: "到 1/1/2027
+            // 为止" and "最近一次连接：12/5/2026 12:21 PM" in a Chinese window): the allowance's end and the phone's last look.
+            var language = (string?)(await c.Call("test.settings.get", new { windowId, name = "Language" }))["value"];
+            try
+            {
+                foreach (var (tag, until, culture) in new[] { ("de", "01.06.2030", "de-DE"), ("zh-Hans", "2030/6/1", "zh-CN"), ("ja", "2030/06/01", "ja-JP") })
+                {
+                    await c.Call("test.window.navigate", new { windowId, route = "Settings" });
+                    await Task.Delay(1500);
+                    await c.Call("test.settings.set", new { windowId, name = "Language", value = tag });
+                    await Task.Delay(1500);
+                    await c.Call("test.window.navigate", new { windowId, route = "Main" });
+                    await Task.Delay(2000);
+                    var said = await Allowance();
+                    var today = DateTime.Now.ToString("d", System.Globalization.CultureInfo.GetCultureInfo(culture));
+                    var row = "";
+                    await Eventually(() => Task.FromResult((row = FindIn(window, "PhoneRow-" + phone)?.Current.Name ?? "").Length > 0), 10000, 200);
+                    notes.Add($"{tag}: the allowance \"{said}\", the phone's row \"{row}\"");
+                    if (tag == "zh-Hans") notes.Add("shot, the dialog in Chinese: " + Screenshot("PR45-1b-zh-Hans"));
+                    Check(said.Contains(until), $"{tag}: the allowance's end written as {until}: {said}");
+                    Check(row.Contains(today), $"{tag}: the phone's last look written as {today}: {row}");
+                    await Set("phone.closeDialog");
+                    await WaitGone(window, "PhoneWhere", 5000);
+                }
+            }
+            finally
+            {
+                try { await Set("phone.closeDialog"); } catch { }
+                await c.Call("test.window.navigate", new { windowId, route = "Settings" });
+                await Task.Delay(1000);
+                await c.Call("test.settings.set", new { windowId, name = "Language", value = language ?? "" });
+                await Task.Delay(1500);
+                await c.Call("test.window.navigate", new { windowId, route = "Main" });
+                await Task.Delay(2000);
+            }
+
             // Over the limit: the pictures packed smaller, the document sent, the notice says so.
             var clock = Stopwatch.StartNew();
             await Click(window, await WaitFor(window, "SendToPhoneStatus", 10000));

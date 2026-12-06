@@ -1113,7 +1113,9 @@ namespace Typedown.Mobile
             return inbox with { KeyId = newKeyId, Key = newKey };
         }
 
-        private static string Local(string iso) => DateTimeOffset.TryParse(iso, out var t) ? t.ToLocalTime().ToString("g") : iso;
+        // In the interface language's way (Locale.Culture), not the Windows region's.
+        private static string Local(string iso) => DateTimeOffset.TryParse(iso, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var t)
+            ? FormatCulture.ShortDateTime(t, Locale.Culture) : iso;
 
         /// <summary>The Phone reading dialog, as File > Export > Phone reading… opens it (the E2E cases' hook).</summary>
         public static void OpenPairing(AppViewModel app) => RunAllowed(app, () => PairingDialogAsync(app));

@@ -95,7 +95,7 @@ namespace Typedown.Mobile
         // ------------------------------------------------------------------------------------------- the texts
 
         private static string Mb(long bytes, bool up = false) =>
-            RelayFit.Megabytes(bytes, up).ToString("0.#", System.Globalization.CultureInfo.CurrentCulture);
+            RelayFit.Megabytes(bytes, up).ToString("0.#", Locale.Culture);
 
         /// <summary>" (Pro)" after the limit, as the relay names the tier (Typedown: nothing - it has the one allowance).</summary>
         private static string TierPart(RelayLimits limits) =>
@@ -105,7 +105,7 @@ namespace Typedown.Mobile
         /// allowance has an end).</summary>
         internal static string AllowanceText(RelayLimits limits) =>
             limits.Until is { } until && !IsTypedown
-                ? string.Format(F("relayAllowanceUntil"), Mb(limits.DocumentBytes), limits.Days, until.ToLocalTime().ToString("d", System.Globalization.CultureInfo.CurrentCulture))
+                ? string.Format(F("relayAllowanceUntil"), Mb(limits.DocumentBytes), limits.Days, FormatCulture.ShortDate(until, Locale.Culture))
                 : string.Format(F("relayAllowance"), Mb(limits.DocumentBytes), limits.Days);
 
         private static string TooLargeText(long bytes, RelayLimits limits) =>
