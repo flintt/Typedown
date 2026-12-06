@@ -182,11 +182,11 @@
     <comment>对话框/快捷键已被其他程序占用，{0} 是按键</comment>
   </data>
   <data name="PleasePressTheKeyCombination" xml:space="preserve">
-    <value>Пожалуйста, нажмите комбинацию клавиш</value>
+    <value>Нажмите сочетание клавиш</value>
     <comment>请按下组合键</comment>
   </data>
   <data name="ReadErrorTitle" xml:space="preserve">
-    <value>Не удалось загрузить</value>
+    <value>Не удалось прочитать файл</value>
     <comment>打开文件对话框/读取失败</comment>
   </data>
   <data name="Recover" xml:space="preserve">
@@ -206,7 +206,7 @@
     <comment>表格对话框/调整表格</comment>
   </data>
   <data name="RestoreSettingsContent" xml:space="preserve">
-    <value>OK, чтобы восстановить настройки приложения по умолчанию?</value>
+    <value>Восстановить параметры приложения по умолчанию?</value>
     <comment>确定恢复应用默认设置？</comment>
   </data>
   <data name="Save" xml:space="preserve">
@@ -218,27 +218,27 @@
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
-    <value>Настройка ярлыков</value>
+    <value>Назначить сочетание клавиш</value>
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
-    <value>Клавиша быстрого доступа занята</value>
+    <value>Сочетание клавиш уже занято</value>
     <comment>快捷键已被占用</comment>
   </data>
   <data name="UploadFailedTitle" xml:space="preserve">
-    <value>Загрузка не удалась</value>
+    <value>Ошибка загрузки</value>
     <comment>上传失败</comment>
   </data>
   <data name="UploadSuccessfulTitle" xml:space="preserve">
-    <value>Загрузка успешна</value>
+    <value>Загрузка выполнена</value>
     <comment>上传成功</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledContent" xml:space="preserve">
-    <value>Для правильной работы этого программного обеспечения необходимо установить WebView2 runtime.</value>
+    <value>Для правильной работы программы необходимо установить среду выполнения WebView2.</value>
     <comment>环境检查对话框/您需要安装 WebView2 运行时才能正常运行该软件。</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledTitle" xml:space="preserve">
-    <value>WebView2 Runtime не установлен</value>
+    <value>Среда выполнения WebView2 не установлена</value>
     <comment>环境检查对话框/WebView2 运行时未安装</comment>
   </data>
   <data name="Reload" xml:space="preserve">
@@ -308,10 +308,10 @@
     <value>В этом документе нет локальных изображений.</value>
   </data>
   <data name="UploadImages.NoConfig" xml:space="preserve">
-    <value>Конфигурация загрузки не выбрана. Выберите её в разделе Настройки &gt; Изображение &gt; Загружать с помощью.</value>
+    <value>Конфигурация загрузки не выбрана. Выберите её в разделе Параметры &gt; Изображение &gt; Загружать с помощью.</value>
   </data>
   <data name="UploadImages.OpenSettings" xml:space="preserve">
-    <value>Открыть настройки</value>
+    <value>Открыть параметры</value>
   </data>
   <data name="UploadImages.FileNotFound" xml:space="preserve">
     <value>Файл не найден.</value>
@@ -356,7 +356,7 @@
     <value>Сохранить в UTF-8</value>
   </data>
   <data name="KeepMine" xml:space="preserve">
-    <value>Оставить мою</value>
+    <value>Оставить мою версию</value>
   </data>
   <data name="ReloadFromDiskConflict" xml:space="preserve">
     <value>Файл на диске изменился, а у вас есть несохранённые изменения. Ничего не потеряется: версия, которую вы не оставите, сохранится копией в {0}, а после перезагрузки Ctrl+Z вернёт ваши изменения.</value>
