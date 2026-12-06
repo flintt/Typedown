@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>Kuhusu Maombi</value>
+    <value>Kuhusu Programu</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -246,7 +246,7 @@
     <comment>导出/自定义导出格式、样式</comment>
   </data>
   <data name="Export.AddConfig.Title" xml:space="preserve">
-    <value>Ongeza usanidi wa kuuza nje</value>
+    <value>Ongeza usanidi wa kuhamisha</value>
     <comment>导出/添加导出配置</comment>
   </data>
   <data name="Export.Configs" xml:space="preserve">
@@ -258,7 +258,7 @@
     <comment>导出文件类型</comment>
   </data>
   <data name="Export.OpenFolderAfterExport.Title" xml:space="preserve">
-    <value>Fungua folda baada ya kuuza nje</value>
+    <value>Fungua folda baada ya kuhamisha</value>
     <comment>导出/导出完成后打开所在文件夹</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Landscape" xml:space="preserve">
@@ -410,7 +410,7 @@
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Njiamkato</value>
+    <value>Njia za mkato</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -502,7 +502,7 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>Upakiaji wa mtihani</value>
+    <value>Jaribu kupakia</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
@@ -514,11 +514,11 @@
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>Njiamkato</value>
+    <value>Njia za mkato</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Pakia Mipangilio</value>
+    <value>Mipangilio ya Kupakia</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Mwanga</value>
+    <value>Angavu</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">

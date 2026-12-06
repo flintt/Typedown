@@ -138,7 +138,7 @@
     <comment>全部</comment>
   </data>
   <data name="Application" xml:space="preserve">
-    <value>کاربرد</value>
+    <value>برنامه</value>
     <comment>应用程序</comment>
   </data>
   <data name="Auto" xml:space="preserve">
@@ -162,7 +162,7 @@
     <comment>浏览本地文件</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>لغو کردن</value>
+    <value>لغو</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="CaseSensitive" xml:space="preserve">
@@ -218,11 +218,11 @@
     <comment>编辑/复制</comment>
   </data>
   <data name="CopyAsHTMLCode" xml:space="preserve">
-    <value>کپی به عنوان اچ تی ام ال</value>
+    <value>کپی به‌صورت HTML</value>
     <comment>编辑/复制为 HTML 代码</comment>
   </data>
   <data name="CopyAsMarkdown" xml:space="preserve">
-    <value>کپی به عنوان مارک داون</value>
+    <value>کپی به‌صورت Markdown</value>
     <comment>编辑/复制为 Markdown</comment>
   </data>
   <data name="CopyAsPath" xml:space="preserve">
@@ -242,7 +242,7 @@
     <comment>复制图片到...</comment>
   </data>
   <data name="CopyPasteAs" xml:space="preserve">
-    <value>کپی / خمیر به عنوان...</value>
+    <value>کپی / چسباندن به‌صورت...</value>
     <comment>编辑/复制/粘贴为...</comment>
   </data>
   <data name="CopyToPath" xml:space="preserve">
@@ -298,7 +298,7 @@
     <comment>删除表格</comment>
   </data>
   <data name="Duplicate" xml:space="preserve">
-    <value>تکراری</value>
+    <value>تکثیر</value>
     <comment>段落/重复</comment>
   </data>
   <data name="Edit" xml:space="preserve">
@@ -310,7 +310,7 @@
     <comment>编辑图片</comment>
   </data>
   <data name="Editor" xml:space="preserve">
-    <value>ویراستار</value>
+    <value>ویرایشگر</value>
     <comment>编辑器</comment>
   </data>
   <data name="EditorInitErrorMessage" xml:space="preserve">
@@ -338,11 +338,11 @@
     <comment>文件/导出</comment>
   </data>
   <data name="ExportSettings" xml:space="preserve">
-    <value>تنظیمات صادرات</value>
+    <value>تنظیمات صادر کردن</value>
     <comment>文件/导出/导出设置</comment>
   </data>
   <data name="ExportToPDF" xml:space="preserve">
-    <value>صادرات به عنوان پی دی اف</value>
+    <value>صادر کردن به‌صورت PDF</value>
     <comment>文件/导出/导出为PDF</comment>
   </data>
   <data name="Feedback" xml:space="preserve">
@@ -506,7 +506,7 @@
     <comment>输入数学公式...</comment>
   </data>
   <data name="InputYAMLFrontMatter" xml:space="preserve">
-    <value>ماده ی جلویی یامل</value>
+    <value>درج سرآیند YAML...</value>
     <comment>输入 YAML Front Matter...</comment>
   </data>
   <data name="InsertColumnLeft" xml:space="preserve">
@@ -586,7 +586,7 @@
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
-    <value>پری دریایی</value>
+    <value>Mermaid</value>
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
@@ -674,7 +674,7 @@
     <comment>开关/关</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>درست است</value>
+    <value>تأیید</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="On" xml:space="preserve">
@@ -710,7 +710,7 @@
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
-    <value>لیست سفارش داده شده</value>
+    <value>فهرست شماره‌دار</value>
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
@@ -726,7 +726,7 @@
     <comment>编辑/粘贴</comment>
   </data>
   <data name="PasteAsPlainText" xml:space="preserve">
-    <value>خمیر به عنوان متن ساده</value>
+    <value>چسباندن به‌صورت متن ساده</value>
     <comment>编辑/粘贴为纯文本</comment>
   </data>
   <data name="Path" xml:space="preserve">
@@ -734,7 +734,7 @@
     <comment>文件/路径</comment>
   </data>
   <data name="PlantUMLDiagram" xml:space="preserve">
-    <value>نمودار پلانتومل</value>
+    <value>نمودار PlantUML</value>
     <comment>PlantUML Diagram</comment>
   </data>
   <data name="Print" xml:space="preserve">
@@ -838,7 +838,7 @@
     <comment>停止操作</comment>
   </data>
   <data name="Strikethrough" xml:space="preserve">
-    <value>اعتصاب</value>
+    <value>خط‌خورده</value>
     <comment>格式/删除线</comment>
   </data>
   <data name="Strong" xml:space="preserve">
@@ -854,7 +854,7 @@
     <comment>段落/任务列表</comment>
   </data>
   <data name="Theme" xml:space="preserve">
-    <value>موضوع</value>
+    <value>پوسته</value>
     <comment>应用程序主题</comment>
   </data>
   <data name="Title" xml:space="preserve">
@@ -906,7 +906,7 @@
     <comment>使用系统设置</comment>
   </data>
   <data name="VegaChart" xml:space="preserve">
-    <value>نمودار وگا</value>
+    <value>نمودار Vega</value>
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
@@ -938,7 +938,7 @@
     <comment>词(复数)</comment>
   </data>
   <data name="YAMLFrontMatter" xml:space="preserve">
-    <value>یامل ماده جلو</value>
+    <value>سرآیند YAML</value>
     <comment>YAML Front Matter</comment>
   </data>
   <data name="Zoom" xml:space="preserve">

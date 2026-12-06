@@ -346,11 +346,11 @@
     <comment>文件/导出/导出为PDF</comment>
   </data>
   <data name="Feedback" xml:space="preserve">
-    <value>ردود الفعل</value>
+    <value>الملاحظات</value>
     <comment>应用程序反馈</comment>
   </data>
   <data name="File" xml:space="preserve">
-    <value>الملف</value>
+    <value>ملف</value>
     <comment>文件(单数)</comment>
   </data>
   <data name="Files" xml:space="preserve">
@@ -358,7 +358,7 @@
     <comment>文件(复数)</comment>
   </data>
   <data name="Find" xml:space="preserve">
-    <value>البحث</value>
+    <value>بحث</value>
     <comment>编辑/查找和替换/查找</comment>
   </data>
   <data name="FindAndReplace" xml:space="preserve">
@@ -366,7 +366,7 @@
     <comment>编辑/查找和替换</comment>
   </data>
   <data name="FindNext" xml:space="preserve">
-    <value>العثور على التالي</value>
+    <value>البحث عن التالي</value>
     <comment>编辑/查找和替换/查找下一个</comment>
   </data>
   <data name="FindPrevious" xml:space="preserve">
@@ -446,7 +446,7 @@
     <comment>段落/六级标题</comment>
   </data>
   <data name="Help" xml:space="preserve">
-    <value>المساعدة</value>
+    <value>تعليمات</value>
     <comment>应用程序帮助</comment>
   </data>
   <data name="Highlight" xml:space="preserve">
@@ -470,7 +470,7 @@
     <comment>Img标签Alt属性</comment>
   </data>
   <data name="ImageUploadSettings" xml:space="preserve">
-    <value>إعدادات تحميل الصورة</value>
+    <value>إعدادات رفع الصور</value>
     <comment>图片上传设置</comment>
   </data>
   <data name="Import" xml:space="preserve">
@@ -674,7 +674,7 @@
     <comment>开关/关</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>تأكيد</value>
+    <value>موافق</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="On" xml:space="preserve">
@@ -854,7 +854,7 @@
     <comment>段落/任务列表</comment>
   </data>
   <data name="Theme" xml:space="preserve">
-    <value>الموضوع</value>
+    <value>السمة</value>
     <comment>应用程序主题</comment>
   </data>
   <data name="Title" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>نقاط</value>
+    <value>تعداد نقطي</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -894,7 +894,7 @@
     <comment>应用程序更新</comment>
   </data>
   <data name="UploadImage" xml:space="preserve">
-    <value>تحميل الصورة</value>
+    <value>رفع صورة</value>
     <comment>上传图片</comment>
   </data>
   <data name="UseRegexp" xml:space="preserve">
@@ -906,7 +906,7 @@
     <comment>使用系统设置</comment>
   </data>
   <data name="VegaChart" xml:space="preserve">
-    <value>مخطط فيغا</value>
+    <value>مخطط Vega</value>
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
@@ -942,7 +942,7 @@
     <comment>YAML Front Matter</comment>
   </data>
   <data name="Zoom" xml:space="preserve">
-    <value>تكبير</value>
+    <value>تكبير/تصغير</value>
     <comment>字体缩放</comment>
   </data>
   <data name="FolderPane.NoFolderOpen" xml:space="preserve">
