@@ -352,7 +352,7 @@
     <value>アドレス、ユーザー名、パスワード（S3 の場合はバケットも）を入力してください。</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>このフォルダーには別の PC かアプリの受信トレイがあります。もう一度 [保存して使用] を選ぶと引き継ぎます: そこで追加したスマートフォンはその PC から受け取れなくなり、ここで追加し直す必要があります。両方を残すには、この PC に別のフォルダーを選んでください。</value>
+    <value>このフォルダーには別の PC かアプリの受信箱があります。もう一度 「保存して使用」 を選ぶと引き継ぎます: そこで追加したスマートフォンはその PC から受け取れなくなり、ここで追加し直す必要があります。両方を残すには、この PC に別のフォルダーを選んでください。</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>この変更後は、これまでに追加したスマートフォンを追加し直す必要があります。続けるにはもう一度「保存して使用」を選んでください。</value>
@@ -424,7 +424,7 @@
     <value>新しい QR コードを表示</value>
   </data>
   <data name="ownQrIntro" xml:space="preserve">
-    <value>QR コードにはストレージの資格情報が含まれるため、パスフレーズでロックします。ここでパスフレーズを決め、スキャン後にスマートフォンで入力してください。</value>
+    <value>QR コードにはストレージの認証情報が含まれるため、パスフレーズでロックします。ここでパスフレーズを決め、スキャン後にスマートフォンで入力してください。</value>
   </data>
   <data name="getAppShort" xml:space="preserve">
     <value>スマートフォンにまだアプリがない場合は、Android 版 Typeleaf Markdown を入手してください:</value>
@@ -442,7 +442,7 @@
     <value>ストレージが現在リクエストを拒否しています ({0})。リクエストが多すぎた可能性があります。坚果云 (Jianguoyun) など、アカウントごとのリクエスト数を制限するサービスがあります。{1} 分後にもう一度お試しください。</value>
   </data>
   <data name="cloudIntro" xml:space="preserve">
-    <value>WebDAV と S3 のストレージを一度保存すれば、使う場所すべてで使えます (スマートフォンへ送信、画像のアップロード)。パスワードとシークレット キーは、Windows アカウント用に暗号化してこの PC に保存されます。ここで接続を削除しても、ストレージ上のファイルは削除されません。</value>
+    <value>WebDAV と S3 のストレージを一度保存すれば、使う場所すべてで使えます (「スマートフォンに送る」、画像のアップロード)。パスワードとシークレット キーは、Windows アカウント用に暗号化してこの PC に保存されます。ここで接続を削除しても、ストレージ上のファイルは削除されません。</value>
   </data>
   <data name="cloudEmpty" xml:space="preserve">
     <value>クラウド ストレージはまだ追加されていません。</value>
@@ -460,7 +460,7 @@
     <value>サインインしました ({0} ミリ秒)。</value>
   </data>
   <data name="cloudRemoveAsk" xml:space="preserve">
-    <value>「{0}」を削除しますか? ストレージ上のファイルは削除されません。これを使った送信 (スマートフォンへ送信、画像のアップロード) は、別のものを選ぶまで停止します。</value>
+    <value>「{0}」を削除しますか? ストレージ上のファイルは削除されません。これを使った送信 (「スマートフォンに送る」、画像のアップロード) は、別のものを選ぶまで停止します。</value>
   </data>
   <data name="cloudBack" xml:space="preserve">
     <value>スマートフォンで読むに戻る</value>
@@ -469,10 +469,10 @@
     <value>保存</value>
   </data>
   <data name="whereTitle" xml:space="preserve">
-    <value>ドキュメントの送り先</value>
+    <value>文書の送り先</value>
   </data>
   <data name="whereRelayOption" xml:space="preserve">
-    <value>Typeleaf の中継 (無料、設定不要)</value>
+    <value>Typeleaf の中継サーバー (無料、設定不要)</value>
   </data>
   <data name="whereCloud" xml:space="preserve">
     <value>クラウド ストレージ</value>
@@ -502,7 +502,7 @@
     <value>どこかをクリックするか Esc キーで閉じます</value>
   </data>
   <data name="storageNoAnswer" xml:space="preserve">
-    <value>{0} から {1} 秒以内に応答がありません。アドレスとポートを確認してください。VPN 経由では名前が別のサーバーを指すことがあります。HTTPS (TLS) を話さないポートは応答しません。</value>
+    <value>{0} から {1} 秒以内に応答がありません。アドレスとポートを確認してください。VPN 経由では名前が別のサーバーを指すことがあります。HTTPS (TLS) に対応していないポートは応答しません。</value>
   </data>
   <data name="storageStop" xml:space="preserve">
     <value>停止</value>
@@ -562,10 +562,10 @@
     <value>読み込んでいます…</value>
   </data>
   <data name="sendAfterPhone" xml:space="preserve">
-    <value>スマートフォンはまだ追加されていません。追加すると、このドキュメントが送信されます。</value>
+    <value>スマートフォンはまだ追加されていません。追加すると、この文書が送信されます。</value>
   </data>
   <data name="phoneStorageGone" xml:space="preserve">
-    <value>スマートフォン閲覧の送信に使っていたクラウド ストレージ {0} は削除されました。[変更…] をクリックして、別のストレージまたは中継を選んでください。</value>
+    <value>スマートフォン閲覧の送信に使っていたクラウド ストレージ {0} は削除されました。[変更…] をクリックして、別のストレージまたは中継サーバーを選んでください。</value>
   </data>
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>削除されたクラウド ストレージ</value>

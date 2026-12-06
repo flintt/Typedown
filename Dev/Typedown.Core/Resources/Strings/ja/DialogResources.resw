@@ -134,11 +134,11 @@
     <comment>对话框/确定</comment>
   </data>
   <data name="CreateDocErrorTitle" xml:space="preserve">
-    <value>新しいドキュメントの作成に失敗しました</value>
+    <value>新しい文書の作成に失敗しました</value>
     <comment>创建文件对话框/新建文档失败</comment>
   </data>
   <data name="CreateFolderErrorTitle" xml:space="preserve">
-    <value>新しいフォルダの作成に失敗しました</value>
+    <value>新しいフォルダーの作成に失敗しました</value>
     <comment>创建文件夹对话框/新建文件夹失败</comment>
   </data>
   <data name="Delete" xml:space="preserve">
@@ -182,7 +182,7 @@
     <comment>对话框/快捷键已被其他程序占用，{0} 是按键</comment>
   </data>
   <data name="PleasePressTheKeyCombination" xml:space="preserve">
-    <value>アプリケーションの初期設定に戻すには、キーの組み合わせを押してください</value>
+    <value>キーの組み合わせを押してください</value>
     <comment>请按下组合键</comment>
   </data>
   <data name="ReadErrorTitle" xml:space="preserve">
@@ -190,7 +190,7 @@
     <comment>打开文件对话框/读取失败</comment>
   </data>
   <data name="Recover" xml:space="preserve">
-    <value>復元する</value>
+    <value>復元</value>
     <comment>恢复文件对话框/恢复</comment>
   </data>
   <data name="RecoverContent" xml:space="preserve">
@@ -202,15 +202,15 @@
     <comment>恢复文件对话框/是否要恢复文件？</comment>
   </data>
   <data name="ResizeTableTitle" xml:space="preserve">
-    <value>テーブルを調整する</value>
+    <value>表のサイズ変更</value>
     <comment>表格对话框/调整表格</comment>
   </data>
   <data name="RestoreSettingsContent" xml:space="preserve">
-    <value>OK?</value>
+    <value>アプリケーションの設定を既定に戻しますか?</value>
     <comment>确定恢复应用默认设置？</comment>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>保存する</value>
+    <value>保存</value>
     <comment>文件保存对话框/保存</comment>
   </data>
   <data name="SaveErrorTitle" xml:space="preserve">
@@ -222,23 +222,23 @@
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
-    <value>ショートカットキーが使用されています。</value>
+    <value>このショートカット キーは既に使用されています</value>
     <comment>快捷键已被占用</comment>
   </data>
   <data name="UploadFailedTitle" xml:space="preserve">
-    <value>アップロード失敗</value>
+    <value>アップロードに失敗しました</value>
     <comment>上传失败</comment>
   </data>
   <data name="UploadSuccessfulTitle" xml:space="preserve">
-    <value>アップロード成功</value>
+    <value>アップロードしました</value>
     <comment>上传成功</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledContent" xml:space="preserve">
-    <value>このソフトウェアを正しく実行するには WebView2ランタイムをインストールする必要があります。</value>
+    <value>このソフトウェアを正しく実行するには WebView2 ランタイムをインストールする必要があります。</value>
     <comment>环境检查对话框/您需要安装 WebView2 运行时才能正常运行该软件。</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledTitle" xml:space="preserve">
-    <value>WebView2ランタイムがインストールされていません</value>
+    <value>WebView2 ランタイムがインストールされていません</value>
     <comment>环境检查对话框/WebView2 运行时未安装</comment>
   </data>
   <data name="Reload" xml:space="preserve">
@@ -254,7 +254,7 @@
     <value>ファイルがディスク上で変更されました</value>
   </data>
   <data name="Keep" xml:space="preserve">
-    <value>保持</value>
+    <value>残す</value>
   </data>
   <data name="HedgeDocShare.ResultTitle" xml:space="preserve">
     <value>HedgeDoc で共有しました</value>
@@ -296,7 +296,7 @@
     <value>画像 {0} / {1} をアップロード中…</value>
   </data>
   <data name="UploadImages.Done" xml:space="preserve">
-    <value>{1} 枚中 {0} 枚の画像をアップロードしました。文書内のアドレスはアップロードしたコピーを指すようになりました。アンドゥでローカルパスに戻せます。</value>
+    <value>{1} 枚中 {0} 枚の画像をアップロードしました。文書内のアドレスはアップロードしたコピーを指すようになりました。元に戻す操作でローカルパスに戻せます。</value>
   </data>
   <data name="UploadImages.Cancelled" xml:space="preserve">
     <value>キャンセルしました。{1} 枚中 {0} 枚の画像がアップロードされ、文書内のアドレスが変更されました。</value>
@@ -350,7 +350,7 @@
     <value>UTF-8 で保存しますか?</value>
   </data>
   <data name="LossySaveContent" xml:space="preserve">
-    <value>このファイルのエンコードを正確に読み取れませんでした。保存すると UTF-8 で書き込まれ、� と表示されている文字は元に戻せなくなります。別のエンコードを試すには、ステータス バーのエンコード メニューを使ってください。</value>
+    <value>このファイルのエンコードを正確に読み取れませんでした。保存すると UTF-8 で書き込まれ、� と表示されている文字は元に戻せなくなります。別のエンコードを試すには、ステータスバーのエンコード メニューを使ってください。</value>
   </data>
   <data name="LossySaveAsUtf8" xml:space="preserve">
     <value>UTF-8 で保存</value>

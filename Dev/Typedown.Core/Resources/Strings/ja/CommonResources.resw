@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Add" xml:space="preserve">
-    <value>追加する</value>
+    <value>追加</value>
     <comment>添加</comment>
   </data>
   <data name="AlignCenter" xml:space="preserve">
@@ -154,7 +154,7 @@
     <comment>浏览...</comment>
   </data>
   <data name="BrowseFolder" xml:space="preserve">
-    <value>フォルダを参照...</value>
+    <value>フォルダーを参照...</value>
     <comment>浏览文件夹</comment>
   </data>
   <data name="BrowseLocalFiles" xml:space="preserve">
@@ -234,7 +234,7 @@
     <comment>编辑/复制为纯文本</comment>
   </data>
   <data name="CopyContent" xml:space="preserve">
-    <value>コンテンツをコピーする</value>
+    <value>内容をコピー</value>
     <comment>复制内容</comment>
   </data>
   <data name="CopyImageTo" xml:space="preserve">
@@ -242,7 +242,7 @@
     <comment>复制图片到...</comment>
   </data>
   <data name="CopyPasteAs" xml:space="preserve">
-    <value>コピー/貼り付けする...</value>
+    <value>形式を選んでコピー/貼り付け...</value>
     <comment>编辑/复制/粘贴为...</comment>
   </data>
   <data name="CopyToPath" xml:space="preserve">
@@ -282,7 +282,7 @@
     <comment>段落/降低标题级别</comment>
   </data>
   <data name="Default" xml:space="preserve">
-    <value>デフォルト</value>
+    <value>既定</value>
     <comment>默认</comment>
   </data>
   <data name="Delete" xml:space="preserve">
@@ -294,7 +294,7 @@
     <comment>删除图片文件</comment>
   </data>
   <data name="DeleteTable" xml:space="preserve">
-    <value>テーブルを削除する</value>
+    <value>表を削除</value>
     <comment>删除表格</comment>
   </data>
   <data name="Duplicate" xml:space="preserve">
@@ -314,7 +314,7 @@
     <comment>编辑器</comment>
   </data>
   <data name="EditorInitErrorMessage" xml:space="preserve">
-    <value>エディターの初期化に失敗しました。Microsoft WebView2 Runtimeを最新バージョンに更新してみてください。それでも正常に使用できない場合は、フィードバックを私たちに送信することができます。</value>
+    <value>エディターの初期化に失敗しました。Microsoft WebView2 Runtime を最新バージョンに更新してみてください。それでも正常に使用できない場合は、フィードバックをお送りください。</value>
     <comment>编辑器初始化失败，请尝试更新 Microsoft WebView2 Runtime 到最新版本，如果仍然无法正常使用，可以向我们提交反馈。</comment>
   </data>
   <data name="EmbedLink" xml:space="preserve">
@@ -374,7 +374,7 @@
     <comment>编辑/查找和替换/查找上一个</comment>
   </data>
   <data name="FlowChart" xml:space="preserve">
-    <value>Flow Chart</value>
+    <value>フローチャート</value>
     <comment>Flow Chart</comment>
   </data>
   <data name="FocusMode" xml:space="preserve">
@@ -402,11 +402,11 @@
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
-    <value>形式</value>
+    <value>書式</value>
     <comment>格式</comment>
   </data>
   <data name="FormatCode" xml:space="preserve">
-    <value>形式コード</value>
+    <value>コードを整形</value>
     <comment>代码块/格式化代码</comment>
   </data>
   <data name="General" xml:space="preserve">
@@ -498,15 +498,15 @@
     <comment>输入脚注定义...</comment>
   </data>
   <data name="InputLanguageIdentifier" xml:space="preserve">
-    <value>入力言語識別子...</value>
+    <value>言語識別子を入力...</value>
     <comment>输入语言标识符...</comment>
   </data>
   <data name="InputMathFormula" xml:space="preserve">
-    <value>数式を入力する...</value>
+    <value>数式を入力...</value>
     <comment>输入数学公式...</comment>
   </data>
   <data name="InputYAMLFrontMatter" xml:space="preserve">
-    <value>YAML Front Matterを入力する...</value>
+    <value>YAML フロントマターを入力...</value>
     <comment>输入 YAML Front Matter...</comment>
   </data>
   <data name="InsertColumnLeft" xml:space="preserve">
@@ -542,7 +542,7 @@
     <comment>设置/语言</comment>
   </data>
   <data name="LearnMore" xml:space="preserve">
-    <value>詳細を学ぶ</value>
+    <value>詳細情報</value>
     <comment>了解更多</comment>
   </data>
   <data name="Light" xml:space="preserve">
@@ -622,7 +622,7 @@
     <comment>文件浏览框/新建文件</comment>
   </data>
   <data name="NewFolder" xml:space="preserve">
-    <value>新しいフォルダ</value>
+    <value>新しいフォルダー</value>
     <comment>文件浏览框/新建文件夹</comment>
   </data>
   <data name="NewWindow" xml:space="preserve">
@@ -690,7 +690,7 @@
     <comment>文件/打开文件位置</comment>
   </data>
   <data name="OpenFolder" xml:space="preserve">
-    <value>フォルダを開く</value>
+    <value>フォルダーを開く</value>
     <comment>文件/打开文件夹</comment>
   </data>
   <data name="OpenImageLocation" xml:space="preserve">
@@ -702,7 +702,7 @@
     <comment>文件/在新窗口中打开</comment>
   </data>
   <data name="OpenRecent" xml:space="preserve">
-    <value>最近開いたもの</value>
+    <value>最近使った項目</value>
     <comment>文件/打开最近</comment>
   </data>
   <data name="OpenSourceSoftware" xml:space="preserve">
@@ -734,7 +734,7 @@
     <comment>文件/路径</comment>
   </data>
   <data name="PlantUMLDiagram" xml:space="preserve">
-    <value>PlantUML Diagram</value>
+    <value>PlantUML 図</value>
     <comment>PlantUML Diagram</comment>
   </data>
   <data name="Print" xml:space="preserve">
@@ -758,7 +758,7 @@
     <comment>表格/删除行</comment>
   </data>
   <data name="Rename" xml:space="preserve">
-    <value>名前を変更する</value>
+    <value>名前の変更</value>
     <comment>文件/重命名</comment>
   </data>
   <data name="Replace" xml:space="preserve">
@@ -766,11 +766,11 @@
     <comment>编辑/查找和替换/替换</comment>
   </data>
   <data name="ReplaceAll" xml:space="preserve">
-    <value>全置換</value>
+    <value>すべて置換</value>
     <comment>编辑/查找和替换/替换全部</comment>
   </data>
   <data name="ResizeTable" xml:space="preserve">
-    <value>表のサイズを変更する</value>
+    <value>表のサイズを変更</value>
     <comment>表格/调整表格大小</comment>
   </data>
   <data name="Restore" xml:space="preserve">
@@ -778,7 +778,7 @@
     <comment>还原默认设置</comment>
   </data>
   <data name="Rows" xml:space="preserve">
-    <value>ライン</value>
+    <value>行</value>
     <comment>插入表格/行数</comment>
   </data>
   <data name="Save" xml:space="preserve">
@@ -790,11 +790,11 @@
     <comment>文件/另存为</comment>
   </data>
   <data name="Saved" xml:space="preserve">
-    <value>保存されました</value>
+    <value>保存済み</value>
     <comment>文件/已保存</comment>
   </data>
   <data name="SaveImageAs" xml:space="preserve">
-    <value>画像を名前をつけて保存</value>
+    <value>名前を付けて画像を保存...</value>
     <comment>图片另存为</comment>
   </data>
   <data name="Search" xml:space="preserve">
@@ -806,11 +806,11 @@
     <comment>全选</comment>
   </data>
   <data name="SelectFile" xml:space="preserve">
-    <value>ファイルを選択する</value>
+    <value>ファイルの選択</value>
     <comment>选择文件</comment>
   </data>
   <data name="SequenceDiagram" xml:space="preserve">
-    <value>Sequence Diagram</value>
+    <value>シーケンス図</value>
     <comment>Sequence Diagram</comment>
   </data>
   <data name="Settings" xml:space="preserve">
@@ -846,7 +846,7 @@
     <comment>格式/加粗</comment>
   </data>
   <data name="Table" xml:space="preserve">
-    <value>テーブル</value>
+    <value>表</value>
     <comment>段落/表格</comment>
   </data>
   <data name="TaskList" xml:space="preserve">
@@ -870,7 +870,7 @@
     <comment>总计</comment>
   </data>
   <data name="TurnInto" xml:space="preserve">
-    <value>に変換</value>
+    <value>変換</value>
     <comment>转换为</comment>
   </data>
   <data name="TypewriterMode" xml:space="preserve">
@@ -894,11 +894,11 @@
     <comment>应用程序更新</comment>
   </data>
   <data name="UploadImage" xml:space="preserve">
-    <value>画像をアップロードする</value>
+    <value>画像のアップロード</value>
     <comment>上传图片</comment>
   </data>
   <data name="UseRegexp" xml:space="preserve">
-    <value>正規表現にマッチ</value>
+    <value>正規表現を使用する</value>
     <comment>编辑/查找和替换/选项/正则匹配</comment>
   </data>
   <data name="UseSystemSetting" xml:space="preserve">
@@ -906,19 +906,19 @@
     <comment>使用系统设置</comment>
   </data>
   <data name="VegaChart" xml:space="preserve">
-    <value>Vega Chart</value>
+    <value>Vega グラフ</value>
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
-    <value>表示する</value>
+    <value>表示</value>
     <comment>查看</comment>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>ウェブサイト</value>
+    <value>Web サイト</value>
     <comment>网站</comment>
   </data>
   <data name="WholeWord" xml:space="preserve">
-    <value>全単語</value>
+    <value>単語単位</value>
     <comment>编辑/查找和替换/选项/全字匹配</comment>
   </data>
   <data name="Window" xml:space="preserve">
@@ -930,7 +930,7 @@
     <comment>词(单数)</comment>
   </data>
   <data name="WordCount" xml:space="preserve">
-    <value>ワード数</value>
+    <value>文字カウント</value>
     <comment>字数</comment>
   </data>
   <data name="Words" xml:space="preserve">
@@ -938,7 +938,7 @@
     <comment>词(复数)</comment>
   </data>
   <data name="YAMLFrontMatter" xml:space="preserve">
-    <value>YAMLフロントマター</value>
+    <value>YAML フロントマター</value>
     <comment>YAML Front Matter</comment>
   </data>
   <data name="Zoom" xml:space="preserve">
@@ -949,7 +949,7 @@
     <value>全画面表示</value>
   </data>
   <data name="ReadOnlyMode" xml:space="preserve">
-    <value>読み取りモード</value>
+    <value>閲覧モード</value>
   </data>
   <data name="HideDone" xml:space="preserve">
     <value>完了・取り消し線の項目を隠す</value>
@@ -960,7 +960,7 @@
     <comment>视图/暂存区（独立小窗口，所有窗口和标签共用）；也是它的窗口标题</comment>
   </data>
   <data name="ScratchpadTopmost" xml:space="preserve">
-    <value>最前面に表示</value>
+    <value>常に手前に表示</value>
     <comment>暂存区窗口的置顶按钮</comment>
   </data>
   <data name="ScratchpadPlaceholder" xml:space="preserve">
@@ -1116,10 +1116,10 @@
     <value>クリックして保存</value>
   </data>
   <data name="SaveState.BlankHeldBack" xml:space="preserve">
-    <value>ドキュメントは空ですが、ディスク上のファイルは空ではなく、編集で空にしたものでもないため、自動保存はファイルを上書きしませんでした。</value>
+    <value>文書は空ですが、ディスク上のファイルは空ではなく、編集で空にしたものでもないため、自動保存はファイルを上書きしませんでした。</value>
   </data>
   <data name="SaveState.EncodingHeldBack" xml:space="preserve">
-    <value>このファイルは損失なく読み込めませんでした（UTF-8 以外のエンコーディング？）。そのため自動保存は上書きしません。表示されている内容が正しい場合にのみ、手動で保存してください。</value>
+    <value>このファイルは損失なく読み込めませんでした（UTF-8 以外のエンコード？）。そのため自動保存は上書きしません。表示されている内容が正しい場合にのみ、手動で保存してください。</value>
   </data>
   <data name="SaveState.WriteFailed" xml:space="preserve">
     <value>ファイルの書き込みに失敗しました: {0}</value>
@@ -1128,13 +1128,13 @@
     <value>{1} {2}中 {0} を選択</value>
   </data>
   <data name="Encoding.Tip" xml:space="preserve">
-    <value>エンコーディングと改行コード</value>
+    <value>エンコードと改行コード</value>
   </data>
   <data name="Encoding.ConvertToUtf8" xml:space="preserve">
     <value>UTF-8 に変換</value>
   </data>
   <data name="Encoding.ReopenWith" xml:space="preserve">
-    <value>エンコーディングを指定して再度開く</value>
+    <value>エンコードを指定して開き直す</value>
   </data>
   <data name="StatusBarItem.CurrentHeading" xml:space="preserve">
     <value>現在の見出し</value>
@@ -1176,7 +1176,7 @@
     <value>スタート</value>
   </data>
   <data name="HomePage.NewDocument" xml:space="preserve">
-    <value>新しいドキュメント</value>
+    <value>新しい文書</value>
   </data>
   <data name="HomePage.OpenFile" xml:space="preserve">
     <value>ファイルを開く</value>
@@ -1224,7 +1224,7 @@
     <value>すべての結果を表示</value>
   </data>
   <data name="FindResults.Title" xml:space="preserve">
-    <value>ドキュメント内を検索</value>
+    <value>文書内を検索</value>
   </data>
   <data name="FindResults.Total" xml:space="preserve">
     <value>結果: {0} 件</value>
@@ -1242,7 +1242,7 @@
     <value>{0} / {1}</value>
   </data>
   <data name="CopyTable" xml:space="preserve">
-    <value>テーブルをコピー</value>
+    <value>表をコピー</value>
   </data>
   <data name="FontPicker.Choose" xml:space="preserve">
     <value>選択…</value>
@@ -1314,10 +1314,10 @@
     <value>別のプログラムがこのファイルを変更したため、自動保存は上書きしません。残す方を選んでください。</value>
   </data>
   <data name="FirstEditWarningFor" xml:space="preserve">
-    <value>このドキュメントをビジュアルモードで編集すると、一部（{0}）が書き換えられることがあります。そのまま残すには、ソースモードで編集してください。</value>
+    <value>この文書をビジュアルモードで編集すると、一部（{0}）が書き換えられることがあります。そのまま残すには、ソースモードで編集してください。</value>
   </data>
   <data name="FirstEditNeverShow" xml:space="preserve">
-    <value>このドキュメントでは今後表示しない</value>
+    <value>この文書では今後表示しない</value>
   </data>
   <data name="Tab.CloseOthers" xml:space="preserve">
     <value>他を閉じる</value>
@@ -1340,7 +1340,7 @@
     <comment>编辑区右键菜单的子菜单名：复制为（纯文本 / Markdown / HTML）</comment>
   </data>
   <data name="PlainTextFormat" xml:space="preserve">
-    <value>プレーン テキスト</value>
+    <value>プレーンテキスト</value>
     <comment>“复制为”子菜单里的一项：纯文本</comment>
   </data>
   <data name="OpenLinkItem" xml:space="preserve">
@@ -1372,11 +1372,11 @@
     <comment>审阅模式右键点在修订上：接受这处修订</comment>
   </data>
   <data name="ReviewRejectHere" xml:space="preserve">
-    <value>この変更を元に戻す</value>
+    <value>この変更を却下</value>
     <comment>审阅模式右键点在修订上：拒绝这处修订</comment>
   </data>
   <data name="ReviewAcceptSource" xml:space="preserve">
-    <value>同じ提供元の変更をすべて承諾</value>
+    <value>この作成者の変更をすべて承諾</value>
     <comment>审阅模式右键点在修订上：接受同一来源（程序、人）的全部修订</comment>
   </data>
   <data name="Recent.MenuHint" xml:space="preserve">
@@ -1402,7 +1402,7 @@
     <value>ファイルが見つかりません</value>
   </data>
   <data name="CheckDocument" xml:space="preserve">
-    <value>ドキュメントをチェック</value>
+    <value>文書をチェック</value>
   </data>
   <data name="DocumentCheck.None" xml:space="preserve">
     <value>問題は見つかりませんでした。</value>
@@ -1453,7 +1453,7 @@
     <value>まだファイルに保存されていません</value>
   </data>
   <data name="Encoding.ReopenHasBom" xml:space="preserve">
-    <value>ファイル自身がエンコードを示しています</value>
+    <value>ファイル自体にエンコードが指定されています</value>
   </data>
   <data name="Encoding.ReopenUnsaved" xml:space="preserve">
     <value>先に変更を保存してください</value>
