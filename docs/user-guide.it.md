@@ -22,7 +22,7 @@ Questa guida riguarda la versione 1.4. I nomi dei menu e delle impostazioni sono
 **Aprire una cartella**: File → Apri cartella. La barra laterale a sinistra (Ctrl+Shift+L la mostra o la nasconde; **Impostazioni → Aspetto → Barra laterale a destra** la sposta a destra) ha due pagine:
 
 - **File**: i documenti della cartella. Un clic singolo mostra l'anteprima di un file (la scheda viene sostituita quando apri un altro file); un doppio clic lo apre davvero. La lente in cima alla barra laterale cerca in tutta la cartella (Ctrl+Shift+F): prima vengono elencati i nomi di file e cartelle, sotto Nomi dei file, poi, man mano che vengono trovati, i file il cui testo contiene le parole, sotto Contenuto. Un file che corrisponde sia per nome sia per testo compare una sola volta, sotto Nomi dei file, con l'indicazione "Corrisponde anche il contenuto". Nomi dei file ne mostra cinque finché non scegli Mostra tutti; l'intestazione di un gruppo lo comprime. Un clic su una cartella la mostra nell'albero File; un clic su un file lo apre e, se corrispondeva il testo, vi trova le parole. La ricerca guarda prima nella cartella del documento in primo piano, poi nella cartella mostrata dall'albero File; se il documento non è in quella cartella, i file accanto a esso sono elencati preceduti dal nome della loro cartella
-- **Schema**: le intestazioni del documento corrente; fai clic su una per saltarci. Mentre scrivi (anche in modalità sorgente) viene evidenziata l'intestazione in cui ti trovi
+- **Struttura**: i titoli del documento corrente; fai clic su una per saltarci. Mentre scrivi (anche in modalità sorgente) viene evidenziato il titolo in cui ti trovi
 
 **Salvare**: Ctrl+S; Salva come è Ctrl+Shift+S. Le modifiche non salvate vengono salvate regolarmente in una copia di sicurezza e, se l'app si chiude inaspettatamente, vengono ripristinate alla successiva apertura. All'avvio successivo tornano automaticamente le schede che avevi aperto l'ultima volta. Chiudendo un documento con modifiche non salvate ti viene chiesto se salvarle; con **Impostazioni → Generale → Conserva le modifiche non salvate alla chiusura** attivata non viene chiesto nulla e i documenti non salvati tornano così com'erano, ancora contrassegnati come non salvati.
 
@@ -34,11 +34,11 @@ Questa guida riguarda la versione 1.4. I nomi dei menu e delle impostazioni sono
 
 **App predefinita**: il programma di installazione ti lascia scegliere se aprire i file `.md` con questa app per impostazione predefinita; in ogni caso l'app compare in "Apri con" e tra le App predefinite di Windows. La disinstallazione la rimuove da lì.
 
-Il menu **Aiuto**: **Guida per l'utente** (questa guida), **Scorciatoie** (la pagina delle scorciatoie nelle impostazioni), il feedback (vedi la sezione 8) e **Informazioni**.
+Il menu **Guida**: **Guida per l'utente** (questa guida), **Scorciatoie** (la pagina delle scorciatoie nelle impostazioni), il feedback (vedi la sezione 8) e **Informazioni**.
 
 **Pagina Home**: una scheda vuota mostra la pagina Home: un nuovo documento, apri un file o una cartella, i tuoi preferiti e i file e le cartelle aperti di recente. Basta iniziare a digitare per scrivere nel documento vuoto. File → Home (Ctrl+Shift+H) o il ⌂ a sinistra della barra delle schede la riporta senza chiudere nulla. Si può disattivare in Impostazioni → Generale → Avvio.
 
-**File recenti e preferiti**: File → Apri recente elenca i file e, nel sottomenu Cartelle, le cartelle. Ogni voce mostra il nome e la cartella in cui si trova; passa il mouse sopra per il percorso completo. Un file o una cartella che non esiste più appare in grigio. Fai clic con il tasto destro su una voce (o premi Canc) per rimuoverla; **Cancella file recenti** e, nel sottomenu Cartelle, **Cancella cartelle recenti** svuotano i due elenchi uno alla volta. In **Impostazioni → Generale** puoi disattivare **Ricorda i file aperti di recente** o svuotare entrambi gli elenchi insieme con **Cancella file e cartelle recenti**. Fai clic con il tasto destro su un file o una cartella nella barra laterale, o su una scheda, per aggiungerlo ai preferiti, che compaiono sopra l'albero dei file; per la cartella mostrata dall'albero, fai clic con il tasto destro sullo spazio libero dell'albero o sul nome della cartella in cima alla barra laterale → **Aggiungi ai preferiti**. Un file o una cartella eliminati dall'albero (tasto destro → **Elimina**) finiscono nel Cestino e spariscono dall'albero, anche se il documento è aperto. Il nome della cartella in cima alla barra laterale apre un menu per salire di un livello, andare a una cartella superiore o a una cartella preferita o recente.
+**File recenti e preferiti**: File → Apri recenti elenca i file e, nel sottomenu Cartelle, le cartelle. Ogni voce mostra il nome e la cartella in cui si trova; passa il mouse sopra per il percorso completo. Un file o una cartella che non esiste più appare in grigio. Fai clic con il tasto destro su una voce (o premi Canc) per rimuoverla; **Cancella file recenti** e, nel sottomenu Cartelle, **Cancella cartelle recenti** svuotano i due elenchi uno alla volta. In **Impostazioni → Generale** puoi disattivare **Ricorda i file aperti di recente** o svuotare entrambi gli elenchi insieme con **Cancella file e cartelle recenti**. Fai clic con il tasto destro su un file o una cartella nella barra laterale, o su una scheda, per aggiungerlo ai preferiti, che compaiono sopra l'albero dei file; per la cartella mostrata dall'albero, fai clic con il tasto destro sullo spazio libero dell'albero o sul nome della cartella in cima alla barra laterale → **Aggiungi ai preferiti**. Un file o una cartella eliminati dall'albero (tasto destro → **Elimina**) finiscono nel Cestino e spariscono dall'albero, anche se il documento è aperto. Il nome della cartella in cima alla barra laterale apre un menu per salire di un livello, andare a una cartella superiore o a una cartella preferita o recente.
 
 **Altre impostazioni utili**:
 
@@ -54,8 +54,8 @@ Il menu **Aiuto**: **Guida per l'utente** (questa guida), **Scorciatoie** (la pa
 | Modalità | Come attivarla | A cosa serve |
 |---|---|---|
 | Modifica visuale | Predefinita | WYSIWYG: scrivi direttamente sulla pagina formattata |
-| Modalità codice sorgente | Vedi → Modalità codice sorgente, Ctrl+/ | Modificare il Markdown grezzo |
-| Modalità lettura | Vedi → Modalità lettura, Ctrl+Shift+R | Sola lettura, così nulla cambia per sbaglio; puoi comunque selezionare e copiare |
+| Modalità codice sorgente | Visualizza → Modalità codice sorgente, Ctrl+/ | Modificare il Markdown grezzo |
+| Modalità lettura | Visualizza → Modalità lettura, Ctrl+Shift+R | Sola lettura, così nulla cambia per sbaglio; puoi comunque selezionare e copiare |
 | Modalità concentrazione / macchina da scrivere | F8 / F9 | La modalità concentrazione attenua gli altri paragrafi; la modalità macchina da scrivere tiene la riga corrente al centro dello schermo |
 
 Nei file di testo semplice (`.txt`, `.text`, `.log` e file di configurazione e di dati: `.ini`, `.cfg`, `.conf`, `.json`, `.toml`, `.yaml`, `.yml`, `.xml`, `.csv`, `.tsv`) il Markdown non viene interpretato: nella modifica visuale sono impaginati come prosa (senza numeri di riga), nella modalità codice sorgente come codice (con numeri di riga), senza evidenziare `#` o `*` in nessuna delle due, e passi dall'una all'altra come al solito; vengono salvati esattamente com'erano, a parte ciò che modifichi. Una parte racchiusa tra ` ```md ` o ` ```markdown ` viene mostrata come Markdown nella modifica visuale, e le sue righe ricompaiono quando il cursore vi entra; per un blocco di codice al suo interno, racchiudi la parte con una recinzione più lunga (` ````md `) o con tilde (`~~~md`).
@@ -87,10 +87,10 @@ Durante la modifica, il menu del tasto destro contiene anche **Copia come Markdo
 
 **Copiare diagrammi, formule e tabelle**: passa il mouse su un diagramma, un blocco matematico o una tabella e in alto a destra compare un pulsante di copia. Un diagramma viene copiato come immagine: un'immagine in Word, e di nuovo il suo Markdown quando lo incolli qui. Una formula incollata in Word è un'equazione che puoi continuare a modificare; una tabella incollata in Word o in un altro editor di testo formattato è una tabella. Fai clic con il tasto destro su una tabella anche per **Copia tabella** (non nella modalità codice sorgente).
 
-**La barra di stato** (in fondo alla finestra; Vedi → Barra di stato la attiva e disattiva):
+**La barra di stato** (in fondo alla finestra; Visualizza → Barra di stato la attiva e disattiva):
 
 - **Pulsante della modalità**: la sua icona mostra la modalità corrente (visuale, codice sorgente, lettura); un clic elenca le modalità. L'occhio accanto passa alla modalità lettura con un clic, e l'etichetta "Modalità lettura" ti riporta alla modalità da cui venivi (la modalità codice sorgente, se eri lì)
-- **Intestazione corrente**: l'intestazione sotto cui si trova il cursore; un clic apre lo schema
+- **Titolo corrente**: il titolo sotto cui si trova il cursore; un clic apre la struttura
 - **Codifica e fine riga**: ad esempio "UTF-8 · LF". Un clic ti permette di cambiare i fine riga (LF / CRLF), convertire il file in UTF-8 o riaprire un file senza BOM con un'altra codifica, come GB18030 o Big5 (non mentre ci sono modifiche non salvate). Nascosta per impostazione predefinita: fai clic con il tasto destro sulla barra di stato per mostrarla
 - **Stato del salvataggio**: Salvato / Non salvato / Salvataggio automatico in pausa. Passa il mouse sopra per vedere perché il salvataggio automatico è in pausa (ad esempio un file che non si poteva leggere senza perdite); un clic salva
 - **Conteggio parole**: calcolato sul testo che vedi sulla pagina (senza segni Markdown né indirizzi dei link; ogni carattere han o kana conta come una parola); con una selezione mostra la parte selezionata. Un clic mostra i dettagli: caratteri con e senza spazi, caratteri CJK, paragrafi, intestazioni, immagini, link e un tempo di lettura stimato, e ti lascia scegliere se la barra di stato mostra caratteri o parole
@@ -116,8 +116,8 @@ Nella modifica visuale, la sintassi Markdown che digiti diventa subito formattaz
 
 | Azione | Scorciatoia |
 |---|---|
-| Intestazione 1–6 / Paragrafo | Ctrl+1 … Ctrl+6 / Ctrl+0 |
-| Aumenta / riduci il livello dell'intestazione | Ctrl+= / Ctrl+- |
+| Titolo 1–6 / Paragrafo | Ctrl+1 … Ctrl+6 / Ctrl+0 |
+| Aumenta / riduci il livello del titolo | Ctrl+= / Ctrl+- |
 | Grassetto / corsivo / sottolineato | Ctrl+B / Ctrl+I / Ctrl+U |
 | Barrato | Alt+Shift+5 |
 | Codice in linea | Ctrl+Shift+` |
@@ -141,7 +141,7 @@ L'ultimo gruppo della pagina delle scorciatoie è **Tasti di modifica (sconsigli
 
 **Cerca nel documento**: la barra di ricerca mostra su quale corrispondenza ti trovi e quante sono. Il suo pulsante "Mostra tutti i risultati" apre la pagina Cerca nel documento della barra laterale: il numero delle corrispondenze e il testo attorno a ciascuna (fino a 500; se sono di più, ti chiede di continuare a digitare). Fai clic su una, oppure sceglila con i tasti freccia e premi Enter, per andarci con la corrispondenza selezionata. Il pulsante di chiusura della pagina riporta la barra laterale alla pagina in cui era (o la richiude se era chiusa); chiudere la barra di ricerca chiude anche la pagina.
 
-**Segni**: i punti di un documento lungo a cui torni spesso si possono contrassegnare, e alcuni tasti ti portano dall'uno all'altro. Con il cursore in un paragrafo (anche un'intestazione, una voce di elenco o un blocco di codice), premi **Ctrl+F2**: nel margine accanto al blocco compare un piccolo nastro segnalibro; premi di nuovo per togliere il segno. **F2** va al segno successivo e **Shift+F2** al precedente, ricominciando dal primo dopo l'ultimo; il cursore va a quel blocco e la pagina scorre fin lì. I comandi si trovano in **Modifica → Segni**, insieme a **Cancella i segni di questo documento**. In modalità sorgente i segni compaiono sui numeri di riga, e anche in modalità lettura F2 e Shift+F2 fanno saltare.
+**Contrassegni**: i punti di un documento lungo a cui torni spesso si possono contrassegnare, e alcuni tasti ti portano dall'uno all'altro. Con il cursore in un paragrafo (anche un'intestazione, una voce di elenco o un blocco di codice), premi **Ctrl+F2**: nel margine accanto al blocco compare un piccolo nastro segnalibro; premi di nuovo per togliere il contrassegno. **F2** va al contrassegno successivo e **Shift+F2** al precedente, ricominciando dal primo dopo l'ultimo; il cursore va a quel blocco e la pagina scorre fin lì. I comandi si trovano in **Modifica → Contrassegni**, insieme a **Cancella i contrassegni di questo documento**. In modalità sorgente i contrassegni compaiono sui numeri di riga, e anche in modalità lettura F2 e Shift+F2 fanno saltare.
 
 - I segni non vengono scritti nel file: il Markdown non cambia affatto. Sono conservati nei dati dell'app su questo computer, in base al percorso del file, quindi ci sono ancora quando riapri il documento. Rinominarlo o spostarlo nella barra laterale, oppure **Salva come**, li porta con sé.
 - Mentre modifichi, un segno resta con il suo blocco (paragrafi aggiunti o rimossi sopra, il suo stesso testo modificato). Se il file è stato modificato altrove, i suoi segni vengono ritrovati in base al testo quando lo apri, e un segno il cui testo non c'è più viene eliminato.
@@ -154,7 +154,7 @@ Il menu **Paragrafo** permette anche di inserire grafici (Diagramma di flusso, D
 - **Aprire e chiudere**: fai clic sul suo titolo o sul triangolo alla sua sinistra. Questo cambia come viene mostrato, non il file; uno scritto `<details open>` viene mostrato aperto.
 - **Rinominarlo**: fai doppio clic sul titolo. Enter nel titolo non va a capo: apre il blocco e vi mette il cursore.
 - **Crearne uno**: **Paragrafo > Blocco comprimibile** mette il paragrafo in cui si trova il cursore (o quelli selezionati) in un nuovo blocco, con il cursore nel suo titolo vuoto perché tu gli dia un nome; oppure digita `<details>` su una riga vuota e premi Enter. **Paragrafo > Blocco comprimibile** di nuovo al suo interno, o Backspace all'inizio del suo titolo, lo scompone, lasciando al loro posto i contenuti.
-- **Il resto**: i tasti freccia si fermano solo sul titolo di un blocco chiuso; una ricerca, lo schema o un annullamento che arriva in un blocco chiuso lo apre; lo schema elenca anche le intestazioni dentro i blocchi. Un blocco copiato, o copiato da una pagina web (quella di GitHub), torna a essere un blocco quando lo incolli. Esportato in HTML, ciascuno resta come lo ha il file; in PDF, come immagine e in stampa, sono tutti aperti; in Word (Pro), il titolo è un paragrafo in grassetto seguito dal contenuto del blocco.
+- **Il resto**: i tasti freccia si fermano solo sul titolo di un blocco chiuso; una ricerca, la struttura o un annullamento che arriva in un blocco chiuso lo apre; la struttura elenca anche i titoli dentro i blocchi. Un blocco copiato, o copiato da una pagina web (quella di GitHub), torna a essere un blocco quando lo incolli. Esportato in HTML, ciascuno resta come lo ha il file; in PDF, come immagine e in stampa, sono tutti aperti; in Word (Pro), il titolo è un paragrafo in grassetto seguito dal contenuto del blocco.
 - Viene salvato così come è stato scritto: aperto e salvato di nuovo, il file resta invariato. Viene riconosciuta solo quella forma; un `<details>` con altri attributi (ad esempio una `class`) o senza una riga `</details>` a sé viene mostrato come blocco HTML, come prima. Per averli come prima, disattiva **Impostazioni > Editor > Blocchi `<details>` comprimibili**.
 
 I diagrammi PlantUML non vengono disegnati se non attivi **Impostazioni → Editor → Disegna diagrammi PlantUML**, che invia il sorgente del diagramma a plantuml.com perché venga disegnato. Inserisci l'indirizzo di un tuo server in **Server PlantUML**, subito sotto, e il sorgente dei diagrammi resta con te.
@@ -187,7 +187,7 @@ Apri **Impostazioni → Immagine → Azione di inserimento immagine**. Le immagi
 
 | Azione | Immagine degli appunti | Immagine locale | Immagine web |
 |---|---|---|---|
-| **Nessuna azione** (predefinita) | Salvata come PNG nella "Directory radice predefinita delle immagini"; il documento riceve un percorso assoluto (`file:///...`) | Il documento punta al file originale | Il documento punta all'indirizzo web |
+| **Nessuna azione** (predefinita) | Salvata come PNG nella "Cartella radice predefinita delle immagini"; il documento riceve un percorso assoluto (`file:///...`) | Il documento punta al file originale | Il documento punta all'indirizzo web |
 | **Copia nella cartella** | Salvata come PNG nella cartella che scegli | Una copia va nella cartella che scegli | Scaricata nella cartella che scegli |
 | **Carica immagine** | Caricata sul tuo servizio di hosting di immagini; il documento riceve l'indirizzo web | Caricata; il documento riceve l'indirizzo web | Scaricata, poi caricata; il documento riceve l'indirizzo web |
 
@@ -212,8 +212,8 @@ Quando scegli "Copia nella cartella", sotto compare una casella per la cartella;
 
 **Altre impostazioni correlate** (stessa pagina):
 
-- **Directory radice predefinita delle immagini**: usata come base per i percorsi relativi finché il documento non è stato salvato; anche le immagini degli appunti finiscono qui quando la loro azione è "Nessuna azione". Il valore predefinito è `Immagini\Typedown`.
-- **Dare priorità all'utilizzo del percorso relativo**: quando l'azione per le immagini locali è "Nessuna azione", i percorsi assoluti vengono riscritti come relativi al documento. Utile quando immagini e documenti stanno nella stessa cartella, che sposti tutta insieme o tieni in Git.
+- **Cartella radice predefinita delle immagini**: usata come base per i percorsi relativi finché il documento non è stato salvato; anche le immagini degli appunti finiscono qui quando la loro azione è "Nessuna azione". Il valore predefinito è `Immagini\Typedown`.
+- **Preferisci il percorso relativo**: quando l'azione per le immagini locali è "Nessuna azione", i percorsi assoluti vengono riscritti come relativi al documento. Utile quando immagini e documenti stanno nella stessa cartella, che sposti tutta insieme o tieni in Git.
 - **Aggiungi "./" prima di un percorso relativo**: mette `./` davanti ai percorsi relativi dell'impostazione precedente.
 
 > Gli spazi in un percorso vengono scritti come `%20`; i caratteri non ASCII, come il cinese, restano così come sono, ad esempio `![](./images/我的%20截图.png)`.
@@ -436,13 +436,13 @@ Quando usi **Condividi su HedgeDoc** per un documento che contiene immagini loca
 
 ## 6. Temi
 
-Cambia tema in **Vedi → Tema**: Chiaro, Scuro, Nero (OLED), più diverse combinazioni di colori integrate (Sepia, Solarized Light, Solarized Dark, Nord, Dracula, Gruvbox Dark).
+Cambia tema in **Visualizza → Tema**: Chiaro, Scuro, Nero (OLED), più diverse combinazioni di colori integrate (Sepia, Solarized Light, Solarized Dark, Nord, Dracula, Gruvbox Dark).
 
 **Temi personalizzati**:
 
-- **Vedi → Tema → Tema personalizzato…** apre il designer dei temi; regola i colori ed esporta il CSS
-- Metti il file CSS nella cartella dei temi (per le versioni con programma di installazione e portabile è `文档\Typedown\themes\`, cioè `Documenti\Typedown\themes\`; la versione dello Store la tiene nei suoi dati dell'app, in `LocalState\themes\`; **Impostazioni → Aspetto → Apri la cartella dei temi** la apre direttamente), poi fai clic su **Vedi → Tema → Ricarica i temi** e il nuovo tema compare nel menu
-- Il colore di evidenziazione impostato in un tema viene usato anche per i segni di selezione nello schema e nell'albero dei file, e per interruttori, pulsanti e caselle di controllo nelle impostazioni e nelle finestre di dialogo; un tema che non lo imposta usa il colore di evidenziazione di Windows
+- **Visualizza → Tema → Tema personalizzato…** apre il designer dei temi; regola i colori ed esporta il CSS
+- Metti il file CSS nella cartella dei temi (per le versioni con programma di installazione e portabile è `文档\Typedown\themes\`, cioè `Documenti\Typedown\themes\`; la versione dello Store la tiene nei suoi dati dell'app, in `LocalState\themes\`; **Impostazioni → Aspetto → Apri la cartella dei temi** la apre direttamente), poi fai clic su **Visualizza → Tema → Ricarica i temi** e il nuovo tema compare nel menu
+- Il colore di evidenziazione impostato in un tema viene usato anche per i segni di selezione nella struttura e nell'albero dei file, e per interruttori, pulsanti e caselle di controllo nelle impostazioni e nelle finestre di dialogo; un tema che non lo imposta usa il colore di evidenziazione di Windows
 
 ---
 
@@ -471,7 +471,7 @@ Installare l'app del telefono, come funzionano invio e ricezione, limiti e risol
 
 **Le immagini non si vedono**
 
-- Immagini locali: verifica che il percorso sia corretto rispetto alla cartella del documento; finché il documento non è stato salvato, i percorsi relativi partono dalla "Directory radice predefinita delle immagini"
+- Immagini locali: verifica che il percorso sia corretto rispetto alla cartella del documento; finché il documento non è stato salvato, i percorsi relativi partono dalla "Cartella radice predefinita delle immagini"
 - Immagini web: verifica che l'indirizzo si apra in un browser
 
 **Il caricamento delle immagini non riesce**
@@ -486,8 +486,8 @@ Installare l'app del telefono, come funzionano invio e ricezione, limiti e risol
 **I documenti lunghi si aprono lentamente o appaiono sbagliati**
 
 - Un documento lungo viene disegnato progressivamente: si apre nel punto in cui l'avevi lasciato, e il resto viene disegnato in background. Se qualcosa appare sbagliato durante l'apertura, disattiva **Impostazioni → Editor → Disegna progressivamente i documenti lunghi** per disegnarlo tutto in una volta
-- **Prevedi il layout dei documenti lunghi (sperimentale)** (stessa pagina): la barra di scorrimento e i salti dallo schema sono più precisi nei documenti lunghi
+- **Prevedi il layout dei documenti lunghi (sperimentale)** (stessa pagina): la barra di scorrimento e i salti dalla struttura sono più precisi nei documenti lunghi
 
 **Segnalare un problema**
 
-Usa le voci di feedback nel menu **Aiuto** (disponibili anche sotto il pulsante **Invia feedback** in **Impostazioni → Informazioni**). Indica il numero di versione e i passaggi per riprodurre il problema: la versione si trova nella pagina **Impostazioni → Informazioni**; fai clic su **Apri cartella dei log** in quella pagina e allega il file `debug.log` che contiene. Il log resta sul tuo computer e non viene mai caricato automaticamente.
+Usa le voci di feedback nel menu **Guida** (disponibili anche sotto il pulsante **Invia feedback** in **Impostazioni → Informazioni**). Indica il numero di versione e i passaggi per riprodurre il problema: la versione si trova nella pagina **Impostazioni → Informazioni**; fai clic su **Apri la cartella dei registri** in quella pagina e allega il file `debug.log` che contiene. Il log resta sul tuo computer e non viene mai caricato automaticamente.

@@ -154,11 +154,11 @@
     <comment>对话框/错误</comment>
   </data>
   <data name="ExportErrorTitle" xml:space="preserve">
-    <value>Esportazione fallita</value>
+    <value>Esportazione non riuscita</value>
     <comment>文件导出对话框/导出失败</comment>
   </data>
   <data name="ImportErrorTitle" xml:space="preserve">
-    <value>Importazione fallita</value>
+    <value>Importazione non riuscita</value>
     <comment>文件导入对话框/导入失败</comment>
   </data>
   <data name="InsertTableTitle" xml:space="preserve">
@@ -186,7 +186,7 @@
     <comment>请按下组合键</comment>
   </data>
   <data name="ReadErrorTitle" xml:space="preserve">
-    <value>Caricamento non riuscito</value>
+    <value>Lettura non riuscita</value>
     <comment>打开文件对话框/读取失败</comment>
   </data>
   <data name="Recover" xml:space="preserve">
@@ -206,7 +206,7 @@
     <comment>表格对话框/调整表格</comment>
   </data>
   <data name="RestoreSettingsContent" xml:space="preserve">
-    <value>OK per ripristinare le impostazioni predefinite dell'applicazione</value>
+    <value>Ripristinare le impostazioni predefinite dell'applicazione?</value>
     <comment>确定恢复应用默认设置？</comment>
   </data>
   <data name="Save" xml:space="preserve">
@@ -218,7 +218,7 @@
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
-    <value>Imposta scorciatoie da tastiera</value>
+    <value>Imposta scorciatoia da tastiera</value>
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
@@ -234,11 +234,11 @@
     <comment>上传成功</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledContent" xml:space="preserve">
-    <value>È necessario installare WebView2 runtime per eseguire correttamente questo software.</value>
+    <value>Per eseguire correttamente questo software è necessario installare il runtime WebView2.</value>
     <comment>环境检查对话框/您需要安装 WebView2 运行时才能正常运行该软件。</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledTitle" xml:space="preserve">
-    <value>WebView2 Runtime non installato</value>
+    <value>Runtime WebView2 non installato</value>
     <comment>环境检查对话框/WebView2 运行时未安装</comment>
   </data>
   <data name="Reload" xml:space="preserve">
@@ -260,16 +260,16 @@
     <value>Condiviso su HedgeDoc</value>
   </data>
   <data name="HedgeDocShare.ReadOnlyLink" xml:space="preserve">
-    <value>Link di sola lettura</value>
+    <value>Collegamento di sola lettura</value>
   </data>
   <data name="HedgeDocShare.EditLink" xml:space="preserve">
-    <value>Link modificabile</value>
+    <value>Collegamento modificabile</value>
   </data>
   <data name="HedgeDocShare.EditableWarning" xml:space="preserve">
-    <value>Chiunque abbia questo link può modificare la nota.</value>
+    <value>Chiunque abbia questo collegamento può modificare la nota.</value>
   </data>
   <data name="HedgeDocShare.CopyLink" xml:space="preserve">
-    <value>Copia link</value>
+    <value>Copia collegamento</value>
   </data>
   <data name="HedgeDocShare.OpenInBrowser" xml:space="preserve">
     <value>Apri nel browser</value>
@@ -278,16 +278,16 @@
     <value>Imposta prima l'indirizzo del server HedgeDoc in Impostazioni → Esporta.</value>
   </data>
   <data name="HedgeDocShare.Unchanged" xml:space="preserve">
-    <value>Il documento non è cambiato dall'ultima condivisione; questi sono i link esistenti.</value>
+    <value>Il documento non è cambiato dall'ultima condivisione; questi sono i collegamenti esistenti.</value>
   </data>
   <data name="HedgeDocShare.ChangedPrompt" xml:space="preserve">
-    <value>Questo documento è già stato condiviso ma da allora è cambiato. HedgeDoc 1.x non può aggiornare una nota esistente, quindi caricarlo di nuovo crea una nuova nota con un nuovo link.</value>
+    <value>Questo documento è già stato condiviso ma da allora è cambiato. HedgeDoc 1.x non può aggiornare una nota esistente, quindi caricarlo di nuovo crea una nuova nota con un nuovo collegamento.</value>
   </data>
   <data name="HedgeDocShare.ReUpload" xml:space="preserve">
-    <value>Carica di nuovo (nuovo link)</value>
+    <value>Carica di nuovo (nuovo collegamento)</value>
   </data>
   <data name="HedgeDocShare.UseOldLink" xml:space="preserve">
-    <value>Usa il link precedente</value>
+    <value>Usa il collegamento precedente</value>
   </data>
   <data name="UploadImages.Title" xml:space="preserve">
     <value>Carica immagini locali</value>
