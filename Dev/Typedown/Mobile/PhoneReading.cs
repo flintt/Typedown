@@ -144,6 +144,8 @@ namespace Typedown.Mobile
             else if (name == "phone.joinShown") _ = TestRun(() => JoinShownAsync(value));
             // What the relay answers a test phone listing an inbox, by status (JSON {"url","inbox","device"}; PR55).
             else if (name == "phone.statusIn") _ = TestRun(() => StatusInAsync(value));
+            // Start over as the dialog's (own storage) or the problem's offer (the relay) does it: "started" once done (PR55).
+            else if (name == "phone.startOver") _ = TestRun(async () => { await StartOverAsync(); return "started"; });
             // The objects the relay lists to a test phone (its own token): their ids, JSON, in phone.testPhone (PR47).
             else if (name == "phone.visibleTo") _ = TestRun(() => VisibleToAsync(value));
             // A test phone revoked on the relay behind this PC's back (as when another PC removed it): the state still

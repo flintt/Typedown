@@ -193,9 +193,12 @@ internal static partial class Program
         }
         Check(await StatusIn(oldInbox) == "200", "before: the phone lists the inbox");
 
-        await OpenPhoneDialog(window);
-        await Click(window, await WaitFor(window, "PhoneStartOver", 15000));
-        await Click(window, await WaitFor(window, "PhoneStartOverConfirm", 5000));
+        // On the relay Start over is offered when the inbox has a problem (PR43 reaches it with a hung credential
+        // locker); done here as that offer does it.
+        await set("phone.startOver", "");
+        var done = "";
+        await Eventually(async () => (done = await EditionGet(c, windowId, "phone.testPhone")) != "", 60000, 300);
+        Check(done == "started", "started over: " + done);
         var after = "";
         Check(await Eventually(async () => (string?)JObject.Parse(after = await EditionGet(c, windowId, "phone.inbox"))["inbox"] != oldInbox, 20000, 500),
             "a new inbox: " + after);
@@ -205,8 +208,6 @@ internal static partial class Program
         var status = await StatusIn(oldInbox);
         notes.Add("the old phone in the old inbox after Start over: " + status);
         Check(status == "401", "the old phone is cut off there (401): " + status);
-        notes.Add("shot, after Start over: " + Screenshot("PR55-1-start-over"));
-        await CloseDialogs(window, set);
         // Gone with the old inbox: nothing for OnStaging to remove.
         phones.Clear();
     });
