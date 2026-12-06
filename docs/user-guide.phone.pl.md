@@ -7,7 +7,7 @@ Aplikacja na telefon jest na razie dostępna tylko po angielsku i chińsku, dlat
 ## Przygotowanie
 
 1. Zainstaluj na telefonie aplikację **Typeleaf Markdown** (Android 8.0 lub nowszy). Gdzie ją pobrać (Google Play lub bezpośrednio APK): https://typeleaf.uk/phone
-2. Na komputerze otwórz Typedown i wybierz **Plik → Eksport → Czytanie na telefonie…**. Jeśli nie dodano jeszcze żadnego telefonu, okno od razu przechodzi do **Dodaj telefon** i pokazuje kod QR (mały kod pod nim tylko otwiera stronę pobierania aplikacji; nie służy do parowania). Jeśli telefony są już dodane, najpierw pokazuje ich listę; **Dodaj telefon** wyświetla kod QR.
+2. Na komputerze otwórz Typedown i wybierz **Plik → Eksportuj → Czytanie na telefonie…**. Jeśli nie dodano jeszcze żadnego telefonu, okno od razu przechodzi do **Dodaj telefon** i pokazuje kod QR (mały kod pod nim tylko otwiera stronę pobierania aplikacji; nie służy do parowania). Jeśli telefony są już dodane, najpierw pokazuje ich listę; **Dodaj telefon** wyświetla kod QR.
 3. W aplikacji na telefonie wybierz **Scan pairing code** (Zeskanuj kod parowania) i zeskanuj kod QR z komputera. Gdy telefon potwierdzi dodanie, a okno na komputerze pokaże, że dodano telefon, wszystko jest gotowe.
 
 Kod QR to klucz do skrzynki tego komputera: chowa się po mniej więcej minucie (**Pokaż nowy kod QR** pokazuje kolejny) i działa jeden raz, przez 10 minut. Nie rób jego zrzutu ekranu i nikomu go nie wysyłaj. Kod QR i kod parowania są wyświetlane pojedynczo, a link pod spodem przełącza między nimi; **Anuluj** wraca do listy telefonów.
@@ -31,7 +31,7 @@ Niektóre usługi ograniczają liczbę żądań (darmowe konta Jianguoyun – ok
 
 ## Wysyłanie
 
-- Przy otwartym dokumencie wybierz **Plik → Eksport → Wyślij na telefon** albo ikonę telefonu na pasku stanu (podczas wysyłania zmienia się w kółko). Karta w prawym górnym rogu informuje o wysyłaniu, a potem pokazuje wynik.
+- Przy otwartym dokumencie wybierz **Plik → Eksportuj → Wyślij na telefon** albo ikonę telefonu na pasku stanu (podczas wysyłania zmienia się w kółko). Karta w prawym górnym rogu informuje o wysyłaniu, a potem pokazuje wynik.
 - Ponowne wysłanie tego samego dokumentu aktualizuje go na telefonie, który zachowuje poprzednią wersję (**Previous version** (Poprzednia wersja) w menu dokumentu).
 - **Obrazy**: obrazy obok dokumentu i w innych miejscach na tym komputerze są wysyłane razem z nim (maksymalnie 8 MB każdy, łącznie około 9 MB; te ponad limit są pomijane, o czym informuje wynik). Obrazy z sieci nie są dołączane, a telefon pobiera je dopiero po wybraniu **Load web pictures** (Wczytaj obrazy z sieci) w menu czytnika.
 - **Nowy, niezapisany dokument** też można wysłać; ponowne wysłanie, dopóki jest otwarty, aktualizuje ten sam dokument.

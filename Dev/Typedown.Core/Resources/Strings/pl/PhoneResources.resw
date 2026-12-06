@@ -352,7 +352,7 @@
     <value>Wpisz adres, nazwę użytkownika i hasło (a dla S3 także zasobnik).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Ten folder zawiera już skrzynkę odbiorczą telefonu innego komputera lub aplikacji. Ponowne „Zapisz i użyj” przejmie ją: dodane tam telefony przestaną odbierać z tamtego komputera i trzeba je dodać tu od nowa. Aby zachować oba, wybierz dla tego komputera inny folder.</value>
+    <value>Ten folder zawiera już skrzynkę odbiorczą telefonu innego komputera lub aplikacji. Ponowne „Zapisz i używaj” przejmie ją: dodane tam telefony przestaną odbierać z tamtego komputera i trzeba je dodać tu od nowa. Aby zachować oba, wybierz dla tego komputera inny folder.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>Po tej zmianie dotychczas dodane telefony trzeba dodać ponownie. Wybierz ponownie „Zapisz i używaj”, aby kontynuować.</value>

@@ -26,7 +26,7 @@ Ten podręcznik dotyczy wersji 1.4. Nazwy menu i ustawień podajemy tak, jak wyg
 
 **Zapisywanie**: Ctrl+S; Zapisz jako to Ctrl+Shift+S. Niezapisane zmiany są regularnie archiwizowane, a jeśli aplikacja nieoczekiwanie się zamknie, przy następnym uruchomieniu zostaną przywrócone. Po ponownym uruchomieniu automatycznie wracają karty otwarte poprzednio. Zamknięcie dokumentu z niezapisanymi zmianami wywołuje pytanie, czy je zapisać; gdy włączona jest opcja **Ustawienia → Ogólne → Zachowuj niezapisane zmiany przy zamykaniu**, pytania nie ma, a niezapisane dokumenty wracają takie, jakie były, nadal oznaczone jako niezapisane.
 
-**Plik zmieniony przez inny program**: zostaje wczytany ponownie (**Automatyczne przeładowanie po zmianie zewnętrznej**), ale najpierw pojawia się pytanie (**Pytaj przed przeładowaniem**). Po wyłączeniu pytania dokument bez Twoich niezapisanych zmian zostaje od razu wczytany z dysku, bez żadnego okna; jeśli masz niezapisane zmiany, pytanie i tak się pojawi, więc nie stracisz żadnego tekstu. Aby nawet wtedy wczytać wersję z dysku bez pytania, włącz **Wczytaj ponownie plik zmieniony na dysku nawet przy niezapisanych zmianach** (domyślnie wyłączone): Twoje zmiany zostaną zachowane jako kopia, którą przywraca Ctrl+Z. Gdy pytanie się pojawia, a masz własne zmiany, żadna wersja nie przepada: domyślny jest przycisk **Zachowaj moją** (Enter), a wersja z dysku zostaje zapisana jako kopia; po wybraniu **Przeładuj** jako kopia zapisywana jest Twoja wersja, a Ctrl+Z ją przywraca. Kopie trafiają do folderu Backup\Kept w danych aplikacji; pytanie podaje pełną ścieżkę. Jeśli przy zapisie okaże się, że plik zmienił inny program, a nie zostało to zauważone (bo na przykład **Automatyczne przeładowanie po zmianie zewnętrznej** było wtedy wyłączone), aplikacja również najpierw pyta, zamiast go nadpisać, a autozapis niczego nie zapisuje, dopóki czeka na odpowiedź. Ponownie otwarty dokument wraca do miejsca, w którym go edytowałeś (**Zapamiętuj pozycję kursora**). Wszystkie trzy opcje są w **Ustawienia → Ogólne**.
+**Plik zmieniony przez inny program**: zostaje wczytany ponownie (**Automatycznie wczytuj ponownie po zmianie zewnętrznej**), ale najpierw pojawia się pytanie (**Pytaj przed ponownym wczytaniem**). Po wyłączeniu pytania dokument bez Twoich niezapisanych zmian zostaje od razu wczytany z dysku, bez żadnego okna; jeśli masz niezapisane zmiany, pytanie i tak się pojawi, więc nie stracisz żadnego tekstu. Aby nawet wtedy wczytać wersję z dysku bez pytania, włącz **Wczytaj ponownie plik zmieniony na dysku nawet przy niezapisanych zmianach** (domyślnie wyłączone): Twoje zmiany zostaną zachowane jako kopia, którą przywraca Ctrl+Z. Gdy pytanie się pojawia, a masz własne zmiany, żadna wersja nie przepada: domyślny jest przycisk **Zachowaj moją** (Enter), a wersja z dysku zostaje zapisana jako kopia; po wybraniu **Wczytaj ponownie** jako kopia zapisywana jest Twoja wersja, a Ctrl+Z ją przywraca. Kopie trafiają do folderu Backup\Kept w danych aplikacji; pytanie podaje pełną ścieżkę. Jeśli przy zapisie okaże się, że plik zmienił inny program, a nie zostało to zauważone (bo na przykład **Automatycznie wczytuj ponownie po zmianie zewnętrznej** było wtedy wyłączone), aplikacja również najpierw pyta, zamiast go nadpisać, a autozapis niczego nie zapisuje, dopóki czeka na odpowiedź. Ponownie otwarty dokument wraca do miejsca, w którym go edytowałeś (**Zapamiętuj pozycję kursora**). Wszystkie trzy opcje są w **Ustawienia → Ogólne**.
 
 **Kodowanie plików**: plik bez BOM jest odczytywany w kodowaniu wskazanym przez jego zawartość: UTF-8, GBK / GB18030, Big5, Shift-JIS, EUC-KR, Windows-1251 / 1252 lub UTF-16 bez znacznika. Pliku, którego nie da się dokładnie odtworzyć, autozapis nigdy nie nadpisuje, a ręczny zapis najpierw pyta, czy zapisać go jako UTF-8; pozycja kodowania na pasku stanu pozwala otworzyć go ponownie w innym kodowaniu.
 
@@ -34,9 +34,9 @@ Ten podręcznik dotyczy wersji 1.4. Nazwy menu i ustawień podajemy tak, jak wyg
 
 **Aplikacja domyślna**: instalator pozwala wybrać, czy pliki `.md` mają się domyślnie otwierać w tej aplikacji; tak czy inaczej pojawia się ona w menu „Otwórz za pomocą” i w Aplikacjach domyślnych systemu Windows. Odinstalowanie usuwa ją z tych miejsc.
 
-Menu **Pomoc**: **Podręcznik użytkownika** (ten podręcznik), **Skróty** (strona skrótów w ustawieniach), opinie (zob. rozdział 8) oraz **Informacje**.
+Menu **Pomoc**: **Podręcznik użytkownika** (ten podręcznik), **Skróty klawiaturowe** (strona skrótów w ustawieniach), opinie (zob. rozdział 8) oraz **Informacje**.
 
-**Strona startowa**: pusta karta pokazuje stronę startową: nowy dokument, otwieranie pliku lub folderu, ulubione oraz ostatnio otwierane pliki i foldery. Wystarczy zacząć pisać, aby pisać w pustym dokumencie. Plik → Start (Ctrl+Shift+H) lub ⌂ po lewej stronie paska kart przywraca ją bez zamykania czegokolwiek. Można ją wyłączyć w Ustawienia → Ogólne → Startup.
+**Strona startowa**: pusta karta pokazuje stronę startową: nowy dokument, otwieranie pliku lub folderu, ulubione oraz ostatnio otwierane pliki i foldery. Wystarczy zacząć pisać, aby pisać w pustym dokumencie. Plik → Start (Ctrl+Shift+H) lub ⌂ po lewej stronie paska kart przywraca ją bez zamykania czegokolwiek. Można ją wyłączyć w Ustawienia → Ogólne → Uruchamianie.
 
 **Ostatnie pliki i ulubione**: Plik → Otwórz ostatnie pokazuje pliki, a w podmenu Foldery – foldery. Każda pozycja podaje nazwę i folder, w którym się znajduje; pełną ścieżkę widać po najechaniu kursorem. Plik lub folder, którego już nie ma, jest wyszarzony. Kliknij pozycję prawym przyciskiem (lub naciśnij Delete), aby ją usunąć; **Wyczyść ostatnio używane pliki** oraz **Wyczyść ostatnie foldery** w podmenu Foldery opróżniają te listy, każdą osobno. W **Ustawienia → Ogólne** możesz wyłączyć **Zapamiętuj ostatnio otwierane pliki** albo opróżnić obie listy naraz przyciskiem **Wyczyść ostatnie pliki i foldery**. Kliknij prawym przyciskiem plik lub folder na pasku bocznym albo kartę, aby dodać je do ulubionych, które pojawiają się nad drzewem plików; folder pokazany w drzewie dodasz, klikając prawym przyciskiem wolne miejsce drzewa lub nazwę folderu u góry paska bocznego → **Dodaj do ulubionych**. Plik lub folder usunięty z drzewa (prawy przycisk → **Usunąć**) trafia do Kosza i znika z drzewa, także jeśli był otwarty jako dokument. Nazwa folderu u góry paska bocznego otwiera menu, z którego przejdziesz poziom wyżej, do folderu nadrzędnego albo do ulubionego lub ostatniego folderu.
 
@@ -71,7 +71,7 @@ W **Ustawienia → Edytor** kilka ustawień zmienia to, co widzisz:
 - **Pokazuj dodatkowe puste wiersze**: puste wiersze między akapitami zajmują miejsce także w trybie czytania oraz w eksporcie do HTML i PDF, tak jak podczas edycji; sam plik się nie zmienia
 - **Łącz wiersze akapitu**: jak pojedyncze złamanie wiersza wewnątrz akapitu (np. wstawione klawiszami Shift+Enter) wygląda w trybie czytania i w każdym eksporcie (HTML, PDF, obraz, kopiowanie jako HTML). Gdy opcja jest wyłączona (domyślnie), pozostaje złamaniem wiersza, tak jak widzisz je podczas edycji; gdy włączona, wyświetla się jako spacja, zgodnie ze specyfikacją Markdown, bez spacji między znakami chińskimi lub japońskimi. W obu przypadkach, aby zachować złamanie, zakończ wiersz dwiema spacjami lub ukośnikiem odwrotnym. Podczas edycji wiersze zawsze wyglądają tak jak w pliku, a plik się nie zmienia
 - **\( \) i \[ \] jako ograniczniki wzorów**: oprócz `$…$` i `$$…$$` jako wzory wyświetlają się (i eksportują) także LaTeX-owe `\(…\)` (w tekście) i `\[…\]` (blok: `\[` i `\]` w osobnych wierszach albo cały wiersz `\[ … \]`); przy zapisie ograniczniki pozostają takie, jak je wpisano. Domyślnie wyłączone: wtedy `\(` i `\[` to nawiasy poprzedzone znakiem ucieczki, jak w Markdown. Wzoru bez żadnych ograniczników (np. skopiowanego z OCR) nie da się odróżnić od tekstu: otocz go `$$` lub `\[ \]`
-- **Nowy ze schowka** (menu Plik, Alt+Shift+N): nowa karta z wklejonym tekstem ze schowka, wklejonym tak jak przy Ctrl+V (formatowanie strony internetowej jako Markdown); gdy w schowku nie ma tekstu, aplikacja to zgłasza i nie tworzy karty. Ustawienia > Ogólne > **„Nowy ze schowka” także w innych programach** (domyślnie wyłączone): skrót działa wtedy w każdym programie, a okno wychodzi na pierwszy plan; skrót zmienia się w Skrótach, a jeśli zajmuje go inny program, aplikacja to zgłasza. Aplikacja musi być uruchomiona (gdy nie jest otwarte żadne okno, włącz Oby tak dalej – ustawienie utrzymujące aplikację w działaniu)
+- **Nowy ze schowka** (menu Plik, Alt+Shift+N): nowa karta z wklejonym tekstem ze schowka, wklejonym tak jak przy Ctrl+V (formatowanie strony internetowej jako Markdown); gdy w schowku nie ma tekstu, aplikacja to zgłasza i nie tworzy karty. Ustawienia > Ogólne > **„Nowy ze schowka” także w innych programach** (domyślnie wyłączone): skrót działa wtedy w każdym programie, a okno wychodzi na pierwszy plan; skrót zmienia się w sekcji Skróty klawiaturowe, a jeśli zajmuje go inny program, aplikacja to zgłasza. Aplikacja musi być uruchomiona (gdy nie jest otwarte żadne okno, włącz Działaj w tle – ustawienie utrzymujące aplikację w działaniu)
 - **Sprawdź aktualizacje** (Ustawienia > Informacje): czy jest nowsza wersja, z odnośnikiem do strony pobierania; nic nie jest pobierane ani instalowane. „Sprawdzaj aktualizacje automatycznie (raz dziennie)” jest domyślnie wyłączone; po włączeniu aplikacja przy uruchomieniu sprawdza raz dziennie, a o nowszej wersji informuje w prawym dolnym rogu okna. Tylko w kompilacjach z kanałem wydań; wersję zainstalowaną z Microsoft Store aktualizuje Store i nic z tego się w niej nie pokazuje
 - **Numery wierszy w blokach kodu**: numery obok wierszy bloku kodu. Po ich włączeniu długi wiersz w bloku kodu nie jest już zawijany, tylko przewija się w poziomie. Numery nie są zapisywane w pliku, kopiowane ani drukowane
 - **Przewijaj poza koniec**: stronę można przewijać dalej, aż ostatni wiersz znajdzie się na środku okna, więc podczas pisania nie tkwi już na samym dole (tryb maszyny do pisania robi to już sam)
@@ -135,9 +135,9 @@ W edycji wizualnej wpisana składnia Markdown od razu zamienia się w formatowan
 | Ostatnio używana karta / karta 1–9 | Alt+0 / Alt+1 … Alt+9 |
 | Drukuj | Alt+Shift+P |
 
-Każdy skrót możesz zmienić w **Ustawienia → Ogólne → Skróty**. Przy przełączaniu na kartę według jej pozycji wybierasz tylko klawisze modyfikujące; cyfry to zawsze 1–9.
+Każdy skrót możesz zmienić w **Ustawienia → Ogólne → Skróty klawiaturowe**. Przy przełączaniu na kartę według jej pozycji wybierasz tylko klawisze modyfikujące; cyfry to zawsze 1–9.
 
-Ostatnia grupa na stronie skrótów to **Klawisze edycji (zmiana niezalecana)**: wcięcie / następna komórka tabeli (Tab), zmniejszenie wcięcia / poprzednia komórka tabeli (Shift+Tab), złamanie wiersza w akapicie (Shift+Enter), złamanie wiersza w komórce tabeli (Alt+Enter), przejście na początek / koniec dokumentu (Ctrl+Home / Ctrl+End), zamknięcie paska wyszukiwania, okna dialogowego lub panelu (Esc), podgląd zaznaczonego obrazu (Space), otwarcie linku (Ctrl+kliknięcie podczas edycji; wybierasz tylko klawisze modyfikujące przytrzymywane przy kliknięciu, a w trybie czytania link otwiera zwykłe kliknięcie) oraz wyjście z tabeli (Ctrl+Enter; domyślnie ten sam klawisz co **Wstaw akapit po**, a zmiana jednego nie zmienia drugiego). Je też możesz zmienić, nawet na pojedynczy klawisz bez modyfikatorów; okno wyboru ostrzega wtedy: „Ten klawisz jest często używany podczas edycji. Zmiana może kolidować z Twoimi nawykami lub z innymi programami.”, ale nadal pozwala potwierdzić; **Przywróć domyślny** w oknie wyboru przywraca klawisz (ma go każdy skrót). Gdy cofaniu, ponawianiu, zaznaczaniu wszystkiego i podobnym przypiszesz inne klawisze, stare Ctrl+Z, Ctrl+Y i Ctrl+A przestają działać.
+Ostatnia grupa na stronie skrótów to **Klawisze edycji (zmiana niezalecana)**: wcięcie / następna komórka tabeli (Tab), zmniejszenie wcięcia / poprzednia komórka tabeli (Shift+Tab), złamanie wiersza w akapicie (Shift+Enter), złamanie wiersza w komórce tabeli (Alt+Enter), przejście na początek / koniec dokumentu (Ctrl+Home / Ctrl+End), zamknięcie paska wyszukiwania, okna dialogowego lub panelu (Esc), podgląd zaznaczonego obrazu (Space), otwarcie linku (Ctrl+kliknięcie podczas edycji; wybierasz tylko klawisze modyfikujące przytrzymywane przy kliknięciu, a w trybie czytania link otwiera zwykłe kliknięcie) oraz wyjście z tabeli (Ctrl+Enter; domyślnie ten sam klawisz co **Wstaw akapit poniżej**, a zmiana jednego nie zmienia drugiego). Je też możesz zmienić, nawet na pojedynczy klawisz bez modyfikatorów; okno wyboru ostrzega wtedy: „Ten klawisz jest często używany podczas edycji. Zmiana może kolidować z Twoimi nawykami lub z innymi programami.”, ale nadal pozwala potwierdzić; **Przywróć domyślny** w oknie wyboru przywraca klawisz (ma go każdy skrót). Gdy cofaniu, ponawianiu, zaznaczaniu wszystkiego i podobnym przypiszesz inne klawisze, stare Ctrl+Z, Ctrl+Y i Ctrl+A przestają działać.
 
 **Szukaj w dokumencie**: pasek wyszukiwania pokazuje, na którym dopasowaniu jesteś i ile ich jest. Jego przycisk „Pokaż wszystkie wyniki” otwiera na pasku bocznym stronę Szukaj w dokumencie: liczbę dopasowań i tekst wokół każdego z nich (do 500; jeśli jest ich więcej, prosi o dalsze wpisywanie). Kliknij wynik albo wybierz go strzałkami i naciśnij Enter, aby do niego przejść z zaznaczonym dopasowaniem. Przycisk zamykania strony przywraca pasek boczny do strony, na której był (albo znów go zamyka, jeśli był zamknięty); zamknięcie paska wyszukiwania zamyka też tę stronę.
 
@@ -172,16 +172,16 @@ Diagramy Mermaid rysuje Pele: znacznie szybciej (około milisekundy na diagram),
 | Wklej zrzut ekranu | Obraz w schowku (z narzędzia do zrzutów ekranu, z polecenia przeglądarki „Kopiuj obraz” itp.): naciśnij Ctrl+V |
 | Wklej plik obrazu | Skopiuj plik obrazu w Eksploratorze plików, a potem naciśnij Ctrl+V |
 | Przeciągnij | Przeciągnij pliki obrazów do okna; jeśli przeciągniesz kilka naraz, każdy dostaje własny akapit, w kolejności, a jedno cofnięcie usuwa je wszystkie |
-| Menu | Format → Obraz (Ctrl+Shift+I); w oknie „Edytuj obraz” wpisz ścieżkę lub kliknij „Przeglądać...” (można wybrać kilka plików) |
+| Menu | Format → Obraz (Ctrl+Shift+I); w oknie „Edytuj obraz” wpisz ścieżkę lub kliknij „Przeglądaj...” (można wybrać kilka plików) |
 | Ręcznie | Wpisz `![说明文字](路径)` |
 
 Obsługiwane formaty obrazów: `.png .jpg .jpeg .gif .svg .webp .jfif`.
 
 ### 4.2 Co dzieje się z obrazem po wstawieniu
 
-Otwórz **Ustawienia → Obraz → Akcja Wstaw obraz**. Obrazy dzielą się na trzy rodzaje i dla każdego wybierasz osobne działanie:
+Otwórz **Ustawienia → Obraz → Akcja przy wstawianiu obrazu**. Obrazy dzielą się na trzy rodzaje i dla każdego wybierasz osobne działanie:
 
-- **Obraz schowka**: zrzuty ekranu i podobne; nie skopiowane pliki obrazów i nie obrazy z sieci
+- **Obraz ze schowka**: zrzuty ekranu i podobne; nie skopiowane pliki obrazów i nie obrazy z sieci
 - **Obraz lokalny**: pliki obrazów na Twoim komputerze (wklejone, przeciągnięte lub wybrane w oknie dialogowym)
 - **Obraz internetowy**: adresy obrazów zaczynające się od `http(s)://`
 
@@ -212,8 +212,8 @@ Gdy wybierzesz „Kopiuj do ścieżki”, poniżej pojawi się pole folderu; dom
 
 **Inne powiązane ustawienia** (na tej samej stronie):
 
-- **Domyślny katalog główny obrazu**: podstawa ścieżek względnych, dopóki dokument nie został zapisany; trafiają tu też obrazy ze schowka, gdy ich działaniem jest „Brak działania”. Domyślnie `Obrazy\Typedown`.
-- **Ustalanie priorytetów przy użyciu ścieżki względnej**: gdy działaniem dla obrazów lokalnych jest „Brak działania”, ścieżki bezwzględne są przepisywane jako względne wobec dokumentu. Przydatne, gdy obrazy i dokumenty leżą w jednym folderze, który przenosisz w całości lub trzymasz w Git.
+- **Domyślny katalog główny obrazów**: podstawa ścieżek względnych, dopóki dokument nie został zapisany; trafiają tu też obrazy ze schowka, gdy ich działaniem jest „Brak działania”. Domyślnie `Obrazy\Typedown`.
+- **Preferuj ścieżki względne**: gdy działaniem dla obrazów lokalnych jest „Brak działania”, ścieżki bezwzględne są przepisywane jako względne wobec dokumentu. Przydatne, gdy obrazy i dokumenty leżą w jednym folderze, który przenosisz w całości lub trzymasz w Git.
 - **Dodaj "./" przed ścieżką względną**: dodaje `./` na początku ścieżek względnych z poprzedniego ustawienia.
 
 > Spacje w ścieżce są zapisywane jako `%20`; znaki spoza ASCII, np. chińskie, pozostają bez zmian, na przykład `![](./images/我的%20截图.png)`.
@@ -246,7 +246,7 @@ Kliknij obraz prawym przyciskiem → **Obraz**:
 
 W trybie czytania dostępne są tylko **Zapisz obraz jako** i **Otwórz lokalizację obrazu**; pozycji zmieniających dokument lub pliki nie ma.
 
-Kliknięcie obrazu pokazuje pływający pasek narzędzi: Edytuj, Wbudowany / Wyrównaj do lewej / Centrum / Wyrównaj do prawej, Powiększenie (25%–200%) i Usuń. Wyrównanie i powiększenie zapisują obraz jako znacznik `<img>`.
+Kliknięcie obrazu pokazuje pływający pasek narzędzi: Edytuj, W tekście / Wyrównaj do lewej / Wyśrodkuj / Wyrównaj do prawej, Powiększenie (25%–200%) i Usuń. Wyrównanie i powiększenie zapisują obraz jako znacznik `<img>`.
 
 ---
 
@@ -255,7 +255,7 @@ Kliknięcie obrazu pokazuje pływający pasek narzędzi: Edytuj, Wbudowany / Wyr
 ### 5.1 Konfiguracja w trzech krokach
 
 1. **Ustawienia → Obraz → Konfiguracje przesyłania obrazów → Dodaj**: nadaj nazwę i wybierz metodę przesyłania
-2. Wypełnij parametry na stronie konfiguracji, a potem kliknij **Przesyłanie testowe → Plik selektora** i wybierz obraz, aby to wypróbować. Po powodzeniu pokazany zostanie adres przesłanego obrazu. (Gdy przełącznik „Umożliwiać” u góry strony konfiguracji jest wyłączony, konfiguracja nie pojawia się w menu przesyłania)
+2. Wypełnij parametry na stronie konfiguracji, a potem kliknij **Testuj przesyłanie → Wybierz plik** i wybierz obraz, aby to wypróbować. Po powodzeniu pokazany zostanie adres przesłanego obrazu. (Gdy przełącznik „Włącz” u góry strony konfiguracji jest wyłączony, konfiguracja nie pojawia się w menu przesyłania)
 3. Wróć do **Ustawienia → Obraz** i wybierz tę konfigurację w polu **Przesyłaj za pomocą**
 
 Od tej pory:
@@ -272,7 +272,7 @@ Dla magazynów obiektowych z API S3: Cloudflare R2, Amazon S3, Alibaba Cloud OSS
 
 **Magazyn w chmurze** u góry strony konfiguracji wybiera konto, którego używa to przesyłanie:
 
-- Połączenie S3 zapisane w **Ustawienia → Magazyn w chmurze**: Endpoint, Region, klucze dostępu i ustawienie adresów w stylu ścieżki pochodzą z połączenia; strona pyta tylko o **Bucket**, **Folder w Bucket** i **Publiczny URL**
+- Połączenie S3 zapisane w **Ustawienia → Magazyn w chmurze**: Endpoint, Region, klucze dostępu i ustawienie adresów w stylu ścieżki pochodzą z połączenia; strona pyta tylko o **Bucket**, **Folder w zasobniku** i **Publiczny URL**
 - „Własne ustawienia tego przesyłania (poniżej)”: wypełniasz wszystkie pola poniżej, jak dotąd
 - **Dodaj magazyn w chmurze…** otwiera **Ustawienia → Magazyn w chmurze**; po dodaniu magazynu kliknij **Wróć do przesyłania obrazów** u góry tej strony, a dodane połączenie zostanie wybrane
 
@@ -441,22 +441,22 @@ Motyw zmienisz w **Widok → Motyw**: Jasny, Ciemny, Czarny (OLED) oraz kilka wb
 **Własne motywy**:
 
 - **Widok → Motyw → Własny motyw…** otwiera projektant motywów; dostosuj kolory i wyeksportuj CSS
-- Umieść plik CSS w folderze motywów (w wersji z instalatora i przenośnej to `文档\Typedown\themes\`, czyli `Dokumenty\Typedown\themes\`; wersja ze Store trzyma go w swoich danych aplikacji, w `LocalState\themes\`; **Ustawienia → Wygląd → Otwórz folder motywów** otwiera go bezpośrednio), a potem kliknij **Widok → Motyw → Przeładuj motywy** – nowy motyw pojawi się w menu
+- Umieść plik CSS w folderze motywów (w wersji z instalatora i przenośnej to `文档\Typedown\themes\`, czyli `Dokumenty\Typedown\themes\`; wersja ze Store trzyma go w swoich danych aplikacji, w `LocalState\themes\`; **Ustawienia → Wygląd → Otwórz folder motywów** otwiera go bezpośrednio), a potem kliknij **Widok → Motyw → Wczytaj ponownie motywy** – nowy motyw pojawi się w menu
 - Kolor akcentu ustawiony w motywie służy też do znaczników zaznaczenia w konspekcie i drzewie plików oraz do przełączników, przycisków i pól wyboru w ustawieniach i oknach dialogowych; motyw bez niego używa koloru akcentu Windows
 
 ---
 
 ## 7. Eksport, drukowanie i udostępnianie
 
-- **Plik → Eksport**: HTML, PDF (z zakładkami), zwykły tekst. Formaty i opcje eksportu ustawia się w **Ustawienia → Eksport**. Po zakończeniu eksportu okno informuje, gdzie zapisano plik, z przyciskami **Otwórz** i **Otwórz lokalizację pliku**; **Ustawienia → Eksport → Po eksporcie** może zamiast tego otworzyć plik lub jego folder
+- **Plik → Eksportuj**: HTML, PDF (z zakładkami), zwykły tekst. Formaty i opcje eksportu ustawia się w **Ustawienia → Eksport**. Po zakończeniu eksportu okno informuje, gdzie zapisano plik, z przyciskami **Otwórz** i **Otwórz lokalizację pliku**; **Ustawienia → Eksport → Po eksporcie** może zamiast tego otworzyć plik lub jego folder
 - **Plik → Drukuj**: Alt+Shift+P
 - **Plik → Udostępnij w HedgeDoc…**: publikuje dokument na serwerze HedgeDoc i daje Ci link
 
 ### 7.1 Wyślij na telefon
 
-Czytaj edytowany dokument na telefonie: na komputerze wybierz **Plik → Eksport → Wyślij na telefon** (albo ikonę telefonu na pasku stanu), a aplikacja Typeleaf Markdown na telefonie go odbierze. Wzory i diagramy są składane na komputerze przed wysłaniem, więc telefon wyświetla je bez sieci.
+Czytaj edytowany dokument na telefonie: na komputerze wybierz **Plik → Eksportuj → Wyślij na telefon** (albo ikonę telefonu na pasku stanu), a aplikacja Typeleaf Markdown na telefonie go odbierze. Wzory i diagramy są składane na komputerze przed wysłaniem, więc telefon wyświetla je bez sieci.
 
-- **Dodawanie telefonu**: **Plik → Eksport → Czytanie na telefonie…** pokazuje kod QR; zeskanuj go aplikacją na telefonie. Jeśli telefon nie może go zeskanować, wybierz **Nie możesz zeskanować? Użyj kodu parowania** i wpisz na telefonie 8 liter. Kod QR chowa się po mniej więcej minucie i działa jeden raz, przez 10 minut.
+- **Dodawanie telefonu**: **Plik → Eksportuj → Czytanie na telefonie…** pokazuje kod QR; zeskanuj go aplikacją na telefonie. Jeśli telefon nie może go zeskanować, wybierz **Nie możesz zeskanować? Użyj kodu parowania** i wpisz na telefonie 8 liter. Kod QR chowa się po mniej więcej minucie i działa jeden raz, przez 10 minut.
 - **Szyfrowanie**: dokumenty są szyfrowane na komputerze i przechodzą przez przekaźnik Typeleaf, który przechowuje wyłącznie zaszyfrowane dane i usuwa je, gdy tylko odbiorą je wszystkie telefony, najpóźniej po 15 dniach.
 - **Przed pierwszym wysłaniem**: przekaźnik prowadzi Typeleaf (wersja tej aplikacji opublikowana w Microsoft Store) i w ramach limitów jest bezpłatny, ale ani jego dostępność, ani niezawodność nie są gwarantowane; planowana jest możliwość użycia własnego magazynu WebDAV. Za pierwszym razem aplikacja o tym informuje i łączy się dopiero po wybraniu **Włącz**.
 - **Kilka wersji na jednym komputerze** (Typedown i Typeleaf albo wersja z instalatora i ze Store): każda ma własną skrzynkę i własne parowania, niezależne od pozostałych; ten sam telefon może dodać każdą z nich i wyświetla je jako różne komputery.
@@ -476,8 +476,8 @@ Instalacja aplikacji na telefon, działanie wysyłania i odbierania, limity i ro
 
 **Przesyłanie obrazów się nie udaje**
 
-- Najpierw spróbuj **Przesyłanie testowe** na stronie konfiguracji i przeczytaj komunikat o błędzie
-- Upewnij się, że przełącznik „Umożliwiać” konfiguracji jest włączony i że jest ona wybrana w **Ustawienia → Obraz → Przesyłaj za pomocą**
+- Najpierw spróbuj **Testuj przesyłanie** na stronie konfiguracji i przeczytaj komunikat o błędzie
+- Upewnij się, że przełącznik „Włącz” konfiguracji jest włączony i że jest ona wybrana w **Ustawienia → Obraz → Przesyłaj za pomocą**
 - S3: sprawdź Endpoint, Region, uprawnienia kluczy i ustawienie publicznego odczytu zasobnika; przy zapisanym połączeniu użyj **Edytuj → Testuj połączenie** w **Ustawienia → Magazyn w chmurze**
 - WebDAV: gdy komunikat mówi, że nie znaleziono folderu, sprawdź, czy adres połączenia kończy się nazwą udostępnionego folderu i `/` (np. `https://nas:5006/share/`); gdy serwer chwilowo odrzuca żądania, spróbuj ponownie po podanym czasie
 - Gdy komunikat mówi, że magazyn w chmurze używany przez to przesyłanie nie jest już zapisany: połączenie usunięto w **Ustawienia → Magazyn w chmurze**; wybierz inne w konfiguracji przesyłania

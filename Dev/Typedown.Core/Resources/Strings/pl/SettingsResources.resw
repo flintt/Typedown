@@ -142,27 +142,27 @@
     <comment>关于/关于</comment>
   </data>
   <data name="Editor.AutoPairBracket.Description" xml:space="preserve">
-    <value>Automatyczne uzupełnianie prawego nawiasu po wprowadzeniu lewego nawiasu</value>
+    <value>Automatycznie wstawiaj prawy nawias po wpisaniu lewego</value>
     <comment>编辑器/输入左括号时自动补全右括号</comment>
   </data>
   <data name="Editor.AutoPairBracket.Title" xml:space="preserve">
-    <value>Automatyczne uzupełnianie wsporników</value>
+    <value>Automatyczne domykanie nawiasów</value>
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>Automatyczne uzupełnianie pasującego tagu znacznika</value>
+    <value>Automatycznie wstawiaj pasujący znacznik Markdown</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>Tagi autouzupełniania znaczników</value>
+    <value>Automatyczne domykanie znaczników Markdown</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
-    <value>Automatyczne uzupełnianie prawego cytatu po wprowadzeniu lewego cudzysłowu</value>
+    <value>Automatycznie wstawiaj prawy cudzysłów po wpisaniu lewego</value>
     <comment>编辑器/输入左引号时自动补全右引号</comment>
   </data>
   <data name="Editor.AutoPairQuote.Title" xml:space="preserve">
-    <value>Automatyczne uzupełnianie cytatów</value>
+    <value>Automatyczne domykanie cudzysłowów</value>
     <comment>编辑器/自动补全引号</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Description" xml:space="preserve">
@@ -170,7 +170,7 @@
     <comment>编辑器/选择默认的复制/剪切内容</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Title" xml:space="preserve">
-    <value>Domyślne kopiowanie/wycinanie zawartości</value>
+    <value>Domyślna zawartość kopiowania/wycinania</value>
     <comment>编辑器/默认复制/剪切内容</comment>
   </data>
   <data name="Editor.EditorAreaWidth.Description" xml:space="preserve">
@@ -194,7 +194,7 @@
     <comment>编辑器/字体大小</comment>
   </data>
   <data name="Editor.FontFamily.Description" xml:space="preserve">
-    <value>Czcionka używana w edytorze</value>
+    <value>Czcionka używana w edytorze. Pozostaw puste, aby użyć czcionki domyślnej.</value>
     <comment>编辑器/编辑器使用的字体</comment>
   </data>
   <data name="Editor.FontFamily.Title" xml:space="preserve">
@@ -202,11 +202,11 @@
     <comment>编辑器/字体</comment>
   </data>
   <data name="Editor.LineHeight.Description" xml:space="preserve">
-    <value>Wielokrotność wysokości linii edytora</value>
+    <value>Mnożnik interlinii w edytorze</value>
     <comment>编辑器/编辑器行高倍数</comment>
   </data>
   <data name="Editor.LineHeight.Title" xml:space="preserve">
-    <value>Wysokość linii</value>
+    <value>Interlinia</value>
     <comment>编辑器/行高</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Description" xml:space="preserve">
@@ -230,7 +230,7 @@
     <comment>编辑器/样式</comment>
   </data>
   <data name="Editor.TabSize.Description" xml:space="preserve">
-    <value>Dopasowywanie domyślnej przestrzeni wcięć dla cudzysłowów i list</value>
+    <value>Dostosuj domyślne wcięcie cytatów i list</value>
     <comment>编辑器/调整引用和列表的默认缩进空格</comment>
   </data>
   <data name="Editor.TabSize.Title" xml:space="preserve">
@@ -250,7 +250,7 @@
     <comment>导出/添加导出配置</comment>
   </data>
   <data name="Export.Configs" xml:space="preserve">
-    <value>Eksportowanie konfiguracji</value>
+    <value>Konfiguracje eksportu</value>
     <comment>导出/导出配置</comment>
   </data>
   <data name="Export.ExportFileType" xml:space="preserve">
@@ -262,11 +262,11 @@
     <comment>导出/导出完成后打开所在文件夹</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Landscape" xml:space="preserve">
-    <value>Krajobraz</value>
+    <value>Pozioma</value>
     <comment>导出/横向</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Portrait" xml:space="preserve">
-    <value>Portret</value>
+    <value>Pionowa</value>
     <comment>导出/纵向</comment>
   </data>
   <data name="Export.PDFConfigModel.Footer" xml:space="preserve">
@@ -282,7 +282,7 @@
     <comment>导出/页首和页脚</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Bottom" xml:space="preserve">
-    <value>Dno</value>
+    <value>Dolny</value>
     <comment>导出/下</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Left" xml:space="preserve">
@@ -298,11 +298,11 @@
     <comment>导出/边距</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Top" xml:space="preserve">
-    <value>Do góry</value>
+    <value>Górny</value>
     <comment>导出/上</comment>
   </data>
   <data name="Export.PDFConfigModel.Orientation.Text" xml:space="preserve">
-    <value>Kierunek</value>
+    <value>Orientacja</value>
     <comment>导出/方向</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Height" xml:space="preserve">
@@ -326,7 +326,7 @@
     <comment>导出/导出格式</comment>
   </data>
   <data name="Export.Types.HTML" xml:space="preserve">
-    <value>.HTML</value>
+    <value>HTML</value>
     <comment>导出/HTML</comment>
   </data>
   <data name="Export.Types.Image" xml:space="preserve">
@@ -334,7 +334,7 @@
     <comment>导出/Image</comment>
   </data>
   <data name="Export.Types.PDF" xml:space="preserve">
-    <value>.PDF</value>
+    <value>PDF</value>
     <comment>导出/PDF</comment>
   </data>
   <data name="General.Application" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Zwyczaj</value>
+    <value>Niestandardowe</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -358,15 +358,15 @@
     <comment>通用/数据</comment>
   </data>
   <data name="General.KeepRun.Description" xml:space="preserve">
-    <value>Utrzymuj proces uruchomiony po zamknięciu okna</value>
+    <value>Pozostaw proces uruchomiony w tle po zamknięciu okna</value>
     <comment>通用/关闭窗口后是否保留进程加速下次启动</comment>
   </data>
   <data name="General.KeepRun.Title" xml:space="preserve">
-    <value>Oby tak dalej</value>
+    <value>Działaj w tle</value>
     <comment>通用/保持运行</comment>
   </data>
   <data name="General.GlobalNewFromClipboard.Description" xml:space="preserve">
-    <value>Naciśnij skrót „Nowy ze schowka” w dowolnym programie: okno wysunie się na pierwszy plan z tekstem ze schowka w nowej karcie. Aplikacja musi być uruchomiona; klawisz ustawia się w Skrótach, a inne programy go nie otrzymują, dopóki to jest włączone.</value>
+    <value>Naciśnij skrót „Nowy ze schowka” w dowolnym programie: okno wysunie się na pierwszy plan z tekstem ze schowka w nowej karcie. Aplikacja musi być uruchomiona; klawisz ustawia się w sekcji Skróty klawiaturowe, a inne programy go nie otrzymują, dopóki to jest włączone.</value>
     <comment>通用/在任何程序里按快捷键从剪贴板新建</comment>
   </data>
   <data name="General.GlobalNewFromClipboard.Title" xml:space="preserve">
@@ -402,7 +402,7 @@
     <comment>通用/还原应用默认设置</comment>
   </data>
   <data name="General.RestoreDefault.Title" xml:space="preserve">
-    <value>Zresetuj aplikację</value>
+    <value>Resetuj aplikację</value>
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
@@ -410,11 +410,11 @@
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Skróty</value>
+    <value>Skróty klawiaturowe</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
-    <value>Akcja podczas uruchamiania aplikacji</value>
+    <value>Akcja przy uruchamianiu aplikacji</value>
     <comment>通用/当应用启动时进行的操作</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.NewFile" xml:space="preserve">
@@ -434,7 +434,7 @@
     <comment>通用/打开上次使用的文件夹</comment>
   </data>
   <data name="General.StartupAction.Title" xml:space="preserve">
-    <value>Startup</value>
+    <value>Uruchamianie</value>
     <comment>通用/启动操作</comment>
   </data>
   <data name="General.Title" xml:space="preserve">
@@ -458,7 +458,7 @@
     <comment>图片/添加上传配置</comment>
   </data>
   <data name="ImageUpload.Configs" xml:space="preserve">
-    <value>Przesyłanie konfiguracji</value>
+    <value>Konfiguracje przesyłania</value>
     <comment>图片/上传配置</comment>
   </data>
   <data name="ImageUpload.DeleteConfig" xml:space="preserve">
@@ -486,7 +486,7 @@
     <comment>图片/OSS</comment>
   </data>
   <data name="ImageUpload.Methods.PowerShell" xml:space="preserve">
-    <value>Program PowerShellPowerShell</value>
+    <value>PowerShell</value>
     <comment>图片/PowerShell</comment>
   </data>
   <data name="ImageUpload.Methods.SCP" xml:space="preserve">
@@ -494,7 +494,7 @@
     <comment>图片/SCP</comment>
   </data>
   <data name="ImageUpload.PickerFile" xml:space="preserve">
-    <value>Plik selektora</value>
+    <value>Wybierz plik</value>
     <comment>选择文件</comment>
   </data>
   <data name="ImageUpload.SaveToFile" xml:space="preserve">
@@ -502,11 +502,11 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>Przesyłanie testowe</value>
+    <value>Testuj przesyłanie</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
-    <value>Prześlij obrazy</value>
+    <value>Przesyłanie obrazów</value>
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
@@ -514,7 +514,7 @@
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>Skróty</value>
+    <value>Skróty klawiaturowe</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
@@ -522,7 +522,7 @@
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
-    <value>Zamknij dla szybszej reakcji</value>
+    <value>Wyłącz, aby aplikacja reagowała szybciej</value>
     <comment>视图/关闭可获得更快的响应速度</comment>
   </data>
   <data name="View.AnimationEnable.Title" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Światło</value>
+    <value>Jasny</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -570,15 +570,15 @@
     <comment>图片/自动对URL中的特殊字符进行编码</comment>
   </data>
   <data name="View.Image.AutoEncodeImageURL.Title" xml:space="preserve">
-    <value>Automatyczne zmienianie znaczenia adresów URL obrazów podczas wstawiania</value>
+    <value>Automatycznie koduj adresy URL obrazów podczas wstawiania</value>
     <comment>图片/插入时自动转义图片URL</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Description" xml:space="preserve">
-    <value>Domyślny katalog główny obrazu dla niezapisanych plików lub obrazów schowka</value>
+    <value>Domyślny katalog główny obrazów dla niezapisanych plików lub obrazów ze schowka</value>
     <comment>图片/未保存文件或剪贴板图片默认使用的图片根目录</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Title" xml:space="preserve">
-    <value>Domyślny katalog główny obrazu</value>
+    <value>Domyślny katalog główny obrazów</value>
     <comment>图片/默认图片根目录</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.CopyPath.Title" xml:space="preserve">
@@ -586,11 +586,11 @@
     <comment>图片/复制剪贴板图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Description" xml:space="preserve">
-    <value>Nie dołącza plików obrazów i obrazów internetowych do schowka</value>
+    <value>Nie dotyczy plików obrazów ani obrazów internetowych w schowku</value>
     <comment>图片/不包括剪贴板图片文件</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Title" xml:space="preserve">
-    <value>Obraz schowka</value>
+    <value>Obraz ze schowka</value>
     <comment>图片/剪贴板图片</comment>
   </data>
   <data name="View.Image.InsertAction.Description" xml:space="preserve">
@@ -606,7 +606,7 @@
     <comment>图片/本地图片</comment>
   </data>
   <data name="View.Image.InsertAction.Title" xml:space="preserve">
-    <value>Akcja Wstaw obraz</value>
+    <value>Akcja przy wstawianiu obrazu</value>
     <comment>图片/图片插入操作</comment>
   </data>
   <data name="View.Image.InsertAction.Web.CopyPath.Title" xml:space="preserve">
@@ -622,7 +622,7 @@
     <comment>图片/插入图片时优先采用相对路径</comment>
   </data>
   <data name="View.Image.PreferRelativeImagePaths.Title" xml:space="preserve">
-    <value>Ustalanie priorytetów przy użyciu ścieżki względnej</value>
+    <value>Preferuj ścieżki względne</value>
     <comment>图片/优先使用相对路径</comment>
   </data>
   <data name="View.Image.Upload" xml:space="preserve">
@@ -666,11 +666,11 @@
     <comment>视图/使窗口始终在顶部</comment>
   </data>
   <data name="View.Topmost.Title" xml:space="preserve">
-    <value>Najwyższej</value>
+    <value>Zawsze na wierzchu</value>
     <comment>视图/置于顶层</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Description" xml:space="preserve">
-    <value>Panel boczny i pasek kart pokazują efekt Mica; obszar edycji zachowuje jednolity kolor motywu</value>
+    <value>Pasek boczny i pasek kart pokazują efekt Mica; obszar edycji zachowuje jednolity kolor motywu</value>
     <comment>视图/开启后编辑区域具有云母背景效果</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Title" xml:space="preserve">
@@ -678,11 +678,11 @@
     <comment>视图/编辑区域使用云母材质</comment>
   </data>
   <data name="View.UseMicaMaterial.Description" xml:space="preserve">
-    <value>Włączanie efektu tła miki dla tła okna</value>
+    <value>Nadaj oknu tło Mica (wymaga systemu Windows 11)</value>
     <comment>视图/开启后窗口背景具有云母背景效果</comment>
   </data>
   <data name="View.UseMicaMaterial.Title" xml:space="preserve">
-    <value>Użyj materiału miki</value>
+    <value>Używaj materiału Mica</value>
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
@@ -711,7 +711,7 @@
     <value>Wcięcie list</value>
   </data>
   <data name="Editor.PreferLooseListItem.Description" xml:space="preserve">
-    <value>Wstawiaj pustą linię między nowymi elementami listy w źródle</value>
+    <value>Wstawiaj pusty wiersz między nowymi elementami listy w źródle</value>
   </data>
   <data name="Editor.PreferLooseListItem.Title" xml:space="preserve">
     <value>Luźne elementy listy</value>
@@ -744,16 +744,16 @@
     <value>Kierunek tekstu</value>
   </data>
   <data name="General.AskBeforeReload.Description" xml:space="preserve">
-    <value>Jeśli wyłączone, przeładowuj po cichu, chyba że są niezapisane zmiany</value>
+    <value>Jeśli wyłączone, wczytuj ponownie bez pytania, chyba że są niezapisane zmiany</value>
   </data>
   <data name="General.AskBeforeReload.Title" xml:space="preserve">
-    <value>Pytaj przed przeładowaniem</value>
+    <value>Pytaj przed ponownym wczytaniem</value>
   </data>
   <data name="General.AutoReload.Description" xml:space="preserve">
     <value>Obserwuj otwarty plik i odśwież go, gdy zmieni go inny program</value>
   </data>
   <data name="General.AutoReload.Title" xml:space="preserve">
-    <value>Automatyczne przeładowanie po zmianie zewnętrznej</value>
+    <value>Automatycznie wczytuj ponownie po zmianie zewnętrznej</value>
   </data>
   <data name="General.OpenFilesInNewTab.Description" xml:space="preserve">
     <value>Pliki otwierane z Eksploratora pojawiają się jako karta w bieżącym oknie; wyłączone otwiera nowe okno</value>
@@ -762,7 +762,7 @@
     <value>Otwieraj pliki w kartach</value>
   </data>
   <data name="General.RememberCursorPosition.Description" xml:space="preserve">
-    <value>Otwieraj dokumenty w miejscu, w którym skończyłeś</value>
+    <value>Otwieraj dokumenty w miejscu, w którym je zostawiono</value>
   </data>
   <data name="General.RememberCursorPosition.Title" xml:space="preserve">
     <value>Zapamiętuj pozycję kursora</value>
@@ -834,7 +834,7 @@
     <value>Otwórz folder motywów</value>
   </data>
   <data name="View.CustomTheme.Refresh" xml:space="preserve">
-    <value>Przeładuj motywy</value>
+    <value>Wczytaj ponownie motywy</value>
   </data>
   <data name="View.CustomTheme.Title" xml:space="preserve">
     <value>Własny motyw</value>
@@ -843,10 +843,10 @@
     <value>np. ./${filename}.assets — zmienne: ${filename} ${filedir} ${year} ${month} ${day}</value>
   </data>
   <data name="View.SidePaneDefaultPage.Description" xml:space="preserve">
-    <value>Którą stronę panel boczny pokazuje po uruchomieniu</value>
+    <value>Którą stronę pasek boczny pokazuje po uruchomieniu</value>
   </data>
   <data name="View.SidePaneDefaultPage.Title" xml:space="preserve">
-    <value>Domyślna strona panelu bocznego</value>
+    <value>Domyślna strona paska bocznego</value>
   </data>
   <data name="General.LocalAutomation.Title" xml:space="preserve">
     <value>Zezwalaj na lokalną automatyzację</value>
@@ -875,7 +875,7 @@
     <value>Konfiguracja przesyłania używana dla wstawianych obrazów z akcją „Prześlij obraz” oraz przez Plik &gt; Prześlij obrazy lokalne</value>
   </data>
   <data name="ImageUpload.S3.KeyPrefix" xml:space="preserve">
-    <value>Folder w Bucket</value>
+    <value>Folder w zasobniku</value>
   </data>
   <data name="ImageUpload.S3.PublicUrl" xml:space="preserve">
     <value>Publiczny URL</value>
@@ -1002,7 +1002,7 @@
     <value>Zawsze pokazuj znaczniki Markdown</value>
   </data>
   <data name="Editor.ShowMarkdownMarks.Description" xml:space="preserve">
-    <value>Pokazuj znaczniki Markdown (**, #, adres łącza) w każdym akapicie, nie tylko tam, gdzie jest kursor</value>
+    <value>Pokazuj znaczniki Markdown (**, #, adres linku) w każdym akapicie, nie tylko tam, gdzie jest kursor</value>
   </data>
   <data name="Editor.PredictHeights.Title" xml:space="preserve">
     <value>Przewiduj układ długich dokumentów (eksperymentalne)</value>
@@ -1096,7 +1096,7 @@
     <value>Pokazuj pliki i konspekt razem</value>
   </data>
   <data name="View.SidePaneStacked.Description" xml:space="preserve">
-    <value>Panel boczny pokazuje pliki u góry i konspekt na dole, każdy zwijany do tytułu, zamiast dwóch kart.</value>
+    <value>Pasek boczny pokazuje pliki u góry i konspekt na dole, każdy zwijany do tytułu, zamiast dwóch kart.</value>
   </data>
   <data name="Editor.TableColumnWidths.Title" xml:space="preserve">
     <value>Szerokość kolumn tabel</value>
@@ -1114,13 +1114,13 @@
     <value>Wczytaj ponownie plik zmieniony na dysku nawet przy niezapisanych zmianach</value>
   </data>
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
-    <value>Gdy „Pytaj przed przeładowaniem” jest wyłączone: wersja z dysku jest wczytywana bez pytania nawet przy niezapisanych zmianach; zostają one zachowane jako kopia i wracają po jednym cofnięciu</value>
+    <value>Gdy „Pytaj przed ponownym wczytaniem” jest wyłączone: wersja z dysku jest wczytywana bez pytania nawet przy niezapisanych zmianach; zostają one zachowane jako kopia i wracają po jednym cofnięciu</value>
   </data>
   <data name="Export.SendToPhone.Title" xml:space="preserve">
     <value>Wyślij na telefon</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Czytaj dokumenty na telefonie przez przekaźnik: Plik &gt; Eksport &gt; Wyślij na telefon, menu karty i pliku oraz pasek stanu. Wyłączone: wszystko ukryte i nic nie jest wysyłane do przekaźnika.</value>
+    <value>Czytaj dokumenty na telefonie przez przekaźnik: Plik &gt; Eksportuj &gt; Wyślij na telefon, menu karty i pliku oraz pasek stanu. Wyłączone: wszystko ukryte i nic nie jest wysyłane do przekaźnika.</value>
   </data>
   <data name="CloudStorage.Title" xml:space="preserve">
     <value>Magazyn w chmurze</value>
