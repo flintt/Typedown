@@ -6,21 +6,25 @@ using System.Text.RegularExpressions;
 namespace Typedown.Core.Utilities
 {
     /// <summary>
-    /// The user guide Help > User guide opens: Chinese for a Chinese interface, English otherwise. It ships beside the
+    /// The user guide Help > User guide opens, in the interface's language where it has been translated
+    /// (docs/user-guide.&lt;lang&gt;.md: Simplified Chinese, Traditional Chinese, English and the languages of the phone
+    /// page; GuidePages picks it, English for the others). It ships beside the
     /// app (Resources\Guide, a read-only folder in the installed and Store builds), so a copy is opened from the app's own
     /// data folder: an edit to it cannot fail for want of rights, nor change what the next opening shows. The copy names
     /// the edition (Typeleaf) where the text says Typedown, as the installer's copy of the documents does. An edition
-    /// with features of its own ships a supplement beside the guide (user-guide.edition.md, user-guide.edition.en.md),
-    /// added at the end of the copy.
+    /// with features of its own ships a supplement beside the guide (user-guide.edition.md, .en.md, .&lt;lang&gt;.md, picked
+    /// as the guide is, the English one where its language has none), added at the end of the copy.
     /// </summary>
     public static class UserGuide
     {
         public static string Prepare(string language)
         {
-            var file = (language ?? "").StartsWith("zh", StringComparison.OrdinalIgnoreCase) ? "user-guide.md" : "user-guide.en.md";
-            var source = Path.Combine(AppContext.BaseDirectory, "Resources", "Guide", file);
+            var shipped = Path.Combine(AppContext.BaseDirectory, "Resources", "Guide");
+            bool exists(string name) => File.Exists(Path.Combine(shipped, name));
+            var file = GuidePages.For("user-guide", language, exists);
+            var source = Path.Combine(shipped, file);
             var text = File.ReadAllText(source);
-            var supplement = Path.Combine(Path.GetDirectoryName(source), Path.GetFileNameWithoutExtension(file).Replace("user-guide", "user-guide.edition") + ".md");
+            var supplement = Path.Combine(shipped, GuidePages.For("user-guide.edition", language, exists));
             if (File.Exists(supplement)) text = text.TrimEnd() + "\n\n" + File.ReadAllText(supplement).Trim() + "\n";
             text = Branded(text);
             var folder = Path.Combine(Config.LocalAppDataFolder, "guide");

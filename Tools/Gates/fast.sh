@@ -23,7 +23,7 @@ gate "no resource name is also a scope (the Windows build fails, PRI278)" python
 gate "the context menu says what the menu bar says for the same command (text and shortcut hint)" python3 Tools/Gates/menu-names-check.py
 gate "brand names only in the brand files" python3 Tools/Branding/check-brand.py
 gate "docs/testing.md lists the cases and test methods" python3 Tools/Docs/testing-index.py
-gate "the Chinese and English user guides match" python3 Tools/Docs/user-guide-check.py
+gate "the user guide and its translations match (headings, code, links, shortcuts)" python3 Tools/Docs/user-guide-check.py
 gate "every icon is in Windows 10's icon font too" python3 Tools/Icons/check-glyphs.py
 gate "no synchronous waits on a window's thread (.Result, .Wait, GetResult, WaitOne, Thread.Sleep)" python3 Tools/Gates/ui-blocking-check.py
 gate "the synchronous-wait gate finds what it should" python3 Tools/Gates/ui-blocking-check.py --self-test

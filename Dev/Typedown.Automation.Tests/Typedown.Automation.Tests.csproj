@@ -32,6 +32,7 @@
     <Compile Include="..\Typedown.Core\Utilities\FolderSearchResults.cs" Link="Core\FolderSearchResults.cs" />
     <Compile Include="..\Typedown.Core\Utilities\FindResults.cs" Link="Core\FindResults.cs" />
     <Compile Include="..\Typedown.Core\Utilities\TextFileFormat.cs" Link="Core\TextFileFormat.cs" />
+    <Compile Include="..\Typedown.Core\Utilities\GuidePages.cs" Link="Core\GuidePages.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\Typedown.Automation\Unix\UnixSocketListener.cs" Link="Unix\UnixSocketListener.cs" />

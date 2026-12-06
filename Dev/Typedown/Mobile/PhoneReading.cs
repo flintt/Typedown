@@ -445,18 +445,8 @@ namespace Typedown.Mobile
         }
 
         /// <summary>The phone page for an interface language: zh-Hant (zh-TW, zh-HK, zh-MO) and zh-Hans apart, else the
-        /// language's own two letters, else English.</summary>
-        internal static string PhonePage(string language, Func<string, bool> exists)
-        {
-            var tag = (language ?? "").ToLowerInvariant();
-            if (tag.StartsWith("zh"))
-                return tag.Contains("hant") || tag.EndsWith("-tw") || tag.EndsWith("-hk") || tag.EndsWith("-mo")
-                    ? (exists("user-guide.phone.zh-Hant.md") ? "user-guide.phone.zh-Hant.md" : "user-guide.phone.md")
-                    : "user-guide.phone.md";
-            var two = tag.Split('-')[0];
-            var own = $"user-guide.phone.{two}.md";
-            return two.Length == 2 && exists(own) ? own : "user-guide.phone.en.md";
-        }
+        /// language's own two letters, else English (GuidePages, as the guide itself is picked).</summary>
+        internal static string PhonePage(string language, Func<string, bool> exists) => GuidePages.For("user-guide.phone", language, exists);
 
         private static async void Run(AppViewModel app, Func<Task> action)
         {
