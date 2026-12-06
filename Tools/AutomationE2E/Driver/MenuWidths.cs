@@ -26,7 +26,8 @@ internal static partial class Program
         var widths = new Dictionary<string, double>();
         try
         {
-            foreach (var lang in new[] { "en", "de", "fr", "ru", "pt", "pl", "tr" })
+            var languages = new[] { "en", "de", "fr", "ru", "pt", "pl", "tr" };
+            foreach (var lang in languages)
             {
                 await c.Call("test.settings.set", new { windowId, name = "Language", value = lang });
                 await Task.Delay(800);
@@ -59,7 +60,7 @@ internal static partial class Program
             var english = widths.TryGetValue("en", out var en) ? en : 0;
             notes.Add("widths against English: " + string.Join(", ", widths.Select(x => $"{x.Key} {x.Value:0} ({(english > 0 ? x.Value / english : 0):0.00}x)")));
             var tooWide = widths.Where(x => x.Value > screenWidth / 2).Select(x => x.Key).ToList();
-            Check(widths.Count == 5 && tooWide.Count == 0, $"the context menu is no wider than half the screen ({screenWidth} px) in every language" + (tooWide.Count == 0 ? "" : ": " + string.Join(", ", tooWide)));
+            Check(widths.Count == languages.Length && tooWide.Count == 0, $"the context menu is no wider than half the screen ({screenWidth} px) in every language" + (tooWide.Count == 0 ? "" : ": " + string.Join(", ", tooWide)));
         }
         finally
         {
