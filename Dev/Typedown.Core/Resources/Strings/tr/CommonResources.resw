@@ -122,19 +122,19 @@
     <comment>添加</comment>
   </data>
   <data name="AlignCenter" xml:space="preserve">
-    <value>Orta</value>
+    <value>Ortala</value>
     <comment>段落/居中对齐</comment>
   </data>
   <data name="AlignLeft" xml:space="preserve">
-    <value>Sola Hizalama</value>
+    <value>Sola hizala</value>
     <comment>段落/左对齐</comment>
   </data>
   <data name="AlignRight" xml:space="preserve">
-    <value>Sağa Hizalayın</value>
+    <value>Sağa hizala</value>
     <comment>段落/右对齐</comment>
   </data>
   <data name="All" xml:space="preserve">
-    <value>Tüm</value>
+    <value>Tümü</value>
     <comment>全部</comment>
   </data>
   <data name="Application" xml:space="preserve">
@@ -150,15 +150,15 @@
     <comment>返回</comment>
   </data>
   <data name="Browse" xml:space="preserve">
-    <value>Göz atmak...</value>
+    <value>Gözat...</value>
     <comment>浏览...</comment>
   </data>
   <data name="BrowseFolder" xml:space="preserve">
-    <value>Klasöre Gözat</value>
+    <value>Klasöre gözat</value>
     <comment>浏览文件夹</comment>
   </data>
   <data name="BrowseLocalFiles" xml:space="preserve">
-    <value>Yerel Dosyaya Gözat</value>
+    <value>Yerel dosyaya gözat</value>
     <comment>浏览本地文件</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -166,7 +166,7 @@
     <comment>对话框/取消</comment>
   </data>
   <data name="CaseSensitive" xml:space="preserve">
-    <value>Büyük/Küçük Harfe Duyarlı</value>
+    <value>Büyük/küçük harfe duyarlı</value>
     <comment>编辑/查找和替换/选项/区分大小写</comment>
   </data>
   <data name="Character" xml:space="preserve">
@@ -186,11 +186,11 @@
     <comment>清除</comment>
   </data>
   <data name="ClearFormat" xml:space="preserve">
-    <value>Net Biçim</value>
+    <value>Biçimi temizle</value>
     <comment>格式/清除样式</comment>
   </data>
   <data name="ClearRecentFiles" xml:space="preserve">
-    <value>Son Kullanılan Dosyaları Temizle</value>
+    <value>Son kullanılan dosyaları temizle</value>
     <comment>文件/打开最近文件/清除最近文件</comment>
   </data>
   <data name="ClickToAddAnImage" xml:space="preserve">
@@ -206,7 +206,7 @@
     <comment>代码</comment>
   </data>
   <data name="CodeFences" xml:space="preserve">
-    <value>Kod Çitleri</value>
+    <value>Kod çitleri</value>
     <comment>代码围栏</comment>
   </data>
   <data name="Columns" xml:space="preserve">
@@ -226,15 +226,15 @@
     <comment>编辑/复制为 Markdown</comment>
   </data>
   <data name="CopyAsPath" xml:space="preserve">
-    <value>Yol Olarak Kopyala</value>
+    <value>Yol olarak kopyala</value>
     <comment>文件浏览框/复制文件地址</comment>
   </data>
   <data name="CopyAsPlainText" xml:space="preserve">
-    <value>Düz Metin Olarak Kopyala</value>
+    <value>Düz metin olarak kopyala</value>
     <comment>编辑/复制为纯文本</comment>
   </data>
   <data name="CopyContent" xml:space="preserve">
-    <value>İçeriği Kopyala</value>
+    <value>İçeriği kopyala</value>
     <comment>复制内容</comment>
   </data>
   <data name="CopyImageTo" xml:space="preserve">
@@ -242,11 +242,11 @@
     <comment>复制图片到...</comment>
   </data>
   <data name="CopyPasteAs" xml:space="preserve">
-    <value>Kopyala/Yapıştır...</value>
+    <value>Farklı kopyala/yapıştır...</value>
     <comment>编辑/复制/粘贴为...</comment>
   </data>
   <data name="CopyToPath" xml:space="preserve">
-    <value>Yola Kopyala</value>
+    <value>Yola kopyala</value>
     <comment>操作/复制到路径</comment>
   </data>
   <data name="Create" xml:space="preserve">
@@ -254,15 +254,15 @@
     <comment>创建</comment>
   </data>
   <data name="CtrlAndClickOpenLink" xml:space="preserve">
-    <value>Bağlantıyı açmak için Ctrl+Tıkla</value>
+    <value>Bağlantıyı açmak için Ctrl+tıklayın</value>
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Töre</value>
+    <value>Özel</value>
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
-    <value>Özel Kısayollar</value>
+    <value>Özel kısayollar</value>
     <comment>自定义快捷键</comment>
   </data>
   <data name="Cut" xml:space="preserve">
@@ -278,23 +278,23 @@
     <comment>数据</comment>
   </data>
   <data name="DecreaseHeadingLevel" xml:space="preserve">
-    <value>Başlık Seviyesini Azaltın</value>
+    <value>Başlık düzeyini düşür</value>
     <comment>段落/降低标题级别</comment>
   </data>
   <data name="Default" xml:space="preserve">
-    <value>Temerrüt</value>
+    <value>Varsayılan</value>
     <comment>默认</comment>
   </data>
   <data name="Delete" xml:space="preserve">
-    <value>Silmek</value>
+    <value>Sil</value>
     <comment>删除</comment>
   </data>
   <data name="DeleteImageFile" xml:space="preserve">
-    <value>Görüntü dosyasını sil...</value>
+    <value>Resim dosyasını sil...</value>
     <comment>删除图片文件</comment>
   </data>
   <data name="DeleteTable" xml:space="preserve">
-    <value>Tabloyu Sil</value>
+    <value>Tabloyu sil</value>
     <comment>删除表格</comment>
   </data>
   <data name="Duplicate" xml:space="preserve">
@@ -306,11 +306,11 @@
     <comment>编辑</comment>
   </data>
   <data name="EditImage" xml:space="preserve">
-    <value>Resmi Düzenle</value>
+    <value>Resmi düzenle</value>
     <comment>编辑图片</comment>
   </data>
   <data name="Editor" xml:space="preserve">
-    <value>Editör</value>
+    <value>Düzenleyici</value>
     <comment>编辑器</comment>
   </data>
   <data name="EditorInitErrorMessage" xml:space="preserve">
@@ -318,7 +318,7 @@
     <comment>编辑器初始化失败，请尝试更新 Microsoft WebView2 Runtime 到最新版本，如果仍然无法正常使用，可以向我们提交反馈。</comment>
   </data>
   <data name="EmbedLink" xml:space="preserve">
-    <value>Bağlantıyı Göm</value>
+    <value>Bağlantıyı göm</value>
     <comment>嵌入链接</comment>
   </data>
   <data name="Emphasis" xml:space="preserve">
@@ -326,7 +326,7 @@
     <comment>格式/斜体</comment>
   </data>
   <data name="Enable" xml:space="preserve">
-    <value>Etkinleştirmek</value>
+    <value>Etkinleştir</value>
     <comment>启用</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -338,11 +338,11 @@
     <comment>文件/导出</comment>
   </data>
   <data name="ExportSettings" xml:space="preserve">
-    <value>Dışa Aktarma Ayarları</value>
+    <value>Dışa aktarma ayarları</value>
     <comment>文件/导出/导出设置</comment>
   </data>
   <data name="ExportToPDF" xml:space="preserve">
-    <value>PDF olarak dışa aktarma</value>
+    <value>PDF olarak dışa aktar</value>
     <comment>文件/导出/导出为PDF</comment>
   </data>
   <data name="Feedback" xml:space="preserve">
@@ -362,23 +362,23 @@
     <comment>编辑/查找和替换/查找</comment>
   </data>
   <data name="FindAndReplace" xml:space="preserve">
-    <value>Bul ve Değiştir</value>
+    <value>Bul ve değiştir</value>
     <comment>编辑/查找和替换</comment>
   </data>
   <data name="FindNext" xml:space="preserve">
-    <value>Sonrakini Bul</value>
+    <value>Sonrakini bul</value>
     <comment>编辑/查找和替换/查找下一个</comment>
   </data>
   <data name="FindPrevious" xml:space="preserve">
-    <value>Öncekini Bul</value>
+    <value>Öncekini bul</value>
     <comment>编辑/查找和替换/查找上一个</comment>
   </data>
   <data name="FlowChart" xml:space="preserve">
-    <value>Akış Şeması</value>
+    <value>Akış şeması</value>
     <comment>Flow Chart</comment>
   </data>
   <data name="FocusMode" xml:space="preserve">
-    <value>Odak Modu</value>
+    <value>Odak modu</value>
     <comment>视图/专注模式</comment>
   </data>
   <data name="Folder" xml:space="preserve">
@@ -390,7 +390,7 @@
     <comment>设置/字体</comment>
   </data>
   <data name="FontSize" xml:space="preserve">
-    <value>Font Boyutu</value>
+    <value>Yazı tipi boyutu</value>
     <comment>设置/字体大小</comment>
   </data>
   <data name="Footnote" xml:space="preserve">
@@ -398,7 +398,7 @@
     <comment>脚注</comment>
   </data>
   <data name="FootnoteNotFound" xml:space="preserve">
-    <value>Dipnot işaretçisi bulunamadı [^{tanımlayıcı}]:</value>
+    <value>Dipnot işaretçisi bulunamadı [^{identifier}]:</value>
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
@@ -406,7 +406,7 @@
     <comment>格式</comment>
   </data>
   <data name="FormatCode" xml:space="preserve">
-    <value>Kodu Biçimlendir</value>
+    <value>Kodu biçimlendir</value>
     <comment>代码块/格式化代码</comment>
   </data>
   <data name="General" xml:space="preserve">
@@ -454,7 +454,7 @@
     <comment>格式/高亮</comment>
   </data>
   <data name="HorizontalLine" xml:space="preserve">
-    <value>Yatay Çizgi</value>
+    <value>Yatay çizgi</value>
     <comment>水平分割线</comment>
   </data>
   <data name="Hyperlink" xml:space="preserve">
@@ -470,7 +470,7 @@
     <comment>Img标签Alt属性</comment>
   </data>
   <data name="ImageUploadSettings" xml:space="preserve">
-    <value>Resim Yükleme Ayarları</value>
+    <value>Resim yükleme ayarları</value>
     <comment>图片上传设置</comment>
   </data>
   <data name="Import" xml:space="preserve">
@@ -478,7 +478,7 @@
     <comment>文件/导入</comment>
   </data>
   <data name="IncreaseHeadingLevel" xml:space="preserve">
-    <value>Başlık Seviyesini Artırın</value>
+    <value>Başlık düzeyini yükselt</value>
     <comment>段落/提升标题级别</comment>
   </data>
   <data name="Inline" xml:space="preserve">
@@ -486,55 +486,55 @@
     <comment>内联</comment>
   </data>
   <data name="InlineCode" xml:space="preserve">
-    <value>Satır İçi Kod</value>
+    <value>Satır içi kod</value>
     <comment>格式/内联代码</comment>
   </data>
   <data name="InlineMath" xml:space="preserve">
-    <value>Satır İçi Matematik</value>
+    <value>Satır içi formül</value>
     <comment>格式/内联公式</comment>
   </data>
   <data name="InputFootnoteDefine" xml:space="preserve">
-    <value>Giriş Dipnot Tanımı...</value>
+    <value>Dipnot tanımı girin...</value>
     <comment>输入脚注定义...</comment>
   </data>
   <data name="InputLanguageIdentifier" xml:space="preserve">
-    <value>Giriş Dili Tanımlayıcısı...</value>
+    <value>Dil tanımlayıcısı girin...</value>
     <comment>输入语言标识符...</comment>
   </data>
   <data name="InputMathFormula" xml:space="preserve">
-    <value>Giriş Matematik...</value>
+    <value>Formül girin...</value>
     <comment>输入数学公式...</comment>
   </data>
   <data name="InputYAMLFrontMatter" xml:space="preserve">
-    <value>Giriş YAML Ön Madde...</value>
+    <value>YAML Front Matter girin...</value>
     <comment>输入 YAML Front Matter...</comment>
   </data>
   <data name="InsertColumnLeft" xml:space="preserve">
-    <value>Sol Sütun Ekle</value>
+    <value>Sola sütun ekle</value>
     <comment>在左边插入列</comment>
   </data>
   <data name="InsertColumnRight" xml:space="preserve">
-    <value>Sağ Sütun Ekle</value>
+    <value>Sağa sütun ekle</value>
     <comment>在右边插入列</comment>
   </data>
   <data name="InsertImage" xml:space="preserve">
-    <value>Resim Ekle</value>
+    <value>Resim ekle</value>
     <comment>格式/插入图像</comment>
   </data>
   <data name="InsertParagraphAfter" xml:space="preserve">
-    <value>Paragraf Ekle</value>
+    <value>Sonrasına paragraf ekle</value>
     <comment>段落/在下方插入段落</comment>
   </data>
   <data name="InsertParagraphBefore" xml:space="preserve">
-    <value>Önce Paragraf Ekle</value>
+    <value>Öncesine paragraf ekle</value>
     <comment>段落/在上方插入段落</comment>
   </data>
   <data name="InsertRowAbove" xml:space="preserve">
-    <value>Yukarıdaki Satırı Ekle</value>
+    <value>Üste satır ekle</value>
     <comment>段落/在上方插入行</comment>
   </data>
   <data name="InsertRowBelow" xml:space="preserve">
-    <value>Aşağıdaki Satırı Ekle</value>
+    <value>Alta satır ekle</value>
     <comment>段落/在下方插入行</comment>
   </data>
   <data name="Language" xml:space="preserve">
@@ -554,7 +554,7 @@
     <comment>行(单数)</comment>
   </data>
   <data name="LineHeight" xml:space="preserve">
-    <value>Çizgi Yüksekliği</value>
+    <value>Satır yüksekliği</value>
     <comment>设置/行高</comment>
   </data>
   <data name="Lines" xml:space="preserve">
@@ -562,11 +562,11 @@
     <comment>行(复数)</comment>
   </data>
   <data name="LinkReference" xml:space="preserve">
-    <value>Bağlantı Referansı</value>
+    <value>Bağlantı başvurusu</value>
     <comment>段落/链接引用</comment>
   </data>
   <data name="LoadImageFail" xml:space="preserve">
-    <value>Görüntü yüklenemedi</value>
+    <value>Resim yüklenemedi</value>
     <comment>加载图片失败</comment>
   </data>
   <data name="Math" xml:space="preserve">
@@ -574,11 +574,11 @@
     <comment>数学</comment>
   </data>
   <data name="MathBlock" xml:space="preserve">
-    <value>Matematik Bloğu</value>
+    <value>Formül bloğu</value>
     <comment>公式块</comment>
   </data>
   <data name="Maximize" xml:space="preserve">
-    <value>En üst düzeye çıkarın</value>
+    <value>Ekranı kapla</value>
     <comment>窗口/最大化</comment>
   </data>
   <data name="MenuBar" xml:space="preserve">
@@ -586,7 +586,7 @@
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
-    <value>Denizkızı</value>
+    <value>Mermaid</value>
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
@@ -594,11 +594,11 @@
     <comment>窗口/最小化</comment>
   </data>
   <data name="Minutes" xml:space="preserve">
-    <value>Tutanak</value>
+    <value>Dakika</value>
     <comment>分钟</comment>
   </data>
   <data name="MoreOptions" xml:space="preserve">
-    <value>Diğer Seçenekler</value>
+    <value>Diğer seçenekler</value>
     <comment>更多选项</comment>
   </data>
   <data name="MoveImageTo" xml:space="preserve">
@@ -618,15 +618,15 @@
     <comment>文件/新建</comment>
   </data>
   <data name="NewFile" xml:space="preserve">
-    <value>Yeni Dosya</value>
+    <value>Yeni dosya</value>
     <comment>文件浏览框/新建文件</comment>
   </data>
   <data name="NewFolder" xml:space="preserve">
-    <value>Yeni Klasör</value>
+    <value>Yeni klasör</value>
     <comment>文件浏览框/新建文件夹</comment>
   </data>
   <data name="NewWindow" xml:space="preserve">
-    <value>Yeni Pencere</value>
+    <value>Yeni pencere</value>
     <comment>新建/新建窗口</comment>
   </data>
   <data name="NewFromClipboard" xml:space="preserve">
@@ -654,15 +654,15 @@
     <comment>无导出配置</comment>
   </data>
   <data name="NoImageUploadConfiguration" xml:space="preserve">
-    <value>Resim Yükleme Yapılandırması Yok</value>
+    <value>Resim yükleme yapılandırması yok</value>
     <comment>无图片上传配置</comment>
   </data>
   <data name="None" xml:space="preserve">
-    <value>Hiç kimse</value>
+    <value>Yok</value>
     <comment>无</comment>
   </data>
   <data name="NoRecentFiles" xml:space="preserve">
-    <value>Son Kullanılan Dosya Yok</value>
+    <value>Son kullanılan dosya yok</value>
     <comment>文件/打开最近/无最近文件</comment>
   </data>
   <data name="NotSet" xml:space="preserve">
@@ -674,7 +674,7 @@
     <comment>开关/关</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>TAMAM</value>
+    <value>Tamam</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="On" xml:space="preserve">
@@ -686,15 +686,15 @@
     <comment>文件/打开</comment>
   </data>
   <data name="OpenFileLocation" xml:space="preserve">
-    <value>Dosya Konumunu Aç</value>
+    <value>Dosya konumunu aç</value>
     <comment>文件/打开文件位置</comment>
   </data>
   <data name="OpenFolder" xml:space="preserve">
-    <value>Klasörü Aç</value>
+    <value>Klasörü aç</value>
     <comment>文件/打开文件夹</comment>
   </data>
   <data name="OpenImageLocation" xml:space="preserve">
-    <value>Görüntü Konumunu Aç</value>
+    <value>Resim konumunu aç</value>
     <comment>打开图片位置</comment>
   </data>
   <data name="OpenInNewWindow" xml:space="preserve">
@@ -702,15 +702,15 @@
     <comment>文件/在新窗口中打开</comment>
   </data>
   <data name="OpenRecent" xml:space="preserve">
-    <value>Son Kullanılanları Aç</value>
+    <value>Son kullanılanları aç</value>
     <comment>文件/打开最近</comment>
   </data>
   <data name="OpenSourceSoftware" xml:space="preserve">
-    <value>Açık Kaynak Kodlu Yazılım</value>
+    <value>Açık kaynak yazılım</value>
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
-    <value>Sıralı Liste</value>
+    <value>Numaralı liste</value>
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
@@ -726,7 +726,7 @@
     <comment>编辑/粘贴</comment>
   </data>
   <data name="PasteAsPlainText" xml:space="preserve">
-    <value>Düz Metin Olarak Yapıştır</value>
+    <value>Düz metin olarak yapıştır</value>
     <comment>编辑/粘贴为纯文本</comment>
   </data>
   <data name="Path" xml:space="preserve">
@@ -734,7 +734,7 @@
     <comment>文件/路径</comment>
   </data>
   <data name="PlantUMLDiagram" xml:space="preserve">
-    <value>PlantUML Diyagramı</value>
+    <value>PlantUML diyagramı</value>
     <comment>PlantUML Diagram</comment>
   </data>
   <data name="Print" xml:space="preserve">
@@ -750,15 +750,15 @@
     <comment>编辑/重做</comment>
   </data>
   <data name="RemoveColumn" xml:space="preserve">
-    <value>Sütunu Sil</value>
+    <value>Sütunu sil</value>
     <comment>表格/删除列</comment>
   </data>
   <data name="RemoveRow" xml:space="preserve">
-    <value>Satırı Sil</value>
+    <value>Satırı sil</value>
     <comment>表格/删除行</comment>
   </data>
   <data name="Rename" xml:space="preserve">
-    <value>Yeniden Adlandır</value>
+    <value>Yeniden adlandır</value>
     <comment>文件/重命名</comment>
   </data>
   <data name="Replace" xml:space="preserve">
@@ -766,11 +766,11 @@
     <comment>编辑/查找和替换/替换</comment>
   </data>
   <data name="ReplaceAll" xml:space="preserve">
-    <value>Tümünü Değiştir</value>
+    <value>Tümünü değiştir</value>
     <comment>编辑/查找和替换/替换全部</comment>
   </data>
   <data name="ResizeTable" xml:space="preserve">
-    <value>Tabloyu Yeniden Boyutlandır</value>
+    <value>Tabloyu yeniden boyutlandır</value>
     <comment>表格/调整表格大小</comment>
   </data>
   <data name="Restore" xml:space="preserve">
@@ -786,15 +786,15 @@
     <comment>文件/保存</comment>
   </data>
   <data name="SaveAs" xml:space="preserve">
-    <value>Farklı Kaydet</value>
+    <value>Farklı kaydet</value>
     <comment>文件/另存为</comment>
   </data>
   <data name="Saved" xml:space="preserve">
-    <value>Kaydedilmiş</value>
+    <value>Kaydedildi</value>
     <comment>文件/已保存</comment>
   </data>
   <data name="SaveImageAs" xml:space="preserve">
-    <value>Resmi Farklı Kaydet...</value>
+    <value>Resmi farklı kaydet...</value>
     <comment>图片另存为</comment>
   </data>
   <data name="Search" xml:space="preserve">
@@ -802,15 +802,15 @@
     <comment>搜索</comment>
   </data>
   <data name="SelectAll" xml:space="preserve">
-    <value>Tümünü Seç</value>
+    <value>Tümünü seç</value>
     <comment>全选</comment>
   </data>
   <data name="SelectFile" xml:space="preserve">
-    <value>Dosya Seç</value>
+    <value>Dosya seç</value>
     <comment>选择文件</comment>
   </data>
   <data name="SequenceDiagram" xml:space="preserve">
-    <value>Sıralı Diyagram</value>
+    <value>Sıra diyagramı</value>
     <comment>Sequence Diagram</comment>
   </data>
   <data name="Settings" xml:space="preserve">
@@ -818,19 +818,19 @@
     <comment>设置</comment>
   </data>
   <data name="ShortcutKey" xml:space="preserve">
-    <value>Kısayol</value>
+    <value>Kısayollar</value>
     <comment>快捷键</comment>
   </data>
   <data name="SidePane" xml:space="preserve">
-    <value>Yan Çubuk</value>
+    <value>Kenar çubuğu</value>
     <comment>侧栏</comment>
   </data>
   <data name="SourceCodeMode" xml:space="preserve">
-    <value>Kaynak Kodu Modu</value>
+    <value>Kaynak kodu modu</value>
     <comment>视图/源代码模式</comment>
   </data>
   <data name="StatusBar" xml:space="preserve">
-    <value>Durum Çubuğu</value>
+    <value>Durum çubuğu</value>
     <comment>状态栏</comment>
   </data>
   <data name="Stop" xml:space="preserve">
@@ -850,7 +850,7 @@
     <comment>段落/表格</comment>
   </data>
   <data name="TaskList" xml:space="preserve">
-    <value>Görev Listesi</value>
+    <value>Görev listesi</value>
     <comment>段落/任务列表</comment>
   </data>
   <data name="Theme" xml:space="preserve">
@@ -870,11 +870,11 @@
     <comment>总计</comment>
   </data>
   <data name="TurnInto" xml:space="preserve">
-    <value>Sapmak</value>
+    <value>Dönüştür</value>
     <comment>转换为</comment>
   </data>
   <data name="TypewriterMode" xml:space="preserve">
-    <value>Daktilo Modu</value>
+    <value>Daktilo modu</value>
     <comment>视图/打字机模式</comment>
   </data>
   <data name="Underline" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>Mermi</value>
+    <value>Madde işaretli liste</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -894,11 +894,11 @@
     <comment>应用程序更新</comment>
   </data>
   <data name="UploadImage" xml:space="preserve">
-    <value>Resim Yükle</value>
+    <value>Resim yükle</value>
     <comment>上传图片</comment>
   </data>
   <data name="UseRegexp" xml:space="preserve">
-    <value>Normal İfade Eşleşmesi</value>
+    <value>Normal ifade eşleşmesi</value>
     <comment>编辑/查找和替换/选项/正则匹配</comment>
   </data>
   <data name="UseSystemSetting" xml:space="preserve">
@@ -906,7 +906,7 @@
     <comment>使用系统设置</comment>
   </data>
   <data name="VegaChart" xml:space="preserve">
-    <value>Vega Grafiği</value>
+    <value>Vega grafiği</value>
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
@@ -918,7 +918,7 @@
     <comment>网站</comment>
   </data>
   <data name="WholeWord" xml:space="preserve">
-    <value>Tam Kelime</value>
+    <value>Tam kelime</value>
     <comment>编辑/查找和替换/选项/全字匹配</comment>
   </data>
   <data name="Window" xml:space="preserve">
@@ -930,7 +930,7 @@
     <comment>词(单数)</comment>
   </data>
   <data name="WordCount" xml:space="preserve">
-    <value>Kelime Sayısı</value>
+    <value>Kelime sayısı</value>
     <comment>字数</comment>
   </data>
   <data name="Words" xml:space="preserve">
@@ -938,7 +938,7 @@
     <comment>词(复数)</comment>
   </data>
   <data name="YAMLFrontMatter" xml:space="preserve">
-    <value>YAML Ön Madde</value>
+    <value>YAML Front Matter</value>
     <comment>YAML Front Matter</comment>
   </data>
   <data name="Zoom" xml:space="preserve">
@@ -1056,7 +1056,7 @@
     <value>Yerel resimleri yükle</value>
   </data>
   <data name="ExportedTo" xml:space="preserve">
-    <value>{0} konumuna aktarıldı</value>
+    <value>{0} konumuna dışa aktarıldı</value>
   </data>
   <data name="UserGuide" xml:space="preserve">
     <value>Kullanım kılavuzu</value>
@@ -1146,10 +1146,10 @@
     <value>Klasörler</value>
   </data>
   <data name="Recent.NoFolders" xml:space="preserve">
-    <value>Son klasör yok</value>
+    <value>Son kullanılan klasör yok</value>
   </data>
   <data name="Recent.ClearFolders" xml:space="preserve">
-    <value>Son klasörleri temizle</value>
+    <value>Son kullanılan klasörleri temizle</value>
   </data>
   <data name="Recent.RemoveHint" xml:space="preserve">
     <value>Listeden kaldırmak için sağ tıklayın veya Delete tuşuna basın</value>
@@ -1242,7 +1242,7 @@
     <value>{0} / {1}</value>
   </data>
   <data name="CopyTable" xml:space="preserve">
-    <value>Tabloyu Kopyala</value>
+    <value>Tabloyu kopyala</value>
   </data>
   <data name="FontPicker.Choose" xml:space="preserve">
     <value>Seç…</value>

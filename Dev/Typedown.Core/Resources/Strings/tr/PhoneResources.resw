@@ -262,7 +262,7 @@
     <value>Bu uygulamanın ücretsiz sınırları: belge başına en fazla 2 MB, aynı anda 5 MB, 3 gün saklanır, günde 20 belge.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Siz açana kadar aktarıcıya hiçbir şey gönderilmez. Ayarlar &gt; Dışa aktar &gt; Telefona gönder bölümünden yeniden gizleyebilirsiniz.</value>
+    <value>Siz açana kadar aktarıcıya hiçbir şey gönderilmez. Ayarlar &gt; Dışa aktarma &gt; Telefona gönder bölümünden yeniden gizleyebilirsiniz.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Aç</value>
@@ -334,10 +334,10 @@
     <value>Telefonların parolası veya gizli anahtarı</value>
   </data>
   <data name="storageTest" xml:space="preserve">
-    <value>Bağlantıyı sına</value>
+    <value>Bağlantıyı test et</value>
   </data>
   <data name="storageTesting" xml:space="preserve">
-    <value>Sınanıyor…</value>
+    <value>Test ediliyor…</value>
   </data>
   <data name="storageOk" xml:space="preserve">
     <value>Bağlandı: klasöre yazılabiliyor, okunabiliyor ve listelenebiliyor ({0} ms).</value>
@@ -508,7 +508,7 @@
     <value>Durdur</value>
   </data>
   <data name="storageStopped" xml:space="preserve">
-    <value>Durduruldu: sınanmadı.</value>
+    <value>Durduruldu: test edilmedi.</value>
   </data>
   <data name="storageJianguoyunFolder" xml:space="preserve">
     <value>Jianguoyun: /dav/ altında doğrudan oluşturulan her klasör ayrı bir eşitleme klasörü olur. Bunu var olan bir eşitleme klasörünün içine koyun, örneğin 我的坚果云/ (My Nutstore).</value>

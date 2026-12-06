@@ -118,11 +118,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>Uygulama Hakkında</value>
+    <value>Uygulama hakkında</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
-    <value>Microsoft Store Sayfası</value>
+    <value>Microsoft Store sayfası</value>
     <comment>关于/应用商店页面</comment>
   </data>
   <data name="About.BasedOnOpenSourceSoftware" xml:space="preserve">
@@ -130,11 +130,11 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>Bir WYSIWYG Markdown editörü</value>
+    <value>Bir WYSIWYG Markdown düzenleyicisi</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
-    <value>Geri Bildirim Gönder</value>
+    <value>Geri bildirim gönder</value>
     <comment>关于/发送反馈</comment>
   </data>
   <data name="About.Title" xml:space="preserve">
@@ -142,31 +142,31 @@
     <comment>关于/关于</comment>
   </data>
   <data name="Editor.AutoPairBracket.Description" xml:space="preserve">
-    <value>Sol braket girildiğinde sağ braketi otomatik tamamlama</value>
+    <value>Sol ayraç girildiğinde sağ ayracı otomatik tamamla</value>
     <comment>编辑器/输入左括号时自动补全右括号</comment>
   </data>
   <data name="Editor.AutoPairBracket.Title" xml:space="preserve">
-    <value>Otomatik tamamlama braketleri</value>
+    <value>Ayraçları otomatik tamamla</value>
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>Eşleşen markdown etiketini otomatik tamamlama</value>
+    <value>Eşleşen Markdown işaretini otomatik tamamla</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>Markdown etiketlerini otomatik tamamlama</value>
+    <value>Markdown işaretlerini otomatik tamamla</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
-    <value>Sol tırnak girildiğinde sağ teklifi otomatik tamamlama</value>
+    <value>Sol tırnak girildiğinde sağ tırnağı otomatik tamamla</value>
     <comment>编辑器/输入左引号时自动补全右引号</comment>
   </data>
   <data name="Editor.AutoPairQuote.Title" xml:space="preserve">
-    <value>Otomatik tamamlama teklifleri</value>
+    <value>Tırnak işaretlerini otomatik tamamla</value>
     <comment>编辑器/自动补全引号</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Description" xml:space="preserve">
-    <value>Varsayılan kopyalama/kesme içeriğini seçme</value>
+    <value>Varsayılan kopyalama/kesme içeriğini seçin</value>
     <comment>编辑器/选择默认的复制/剪切内容</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Title" xml:space="preserve">
@@ -174,7 +174,7 @@
     <comment>编辑器/默认复制/剪切内容</comment>
   </data>
   <data name="Editor.EditorAreaWidth.Description" xml:space="preserve">
-    <value>Düzenleyici içeriğinin maksimum genişliği</value>
+    <value>Düzenleyici içeriğinin en büyük genişliği</value>
     <comment>编辑器/编辑器内容最大宽度</comment>
   </data>
   <data name="Editor.EditorAreaWidth.Title" xml:space="preserve">
@@ -182,7 +182,7 @@
     <comment>编辑器/内容宽度</comment>
   </data>
   <data name="Editor.Extension" xml:space="preserve">
-    <value>Uzantı -ları</value>
+    <value>Uzantılar</value>
     <comment>编辑器/扩展</comment>
   </data>
   <data name="Editor.FontSize.Description" xml:space="preserve">
@@ -190,7 +190,7 @@
     <comment>编辑器/编辑器默认字号</comment>
   </data>
   <data name="Editor.FontSize.Title" xml:space="preserve">
-    <value>Font boyutu</value>
+    <value>Yazı tipi boyutu</value>
     <comment>编辑器/字体大小</comment>
   </data>
   <data name="Editor.FontFamily.Description" xml:space="preserve">
@@ -202,15 +202,15 @@
     <comment>编辑器/字体</comment>
   </data>
   <data name="Editor.LineHeight.Description" xml:space="preserve">
-    <value>Editör satırı yüksekliği çoklu</value>
+    <value>Düzenleyici satır yüksekliği katsayısı</value>
     <comment>编辑器/编辑器行高倍数</comment>
   </data>
   <data name="Editor.LineHeight.Title" xml:space="preserve">
-    <value>Çizgi yüksekliği</value>
+    <value>Satır yüksekliği</value>
     <comment>编辑器/行高</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Description" xml:space="preserve">
-    <value>Sözdizimi hatalarını bulma ve vurgulama</value>
+    <value>Sözdizimi hatalarını bul ve vurgula</value>
     <comment>编辑器/查找并高亮语法错误</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Auto" xml:space="preserve">
@@ -226,11 +226,11 @@
     <comment>编辑器/拼写检查</comment>
   </data>
   <data name="Editor.Style" xml:space="preserve">
-    <value>Üslup</value>
+    <value>Stil</value>
     <comment>编辑器/样式</comment>
   </data>
   <data name="Editor.TabSize.Description" xml:space="preserve">
-    <value>Tırnak işaretleri ve listeler için varsayılan girinti alanını ayarlama</value>
+    <value>Alıntılar ve listeler için varsayılan girinti boşluğunu ayarlayın</value>
     <comment>编辑器/调整引用和列表的默认缩进空格</comment>
   </data>
   <data name="Editor.TabSize.Title" xml:space="preserve">
@@ -238,51 +238,51 @@
     <comment>编辑器/默认缩进</comment>
   </data>
   <data name="Editor.Title" xml:space="preserve">
-    <value>Editör</value>
+    <value>Düzenleyici</value>
     <comment>编辑器/编辑器</comment>
   </data>
   <data name="Export.AddConfig.Description" xml:space="preserve">
-    <value>Dışa aktarma biçimini ve stilini özelleştirme</value>
+    <value>Dışa aktarma biçimini ve stilini özelleştirin</value>
     <comment>导出/自定义导出格式、样式</comment>
   </data>
   <data name="Export.AddConfig.Title" xml:space="preserve">
-    <value>Dışarı aktarma yapılandırması ekleme</value>
+    <value>Dışa aktarma yapılandırması ekle</value>
     <comment>导出/添加导出配置</comment>
   </data>
   <data name="Export.Configs" xml:space="preserve">
-    <value>Yapılandırmaları dışa aktarma</value>
+    <value>Dışa aktarma yapılandırmaları</value>
     <comment>导出/导出配置</comment>
   </data>
   <data name="Export.ExportFileType" xml:space="preserve">
-    <value>Dosya türünü dışa aktarma</value>
+    <value>Dışa aktarma dosya türü</value>
     <comment>导出文件类型</comment>
   </data>
   <data name="Export.OpenFolderAfterExport.Title" xml:space="preserve">
-    <value>Dışa aktarma işleminden sonra klasörü açma</value>
+    <value>Dışa aktardıktan sonra klasörü aç</value>
     <comment>导出/导出完成后打开所在文件夹</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Landscape" xml:space="preserve">
-    <value>Manzara</value>
+    <value>Yatay</value>
     <comment>导出/横向</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Portrait" xml:space="preserve">
-    <value>Portre</value>
+    <value>Dikey</value>
     <comment>导出/纵向</comment>
   </data>
   <data name="Export.PDFConfigModel.Footer" xml:space="preserve">
-    <value>Altbilgi</value>
+    <value>Alt bilgi</value>
     <comment>导出/页脚</comment>
   </data>
   <data name="Export.PDFConfigModel.Header" xml:space="preserve">
-    <value>Üstbilgi</value>
+    <value>Üst bilgi</value>
     <comment>导出/页首</comment>
   </data>
   <data name="Export.PDFConfigModel.HeaderAndFooter.Text" xml:space="preserve">
-    <value>Üstbilgi ve Altbilgi</value>
+    <value>Üst bilgi ve alt bilgi</value>
     <comment>导出/页首和页脚</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Bottom" xml:space="preserve">
-    <value>Dip</value>
+    <value>Alt</value>
     <comment>导出/下</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Left" xml:space="preserve">
@@ -294,11 +294,11 @@
     <comment>导出/右</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Text" xml:space="preserve">
-    <value>Kenar boşluk -ları</value>
+    <value>Kenar boşlukları</value>
     <comment>导出/边距</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Top" xml:space="preserve">
-    <value>Sayfanın Üstü</value>
+    <value>Üst</value>
     <comment>导出/上</comment>
   </data>
   <data name="Export.PDFConfigModel.Orientation.Text" xml:space="preserve">
@@ -318,7 +318,7 @@
     <comment>导出/宽</comment>
   </data>
   <data name="Export.Title" xml:space="preserve">
-    <value>Ihracat</value>
+    <value>Dışa aktarma</value>
     <comment>导出/导出</comment>
   </data>
   <data name="Export.Type" xml:space="preserve">
@@ -326,7 +326,7 @@
     <comment>导出/导出格式</comment>
   </data>
   <data name="Export.Types.HTML" xml:space="preserve">
-    <value>.HTML</value>
+    <value>HTML</value>
     <comment>导出/HTML</comment>
   </data>
   <data name="Export.Types.Image" xml:space="preserve">
@@ -334,7 +334,7 @@
     <comment>导出/Image</comment>
   </data>
   <data name="Export.Types.PDF" xml:space="preserve">
-    <value>.PDF</value>
+    <value>PDF</value>
     <comment>导出/PDF</comment>
   </data>
   <data name="General.Application" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Töre</value>
+    <value>Özel</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -358,11 +358,11 @@
     <comment>通用/数据</comment>
   </data>
   <data name="General.KeepRun.Description" xml:space="preserve">
-    <value>Pencereyi kapattıktan sonra işlemi çalışır durumda tutma</value>
+    <value>Pencere kapatıldıktan sonra işlemi çalışır durumda tut</value>
     <comment>通用/关闭窗口后是否保留进程加速下次启动</comment>
   </data>
   <data name="General.KeepRun.Title" xml:space="preserve">
-    <value>Çalışmaya devam edin</value>
+    <value>Arka planda çalışmaya devam et</value>
     <comment>通用/保持运行</comment>
   </data>
   <data name="General.GlobalNewFromClipboard.Description" xml:space="preserve">
@@ -398,11 +398,11 @@
     <comment>通用/语言</comment>
   </data>
   <data name="General.RestoreDefault.Description" xml:space="preserve">
-    <value>Uygulama varsayılan ayarlarını geri yükleme</value>
+    <value>Uygulamanın varsayılan ayarlarını geri yükle</value>
     <comment>通用/还原应用默认设置</comment>
   </data>
   <data name="General.RestoreDefault.Title" xml:space="preserve">
-    <value>Uygulamayı Sıfırla</value>
+    <value>Uygulamayı sıfırla</value>
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
@@ -410,11 +410,11 @@
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Kısayol</value>
+    <value>Kısayollar</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
-    <value>Uygulama başlatıldığında eylem</value>
+    <value>Uygulama başlatıldığında yapılacak işlem</value>
     <comment>通用/当应用启动时进行的操作</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.NewFile" xml:space="preserve">
@@ -454,7 +454,7 @@
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
-    <value>Yükleme yapılandırması ekleme</value>
+    <value>Yükleme yapılandırması ekle</value>
     <comment>图片/添加上传配置</comment>
   </data>
   <data name="ImageUpload.Configs" xml:space="preserve">
@@ -462,11 +462,11 @@
     <comment>图片/上传配置</comment>
   </data>
   <data name="ImageUpload.DeleteConfig" xml:space="preserve">
-    <value>Yapılandırmayı silme</value>
+    <value>Yapılandırmayı sil</value>
     <comment>删除此配置</comment>
   </data>
   <data name="ImageUpload.ImportFromFile" xml:space="preserve">
-    <value>Dosyadan İçe Aktar</value>
+    <value>Dosyadan içe aktar</value>
     <comment>从文件导入</comment>
   </data>
   <data name="ImageUpload.Method" xml:space="preserve">
@@ -478,7 +478,7 @@
     <comment>图片/FTP</comment>
   </data>
   <data name="ImageUpload.Methods.Git" xml:space="preserve">
-    <value>Aptal</value>
+    <value>Git</value>
     <comment>图片/Git</comment>
   </data>
   <data name="ImageUpload.Methods.OSS" xml:space="preserve">
@@ -486,7 +486,7 @@
     <comment>图片/OSS</comment>
   </data>
   <data name="ImageUpload.Methods.PowerShell" xml:space="preserve">
-    <value>PowerShell (Vücut T</value>
+    <value>PowerShell</value>
     <comment>图片/PowerShell</comment>
   </data>
   <data name="ImageUpload.Methods.SCP" xml:space="preserve">
@@ -494,31 +494,31 @@
     <comment>图片/SCP</comment>
   </data>
   <data name="ImageUpload.PickerFile" xml:space="preserve">
-    <value>Seçici Dosya</value>
+    <value>Dosya seç</value>
     <comment>选择文件</comment>
   </data>
   <data name="ImageUpload.SaveToFile" xml:space="preserve">
-    <value>Dosyaya Kaydet</value>
+    <value>Dosyaya kaydet</value>
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>Test yükleme</value>
+    <value>Yüklemeyi test et</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
-    <value>Resim Yükle</value>
+    <value>Resim yükleme</value>
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
-    <value>Değişikliklerin etkili olması için Uygulamayı Yeniden Başlat gereklidir</value>
+    <value>Değişikliklerin etkili olması için uygulamayı yeniden başlatmanız gerekir</value>
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>Kısayol</value>
+    <value>Kısayollar</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Yükleme Ayarları</value>
+    <value>Yükleme ayarları</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -530,7 +530,7 @@
     <comment>视图/窗口动画</comment>
   </data>
   <data name="View.AppCompactMode.Description" xml:space="preserve">
-    <value>Menü Çubuğu ve başlık aynı satırda</value>
+    <value>Menü çubuğu ve başlık aynı satırda</value>
     <comment>视图/菜单栏与标题在同一行显示</comment>
   </data>
   <data name="View.AppCompactMode.Title" xml:space="preserve">
@@ -542,11 +542,11 @@
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
-    <value>Hangi uygulama temasının görüntüleneceğini seçme</value>
+    <value>Görüntülenecek uygulama temasını seçin</value>
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Işık</value>
+    <value>Açık</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -554,43 +554,43 @@
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
-    <value>Göreli bir yoldan önce "./" ekleyin</value>
+    <value>Göreli yolun önüne "./" ekle</value>
     <comment>图片/相对路径前添加 "./"</comment>
   </data>
   <data name="View.Image.AutoCopyRelativePathImage.Description" xml:space="preserve">
-    <value>Dosya olarak kaydederken göreli yollarda kullanılan görüntüleri otomatik olarak kopyalama</value>
+    <value>Dosya olarak kaydederken göreli yollarla kullanılan resimleri otomatik olarak kopyala</value>
     <comment>图片/另存为文件时自动复制使用相对路径的图片</comment>
   </data>
   <data name="View.Image.AutoCopyRelativePathImage.Title" xml:space="preserve">
-    <value>Görüntüleri otomatik olarak kopyalama</value>
+    <value>Resimleri otomatik olarak kopyala</value>
     <comment>图片/自动复制图片</comment>
   </data>
   <data name="View.Image.AutoEncodeImageURL.Description" xml:space="preserve">
-    <value>URL'lerdeki özel karakterleri otomatik olarak kodlama</value>
+    <value>URL'lerdeki özel karakterleri otomatik olarak kodla</value>
     <comment>图片/自动对URL中的特殊字符进行编码</comment>
   </data>
   <data name="View.Image.AutoEncodeImageURL.Title" xml:space="preserve">
-    <value>Resim URL'leri eklerken otomatik olarak çıkış yapın</value>
+    <value>Eklerken resim URL'lerini otomatik olarak kodla</value>
     <comment>图片/插入时自动转义图片URL</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Description" xml:space="preserve">
-    <value>Kaydedilmemiş dosyalar veya pano görüntüleri için varsayılan görüntü kök dizini</value>
+    <value>Kaydedilmemiş dosyalar veya pano resimleri için varsayılan resim kök dizini</value>
     <comment>图片/未保存文件或剪贴板图片默认使用的图片根目录</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Title" xml:space="preserve">
-    <value>Varsayılan görüntü kök dizini</value>
+    <value>Varsayılan resim kök dizini</value>
     <comment>图片/默认图片根目录</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.CopyPath.Title" xml:space="preserve">
-    <value>Pano görüntülerini şuraya kopyala:</value>
+    <value>Pano resimlerini şuraya kopyala:</value>
     <comment>图片/复制剪贴板图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Description" xml:space="preserve">
-    <value>Panoya görüntü dosyaları ve web görüntüleri içermez</value>
+    <value>Panodaki resim dosyalarını ve web resimlerini kapsamaz</value>
     <comment>图片/不包括剪贴板图片文件</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Title" xml:space="preserve">
-    <value>Pano Görüntüsü</value>
+    <value>Pano resmi</value>
     <comment>图片/剪贴板图片</comment>
   </data>
   <data name="View.Image.InsertAction.Description" xml:space="preserve">
@@ -598,31 +598,31 @@
     <comment>图片/当插入图片时执行的操作</comment>
   </data>
   <data name="View.Image.InsertAction.Local.CopyPath.Title" xml:space="preserve">
-    <value>Yerel görüntüleri şuraya kopyala:</value>
+    <value>Yerel resimleri şuraya kopyala:</value>
     <comment>图片/复制本地图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Local.Title" xml:space="preserve">
-    <value>Yerel Görüntü</value>
+    <value>Yerel resim</value>
     <comment>图片/本地图片</comment>
   </data>
   <data name="View.Image.InsertAction.Title" xml:space="preserve">
-    <value>Resim eylemi ekleme</value>
+    <value>Resim ekleme eylemi</value>
     <comment>图片/图片插入操作</comment>
   </data>
   <data name="View.Image.InsertAction.Web.CopyPath.Title" xml:space="preserve">
-    <value>Web görüntüsünü şuraya kopyala:</value>
+    <value>Web resmini şuraya kopyala:</value>
     <comment>图片/复制网络图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Web.Title" xml:space="preserve">
-    <value>Web Görüntüsü</value>
+    <value>Web resmi</value>
     <comment>图片/网络图片</comment>
   </data>
   <data name="View.Image.PreferRelativeImagePaths.Description" xml:space="preserve">
-    <value>Resim eklerken göreli yol kullanmayı tercih etme</value>
+    <value>Resim eklerken göreli yol kullanmayı tercih et</value>
     <comment>图片/插入图片时优先采用相对路径</comment>
   </data>
   <data name="View.Image.PreferRelativeImagePaths.Title" xml:space="preserve">
-    <value>Göreli yolu kullanarak öncelik verme</value>
+    <value>Göreli yolu tercih et</value>
     <comment>图片/优先使用相对路径</comment>
   </data>
   <data name="View.Image.Upload" xml:space="preserve">
@@ -642,19 +642,19 @@
     <comment>视图/布局</comment>
   </data>
   <data name="View.SidePaneOpen.Description" xml:space="preserve">
-    <value>Kenar çubuğunun görüntülenip görüntülenmeyeceğini seçme</value>
+    <value>Kenar çubuğunun görüntülenip görüntülenmeyeceğini seçin</value>
     <comment>视图/选择是否显示侧栏</comment>
   </data>
   <data name="View.SidePaneOpen.Title" xml:space="preserve">
-    <value>Kenar Çubuğunu Göster</value>
+    <value>Kenar çubuğunu göster</value>
     <comment>视图/显示侧栏</comment>
   </data>
   <data name="View.StatusBarOpen.Description" xml:space="preserve">
-    <value>Alt durum çubuğunun görüntülenip görüntülenmeyeceğini seçme</value>
+    <value>Alt durum çubuğunun görüntülenip görüntülenmeyeceğini seçin</value>
     <comment>视图/选择是否显示底部状态栏</comment>
   </data>
   <data name="View.StatusBarOpen.Title" xml:space="preserve">
-    <value>Durum Çubuğunu Göster</value>
+    <value>Durum çubuğunu göster</value>
     <comment>视图/显示状态栏</comment>
   </data>
   <data name="View.Title" xml:space="preserve">
@@ -666,11 +666,11 @@
     <comment>视图/使窗口始终在顶部</comment>
   </data>
   <data name="View.Topmost.Title" xml:space="preserve">
-    <value>En üst -teki</value>
+    <value>Her zaman üstte</value>
     <comment>视图/置于顶层</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Description" xml:space="preserve">
-    <value>Yan bölme ve sekme çubuğu mika efektini gösterir; düzenleme alanı temanın düz rengini korur</value>
+    <value>Kenar çubuğu ve sekme çubuğu mika efektini gösterir; düzenleme alanı temanın düz rengini korur</value>
     <comment>视图/开启后编辑区域具有云母背景效果</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Title" xml:space="preserve">
@@ -678,11 +678,11 @@
     <comment>视图/编辑区域使用云母材质</comment>
   </data>
   <data name="View.UseMicaMaterial.Description" xml:space="preserve">
-    <value>Pencere arka planı için mika arka plan efektini etkinleştirme</value>
+    <value>Pencereye mika arka planı ver (Windows 11 gerekir)</value>
     <comment>视图/开启后窗口背景具有云母背景效果</comment>
   </data>
   <data name="View.UseMicaMaterial.Title" xml:space="preserve">
-    <value>Mika malzemesi kullanın</value>
+    <value>Mika malzemesi kullan</value>
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
@@ -843,10 +843,10 @@
     <value>örn. ./${filename}.assets — değişkenler: ${filename} ${filedir} ${year} ${month} ${day}</value>
   </data>
   <data name="View.SidePaneDefaultPage.Description" xml:space="preserve">
-    <value>Uygulama açıldığında yan panelin gösterdiği sayfa</value>
+    <value>Uygulama açıldığında kenar çubuğunun gösterdiği sayfa</value>
   </data>
   <data name="View.SidePaneDefaultPage.Title" xml:space="preserve">
-    <value>Yan panel varsayılan sayfası</value>
+    <value>Kenar çubuğu varsayılan sayfası</value>
   </data>
   <data name="General.LocalAutomation.Title" xml:space="preserve">
     <value>Yerel otomasyona izin ver</value>
@@ -872,7 +872,7 @@
     <value>Şununla yükle</value>
   </data>
   <data name="View.Image.UploadWith.Description" xml:space="preserve">
-    <value>Eylemi Yükle olan eklenmiş resimler ve Dosya &gt; Yerel resimleri yükle için kullanılan yükleme yapılandırması</value>
+    <value>Eylemi “Resim yükle” olan eklenen resimler ve Dosya &gt; Yerel resimleri yükle için kullanılan yükleme yapılandırması</value>
   </data>
   <data name="ImageUpload.S3.KeyPrefix" xml:space="preserve">
     <value>Bucket içindeki klasör</value>
@@ -905,7 +905,7 @@
     <value>Kaynak modunda Vim (:w kaydeder, :q sekmeyi kapatır); okuma modunda gezinmek için j/k, gg/G, ]] ve /. Görsel düzenleyicide yok.</value>
   </data>
   <data name="About.OpenLogFolder" xml:space="preserve">
-    <value>Günlük Klasörünü Aç</value>
+    <value>Günlük klasörünü aç</value>
   </data>
   <data name="About.CheckForUpdates" xml:space="preserve">
     <value>Güncellemeleri denetle</value>
@@ -1008,7 +1008,7 @@
     <value>Uzun belgelerin düzenini önceden hesapla (deneysel)</value>
   </data>
   <data name="Editor.PredictHeights.Description" xml:space="preserve">
-    <value>Uzun bir belge parça parça çizilirken henüz gösterilmeyen kısmın yüksekliği tahmin edilmek yerine metinden hesaplanır; böylece kaydırma çubuğu ve ana hattan atlamalar daha doğru olur. Deneysel</value>
+    <value>Uzun bir belge parça parça çizilirken henüz gösterilmeyen kısmın yüksekliği tahmin edilmek yerine metinden hesaplanır; böylece kaydırma çubuğu ve anahattan atlamalar daha doğru olur. Deneysel</value>
   </data>
   <data name="General.TabWheelWraps.Title" xml:space="preserve">
     <value>Fare tekerleği sekmeler arasında döner</value>
@@ -1093,10 +1093,10 @@
 • geri alma geçmişi daha çok bellek kullanır.</value>
   </data>
   <data name="View.SidePaneStacked.Title" xml:space="preserve">
-    <value>Dosyaları ve ana hattı birlikte göster</value>
+    <value>Dosyaları ve anahattı birlikte göster</value>
   </data>
   <data name="View.SidePaneStacked.Description" xml:space="preserve">
-    <value>Yan bölme dosyaları üstte, ana hattı altta gösterir; her biri başlığına kadar daraltılabilir; iki sekme yerine.</value>
+    <value>Kenar çubuğu iki sekme yerine dosyaları üstte, anahattı altta gösterir; her biri başlığına kadar daraltılabilir.</value>
   </data>
   <data name="Editor.TableColumnWidths.Title" xml:space="preserve">
     <value>Tablo sütun genişlikleri</value>

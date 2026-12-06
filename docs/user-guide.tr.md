@@ -19,12 +19,12 @@ Bu kılavuz 1.4 sürümünü anlatır. Menü ve ayar adları Türkçe arayüzde 
 
 **Dosya açma**: Dosya → Aç (Ctrl+O) ya da bir `.md` dosyasını pencereye sürükleyin. Her belge kendi sekmesinde açılır; sekmeler arasında Ctrl+Tab / Ctrl+Shift+Tab ile geçilir, Ctrl+W bir sekmeyi kapatır. Sekme çubuğunun üzerinde fare tekerleği de sekme değiştirir: son sekmeden sonra başa döner; **Ayarlar → Genel → Fare tekerleği sekmeler arasında döner** kapalıyken iki uçta durur.
 
-**Klasör açma**: Dosya → Klasörü Aç. Soldaki kenar çubuğunun (Ctrl+Shift+L gösterir/gizler; **Ayarlar → Görünüş → Kenar çubuğu sağda** onu sağa taşır) iki sayfası vardır:
+**Klasör açma**: Dosya → Klasörü aç. Soldaki kenar çubuğunun (Ctrl+Shift+L gösterir/gizler; **Ayarlar → Görünüş → Kenar çubuğu sağda** onu sağa taşır) iki sayfası vardır:
 
 - **Dosyalar**: klasördeki belgeler. Tek tıklama dosyayı önizler (başka bir dosya açtığınızda sekmenin yerini o alır); çift tıklama dosyayı gerçekten açar. Kenar çubuğunun üstündeki büyüteç tüm klasörde arar (Ctrl+Shift+F): önce adı eşleşen dosya ve klasörler Dosya adları altında, ardından metni aranan sözcükleri içeren dosyalar, bulundukça İçerik altında listelenir. Hem adı hem metni eşleşen bir dosya yalnızca bir kez, Dosya adları altında, "İçerik de eşleşiyor" işaretiyle listelenir. Dosya adları, Tümünü göster seçilene kadar beş sonuç gösterir; bir grubun başlığı onu daraltır. Bir klasöre tıklamak onu Dosyalar ağacında gösterir; bir dosyaya tıklamak onu açar ve metni eşleştiyse sözcükleri içinde bulur. Arama önce öndeki belgenin klasörüne, sonra Dosyalar ağacının gösterdiği klasöre bakar; belge o klasörde değilse yanındaki dosyalar, önlerinde klasörlerinin adıyla listelenir
 - **Anahat**: geçerli belgenin başlıkları; birine tıklayınca oraya atlanır. Yazarken (kaynak kodu modunda da) altında bulunduğunuz başlık vurgulanır
 
-**Kaydetme**: Ctrl+S; Farklı Kaydet için Ctrl+Shift+S. Kaydedilmemiş değişiklikler düzenli olarak yedeklenir; uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta geri yüklenir. Bir sonraki başlangıçta, geçen sefer açık olan sekmeler kendiliğinden geri gelir. Kaydedilmemiş değişiklikleri olan bir belgeyi kapatırken kaydedilip kaydedilmeyeceği sorulur; **Ayarlar → Genel → Kapatırken kaydedilmemiş değişiklikleri koru** açıkken sorulmaz ve kaydedilmemiş belgeler, hâlâ kaydedilmemiş olarak işaretli, bıraktığınız gibi geri gelir.
+**Kaydetme**: Ctrl+S; Farklı kaydet için Ctrl+Shift+S. Kaydedilmemiş değişiklikler düzenli olarak yedeklenir; uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta geri yüklenir. Bir sonraki başlangıçta, geçen sefer açık olan sekmeler kendiliğinden geri gelir. Kaydedilmemiş değişiklikleri olan bir belgeyi kapatırken kaydedilip kaydedilmeyeceği sorulur; **Ayarlar → Genel → Kapatırken kaydedilmemiş değişiklikleri koru** açıkken sorulmaz ve kaydedilmemiş belgeler, hâlâ kaydedilmemiş olarak işaretli, bıraktığınız gibi geri gelir.
 
 **Başka bir programın değiştirdiği dosya**: dosya yeniden yüklenir (**Dış değişiklikte otomatik yeniden yükle**), ama önce sorulur (**Yeniden yüklemeden önce sor**). Bu ayar kapalıysa, sizin kaydedilmemiş değişikliğiniz olmayan bir belge hiçbir pencere açılmadan hemen diskten yüklenir; kaydedilmemiş değişiklikler varsa yine önce sorulur, böylece metninizden hiçbir şey kaybolmaz. Bu durumda bile diskteki sürümü soru sormadan yüklemek için **Kaydedilmemiş değişiklikler olsa da diskte değişen dosyayı yeniden yükle** ayarını açın (varsayılan olarak kapalıdır): değişiklikleriniz, Ctrl+Z ile geri getirilebilen bir kopya olarak saklanır. Soru geldiğinde ve sizin de değişiklikleriniz varsa iki sürümden hiçbiri kaybolmaz: varsayılan **Benimkini koru** (Enter) seçeneğidir ve diskteki sürüm bir kopya olarak kaydedilir; **Yeniden yükle** seçilirse sizinki kopya olarak kaydedilir ve Ctrl+Z onu geri getirir. Kopyalar uygulama verilerindeki Backup\Kept klasöründedir; soru penceresi tam yolu gösterir. Dosyanın başka bir program tarafından fark edilmeden değiştirildiğini gören bir kaydetme (örneğin o sırada **Dış değişiklikte otomatik yeniden yükle** kapalıyken) de üzerine yazmak yerine önce sorar ve size sorulurken otomatik kaydetme hiçbir şey yazmaz. Yeniden açtığınız bir belge, düzenlemeyi bıraktığınız yere döner (**İmleç konumunu hatırla**). Bu üç ayar da **Ayarlar → Genel** altındadır.
 
@@ -34,11 +34,11 @@ Bu kılavuz 1.4 sürümünü anlatır. Menü ve ayar adları Türkçe arayüzde 
 
 **Varsayılan uygulama**: yükleyici, `.md` dosyalarının varsayılan olarak bu uygulamayla açılıp açılmayacağını seçmenize izin verir; her iki durumda da uygulama "Birlikte aç" listesinde ve Windows'un Varsayılan uygulamalar ayarında yer alır. Kaldırıldığında oradan da silinir.
 
-**Yardım** menüsü: **Kullanım kılavuzu** (bu kılavuz), **Kısayol** (ayarların kısayollar sayfası), geri bildirim (bkz. bölüm 8) ve **Hakkında**.
+**Yardım** menüsü: **Kullanım kılavuzu** (bu kılavuz), **Kısayollar** (ayarların kısayollar sayfası), geri bildirim (bkz. bölüm 8) ve **Hakkında**.
 
 **Giriş sayfası**: boş bir sekme giriş sayfasını gösterir: yeni belge, dosya ya da klasör açma, sık kullanılanlarınız ve son açtığınız dosya ve klasörler. Boş belgede yazmak için doğrudan yazmaya başlayın. Dosya → Giriş (Ctrl+Shift+H) ya da sekme çubuğunun solundaki ⌂ hiçbir şeyi kapatmadan onu geri getirir. Ayarlar → Genel → Başlangıç altında kapatılabilir.
 
-**Son kullanılan dosyalar ve sık kullanılanlar**: Dosya → Son Kullanılanları Aç dosyaları, Klasörler alt menüsünde de klasörleri listeler. Her girdi adı ve içinde bulunduğu klasörü gösterir; tam yol için üzerine gelin. Artık var olmayan bir dosya ya da klasör soluk gösterilir. Bir girdiyi kaldırmak için sağ tıklayın (ya da Delete tuşuna basın); **Son Kullanılan Dosyaları Temizle** ve Klasörler alt menüsündeki **Son klasörleri temizle** iki listeyi ayrı ayrı boşaltır. **Ayarlar → Genel** altında **Son açılan dosyaları hatırla** ayarını kapatabilir ya da **Son dosya ve klasörleri temizle** ile iki listeyi birden boşaltabilirsiniz. Kenar çubuğundaki bir dosya ya da klasöre veya bir sekmeye sağ tıklayarak onu sık kullanılanlarınıza ekleyin; bunlar dosya ağacının üstünde görünür. Ağacın gösterdiği klasör için ağacın boş alanına ya da kenar çubuğunun üstündeki klasör adına sağ tıklayın → **Sık kullanılanlara ekle**. Ağaçtan silinen bir dosya ya da klasör (sağ tıklama → **Silmek**) Geri Dönüşüm Kutusu'na gider ve ağaçtan çıkar; açık bir belge de. Kenar çubuğunun üstündeki klasör adı, bir üst düzeye, yukarıdaki bir klasöre ya da sık kullanılan veya son kullanılan bir klasöre gitmek için bir menü açar.
+**Son kullanılan dosyalar ve sık kullanılanlar**: Dosya → Son kullanılanları aç dosyaları, Klasörler alt menüsünde de klasörleri listeler. Her girdi adı ve içinde bulunduğu klasörü gösterir; tam yol için üzerine gelin. Artık var olmayan bir dosya ya da klasör soluk gösterilir. Bir girdiyi kaldırmak için sağ tıklayın (ya da Delete tuşuna basın); **Son kullanılan dosyaları temizle** ve Klasörler alt menüsündeki **Son kullanılan klasörleri temizle** iki listeyi ayrı ayrı boşaltır. **Ayarlar → Genel** altında **Son açılan dosyaları hatırla** ayarını kapatabilir ya da **Son dosya ve klasörleri temizle** ile iki listeyi birden boşaltabilirsiniz. Kenar çubuğundaki bir dosya ya da klasöre veya bir sekmeye sağ tıklayarak onu sık kullanılanlarınıza ekleyin; bunlar dosya ağacının üstünde görünür. Ağacın gösterdiği klasör için ağacın boş alanına ya da kenar çubuğunun üstündeki klasör adına sağ tıklayın → **Sık kullanılanlara ekle**. Ağaçtan silinen bir dosya ya da klasör (sağ tıklama → **Sil**) Geri Dönüşüm Kutusu'na gider ve ağaçtan çıkar; açık bir belge de. Kenar çubuğunun üstündeki klasör adı, bir üst düzeye, yukarıdaki bir klasöre ya da sık kullanılan veya son kullanılan bir klasöre gitmek için bir menü açar.
 
 **Bilmeye değer diğer ayarlar**:
 
@@ -54,9 +54,9 @@ Bu kılavuz 1.4 sürümünü anlatır. Menü ve ayar adları Türkçe arayüzde 
 | Mod | Nasıl açılır | Ne işe yarar |
 |---|---|---|
 | Görsel düzenleme | Varsayılan | WYSIWYG: doğrudan biçimlendirilmiş sayfanın üzerine yazarsınız |
-| Kaynak Kodu Modu | Görünüm → Kaynak Kodu Modu, Ctrl+/ | Ham Markdown'u düzenleme |
+| Kaynak kodu modu | Görünüm → Kaynak kodu modu, Ctrl+/ | Ham Markdown'u düzenleme |
 | Okuma modu | Görünüm → Okuma modu, Ctrl+Shift+R | Salt okunur, böylece hiçbir şey yanlışlıkla değişmez; yine de seçip kopyalayabilirsiniz |
-| Odak / Daktilo Modu | F8 / F9 | Odak Modu diğer paragrafları soluklaştırır; Daktilo Modu geçerli satırı ekranın ortasında tutar |
+| Odak / Daktilo modu | F8 / F9 | Odak modu diğer paragrafları soluklaştırır; Daktilo modu geçerli satırı ekranın ortasında tutar |
 
 Düz metin dosyalarında (`.txt`, `.text`, `.log` ile yapılandırma ve veri dosyaları: `.ini`, `.cfg`, `.conf`, `.json`, `.toml`, `.yaml`, `.yml`, `.xml`, `.csv`, `.tsv`) Markdown ayrıştırılmaz: görsel düzenlemede düz yazı olarak (satır numarasız), kaynak kodu modunda kod olarak (satır numaralı) dizilir, ikisinde de hiçbir `#` ya da `*` vurgulanmaz ve ikisi arasında her zamanki gibi geçersiniz; değiştirdikleriniz dışında tam olarak oldukları gibi kaydedilirler. ` ```md ` ya da ` ```markdown ` ile çitlenmiş bir bölüm görsel düzenlemede Markdown olarak çizilir; imleç içine girince satırları yeniden gösterilir. İçinde bir kod bloğu olacaksa bölümü daha uzun bir çitle (` ````md `) ya da tilde ile (`~~~md`) çitleyin.
 
@@ -64,37 +64,37 @@ Düz metin dosyalarında (`.txt`, `.text`, `.log` ile yapılandırma ve veri dos
 
 F11 tam ekranı açıp kapatır.
 
-**Ayarlar → Editör** altındaki birkaç ayar gördüğünüzü değiştirir:
+**Ayarlar → Düzenleyici** altındaki birkaç ayar gördüğünüzü değiştirir:
 
 - **Yazı tipi**: yanındaki **Seç…** bilgisayarda yüklü tüm yazı tiplerini, her birini kendi görünümüyle, üstünde arama kutusuyla listeler; seçtiğiniz yazı tipi en başa gelir, ondan sonra yazılmış yedek yazı tipleri (örneğin bir Çince yazı tipi) yerinde kalır
 - **Markdown işaretlerini her zaman göster**: Markdown işaretleri (`**`, `#`, bir bağlantının adresi) yalnızca imlecin bulunduğu yerde değil, her paragrafta görünür
 - **Fazladan boş satırları göster**: paragraflar arasındaki boş satırlar, düzenlerken olduğu gibi Okuma modunda ve HTML ile PDF dışa aktarımlarında da yer kaplar; dosyanın kendisi değişmez
 - **Paragraf satırlarını birleştir**: bir paragraf içindeki tek satır sonunun (örneğin Shift+Enter ile yapılan) Okuma modunda ve tüm dışa aktarımlarda (HTML, PDF, resim, HTML olarak kopyalama) nasıl görüneceği. Kapalıyken (varsayılan) düzenlerken gördüğünüz gibi satır sonu olarak kalır; açıkken Markdown'un öngördüğü gibi boşluk olarak görünür, Çince ya da Japonca karakterler arasında boşluk olmadan. Her iki durumda da bir satır sonunu korumak için satırı iki boşlukla ya da ters eğik çizgiyle bitirin. Düzenlerken satırlar her zaman dosyadaki gibi görünür ve dosya değişmez
 - **\( \) ve \[ \] formül sınırlayıcısı olarak**: `$…$` ve `$$…$$` dışında LaTeX'in `\(…\)` (satır içi) ve `\[…\]` (blok: `\[` ve `\]` kendi satırlarında ya da bütün bir satır `\[ … \]`) biçimleri de formül olarak görünür ve formül olarak dışa aktarılır; kaydetme sınırlayıcıları yazıldıkları gibi korur. Varsayılan olarak kapalıdır: o zaman `\(` ve `\[`, Markdown'daki gibi kaçışlı parantezlerdir. Hiç sınırlayıcısı olmayan bir formül (örneğin OCR'dan kopyalanmış) metinden ayırt edilemez: etrafına `$$` ya da `\[ \]` ekleyin
-- **Panodan yeni** (Dosya menüsü, Alt+Shift+N): panodaki metnin yapıştırıldığı yeni bir sekme; Ctrl+V nasıl yapıştırıyorsa öyle yapıştırılır (bir web sayfasının biçimlendirmesi Markdown olarak). Panoda metin yoksa bunu söyler ve sekme açmaz. Ayarlar > Genel > "«Panodan yeni» diğer programlarda da" (varsayılan olarak kapalı): tuş o zaman her programda çalışır ve pencere öne gelir; tuş Kısayol bölümünde değiştirilir, başka bir programın tuttuğu bir tuş bildirilir. Uygulamanın çalışıyor olması gerekir (hiç pencere açık değilken Çalışmaya devam edin ayarını açın)
+- **Panodan yeni** (Dosya menüsü, Alt+Shift+N): panodaki metnin yapıştırıldığı yeni bir sekme; Ctrl+V nasıl yapıştırıyorsa öyle yapıştırılır (bir web sayfasının biçimlendirmesi Markdown olarak). Panoda metin yoksa bunu söyler ve sekme açmaz. Ayarlar > Genel > "«Panodan yeni» diğer programlarda da" (varsayılan olarak kapalı): tuş o zaman her programda çalışır ve pencere öne gelir; tuş Kısayollar bölümünde değiştirilir, başka bir programın tuttuğu bir tuş bildirilir. Uygulamanın çalışıyor olması gerekir (hiç pencere açık değilken **Arka planda çalışmaya devam et** ayarını açın)
 - **Güncellemeleri denetle** (Ayarlar > Hakkında): daha yeni bir sürüm çıkıp çıkmadığını, indirme sayfasıyla birlikte gösterir; hiçbir şey indirilmez ya da yüklenmez. "Güncellemeleri otomatik denetle (günde bir kez)" varsayılan olarak kapalıdır; açıkken uygulama günde bir kez başlangıçta bakar ve daha yeni bir sürüm varsa pencerenin sağ altında bildirir. Yalnızca sürüm akışı olan derlemelerde bulunur; Microsoft Store'dan yüklenen sürümü Store günceller ve bunların hiçbirini göstermez
 - **Kod bloklarında satır numaraları**: bir kod bloğunun satırlarının yanında numaralar. Açıkken kod bloğundaki uzun bir satır artık kaydırılmaz; yana doğru kayar. Numaralar dosyaya yazılmaz, kopyalanmaz ve yazdırılmaz
 - **Sonun ötesine kaydır**: sayfa, son satır pencerenin ortasına gelene kadar kaymaya devam eder; böylece yazarken son satır pencerenin dibinde kalmaz (daktilo modu bunu zaten yapar)
 - **Tümünü adım adım seç**: Ctrl+A önce imlecin bulunduğu paragrafı, sonra çevresindeki listeyi, alıntıyı ya da başka bloğu birer düzey seçer, en sonunda da tüm belgeyi (kaynak modunda: paragraf, sonra belge). Varsayılan olarak açıktır; kapalıyken Ctrl+A her şeyi bir kerede seçer
-- **Vim tuşları**: Kaynak Kodu Modunda Vim (`:w` kaydeder, `:q` sekmeyi kapatır); Okuma modunda gezinmek için j/k, gg/G, ]] ve /. Görsel düzenlemede yoktur
+- **Vim tuşları**: Kaynak kodu modunda Vim (`:w` kaydeder, `:q` sekmeyi kapatır); Okuma modunda gezinmek için j/k, gg/G, ]] ve /. Görsel düzenlemede yoktur
 
-Okuma modunda sağ tıklama menüsünde yalnızca kopyalama ve Tümünü Seç vardır:
+Okuma modunda sağ tıklama menüsünde yalnızca kopyalama ve Tümünü seç vardır:
 
 - **Kopyala**: Word'e ya da bir e-postaya yapıştırdığınızda biçimlendirmeyi korur
-- **Düz Metin Olarak Kopyala**: Markdown işaretlemesini atar ve metni sayfada göründüğü gibi kopyalar
+- **Düz metin olarak kopyala**: Markdown işaretlemesini atar ve metni sayfada göründüğü gibi kopyalar
 
 Düzenlerken sağ tıklama menüsünde ham Markdown'u kopyalayan **Markdown olarak kopyala** (Ctrl+Shift+C) da bulunur. Klavyeden, menü tuşu ya da Shift+F10 sağ tıklama menüsünü imlecin bulunduğu yerde açar.
 
-**Diyagramları, formülleri ve tabloları kopyalama**: bir diyagramın, matematik bloğunun ya da tablonun üzerine geldiğinizde sağ üstünde bir kopyalama düğmesi belirir. Diyagram resim olarak kopyalanır: Word'de bir resimdir, buraya geri yapıştırıldığında yine Markdown'u olur. Word'e yapıştırılan bir formül, düzenlemeye devam edebileceğiniz bir denklemdir; Word'e ya da başka bir zengin metin düzenleyicisine yapıştırılan tablo bir tablodur. Bir tabloya sağ tıklayarak **Tabloyu Kopyala** da seçilebilir (Kaynak Kodu Modunda değil).
+**Diyagramları, formülleri ve tabloları kopyalama**: bir diyagramın, formül bloğunun ya da tablonun üzerine geldiğinizde sağ üstünde bir kopyalama düğmesi belirir. Diyagram resim olarak kopyalanır: Word'de bir resimdir, buraya geri yapıştırıldığında yine Markdown'u olur. Word'e yapıştırılan bir formül, düzenlemeye devam edebileceğiniz bir denklemdir; Word'e ya da başka bir zengin metin düzenleyicisine yapıştırılan tablo bir tablodur. Bir tabloya sağ tıklayarak **Tabloyu kopyala** da seçilebilir (Kaynak kodu modunda değil).
 
-**Durum çubuğu** (pencerenin altında; Görünüm → Durum Çubuğu açıp kapatır):
+**Durum çubuğu** (pencerenin altında; Görünüm → Durum çubuğu açıp kapatır):
 
-- **Mod düğmesi**: simgesi geçerli modu gösterir (görsel, kaynak kodu, okuma); tıklayınca modları listeler. Yanındaki göz tek tıklamayla Okuma moduna geçirir, "Okuma modu" etiketi ise sizi geldiğiniz moda geri götürür (oradaysanız Kaynak Kodu Moduna)
+- **Mod düğmesi**: simgesi geçerli modu gösterir (görsel, kaynak kodu, okuma); tıklayınca modları listeler. Yanındaki göz tek tıklamayla Okuma moduna geçirir, "Okuma modu" etiketi ise sizi geldiğiniz moda geri götürür (oradaysanız Kaynak kodu moduna)
 - **Geçerli başlık**: imlecin altında bulunduğu başlık; tıklayınca anahat açılır
 - **Kodlama ve satır sonları**: örneğin "UTF-8 · LF". Tıklayınca satır sonlarını değiştirebilir (LF / CRLF), dosyayı UTF-8'e dönüştürebilir ya da BOM'suz bir dosyayı GB18030 veya Big5 gibi başka bir kodlamayla yeniden açabilirsiniz (kaydedilmemiş değişiklikler varken değil). Varsayılan olarak gizlidir: göstermek için durum çubuğuna sağ tıklayın
 - **Kaydetme durumu**: Kaydedildi / Kaydedilmedi / Otomatik kaydetme duraklatıldı. Otomatik kaydetmenin neden duraklatıldığını görmek için üzerine gelin (örneğin kayıpsız okunamayan bir dosya); tıklamak kaydeder
-- **Sözcük sayısı**: sayfada gördüğünüz metin üzerinden sayılır (Markdown işaretlemesi ve bağlantı adresleri olmadan; her Han karakteri ya da kana bir sözcük sayılır); bir seçim varsa seçili kısmı gösterir. Tıklayınca ayrıntılar görünür: boşluklu ve boşluksuz karakterler, CJK karakterleri, paragraflar, başlıklar, resimler, bağlantılar ve tahmini okuma süresi; durum çubuğunun karakter mi sözcük mü göstereceğini de buradan seçersiniz
-- **Bildirimler** (zil): bu çalışma sırasında sağ altta gösterilen bildirimler - yazılan bir dışa aktarım, yapılamayan bir kopyalama, ilk düzenlemedeki yeniden yazma, daha yeni bir sürüm - en yenisi önce, düğmeleriyle birlikte (örneğin Dosya Konumunu Aç); okunmamışlar varken zilde bir nokta görünür. Kapattığınız bir bildirim ("Bu belge için bir daha gösterme") artık gösterilmez, ama burada yine listelenir. Uygulama kapatılana kadar saklanır.
+- **Kelime sayısı**: sayfada gördüğünüz metin üzerinden sayılır (Markdown işaretlemesi ve bağlantı adresleri olmadan; her Han karakteri ya da kana bir sözcük sayılır); bir seçim varsa seçili kısmı gösterir. Tıklayınca ayrıntılar görünür: boşluklu ve boşluksuz karakterler, CJK karakterleri, paragraflar, başlıklar, resimler, bağlantılar ve tahmini okuma süresi; durum çubuğunun karakter mi kelime mi göstereceğini de buradan seçersiniz
+- **Bildirimler** (zil): bu çalışma sırasında sağ altta gösterilen bildirimler - yazılan bir dışa aktarım, yapılamayan bir kopyalama, ilk düzenlemedeki yeniden yazma, daha yeni bir sürüm - en yenisi önce, düğmeleriyle birlikte (örneğin Dosya konumunu aç); okunmamışlar varken zilde bir nokta görünür. Kapattığınız bir bildirim ("Bu belge için bir daha gösterme") artık gösterilmez, ama burada yine listelenir. Uygulama kapatılana kadar saklanır.
 
 Durum çubuğunun hangi öğeleri göstereceğini seçmek için ona sağ tıklayın; tümüne yetmeyecek kadar dar bir pencerede sığmayanlar sağdaki "..." menüsüne geçer.
 
@@ -135,19 +135,19 @@ Görsel düzenlemede Markdown sözdizimi yazdığınız anda biçimlendirmeye d�
 | Son kullanılan sekme / sekme 1–9 | Alt+0 / Alt+1 … Alt+9 |
 | Yazdır | Alt+Shift+P |
 
-Tüm kısayolları **Ayarlar → Genel → Kısayol** altında değiştirebilirsiniz. Konumuna göre bir sekmeye geçmek için yalnızca değiştirici tuşları seçersiniz; rakamlar her zaman 1–9'dur.
+Tüm kısayolları **Ayarlar → Genel → Kısayollar** altında değiştirebilirsiniz. Konumuna göre bir sekmeye geçmek için yalnızca değiştirici tuşları seçersiniz; rakamlar her zaman 1–9'dur.
 
-Kısayollar sayfasındaki son grup **Düzenleme tuşları (değiştirilmesi önerilmez)** grubudur: girinti / sonraki tablo hücresi (Tab), girintiyi azalt / önceki tablo hücresi (Shift+Tab), paragraf içinde satır sonu (Shift+Enter), tablo hücresinde satır sonu (Alt+Enter), belgenin başına / sonuna git (Ctrl+Home / Ctrl+End), bul çubuğunu, bir iletişim kutusunu ya da paneli kapat (Esc), seçili resmi önizle (Space), bağlantı aç (düzenlerken Ctrl tuşuyla tıklama; yalnızca tıklarken basılı tutulan değiştirici tuşları seçersiniz, okuma modunda ise düz bir tıklama açar) ve tablodan çık (Ctrl+Enter; varsayılan olarak **Paragraf Ekle** (sonra) ile aynı tuştur ve birini değiştirmek diğerini olduğu gibi bırakır). Bunları da, değiştiricisi olmayan tek bir tuşa bile değiştirebilirsiniz; seçici o zaman "Bu tuş düzenleme sırasında sık kullanılır. Değiştirmek alışkanlıklarınızla ya da başka programlarla çakışabilir." uyarısını verir ve yine de onaylamanıza izin verir; seçicideki **Varsayılana döndür** tuşu eski hâline getirir (her kısayolda vardır). Geri alma, yineleme, tümünü seçme ve benzerlerine başka tuşlar verildiğinde eski Ctrl+Z, Ctrl+Y ve Ctrl+A hiçbir şey yapmaz.
+Kısayollar sayfasındaki son grup **Düzenleme tuşları (değiştirilmesi önerilmez)** grubudur: girinti / sonraki tablo hücresi (Tab), girintiyi azalt / önceki tablo hücresi (Shift+Tab), paragraf içinde satır sonu (Shift+Enter), tablo hücresinde satır sonu (Alt+Enter), belgenin başına / sonuna git (Ctrl+Home / Ctrl+End), bul çubuğunu, bir iletişim kutusunu ya da paneli kapat (Esc), seçili resmi önizle (Space), bağlantı aç (düzenlerken Ctrl tuşuyla tıklama; yalnızca tıklarken basılı tutulan değiştirici tuşları seçersiniz, okuma modunda ise düz bir tıklama açar) ve tablodan çık (Ctrl+Enter; varsayılan olarak **Sonrasına paragraf ekle** ile aynı tuştur ve birini değiştirmek diğerini olduğu gibi bırakır). Bunları da, değiştiricisi olmayan tek bir tuşa bile değiştirebilirsiniz; seçici o zaman "Bu tuş düzenleme sırasında sık kullanılır. Değiştirmek alışkanlıklarınızla ya da başka programlarla çakışabilir." uyarısını verir ve yine de onaylamanıza izin verir; seçicideki **Varsayılana döndür** tuşu eski hâline getirir (her kısayolda vardır). Geri alma, yineleme, tümünü seçme ve benzerlerine başka tuşlar verildiğinde eski Ctrl+Z, Ctrl+Y ve Ctrl+A hiçbir şey yapmaz.
 
 **Belgede ara**: bul çubuğu kaçıncı eşleşmede olduğunuzu ve kaç eşleşme bulunduğunu gösterir. "Tüm sonuçları göster" düğmesi kenar çubuğunun Belgede ara sayfasını açar: eşleşme sayısı ve her birinin çevresindeki metin (en fazla 500; daha fazlası varsa yazmaya devam etmenizi ister). Birine tıklayın ya da ok tuşlarıyla seçip Enter'a basın; eşleşme seçili olarak oraya gidilir. Sayfanın kapatma düğmesi kenar çubuğunu önceki sayfasına döndürür (kapalıysa yeniden kapatır); bul çubuğunu kapatmak sayfayı da kapatır.
 
 **İşaretler**: uzun bir belgede geri döneceğiniz yerler işaretlenebilir ve tuşlarla birinden diğerine gidilebilir. İmleç bir paragraftayken (bir başlık, liste öğesi ya da kod bloğu da olur) **Ctrl+F2** tuşuna basın: bloğun yanında, kenar boşluğunda küçük bir yer imi şeridi belirir; işareti kaldırmak için yeniden basın. **F2** sonraki işarete, **Shift+F2** öncekine gider; sonuncudan sonra başa döner. İmleç o bloğa gider ve sayfa oraya kayar. Komutlar **Düzenle → İşaretler** altında, **Bu belgedeki işaretleri temizle** ile birliktedir. Kaynak modunda işaretler satır numaralarında görünür; okuma modunda da F2 ve Shift+F2 atlar.
 
-- İşaretler dosyaya yazılmaz: Markdown hiç değişmez. Bu bilgisayarda uygulamanın verilerinde dosyanın yoluna göre saklanırlar; böylece belgeyi yeniden açtığınızda hâlâ oradadırlar. Belgeyi kenar çubuğunda yeniden adlandırmak ya da taşımak veya **Farklı Kaydet** onları da götürür.
+- İşaretler dosyaya yazılmaz: Markdown hiç değişmez. Bu bilgisayarda uygulamanın verilerinde dosyanın yoluna göre saklanırlar; böylece belgeyi yeniden açtığınızda hâlâ oradadırlar. Belgeyi kenar çubuğunda yeniden adlandırmak ya da taşımak veya **Farklı kaydet** onları da götürür.
 - Siz düzenlerken bir işaret bloğuyla birlikte kalır (üstüne paragraf eklenip silinse, kendi metni değişse bile). Dosya başka bir yerde değiştirildiyse işaretleri açılışta metinlerine göre yeniden bulunur; metni artık bulunmayan bir işaret düşürülür.
 - Hiç kaydedilmemiş yeni bir belgenin de işaretleri olabilir ve kaydettiğinizde korunur; ama kaydetmeden önce başka bir sekmeye geçip geri dönmek onları kaybettirir.
 
-**Paragraf** menüsü ayrıca grafikler (Akış Şeması, Sıralı Diyagram, Mermaid, PlantUML Diyagramı, Vega Grafiği), dipnotlar, yatay çizgi, YAML ön bilgisi ve daha fazlasını eklemenizi sağlar.
+**Paragraf** menüsü ayrıca grafikler (Akış şeması, Sıra diyagramı, Mermaid, PlantUML diyagramı, Vega grafiği), dipnotlar, yatay çizgi, YAML Front Matter ve daha fazlasını eklemenizi sağlar.
 
 **Katlanabilir bloklar (`<details>`)**: GitHub'ın yazdığı gibi yazılmış bir blok - `<details>`, bir `<summary>Başlık</summary>` satırı, boş bir satır, içindeki Markdown, boş bir satır, `</details>` - açılıp kapanan bir blok olarak görünür; içindeki listeler, alıntılar, kod, tablolar ve resimler başka her yerdeki gibi gösterilir ve düzenlenir.
 
@@ -155,11 +155,11 @@ Kısayollar sayfasındaki son grup **Düzenleme tuşları (değiştirilmesi öne
 - **Yeniden adlandırma**: başlığa çift tıklayın. Başlıkta Enter satır sonu oluşturmaz: bloğu açar ve imleci içine koyar.
 - **Oluşturma**: **Paragraf > Katlanabilir blok**, imlecin bulunduğu paragrafı (ya da seçili paragrafları) yeni bir bloğa koyar ve ad vermeniz için imleci boş başlığına yerleştirir; ya da boş bir satıra `<details>` yazıp Enter'a basın. Bir bloğun içinde yeniden **Paragraf > Katlanabilir blok** ya da başlığının başında Backspace bloğu çözer; içindekiler yerinde kalır.
 - **Geri kalanı**: ok tuşları kapalı bir blokta yalnızca başlıkta durur; kapalı bir bloğa düşen bir arama, anahat ya da geri alma onu açar; anahat blokların içindeki başlıkları da listeler. Kopyalanan bir blok ya da bir web sayfasından (GitHub'dan) kopyalanan bir blok yapıştırıldığında yine blok olur. HTML'e dışa aktarıldığında her biri dosyadaki hâlini korur; PDF'e, resim olarak ve yazdırıldığında hepsi açıktır; Word'e (Pro) başlık kalın bir paragraf, ardından bloğun içindekiler olur.
-- Yazıldığı gibi kaydedilir: açılıp yeniden kaydedildiğinde dosya değişmez. Yalnızca bu biçim alınır; başka öznitelikleri olan (örneğin bir `class`) ya da kendi satırında bir `</details>` bulunmayan bir `<details>`, eskisi gibi bir HTML bloğu olarak gösterilir. Hepsini eskisi gibi görmek için **Ayarlar > Editör > Katlanabilir `<details>` blokları** ayarını kapatın.
+- Yazıldığı gibi kaydedilir: açılıp yeniden kaydedildiğinde dosya değişmez. Yalnızca bu biçim alınır; başka öznitelikleri olan (örneğin bir `class`) ya da kendi satırında bir `</details>` bulunmayan bir `<details>`, eskisi gibi bir HTML bloğu olarak gösterilir. Hepsini eskisi gibi görmek için **Ayarlar > Düzenleyici > Katlanabilir `<details>` blokları** ayarını kapatın.
 
-PlantUML diyagramları, **Ayarlar → Editör → PlantUML diyagramlarını çiz** ayarını açmadıkça çizilmez; bu ayar diyagramın kaynağını çizilmesi için plantuml.com'a gönderir. Altındaki **PlantUML sunucusu** kutusuna kendi sunucunuzun adresini yazarsanız diyagramların kaynağı sizde kalır.
+PlantUML diyagramları, **Ayarlar → Düzenleyici → PlantUML diyagramlarını çiz** ayarını açmadıkça çizilmez; bu ayar diyagramın kaynağını çizilmesi için plantuml.com'a gönderir. Altındaki **PlantUML sunucusu** kutusuna kendi sunucunuzun adresini yazarsanız diyagramların kaynağı sizde kalır.
 
-Mermaid diyagramlarını Pele çizer: çok daha hızlı (her biri yaklaşık bir milisaniye), daha fazla diyagram türü (örneğin agentflow ve usecase), temaya göre renklendirilmiş. Mermaid'in kendisinin dizdiği gibi Mermaid'e çizdirmek için **Ayarlar → Editör → Mermaid diyagramlarını çizme aracı** altında **Mermaid** seçin. Dışa aktarımlar ve kopyalama düğmesi seçilen aracı kullanır.
+Mermaid diyagramlarını Pele çizer: çok daha hızlı (her biri yaklaşık bir milisaniye), daha fazla diyagram türü (örneğin agentflow ve usecase), temaya göre renklendirilmiş. Mermaid'in kendisinin dizdiği gibi Mermaid'e çizdirmek için **Ayarlar → Düzenleyici → Mermaid diyagramlarını çizme aracı** altında **Mermaid** seçin. Dışa aktarımlar ve kopyalama düğmesi seçilen aracı kullanır.
 
 ---
 
@@ -172,22 +172,22 @@ Mermaid diyagramlarını Pele çizer: çok daha hızlı (her biri yaklaşık bir
 | Ekran görüntüsü yapıştırma | Panoda bir resim varken (bir ekran görüntüsü aracından, tarayıcının "Resmi kopyala" komutundan vb.) Ctrl+V tuşuna basın |
 | Resim dosyası yapıştırma | Dosya Gezgini'nde resim dosyasını kopyalayın, ardından Ctrl+V tuşuna basın |
 | Sürükleyip bırakma | Resim dosyalarını pencereye sürükleyin; birkaçını birden sürüklerseniz her biri sırayla kendi paragrafını alır ve tek bir geri alma hepsini çıkarır |
-| Menü | Biçim → Resim (Ctrl+Shift+I); "Resmi Düzenle" iletişim kutusunda bir yol yazın ya da "Göz atmak..." düğmesine tıklayın (birden çok dosya seçebilirsiniz) |
+| Menü | Biçim → Resim (Ctrl+Shift+I); "Resmi düzenle" iletişim kutusunda bir yol yazın ya da "Gözat..." düğmesine tıklayın (birden çok dosya seçebilirsiniz) |
 | Elle | `![说明文字](路径)` yazın |
 
 Desteklenen resim biçimleri: `.png .jpg .jpeg .gif .svg .webp .jfif`.
 
 ### 4.2 Eklediğiniz bir resme ne olur
 
-**Ayarlar → Resim → Resim eylemi ekleme** bölümünü açın. Resimler üç türe ayrılır ve her biri için ayrı bir eylem seçersiniz:
+**Ayarlar → Resim → Resim ekleme eylemi** bölümünü açın. Resimler üç türe ayrılır ve her biri için ayrı bir eylem seçersiniz:
 
-- **Pano Görüntüsü**: ekran görüntüleri ve benzerleri; kopyalanmış resim dosyaları ve web resimleri bu türe girmez
-- **Yerel Görüntü**: bilgisayarınızdaki resim dosyaları (yapıştırılan, sürüklenen ya da bir iletişim kutusunda seçilen)
-- **Web Görüntüsü**: `http(s)://` ile başlayan resim adresleri
+- **Pano resmi**: ekran görüntüleri ve benzerleri; kopyalanmış resim dosyaları ve web resimleri bu türe girmez
+- **Yerel resim**: bilgisayarınızdaki resim dosyaları (yapıştırılan, sürüklenen ya da bir iletişim kutusunda seçilen)
+- **Web resmi**: `http(s)://` ile başlayan resim adresleri
 
-| Eylem | Pano Görüntüsü | Yerel Görüntü | Web Görüntüsü |
+| Eylem | Pano resmi | Yerel resim | Web resmi |
 |---|---|---|---|
-| **Eylem yok** (varsayılan) | "Varsayılan görüntü kök dizini" içine PNG olarak kaydedilir; belgeye mutlak bir yol (`file:///...`) yazılır | Belge özgün dosyayı gösterir | Belge web adresini gösterir |
+| **Eylem yok** (varsayılan) | "Varsayılan resim kök dizini" içine PNG olarak kaydedilir; belgeye mutlak bir yol (`file:///...`) yazılır | Belge özgün dosyayı gösterir | Belge web adresini gösterir |
 | **Yola kopyala** | Seçtiğiniz klasöre PNG olarak kaydedilir | Seçtiğiniz klasöre bir kopyası konur | Seçtiğiniz klasöre indirilir |
 | **Resim yükle** | Resim barındırma hizmetinize yüklenir; belgeye web adresi yazılır | Yüklenir; belgeye web adresi yazılır | İndirilir, sonra yüklenir; belgeye web adresi yazılır |
 
@@ -212,9 +212,9 @@ Desteklenen resim biçimleri: `.png .jpg .jpeg .gif .svg .webp .jfif`.
 
 **İlgili diğer ayarlar** (aynı sayfada):
 
-- **Varsayılan görüntü kök dizini**: belge henüz kaydedilmemişken göreli yollar için temel olarak kullanılır; eylemleri "Eylem yok" olan pano resimleri de buraya gider. Varsayılan değer `Resimler\Typedown` klasörüdür.
-- **Göreli yolu kullanarak öncelik verme**: yerel resimlerin eylemi "Eylem yok" olduğunda mutlak yollar belgeye göre göreli yola çevrilir. Resimler ve belgeler, bütün olarak taşıdığınız ya da Git'te tuttuğunuz aynı klasörde duruyorsa işe yarar.
-- **Göreli bir yoldan önce "./" ekleyin**: önceki ayarın ürettiği göreli yolların başına `./` ekler.
+- **Varsayılan resim kök dizini**: belge henüz kaydedilmemişken göreli yollar için temel olarak kullanılır; eylemleri "Eylem yok" olan pano resimleri de buraya gider. Varsayılan değer `Resimler\Typedown` klasörüdür.
+- **Göreli yolu tercih et**: yerel resimlerin eylemi "Eylem yok" olduğunda mutlak yollar belgeye göre göreli yola çevrilir. Resimler ve belgeler, bütün olarak taşıdığınız ya da Git'te tuttuğunuz aynı klasörde duruyorsa işe yarar.
+- **Göreli yolun önüne "./" ekle**: önceki ayarın ürettiği göreli yolların başına `./` ekler.
 
 > Yoldaki boşluklar `%20` olarak yazılır; Çince gibi ASCII olmayan karakterler olduğu gibi kalır, örneğin `![](./images/我的%20截图.png)`.
 
@@ -222,9 +222,9 @@ Desteklenen resim biçimleri: `.png .jpg .jpeg .gif .svg .webp .jfif`.
 
 **Yerelde ya da eşitlenen bir klasörde (OneDrive, Nutstore vb.) tutulan notlar**: resimler belgeyle birlikte gider.
 
-- Pano Görüntüsü: Yola kopyala, `./${filename}.assets`
-- Yerel Görüntü: Yola kopyala, `./${filename}.assets`
-- Web Görüntüsü: Eylem yok
+- Pano resmi: Yola kopyala, `./${filename}.assets`
+- Yerel resim: Yola kopyala, `./${filename}.assets`
+- Web resmi: Eylem yok
 
 **Blog yazma ya da çevrimiçi yayımlama**: tüm resimleri bir resim barındırma hizmetine koyun (bkz. bölüm 5).
 
@@ -237,16 +237,16 @@ Bir resme sağ tıklayın → **Resim**:
 
 | Menü öğesi | Ne yapar |
 |---|---|
-| Resmi Farklı Kaydet... | Bir kopyasını kaydeder; belge olduğu gibi kalır |
+| Resmi farklı kaydet... | Bir kopyasını kaydeder; belge olduğu gibi kalır |
 | Kopyala ve başvuruyu güncelle... | Seçtiğiniz bir yere kopyalar **ve belge artık yeni konumu gösterir** |
 | Taşı ve başvuruyu güncelle... | Yukarıdakiyle aynı, ayrıca özgün dosyayı siler (yalnızca yerel resimler) |
-| Resim Yükle | Bir yükleme yapılandırması seçin; bu resmi yükler ve adresini web adresiyle değiştirir |
-| Görüntü Konumunu Aç | Resmin klasörünü Dosya Gezgini'nde açar (yalnızca yerel resimler) |
-| Görüntü dosyasını sil... | Resim dosyasını siler ve resmi belgeden kaldırır (yalnızca yerel resimler) |
+| Resim yükle | Bir yükleme yapılandırması seçin; bu resmi yükler ve adresini web adresiyle değiştirir |
+| Resim konumunu aç | Resmin klasörünü Dosya Gezgini'nde açar (yalnızca yerel resimler) |
+| Resim dosyasını sil... | Resim dosyasını siler ve resmi belgeden kaldırır (yalnızca yerel resimler) |
 
-Okuma modunda yalnızca **Resmi Farklı Kaydet** ve **Görüntü Konumunu Aç** kullanılabilir; belgeyi ya da dosyaları değiştiren öğeler kullanılamaz.
+Okuma modunda yalnızca **Resmi farklı kaydet** ve **Resim konumunu aç** kullanılabilir; belgeyi ya da dosyaları değiştiren öğeler kullanılamaz.
 
-Bir resme tıklamak kayan bir araç çubuğu gösterir: Düzenle, Satır içi / Sola Hizalama / Orta / Sağa Hizalayın, Yakınlaştır (%25–%200) ve Sil. Hizalama ve yakınlaştırma resmi bir `<img>` etiketi olarak yazar.
+Bir resme tıklamak kayan bir araç çubuğu gösterir: Düzenle, Satır içi / Sola hizala / Ortala / Sağa hizala, Yakınlaştır (%25–%200) ve Sil. Hizalama ve yakınlaştırma resmi bir `<img>` etiketi olarak yazar.
 
 ---
 
@@ -255,14 +255,14 @@ Bir resme tıklamak kayan bir araç çubuğu gösterir: Düzenle, Satır içi / 
 ### 5.1 Üç adımda kurulum
 
 1. **Ayarlar → Resim → Resim yükleme yapılandırmaları → Ekle**: bir ad verin ve bir yükleme yöntemi seçin
-2. Yapılandırma sayfasında parametreleri doldurun, ardından **Test yükleme → Seçici Dosya** düğmesine tıklayıp denemek için bir resim seçin. Başarılı olursa yüklenen adres gösterilir. (Yapılandırma sayfasının üstündeki "Etkinleştirmek" anahtarı kapalıyken yapılandırma yükleme menülerinde görünmez)
+2. Yapılandırma sayfasında parametreleri doldurun, ardından **Yüklemeyi test et → Dosya seç** düğmesine tıklayıp denemek için bir resim seçin. Başarılı olursa yüklenen adres gösterilir. (Yapılandırma sayfasının üstündeki "Etkinleştir" anahtarı kapalıyken yapılandırma yükleme menülerinde görünmez)
 3. **Ayarlar → Resim** sayfasına dönüp **Şununla yükle** altında bu yapılandırmayı seçin
 
 Bundan sonra:
 
 - Ekleme eylemi "Resim yükle" olan resimler, eklediğiniz anda yüklenir
 - **Dosya → Yerel resimleri yükle**, geçerli belgedeki tüm yerel resimleri bir kerede yükler
-- Bir resme sağ tıklayın → Resim → Resim Yükle yalnızca o resmi yükler
+- Bir resme sağ tıklayın → Resim → Resim yükle yalnızca o resmi yükler
 
 Şu anda üç yükleme yöntemi vardır: **S3 / R2 / OSS / COS** (S3 uyumlu nesne depolama), **WebDAV** (bir NAS, Nextcloud vb.) ve **PowerShell** (herhangi bir resim barındırma hizmetiyle konuşabilen kendi betiğiniz). S3 ve WebDAV, **Ayarlar → Bulut depolama** içinde kayıtlı bir hesabı kullanabilir: aynı hesap hem resim yüklemeye hem de Telefona gönder özelliğine hizmet eder; parolası ya da anahtarları yalnızca Windows'un kimlik bilgisi kasasında tutulur.
 
@@ -358,7 +358,7 @@ Bilmeniz gerekenler:
 - Her resim için en fazla 60 saniye tanınır; zaman aşımı başarısızlık sayılır
 - Çıktının yalnızca boş olmayan son satırı adres olarak alınır; ondan önce yazdırılan her şey yok sayılır
 - Bir hata bildirmek için betiğin hata fırlatmasını sağlayın (`throw "..."`); ileti hata penceresinde görünür
-- Betiği yönetmek için **Dosyadan İçe Aktar / Dosyaya Kaydet** düğmelerini kullanın
+- Betiği yönetmek için **Dosyadan içe aktar / Dosyaya kaydet** düğmelerini kullanın
 
 **Örnek 1: PicGo komut satırı**
 
@@ -448,7 +448,7 @@ Temaları **Görünüm → Tema** altında değiştirin: Açık, Koyu, Siyah (OL
 
 ## 7. Dışa aktarma, yazdırma ve paylaşma
 
-- **Dosya → Dışa aktar**: HTML, PDF (yer imleriyle), düz metin. Dışa aktarma biçimleri ve seçenekleri **Ayarlar → Ihracat** altında ayarlanır. Bir dışa aktarım bittiğinde pencere nereye kaydedildiğini, **Aç** ve **Dosya Konumunu Aç** düğmeleriyle birlikte bildirir; **Ayarlar → Ihracat → Dışa aktardıktan sonra** bunun yerine dosyayı ya da klasörünü açabilir
+- **Dosya → Dışa aktar**: HTML, PDF (yer imleriyle), düz metin. Dışa aktarma biçimleri ve seçenekleri **Ayarlar → Dışa aktarma** altında ayarlanır. Bir dışa aktarım bittiğinde pencere nereye kaydedildiğini, **Aç** ve **Dosya konumunu aç** düğmeleriyle birlikte bildirir; **Ayarlar → Dışa aktarma → Dışa aktardıktan sonra** bunun yerine dosyayı ya da klasörünü açabilir
 - **Dosya → Yazdır**: Alt+Shift+P
 - **Dosya → HedgeDoc'ta paylaş…**: belgeyi bir HedgeDoc sunucusunda yayımlar ve size bir bağlantı verir
 
@@ -460,7 +460,7 @@ Düzenlediğiniz belgeyi telefonunuzda okuyun: bilgisayarda **Dosya → Dışa a
 - **Şifreleme**: belgeler bilgisayarda şifrelenir ve Typeleaf aktarıcısından geçer; aktarıcı yalnızca şifreli metni tutar ve her telefon onu aldığında, en geç 15 gün sonra siler.
 - **İlk gönderimden önce**: aktarıcıyı Typeleaf (bu uygulamanın Microsoft Store'da yayımlanan bir sürümü) işletir ve sınırları içinde ücretsizdir, ancak ne erişilebilirliği ne de güvenilirliği garanti edilir; kendi WebDAV depolamanızın kullanılması planlanmaktadır. Uygulama ilk seferde bunu söyler ve ancak **Aç** seçeneğini seçtiğinizde bağlanır.
 - **Bir bilgisayarda birkaç sürüm** (Typedown ve Typeleaf ya da yükleyici sürümü ve Store sürümü): her birinin, diğerlerinden ayrı, kendi gelen kutusu ve eşleştirmeleri vardır; aynı telefon her birini ekleyebilir ve onları farklı bilgisayarlar olarak listeler.
-- **Kapatma**: **Ayarlar → Ihracat → Telefona gönder** kapatıldığında tüm girişler (menüler, sekme ve dosya menüleri, durum çubuğu simgesi) gizlenir; o zaman aktarıcıya hiçbir şey gönderilmez.
+- **Kapatma**: **Ayarlar → Dışa aktarma → Telefona gönder** kapatıldığında tüm girişler (menüler, sekme ve dosya menüleri, durum çubuğu simgesi) gizlenir; o zaman aktarıcıya hiçbir şey gönderilmez.
 - **Bir telefonu kaldırma**: **Telefonda okuma…** içinde telefonun yanındaki **Kaldır** seçeneğini seçin. Anahtar bunun üzerine değişir: kaldırılan bir telefon bundan sonra gönderilen hiçbir şeyi okuyamaz.
 
 Telefon uygulamasının yüklenmesi, gönderme ve almanın nasıl işlediği, sınırlar ve sorun giderme: [Telefona gönderme kılavuzu](user-guide.phone.tr.md).
@@ -471,23 +471,23 @@ Telefon uygulamasının yüklenmesi, gönderme ve almanın nasıl işlediği, s�
 
 **Resimler görünmüyor**
 
-- Yerel resimler: yolun belgenin klasörüne göre doğru olup olmadığını denetleyin; belge kaydedilmemişken göreli yollar "Varsayılan görüntü kök dizini" temel alınarak çözülür
+- Yerel resimler: yolun belgenin klasörüne göre doğru olup olmadığını denetleyin; belge kaydedilmemişken göreli yollar "Varsayılan resim kök dizini" temel alınarak çözülür
 - Web resimleri: adresin bir tarayıcıda açılıp açılmadığını denetleyin
 
 **Resim yükleme başarısız oluyor**
 
-- Önce yapılandırma sayfasında **Test yükleme** ile deneyin ve hata iletisini okuyun
-- Yapılandırmanın "Etkinleştirmek" anahtarının açık olduğundan ve **Ayarlar → Resim → Şununla yükle** altında seçili olduğundan emin olun
-- S3: Endpoint, Region, anahtar izinleri ve bucket'ın herkese açık okuma ayarını denetleyin; kayıtlı bir bağlantıyla **Ayarlar → Bulut depolama** içinde **Düzenle → Bağlantıyı sına** kullanın
+- Önce yapılandırma sayfasında **Yüklemeyi test et** ile deneyin ve hata iletisini okuyun
+- Yapılandırmanın "Etkinleştir" anahtarının açık olduğundan ve **Ayarlar → Resim → Şununla yükle** altında seçili olduğundan emin olun
+- S3: Endpoint, Region, anahtar izinleri ve bucket'ın herkese açık okuma ayarını denetleyin; kayıtlı bir bağlantıyla **Ayarlar → Bulut depolama** içinde **Düzenle → Bağlantıyı test et** kullanın
 - WebDAV: klasörün bulunamadığı söyleniyorsa bağlantının adresinin paylaşılan klasörün adıyla ve `/` ile bittiğini denetleyin (örneğin `https://nas:5006/share/`); sunucu istekleri şimdilik reddediyorsa verdiği süreden sonra yeniden deneyin
 - Bu yüklemenin kullandığı bulut depolamanın artık kayıtlı olmadığı söyleniyorsa: bağlantı **Ayarlar → Bulut depolama** içinde kaldırılmıştır; yükleme yapılandırmasında başka birini seçin
 - PowerShell: betiğin son çıktısının adres olduğundan emin olun; önce bir PowerShell penceresinde `Upload-Image 'C:\某张图片.png'` komutunu elle çalıştırıp çıktıya bakabilirsiniz
 
 **Uzun belgeler yavaş açılıyor ya da yanlış görünüyor**
 
-- Uzun bir belge aşamalı olarak çizilir: bıraktığınız yerden açılır, geri kalanı arka planda çizilir. Açılırken bir şey yanlış görünüyorsa belgeyi bir kerede çizmek için **Ayarlar → Editör → Uzun belgeleri aşamalı olarak çiz** ayarını kapatın
+- Uzun bir belge aşamalı olarak çizilir: bıraktığınız yerden açılır, geri kalanı arka planda çizilir. Açılırken bir şey yanlış görünüyorsa belgeyi bir kerede çizmek için **Ayarlar → Düzenleyici → Uzun belgeleri aşamalı olarak çiz** ayarını kapatın
 - **Uzun belgelerin düzenini önceden hesapla (deneysel)** (aynı sayfada): uzun belgelerde kaydırma çubuğu ve anahattan atlamalar daha isabetli olur
 
 **Sorun bildirme**
 
-**Yardım** menüsündeki geri bildirim öğelerini kullanın (**Ayarlar → Hakkında** içindeki **Geri Bildirim Gönder** düğmesinin altında da bulunur). Sürüm numarasını ve sorunu yeniden oluşturma adımlarını ekleyin: sürüm **Ayarlar → Hakkında** sayfasındadır; o sayfadaki **Günlük Klasörünü Aç** düğmesine tıklayıp oradaki `debug.log` dosyasını ekleyin. Günlük bilgisayarınızda kalır ve asla kendiliğinden yüklenmez.
+**Yardım** menüsündeki geri bildirim öğelerini kullanın (**Ayarlar → Hakkında** içindeki **Geri bildirim gönder** düğmesinin altında da bulunur). Sürüm numarasını ve sorunu yeniden oluşturma adımlarını ekleyin: sürüm **Ayarlar → Hakkında** sayfasındadır; o sayfadaki **Günlük klasörünü aç** düğmesine tıklayıp oradaki `debug.log` dosyasını ekleyin. Günlük bilgisayarınızda kalır ve asla kendiliğinden yüklenmez.
