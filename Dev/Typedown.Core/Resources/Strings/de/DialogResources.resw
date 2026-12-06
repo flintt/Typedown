@@ -206,7 +206,7 @@
     <comment>表格对话框/调整表格</comment>
   </data>
   <data name="RestoreSettingsContent" xml:space="preserve">
-    <value>OK, um die Anwendungsstandardeinstellungen wiederherzustellen</value>
+    <value>Möchten Sie die Standardeinstellungen der Anwendung wiederherstellen?</value>
     <comment>确定恢复应用默认设置？</comment>
   </data>
   <data name="Save" xml:space="preserve">
@@ -218,11 +218,11 @@
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
-    <value>Tastenkürzel festlegen</value>
+    <value>Tastenkombination festlegen</value>
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
-    <value>Tastenkürzel ist belegt</value>
+    <value>Tastenkombination ist bereits belegt</value>
     <comment>快捷键已被占用</comment>
   </data>
   <data name="UploadFailedTitle" xml:space="preserve">
@@ -234,7 +234,7 @@
     <comment>上传成功</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledContent" xml:space="preserve">
-    <value>Sie müssen die WebView2-Laufzeit installieren, um diese Software ordnungsgemäß auszuführen.</value>
+    <value>Sie müssen die WebView2-Runtime installieren, damit diese Software richtig funktioniert.</value>
     <comment>环境检查对话框/您需要安装 WebView2 运行时才能正常运行该软件。</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledTitle" xml:space="preserve">
@@ -275,7 +275,7 @@
     <value>Im Browser öffnen</value>
   </data>
   <data name="HedgeDocShare.NotConfigured" xml:space="preserve">
-    <value>Trage zuerst die HedgeDoc-Serveradresse unter Einstellungen → Exportieren ein.</value>
+    <value>Tragen Sie zuerst die HedgeDoc-Serveradresse unter Einstellungen → Exportieren ein.</value>
   </data>
   <data name="HedgeDocShare.Unchanged" xml:space="preserve">
     <value>Das Dokument hat sich seit dem letzten Teilen nicht geändert; dies sind die vorhandenen Links.</value>
@@ -296,7 +296,7 @@
     <value>Bild {0} von {1} wird hochgeladen…</value>
   </data>
   <data name="UploadImages.Done" xml:space="preserve">
-    <value>{0} von {1} Bildern hochgeladen. Ihre Adressen im Dokument verweisen jetzt auf die hochgeladenen Kopien; „Rückgängig machen“ stellt die lokalen Pfade wieder her.</value>
+    <value>{0} von {1} Bildern hochgeladen. Ihre Adressen im Dokument verweisen jetzt auf die hochgeladenen Kopien; „Rückgängig“ stellt die lokalen Pfade wieder her.</value>
   </data>
   <data name="UploadImages.Cancelled" xml:space="preserve">
     <value>Abgebrochen. {0} von {1} Bildern wurden hochgeladen, und ihre Adressen im Dokument wurden geändert.</value>

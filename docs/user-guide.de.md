@@ -22,7 +22,7 @@ Dieses Handbuch beschreibt Version 1.4. Menü- und Einstellungsnamen werden so a
 **Ordner öffnen**: Datei → Ordner öffnen. Die Seitenleiste links (Ctrl+Shift+L blendet sie ein und aus; **Einstellungen → Aussehen → Seitenleiste rechts** verlegt sie nach rechts) hat zwei Seiten:
 
 - **Dateien**: die Dokumente im Ordner. Ein einfacher Klick zeigt eine Datei in der Vorschau (der Tab wird ersetzt, sobald Sie eine andere Datei öffnen); ein Doppelklick öffnet sie richtig. Die Lupe oben in der Seitenleiste durchsucht den ganzen Ordner (Ctrl+Shift+F): Zuerst werden die Namen von Dateien und Ordnern unter „Dateinamen“ aufgeführt, dann – sobald sie gefunden werden – unter „Inhalt“ die Dateien, deren Text die Suchwörter enthält. Eine Datei, bei der Name und Text passen, erscheint nur einmal, unter „Dateinamen“, mit dem Hinweis „Inhalt stimmt auch überein“. Unter „Dateinamen“ stehen fünf Treffer, bis Sie „Alle anzeigen“ wählen; ein Klick auf die Überschrift einer Gruppe klappt sie zu. Ein Klick auf einen Ordner zeigt ihn in der Dateiansicht; ein Klick auf eine Datei öffnet sie und sucht die Wörter darin, wenn ihr Text gepasst hat. Die Suche schaut zuerst im Ordner des vorne liegenden Dokuments nach, dann in dem Ordner, den die Dateiansicht zeigt; liegt das Dokument nicht in diesem Ordner, werden die Dateien daneben mit vorangestelltem Ordnernamen aufgeführt
-- **Übersicht**: die Überschriften des aktuellen Dokuments; ein Klick springt dorthin. Beim Schreiben (auch im Quellcode-Modus) ist die Überschrift hervorgehoben, unter der Sie sich gerade befinden
+- **Gliederung**: die Überschriften des aktuellen Dokuments; ein Klick springt dorthin. Beim Schreiben (auch im Quellcode-Modus) ist die Überschrift hervorgehoben, unter der Sie sich gerade befinden
 
 **Speichern**: Ctrl+S; Speichern unter ist Ctrl+Shift+S. Nicht gespeicherte Änderungen werden regelmäßig gesichert und nach einem unerwarteten Beenden beim nächsten Öffnen wiederhergestellt. Beim nächsten Start kommen die zuletzt geöffneten Tabs automatisch zurück. Schließen Sie ein Dokument mit ungespeicherten Änderungen, werden Sie gefragt, ob gespeichert werden soll; ist **Einstellungen → Allgemein → Nicht gespeicherte Änderungen beim Schließen behalten** eingeschaltet, entfällt die Frage, und ungespeicherte Dokumente kommen so zurück, wie sie waren, weiterhin als ungespeichert markiert.
 
@@ -38,7 +38,7 @@ Das Menü **Hilfe**: **Benutzerhandbuch** (dieses Handbuch), **Tastenkombination
 
 **Startseite**: Ein leerer Tab zeigt die Startseite: neues Dokument, Datei oder Ordner öffnen, Ihre Favoriten sowie die zuletzt geöffneten Dateien und Ordner. Fangen Sie einfach an zu tippen, um im leeren Dokument zu schreiben. Datei → Start (Ctrl+Shift+H) oder das ⌂ links in der Tableiste holt sie zurück, ohne etwas zu schließen. Abschalten lässt sie sich unter Einstellungen → Allgemein → Start.
 
-**Zuletzt geöffnete Dateien und Favoriten**: Datei → Zuletzt geöffnet listet Dateien und im Untermenü „Ordner“ auch Ordner auf. Jeder Eintrag zeigt den Namen und den Ordner, in dem er liegt; fahren Sie mit der Maus darüber, um den vollständigen Pfad zu sehen. Eine Datei oder ein Ordner, die es nicht mehr gibt, erscheinen ausgegraut. Mit einem Rechtsklick auf einen Eintrag (oder mit Entf) entfernen Sie ihn; **Kürzlich verwendete Dateien löschen** und im Untermenü „Ordner“ **Zuletzt geöffnete Ordner löschen** leeren die beiden Listen einzeln. Unter **Einstellungen → Allgemein** können Sie **Zuletzt geöffnete Dateien merken** ausschalten oder mit **Zuletzt geöffnete Dateien und Ordner löschen** beide Listen auf einmal leeren. Mit einem Rechtsklick auf eine Datei oder einen Ordner in der Seitenleiste oder auf einen Tab fügen Sie sie Ihren Favoriten hinzu, die über der Dateiansicht erscheinen; für den Ordner, den die Dateiansicht zeigt, klicken Sie mit der rechten Maustaste auf eine freie Stelle der Ansicht oder auf den Ordnernamen oben in der Seitenleiste → **Zu Favoriten hinzufügen**. Eine in der Dateiansicht gelöschte Datei oder ein gelöschter Ordner (Rechtsklick → **Löschen**) wandert in den Papierkorb und verschwindet aus der Ansicht, ein geöffnetes Dokument ebenso. Der Ordnername oben in der Seitenleiste öffnet ein Menü, mit dem Sie eine Ebene nach oben, zu einem übergeordneten Ordner oder zu einem Favoriten- oder zuletzt geöffneten Ordner wechseln.
+**Zuletzt geöffnete Dateien und Favoriten**: Datei → Zuletzt geöffnet listet Dateien und im Untermenü „Ordner“ auch Ordner auf. Jeder Eintrag zeigt den Namen und den Ordner, in dem er liegt; fahren Sie mit der Maus darüber, um den vollständigen Pfad zu sehen. Eine Datei oder ein Ordner, die es nicht mehr gibt, erscheinen ausgegraut. Mit einem Rechtsklick auf einen Eintrag (oder mit Entf) entfernen Sie ihn; **Zuletzt geöffnete Dateien löschen** und im Untermenü „Ordner“ **Zuletzt geöffnete Ordner löschen** leeren die beiden Listen einzeln. Unter **Einstellungen → Allgemein** können Sie **Zuletzt geöffnete Dateien merken** ausschalten oder mit **Zuletzt geöffnete Dateien und Ordner löschen** beide Listen auf einmal leeren. Mit einem Rechtsklick auf eine Datei oder einen Ordner in der Seitenleiste oder auf einen Tab fügen Sie sie Ihren Favoriten hinzu, die über der Dateiansicht erscheinen; für den Ordner, den die Dateiansicht zeigt, klicken Sie mit der rechten Maustaste auf eine freie Stelle der Ansicht oder auf den Ordnernamen oben in der Seitenleiste → **Zu Favoriten hinzufügen**. Eine in der Dateiansicht gelöschte Datei oder ein gelöschter Ordner (Rechtsklick → **Löschen**) wandert in den Papierkorb und verschwindet aus der Ansicht, ein geöffnetes Dokument ebenso. Der Ordnername oben in der Seitenleiste öffnet ein Menü, mit dem Sie eine Ebene nach oben, zu einem übergeordneten Ordner oder zu einem Favoriten- oder zuletzt geöffneten Ordner wechseln.
 
 **Weitere nützliche Einstellungen**:
 
@@ -54,8 +54,8 @@ Das Menü **Hilfe**: **Benutzerhandbuch** (dieses Handbuch), **Tastenkombination
 | Modus | So schalten Sie ihn ein | Wofür er gedacht ist |
 |---|---|---|
 | Visuelle Bearbeitung | Standard | WYSIWYG: Sie schreiben direkt auf der formatierten Seite |
-| Quellcode-Modus | Anzeigen → Quellcode-Modus, Ctrl+/ | Das rohe Markdown bearbeiten |
-| Lesemodus | Anzeigen → Lesemodus, Ctrl+Shift+R | Nur lesen, damit sich nichts versehentlich ändert; markieren und kopieren geht trotzdem |
+| Quellcode-Modus | Ansicht → Quellcode-Modus, Ctrl+/ | Das rohe Markdown bearbeiten |
+| Lesemodus | Ansicht → Lesemodus, Ctrl+Shift+R | Nur lesen, damit sich nichts versehentlich ändert; markieren und kopieren geht trotzdem |
 | Fokus- / Schreibmaschinenmodus | F8 / F9 | Der Fokusmodus blendet die übrigen Absätze ab; der Schreibmaschinenmodus hält die aktuelle Zeile in der Bildschirmmitte |
 
 In reinen Textdateien (`.txt`, `.text`, `.log` sowie Konfigurations- und Datendateien: `.ini`, `.cfg`, `.conf`, `.json`, `.toml`, `.yaml`, `.yml`, `.xml`, `.csv`, `.tsv`) wird kein Markdown ausgewertet: In der visuellen Bearbeitung werden sie als Fließtext gesetzt (ohne Zeilennummern), im Quellcode-Modus als Code (mit Zeilennummern), in keinem von beiden werden `#` oder `*` hervorgehoben, und Sie wechseln wie gewohnt zwischen beiden; gespeichert werden sie genau so, wie sie waren, abgesehen von Ihren Änderungen. Ein mit ` ```md ` oder ` ```markdown ` eingezäunter Teil wird in der visuellen Bearbeitung als Markdown dargestellt; seine Zeilen erscheinen wieder, sobald die Einfügemarke hineingeht. Für einen Code-Block darin zäunen Sie den Teil mit einem längeren Zaun (` ````md `) oder mit Tilden (`~~~md`) ein.
@@ -71,7 +71,7 @@ Unter **Einstellungen → Editor** beeinflussen einige Einstellungen, was Sie se
 - **Zusätzliche Leerzeilen anzeigen**: Leerzeilen zwischen Absätzen nehmen auch im Lesemodus sowie in HTML- und PDF-Exporten Platz ein, wie beim Bearbeiten; die Datei selbst wird nicht geändert
 - **Zeilen eines Absatzes verbinden**: wie ein einzelner Zeilenumbruch innerhalb eines Absatzes (etwa einer mit Shift+Enter) im Lesemodus und in jedem Export (HTML, PDF, Bild, Als HTML kopieren) erscheint. Ausgeschaltet (Standard) bleibt er ein Zeilenumbruch, so wie beim Bearbeiten; eingeschaltet wird er, wie Markdown es vorsieht, als Leerzeichen dargestellt, zwischen chinesischen oder japanischen Zeichen ohne Leerzeichen. Um einen Umbruch in jedem Fall zu behalten, beenden Sie die Zeile mit zwei Leerzeichen oder einem Backslash. Beim Bearbeiten erscheinen die Zeilen immer so, wie sie in der Datei stehen, und die Datei wird nicht geändert
 - **\( \) und \[ \] als Formelbegrenzer**: Neben `$…$` und `$$…$$` werden auch LaTeX-Formeln mit `\(…\)` (im Text) und `\[…\]` (als Block: `\[` und `\]` in eigenen Zeilen, oder eine ganze Zeile `\[ … \]`) als Formeln dargestellt und als Formeln exportiert; beim Speichern bleiben die Begrenzer so, wie sie geschrieben wurden. Standardmäßig aus: Dann sind `\(` und `\[` maskierte Klammern, wie in Markdown üblich. Eine Formel ganz ohne Begrenzer (etwa aus einer Texterkennung kopiert) lässt sich nicht von Text unterscheiden: Setzen Sie `$$` oder `\[ \]` darum
-- **Neu aus Zwischenablage** (Menü Datei, Alt+Shift+N): ein neuer Tab mit dem Text aus der Zwischenablage, eingefügt wie mit Ctrl+V (die Formatierung einer Webseite als Markdown); ist kein Text in der Zwischenablage, wird das gemeldet und kein Tab angelegt. Einstellungen > Allgemein > „Neu aus Zwischenablage“ auch in anderen Programmen (standardmäßig aus): Die Tastenkombination funktioniert dann in jedem Programm, und das Fenster kommt nach vorne; geändert wird sie unter Tastenkombinationen, und ist sie schon von einem anderen Programm belegt, wird das gemeldet. Die App muss dazu laufen (ist kein Fenster offen, schalten Sie „Weiter laufen lassen“ ein)
+- **Neu aus Zwischenablage** (Menü Datei, Alt+Shift+N): ein neuer Tab mit dem Text aus der Zwischenablage, eingefügt wie mit Ctrl+V (die Formatierung einer Webseite als Markdown); ist kein Text in der Zwischenablage, wird das gemeldet und kein Tab angelegt. Einstellungen > Allgemein > „Neu aus Zwischenablage“ auch in anderen Programmen (standardmäßig aus): Die Tastenkombination funktioniert dann in jedem Programm, und das Fenster kommt nach vorne; geändert wird sie unter Tastenkombinationen, und ist sie schon von einem anderen Programm belegt, wird das gemeldet. Die App muss dazu laufen (ist kein Fenster offen, schalten Sie „Weiterlaufen lassen“ ein)
 - **Nach Updates suchen** (Einstellungen > Über): ob eine neuere Version erschienen ist, mit ihrer Download-Seite; heruntergeladen oder installiert wird nichts. „Automatisch nach Updates suchen (einmal täglich)“ ist standardmäßig aus; eingeschaltet wird beim Start einmal am Tag nachgesehen, und eine neuere Version wird unten rechts im Fenster gemeldet. Nur in Builds mit Release-Feed; eine aus dem Microsoft Store installierte Version wird vom Store aktualisiert und zeigt nichts davon
 - **Zeilennummern in Code-Blöcken**: Nummern neben den Zeilen eines Code-Blocks. Sind sie eingeschaltet, wird eine lange Zeile in einem Code-Block nicht mehr umbrochen, sondern seitlich gescrollt. Die Nummern werden weder in die Datei geschrieben noch kopiert oder gedruckt
 - **Über das Ende hinaus scrollen**: Die Seite scrollt weiter, bis die letzte Zeile in der Fenstermitte steht, damit sie beim Schreiben nicht am unteren Rand klebt (der Schreibmaschinenmodus tut das ohnehin)
@@ -81,16 +81,16 @@ Unter **Einstellungen → Editor** beeinflussen einige Einstellungen, was Sie se
 Im Lesemodus enthält das Kontextmenü nur Kopieren und Alles auswählen:
 
 - **Kopieren**: Die Formatierung bleibt erhalten, wenn Sie in Word oder eine E-Mail einfügen
-- **Als Klartext kopieren**: Lässt die Markdown-Auszeichnung weg und kopiert den Text so, wie er auf der Seite aussieht
+- **Als reinen Text kopieren**: Lässt die Markdown-Auszeichnung weg und kopiert den Text so, wie er auf der Seite aussieht
 
 Beim Bearbeiten enthält das Kontextmenü außerdem **Als Markdown kopieren** (Ctrl+Shift+C), das das rohe Markdown kopiert. Mit der Tastatur öffnen die Menütaste oder Shift+F10 das Kontextmenü an der Einfügemarke.
 
 **Diagramme, Formeln und Tabellen kopieren**: Fahren Sie mit der Maus über ein Diagramm, einen Formelblock oder eine Tabelle, erscheint oben rechts eine Schaltfläche zum Kopieren. Ein Diagramm wird als Bild kopiert: in Word als Bild, und hier wieder eingefügt als sein Markdown. Eine in Word eingefügte Formel ist eine Gleichung, die Sie dort weiter bearbeiten können; eine in Word oder einen anderen Rich-Text-Editor eingefügte Tabelle ist eine Tabelle. Mit einem Rechtsklick auf eine Tabelle gibt es auch **Tabelle kopieren** (nicht im Quellcode-Modus).
 
-**Die Statusleiste** (unten im Fenster; Anzeigen → Statusleiste blendet sie ein und aus):
+**Die Statusleiste** (unten im Fenster; Ansicht → Statusleiste blendet sie ein und aus):
 
 - **Modus-Schaltfläche**: Ihr Symbol zeigt den aktuellen Modus (visuell, Quellcode, Lesen); ein Klick listet die Modi auf. Das Auge daneben wechselt mit einem Klick in den Lesemodus, und die Beschriftung „Lesemodus“ bringt Sie zurück in den Modus, aus dem Sie kamen (den Quellcode-Modus, wenn Sie dort waren)
-- **Aktuelle Überschrift**: die Überschrift, unter der die Einfügemarke steht; ein Klick öffnet die Übersicht
+- **Aktuelle Überschrift**: die Überschrift, unter der die Einfügemarke steht; ein Klick öffnet die Gliederung
 - **Codierung und Zeilenenden**: zum Beispiel „UTF-8 · LF“. Mit einem Klick können Sie die Zeilenenden ändern (LF / CRLF), die Datei in UTF-8 umwandeln oder eine Datei ohne BOM in einer anderen Codierung wie GB18030 oder Big5 neu öffnen (nicht, solange es ungespeicherte Änderungen gibt). Standardmäßig ausgeblendet: Klicken Sie mit der rechten Maustaste auf die Statusleiste, um sie einzublenden
 - **Speicherstatus**: Gespeichert / Nicht gespeichert / Automatisches Speichern pausiert. Fahren Sie mit der Maus darüber, um zu sehen, warum das automatische Speichern pausiert (etwa bei einer Datei, die sich nicht verlustfrei lesen ließ); ein Klick speichert
 - **Wortzahl**: gezählt am Text, den Sie auf der Seite sehen (ohne Markdown-Auszeichnung und Link-Adressen; jedes Han-Schriftzeichen und jedes Kana zählt als ein Wort); bei einer Markierung wird der markierte Teil gezählt. Ein Klick zeigt Einzelheiten: Zeichen mit und ohne Leerzeichen, CJK-Zeichen, Absätze, Überschriften, Bilder, Links und eine geschätzte Lesezeit, und Sie können wählen, ob die Statusleiste Zeichen oder Wörter anzeigt
@@ -137,7 +137,7 @@ In der visuellen Bearbeitung wird eingetippte Markdown-Syntax sofort zur Formati
 
 Jede Tastenkombination können Sie unter **Einstellungen → Allgemein → Tastenkombinationen** ändern. Für das Wechseln zu einem Tab nach seiner Position wählen Sie nur die Zusatztasten; die Ziffern sind immer 1–9.
 
-Die letzte Gruppe auf der Seite der Tastenkombinationen heißt **Bearbeitungstasten (Ändern nicht empfohlen)**: einrücken / nächste Tabellenzelle (Tab), ausrücken / vorherige Tabellenzelle (Shift+Tab), Zeilenumbruch innerhalb eines Absatzes (Shift+Enter), Zeilenumbruch in einer Tabellenzelle (Alt+Enter), zum Anfang / Ende des Dokuments (Ctrl+Home / Ctrl+End), Suchleiste, Dialog oder Bereich schließen (Esc), Vorschau des markierten Bildes (Space), Link öffnen (Ctrl+Klick beim Bearbeiten; Sie wählen nur die beim Klicken gehaltenen Zusatztasten, und im Lesemodus öffnet ein einfacher Klick den Link) und Tabelle verlassen (Ctrl+Enter; standardmäßig dieselbe Taste wie **Absatz nach einfügen**, und wenn Sie eine davon ändern, bleibt die andere, wie sie war). Auch diese lassen sich ändern, sogar auf eine einzelne Taste ohne Zusatztasten; die Auswahl warnt dann „Diese Taste wird beim Bearbeiten häufig verwendet. Eine Änderung kann mit Ihren Gewohnheiten oder anderen Programmen kollidieren.“ und lässt Sie trotzdem bestätigen; **Standard wiederherstellen** in der Auswahl stellt die Taste zurück (das gibt es für jede Tastenkombination). Sobald Rückgängig, Wiederholen, Alles auswählen und Ähnliches auf andere Tasten gelegt sind, bewirken die alten Ctrl+Z, Ctrl+Y und Ctrl+A nichts mehr.
+Die letzte Gruppe auf der Seite der Tastenkombinationen heißt **Bearbeitungstasten (Ändern nicht empfohlen)**: einrücken / nächste Tabellenzelle (Tab), ausrücken / vorherige Tabellenzelle (Shift+Tab), Zeilenumbruch innerhalb eines Absatzes (Shift+Enter), Zeilenumbruch in einer Tabellenzelle (Alt+Enter), zum Anfang / Ende des Dokuments (Ctrl+Home / Ctrl+End), Suchleiste, Dialog oder Bereich schließen (Esc), Vorschau des markierten Bildes (Space), Link öffnen (Ctrl+Klick beim Bearbeiten; Sie wählen nur die beim Klicken gehaltenen Zusatztasten, und im Lesemodus öffnet ein einfacher Klick den Link) und Tabelle verlassen (Ctrl+Enter; standardmäßig dieselbe Taste wie **Absatz danach einfügen**, und wenn Sie eine davon ändern, bleibt die andere, wie sie war). Auch diese lassen sich ändern, sogar auf eine einzelne Taste ohne Zusatztasten; die Auswahl warnt dann „Diese Taste wird beim Bearbeiten häufig verwendet. Eine Änderung kann mit Ihren Gewohnheiten oder anderen Programmen in Konflikt geraten.“ und lässt Sie trotzdem bestätigen; **Standard wiederherstellen** in der Auswahl stellt die Taste zurück (das gibt es für jede Tastenkombination). Sobald Rückgängig, Wiederherstellen, Alles auswählen und Ähnliches auf andere Tasten gelegt sind, bewirken die alten Ctrl+Z, Ctrl+Y und Ctrl+A nichts mehr.
 
 **Im Dokument suchen**: Die Suchleiste zeigt, bei welchem Treffer Sie sind und wie viele es gibt. Ihre Schaltfläche „Alle Ergebnisse anzeigen“ öffnet in der Seitenleiste die Seite „Im Dokument suchen“: die Zahl der Treffer und den Text um jeden herum (bis zu 500; bei mehr werden Sie gebeten, weiterzutippen). Klicken Sie auf einen oder wählen Sie ihn mit den Pfeiltasten und drücken Sie Enter, um mit markiertem Treffer dorthin zu springen. Die Schließen-Schaltfläche der Seite bringt die Seitenleiste zur vorherigen Seite zurück (oder schließt sie wieder, wenn sie geschlossen war); das Schließen der Suchleiste schließt auch die Seite.
 
@@ -154,7 +154,7 @@ Die letzte Gruppe auf der Seite der Tastenkombinationen heißt **Bearbeitungstas
 - **Öffnen und schließen**: Klicken Sie auf seinen Titel oder das Dreieck links davon. Das ändert nur die Anzeige, nicht die Datei; ein als `<details open>` geschriebener Block erscheint geöffnet.
 - **Umbenennen**: Doppelklicken Sie auf den Titel. Enter im Titel erzeugt keinen Zeilenumbruch, sondern öffnet den Block und setzt die Einfügemarke hinein.
 - **Einen anlegen**: **Absatz > Aufklappbarer Block** setzt den Absatz mit der Einfügemarke (oder die markierten Absätze) in einen neuen Block und stellt die Einfügemarke in dessen leeren Titel, damit Sie ihn benennen können; oder tippen Sie `<details>` in eine leere Zeile und drücken Sie Enter. **Absatz > Aufklappbarer Block** innerhalb eines Blocks oder Backspace am Anfang seines Titels löst ihn auf, und sein Inhalt bleibt an Ort und Stelle.
-- **Übriges**: Die Pfeiltasten halten bei einem geschlossenen Block nur auf dem Titel an; eine Suche, die Übersicht oder ein Rückgängig, die in einem geschlossenen Block landen, öffnen ihn; die Übersicht listet auch die Überschriften in Blöcken auf. Ein kopierter Block oder einer, der von einer Webseite (von GitHub) kopiert wurde, ist nach dem Einfügen wieder ein Block. Beim HTML-Export behält jeder seinen Zustand aus der Datei; im PDF, als Bild und gedruckt sind alle geöffnet; in Word (Pro) wird der Titel ein fetter Absatz, gefolgt vom Inhalt des Blocks.
+- **Übriges**: Die Pfeiltasten halten bei einem geschlossenen Block nur auf dem Titel an; eine Suche, die Gliederung oder ein Rückgängig, die in einem geschlossenen Block landen, öffnen ihn; die Gliederung listet auch die Überschriften in Blöcken auf. Ein kopierter Block oder einer, der von einer Webseite (von GitHub) kopiert wurde, ist nach dem Einfügen wieder ein Block. Beim HTML-Export behält jeder seinen Zustand aus der Datei; im PDF, als Bild und gedruckt sind alle geöffnet; in Word (Pro) wird der Titel ein fetter Absatz, gefolgt vom Inhalt des Blocks.
 - Gespeichert wird er so, wie er geschrieben wurde: Geöffnet und erneut gespeichert, bleibt die Datei unverändert. Nur diese Form wird erkannt; ein `<details>` mit anderen Attributen (etwa einer `class`) oder ohne eigene `</details>`-Zeile erscheint wie bisher als HTML-Block. Wenn Sie sie wie bisher haben möchten, schalten Sie **Einstellungen > Editor > Aufklappbare `<details>`-Blöcke** aus.
 
 PlantUML-Diagramme werden nur gezeichnet, wenn Sie **Einstellungen → Editor → PlantUML-Diagramme zeichnen** einschalten; dabei wird der Quelltext des Diagramms zum Zeichnen an plantuml.com gesendet. Tragen Sie darunter bei **PlantUML-Server** die Adresse eines eigenen Servers ein, dann bleibt der Quelltext Ihrer Diagramme bei Ihnen.
@@ -179,19 +179,19 @@ Unterstützte Bildformate: `.png .jpg .jpeg .gif .svg .webp .jfif`.
 
 ### 4.2 Was beim Einfügen mit einem Bild geschieht
 
-Öffnen Sie **Einstellungen → Bild → Bilder einfügen Aktion**. Bilder werden in drei Arten eingeteilt, und für jede wählen Sie eine eigene Aktion:
+Öffnen Sie **Einstellungen → Bild → Aktion beim Einfügen von Bildern**. Bilder werden in drei Arten eingeteilt, und für jede wählen Sie eine eigene Aktion:
 
 - **Zwischenablage-Bild**: Screenshots und Ähnliches; keine kopierten Bilddateien und keine Webbilder
 - **Lokales Bild**: Bilddateien auf Ihrem Computer (eingefügt, hineingezogen oder in einem Dialog gewählt)
-- **Web-Bild**: Bildadressen, die mit `http(s)://` beginnen
+- **Webbild**: Bildadressen, die mit `http(s)://` beginnen
 
-| Aktion | Zwischenablage-Bild | Lokales Bild | Web-Bild |
+| Aktion | Zwischenablage-Bild | Lokales Bild | Webbild |
 |---|---|---|---|
 | **Keine Aktion** (Standard) | Als PNG im „Standard-Bilderstammverzeichnis“ gespeichert; das Dokument erhält einen absoluten Pfad (`file:///...`) | Das Dokument verweist auf die Originaldatei | Das Dokument verweist auf die Webadresse |
-| **Zu Pfad kopieren** | Als PNG im gewählten Ordner gespeichert | Eine Kopie kommt in den gewählten Ordner | In den gewählten Ordner heruntergeladen |
+| **In Pfad kopieren** | Als PNG im gewählten Ordner gespeichert | Eine Kopie kommt in den gewählten Ordner | In den gewählten Ordner heruntergeladen |
 | **Bild hochladen** | Zu Ihrem Bildhoster hochgeladen; das Dokument erhält die Webadresse | Hochgeladen; das Dokument erhält die Webadresse | Heruntergeladen, dann hochgeladen; das Dokument erhält die Webadresse |
 
-Wählen Sie „Zu Pfad kopieren“, erscheint darunter ein Feld für den Ordner; Standard ist `./images`. Ein relativer Pfad bezieht sich auf **den Ordner, in dem das Dokument liegt**. Folgende Variablen sind möglich:
+Wählen Sie „In Pfad kopieren“, erscheint darunter ein Feld für den Ordner; Standard ist `./images`. Ein relativer Pfad bezieht sich auf **den Ordner, in dem das Dokument liegt**. Folgende Variablen sind möglich:
 
 | Variable | Bedeutung | Beispiel (Dokument `D:\笔记\周报.md`, Datum 2026-10-07) |
 |---|---|---|
@@ -213,8 +213,8 @@ Wählen Sie „Zu Pfad kopieren“, erscheint darunter ein Feld für den Ordner;
 **Weitere zugehörige Einstellungen** (auf derselben Seite):
 
 - **Standard-Bilderstammverzeichnis**: Basis für relative Pfade, solange das Dokument noch nicht gespeichert ist; auch Bilder aus der Zwischenablage landen hier, wenn ihre Aktion „Keine Aktion“ ist. Standard ist `Bilder\Typedown`.
-- **Priorisieren, den relativen Pfad zu verwenden**: Ist die Aktion für lokale Bilder „Keine Aktion“, werden absolute Pfade relativ zum Dokument umgeschrieben. Praktisch, wenn Bilder und Dokumente im selben Ordner liegen, den Sie als Ganzes verschieben oder in Git verwalten.
-- **Fügen Sie "./" vor einen relativen Pfad hinzu**: Setzt `./` vor die relativen Pfade aus der vorigen Einstellung.
+- **Relative Pfade bevorzugen**: Ist die Aktion für lokale Bilder „Keine Aktion“, werden absolute Pfade relativ zum Dokument umgeschrieben. Praktisch, wenn Bilder und Dokumente im selben Ordner liegen, den Sie als Ganzes verschieben oder in Git verwalten.
+- **„./“ vor relativen Pfaden einfügen**: Setzt `./` vor die relativen Pfade aus der vorigen Einstellung.
 
 > Leerzeichen in einem Pfad werden als `%20` geschrieben; Nicht-ASCII-Zeichen wie Chinesisch bleiben, wie sie sind, zum Beispiel `![](./images/我的%20截图.png)`.
 
@@ -222,9 +222,9 @@ Wählen Sie „Zu Pfad kopieren“, erscheint darunter ein Feld für den Ordner;
 
 **Notizen, die lokal oder in einem synchronisierten Ordner liegen (OneDrive, Nutstore usw.)**: Die Bilder reisen mit dem Dokument.
 
-- Zwischenablage-Bild: Zu Pfad kopieren, `./${filename}.assets`
-- Lokales Bild: Zu Pfad kopieren, `./${filename}.assets`
-- Web-Bild: Keine Aktion
+- Zwischenablage-Bild: In Pfad kopieren, `./${filename}.assets`
+- Lokales Bild: In Pfad kopieren, `./${filename}.assets`
+- Webbild: Keine Aktion
 
 **Bloggen oder online veröffentlichen**: Legen Sie alle Bilder auf einen Bildhoster (siehe Abschnitt 5).
 
@@ -436,13 +436,13 @@ Wenn Sie ein Dokument mit lokalen Bildern **Auf HedgeDoc teilen**, fragt Typedow
 
 ## 6. Designs
 
-Das Design wechseln Sie unter **Anzeigen → Thema**: Hell, Dunkel, Schwarz (OLED) sowie mehrere eingebaute Farbschemata (Sepia, Solarized Light, Solarized Dark, Nord, Dracula, Gruvbox Dark).
+Das Design wechseln Sie unter **Ansicht → Design**: Hell, Dunkel, Schwarz (OLED) sowie mehrere eingebaute Farbschemata (Sepia, Solarized Light, Solarized Dark, Nord, Dracula, Gruvbox Dark).
 
 **Eigene Designs**:
 
-- **Anzeigen → Thema → Eigenes Design…** öffnet den Design-Editor; passen Sie die Farben an und exportieren Sie das CSS
-- Legen Sie die CSS-Datei in den Design-Ordner (bei der Installations- und der portablen Version ist das `文档\Typedown\themes\`, also `Dokumente\Typedown\themes\`; die Store-Version legt ihn in ihren App-Daten unter `LocalState\themes\` ab; **Einstellungen → Aussehen → Design-Ordner öffnen** öffnet ihn direkt) und klicken Sie dann auf **Anzeigen → Thema → Designs neu laden**; das neue Design erscheint im Menü
-- Die in einem Design festgelegte Akzentfarbe wird auch für die Auswahlmarkierungen in der Übersicht und der Dateiansicht verwendet sowie für Schalter, Schaltflächen und Kontrollkästchen in den Einstellungen und Dialogen; ein Design ohne Akzentfarbe verwendet die Akzentfarbe von Windows
+- **Ansicht → Design → Eigenes Design…** öffnet den Design-Editor; passen Sie die Farben an und exportieren Sie das CSS
+- Legen Sie die CSS-Datei in den Design-Ordner (bei der Installations- und der portablen Version ist das `文档\Typedown\themes\`, also `Dokumente\Typedown\themes\`; die Store-Version legt ihn in ihren App-Daten unter `LocalState\themes\` ab; **Einstellungen → Aussehen → Design-Ordner öffnen** öffnet ihn direkt) und klicken Sie dann auf **Ansicht → Design → Designs neu laden**; das neue Design erscheint im Menü
+- Die in einem Design festgelegte Akzentfarbe wird auch für die Auswahlmarkierungen in der Gliederung und der Dateiansicht verwendet sowie für Schalter, Schaltflächen und Kontrollkästchen in den Einstellungen und Dialogen; ein Design ohne Akzentfarbe verwendet die Akzentfarbe von Windows
 
 ---
 
@@ -486,7 +486,7 @@ Handy-App installieren, Senden und Empfangen im Einzelnen, Kontingente und Fehle
 **Lange Dokumente öffnen sich langsam oder sehen falsch aus**
 
 - Ein langes Dokument wird schrittweise dargestellt: Es öffnet sich an der Stelle, an der Sie aufgehört haben, und der Rest wird im Hintergrund gezeichnet. Sieht beim Öffnen etwas falsch aus, schalten Sie **Einstellungen → Editor → Lange Dokumente schrittweise darstellen** aus, damit alles auf einmal dargestellt wird
-- **Layout langer Dokumente vorausberechnen (experimentell)** (auf derselben Seite): Die Bildlaufleiste und Sprünge aus der Übersicht sind in langen Dokumenten genauer
+- **Layout langer Dokumente vorausberechnen (experimentell)** (auf derselben Seite): Die Bildlaufleiste und Sprünge aus der Gliederung sind in langen Dokumenten genauer
 
 **Ein Problem melden**
 

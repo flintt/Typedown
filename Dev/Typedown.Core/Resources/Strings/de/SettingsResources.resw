@@ -142,35 +142,35 @@
     <comment>关于/关于</comment>
   </data>
   <data name="Editor.AutoPairBracket.Description" xml:space="preserve">
-    <value>Automatische Vervollständigung der rechten Klammer, wenn die linke Klammer eingegeben wird</value>
+    <value>Beim Eingeben einer öffnenden Klammer die schließende automatisch ergänzen</value>
     <comment>编辑器/输入左括号时自动补全右括号</comment>
   </data>
   <data name="Editor.AutoPairBracket.Title" xml:space="preserve">
-    <value>Automatische Vervollständigung von Klammern</value>
+    <value>Klammern automatisch schließen</value>
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>Automatische Vervollständigung übereinstimmender Markdown-Tags</value>
+    <value>Passende Markdown-Zeichen automatisch ergänzen</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>Automatische Vervollständigung von Markdown-Tags</value>
+    <value>Markdown-Zeichen automatisch schließen</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
-    <value>Automatische Vervollständigung des rechten Anführungszeichens, wenn das linke Anführungszeichen eingegeben wird</value>
+    <value>Beim Eingeben eines öffnenden Anführungszeichens das schließende automatisch ergänzen</value>
     <comment>编辑器/输入左引号时自动补全右引号</comment>
   </data>
   <data name="Editor.AutoPairQuote.Title" xml:space="preserve">
-    <value>Automatische Vervollständigung von Anführungszeichen</value>
+    <value>Anführungszeichen automatisch schließen</value>
     <comment>编辑器/自动补全引号</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Description" xml:space="preserve">
-    <value>Standard-Kopier-/Ausschnitt-Inhalt auswählen</value>
+    <value>Format auswählen, in dem standardmäßig kopiert und ausgeschnitten wird</value>
     <comment>编辑器/选择默认的复制/剪切内容</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Title" xml:space="preserve">
-    <value>Standard-Kopier-/Ausschnitt-Inhalt</value>
+    <value>Standardformat für Kopieren/Ausschneiden</value>
     <comment>编辑器/默认复制/剪切内容</comment>
   </data>
   <data name="Editor.EditorAreaWidth.Description" xml:space="preserve">
@@ -194,7 +194,7 @@
     <comment>编辑器/字体大小</comment>
   </data>
   <data name="Editor.FontFamily.Description" xml:space="preserve">
-    <value>Im Editor verwendete Schriftart</value>
+    <value>Schriftart für den Editorinhalt. Leer lassen, um die Standardschriftart zu verwenden.</value>
     <comment>编辑器/编辑器使用的字体</comment>
   </data>
   <data name="Editor.FontFamily.Title" xml:space="preserve">
@@ -202,7 +202,7 @@
     <comment>编辑器/字体</comment>
   </data>
   <data name="Editor.LineHeight.Description" xml:space="preserve">
-    <value>Mehrfache Zeilenhöhe des Editors</value>
+    <value>Zeilenhöhe des Editors als Vielfaches</value>
     <comment>编辑器/编辑器行高倍数</comment>
   </data>
   <data name="Editor.LineHeight.Title" xml:space="preserve">
@@ -210,7 +210,7 @@
     <comment>编辑器/行高</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Description" xml:space="preserve">
-    <value>Syntaxfehler finden und hervorheben</value>
+    <value>Rechtschreibfehler finden und hervorheben</value>
     <comment>编辑器/查找并高亮语法错误</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Auto" xml:space="preserve">
@@ -230,11 +230,11 @@
     <comment>编辑器/样式</comment>
   </data>
   <data name="Editor.TabSize.Description" xml:space="preserve">
-    <value>Standard-Einzug für Anführungszeichen und Listen anpassen</value>
+    <value>Standardeinzug für Zitate und Listen anpassen</value>
     <comment>编辑器/调整引用和列表的默认缩进空格</comment>
   </data>
   <data name="Editor.TabSize.Title" xml:space="preserve">
-    <value>Standard-Einzug</value>
+    <value>Standardeinzug</value>
     <comment>编辑器/默认缩进</comment>
   </data>
   <data name="Editor.Title" xml:space="preserve">
@@ -302,7 +302,7 @@
     <comment>导出/上</comment>
   </data>
   <data name="Export.PDFConfigModel.Orientation.Text" xml:space="preserve">
-    <value>Richtung</value>
+    <value>Ausrichtung</value>
     <comment>导出/方向</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Height" xml:space="preserve">
@@ -362,7 +362,7 @@
     <comment>通用/关闭窗口后是否保留进程加速下次启动</comment>
   </data>
   <data name="General.KeepRun.Title" xml:space="preserve">
-    <value>Weiter laufen lassen</value>
+    <value>Weiterlaufen lassen</value>
     <comment>通用/保持运行</comment>
   </data>
   <data name="General.GlobalNewFromClipboard.Description" xml:space="preserve">
@@ -378,7 +378,7 @@
     <comment>通用/暂存区开关</comment>
   </data>
   <data name="General.Scratchpad.Description" xml:space="preserve">
-    <value>Ein kleines Fenster für Text, den Sie eine Weile aufheben, in allen Fenstern und Tabs derselbe. Ansicht &gt; Notizblock oder das Tastenkürzel blendet es ein und aus.</value>
+    <value>Ein kleines Fenster für Text, den Sie eine Weile aufheben, in allen Fenstern und Tabs derselbe. Ansicht &gt; Notizblock oder die Tastenkombination blendet es ein und aus.</value>
     <comment>通用/暂存区开关的说明</comment>
   </data>
   <data name="General.ReleaseMemoryWhenMinimized.Description" xml:space="preserve">
@@ -398,7 +398,7 @@
     <comment>通用/语言</comment>
   </data>
   <data name="General.RestoreDefault.Description" xml:space="preserve">
-    <value>Standardanwendungseinstellungen wiederherstellen</value>
+    <value>Standardeinstellungen der Anwendung wiederherstellen</value>
     <comment>通用/还原应用默认设置</comment>
   </data>
   <data name="General.RestoreDefault.Title" xml:space="preserve">
@@ -434,7 +434,7 @@
     <comment>通用/打开上次使用的文件夹</comment>
   </data>
   <data name="General.StartupAction.Title" xml:space="preserve">
-    <value>Start</value>
+    <value>Beim Start</value>
     <comment>通用/启动操作</comment>
   </data>
   <data name="General.Title" xml:space="preserve">
@@ -442,7 +442,7 @@
     <comment>通用/常规</comment>
   </data>
   <data name="Image.InsertActions.CopyToPath" xml:space="preserve">
-    <value>Zu Pfad kopieren</value>
+    <value>In Pfad kopieren</value>
     <comment>图片/复制到路径</comment>
   </data>
   <data name="Image.InsertActions.Upload" xml:space="preserve">
@@ -510,7 +510,7 @@
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
-    <value>Neustart der App erforderlich, um Änderungen zu übernehmen</value>
+    <value>Änderungen werden nach einem Neustart der App wirksam</value>
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
@@ -522,7 +522,7 @@
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
-    <value>Schließen für eine schnellere Reaktionsgeschwindigkeit</value>
+    <value>Ausschalten für schnellere Reaktion</value>
     <comment>视图/关闭可获得更快的响应速度</comment>
   </data>
   <data name="View.AnimationEnable.Title" xml:space="preserve">
@@ -554,11 +554,11 @@
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
-    <value>Fügen Sie "./" vor einen relativen Pfad hinzu</value>
+    <value>„./“ vor relativen Pfaden einfügen</value>
     <comment>图片/相对路径前添加 "./"</comment>
   </data>
   <data name="View.Image.AutoCopyRelativePathImage.Description" xml:space="preserve">
-    <value>Automatisch Bilder kopieren, die bei der Speicherung als Datei verwendet werden, wenn relative Pfade verwendet werden</value>
+    <value>Beim Speichern als Datei Bilder mit relativen Pfaden automatisch mitkopieren</value>
     <comment>图片/另存为文件时自动复制使用相对路径的图片</comment>
   </data>
   <data name="View.Image.AutoCopyRelativePathImage.Title" xml:space="preserve">
@@ -566,11 +566,11 @@
     <comment>图片/自动复制图片</comment>
   </data>
   <data name="View.Image.AutoEncodeImageURL.Description" xml:space="preserve">
-    <value>Automatisch codieren spezielle Zeichen in URLs</value>
+    <value>Sonderzeichen in URLs automatisch codieren</value>
     <comment>图片/自动对URL中的特殊字符进行编码</comment>
   </data>
   <data name="View.Image.AutoEncodeImageURL.Title" xml:space="preserve">
-    <value>Automatisch entkommen Bild-URLs beim Einfügen</value>
+    <value>Bild-URLs beim Einfügen automatisch maskieren</value>
     <comment>图片/插入时自动转义图片URL</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Description" xml:space="preserve">
@@ -582,11 +582,11 @@
     <comment>图片/默认图片根目录</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.CopyPath.Title" xml:space="preserve">
-    <value>Kopieren Sie Zwischenablage-Bilder zu</value>
+    <value>Bilder aus der Zwischenablage kopieren nach</value>
     <comment>图片/复制剪贴板图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Description" xml:space="preserve">
-    <value>Enthält keine Bilddateien und Webbilder in der Zwischenablage</value>
+    <value>Gilt nicht für Bilddateien und Webbilder in der Zwischenablage</value>
     <comment>图片/不包括剪贴板图片文件</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Title" xml:space="preserve">
@@ -594,11 +594,11 @@
     <comment>图片/剪贴板图片</comment>
   </data>
   <data name="View.Image.InsertAction.Description" xml:space="preserve">
-    <value>Aktion ausführen, wenn Bilder eingefügt werden</value>
+    <value>Was beim Einfügen von Bildern geschieht</value>
     <comment>图片/当插入图片时执行的操作</comment>
   </data>
   <data name="View.Image.InsertAction.Local.CopyPath.Title" xml:space="preserve">
-    <value>Lokale Bilder in Zwischenablage kopieren</value>
+    <value>Lokale Bilder kopieren nach</value>
     <comment>图片/复制本地图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Local.Title" xml:space="preserve">
@@ -606,23 +606,23 @@
     <comment>图片/本地图片</comment>
   </data>
   <data name="View.Image.InsertAction.Title" xml:space="preserve">
-    <value>Bilder einfügen Aktion</value>
+    <value>Aktion beim Einfügen von Bildern</value>
     <comment>图片/图片插入操作</comment>
   </data>
   <data name="View.Image.InsertAction.Web.CopyPath.Title" xml:space="preserve">
-    <value>Web-Bild kopieren</value>
+    <value>Webbilder kopieren nach</value>
     <comment>图片/复制网络图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Web.Title" xml:space="preserve">
-    <value>Web-Bild</value>
+    <value>Webbild</value>
     <comment>图片/网络图片</comment>
   </data>
   <data name="View.Image.PreferRelativeImagePaths.Description" xml:space="preserve">
-    <value>Bevorzugt, den relativen Pfad beim Einfügen von Bildern zu verwenden</value>
+    <value>Beim Einfügen von Bildern bevorzugt relative Pfade verwenden</value>
     <comment>图片/插入图片时优先采用相对路径</comment>
   </data>
   <data name="View.Image.PreferRelativeImagePaths.Title" xml:space="preserve">
-    <value>Priorisieren, den relativen Pfad zu verwenden</value>
+    <value>Relative Pfade bevorzugen</value>
     <comment>图片/优先使用相对路径</comment>
   </data>
   <data name="View.Image.Upload" xml:space="preserve">
@@ -630,7 +630,7 @@
     <comment>图片/图片上传</comment>
   </data>
   <data name="View.Image.UploadConfigs.Description" xml:space="preserve">
-    <value>Setzen Sie die Methode zum Hochladen von Bildern</value>
+    <value>Methode zum Hochladen von Bildern festlegen</value>
     <comment>图片/设置图片上传方式</comment>
   </data>
   <data name="View.Image.UploadConfigs.Title" xml:space="preserve">
@@ -662,7 +662,7 @@
     <comment>视图/外观</comment>
   </data>
   <data name="View.Topmost.Description" xml:space="preserve">
-    <value>Machen Sie das Fenster immer im Vordergrund</value>
+    <value>Fenster immer im Vordergrund halten</value>
     <comment>视图/使窗口始终在顶部</comment>
   </data>
   <data name="View.Topmost.Title" xml:space="preserve">
@@ -670,7 +670,7 @@
     <comment>视图/置于顶层</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Description" xml:space="preserve">
-    <value>Seitenleiste und Registerkartenleiste zeigen den Mica-Effekt; der Bearbeitungsbereich behält die einfarbige Farbe des Designs</value>
+    <value>Seitenleiste und Tableiste zeigen den Mica-Effekt; der Bearbeitungsbereich behält die Volltonfarbe des Designs</value>
     <comment>视图/开启后编辑区域具有云母背景效果</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Title" xml:space="preserve">
@@ -678,11 +678,11 @@
     <comment>视图/编辑区域使用云母材质</comment>
   </data>
   <data name="View.UseMicaMaterial.Description" xml:space="preserve">
-    <value>Aktivieren Sie den Mica-Hintergrundeffekt für den Fensterhintergrund</value>
+    <value>Mica-Hintergrund für das Fenster (erfordert Windows 11)</value>
     <comment>视图/开启后窗口背景具有云母背景效果</comment>
   </data>
   <data name="View.UseMicaMaterial.Title" xml:space="preserve">
-    <value>Verwenden Sie Mica-Material</value>
+    <value>Mica-Material verwenden</value>
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
@@ -771,7 +771,7 @@
     <value>Cursorposition merken</value>
   </data>
   <data name="General.RememberCursorPosition.Description" xml:space="preserve">
-    <value>Dokumente dort öffnen, wo du aufgehört hast</value>
+    <value>Dokumente dort öffnen, wo Sie aufgehört haben</value>
   </data>
   <data name="View.CustomCss.Title" xml:space="preserve">
     <value>Eigenes CSS</value>
@@ -807,7 +807,7 @@
     <value>E-Mail (optional)</value>
   </data>
   <data name="HedgeDocShare.Email.Description" xml:space="preserve">
-    <value>Leer lassen, um Notizen anonym anzulegen; mit Konto gehört die Notiz dir</value>
+    <value>Leer lassen, um Notizen anonym anzulegen; mit Konto gehört die Notiz Ihnen</value>
   </data>
   <data name="HedgeDocShare.Password.Title" xml:space="preserve">
     <value>Kennwort</value>
@@ -828,10 +828,10 @@
     <value>Alle Dokumente der letzten Sitzung wiederherstellen</value>
   </data>
   <data name="View.CustomTheme.Document" xml:space="preserve">
-    <value>So schreibt man eins</value>
+    <value>So erstellen Sie ein Design</value>
   </data>
   <data name="View.CustomTheme.Folder" xml:space="preserve">
-    <value>Themes sind CSS-Dateien in diesem Ordner; das Dokument erklärt das Format.</value>
+    <value>Designs sind CSS-Dateien in diesem Ordner; das Dokument erklärt das Format.</value>
   </data>
   <data name="View.CustomTheme.Title" xml:space="preserve">
     <value>Eigenes Design</value>
@@ -896,7 +896,7 @@
     <value>PlantUML-Server</value>
   </data>
   <data name="Editor.PlantUmlServer.Description" xml:space="preserve">
-    <value>Adresse des PlantUML-Servers (plantuml-server), der die Diagramme zeichnet. Leer: plantuml.com. Mit einem eigenen Server bleibt der Quelltext der Diagramme bei dir.</value>
+    <value>Adresse des PlantUML-Servers (plantuml-server), der die Diagramme zeichnet. Leer: plantuml.com. Mit einem eigenen Server bleibt der Quelltext der Diagramme bei Ihnen.</value>
   </data>
   <data name="Editor.VimMode.Title" xml:space="preserve">
     <value>Vim-Tasten</value>
@@ -912,7 +912,7 @@
     <comment>关于/检查更新</comment>
   </data>
   <data name="About.CheckingForUpdates" xml:space="preserve">
-    <value>Wird geprüft …</value>
+    <value>Wird geprüft…</value>
     <comment>关于/正在检查更新</comment>
   </data>
   <data name="About.UpToDate" xml:space="preserve">
@@ -1096,7 +1096,7 @@
     <value>Dateien und Gliederung zusammen anzeigen</value>
   </data>
   <data name="View.SidePaneStacked.Description" xml:space="preserve">
-    <value>Der Seitenbereich zeigt oben die Dateien und unten die Gliederung, jeweils bis auf die Titelzeile einklappbar, statt zweier Registerkarten.</value>
+    <value>Die Seitenleiste zeigt oben die Dateien und unten die Gliederung, jeweils bis auf die Titelzeile einklappbar, statt zweier Tabs.</value>
   </data>
   <data name="Editor.TableColumnWidths.Title" xml:space="preserve">
     <value>Spaltenbreiten in Tabellen</value>
@@ -1144,7 +1144,7 @@
     <value>Ordner für Bilder</value>
   </data>
   <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
-    <value>Erforderlich: Der Editor und Ihre Leser öffnen Bilder ohne Ihr WebDAV-Passwort, ein Link auf die WebDAV-Adresse würde also nicht angezeigt. Geben Sie eine Adresse an, unter der dieselben Dateien ohne Anmeldung lesbar sind (ein Webserver oder eine öffentliche Freigabe); der Link ist diese Adresse, dann der Ordner und der Dateiname.</value>
+    <value>Erforderlich: Der Editor und Ihre Leser öffnen Bilder ohne Ihr WebDAV-Kennwort, ein Link auf die WebDAV-Adresse würde also nicht angezeigt. Geben Sie eine Adresse an, unter der dieselben Dateien ohne Anmeldung lesbar sind (ein Webserver oder eine öffentliche Freigabe); der Link ist diese Adresse, dann der Ordner und der Dateiname.</value>
   </data>
   <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
     <value>Hochladen nach WebDAV braucht einen gespeicherten WebDAV-Speicher und eine öffentliche URL.</value>
