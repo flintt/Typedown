@@ -264,7 +264,7 @@ Da quel momento:
 - **File → Carica immagini locali** carica in una volta tutte le immagini locali del documento corrente
 - Tasto destro su un'immagine → Immagine → Carica immagine carica solo quella
 
-Oggi sono disponibili tre metodi di caricamento: **S3 / R2 / OSS / COS** (archiviazione a oggetti compatibile con S3), **WebDAV** (un NAS, Nextcloud e così via) e **PowerShell** (un tuo script, che può comunicare con qualsiasi servizio di hosting di immagini). S3 e WebDAV possono usare un account salvato in **Impostazioni → Archiviazione cloud**: lo stesso account serve sia per il caricamento delle immagini sia per Invia al telefono, e la sua password o le sue chiavi sono conservate solo nell'archivio credenziali di Windows.
+Oggi sono disponibili tre metodi di caricamento: **S3 / R2 / OSS / COS** (archiviazione a oggetti compatibile con S3), **WebDAV** (un NAS, Nextcloud e così via) e **PowerShell** (un tuo script, che può comunicare con qualsiasi servizio di hosting di immagini). S3 e WebDAV possono usare un account salvato in **Impostazioni → Archiviazione cloud**: lo stesso account serve sia per il caricamento delle immagini sia per Invia al telefono, e la sua password o le sue chiavi sono conservate cifrate su questo PC e leggibili solo dal tuo account Windows.
 
 ### 5.2 S3 / R2 / OSS / COS
 
@@ -458,7 +458,7 @@ Leggi sul telefono il documento che stai modificando: sul PC scegli **File → E
 
 - **Aggiungere un telefono**: **File → Esporta → Lettura sul telefono…** mostra un codice QR; scansionalo con l'app del telefono. Se il telefono non riesce a scansionarlo, scegli **Non riesci a scansionare? Usa un codice di abbinamento** e digita le 8 lettere sul telefono. Il codice QR si nasconde dopo circa un minuto e vale una sola volta, per 10 minuti.
 - **Cifratura**: i documenti vengono cifrati sul PC e passano dal relay di Typeleaf, che conserva sempre e solo testo cifrato e lo elimina non appena tutti i telefoni lo hanno ricevuto, al massimo dopo 15 giorni.
-- **Prima del primo invio**: il relay è gestito da Typeleaf (una versione di questa app pubblicata su Microsoft Store) ed è gratuito entro i suoi limiti, ma né la sua disponibilità né la sua affidabilità sono garantite; è previsto l'uso della tua archiviazione WebDAV. La prima volta l'app lo spiega e si connette solo dopo che hai scelto **Attiva**.
+- **Prima del primo invio**: il relay è gestito da Typeleaf (una versione di questa app pubblicata su Microsoft Store) ed è gratuito entro i suoi limiti, ma né la sua disponibilità né la sua affidabilità sono garantite; puoi anche inviare tramite la tua archiviazione WebDAV o S3 (senza i limiti del relay): in **Lettura sul telefono…**, alla voce «Dove vanno i documenti», fai clic su **Cambia…**. La prima volta l'app lo spiega e si connette solo dopo che hai scelto **Attiva**.
 - **Più versioni sullo stesso PC** (Typedown e Typeleaf, oppure quella del programma di installazione e quella dello Store): ognuna ha la propria casella e i propri abbinamenti, separati dalle altre; lo stesso telefono può aggiungerle tutte e le elenca come PC diversi.
 - **Disattivarlo**: disattivando **Impostazioni → Esporta → Invia al telefono** si nascondono tutte le voci (i menu, i menu della scheda e dei file, l'icona nella barra di stato); a quel punto non viene inviato nulla al relay.
 - **Rimuovere un telefono**: scegli **Rimuovi** accanto al telefono in **Lettura sul telefono…**. La chiave allora cambia: un telefono rimosso non può leggere nulla di ciò che viene inviato in seguito.

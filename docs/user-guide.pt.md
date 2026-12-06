@@ -264,7 +264,7 @@ A partir daí:
 - **Ficheiro → Carregar imagens locais** carrega de uma vez todas as imagens locais do documento atual
 - Botão direito numa imagem → Imagem → Carregar imagem carrega apenas essa
 
-Há hoje três métodos de carregamento: **S3 / R2 / OSS / COS** (armazenamento de objetos compatível com S3), **WebDAV** (um NAS, Nextcloud, etc.) e **PowerShell** (um script seu, que pode comunicar com qualquer serviço de alojamento de imagens). O S3 e o WebDAV podem usar uma conta guardada em **Definições → Armazenamento na nuvem**: a mesma conta serve para o carregamento de imagens e para Enviar para o telemóvel, e a palavra-passe ou as chaves ficam guardadas apenas no cofre de credenciais do Windows.
+Há hoje três métodos de carregamento: **S3 / R2 / OSS / COS** (armazenamento de objetos compatível com S3), **WebDAV** (um NAS, Nextcloud, etc.) e **PowerShell** (um script seu, que pode comunicar com qualquer serviço de alojamento de imagens). O S3 e o WebDAV podem usar uma conta guardada em **Definições → Armazenamento na nuvem**: a mesma conta serve para o carregamento de imagens e para Enviar para o telemóvel, e a palavra-passe ou as chaves ficam guardadas cifradas neste PC e só a sua conta do Windows as consegue ler.
 
 ### 5.2 S3 / R2 / OSS / COS
 
@@ -458,7 +458,7 @@ Leia no telemóvel o documento que está a editar: no PC, escolha **Ficheiro →
 
 - **Adicionar um telemóvel**: **Ficheiro → Exportar → Leitura no telemóvel…** mostra um código QR; leia-o com a aplicação do telemóvel. Se o telemóvel não o conseguir ler, escolha **Não consegue ler? Use um código de emparelhamento** e escreva as 8 letras no telemóvel. O código QR esconde-se ao fim de cerca de um minuto e funciona uma única vez, durante 10 minutos.
 - **Cifragem**: os documentos são cifrados no PC e passam pelo servidor de retransmissão do Typeleaf, que só guarda texto cifrado e o apaga assim que todos os telemóveis o tiverem recebido, no máximo ao fim de 15 dias.
-- **Antes do primeiro envio**: o servidor de retransmissão é gerido pelo Typeleaf (uma versão desta aplicação publicada na Microsoft Store) e é gratuito dentro dos seus limites, mas nem a disponibilidade nem a fiabilidade são garantidas; está prevista a possibilidade de usar o seu próprio armazenamento WebDAV. Da primeira vez, a aplicação avisa disso e só se liga depois de escolher **Ativar**.
+- **Antes do primeiro envio**: o servidor de retransmissão é gerido pelo Typeleaf (uma versão desta aplicação publicada na Microsoft Store) e é gratuito dentro dos seus limites, mas nem a disponibilidade nem a fiabilidade são garantidas; também pode enviar através do seu próprio armazenamento WebDAV ou S3 (sem os limites do servidor de retransmissão): em **Leitura no telemóvel…**, em «Para onde vão os documentos», clique em **Alterar…**. Da primeira vez, a aplicação avisa disso e só se liga depois de escolher **Ativar**.
 - **Várias versões no mesmo PC** (Typedown e Typeleaf, ou a do instalador e a da Store): cada uma tem a sua própria caixa de entrada e os seus emparelhamentos, separados das outras; o mesmo telemóvel pode adicionar cada uma delas, e lista-as como PCs diferentes.
 - **Desativar**: desligar **Definições → Exportação → Enviar para o telemóvel** esconde todas as entradas (os menus, os menus do separador e do ficheiro, o ícone da barra de estado); nesse caso, nada é enviado para o servidor de retransmissão.
 - **Remover um telemóvel**: escolha **Remover** ao lado dele em **Leitura no telemóvel…**. A chave muda então: um telemóvel removido não consegue ler nada do que for enviado depois.

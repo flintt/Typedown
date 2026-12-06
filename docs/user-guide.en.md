@@ -264,7 +264,7 @@ From then on:
 - **File → Upload local images** uploads every local picture in the current document at once
 - Right-click a picture → Image → Upload Image uploads just that one
 
-Three upload methods are available today: **S3 / R2 / OSS / COS** (S3-compatible object storage), **WebDAV** (a NAS, Nextcloud and so on) and **PowerShell** (your own script, which can talk to any image host). S3 and WebDAV can use an account saved in **Settings → Cloud storage**: the same account serves picture upload and Send to phone, and its password or keys are kept only in Windows' credential locker.
+Three upload methods are available today: **S3 / R2 / OSS / COS** (S3-compatible object storage), **WebDAV** (a NAS, Nextcloud and so on) and **PowerShell** (your own script, which can talk to any image host). S3 and WebDAV can use an account saved in **Settings → Cloud storage**: the same account serves picture upload and Send to phone, and its password or keys are kept encrypted on this PC, readable only by your Windows account.
 
 ### 5.2 S3 / R2 / OSS / COS
 
@@ -458,7 +458,7 @@ Read the document you are editing on your phone: on the PC choose **File → Exp
 
 - **Adding a phone**: **File → Export → Phone reading…** shows a QR code; scan it with the phone app. If the phone cannot scan it, choose **Cannot scan? Use a pairing code** and type the 8 letters on the phone. The QR code hides after about a minute and works once, for 10 minutes.
 - **Encryption**: documents are encrypted on the PC and pass through the Typeleaf relay, which only ever holds ciphertext and deletes it once every phone has it, after 15 days at most.
-- **Before the first send**: the relay is run by Typeleaf (a version of this app published in the Microsoft Store) and is free within its limits, but neither its availability nor its reliability is guaranteed; using your own WebDAV storage is planned. The first time, the app says so and connects only once you choose **Turn on**.
+- **Before the first send**: the relay is run by Typeleaf (a version of this app published in the Microsoft Store) and is free within its limits, but neither its availability nor its reliability is guaranteed; you can also send through your own WebDAV or S3 storage instead (no relay limits): in **Phone reading…**, under "Where documents go", click **Change…**. The first time, the app says so and connects only once you choose **Turn on**.
 - **Several versions on one PC** (Typedown and Typeleaf, or the installer's and the Store's): each has its own inbox and pairings, apart from the others; the same phone can add each, and lists them as different PCs.
 - **Turning it off**: **Settings → Export → Send to phone** off hides every entry (the menus, the tab and file menus, the status bar icon); nothing is sent to the relay then.
 - **Removing a phone**: choose **Remove** beside it in **Phone reading…**. The key then changes: a removed phone cannot read anything sent afterwards.

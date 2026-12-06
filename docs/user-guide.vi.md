@@ -264,7 +264,7 @@ Từ đó trở đi:
 - **Tệp → Tải lên ảnh cục bộ** tải lên cùng lúc mọi hình ảnh trên máy trong tài liệu hiện tại
 - Chuột phải vào hình ảnh → Ảnh → Tải ảnh lên chỉ tải lên hình đó
 
-Hiện có ba phương thức tải lên: **S3 / R2 / OSS / COS** (lưu trữ đối tượng tương thích S3), **WebDAV** (NAS, Nextcloud, v.v.) và **PowerShell** (tập lệnh của riêng bạn, có thể làm việc với bất kỳ dịch vụ lưu trữ ảnh nào). S3 và WebDAV có thể dùng tài khoản đã lưu trong **Cài đặt → Lưu trữ đám mây**: cùng một tài khoản dùng chung cho tải lên hình ảnh và Gửi sang điện thoại, và mật khẩu hay khóa của nó chỉ được giữ trong kho thông tin xác thực của Windows.
+Hiện có ba phương thức tải lên: **S3 / R2 / OSS / COS** (lưu trữ đối tượng tương thích S3), **WebDAV** (NAS, Nextcloud, v.v.) và **PowerShell** (tập lệnh của riêng bạn, có thể làm việc với bất kỳ dịch vụ lưu trữ ảnh nào). S3 và WebDAV có thể dùng tài khoản đã lưu trong **Cài đặt → Lưu trữ đám mây**: cùng một tài khoản dùng chung cho tải lên hình ảnh và Gửi sang điện thoại, và mật khẩu hay khóa của nó được mã hóa và lưu trên PC này, chỉ tài khoản Windows của bạn mới đọc được.
 
 ### 5.2 S3 / R2 / OSS / COS
 
@@ -458,7 +458,7 @@ Khi bạn **Chia sẻ lên HedgeDoc** một tài liệu có hình ảnh trên m�
 
 - **Thêm điện thoại**: **Tệp → Xuất → Đọc trên điện thoại…** hiện một mã QR; quét mã bằng ứng dụng điện thoại. Nếu điện thoại không quét được, chọn **Không quét được? Dùng mã ghép nối** và gõ 8 chữ cái trên điện thoại. Mã QR tự ẩn sau khoảng một phút và chỉ dùng được một lần, trong 10 phút.
 - **Mã hóa**: tài liệu được mã hóa trên máy tính và đi qua máy chủ chuyển tiếp của Typeleaf, nơi chỉ giữ bản mã và xóa nó ngay khi mọi điện thoại đã nhận, chậm nhất sau 15 ngày.
-- **Trước lần gửi đầu tiên**: máy chủ chuyển tiếp do Typeleaf (một phiên bản của ứng dụng này phát hành trên Microsoft Store) vận hành và miễn phí trong giới hạn của nó, nhưng không bảo đảm luôn sẵn sàng hay ổn định; việc dùng bộ lưu trữ WebDAV của riêng bạn đang được lên kế hoạch. Lần đầu tiên, ứng dụng sẽ nói rõ điều này và chỉ kết nối khi bạn chọn **Bật**.
+- **Trước lần gửi đầu tiên**: máy chủ chuyển tiếp do Typeleaf (một phiên bản của ứng dụng này phát hành trên Microsoft Store) vận hành và miễn phí trong giới hạn của nó, nhưng không bảo đảm luôn sẵn sàng hay ổn định; bạn cũng có thể gửi qua bộ lưu trữ WebDAV hoặc S3 của riêng mình (không bị giới hạn của máy chủ chuyển tiếp): trong **Đọc trên điện thoại…**, ở mục "Tài liệu được gửi tới đâu", bấm **Thay đổi…**. Lần đầu tiên, ứng dụng sẽ nói rõ điều này và chỉ kết nối khi bạn chọn **Bật**.
 - **Nhiều phiên bản trên một máy tính** (Typedown và Typeleaf, hoặc bản cài đặt và bản Store): mỗi phiên bản có hộp thư và các ghép nối riêng, tách biệt với nhau; cùng một điện thoại có thể thêm từng phiên bản, và liệt kê chúng như những máy tính khác nhau.
 - **Tắt tính năng**: tắt **Cài đặt → Xuất → Gửi sang điện thoại** sẽ ẩn mọi lối vào (các menu, menu của thẻ và của tệp, biểu tượng trên thanh trạng thái); khi đó không có gì được gửi tới máy chủ chuyển tiếp.
 - **Gỡ một điện thoại**: chọn **Gỡ bỏ** bên cạnh điện thoại đó trong **Đọc trên điện thoại…**. Khi đó khóa sẽ thay đổi: điện thoại đã gỡ không đọc được bất cứ thứ gì gửi sau đó.

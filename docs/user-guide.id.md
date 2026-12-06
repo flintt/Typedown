@@ -264,7 +264,7 @@ Sejak saat itu:
 - **File → Unggah gambar lokal** mengunggah semua gambar lokal di dokumen saat ini sekaligus
 - Klik kanan gambar → Gambar → Unggah Gambar mengunggah gambar itu saja
 
-Saat ini tersedia tiga metode unggah: **S3 / R2 / OSS / COS** (penyimpanan objek yang kompatibel dengan S3), **WebDAV** (NAS, Nextcloud, dan sebagainya), dan **PowerShell** (skrip Anda sendiri, yang dapat berkomunikasi dengan layanan hosting gambar apa pun). S3 dan WebDAV dapat memakai akun yang disimpan di **Pengaturan → Penyimpanan awan**: akun yang sama melayani unggah gambar dan Kirim ke ponsel, dan kata sandi atau kuncinya hanya disimpan di pengelola kredensial Windows.
+Saat ini tersedia tiga metode unggah: **S3 / R2 / OSS / COS** (penyimpanan objek yang kompatibel dengan S3), **WebDAV** (NAS, Nextcloud, dan sebagainya), dan **PowerShell** (skrip Anda sendiri, yang dapat berkomunikasi dengan layanan hosting gambar apa pun). S3 dan WebDAV dapat memakai akun yang disimpan di **Pengaturan → Penyimpanan awan**: akun yang sama melayani unggah gambar dan Kirim ke ponsel, dan kata sandi atau kuncinya disimpan terenkripsi di PC ini dan hanya dapat dibuka oleh akun Windows Anda.
 
 ### 5.2 S3 / R2 / OSS / COS
 
@@ -458,7 +458,7 @@ Baca dokumen yang sedang Anda sunting di ponsel: di PC pilih **File → Ekspor �
 
 - **Menambahkan ponsel**: **File → Ekspor → Membaca di ponsel…** menampilkan kode QR; pindai dengan aplikasi ponsel. Jika ponsel tidak bisa memindainya, pilih **Tidak bisa memindai? Gunakan kode pemasangan** dan ketik 8 huruf itu di ponsel. Kode QR disembunyikan setelah sekitar satu menit dan hanya berlaku sekali, selama 10 menit.
 - **Enkripsi**: dokumen dienkripsi di PC dan melewati relay Typeleaf, yang hanya pernah menyimpan teks terenkripsi dan menghapusnya setelah semua ponsel menerimanya, paling lama setelah 15 hari.
-- **Sebelum pengiriman pertama**: relay dijalankan oleh Typeleaf (versi aplikasi ini yang diterbitkan di Microsoft Store) dan gratis dalam batas-batasnya, tetapi ketersediaan maupun keandalannya tidak dijamin; penggunaan penyimpanan WebDAV Anda sendiri sedang direncanakan. Pertama kali, aplikasi memberitahukan hal ini dan baru terhubung setelah Anda memilih **Aktifkan**.
+- **Sebelum pengiriman pertama**: relay dijalankan oleh Typeleaf (versi aplikasi ini yang diterbitkan di Microsoft Store) dan gratis dalam batas-batasnya, tetapi ketersediaan maupun keandalannya tidak dijamin; Anda juga dapat mengirim melalui penyimpanan WebDAV atau S3 Anda sendiri (tanpa batas relay): di **Membaca di ponsel…**, pada "Ke mana dokumen dikirim", klik **Ubah…**. Pertama kali, aplikasi memberitahukan hal ini dan baru terhubung setelah Anda memilih **Aktifkan**.
 - **Beberapa versi di satu PC** (Typedown dan Typeleaf, atau versi penginstal dan versi Store): masing-masing memiliki kotak masuk dan pemasangannya sendiri, terpisah dari yang lain; ponsel yang sama dapat menambahkan masing-masing, dan mencantumkannya sebagai PC yang berbeda.
 - **Mematikan**: menonaktifkan **Pengaturan → Ekspor → Kirim ke ponsel** menyembunyikan semua jalan masuknya (menu, menu tab dan file, ikon bilah status); tidak ada yang dikirim ke relay.
 - **Menghapus ponsel**: pilih **Hapus** di samping ponsel itu di **Membaca di ponsel…**. Kunci kemudian berganti: ponsel yang dihapus tidak bisa membaca apa pun yang dikirim setelahnya.

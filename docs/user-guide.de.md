@@ -264,7 +264,7 @@ Von da an gilt:
 - **Datei → Lokale Bilder hochladen** lädt alle lokalen Bilder im aktuellen Dokument auf einmal hoch
 - Rechtsklick auf ein Bild → Bild → Bild hochladen lädt nur dieses eine hoch
 
-Derzeit gibt es drei Upload-Methoden: **S3 / R2 / OSS / COS** (S3-kompatibler Objektspeicher), **WebDAV** (ein NAS, Nextcloud usw.) und **PowerShell** (ein eigenes Skript, das mit jedem Bildhoster sprechen kann). S3 und WebDAV können ein unter **Einstellungen → Cloudspeicher** gespeichertes Konto verwenden: Dasselbe Konto dient für den Bild-Upload und für „An Handy senden“, und sein Kennwort bzw. seine Schlüssel liegen nur in der Windows-Anmeldeinformationsverwaltung.
+Derzeit gibt es drei Upload-Methoden: **S3 / R2 / OSS / COS** (S3-kompatibler Objektspeicher), **WebDAV** (ein NAS, Nextcloud usw.) und **PowerShell** (ein eigenes Skript, das mit jedem Bildhoster sprechen kann). S3 und WebDAV können ein unter **Einstellungen → Cloudspeicher** gespeichertes Konto verwenden: Dasselbe Konto dient für den Bild-Upload und für „An Handy senden“, und sein Kennwort bzw. seine Schlüssel werden verschlüsselt auf diesem PC gespeichert und sind nur mit Ihrem Windows-Konto lesbar.
 
 ### 5.2 S3 / R2 / OSS / COS
 
@@ -458,7 +458,7 @@ Lesen Sie das Dokument, das Sie gerade bearbeiten, auf dem Handy: Wählen Sie am
 
 - **Ein Handy hinzufügen**: **Datei → Exportieren → Auf dem Handy lesen…** zeigt einen QR-Code; scannen Sie ihn mit der Handy-App. Kann das Handy ihn nicht scannen, wählen Sie **Kein Scannen möglich? Kopplungscode verwenden** und tippen Sie die 8 Buchstaben auf dem Handy ein. Der QR-Code wird nach etwa einer Minute ausgeblendet und gilt einmal, für 10 Minuten.
 - **Verschlüsselung**: Dokumente werden auf dem PC verschlüsselt und laufen über das Typeleaf-Relay, das immer nur Geheimtext speichert und ihn löscht, sobald alle Handys ihn haben, spätestens nach 15 Tagen.
-- **Vor dem ersten Senden**: Das Relay wird von Typeleaf betrieben (einer im Microsoft Store veröffentlichten Version dieser App) und ist im Rahmen seiner Kontingente kostenlos, aber weder Verfügbarkeit noch Zuverlässigkeit sind garantiert; die Nutzung eines eigenen WebDAV-Speichers ist geplant. Beim ersten Mal weist die App darauf hin und verbindet sich erst, wenn Sie **Einschalten** wählen.
+- **Vor dem ersten Senden**: Das Relay wird von Typeleaf betrieben (einer im Microsoft Store veröffentlichten Version dieser App) und ist im Rahmen seiner Kontingente kostenlos, aber weder Verfügbarkeit noch Zuverlässigkeit sind garantiert; Sie können stattdessen auch über Ihren eigenen WebDAV- oder S3-Speicher senden (ohne Kontingente des Relays): in **Auf dem Handy lesen…** unter „Wohin Dokumente gehen“ auf **Ändern…** klicken. Beim ersten Mal weist die App darauf hin und verbindet sich erst, wenn Sie **Einschalten** wählen.
 - **Mehrere Versionen auf einem PC** (Typedown und Typeleaf oder die Installations- und die Store-Version): Jede hat ihr eigenes Postfach und ihre eigenen Kopplungen, getrennt von den anderen; dasselbe Handy kann jede hinzufügen und führt sie als verschiedene PCs.
 - **Ausschalten**: Ist **Einstellungen → Exportieren → An Handy senden** aus, sind alle Einträge ausgeblendet (die Menüs, die Tab- und Dateimenüs, das Symbol in der Statusleiste); dann wird nichts an das Relay gesendet.
 - **Ein Handy entfernen**: Wählen Sie in **Auf dem Handy lesen…** daneben **Entfernen**. Der Schlüssel wechselt dann: Ein entferntes Handy kann nichts mehr lesen, was danach gesendet wird.

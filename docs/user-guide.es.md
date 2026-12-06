@@ -264,7 +264,7 @@ A partir de entonces:
 - **Archivo → Subir imágenes locales** sube de una vez todas las imágenes locales del documento actual
 - Clic derecho en una imagen → Imagen → Subir imagen sube solo esa
 
-Hay tres métodos de subida disponibles: **S3 / R2 / OSS / COS** (almacenamiento de objetos compatible con S3), **WebDAV** (un NAS, Nextcloud, etc.) y **PowerShell** (tu propio script, que puede comunicarse con cualquier servicio de alojamiento de imágenes). S3 y WebDAV pueden usar una cuenta guardada en **Configuración → Almacenamiento en la nube**: la misma cuenta sirve para subir imágenes y para Enviar al teléfono, y su contraseña o sus claves se guardan solo en el almacén de credenciales de Windows.
+Hay tres métodos de subida disponibles: **S3 / R2 / OSS / COS** (almacenamiento de objetos compatible con S3), **WebDAV** (un NAS, Nextcloud, etc.) y **PowerShell** (tu propio script, que puede comunicarse con cualquier servicio de alojamiento de imágenes). S3 y WebDAV pueden usar una cuenta guardada en **Configuración → Almacenamiento en la nube**: la misma cuenta sirve para subir imágenes y para Enviar al teléfono, y su contraseña o sus claves se guardan cifradas en este PC y solo tu cuenta de Windows puede leerlas.
 
 ### 5.2 S3 / R2 / OSS / COS
 
@@ -458,7 +458,7 @@ Lee en tu teléfono el documento que estás editando: en el PC elige **Archivo �
 
 - **Agregar un teléfono**: **Archivo → Exportar → Lectura en el teléfono…** muestra un código QR; escanéalo con la aplicación del teléfono. Si el teléfono no puede escanearlo, elige **¿No puedes escanear? Usa un código de vinculación** y escribe las 8 letras en el teléfono. El código QR se oculta al cabo de un minuto más o menos y funciona una sola vez, durante 10 minutos.
 - **Cifrado**: los documentos se cifran en el PC y pasan por el servidor de retransmisión de Typeleaf, que solo guarda texto cifrado y lo elimina en cuanto todos los teléfonos lo tienen, como mucho al cabo de 15 días.
-- **Antes del primer envío**: el servidor de retransmisión lo gestiona Typeleaf (una versión de esta aplicación publicada en Microsoft Store) y es gratuito dentro de sus límites, pero no se garantiza ni su disponibilidad ni su fiabilidad; está previsto poder usar tu propio almacenamiento WebDAV. La primera vez, la aplicación te lo indica y solo se conecta cuando eliges **Activar**.
+- **Antes del primer envío**: el servidor de retransmisión lo gestiona Typeleaf (una versión de esta aplicación publicada en Microsoft Store) y es gratuito dentro de sus límites, pero no se garantiza ni su disponibilidad ni su fiabilidad; también puedes enviar a través de tu propio almacenamiento WebDAV o S3 (sin los límites del servidor de retransmisión): en **Lectura en el teléfono…**, en «Adónde van los documentos», haz clic en **Cambiar…**. La primera vez, la aplicación te lo indica y solo se conecta cuando eliges **Activar**.
 - **Varias versiones en un mismo PC** (Typedown y Typeleaf, o la del instalador y la de la Store): cada una tiene su propio buzón y sus propias vinculaciones, independientes de las demás; el mismo teléfono puede añadir cada una y las muestra como PC distintos.
 - **Desactivarlo**: desactivar **Configuración → Exportar → Enviar al teléfono** oculta todos los accesos (los menús, los menús de pestaña y de archivo, el icono de la barra de estado); entonces no se envía nada al servidor de retransmisión.
 - **Quitar un teléfono**: elige **Quitar** junto a él en **Lectura en el teléfono…**. La clave cambia entonces: un teléfono quitado no puede leer nada de lo que se envíe después.

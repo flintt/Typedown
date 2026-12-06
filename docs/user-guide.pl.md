@@ -264,7 +264,7 @@ Od tej pory:
 - **Plik → Prześlij obrazy lokalne** przesyła naraz wszystkie lokalne obrazy w bieżącym dokumencie
 - Prawy przycisk na obrazie → Obraz → Prześlij obraz przesyła tylko ten jeden
 
-Obecnie dostępne są trzy metody przesyłania: **S3 / R2 / OSS / COS** (magazyn obiektowy zgodny z S3), **WebDAV** (NAS, Nextcloud itp.) i **PowerShell** (własny skrypt, który może współpracować z dowolnym hostingiem obrazów). S3 i WebDAV mogą korzystać z konta zapisanego w **Ustawienia → Magazyn w chmurze**: to samo konto służy do przesyłania obrazów i do funkcji Wyślij na telefon, a jego hasło lub klucze są przechowywane wyłącznie w Menedżerze poświadczeń Windows.
+Obecnie dostępne są trzy metody przesyłania: **S3 / R2 / OSS / COS** (magazyn obiektowy zgodny z S3), **WebDAV** (NAS, Nextcloud itp.) i **PowerShell** (własny skrypt, który może współpracować z dowolnym hostingiem obrazów). S3 i WebDAV mogą korzystać z konta zapisanego w **Ustawienia → Magazyn w chmurze**: to samo konto służy do przesyłania obrazów i do funkcji Wyślij na telefon, a jego hasło lub klucze są przechowywane w postaci zaszyfrowanej na tym komputerze i może je odczytać tylko Twoje konto Windows.
 
 ### 5.2 S3 / R2 / OSS / COS
 
@@ -458,7 +458,7 @@ Czytaj edytowany dokument na telefonie: na komputerze wybierz **Plik → Eksport
 
 - **Dodawanie telefonu**: **Plik → Eksportuj → Czytanie na telefonie…** pokazuje kod QR; zeskanuj go aplikacją na telefonie. Jeśli telefon nie może go zeskanować, wybierz **Nie możesz zeskanować? Użyj kodu parowania** i wpisz na telefonie 8 liter. Kod QR chowa się po mniej więcej minucie i działa jeden raz, przez 10 minut.
 - **Szyfrowanie**: dokumenty są szyfrowane na komputerze i przechodzą przez przekaźnik Typeleaf, który przechowuje wyłącznie zaszyfrowane dane i usuwa je, gdy tylko odbiorą je wszystkie telefony, najpóźniej po 15 dniach.
-- **Przed pierwszym wysłaniem**: przekaźnik prowadzi Typeleaf (wersja tej aplikacji opublikowana w Microsoft Store) i w ramach limitów jest bezpłatny, ale ani jego dostępność, ani niezawodność nie są gwarantowane; planowana jest możliwość użycia własnego magazynu WebDAV. Za pierwszym razem aplikacja o tym informuje i łączy się dopiero po wybraniu **Włącz**.
+- **Przed pierwszym wysłaniem**: przekaźnik prowadzi Typeleaf (wersja tej aplikacji opublikowana w Microsoft Store) i w ramach limitów jest bezpłatny, ale ani jego dostępność, ani niezawodność nie są gwarantowane; możesz też wysyłać przez własny magazyn WebDAV lub S3 (bez limitów przekaźnika): w oknie **Czytanie na telefonie…** w sekcji „Dokąd trafiają dokumenty” kliknij **Zmień…**. Za pierwszym razem aplikacja o tym informuje i łączy się dopiero po wybraniu **Włącz**.
 - **Kilka wersji na jednym komputerze** (Typedown i Typeleaf albo wersja z instalatora i ze Store): każda ma własną skrzynkę i własne parowania, niezależne od pozostałych; ten sam telefon może dodać każdą z nich i wyświetla je jako różne komputery.
 - **Wyłączanie**: wyłączenie **Ustawienia → Eksport → Wyślij na telefon** ukrywa wszystkie wejścia (menu, menu karty i pliku, ikonę na pasku stanu); nic nie jest wtedy wysyłane do przekaźnika.
 - **Usuwanie telefonu**: wybierz **Usuń** obok niego w oknie **Czytanie na telefonie…**. Klucz się wtedy zmienia: usunięty telefon nie odczyta niczego, co zostanie wysłane później.

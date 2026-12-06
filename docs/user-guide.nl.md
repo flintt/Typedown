@@ -264,7 +264,7 @@ Vanaf dan:
 - **Bestand → Lokale afbeeldingen uploaden** uploadt alle lokale afbeeldingen in het huidige document in één keer
 - Rechtermuisknop op een afbeelding → Afbeelding → Afbeelding uploaden uploadt alleen die ene
 
-Er zijn nu drie uploadmethoden: **S3 / R2 / OSS / COS** (S3-compatibele objectopslag), **WebDAV** (een NAS, Nextcloud enzovoort) en **PowerShell** (je eigen script, dat met elke afbeeldingshost kan praten). S3 en WebDAV kunnen een account gebruiken dat is opgeslagen in **Instellingen → Cloudopslag**: hetzelfde account dient dan voor het uploaden van afbeeldingen en voor Naar telefoon sturen, en het wachtwoord of de sleutels ervan worden alleen in de referentiekluis van Windows bewaard.
+Er zijn nu drie uploadmethoden: **S3 / R2 / OSS / COS** (S3-compatibele objectopslag), **WebDAV** (een NAS, Nextcloud enzovoort) en **PowerShell** (je eigen script, dat met elke afbeeldingshost kan praten). S3 en WebDAV kunnen een account gebruiken dat is opgeslagen in **Instellingen → Cloudopslag**: hetzelfde account dient dan voor het uploaden van afbeeldingen en voor Naar telefoon sturen, en het wachtwoord of de sleutels ervan worden versleuteld op deze pc bewaard en zijn alleen met je Windows-account te lezen.
 
 ### 5.2 S3 / R2 / OSS / COS
 
@@ -458,7 +458,7 @@ Lees het document dat je bewerkt op je telefoon: kies op de pc **Bestand → Exp
 
 - **Een telefoon toevoegen**: **Bestand → Exporteren → Lezen op telefoon…** toont een QR-code; scan die met de telefoonapp. Kan de telefoon hem niet scannen, kies dan **Kun je niet scannen? Gebruik een koppelcode** en typ de 8 letters op de telefoon. De QR-code verdwijnt na ongeveer een minuut en werkt één keer, 10 minuten lang.
 - **Versleuteling**: documenten worden op de pc versleuteld en gaan via de Typeleaf-relay, die altijd alleen versleutelde gegevens bewaart en ze verwijdert zodra elke telefoon ze heeft, uiterlijk na 15 dagen.
-- **Voor de eerste keer versturen**: de relay wordt beheerd door Typeleaf (een versie van deze app die in de Microsoft Store is uitgebracht) en is gratis binnen zijn limieten, maar beschikbaarheid en betrouwbaarheid worden niet gegarandeerd; het gebruik van je eigen WebDAV-opslag is gepland. De eerste keer meldt de app dat en maakt hij pas verbinding als je **Inschakelen** kiest.
+- **Voor de eerste keer versturen**: de relay wordt beheerd door Typeleaf (een versie van deze app die in de Microsoft Store is uitgebracht) en is gratis binnen zijn limieten, maar beschikbaarheid en betrouwbaarheid worden niet gegarandeerd; je kunt ook via je eigen WebDAV- of S3-opslag versturen (zonder de limieten van de relay): klik in **Lezen op telefoon…** bij ‘Waar documenten heen gaan’ op **Wijzigen…**. De eerste keer meldt de app dat en maakt hij pas verbinding als je **Inschakelen** kiest.
 - **Meerdere versies op één pc** (Typedown en Typeleaf, of die van het installatieprogramma en die van de Store): elke versie heeft haar eigen inbox en koppelingen, los van de andere; dezelfde telefoon kan elke versie toevoegen en toont ze als verschillende pc's.
 - **Uitzetten**: zet je **Instellingen → Exporteren → Naar telefoon sturen** uit, dan verdwijnt elke ingang (de menu's, het tabblad- en bestandsmenu, het pictogram in de statusbalk); er wordt dan niets naar de relay gestuurd.
 - **Een telefoon verwijderen**: kies **Verwijderen** ernaast in **Lezen op telefoon…**. De sleutel verandert dan: een verwijderde telefoon kan niets lezen wat daarna wordt verstuurd.

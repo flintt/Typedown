@@ -264,7 +264,7 @@ Bundan sonra:
 - **Dosya → Yerel resimleri yükle**, geçerli belgedeki tüm yerel resimleri bir kerede yükler
 - Bir resme sağ tıklayın → Resim → Resim yükle yalnızca o resmi yükler
 
-Şu anda üç yükleme yöntemi vardır: **S3 / R2 / OSS / COS** (S3 uyumlu nesne depolama), **WebDAV** (bir NAS, Nextcloud vb.) ve **PowerShell** (herhangi bir resim barındırma hizmetiyle konuşabilen kendi betiğiniz). S3 ve WebDAV, **Ayarlar → Bulut depolama** içinde kayıtlı bir hesabı kullanabilir: aynı hesap hem resim yüklemeye hem de Telefona gönder özelliğine hizmet eder; parolası ya da anahtarları yalnızca Windows'un kimlik bilgisi kasasında tutulur.
+Şu anda üç yükleme yöntemi vardır: **S3 / R2 / OSS / COS** (S3 uyumlu nesne depolama), **WebDAV** (bir NAS, Nextcloud vb.) ve **PowerShell** (herhangi bir resim barındırma hizmetiyle konuşabilen kendi betiğiniz). S3 ve WebDAV, **Ayarlar → Bulut depolama** içinde kayıtlı bir hesabı kullanabilir: aynı hesap hem resim yüklemeye hem de Telefona gönder özelliğine hizmet eder; parolası ya da anahtarları bu bilgisayarda şifrelenmiş olarak tutulur ve yalnızca Windows hesabınız tarafından okunabilir.
 
 ### 5.2 S3 / R2 / OSS / COS
 
@@ -458,7 +458,7 @@ Düzenlediğiniz belgeyi telefonunuzda okuyun: bilgisayarda **Dosya → Dışa a
 
 - **Telefon ekleme**: **Dosya → Dışa aktar → Telefonda okuma…** bir QR kodu gösterir; kodu telefon uygulamasıyla tarayın. Telefon kodu tarayamıyorsa **Tarayamıyor musunuz? Eşleştirme kodu kullanın** seçeneğini seçin ve 8 harfi telefona yazın. QR kodu yaklaşık bir dakika sonra gizlenir ve 10 dakika içinde yalnızca bir kez kullanılabilir.
 - **Şifreleme**: belgeler bilgisayarda şifrelenir ve Typeleaf aktarıcısından geçer; aktarıcı yalnızca şifreli metni tutar ve her telefon onu aldığında, en geç 15 gün sonra siler.
-- **İlk gönderimden önce**: aktarıcıyı Typeleaf (bu uygulamanın Microsoft Store'da yayımlanan bir sürümü) işletir ve sınırları içinde ücretsizdir, ancak ne erişilebilirliği ne de güvenilirliği garanti edilir; kendi WebDAV depolamanızın kullanılması planlanmaktadır. Uygulama ilk seferde bunu söyler ve ancak **Aç** seçeneğini seçtiğinizde bağlanır.
+- **İlk gönderimden önce**: aktarıcıyı Typeleaf (bu uygulamanın Microsoft Store'da yayımlanan bir sürümü) işletir ve sınırları içinde ücretsizdir, ancak ne erişilebilirliği ne de güvenilirliği garanti edilir; bunun yerine kendi WebDAV veya S3 depolamanız üzerinden de gönderebilirsiniz (aktarıcı sınırları olmadan): **Telefonda okuma…** penceresinde "Belgeler nereye gider" altında **Değiştir…** düğmesine tıklayın. Uygulama ilk seferde bunu söyler ve ancak **Aç** seçeneğini seçtiğinizde bağlanır.
 - **Bir bilgisayarda birkaç sürüm** (Typedown ve Typeleaf ya da yükleyici sürümü ve Store sürümü): her birinin, diğerlerinden ayrı, kendi gelen kutusu ve eşleştirmeleri vardır; aynı telefon her birini ekleyebilir ve onları farklı bilgisayarlar olarak listeler.
 - **Kapatma**: **Ayarlar → Dışa aktarma → Telefona gönder** kapatıldığında tüm girişler (menüler, sekme ve dosya menüleri, durum çubuğu simgesi) gizlenir; o zaman aktarıcıya hiçbir şey gönderilmez.
 - **Bir telefonu kaldırma**: **Telefonda okuma…** içinde telefonun yanındaki **Kaldır** seçeneğini seçin. Anahtar bunun üzerine değişir: kaldırılan bir telefon bundan sonra gönderilen hiçbir şeyi okuyamaz.
