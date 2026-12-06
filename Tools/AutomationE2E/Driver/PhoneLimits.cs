@@ -116,7 +116,8 @@ internal static partial class Program
             var language = (string?)(await c.Call("test.settings.get", new { windowId, name = "Language" }))["value"];
             try
             {
-                foreach (var (tag, until, culture) in new[] { ("de", "01.06.2030", "de-DE"), ("zh-Hans", "2030/6/1", "zh-CN"), ("ja", "2030/06/01", "ja-JP") })
+                // The driver runs without culture data (invariant globalization): each language's short date as a pattern.
+                foreach (var (tag, until, pattern) in new[] { ("de", "01.06.2030", "dd.MM.yyyy"), ("zh-Hans", "2030/6/1", "yyyy/M/d"), ("ja", "2030/06/01", "yyyy/MM/dd") })
                 {
                     await c.Call("test.window.navigate", new { windowId, route = "Settings" });
                     await Task.Delay(1500);
@@ -125,7 +126,7 @@ internal static partial class Program
                     await c.Call("test.window.navigate", new { windowId, route = "Main" });
                     await Task.Delay(2000);
                     var said = await Allowance();
-                    var today = DateTime.Now.ToString("d", System.Globalization.CultureInfo.GetCultureInfo(culture));
+                    var today = DateTime.Now.ToString(pattern, System.Globalization.CultureInfo.InvariantCulture);
                     var row = "";
                     await Eventually(() => Task.FromResult((row = FindIn(window, "PhoneRow-" + phone)?.Current.Name ?? "").Length > 0), 10000, 200);
                     notes.Add($"{tag}: the allowance \"{said}\", the phone's row \"{row}\"");
