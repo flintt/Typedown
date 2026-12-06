@@ -39,6 +39,42 @@
   ],
   "Add": [
    "Voeg"
+  ],
+  "AppName": [
+   "Aftik"
+  ],
+  "Mermaid": [
+   "Meermin"
+  ],
+  "Ok": [
+   "OUKEI"
+  ],
+  "Don'tSave": [
+   "Moenie spaar nie"
+  ],
+  "Application": [
+   "Aansoek"
+  ],
+  "General.Application": [
+   "Aansoek"
+  ],
+  "About.AboutApp": [
+   "Oor aansoek"
+  ],
+  "General.StartupAction.Description": [
+   "Aksie wanneer die aansoek begin"
+  ],
+  "UnorderedList": [
+   "Koeëls"
+  ],
+  "UploadConfig.Title": [
+   "Laai instellings op"
+  ],
+  "Highlight": [
+   "Beklemtoon"
+  ],
+  "ExportSettings": [
+   "Uitvoer instellings"
   ]
  },
  "am": {
@@ -77,6 +113,150 @@
   ],
   "Strong": [
    "ደፋር"
+  ],
+  "SaveAs": [
+   "አስቀምጥ"
+  ],
+  "Don'tSave": [
+   "አትቆጥብ"
+  ],
+  "DeleteTable": [
+   "ጠረጴዛውን አጥፉ"
+  ],
+  "Redo": [
+   "ሬዶ"
+  ],
+  "PasteAsPlainText": [
+   "እንደ ተራ ጽሑፍ ማጥመቂያ"
+  ],
+  "Rename": [
+   "የስም ስም"
+  ],
+  "Add": [
+   "ጨምረህ ጨምር"
+  ],
+  "Clear": [
+   "ግልጽ"
+  ],
+  "Import": [
+   "አስገባ"
+  ],
+  "View": [
+   "ይመልከቱ"
+  ],
+  "UploadImage": [
+   "የውሂብ"
+  ],
+  "ImageUpload.Title": [
+   "የአውደ-ምስሎችን"
+  ],
+  "UploadConfig.Title": [
+   "የአውርድ ምርጫዎች"
+  ],
+  "ImageUploadSettings": [
+   "የምስል አውርድ ምርጫዎች"
+  ],
+  "Image.InsertActions.Upload": [
+   "ምስልን አውርድ"
+  ],
+  "ImageUpload.TestUpload": [
+   "የሙከራ አውደ-ምርመራ"
+  ],
+  "UploadFailedTitle": [
+   "አውርድ አልተሳካም"
+  ],
+  "UploadSuccessfulTitle": [
+   "በተሳካ ሁኔታ አውርድ"
+  ],
+  "ImageUpload.AddConfig.Title": [
+   "የአውርድ ቅንብር ጨምር"
+  ],
+  "Update": [
+   "አሻሽል"
+  ],
+  "Underline": [
+   "አበይት"
+  ],
+  "Strikethrough": [
+   "በአደጋ ጊዜ"
+  ],
+  "Highlight": [
+   "ጎላ ያሉ ነጥቦች"
+  ],
+  "Heading": [
+   "ርዕሰ አንቀጽ"
+  ],
+  "OrderedList": [
+   "የታዘዘ ዝርዝር"
+  ],
+  "UnorderedList": [
+   "ጥይት"
+  ],
+  "Mermaid": [
+   "መርመር"
+  ],
+  "Theme": [
+   "ጭብጥ"
+  ],
+  "View.AppTheme.Title": [
+   "የመተግበሪያ ጭብጥ"
+  ],
+  "View.AppTheme.Description": [
+   "የትኛውን የመተግበሪያ ጭብጥ ይምረጡ"
+  ],
+  "Light": [
+   "ብርሃን"
+  ],
+  "View.AppTheme.Light": [
+   "ብርሃን"
+  ],
+  "Default": [
+   "በቅድሚያ"
+  ],
+  "Custom": [
+   "ልማድ"
+  ],
+  "General.Custom": [
+   "ልማድ"
+  ],
+  "ShortcutKey": [
+   "አቋራጭ መንገድ"
+  ],
+  "General.ShortcutKeys.Title": [
+   "አቋራጭ መንገድ"
+  ],
+  "Shortcut.Title": [
+   "አቋራጭ መንገድ"
+  ],
+  "CustomShortcutKeys": [
+   "የተለመዱ አቋራጭ አቋራጭ"
+  ],
+  "General.ShortcutKeys.Description": [
+   "የተለመዱ አቋራጭ መንገድ"
+  ],
+  "Enable": [
+   "አስቻለው"
+  ],
+  "General": [
+   "ጄኔራል"
+  ],
+  "General.Title": [
+   "ጄኔራል"
+  ],
+  "Editor": [
+   "አዘጋጅ"
+  ],
+  "Editor.Title": [
+   "አዘጋጅ"
+  ],
+  "YAMLFrontMatter": [
+   "ያምል ፊት ለፊት ጉዳይ"
+  ],
+  "AppName": [
+   "ታይፕዳውን (typedown)"
+  ],
+  "FootnoteNotFound": [
+   "የግርጌ ማስታወሻ ምልክት አልተገኘም [{መለያ]]"
   ]
  },
  "ar": {
@@ -103,6 +283,9 @@
   ],
   "Strikethrough": [
    "خط النص السطري"
+  ],
+  "Theme": [
+   "الموضوع"
   ]
  },
  "as": {
@@ -114,6 +297,42 @@
   ],
   "SaveAs": [
    "সংৰক্ষণ কৰক"
+  ],
+  "Window": [
+   "খিৰিকী"
+  ],
+  "View.Window": [
+   "খিৰিকী"
+  ],
+  "Paste": [
+   "লুথুৰী"
+  ],
+  "Cancel": [
+   "বাতিল কৰা"
+  ],
+  "OrderedList": [
+   "অৰ্ডাৰ কৰা তালিকা"
+  ],
+  "About.AboutApp": [
+   "প্ৰয়োগৰ বিষয়ে"
+  ],
+  "Dark": [
+   "আন্ধাৰ"
+  ],
+  "View.AppTheme.Dark": [
+   "আন্ধাৰ"
+  ],
+  "FootnoteNotFound": [
+   "ফুটনোট মাৰ্কাৰ পোৱা নগ'ল [^{চিনাক্তকৰ্তা}]:"
+  ],
+  "Mermaid": [
+   "মাৰ্মেইড"
+  ],
+  "AppName": [
+   "টাইপডাউন"
+  ],
+  "About.Introduction": [
+   "এজন ৱাইএছআইৱাইজি মাৰ্কডাউন সম্পাদক"
   ]
  },
  "bg": {
@@ -224,6 +443,33 @@
   ],
   "Add": [
    "Добавям"
+  ],
+  "Export.Title": [
+   "Износ"
+  ],
+  "OrderedList": [
+   "Поръчан списък"
+  ],
+  "UnorderedList": [
+   "Куршуми"
+  ],
+  "Custom": [
+   "Обичай"
+  ],
+  "General.Custom": [
+   "Обичай"
+  ],
+  "View.AppTheme.Light": [
+   "Светлина"
+  ],
+  "Mermaid": [
+   "Русалка"
+  ],
+  "CopyAsMarkdown": [
+   "Копирай като коректура"
+  ],
+  "AppName": [
+   "Типдаун"
   ]
  },
  "bn": {
@@ -247,6 +493,57 @@
   ],
   "OpenRecent": [
    "উন্মুক্ত সাম্প্রতিক"
+  ],
+  "View": [
+   "দর্শন"
+  ],
+  "Cut": [
+   "ছেদন"
+  ],
+  "Paste": [
+   "লেপন"
+  ],
+  "Clear": [
+   "অবলোপ"
+  ],
+  "Duplicate": [
+   "অনুরূপ"
+  ],
+  "Update": [
+   "আধুনিকীকরণ"
+  ],
+  "Zoom": [
+   "দৃশ্যমান"
+  ],
+  "Feedback": [
+   "প্রতিপ্রদান"
+  ],
+  "Outline": [
+   "প্রান্তরেখা"
+  ],
+  "View.AppTheme.Dark": [
+   "অদৃশ্য"
+  ],
+  "Image.Title": [
+   "প্রতিচ্ছবি"
+  ],
+  "Export.Types.Image": [
+   "প্রতিচ্ছবি"
+  ],
+  "View.Title": [
+   "উপস্থিতি"
+  ],
+  "OrderedList": [
+   "অর্ডার করা তালিকা"
+  ],
+  "Mermaid": [
+   "মারমেইড"
+  ],
+  "AppName": [
+   "টাইপডাউন"
+  ],
+  "FootnoteNotFound": [
+   "ফুটনোট মার্কার পাওয়া যায়নি [^{সনাক্তকারী}]:"
   ]
  },
  "bs": {
@@ -354,6 +651,33 @@
   ],
   "Characters": [
    "Karaktera"
+  ],
+  "UploadConfig.Title": [
+   "Uploaduj postavke"
+  ],
+  "UnorderedList": [
+   "Meci"
+  ],
+  "Mermaid": [
+   "Sirena"
+  ],
+  "AppName": [
+   "Tipkanje"
+  ],
+  "View.AppTheme.Light": [
+   "Svjetlo"
+  ],
+  "View.AppTheme.Dark": [
+   "Mračan"
+  ],
+  "Custom": [
+   "Običaj"
+  ],
+  "General.Custom": [
+   "Običaj"
+  ],
+  "Don'tSave": [
+   "Nemoj da spašavaš."
   ]
  },
  "ca": {
@@ -470,6 +794,42 @@
   ],
   "Create": [
    "Crear"
+  ],
+  "Mermaid": [
+   "Sirena"
+  ],
+  "OpenFolder": [
+   "Carpeta Oberta"
+  ],
+  "Emphasis": [
+   "Itàlic"
+  ],
+  "UnorderedList": [
+   "Bales"
+  ],
+  "View.AppTheme.Light": [
+   "Llum"
+  ],
+  "Default": [
+   "Omissió"
+  ],
+  "Custom": [
+   "Costum"
+  ],
+  "General.Custom": [
+   "Costum"
+  ],
+  "Don'tSave": [
+   "No estalviïs"
+  ],
+  "General.AutoSave.Title": [
+   "Estalvi automàtic"
+  ],
+  "NoImageUploadConfiguration": [
+   "Configuració sense càrrega d'imatges"
+  ],
+  "FootnoteNotFound": [
+   "No s'ha trobat un marcador de notes a peu de pàgina [^{identificador}]:"
   ]
  },
  "cs": {
@@ -556,6 +916,33 @@
   ],
   "Duplicate": [
    "Duplikát"
+  ],
+  "Export.Title": [
+   "Vývoz"
+  ],
+  "UnorderedList": [
+   "Kulky"
+  ],
+  "Image.Title": [
+   "Obraz"
+  ],
+  "Mermaid": [
+   "Mořská panna"
+  ],
+  "AppName": [
+   "Typizace"
+  ],
+  "View.AppTheme.Light": [
+   "Světlo"
+  ],
+  "Custom": [
+   "Zvyk"
+  ],
+  "General.Custom": [
+   "Zvyk"
+  ],
+  "FootnoteNotFound": [
+   "Značka poznámky pod čarou nebyla nalezena [^{identifikátor}]:"
   ]
  },
  "cy": {
@@ -615,6 +1002,39 @@
   ],
   "Outline": [
    "Amlinellu"
+  ],
+  "Mermaid": [
+   "Môr-forwyn"
+  ],
+  "Ok": [
+   "OCÊ"
+  ],
+  "OrderedList": [
+   "Rhestr Archebedig"
+  ],
+  "ShortcutKey": [
+   "Hwylus"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Hwylus"
+  ],
+  "Shortcut.Title": [
+   "Hwylus"
+  ],
+  "CustomShortcutKeys": [
+   "Bysellau Byr Arferol"
+  ],
+  "Custom": [
+   "Arfer"
+  ],
+  "General.Custom": [
+   "Arfer"
+  ],
+  "About.AboutApp": [
+   "Ynglŷn â Application"
+  ],
+  "OpenFolder": [
+   "Ffolder agored"
   ]
  },
  "da": {
@@ -740,6 +1160,39 @@
   ],
   "Import": [
    "Import"
+  ],
+  "AppName": [
+   "Indtastning"
+  ],
+  "Mermaid": [
+   "Havfrue"
+  ],
+  "Custom": [
+   "Sædvane"
+  ],
+  "General.Custom": [
+   "Sædvane"
+  ],
+  "UnorderedList": [
+   "Kugler"
+  ],
+  "Application": [
+   "Ansøgning"
+  ],
+  "General.Application": [
+   "Ansøgning"
+  ],
+  "About.AboutApp": [
+   "Om ansøgning"
+  ],
+  "General.Language.Description": [
+   "Sprog for ansøgning"
+  ],
+  "Enable": [
+   "Muliggøre"
+  ],
+  "FootnoteNotFound": [
+   "Fodnotemarkør ikke fundet [^{identifikator}]:"
   ]
  },
  "de": {
@@ -927,6 +1380,36 @@
   ],
   "OpenRecent": [
    "Ανοίξτε τα Πρόσφατα"
+  ],
+  "Error": [
+   "Λάθος"
+  ],
+  "Mermaid": [
+   "Γοργόνα"
+  ],
+  "CopyAsMarkdown": [
+   "Αντιγραφή ως Σήμανση"
+  ],
+  "PlantUMLDiagram": [
+   "Διάγραμμα ΦυτώνUML"
+  ],
+  "About.Introduction": [
+   "Ένας επεξεργαστής σήμανσης WYSIWYG"
+  ],
+  "AppName": [
+   "Πληκτρολόγηση"
+  ],
+  "Custom": [
+   "Συνήθεια"
+  ],
+  "General.Custom": [
+   "Συνήθεια"
+  ],
+  "View.AppTheme.Light": [
+   "Φως"
+  ],
+  "UnorderedList": [
+   "Σφαίρες"
   ]
  },
  "en": {
@@ -1101,6 +1584,33 @@
   ],
   "Paragraph": [
    "Lõike"
+  ],
+  "AppName": [
+   "Trükkimine"
+  ],
+  "Mermaid": [
+   "Merineitsi"
+  ],
+  "Custom": [
+   "Komme"
+  ],
+  "General.Custom": [
+   "Komme"
+  ],
+  "UnorderedList": [
+   "Täppe"
+  ],
+  "View.AppTheme.Light": [
+   "Valgus"
+  ],
+  "Image.Title": [
+   "Piltide"
+  ],
+  "UploadConfig.Title": [
+   "Laadi üles seaded"
+  ],
+  "FootnoteNotFound": [
+   "Allmärkuse markerit ei leitud [^{identifikaator}]:"
   ]
  },
  "eu": {
@@ -1181,6 +1691,48 @@
   ],
   "Lines": [
    "Lineak"
+  ],
+  "AppName": [
+   "Eskritura"
+  ],
+  "Mermaid": [
+   "Sirena"
+  ],
+  "Custom": [
+   "Ohitura"
+  ],
+  "General.Custom": [
+   "Ohitura"
+  ],
+  "UnorderedList": [
+   "Balak"
+  ],
+  "Hyperlink": [
+   "Hiperenlace"
+  ],
+  "PasteAsPlainText": [
+   "Formaturik gabeko testu gisa jo"
+  ],
+  "ShortcutKey": [
+   "Metodo laburtuak"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Metodo laburtuak"
+  ],
+  "Shortcut.Title": [
+   "Metodo laburtuak"
+  ],
+  "CustomShortcutKeys": [
+   "Sarbide zuzen pertsonalizatuak"
+  ],
+  "SetShortcutKeyTitle": [
+   "Metodo-tekla laburtua ezarri"
+  ],
+  "ShortcutKeyIsOccupied": [
+   "Metodo-tekla laburtua okupatuta"
+  ],
+  "Strikethrough": [
+   "Ezabatuta"
   ]
  },
  "fa": {
@@ -1249,6 +1801,51 @@
   ],
   "Duplicate": [
    "تکراری"
+  ],
+  "Export.Title": [
+   "صادرات"
+  ],
+  "ExportToPDF": [
+   "صادرات به عنوان پی دی اف"
+  ],
+  "ExportSettings": [
+   "تنظیمات صادرات"
+  ],
+  "ExportErrorTitle": [
+   "صادرات شکست خورد"
+  ],
+  "PasteAsPlainText": [
+   "خمیر به عنوان متن ساده"
+  ],
+  "CopyPasteAs": [
+   "کپی / خمیر به عنوان..."
+  ],
+  "OrderedList": [
+   "لیست سفارش داده شده"
+  ],
+  "Mermaid": [
+   "پری دریایی"
+  ],
+  "View.AppTheme.Light": [
+   "نور"
+  ],
+  "About.AboutApp": [
+   "درباره کاربرد"
+  ],
+  "General.Language.Description": [
+   "زبان کاربرد"
+  ],
+  "CopyAsMarkdown": [
+   "کپی به عنوان علامت گذاری"
+  ],
+  "YAMLFrontMatter": [
+   "یامل ماده جلو"
+  ],
+  "AppName": [
+   "تایپ داون"
+  ],
+  "FootnoteNotFound": [
+   "نشانگر پاورقی یافت نشد [^{شناسه}]:"
   ]
  },
  "fi": {
@@ -1386,6 +1983,51 @@
   ],
   "Math": [
    "Matikka"
+  ],
+  "AppName": [
+   "Typedown-ominaisuus"
+  ],
+  "Mermaid": [
+   "Merenneito"
+  ],
+  "Ok": [
+   "OKEI"
+  ],
+  "Custom": [
+   "Tapa"
+  ],
+  "General.Custom": [
+   "Tapa"
+  ],
+  "Default": [
+   "Laiminlyönti"
+  ],
+  "OrderedList": [
+   "Tilattu luettelo"
+  ],
+  "UnorderedList": [
+   "Luoteja"
+  ],
+  "View.AppTheme.Light": [
+   "Valo"
+  ],
+  "UploadConfig.Title": [
+   "Lataa asetukset"
+  ],
+  "ShortcutKey": [
+   "Pikakuvakkeet"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Pikakuvakkeet"
+  ],
+  "Shortcut.Title": [
+   "Pikakuvakkeet"
+  ],
+  "CustomShortcutKeys": [
+   "Mukautetut pikakuvakkeet"
+  ],
+  "ExportSettings": [
+   "Vie asetukset"
   ]
  },
  "fil": {
@@ -1463,6 +2105,27 @@
   ],
   "Duplicate": [
    "Duplo"
+  ],
+  "Don'tSave": [
+   "Huwag Mag-ipon"
+  ],
+  "UploadConfig.Title": [
+   "Mag upload ng Mga Setting"
+  ],
+  "OrderedList": [
+   "Listahang Iniutos"
+  ],
+  "UnorderedList": [
+   "Mga bala"
+  ],
+  "Mermaid": [
+   "Sirena"
+  ],
+  "View.AppTheme.Light": [
+   "Liwanag"
+  ],
+  "Ok": [
+   "ok na"
   ]
  },
  "fr": {
@@ -1605,6 +2268,42 @@
   ],
   "Update": [
    "Nuashonrú"
+  ],
+  "AppName": [
+   "Clóscríobh síos"
+  ],
+  "Application": [
+   "Iarratas"
+  ],
+  "General.Application": [
+   "Iarratas"
+  ],
+  "About.AboutApp": [
+   "Maidir le hIarratas"
+  ],
+  "General.StartupAction.Description": [
+   "Gníomh nuair a thosaíonn an t-iarratas"
+  ],
+  "Light": [
+   "Solas"
+  ],
+  "View.AppTheme.Light": [
+   "Solas"
+  ],
+  "ReplaceAll": [
+   "Cuir in ionad gach duine"
+  ],
+  "CopyAsPlainText": [
+   "Cóipeáil mar Plain Text"
+  ],
+  "PasteAsPlainText": [
+   "Greamaigh mar Plain Text"
+  ],
+  "OpenFolder": [
+   "Fillteán Oscailte"
+  ],
+  "FootnoteNotFound": [
+   "Marcóir fonóta nach bhfuil le fáil [^{aitheantóir}]:"
   ]
  },
  "gl": {
@@ -1697,6 +2396,42 @@
   ],
   "FocusMode": [
    "Modo foco"
+  ],
+  "AppName": [
+   "Tipografía"
+  ],
+  "Mermaid": [
+   "Serea"
+  ],
+  "Custom": [
+   "Aduanas"
+  ],
+  "General.Custom": [
+   "Aduanas"
+  ],
+  "PasteAsPlainText": [
+   "Paste como Texto plano"
+  ],
+  "Language": [
+   "Linguas"
+  ],
+  "General.Language.Title": [
+   "Linguas"
+  ],
+  "Editor.SpellcheckEnabled.Language.Title": [
+   "Linguas"
+  ],
+  "UnorderedList": [
+   "Balas"
+  ],
+  "View.AppTheme.Light": [
+   "Luz"
+  ],
+  "View.AppTheme.Dark": [
+   "Escuras"
+  ],
+  "FootnoteNotFound": [
+   "Marcador footnote non atopado [^{identificador}]:"
   ]
  },
  "gu": {
@@ -1723,6 +2458,51 @@
   ],
   "Window": [
    "બારી"
+  ],
+  "Clear": [
+   "નિરભ્ર"
+  ],
+  "Custom": [
+   "રિવાજ"
+  ],
+  "General.Custom": [
+   "રિવાજ"
+  ],
+  "View.AppTheme.Light": [
+   "દીપ"
+  ],
+  "Restore": [
+   "પુન:સંગ્રહ કરો"
+  ],
+  "Recover": [
+   "પુન:સંગ્રહ કરો"
+  ],
+  "RecoverTitle": [
+   "શું તમે ફાઈલ પુનઃસંગ્રહવા માંગો છો?"
+  ],
+  "RestoreSettingsContent": [
+   "કાર્યક્રમને મૂળભૂત સુયોજનો પુનઃસંગ્રહવા માટે બરાબર"
+  ],
+  "General.RestoreDefault.Description": [
+   "કાર્યક્રમ મૂળભૂત સુયોજનોને પુન:સંગ્રહો"
+  ],
+  "General.StartupAction.FileStartupAction.OpenLast": [
+   "છેલ્લી બંધ થયેલ ફાઇલને પુન:સંગ્રહો"
+  ],
+  "General.StartupAction.FolderStartupAction.OpenLast": [
+   "છેલ્લે બંધ થયેલ ફોલ્ડરને પુન:સંગ્રહો"
+  ],
+  "Format": [
+   "બંધારણ"
+  ],
+  "Mermaid": [
+   "મરમેઈડ"
+  ],
+  "AppName": [
+   "ટાઇપડાઉન"
+  ],
+  "General": [
+   "સામાન્યName"
   ]
  },
  "he": {
@@ -1827,6 +2607,36 @@
   ],
   "Create": [
    "יצר"
+  ],
+  "UnorderedList": [
+   "כדורים"
+  ],
+  "OrderedList": [
+   "רשימה מסודרת"
+  ],
+  "Mermaid": [
+   "בתולת הים"
+  ],
+  "View.AppTheme.Light": [
+   "אור"
+  ],
+  "View.AppTheme.Dark": [
+   "חשוך"
+  ],
+  "Custom": [
+   "מנהג"
+  ],
+  "General.Custom": [
+   "מנהג"
+  ],
+  "CopyAsMarkdown": [
+   "העתקה כסימון"
+  ],
+  "AppName": [
+   "הקלדה"
+  ],
+  "FootnoteNotFound": [
+   "סמן הערת שוליים לא נמצא [^{מזהה}]:"
   ]
  },
  "hi": {
@@ -1958,6 +2768,63 @@
   ],
   "View.Title": [
    "उपस्थिति"
+  ],
+  "Error": [
+   "भूल"
+  ],
+  "Don'tSave": [
+   "बचत मत करो"
+  ],
+  "Default": [
+   "चूक"
+  ],
+  "Custom": [
+   "परम्परा"
+  ],
+  "General.Custom": [
+   "परम्परा"
+  ],
+  "Enable": [
+   "योग्य बनाना"
+  ],
+  "Mermaid": [
+   "जलपरी"
+  ],
+  "AppName": [
+   "टाइपडाउन"
+  ],
+  "YAMLFrontMatter": [
+   "वाईएएमएल फ्रंट मामला"
+  ],
+  "Image.Title": [
+   "प्रतिबिंब"
+  ],
+  "Export.Types.Image": [
+   "प्रतिबिंब"
+  ],
+  "About.AboutApp": [
+   "आवेदन के बारे में"
+  ],
+  "View.AppTheme.Title": [
+   "अनुप्रयोग विषय"
+  ],
+  "View.AppTheme.Light": [
+   "प्रकाश"
+  ],
+  "View.AppTheme.Dark": [
+   "अंधेरा"
+  ],
+  "General.AutoSave.Title": [
+   "ऑटो बचत"
+  ],
+  "UploadConfig.Title": [
+   "सेटिंग्स अपलोड करें"
+  ],
+  "OrderedList": [
+   "आदेशित सूची"
+  ],
+  "FootnoteNotFound": [
+   "फ़ुटनोट मार्कर नहीं मिला [^{पहचानकर्ता}]:"
   ]
  },
  "hr": {
@@ -2098,6 +2965,39 @@
   ],
   "New": [
    "Nov"
+  ],
+  "Image.InsertActions.Upload": [
+   "Slika prijenosa"
+  ],
+  "OrderedList": [
+   "Popis narudžbi"
+  ],
+  "UnorderedList": [
+   "Metaka"
+  ],
+  "Mermaid": [
+   "Sirena"
+  ],
+  "CopyAsMarkdown": [
+   "Kopiraj kao označavanje"
+  ],
+  "View.AppTheme.Light": [
+   "Svjetlo"
+  ],
+  "View.AppTheme.Dark": [
+   "Mračan"
+  ],
+  "Default": [
+   "Propust"
+  ],
+  "Custom": [
+   "Običaj"
+  ],
+  "General.Custom": [
+   "Običaj"
+  ],
+  "Enable": [
+   "Omogućili"
   ]
  },
  "hu": {
@@ -2232,6 +3132,51 @@
   ],
   "Math": [
    "Matek"
+  ],
+  "Export.Title": [
+   "Kivitel"
+  ],
+  "UploadConfig.Title": [
+   "Beállítások feltöltése"
+  ],
+  "UnorderedList": [
+   "Golyók"
+  ],
+  "Mermaid": [
+   "Sellő"
+  ],
+  "AppName": [
+   "Legépelés"
+  ],
+  "View.AppTheme.Light": [
+   "Fény"
+  ],
+  "Custom": [
+   "Szokás"
+  ],
+  "General.Custom": [
+   "Szokás"
+  ],
+  "ShortcutKey": [
+   "Parancsikonok"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Parancsikonok"
+  ],
+  "Shortcut.Title": [
+   "Parancsikonok"
+  ],
+  "CustomShortcutKeys": [
+   "Egyéni parancsikonok"
+  ],
+  "Ok": [
+   "OKÉ"
+  ],
+  "ExportSettings": [
+   "Beállítások exportálása"
+  ],
+  "FootnoteNotFound": [
+   "A lábjegyzetjelölő nem található [^{azonosító}]:"
   ]
  },
  "hy": {
@@ -2333,6 +3278,87 @@
   ],
   "TypewriterMode": [
    "Typewriter Mode"
+  ],
+  "OpenFolder": [
+   "Բաց թղթապանակ"
+  ],
+  "Export.Title": [
+   "Արտադրություն"
+  ],
+  "ExportSettings": [
+   "Արտադրական պարամետրեր"
+  ],
+  "UploadConfig.Title": [
+   "Վերբեռնել կարգավորումները"
+  ],
+  "Heading": [
+   "Գլխամաս"
+  ],
+  "OrderedList": [
+   "Պատվիրված ցանկ"
+  ],
+  "UnorderedList": [
+   "Փամփուշտներ"
+  ],
+  "InsertImage": [
+   "Մուտքագրեք պատկերը"
+  ],
+  "Mermaid": [
+   "Մերսման"
+  ],
+  "CopyAsMarkdown": [
+   "Պատճենեք որպես Մարկդաուն"
+  ],
+  "PlantUMLDiagram": [
+   "Պլանտյումլ դիագրամ"
+  ],
+  "AppName": [
+   "Տիպդաուն"
+  ],
+  "View.AppTheme.Light": [
+   "Լույս"
+  ],
+  "View.AppTheme.Dark": [
+   "Դարակ"
+  ],
+  "Default": [
+   "Դեֆոլտի"
+  ],
+  "Custom": [
+   "Սովորույթ"
+  ],
+  "General.Custom": [
+   "Սովորույթ"
+  ],
+  "UseSystemSetting": [
+   "Օգտագործման համակարգի կարգավորում"
+  ],
+  "ShortcutKey": [
+   "Պիտակներ"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Պիտակներ"
+  ],
+  "Shortcut.Title": [
+   "Պիտակներ"
+  ],
+  "CustomShortcutKeys": [
+   "Մաքսային կարճատեսություն"
+  ],
+  "About.AboutApp": [
+   "Դիմումի մասին"
+  ],
+  "Don'tSave": [
+   "Մի խնայիր"
+  ],
+  "Enable": [
+   "Ներածել"
+  ],
+  "Reload": [
+   "Վերբեռնել"
+  ],
+  "FootnoteNotFound": [
+   "Տողատակի նշանը չի հայտնաբերվել [^{նույնականացնող}] :"
   ]
  },
  "id": {
@@ -2628,6 +3654,57 @@
   ],
   "SidePane": [
    "Hliðarslá"
+  ],
+  "Ok": [
+   "ÓKEI"
+  ],
+  "UploadConfig.Title": [
+   "Hlaða upp stillingum"
+  ],
+  "Strikethrough": [
+   "Gegnumhögg"
+  ],
+  "OrderedList": [
+   "Pantaður listi"
+  ],
+  "UnorderedList": [
+   "Kúlur"
+  ],
+  "Image.Title": [
+   "Ímynd"
+  ],
+  "Export.Types.Image": [
+   "Ímynd"
+  ],
+  "Mermaid": [
+   "Hafmey"
+  ],
+  "Custom": [
+   "Venja"
+  ],
+  "General.Custom": [
+   "Venja"
+  ],
+  "About.AboutApp": [
+   "Um umsókn"
+  ],
+  "Application": [
+   "Umsókn"
+  ],
+  "General.Application": [
+   "Umsókn"
+  ],
+  "General.Language.Description": [
+   "Tungumál umsóknar"
+  ],
+  "Enable": [
+   "Gera kleift"
+  ],
+  "UploadImages.NoConfig": [
+   "Engar upphleðslustillingar eru valdar. Veldu þær undir Stillingar > Ímynd > Hlaða upp með."
+  ],
+  "ExportSettings": [
+   "Flytja út stillingar"
   ]
  },
  "it": {
@@ -2772,6 +3849,42 @@
   ],
   "SelectAll": [
    "ყველას მონიშნა"
+  ],
+  "Clear": [
+   "მოწმენდილი ცა"
+  ],
+  "Strikethrough": [
+   "გაფიცვა"
+  ],
+  "Paragraph": [
+   "პუნქტი"
+  ],
+  "OrderedList": [
+   "შეკვეთილი სია"
+  ],
+  "UnorderedList": [
+   "ტყვიები"
+  ],
+  "Mermaid": [
+   "ქალთევზა"
+  ],
+  "AppName": [
+   "ტიპი"
+  ],
+  "View.AppTheme.Light": [
+   "მსუბუქი"
+  ],
+  "Default": [
+   "დეფოლტი"
+  ],
+  "Custom": [
+   "საბაჟო"
+  ],
+  "General.Custom": [
+   "საბაჟო"
+  ],
+  "About.AboutApp": [
+   "განაცხადის შესახებ"
   ]
  },
  "kk": {
@@ -2819,6 +3932,27 @@
   ],
   "Confirm": [
    "ЖАҚСЫ"
+  ],
+  "Mermaid": [
+   "Меркіт"
+  ],
+  "CopyAsMarkdown": [
+   "Таңбалау ретінде көшіру"
+  ],
+  "PlantUMLDiagram": [
+   "Плантумл диаграммасы"
+  ],
+  "AppName": [
+   "Теріп алу"
+  ],
+  "View.AppTheme.Light": [
+   "Жарық"
+  ],
+  "Ok": [
+   "ЖАҚСЫ"
+  ],
+  "FootnoteNotFound": [
+   "Түсіндірме маркері табылмады [^{идентификатор}]:"
   ]
  },
  "km": {
@@ -2836,6 +3970,69 @@
   ],
   "Copy": [
    "ចម្លងទុក"
+  ],
+  "PasteAsPlainText": [
+   "អតីតកាលជាអត្ថបទធម្មតា"
+  ],
+  "Rename": [
+   "ឈ្មោះ Rename"
+  ],
+  "Clear": [
+   "ច្បាស់"
+  ],
+  "ClearFormat": [
+   "ទ្រង់ទ្រាយច្បាស់"
+  ],
+  "Duplicate": [
+   "២. គុជ"
+  ],
+  "Highlight": [
+   "ចំនុចសំខាន់ៗ"
+  ],
+  "OrderedList": [
+   "បញ្ជីដែលបានបញ្ជា"
+  ],
+  "UnorderedList": [
+   "គ្រាប់កាំភ្លើង"
+  ],
+  "Light": [
+   "ពន្លឺ"
+  ],
+  "View.AppTheme.Light": [
+   "ពន្លឺ"
+  ],
+  "Custom": [
+   "ទំនៀម ទម្លាប់"
+  ],
+  "General.Custom": [
+   "ទំនៀម ទម្លាប់"
+  ],
+  "ShortcutKey": [
+   "ខ្លីៗ"
+  ],
+  "General.ShortcutKeys.Title": [
+   "ខ្លីៗ"
+  ],
+  "Shortcut.Title": [
+   "ខ្លីៗ"
+  ],
+  "CustomShortcutKeys": [
+   "ខ្លីៗផ្ទាល់ខ្លួន"
+  ],
+  "Cancel": [
+   "លប់ចោល"
+  ],
+  "Don'tSave": [
+   "កុំសន្សំ"
+  ],
+  "General.AutoSave.Title": [
+   "សន្សំសំចៃស្វ័យប្រវត្តិ"
+  ],
+  "Editor.Title": [
+   "អ្នក និពន្ធ"
+  ],
+  "AppName": [
+   "ការ វាយ"
   ]
  },
  "kn": {
@@ -2859,6 +4056,42 @@
   ],
   "Strong": [
    "Bold"
+  ],
+  "Error": [
+   "ತಪ್ಪು"
+  ],
+  "Clear": [
+   "ಸ್ಪಷ್ಟ"
+  ],
+  "ClearFormat": [
+   "ಸ್ಪಷ್ಟ ಸ್ವರೂಪ"
+  ],
+  "Window": [
+   "ಕಿಟಕಿ"
+  ],
+  "View.Window": [
+   "ಕಿಟಕಿ"
+  ],
+  "Underline": [
+   "ಅಡಿಬರಹ"
+  ],
+  "UnorderedList": [
+   "ಗುಂಡುಗಳು"
+  ],
+  "OrderedList": [
+   "ಆರ್ಡರ್ ಮಾಡಿದ ಪಟ್ಟಿ"
+  ],
+  "View.AppTheme.Light": [
+   "ಬೆಳಕು"
+  ],
+  "Mermaid": [
+   "ಮತ್ಸ್ಯಕನ್ಯೆ"
+  ],
+  "AppName": [
+   "ಬೆರಳಚ್ಚಿಸಿ"
+  ],
+  "FootnoteNotFound": [
+   "ಅಡಿಟಿಪ್ಪಣಿ ಮಾರ್ಕರ್ ಸಿಗಲಿಲ್ಲ [^{ಐಡೆಂಟಿಫೈಯರ್}]:"
   ]
  },
  "ko": {
@@ -2932,6 +4165,105 @@
   ],
   "Saved": [
    "ເກັບຮັກສາໄວ້"
+  ],
+  "Don'tSave": [
+   "ຢ່າຊ່ວຍປະຢັດ"
+  ],
+  "View": [
+   "ພາບ"
+  ],
+  "Clear": [
+   "ແຈ້ງ"
+  ],
+  "ClearRecentFiles": [
+   "ແຈ້ງໄຟລ໌ຫຼ້າສຸດ"
+  ],
+  "UploadConfig.Title": [
+   "ອັບໂຫຼດການຕັ້ງຄ່າ"
+  ],
+  "ImageUpload.TestUpload": [
+   "ການອັບໂຫຼດການທົດສອບ"
+  ],
+  "Strikethrough": [
+   "ການຕີລາຄາ"
+  ],
+  "Highlight": [
+   "ຈຸດເດັ່ນ"
+  ],
+  "OrderedList": [
+   "ລາຍຊື່ທີ່ສັ່ງ"
+  ],
+  "UnorderedList": [
+   "ລູກສອນໄຟ"
+  ],
+  "Outline": [
+   "ສະຫຼາກ"
+  ],
+  "Theme": [
+   "ຫົວຂໍ້"
+  ],
+  "View.AppTheme.Title": [
+   "ຫົວຂໍ້App"
+  ],
+  "Light": [
+   "ແສງສະຫວ່າງ"
+  ],
+  "View.AppTheme.Light": [
+   "ແສງສະຫວ່າງ"
+  ],
+  "Default": [
+   "ຄ່າທໍານນວນ"
+  ],
+  "Custom": [
+   "ຄ່າທໍານຽມ"
+  ],
+  "General.Custom": [
+   "ຄ່າທໍານຽມ"
+  ],
+  "CustomShortcutKeys": [
+   "ຄ່າທໍານຽມສັ້ນ"
+  ],
+  "General.ShortcutKeys.Description": [
+   "ຄ່າທໍານຽມທາງ"
+  ],
+  "ShortcutKey": [
+   "ສັ້ນ"
+  ],
+  "General.ShortcutKeys.Title": [
+   "ສັ້ນ"
+  ],
+  "Shortcut.Title": [
+   "ສັ້ນ"
+  ],
+  "About.AboutApp": [
+   "ກ່ຽວກັບການນໍາໃຊ້"
+  ],
+  "General": [
+   "ສາມັນ"
+  ],
+  "General.Title": [
+   "ສາມັນ"
+  ],
+  "View.Title": [
+   "ການປາກົດຕົວ"
+  ],
+  "Editor": [
+   "ບັນນາທິການ"
+  ],
+  "Editor.Title": [
+   "ບັນນາທິການ"
+  ],
+  "About.Introduction": [
+   "ບັນນາທິການ WYSIWYG Markdown"
+  ],
+  "Language": [
+   "ພາສາລາວ"
+  ],
+  "General.Language.Title": [
+   "ພາສາລາວ"
+  ],
+  "Editor.SpellcheckEnabled.Language.Title": [
+   "ພາສາລາວ"
   ]
  },
  "lt": {
@@ -3012,6 +4344,39 @@
   ],
   "Editor.Title": [
    "Redaktorius"
+  ],
+  "OrderedList": [
+   "Užsakytas sąrašas"
+  ],
+  "UnorderedList": [
+   "Kulkas"
+  ],
+  "Mermaid": [
+   "Undinė"
+  ],
+  "Custom": [
+   "Paprotys"
+  ],
+  "General.Custom": [
+   "Paprotys"
+  ],
+  "ShortcutKey": [
+   "Nuorodos"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Nuorodos"
+  ],
+  "Shortcut.Title": [
+   "Nuorodos"
+  ],
+  "CopyAsMarkdown": [
+   "Kopijuoti kaip žymėjimą"
+  ],
+  "AppName": [
+   "Spausdinimas"
+  ],
+  "ExportSettings": [
+   "Eksportuoti parametrus"
   ]
  },
  "lv": {
@@ -3110,6 +4475,48 @@
   ],
   "Outline": [
    "Struktūras"
+  ],
+  "OrderedList": [
+   "Pasūtīto saraksts"
+  ],
+  "Mermaid": [
+   "Nāra"
+  ],
+  "Custom": [
+   "Paraža"
+  ],
+  "General.Custom": [
+   "Paraža"
+  ],
+  "ShortcutKey": [
+   "Saīsnes"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Saīsnes"
+  ],
+  "Shortcut.Title": [
+   "Saīsnes"
+  ],
+  "CustomShortcutKeys": [
+   "Pielāgotas saīsnes"
+  ],
+  "General.ShortcutKeys.Description": [
+   "Pielāgotas saīsnes"
+  ],
+  "Editor.AutoPairMarkdownSyntax.Title": [
+   "Automātiski pabeigt iezīmēšanas tagus"
+  ],
+  "Editor.AutoPairMarkdownSyntax.Description": [
+   "Automātiski pabeigt atbilstošo iezīmēšanas tagu"
+  ],
+  "AppName": [
+   "Rakstīšana uz leju"
+  ],
+  "ExportSettings": [
+   "Eksportēt iestatījumus"
+  ],
+  "FootnoteNotFound": [
+   "Vēres marķieris nav atrasts [^{identifikators}]:"
   ]
  },
  "mi": {
@@ -3124,6 +4531,33 @@
   ],
   "Import": [
    "TUKU MAI"
+  ],
+  "Replace": [
+   "Whakahōu"
+  ],
+  "FindAndReplace": [
+   "Kimi ka Whakahōu"
+  ],
+  "Delete": [
+   "Whakakore"
+  ],
+  "UploadConfig.Title": [
+   "Tuku atu tautuhinga"
+  ],
+  "CopyAsMarkdown": [
+   "Tārua hei Tautohu"
+  ],
+  "PlantUMLDiagram": [
+   "Hoahoa TipuUML"
+  ],
+  "Editor.AutoPairMarkdownSyntax.Title": [
+   "Ngā tūtohu tautohu aunoa"
+  ],
+  "Editor.AutoPairMarkdownSyntax.Description": [
+   "Tūtohu tautohu ōrite aunoa"
+  ],
+  "AppName": [
+   "Momodown"
   ]
  },
  "mk": {
@@ -3240,6 +4674,81 @@
   ],
   "Characters": [
    "Карактери"
+  ],
+  "Rename": [
+   "Преименувај се"
+  ],
+  "Clear": [
+   "Чисто е."
+  ],
+  "UploadImage": [
+   "Слика за качување"
+  ],
+  "OrderedList": [
+   "Нарачани списоци"
+  ],
+  "UnorderedList": [
+   "Куршуми"
+  ],
+  "Mermaid": [
+   "Сирена."
+  ],
+  "CopyAsMarkdown": [
+   "Копија како Маркдаун"
+  ],
+  "InputYAMLFrontMatter": [
+   "Влез јамл материја..."
+  ],
+  "PlantUMLDiagram": [
+   "ПлантУМЛ Дијаграм"
+  ],
+  "VegaChart": [
+   "Вега Табела"
+  ],
+  "AppName": [
+   "Типдаун"
+  ],
+  "View.AppTheme.Light": [
+   "Светло."
+  ],
+  "View.AppTheme.Dark": [
+   "Темно."
+  ],
+  "Default": [
+   "Попладнево"
+  ],
+  "Custom": [
+   "По обичај"
+  ],
+  "General.Custom": [
+   "По обичај"
+  ],
+  "ShortcutKey": [
+   "Прекини"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Прекини"
+  ],
+  "Shortcut.Title": [
+   "Прекини"
+  ],
+  "CustomShortcutKeys": [
+   "Custom Shortcuts"
+  ],
+  "SetShortcutKeyTitle": [
+   "Постави клуч за прекини"
+  ],
+  "Ok": [
+   "ДОБРО"
+  ],
+  "Confirm": [
+   "ДОБРО"
+  ],
+  "Don'tSave": [
+   "Не спасувај"
+  ],
+  "FootnoteNotFound": [
+   "Маркерот за фуснота не е пронајден [^{идентификатор}]:"
   ]
  },
  "ml": {
@@ -3272,6 +4781,42 @@
   ],
   "Theme": [
    "പ്രമേയം"
+  ],
+  "Don'tSave": [
+   "രക്ഷിക്കരുത്"
+  ],
+  "Clear": [
+   "വ്യക്തം"
+  ],
+  "UnorderedList": [
+   "വെടിയുണ്ടകൾ"
+  ],
+  "OrderedList": [
+   "ഓർഡർ ചെയ്ത ലിസ്റ്റ്"
+  ],
+  "View.AppTheme.Title": [
+   "ആപ്പ് പ്രമേയം"
+  ],
+  "View.AppTheme.Light": [
+   "വെളിച്ചം"
+  ],
+  "View.AppTheme.Dark": [
+   "അന്ധകാരം"
+  ],
+  "PasteAsPlainText": [
+   "പേസ്റ്റ് as Plain Text"
+  ],
+  "FindPrevious": [
+   "Previous കണ്ടെത്തുക"
+  ],
+  "Mermaid": [
+   "മെർമെയ്ഡ്"
+  ],
+  "AppName": [
+   "ടൈപ്പ്ഡൌൺ"
+  ],
+  "FootnoteNotFound": [
+   "അടിക്കുറിപ്പ് മാർക്കർ കണ്ടെത്തിയില്ല [^{ഐഡന്റിഫയർ}]:"
   ]
  },
  "mr": {
@@ -3343,6 +4888,90 @@
   ],
   "TypewriterMode": [
    "Typewriter Mode"
+  ],
+  "Don'tSave": [
+   "बचत करू नका"
+  ],
+  "AsKToSaveContent": [
+   "आपल्याकडे न वाचवलेले बदल आहेत"
+  ],
+  "SaveImageAs": [
+   "प्रतिमा वाचवा..."
+  ],
+  "Window": [
+   "खिडकी"
+  ],
+  "View.Window": [
+   "खिडकी"
+  ],
+  "General.KeepRun.Description": [
+   "खिडकी बंद केल्यानंतर प्रक्रिया चालू ठेवा"
+  ],
+  "ReplaceAll": [
+   "सर्वांची जागा घ्या"
+  ],
+  "Add": [
+   "मिळवणे"
+  ],
+  "Clear": [
+   "पारदर्शी"
+  ],
+  "Strikethrough": [
+   "मारा"
+  ],
+  "Highlight": [
+   "ठळक मुद्दे"
+  ],
+  "OrderedList": [
+   "ऑर्डर केलेली यादी"
+  ],
+  "UnorderedList": [
+   "गोळ्या"
+  ],
+  "Math": [
+   "गणित[ संपादन]"
+  ],
+  "Words": [
+   "शब्द[ संपादन]"
+  ],
+  "Export.PDFConfigModel.PageSize.Text": [
+   "पृष्ठ आकार[ संपादन]"
+  ],
+  "View.AppTheme.Light": [
+   "उजेड"
+  ],
+  "View.AppTheme.Dark": [
+   "अंधार"
+  ],
+  "About.AboutApp": [
+   "अर्ज करण्याविषयी"
+  ],
+  "Application": [
+   "अर्ज"
+  ],
+  "General.Application": [
+   "अर्ज"
+  ],
+  "General.StartupAction.Description": [
+   "अर्ज सुरू झाल्यावर कारवाई"
+  ],
+  "Error": [
+   "चूक"
+  ],
+  "Mermaid": [
+   "जलपरी"
+  ],
+  "AppName": [
+   "Typeडाउन"
+  ],
+  "YAMLFrontMatter": [
+   "याएमएल फ्रंट मामला"
+  ],
+  "About.Introduction": [
+   "ए डब्ल्यूवायएसआईडब्ल्यूवाईजी मार्कडाउन संपादक"
+  ],
+  "FootnoteNotFound": [
+   "तळटीप मार्कर सापडला नाही [^{ओळखकर्ता}]:"
   ]
  },
  "ms": {
@@ -3423,6 +5052,33 @@
   ],
   "Strikethrough": [
    "Strikethrough"
+  ],
+  "UploadConfig.Title": [
+   "Muat Naik Tetapan"
+  ],
+  "UnorderedList": [
+   "Peluru"
+  ],
+  "Mermaid": [
+   "Ikan Duyung"
+  ],
+  "View.AppTheme.Light": [
+   "Cahaya"
+  ],
+  "About.AboutApp": [
+   "Mengenai Permohonan"
+  ],
+  "Application": [
+   "Permohonan"
+  ],
+  "General.Application": [
+   "Permohonan"
+  ],
+  "Keep": [
+   "Simpan"
+  ],
+  "AppName": [
+   "Taip"
   ]
  },
  "mt": {
@@ -3497,6 +5153,27 @@
   ],
   "Recover": [
    "Restawr"
+  ],
+  "UploadConfig.Title": [
+   "Tella' l-Issettjar"
+  ],
+  "UnorderedList": [
+   "Balal"
+  ],
+  "CustomShortcutKeys": [
+   "Shortcuts Tad-Dwana"
+  ],
+  "General.ShortcutKeys.Description": [
+   "Shortcuts tad-dwana"
+  ],
+  "General.StartupAction.FolderStartupAction.OpenFolder": [
+   "Iftaħ il-fowlder tad-dwana"
+  ],
+  "Enable": [
+   "Jippermettu"
+  ],
+  "FootnoteNotFound": [
+   "Il-markatur tan-nota f'qiegħ il-paġna ma nstabx [^{identifikatur}]:"
   ]
  },
  "nb": {
@@ -3586,6 +5263,48 @@
   ],
   "Update": [
    "Oppdatering"
+  ],
+  "OrderedList": [
+   "Bestilt liste"
+  ],
+  "Mermaid": [
+   "Havfrue"
+  ],
+  "Custom": [
+   "Skikk"
+  ],
+  "General.Custom": [
+   "Skikk"
+  ],
+  "ShortcutKey": [
+   "Snarveier"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Snarveier"
+  ],
+  "Shortcut.Title": [
+   "Snarveier"
+  ],
+  "CustomShortcutKeys": [
+   "Egendefinerte snarveier"
+  ],
+  "General.ShortcutKeys.Description": [
+   "Egendefinerte snarveier"
+  ],
+  "About.AboutApp": [
+   "Om søknad"
+  ],
+  "Application": [
+   "Søknad"
+  ],
+  "General.Application": [
+   "Søknad"
+  ],
+  "ExportSettings": [
+   "Eksporter innstillinger"
+  ],
+  "FootnoteNotFound": [
+   "Fotnotemarkør ikke funnet [^{identifikator}]:"
   ]
  },
  "ne": {
@@ -3606,6 +5325,66 @@
   ],
   "SaveAs": [
    "यस रूपमा बचत गर्नुहोस्"
+  ],
+  "Don'tSave": [
+   "बचत नगर्नुहोस्"
+  ],
+  "SaveImageAs": [
+   "यस रूपमा छवि बचत गर्नुहोस्..."
+  ],
+  "General": [
+   "जनरल"
+  ],
+  "General.Title": [
+   "जनरल"
+  ],
+  "View.Title": [
+   "उपस्थिति[सम्पादन गर्ने]"
+  ],
+  "Language": [
+   "भाषा[सम्पादन गर्ने]"
+  ],
+  "Editor.SpellcheckEnabled.Language.Title": [
+   "भाषा[सम्पादन गर्ने]"
+  ],
+  "General.Language.Title": [
+   "भाषा[सम्पादन गर्ने]"
+  ],
+  "Export.PDFConfigModel.Orientation.Text": [
+   "निर्देशन[सम्पादन गर्ने]"
+  ],
+  "OrderedList": [
+   "अर्डर गरिएको सूची"
+  ],
+  "Restore": [
+   "पुनस्र्थापना गर्नुहोस्"
+  ],
+  "Recover": [
+   "पुनस्र्थापना गर्नुहोस्"
+  ],
+  "FindNext": [
+   "पछिल्लो फेला पार्नुहोस्"
+  ],
+  "Light": [
+   "प्रकाश"
+  ],
+  "View.AppTheme.Light": [
+   "प्रकाश"
+  ],
+  "FootnoteNotFound": [
+   "फुटनोट मार्कर फेला परेन [^{पहिचानकर्ता}]:"
+  ],
+  "Mermaid": [
+   "मरमेड"
+  ],
+  "AppName": [
+   "टाइप डाउन"
+  ],
+  "YAMLFrontMatter": [
+   "एनएएमएल फ्रन्ट म्याटर"
+  ],
+  "About.Introduction": [
+   "एक डब्ल्यूवाईएसआईडब्ल्यूवाईजी मार्कडाउन संपादक"
   ]
  },
  "nl": {
@@ -3682,6 +5461,114 @@
   ],
   "Help": [
    "ସାହାଯ୍ୟ କରନ୍ତୁ"
+  ],
+  "Character": [
+   "ଚରିତ୍ର[ସମ୍ପାଦନା]"
+  ],
+  "Characters": [
+   "ଚରିତ୍ର[ସମ୍ପାଦନା]"
+  ],
+  "Chart": [
+   "ଚାର୍ଟ[ସମ୍ପାଦନା]"
+  ],
+  "Columns": [
+   "ସ୍ତମ୍ଭ[ସମ୍ପାଦନା]"
+  ],
+  "Feedback": [
+   "ମତାମତ[ସମ୍ପାଦନା]"
+  ],
+  "Light": [
+   "ଆଲୋକ[ସମ୍ପାଦନା]"
+  ],
+  "LineHeight": [
+   "ଲାଇନ୍ ଉଚ୍ଚତା[ସମ୍ପାଦନା]"
+  ],
+  "Math": [
+   "ଗଣିତ[ସମ୍ପାଦନା]"
+  ],
+  "Minutes": [
+   "ମିନିଟ୍ [ସମ୍ପାଦନା]"
+  ],
+  "Name": [
+   "ନାମ[ସମ୍ପାଦନା]"
+  ],
+  "Path": [
+   "ମାର୍ଗ[ସମ୍ପାଦନା]"
+  ],
+  "TaskList": [
+   "ଟାସ୍କ ତାଲିକା[ସମ୍ପାଦନା]"
+  ],
+  "Title": [
+   "ଶୀର୍ଷକ[ସମ୍ପାଦନା]"
+  ],
+  "Toc": [
+   "ବିଷୟବସ୍ତୁ ସାରଣୀ[ସମ୍ପାଦନା]"
+  ],
+  "Word": [
+   "ଶବ୍ଦ[ସମ୍ପାଦନା]"
+  ],
+  "Words": [
+   "ଶବ୍ଦ[ସମ୍ପାଦନା]"
+  ],
+  "Editor.LineHeight.Title": [
+   "ଲାଇନ୍ ଉଚ୍ଚତା[ସମ୍ପାଦନା]"
+  ],
+  "Editor.Style": [
+   "ଶୈଳୀ[ସମ୍ପାଦନା]"
+  ],
+  "Export.PDFConfigModel.Orientation.Text": [
+   "ଦିଗଦର୍ଶନ[ସମ୍ପାଦନା]"
+  ],
+  "Export.PDFConfigModel.PageSize.Height": [
+   "ଉଚ୍ଚତା[ସମ୍ପାଦନା]"
+  ],
+  "Export.PDFConfigModel.PageSize.Text": [
+   "ପୃଷ୍ଠାର ଆକାର[ସମ୍ପାଦନା]"
+  ],
+  "Export.PDFConfigModel.PageSize.Width": [
+   "ପ୍ରସ୍ଥ[ସମ୍ପାଦନା]"
+  ],
+  "Export.Title": [
+   "ରପ୍ତାନି[ସମ୍ପାଦନା]"
+  ],
+  "General.Language.Description": [
+   "ପ୍ରୟୋଗ ଭାଷା[ସମ୍ପାଦନା]"
+  ],
+  "View.AppTheme.Light": [
+   "ଆଲୋକ[ସମ୍ପାଦନା]"
+  ],
+  "View.Title": [
+   "ଦେଖାଯିବା[ସମ୍ପାଦନା]"
+  ],
+  "Rename": [
+   "ନାମ ପରିବର୍ତ୍ତନ କରାଯାଇଛି"
+  ],
+  "Clear": [
+   "ସ୍ପଷ୍ଟ ହୋଇଛି"
+  ],
+  "UnorderedList": [
+   "ଗୁଳି ବିନିମୟ"
+  ],
+  "OrderedList": [
+   "ଅର୍ଡର ହୋଇଥିବା ତାଲିକା"
+  ],
+  "General": [
+   "ଜେନେରାଲ"
+  ],
+  "General.Title": [
+   "ଜେନେରାଲ"
+  ],
+  "Dark": [
+   "ଅନ୍ଧାର"
+  ],
+  "View.AppTheme.Dark": [
+   "ଅନ୍ଧାର"
+  ],
+  "SaveAs": [
+   "ସଞ୍ଚୟ କରନ୍ତୁ As"
+  ],
+  "FootnoteNotFound": [
+   "ଫୁଟନୋଟ୍ ମାର୍କର ମିଳିଲା ନାହିଁ [^{ଚିହ୍ନଟକ}]:"
   ]
  },
  "pa": {
@@ -3699,6 +5586,36 @@
   ],
   "Undo": [
    "ਵਾਪਿਸ"
+  ],
+  "Window": [
+   "ਖਿੜਕੀ"
+  ],
+  "View.Window": [
+   "ਖਿੜਕੀ"
+  ],
+  "UnorderedList": [
+   "ਗੋਲੀਆਂ"
+  ],
+  "OrderedList": [
+   "ਆਰਡਰ ਕੀਤੀ ਲਿਸਟ"
+  ],
+  "View.AppTheme.Light": [
+   "ਰੋਸ਼ਨੀ"
+  ],
+  "View.AppTheme.Dark": [
+   "ਹਨੇਰਾ"
+  ],
+  "ImageUpload.Methods.Git": [
+   "GitGenericName"
+  ],
+  "About.Introduction": [
+   "ਇੱਕ WYSIWYG ਮਾਰਕਡਾਊਨ ਐਡੀਟਰName"
+  ],
+  "Mermaid": [
+   "ਮਰਮੇਡ"
+  ],
+  "AppName": [
+   "ਟਾਈਪਡਾਊਨ"
   ]
  },
  "pl": {
@@ -3955,6 +5872,87 @@
   ],
   "View": [
    "مشاهده"
+  ],
+  "Export.Title": [
+   "صادرات"
+  ],
+  "ExportToPDF": [
+   "صادرات به عنوان پی دی اف"
+  ],
+  "ExportSettings": [
+   "تنظیمات صادرات"
+  ],
+  "ExportErrorTitle": [
+   "صادرات شکست خورد"
+  ],
+  "PasteAsPlainText": [
+   "خمیر به عنوان متن ساده"
+  ],
+  "CopyPasteAs": [
+   "کپی / خمیر به عنوان..."
+  ],
+  "Duplicate": [
+   "تکراری"
+  ],
+  "Strikethrough": [
+   "اعتصاب"
+  ],
+  "OrderedList": [
+   "لیست سفارش داده شده"
+  ],
+  "Theme": [
+   "موضوع"
+  ],
+  "View.AppTheme.Title": [
+   "موضوع برنامه"
+  ],
+  "View.AppTheme.Description": [
+   "انتخاب کنید کدام موضوع برنامه نمایش داده شود"
+  ],
+  "View.AppTheme.Light": [
+   "نور"
+  ],
+  "About.AboutApp": [
+   "درباره کاربرد"
+  ],
+  "Application": [
+   "کاربرد"
+  ],
+  "General.Application": [
+   "کاربرد"
+  ],
+  "General.Language.Description": [
+   "زبان کاربرد"
+  ],
+  "Ok": [
+   "درست است"
+  ],
+  "ok": [
+   "خوب"
+  ],
+  "Confirm": [
+   "درست است"
+  ],
+  "Editor": [
+   "ویراستار"
+  ],
+  "Editor.Title": [
+   "ویراستار"
+  ],
+  "About.Introduction": [
+   "یک ویراستار WYSIWYG Markdown"
+  ],
+  "Mermaid": [
+   "پری دریایی"
+  ],
+  "InputYAMLFrontMatter": [
+   "ماده ی جلویی یامل"
+  ],
+  "YAMLFrontMatter": [
+   "یامل ماده جلو"
+  ],
+  "AppName": [
+   "تایپ داون"
   ]
  },
  "pt": {
@@ -4091,6 +6089,39 @@
   ],
   "Math": [
    "Matematica"
+  ],
+  "UploadConfig.Title": [
+   "Încărcarea setărilor"
+  ],
+  "ImageUpload.TestUpload": [
+   "Încărcarea testelor"
+  ],
+  "OrderedList": [
+   "Listă comandată"
+  ],
+  "UnorderedList": [
+   "Gloanţe"
+  ],
+  "Mermaid": [
+   "Sirenă"
+  ],
+  "Custom": [
+   "Obicei"
+  ],
+  "General.Custom": [
+   "Obicei"
+  ],
+  "CopyAsMarkdown": [
+   "Copiați ca markdown"
+  ],
+  "AppName": [
+   "Tastare în jos"
+  ],
+  "General.Language.Description": [
+   "Limba de aplicare"
+  ],
+  "ExportSettings": [
+   "Exportă setările"
   ]
  },
  "ru": {
@@ -4242,6 +6273,33 @@
   ],
   "Underline": [
    "Podčiarknuť"
+  ],
+  "Export.Title": [
+   "Vývoz"
+  ],
+  "OrderedList": [
+   "Objednaný zoznam"
+  ],
+  "Image.Title": [
+   "Obraz"
+  ],
+  "Mermaid": [
+   "Morská panna"
+  ],
+  "Outline": [
+   "Obrys"
+  ],
+  "View.AppTheme.Light": [
+   "Svetlo"
+  ],
+  "Custom": [
+   "Zvyk"
+  ],
+  "General.Custom": [
+   "Zvyk"
+  ],
+  "FootnoteNotFound": [
+   "Značka poznámky pod čiarou sa nenašla [^{identifikátor}]:"
   ]
  },
  "sl": {
@@ -4352,6 +6410,48 @@
   ],
   "Duplicate": [
    "Dvojnik"
+  ],
+  "Format": [
+   "Oblika zapisa"
+  ],
+  "ExportSettings": [
+   "Izvoz nastavitev"
+  ],
+  "UploadConfig.Title": [
+   "Nalaganje nastavitev"
+  ],
+  "OrderedList": [
+   "Seznam naročil"
+  ],
+  "Image.Title": [
+   "Podoba"
+  ],
+  "Mermaid": [
+   "Sirena"
+  ],
+  "CopyAsMarkdown": [
+   "Kopiraj kot označevanje"
+  ],
+  "About.Introduction": [
+   "Urejevalnik označevanja WYSIWYG"
+  ],
+  "AppName": [
+   "Tipdown"
+  ],
+  "View.AppTheme.Title": [
+   "Temo programa"
+  ],
+  "View.AppTheme.Light": [
+   "Luč"
+  ],
+  "Custom": [
+   "Običaj"
+  ],
+  "General.Custom": [
+   "Običaj"
+  ],
+  "FootnoteNotFound": [
+   "Označevalnika sprotne opombe ni bilo mogoče najti [^{identifikator}]:"
   ]
  },
  "sq": {
@@ -4417,6 +6517,60 @@
   ],
   "Delete": [
    "Elemino"
+  ],
+  "Don'tSave": [
+   "Mos kurse"
+  ],
+  "AsKToSaveTitle": [
+   "Do të kursesh ndryshimet?"
+  ],
+  "View.Image.AutoCopyRelativePathImage.Description": [
+   "Kopjo automatikisht imazhet e përdorura në shtigjet relative kur kursen si file"
+  ],
+  "Update": [
+   "Rifresko"
+  ],
+  "OrderedList": [
+   "Listë e porositur"
+  ],
+  "UnorderedList": [
+   "Plumba"
+  ],
+  "Mermaid": [
+   "Sirenë"
+  ],
+  "Custom": [
+   "Zakon"
+  ],
+  "General.Custom": [
+   "Zakon"
+  ],
+  "ShortcutKey": [
+   "Shkurtesë"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Shkurtesë"
+  ],
+  "Shortcut.Title": [
+   "Shkurtesë"
+  ],
+  "General.ShortcutKeys.Description": [
+   "Shkurtesa të personalizuar"
+  ],
+  "About.AboutApp": [
+   "Rreth aplikimit"
+  ],
+  "General.Language.Description": [
+   "Gjuha e aplikimit"
+  ],
+  "UploadConfig.Title": [
+   "Ngarko Rregullimet"
+  ],
+  "AppName": [
+   "Shtype"
+  ],
+  "FootnoteNotFound": [
+   "Shënuesi i shënimit nuk është gjetur [^{identifikues}]:"
   ]
  },
  "sr-Latn": {
@@ -4518,6 +6672,30 @@
   ],
   "Lines": [
    "Redove"
+  ],
+  "OrderedList": [
+   "Poručena lista"
+  ],
+  "UnorderedList": [
+   "Metaka"
+  ],
+  "Mermaid": [
+   "Sirena"
+  ],
+  "CopyAsMarkdown": [
+   "Kopiraj kao naznaku"
+  ],
+  "AppName": [
+   "Ukucavanje tipdowna"
+  ],
+  "View.AppTheme.Light": [
+   "Svetlo"
+  ],
+  "View.AppTheme.Dark": [
+   "Mraиno"
+  ],
+  "Don'tSave": [
+   "Ne štedi"
   ]
  },
  "sv": {
@@ -4622,6 +6800,69 @@
   ],
   "Import": [
    "Import"
+  ],
+  "Ok": [
+   "OKEJ"
+  ],
+  "UploadConfig.Title": [
+   "Ladda upp inställningar"
+  ],
+  "OrderedList": [
+   "Beställd lista"
+  ],
+  "UnorderedList": [
+   "Kulor"
+  ],
+  "Mermaid": [
+   "Sjöjungfru"
+  ],
+  "Custom": [
+   "Sed"
+  ],
+  "General.Custom": [
+   "Sed"
+  ],
+  "ShortcutKey": [
+   "Genvägar"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Genvägar"
+  ],
+  "Shortcut.Title": [
+   "Genvägar"
+  ],
+  "CustomShortcutKeys": [
+   "Anpassade genvägar"
+  ],
+  "General.ShortcutKeys.Description": [
+   "Anpassade genvägar"
+  ],
+  "SetShortcutKeyTitle": [
+   "Ställ in genvägsknapp"
+  ],
+  "ShortcutKeyIsOccupied": [
+   "Genvägsknappen är upptagen"
+  ],
+  "About.AboutApp": [
+   "Om ansökan"
+  ],
+  "General.Language.Description": [
+   "Språk för ansökan"
+  ],
+  "Application": [
+   "Tillämpning"
+  ],
+  "General.Application": [
+   "Tillämpning"
+  ],
+  "Enable": [
+   "Möjliggöra"
+  ],
+  "Heading": [
+   "Överskrift"
+  ],
+  "ExportSettings": [
+   "Exportera inställningar"
   ]
  },
  "sw": {
@@ -4669,6 +6910,51 @@
   ],
   "Confirm": [
    "Sawa kabisa"
+  ],
+  "OpenFolder": [
+   "Folda ya wazi"
+  ],
+  "ExportSettings": [
+   "Mipangilio ya kuuza nje"
+  ],
+  "Export.AddConfig.Title": [
+   "Ongeza usanidi wa kuuza nje"
+  ],
+  "Export.OpenFolderAfterExport.Title": [
+   "Fungua folda baada ya kuuza nje"
+  ],
+  "ReplaceAll": [
+   "Badilisha wote"
+  ],
+  "UploadConfig.Title": [
+   "Pakia Mipangilio"
+  ],
+  "ImageUpload.TestUpload": [
+   "Upakiaji wa mtihani"
+  ],
+  "OrderedList": [
+   "Orodha iliyoagizwa"
+  ],
+  "UnorderedList": [
+   "Viaridhishi"
+  ],
+  "ClearFormat": [
+   "Muundo wazi"
+  ],
+  "Default": [
+   "Kaida"
+  ],
+  "View.AppTheme.Light": [
+   "Mwanga"
+  ],
+  "About.AboutApp": [
+   "Kuhusu Maombi"
+  ],
+  "Ok": [
+   "Sawa kabisa"
+  ],
+  "Don'tSave": [
+   "Usiokoe"
   ]
  },
  "ta": {
@@ -4767,6 +7053,93 @@
   ],
   "Saved": [
    "சேமிக்க"
+  ],
+  "Create": [
+   "படை"
+  ],
+  "Clear": [
+   "தெளிந்த"
+  ],
+  "Duplicate": [
+   "பார்த்தெழுதிய எதிர்ப்படி"
+  ],
+  "Strikethrough": [
+   "வேலைநிறுத்தம் மூலம்"
+  ],
+  "Highlight": [
+   "முனைப்பான பகுதி"
+  ],
+  "OrderedList": [
+   "ஆர்டர் பட்டியல்"
+  ],
+  "Image.Title": [
+   "உருவம்"
+  ],
+  "Export.Types.Image": [
+   "உருவம்"
+  ],
+  "UploadImages.NoConfig": [
+   "பதிவேற்ற உள்ளமைவு எதுவும் தேர்ந்தெடுக்கப்படவில்லை. அமைப்புகள் > உருவம் > இதைக் கொண்டு பதிவேற்று என்பதில் ஒன்றைத் தேர்ந்தெடுக்கவும்."
+  ],
+  "Export.Title": [
+   "ஏற்றுமதிப்பண்டம்"
+  ],
+  "Light": [
+   "ஒளி"
+  ],
+  "Dark": [
+   "இருள்"
+  ],
+  "View.AppTheme.Light": [
+   "ஒளி"
+  ],
+  "View.AppTheme.Dark": [
+   "இருள்"
+  ],
+  "View.AppTheme.Title": [
+   "பயன்பாட்டு கருப்பொருள்"
+  ],
+  "Default": [
+   "குறை"
+  ],
+  "Custom": [
+   "வழக்கம்"
+  ],
+  "General.Custom": [
+   "வழக்கம்"
+  ],
+  "About.AboutApp": [
+   "விண்ணப்பம் பற்றி"
+  ],
+  "Error": [
+   "தவறு"
+  ],
+  "Restore": [
+   "திருப்பிக்டகொடு"
+  ],
+  "Recover": [
+   "திருப்பிக்டகொடு"
+  ],
+  "View.Title": [
+   "தோன்றுதல்"
+  ],
+  "Editor.Title": [
+   "பதிப்பாசிரியர்"
+  ],
+  "Editor": [
+   "பதிப்பாசிரியர்"
+  ],
+  "FootnoteNotFound": [
+   "அடிக்குறிப்பு மார்க்கர் காணப்படவில்லை [^{அடையாளங்காட்டி}]:"
+  ],
+  "Mermaid": [
+   "கடற்கன்னி"
+  ],
+  "AppName": [
+   "தட்டச்சு செய்தல்"
+  ],
+  "PlantUMLDiagram": [
+   "பிளாண்டம்எல் வரைபடம்"
   ]
  },
  "te": {
@@ -4814,6 +7187,96 @@
   ],
   "Off": [
    "దగ్గర"
+  ],
+  "Window": [
+   "కిటికి"
+  ],
+  "View.Window": [
+   "కిటికి"
+  ],
+  "NewFolder": [
+   "కొత్త సంచిక"
+  ],
+  "CreateFolderErrorTitle": [
+   "కొత్త సంచికను రూపొందించడం విఫలమైంది"
+  ],
+  "General.StartupAction.FolderStartupAction.OpenLast": [
+   "చివరి మూసిన సంచికను పునరుద్ధరించు"
+  ],
+  "Create": [
+   "ఏర్పరచు"
+  ],
+  "Add": [
+   "కూడండి"
+  ],
+  "Clear": [
+   "స్పష్ట"
+  ],
+  "ClearFormat": [
+   "స్పష్టమైన ఆకృతి"
+  ],
+  "Strikethrough": [
+   "స్ట్రైక్ ద్వారా"
+  ],
+  "OrderedList": [
+   "ఆర్డర్ చేసిన జాబితా"
+  ],
+  "Image.Title": [
+   "విగ్రహం"
+  ],
+  "Export.Types.Image": [
+   "విగ్రహం"
+  ],
+  "UploadImages.NoConfig": [
+   "అప్ లోడ్ కాన్ఫిగరేషన్ ఏదీ ఎంచుకోలేదు. సెట్టింగ్ లు > విగ్రహం > దీనితో అప్ లోడ్ చేయండి లో ఒకదాన్ని ఎంచుకోండి."
+  ],
+  "Toc": [
+   "విషయ పట్టిక[మార్చు]"
+  ],
+  "Characters": [
+   "పాత్రలు[మార్చు]"
+  ],
+  "Footnote": [
+   "[మార్చు] ఫుట్ నోట్ లు"
+  ],
+  "Rows": [
+   "వరుసలు[మార్చు]"
+  ],
+  "Light": [
+   "కాంతి"
+  ],
+  "Dark": [
+   "చీకటి"
+  ],
+  "View.AppTheme.Light": [
+   "కాంతి"
+  ],
+  "View.AppTheme.Dark": [
+   "చీకటి"
+  ],
+  "Custom": [
+   "ఆచారం"
+  ],
+  "General.Custom": [
+   "ఆచారం"
+  ],
+  "Error": [
+   "పొరపాటు"
+  ],
+  "View.Title": [
+   "పొడ"
+  ],
+  "Editor.Title": [
+   "సంపాదకుడు"
+  ],
+  "Editor": [
+   "సంపాదకుడు"
+  ],
+  "Mermaid": [
+   "మత్స్యకన్య"
+  ],
+  "FootnoteNotFound": [
+   "ఫుట్ నోట్ మార్కర్ కనుగొనబడలేదు [^{ఐడెంటిఫైయర్}]:"
   ]
  },
  "th": {
@@ -4900,6 +7363,30 @@
   ],
   "Confirm": [
    "ตกลง, ได้"
+  ],
+  "ExportSettings": [
+   "ส่งออกการตั้งค่า"
+  ],
+  "Paragraph": [
+   "วรรค"
+  ],
+  "OrderedList": [
+   "รายการสั่งซื้อ"
+  ],
+  "Mermaid": [
+   "เงือก"
+  ],
+  "View.AppTheme.Light": [
+   "แสง"
+  ],
+  "Custom": [
+   "ธรรมเนียม"
+  ],
+  "General.Custom": [
+   "ธรรมเนียม"
+  ],
+  "Ok": [
+   "ตกลง, ได้"
   ]
  },
  "ti": {
@@ -4917,6 +7404,102 @@
   ],
   "General.Title": [
    "ጀነራል"
+  ],
+  "SaveAs": [
+   "ኣድሕን"
+  ],
+  "SaveImageAs": [
+   "ምስሊ ኸም..."
+  ],
+  "Don'tSave": [
+   "ኣይትድሕን"
+  ],
+  "ExportToPDF": [
+   "ፒ. ዲ. ኤፍ."
+  ],
+  "Redo": [
+   "ሬዶ"
+  ],
+  "Paste": [
+   "መቐመጢ"
+  ],
+  "Add": [
+   "ወሲኽካ"
+  ],
+  "Rename": [
+   "ስም ካዕካዕ"
+  ],
+  "Update": [
+   "እዋናዊ ሓበሬታ"
+  ],
+  "Strong": [
+   "ተባዕ"
+  ],
+  "Strikethrough": [
+   "ውግእ"
+  ],
+  "Heading": [
+   "ርእስኻ ምግታእ"
+  ],
+  "OrderedList": [
+   "እተኣዘዘ ዝርዝር"
+  ],
+  "UnorderedList": [
+   "ጠያይት"
+  ],
+  "Mermaid": [
+   "መርከበቢት"
+  ],
+  "Theme": [
+   "ፍረ ነገር"
+  ],
+  "View.AppTheme.Title": [
+   "ፍረ ነገር ኣፕሊኬሽን"
+  ],
+  "View.AppTheme.Description": [
+   "ነየናይ ኣፕሊኬሽን ፍረ ነገር ከም ዜርኢ ምረጽ"
+  ],
+  "Light": [
+   "ብርሃን"
+  ],
+  "View.AppTheme.Light": [
+   "ብርሃን"
+  ],
+  "Default": [
+   "ስሕተት"
+  ],
+  "Custom": [
+   "ልምዲ"
+  ],
+  "General.Custom": [
+   "ልምዲ"
+  ],
+  "CustomShortcutKeys": [
+   "ናይ ልምዲ መሕጸርያ"
+  ],
+  "About.AboutApp": [
+   "ብዛዕባ ኣወዓዕላኡ"
+  ],
+  "About.SendFeedback": [
+   "መልሲ ለኣኽ"
+  ],
+  "Cancel": [
+   "ደምስስ"
+  ],
+  "NewFolder": [
+   "ሓድሽ ፎርም"
+  ],
+  "Open": [
+   "ክፉት"
+  ],
+  "Edit": [
+   "ኣረምቲ"
+  ],
+  "View": [
+   "ኣረኣእያ"
+  ],
+  "AppName": [
+   "ታይፕዳውን"
   ]
  },
  "tr": {
@@ -5182,6 +7765,48 @@
   ],
   "Create": [
    "Творити"
+  ],
+  "ExportSettings": [
+   "Експорт параметрів"
+  ],
+  "OrderedList": [
+   "Список упорядкованих"
+  ],
+  "UnorderedList": [
+   "Кулі"
+  ],
+  "Image.Title": [
+   "Образ"
+  ],
+  "Mermaid": [
+   "Русалка"
+  ],
+  "CopyAsMarkdown": [
+   "Копіювати як розмітку"
+  ],
+  "AppName": [
+   "Введення тексту"
+  ],
+  "ShortcutKey": [
+   "Клавіш"
+  ],
+  "General.ShortcutKeys.Title": [
+   "Клавіш"
+  ],
+  "Shortcut.Title": [
+   "Клавіш"
+  ],
+  "Ok": [
+   "ГАРАЗД"
+  ],
+  "Don'tSave": [
+   "Не заощаджуйте"
+  ],
+  "About.AboutApp": [
+   "Про застосування"
+  ],
+  "FootnoteNotFound": [
+   "Маркер виноски не знайдено [^{ідентифікатор}]:"
   ]
  },
  "ur": {
@@ -5250,6 +7875,66 @@
   ],
   "Strong": [
    "جلی"
+  ],
+  "Add": [
+   "اضافہ کرنا"
+  ],
+  "Window": [
+   "کھڑکی"
+  ],
+  "View.Window": [
+   "کھڑکی"
+  ],
+  "Strikethrough": [
+   "ہڑتال کے ذریعے"
+  ],
+  "Underline": [
+   "نشاندہی کریں"
+  ],
+  "OrderedList": [
+   "آرڈر کردہ فہرست"
+  ],
+  "UnorderedList": [
+   "شقیں"
+  ],
+  "Image.Title": [
+   "روپ"
+  ],
+  "Export.Types.Image": [
+   "روپ"
+  ],
+  "UploadImages.NoConfig": [
+   "کوئی اپ لوڈ ترتیب منتخب نہیں ہے۔ سیٹنگیں > روپ > اس کے ذریعے اپ لوڈ کریں میں سے ایک منتخب کریں۔"
+  ],
+  "View.AppTheme.Light": [
+   "روشنی"
+  ],
+  "View.AppTheme.Dark": [
+   "اندھیرا"
+  ],
+  "Custom": [
+   "رواج"
+  ],
+  "General.Custom": [
+   "رواج"
+  ],
+  "About.AboutApp": [
+   "درخواست کے بارے میں"
+  ],
+  "View.Title": [
+   "ظہور"
+  ],
+  "Enable": [
+   "اہل"
+  ],
+  "Paste": [
+   "جوڑیں"
+  ],
+  "FootnoteNotFound": [
+   "فٹ نوٹ مارکر نہیں پایا گیا [^{شناخت کنندہ}]:"
+  ],
+  "AppName": [
+   "ٹائپ ڈاؤن"
   ]
  },
  "vi": {
@@ -5622,6 +8307,27 @@
   ],
   "Dark": [
    "Ubumnyama"
+  ],
+  "UploadConfig.Title": [
+   "Layisha Izimiso"
+  ],
+  "View.AppTheme.Title": [
+   "Indikimba yohlelo lokusebenza"
+  ],
+  "Custom": [
+   "Isiko"
+  ],
+  "General.Custom": [
+   "Isiko"
+  ],
+  "CustomShortcutKeys": [
+   "Izinqamuleli Ezisemthethweni"
+  ],
+  "UseSystemSetting": [
+   "Sebenzisa isimiso somgudu"
+  ],
+  "About.AboutApp": [
+   "Mayelana Isicelo"
   ]
  }
 }

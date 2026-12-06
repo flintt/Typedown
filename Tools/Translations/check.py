@@ -66,6 +66,14 @@ def main():
             for key, value in entries(lang, f).items():
                 if re.search(r'&amp;(gt|lt|amp|quot|apos);', value):
                     broken.append(f"{lang}/{f}: {key} is escaped twice (the interface shows the entity): {value[:60]}")
+    # The placeholders as in English, {0} and the named ones the editor fills in ({identifier} of a missing footnote had
+    # been translated in 31 languages, so the footnote's name never showed: 2026-12-06).
+    for lang in langs:
+        for f in FILES:
+            for key, value in entries(lang, f).items():
+                have, want = (sorted(re.findall(r'\{\w+\}', v)) for v in (value, reference[f].get(key, '')))
+                if key in reference[f] and have != want:
+                    broken.append(f"{lang}/{f}: {key} has placeholders {have}, English {want}")
     for line in broken:
         print("NOT XML " + line)
     # Every Send to phone text the code asks for is in English (2026-12-03: "send" was left out when the texts moved here,
@@ -101,11 +109,23 @@ def mistranslations(langs):
     found = []
     for lang in langs:
         values = {}
+        by_file = {f: {k: html.unescape(v).strip() for k, v in entries(lang, f).items()} for f in FILES}
         for f in FILES:
-            values.update({k: html.unescape(v).strip() for k, v in entries(lang, f).items()})
+            values.update(by_file[f])
         for key, bad in known.get(lang, {}).items():
-            if values.get(key) in [b.strip() for b in bad]:
-                found.append(f"{lang} {key} = {values[key]} (a known mistranslation)")
+            bad = [b.strip() for b in bad]
+            for f in FILES:
+                if by_file[f].get(key) in bad:
+                    found.append(f"{lang} {key} = {by_file[f][key]} in {f} (a known mistranslation)")
+        # A key in two files (Save, Ok, Cancel, Delete, Error: CommonResources and DialogResources) says the same in both:
+        # Common's had the dictionary sense in some 40 languages while the dialog's was right (Greek Save = Σώζω, rescue;
+        # Finnish Säästää, economise), found 2026-12-06.
+        seen = {}
+        for f in FILES:
+            for key, value in by_file[f].items():
+                if key in seen and seen[key][1] != value:
+                    found.append(f"{lang} {key} = {seen[key][1]} in {seen[key][0]} but {value} in {f}: one text for one key")
+                seen.setdefault(key, (f, value))
         # Thai, Lao, Khmer and Bengali say off and close with one word (ปิด, ປິດ, បិទ, বন্ধ), as Windows' own switches do.
         if lang not in ('th', 'lo', 'km', 'bn') and values.get('Off') and values.get('Off') == values.get('Close'):
             found.append(f"{lang} Off = {values['Off']}, the same as Close: a switch's off, not closing")
