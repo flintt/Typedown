@@ -337,7 +337,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | DG02 | every diagram of the showcase document, written into a window just opened, is drawn once |
 | PL01 | Settings > Editor > Draw Mermaid diagrams with: Pele chosen draws a flowchart and an agentflow (which Mermaid cannot), Mermaid chosen again draws the flowchart with Mermaid |
 | PL02 | Settings > Editor > Draw Mermaid diagrams with, chosen in its list on the page: Pele and then Mermaid again, the app lives on and the setting follows |
-| SV01 | every switch and list of the settings pages is inside a narrow window, in English, German, French, Japanese and Chinese |
+| SV01 | every switch and list of the settings pages is inside a narrow window, in English, German, French, Japanese, Chinese (Simplified and Traditional), Russian, Polish and Turkish |
 | SC01 | every list of the settings pages, each of its choices made in it as a person makes it: the app lives on and the list shows the choice |
 | SN01 | moving about the settings never leaves them by itself: Help > Shortcuts, General in the pane, its Shortcuts row shows the shortcuts; Ctrl+, leaves them from any section |
 | SL01 | a click low on a settings section stays where it is: scrolled to the bottom of Editor and of General with the wheel, a setting's title and a switch clicked, the page does not scroll back up and the focus is not taken to the first setting |
@@ -449,7 +449,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | PS03 | the side pane's keys: in the document Ctrl+Shift+B opens it at its files, Ctrl+Shift+O goes to its outline, again closes it, a block folded away opened out by its key |
 | XM04 | the outline's and a link's menus by real right-clicks: Copy link to heading copies [Beta](#beta), Collapse all and Expand all fold and open the outline, Edit link chooses the address and typing replaces it |
 | XM09 | context menus by real right-clicks where XM01 and TM01 do not reach: a heading, a list item, a picture, a plain text file, a folder in the tree, a recent folder on the home page, and the menu key and Shift+F10 in a paragraph |
-| XM07 | the editor's context menu in German, French, Russian and Portuguese against English: its width, its longest entry and a screenshot each; no wider than half the screen |
+| XM07 | the editor's context menu in German, French, Russian, Portuguese, Polish and Turkish against English: its width, its longest entry and a screenshot each; no wider than half the screen |
 | XM06 | a greyed menu item says why: a tab of a document not saved yet, Add to favourites with the list full (how many it holds), Reopen with encoding with changes not saved |
 | XM05 | the context menu's format buttons show the format right-clicked: Bold pressed in bold text, Italic in italic, none in plain text; Bold pressed there takes the bold off and shows off after |
 | XM10 | a word with several formats (***x***, <u>**x**</u>, ~~**x**~~) right-clicked: the menu shows each pressed; the inner one pressed comes off and leaves the others, and the one left comes off by the next menu or its shortcut |
