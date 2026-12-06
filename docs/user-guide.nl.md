@@ -17,7 +17,7 @@ Deze handleiding gaat over versie 1.4. Menu's en instellingen worden genoemd zoa
 
 ## 1. Snel aan de slag
 
-**Een bestand openen**: Bestand → Openen (Ctrl+O), of sleep een `.md`-bestand naar het venster. Elk document krijgt een eigen tabblad; wissel van tabblad met Ctrl+Tab / Ctrl+Shift+Tab en sluit er een met Ctrl+W. Ook het muiswiel boven de tabbalk wisselt van tabblad: voorbij het laatste tabblad gaat het rond naar het eerste; staat **Instellingen → Algemeen → Muiswiel gaat rond langs de tabbladen** uit, dan stopt het aan beide uiteinden.
+**Een bestand openen**: Bestand → Openen (Ctrl+O), of sleep een `.md`-bestand naar het venster. Elk document krijgt een eigen tabblad; wissel van tabblad met Ctrl+Tab / Ctrl+Shift+Tab en sluit er een met Ctrl+W. Ook het muiswiel boven de tabbalk wisselt van tabblad: voorbij het laatste tabblad gaat het rond naar het eerste; staat **Instellingen → Algemeen → Muiswiel loopt rond door de tabbladen** uit, dan stopt het aan beide uiteinden.
 
 **Een map openen**: Bestand → Map openen. De zijbalk links (Ctrl+Shift+L toont/verbergt hem; **Instellingen → Uiterlijk → Zijbalk rechts** zet hem rechts) heeft twee pagina's:
 
@@ -26,7 +26,7 @@ Deze handleiding gaat over versie 1.4. Menu's en instellingen worden genoemd zoa
 
 **Opslaan**: Ctrl+S; Opslaan als is Ctrl+Shift+S. Niet-opgeslagen wijzigingen worden regelmatig geback-upt, en als de app onverwacht sluit, worden ze hersteld wanneer je hem weer opent. Bij de volgende start komen de tabbladen die je de vorige keer open had automatisch terug. Sluit je een document met niet-opgeslagen wijzigingen, dan wordt gevraagd of je ze wilt opslaan; staat **Instellingen → Algemeen → Niet-opgeslagen wijzigingen bewaren bij sluiten** aan, dan wordt niets gevraagd en komen niet-opgeslagen documenten terug zoals ze waren, nog steeds gemarkeerd als niet opgeslagen.
 
-**Een bestand dat door een ander programma is gewijzigd**: het wordt opnieuw geladen (**Automatisch herladen bij externe wijziging**), nadat eerst is gevraagd (**Vragen voor herladen**). Staat dat laatste uit, dan wordt een document zonder niet-opgeslagen wijzigingen van jou meteen van schijf geladen, zonder venster; met niet-opgeslagen wijzigingen wordt nog steeds eerst gevraagd, zodat er niets van je tekst verloren gaat. Wil je ook dan de versie op schijf laden, zonder vraag, zet dan **Een bestand dat op schijf is gewijzigd opnieuw laden, ook met niet-opgeslagen wijzigingen** aan (standaard uit): je wijzigingen worden bewaard als kopie die je met Ctrl+Z terughaalt. Komt de vraag wel en heb je eigen wijzigingen, dan gaat geen van beide versies verloren: **Mijn versie behouden** is de standaard (Enter), en de versie op schijf wordt als kopie opgeslagen; met **Herladen** wordt jouw versie als kopie opgeslagen en haalt Ctrl+Z hem terug. De kopieën staan in de map Backup\Kept van de gegevens van de app; de vraag toont het volledige pad. Ook een opslagactie die merkt dat het bestand ongemerkt door een ander programma is gewijzigd (bijvoorbeeld omdat **Automatisch herladen bij externe wijziging** op dat moment uit stond), vraagt eerst in plaats van het te overschrijven, en automatisch opslaan schrijft niets zolang de vraag openstaat. Een document dat je opnieuw opent, gaat terug naar waar je aan het bewerken was (**Cursorpositie onthouden**). Alle drie staan onder **Instellingen → Algemeen**.
+**Een bestand dat door een ander programma is gewijzigd**: het wordt opnieuw geladen (**Automatisch opnieuw laden bij externe wijziging**), nadat eerst is gevraagd (**Vragen voor opnieuw laden**). Staat dat laatste uit, dan wordt een document zonder niet-opgeslagen wijzigingen van jou meteen van schijf geladen, zonder venster; met niet-opgeslagen wijzigingen wordt nog steeds eerst gevraagd, zodat er niets van je tekst verloren gaat. Wil je ook dan de versie op schijf laden, zonder vraag, zet dan **Een bestand dat op schijf is gewijzigd opnieuw laden, ook met niet-opgeslagen wijzigingen** aan (standaard uit): je wijzigingen worden bewaard als kopie die je met Ctrl+Z terughaalt. Komt de vraag wel en heb je eigen wijzigingen, dan gaat geen van beide versies verloren: **Mijn versie behouden** is de standaard (Enter), en de versie op schijf wordt als kopie opgeslagen; met **Opnieuw laden** wordt jouw versie als kopie opgeslagen en haalt Ctrl+Z hem terug. De kopieën staan in de map Backup\Kept van de gegevens van de app; de vraag toont het volledige pad. Ook een opslagactie die merkt dat het bestand ongemerkt door een ander programma is gewijzigd (bijvoorbeeld omdat **Automatisch opnieuw laden bij externe wijziging** op dat moment uit stond), vraagt eerst in plaats van het te overschrijven, en automatisch opslaan schrijft niets zolang de vraag openstaat. Een document dat je opnieuw opent, gaat terug naar waar je aan het bewerken was (**Cursorpositie onthouden**). Alle drie staan onder **Instellingen → Algemeen**.
 
 **Tekencoderingen**: een bestand zonder BOM wordt gelezen in de codering die de inhoud laat zien: UTF-8, GBK / GB18030, Big5, Shift-JIS, EUC-KR, Windows-1251 / 1252, of UTF-16 zonder markering. Een bestand dat niet exact kan worden teruggelezen, wordt nooit overschreven door automatisch opslaan, en bij handmatig opslaan wordt eerst gevraagd of het als UTF-8 moet worden opgeslagen; met het coderingsitem in de statusbalk open je het opnieuw in een andere codering.
 
@@ -38,7 +38,7 @@ Het menu **Help**: **Gebruikershandleiding** (deze handleiding), **Sneltoetsen**
 
 **Startpagina**: een leeg tabblad toont de startpagina: een nieuw document, een bestand of map openen, je favorieten, en de bestanden en mappen die je onlangs hebt geopend. Begin gewoon te typen om in het lege document te schrijven. Bestand → Start (Ctrl+Shift+H) of de ⌂ links in de tabbalk brengt haar terug zonder iets te sluiten. Je kunt haar uitzetten onder Instellingen → Algemeen → Opstarten.
 
-**Recente bestanden en favorieten**: Bestand → Recent geopend toont bestanden en, in het submenu Mappen, mappen. Elk item toont de naam en de map waarin het staat; houd de muis erboven voor het volledige pad. Een bestand of map die er niet meer is, is grijs. Klik met de rechtermuisknop op een item (of druk op Delete) om het te verwijderen; **Recente bestanden wissen**, en **Recente mappen wissen** in het submenu Mappen, maken de twee lijsten elk afzonderlijk leeg. Onder **Instellingen → Algemeen** kun je **Recent geopende bestanden onthouden** uitzetten, of beide lijsten tegelijk leegmaken met **Recente bestanden en mappen wissen**. Klik met de rechtermuisknop op een bestand of map in de zijbalk, of op een tabblad, om het aan je favorieten toe te voegen; die staan boven de bestandsboom. Voor de map die de boom toont: klik met de rechtermuisknop op de lege ruimte van de boom of op de mapnaam bovenaan de zijbalk → **Toevoegen aan favorieten**. Een bestand of map die je uit de boom verwijdert (rechtermuisknop → **Verwijderen**), gaat naar de Prullenbak en verdwijnt uit de boom, ook als het een geopend document is. De mapnaam bovenaan de zijbalk opent een menu om een niveau omhoog te gaan, naar een bovenliggende map, of naar een favoriete of recente map.
+**Recente bestanden en favorieten**: Bestand → Recent openen toont bestanden en, in het submenu Mappen, mappen. Elk item toont de naam en de map waarin het staat; houd de muis erboven voor het volledige pad. Een bestand of map die er niet meer is, is grijs. Klik met de rechtermuisknop op een item (of druk op Delete) om het te verwijderen; **Recente bestanden wissen**, en **Recente mappen wissen** in het submenu Mappen, maken de twee lijsten elk afzonderlijk leeg. Onder **Instellingen → Algemeen** kun je **Recent geopende bestanden onthouden** uitzetten, of beide lijsten tegelijk leegmaken met **Recente bestanden en mappen wissen**. Klik met de rechtermuisknop op een bestand of map in de zijbalk, of op een tabblad, om het aan je favorieten toe te voegen; die staan boven de bestandsboom. Voor de map die de boom toont: klik met de rechtermuisknop op de lege ruimte van de boom of op de mapnaam bovenaan de zijbalk → **Toevoegen aan favorieten**. Een bestand of map die je uit de boom verwijdert (rechtermuisknop → **Verwijderen**), gaat naar de Prullenbak en verdwijnt uit de boom, ook als het een geopend document is. De mapnaam bovenaan de zijbalk opent een menu om een niveau omhoog te gaan, naar een bovenliggende map, of naar een favoriete of recente map.
 
 **Andere handige instellingen**:
 
@@ -54,9 +54,9 @@ Het menu **Help**: **Gebruikershandleiding** (deze handleiding), **Sneltoetsen**
 | Modus | Hoe je hem aanzet | Waarvoor hij dient |
 |---|---|---|
 | Visueel bewerken | Standaard | WYSIWYG: je schrijft rechtstreeks op de opgemaakte pagina |
-| Broncode modus | Bekijken → Broncode modus, Ctrl+/ | De ruwe Markdown bewerken |
-| Leesmodus | Bekijken → Leesmodus, Ctrl+Shift+R | Alleen-lezen, zodat er niets per ongeluk verandert; selecteren en kopiëren kan nog wel |
-| Focus modus / Typemachine modus | F8 / F9 | Focus modus dimt de andere alinea's; Typemachine modus houdt de huidige regel midden op het scherm |
+| Broncodemodus | Beeld → Broncodemodus, Ctrl+/ | De ruwe Markdown bewerken |
+| Leesmodus | Beeld → Leesmodus, Ctrl+Shift+R | Alleen-lezen, zodat er niets per ongeluk verandert; selecteren en kopiëren kan nog wel |
+| Focusmodus / Typemachinemodus | F8 / F9 | Focusmodus dimt de andere alinea's; Typemachinemodus houdt de huidige regel midden op het scherm |
 
 In platte-tekstbestanden (`.txt`, `.text`, `.log`, en configuratie- en gegevensbestanden: `.ini`, `.cfg`, `.conf`, `.json`, `.toml`, `.yaml`, `.yml`, `.xml`, `.csv`, `.tsv`) wordt geen Markdown verwerkt: bij visueel bewerken worden ze opgemaakt als lopende tekst (zonder regelnummers), in de broncodemodus als code (met regelnummers), in geen van beide met `#` of `*` gemarkeerd, en je wisselt zoals gewoonlijk tussen de twee; ze worden precies zo opgeslagen als ze waren, afgezien van wat je wijzigt. Een stuk dat is omheind met ` ```md ` of ` ```markdown ` wordt bij visueel bewerken als Markdown weergegeven, en de regels ervan worden weer getoond als de cursor erin komt; wil je er een codeblok in, omhein het stuk dan met een langere omheining (` ````md `) of met tildes (`~~~md`).
 
@@ -71,12 +71,12 @@ Onder **Instellingen → Editor** veranderen een paar instellingen wat je ziet:
 - **Extra lege regels tonen**: lege regels tussen alinea's nemen ook in de Leesmodus en in HTML- en PDF-exports ruimte in, zoals tijdens het bewerken; het bestand zelf verandert niet
 - **Regels van een alinea samenvoegen**: hoe een enkele regeleinde binnen een alinea (bijvoorbeeld gemaakt met Shift+Enter) wordt getoond in de Leesmodus en in elke export (HTML, PDF, afbeelding, kopiëren als HTML). Uit (de standaard) blijft het een regeleinde, zoals je het ziet tijdens het bewerken; aan wordt het een spatie, zoals Markdown voorschrijft, zonder spatie tussen Chinese of Japanse tekens. Wil je in beide gevallen een regeleinde behouden, eindig de regel dan met twee spaties of een backslash. Tijdens het bewerken worden de regels altijd getoond zoals ze in het bestand staan, en het bestand verandert niet
 - **\( \) en \[ \] als formulescheidingstekens**: naast `$…$` en `$$…$$` worden ook LaTeX' `\(…\)` (inline) en `\[…\]` (een blok: `\[` en `\]` elk op een eigen regel, of een hele regel `\[ … \]`) als formules getoond en als formules geëxporteerd; bij opslaan blijven de scheidingstekens zoals ze geschreven zijn. Standaard uit: dan zijn `\(` en `\[` geëscapete haakjes, zoals in Markdown. Een formule zonder scheidingstekens (bijvoorbeeld gekopieerd uit OCR) is niet van tekst te onderscheiden: zet er `$$` of `\[ \]` omheen
-- **Nieuw van klembord** (menu Bestand, Alt+Shift+N): een nieuw tabblad met de tekst van het klembord erin geplakt en getoond - geplakt zoals Ctrl+V plakt (de opmaak van een webpagina als Markdown); staat er geen tekst op het klembord, dan wordt dat gemeld en komt er geen tabblad. Instellingen > Algemeen > "Nieuw van klembord ook in andere programma's" (standaard uit): de toets werkt dan in elk programma, en het venster komt naar voren; de toets wijzig je bij Sneltoetsen, en een toets die al door een ander programma wordt gebruikt, wordt gemeld. De app moet daarvoor draaien (zet zonder geopend venster Blijven draaien aan)
+- **Nieuw van klembord** (menu Bestand, Alt+Shift+N): een nieuw tabblad met de tekst van het klembord erin geplakt en getoond - geplakt zoals Ctrl+V plakt (de opmaak van een webpagina als Markdown); staat er geen tekst op het klembord, dan wordt dat gemeld en komt er geen tabblad. Instellingen > Algemeen > "Nieuw van klembord ook in andere programma's" (standaard uit): de toets werkt dan in elk programma, en het venster komt naar voren; de toets wijzig je bij Sneltoetsen, en een toets die al door een ander programma wordt gebruikt, wordt gemeld. De app moet daarvoor draaien (zet zonder geopend venster Actief blijven aan)
 - **Controleren op updates** (Instellingen > Over): of er een nieuwere versie is, met de downloadpagina ervan; er wordt niets gedownload of geïnstalleerd. "Automatisch controleren op updates (één keer per dag)" staat standaard uit; staat het aan, dan wordt bij het starten één keer per dag gekeken en wordt een nieuwere versie rechtsonder in het venster gemeld. Alleen in builds met een releasefeed; een versie die uit de Microsoft Store is geïnstalleerd, wordt door de Store bijgewerkt en toont hier niets van
 - **Regelnummers in codeblokken**: nummers naast de regels van een codeblok. Staan ze aan, dan loopt een lange regel in een codeblok niet meer door op de volgende regel; je scrolt dan horizontaal. De nummers worden niet in het bestand geschreven, niet gekopieerd en niet afgedrukt
-- **Voorbij het einde scrollen**: de pagina scrolt door tot de laatste regel midden in het venster staat, zodat die tijdens het schrijven niet meer onderaan zit (de Typemachine modus doet dat al)
+- **Voorbij het einde scrollen**: de pagina scrolt door tot de laatste regel midden in het venster staat, zodat die tijdens het schrijven niet meer onderaan zit (de Typemachinemodus doet dat al)
 - **Alles stapsgewijs selecteren**: Ctrl+A selecteert eerst de alinea waarin de cursor staat, daarna de lijst, het citaat of een ander blok eromheen, telkens één niveau, en ten slotte het hele document (in de broncodemodus: de alinea, daarna het document). Standaard aan; staat het uit, dan selecteert Ctrl+A alles in één keer
-- **Vim-toetsen**: Vim in de Broncode modus (`:w` slaat op, `:q` sluit het tabblad); j/k, gg/G, ]] en / om je te verplaatsen in de Leesmodus. Niet bij visueel bewerken
+- **Vim-toetsen**: Vim in de broncodemodus (`:w` slaat op, `:q` sluit het tabblad); j/k, gg/G, ]] en / om je te verplaatsen in de Leesmodus. Niet bij visueel bewerken
 
 In de Leesmodus bevat het rechtermuisknopmenu alleen kopiëren en Alles selecteren:
 
@@ -85,11 +85,11 @@ In de Leesmodus bevat het rechtermuisknopmenu alleen kopiëren en Alles selecter
 
 Tijdens het bewerken bevat het rechtermuisknopmenu ook **Kopiëren als Markdown** (Ctrl+Shift+C), dat de ruwe Markdown kopieert. Met het toetsenbord opent de menutoets of Shift+F10 het rechtermuisknopmenu bij de cursor.
 
-**Diagrammen, formules en tabellen kopiëren**: houd de muis boven een diagram, een formuleblok of een tabel, en rechtsboven verschijnt een kopieerknop. Een diagram wordt als afbeelding gekopieerd: in Word een afbeelding, en als je het hier terugplakt weer de Markdown ervan. Een formule die je in Word plakt, is een vergelijking die je verder kunt bewerken; een tabel die je in Word of een andere RTF-editor plakt, is een tabel. Klik met de rechtermuisknop op een tabel voor ook **Tabel kopiëren** (niet in de Broncode modus).
+**Diagrammen, formules en tabellen kopiëren**: houd de muis boven een diagram, een formuleblok of een tabel, en rechtsboven verschijnt een kopieerknop. Een diagram wordt als afbeelding gekopieerd: in Word een afbeelding, en als je het hier terugplakt weer de Markdown ervan. Een formule die je in Word plakt, is een vergelijking die je verder kunt bewerken; een tabel die je in Word of een andere RTF-editor plakt, is een tabel. Klik met de rechtermuisknop op een tabel voor ook **Tabel kopiëren** (niet in de broncodemodus).
 
-**De statusbalk** (onderaan het venster; Bekijken → Statusbalk zet hem aan en uit):
+**De statusbalk** (onderaan het venster; Beeld → Statusbalk zet hem aan en uit):
 
-- **Modusknop**: het pictogram toont de huidige modus (visueel, broncode, lezen); een klik toont de modi. Het oog ernaast gaat met één klik naar de Leesmodus, en het label "Leesmodus" brengt je terug naar de modus waar je vandaan kwam (de Broncode modus als je daar was)
+- **Modusknop**: het pictogram toont de huidige modus (visueel, broncode, lezen); een klik toont de modi. Het oog ernaast gaat met één klik naar de Leesmodus, en het label "Leesmodus" brengt je terug naar de modus waar je vandaan kwam (de broncodemodus als je daar was)
 - **Huidige kop**: de kop waaronder de cursor staat; een klik opent het overzicht
 - **Codering en regeleinden**: bijvoorbeeld "UTF-8 · LF". Met een klik wijzig je de regeleinden (LF / CRLF), converteer je het bestand naar UTF-8, of open je een bestand zonder BOM opnieuw in een andere codering, zoals GB18030 of Big5 (niet zolang er niet-opgeslagen wijzigingen zijn). Standaard verborgen: klik met de rechtermuisknop op de statusbalk om het te tonen
 - **Opslagstatus**: Opgeslagen / Niet opgeslagen / Automatisch opslaan gepauzeerd. Houd de muis erboven om te zien waarom automatisch opslaan is gepauzeerd (bijvoorbeeld een bestand dat niet zonder verlies kon worden gelezen); een klik slaat op
@@ -111,12 +111,12 @@ Bij visueel bewerken wordt Markdown-syntaxis die je typt meteen opmaak: `## ` aa
 **Vet, cursief en de andere opmaak** (het rechtermuisknopmenu, het menu **Opmaak** en de sneltoetsen werken allemaal zo):
 
 - Op een woord met meerdere opmaken (`***vet cursief***`, `<u>**vet**</u>`) wordt elke opmaak als ingedrukt getoond, en de opmaak waarop je drukt, verdwijnt, binnen of buiten, terwijl de andere blijven. Hetzelfde geldt als de verborgen tekens ook geselecteerd zijn (bijvoorbeeld met Ctrl+A).
-- Is er niets geselecteerd, alleen de cursor, dan zet Vet (en ook Cursief, Onderstrepen, Doorhalen, Inline Code en dergelijke) niets in het document: de knop wordt als ingedrukt getoond en wat je daarna typt, krijgt die opmaak, zoals in Word; druk je er nog eens op, of verplaats je de cursor, dan vervalt het. Eén keer Ctrl+Z haalt het getypte met zijn opmaak weg.
+- Is er niets geselecteerd, alleen de cursor, dan zet Vet (en ook Cursief, Onderstrepen, Doorhalen, Inlinecode en dergelijke) niets in het document: de knop wordt als ingedrukt getoond en wat je daarna typt, krijgt die opmaak, zoals in Word; druk je er nog eens op, of verplaats je de cursor, dan vervalt het. Eén keer Ctrl+Z haalt het getypte met zijn opmaak weg.
 - Enter (of Shift+Enter) aan het einde van een HTML-opmaak zoals `<u>…</u>`, `<sub>` of `<sup>` houdt de sluittag bij de tekst op zijn regel; de nieuwe regel is zonder opmaak.
 
 | Actie | Sneltoets |
 |---|---|
-| Kop 1–6 / Paragraaf | Ctrl+1 … Ctrl+6 / Ctrl+0 |
+| Kop 1–6 / Alinea | Ctrl+1 … Ctrl+6 / Ctrl+0 |
 | Kopniveau verhogen / verlagen | Ctrl+= / Ctrl+- |
 | Vet / cursief / onderstrepen | Ctrl+B / Ctrl+I / Ctrl+U |
 | Doorhalen | Alt+Shift+5 |
@@ -125,7 +125,7 @@ Bij visueel bewerken wordt Markdown-syntaxis die je typt meteen opmaak: `## ` aa
 | Opmaak wissen | Ctrl+\ |
 | Genummerde lijst / opsomming / takenlijst | Ctrl+Shift+[ / Ctrl+Shift+] / Ctrl+Shift+X |
 | Citaat / codeblok / formuleblok / tabel | Ctrl+Shift+Q / Ctrl+Shift+K / Ctrl+Shift+M / Ctrl+Shift+T |
-| Paragraaf ervoor / erna invoegen | Ctrl+Shift+Enter / Ctrl+Enter |
+| Alinea ervoor / erna invoegen | Ctrl+Shift+Enter / Ctrl+Enter |
 | Tabel: rij eronder toevoegen / regeleinde in een cel / de tabel verlaten | Enter / Shift+Enter of Alt+Enter / Ctrl+Enter |
 | Zoeken / vervangen / volgende zoeken | Ctrl+F / Ctrl+H / F3 |
 | Huidige overeenkomst vervangen / alles vervangen | Ctrl+Shift+1 / Ctrl+Alt+Enter |
@@ -135,9 +135,9 @@ Bij visueel bewerken wordt Markdown-syntaxis die je typt meteen opmaak: `## ` aa
 | Laatst gebruikte tabblad / tabblad 1–9 | Alt+0 / Alt+1 … Alt+9 |
 | Afdrukken | Alt+Shift+P |
 
-Elke sneltoets kun je wijzigen onder **Instellingen → Algemeen → Snelkoppelingen**. Voor het wisselen naar een tabblad op positie kies je alleen de modificatietoetsen; de cijfers zijn altijd 1–9.
+Elke sneltoets kun je wijzigen onder **Instellingen → Algemeen → Sneltoetsen**. Voor het wisselen naar een tabblad op positie kies je alleen de modificatietoetsen; de cijfers zijn altijd 1–9.
 
-De laatste groep op de pagina met sneltoetsen is **Bewerkingstoetsen (wijzigen afgeraden)**: inspringen / volgende tabelcel (Tab), uitspringen / vorige tabelcel (Shift+Tab), regeleinde binnen een alinea (Shift+Enter), regeleinde in een tabelcel (Alt+Enter), naar het begin / einde van het document (Ctrl+Home / Ctrl+End), de zoekbalk, een dialoogvenster of een paneel sluiten (Esc), een voorbeeld van de geselecteerde afbeelding (Space), een link openen (Ctrl+klik tijdens het bewerken; je kiest alleen de modificatietoetsen die je bij het klikken ingedrukt houdt, en in de leesmodus opent een gewone klik de link), en een tabel verlaten (Ctrl+Enter; standaard dezelfde toets als **Paragraaf na invoegen**, en als je de ene wijzigt, blijft de andere zoals hij was). Ook deze kun je wijzigen, zelfs naar één toets zonder modificatietoetsen; de kiezer waarschuwt dan "Deze toets wordt veel gebruikt bij het bewerken. Wijzigen kan botsen met je gewoonten of met andere programma's." en laat je toch bevestigen; **Standaard herstellen** in de kiezer zet de toets terug (elke sneltoets heeft die knop). Zodra ongedaan maken, opnieuw, alles selecteren en dergelijke andere toetsen hebben, doen de oude Ctrl+Z, Ctrl+Y en Ctrl+A niets meer.
+De laatste groep op de pagina met sneltoetsen is **Bewerkingstoetsen (wijzigen afgeraden)**: inspringen / volgende tabelcel (Tab), uitspringen / vorige tabelcel (Shift+Tab), regeleinde binnen een alinea (Shift+Enter), regeleinde in een tabelcel (Alt+Enter), naar het begin / einde van het document (Ctrl+Home / Ctrl+End), de zoekbalk, een dialoogvenster of een paneel sluiten (Esc), een voorbeeld van de geselecteerde afbeelding (Space), een link openen (Ctrl+klik tijdens het bewerken; je kiest alleen de modificatietoetsen die je bij het klikken ingedrukt houdt, en in de leesmodus opent een gewone klik de link), en een tabel verlaten (Ctrl+Enter; standaard dezelfde toets als **Alinea erna invoegen**, en als je de ene wijzigt, blijft de andere zoals hij was). Ook deze kun je wijzigen, zelfs naar één toets zonder modificatietoetsen; de kiezer waarschuwt dan "Deze toets wordt veel gebruikt bij het bewerken. Wijzigen kan botsen met je gewoonten of met andere programma's." en laat je toch bevestigen; **Standaard herstellen** in de kiezer zet de toets terug (elke sneltoets heeft die knop). Zodra ongedaan maken, opnieuw, alles selecteren en dergelijke andere toetsen hebben, doen de oude Ctrl+Z, Ctrl+Y en Ctrl+A niets meer.
 
 **Zoeken in document**: de zoekbalk toont bij welke overeenkomst je bent en hoeveel er zijn. De knop "Alle resultaten tonen" opent de pagina Zoeken in document in de zijbalk: het aantal overeenkomsten en de tekst rond elke overeenkomst (tot 500; zijn het er meer, dan wordt gevraagd verder te typen). Klik op een resultaat, of kies het met de pijltoetsen en druk op Enter, om erheen te gaan met de overeenkomst geselecteerd. De sluitknop van de pagina brengt de zijbalk terug naar de pagina waarop hij stond (of sluit hem weer als hij gesloten was); als je de zoekbalk sluit, sluit de pagina ook.
 
@@ -147,13 +147,13 @@ De laatste groep op de pagina met sneltoetsen is **Bewerkingstoetsen (wijzigen a
 - Tijdens het bewerken blijft een markering bij haar blok (als er erboven alinea's bijkomen of verdwijnen, of als de tekst van het blok zelf verandert). Is het bestand elders gewijzigd, dan worden de markeringen bij het openen teruggevonden aan de hand van hun tekst, en een markering waarvan de tekst er niet meer is, vervalt.
 - Ook een nieuw document dat nog nooit is opgeslagen, kan markeringen hebben; die blijven als je het opslaat, maar als je vóór het opslaan naar een ander tabblad gaat en terug, raak je ze kwijt.
 
-Via het menu **Paragraaf** voeg je ook diagrammen in (Flow Chart, Sequentiediagram, Mermaid, PlantUML-diagram, Vega-diagram), voetnoten, een horizontale lijn, YAML-voorwerk en meer.
+Via het menu **Alinea** voeg je ook diagrammen in (Stroomdiagram, Sequentiediagram, Mermaid, PlantUML-diagram, Vega-grafiek), voetnoten, een horizontale lijn, YAML Front Matter en meer.
 
 **Inklapbare blokken (`<details>`)**: geschreven zoals GitHub ze schrijft - `<details>`, een regel `<summary>Titel</summary>`, een lege regel, de Markdown erin, een lege regel, `</details>` - wordt zo'n blok getoond als een blok dat opent en sluit; de lijsten, citaten, code, tabellen en afbeeldingen erin worden getoond en bewerkt zoals overal.
 
 - **Openen en sluiten**: klik op de titel of op het driehoekje links ervan. Dat verandert hoe het wordt getoond, niet het bestand; een blok dat als `<details open>` is geschreven, wordt open getoond.
 - **De naam wijzigen**: dubbelklik op de titel. Enter in de titel maakt geen regeleinde: het opent het blok en zet de cursor erin.
-- **Er een maken**: **Paragraaf > Inklapbaar blok** zet de alinea waarin de cursor staat (of de geselecteerde alinea's) in een nieuw blok, met de cursor in de lege titel zodat je het een naam kunt geven; of typ `<details>` op een lege regel en druk op Enter. **Paragraaf > Inklapbaar blok** nog eens binnen een blok, of Backspace aan het begin van de titel, haalt het uit elkaar en laat de inhoud staan waar die was.
+- **Er een maken**: **Alinea > Inklapbaar blok** zet de alinea waarin de cursor staat (of de geselecteerde alinea's) in een nieuw blok, met de cursor in de lege titel zodat je het een naam kunt geven; of typ `<details>` op een lege regel en druk op Enter. **Alinea > Inklapbaar blok** nog eens binnen een blok, of Backspace aan het begin van de titel, haalt het uit elkaar en laat de inhoud staan waar die was.
 - **De rest**: de pijltoetsen stoppen bij een gesloten blok alleen op de titel; een zoekopdracht, het overzicht of een ongedaanmaking die in een gesloten blok uitkomt, opent het; het overzicht toont ook de koppen in blokken. Een gekopieerd blok, of een blok gekopieerd van een webpagina (van GitHub), is na het plakken weer een blok. Bij export naar HTML blijft elk blok zoals het in het bestand staat; naar PDF, als afbeelding en afgedrukt zijn ze allemaal open; naar Word (Pro) is de titel een vetgedrukte alinea met de inhoud van het blok erna.
 - Het wordt opgeslagen zoals het geschreven is: geopend en opnieuw opgeslagen blijft het bestand ongewijzigd. Alleen die vorm wordt herkend; een `<details>` met andere attributen (bijvoorbeeld een `class`) of zonder eigen regel `</details>` wordt zoals voorheen als HTML-blok getoond. Wil je ze allemaal zoals voorheen, zet dan **Instellingen > Editor > Inklapbare `<details>`-blokken** uit.
 
@@ -179,7 +179,7 @@ Ondersteunde afbeeldingsformaten: `.png .jpg .jpeg .gif .svg .webp .jfif`.
 
 ### 4.2 Wat er met een afbeelding gebeurt als je hem invoegt
 
-Open **Instellingen → Afbeelding → Afbeeldingsinvoegactie**. Afbeeldingen zijn er in drie soorten, en voor elke soort kies je een eigen actie:
+Open **Instellingen → Afbeelding → Actie bij invoegen van afbeelding**. Afbeeldingen zijn er in drie soorten, en voor elke soort kies je een eigen actie:
 
 - **Klembordafbeelding**: schermafbeeldingen en dergelijke; geen gekopieerde afbeeldingsbestanden en geen webafbeeldingen
 - **Lokale afbeelding**: afbeeldingsbestanden op je computer (geplakt, erin gesleept of in een venster gekozen)
@@ -214,7 +214,7 @@ Kies je "Kopiëren naar pad", dan verschijnt eronder een vak voor de map; de sta
 
 - **Standaardafbeeldingsmap**: wordt als basis voor relatieve paden gebruikt zolang het document nog niet is opgeslagen; ook klembordafbeeldingen komen hier terecht als hun actie "Geen actie" is. De standaard is `Afbeeldingen\Typedown`.
 - **Voorkeur geven aan relatief pad**: is de actie voor lokale afbeeldingen "Geen actie", dan worden absolute paden herschreven relatief ten opzichte van het document. Handig als afbeeldingen en documenten in dezelfde map staan die je als geheel verplaatst of in Git bijhoudt.
-- **Voeg "./" toe voor een relatief pad**: zet `./` voor de relatieve paden van de vorige instelling.
+- **"./" toevoegen vóór een relatief pad**: zet `./` voor de relatieve paden van de vorige instelling.
 
 > Spaties in een pad worden geschreven als `%20`; niet-ASCII-tekens zoals Chinese tekens blijven zoals ze zijn, bijvoorbeeld `![](./images/我的%20截图.png)`.
 
@@ -246,7 +246,7 @@ Klik met de rechtermuisknop op een afbeelding → **Afbeelding**:
 
 In de leesmodus zijn alleen **Afbeelding opslaan als** en **Afbeeldingslocatie openen** beschikbaar; de items die het document of bestanden wijzigen niet.
 
-Klik je op een afbeelding, dan verschijnt een zwevende werkbalk: Bewerken, Inline / Links uitlijnen / Midden / Rechts uitlijnen, In-/Uitzoomen (25%–200%) en Verwijderen. Uitlijnen en zoomen schrijven de afbeelding als `<img>`-tag.
+Klik je op een afbeelding, dan verschijnt een zwevende werkbalk: Bewerken, Inline / Links uitlijnen / Centreren / Rechts uitlijnen, In-/uitzoomen (25%–200%) en Verwijderen. Uitlijnen en zoomen schrijven de afbeelding als `<img>`-tag.
 
 ---
 
@@ -254,8 +254,8 @@ Klik je op een afbeelding, dan verschijnt een zwevende werkbalk: Bewerken, Inlin
 
 ### 5.1 Instellen in drie stappen
 
-1. **Instellingen → Afbeelding → Afbeelding upload configuraties → Toevoegen**: geef de configuratie een naam en kies een uploadmethode
-2. Vul de parameters in op de configuratiepagina, klik dan op **Test upload → Bestandkiezer** en kies een afbeelding om het te proberen. Lukt het, dan wordt het geüploade adres getoond. (Staat de schakelaar "Inschakelen" bovenaan de configuratiepagina uit, dan verschijnt de configuratie niet in de uploadmenu's)
+1. **Instellingen → Afbeelding → Uploadconfiguraties voor afbeeldingen → Toevoegen**: geef de configuratie een naam en kies een uploadmethode
+2. Vul de parameters in op de configuratiepagina, klik dan op **Upload testen → Bestand kiezen** en kies een afbeelding om het te proberen. Lukt het, dan wordt het geüploade adres getoond. (Staat de schakelaar "Inschakelen" bovenaan de configuratiepagina uit, dan verschijnt de configuratie niet in de uploadmenu's)
 3. Kies terug op **Instellingen → Afbeelding** deze configuratie onder **Uploaden met**
 
 Vanaf dan:
@@ -358,7 +358,7 @@ Goed om te weten:
 - Elke afbeelding krijgt maximaal 60 seconden; een time-out telt als mislukt
 - Alleen de laatste niet-lege regel van de uitvoer wordt als adres genomen; alles wat daarvoor wordt afgedrukt, wordt genegeerd
 - Wil je een fout melden, laat het script dan een uitzondering opwerpen (`throw "..."`); de melding verschijnt in het foutvenster
-- Gebruik **Importeren vanuit bestand / Opslaan naar bestand** om het script te beheren
+- Gebruik **Importeren vanuit bestand / Opslaan in bestand** om het script te beheren
 
 **Voorbeeld 1: PicGo-opdrachtregel**
 
@@ -436,12 +436,12 @@ Kies je **Delen met HedgeDoc** voor een document met lokale afbeeldingen, dan vr
 
 ## 6. Thema's
 
-Wissel van thema onder **Bekijken → Thema**: Licht, Donker, Zwart (OLED), plus een aantal ingebouwde kleurenschema's (Sepia, Solarized Light, Solarized Dark, Nord, Dracula, Gruvbox Dark).
+Wissel van thema onder **Beeld → Thema**: Licht, Donker, Zwart (OLED), plus een aantal ingebouwde kleurenschema's (Sepia, Solarized Light, Solarized Dark, Nord, Dracula, Gruvbox Dark).
 
 **Eigen thema's**:
 
-- **Bekijken → Thema → Aangepast thema…** opent de thema-ontwerper; pas de kleuren aan en exporteer de CSS
-- Zet het CSS-bestand in de themamap (bij de installatie- en draagbare versie is dat `文档\Typedown\themes\`, oftewel `Documenten\Typedown\themes\`; de Store-versie bewaart hem in haar app-gegevens onder `LocalState\themes\`; **Instellingen → Uiterlijk → Themamap openen** opent hem direct), klik dan op **Bekijken → Thema → Thema's herladen**, en het nieuwe thema verschijnt in het menu
+- **Beeld → Thema → Aangepast thema…** opent de thema-ontwerper; pas de kleuren aan en exporteer de CSS
+- Zet het CSS-bestand in de themamap (bij de installatie- en draagbare versie is dat `文档\Typedown\themes\`, oftewel `Documenten\Typedown\themes\`; de Store-versie bewaart hem in haar app-gegevens onder `LocalState\themes\`; **Instellingen → Uiterlijk → Themamap openen** opent hem direct), klik dan op **Beeld → Thema → Thema's opnieuw laden**, en het nieuwe thema verschijnt in het menu
 - De accentkleur die in een thema is ingesteld, wordt ook gebruikt voor de selectiemarkeringen in het overzicht en de bestandsboom, en voor de schakelaars, knoppen en selectievakjes in de instellingen en dialoogvensters; een thema zonder accentkleur gebruikt de accentkleur van Windows
 
 ---
@@ -476,7 +476,7 @@ De telefoonapp installeren, hoe versturen en ontvangen werkt, limieten en proble
 
 **Afbeeldingen uploaden mislukt**
 
-- Probeer eerst **Test upload** op de configuratiepagina en lees de foutmelding
+- Probeer eerst **Upload testen** op de configuratiepagina en lees de foutmelding
 - Controleer of de schakelaar "Inschakelen" van de configuratie aan staat en of ze is gekozen onder **Instellingen → Afbeelding → Uploaden met**
 - S3: controleer het eindpunt, de regio, de rechten van de sleutels en de openbare leesinstelling van de bucket; gebruik bij een opgeslagen verbinding **Bewerken → Verbinding testen** in **Instellingen → Cloudopslag**
 - WebDAV: zegt de melding dat de map niet is gevonden, controleer dan of het adres van de verbinding eindigt op de naam van de gedeelde map en `/` (bijvoorbeeld `https://nas:5006/share/`); weigert de server voorlopig verzoeken, probeer het dan opnieuw na de tijd die hij opgeeft

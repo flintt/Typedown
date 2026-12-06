@@ -118,11 +118,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AsKToSaveContent" xml:space="preserve">
-    <value>U hebt niet-opgeslagen wijzigingen</value>
+    <value>Je hebt niet-opgeslagen wijzigingen</value>
     <comment>未保存对话框/您有未保存的更改</comment>
   </data>
   <data name="AsKToSaveTitle" xml:space="preserve">
-    <value>Wilt u de wijzigingen opslaan?</value>
+    <value>Wil je de wijzigingen opslaan?</value>
     <comment>未保存对话框/是否要保存更改？</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -166,7 +166,7 @@
     <comment>表格对话框/插入表格</comment>
   </data>
   <data name="InstallNow" xml:space="preserve">
-    <value>Onmiddellijk installeren</value>
+    <value>Nu installeren</value>
     <comment>环境检查对话框/立即安装</comment>
   </data>
   <data name="Ok" xml:space="preserve">
@@ -194,11 +194,11 @@
     <comment>恢复文件对话框/恢复</comment>
   </data>
   <data name="RecoverContent" xml:space="preserve">
-    <value>U heeft dit bestand nog niet opgeslagen</value>
+    <value>Je hebt dit bestand nog niet opgeslagen</value>
     <comment>恢复文件对话框/您尚未保存此文件</comment>
   </data>
   <data name="RecoverTitle" xml:space="preserve">
-    <value>Wilt u het bestand herstellen?</value>
+    <value>Wil je het bestand herstellen?</value>
     <comment>恢复文件对话框/是否要恢复文件？</comment>
   </data>
   <data name="ResizeTableTitle" xml:space="preserve">
@@ -206,7 +206,7 @@
     <comment>表格对话框/调整表格</comment>
   </data>
   <data name="RestoreSettingsContent" xml:space="preserve">
-    <value>OK om de standaardinstellingen van de toepassing te herstellen</value>
+    <value>De standaardinstellingen van de toepassing herstellen?</value>
     <comment>确定恢复应用默认设置？</comment>
   </data>
   <data name="Save" xml:space="preserve">
@@ -222,11 +222,11 @@
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
-    <value>Sneltoets is bezet</value>
+    <value>Sneltoets is al in gebruik</value>
     <comment>快捷键已被占用</comment>
   </data>
   <data name="UploadFailedTitle" xml:space="preserve">
-    <value>Upload mislukt</value>
+    <value>Uploaden mislukt</value>
     <comment>上传失败</comment>
   </data>
   <data name="UploadSuccessfulTitle" xml:space="preserve">
@@ -234,7 +234,7 @@
     <comment>上传成功</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledContent" xml:space="preserve">
-    <value>U moet de WebView2-runtime installeren om deze software correct te kunnen uitvoeren.</value>
+    <value>Je moet de WebView2-runtime installeren om deze software goed te kunnen gebruiken.</value>
     <comment>环境检查对话框/您需要安装 WebView2 运行时才能正常运行该软件。</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledTitle" xml:space="preserve">
@@ -242,16 +242,16 @@
     <comment>环境检查对话框/WebView2 运行时未安装</comment>
   </data>
   <data name="HedgeDocShare.ChangedPrompt" xml:space="preserve">
-    <value>Dit document is eerder gedeeld maar sindsdien gewijzigd. HedgeDoc 1.x kan een bestaande notitie niet bijwerken, dus opnieuw uploaden maakt een nieuwe notitie met een nieuwe link.</value>
+    <value>Dit document is eerder gedeeld maar sindsdien gewijzigd. HedgeDoc 1.x kan een bestaande notitie niet bijwerken, dus opnieuw uploaden maakt een nieuwe notitie met een nieuwe koppeling.</value>
   </data>
   <data name="HedgeDocShare.CopyLink" xml:space="preserve">
-    <value>Link kopiëren</value>
+    <value>Koppeling kopiëren</value>
   </data>
   <data name="HedgeDocShare.EditLink" xml:space="preserve">
-    <value>Bewerkbare link</value>
+    <value>Bewerkbare koppeling</value>
   </data>
   <data name="HedgeDocShare.EditableWarning" xml:space="preserve">
-    <value>Iedereen met deze link kan de notitie bewerken.</value>
+    <value>Iedereen met deze koppeling kan de notitie bewerken.</value>
   </data>
   <data name="HedgeDocShare.NotConfigured" xml:space="preserve">
     <value>Stel eerst het HedgeDoc-serveradres in bij Instellingen → Exporteren.</value>
@@ -260,31 +260,31 @@
     <value>In browser openen</value>
   </data>
   <data name="HedgeDocShare.ReUpload" xml:space="preserve">
-    <value>Opnieuw uploaden (nieuwe link)</value>
+    <value>Opnieuw uploaden (nieuwe koppeling)</value>
   </data>
   <data name="HedgeDocShare.ReadOnlyLink" xml:space="preserve">
-    <value>Alleen-lezen link</value>
+    <value>Alleen-lezenkoppeling</value>
   </data>
   <data name="HedgeDocShare.ResultTitle" xml:space="preserve">
     <value>Gedeeld met HedgeDoc</value>
   </data>
   <data name="HedgeDocShare.Unchanged" xml:space="preserve">
-    <value>Het document is niet gewijzigd sinds het laatst werd gedeeld; dit zijn de bestaande links.</value>
+    <value>Het document is niet gewijzigd sinds het laatst werd gedeeld; dit zijn de bestaande koppelingen.</value>
   </data>
   <data name="HedgeDocShare.UseOldLink" xml:space="preserve">
-    <value>Vorige link gebruiken</value>
+    <value>Vorige koppeling gebruiken</value>
   </data>
   <data name="Keep" xml:space="preserve">
     <value>Behouden</value>
   </data>
   <data name="Reload" xml:space="preserve">
-    <value>Herladen</value>
+    <value>Opnieuw laden</value>
   </data>
   <data name="ReloadFromDiskContent" xml:space="preserve">
-    <value>Het bestand is op schijf gewijzigd. Herladen verwerpt niet-opgeslagen wijzigingen.</value>
+    <value>Het bestand is op schijf gewijzigd. Opnieuw laden verwerpt niet-opgeslagen wijzigingen.</value>
   </data>
   <data name="ReloadFromDiskContentClean" xml:space="preserve">
-    <value>Het bestand is op schijf gewijzigd. Herladen?</value>
+    <value>Het bestand is op schijf gewijzigd. Opnieuw laden?</value>
   </data>
   <data name="ReloadFromDiskTitle" xml:space="preserve">
     <value>Het bestand is op schijf gewijzigd</value>
@@ -341,7 +341,7 @@
     <value>WebView2 Runtime downloaden van Microsoft</value>
   </data>
   <data name="WebView2InstallFailed" xml:space="preserve">
-    <value>De runtime is niet geïnstalleerd. De installatie heeft een internetverbinding nodig; u kunt de runtime ook downloaden van Microsoft (er is ook een offline installatieprogramma), installeren en de app opnieuw starten.</value>
+    <value>De runtime is niet geïnstalleerd. De installatie heeft een internetverbinding nodig; je kunt de runtime ook downloaden van Microsoft (er is ook een offline installatieprogramma), installeren en de app opnieuw starten.</value>
   </data>
   <data name="WebView2Installing" xml:space="preserve">
     <value>WebView2 Runtime wordt geïnstalleerd...</value>
@@ -359,7 +359,7 @@
     <value>Mijn versie behouden</value>
   </data>
   <data name="ReloadFromDiskConflict" xml:space="preserve">
-    <value>Het bestand is op de schijf gewijzigd en u hebt niet-opgeslagen wijzigingen. Geen van beide gaat verloren: de versie die u niet houdt, wordt als kopie opgeslagen in {0}, en na opnieuw laden haalt Ctrl+Z de uwe terug.</value>
+    <value>Het bestand is op de schijf gewijzigd en je hebt niet-opgeslagen wijzigingen. Geen van beide gaat verloren: de versie die je niet houdt, wordt als kopie opgeslagen in {0}, en na Opnieuw laden haalt Ctrl+Z de jouwe terug.</value>
   </data>
   <data name="SaveAsTargetOpen" xml:space="preserve">
     <value>Dit bestand is geopend in een ander tabblad of venster. Sluit het daar eerst, of sla op onder een andere naam.</value>

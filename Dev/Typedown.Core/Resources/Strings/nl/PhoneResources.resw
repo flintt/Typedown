@@ -352,7 +352,7 @@
     <value>Vul het adres, de gebruikersnaam en het wachtwoord in (en voor S3 de bucket).</value>
   </data>
   <data name="storageReplace" xml:space="preserve">
-    <value>Deze map bevat al het telefoon-postvak van een andere pc of app. Nogmaals ‘Opslaan en gebruiken’ neemt het over: de telefoons die daar zijn toegevoegd ontvangen niets meer van die pc en moeten hier opnieuw worden toegevoegd. Wil je beide houden, kies dan een andere map voor deze pc.</value>
+    <value>Deze map bevat al de telefooninbox van een andere pc of app. Nogmaals ‘Opslaan en gebruiken’ neemt hem over: de telefoons die daar zijn toegevoegd ontvangen niets meer van die pc en moeten hier opnieuw worden toegevoegd. Wil je beide houden, kies dan een andere map voor deze pc.</value>
   </data>
   <data name="storageSwitch" xml:space="preserve">
     <value>De tot nu toe toegevoegde telefoons moeten na deze wijziging opnieuw worden toegevoegd. Kies nogmaals ‘Opslaan en gebruiken’ om door te gaan.</value>
@@ -385,7 +385,7 @@
     <value>De opslagmap bevat nu een andere inbox (opnieuw begonnen vanaf een andere pc of app), dus de telefoons die hier zijn toegevoegd, ontvangen er niets meer van.</value>
   </data>
   <data name="scanOwn" xml:space="preserve">
-    <value>Scan deze code op de telefoon en typ dan de wachtzin. De code bevat de inloggegevens van je opslag en de sleutel van de inbox: hij wordt na een minuut verborgen; maak er geen screenshot van en deel hem niet.</value>
+    <value>Scan deze code op de telefoon en typ dan de wachtzin. De code bevat de inloggegevens van je opslag en de sleutel van de inbox: hij wordt na een minuut verborgen; maak er geen schermafbeelding van en deel hem niet.</value>
   </data>
   <data name="qrPassphrase" xml:space="preserve">
     <value>Wachtzin voor de QR-code (minstens 6 tekens; je typt hem op de telefoon)</value>
@@ -619,7 +619,7 @@
     <value>Deze relay kan niet naar gekozen telefoons sturen: het document gaat naar alle telefoons.</value>
   </data>
   <data name="pickOwnOld" xml:space="preserve">
-    <value>Om alleen naar gekozen telefoons te sturen, werkt u eerst Typeleaf Markdown bij naar 0.9.19 of later op: {0}. Tot dan gaat het document naar alle telefoons.</value>
+    <value>Om alleen naar gekozen telefoons te sturen, werk je eerst Typeleaf Markdown bij naar 0.9.19 of later op: {0}. Tot dan gaat het document naar alle telefoons.</value>
   </data>
   <data name="recipientsIgnored" xml:space="preserve">
     <value>De relay heeft de keuze van telefoons niet overgenomen, dus er is niets verstuurd (het zou naar elke telefoon zijn gegaan). ‘Naar telefoon sturen’ stuurt naar alle telefoons.</value>
