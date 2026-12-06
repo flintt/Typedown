@@ -170,3 +170,44 @@ internal static partial class Program
         finally { try { await c.Call("document.close", new { documentId = id }); } catch { } }
     }
 }
+
+internal static partial class Program
+{
+    /// <summary>
+    /// PR55 (the journeys' B4, 2026-12-06): Start over on the relay (staging) - the inbox left behind has its phones removed:
+    /// the old phone is answered 401 there (it says the PC removed it, and paired again the new inbox takes its place, the
+    /// phone app 0.9.20), the new inbox is a fresh one, and the log says so.
+    /// </summary>
+    private static Task PR55(List<string> notes) => OnStaging("PR55", notes, new string?[] { "PR55 Pixel" }, async (c, windowId, window, heading, phones, set) =>
+    {
+        var phone = phones[0];
+        var before = JObject.Parse(await EditionGet(c, windowId, "phone.inbox"));
+        var oldInbox = (string)before["inbox"]!;
+        var url = (string)before["where"]!;
+        async Task<string> StatusIn(string inbox)
+        {
+            await set("phone.statusIn", new JObject { ["url"] = url, ["inbox"] = inbox, ["device"] = phone }.ToString());
+            var said = "";
+            await Eventually(async () => (said = await EditionGet(c, windowId, "phone.testPhone")) != "", 30000, 300);
+            return said;
+        }
+        Check(await StatusIn(oldInbox) == "200", "before: the phone lists the inbox");
+
+        await OpenPhoneDialog(window);
+        await Click(window, await WaitFor(window, "PhoneStartOver", 15000));
+        await Click(window, await WaitFor(window, "PhoneStartOverConfirm", 5000));
+        var after = "";
+        Check(await Eventually(async () => (string?)JObject.Parse(after = await EditionGet(c, windowId, "phone.inbox"))["inbox"] != oldInbox, 20000, 500),
+            "a new inbox: " + after);
+        Check(((string?)JObject.Parse(after)["where"] ?? "").StartsWith(StagingRelay!), "still on the staging relay: " + after);
+        Check(await Eventually(() => Task.FromResult(LogLines($"the inbox before the start over ({oldInbox}): 1 phone(s) removed").Count > 0), 30000, 500),
+            "the log says the old inbox's phone was removed");
+        var status = await StatusIn(oldInbox);
+        notes.Add("the old phone in the old inbox after Start over: " + status);
+        Check(status == "401", "the old phone is cut off there (401): " + status);
+        notes.Add("shot, after Start over: " + Screenshot("PR55-1-start-over"));
+        await CloseDialogs(window, set);
+        // Gone with the old inbox: nothing for OnStaging to remove.
+        phones.Clear();
+    });
+}

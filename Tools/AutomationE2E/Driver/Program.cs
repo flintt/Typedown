@@ -207,6 +207,7 @@ internal static partial class Program
             await Case("PR50 own storage (WsgiDAV, stand-in phone): a document acknowledged and nothing more sent - opening Phone reading (File > Export, real clicks) cleans up its content, marker and ack on the server", PR50);
             await Case("PR51 own storage: a phone that finished pairing after Phone reading stopped watching - Send to phone from the status bar looks once, finds it and sends (no \"No phone added yet\"), the stand-in phone receives it", PR51);
             await Case("PR54 a phone removed in Phone reading's dialog and paired again at once by the QR code the same dialog shows (staging relay and own storage WsgiDAV, the stand-in with the same device id): the dialog says it is added by its name, the notice too, it is listed within seconds; it stays (reopened; own storage: its record is not removed again) and a document sent reaches it", PR54);
+            await Case("PR55 Start over on the relay (staging): the inbox left behind has its phones removed - the old phone is answered 401 there, the new inbox is a fresh one on the same relay, the log says so", PR55);
             await Case("IN01 several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step", IN01);
             await Case("VI01 Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves", VI01);
             await Case("VI02 Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page", VI02);

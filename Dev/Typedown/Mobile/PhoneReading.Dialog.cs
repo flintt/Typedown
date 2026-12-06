@@ -53,6 +53,8 @@ namespace Typedown.Mobile
         /// <param name="sendAfter">Opened by a send on a PC with no phone: it says the document goes once one is added.</param>
         private static async Task PairingDialogAsync(AppViewModel app, bool chooseWhere = false, bool sendAfter = false)
         {
+            // An old inbox a start over left with phones in it: tried again (PhoneReading.Retire).
+            RetryRetiredLater();
             while (true)
             {
                 if (chooseWhere)

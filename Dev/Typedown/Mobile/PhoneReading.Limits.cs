@@ -79,6 +79,15 @@ namespace Typedown.Mobile
             return device;
         }
 
+        /// <summary>What the relay answers a test phone listing an inbox (JSON {"url","inbox","device"}): "200", or the
+        /// refusal's status (PR55: the inbox a start over left, its phones removed - 401).</summary>
+        private static async Task<string> StatusInAsync(string json)
+        {
+            var o = JsonNode.Parse(json) as JsonObject ?? throw new InvalidOperationException("not a JSON object");
+            try { await new RelayClient(http, new Uri(Str(o["url"]))).Objects(Str(o["inbox"]), testPhoneTokens[Str(o["device"])]); return "200"; }
+            catch (RelayException ex) { return ((int)ex.Status).ToString(System.Globalization.CultureInfo.InvariantCulture); }
+        }
+
         /// <summary>The ids of the objects the relay lists to a test phone, with its own token (JSON array).</summary>
         private static async Task<string> VisibleToAsync(string device)
         {

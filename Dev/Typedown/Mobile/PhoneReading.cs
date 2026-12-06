@@ -142,6 +142,8 @@ namespace Typedown.Mobile
             else if (name == "phone.testRecord") _ = TestRun(() => TestRecordAsync(value));
             // A test phone joins by the relay QR code shown (JSON {"device", "name"}; the device one removed before: PR54).
             else if (name == "phone.joinShown") _ = TestRun(() => JoinShownAsync(value));
+            // What the relay answers a test phone listing an inbox, by status (JSON {"url","inbox","device"}; PR55).
+            else if (name == "phone.statusIn") _ = TestRun(() => StatusInAsync(value));
             // The objects the relay lists to a test phone (its own token): their ids, JSON, in phone.testPhone (PR47).
             else if (name == "phone.visibleTo") _ = TestRun(() => VisibleToAsync(value));
             // A test phone revoked on the relay behind this PC's back (as when another PC removed it): the state still
@@ -1031,8 +1033,19 @@ namespace Typedown.Mobile
             await inboxLock.WaitAsync();
             // Own storage: a new inbox in the same folder (protocol §6.3), the old one's files gone.
             // On the thread pool: the secrets, the state file and the network, never on the window's thread.
-            try { await Task.Run(async () => { if (!await StartOverOwnAsync()) await OpenInboxAsync(); }); }
+            (string Url, string Id, string Token)? before = null;
+            try
+            {
+                await Task.Run(async () =>
+                {
+                    // The relay: the inbox left behind has its phones removed (PhoneReading.Retire), after the new one is there.
+                    before = RelayInboxBefore();
+                    if (!await StartOverOwnAsync()) await OpenInboxAsync();
+                    else before = null;
+                });
+            }
             finally { inboxLock.Release(); }
+            if (before is { } old) await Task.Run(() => RetireAsync(old));
             Log.Debug("phone reading: started over with a new inbox");
         }
 
@@ -1234,6 +1247,7 @@ namespace Typedown.Mobile
             app.UIViewModel.ShowNotice(new Notice { Key = "phone-sent", AutomationId = "PhoneSendingNotice", Text = F("sending"), Where = where }, popUp: true);
 
             var inbox = await EnsureInboxAsync();
+            RetryRetiredLater();
             var relay = inbox.Own == null ? new RelayClient(http, new Uri(inbox.Url)) : null;
             // The phones are asked for separately only when this PC knows of none (the first send, or after the last
             // was removed): otherwise the upload's answer lists them (a request less per document, S2b).
