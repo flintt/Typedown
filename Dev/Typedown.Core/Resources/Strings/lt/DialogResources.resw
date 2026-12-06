@@ -170,7 +170,7 @@
     <comment>环境检查对话框/立即安装</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>GERAI</value>
+    <value>Gerai</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="NoClipboardText" xml:space="preserve">
@@ -218,7 +218,7 @@
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
-    <value>Nustatykite spartųjį klavišą</value>
+    <value>Nustatyti spartųjį klavišą</value>
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">

@@ -406,7 +406,7 @@
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
-    <value>Shortcuts tad-dwana</value>
+    <value>Shortcuts personalizzati</value>
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
@@ -426,7 +426,7 @@
     <comment>通用/打开上次使用的文件</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenFolder" xml:space="preserve">
-    <value>Iftaħ il-fowlder tad-dwana</value>
+    <value>Iftaħ fowlder personalizzat</value>
     <comment>通用/打开指定文件夹</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenLast" xml:space="preserve">
@@ -502,7 +502,7 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>It-tlugħ tat-test</value>
+    <value>Tlugħ ta' prova</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
@@ -518,7 +518,7 @@
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Tella' l-Issettjar</value>
+    <value>Issettjar tat-Tlugħ</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Dawl</value>
+    <value>Ċar</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">

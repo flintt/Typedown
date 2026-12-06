@@ -262,7 +262,7 @@
     <value>Šīs lietotnes bezmaksas ierobežojumi: līdz 2 MB vienam dokumentam, 5 MB vienlaikus, glabā 3 dienas, 20 dokumenti dienā.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Uz starpniekserveri nekas netiek sūtīts, kamēr to neieslēdzat. Sadaļā Iestatījumi &gt; Eksporta &gt; Sūtīt uz tālruni to var atkal paslēpt.</value>
+    <value>Uz starpniekserveri nekas netiek sūtīts, kamēr to neieslēdzat. Sadaļā Iestatījumi &gt; Eksportēšana &gt; Sūtīt uz tālruni to var atkal paslēpt.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Ieslēgt</value>

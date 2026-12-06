@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>Դիմումի մասին</value>
+    <value>Հավելվածի մասին</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -134,7 +134,7 @@
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
-    <value>Ուղարկել Feedback</value>
+    <value>Ուղարկել կարծիք</value>
     <comment>关于/发送反馈</comment>
   </data>
   <data name="About.Title" xml:space="preserve">
@@ -318,7 +318,7 @@
     <comment>导出/宽</comment>
   </data>
   <data name="Export.Title" xml:space="preserve">
-    <value>Արտադրություն</value>
+    <value>Արտահանում</value>
     <comment>导出/导出</comment>
   </data>
   <data name="Export.Type" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Սովորույթ</value>
+    <value>Հարմարեցված</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -410,7 +410,7 @@
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Պիտակներ</value>
+    <value>Ստեղնային համակցություններ</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -502,7 +502,7 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>Թեստի վերբեռնում</value>
+    <value>Փորձնական վերբեռնում</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
@@ -514,11 +514,11 @@
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>Պիտակներ</value>
+    <value>Ստեղնային համակցություններ</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Վերբեռնել կարգավորումները</value>
+    <value>Վերբեռնման կարգավորումներ</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>Դարակ</value>
+    <value>Մուգ</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,11 +546,11 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Լույս</value>
+    <value>Լուսավոր</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
-    <value>App թեմա</value>
+    <value>Հավելվածի թեմա</value>
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">

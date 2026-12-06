@@ -262,7 +262,7 @@
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
-    <value>Shortcuts Tad-Dwana</value>
+    <value>Shortcuts personalizzati</value>
     <comment>自定义快捷键</comment>
   </data>
   <data name="Cut" xml:space="preserve">
@@ -286,7 +286,7 @@
     <comment>默认</comment>
   </data>
   <data name="Delete" xml:space="preserve">
-    <value>Tħassar</value>
+    <value>Ħassar</value>
     <comment>删除</comment>
   </data>
   <data name="DeleteImageFile" xml:space="preserve">
@@ -298,7 +298,7 @@
     <comment>删除表格</comment>
   </data>
   <data name="Duplicate" xml:space="preserve">
-    <value>Duplikat</value>
+    <value>Iddupplika</value>
     <comment>段落/重复</comment>
   </data>
   <data name="Edit" xml:space="preserve">
@@ -326,7 +326,7 @@
     <comment>格式/斜体</comment>
   </data>
   <data name="Enable" xml:space="preserve">
-    <value>Jippermettu</value>
+    <value>Attiva</value>
     <comment>启用</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -398,7 +398,7 @@
     <comment>脚注</comment>
   </data>
   <data name="FootnoteNotFound" xml:space="preserve">
-    <value>Il-markatur tan-nota f'qiegħ il-paġna ma nstabx [^{identifikatur}]:</value>
+    <value>Il-markatur tan-nota f'qiegħ il-paġna ma nstabx [^{identifier}]:</value>
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
@@ -674,7 +674,7 @@
     <comment>开关/关</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>Kollox sew</value>
+    <value>OK</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="On" xml:space="preserve">
@@ -726,7 +726,7 @@
     <comment>编辑/粘贴</comment>
   </data>
   <data name="PasteAsPlainText" xml:space="preserve">
-    <value>Pejst bħala Test Sempliċi</value>
+    <value>Ippejstja bħala Test Sempliċi</value>
     <comment>编辑/粘贴为纯文本</comment>
   </data>
   <data name="Path" xml:space="preserve">
@@ -734,7 +734,7 @@
     <comment>文件/路径</comment>
   </data>
   <data name="PlantUMLDiagram" xml:space="preserve">
-    <value>Dijagramma plantUML</value>
+    <value>Dijagramma PlantUML</value>
     <comment>PlantUML Diagram</comment>
   </data>
   <data name="Print" xml:space="preserve">
@@ -766,7 +766,7 @@
     <comment>编辑/查找和替换/替换</comment>
   </data>
   <data name="ReplaceAll" xml:space="preserve">
-    <value>Issostitwixxi Kollox</value>
+    <value>Ibdel Kollox</value>
     <comment>编辑/查找和替换/替换全部</comment>
   </data>
   <data name="ResizeTable" xml:space="preserve">
@@ -782,7 +782,7 @@
     <comment>插入表格/行数</comment>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>Tissejvja</value>
+    <value>Issejvja</value>
     <comment>文件/保存</comment>
   </data>
   <data name="SaveAs" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>Balal</value>
+    <value>Punti</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -906,7 +906,7 @@
     <comment>使用系统设置</comment>
   </data>
   <data name="VegaChart" xml:space="preserve">
-    <value>Ċart vega</value>
+    <value>Ċart Vega</value>
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
@@ -1194,7 +1194,7 @@
     <value>Neħħi mil-lista</value>
   </data>
   <data name="HomePage.Settings" xml:space="preserve">
-    <value>Settings</value>
+    <value>Issettjar</value>
   </data>
   <data name="EditorOpening" xml:space="preserve">
     <value>Qed jinfetaħ…</value>

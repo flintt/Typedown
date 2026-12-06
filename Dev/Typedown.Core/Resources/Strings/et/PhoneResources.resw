@@ -262,7 +262,7 @@
     <value>Selle rakenduse tasuta piirangud: kuni 2 MB dokumendi kohta, 5 MB korraga, säilitatakse 3 päeva, 20 dokumenti päevas.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Enne sisselülitamist ei saadeta vahendusserverisse midagi. Seaded &gt; Eksportima &gt; Saada telefoni peidab selle uuesti.</value>
+    <value>Enne sisselülitamist ei saadeta vahendusserverisse midagi. Seaded &gt; Eksport &gt; Saada telefoni peidab selle uuesti.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Lülita sisse</value>
