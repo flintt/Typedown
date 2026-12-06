@@ -150,15 +150,41 @@ namespace Typedown.Core.Models
                 if (IsWatching && Type == ExplorerItemType.Folder)
                 {
                     List<FileSystemInfo> files;
+                    Exception watchError;
+                    // The watcher made here (no disk touched), started with the listing on the thread pool: setting its
+                    // path and starting it open the folder, which on a sync drive's folder held the window's thread for
+                    // seconds (2026-12-05, 1.4.5.10 on a test PC: 3 s at a cold start, 72 entries of a SynologyDrive folder).
+                    var watcher = CreateWatcher();
                     await enumerationGate.WaitAsync();
                     try
                     {
                         // The request may have waited in the queue while this node was collapsed or navigated
                         // away from; skip the scan entirely rather than read a directory that is no longer shown.
                         if (disposed || updateVersion != childrenUpdateVersion)
+                        {
+                            DropWatcher(watcher);
                             return;
-                        files = await Task.Run(() => new DirectoryInfo(path).EnumerateFileSystemInfos()
-                            .Where(info => filter(info.Attributes, info.Name)).ToList());
+                        }
+                        (files, watchError) = await Task.Run(() =>
+                        {
+                            var listed = new DirectoryInfo(path).EnumerateFileSystemInfos()
+                                .Where(info => filter(info.Attributes, info.Name)).ToList();
+                            // Started after the listing, as before: a folder that is not there fails as the listing.
+                            // What changes from here on waits for the rows below (pendingEvents).
+                            Exception failed = null;
+                            try
+                            {
+                                watcher.Path = path;
+                                watcher.EnableRaisingEvents = true;
+                            }
+                            catch (Exception ex) { failed = ex; }
+                            return (listed, failed);
+                        });
+                    }
+                    catch
+                    {
+                        DropWatcher(watcher);
+                        throw;
                     }
                     finally
                     {
@@ -169,6 +195,8 @@ namespace Typedown.Core.Models
                     // collapse or disposal. It must not repopulate this node.
                     if (disposed || updateVersion != childrenUpdateVersion)
                     {
+                        // Disposed again: one disposed while it was being started on the thread pool may have started.
+                        watcher.Dispose();
                         Log.Debug($"ExplorerItem.UpdateChildren: stale result for '{path}' (disposed={disposed}, v{updateVersion} != v{childrenUpdateVersion})");
                         return;
                     }
@@ -184,16 +212,13 @@ namespace Typedown.Core.Models
                     }
                     SetChildren(files.Select(x => CreateChild(x.Name,
                         x.Attributes.HasFlag(FileAttributes.Directory) ? ExplorerItemType.Folder : ExplorerItemType.File)).ToList());
-                    try
-                    {
-                        StartWatchFolder();
-                    }
-                    catch (Exception ex)
+                    if (watchError != null)
                     {
                         // A watcher failure must not hide successfully read files.
                         StopWatchFolder();
-                        Exception = ex;
+                        Exception = watchError;
                     }
+                    else ApplyPendingEvents(watcher);
                 }
                 else
                 {
@@ -293,62 +318,83 @@ namespace Typedown.Core.Models
             return null;
         }
 
-        private void StartWatchFolder()
+        // What the watcher saw before the rows of the listing it was started with were shown: applied after them, in order
+        // (each checks the disk again), rather than to rows about to be replaced. Null once they are shown.
+        private List<Action> pendingEvents;
+
+        /// <summary>
+        /// The folder's watcher, made on the window's thread with nothing started: its path set and its events turned on
+        /// by the listing on the thread pool (UpdateChildren). It becomes the item's watcher at once; what it sees waits
+        /// until the listing's rows are shown.
+        /// </summary>
+        private FileSystemWatcher CreateWatcher()
         {
-            if (Type != ExplorerItemType.Folder) return;
             fileSystemWatcher?.Dispose();
-            fileSystemWatcher = new() { NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.Attributes };
-            var watcher = fileSystemWatcher;
+            var watcher = new FileSystemWatcher { NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.Attributes };
+            fileSystemWatcher = watcher;
+            pendingEvents = new();
             var dispatcherQueue = DispatcherQueue.GetForCurrentThread();
-            fileSystemWatcher.Created += async (s, e) =>
+            void Apply(Action apply) => dispatcherQueue?.TryEnqueueSafe(() =>
+            {
+                if (disposed || fileSystemWatcher != watcher) return;
+                if (pendingEvents != null) pendingEvents.Add(apply);
+                else apply();
+            });
+            watcher.Created += async (s, e) =>
             {
                 if (e?.Name == null || IsSaveTemporary(e.Name)) return;
                 var attr = await GetFileAttributes(e.FullPath);
-                if (attr.HasValue) dispatcherQueue?.TryEnqueueSafe(() =>
-                {
-                    if (!disposed && fileSystemWatcher == watcher) OnFileCreated(e, attr.Value);
-                });
+                if (attr.HasValue) Apply(() => OnFileCreated(e, attr.Value));
             };
-            fileSystemWatcher.Renamed += async (s, e) =>
+            watcher.Renamed += async (s, e) =>
             {
                 if (e?.Name == null || IsSaveTemporary(e.Name)) return;
                 var attr = await GetFileAttributes(e.FullPath);
-                if (attr.HasValue) dispatcherQueue?.TryEnqueueSafe(() =>
-                {
-                    if (!disposed && fileSystemWatcher == watcher) OnFileRenamed(e, attr.Value);
-                });
+                if (attr.HasValue) Apply(() => OnFileRenamed(e, attr.Value));
             };
-            fileSystemWatcher.Changed += async (s, e) =>
+            watcher.Changed += async (s, e) =>
             {
                 if (e?.Name == null || IsSaveTemporary(e.Name)) return;
                 var attr = await GetFileAttributes(e.FullPath);
-                if (attr.HasValue) dispatcherQueue?.TryEnqueueSafe(() =>
-                {
-                    if (!disposed && fileSystemWatcher == watcher) OnFileChanged(e, attr.Value);
-                });
+                if (attr.HasValue) Apply(() => OnFileChanged(e, attr.Value));
             };
-            fileSystemWatcher.Deleted += (s, e) =>
+            watcher.Deleted += (s, e) =>
             {
                 if (e?.Name == null) return;
-                dispatcherQueue?.TryEnqueueSafe(() =>
-                {
-                    if (!disposed && fileSystemWatcher == watcher) OnFileDeleted(e);
-                });
+                Apply(() => OnFileDeleted(e));
             };
             // Events lost (the buffer overflowed: many files at once) or the watcher stopped (a network folder gone and
             // back): the folder read again and watched anew, what changed meanwhile shown (R06).
-            fileSystemWatcher.Error += (s, e) =>
+            watcher.Error += (s, e) =>
             {
                 Log.Debug($"folder pane: the watcher of a folder failed ({e.GetException()?.GetType().Name}); read again");
                 dispatcherQueue?.TryEnqueueSafe(() =>
                 {
                     if (disposed || fileSystemWatcher != watcher) return;
-                    StartWatchFolder();
                     UpdateChildren();
                 });
             };
-            fileSystemWatcher.Path = FullPath;
-            fileSystemWatcher.EnableRaisingEvents = true;
+            return watcher;
+        }
+
+        /// <summary>A watcher made for a listing that is not going to be shown.</summary>
+        private void DropWatcher(FileSystemWatcher watcher)
+        {
+            watcher.Dispose();
+            if (fileSystemWatcher == watcher) StopWatchFolder();
+        }
+
+        /// <summary>The listing's rows are shown: what its watcher saw meanwhile applied, and from now on as it comes.</summary>
+        private void ApplyPendingEvents(FileSystemWatcher watcher)
+        {
+            if (fileSystemWatcher != watcher) return;
+            var pending = pendingEvents;
+            pendingEvents = null;
+            foreach (var apply in pending ?? new List<Action>())
+            {
+                if (disposed || fileSystemWatcher != watcher) return;
+                apply();
+            }
         }
 
         /// <summary>The folder read again (after the folder pane's own delete: not left to its watcher alone).</summary>
@@ -370,6 +416,7 @@ namespace Typedown.Core.Models
         {
             fileSystemWatcher?.Dispose();
             fileSystemWatcher = null;
+            pendingEvents = null;
         }
 
         // Whether the entry is there now, on the UI thread, where the row is added: its attributes were read a moment before,
