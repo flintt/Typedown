@@ -275,16 +275,16 @@
     <value>Abrir no navegador</value>
   </data>
   <data name="HedgeDocShare.NotConfigured" xml:space="preserve">
-    <value>Defina primeiro o endereço do servidor HedgeDoc em Definições → Exportar.</value>
+    <value>Defina primeiro o endereço do servidor HedgeDoc em Definições → Exportação.</value>
   </data>
   <data name="HedgeDocShare.Unchanged" xml:space="preserve">
     <value>O documento não mudou desde a última partilha; estas são as ligações existentes.</value>
   </data>
   <data name="HedgeDocShare.ChangedPrompt" xml:space="preserve">
-    <value>Este documento já foi partilhado, mas mudou desde então. O HedgeDoc 1.x não consegue atualizar uma nota existente, por isso enviar de novo cria uma nota nova com uma ligação nova.</value>
+    <value>Este documento já foi partilhado, mas mudou desde então. O HedgeDoc 1.x não consegue atualizar uma nota existente, por isso carregar de novo cria uma nota nova com uma ligação nova.</value>
   </data>
   <data name="HedgeDocShare.ReUpload" xml:space="preserve">
-    <value>Enviar novamente (nova ligação)</value>
+    <value>Carregar novamente (nova ligação)</value>
   </data>
   <data name="HedgeDocShare.UseOldLink" xml:space="preserve">
     <value>Usar a ligação anterior</value>
@@ -424,6 +424,6 @@
     <value>Fechado sem guardar; as alterações não guardadas foram descartadas.</value>
   </data>
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
-    <value>{0} foi restaurado a partir de um salvamento que não terminou.</value>
+    <value>{0} foi restaurado a partir de uma gravação que não terminou.</value>
   </data>
 </root>

@@ -274,7 +274,7 @@
     <value>Enviar para o telemóvel</value>
   </data>
   <data name="consentWho" xml:space="preserve">
-    <value>O servidor de retransmissão é gerido pela Typeleaf, uma versão desta aplicação publicada na Microsoft Store; a sua utilização é gratuita dentro dos limites abaixo.</value>
+    <value>O servidor de retransmissão é gerido pelo Typeleaf, uma versão desta aplicação publicada na Microsoft Store; a sua utilização é gratuita dentro dos limites abaixo.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
     <value>É disponibilizado apenas por conveniência: pode nem sempre estar disponível e a sua fiabilidade não é garantida. Em alternativa, pode usar o seu próprio armazenamento WebDAV ou S3.</value>
@@ -301,7 +301,7 @@
     <value>Endereço</value>
   </data>
   <data name="storageEndpoint" xml:space="preserve">
-    <value>Ponto final</value>
+    <value>Endpoint</value>
   </data>
   <data name="storageUser" xml:space="preserve">
     <value>Nome de utilizador</value>
@@ -472,7 +472,7 @@
     <value>Para onde vão os documentos</value>
   </data>
   <data name="whereRelayOption" xml:space="preserve">
-    <value>O retransmissor da Typeleaf (grátis, nada a configurar)</value>
+    <value>O servidor de retransmissão do Typeleaf (grátis, nada a configurar)</value>
   </data>
   <data name="whereCloud" xml:space="preserve">
     <value>O seu armazenamento na nuvem</value>
@@ -565,7 +565,7 @@
     <value>Ainda não foi adicionado nenhum telemóvel. Adicione um e este documento será enviado para ele.</value>
   </data>
   <data name="phoneStorageGone" xml:space="preserve">
-    <value>O armazenamento na nuvem usado para enviar, {0}, foi removido. Clique em Alterar… para escolher outro armazenamento ou o retransmissor.</value>
+    <value>O armazenamento na nuvem usado para enviar, {0}, foi removido. Clique em Alterar… para escolher outro armazenamento ou o servidor de retransmissão.</value>
   </data>
   <data name="phoneStorageRemoved" xml:space="preserve">
     <value>um armazenamento na nuvem removido</value>

@@ -326,7 +326,7 @@
     <comment>导出/导出格式</comment>
   </data>
   <data name="Export.Types.HTML" xml:space="preserve">
-    <value>.HTML</value>
+    <value>HTML</value>
     <comment>导出/HTML</comment>
   </data>
   <data name="Export.Types.Image" xml:space="preserve">
@@ -334,7 +334,7 @@
     <comment>导出/Image</comment>
   </data>
   <data name="Export.Types.PDF" xml:space="preserve">
-    <value>.PDF</value>
+    <value>PDF</value>
     <comment>导出/PDF</comment>
   </data>
   <data name="General.Application" xml:space="preserve">
@@ -670,7 +670,7 @@
     <comment>视图/置于顶层</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Description" xml:space="preserve">
-    <value>O painel lateral e a barra de separadores mostram o efeito Mica; a área de edição mantém a cor sólida do tema</value>
+    <value>A barra lateral e a barra de separadores mostram o efeito Mica; a área de edição mantém a cor sólida do tema</value>
     <comment>视图/开启后编辑区域具有云母背景效果</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Title" xml:space="preserve">
@@ -678,7 +678,7 @@
     <comment>视图/编辑区域使用云母材质</comment>
   </data>
   <data name="View.UseMicaMaterial.Description" xml:space="preserve">
-    <value>Ativar o efeito Mica no fundo da janela</value>
+    <value>Ativar o efeito Mica no fundo da janela (requer o Windows 11)</value>
     <comment>视图/开启后窗口背景具有云母背景效果</comment>
   </data>
   <data name="View.UseMicaMaterial.Title" xml:space="preserve">
@@ -759,10 +759,10 @@
     <value>Preto (OLED)</value>
   </data>
   <data name="View.SidePaneDefaultPage.Title" xml:space="preserve">
-    <value>Página predefinida do painel lateral</value>
+    <value>Página predefinida da barra lateral</value>
   </data>
   <data name="View.SidePaneDefaultPage.Description" xml:space="preserve">
-    <value>Qual página o painel lateral mostra ao iniciar</value>
+    <value>A página que a barra lateral mostra ao iniciar</value>
   </data>
   <data name="View.Image.CopyPath.Placeholder" xml:space="preserve">
     <value>ex.: ./${filename}.assets — variáveis: ${filename} ${filedir} ${year} ${month} ${day}</value>
@@ -1096,7 +1096,7 @@
     <value>Mostrar ficheiros e estrutura juntos</value>
   </data>
   <data name="View.SidePaneStacked.Description" xml:space="preserve">
-    <value>O painel lateral mostra os ficheiros em cima e a estrutura em baixo, cada um recolhível até ao título, em vez de dois separadores.</value>
+    <value>A barra lateral mostra os ficheiros em cima e a estrutura em baixo, cada um recolhível até ao título, em vez de dois separadores.</value>
   </data>
   <data name="Editor.TableColumnWidths.Title" xml:space="preserve">
     <value>Largura das colunas das tabelas</value>
@@ -1114,7 +1114,7 @@
     <value>Recarregar um ficheiro alterado no disco mesmo com alterações por guardar</value>
   </data>
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
-    <value>Com «Perguntar antes de recarregar» desligado: a versão do disco é carregada sem perguntar mesmo com alterações por guardar, que ficam como cópia e se recuperam com um anular</value>
+    <value>Com «Perguntar antes de recarregar» desativado: a versão do disco é carregada sem perguntar mesmo com alterações por guardar, que ficam como cópia e se recuperam com um anular</value>
   </data>
   <data name="Export.SendToPhone.Title" xml:space="preserve">
     <value>Enviar para o telemóvel</value>

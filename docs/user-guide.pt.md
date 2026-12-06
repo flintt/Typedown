@@ -34,7 +34,7 @@ Este guia diz respeito à versão 1.4. Os nomes dos menus e das definições sã
 
 **Aplicação predefinida**: o instalador permite escolher se os ficheiros `.md` abrem com esta aplicação por predefinição; seja como for, ela aparece em «Abrir com» e nas Aplicações predefinidas do Windows. Desinstalar remove-a desses sítios.
 
-O menu **Ajuda**: **Guia do utilizador** (este guia), **Teclas de atalho** (a página de atalhos das definições), feedback (ver a secção 8) e **Sobre**.
+O menu **Ajuda**: **Guia do utilizador** (este guia), **Atalhos** (a página de atalhos das definições), feedback (ver a secção 8) e **Sobre**.
 
 **Página inicial**: um separador vazio mostra a página inicial: um novo documento, abrir um ficheiro ou uma pasta, os seus favoritos e os ficheiros e pastas que abriu recentemente. Basta começar a escrever para escrever no documento vazio. Ficheiro → Início (Ctrl+Shift+H) ou o ⌂ à esquerda da barra de separadores trazem-na de volta sem fechar nada. Pode ser desativada em Definições → Geral → Arranque.
 
