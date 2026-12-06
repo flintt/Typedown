@@ -31,7 +31,7 @@ internal static partial class Program
         string.Join(", ", entries.Select(e => $"{e.Kind}:{e.Text}{(e.Missing ? " (missing)" : "")}"));
 
     private static bool SamePath(string? a, string? b) =>
-        a != null && b != null && string.Equals(Path.GetFullPath(a).TrimEnd('\\'), Path.GetFullPath(b).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
+        !string.IsNullOrEmpty(a) && !string.IsNullOrEmpty(b) && string.Equals(Path.GetFullPath(a).TrimEnd('\\'), Path.GetFullPath(b).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
 
     /// <summary>A folder under the fixtures with one Markdown file in it.</summary>
     private static string FixtureFolder(string name)
