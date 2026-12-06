@@ -122,7 +122,7 @@
     <comment>添加</comment>
   </data>
   <data name="AlignCenter" xml:space="preserve">
-    <value>Trung tâm</value>
+    <value>Căn giữa</value>
     <comment>段落/居中对齐</comment>
   </data>
   <data name="AlignLeft" xml:space="preserve">
@@ -142,7 +142,7 @@
     <comment>应用程序</comment>
   </data>
   <data name="Auto" xml:space="preserve">
-    <value>Xe ô tô</value>
+    <value>Tự động</value>
     <comment>自动</comment>
   </data>
   <data name="Back" xml:space="preserve">
@@ -170,7 +170,7 @@
     <comment>编辑/查找和替换/选项/区分大小写</comment>
   </data>
   <data name="Character" xml:space="preserve">
-    <value>Nhân vật</value>
+    <value>Ký tự</value>
     <comment>字符(单数)</comment>
   </data>
   <data name="Characters" xml:space="preserve">
@@ -194,7 +194,7 @@
     <comment>文件/打开最近文件/清除最近文件</comment>
   </data>
   <data name="ClickToAddAnImage" xml:space="preserve">
-    <value>Nhấp để thêm hình ảnh</value>
+    <value>Nhấp để thêm ảnh</value>
     <comment>点击添加一张图片</comment>
   </data>
   <data name="Close" xml:space="preserve">
@@ -206,7 +206,7 @@
     <comment>代码</comment>
   </data>
   <data name="CodeFences" xml:space="preserve">
-    <value>Hàng rào mã</value>
+    <value>Khối mã có rào</value>
     <comment>代码围栏</comment>
   </data>
   <data name="Columns" xml:space="preserve">
@@ -226,7 +226,7 @@
     <comment>编辑/复制为 Markdown</comment>
   </data>
   <data name="CopyAsPath" xml:space="preserve">
-    <value>Sao chép dưới dạng Đường dẫn</value>
+    <value>Sao chép đường dẫn</value>
     <comment>文件浏览框/复制文件地址</comment>
   </data>
   <data name="CopyAsPlainText" xml:space="preserve">
@@ -242,11 +242,11 @@
     <comment>复制图片到...</comment>
   </data>
   <data name="CopyPasteAs" xml:space="preserve">
-    <value>Sao chép / Dán dưới dạng...</value>
+    <value>Sao chép/Dán dưới dạng...</value>
     <comment>编辑/复制/粘贴为...</comment>
   </data>
   <data name="CopyToPath" xml:space="preserve">
-    <value>Sao chép vào Đường dẫn</value>
+    <value>Sao chép vào đường dẫn</value>
     <comment>操作/复制到路径</comment>
   </data>
   <data name="Create" xml:space="preserve">
@@ -258,7 +258,7 @@
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Phong tục</value>
+    <value>Tùy chỉnh</value>
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
@@ -278,7 +278,7 @@
     <comment>数据</comment>
   </data>
   <data name="DecreaseHeadingLevel" xml:space="preserve">
-    <value>Giảm mức tiêu đề</value>
+    <value>Giảm cấp đầu đề</value>
     <comment>段落/降低标题级别</comment>
   </data>
   <data name="Default" xml:space="preserve">
@@ -290,7 +290,7 @@
     <comment>删除</comment>
   </data>
   <data name="DeleteImageFile" xml:space="preserve">
-    <value>Xóa tệp hình ảnh...</value>
+    <value>Xóa tệp ảnh...</value>
     <comment>删除图片文件</comment>
   </data>
   <data name="DeleteTable" xml:space="preserve">
@@ -306,15 +306,15 @@
     <comment>编辑</comment>
   </data>
   <data name="EditImage" xml:space="preserve">
-    <value>Chỉnh sửa hình ảnh</value>
+    <value>Sửa ảnh</value>
     <comment>编辑图片</comment>
   </data>
   <data name="Editor" xml:space="preserve">
-    <value>Biên tập viên</value>
+    <value>Trình soạn thảo</value>
     <comment>编辑器</comment>
   </data>
   <data name="EditorInitErrorMessage" xml:space="preserve">
-    <value>Trình chỉnh sửa không thể khởi tạo. Vui lòng thử cập nhật Microsoft WebView2 Runtime lên phiên bản mới nhất. Nếu bạn vẫn không thể sử dụng đúng cách, bạn có thể gửi phản hồi cho chúng tôi.</value>
+    <value>Không thể khởi tạo trình soạn thảo. Vui lòng thử cập nhật Microsoft WebView2 Runtime lên phiên bản mới nhất. Nếu vẫn không dùng được bình thường, bạn có thể gửi phản hồi cho chúng tôi.</value>
     <comment>编辑器初始化失败，请尝试更新 Microsoft WebView2 Runtime 到最新版本，如果仍然无法正常使用，可以向我们提交反馈。</comment>
   </data>
   <data name="EmbedLink" xml:space="preserve">
@@ -338,7 +338,7 @@
     <comment>文件/导出</comment>
   </data>
   <data name="ExportSettings" xml:space="preserve">
-    <value>Xuất cài đặt</value>
+    <value>Cài đặt xuất</value>
     <comment>文件/导出/导出设置</comment>
   </data>
   <data name="ExportToPDF" xml:space="preserve">
@@ -354,7 +354,7 @@
     <comment>文件(单数)</comment>
   </data>
   <data name="Files" xml:space="preserve">
-    <value>Tập tin</value>
+    <value>Tệp</value>
     <comment>文件(复数)</comment>
   </data>
   <data name="Find" xml:space="preserve">
@@ -394,11 +394,11 @@
     <comment>设置/字体大小</comment>
   </data>
   <data name="Footnote" xml:space="preserve">
-    <value>Chú thích</value>
+    <value>Chú thích cuối trang</value>
     <comment>脚注</comment>
   </data>
   <data name="FootnoteNotFound" xml:space="preserve">
-    <value>Không tìm thấy điểm đánh dấu cước chú [^{identifier}]:</value>
+    <value>Không tìm thấy dấu chú thích cuối trang [^{identifier}]:</value>
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
@@ -406,11 +406,11 @@
     <comment>格式</comment>
   </data>
   <data name="FormatCode" xml:space="preserve">
-    <value>Mã định dạng</value>
+    <value>Định dạng mã</value>
     <comment>代码块/格式化代码</comment>
   </data>
   <data name="General" xml:space="preserve">
-    <value>Tổng quát</value>
+    <value>Chung</value>
     <comment>通用</comment>
   </data>
   <data name="GoTo" xml:space="preserve">
@@ -418,27 +418,27 @@
     <comment>转到</comment>
   </data>
   <data name="Heading" xml:space="preserve">
-    <value>Tiêu đề</value>
+    <value>Đầu đề</value>
     <comment>段落/标题</comment>
   </data>
   <data name="Heading1" xml:space="preserve">
-    <value>Phần mở đầu 1</value>
+    <value>Đầu đề 1</value>
     <comment>段落/一级标题</comment>
   </data>
   <data name="Heading2" xml:space="preserve">
-    <value>Phần mở đầu 2</value>
+    <value>Đầu đề 2</value>
     <comment>段落/二级标题</comment>
   </data>
   <data name="Heading3" xml:space="preserve">
-    <value>Phần mở đầu 3</value>
+    <value>Đầu đề 3</value>
     <comment>段落/三级标题</comment>
   </data>
   <data name="Heading4" xml:space="preserve">
-    <value>Phần mở đầu 4</value>
+    <value>Đầu đề 4</value>
     <comment>段落/四级标题</comment>
   </data>
   <data name="Heading5" xml:space="preserve">
-    <value>Phần mở đầu 5</value>
+    <value>Đầu đề 5</value>
     <comment>段落/五级标题</comment>
   </data>
   <data name="Heading6" xml:space="preserve">
@@ -470,7 +470,7 @@
     <comment>Img标签Alt属性</comment>
   </data>
   <data name="ImageUploadSettings" xml:space="preserve">
-    <value>Cài đặt tải lên hình ảnh</value>
+    <value>Cài đặt tải ảnh lên</value>
     <comment>图片上传设置</comment>
   </data>
   <data name="Import" xml:space="preserve">
@@ -478,7 +478,7 @@
     <comment>文件/导入</comment>
   </data>
   <data name="IncreaseHeadingLevel" xml:space="preserve">
-    <value>Tăng mức đầu đề</value>
+    <value>Tăng cấp đầu đề</value>
     <comment>段落/提升标题级别</comment>
   </data>
   <data name="Inline" xml:space="preserve">
@@ -490,23 +490,23 @@
     <comment>格式/内联代码</comment>
   </data>
   <data name="InlineMath" xml:space="preserve">
-    <value>Toán nội tuyến</value>
+    <value>Công thức nội tuyến</value>
     <comment>格式/内联公式</comment>
   </data>
   <data name="InputFootnoteDefine" xml:space="preserve">
-    <value>Định nghĩa chú thích đầu vào...</value>
+    <value>Nhập định nghĩa chú thích cuối trang...</value>
     <comment>输入脚注定义...</comment>
   </data>
   <data name="InputLanguageIdentifier" xml:space="preserve">
-    <value>Định danh ngôn ngữ đầu vào...</value>
+    <value>Nhập mã định danh ngôn ngữ...</value>
     <comment>输入语言标识符...</comment>
   </data>
   <data name="InputMathFormula" xml:space="preserve">
-    <value>Toán đầu vào...</value>
+    <value>Nhập công thức toán...</value>
     <comment>输入数学公式...</comment>
   </data>
   <data name="InputYAMLFrontMatter" xml:space="preserve">
-    <value>Đầu vào YAML Front Matter ...</value>
+    <value>Nhập YAML Front Matter...</value>
     <comment>输入 YAML Front Matter...</comment>
   </data>
   <data name="InsertColumnLeft" xml:space="preserve">
@@ -562,27 +562,27 @@
     <comment>行(复数)</comment>
   </data>
   <data name="LinkReference" xml:space="preserve">
-    <value>Tham khảo liên kết</value>
+    <value>Tham chiếu liên kết</value>
     <comment>段落/链接引用</comment>
   </data>
   <data name="LoadImageFail" xml:space="preserve">
-    <value>Không thể tải hình ảnh</value>
+    <value>Không tải được ảnh</value>
     <comment>加载图片失败</comment>
   </data>
   <data name="Math" xml:space="preserve">
-    <value>Toán</value>
+    <value>Công thức toán</value>
     <comment>数学</comment>
   </data>
   <data name="MathBlock" xml:space="preserve">
-    <value>Khối Toán học</value>
+    <value>Khối công thức</value>
     <comment>公式块</comment>
   </data>
   <data name="Maximize" xml:space="preserve">
-    <value>Tối đa hóa</value>
+    <value>Phóng to</value>
     <comment>窗口/最大化</comment>
   </data>
   <data name="MenuBar" xml:space="preserve">
-    <value>Thanh Menu</value>
+    <value>Thanh menu</value>
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
@@ -590,11 +590,11 @@
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
-    <value>Giảm thiểu</value>
+    <value>Thu nhỏ</value>
     <comment>窗口/最小化</comment>
   </data>
   <data name="Minutes" xml:space="preserve">
-    <value>Biên bản</value>
+    <value>Phút</value>
     <comment>分钟</comment>
   </data>
   <data name="MoreOptions" xml:space="preserve">
@@ -610,7 +610,7 @@
     <comment>名称</comment>
   </data>
   <data name="NameCannotBeEmpty" xml:space="preserve">
-    <value>Tên không thể trống</value>
+    <value>Tên không được để trống</value>
     <comment>名称不能为空</comment>
   </data>
   <data name="New" xml:space="preserve">
@@ -630,7 +630,7 @@
     <comment>新建/新建窗口</comment>
   </data>
   <data name="NewFromClipboard" xml:space="preserve">
-    <value>Mới từ khay nhớ tạm</value>
+    <value>Mới từ bảng tạm</value>
     <comment>新建/从剪贴板新建</comment>
   </data>
   <data name="UpdateCard.Available" xml:space="preserve">
@@ -654,11 +654,11 @@
     <comment>无导出配置</comment>
   </data>
   <data name="NoImageUploadConfiguration" xml:space="preserve">
-    <value>Không có cấu hình tải lên hình ảnh</value>
+    <value>Không có cấu hình tải ảnh lên</value>
     <comment>无图片上传配置</comment>
   </data>
   <data name="None" xml:space="preserve">
-    <value>Không ai</value>
+    <value>Không có</value>
     <comment>无</comment>
   </data>
   <data name="NoRecentFiles" xml:space="preserve">
@@ -694,7 +694,7 @@
     <comment>文件/打开文件夹</comment>
   </data>
   <data name="OpenImageLocation" xml:space="preserve">
-    <value>Mở vị trí hình ảnh</value>
+    <value>Mở vị trí ảnh</value>
     <comment>打开图片位置</comment>
   </data>
   <data name="OpenInNewWindow" xml:space="preserve">
@@ -730,7 +730,7 @@
     <comment>编辑/粘贴为纯文本</comment>
   </data>
   <data name="Path" xml:space="preserve">
-    <value>Con đường</value>
+    <value>Đường dẫn</value>
     <comment>文件/路径</comment>
   </data>
   <data name="PlantUMLDiagram" xml:space="preserve">
@@ -754,7 +754,7 @@
     <comment>表格/删除列</comment>
   </data>
   <data name="RemoveRow" xml:space="preserve">
-    <value>Xóa bỏ Hàng</value>
+    <value>Xóa hàng</value>
     <comment>表格/删除行</comment>
   </data>
   <data name="Rename" xml:space="preserve">
@@ -794,7 +794,7 @@
     <comment>文件/已保存</comment>
   </data>
   <data name="SaveImageAs" xml:space="preserve">
-    <value>Lưu hình ảnh dưới dạng...</value>
+    <value>Lưu ảnh dưới dạng...</value>
     <comment>图片另存为</comment>
   </data>
   <data name="Search" xml:space="preserve">
@@ -802,7 +802,7 @@
     <comment>搜索</comment>
   </data>
   <data name="SelectAll" xml:space="preserve">
-    <value>Chọn Tất cả</value>
+    <value>Chọn tất cả</value>
     <comment>全选</comment>
   </data>
   <data name="SelectFile" xml:space="preserve">
@@ -850,7 +850,7 @@
     <comment>段落/表格</comment>
   </data>
   <data name="TaskList" xml:space="preserve">
-    <value>Danh sách Nhiệm vụ</value>
+    <value>Danh sách nhiệm vụ</value>
     <comment>段落/任务列表</comment>
   </data>
   <data name="Theme" xml:space="preserve">
@@ -866,11 +866,11 @@
     <comment>内容目录</comment>
   </data>
   <data name="Total" xml:space="preserve">
-    <value>Tất cả</value>
+    <value>Tổng cộng</value>
     <comment>总计</comment>
   </data>
   <data name="TurnInto" xml:space="preserve">
-    <value>Trở thành</value>
+    <value>Chuyển thành</value>
     <comment>转换为</comment>
   </data>
   <data name="TypewriterMode" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>Đạn</value>
+    <value>Dấu đầu dòng</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -894,11 +894,11 @@
     <comment>应用程序更新</comment>
   </data>
   <data name="UploadImage" xml:space="preserve">
-    <value>Tải lên hình ảnh</value>
+    <value>Tải ảnh lên</value>
     <comment>上传图片</comment>
   </data>
   <data name="UseRegexp" xml:space="preserve">
-    <value>Đối sánh Biểu thức Chính quy</value>
+    <value>Khớp biểu thức chính quy</value>
     <comment>编辑/查找和替换/选项/正则匹配</comment>
   </data>
   <data name="UseSystemSetting" xml:space="preserve">
@@ -918,7 +918,7 @@
     <comment>网站</comment>
   </data>
   <data name="WholeWord" xml:space="preserve">
-    <value>Toàn bộ từ</value>
+    <value>Khớp nguyên từ</value>
     <comment>编辑/查找和替换/选项/全字匹配</comment>
   </data>
   <data name="Window" xml:space="preserve">
@@ -938,7 +938,7 @@
     <comment>词(复数)</comment>
   </data>
   <data name="YAMLFrontMatter" xml:space="preserve">
-    <value>Vật liệu phía trước YAML</value>
+    <value>YAML Front Matter</value>
     <comment>YAML Front Matter</comment>
   </data>
   <data name="Zoom" xml:space="preserve">
@@ -974,7 +974,7 @@
     <value>Thẻ dùng gần nhất</value>
   </data>
   <data name="NextTab" xml:space="preserve">
-    <value>Thẻ kế tiếp</value>
+    <value>Thẻ tiếp theo</value>
   </data>
   <data name="PreviousTab" xml:space="preserve">
     <value>Thẻ trước</value>
@@ -1022,11 +1022,11 @@
     <value>Thu gọn tất cả</value>
   </data>
   <data name="TocPane.MoveTooDeep" xml:space="preserve">
-    <value>Không di chuyển: một đề mục sẽ vượt quá cấp 6.</value>
+    <value>Không di chuyển: một đầu đề sẽ vượt quá cấp 6.</value>
     <comment>大纲/拖动标题：移过去会超过 6 级，未移动</comment>
   </data>
   <data name="TocPane.MoveTooDeepNamed" xml:space="preserve">
-    <value>Không di chuyển: “{0}” là tiêu đề cấp {1} và sẽ thành cấp {2}, nhưng Markdown chỉ có sáu cấp. Hãy nâng cấp của nó trước rồi kéo lại.</value>
+    <value>Không di chuyển: “{0}” là đầu đề cấp {1} và sẽ thành cấp {2}, nhưng Markdown chỉ có sáu cấp. Hãy nâng cấp của nó trước rồi kéo lại.</value>
     <comment>大纲拖动被拒：{0} 是哪个标题，{1} 现在几级，{2} 放进去会变成几级</comment>
   </data>
   <data name="TocPane.MoveIntoItself" xml:space="preserve">
@@ -1080,10 +1080,10 @@
     <value>Đoạn văn</value>
   </data>
   <data name="Stats.Headings" xml:space="preserve">
-    <value>Tiêu đề</value>
+    <value>Đầu đề</value>
   </data>
   <data name="Stats.Images" xml:space="preserve">
-    <value>Hình ảnh</value>
+    <value>Ảnh</value>
   </data>
   <data name="Stats.Links" xml:space="preserve">
     <value>Liên kết</value>
@@ -1137,7 +1137,7 @@
     <value>Mở lại với mã hóa</value>
   </data>
   <data name="StatusBarItem.CurrentHeading" xml:space="preserve">
-    <value>Tiêu đề hiện tại</value>
+    <value>Đầu đề hiện tại</value>
   </data>
   <data name="StatusBarItem.SaveState" xml:space="preserve">
     <value>Trạng thái lưu</value>
@@ -1320,11 +1320,11 @@
     <value>Không hiển thị lại cho tài liệu này</value>
   </data>
   <data name="Tab.CloseOthers" xml:space="preserve">
-    <value>Đóng các tab khác</value>
+    <value>Đóng các thẻ khác</value>
     <comment>标签页右键菜单：关闭这个以外的所有标签页</comment>
   </data>
   <data name="Tab.CloseToTheRight" xml:space="preserve">
-    <value>Đóng các tab bên phải</value>
+    <value>Đóng các thẻ bên phải</value>
     <comment>标签页右键菜单：关闭这个右边的所有标签页</comment>
   </data>
   <data name="Tab.ShowInSideBar" xml:space="preserve">
@@ -1332,7 +1332,7 @@
     <comment>标签页右键菜单：在侧栏文件树中显示这个文件</comment>
   </data>
   <data name="UploadImageLocalOnly" xml:space="preserve">
-    <value>Chỉ có thể tải lên hình ảnh trên máy tính này</value>
+    <value>Chỉ có thể tải lên ảnh trên máy tính này</value>
     <comment>图片右键菜单“上传图片”子菜单里的说明（不可点）：网络图片等不是本机文件的图片不能上传</comment>
   </data>
   <data name="CopyAsMenu" xml:space="preserve">
@@ -1426,7 +1426,7 @@
     <value>Không tìm thấy tệp được liên kết</value>
   </data>
   <data name="DocumentCheck.MissingHeading" xml:space="preserve">
-    <value>Không có tiêu đề với neo này</value>
+    <value>Không có đầu đề với neo này</value>
   </data>
   <data name="DocumentCheck.NotDrawn" xml:space="preserve">
     <value>Công thức hoặc sơ đồ không vẽ được</value>
@@ -1438,7 +1438,7 @@
     <value>Sửa liên kết</value>
   </data>
   <data name="CopyHeadingLink" xml:space="preserve">
-    <value>Sao chép liên kết tới tiêu đề</value>
+    <value>Sao chép liên kết tới đầu đề</value>
   </data>
   <data name="FitColumnsToContent" xml:space="preserve">
     <value>Vừa cột theo nội dung</value>
