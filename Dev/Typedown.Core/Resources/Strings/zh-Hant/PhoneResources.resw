@@ -642,4 +642,133 @@
   <data name="uploadInterruptedAt" xml:space="preserve">
     <value>傳了 {0} / {1} 時上傳中斷了（網路慢或不穩定）。請再試一次。</value>
   </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>傳送到手機</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>傳送 {0} 篇到手機…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>檢查中…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>依編輯器裡目前的內容傳送（尚未儲存）</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}；{1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}。</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>檔案已不在原處。</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>檔案無法讀取（可能正被其他程式使用）。</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>檔案太大，無法傳送（{0} MB）。</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>這篇文件轉譯失敗。</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>超過單篇上限。</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>超過中繼伺服器今天的篇數上限，請明天再試。</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>中繼伺服器上剩餘空間不足。</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{1} 篇裡 {0} 篇可以傳送</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} 篇超過今天的篇數上限（每天 {1} 篇）</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} 篇超過中繼伺服器剩餘空間</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} 篇超過單篇上限</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} 篇無法讀取或轉譯失敗</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>暫時問不到中繼伺服器已用了多少。</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>共拖入 {0} 篇文件，一次最多傳送 {1} 篇，請分批拖入。這次一篇都沒有傳送。</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>沒有可傳送的：其中沒有 Markdown 或文字檔。</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>另有 {0} 個不是 Markdown 或文字檔，已略過。</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>只查看了拖入的前 {0} 項。</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>傳送 {0} 篇</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>還沒有新增手機。請先在「手機閱讀…」裡新增。</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>傳給：{0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>傳給：</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>正在傳送 {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>等待中繼伺服器…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>正在停止…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>停止傳送</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>未傳送（已停止）</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>未傳送</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>未傳送（無法連線，請檢查網路後重試）</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>未傳送（中繼伺服器忙碌，請稍後重試）</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>已傳送 {0} 篇到手機。在手機上下拉即可收取。</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>已傳送 {0} 篇到手機（共 {1} 篇）。</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>重試未傳送的 {0} 篇</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>還有 {0} 篇文件沒有傳送到手機：</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>繼續傳送</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>停止傳送並關閉</value>
+  </data>
 </root>

@@ -323,6 +323,9 @@ namespace Typedown.Mobile
             IReadOnlyList<string> previousTo = null, IReadOnlyList<string> to = null)
         {
             var store = inbox.Own.Store;
+#if AUTOMATION_TEST_HOST
+            await TestFaultAsync(inbox, default);
+#endif
             await store.CheckId();
             if (to is { Count: > 0 })
             {

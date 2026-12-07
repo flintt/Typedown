@@ -40,6 +40,10 @@ namespace Typedown.Core.Models
 
         public bool IsSelected { get; set; } = false;
 
+        /// <summary>One of several files chosen in the side bar (Ctrl or Shift and a click) for something done with all of
+        /// them at once; apart from <see cref="IsSelected"/>, which follows the document shown.</summary>
+        public bool IsMarked { get; set; } = false;
+
         [OnChangedMethod(nameof(OnIsWatchingChanged))]
         private bool IsWatching { get; set; } = false;
 

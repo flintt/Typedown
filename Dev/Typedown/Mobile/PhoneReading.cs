@@ -42,13 +42,20 @@ namespace Typedown.Mobile
         private static readonly HttpClient uploadHttp = StorageHttp.Create(System.Threading.Timeout.InfiniteTimeSpan);
 
         /// <param name="to">The phones it is for (X-Recipients, protocol §4.6); null or none: every phone.</param>
-        private static async Task<JsonObject> UploadToRelayAsync(Inbox inbox, string objectId, byte[] blob, IReadOnlyList<string> to = null)
+        /// <param name="ct">The reader stopped it (the queue of several documents): the upload is dropped.</param>
+        private static async Task<JsonObject> UploadToRelayAsync(Inbox inbox, string objectId, byte[] blob, IReadOnlyList<string> to = null, CancellationToken ct = default)
         {
-            using var limit = new CancellationTokenSource(RelayUploadLimit(blob.Length));
+            using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            limit.CancelAfter(RelayUploadLimit(blob.Length));
             try
             {
+#if AUTOMATION_TEST_HOST
+                await TestFaultAsync(inbox, limit.Token);
+#endif
                 var marker = await new RelayClient(uploadHttp, new Uri(inbox.Url)).Upload(inbox.Id, inbox.Token, objectId, blob, to, limit.Token);
                 NoteLimits(inbox, RelayLimits.From(marker));
+                // Counted for the day's allowance of a batch (the relay says its limits, not what is used).
+                NoteUploadToday(inbox);
                 return marker;
             }
             // A refusal of a limit says the limits too: kept for the next send (and said with them, Explain).
@@ -57,7 +64,7 @@ namespace Typedown.Mobile
                 NoteLimits(inbox, told);
                 throw;
             }
-            catch (OperationCanceledException ex) when (limit.IsCancellationRequested)
+            catch (OperationCanceledException ex) when (limit.IsCancellationRequested && !ct.IsCancellationRequested)
             {
                 // Said as the relay not reached (Explain); how long it was given, in the log.
                 throw new HttpRequestException($"the relay did not take the document in {(int)RelayUploadLimit(blob.Length).TotalSeconds} s", ex);
@@ -91,6 +98,9 @@ namespace Typedown.Mobile
         private static string StatePath => Path.Combine(Config.LocalAppDataFolder, "phone-reading.json");
         private static string F(string key) => (Locale.GetString(key, Locale.ResourceSource.PhoneResources) ?? key).Replace("{name}", Typedown.Automation.Brand.Name);
 
+        /// <summary>"Send to phone", as the menus say it: the drop strip's words.</summary>
+        internal static string SendCaption => F("send");
+
         /// <summary>The relay this build talks to: the build's SendToPhoneRelay (Typedown.csproj), send.typeleaf.uk by default.</summary>
         internal static readonly Uri RelayUri = new(typeof(PhoneReading).Assembly
             .GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false)
@@ -115,6 +125,8 @@ namespace Typedown.Mobile
         {
             EditionHooks.AddExportMenuItems(MenuItems);
             EditionHooks.AddDocumentMenuItems(DocumentMenuItems);
+            // Several files chosen in the side bar: "Send n documents to phone…" (PhoneReading.Batch).
+            EditionHooks.AddSelectionMenuItems(SelectionMenuItems);
             EditionHooks.AddStatusBarItems(app => new[] { StatusItem(app) });
             Typedown.Core.Controls.SettingControls.SettingItems.ExportSetting.SendToPhoneAvailable = true;
         }
@@ -183,7 +195,19 @@ namespace Typedown.Mobile
             // The relay taken to have said these limits (its "limits" object as JSON; "" for its own): small ones (PR45).
             else if (name == "phone.limits") SetTestLimits(value);
             // The object last sent, downloaded and opened as the test phone (PR45): its summary in phone.testPhone.
-            else if (name == "phone.fetchSent") _ = FetchSentForTests();
+            else if (name == "phone.fetchSent") _ = FetchSentForTests(value);
+            // These paths (a JSON array) offered for the phone as a drop on the "Send to phone" strip offers them (DS cases
+            // whose point is not the drag itself).
+            else if (name == "phone.batchOffer") OnWindow(app => TestOffer(app, value));
+            // What the next uploads meet instead of the relay or the storage (PhoneReading.Batch, TestFaultAsync): slow:ms,
+            // offline, offline-once, perday, burst:seconds, quota-once, each from the n-th upload with @n; "" for none.
+            else if (name == "phone.fault") SetTestFault(value);
+            // What the batch card takes the relay to hold and to have counted today (JSON {"today","stored"}); "" for its own.
+            else if (name == "phone.usage") SetTestUsage(value);
+            // How a batch's documents are rendered: "" (the page off screen, the window's page when it cannot), "page", "none".
+            else if (name == "phone.render") { testRender = value ?? ""; if (testRender == "new") { testRender = ""; OnWindow(_ => OffscreenRenderer.CloseShared()); } }
+            // The queue of a batch stopped as the status bar's cancel stops it.
+            else if (name == "phone.batchCancel") OnWindow(_ => CancelBatch());
             // The Phone reading dialog (or the storage dialog) closed as its Close button does: a dialog's button found by
             // its text was a tab's close button too (PR31, job 856).
             else if (name == "phone.closeDialog") OnWindow(_ => { if (Typedown.Core.Pages.SettingPages.CloudStorageEditor.OpenDialog is { } editor) editor.Close(); else openDialog?.Close(); });
@@ -215,6 +239,8 @@ namespace Typedown.Mobile
             name == "phone.records" ? ReadStateQuietly()?["records"]?.ToJsonString() ?? "" :
             // How many requests this process has sent a relay so far (a test's count: none while Send to phone is off).
             name == "phone.relayRequests" ? RelayClient.Requests.ToString(System.Globalization.CultureInfo.InvariantCulture) :
+            // The batch card as it shows now, the queue, the last run's results and how its documents were rendered, JSON (DS cases).
+            name == "phone.batch" ? BatchForTests() :
             null;
 
         private static async Task TestRun(Func<Task<string>> action)
@@ -415,8 +441,33 @@ namespace Typedown.Mobile
                 }
             }
             button.Click += (_, _) => RunAllowed(app, SendWithRing);
+            // The queue of several documents (PhoneReading.Batch): "Sending 2/5" and a cancel beside the icon while it runs.
+            var progress = new TextBlock { FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(2, 0, 2, 0) };
+            AutomationProperties.SetAutomationId(progress, "PhoneBatchStatus");
+            var cancel = new Button
+            {
+                Content = new FontIcon { Glyph = "\uE711", FontSize = 10 },
+                Padding = new Thickness(6, 2, 6, 2), BorderThickness = new Thickness(0), VerticalAlignment = VerticalAlignment.Stretch,
+                Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent),
+            };
+            AutomationProperties.SetAutomationId(cancel, "PhoneBatchCancel");
+            AutomationProperties.SetName(cancel, F("batchCancel"));
+            ToolTipService.SetToolTip(cancel, F("batchCancel"));
+            cancel.Click += (_, _) => CancelBatch();
+            var running = new StackPanel { Orientation = Orientation.Horizontal, Visibility = Visibility.Collapsed, Children = { progress, cancel } };
+            var panel = new StackPanel { Orientation = Orientation.Horizontal, Children = { button, running } };
+            void ShowQueue()
+            {
+                var text = BatchStatusText();
+                running.Visibility = text == null ? Visibility.Collapsed : Visibility.Visible;
+                progress.Text = text ?? "";
+                cancel.IsEnabled = !queue.Stopping;
+            }
+            void QueueChanged() => panel.DispatcherQueue?.TryEnqueue(ShowQueue);
+            panel.Loaded += (_, _) => { BatchChanged -= QueueChanged; BatchChanged += QueueChanged; ShowQueue(); };
+            panel.Unloaded += (_, _) => BatchChanged -= QueueChanged;
             // Shown while Settings > Export > Send to phone is on.
-            void Follow() => button.Visibility = Enabled(app) ? Visibility.Visible : Visibility.Collapsed;
+            void Follow() => panel.Visibility = Enabled(app) ? Visibility.Visible : Visibility.Collapsed;
             Follow();
             if (app.SettingsViewModel is { } settings)
                 settings.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(settings.SendToPhone)) Follow(); };
@@ -424,7 +475,7 @@ namespace Typedown.Mobile
             {
                 Id = "sendToPhone",
                 Name = F("send"),
-                Element = button,
+                Element = panel,
                 Invoke = () => RunAllowed(app, SendWithRing),
             };
         }
@@ -1252,7 +1303,6 @@ namespace Typedown.Mobile
 
             var inbox = await EnsureInboxAsync();
             RetryRetiredLater();
-            var relay = inbox.Own == null ? new RelayClient(http, new Uri(inbox.Url)) : null;
             // The phones are asked for separately only when this PC knows of none (the first send, or after the last
             // was removed): otherwise the upload's answer lists them (a request less per document, S2b).
             var knownPhones = (ReadStateQuietly()?["phones"] as JsonArray)?.Count ?? 0;
@@ -1268,13 +1318,49 @@ namespace Typedown.Mobile
             var xhtml = await editor.RenderXhtmlAsync(60000, diagramsAsPictures: false, mathAsTex: false, revisions: false)
                 ?? throw new TimeoutException(F("renderTimeout"));
             var filePath = app.FileViewModel?.FilePath;
+            var sent = await SendRenderedAsync(app, inbox, knownPhones, source, xhtml, filePath,
+                filePath != null ? null : (object)app.FileViewModel?.TabsViewModel?.ActiveTab ?? (object)app.FileViewModel ?? app, chosen, rendered);
+            if (sent == null) return false;
+            var (title, blobLength, shrunk, skipped, dropped) = (sent.Title, sent.Bytes, sent.Shrunk, sent.Skipped, sent.Dropped);
+            var text = string.Format(F("sent"), title, Math.Max(1, blobLength / 1024));
+            if (chosen is { Count: > 0 }) text += "\n" + string.Format(F("sentOnlyTo"), NamesOf(chosen));
+            if (dropped.Count > 0) text += "\n" + string.Format(F("sentDropped"), string.Join(", ", dropped));
+            if (shrunk > 0) text += "\n" + string.Format(F("shrunk"), shrunk);
+            if (skipped > 0) text += "\n" + string.Format(F("skipped"), skipped);
+            // A card in the notices, as an export's (it goes by itself and stays in the bell's list), not a dialog.
+            app.UIViewModel.ShowNotice(new Notice
+            {
+                Key = "phone-sent",
+                AutomationId = "PhoneSentNotice",
+                Text = text,
+                Timeout = TimeSpan.FromSeconds(10),
+                InHistory = true,
+                Where = where,
+            });
+            return true;
+        }
+
+        /// <summary>A document sent: its title, the sealed object's size and id, the pictures made smaller and left out, the
+        /// chosen phones that had left the inbox.</summary>
+        private sealed record SentDocument(string Title, int Bytes, int Shrunk, int Skipped, List<string> Dropped, string ObjectId);
+
+        /// <summary>
+        /// A rendered document packed, sealed and uploaded (the relay or own storage), its version noted before and after,
+        /// its previous version removed: what Send to phone does once the editor has rendered the document shown, and what
+        /// the queue of several documents does for each (PhoneReading.Batch). Null: nothing sent, the inbox has no phone.
+        /// </summary>
+        /// <param name="untitledKey">For a document without a file: what its id is kept with (its tab) while the app runs.</param>
+        /// <param name="ct">The reader stopped it: the upload is dropped (the version stays taken, as after any failed upload).</param>
+        private static async Task<SentDocument> SendRenderedAsync(AppViewModel app, Inbox inbox, int knownPhones, string source, string xhtml, string filePath,
+            object untitledKey, List<string> chosen, Func<Task> rendered = null, CancellationToken ct = default)
+        {
+            var relay = inbox.Own == null ? new RelayClient(http, new Uri(inbox.Url)) : null;
 
             // The document's id follows the file (R32), read from the state as it is now.
             var docKey = filePath?.ToLowerInvariant();
             var known = docKey != null
                 ? (ReadStateQuietly()?["docs"] as JsonObject)?[docKey]?.DeepClone() as JsonObject
-                : untitled.GetValue((object)app.FileViewModel?.TabsViewModel?.ActiveTab ?? (object)app.FileViewModel ?? app,
-                    _ => new JsonObject { ["doc"] = Ids.ToText(Ids.New()) });
+                : untitled.GetValue(untitledKey ?? app, _ => new JsonObject { ["doc"] = Ids.ToText(Ids.New()) });
             var doc = Str(known?["doc"]) ?? Ids.ToText(Ids.New());
             var previous = (int?)Number(known?["version"]);
             var version = (previous ?? 0) + 1;
@@ -1327,19 +1413,20 @@ namespace Typedown.Mobile
             string sentExpires = null;
             if (inbox.Own != null)
             {
-                if (!await UploadOwnAsync(app, inbox, objectId, blob, previousObject, previousTo, chosen)) return false;
+                ct.ThrowIfCancellationRequested();
+                if (!await UploadOwnAsync(app, inbox, objectId, blob, previousObject, previousTo, chosen)) return null;
             }
             else
             {
                 JsonObject marker;
-                try { marker = await UploadToChosenAsync(app, inbox, objectId, blob, chosen, dropped); }
+                try { marker = await UploadToChosenAsync(app, inbox, objectId, blob, chosen, dropped, ct); }
                 catch (RelayException r) when (r.Code == "file_too_large" && RelayLimits.From(r.Detail) is { } told && told.DocumentBytes < blob.Length)
                 {
                     // Limits not known here yet (a state from before them), or changed since: fitted to the refusal's,
                     // once, and sent again - or said with the document's size.
                     Log.Debug($"phone reading: refused at {blob.Length} bytes, the relay takes {told.DocumentBytes}: fitted again");
                     (blob, shrunk) = await Fit(told);
-                    marker = await UploadToChosenAsync(app, inbox, objectId, blob, chosen, dropped);
+                    marker = await UploadToChosenAsync(app, inbox, objectId, blob, chosen, dropped, ct);
                 }
 #if AUTOMATION_TEST_HOST
                 lastSentObject = objectId;
@@ -1351,7 +1438,7 @@ namespace Typedown.Mobile
                     if (phones.Count == 0)
                     {
                         try { await relay.DeleteObject(inbox.Id, inbox.Token, objectId); } catch (Exception ex) { Log.WriteLocal("PhoneReading", "delete unread: " + ex.Message); }
-                        return false;
+                        return null;
                     }
                 }
                 else if (knownPhones > 0)
@@ -1394,22 +1481,7 @@ namespace Typedown.Mobile
                 known["to"] = chosen is { Count: > 0 } ? new JsonArray(chosen.Select(d => (JsonNode)d).ToArray()) : null;
             }
             Log.Debug($"phone reading: sent {doc} v{version}, {blob.Length} bytes, {pictures} pictures, {shrunk} made smaller, {skipped} left out{(chosen is { Count: > 0 } ? $", to {chosen.Count} chosen phone(s)" : "")}");
-            var text = string.Format(F("sent"), title, Math.Max(1, blob.Length / 1024));
-            if (chosen is { Count: > 0 }) text += "\n" + string.Format(F("sentOnlyTo"), NamesOf(chosen));
-            if (dropped.Count > 0) text += "\n" + string.Format(F("sentDropped"), string.Join(", ", dropped));
-            if (shrunk > 0) text += "\n" + string.Format(F("shrunk"), shrunk);
-            if (skipped > 0) text += "\n" + string.Format(F("skipped"), skipped);
-            // A card in the notices, as an export's (it goes by itself and stays in the bell's list), not a dialog.
-            app.UIViewModel.ShowNotice(new Notice
-            {
-                Key = "phone-sent",
-                AutomationId = "PhoneSentNotice",
-                Text = text,
-                Timeout = TimeSpan.FromSeconds(10),
-                InHistory = true,
-                Where = where,
-            });
-            return true;
+            return new SentDocument(title, blob.Length, shrunk, skipped, dropped, objectId);
         }
 
         /// <summary>The rendered body as the package's HTML: local pictures put in the package (assets/), headings given an

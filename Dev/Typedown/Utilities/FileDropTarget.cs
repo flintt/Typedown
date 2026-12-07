@@ -26,6 +26,11 @@ namespace Typedown.Utilities
         private readonly MainWindow window;
         private readonly IOleDropTarget inner;
         private List<string> pendingFiles;
+        // While the drag can be sent to the phone (the "Send to phone" strip is shown): all it carries, its data (to
+        // enter XAML's target again when the pointer comes off the strip), and whether XAML's target has it now.
+        private List<string> offered;
+        private System.Runtime.InteropServices.ComTypes.IDataObject dragData;
+        private bool innerEntered;
 
         private FileDropTarget(MainWindow window, IOleDropTarget inner)
         {
@@ -91,16 +96,35 @@ namespace Typedown.Utilities
         public int DragEnter(System.Runtime.InteropServices.ComTypes.IDataObject dataObject, uint keyState, POINTL point, ref uint effect)
         {
             pendingFiles = GetSupportedFiles(dataObject);
+            innerEntered = false;
+            BeginZones(dataObject);
+            if (OverStrip(point))
+            {
+                effect = DROPEFFECT_COPY;
+                return 0;
+            }
             if (pendingFiles != null)
             {
                 effect = Effect(pendingFiles);
                 return 0;
             }
-            return inner != null ? inner.DragEnter(dataObject, keyState, point, ref effect) : SetNone(ref effect);
+            return EnterInner(dataObject, keyState, point, ref effect);
         }
 
         public int DragOver(uint keyState, POINTL point, ref uint effect)
         {
+            if (offered != null)
+            {
+                // Over the strip the drop is ours whatever is dragged: XAML's target (a drag from the side bar) is left,
+                // and entered again when the pointer comes off the strip.
+                if (OverStrip(point))
+                {
+                    LeaveInner();
+                    effect = DROPEFFECT_COPY;
+                    return 0;
+                }
+                if (pendingFiles == null && !innerEntered && inner != null) EnterInner(dragData, keyState, point, ref effect);
+            }
             if (pendingFiles != null)
             {
                 effect = Effect(pendingFiles);
@@ -111,20 +135,36 @@ namespace Typedown.Utilities
 
         public int DragLeave()
         {
+            EndZones();
             if (pendingFiles != null)
             {
                 pendingFiles = null;
                 return 0;
             }
-            return inner?.DragLeave() ?? 0;
+            return LeaveInner();
         }
 
         public int Drop(System.Runtime.InteropServices.ComTypes.IDataObject dataObject, uint keyState, POINTL point, ref uint effect)
         {
+            var toPhone = offered != null && OverStrip(point) ? offered : null;
+            EndZones();
+            if (toPhone != null)
+            {
+                // Dropped on "Send to phone": never sent at once - the card of what would go, to whom (PhoneReading.Batch).
+                pendingFiles = null;
+                LeaveInner();
+                effect = DROPEFFECT_COPY;
+                Log.Debug($"FileDropTarget: {toPhone.Count} item(s) dropped on the strip for the phone");
+                OfferForPhone(toPhone);
+                return 0;
+            }
             var files = pendingFiles ?? GetSupportedFiles(dataObject);
             pendingFiles = null;
             if (files == null)
+            {
+                innerEntered = false;
                 return inner != null ? inner.Drop(dataObject, keyState, point, ref effect) : SetNone(ref effect);
+            }
             effect = Effect(files);
             Log.Debug($"FileDropTarget: drop {files.Count} file(s): {string.Join(", ", files)}");
             _ = window.DispatcherQueue.RunAsync(async () =>
@@ -146,6 +186,72 @@ namespace Typedown.Utilities
             });
             return 0;
         }
+
+        private int EnterInner(System.Runtime.InteropServices.ComTypes.IDataObject dataObject, uint keyState, POINTL point, ref uint effect)
+        {
+            if (inner == null) return SetNone(ref effect);
+            innerEntered = true;
+            return inner.DragEnter(dataObject, keyState, point, ref effect);
+        }
+
+        private int LeaveInner()
+        {
+            if (!innerEntered) return 0;
+            innerEntered = false;
+            return inner?.DragLeave() ?? 0;
+        }
+
+#if !NO_SEND_TO_PHONE
+        // The drag's files - from Explorer its CF_HDROP (folders and files of any kind), from the side bar what the tree
+        // noted (EditionHooks.SideBarDrag) - offered for the phone when Send to phone is on and a document or a folder is
+        // among them: the two drop areas show (Mobile.SendDropZones) until the drag leaves or ends.
+        private void BeginZones(System.Runtime.InteropServices.ComTypes.IDataObject dataObject)
+        {
+            offered = null;
+            dragData = null;
+            try
+            {
+                List<string> all = null;
+                try { all = GetDroppedFiles(dataObject); }
+                catch (Exception ex) { Log.Debug($"FileDropTarget: reading CF_HDROP for the drop areas failed: {ex.Message}"); }
+                if (all is not { Count: > 0 }) all = EditionHooks.SideBarDrag?.ToList();
+                var app = window.AppViewModel;
+                if (all is not { Count: > 0 } || app == null || !Mobile.PhoneReading.DropOffered(app, all)) return;
+                offered = all;
+                dragData = dataObject;
+                Mobile.SendDropZones.For(window).Begin(pendingFiles?.Any(FileTypeHelper.IsEditableTextFile) == true,
+                    Locale.GetString("Open"), Mobile.PhoneReading.SendCaption);
+            }
+            catch (Exception ex) { Log.Debug($"FileDropTarget: the drop areas: {ex.Message}"); }
+        }
+
+        private bool OverStrip(POINTL point) => offered != null && Mobile.SendDropZones.For(window).Over(point.x, point.y);
+
+        private void EndZones()
+        {
+            if (offered == null) return;
+            offered = null;
+            dragData = null;
+            Mobile.SendDropZones.For(window).End();
+        }
+
+        private void OfferForPhone(List<string> files)
+        {
+            _ = window.DispatcherQueue.TryEnqueue(() =>
+            {
+                try
+                {
+                    if (window.AppViewModel is { } app) Mobile.PhoneReading.OfferBatch(app, files);
+                }
+                catch (Exception ex) { Log.Debug($"FileDropTarget: offering the drop for the phone failed: {ex}"); }
+            });
+        }
+#else
+        private void BeginZones(System.Runtime.InteropServices.ComTypes.IDataObject dataObject) { }
+        private bool OverStrip(POINTL point) => false;
+        private void EndZones() { }
+        private void OfferForPhone(List<string> files) { }
+#endif
 
         private static int SetNone(ref uint effect)
         {

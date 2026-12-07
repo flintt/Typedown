@@ -642,4 +642,133 @@
   <data name="uploadInterruptedAt" xml:space="preserve">
     <value>Gearradh an t-uaslódáil tar éis {0} as {1} (nasc mall nó éagobhsaí). Bain triail eile as.</value>
   </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Send to phone</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Send {0} documents to phone…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>sent as it is in the editor now (not saved yet)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>The file is no longer there.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>The file can't be read (it may be in use by another program).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>The file is too large to send ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>The document could not be rendered.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Too large for one document.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Over today's number of documents for the relay. Try again tomorrow.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Not enough space left on the relay.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{0} of {1} can be sent</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} over today's limit ({1} documents a day)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} over the space left on the relay</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} over the size limit per document</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} can't be read or rendered</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>The relay could not be asked what is used so far.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0} documents were dropped. Up to {1} can be sent at a time: drop them in smaller groups. Nothing was sent.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Nothing to send: none of these is a Markdown or text file.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>{0} other files are not Markdown or text and were left out.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Only the first {0} dropped items were looked at.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Send {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>No phone added yet. Add one in Phone reading… first.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>To: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Send to:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Sending {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Waiting for the relay…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Stopping…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Stop sending</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>not sent (stopped)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>not sent</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>not sent (can't connect; check the network and try again)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>not sent (the relay is busy; try again in a while)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Sent {0} documents to the phone. Pull down on the phone to get them.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Sent {0} of {1} documents to the phone.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Try the {0} unsent again</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>{0} documents have not been sent to the phone yet:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Keep sending</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Stop sending and close</value>
+  </data>
 </root>

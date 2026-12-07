@@ -54,6 +54,9 @@ namespace Typedown.Windows
         /// </summary>
         private readonly Microsoft.UI.Xaml.Controls.Grid rootGrid = new();
 
+        /// <summary>The window's root: what is laid over the whole window goes in it (the drop areas while files are dragged over).</summary>
+        internal Microsoft.UI.Xaml.Controls.Grid RootGrid => rootGrid;
+
         public IServiceProvider ServiceProvider => ServiceScope?.ServiceProvider;
 
         public KeyboardAccelerator KeyboardAccelerator => ServiceProvider?.GetService<IKeyboardAccelerator>() as KeyboardAccelerator;
@@ -640,6 +643,11 @@ namespace Typedown.Windows
                     if (!isClosing)
                     {
                         isClosing = true;
+#if !NO_SEND_TO_PHONE
+                        // Documents still on their way to the phone and this is the last window: asked first (keep sending,
+                        // or stop and close).
+                        if (!await Mobile.PhoneReading.MayCloseAsync(this)) return;
+#endif
                         // The tab the reader is on, before the saving: it switches to each unsaved tab to save it or
                         // ask, and the session then named the last of them the active one.
                         var shown = AppViewModel.TabsViewModel.ActiveTab;

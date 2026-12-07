@@ -604,6 +604,25 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             var flyout = sender as MenuFlyout;
             var item = (flyout?.Target as FrameworkElement)?.DataContext as ExplorerItem ?? GetExplorerItemFromMenuFlyout(sender);
             if (flyout == null || item == null) return;
+            // What the menu of several chosen files hid last time is back.
+            foreach (var hidden in hiddenForSelection) hidden.Visibility = Visibility.Visible;
+            hiddenForSelection.Clear();
+            // Several files chosen (Ctrl or Shift and a click) and the menu opened on one of them: what can be done with all
+            // of them (EditionHooks.AddSelectionMenuItems), and nothing of one file's own. On any other row the choice ends.
+            var chosen = MarkedFiles();
+            if (item.IsMarked && chosen.Count >= 2 && EditionHooks.SelectionMenuItems(ViewModel, chosen) is { Count: > 0 } forAll)
+            {
+                foreach (var old in editionFolderItems) flyout.Items.Remove(old);
+                editionFolderItems.Clear();
+                foreach (var entry in flyout.Items.Where(x => x.Visibility == Visibility.Visible).ToList())
+                {
+                    entry.Visibility = Visibility.Collapsed;
+                    hiddenForSelection.Add(entry);
+                }
+                foreach (var entry in forAll) { entry.DataContext = item; flyout.Items.Add(entry); editionFolderItems.Add(entry); }
+                return;
+            }
+            if (!item.IsMarked) ClearMarks();
             var kind = item.Type == ExplorerItem.ExplorerItemType.Folder ? "Folder" : "File";
             foreach (var entry in flyout.Items)
                 if (entry.Tag is "Folder" or "File")
@@ -636,6 +655,80 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         }
 
         private readonly List<MenuFlyoutItemBase> editionFolderItems = new();
+        private readonly List<MenuFlyoutItemBase> hiddenForSelection = new();
+
+        // ---- several files chosen: Ctrl and a click adds or takes out one, Shift and a click takes the rows from the last
+        // one clicked to this one. Files only. A plain click opens as always and ends the choice.
+        private readonly List<ExplorerItem> marked = new();
+        private ExplorerItem markAnchor;
+        private static Brush markBrush;
+        private static readonly Brush noMarkBrush = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+
+        internal static Brush MarkBrush(bool marked)
+        {
+            if (!marked) return noMarkBrush;
+            if (markBrush == null)
+            {
+                var accent = Application.Current.Resources.TryGetValue("SystemAccentColor", out var value) && value is global::Windows.UI.Color color
+                    ? color : Microsoft.UI.Colors.DodgerBlue;
+                markBrush = new SolidColorBrush(global::Windows.UI.Color.FromArgb(0x55, accent.R, accent.G, accent.B));
+            }
+            return markBrush;
+        }
+
+        internal static string MarkStatus(bool marked) => marked ? "marked" : "";
+
+        /// <summary>The chosen files' paths, in the tree's order.</summary>
+        internal IReadOnlyList<string> MarkedFiles()
+        {
+            marked.RemoveAll(m => !m.IsMarked);
+            if (marked.Count == 0 || WorkFolderExplorerItem == null) return Array.Empty<string>();
+            var rows = VisibleFiles(WorkFolderExplorerItem).ToList();
+            return marked.Where(m => rows.Contains(m)).OrderBy(m => rows.IndexOf(m)).Select(m => m.FullPath).ToList();
+        }
+
+        private void ClearMarks()
+        {
+            foreach (var item in marked) item.IsMarked = false;
+            marked.Clear();
+            markAnchor = null;
+        }
+
+        private void SetMark(ExplorerItem item, bool on)
+        {
+            item.IsMarked = on;
+            if (on) { if (!marked.Contains(item)) marked.Add(item); }
+            else marked.Remove(item);
+        }
+
+        private void MarkByClick(ExplorerItem item, bool range)
+        {
+            if (range && markAnchor != null && WorkFolderExplorerItem != null)
+            {
+                var rows = VisibleFiles(WorkFolderExplorerItem).ToList();
+                int from = rows.IndexOf(markAnchor), to = rows.IndexOf(item);
+                if (from >= 0 && to >= 0)
+                {
+                    var anchor = markAnchor;
+                    ClearMarks();
+                    markAnchor = anchor;
+                    foreach (var row in rows.Skip(Math.Min(from, to)).Take(Math.Abs(from - to) + 1)) SetMark(row, true);
+                    return;
+                }
+            }
+            SetMark(item, !item.IsMarked);
+            markAnchor = item;
+        }
+
+        // The file rows as the tree shows them, top to bottom: those of open folders only.
+        private static IEnumerable<ExplorerItem> VisibleFiles(ExplorerItem folder)
+        {
+            foreach (var child in folder.Children.ToList())
+            {
+                if (child.Type == ExplorerItem.ExplorerItemType.File) { if (!child.IsNotice) yield return child; }
+                else if (child.IsExpanded) foreach (var inner in VisibleFiles(child)) yield return inner;
+            }
+        }
 
         private void OnItemContextFlyoutOpened(object sender, object e)
         {
@@ -969,6 +1062,19 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             try
             {
                 var kind = e.GetCurrentPoint(sender as UIElement).Properties.PointerUpdateKind;
+                if (kind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonReleased)
+                {
+                    // Ctrl or Shift and a click on a file chooses it with others (nothing opens); a plain click ends the choice.
+                    var several = e.KeyModifiers.HasFlag(global::Windows.System.VirtualKeyModifiers.Control) || e.KeyModifiers.HasFlag(global::Windows.System.VirtualKeyModifiers.Shift);
+                    if (several && (sender as muxc.TreeViewItem)?.DataContext is ExplorerItem clicked && clicked.Type == ExplorerItem.ExplorerItemType.File && !clicked.IsNotice)
+                    {
+                        pendingSingleClickOpen?.Cancel();
+                        MarkByClick(clicked, e.KeyModifiers.HasFlag(global::Windows.System.VirtualKeyModifiers.Shift));
+                        UpdateSelectedItem(WorkFolderExplorerItem);
+                        return;
+                    }
+                    ClearMarks();
+                }
                 if (kind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonReleased &&
                     (sender as muxc.TreeViewItem).DataContext is ExplorerItem item &&
                     item.Type == ExplorerItem.ExplorerItemType.File && !item.IsNotice &&
@@ -1035,6 +1141,26 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 if (sender is not muxc.TreeViewItem treeViewItem || treeViewItem.GetAncestor<FolderPage>() is not FolderPage page)
                     return;
                 var item = page.GetExplorerItemFromTreeViewItem(sender);
+                if (item == null) return;
+                // One of several chosen files dragged: all of them go. What the drag carries is noted for the window's own
+                // drop areas (EditionHooks.SideBarDrag) until the drag ends, however it ends.
+                var all = item.IsMarked ? page.MarkedFiles() : Array.Empty<string>();
+                EditionHooks.SideBarDrag = all.Count >= 2 ? all : new[] { item.FullPath };
+                global::Windows.Foundation.TypedEventHandler<UIElement, DropCompletedEventArgs> ended = null;
+                ended = (_, _) => { treeViewItem.DropCompleted -= ended; EditionHooks.SideBarDrag = null; };
+                treeViewItem.DropCompleted += ended;
+                if (all.Count >= 2)
+                {
+                    var deferral = args.GetDeferral();
+                    try
+                    {
+                        var files = new List<IStorageItem>();
+                        foreach (var path in all) files.Add(await StorageFile.GetFileFromPathAsync(path));
+                        args.Data.SetStorageItems(files);
+                    }
+                    finally { deferral.Complete(); }
+                    return;
+                }
                 if (item?.Type == ExplorerItem.ExplorerItemType.File)
                 {
                     var file = await StorageFile.GetFileFromPathAsync(item.FullPath);

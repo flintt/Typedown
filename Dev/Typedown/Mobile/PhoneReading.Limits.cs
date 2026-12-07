@@ -289,11 +289,13 @@ namespace Typedown.Mobile
 
         /// <summary>phone.fetchSent: the object last sent, downloaded with the test phone's token and opened with the inbox's
         /// key, as the phone does - its package's summary (JSON) in phone.testPhone.</summary>
-        private static async Task FetchSentForTests()
+        /// <param name="objectId">The object to fetch (a batch's, from phone.batch); none: the one sent last.</param>
+        private static async Task FetchSentForTests(string objectId = null)
         {
             testPhone = null;
             try
             {
+                var lastSentObject = string.IsNullOrEmpty(objectId) ? PhoneReading.lastSentObject : objectId;
                 if (testPhoneToken == null || lastSentObject == null) throw new InvalidOperationException("no test phone or nothing sent");
                 var inbox = await EnsureInboxAsync();
                 using var get = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, new Uri(new Uri(inbox.Url), $"v1/inboxes/{inbox.Id}/objects/{lastSentObject}"));

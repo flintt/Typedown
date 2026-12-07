@@ -1526,9 +1526,11 @@ namespace Typedown.Core.ViewModels
         /// the XHTML namespace): for turning it into another format. Null when the page did not answer in time; an
         /// exception with the page's message when it could not render. With <paramref name="diagramsAsPictures"/> each
         /// diagram is a PNG on white (an img with a data: address) instead of an SVG; with <paramref name="mathAsTex"/> each
-        /// formula is its TeX (span.math-tex, span.math-tex-display) instead of KaTeX's drawing.
+        /// formula is its TeX (span.math-tex, span.math-tex-display) instead of KaTeX's drawing. With a
+        /// <paramref name="source"/> that text is rendered instead of the document shown, which is left as it is (nothing
+        /// flushed, the tab not switched): another document rendered by this window's page.
         /// </summary>
-        public async Task<string> RenderXhtmlAsync(int timeoutMs, bool diagramsAsPictures = false, bool mathAsTex = false, bool revisions = false)
+        public async Task<string> RenderXhtmlAsync(int timeoutMs, bool diagramsAsPictures = false, bool mathAsTex = false, bool revisions = false, string source = null)
         {
             if (MarkdownEditor == null) return null;
             var token = ++normalizationToken;
@@ -1537,7 +1539,7 @@ namespace Typedown.Core.ViewModels
             try
             {
                 // revisions: review mode's marked as <ins> and <del> (services/reviewExport.ts), for a format that keeps them.
-                MarkdownEditor.PostMessage("RenderXhtml", new { token, diagramsAsPictures, mathAsTex, revisions });
+                MarkdownEditor.PostMessage("RenderXhtml", new { token, diagramsAsPictures, mathAsTex, revisions, source });
                 if (await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) != waiter.Task) return null;
                 var reply = waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
                 if (reply?["error"] != null) throw new InvalidOperationException(reply["error"].ToString());

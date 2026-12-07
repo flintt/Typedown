@@ -234,10 +234,10 @@ namespace Typedown.Mobile
         /// no longer there dropped (their names in <paramref name="dropped"/>, taken before the list forgets them), sent once more to the rest - or, none left, said. The
         /// answer must say the same phones ("to"): else the relay did not do it, and the object goes at once.
         /// </summary>
-        private static async Task<JsonObject> UploadToChosenAsync(AppViewModel app, Inbox inbox, string objectId, byte[] blob, List<string> chosen, List<string> dropped)
+        private static async Task<JsonObject> UploadToChosenAsync(AppViewModel app, Inbox inbox, string objectId, byte[] blob, List<string> chosen, List<string> dropped, CancellationToken ct = default)
         {
             JsonObject marker;
-            try { marker = await UploadToRelayAsync(inbox, objectId, blob, chosen); }
+            try { marker = await UploadToRelayAsync(inbox, objectId, blob, chosen, ct); }
             catch (RelayException r) when (chosen is { Count: > 0 } && r.Code == "unknown_recipients")
             {
                 var unknown = RelayClient.UnknownRecipients(r);
@@ -251,7 +251,7 @@ namespace Typedown.Mobile
                 if (left.Count == 0) throw new ChosenPhonesGoneException(dropped);
                 chosen.Clear();
                 chosen.AddRange(left);
-                marker = await UploadToRelayAsync(inbox, objectId, blob, chosen);
+                marker = await UploadToRelayAsync(inbox, objectId, blob, chosen, ct);
             }
             if (chosen is { Count: > 0 })
             {

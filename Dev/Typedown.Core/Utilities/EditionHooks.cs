@@ -130,6 +130,33 @@ namespace Typedown.Core.Utilities
             return items;
         }
 
+        private static readonly List<Func<AppViewModel, IReadOnlyList<string>, IEnumerable<MenuFlyoutItemBase>>> selectionMenu = new();
+
+        /// <summary>Entries for the menu of several files chosen in the side bar (Ctrl or Shift and a click): what can be
+        /// done with all of them at once (Send to phone). Made afresh each time the menu opens; with none, the row's own
+        /// menu opens as for one file.</summary>
+        public static void AddSelectionMenuItems(Func<AppViewModel, IReadOnlyList<string>, IEnumerable<MenuFlyoutItemBase>> build)
+        {
+            lock (selectionMenu) selectionMenu.Add(build);
+        }
+
+        internal static IReadOnlyList<MenuFlyoutItemBase> SelectionMenuItems(AppViewModel viewModel, IReadOnlyList<string> files)
+        {
+            List<Func<AppViewModel, IReadOnlyList<string>, IEnumerable<MenuFlyoutItemBase>>> builders;
+            lock (selectionMenu) builders = selectionMenu.ToList();
+            var items = new List<MenuFlyoutItemBase>();
+            foreach (var build in builders)
+            {
+                try { items.AddRange(build(viewModel, files) ?? Enumerable.Empty<MenuFlyoutItemBase>()); }
+                catch (Exception ex) { Log.WriteLocal("EditionMenu", ex.ToString()); }
+            }
+            return items;
+        }
+
+        /// <summary>The files and folders a drag that started in the side bar carries (null: none under way): what is
+        /// dropped on the window's own drop areas, which do not get the paths from the drag's data.</summary>
+        public static IReadOnlyList<string> SideBarDrag { get; internal set; }
+
         public static void AddFolderMenuItems(Func<AppViewModel, string, IEnumerable<MenuFlyoutItemBase>> build)
         {
             lock (folderMenu) folderMenu.Add(build);

@@ -69,7 +69,8 @@
                                ContextFlyout="{StaticResource ItemContextFlyout}"
                                Loaded="{x:Bind local:FolderPage.OnTreeViewItemLoaded}"
                                CanDrag="True" DragStarting="{x:Bind local:FolderPage.OnItemDragStarting}" DragOver="{x:Bind local:FolderPage.OnItemDragOver}" 
-                               Background="Transparent" AllowDrop="True" Drop="{x:Bind local:FolderPage.OnFolderItemDrop}">
+                               Background="{x:Bind local:FolderPage.MarkBrush(IsMarked), Mode=OneWay}" AutomationProperties.ItemStatus="{x:Bind local:FolderPage.MarkStatus(IsMarked), Mode=OneWay}"
+                               AllowDrop="True" Drop="{x:Bind local:FolderPage.OnFolderItemDrop}">
                 <Grid ColumnSpacing="8" Height="32">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
