@@ -89,6 +89,15 @@ const toFileUrl = absolute => {
   return 'file://' + (posix.startsWith('/') ? '' : '/') + posix
 }
 
+// An element to read a copy's HTML in, in a document of its own that loads and runs nothing. The HTML is the Markdown
+// renderer's, raw HTML and all, not sanitized: read in an element of the page (even one not in it) its pictures were
+// fetched and an <img onerror=...> the document had ran when the text was copied.
+let inertDocument = null
+const inertDiv = () => {
+  if (!inertDocument) inertDocument = document.implementation.createHTMLDocument('')
+  return inertDocument.createElement('div')
+}
+
 /**
  * The HTML a copy puts on the clipboard, with its local images at absolute file:/// addresses. The HTML is made from
  * the Markdown, where an image is relative to the document ("images/a.png"): Word and mail clients pasting it have no
@@ -97,7 +106,7 @@ const toFileUrl = absolute => {
  */
 export const absoluteImageUrls = (html, basePath = window.basePath) => {
   if (!html || !/<img/i.test(html)) return html
-  const wrapper = document.createElement('div')
+  const wrapper = inertDiv()
   wrapper.innerHTML = html
   for (const img of Array.from(wrapper.querySelectorAll('img'))) {
     const original = img.getAttribute('src') || ''
@@ -181,7 +190,7 @@ export const svgImagesAsPng = (html, page = document) => {
     const bare = (local ? toFileUrl(local) : src).replace(/[?#].*$/, '')
     try { return decodeURI(bare).replace(/\\/g, '/').toLowerCase() } catch { return bare.toLowerCase() }
   }
-  const wrapper = page.createElement('div')
+  const wrapper = inertDiv()
   wrapper.innerHTML = html
   for (const img of Array.from(wrapper.querySelectorAll('img'))) {
     const src = img.getAttribute('src') || ''

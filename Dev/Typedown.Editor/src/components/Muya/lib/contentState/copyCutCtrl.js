@@ -217,7 +217,9 @@ const copyCutCtrl = ContentState => {
       const language = block.lang || ''
       const codeContent = cf.querySelector('.ag-code-content')
       const value = escapeHTML(codeContent.textContent)
-      cf.innerHTML = `<code class="language-${language}">${value}</code>`
+      // The language is the fence's info string, the document's own text: escaped, as the code is (one with
+      // "><img onerror=...> in it became that element when the block was copied).
+      cf.innerHTML = `<code class="language-${escapeHTML(language)}">${value}</code>`
     }
 
     const tightListItem = wrapper.querySelectorAll('.ag-tight-list-item')
