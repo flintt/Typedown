@@ -7,7 +7,7 @@ import { texColors } from '../texColors'
 import { CLASS_OR_ID, DEVICE_MEMORY, PREVIEW_DOMPURIFY_CONFIG, HAS_TEXT_BLOCK_REG } from '../../../config'
 import { tokenizer } from '../../'
 import { snakeToCamel, sanitize, escapeHTML, getLongUniqueId, getImageInfo } from '../../../utils'
-import { h, htmlToVNode } from '../snabbdom'
+import { h, trustedHtmlToVNode } from '../snabbdom'
 import { reviewBlockMarks, reviewStrips, withReviewLights } from '../review'
 import { foldDataUrisInHtml } from 'services/dataUriFold'
 
@@ -170,7 +170,7 @@ export default function renderLeafBlock (parent, block, activeBlocks, matches, u
 
         // handle empty html bock
         if (/^<([a-z][a-z\d]*)[^>]*?>(\s*)<\/\1>$/.test(htmlContent.trim())) {
-          children = htmlToVNode('<div class="ag-empty">&lt;Empty HTML Block&gt;</div>')
+          children = trustedHtmlToVNode('<div class="ag-empty">&lt;Empty HTML Block&gt;</div>')
         } else {
           const parser = new DOMParser()
           const doc = parser.parseFromString(htmlContent, 'text/html')
@@ -186,7 +186,7 @@ export default function renderLeafBlock (parent, block, activeBlocks, matches, u
             img.setAttribute('src', imageInfo.src)
           }
 
-          children = htmlToVNode(doc.documentElement.querySelector('body').innerHTML)
+          children = trustedHtmlToVNode(doc.documentElement.querySelector('body').innerHTML)
         }
         break
       }
@@ -199,7 +199,7 @@ export default function renderLeafBlock (parent, block, activeBlocks, matches, u
           selector += `.${CLASS_OR_ID.AG_EMPTY}`
         } else {
           try {
-            children = this.mathFor(key, () => htmlToVNode(katex.renderToString(texColors(code), {
+            children = this.mathFor(key, () => trustedHtmlToVNode(katex.renderToString(texColors(code), {
               displayMode: true
             })))
           } catch (err) {
@@ -277,15 +277,15 @@ export default function renderLeafBlock (parent, block, activeBlocks, matches, u
         const highlightedCode = this.innerHTML
         selector += `.language-${transformedLang}`
         // A picture's base64 in a code line (an <img src="data:..."> in a raw HTML block) as a short label.
-        children = htmlToVNode(foldDataUrisInHtml(highlightedCode))
+        children = trustedHtmlToVNode(foldDataUrisInHtml(highlightedCode))
       })
     } else {
-      children = htmlToVNode(foldDataUrisInHtml(code))
+      children = trustedHtmlToVNode(foldDataUrisInHtml(code))
     }
   } else if (type === 'span' && functionType === 'languageInput') {
     const escapedText = sanitize(text, PREVIEW_DOMPURIFY_CONFIG, true)
     const html = getHighlightHtml(escapedText, searchLights, true)
-    children = htmlToVNode(html)
+    children = trustedHtmlToVNode(html)
   } else if (type === 'span' && functionType === 'footnoteInput') {
     Object.assign(data.attrs, { spellcheck: 'false' })
   }

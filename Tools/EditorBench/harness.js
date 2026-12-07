@@ -73,12 +73,17 @@ const launchBrowser = (browserArgs = []) =>
 
 /** Serves the built editor and opens it in headless Chrome behind a stub host. `window.__deliver(name, args)`
  *  sends a host message; `window.__last[name]` holds the latest page message of each kind. `browserArgs`: more
- *  Chrome switches (the host's own, Config.WebView2Args, where a check depends on them). */
-async function openEditor({ browserArgs = [] } = {}) {
+ *  Chrome switches (the host's own, Config.WebView2Args, where a check depends on them). `bypassCSP`: without the
+ *  page's Content-Security-Policy. `beforeLoad(page)`: called before the page is loaded. */
+async function openEditor({ browserArgs = [], bypassCSP = false, beforeLoad = null } = {}) {
   const served = await serveStatics();
   const browser = await launchBrowser(browserArgs);
   const close = async () => { await browser.close(); served.close(); };
   const page = await browser.newPage();
+  // The page's Content-Security-Policy left out: the XSS checks look at what the sanitizer alone lets through (with
+  // the policy on, a handler it missed would not run and the check would not see it).
+  if (bypassCSP) await page.setBypassCSP(true);
+  if (beforeLoad) await beforeLoad(page);
   const settings = { markdown: '', sourceCode: true, readOnly: false, fontSize: 16, lineHeight: 1.6, editorAreaWidth: '900px', tabSize: 4, textDirection: 'auto', preferLooseListItem: true, listIndentation: '1', tableAlignColumns: false, basePath: '/tmp', loadId: 1 };
   await page.evaluateOnNewDocument(settings => {
     const listeners = [], prev = {};

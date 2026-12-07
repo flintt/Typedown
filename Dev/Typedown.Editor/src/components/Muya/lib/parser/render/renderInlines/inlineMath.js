@@ -4,7 +4,7 @@ import katex from 'katex'
 import 'katex/contrib/mhchem'
 import { texColors } from '../texColors'
 import { CLASS_OR_ID } from '../../../config'
-import { htmlToVNode } from '../snabbdom'
+import { trustedHtmlToVNode } from '../snabbdom'
 
 import 'katex/dist/katex.min.css'
 
@@ -28,7 +28,7 @@ export default function displayMath (h, cursor, block, token, outerClass) {
   let mathVnode = null
   let previewSelector = `span.${CLASS_OR_ID.AG_MATH_RENDER}`
   try {
-    mathVnode = this.mathFor(key, () => htmlToVNode(katex.renderToString(texColors(math), {
+    mathVnode = this.mathFor(key, () => trustedHtmlToVNode(katex.renderToString(texColors(math), {
       displayMode
     })))
   } catch (err) {
