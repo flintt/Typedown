@@ -463,10 +463,16 @@ namespace Typedown.Mobile
             {
                 var ct = closing.Token;
                 var inbox = await EnsureInboxAsync();
-                // The phones as the relay (or the storage) lists them now when this PC knows none: one may have joined
-                // since the last look (SendAsync's own rule).
-                if ((ReadStateQuietly()?["phones"] as JsonArray)?.Count is null or 0)
-                    await NotePhones(app, inbox, await DevicesOf(inbox, ct));
+                // The phones as the relay (or the storage) lists them now, as the dialog of phones looks (one request, nothing
+                // written there): one that joined since the last look, one removed, and their names - a phone whose record
+                // this PC had not read yet was "Phone 2OZ6" on the card and in the result (the DS cases' second run). With
+                // phones known already a look that fails (offline) leaves the card with what the PC knows.
+                var known = (ReadStateQuietly()?["phones"] as JsonArray)?.Count ?? 0;
+                try { await NotePhones(app, inbox, await DevicesOf(inbox, ct)); }
+                catch (Exception ex) when (known > 0 && ex is not OperationCanceledException)
+                {
+                    Log.Debug($"phone reading: the phones not listed again for the card: {ex.GetType().Name}: {ex.Message}");
+                }
                 ct.ThrowIfCancellationRequested();
                 choice = ChoiceNow();
                 FillPhones();
