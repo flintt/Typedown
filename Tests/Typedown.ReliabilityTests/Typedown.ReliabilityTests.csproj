@@ -48,6 +48,8 @@
     <Compile Include="../../Dev/Typedown.Core/Services/SecretSaving.cs" Link="Production/SecretSaving.cs" />
     <!-- The exports a window asked its page for: the file stays on the host's side (the audit of 2026-12-07, A3). -->
     <Compile Include="../../Dev/Typedown.Core/Services/PendingExports.cs" Link="Production/PendingExports.cs" />
+    <!-- An open or a new document on its way into the editor: nothing saved or backed up meanwhile (A5). -->
+    <Compile Include="../../Dev/Typedown.Core/Services/DocumentArrival.cs" Link="Production/DocumentArrival.cs" />
     <!-- LegacyEf: the EF Core model and migration earlier versions open the database with (the app reads and writes it
          through StorageDb now), to show a database goes from one to the other and back. -->
   </ItemGroup>
