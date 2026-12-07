@@ -87,7 +87,7 @@ internal static partial class Program
 
     private static string BatchNotice(IntPtr window) => FindIn(window, "PhoneBatchNoticeText")?.Current.Name ?? "";
 
-    private static async Task<AutomationElement> TreeRow(IntPtr window, string namePart, int ms = 10000)
+    private static async Task<AutomationElement> DsTreeRow(IntPtr window, string namePart, int ms = 10000)
     {
         AutomationElement? row = null;
         await Eventually(() => Task.FromResult((row = Deep.All(AutomationElement.FromHandle(window),
@@ -362,7 +362,7 @@ internal static partial class Program
         async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
         var runs = await BatchRuns(c, windowId);
 
-        var row = await TreeRow(window, $"ds04-{run}-1");
+        var row = await DsTreeRow(window, $"ds04-{run}-1");
         var during = "";
         await Drag(window, CenterOf(row), StripPoint(window), 25, async () => { await Task.Delay(500); during = DropLabel(window, "SendDropStripLabel"); });
         notes.Add("during the drag from the tree: " + during);
@@ -377,15 +377,15 @@ internal static partial class Program
 
         // Three chosen with Ctrl, one of them dragged.
         var tabs = (await Docs()).Count;
-        foreach (var i in new[] { 2, 3, 4 }) await ModifiedClick(window, await TreeRow(window, $"ds04-{run}-{i}"), 0x11);
+        foreach (var i in new[] { 2, 3, 4 }) await ModifiedClick(window, await DsTreeRow(window, $"ds04-{run}-{i}"), 0x11);
         var marks = new List<string>();
-        foreach (var i in new[] { 1, 2, 3, 4 }) marks.Add((await TreeRow(window, $"ds04-{run}-{i}")).Current.ItemStatus);
+        foreach (var i in new[] { 1, 2, 3, 4 }) marks.Add((await DsTreeRow(window, $"ds04-{run}-{i}")).Current.ItemStatus);
         notes.Add("marks: " + string.Join(",", marks));
         notes.Add("shot, three chosen: " + Screenshot("DS04-1-chosen"));
         Check(marks[0] != "marked" && marks.Skip(1).All(m => m == "marked"), "Ctrl and a click marks the three rows: " + string.Join(",", marks));
         Check((await Docs()).Count == tabs && !(await Docs()).Any(d => ((string?)d["path"] ?? "").Contains($"ds04-{run}-3")), "choosing rows opens nothing");
         runs = await BatchRuns(c, windowId);
-        await Drag(window, CenterOf(await TreeRow(window, $"ds04-{run}-3")), StripPoint(window), 25, async () => await Task.Delay(500));
+        await Drag(window, CenterOf(await DsTreeRow(window, $"ds04-{run}-3")), StripPoint(window), 25, async () => await Task.Delay(500));
         card = await BatchCard(c, windowId, "ready");
         var listed = ((JArray)card["rows"]!).Select(r => Path.GetFileName((string?)r["path"] ?? "")).ToList();
         Check(listed.SequenceEqual(new[] { 2, 3, 4 }.Select(i => $"ds04-{run}-{i}.md")), "dragging one of the chosen rows offers all three: " + string.Join(", ", listed));
@@ -412,12 +412,12 @@ internal static partial class Program
         var (folder, files) = DsDocs("DS05", run, 4);
         await ShowTree(c, windowId, window, folder);
         var runs = await BatchRuns(c, windowId);
-        await ModifiedClick(window, await TreeRow(window, $"ds05-{run}-1"), 0x11);
-        await ModifiedClick(window, await TreeRow(window, $"ds05-{run}-3"), 0x10);
+        await ModifiedClick(window, await DsTreeRow(window, $"ds05-{run}-1"), 0x11);
+        await ModifiedClick(window, await DsTreeRow(window, $"ds05-{run}-3"), 0x10);
         var marks = new List<string>();
-        foreach (var i in new[] { 1, 2, 3, 4 }) marks.Add((await TreeRow(window, $"ds05-{run}-{i}")).Current.ItemStatus);
+        foreach (var i in new[] { 1, 2, 3, 4 }) marks.Add((await DsTreeRow(window, $"ds05-{run}-{i}")).Current.ItemStatus);
         Check(marks.Take(3).All(m => m == "marked") && marks[3] != "marked", "Ctrl+click then Shift+click marks rows 1 to 3: " + string.Join(",", marks));
-        await Click(window, await TreeRow(window, $"ds05-{run}-2"), Mouse.Right);
+        await Click(window, await DsTreeRow(window, $"ds05-{run}-2"), Mouse.Right);
         await Task.Delay(600);
         var entry = await MenuEntry(window, "TreeSendSelectedToPhoneItem");
         notes.Add("shot, the menu of three: " + Screenshot("DS05-1-menu"));
@@ -450,9 +450,9 @@ internal static partial class Program
         Check((bool)ticks.First(t => (string?)t["device"] == alpha)["ticked"]! && !(bool)ticks.First(t => (string?)t["device"] == beta)["ticked"]!, "the next card has the phones as chosen last time: " + ticks.ToString(Formatting.None));
         await PressDialogButton(c, windowId, DialogButton.Close);
         // A plain click ends the choice.
-        await Click(window, await TreeRow(window, $"ds05-{run}-4"));
+        await Click(window, await DsTreeRow(window, $"ds05-{run}-4"));
         await Task.Delay(800);
-        Check((await TreeRow(window, $"ds05-{run}-1")).Current.ItemStatus != "marked", "a plain click ends the choice");
+        Check((await DsTreeRow(window, $"ds05-{run}-1")).Current.ItemStatus != "marked", "a plain click ends the choice");
     });
 
     // ------------------------------------------------------------------------------------------------- DS06
@@ -512,9 +512,9 @@ internal static partial class Program
             Check(during == "", "with Send to phone off no drop area shows: " + during);
             Check(await Eventually(async () => (await Docs()).Any(d => string.Equals((string?)d["path"], files[1], StringComparison.OrdinalIgnoreCase)), 8000), "and the file opens as before");
             await ShowTree(c, windowId, window, folder);
-            await ModifiedClick(window, await TreeRow(window, $"ds06-{run}-1"), 0x11);
-            await ModifiedClick(window, await TreeRow(window, $"ds06-{run}-3"), 0x11);
-            await Click(window, await TreeRow(window, $"ds06-{run}-3"), Mouse.Right);
+            await ModifiedClick(window, await DsTreeRow(window, $"ds06-{run}-1"), 0x11);
+            await ModifiedClick(window, await DsTreeRow(window, $"ds06-{run}-3"), 0x11);
+            await Click(window, await DsTreeRow(window, $"ds06-{run}-3"), Mouse.Right);
             await Task.Delay(600);
             Check(await MenuEntry(window, "TreeSendSelectedToPhoneItem") == null, "several rows' menu has no send while it is off");
             Check(await MenuEntry(window, "TreeRenameItem") != null, "it is the row's own menu");
