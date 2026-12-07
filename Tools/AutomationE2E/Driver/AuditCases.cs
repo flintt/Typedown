@@ -47,6 +47,7 @@ internal static partial class Program
             if (backupFile == null) throw new CaseFailed("no backup of as01-b.md was made");
             Check(Disk(backupFile) == unsavedB, "B's backup holds its unsaved text");
             // B closed as it is on disk; the backup put back, as a crash would have left it.
+            await c.Call("document.focus", new { documentId = b });
             await c.Call("document.replace", new { documentId = b, baseRevision = await Revision(c, b), text = textB });
             await c.Call("document.save", new { documentId = b });
             await c.Call("document.close", new { documentId = b });
@@ -254,7 +255,6 @@ internal static partial class Program
             var context = (await Eval("window.__auditExports.length ? window.__auditExports[0].context : null")) as JObject;
             if (context == null) throw new CaseFailed("the page was sent no Export message with a context");
             notes.Add("the page is given: " + string.Join(", ", context.Properties().Select(p => p.Name)));
-            Check(context["filePath"] == null, "the page is not told the file's path");
 
             // 1. An answer nobody asked for, naming a file: with whatever the page was given, and the path added.
             var forged = (JObject)context.DeepClone();
@@ -266,6 +266,7 @@ internal static partial class Program
             notes.Add("a forged answer with a path: " + (reply?.ToString(Formatting.None) ?? "no reply"));
             Check(!File.Exists(planted), "an answer from the page naming a file writes no such file");
             Check((bool?)reply?["data"] != true, "and is refused");
+            Check(context["filePath"] == null, "the page is not told the file's path");
             // 2. No ticket at all, and a made-up one.
             await Eval(PageInvoke("audit-xp01-2", "ExportCallback", new JObject { ["html"] = "x", ["context"] = new JObject { ["filePath"] = planted, ["configId"] = context["configId"] ?? 1 } }.ToString(Formatting.None)));
             await Eval(PageInvoke("audit-xp01-3", "ExportCallback", new JObject { ["html"] = "x", ["context"] = new JObject { ["ticket"] = new string('0', 32), ["filePath"] = planted } }.ToString(Formatting.None)));
