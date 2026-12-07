@@ -254,6 +254,8 @@ internal static partial class Program
         Check(!(await Docs()).Any(d => files.Contains((string?)d["path"] ?? "", StringComparer.OrdinalIgnoreCase)), "none of the three was opened in a tab");
         var text = (string?)(await Get(c, shownId))["text"] ?? "";
         Check(text.Contains(typed.Trim()), "every character typed meanwhile is in the document: " + text.Replace("\n", "\\n"));
+        // Saved, so the case's end can close it (a close refuses unsaved changes, and one left open asks when the window closes).
+        try { await c.Call("document.save", new { documentId = shownId }); } catch (Exception ex) { notes.Add("the typed-in document not saved: " + ex.Message.Split('\n')[0]); }
         var first = await FetchObject(c, windowId, (string?)done[0]["object"]);
         Check((string?)first["title"] == DsHeading("DS02", run, 1), "the .md arrives: " + first["title"]);
         Check((string?)(await FetchObject(c, windowId, (string?)done[1]["object"]))["title"] == DsHeading("DS02", run, 2), "the .markdown arrives");
@@ -1046,6 +1048,10 @@ internal static partial class Program
             phone = await Result();
             Check(phone.Length == 26, "a test phone in the inbox: " + phone);
 
+            // Documents an earlier case left with unsaved changes are saved first: the window's own "save?" would come
+            // after this case's question and keep the window open (job 1000, after DR01 and DS02).
+            foreach (var d in (JArray)(await c.Call("document.list"))["documents"]!)
+                if (!string.IsNullOrEmpty((string?)d["path"])) try { await c.Call("document.save", new { documentId = (string)d["documentId"]! }); } catch { }
             await Set("phone.fault", "slow:5000");
             var runs = await BatchRuns(c, windowId);
             await DragFiles(files.ToArray(), StripPoint(window));
