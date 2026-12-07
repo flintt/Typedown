@@ -361,6 +361,18 @@ internal static partial class Program
             await Case("MN05 F11 in and out of full screen, minimized, then a file opened from Explorer: the window comes back working", MN05);
             await Case("DP01 the window is per-monitor DPI aware (not stretched, so not blurred, on a scaled screen)", DP01);
             await Case("DR01 files dragged from Explorer onto the editor: a Markdown file opens, a picture goes into the document", DR01);
+            await Case("DS01 one file dragged from Explorer: Open and Send to phone areas show during the drag; on the main area it opens, on the strip a card comes first, Send sends it without opening it", DS01);
+            await Case("DS02 three files (.md, .markdown, .txt) dragged to the strip and sent one by one while words typed in the document shown all arrive and the tab stays; the same file again is the next version", DS02);
+            await Case("DS03 what a drop comes to: other files left out and counted, a picture alone gets no strip, a folder gives its own documents, 25 documents are not taken, 500 files do not stall the card", DS03);
+            await Case("DS04 a file's row dragged from the side bar to the strip is sent and not moved; three rows chosen with Ctrl and one dragged offers all three", DS04);
+            await Case("DS05 several rows chosen with Ctrl and Shift, their menu's Send n documents to phone; with two phones one unticked on the card gets nothing, and the next card remembers", DS05);
+            await Case("DS06 no phone: the card says so and opens Phone reading, then comes back; Cancel sends nothing and uses no version; with Send to phone off there is no strip and no menu entry", DS06);
+            await Case("DS07 unsaved words of the document shown and of a background tab are what the phone gets; a document with diagrams, a formula and a picture rendered off screen is the same as sent from the editor", DS07);
+            await Case("DS08 the relay's allowance against the whole batch on the card: over the size per document, fitting with its picture made smaller, over today's uploads, over the space left, nothing left today", DS08);
+            await Case("DS09 own storage: three files dragged to the strip reach both stand-in phones, no allowance line; one phone chosen; the storage not reached part way, then tried again", DS09);
+            await Case("DS10 part way: cancelled from the status bar, the relay not reached, the day's uploads used up, a short wait asked for - each document's result said, the unsent tried again", DS10);
+            await Case("DS11 a file deleted and one locked between the card and the send fail alone; a 9 MB text file is not rendered; a second drop while the queue runs joins it", DS11);
+            await Case("DS12 closing while the queue runs: another window open asks nothing; the last window asks, Keep sending stays, Stop sending and close ends cleanly", DS12);
             await Case("DM01 the window's top edge is drawn in the app's theme, and a dialog's smoke covers it too: the top row matches the row under it, light and dark", DM01);
             await Case("TH02 View > Theme > Reload themes finds a new theme file and a renamed one; the window draws in the custom theme's base whatever the built-in setting says", TH02);
             await Case("WP01 a web page pasted: headings with #, code fenced with its language and without line numbers, Google Docs bold and italic, late-loaded and relative pictures by their real addresses; with Insert web image copying, its pictures are copied beside the document and their addresses replaced", WP01);
@@ -516,7 +528,7 @@ internal static partial class Program
             // Pictures in several languages take their time; RD02 opens six windows in two themes and measures each menu
             // (about 110 s on its own, so a busy machine took it past two minutes); any other case that runs past two minutes
             // is stuck.
-            var limit = name.StartsWith("SHOT") || name.StartsWith("PR32") ? 900 : name.StartsWith("RD02") ? 300 : name.StartsWith("HJ01") ? 600 : name.StartsWith("HJ02") ? 360 : name.StartsWith("JT02") ? 1800 : name.StartsWith("JT03") ? 1200 : name.StartsWith("JT04") ? 900 : name.StartsWith("LT01") ? 300 : name.StartsWith("SV01") || name.StartsWith("SC01") ? 600 : name.StartsWith("SR03") ? 300 : name.StartsWith("MM01") ? 600 : 120;
+            var limit = name.StartsWith("SHOT") || name.StartsWith("PR32") ? 900 : name.StartsWith("RD02") ? 300 : name.StartsWith("HJ01") ? 600 : name.StartsWith("HJ02") ? 360 : name.StartsWith("JT02") ? 1800 : name.StartsWith("JT03") ? 1200 : name.StartsWith("JT04") ? 900 : name.StartsWith("LT01") ? 300 : name.StartsWith("SV01") || name.StartsWith("SC01") ? 600 : name.StartsWith("SR03") ? 300 : name.StartsWith("MM01") ? 600 : name.StartsWith("DS") ? 480 : 120;
             if (await Task.WhenAny(run, Task.Delay(TimeSpan.FromSeconds(limit))) != run) throw new CaseFailed($"the case did not finish within {limit} s");
             await run;
             QueuedWorkThatThrew(notes);

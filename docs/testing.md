@@ -431,6 +431,18 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | MN05 | F11 in and out of full screen, minimized, then a file opened from Explorer: the window comes back working |
 | DP01 | the window is per-monitor DPI aware (not stretched, so not blurred, on a scaled screen) |
 | DR01 | files dragged from Explorer onto the editor: a Markdown file opens, a picture goes into the document |
+| DS01 | one file dragged from Explorer: Open and Send to phone areas show during the drag; on the main area it opens, on the strip a card comes first, Send sends it without opening it |
+| DS02 | three files (.md, .markdown, .txt) dragged to the strip and sent one by one while words typed in the document shown all arrive and the tab stays; the same file again is the next version |
+| DS03 | what a drop comes to: other files left out and counted, a picture alone gets no strip, a folder gives its own documents, 25 documents are not taken, 500 files do not stall the card |
+| DS04 | a file's row dragged from the side bar to the strip is sent and not moved; three rows chosen with Ctrl and one dragged offers all three |
+| DS05 | several rows chosen with Ctrl and Shift, their menu's Send n documents to phone; with two phones one unticked on the card gets nothing, and the next card remembers |
+| DS06 | no phone: the card says so and opens Phone reading, then comes back; Cancel sends nothing and uses no version; with Send to phone off there is no strip and no menu entry |
+| DS07 | unsaved words of the document shown and of a background tab are what the phone gets; a document with diagrams, a formula and a picture rendered off screen is the same as sent from the editor |
+| DS08 | the relay's allowance against the whole batch on the card: over the size per document, fitting with its picture made smaller, over today's uploads, over the space left, nothing left today |
+| DS09 | own storage: three files dragged to the strip reach both stand-in phones, no allowance line; one phone chosen; the storage not reached part way, then tried again |
+| DS10 | part way: cancelled from the status bar, the relay not reached, the day's uploads used up, a short wait asked for - each document's result said, the unsent tried again |
+| DS11 | a file deleted and one locked between the card and the send fail alone; a 9 MB text file is not rendered; a second drop while the queue runs joins it |
+| DS12 | closing while the queue runs: another window open asks nothing; the last window asks, Keep sending stays, Stop sending and close ends cleanly |
 | DM01 | the window's top edge is drawn in the app's theme, and a dialog's smoke covers it too: the top row matches the row under it, light and dark |
 | TH02 | View > Theme > Reload themes finds a new theme file and a renamed one; the window draws in the custom theme's base whatever the built-in setting says |
 | WP01 | a web page pasted: headings with #, code fenced with its language and without line numbers, Google Docs bold and italic, late-loaded and relative pictures by their real addresses; with Insert web image copying, its pictures are copied beside the document and their addresses replaced |

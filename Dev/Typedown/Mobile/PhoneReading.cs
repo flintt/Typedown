@@ -206,6 +206,9 @@ namespace Typedown.Mobile
             else if (name == "phone.usage") SetTestUsage(value);
             // How a batch's documents are rendered: "" (the page off screen, the window's page when it cannot), "page", "none".
             else if (name == "phone.render") { testRender = value ?? ""; if (testRender == "new") { testRender = ""; OnWindow(_ => OffscreenRenderer.CloseShared()); } }
+            // The ids of the objects the relay lists to this PC (its own token), JSON, in phone.testPhone (DS12: after a
+            // restart no test phone's token is left to look with).
+            else if (name == "phone.objects") _ = TestRun(async () => { var inbox = await EnsureInboxAsync(); return new JsonArray((await new RelayClient(http, new Uri(inbox.Url)).Objects(inbox.Id, inbox.Token)).Select(o => (JsonNode)Str(o["id"])).ToArray()).ToJsonString(); });
             // The queue of a batch stopped as the status bar's cancel stops it.
             else if (name == "phone.batchCancel") OnWindow(_ => CancelBatch());
             // The Phone reading dialog (or the storage dialog) closed as its Close button does: a dialog's button found by

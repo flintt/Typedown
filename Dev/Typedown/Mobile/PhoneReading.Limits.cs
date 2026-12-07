@@ -311,6 +311,7 @@ namespace Typedown.Mobile
                 testPhone = new JsonObject
                 {
                     ["bytes"] = blob.Length, ["title"] = Str(package.Meta["title"]), ["resources"] = resources,
+                    ["doc"] = Str(package.Meta["doc"]), ["version"] = Number(package.Meta["version"]),
                     ["html"] = System.Text.Encoding.UTF8.GetString(package.Files["content.html"]),
                     ["source"] = System.Text.Encoding.UTF8.GetString(package.Files["source.md"]),
                 }.ToJsonString();

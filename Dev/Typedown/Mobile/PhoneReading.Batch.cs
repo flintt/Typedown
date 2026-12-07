@@ -688,6 +688,7 @@ namespace Typedown.Mobile
 
         // The last run's results, for the checks (phone.batch).
         private static JsonArray lastRun = new();
+        private static int runsEnded;
 
         /// <summary>A run of the queue ended: one notice with every document's result; what was not sent can be tried
         /// again from it. A problem only a new inbox or another storage helps is said as any send says it.</summary>
@@ -702,6 +703,7 @@ namespace Typedown.Mobile
                     ["object"] = item.Payload.Sent?.ObjectId, ["bytes"] = item.Payload.Sent?.Bytes ?? 0, ["title"] = item.Payload.Sent?.Title,
                 });
             lastRun = results;
+            runsEnded++;
             var sent = done.Count(i => i.State == SendState.Sent);
             Log.Debug($"phone reading: the queue ended: {sent} of {done.Count} sent ({string.Join(", ", done.Where(i => i.State != SendState.Sent).Select(i => $"{i.Payload.Name}: {i.State} {i.Failure}"))})");
             if (quietEnd) { quietEnd = false; return; }
@@ -852,7 +854,7 @@ namespace Typedown.Mobile
             ["card"] = lastCard?.DeepClone(),
             ["running"] = queue.Running, ["stopping"] = queue.Stopping, ["waiting"] = queue.WaitingForRelay,
             ["position"] = queue.Position, ["total"] = queue.Total, ["status"] = BatchStatusText() ?? "",
-            ["last"] = lastRun.DeepClone(),
+            ["last"] = lastRun.DeepClone(), ["runs"] = runsEnded,
             ["render"] = new JsonObject
             {
                 ["offscreen"] = renderedOffscreen, ["page"] = renderedByPage, ["started"] = OffscreenRenderer.Started,
