@@ -1312,8 +1312,15 @@ namespace Typedown.Core.ViewModels
         {
             try
             {
+                // As an export's answer: only for a print this window asked the page for (Print), once.
+                if (TakePendingExport(args)?.IsPrint != true)
+                {
+                    Log.Debug("print: an answer from the page for no print this window asked for; refused");
+                    return false;
+                }
                 if (await ShowExportError(args)) return false;
-                var html = args["html"].ToString();
+                if (args["html"]?.Type != JTokenType.String) return false;
+                var html = (string)args["html"];
                 var fileExport = ServiceProvider.GetService<IFileExport>();
                 await fileExport.Print(Path.GetDirectoryName(FilePath), html, FileName);
                 return true;
@@ -1325,17 +1332,31 @@ namespace Typedown.Core.ViewModels
             }
         }
 
+        // The exports asked of the page and not answered yet: where each is written stays on this side.
+        private readonly PendingExports pendingExports = new();
+
+        private PendingExports.Export TakePendingExport(JToken args) =>
+            pendingExports.Take(args is JObject && args["context"] is JObject context && context["ticket"]?.Type == JTokenType.String ? (string)context["ticket"] : null);
+
         private async Task<bool> ExportCallback(JToken args)
         {
             try
             {
+                // The file and the format are the ones this window chose when it asked (ExportTo): the page's answer
+                // names its ticket and nothing else of it is believed. No ticket, or one answered already: refused,
+                // nothing written, nothing shown (A3).
+                var export = TakePendingExport(args);
+                if (export == null || export.IsPrint)
+                {
+                    Log.Debug("export: an answer from the page for no export this window asked for; refused");
+                    return false;
+                }
                 if (await ShowExportError(args)) return false;
-                var html = args["html"].ToString();
-                var filePath = args["context"]["filePath"].ToString();
-                var configId = args["context"]["configId"].ToObject<int>();
-                var config = await ServiceProvider.GetService<IFileExport>().GetExportConfig(configId);
-                await config.LoadExportConfig().Export(ServiceProvider, html, filePath);
-                Exported(filePath);
+                if (args["html"]?.Type != JTokenType.String) return false;
+                var html = (string)args["html"];
+                var config = await ServiceProvider.GetService<IFileExport>().GetExportConfig(export.ConfigId);
+                await config.LoadExportConfig().Export(ServiceProvider, html, export.FilePath);
+                Exported(export.FilePath);
                 return true;
             }
             catch (Exception ex)
@@ -1845,7 +1866,8 @@ namespace Typedown.Core.ViewModels
             {
                 type = "export",
                 title = Path.GetFileNameWithoutExtension(filePath),
-                context = new { configId = config.Id, filePath },
+                // The page gives this back with the HTML; the file and the format wait here under it.
+                context = new { ticket = pendingExports.Add(config.Id, filePath) },
                 basePath,
                 // A PDF or a picture folds nothing: every <details> block in it open. An HTML file keeps them as written.
                 openDetails = config.Type == Enums.ExportType.PDF || config.Type == Enums.ExportType.Image,
@@ -1871,6 +1893,7 @@ namespace Typedown.Core.ViewModels
             MarkdownEditor?.PostMessage("Export", new
             {
                 type = "print",
+                context = new { ticket = pendingExports.AddPrint() },
                 basePath = ImageBasePath,
                 title = FileName ?? "untitled"
             });
