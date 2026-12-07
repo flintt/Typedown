@@ -469,7 +469,7 @@ namespace Typedown.Mobile
                 // phones known already a look that fails (offline) leaves the card with what the PC knows.
                 var known = (ReadStateQuietly()?["phones"] as JsonArray)?.Count ?? 0;
                 try { await NotePhones(app, inbox, await DevicesOf(inbox, ct)); }
-                catch (Exception ex) when (known > 0 && ex is not OperationCanceledException)
+                catch (Exception ex) when (known > 0 && !ct.IsCancellationRequested)
                 {
                     Log.Debug($"phone reading: the phones not listed again for the card: {ex.GetType().Name}: {ex.Message}");
                 }
