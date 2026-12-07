@@ -203,7 +203,9 @@ internal static partial class Program
             }, 90000, 500);
             notes.Add("too large, the message: " + message);
             notes.Add("shot, too large: " + Screenshot("PR45-2-too-large"));
-            Check(message != null && message.StartsWith("This document is ") && message.Contains(" MB with its pictures; the relay takes up to 0.1 MB per document (Test).")
+            // The tier's name after the limit only in an edition: Typedown has the one allowance and names none (TierPart).
+            var limitSaid = " MB with its pictures; the relay takes up to 0.1 MB per document" + (Brand.Name == "Typedown" ? "." : " (Test).");
+            Check(message != null && message.StartsWith("This document is ") && message.Contains(limitSaid)
                 && message.Contains("fewer or smaller pictures"), "the message says the document's size and the relay's limit: " + message);
             Check(FindIn(window, "PhoneSentNoticeText")?.Current.Name.Contains("too large") != true, "nothing was sent");
             await c.Call("test.dialog.press", new { windowId, button = "close" });
