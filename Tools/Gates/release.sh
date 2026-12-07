@@ -15,7 +15,9 @@ Tools/Gates/fast.sh || { echo "release gate: the fast gates failed"; exit 1; }
 # still run. Not in the Checks of a working branch (GITHUB_ACTIONS), where common commits wait for the next sync.
 sync_failed=
 if [ -f Tools/Sync/core-sync.py ]; then
-  if [ "${GITHUB_ACTIONS:-}" = true ] || [ "${SKIP_CORE_SYNC:-}" = 1 ]; then
+  if [ "${SKIP_CORE_SYNC:-}" = 1 ]; then
+    echo "skip  every common commit is in Typedown (core-sync gate --synced): SKIP_CORE_SYNC=1"
+  elif [ "${GITHUB_ACTIONS:-}" = true ]; then
     echo "skip  every common commit is in Typedown (core-sync gate --synced): not asked of a working branch's Checks"
   elif out=$(python3 Tools/Sync/core-sync.py gate --synced 2>&1); then
     echo "ok    every common commit is in Typedown ($(tail -1 <<<"$out"))"
