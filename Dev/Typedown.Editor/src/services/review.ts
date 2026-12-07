@@ -241,8 +241,8 @@ function diffAround(before: { baseline: string, current: string, hunks: Hunk[] }
     const region = changedRegion(old, current)
     if (!region) return before.hunks
     // Inside a passage added (not at its first or last character): the same addition, longer or shorter, those after it
-    // moved. A key in a passage of 20,032 added compared it again with the baseline, 70 to 270 ms (the user's orbit
-    // document, 2026-11-24).
+    // moved. A key in a passage of 20,032 added compared it again with the baseline, 70 to 270 ms (a user's document,
+    // 2026-11-24).
     const delta = current.length - old.length
     const within = before.hunks.findIndex(h => h.baseStart === h.baseEnd && h.curStart < region.from && region.oldTo < h.curEnd)
     if (within >= 0) {

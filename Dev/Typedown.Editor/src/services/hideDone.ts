@@ -51,7 +51,7 @@ function struck(el: Element): boolean {
 }
 
 // What done() said of each block, until something in it changes (the observer's records, forgotten below): each key
-// looked at every block of the document again - the user's orbit document (75k characters) spent 6 to 10 ms a key in it.
+// looked at every block of the document again - a user's document (75k characters) spent 6 to 10 ms a key in it.
 let doneOf = new WeakMap<Element, boolean>()
 let doneReading = false
 

@@ -15,7 +15,7 @@ mkdir -p "$OUT"
 pkill -f "[X]vfb :62 " ; sleep 0.5
 Xvfb :62 -screen 0 1440x960x24 >/dev/null 2>&1 & XV=$!
 sleep 1; DISPLAY=:62 xfwm4 >/dev/null 2>&1 & WM=$!; sleep 1
-export DISPLAY=:62 DOTNET_ROOT=/root/.dotnet
+export DISPLAY=:62 DOTNET_ROOT=${DOTNET_ROOT:-$HOME/.dotnet}
 declare -A NAME=( [zh-Hans]="写作手记.md" [en]="Writing.md" [ja]="執筆メモ.md" )
 T=/tmp/tdshot H=/home/demo; rm -rf $T $H; mkdir -p $T/data/Typedown.Uno $T/run $H/Documents; chmod 700 $T/run
 for lang in zh-Hans en ja; do cp "$SAMPLES/$lang.md" "$H/Documents/${NAME[$lang]}"; done

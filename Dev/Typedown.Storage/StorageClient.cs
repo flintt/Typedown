@@ -489,7 +489,7 @@ public static class PlainHttp
 /// <summary>
 /// The HTTP client storage uses: certificates checked as always (nothing is let through that Windows would refuse), but
 /// what was wrong with one is kept per server, so a failed handshake can say why - a chain the server sent without its
-/// intermediate certificate (2026-12-04: a Synology NAS serving its *.mingdan.uk certificate alone), a name that does not
+/// intermediate certificate (2026-12-04: a NAS serving its wildcard certificate alone), a name that does not
 /// match (an IP address against a certificate for a name), or another fault (expired, self-signed).
 /// </summary>
 public static class StorageHttp

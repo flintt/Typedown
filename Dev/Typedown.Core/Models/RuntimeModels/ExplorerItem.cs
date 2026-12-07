@@ -153,7 +153,7 @@ namespace Typedown.Core.Models
                     Exception watchError;
                     // The watcher made here (no disk touched), started with the listing on the thread pool: setting its
                     // path and starting it open the folder, which on a sync drive's folder held the window's thread for
-                    // seconds (2026-12-05, 1.4.5.10 on a test PC: 3 s at a cold start, 72 entries of a SynologyDrive folder).
+                    // seconds (2026-12-05, 1.4.5.10 on a test PC: 3 s at a cold start, 72 entries of a synced folder).
                     var watcher = CreateWatcher();
                     await enumerationGate.WaitAsync();
                     try

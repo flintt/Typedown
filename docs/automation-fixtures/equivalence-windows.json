@@ -237,7 +237,7 @@
   "step": "open",
   "method": "document.open",
   "params": {
-   "path": "C:\\Users\\huanggj\\AppData\\Local\\Typedown-AutomationTests\\20260930-210055-f17d73\\fixtures\\equivalence\\eq-a.md",
+   "path": "C:\\Users\\user\\AppData\\Local\\Typedown-AutomationTests\\20260930-210055-f17d73\\fixtures\\equivalence\\eq-a.md",
    "reveal": "document"
   },
   "result": {
@@ -260,7 +260,7 @@
   "result": {
    "documentId": "77b5a27ac7fa42228342390a2a52b3e2",
    "windowId": "w766bc85f7b3c4a5fbdf9f626767d5868",
-   "path": "C:\\Users\\huanggj\\AppData\\Local\\Typedown-AutomationTests\\20260930-210055-f17d73\\fixtures\\equivalence\\eq-a.md",
+   "path": "C:\\Users\\user\\AppData\\Local\\Typedown-AutomationTests\\20260930-210055-f17d73\\fixtures\\equivalence\\eq-a.md",
    "title": "eq-a.md",
    "revision": 0,
    "saved": true,
@@ -551,7 +551,7 @@
   "result": {
    "documentId": "77b5a27ac7fa42228342390a2a52b3e2",
    "windowId": "w766bc85f7b3c4a5fbdf9f626767d5868",
-   "path": "C:\\Users\\huanggj\\AppData\\Local\\Typedown-AutomationTests\\20260930-210055-f17d73\\fixtures\\equivalence\\eq-a.md",
+   "path": "C:\\Users\\user\\AppData\\Local\\Typedown-AutomationTests\\20260930-210055-f17d73\\fixtures\\equivalence\\eq-a.md",
    "title": "eq-a.md",
    "revision": 4,
    "saved": false,
@@ -606,7 +606,7 @@
   "result": {
    "documentId": "77b5a27ac7fa42228342390a2a52b3e2",
    "windowId": "w766bc85f7b3c4a5fbdf9f626767d5868",
-   "path": "C:\\Users\\huanggj\\AppData\\Local\\Typedown-AutomationTests\\20260930-210055-f17d73\\fixtures\\equivalence\\eq-a.md",
+   "path": "C:\\Users\\user\\AppData\\Local\\Typedown-AutomationTests\\20260930-210055-f17d73\\fixtures\\equivalence\\eq-a.md",
    "title": "eq-a.md",
    "revision": 5,
    "saved": false,
@@ -635,7 +635,7 @@
    "revision": 5,
    "contentHash": "250cac01bdedc93cb0721eb2906ba78a6acb2e82a3d08d6e3ccb96e51d55a6d0",
    "saved": true,
-   "path": "C:\\Users\\huanggj\\AppData\\Local\\Typedown-AutomationTests\\20260930-210055-f17d73\\fixtures\\equivalence\\eq-a.md"
+   "path": "C:\\Users\\user\\AppData\\Local\\Typedown-AutomationTests\\20260930-210055-f17d73\\fixtures\\equivalence\\eq-a.md"
   }
  },
  {
