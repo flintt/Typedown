@@ -376,6 +376,10 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | KR01 | a window closed lets go of its document's folder: renamed and deleted from outside after the close |
 | PD01 | File > Export > PDF in the app writes a PDF with the document's headings as its bookmarks and its picture in it |
 | SA01 | a save whose page does not hand over its text in time writes nothing: Ctrl+S says it failed, auto-save says why in the status bar, the file as it was; answered again, it saves |
+| AS01 | a file with a crash backup opened while auto-save is on, the restore question left up past two turns of the save timer: the file on disk and its backup stay its own (the document shown before is not written into it), Delete shows the file, Restore the backup, which auto-save then writes into its own file |
+| TS01 | ISO timestamps (2026-12-07T10:30:00Z, without a zone, with +08:00) pasted twice and typed after, copied, cut and pasted back with real keys, saved, and written alone by a client: the clipboard, the host's text, the file and the client's read hold them as written |
+| XP01 | the page cannot name a file for the host to write: an export answer with a path, with no ticket, a made-up one or one answered already writes nothing and shows nothing; a print nobody asked for is refused; exports the host asks for are written |
+| XS01 | script in a document's raw HTML (ruby, img, svg, details, iframe, a javascript: link) does not run when it is opened, read or switched through source mode, nor in pasted web content (a link whose text is its address, markup with handlers); the page's policy stops a handler put straight into it; ruby, kbd and sub still draw |
 | SB03 | the status bar shows whether the document is saved, and when auto-save holds a file back (one it could not read without loss) it says so and why |
 | SB04 | a selection shows its count of the whole in the status bar, and the whole count again once it is gone |
 | SB05 | the status bar shows the file's encoding and line ending: CRLF chosen there is what a save writes, and a GBK file is read again as GB18030 from its menu |
