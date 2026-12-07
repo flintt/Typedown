@@ -30,14 +30,8 @@ namespace Typedown.Core
             "--flag-switches-end"
         };
 
-        public static JsonSerializerSettings EditorJsonSerializerSettings = new()
-        {
-            ContractResolver = new DefaultContractResolver()
-            {
-                NamingStrategy = new CamelCaseNamingStrategy(true, true)
-            },
-            MaxDepth = 256
-        };
+        /// <summary>How messages to and from the editor page are written and read (dates in strings not looked for, A1).</summary>
+        public static JsonSerializerSettings EditorJsonSerializerSettings => Services.EditorMessages.Settings;
 
         private static string localFolderPath;
 

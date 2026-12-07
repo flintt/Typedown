@@ -11,7 +11,7 @@ namespace Typedown.Core.Models
         /// <see cref="Text"/> the first time they are asked for, so a handler that reads the text itself into its
         /// own types does not pay for reading it a second time into a token tree first.
         /// </summary>
-        public JToken Args => args ??= Text == null ? null : JToken.Parse(Text);
+        public JToken Args => args ??= Text == null ? null : Services.EditorMessages.ParseArgs(Text);
 
         /// <summary>The arguments as the page sent them (JSON), or null for a message that arrived parsed.</summary>
         public string Text { get; }

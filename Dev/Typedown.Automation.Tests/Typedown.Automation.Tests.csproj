@@ -33,6 +33,9 @@
     <Compile Include="..\Typedown.Core\Utilities\FindResults.cs" Link="Core\FindResults.cs" />
     <Compile Include="..\Typedown.Core\Utilities\TextFileFormat.cs" Link="Core\TextFileFormat.cs" />
     <Compile Include="..\Typedown.Core\Utilities\GuidePages.cs" Link="Core\GuidePages.cs" />
+    <!-- The editor page's messages as the host reads them (A1: a timestamp in a string stays the string). -->
+    <Compile Include="..\Typedown.Core\Services\EditorMessages.cs" Link="Core\EditorMessages.cs" />
+    <Compile Include="..\Typedown.Core\Models\EventArgs\EditorEventArgs.cs" Link="Core\EditorEventArgs.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\Typedown.Automation\Unix\UnixSocketListener.cs" Link="Unix\UnixSocketListener.cs" />

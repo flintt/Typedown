@@ -563,7 +563,7 @@ namespace Typedown.Core.ViewModels
         {
             var json = CursorMemory.GetScrollAnchor(path);
             if (string.IsNullOrEmpty(json)) return null;
-            try { return JObject.Parse(json); } catch { return null; }
+            try { return Typedown.Automation.JsonText.ParseObject(json); } catch { return null; }
         }
 
         // Scroll offset per file: reading mode has no caret, so this is what brings it back to the same place.
@@ -1011,7 +1011,7 @@ namespace Typedown.Core.ViewModels
             public bool TocUnchanged { get; set; }
 
             public static StateReport Read(EditorEventArgs e) =>
-                e.Text != null ? Newtonsoft.Json.JsonConvert.DeserializeObject<StateReport>(e.Text) : e.Args?.ToObject<StateReport>();
+                e.Text != null ? Newtonsoft.Json.JsonConvert.DeserializeObject<StateReport>(e.Text, Typedown.Automation.JsonText.Settings) : e.Args?.ToObject<StateReport>();
         }
 
         public void OnStateChange(JToken arg) => OnStateChange(arg?.ToObject<StateReport>());

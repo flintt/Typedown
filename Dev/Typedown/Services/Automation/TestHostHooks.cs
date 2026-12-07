@@ -205,7 +205,7 @@ namespace Typedown.Services.Automation
                     var editor = app.MarkdownEditor as Typedown.Controls.MarkdownEditor
                         ?? throw new AutomationException(AutomationErrorKind.editor_not_ready, "the window shows no editor page");
                     var json = await editor.CoreWebView2.ExecuteScriptAsync(c.Params.RequiredString("script"));
-                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["result"] = Newtonsoft.Json.Linq.JToken.Parse(json) };
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["result"] = Typedown.Automation.JsonText.Parse(json) };
                 })));
             // A DevTools protocol call on the window's editor page (Memory.getDOMCounters, HeapProfiler.collectGarbage,
             // Memory.simulatePressureNotification, Runtime.getHeapUsage): for MM01 to tell what a growth is made of.
@@ -215,7 +215,7 @@ namespace Typedown.Services.Automation
                     var editor = app.MarkdownEditor as Typedown.Controls.MarkdownEditor
                         ?? throw new AutomationException(AutomationErrorKind.editor_not_ready, "the window shows no editor page");
                     var json = await editor.CoreWebView2.CallDevToolsProtocolMethodAsync(c.Params.RequiredString("method"), c.Params.OptionalString("params") ?? "{}");
-                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["result"] = Newtonsoft.Json.Linq.JToken.Parse(json) };
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["result"] = Typedown.Automation.JsonText.Parse(json) };
                 })));
             // The key the global shortcut has now (Services.GlobalShortcut), or null: off, no key, or another program has it.
             methods.Add(new MethodDescriptor("test.globalShortcut", null, "test.globalShortcut/1", (c, ct) =>

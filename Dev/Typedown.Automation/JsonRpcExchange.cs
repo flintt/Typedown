@@ -27,7 +27,7 @@ namespace Typedown.Automation
                 var frame = await framing.ReadAsync(ct).ConfigureAwait(false);
                 if (frame.Status == FrameStatus.EndOfStream) throw new IOException($"{Brand.Name} closed the connection.");
                 if (frame.Status != FrameStatus.Message) continue;
-                var reply = JObject.Parse(Utf8.GetString(frame.Body!));
+                var reply = JsonText.ParseObject(Utf8.GetString(frame.Body!));
                 if (reply["id"]?.Type == JTokenType.Integer && (int)reply["id"]! == id) return reply;
                 if (reply["id"]?.Type == JTokenType.Null && reply["error"] != null) return reply;
             }

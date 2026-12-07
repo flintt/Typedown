@@ -43,7 +43,7 @@ namespace Typedown.Mcp
                 if (line == null) break;
                 if (line.Trim().Length == 0) continue;
                 JObject message;
-                try { message = JObject.Parse(line); }
+                try { message = JsonText.ParseObject(line); }
                 catch (JsonException)
                 {
                     await WriteAsync(new JObject { ["jsonrpc"] = "2.0", ["id"] = null, ["error"] = new JObject { ["code"] = -32700, ["message"] = "Parse error" } }).ConfigureAwait(false);
