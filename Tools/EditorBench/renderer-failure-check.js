@@ -6,7 +6,9 @@ const { openEditor } = require('./harness');
 const doc = '# T\n\n```mermaid\ngraph TD\n  A --> B\n```\n\nend\n';
 
 (async () => {
-  const { page, mode, load, pause, close } = await openEditor();
+  // Without the page's Content-Security-Policy: the errors below are thrown from an inline script the check adds, which
+  // the policy does not run (csp-check.js).
+  const { page, mode, load, pause, close } = await openEditor({ bypassCSP: true });
   let ok = true;
   const check = (c, label) => { console.log(`${c ? 'PASS' : 'FAIL'} ${label}`); ok = ok && c; };
   const render = async token => {
