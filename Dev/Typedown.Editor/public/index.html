@@ -4,6 +4,11 @@
 <head>
   <title>Typedown</title>
   <meta charset="utf-8" />
+  <!-- Script only from the page's own files: no inline script, no event-handler attribute, no eval. A second line
+       behind the sanitizer - HTML a document or the clipboard holds cannot run even where sanitizing missed it (the
+       2026-12-07 audit's A2 and A4). Pictures, styles, fonts and media stay open: documents show them from anywhere.
+       No frame, plug-in, <base> or form submission. Tools/EditorBench/csp-check.js. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src * 'unsafe-inline'; img-src * data: blob:; media-src * data: blob:; font-src * data:; connect-src * data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <!-- mermaid.min.js loads when a document first draws a diagram (lazy-mermaid.js) -->
   <script src="%PUBLIC_URL%/lazy-mermaid.js"></script>
 </head>

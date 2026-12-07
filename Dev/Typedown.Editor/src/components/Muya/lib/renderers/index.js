@@ -1,3 +1,5 @@
+import { useSafeDelimitedFormats } from './vegaFormats'
+
 const rendererCache = new Map()
 
 // Wait for a global injected by a <script> tag to become available.
@@ -45,6 +47,8 @@ const loadRenderer = async (name) => {
         break
       case 'vega-lite':
         m = await import('vega-embed')
+        // Delimited data read without new Function (vegaFormats.js): the page's Content-Security-Policy.
+        useSafeDelimitedFormats((await import('vega')).formats)
         rendererCache.set(name, m.default)
         break
       default:

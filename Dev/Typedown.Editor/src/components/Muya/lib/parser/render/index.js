@@ -378,6 +378,9 @@ class StateRender {
         Object.assign(options, {
           actions: false,
           tooltip: false,
+          // Expressions read by Vega's interpreter rather than made into functions (new Function), which the page's
+          // Content-Security-Policy does not allow (public/index.html).
+          ast: true,
           renderer: 'svg',
           theme: window.actualTheme == 'dark' ? 'dark' : 'latimes'
         })

@@ -134,6 +134,10 @@ jobs:
           node mermaid-edit-check.js
           node mermaid-typed-check.js
           node security-check.js
+          node xss-open-check.js
+          node xss-paste-check.js
+          node xss-export-check.js
+          node csp-check.js
           node reading-copy-check.js
           node paste-web-check.js
           node source-replace-check.js

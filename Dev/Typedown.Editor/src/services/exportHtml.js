@@ -300,6 +300,7 @@ class ExportHtml {
         Object.assign(options, {
           actions: false,
           tooltip: false,
+          ast: true, // no new Function: the page's Content-Security-Policy (see Muya's render/index.js)
           renderer: 'svg',
           theme: 'latimes' // only render light theme
         })
