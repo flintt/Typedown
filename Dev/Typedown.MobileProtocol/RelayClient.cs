@@ -85,8 +85,15 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
     /// and the admin page's counts go by it. Set once by the app.</summary>
     public static string? ClientTag { get; set; }
 
+    static long requests;
+
+    /// <summary>Every request this process has sent a relay, counted as it goes out (each client's; a test asks that
+    /// none went while Send to phone is off).</summary>
+    public static long Requests => Interlocked.Read(ref requests);
+
     static void Tag(HttpRequestMessage request)
     {
+        Interlocked.Increment(ref requests);
         if (ClientTag != null) request.Headers.TryAddWithoutValidation("X-Typeleaf-Client", ClientTag);
     }
 

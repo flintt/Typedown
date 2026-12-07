@@ -213,6 +213,8 @@ namespace Typedown.Mobile
             name == "phone.lastSent" ? lastSentObject ?? "" :
             // The phones' records as the state keeps them (PR46).
             name == "phone.records" ? ReadStateQuietly()?["records"]?.ToJsonString() ?? "" :
+            // How many requests this process has sent a relay so far (a test's count: none while Send to phone is off).
+            name == "phone.relayRequests" ? RelayClient.Requests.ToString(System.Globalization.CultureInfo.InvariantCulture) :
             null;
 
         private static async Task TestRun(Func<Task<string>> action)
