@@ -155,7 +155,17 @@ namespace Typedown.Core.Utilities
 
         /// <summary>The files and folders a drag that started in the side bar carries (null: none under way): what is
         /// dropped on the window's own drop areas, which do not get the paths from the drag's data.</summary>
-        public static IReadOnlyList<string> SideBarDrag { get; internal set; }
+        public static IReadOnlyList<string> SideBarDrag { get; private set; }
+
+        /// <summary>A drag started in the side bar (its files and folders, the row dragged) or ended (null, null).</summary>
+        public static event Action<IReadOnlyList<string>, Microsoft.UI.Xaml.UIElement> SideBarDragChanged;
+
+        internal static void SetSideBarDrag(IReadOnlyList<string> paths, Microsoft.UI.Xaml.UIElement source)
+        {
+            SideBarDrag = paths;
+            try { SideBarDragChanged?.Invoke(paths, source); }
+            catch (Exception ex) { Log.WriteLocal("EditionMenu", "a side bar drag: " + ex); }
+        }
 
         public static void AddFolderMenuItems(Func<AppViewModel, string, IEnumerable<MenuFlyoutItemBase>> build)
         {

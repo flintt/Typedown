@@ -119,6 +119,13 @@ internal static partial class Program
         await Task.Delay(300);
     }
 
+    /// <summary>Whether the open menu has this entry (MenuEntry fails the case when it has not).</summary>
+    private static async Task<bool> HasMenuEntry(IntPtr window, string id)
+    {
+        try { return await MenuEntry(window, id) != null; }
+        catch (CaseFailed) { return false; }
+    }
+
     /// <summary>The card's Send (or Phone reading…) clicked with the mouse.</summary>
     private static async Task ClickBatchSend(IntPtr window) => await Click(window, await WaitFor(window, "PhoneBatchSend", 10000));
 
@@ -188,6 +195,7 @@ internal static partial class Program
         Check((string?)got["title"] == DsHeading("DS01", run, 2) && ((string?)got["source"] ?? "").Contains($"document 2 of 2, {run}"), "the phone gets the document: " + got["title"]);
         Check((await VisibleTo(c, windowId, phones[0])).Count == 1, "one object on the relay");
         notes.Add("render: " + (await Batch(c, windowId))["render"]!.ToString(Formatting.None));
+        Check(LogLines("the page off screen did not render").Count == 0, "the page off screen answered every time");
         foreach (var d in (await Docs()).Where(d => files.Contains((string?)d["path"] ?? "", StringComparer.OrdinalIgnoreCase)))
             try { await c.Call("document.close", new { documentId = (string)d["documentId"]! }); } catch { }
     });
@@ -422,7 +430,7 @@ internal static partial class Program
         var entry = await MenuEntry(window, "TreeSendSelectedToPhoneItem");
         notes.Add("shot, the menu of three: " + Screenshot("DS05-1-menu"));
         Check(entry != null && entry.Current.Name.Contains("3"), "the chosen rows' menu offers to send the three: " + entry?.Current.Name);
-        Check(await MenuEntry(window, "TreeRenameItem") == null, "and nothing of one file's own (no Rename)");
+        Check(!await HasMenuEntry(window, "TreeRenameItem"), "and nothing of one file's own (no Rename)");
         Invoke(entry!);
         var card = await BatchCard(c, windowId, "ready");
         Check(((JArray)card["rows"]!).Count == 3, "the card lists the three: " + card.ToString(Formatting.None));
@@ -489,9 +497,8 @@ internal static partial class Program
             card = await BatchCard(c, windowId, "ready");
             Check((int)card["send"]! == 1, "after Phone reading the card is back, ready: " + card.ToString(Formatting.None));
 
-            // Cancel (Esc, as a hand does).
-            await Activate(window);
-            Chord("Esc");
+            // Cancel.
+            await PressDialogButton(c, windowId, DialogButton.Close);
             await BatchCard(c, windowId, "closed", 10000);
             await Task.Delay(1500);
             Check(await BatchRuns(c, windowId) == runs && !(bool)(await Batch(c, windowId))["running"]!, "cancelled: nothing is sent");
@@ -516,8 +523,8 @@ internal static partial class Program
             await ModifiedClick(window, await DsTreeRow(window, $"ds06-{run}-3"), 0x11);
             await Click(window, await DsTreeRow(window, $"ds06-{run}-3"), Mouse.Right);
             await Task.Delay(600);
-            Check(await MenuEntry(window, "TreeSendSelectedToPhoneItem") == null, "several rows' menu has no send while it is off");
-            Check(await MenuEntry(window, "TreeRenameItem") != null, "it is the row's own menu");
+            Check(!await HasMenuEntry(window, "TreeSendSelectedToPhoneItem"), "several rows' menu has no send while it is off");
+            Check(await HasMenuEntry(window, "TreeRenameItem"), "it is the row's own menu");
             await CloseMenus();
         }
         finally
@@ -616,6 +623,7 @@ internal static partial class Program
             string Plain(string page) => System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Replace(page, "<[^>]+>", " "), "\\s+", " ").Trim();
             notes.Add($"rich, from the editor: {shownHtml.Length} chars, {Count(shownHtml, "<svg")} svg");
             Check(Count(shownHtml, "<svg") == Count(html, "<svg") && ((JArray)shownRich["resources"]!).Count == 1, "as many diagrams and pictures as off screen");
+            if (Plain(shownHtml) != Plain(html)) notes.Add("off screen: " + Plain(html) + " /// from the editor: " + Plain(shownHtml));
             Check(Plain(shownHtml) == Plain(html), "and the same words, in the same order, as rendered off screen");
             Check((string?)shownRich["doc"] == (string?)rich["doc"] && (long?)shownRich["version"] == (long?)rich["version"] + 1, "it is the same document's next version");
             await c.Call("document.close", new { documentId = richId });
@@ -642,7 +650,13 @@ internal static partial class Program
             try { await set("phone.render", ""); } catch { }
             if (autoSaveSet) try { await c.Call("test.settings.set", new { windowId, name = "AutoSave", value = autoSave }); } catch { }
             foreach (var id in new[] { shownId, backId, richId })
-                if (id != null) try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+                if (id != null)
+                {
+                    // Saved first: a close refuses a document with unsaved changes (and one left open asks at the next close of the window).
+                    try { await c.Call("document.save", new { documentId = id }); } catch { }
+                    try { await c.Call("document.close", new { documentId = id }); } catch (Exception ex) { notes.Add("not closed: " + ex.Message.Split('\n')[0]); }
+                }
+            notes.Add("the page off screen, in the log: " + string.Join(" | ", LogLines("offscreen renderer").TakeLast(6)));
         }
     });
 
@@ -913,6 +927,7 @@ internal static partial class Program
             Check(waiting, "the queue waits for the relay");
             Check(done.All(r => (string?)r["state"] == "Sent"), "after the wait all arrive: " + States(done));
             Check(clock.ElapsedMilliseconds >= 4000, "the wait was waited out");
+            Check(LogLines("the page off screen did not render").Count == 0, "the page off screen answered every time in this run");
         }
         finally
         {
@@ -1080,7 +1095,7 @@ internal static partial class Program
             Check(LogLines("the window closes, the queue stopped with").Count > 0, "the log says the queue was stopped for the close");
             c.Dispose();
             c = await StartHostAgain(notes, "e2e DS12 after");
-            windowId = (string)((JArray)(await c.Call("window.list"))["windows"]![0]!)["windowId"]!;
+            windowId = (string)(await c.Call("window.list"))["windows"]![0]!["windowId"]!;
             var after = await Objects();
             Check(after.Count >= sentBefore.Count && after.Count < 6, $"what was sent before is on the relay, not all six: {after.Count}");
             Check(!(bool)(await Batch(c, windowId))["running"]!, "nothing runs after the restart");
@@ -1090,7 +1105,7 @@ internal static partial class Program
             try
             {
                 if (Process.GetProcesses().All(p => p.Id != hostPid)) { c.Dispose(); c = await StartHostAgain(notes, "e2e DS12 cleanup"); }
-                windowId = (string)((JArray)(await c.Call("window.list"))["windows"]![0]!)["windowId"]!;
+                windowId = (string)(await c.Call("window.list"))["windows"]![0]!["windowId"]!;
                 try { await Set("phone.fault", ""); } catch { }
                 try { await c.Call("test.dialog.press", new { windowId, button = "close" }); } catch { }
                 if (phone is { Length: 26 }) try { await Set("phone.removeTestPhone", phone); await Result(); } catch (Exception ex) { notes.Add("test phone not removed: " + ex.Message); }

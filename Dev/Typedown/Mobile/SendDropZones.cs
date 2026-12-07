@@ -49,6 +49,56 @@ namespace Typedown.Mobile
             overlay.Children.Add(open);
             overlay.Children.Add(strip);
             Canvas.SetZIndex(overlay, 1000);
+            // A drag from the side bar is XAML's own (the OLE target does not have its files): the strip takes it as a XAML
+            // drop target, shown from the drag's start to its end.
+            strip.AllowDrop = true;
+            strip.DragOver += (_, e) =>
+            {
+                if (sideBar == null) return;
+                e.AcceptedOperation = global::Windows.ApplicationModel.DataTransfer.DataPackageOperation.Copy;
+                try { e.DragUIOverride.Caption = stripLabel.Text; } catch (Exception ex) { Log.Debug($"drop areas: the drag's caption: {ex.Message}"); }
+                e.Handled = true;
+                Light(true);
+            };
+            strip.DragLeave += (_, _) => { if (sideBar != null) Light(false); };
+            strip.Drop += (_, e) =>
+            {
+                var files = sideBar;
+                if (files == null) return;
+                e.AcceptedOperation = global::Windows.ApplicationModel.DataTransfer.DataPackageOperation.Copy;
+                e.Handled = true;
+                EndSideBar();
+                Log.Debug($"drop areas: {files.Count} item(s) from the side bar dropped on the strip for the phone");
+                if (window.AppViewModel is { } app) PhoneReading.OfferBatch(app, files);
+            };
+            EditionHooks.SideBarDragChanged += OnSideBarDrag;
+            window.Closed += (_, _) => EditionHooks.SideBarDragChanged -= OnSideBarDrag;
+        }
+
+        // What a drag from this window's side bar carries, while it lasts.
+        private System.Collections.Generic.IReadOnlyList<string> sideBar;
+
+        private void OnSideBarDrag(System.Collections.Generic.IReadOnlyList<string> paths, UIElement source)
+        {
+            try
+            {
+                if (paths == null) { EndSideBar(); return; }
+                if (source?.XamlRoot == null || source.XamlRoot != window.RootGrid.XamlRoot) return;
+                if (window.AppViewModel is not { } app || !PhoneReading.DropOffered(app, paths)) return;
+                sideBar = paths;
+                Begin(false, "", PhoneReading.SendCaption);
+                // Only the strip is there to be hit; the rest of the window takes the drag as always (a move in the tree).
+                overlay.IsHitTestVisible = true;
+            }
+            catch (Exception ex) { Log.Debug($"drop areas: a drag from the side bar: {ex.Message}"); }
+        }
+
+        private void EndSideBar()
+        {
+            if (sideBar == null) return;
+            sideBar = null;
+            overlay.IsHitTestVisible = false;
+            End();
         }
 
         /// <summary>The areas shown (the drag came over the window). <paramref name="openOffered"/>: the drag has files a
@@ -65,6 +115,7 @@ namespace Typedown.Mobile
                 shown = true;
                 lit = null;
                 Light(false);
+                if (!openOffered) AutomationProperties.SetItemStatus(openLabel, "");
             }
             catch (Exception ex) { Log.Debug($"drop areas: not shown: {ex.Message}"); }
         }

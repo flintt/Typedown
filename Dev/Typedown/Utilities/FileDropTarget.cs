@@ -53,6 +53,10 @@ namespace Typedown.Utilities
             try
             {
                 OleInitialize(IntPtr.Zero);
+#if !NO_SEND_TO_PHONE
+                // The window's drop areas made now, so they hear of drags that start in its side bar.
+                Mobile.SendDropZones.For(window);
+#endif
                 var handles = new List<IntPtr> { window.Handle };
                 EnumChildWindows(window.Handle, (h, _) => { handles.Add(h); return true; }, IntPtr.Zero);
                 const int DRAGDROP_E_ALREADYREGISTERED = unchecked((int)0x80040101);
@@ -202,9 +206,9 @@ namespace Typedown.Utilities
         }
 
 #if !NO_SEND_TO_PHONE
-        // The drag's files - from Explorer its CF_HDROP (folders and files of any kind), from the side bar what the tree
-        // noted (EditionHooks.SideBarDrag) - offered for the phone when Send to phone is on and a document or a folder is
-        // among them: the two drop areas show (Mobile.SendDropZones) until the drag leaves or ends.
+        // The drag's files (its CF_HDROP: folders and files of any kind) offered for the phone when Send to phone is on and a
+        // document or a folder is among them: the two drop areas show (Mobile.SendDropZones) until the drag leaves or
+        // ends. A drag from the side bar is XAML's own: its strip is a XAML drop target (SendDropZones, too).
         private void BeginZones(System.Runtime.InteropServices.ComTypes.IDataObject dataObject)
         {
             offered = null;
@@ -214,7 +218,6 @@ namespace Typedown.Utilities
                 List<string> all = null;
                 try { all = GetDroppedFiles(dataObject); }
                 catch (Exception ex) { Log.Debug($"FileDropTarget: reading CF_HDROP for the drop areas failed: {ex.Message}"); }
-                if (all is not { Count: > 0 }) all = EditionHooks.SideBarDrag?.ToList();
                 var app = window.AppViewModel;
                 if (all is not { Count: > 0 } || app == null || !Mobile.PhoneReading.DropOffered(app, all)) return;
                 offered = all;

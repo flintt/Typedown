@@ -24,6 +24,9 @@ export const startRenderOnly = () => {
     transport.addListener<RenderRequest>('RenderXhtml', ({ token, source, options, mathAsTex }) => {
         last = last.then(async () => {
             try {
+                // Diagrams drawn by the renderer the settings name (Mermaid or Pele), as the editor's own page draws them.
+                const setRenderer = (window as any).__typedownSetMermaidRenderer
+                if (typeof setRenderer === 'function') setRenderer(options?.mermaidRenderer)
                 const xhtml = await renderSourceXhtml(source ?? '', { ...(options ?? {}), diagramsAsPictures: false, mathAsTex: !!mathAsTex })
                 transport.postMessageNoDiff('RenderedXhtml', { token, xhtml })
             } catch (e) {

@@ -152,7 +152,7 @@ namespace Typedown.Mobile
             var options = new
             {
                 settings.BracketMath, settings.DetailsBlocks, settings.ShowBlankLines, settings.JoinSoftBreaks,
-                settings.TableColumnWidths, settings.RenderPlantUml, settings.PlantUmlServer,
+                settings.TableColumnWidths, settings.RenderPlantUml, settings.PlantUmlServer, settings.MermaidRenderer,
             };
             var limit = TimeSpan.FromSeconds(60);
 #if AUTOMATION_TEST_HOST
@@ -735,7 +735,7 @@ namespace Typedown.Mobile
                 Key = "phone-batch",
                 AutomationId = "PhoneBatchNotice",
                 Text = string.Join("\n", lines),
-                Actions = retry,
+                Actions = retry ?? Array.Empty<NoticeAction>(),
                 // All sent: it goes by itself; something not sent stays until it is read.
                 Timeout = unsent.Count == 0 ? TimeSpan.FromSeconds(12) : null,
                 InHistory = true,

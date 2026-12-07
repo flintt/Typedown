@@ -1145,9 +1145,10 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 // One of several chosen files dragged: all of them go. What the drag carries is noted for the window's own
                 // drop areas (EditionHooks.SideBarDrag) until the drag ends, however it ends.
                 var all = item.IsMarked ? page.MarkedFiles() : Array.Empty<string>();
-                EditionHooks.SideBarDrag = all.Count >= 2 ? all : new[] { item.FullPath };
+                EditionHooks.SetSideBarDrag(all.Count >= 2 ? all : new[] { item.FullPath }, treeViewItem);
+                Log.Debug($"side bar: a drag of {Math.Max(1, all.Count)} item(s) starts");
                 global::Windows.Foundation.TypedEventHandler<UIElement, DropCompletedEventArgs> ended = null;
-                ended = (_, _) => { treeViewItem.DropCompleted -= ended; EditionHooks.SideBarDrag = null; };
+                ended = (_, _) => { treeViewItem.DropCompleted -= ended; EditionHooks.SetSideBarDrag(null, null); };
                 treeViewItem.DropCompleted += ended;
                 if (all.Count >= 2)
                 {

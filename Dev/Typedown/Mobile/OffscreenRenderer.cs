@@ -46,6 +46,10 @@ namespace Typedown.Mobile
 
         private readonly nint window;
         private CoreWebView2Controller controller;
+        // Kept for as long as the page is: the events are the wrapper's, and one let go is collected with its handlers -
+        // the page went on rendering and nobody heard its answers (the first run of the DS cases: "no answer in 60 s"
+        // some seconds after every start).
+        private CoreWebView2 core;
         private readonly TaskCompletionSource<bool> ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
         private readonly Dictionary<int, TaskCompletionSource<JToken>> waiters = new();
         private int token;
@@ -93,7 +97,7 @@ namespace Typedown.Mobile
                 page.controller = await WebViewController.CreateOffscreenController(page.window);
                 // A size to lay diagrams out in: with none, what measures its text against the page has nothing to go by.
                 page.controller.Bounds = new global::Windows.Foundation.Rect(0, 0, 1024, 768);
-                var core = page.controller.CoreWebView2;
+                var core = page.core = page.controller.CoreWebView2;
                 core.Settings.AreDefaultContextMenusEnabled = false;
                 core.Settings.AreDefaultScriptDialogsEnabled = false;
                 core.Settings.AreDevToolsEnabled = false;
@@ -171,7 +175,7 @@ namespace Typedown.Mobile
             try
             {
                 lastUsed = DateTime.UtcNow;
-                controller.CoreWebView2.PostWebMessageAsString(JsonConvert.SerializeObject(
+                core.PostWebMessageAsString(JsonConvert.SerializeObject(
                     new { name = "RenderXhtml", args = new { token = id, source, options, mathAsTex = false } }, Core.Config.EditorJsonSerializerSettings));
                 using var stop = CancellationTokenSource.CreateLinkedTokenSource(ct);
                 var first = await Task.WhenAny(waiter.Task, Task.Delay(limit, stop.Token));
@@ -228,6 +232,7 @@ namespace Typedown.Mobile
             foreach (var waiter in waiters.Values.ToList()) waiter.TrySetResult(null);
             try { controller?.Close(); } catch (Exception ex) { Log.Debug($"offscreen renderer: closing the web view: {ex.Message}"); }
             controller = null;
+            core = null;
             try { PInvoke.DestroyWindow(window); } catch (Exception ex) { Log.Debug($"offscreen renderer: its window: {ex.Message}"); }
         }
 
