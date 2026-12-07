@@ -30,7 +30,16 @@ gate "the synchronous-wait gate finds what it should" python3 Tools/Gates/ui-blo
 [ -f Tools/Docs/edition-testing-index.py ] && gate "the edition's case list" python3 Tools/Docs/edition-testing-index.py
 [ -f Tools/Store/check-theme-count.py ] && gate "the texts count the supporter themes there are" python3 Tools/Store/check-theme-count.py
 [ -f Tools/Translations/check-edition.py ] && gate "the edition's feature texts" python3 Tools/Translations/check-edition.py
-[ -f Tools/Sync/core-sync.py ] && gate "each new commit is either common or the edition's own (core-sync gate)" python3 Tools/Sync/core-sync.py gate
+# Against Typedown's main (the remote typedown here, fetched by the Checks workflow), or CORE_SYNC_TD_REF. No such ref
+# fails: the gate had compared with a branch that was gone, said "skipped" and counted as ok for weeks (2026-12-07).
+# SKIP_CORE_SYNC=1 leaves it out on purpose (a copy of the tree without its history), and says so.
+if [ -f Tools/Sync/core-sync.py ]; then
+  if [ "${SKIP_CORE_SYNC:-}" = 1 ]; then echo "skip  core-sync gate (SKIP_CORE_SYNC=1)"; else gate "each new commit is either common or the edition's own (core-sync gate)" python3 Tools/Sync/core-sync.py gate; fi
+fi
+# A package added to a project that ships or to the editor's package.json, and ThirdPartyNotices.txt not written again:
+# BouncyCastle and QRCoder shipped in 1.4.5 without their notices (2026-12-07). The whole file is compared where it is
+# written (third-party-notices.py --check: it needs the editor's node_modules and the NuGet packages).
+[ -f Tools/Licenses/third-party-notices.py ] && gate "every package the app and the editor name has its entry in ThirdPartyNotices.txt" python3 Tools/Licenses/third-party-notices.py --check-direct
 # The tests run in UTC, as CI's do: a test that held a fixed +08:00 passed here and failed there (2026-10-25).
 export TZ=UTC
 gate "automation unit tests" "$DOTNET" test Dev/Typedown.Automation.Tests/Typedown.Automation.Tests.csproj -nologo -v q

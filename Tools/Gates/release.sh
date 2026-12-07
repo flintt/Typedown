@@ -10,6 +10,19 @@
 cd "$(dirname "$0")/../.." || exit 2
 root=$PWD
 Tools/Gates/fast.sh || { echo "release gate: the fast gates failed"; exit 1; }
+# Before a release every common commit is in Typedown too (or settled): compared with CORE_SYNC_TD_REF - the sync branch,
+# core-sync/<date>, while it is not pushed - else with Typedown's main. Said first, counted at the end: the page checks
+# still run. Not in the Checks of a working branch (GITHUB_ACTIONS), where common commits wait for the next sync.
+sync_failed=
+if [ -f Tools/Sync/core-sync.py ]; then
+  if [ "${GITHUB_ACTIONS:-}" = true ] || [ "${SKIP_CORE_SYNC:-}" = 1 ]; then
+    echo "skip  every common commit is in Typedown (core-sync gate --synced): not asked of a working branch's Checks"
+  elif out=$(python3 Tools/Sync/core-sync.py gate --synced 2>&1); then
+    echo "ok    every common commit is in Typedown ($(tail -1 <<<"$out"))"
+  else
+    echo "FAIL  every common commit is in Typedown (core-sync gate --synced)"; sed 's/^/      /' <<<"$out"; sync_failed=1
+  fi
+fi
 echo "== the editor bundle"
 # Mermaid's own file first, as package.json's prebuild does: a bundle built without it draws no diagram (a fresh
 # checkout's Typedown gate, 2026-11-09).
@@ -57,4 +70,5 @@ for n in $(seq 1 "$i"); do
 done
 rm -rf "$out"
 if [ ${#failed[@]} -gt 0 ]; then echo "${#failed[@]} page check(s) failed: ${failed[*]}"; exit 1; fi
+if [ -n "$sync_failed" ]; then echo "release gate: common commits are not in Typedown yet (core-sync gate --synced, above)"; exit 1; fi
 echo "release gate passed"
