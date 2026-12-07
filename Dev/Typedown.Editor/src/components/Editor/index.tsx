@@ -199,12 +199,15 @@ const Editor: React.FC = () => {
     // PNG on white (the export's light theme), for a format that cannot show SVG. A [TOC] line is an empty
     // div.table-of-contents, for the host to fill with that format's own table of contents (it was left out). With
     // mathAsTex each formula is its TeX (span.math-tex, span.math-tex-display) rather than KaTeX's drawing.
-    useEffect(() => transport.addListener<{ token: number, diagramsAsPictures?: boolean, mathAsTex?: boolean, revisions?: boolean }>('RenderXhtml', async ({ token, diagramsAsPictures, mathAsTex, revisions }) => {
-        flushRef.current?.()
+    // With a source: that text is rendered instead - a document that is not the one shown (several sent to the phone,
+    // when the page kept off screen for it cannot do it) - and the one shown is not touched: nothing flushed, no revisions.
+    useEffect(() => transport.addListener<{ token: number, diagramsAsPictures?: boolean, mathAsTex?: boolean, revisions?: boolean, source?: string }>('RenderXhtml', async ({ token, diagramsAsPictures, mathAsTex, revisions, source: given }) => {
+        const other = typeof given === 'string'
+        if (!other) flushRef.current?.()
         try {
             // Review mode's revisions, when the host keeps them (Word): marked in the text, turned into <ins> and <del>.
-            const marked = revisions ? revisionsForExport() : null
-            const source = markdownRef.current ?? ''
+            const marked = revisions && !other ? revisionsForExport() : null
+            const source = other ? given! : (markdownRef.current ?? '')
             // The text with the revisions marked in it, checked to read as the document does (markedForExport): a
             // revision whose marks would undo a table or a block is left out, the text there as it is now.
             const checked = marked ? markedForExport(source, marked, markdown => readOnlyPage(markdown, optionsRef.current)) : null
