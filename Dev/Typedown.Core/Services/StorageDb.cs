@@ -68,7 +68,13 @@ INSERT OR IGNORE INTO ""__EFMigrationsHistory"" (""MigrationId"", ""ProductVersi
         /// <summary>A connection to the database, its tables made first (once per instance).</summary>
         public async Task<SqliteConnection> OpenAsync(CancellationToken cancellationToken = default)
         {
-            lock (sync) schema ??= EnsureSchemaAsync();
+            // Off the calling thread: the first SqliteConnection of the process runs the class's static constructor, which
+            // asks Windows for ApplicationData.Current - a COM activation. Asked on the UI thread inside a XAML event (the
+            // window's Loaded restoring the session: the file's read can end at once, and the recent files are noted in the
+            // same turn), the activation's wait let the dispatcher run a queued item inside that event, and WinUI ended the
+            // process for it (0xc000027b in Microsoft.UI.Xaml.dll, the stowed error 0x8000FFFF: twice on a test PC, at the
+            // third start of the session-restore case).
+            lock (sync) schema ??= Task.Run(EnsureSchemaAsync);
             await schema;
             var connection = new SqliteConnection(connectionString);
             await connection.OpenAsync(cancellationToken);
