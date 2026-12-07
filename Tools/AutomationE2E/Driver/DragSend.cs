@@ -235,6 +235,7 @@ internal static partial class Program
         await Click(window, point.x, point.y);
         Chord("Ctrl+End");
         await Task.Delay(200);
+        Check(!(await Docs()).Any(d => string.IsNullOrEmpty((string?)d["path"])), "no new tab comes of it");
         var progress = new List<string>();
         var actives = new HashSet<string>();
         foreach (var ch in typed)
@@ -250,7 +251,8 @@ internal static partial class Program
         notes.Add("status bar while sending: " + string.Join(", ", progress));
         Check(States(done) == string.Join(" ", files.Select(f => Path.GetFileName(f) + ":Sent")), "all three are sent, in order: " + States(done));
         Check(progress.Any(s => s.Contains("/3")) && progress.Select(s => s).Distinct().Count() >= 2, "the status bar counted through the three: " + string.Join(", ", progress));
-        Check(actives.Count == 1 && actives.Contains(shownId), "the tab shown never changed while it sent");
+        Check(actives.Count == 1 && actives.Contains(shownId), "the tab shown never changed while it sent: " + string.Join(", ", actives) + " (shown " + shownId + ")");
+        Check(!(await Docs()).Any(d => string.IsNullOrEmpty((string?)d["path"])), "and typing after the card went into the document, not into a button that had the keyboard (no new tab)");
         Check(!(await Docs()).Any(d => files.Contains((string?)d["path"] ?? "", StringComparer.OrdinalIgnoreCase)), "none of the three was opened in a tab");
         var text = (string?)(await Get(c, shownId))["text"] ?? "";
         Check(text.Contains(typed.Trim()), "every character typed meanwhile is in the document: " + text.Replace("\n", "\\n"));
@@ -1095,7 +1097,14 @@ internal static partial class Program
             Chord("Alt+F4");
             Check(await Eventually(async () => { try { asked = await c.Call("test.dialog.press", new { windowId, button = "none" }); return true; } catch { return false; } }, 10000, 300), "asked again");
             try { await c.Call("test.dialog.press", new { windowId, button = "primary" }); } catch { }
-            closed = await Eventually(() => Task.FromResult(Process.GetProcesses().All(p => p.Id != hostPid)), 30000, 500);
+            // The queue stopped, the window goes on closing as it always does: a document an earlier case left with unsaved
+            // changes is asked about then ("save?") - answered Don't save, for each.
+            closed = await Eventually(async () =>
+            {
+                if (Process.GetProcesses().All(p => p.Id != hostPid)) return true;
+                try { await c.Call("test.dialog.press", new { windowId, button = "secondary" }); } catch { }
+                return false;
+            }, 40000, 700);
             Check(closed, "Stop sending and close: the app closes");
             notes.Add($"closed with {sentBefore.Count} object(s) on the relay");
             Check(LogLines("the window closes, the queue stopped with").Count > 0, "the log says the queue was stopped for the close");

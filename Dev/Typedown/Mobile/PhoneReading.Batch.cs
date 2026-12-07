@@ -329,6 +329,9 @@ namespace Typedown.Mobile
                     await PairingDialogAsync(app);
                     continue;
                 }
+                // The keyboard back in the document, whatever had it when the card opened (after a drop from another
+                // program that was a button of the tab bar: the next key typed pressed it - a space opened a new tab, DS02).
+                _ = FocusEditorSoonAsync(app);
                 if (answer != CardAnswer.Send) return;
                 var documents = rows.Where(r => r.Reason == BatchReason.None)
                     .Select(r => new BatchDoc { Path = r.File.Path, Name = r.Name, To = to, App = app }).ToList();
@@ -336,6 +339,17 @@ namespace Typedown.Mobile
                 queue.Add(documents);
                 return;
             }
+        }
+
+        // After the dialog has given the keyboard back to what had it before (it does so as it closes).
+        private static async Task FocusEditorSoonAsync(AppViewModel app)
+        {
+            try
+            {
+                await Task.Delay(200);
+                if (Typedown.Windows.MainWindow.AllWindows.Any(w => w.AppViewModel == app && !w.IsGoingAway)) app.MarkdownEditor?.FocusEditor();
+            }
+            catch (Exception ex) { Log.Debug($"phone reading: the keyboard back to the editor after the card: {ex.Message}"); }
         }
 
         private static async Task<(CardAnswer Answer, List<BatchRow> Rows, List<string> To)> BatchCardOnceAsync(AppViewModel app, BatchCollected collected)
