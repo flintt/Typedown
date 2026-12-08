@@ -304,8 +304,8 @@ export function markedForExport(text: string, revisions: Revision[], render: (ma
     }
     const want = read(text, false)
     const started = Date.now()
-    const good = (only: number[]) => {
-        if (Date.now() - started > budgetMs) return false
+    const good = (only: number[], timed = true) => {
+        if (timed && Date.now() - started > budgetMs) return false
         const got = read(markedMarkdown(text, revisions, { only: new Set(only) }), true)
         return got.words === want.words && got.tables >= want.tables && got.cells >= want.cells
     }
@@ -316,8 +316,8 @@ export function markedForExport(text: string, revisions: Revision[], render: (ma
         return [...keep(list.slice(0, half)), ...keep(list.slice(half))]
     }
     let kept = keep(revisions.map((_, i) => i))
-    // (Revisions each fine alone and not together: fewer, until they are.)
-    while (kept.length && !good(kept)) kept = kept.slice(0, kept.length >> 1)
+    // (Revisions each fine alone and not together: fewer, until they are. Whatever the time: what is kept is checked.)
+    while (kept.length && !good(kept, false)) kept = kept.slice(0, kept.length >> 1)
     return { text: markedMarkdown(text, revisions, { only: new Set(kept) }), left: revisions.length - kept.length }
 }
 

@@ -273,6 +273,15 @@ describe('tables', () => {
         expect(markedForExport(current, revs, stricter)).toEqual({ text: current, left: 3 })
         // Out of time: the same.
         expect(markedForExport(current, revs, page, -1)).toEqual({ text: current, left: 3 })
+        // Out of time part of the way (the clock jumps after the first halves are settled): what was settled is kept.
+        const clock = jest.spyOn(Date, 'now')
+        let calls = 0
+        clock.mockImplementation(() => ++calls > 4 ? 1e15 : 0)
+        const partly = markedForExport(current, revs, strict, 1000)
+        clock.mockRestore()
+        expect(partly.left).toBeGreaterThanOrEqual(1)
+        expect(partly.left).toBeLessThan(3)
+        expect(partly.text).toMatch(/\uE000\d+\uE001New\uE002/)
     })
 
     // Documents made of the fixture's lines at random (lines dropped, doubled, moved, taken from the other text; words
