@@ -1150,34 +1150,26 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 global::Windows.Foundation.TypedEventHandler<UIElement, DropCompletedEventArgs> ended = null;
                 ended = (_, _) => { treeViewItem.DropCompleted -= ended; EditionHooks.SetSideBarDrag(null, null); };
                 treeViewItem.DropCompleted += ended;
-                if (all.Count >= 2)
+                // The drag's data is put in once the files are found (an await): the drag is held for it (a deferral) - set
+                // after the handler had returned, the drag went without it and a folder of the tree refused it (no move).
+                var deferral = args.GetDeferral();
+                try
                 {
-                    var deferral = args.GetDeferral();
-                    try
-                    {
-                        var files = new List<IStorageItem>();
-                        foreach (var path in all) files.Add(await StorageFile.GetFileFromPathAsync(path));
-                        args.Data.SetStorageItems(files);
-                    }
-                    finally { deferral.Complete(); }
-                    return;
+                    var items = new List<IStorageItem>();
+                    if (all.Count >= 2) foreach (var path in all) items.Add(await StorageFile.GetFileFromPathAsync(path));
+                    else if (item.Type == ExplorerItem.ExplorerItemType.File) items.Add(await StorageFile.GetFileFromPathAsync(item.FullPath));
+                    else if (item.Type == ExplorerItem.ExplorerItemType.Folder) items.Add(await StorageFolder.GetFolderFromPathAsync(item.FullPath));
+                    args.Data.SetStorageItems(items);
                 }
-                if (item?.Type == ExplorerItem.ExplorerItemType.File)
-                {
-                    var file = await StorageFile.GetFileFromPathAsync(item.FullPath);
-                    args.Data.SetStorageItems(new List<IStorageItem>() { file });
-                }
-                if (item?.Type == ExplorerItem.ExplorerItemType.Folder)
-                {
-                    var folder = await StorageFolder.GetFolderFromPathAsync(item.FullPath);
-                    args.Data.SetStorageItems(new List<IStorageItem>() { folder });
-                }
+                finally { deferral.Complete(); }
             }
             catch
             {
                 // Ignore
             }
         }
+
+        private ExplorerItem lastRefusedOver;
 
         internal static void OnItemDragOver(object sender, DragEventArgs e)
         {
@@ -1190,6 +1182,12 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     target.Type == ExplorerItem.ExplorerItemType.Folder)
                 {
                     e.AcceptedOperation = DataPackageOperation.Move;
+                }
+                else if (target?.Type == ExplorerItem.ExplorerItemType.Folder && page.lastRefusedOver != target)
+                {
+                    // Once a folder: what a drag over it carries when it is not taken (the log says why a move did not happen).
+                    page.lastRefusedOver = target;
+                    Log.Debug($"side bar: a drag over folder '{target.Name}' not taken: it carries {string.Join(", ", e.DataView.AvailableFormats)}");
                 }
             }
             catch
