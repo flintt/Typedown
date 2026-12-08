@@ -360,6 +360,15 @@ namespace Typedown.Mobile
             try
             {
                 if (!active && sideBar == null) { timer.Stop(); return; }
+                // The keys' and buttons' state is this app's to read only while one of its windows is in front: a drag from
+                // Explorer has Explorer in front, and there the state reads as nothing pressed - the button "up" for a
+                // second while the drag was held still put the areas away under it (a reader on 1.4.5.20, DS15). The end
+                // of a drag from another program is said by OLE itself (Leave, Drop); this watch is for a side bar's.
+                if (!OursInFront())
+                {
+                    buttonUp = 0;
+                    return;
+                }
                 // Esc gives a drag up. A side bar's drag given up says so only once the button is let go (no leave, and its
                 // end comes then): the areas stayed lit under a drag that was over (DS13). Put away at the key.
                 if (sideBar != null && (GetAsyncKeyState(0x1B) & 0x8000) != 0)
@@ -498,6 +507,20 @@ namespace Typedown.Mobile
 
         [DllImport("user32.dll", ExactSpelling = true)]
         private static extern short GetAsyncKeyState(int vKey);
+
+        [DllImport("user32.dll", ExactSpelling = true)]
+        private static extern IntPtr GetForegroundWindow();
+
+        [DllImport("user32.dll", ExactSpelling = true)]
+        private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
+
+        private static readonly uint ownProcess = (uint)Environment.ProcessId;
+
+        private static bool OursInFront()
+        {
+            var front = GetForegroundWindow();
+            return front != IntPtr.Zero && GetWindowThreadProcessId(front, out var process) != 0 && process == ownProcess;
+        }
     }
 }
 #endif
