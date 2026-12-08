@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { remote } from "services/remote";
 import transport from "services/transport";
 import './index.scss'
-import ExportHtml from "services/exportHtml";
+import ExportHtml, { readOnlyPage } from "services/exportHtml";
 import { errorText } from "services/errorText";
 import { htmlToMarkdown } from "services/importHtml";
 import { DEFAULT_TURNDOWN_CONFIG } from "components/Muya/lib/config";
@@ -20,7 +20,7 @@ import { applyHostBackground } from "services/theme";
 import { absoluteImageUrls, svgImagesAsPng } from "services/localPaths";
 import { diagramsToPictures } from "services/diagramPicture";
 import { markStartup, sendStartupMarks } from "services/startupMarks";
-import { markedMarkdown, markRendered } from "services/reviewExport";
+import { markedForExport, markRendered } from "services/reviewExport";
 import { connectMarksHost, loadMarks, marksCommand, StoredMark, syncMarks } from "services/marks";
 import { command as reviewCommand, revisionsForExport, connectReviewHost, installReviewActions, noteChangeMoved, noteChangeSource, refresh as refreshReview, reportNow as reportReview, ReviewPayload, setReview } from "services/reviewSession";
 
@@ -205,7 +205,12 @@ const Editor: React.FC = () => {
             // Review mode's revisions, when the host keeps them (Word): marked in the text, turned into <ins> and <del>.
             const marked = revisions ? revisionsForExport() : null
             const source = markdownRef.current ?? ''
-            const html = await new ExportHtml(marked ? markedMarkdown(source, marked) : source, { ...optionsRef.current, diagramsAsPictures, mathAsTex }).renderHtml('<div class="table-of-contents"></div>')
+            // The text with the revisions marked in it, checked to read as the document does (markedForExport): a
+            // revision whose marks would undo a table or a block is left out, the text there as it is now.
+            const checked = marked ? markedForExport(source, marked, markdown => readOnlyPage(markdown, optionsRef.current)) : null
+            if (checked?.left) console.log(`word export: ${checked.left} of ${marked!.length} revisions left out - with their marks the page did not read as the document`)
+            const withMarks = checked?.text
+            const html = await new ExportHtml(withMarks ?? source, { ...optionsRef.current, diagramsAsPictures, mathAsTex }).renderHtml('<div class="table-of-contents"></div>')
             const body = new DOMParser().parseFromString(`<!DOCTYPE html><html><body>${html}</body></html>`, 'text/html').body
             if (diagramsAsPictures) {
                 // Local SVGs already visible in the editor are drawn into PNGs for a format that takes no SVG,

@@ -159,6 +159,7 @@ jobs:
           node bracket-math-check.js
           node new-from-clipboard-check.js
           node xhtml-footnote-check.js
+          node export-tables-check.js
           node export-anchors-check.js
           node wordcount-mode-check.js
           node wordcount-plain-switch-check.js

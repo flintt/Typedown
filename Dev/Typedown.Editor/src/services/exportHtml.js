@@ -192,6 +192,22 @@ const withAbsoluteKatexFonts = (css) => {
   })
 }
 
+/**
+ * A Markdown text as the page the exports make of it, read only (nothing drawn, not sanitized: never put in the
+ * document): for the Word export's check that the review revisions marked in the text left the page reading as the
+ * document does (services/reviewExport).
+ */
+export const readOnlyPage = (markdown, options) => new DOMParser().parseFromString('<!DOCTYPE html><html><body>' + marked(markdown, {
+  superSubScript: options?.superSubScript ?? false,
+  footnote: options?.footnote ?? true,
+  isGitlabCompatibilityEnabled: options?.isGitlabCompatibilityEnabled ?? false,
+  bracketMath: !!options?.bracketMath,
+  details: options?.detailsBlocks !== false,
+  softBreaks: options?.joinSoftBreaks ? 'join' : 'br',
+  mathRenderer: math => math,
+  tocRenderer: () => ''
+}) + '</body></html>', 'text/html').body
+
 class ExportHtml {
   constructor(markdown, options) {
     this.markdown = markdown
