@@ -447,6 +447,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | DS12 | closing while the queue runs: another window open asks nothing; the last window asks, Keep sending stays, Stop sending and close ends cleanly |
 | DS13 | a drag from the side bar is steady: nothing over the side bar, the areas over the editing area only, gone back over the side bar, lit strip, Esc, out and back, a move in the tree - each change at the area's edge only |
 | DS14 | files from Explorer: nothing over the side bar (a drop there opens, as before), the areas over the editing area; the side bar on the right and hidden; the words read in four themes |
+| DS15 | a drag held still over the editing area keeps its areas (Open 6 s, the strip 4 s), then drops on the strip - from Explorer and from the side bar, the side bar at the left and the right |
 | DM01 | the window's top edge is drawn in the app's theme, and a dialog's smoke covers it too: the top row matches the row under it, light and dark |
 | TH02 | View > Theme > Reload themes finds a new theme file and a renamed one; the window draws in the custom theme's base whatever the built-in setting says |
 | WP01 | a web page pasted: headings with #, code fenced with its language and without line numbers, Google Docs bold and italic, late-loaded and relative pictures by their real addresses; with Insert web image copying, its pictures are copied beside the document and their addresses replaced |

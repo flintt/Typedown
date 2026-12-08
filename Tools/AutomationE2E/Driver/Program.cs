@@ -376,6 +376,7 @@ internal static partial class Program
             await Case("DS12 closing while the queue runs: another window open asks nothing; the last window asks, Keep sending stays, Stop sending and close ends cleanly", DS12);
             await Case("DS13 a drag from the side bar is steady: nothing over the side bar, the areas over the editing area only, gone back over the side bar, lit strip, Esc, out and back, a move in the tree - each change at the area's edge only", DS13);
             await Case("DS14 files from Explorer: nothing over the side bar (a drop there opens, as before), the areas over the editing area; the side bar on the right and hidden; the words read in four themes", DS14);
+            await Case("DS15 a drag held still over the editing area keeps its areas (Open 6 s, the strip 4 s), then drops on the strip - from Explorer and from the side bar, the side bar at the left and the right", DS15);
             await Case("DM01 the window's top edge is drawn in the app's theme, and a dialog's smoke covers it too: the top row matches the row under it, light and dark", DM01);
             await Case("TH02 View > Theme > Reload themes finds a new theme file and a renamed one; the window draws in the custom theme's base whatever the built-in setting says", TH02);
             await Case("WP01 a web page pasted: headings with #, code fenced with its language and without line numbers, Google Docs bold and italic, late-loaded and relative pictures by their real addresses; with Insert web image copying, its pictures are copied beside the document and their addresses replaced", WP01);
@@ -531,7 +532,7 @@ internal static partial class Program
             // Pictures in several languages take their time; RD02 opens six windows in two themes and measures each menu
             // (about 110 s on its own, so a busy machine took it past two minutes); any other case that runs past two minutes
             // is stuck.
-            var limit = name.StartsWith("SHOT") || name.StartsWith("PR32") ? 900 : name.StartsWith("RD02") ? 300 : name.StartsWith("HJ01") ? 600 : name.StartsWith("HJ02") ? 360 : name.StartsWith("JT02") ? 1800 : name.StartsWith("JT03") ? 1200 : name.StartsWith("JT04") ? 900 : name.StartsWith("LT01") ? 300 : name.StartsWith("SV01") || name.StartsWith("SC01") ? 600 : name.StartsWith("SR03") ? 300 : name.StartsWith("MM01") ? 600 : name.StartsWith("DS") ? 480 : 120;
+            var limit = name.StartsWith("SHOT") || name.StartsWith("PR32") ? 900 : name.StartsWith("RD02") ? 300 : name.StartsWith("HJ01") ? 600 : name.StartsWith("HJ02") ? 360 : name.StartsWith("JT02") ? 1800 : name.StartsWith("JT03") ? 1200 : name.StartsWith("JT04") ? 900 : name.StartsWith("LT01") ? 300 : name.StartsWith("SV01") || name.StartsWith("SC01") ? 600 : name.StartsWith("SR03") ? 300 : name.StartsWith("MM01") ? 600 : name.StartsWith("DS15") ? 600 : name.StartsWith("DS") ? 480 : 120;
             if (await Task.WhenAny(run, Task.Delay(TimeSpan.FromSeconds(limit))) != run) throw new CaseFailed($"the case did not finish within {limit} s");
             await run;
             QueuedWorkThatThrew(notes);

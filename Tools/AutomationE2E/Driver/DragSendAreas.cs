@@ -372,4 +372,68 @@ internal static partial class Program
             try { await CloseDropped(); } catch { }
         }
     });
+
+    // ------------------------------------------------------------------------------------------------- DS15
+
+    /// <summary>
+    /// DS15 (rows 45-48, a reader's report on 1.4.5.20: "after a drag enters the editing area, even held still, Open or Send
+    /// goes away"): a drag held still over the editing area keeps its areas for as long as it is held - from Explorer
+    /// and from the side bar, the side bar at the left and at the right. Held 6 s over Open, then 4 s over the strip,
+    /// what shows is read every half second; dropped on the strip after that, the card comes.
+    /// </summary>
+    private static Task DS15(List<string> notes) => OnStaging("DS15", notes, new string?[] { "DS15 phone" }, async (c, windowId, window, heading, phones, set) =>
+    {
+        SetProcessDpiAwarenessContext(new IntPtr(-4));
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var (folder, files) = DsDocs("DS15", run, 4);
+        try
+        {
+            foreach (var right in new[] { false, true })
+            {
+                await c.Call("test.settings.set", new { windowId, name = "SidePaneOnRight", value = right });
+                await ShowTree(c, windowId, window, folder);
+                await Task.Delay(1000);
+                var side = right ? "right" : "left";
+                var area = (JArray)(await DropTrace(c, windowId))["area"]!;
+                var main = (x: ((int)area[0] + (int)area[2]) / 2, y: ((int)area[1] + (int)area[3]) / 2 - 40);
+                var strip = await StripAt(c, windowId);
+                foreach (var source in new[] { "Explorer", "side bar" })
+                {
+                    var samples = new List<string>();
+                    async Task Hold(int p)
+                    {
+                        // Over Open for 6 s, then over the strip for 4 s: read every half second, nothing moved.
+                        var (count, want) = p == 0 ? (12, "open[Open|lit]") : (8, "|lit]");
+                        for (var i = 0; i < count; i++)
+                        {
+                            await Task.Delay(500);
+                            var now = DropLabels(window);
+                            samples.Add($"{(p == 0 ? "open" : "strip")}+{(i + 1) * 500}ms {now}");
+                            if (i == count / 2) notes.Add($"shot, {source}, side bar {side}, held over {(p == 0 ? "Open" : "the strip")}: " + Screenshot($"DS15-{side}-{(source == "Explorer" ? "explorer" : "sidebar")}-{p}"));
+                        }
+                    }
+                    var runs = await BatchRuns(c, windowId);
+                    await ClearDropTrace(c, windowId);
+                    if (source == "Explorer") await DragFiles(new[] { files[0] }, new[] { main, strip }, Hold);
+                    else await DragAlong(window, CenterOf(await DsTreeRow(window, $"ds15-{run}-2")), new[] { main, strip }, 25, 20, Hold);
+                    var events = DropEvents(await DropTrace(c, windowId));
+                    notes.Add($"{source}, side bar {side}: {Whats(events)}; held: " + string.Join("; ", samples.Where((_, i) => i % 4 == 0 || i == samples.Count - 1)));
+                    var openGone = samples.Where(x => x.StartsWith("open+") && !x.Contains("open[Open|lit]")).ToList();
+                    var stripGone = samples.Where(x => x.StartsWith("strip+") && !x.EndsWith("|lit]")).ToList();
+                    Check(openGone.Count == 0, $"{source}, side bar {side}: held still over the editing area, Open stays lit the whole 6 s: " + string.Join("; ", openGone.Take(3)));
+                    Check(stripGone.Count == 0, $"{source}, side bar {side}: held still over the strip, it stays lit the whole 4 s: " + string.Join("; ", stripGone.Take(3)));
+                    Check(events.Count(e => e.What == "hide") == 1 && events[^1].What is "hide" or "disarmed", $"{source}, side bar {side}: put away once, at the drop: " + Whats(events));
+                    var card = await BatchCard(c, windowId, "ready");
+                    Check(((JArray)card["rows"]!).Count == 1, $"{source}, side bar {side}: dropped on the strip after the hold, the card comes");
+                    await PressDialogButton(c, windowId, DialogButton.Close);
+                    await CheckAreasGone(c, windowId, window, $"the {source} drag");
+                    Check(await BatchRuns(c, windowId) == runs, "nothing sent");
+                }
+            }
+        }
+        finally
+        {
+            try { await c.Call("test.settings.set", new { windowId, name = "SidePaneOnRight", value = false }); } catch { }
+        }
+    });
 }
