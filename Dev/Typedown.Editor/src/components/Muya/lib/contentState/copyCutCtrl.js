@@ -113,8 +113,13 @@ const copyCutCtrl = ContentState => {
       .${CLASS_OR_ID.AG_COPY_REMOVE},
       .${CLASS_OR_ID.AG_LANGUAGE_INPUT},
       .${CLASS_OR_ID.AG_HTML_TAG} br,
+      .${CLASS_OR_ID.AG_HTML_TAG} + br,
+      .ag-block-fold,
       .${CLASS_OR_ID.AG_FRONT_ICON}`
     )
+    // (.ag-html-tag + br: the line break drawn after a <br>'s source, which is copied itself - with both, a <br> came
+    // out twice, "<br>  <br>" in a table's cell. .ag-block-fold: a long table's or code block's fold button, whose
+    // arrow was copied as a line of the text.)
 
     for (const e of removedElements) {
       e.remove()
