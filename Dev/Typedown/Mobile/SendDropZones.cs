@@ -344,6 +344,9 @@ namespace Typedown.Mobile
         private void Watch()
         {
             buttonUp = 0;
+            // Only Esc held down from here on counts (the key's state, not "pressed since it was last asked": an Esc
+            // pressed minutes before put the areas of the next drag away at once, DS04 after DS03).
+            GetAsyncKeyState(0x1B);
             watching ??= window.DispatcherQueue.CreateTimer();
             watching.IsRepeating = true;
             watching.Interval = TimeSpan.FromMilliseconds(50);
@@ -359,7 +362,7 @@ namespace Typedown.Mobile
                 if (!active && sideBar == null) { timer.Stop(); return; }
                 // Esc gives a drag up. A side bar's drag given up says so only once the button is let go (no leave, and its
                 // end comes then): the areas stayed lit under a drag that was over (DS13). Put away at the key.
-                if (sideBar != null && GetAsyncKeyState(0x1B) != 0)
+                if (sideBar != null && (GetAsyncKeyState(0x1B) & 0x8000) != 0)
                 {
                     if (shown || overlay.IsHitTestVisible) { Log.Debug("drop areas: Esc during the side bar's drag: put away"); Finish("Esc"); }
                     return;
