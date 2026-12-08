@@ -346,7 +346,7 @@ namespace Typedown.Mobile
             buttonUp = 0;
             watching ??= window.DispatcherQueue.CreateTimer();
             watching.IsRepeating = true;
-            watching.Interval = TimeSpan.FromMilliseconds(300);
+            watching.Interval = TimeSpan.FromMilliseconds(100);
             watching.Tick -= OnWatch;
             watching.Tick += OnWatch;
             watching.Start();
@@ -357,9 +357,16 @@ namespace Typedown.Mobile
             try
             {
                 if (!active && sideBar == null) { timer.Stop(); return; }
+                // Esc gives a drag up. A side bar's drag given up says so only once the button is let go (no leave, and its
+                // end comes then): the areas stayed lit under a drag that was over (DS13). Put away at the key.
+                if (sideBar != null && GetAsyncKeyState(0x1B) != 0)
+                {
+                    if (shown || overlay.IsHitTestVisible) { Log.Debug("drop areas: Esc during the side bar's drag: put away"); Finish("Esc"); }
+                    return;
+                }
                 var down = (GetAsyncKeyState(0x01) & 0x8000) != 0 || (GetAsyncKeyState(0x02) & 0x8000) != 0;
                 buttonUp = down ? 0 : buttonUp + 1;
-                if (buttonUp < 3) return;
+                if (buttonUp < 9) return;
                 // A side bar's drag says its own end (DropCompleted) a moment after the button is up: only what is still
                 // here after that is put away.
                 Log.Debug("drop areas: the mouse buttons are up and the drag's end was not said: put away");

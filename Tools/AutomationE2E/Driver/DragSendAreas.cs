@@ -159,7 +159,7 @@ internal static partial class Program
         {
             atEsc = DropLabels(window);
             Chord("Esc");
-            await Task.Delay(500);
+            await Task.Delay(700);
             atEsc += " -> " + DropLabels(window);
             notes.Add("shot, after Esc with the button still held: " + Screenshot("DS13-esc"));
         });
@@ -169,6 +169,7 @@ internal static partial class Program
         Check(Whats(events) == "armed,show,open,hide,disarmed", "shown, then put away: " + Whats(events));
         await CheckAreasGone(c, windowId, window, "Esc");
         await Task.Delay(800);
+        notes.Add("after Esc and the button let go: " + ((await Docs()).Count == tabs ? "no tab opened" : "a tab opened"));
         Check((string?)((await Batch(c, windowId))["card"] as JObject)?["mode"] == "closed" && (await Docs()).Count == tabs, "a drag given up sends nothing and opens nothing");
 
         // Out of the window and back, then dropped on Open: the file opens.
@@ -292,8 +293,12 @@ internal static partial class Program
             await ClearDropTrace(c, windowId);
             seen.Clear();
             var bounds = "";
-            await DragFiles(new[] { files[2] }, new[] { tree, main, strip }, async p =>
+            // (To the side bar by way of the title bar: straight from the drag's start at the screen's corner the pointer
+            // would cross the editing area, and the areas show there - rightly.)
+            await DragFiles(new[] { files[2] }, new[] { (tree.x, Math.Max(2, (int)area[1] - 70)), tree, main, strip }, async at =>
             {
+                var p = at - 1;
+                if (p < 0) return;
                 seen[p] = DropLabels(window);
                 notes.Add($"shot, side bar on the right, point {p}: " + Screenshot($"DS14-right-{p}"));
                 if (p == 2 && FindIn(window, "SendDropStripLabel") is { } label) { var r = label.Current.BoundingRectangle; bounds = $"{(int)r.Left},{(int)r.Right}"; }
