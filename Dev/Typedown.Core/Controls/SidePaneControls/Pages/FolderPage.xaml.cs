@@ -1056,12 +1056,22 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         // deferred by the system double-click interval so a double click can cancel it (otherwise the first click
         // has already replaced the current document and the double click has nothing left to do).
         private System.Threading.CancellationTokenSource pendingSingleClickOpen;
+        // A row is being dragged (from its DragStarting to its DropCompleted): a release then is not a click.
+        private bool dragging;
 
         private async void OnTreeViewItemPointerReleased(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
         {
             try
             {
                 var kind = e.GetCurrentPoint(sender as UIElement).Properties.PointerUpdateKind;
+                if (dragging)
+                {
+                    // The one release a drag's start brings; a later one is a click again, whether or not the drag's end
+                    // was heard.
+                    pendingSingleClickOpen?.Cancel();
+                    dragging = false;
+                    return;
+                }
                 if (kind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonReleased)
                 {
                     // Ctrl or Shift and a click on a file chooses it with others (nothing opens); a plain click ends the choice.
@@ -1142,13 +1152,19 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     return;
                 var item = page.GetExplorerItemFromTreeViewItem(sender);
                 if (item == null) return;
+                // A drag is not a click: the open a press and release would make (after the double-click time) is called
+                // off, and the release the drag's start brings does not make one. It opened the dragged file a moment into
+                // the drag, which rebuilt the tree under it - the drag died before it reached a folder, and the side bar
+                // flickered.
+                page.pendingSingleClickOpen?.Cancel();
+                page.dragging = true;
                 // One of several chosen files dragged: all of them go. What the drag carries is noted for the window's own
                 // drop areas (EditionHooks.SideBarDrag) until the drag ends, however it ends.
                 var all = item.IsMarked ? page.MarkedFiles() : Array.Empty<string>();
                 EditionHooks.SetSideBarDrag(all.Count >= 2 ? all : new[] { item.FullPath }, treeViewItem);
                 Log.Debug($"side bar: a drag of {Math.Max(1, all.Count)} item(s) starts");
                 global::Windows.Foundation.TypedEventHandler<UIElement, DropCompletedEventArgs> ended = null;
-                ended = (_, _) => { treeViewItem.DropCompleted -= ended; EditionHooks.SetSideBarDrag(null, null); };
+                ended = (_, _) => { treeViewItem.DropCompleted -= ended; page.dragging = false; EditionHooks.SetSideBarDrag(null, null); };
                 treeViewItem.DropCompleted += ended;
                 // The drag's data is put in once the files are found (an await): the drag is held for it (a deferral) - set
                 // after the handler had returned, the drag went without it and a folder of the tree refused it (no move).
