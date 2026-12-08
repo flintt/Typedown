@@ -53,11 +53,16 @@ internal static partial class Program
         return JObject.Parse(said);
     }
 
-    /// <summary>A point on the window's "Send to phone" strip (along its bottom edge), in screen pixels.</summary>
-    private static (int x, int y) StripPoint(IntPtr window)
+    /// <summary>What the drop areas showed since the record was cleared (phone.dropTrace), with the editing area's place
+    /// on screen ("area": left, top, right, bottom), the strip's height and the colours.</summary>
+    private static async Task<JObject> DropTrace(Client c, string windowId) => JObject.Parse(await EditionGet(c, windowId, "phone.dropTrace"));
+
+    /// <summary>A point on the "Send to phone" strip: along the bottom edge of the editing area, in screen pixels.</summary>
+    private static async Task<(int x, int y)> StripAt(Client c, string windowId)
     {
-        GetWindowRect(window, out var r);
-        return ((r.Left + r.Right) / 2, r.Bottom - 44);
+        var trace = await DropTrace(c, windowId);
+        var area = trace["area"] as JArray ?? throw new CaseFailed("the window has no editing area: " + trace.ToString(Formatting.None));
+        return (((int)area[0] + (int)area[2]) / 2, (int)area[3] - (int)trace["strip"]! / 2);
     }
 
     private static async Task<(int x, int y)> EditorPoint(Client c, string windowId)
@@ -149,7 +154,7 @@ internal static partial class Program
 
         // Onto the main area, by way of the strip: each area lit under the pointer, both gone after; the file opens.
         var main = await EditorPoint(c, windowId);
-        var strip = StripPoint(window);
+        var strip = await StripAt(c, windowId);
         var seen = new List<string>();
         await DragFiles(new[] { files[0] }, new[] { strip, main }, async p =>
         {
@@ -225,7 +230,7 @@ internal static partial class Program
 
         var runs = await BatchRuns(c, windowId);
         await set("phone.fault", "slow:1800");
-        await DragFiles(files.ToArray(), StripPoint(window));
+        await DragFiles(files.ToArray(), await StripAt(c, windowId));
         var card = await BatchCard(c, windowId, "ready");
         Check(((JArray)card["rows"]!).Count == 3 && (int)card["send"]! == 3, "the card lists the three documents: " + card.ToString(Formatting.None));
         await ClickBatchSend(window);
@@ -268,7 +273,7 @@ internal static partial class Program
 
         // The same file again: the same document, the next version, the old object gone.
         runs = await BatchRuns(c, windowId);
-        await DragFiles(new[] { files[0] }, StripPoint(window));
+        await DragFiles(new[] { files[0] }, await StripAt(c, windowId));
         await BatchCard(c, windowId, "ready");
         await ClickBatchSend(window);
         var again = await BatchRun(c, windowId, runs);
@@ -295,7 +300,7 @@ internal static partial class Program
         File.WriteAllBytes(png, Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAABAAAAAICAIAAAB/FOjAAAAAE0lEQVR4nGPQqDhBEmIY1UALDQCJj7QBup2ubwAAAABJRU5ErkJggg=="));
         var pdf = Path.Combine(folder, "other.pdf");
         File.WriteAllText(pdf, "%PDF-1.4 not really");
-        var strip = StripPoint(window);
+        var strip = await StripAt(c, windowId);
         var runs = await BatchRuns(c, windowId);
 
         // Mixed, with a duplicate.
@@ -376,7 +381,7 @@ internal static partial class Program
 
         var row = await DsTreeRow(window, $"ds04-{run}-1");
         var during = "";
-        await Drag(window, CenterOf(row), StripPoint(window), 25, async () => { await Task.Delay(500); during = DropLabel(window, "SendDropStripLabel"); });
+        await Drag(window, CenterOf(row), await StripAt(c, windowId), 25, async () => { await Task.Delay(500); during = DropLabel(window, "SendDropStripLabel"); });
         notes.Add("during the drag from the tree: " + during);
         Check(during.EndsWith("|lit"), "the strip shows, lit, while a row of the tree is dragged over it: " + during);
         var card = await BatchCard(c, windowId, "ready");
@@ -397,7 +402,7 @@ internal static partial class Program
         Check(marks[0] != "marked" && marks.Skip(1).All(m => m == "marked"), "Ctrl and a click marks the three rows: " + string.Join(",", marks));
         Check((await Docs()).Count == tabs && !(await Docs()).Any(d => ((string?)d["path"] ?? "").Contains($"ds04-{run}-3")), "choosing rows opens nothing");
         runs = await BatchRuns(c, windowId);
-        await Drag(window, CenterOf(await DsTreeRow(window, $"ds04-{run}-3")), StripPoint(window), 25, async () => await Task.Delay(500));
+        await Drag(window, CenterOf(await DsTreeRow(window, $"ds04-{run}-3")), await StripAt(c, windowId), 25, async () => await Task.Delay(500));
         card = await BatchCard(c, windowId, "ready");
         var listed = ((JArray)card["rows"]!).Select(r => Path.GetFileName((string?)r["path"] ?? "")).ToList();
         Check(listed.SequenceEqual(new[] { 2, 3, 4 }.Select(i => $"ds04-{run}-{i}.md")), "dragging one of the chosen rows offers all three: " + string.Join(", ", listed));
@@ -484,7 +489,7 @@ internal static partial class Program
         var runs = await BatchRuns(c, windowId);
         try
         {
-            await DragFiles(new[] { files[0] }, StripPoint(window));
+            await DragFiles(new[] { files[0] }, await StripAt(c, windowId));
             var card = await BatchCard(c, windowId, "nophone");
             var said = FindIn(window, "PhoneBatchNoPhone")?.Current.Name ?? "";
             notes.Add("no phone: " + said + " / button: " + FindIn(window, "PhoneBatchSend")?.Current.Name);
@@ -509,7 +514,7 @@ internal static partial class Program
             Check(BatchNotice(window) == "" && FindIn(window, "PhoneBatchStatus") is not { Current.IsOffscreen: false }, "no notice and no progress after a cancel");
             Check((await VisibleTo(c, windowId, phone)).Count == 0, "nothing on the relay");
             // Sent now, it is the document's first version.
-            await DragFiles(new[] { files[0] }, StripPoint(window));
+            await DragFiles(new[] { files[0] }, await StripAt(c, windowId));
             await BatchCard(c, windowId, "ready");
             await ClickBatchSend(window);
             var done = await BatchRun(c, windowId, runs);
@@ -519,7 +524,7 @@ internal static partial class Program
             await c.Call("test.settings.set", new { windowId, name = "SendToPhone", value = false });
             var during = "x";
             var main = await EditorPoint(c, windowId);
-            await DragFiles(new[] { files[1] }, new[] { StripPoint(window), main }, async p => { if (p == 0) { await Task.Delay(300); during = DropLabel(window, "SendDropStripLabel") + DropLabel(window, "SendDropOpenLabel"); } });
+            await DragFiles(new[] { files[1] }, new[] { await StripAt(c, windowId), main }, async p => { if (p == 0) { await Task.Delay(300); during = DropLabel(window, "SendDropStripLabel") + DropLabel(window, "SendDropOpenLabel"); } });
             Check(during == "", "with Send to phone off no drop area shows: " + during);
             Check(await Eventually(async () => (await Docs()).Any(d => string.Equals((string?)d["path"], files[1], StringComparison.OrdinalIgnoreCase)), 8000), "and the file opens as before");
             await ShowTree(c, windowId, window, folder);
@@ -590,7 +595,7 @@ internal static partial class Program
             await TypeInto(shownId, $" unsaved in front {run}");
             Check(!Disk(shownFile).Contains("unsaved in front") && !Disk(backFile).Contains("unsaved in the back"), "the typed words are not on the disk");
             var runs = await BatchRuns(c, windowId);
-            await DragFiles(new[] { shownFile, backFile, richFile }, StripPoint(window));
+            await DragFiles(new[] { shownFile, backFile, richFile }, await StripAt(c, windowId));
             var card = await BatchCard(c, windowId, "ready");
             notes.Add("card: " + card.ToString(Formatting.None));
             notes.Add("shot, the card: " + Screenshot("DS07-1-card"));
@@ -694,7 +699,7 @@ internal static partial class Program
             await set("phone.limits", Limits(20));
             await set("phone.usage", "{\"today\":17,\"stored\":0}");
             var runs = await BatchRuns(c, windowId);
-            await DragFiles(new[] { big, pictured }.Concat(small).ToArray(), StripPoint(window));
+            await DragFiles(new[] { big, pictured }.Concat(small).ToArray(), await StripAt(c, windowId));
             var card = await BatchCard(c, windowId, "ready", 120000);
             notes.Add("card: " + card.ToString(Formatting.None));
             notes.Add("shot, the allowance: " + Screenshot("DS08-1-allowance"));
@@ -784,7 +789,7 @@ internal static partial class Program
             async Task<List<string>> Received(string device) => ((JArray)(await Standin("receive", new { device }))["received"]!).Select(r => (string?)r["title"] ?? "").ToList();
 
             var runs = await BatchRuns(c, windowId);
-            await DragFiles(files.ToArray(), StripPoint(window));
+            await DragFiles(files.ToArray(), await StripAt(c, windowId));
             var card = await BatchCard(c, windowId, "ready");
             notes.Add("card: " + card.ToString(Formatting.None));
             notes.Add("shot, own storage: " + Screenshot("DS09-1-card"));
@@ -801,7 +806,7 @@ internal static partial class Program
 
             // Again, to the first phone only.
             runs = await BatchRuns(c, windowId);
-            await DragFiles(new[] { files[0] }, StripPoint(window));
+            await DragFiles(new[] { files[0] }, await StripAt(c, windowId));
             await BatchCard(c, windowId, "ready");
             await Click(window, await WaitFor(window, "PhoneBatchPhone-" + two, 5000));
             await ClickBatchSend(window);
@@ -955,7 +960,7 @@ internal static partial class Program
         try
         {
             var runs = await BatchRuns(c, windowId);
-            await DragFiles(files.Take(3).ToArray(), StripPoint(window));
+            await DragFiles(files.Take(3).ToArray(), await StripAt(c, windowId));
             var card = await BatchCard(c, windowId, "ready");
             Check((int)card["send"]! == 3, "three ready on the card");
             File.Delete(files[1]);
@@ -987,11 +992,11 @@ internal static partial class Program
             // A second drop while the queue runs.
             runs = await BatchRuns(c, windowId);
             await set("phone.fault", "slow:6000");
-            await DragFiles(new[] { files[0], files[3] }, StripPoint(window));
+            await DragFiles(new[] { files[0], files[3] }, await StripAt(c, windowId));
             await BatchCard(c, windowId, "ready");
             await ClickBatchSend(window);
             Check(await Eventually(async () => (bool)(await Batch(c, windowId))["running"]!, 10000, 100), "the queue runs");
-            await DragFiles(new[] { files[4], files[5] }, StripPoint(window));
+            await DragFiles(new[] { files[4], files[5] }, await StripAt(c, windowId));
             await BatchCard(c, windowId, "ready");
             await ClickBatchSend(window);
             var total = 0;
@@ -1056,7 +1061,7 @@ internal static partial class Program
                 if (!string.IsNullOrEmpty((string?)d["path"])) try { await c.Call("document.save", new { documentId = (string)d["documentId"]! }); } catch { }
             await Set("phone.fault", "slow:5000");
             var runs = await BatchRuns(c, windowId);
-            await DragFiles(files.ToArray(), StripPoint(window));
+            await DragFiles(files.ToArray(), await StripAt(c, windowId));
             await BatchCard(c, windowId, "ready");
             await ClickBatchSend(window);
             Check(await Eventually(async () => (bool)(await Batch(c, windowId))["running"]!, 10000, 100), "the queue runs");
