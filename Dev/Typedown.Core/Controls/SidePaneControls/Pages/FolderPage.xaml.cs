@@ -1185,7 +1185,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             }
         }
 
-        private ExplorerItem lastRefusedOver;
+        private ExplorerItem lastRefusedOver, lastTakenOver;
 
         internal static void OnItemDragOver(object sender, DragEventArgs e)
         {
@@ -1198,6 +1198,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     target.Type == ExplorerItem.ExplorerItemType.Folder)
                 {
                     e.AcceptedOperation = DataPackageOperation.Move;
+                    if (page.lastTakenOver != target) { page.lastTakenOver = target; Log.Debug($"side bar: a drag over folder '{target.Name}': a move"); }
                 }
                 else if (target?.Type == ExplorerItem.ExplorerItemType.Folder && page.lastRefusedOver != target)
                 {
@@ -1224,6 +1225,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 {
                     var items = await e.DataView.GetStorageItemsAsync();
                     e.AcceptedOperation = DataPackageOperation.Move;
+                    Log.Debug($"side bar: {items.Count} item(s) dropped on folder '{target.Name}': moved there");
                     var collection = new StringCollection();
                     items.ToList().ForEach(x => collection.Add(x.Path));
                     page.FileOperation.Move(collection, target.FullPath);
