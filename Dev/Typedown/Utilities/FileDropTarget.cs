@@ -105,6 +105,11 @@ namespace Typedown.Utilities
             // taken here.
             if (EditionHooks.SideBarDrag != null)
             {
+                // (What it carries here, in the log: with its files as CF_HDROP this target once took it for a drag from
+                // Explorer and showed its own areas beside XAML's.)
+                var carried = 0;
+                try { carried = GetDroppedFiles(dataObject).Count; } catch (Exception ex) { Log.Debug($"FileDropTarget: a side bar's drag, CF_HDROP not read: {ex.Message}"); }
+                Log.Debug($"FileDropTarget: a side bar's drag enters a drop target of the window with {carried} file(s) as CF_HDROP: left to XAML");
                 pendingFiles = null;
                 offered = null;
                 return EnterInner(dataObject, keyState, point, ref effect);
