@@ -502,7 +502,20 @@ namespace Typedown.Windows
             // itself and did nothing with it. The OLE drop targets of the window and its children are wrapped once they
             // are registered, a moment after the content loads (again later, for one registered late).
             _ = DispatcherQueue.RunIdleAsync(_ => Utilities.FileDropTarget.Install(this));
+            // A web view made later (a slow start, its browser ended and made again, a print preview) has child windows
+            // with the browser's own drop target, which took a drag from Explorer itself: the areas for it went as the
+            // pointer came over the page (a reader on 1.4.5.20). Wrapped too, once they are there.
+            Utilities.WebViewController.Made -= OnWebViewMade;
+            Utilities.WebViewController.Made += OnWebViewMade;
             _ = Task.Delay(2000).ContinueWith(_ => DispatcherQueue.TryEnqueueSafe(() => Utilities.FileDropTarget.Install(this)));
+        }
+
+        private void OnWebViewMade(Utilities.WebViewController made)
+        {
+            if (IsGoingAway) { Utilities.WebViewController.Made -= OnWebViewMade; return; }
+            // The browser makes its child windows a moment after the core: looked for at once and twice more.
+            foreach (var after in new[] { 0, 500, 2000 })
+                _ = Task.Delay(after).ContinueWith(_ => DispatcherQueue.TryEnqueueSafe(() => Utilities.FileDropTarget.Install(this)));
         }
 
         private void OnAppWindowChanged(AppWindow sender, AppWindowChangedEventArgs args)

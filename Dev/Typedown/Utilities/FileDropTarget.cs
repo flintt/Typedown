@@ -100,6 +100,9 @@ namespace Typedown.Utilities
         public int DragEnter(System.Runtime.InteropServices.ComTypes.IDataObject dataObject, uint keyState, POINTL point, ref uint effect)
         {
             innerEntered = false;
+            // Any child window made since the last look (a web view's) wrapped now, before the pointer gets to it: a drag
+            // looks for its target again at every move.
+            _ = window.DispatcherQueue.TryEnqueue(() => Install(window));
             // A drag that started in this app's side bar is XAML's own, wherever it goes in the window: the tree (a move
             // into a folder), the editing area (the drop areas there are a XAML drop target for it). Nothing of it is
             // taken here.
