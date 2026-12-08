@@ -230,17 +230,21 @@ namespace Typedown.Mobile
             if (testUsage != null) return testUsage;
 #endif
             var (day, count) = CountedToday();
+            // Ten seconds at most: the card waits for this, and a relay that is slow to answer kept it at "Checking…" for
+            // more than a minute and a half (DS14, job 1085). Not known then: the PC's own count, and the send says the rest.
+            using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            limit.CancelAfter(TimeSpan.FromSeconds(10));
             try
             {
-                var objects = await new RelayClient(http, new Uri(inbox.Url)).Objects(inbox.Id, inbox.Token, ct);
+                var objects = await new RelayClient(http, new Uri(inbox.Url)).Objects(inbox.Id, inbox.Token, limit.Token);
                 var sizes = new Dictionary<string, long>();
                 foreach (var o in objects)
                     if (Str(o["id"]) is { } id) sizes[id] = Number(o["size"]) ?? 0;
                 return new RelayUsage(SendBatch.UploadsToday(day, count, objects.Select(o => Str(o["created"])), DateTimeOffset.UtcNow), sizes.Values.Sum(), sizes, true);
             }
-            catch (Exception ex) when (ex is not OperationCanceledException)
+            catch (Exception ex) when (!ct.IsCancellationRequested)
             {
-                // Not now (offline, the relay busy): the PC's own count, and the send itself says what the relay says.
+                // Not now (offline, the relay busy or slow): the PC's own count, and the send itself says what the relay says.
                 Log.Debug($"phone reading: the relay's objects not listed for the allowance: {ex.GetType().Name}: {ex.Message}");
                 return new RelayUsage(SendBatch.UploadsToday(day, count, Array.Empty<string>(), DateTimeOffset.UtcNow), 0, new Dictionary<string, long>(), false);
             }
