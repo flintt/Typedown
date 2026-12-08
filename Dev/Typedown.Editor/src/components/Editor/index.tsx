@@ -22,7 +22,8 @@ import { diagramsToPictures } from "services/diagramPicture";
 import { markStartup, sendStartupMarks } from "services/startupMarks";
 import { markedForExport, markRendered } from "services/reviewExport";
 import { connectMarksHost, loadMarks, marksCommand, StoredMark, syncMarks } from "services/marks";
-import { command as reviewCommand, revisionsForExport, connectReviewHost, installReviewActions, noteChangeMoved, noteChangeSource, refresh as refreshReview, reportNow as reportReview, ReviewPayload, setReview } from "services/reviewSession";
+import { command as reviewCommand, revisionsForExport, connectReviewHost, installReviewActions, noteChangeMoved, noteChangeSource, presentNow as presentReviewOriginal, refresh as refreshReview, registerOriginalPresenter, reportNow as reportReview, ReviewPayload, reviewLabels, setReview } from "services/reviewSession";
+import { showOriginal } from "services/reviewOriginal";
 
 /** The style element with this id, appended to the head on first use. */
 const styleElement = (id: string) => {
@@ -741,6 +742,23 @@ const Editor: React.FC = () => {
         })
     }, [setContentFromHost]);
 
+    // Review mode's original view (services/reviewOriginal.ts): the baseline over the editor, and the editor held
+    // read-only under it - what is pending of the typing sent first. Drawn again when the editor's mode changes (source
+    // mode shows the original's Markdown).
+    const [originalHeld, setOriginalHeld] = useState(false)
+    useEffect(() => registerOriginalPresenter(baseline => {
+        const held = baseline !== null
+        if (held) flushRef.current?.({ ifPending: true })
+        setOriginalHeld(held)
+        const o = optionsRef.current
+        void showOriginal(baseline, {
+            source: !!(o?.sourceCode || o?.plainTextShown),
+            banner: reviewLabels().original || 'Original: the text before the revisions (read-only)',
+            options: o ?? undefined,
+        })
+    }), []);
+    useEffect(() => { presentReviewOriginal(true) }, [options?.sourceCode, options?.plainTextShown]);
+
     useEffect(() => transport.addListener<{ open: number }>('SearchOpenChange', ({ open }) => {
         setSearchOpen(open)
     }), []);
@@ -769,6 +787,11 @@ const Editor: React.FC = () => {
         const timer = setTimeout(() => { modeHeldOverRef.current = true; setModeHeldOver(t => t + 1) }, 500)
         return () => clearTimeout(timer)
     }, [modeHeld])
+
+    // The original view shown: the editor read-only under it (as reading mode: no caret, no edits from the keys, the
+    // menus or the host's commands).
+    const heldOptions = React.useMemo(() => shownOptions && originalHeld && !shownOptions.readOnly ? { ...shownOptions, readOnly: true } : shownOptions, [shownOptions, originalHeld])
+    shownOptions = heldOptions
 
     if (!shownOptions) {
         return <></>

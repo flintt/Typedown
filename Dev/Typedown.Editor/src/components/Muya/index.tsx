@@ -83,7 +83,7 @@ import { previewOf } from 'services/findPreview'
 import { applyHideDone, isDoneBlock, setHideDone, setHideDoneLoad } from 'services/hideDone'
 import { visualCaretTop } from 'services/caretTop'
 import { markStartup } from 'services/startupMarks'
-import { actOnRevision, registerReviewView, reviewActive, reviewAtTarget, reviewLabels, reviewReadingChanged } from 'services/reviewSession'
+import { actOnRevision, registerReviewView, reviewActive, reviewAtTarget, reviewHoldsText, reviewLabels, reviewReadingChanged } from 'services/reviewSession'
 import { ghostsOf, leafMarks, leafPointOf, LeafMap, mapLeaves, markdownOffsetOf } from 'services/reviewMap'
 import { ghostLayer, tagLayer } from 'services/reviewGhosts'
 import { leadLength, lineOf, lineOffset, registerMarksView } from 'services/marks'
@@ -1425,6 +1425,8 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
     }, [editor])
 
     useEffect(() => transport.addListener<{ value: string, opt: unknown }>('Replace', ({ value, opt }) => {
+        // Review mode's original view shown over the text: it is held, nothing replaced in it unseen.
+        if (reviewHoldsText()) return
         runPendingSearch()
         markEdited(shownRef)
         editor?.replace(value, opt)

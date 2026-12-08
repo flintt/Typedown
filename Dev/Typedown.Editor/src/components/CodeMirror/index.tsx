@@ -16,7 +16,7 @@ import { FENCE, isTableRow, lineMarksLength, previewOf } from 'services/findPrev
 import { MarkdownBlocksView } from './markdownBlocks';
 import { foldDataUris } from 'services/dataUriFold';
 import { keyBinding } from 'components/Muya/lib/utils/keyBinding';
-import { registerReviewView, reviewActive } from 'services/reviewSession';
+import { registerReviewView, reviewActive, reviewHoldsText } from 'services/reviewSession';
 import { leadLength, registerMarksView } from 'services/marks';
 import type { Revision } from 'services/review';
 require('codemirror/mode/markdown/markdown');
@@ -739,6 +739,8 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
     }), [editor, find, scrollToElementIfInvisible]);
 
     useEffect(() => transport.addListener<{ value: string, opt: any }>('Replace', (arg) => {
+        // Review mode's original view shown over the text: it is held, nothing replaced in it unseen.
+        if (reviewHoldsText()) return
         replace(arg)
         noteFindChange()
     }), [replace]);

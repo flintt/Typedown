@@ -212,7 +212,7 @@ namespace Typedown.Core.ViewModels
             EventCenter.GetObservable<EditorEventArgs>("CodeMirrorSelectionChange").Subscribe(x => OnCodeMirrorSelectionChange(x.Args));
             EventCenter.GetObservable<EditorEventArgs>("ReadingSelectionChange").Subscribe(x => OnReadingSelectionChange(x.Args));
             // A paste the page caught from the browser (its own would put the clipboard's HTML into the document as is).
-            EventCenter.GetObservable<EditorEventArgs>("PasteRequested").Subscribe(x => { if (!Settings.ReadOnly && !Settings.SourceCode) Paste(x.Args?["type"]?.ToString() ?? "normal"); });
+            EventCenter.GetObservable<EditorEventArgs>("PasteRequested").Subscribe(x => { if (!EditingHeld && !Settings.SourceCode) Paste(x.Args?["type"]?.ToString() ?? "normal"); });
             EventCenter.GetObservable<EditorEventArgs>("StateChange").Subscribe(x => OnStateChange(StateReport.Read(x)));
             // An undo or redo the page did not make itself (the browser's, CodeMirror's): the host's history makes it, as
             // the shortcut does (and not in reading mode).
@@ -273,8 +273,8 @@ namespace Typedown.Core.ViewModels
             // The reader's undo and redo (context menu, Edit menu, Ctrl+Z/Y) do nothing in reading mode, where the history's
             // undo replaced the text all the same. An automation client's document.undo still works there, as its
             // writes do.
-            UndoCommand.OnExecute.Subscribe(_ => { if (!Settings.ReadOnly) Undo(); });
-            RedoCommand.OnExecute.Subscribe(_ => { if (!Settings.ReadOnly) Redo(); });
+            UndoCommand.OnExecute.Subscribe(_ => { if (!EditingHeld) Undo(); });
+            RedoCommand.OnExecute.Subscribe(_ => { if (!EditingHeld) Redo(); });
             // The mode for an edition's activity (EditionHooks.Activity).
             foreach (var mode in new[] { nameof(Settings.ReadOnly), nameof(Settings.SourceCode), nameof(Settings.FocusMode), nameof(Settings.Typewriter) })
                 Settings.WhenPropertyChanged(mode).Subscribe(_ => EditionHooks.ReportActivity(ActivityKind.ModeChanged, AppViewModel));
@@ -454,6 +454,12 @@ namespace Typedown.Core.ViewModels
 
         /// <summary>Review mode's state for the document being loaded, as the edition has it (null: not in review).</summary>
         private object ReviewForLoad() => EditionHooks.ReviewFor(AppViewModel, FileViewModel.FilePath, ServiceProvider.GetService<TabsViewModel>()?.ActiveTab?.DocumentId);
+
+        /// <summary>
+        /// The reader's own edits held: reading mode, or the edition's hold (review mode's original view shows the text
+        /// before the revisions over the document: an undo or a paste would change a text not seen, EditionHooks.EditingHeld).
+        /// </summary>
+        public bool EditingHeld => Settings.ReadOnly || EditionHooks.IsEditingHeld(AppViewModel);
 
         /// <summary>Review mode's state for the document shown changed (turned on or off, shown, filtered): the page takes it.</summary>
         public void PostReview(object review) => MarkdownEditor?.PostMessage("ReviewSet", new { review, loadId = LoadId });

@@ -584,6 +584,27 @@ namespace Typedown.Core.Utilities
             }
         }
 
+        /// <summary>
+        /// Whether a window's document is shown but held from editing, apart from reading mode: the page shows another
+        /// text over it (review mode's original view, the text before its revisions) and the reader's own edits - the
+        /// keys, undo and redo, a paste - would go into a text not seen. The page holds itself read-only meanwhile; this
+        /// holds the host's own (EditorViewModel.EditingHeld). An automation client's edits still go in. Typedown sets none.
+        /// </summary>
+        public static Func<AppViewModel, bool> EditingHeld { get; set; }
+
+        internal static bool IsEditingHeld(AppViewModel window)
+        {
+            try
+            {
+                return window != null && EditingHeld?.Invoke(window) == true;
+            }
+            catch (Exception ex)
+            {
+                Log.WriteLocal("EditionEditingHeld", ex.ToString());
+                return false;
+            }
+        }
+
         /// <summary>Review mode's state for the document a window shows changed: its page takes it (null: no review).</summary>
         public static void PostReview(AppViewModel window, object review) => window?.EditorViewModel?.PostReview(review);
 
