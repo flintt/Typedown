@@ -436,4 +436,51 @@ internal static partial class Program
             try { await c.Call("test.settings.set", new { windowId, name = "SidePaneOnRight", value = false }); } catch { }
         }
     });
+
+    // ------------------------------------------------------------------------------------------------- DS16
+
+    /// <summary>
+    /// DS16 (row 49): the editor's web view made again after the window was up (its browser process ended: the app makes a
+    /// new one, as it does after a crash; on a slow start the first is made late the same way) - a drag from Explorer held
+    /// still over the editing area keeps its areas, dropped on the strip the card comes, dropped on Open the file opens.
+    /// A web view whose window was made after the window's drop targets were set took the drag itself: the areas showed
+    /// at the editing area's edge and went as the pointer came over the page (a reader on 1.4.5.20, from Explorer).
+    /// </summary>
+    private static Task DS16(List<string> notes) => OnStaging("DS16", notes, new string?[] { "DS16 phone" }, async (c, windowId, window, heading, phones, set) =>
+    {
+        SetProcessDpiAwarenessContext(new IntPtr(-4));
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var (_, files) = DsDocs("DS16", run, 2);
+        async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
+        var wrappedBefore = LogLines("FileDropTarget: hwnd=").Count;
+        try { await c.Call("test.webview.cdp", new { windowId, method = "Browser.crash" }); } catch (Exception ex) { notes.Add("Browser.crash: " + ex.Message.Split('\n')[0]); }
+        Check(await Eventually(() => Task.FromResult(LogLines("editor: new web view made, page loading").Count > 0 || LogLines("new web view after the browser exited").Count > 0), 30000, 500), "the browser ended and the app made a new web view");
+        await Task.Delay(4000);
+        notes.Add($"drop targets set before: {wrappedBefore} line(s), now: {LogLines("FileDropTarget: hwnd=").Count}");
+        var area = (JArray)(await DropTrace(c, windowId))["area"]!;
+        var main = (x: ((int)area[0] + (int)area[2]) / 2, y: ((int)area[1] + (int)area[3]) / 2 - 40);
+        var strip = await StripAt(c, windowId);
+        var samples = new List<string>();
+        await ClearDropTrace(c, windowId);
+        await DragFiles(new[] { files[0] }, new[] { main, strip }, async p =>
+        {
+            for (var i = 0; i < (p == 0 ? 8 : 6); i++)
+            {
+                await Task.Delay(500);
+                samples.Add($"{(p == 0 ? "open" : "strip")}+{(i + 1) * 500}ms {DropLabels(window)}");
+            }
+            notes.Add($"shot, the new web view, held over {(p == 0 ? "Open" : "the strip")}: " + Screenshot($"DS16-{p}"));
+        });
+        var events = DropEvents(await DropTrace(c, windowId));
+        notes.Add("after the new web view: " + Whats(events) + "; held: " + string.Join("; ", samples.Where((_, i) => i % 3 == 0)));
+        Check(samples.Where(x => x.StartsWith("open+")).All(x => x.Contains("open[Open|lit]")), "held over the new web view, Open shows and stays: " + string.Join("; ", samples.Where(x => x.StartsWith("open+")).Take(3)));
+        Check(samples.Where(x => x.StartsWith("strip+")).All(x => x.EndsWith("|lit]")), "held over the strip, it stays lit: " + string.Join("; ", samples.Where(x => x.StartsWith("strip+")).Take(3)));
+        var card = await BatchCard(c, windowId, "ready");
+        Check(((JArray)card["rows"]!).Count == 1, "dropped on the strip, the card comes");
+        await PressDialogButton(c, windowId, DialogButton.Close);
+        await DragFiles(new[] { files[1] }, new[] { main }, null);
+        Check(await Eventually(async () => (await Docs()).Any(d => string.Equals((string?)d["path"], files[1], StringComparison.OrdinalIgnoreCase)), 8000), "dropped on Open over the new web view, the file opens");
+        foreach (var d in (await Docs()).Where(d => ((string?)d["path"] ?? "").Contains($"ds16-{run}")))
+            try { await c.Call("document.close", new { documentId = (string)d["documentId"]! }); } catch { }
+    });
 }
