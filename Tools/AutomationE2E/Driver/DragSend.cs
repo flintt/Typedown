@@ -487,6 +487,8 @@ internal static partial class Program
         var (folder, files) = DsDocs("DS06", run, 3);
         async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
         var runs = await BatchRuns(c, windowId);
+        // The result's notice of a case before this one goes by itself (12 s): this case looks for none of its own.
+        await Eventually(() => Task.FromResult(BatchNotice(window) == ""), 20000, 500);
         try
         {
             await DragFiles(new[] { files[0] }, await StripAt(c, windowId));

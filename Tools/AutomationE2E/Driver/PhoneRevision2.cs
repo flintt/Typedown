@@ -49,8 +49,18 @@ internal static partial class Program
             await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 15000, 300);
             await Set("phone.consent", "given");
             await Set("phone.relay", stagingRelay);
-            await Set("phone.reset");
-            Check(await Result() == "reset", "a new test inbox on the staging relay");
+            // The relay lets one address open only so many inboxes a minute, and the test PCs share one address: refused
+            // for that (429), it is asked again after a while (jobs 1054, 1055: three cases ended here while two PCs ran).
+            var opened = "";
+            for (var attempt = 1; attempt <= 5; attempt++)
+            {
+                await Set("phone.reset");
+                opened = await Result();
+                if (opened == "reset" || !opened.Contains("429")) break;
+                notes.Add($"the staging relay refused a new inbox ({opened}); asked again in 40 s (attempt {attempt})");
+                await Task.Delay(40000);
+            }
+            Check(opened == "reset", "a new test inbox on the staging relay: " + opened);
             var inbox = JObject.Parse(await EditionGet(c, windowId, "phone.inbox"));
             Check(((string?)inbox["where"] ?? "").StartsWith(stagingRelay), "the inbox is on the staging relay: " + inbox);
             foreach (var name in phoneNames)
