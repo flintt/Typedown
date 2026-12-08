@@ -209,6 +209,8 @@ namespace Typedown.Mobile
             // The ids of the objects the relay lists to this PC (its own token), JSON, in phone.testPhone (DS12: after a
             // restart no test phone's token is left to look with).
             else if (name == "phone.objects") _ = TestRun(async () => { var inbox = await EnsureInboxAsync(); return new JsonArray((await new RelayClient(http, new Uri(inbox.Url)).Objects(inbox.Id, inbox.Token)).Select(o => (JsonNode)Str(o["id"])).ToArray()).ToJsonString(); });
+            // The record of what the drop areas showed forgotten (phone.dropTrace reads it; the DS cases' drags).
+            else if (name == "phone.dropTrace") SendDropZones.ClearTrace();
             // The queue of a batch stopped as the status bar's cancel stops it.
             else if (name == "phone.batchCancel") OnWindow(_ => CancelBatch());
             // The Phone reading dialog (or the storage dialog) closed as its Close button does: a dialog's button found by
@@ -244,6 +246,9 @@ namespace Typedown.Mobile
             name == "phone.relayRequests" ? RelayClient.Requests.ToString(System.Globalization.CultureInfo.InvariantCulture) :
             // The batch card as it shows now, the queue, the last run's results and how its documents were rendered, JSON (DS cases).
             name == "phone.batch" ? BatchForTests() :
+            // What the drop areas showed since the record was cleared - shown, hidden, which one lit, each with when and
+            // where the pointer was - with the editing area's place on screen and the colours they are drawn in, JSON.
+            name == "phone.dropTrace" ? (Typedown.Windows.MainWindow.AllWindows.FirstOrDefault(w => w.AppViewModel == window) is { } traced ? SendDropZones.For(traced).TraceJson() : "") :
             null;
 
         private static async Task TestRun(Func<Task<string>> action)

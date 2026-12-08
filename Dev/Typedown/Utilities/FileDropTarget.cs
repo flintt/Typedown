@@ -99,8 +99,17 @@ namespace Typedown.Utilities
 
         public int DragEnter(System.Runtime.InteropServices.ComTypes.IDataObject dataObject, uint keyState, POINTL point, ref uint effect)
         {
-            pendingFiles = GetSupportedFiles(dataObject);
             innerEntered = false;
+            // A drag that started in this app's side bar is XAML's own, wherever it goes in the window: the tree (a move
+            // into a folder), the editing area (the drop areas there are a XAML drop target for it). Nothing of it is
+            // taken here.
+            if (EditionHooks.SideBarDrag != null)
+            {
+                pendingFiles = null;
+                offered = null;
+                return EnterInner(dataObject, keyState, point, ref effect);
+            }
+            pendingFiles = GetSupportedFiles(dataObject);
             BeginZones(dataObject);
             if (OverStrip(point))
             {
@@ -139,7 +148,7 @@ namespace Typedown.Utilities
 
         public int DragLeave()
         {
-            EndZones();
+            LeaveZones();
             if (pendingFiles != null)
             {
                 pendingFiles = null;
@@ -207,8 +216,8 @@ namespace Typedown.Utilities
 
 #if !NO_SEND_TO_PHONE
         // The drag's files (its CF_HDROP: folders and files of any kind) offered for the phone when Send to phone is on and a
-        // document or a folder is among them: the two drop areas show (Mobile.SendDropZones) until the drag leaves or
-        // ends. A drag from the side bar is XAML's own: its strip is a XAML drop target (SendDropZones, too).
+        // document or a folder is among them: the two drop areas show (Mobile.SendDropZones) while the pointer is over
+        // the editing area - over the side bar, the tabs or the status bar a drop does what it always did.
         private void BeginZones(System.Runtime.InteropServices.ComTypes.IDataObject dataObject)
         {
             offered = null;
@@ -238,6 +247,16 @@ namespace Typedown.Utilities
             Mobile.SendDropZones.For(window).End();
         }
 
+        // Left this target - for another of the window's (each child window has its own), or for good: the areas wait a
+        // moment for the next one's enter before they go.
+        private void LeaveZones()
+        {
+            if (offered == null) return;
+            offered = null;
+            dragData = null;
+            Mobile.SendDropZones.For(window).Leave();
+        }
+
         private void OfferForPhone(List<string> files)
         {
             _ = window.DispatcherQueue.TryEnqueue(() =>
@@ -253,6 +272,7 @@ namespace Typedown.Utilities
         private void BeginZones(System.Runtime.InteropServices.ComTypes.IDataObject dataObject) { }
         private bool OverStrip(POINTL point) => false;
         private void EndZones() { }
+        private void LeaveZones() { }
         private void OfferForPhone(List<string> files) { }
 #endif
 

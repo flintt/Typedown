@@ -1,20 +1,35 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Typedown.Core.Utilities;
+using Typedown.Utilities;
+using Windows.ApplicationModel.DataTransfer;
 
 #if !NO_SEND_TO_PHONE
 namespace Typedown.Mobile
 {
     /// <summary>
-    /// The two drop areas shown over a window while files are dragged over it, and never otherwise: the main area, "Open"
-    /// (what a drop does anyway), and a strip along the window's bottom edge, "Send to phone" - across the whole width,
-    /// since the side bar may be at either side. The area under the pointer is lit. Nothing here takes the pointer: the
-    /// window's OLE drop target (FileDropTarget) asks where the pointer is and does what the area says.
+    /// The two drop areas shown while files are dragged over the editing area, and nowhere else: "Open" (what a drop on a
+    /// document does anyway) and, along the area's bottom edge, "Send to phone". They cover the editing area only -
+    /// nothing is drawn over the side bar, the tab strip or the status bar - and show only while the pointer is over it:
+    /// a drag that is still over the side bar (where it started, or on its way from Explorer) is the tree's own, as
+    /// before. The area under the pointer is lit.
+    ///
+    /// One owner for each kind of drag, so the areas never show twice or flicker between two callers:
+    /// - files from another program come through the window's OLE drop target (FileDropTarget), which says where the
+    ///   pointer is (Begin, Over, Leave, End); the areas take no pointer then;
+    /// - a drag that starts in the side bar is XAML's own (EditionHooks.SideBarDragChanged): for its time a clear layer
+    ///   lies over the editing area as a XAML drop target, and the areas show while the pointer is over it.
+    /// Leaving is waited out a moment before the areas go (a drag crossing from one of the window's own child windows to
+    /// the next leaves the first and enters the second), and a drag that ended without saying so is noticed by the mouse
+    /// button being up: the areas never stay behind.
     /// </summary>
     internal sealed class SendDropZones
     {
@@ -24,166 +39,428 @@ namespace Typedown.Mobile
         private static readonly ConditionalWeakTable<Typedown.Windows.MainWindow, SendDropZones> made = new();
 
         private readonly Typedown.Windows.MainWindow window;
-        private readonly Grid overlay = new() { IsHitTestVisible = false, Visibility = Visibility.Collapsed };
-        private readonly Border open = new() { CornerRadius = new CornerRadius(8), Margin = new Thickness(12, 44, 12, 8), BorderThickness = new Thickness(2) };
-        private readonly Border strip = new() { CornerRadius = new CornerRadius(8), Margin = new Thickness(12, 0, 12, 10), BorderThickness = new Thickness(2), Height = StripHeight - 10 };
+        // Over the editing area, at its place and size. Clear and empty until the pointer is over it.
+        private readonly Grid overlay = new() { IsHitTestVisible = false, Visibility = Visibility.Collapsed, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+        private readonly Grid areas = new() { Visibility = Visibility.Collapsed, IsHitTestVisible = false };
+        private readonly Border open = new() { CornerRadius = new CornerRadius(8), Margin = new Thickness(12, 12, 12, 8), BorderThickness = new Thickness(2) };
+        private readonly Border strip = new() { CornerRadius = new CornerRadius(8), Margin = new Thickness(12, 0, 12, 12), BorderThickness = new Thickness(2), Height = StripHeight - 12 };
         private readonly TextBlock openLabel = new() { FontSize = 16, VerticalAlignment = VerticalAlignment.Center };
         private readonly TextBlock stripLabel = new() { FontSize = 16, VerticalAlignment = VerticalAlignment.Center };
         private readonly FontIcon openIcon = new() { Glyph = "", FontSize = 20 };
         private readonly FontIcon stripIcon = new() { Glyph = "", FontSize = 20 };
+        private static readonly Brush clear = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+
+        // A drag that could be dropped here is under way (from another program: Begin to End; from the side bar: its
+        // start to its end).
+        private bool active;
+        private bool openOffered;
         private bool shown;
         private bool? lit;
+        // What a drag from this window's side bar carries, while it lasts.
+        private IReadOnlyList<string> sideBar;
+        private FrameworkElement area;
+        private DispatcherQueueTimer leaving, watching;
+        private int buttonUp;
 
         public static SendDropZones For(Typedown.Windows.MainWindow window) => made.GetValue(window, w => new SendDropZones(w));
 
         private SendDropZones(Typedown.Windows.MainWindow window)
         {
             this.window = window;
-            overlay.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
-            overlay.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            areas.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+            areas.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             AutomationProperties.SetAutomationId(openLabel, "SendDropOpenLabel");
             AutomationProperties.SetAutomationId(stripLabel, "SendDropStripLabel");
             open.Child = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Children = { openIcon, openLabel } };
             strip.Child = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Children = { stripIcon, stripLabel } };
             Grid.SetRow(strip, 1);
-            overlay.Children.Add(open);
-            overlay.Children.Add(strip);
+            areas.Children.Add(open);
+            areas.Children.Add(strip);
+            overlay.Children.Add(areas);
             Canvas.SetZIndex(overlay, 1000);
-            // A drag from the side bar is XAML's own (the OLE target does not have its files): the strip takes it as a XAML
-            // drop target, shown from the drag's start to its end.
-            strip.AllowDrop = true;
-            strip.DragOver += (_, e) =>
-            {
-                if (sideBar == null) return;
-                e.AcceptedOperation = global::Windows.ApplicationModel.DataTransfer.DataPackageOperation.Copy;
-                try { e.DragUIOverride.Caption = stripLabel.Text; } catch (Exception ex) { Log.Debug($"drop areas: the drag's caption: {ex.Message}"); }
-                e.Handled = true;
-                Light(true);
-            };
-            strip.DragLeave += (_, _) => { if (sideBar != null) Light(false); };
-            strip.Drop += (_, e) =>
-            {
-                var files = sideBar;
-                if (files == null) return;
-                e.AcceptedOperation = global::Windows.ApplicationModel.DataTransfer.DataPackageOperation.Copy;
-                e.Handled = true;
-                EndSideBar();
-                Log.Debug($"drop areas: {files.Count} item(s) from the side bar dropped on the strip for the phone");
-                if (window.AppViewModel is { } app) PhoneReading.OfferBatch(app, files);
-            };
+
+            // A drag from the side bar: the layer itself is the drop target (its children take no pointer, so the drag
+            // enters and leaves the layer only at the editing area's edge, never between the two areas).
+            overlay.DragEnter += OnLayerDragOver;
+            overlay.DragOver += OnLayerDragOver;
+            overlay.DragLeave += (_, _) => { if (sideBar != null) LeaveSoon("the side bar's drag left the editing area"); };
+            overlay.Drop += OnLayerDrop;
             EditionHooks.SideBarDragChanged += OnSideBarDrag;
-            window.Closed += (_, _) => EditionHooks.SideBarDragChanged -= OnSideBarDrag;
+            window.Closed += (_, _) =>
+            {
+                EditionHooks.SideBarDragChanged -= OnSideBarDrag;
+                leaving?.Stop();
+                watching?.Stop();
+            };
         }
 
-        // What a drag from this window's side bar carries, while it lasts.
-        private System.Collections.Generic.IReadOnlyList<string> sideBar;
+        // ------------------------------------------------------------------------ files from another program (OLE)
 
-        private void OnSideBarDrag(System.Collections.Generic.IReadOnlyList<string> paths, UIElement source)
+        /// <summary>A drag of files that could go to the phone came over the window (any part of it): nothing shows yet.
+        /// <paramref name="openOffered"/>: it has files a drop on a document opens; without, only the strip is drawn.</summary>
+        public void Begin(bool openOffered, string openText, string sendText)
+        {
+            // A drag from the side bar is the layer's own: never both.
+            if (sideBar != null) return;
+            leaving?.Stop();
+            active = true;
+            this.openOffered = openOffered;
+            openLabel.Text = openText;
+            stripLabel.Text = sendText;
+            Watch();
+        }
+
+        /// <summary>Where the pointer is (screen pixels, as the drop target gets them): over the editing area the areas
+        /// show, the one under the pointer lit; anywhere else they do not. True over the strip.</summary>
+        public bool Over(int x, int y)
+        {
+            if (!active || sideBar != null) return false;
+            leaving?.Stop();
+            try
+            {
+                if (AreaOnScreen() is not { } px || x < px.Left || x >= px.Right || y < px.Top || y >= px.Bottom)
+                {
+                    Hide("the pointer is not over the editing area", x, y);
+                    return false;
+                }
+                var overStrip = y >= px.Bottom - (int)Math.Round(StripHeight * Scale);
+                Show(x, y);
+                Light(overStrip, x, y);
+                return overStrip;
+            }
+            catch (Exception ex)
+            {
+                Log.Debug($"drop areas: the pointer's place: {ex.Message}");
+                return false;
+            }
+        }
+
+        /// <summary>The drag left one of the window's drop targets: the areas go unless it comes over another at once.</summary>
+        public void Leave()
+        {
+            if (sideBar == null) LeaveSoon("the drag left the window");
+        }
+
+        /// <summary>The drag ended here (dropped): the areas go now.</summary>
+        public void End()
+        {
+            if (sideBar != null) return;
+            Finish("the drag ended");
+        }
+
+        // ------------------------------------------------------------------------------ a drag from the side bar
+
+        private void OnSideBarDrag(IReadOnlyList<string> paths, UIElement source)
         {
             try
             {
-                if (paths == null) { EndSideBar(); return; }
+                if (paths == null)
+                {
+                    if (sideBar != null) Finish("the side bar's drag ended");
+                    return;
+                }
                 if (source?.XamlRoot == null || source.XamlRoot != window.RootGrid.XamlRoot) return;
-                if (window.AppViewModel is not { } app || !PhoneReading.DropOffered(app, paths)) return;
+                if (window.AppViewModel is not { } app || !PhoneReading.DropOffered(app, paths) || !Place()) return;
+                // From here to the drag's end the clear layer over the editing area takes the drag; the rest of the window
+                // (the tree: a move into a folder) is as it always was.
+                leaving?.Stop();
                 sideBar = paths;
-                Begin(false, "", PhoneReading.SendCaption);
-                // Only the strip is there to be hit; the rest of the window takes the drag as always (a move in the tree).
+                active = true;
+                openOffered = paths.Any(p => FileTypeHelper.IsEditableTextFile(p) || FileTypeHelper.IsImageFile(p));
+                openLabel.Text = Locale.GetString("Open");
+                stripLabel.Text = PhoneReading.SendCaption;
+                overlay.Background = clear;
+                overlay.AllowDrop = true;
                 overlay.IsHitTestVisible = true;
+                overlay.Visibility = Visibility.Visible;
+                Trace("armed", 0, 0);
+                Watch();
             }
             catch (Exception ex) { Log.Debug($"drop areas: a drag from the side bar: {ex.Message}"); }
         }
 
-        private void EndSideBar()
+        private void OnLayerDragOver(object sender, DragEventArgs e)
         {
             if (sideBar == null) return;
-            sideBar = null;
-            overlay.IsHitTestVisible = false;
-            End();
-        }
-
-        /// <summary>The areas shown (the drag came over the window). <paramref name="openOffered"/>: the drag has files a
-        /// drop on the main area opens; without, only the strip is drawn.</summary>
-        public void Begin(bool openOffered, string openText, string sendText)
-        {
             try
             {
-                if (overlay.Parent == null) window.RootGrid.Children.Add(overlay);
-                openLabel.Text = openText;
-                stripLabel.Text = sendText;
-                open.Visibility = openOffered ? Visibility.Visible : Visibility.Collapsed;
-                overlay.Visibility = Visibility.Visible;
-                shown = true;
-                lit = null;
-                Light(false);
-                if (!openOffered) AutomationProperties.SetItemStatus(openLabel, "");
+                leaving?.Stop();
+                var at = e.GetPosition(overlay);
+                var overStrip = at.Y >= overlay.ActualHeight - StripHeight;
+                e.AcceptedOperation = overStrip ? DataPackageOperation.Copy : openOffered ? DataPackageOperation.Link : DataPackageOperation.None;
+                try { if (overStrip || openOffered) e.DragUIOverride.Caption = overStrip ? stripLabel.Text : openLabel.Text; }
+                catch (Exception ex) { Log.Debug($"drop areas: the drag's caption: {ex.Message}"); }
+                e.Handled = true;
+                Show((int)at.X, (int)at.Y);
+                Light(overStrip, (int)at.X, (int)at.Y);
             }
-            catch (Exception ex) { Log.Debug($"drop areas: not shown: {ex.Message}"); }
+            catch (Exception ex) { Log.Debug($"drop areas: the side bar's drag over the editing area: {ex.Message}"); }
         }
 
-        /// <summary>Where the pointer is (screen pixels, as the drop target gets them): true over the strip. The area under
-        /// it is lit.</summary>
-        public bool Over(int x, int y)
+        private async void OnLayerDrop(object sender, DragEventArgs e)
         {
-            if (!shown) return false;
-            var over = false;
+            // async void: nothing may leave it.
             try
             {
-                if (GetClientRect(window.Handle, out var client))
+                var files = sideBar;
+                if (files == null) return;
+                var overStrip = e.GetPosition(overlay).Y >= overlay.ActualHeight - StripHeight;
+                e.AcceptedOperation = overStrip ? DataPackageOperation.Copy : DataPackageOperation.Link;
+                e.Handled = true;
+                Finish("dropped");
+                if (window.AppViewModel is not { } app) return;
+                if (overStrip)
                 {
-                    var corner = new POINT { x = client.right, y = client.bottom };
-                    var origin = new POINT();
-                    ClientToScreen(window.Handle, ref origin);
-                    ClientToScreen(window.Handle, ref corner);
-                    var height = (int)Math.Round(StripHeight * window.ScalingFactor);
-                    over = x >= origin.x && x < corner.x && y >= corner.y - height && y < corner.y;
+                    Log.Debug($"drop areas: {files.Count} item(s) from the side bar dropped on the strip for the phone");
+                    PhoneReading.OfferBatch(app, files);
+                    return;
                 }
-                Light(over);
+                // On "Open": as a drop on the document always did - the pictures go into it, the text files open.
+                Log.Debug($"drop areas: {files.Count} item(s) from the side bar dropped on the editing area");
+                await app.EditorViewModel.InsertLocalImagesAsync(files.Where(FileTypeHelper.IsImageFile).ToList());
+                foreach (var file in files.Where(FileTypeHelper.IsEditableTextFile)) app.FileViewModel.OpenFileCommand.Execute(file);
             }
-            catch (Exception ex) { Log.Debug($"drop areas: the pointer's place: {ex.Message}"); }
-            return over;
+            catch (Exception ex) { Log.Debug($"drop areas: the drop from the side bar: {ex}"); }
         }
 
-        /// <summary>The areas gone (the drag left, or ended).</summary>
-        public void End()
+        // -------------------------------------------------------------------------------------------- the areas
+
+        private double Scale => window.RootGrid.XamlRoot?.RasterizationScale ?? window.ScalingFactor;
+
+        /// <summary>The editing area: where the documents show (under the tab strip, beside the side bar, above the status
+        /// bar). None while the window shows something else (the settings).</summary>
+        private FrameworkElement Area()
         {
-            shown = false;
-            try { overlay.Visibility = Visibility.Collapsed; }
-            catch (Exception ex) { Log.Debug($"drop areas: not hidden: {ex.Message}"); }
+            if (area is { IsLoaded: true, ActualWidth: > 0, ActualHeight: > 0 } known && known.XamlRoot != null) return known;
+            return area = Find(window.RootGrid);
+
+            static FrameworkElement Find(DependencyObject parent)
+            {
+                var count = VisualTreeHelper.GetChildrenCount(parent);
+                for (var i = 0; i < count; i++)
+                {
+                    var child = VisualTreeHelper.GetChild(parent, i);
+                    if (child is Typedown.Core.Controls.EditorContainer { ActualWidth: > 0, ActualHeight: > 0 } found) return found;
+                    if (Find(child) is { } deeper) return deeper;
+                }
+                return null;
+            }
         }
 
-        // The area under the pointer in the accent colour, its words white; the other one faint.
-        private void Light(bool overStrip)
+        /// <summary>The layer put where the editing area is now (the side bar at either side, any width, hidden). False
+        /// when there is none.</summary>
+        private bool Place()
+        {
+            if (Area() is not { } editing) return false;
+            if (overlay.Parent == null) window.RootGrid.Children.Add(overlay);
+            var at = editing.TransformToVisual(window.RootGrid).TransformBounds(new global::Windows.Foundation.Rect(0, 0, editing.ActualWidth, editing.ActualHeight));
+            overlay.Margin = new Thickness(at.X, at.Y, 0, 0);
+            overlay.Width = at.Width;
+            overlay.Height = at.Height;
+            return true;
+        }
+
+        private (int Left, int Top, int Right, int Bottom)? AreaOnScreen()
+        {
+            if (Area() is not { } editing) return null;
+            var at = editing.TransformToVisual(window.RootGrid).TransformBounds(new global::Windows.Foundation.Rect(0, 0, editing.ActualWidth, editing.ActualHeight));
+            var origin = new POINT();
+            ClientToScreen(window.Handle, ref origin);
+            var scale = Scale;
+            return (origin.x + (int)Math.Round(at.X * scale), origin.y + (int)Math.Round(at.Y * scale),
+                origin.x + (int)Math.Round((at.X + at.Width) * scale), origin.y + (int)Math.Round((at.Y + at.Height) * scale));
+        }
+
+        private void Show(int x, int y)
+        {
+            if (shown) return;
+            if (!Place()) return;
+            open.Visibility = openOffered ? Visibility.Visible : Visibility.Collapsed;
+            overlay.Visibility = Visibility.Visible;
+            areas.Visibility = Visibility.Visible;
+            shown = true;
+            lit = null;
+            Trace("show", x, y);
+        }
+
+        private void Hide(string why, int x = 0, int y = 0)
+        {
+            if (!shown) return;
+            shown = false;
+            lit = null;
+            areas.Visibility = Visibility.Collapsed;
+            // From another program nothing of the layer is left; for the side bar's drag the clear layer stays to its end.
+            if (sideBar == null) overlay.Visibility = Visibility.Collapsed;
+            Trace("hide", x, y);
+            Log.Debug($"drop areas: hidden ({why})");
+        }
+
+        // Leaving waited out: crossing from one of the window's child windows to the next is a leave and an enter.
+        private void LeaveSoon(string why)
+        {
+            if (!shown && sideBar == null) { active = false; return; }
+            leaving ??= window.DispatcherQueue.CreateTimer();
+            leaving.IsRepeating = false;
+            leaving.Interval = TimeSpan.FromMilliseconds(90);
+            leaving.Tick -= OnLeft;
+            leaving.Tick += OnLeft;
+            leavingWhy = why;
+            leaving.Start();
+        }
+
+        private string leavingWhy;
+
+        private void OnLeft(DispatcherQueueTimer timer, object args)
+        {
+            // Nothing out of a timer's callback.
+            try
+            {
+                Hide(leavingWhy);
+                if (sideBar == null) active = false;
+            }
+            catch (Exception ex) { Log.Debug($"drop areas: leaving: {ex.Message}"); }
+        }
+
+        private void Finish(string why)
+        {
+            leaving?.Stop();
+            watching?.Stop();
+            Hide(why);
+            if (sideBar != null) Trace("disarmed", 0, 0);
+            sideBar = null;
+            active = false;
+            try
+            {
+                overlay.IsHitTestVisible = false;
+                overlay.AllowDrop = false;
+                overlay.Background = null;
+                overlay.Visibility = Visibility.Collapsed;
+            }
+            catch (Exception ex) { Log.Debug($"drop areas: not put away: {ex.Message}"); }
+        }
+
+        // A drag whose end nobody said (given up in another program, a drop target that never heard of it): once the
+        // mouse buttons are up there is no drag, and the areas go.
+        private void Watch()
+        {
+            buttonUp = 0;
+            watching ??= window.DispatcherQueue.CreateTimer();
+            watching.IsRepeating = true;
+            watching.Interval = TimeSpan.FromMilliseconds(300);
+            watching.Tick -= OnWatch;
+            watching.Tick += OnWatch;
+            watching.Start();
+        }
+
+        private void OnWatch(DispatcherQueueTimer timer, object args)
+        {
+            try
+            {
+                if (!active && sideBar == null) { timer.Stop(); return; }
+                var down = (GetAsyncKeyState(0x01) & 0x8000) != 0 || (GetAsyncKeyState(0x02) & 0x8000) != 0;
+                buttonUp = down ? 0 : buttonUp + 1;
+                if (buttonUp < 3) return;
+                // A side bar's drag says its own end (DropCompleted) a moment after the button is up: only what is still
+                // here after that is put away.
+                Log.Debug("drop areas: the mouse buttons are up and the drag's end was not said: put away");
+                Finish("no drag any more");
+            }
+            catch (Exception ex) { Log.Debug($"drop areas: watching for the drag's end: {ex.Message}"); }
+        }
+
+        // The area under the pointer in the accent colour; the other in the page's own colour with the accent's border.
+        // The words in a colour read against each (the app's theme, a custom theme's page and Windows' own light or dark
+        // need not agree: nothing here is taken from a theme resource).
+        private void Light(bool overStrip, int x = 0, int y = 0)
         {
             if (lit == overStrip) return;
             lit = overStrip;
-            var accent = Application.Current.Resources.TryGetValue("SystemAccentColor", out var value) && value is global::Windows.UI.Color color
-                ? color : Microsoft.UI.Colors.DodgerBlue;
-            Brush Solid(byte alpha) => new SolidColorBrush(global::Windows.UI.Color.FromArgb(alpha, accent.R, accent.G, accent.B));
-            var white = new SolidColorBrush(Microsoft.UI.Colors.White);
-            void Paint(Border area, TextBlock label, FontIcon icon, bool on)
+            var (accent, page) = Colors();
+            static Brush Solid(global::Windows.UI.Color c, byte alpha) => new SolidColorBrush(global::Windows.UI.Color.FromArgb(alpha, c.R, c.G, c.B));
+            void Paint(Border zone, TextBlock label, FontIcon icon, bool on)
             {
-                area.Background = Solid(on ? (byte)0xE6 : (byte)0x40);
-                area.BorderBrush = Solid(on ? (byte)0xFF : (byte)0x99);
-                label.Foreground = white;
-                icon.Foreground = white;
+                zone.Background = on ? Solid(accent, 0xF2) : Solid(page, 0xE0);
+                zone.BorderBrush = Solid(accent, on ? (byte)0xFF : (byte)0xB0);
+                var words = new SolidColorBrush(Readable(on ? accent : page));
+                label.Foreground = words;
+                icon.Foreground = words;
                 label.FontWeight = on ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Normal;
                 AutomationProperties.SetItemStatus(label, on ? "lit" : "");
             }
             Paint(open, openLabel, openIcon, !overStrip);
             Paint(strip, stripLabel, stripIcon, overStrip);
+            Trace(overStrip ? "strip" : "open", x, y);
+        }
+
+        private (global::Windows.UI.Color Accent, global::Windows.UI.Color Page) Colors()
+        {
+            var accent = Application.Current.Resources.TryGetValue("SystemAccentColor", out var value) && value is global::Windows.UI.Color color
+                ? color : Microsoft.UI.Colors.DodgerBlue;
+            var page = Microsoft.UI.Colors.White;
+            try { if (window.AppViewModel?.ServiceProvider is { } services) page = services.GetPageBackground(); }
+            catch (Exception ex) { Log.Debug($"drop areas: the page's colour: {ex.Message}"); }
+            return (accent, page);
+        }
+
+        /// <summary>White or near black, whichever reads better on the colour (by contrast ratio).</summary>
+        internal static global::Windows.UI.Color Readable(global::Windows.UI.Color on)
+        {
+            static double Channel(byte v) { var c = v / 255.0; return c <= 0.03928 ? c / 12.92 : Math.Pow((c + 0.055) / 1.055, 2.4); }
+            var luminance = 0.2126 * Channel(on.R) + 0.7152 * Channel(on.G) + 0.0722 * Channel(on.B);
+            // Contrast with white is 1.05 / (L + 0.05), with near black about (L + 0.05) / 0.06.
+            return 1.05 / (luminance + 0.05) >= (luminance + 0.05) / 0.06
+                ? Microsoft.UI.Colors.White : global::Windows.UI.Color.FromArgb(0xFF, 0x1A, 0x1A, 0x1A);
+        }
+
+#if AUTOMATION_TEST_HOST
+        // Every change of what the areas show, with when and where the pointer was (phone.dropTrace): shown, hidden, which
+        // one lit, the layer for a side bar's drag put down and taken away. A case reads it to see that nothing changed but
+        // at the editing area's edge.
+        private static readonly List<string> trace = new();
+        private static readonly System.Diagnostics.Stopwatch traceClock = System.Diagnostics.Stopwatch.StartNew();
+
+        internal static void ClearTrace() { lock (trace) trace.Clear(); }
+
+        /// <summary>The trace as JSON: {"events": ["ms|what|x,y", …], "area": [left, top, right, bottom] of the window
+        /// asked about (screen pixels), "strip": its height in pixels, "colors": the colours the areas are drawn in}.</summary>
+        internal string TraceJson()
+        {
+            var px = AreaOnScreen();
+            var (accent, page) = Colors();
+            static string Hex(global::Windows.UI.Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
+            var o = new System.Text.Json.Nodes.JsonObject
+            {
+                ["area"] = px is { } r ? new System.Text.Json.Nodes.JsonArray(r.Left, r.Top, r.Right, r.Bottom) : null,
+                ["strip"] = (int)Math.Round(StripHeight * Scale),
+                ["shown"] = shown, ["armed"] = sideBar != null, ["active"] = active,
+                ["colors"] = new System.Text.Json.Nodes.JsonObject
+                {
+                    ["accent"] = Hex(accent), ["page"] = Hex(page), ["onAccent"] = Hex(Readable(accent)), ["onPage"] = Hex(Readable(page)),
+                },
+            };
+            lock (trace) o["events"] = new System.Text.Json.Nodes.JsonArray(trace.Select(t => (System.Text.Json.Nodes.JsonNode)t).ToArray());
+            return o.ToJsonString();
+        }
+#endif
+
+        private void Trace(string what, int x, int y)
+        {
+#if AUTOMATION_TEST_HOST
+            lock (trace)
+            {
+                if (trace.Count < 5000) trace.Add($"{traceClock.ElapsedMilliseconds}|{what}|{x},{y}");
+            }
+#endif
         }
 
         [StructLayout(LayoutKind.Sequential)]
         private struct POINT { public int x, y; }
 
-        [StructLayout(LayoutKind.Sequential)]
-        private struct RECT { public int left, top, right, bottom; }
-
-        [DllImport("user32.dll", ExactSpelling = true)]
-        private static extern bool GetClientRect(IntPtr hWnd, out RECT rect);
-
         [DllImport("user32.dll", ExactSpelling = true)]
         private static extern bool ClientToScreen(IntPtr hWnd, ref POINT point);
+
+        [DllImport("user32.dll", ExactSpelling = true)]
+        private static extern short GetAsyncKeyState(int vKey);
     }
 }
 #endif
