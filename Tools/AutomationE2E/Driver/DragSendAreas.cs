@@ -158,13 +158,16 @@ internal static partial class Program
         await DragAlong(window, CenterOf(await DsTreeRow(window, $"ds13-{run}-1")), new[] { main }, 20, 20, async _ =>
         {
             atEsc = DropLabels(window);
-            Chord("Esc");
-            await Task.Delay(700);
+            // Esc as a finger presses it: down for a moment, then up.
+            Send(Key(0x1B, false));
+            await Task.Delay(150);
+            Send(Key(0x1B, true));
+            await Task.Delay(600);
             atEsc += " -> " + DropLabels(window);
             notes.Add("shot, after Esc with the button still held: " + Screenshot("DS13-esc"));
         });
         events = DropEvents(await DropTrace(c, windowId));
-        notes.Add("Esc: " + atEsc + "; " + Whats(events));
+        notes.Add("Esc: " + atEsc + "; " + Whats(events) + "; in the log: " + LogLines("Esc during the side bar's drag").Count + " time(s)");
         Check(atEsc.EndsWith("-> open[] strip[]"), "Esc puts the areas away at once: " + atEsc);
         Check(Whats(events) == "armed,show,open,hide,disarmed", "shown, then put away: " + Whats(events));
         await CheckAreasGone(c, windowId, window, "Esc");

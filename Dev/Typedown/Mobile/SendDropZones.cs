@@ -346,7 +346,7 @@ namespace Typedown.Mobile
             buttonUp = 0;
             watching ??= window.DispatcherQueue.CreateTimer();
             watching.IsRepeating = true;
-            watching.Interval = TimeSpan.FromMilliseconds(100);
+            watching.Interval = TimeSpan.FromMilliseconds(50);
             watching.Tick -= OnWatch;
             watching.Tick += OnWatch;
             watching.Start();
@@ -366,7 +366,7 @@ namespace Typedown.Mobile
                 }
                 var down = (GetAsyncKeyState(0x01) & 0x8000) != 0 || (GetAsyncKeyState(0x02) & 0x8000) != 0;
                 buttonUp = down ? 0 : buttonUp + 1;
-                if (buttonUp < 9) return;
+                if (buttonUp < 18) return;
                 // A side bar's drag says its own end (DropCompleted) a moment after the button is up: only what is still
                 // here after that is put away.
                 Log.Debug("drop areas: the mouse buttons are up and the drag's end was not said: put away");
@@ -383,6 +383,7 @@ namespace Typedown.Mobile
             if (lit == overStrip) return;
             lit = overStrip;
             var (accent, page) = Colors();
+            accent = LitColor(accent);
             static Brush Solid(global::Windows.UI.Color c, byte alpha) => new SolidColorBrush(global::Windows.UI.Color.FromArgb(alpha, c.R, c.G, c.B));
             void Paint(Border zone, TextBlock label, FontIcon icon, bool on)
             {
@@ -407,6 +408,31 @@ namespace Typedown.Mobile
             try { if (window.AppViewModel?.ServiceProvider is { } services) page = services.GetPageBackground(); }
             catch (Exception ex) { Log.Debug($"drop areas: the page's colour: {ex.Message}"); }
             return (accent, page);
+        }
+
+        private static double Luminance(global::Windows.UI.Color c)
+        {
+            static double Channel(byte v) { var x = v / 255.0; return x <= 0.03928 ? x / 12.92 : Math.Pow((x + 0.055) / 1.055, 2.4); }
+            return 0.2126 * Channel(c.R) + 0.7152 * Channel(c.G) + 0.0722 * Channel(c.B);
+        }
+
+        private static double Contrast(global::Windows.UI.Color a, global::Windows.UI.Color b)
+        {
+            var (x, y) = (Luminance(a), Luminance(b));
+            return (Math.Max(x, y) + 0.05) / (Math.Min(x, y) + 0.05);
+        }
+
+        /// <summary>The lit area's colour: the accent, a little darker (under white words) or lighter (under dark ones)
+        /// until the words read on it - Windows' own blue with white on it is just short of 4.5 to 1.</summary>
+        internal static global::Windows.UI.Color LitColor(global::Windows.UI.Color accent)
+        {
+            var words = Readable(accent);
+            var white = words.R > 0x80;
+            for (var i = 0; i < 12 && Contrast(words, accent) < 4.6; i++)
+                accent = white
+                    ? global::Windows.UI.Color.FromArgb(0xFF, (byte)(accent.R * 0.93), (byte)(accent.G * 0.93), (byte)(accent.B * 0.93))
+                    : global::Windows.UI.Color.FromArgb(0xFF, (byte)(accent.R + (255 - accent.R) * 0.07), (byte)(accent.G + (255 - accent.G) * 0.07), (byte)(accent.B + (255 - accent.B) * 0.07));
+            return accent;
         }
 
         /// <summary>White or near black, whichever reads better on the colour (by contrast ratio).</summary>
@@ -434,6 +460,7 @@ namespace Typedown.Mobile
         {
             var px = AreaOnScreen();
             var (accent, page) = Colors();
+            accent = LitColor(accent);
             static string Hex(global::Windows.UI.Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
             var o = new System.Text.Json.Nodes.JsonObject
             {
