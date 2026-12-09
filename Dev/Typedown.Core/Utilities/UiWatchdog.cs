@@ -19,16 +19,28 @@ namespace Typedown.Core.Utilities
             thread.Start();
         }
 
+        /// <summary>
+        /// Milliseconds the PC has been running, the time it slept left out (QueryUnbiasedInterruptTime): a laptop asleep
+        /// for an hour was reported as the window's thread "blocked 4010 s" after whatever was logged last before it went
+        /// to sleep (a reader's laptop, 2026-12-09: the drop areas' last line, which looked like a culprit). Environment.TickCount64
+        /// counts the sleep.
+        /// </summary>
+        private static long Now() => QueryUnbiasedInterruptTime(out var units) ? units / 10_000 : Environment.TickCount64;
+
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+        [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+        private static extern bool QueryUnbiasedInterruptTime(out long unbiasedTime);
+
         private static void Run(DispatcherQueue queue, string name)
         {
-            long answered = Environment.TickCount64;
+            long answered = Now();
             long asked = 0;
             long reportedAt = 0;
             string lastBefore = "";
             while (true)
             {
                 Thread.Sleep(1000);
-                var now = Environment.TickCount64;
+                var now = Now();
                 var since = now - Interlocked.Read(ref answered);
                 if (since < 1500)
                 {
@@ -53,7 +65,7 @@ namespace Typedown.Core.Utilities
                     try
                     {
                         // Gone with its window: the watch ends.
-                        if (!queue.TryEnqueue(DispatcherQueuePriority.Low, () => Interlocked.Exchange(ref answered, Environment.TickCount64))) return;
+                        if (!queue.TryEnqueue(DispatcherQueuePriority.Low, () => Interlocked.Exchange(ref answered, Now()))) return;
                     }
                     catch (Exception) { return; }
                 }
