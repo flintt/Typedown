@@ -36,6 +36,14 @@ Một số dịch vụ giới hạn số yêu cầu (tài khoản miễn phí c�
 - **Hình ảnh**: hình ảnh cạnh tài liệu và ở nơi khác trên máy tính này được gửi kèm (tối đa 8 MB mỗi hình, tổng cộng khoảng 9 MB; hình vượt quá sẽ bị bỏ qua và kết quả sẽ nói rõ). Hình ảnh trên web không được đóng gói, và điện thoại không tải chúng cho đến khi bạn chọn **Load web pictures** (Tải hình ảnh từ web) trong menu của trình đọc.
 - **Tài liệu mới chưa lưu** cũng gửi được; gửi lại trong lúc tài liệu vẫn mở sẽ cập nhật cùng một tài liệu.
 
+### Gửi nhiều tài liệu cùng lúc
+
+- **Kéo vào vùng soạn thảo**: kéo một hoặc nhiều tệp Markdown hoặc tệp văn bản (hoặc một thư mục: các tệp nằm trực tiếp trong đó) từ File Explorer hoặc thanh bên vào vùng soạn thảo. Trên đó hiện hai vùng, **Mở** và dải **Gửi sang điện thoại** dọc cạnh dưới; vùng nằm dưới con trỏ sẽ sáng lên. Thả vào **Gửi sang điện thoại** thì các tệp được đưa vào một thẻ trước, không bao giờ gửi thẳng sang điện thoại; thả vào **Mở** thì chúng được mở như trước.
+- **Chọn nhiều trên thanh bên**: Ctrl+nhấp chuột để chọn từng tệp, Shift+nhấp chuột để chọn một dãy liền nhau; bấm chuột phải vào một trong số đó và chọn **Gửi n tài liệu sang điện thoại…**.
+- **Thẻ**: mỗi tài liệu kèm tên và kích thước. Từng tài liệu được kiểm tra trước (dàn trang, đóng gói hình ảnh), và có thể gửi khi tất cả đã sẵn sàng; tài liệu nào không gửi được sẽ bị làm mờ kèm lý do (quá lớn, không đọc được, vượt giới hạn kích thước mỗi tài liệu hoặc số lượng trong ngày). Khi gửi qua máy chủ chuyển tiếp, thẻ còn cho biết gửi được bao nhiêu tài liệu trong số đó. Tài liệu có thay đổi chưa lưu sẽ được gửi đúng như đang hiện trong trình soạn thảo. Nếu có từ hai điện thoại trở lên, đánh dấu những điện thoại cần gửi tới. Chọn **Gửi n**.
+- **Trong khi gửi**: các tài liệu được dàn trang và gửi ở chế độ nền, lần lượt từng cái, không chuyển tab, và bạn vẫn tiếp tục soạn thảo. Thanh trạng thái hiện "Đang gửi 2/5" cạnh biểu tượng điện thoại, kèm một nút để dừng. Khi xong, một thông báo liệt kê kết quả của từng tài liệu; **Gửi lại n tài liệu chưa gửi** sẽ gửi phần còn lại. Đóng cửa sổ cuối cùng trong khi đang gửi sẽ hỏi trước: tiếp tục gửi, hay dừng và đóng.
+- Tối đa 20 tài liệu mỗi lần: thả hơn 20 tài liệu thì không tài liệu nào được gửi, nên hãy thả theo từng nhóm nhỏ hơn. Các tệp không phải Markdown hoặc văn bản sẽ bị bỏ qua.
+
 ## Nhận và đọc trên điện thoại
 
 - **Nhận**: điện thoại kiểm tra tài liệu mới khi bạn mở ứng dụng hoặc quay lại ứng dụng, và khi bạn kéo danh sách xuống.

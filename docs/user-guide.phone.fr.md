@@ -36,6 +36,14 @@ Certains services limitent les requêtes (les comptes gratuits Jianguoyun, envir
 - **Images** : les images situées à côté du document et ailleurs sur ce PC sont envoyées avec lui (8 Mo maximum chacune, environ 9 Mo au total ; celles qui dépassent sont laissées de côté et le résultat le signale). Les images web ne sont pas incluses, et le téléphone ne les charge que si vous choisissez **Load web pictures** (Charger les images web) dans le menu du lecteur.
 - **Un nouveau document non enregistré** peut aussi être envoyé ; le renvoyer tant qu’il reste ouvert met à jour le même document.
 
+### Plusieurs à la fois
+
+- **Glisser sur la zone d’édition** : faites glisser un ou plusieurs fichiers Markdown ou texte (ou un dossier : les fichiers qu’il contient directement) depuis l’Explorateur de fichiers ou la barre latérale sur la zone d’édition. Deux zones y apparaissent, **Ouvrir** et une bande **Envoyer au téléphone** tout en bas ; celle qui est sous le pointeur s’éclaire. Déposés sur **Envoyer au téléphone**, les fichiers passent d’abord par une carte, jamais directement au téléphone ; déposés sur **Ouvrir**, ils s’ouvrent comme avant.
+- **Plusieurs dans la barre latérale** : Ctrl+clic sélectionne des fichiers un par un, Shift+clic toute une plage ; faites un clic droit sur l’un d’eux et choisissez **Envoyer n documents au téléphone…**.
+- **La carte** : chaque document avec son nom et sa taille. Chacun est d’abord vérifié (mis en page, images incluses), et Envoyer est prêt quand tous le sont ; un document qui ne peut pas partir est grisé, avec la raison (trop volumineux, illisible, au-delà de la taille maximale par document ou du nombre du jour). Par le relais, elle indique aussi combien d’entre eux peuvent être envoyés. Un document aux modifications non enregistrées part tel qu’il est dans l’éditeur. Avec deux téléphones ou plus, cochez ceux auxquels envoyer. Choisissez **Envoyer (n)**.
+- **Pendant l’envoi** : les documents sont mis en page et envoyés en arrière-plan, un par un, sans changer d’onglet, et vous continuez à modifier. La barre d’état affiche « Envoi 2/5 » à côté de l’icône du téléphone, avec un bouton pour arrêter. À la fin, une notification liste chaque résultat ; **Réessayer les envois restants (n)** envoie le reste. Fermer la dernière fenêtre pendant l’envoi demande d’abord : continuer l’envoi, ou arrêter et fermer.
+- Jusqu’à 20 à la fois : au-delà de 20 déposés, aucun n’est envoyé ; déposez-les donc par petits groupes. Les fichiers qui ne sont ni Markdown ni texte sont ignorés.
+
 ## Réception et lecture sur le téléphone
 
 - **Réception** : le téléphone vérifie s’il y a de nouveaux documents quand vous ouvrez l’application ou y revenez, et quand vous tirez la liste vers le bas.

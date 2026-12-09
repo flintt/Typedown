@@ -36,6 +36,14 @@ Niektóre usługi ograniczają liczbę żądań (darmowe konta Jianguoyun – ok
 - **Obrazy**: obrazy obok dokumentu i w innych miejscach na tym komputerze są wysyłane razem z nim (maksymalnie 8 MB każdy, łącznie około 9 MB; te ponad limit są pomijane, o czym informuje wynik). Obrazy z sieci nie są dołączane, a telefon pobiera je dopiero po wybraniu **Load web pictures** (Wczytaj obrazy z sieci) w menu czytnika.
 - **Nowy, niezapisany dokument** też można wysłać; ponowne wysłanie, dopóki jest otwarty, aktualizuje ten sam dokument.
 
+### Kilka naraz
+
+- **Przeciąganie na obszar edycji**: przeciągnij jeden lub więcej plików Markdown lub tekstowych (albo folder: pliki leżące bezpośrednio w nim) z Eksploratora plików lub paska bocznego na obszar edycji. Pojawiają się na nim dwa pola, **Otwórz** i pasek **Wyślij na telefon** wzdłuż dołu; to pod wskaźnikiem jest podświetlone. Upuszczone na **Wyślij na telefon** pliki trafiają najpierw na kartę, nigdy prosto na telefon; upuszczone na **Otwórz** otwierają się jak dotąd.
+- **Kilka na pasku bocznym**: Ctrl+kliknięcie zaznacza pliki pojedynczo, Shift+kliknięcie ciąg plików; kliknij jeden z nich prawym przyciskiem i wybierz **Wyślij zaznaczone (n) na telefon…**.
+- **Karta**: każdy dokument z nazwą i rozmiarem. Każdy jest najpierw sprawdzany (składany, z obrazami spakowanymi), a wysyłanie jest gotowe, gdy wszystkie są gotowe; ten, którego nie da się wysłać, jest wyszarzony z podaniem powodu (za duży, nie da się go odczytać, ponad limit rozmiaru dokumentu lub dzisiejszą liczbę). Przy wysyłaniu przez przekaźnik karta podaje też, ile z nich można wysłać. Dokument z niezapisanymi zmianami idzie w takiej postaci, jaką ma w edytorze. Przy dwóch telefonach lub więcej zaznacz te, na które wysłać. Wybierz **Wyślij (n)**.
+- **Podczas wysyłania**: dokumenty są składane i wysyłane w tle, po kolei, bez przełączania kart, a Ty dalej edytujesz. Na pasku stanu obok ikony telefonu widać „Wysyłanie 2/5” z przyciskiem do zatrzymania. Po zakończeniu powiadomienie wymienia każdy wynik; **Wyślij ponownie niewysłane (n)** wysyła resztę. Zamknięcie ostatniego okna podczas wysyłania najpierw pyta: wysyłać dalej czy zatrzymać i zamknąć.
+- Do 20 naraz: po upuszczeniu ponad 20 nie zostaje wysłany żaden, więc upuszczaj je w mniejszych grupach. Pliki, które nie są plikami Markdown ani tekstowymi, są pomijane.
+
 ## Odbieranie i czytanie na telefonie
 
 - **Odbieranie**: telefon sprawdza, czy są nowe dokumenty, gdy otwierasz aplikację lub do niej wracasz oraz gdy przeciągasz listę w dół.

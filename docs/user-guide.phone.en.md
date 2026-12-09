@@ -34,6 +34,14 @@ Some services limit requests (Jianguoyun's free accounts about 600 in 30 minutes
 - **Pictures**: pictures beside the document and elsewhere on this PC go with it (8 MB each at most, about 9 MB in all; any beyond that are left out and the result says so). Web pictures are not packed, and the phone does not load them until you choose **Load web pictures** in the reader's menu.
 - **An unsaved new document** can be sent too; sending it again while it stays open updates the same one.
 
+### Several at once
+
+- **Drag onto the editing area**: drag one or more Markdown or text files (or a folder: the files directly in it) from File Explorer or the side bar onto the editing area. Two areas show on it, **Open** and a **Send to phone** strip along its bottom; the one under the pointer is lit. Dropped on **Send to phone**, the files go to a card first, never straight to the phone; dropped on **Open**, they open as before.
+- **Several in the side bar**: Ctrl+click picks files one by one, Shift+click a run of them; right-click one of them and choose **Send n documents to phone…**.
+- **The card**: each document with its name and size. Each is checked first (typeset, pictures packed), and Send is ready when all are; one that cannot go is greyed with the reason (too large, cannot be read, over the size limit per document or today's number). Through the relay it also says how many of them can be sent. A document with unsaved changes goes as it is in the editor. With two phones or more, tick the ones to send to. Choose **Send n**.
+- **While sending**: the documents are typeset and sent in the background, one by one, without switching tabs, and you go on editing. The status bar says "Sending 2/5" beside the phone icon, with a button to stop. When done, a notice lists each result; **Try the n unsent again** sends the rest. Closing the last window while sending asks first: keep sending, or stop and close.
+- Up to 20 at a time: more than 20 dropped sends none, so drop them in smaller groups. Files that are not Markdown or text are left out.
+
 ## Receiving and reading on the phone
 
 - **Receiving**: the phone checks for new documents when you open the app or come back to it, and when you pull the list down.

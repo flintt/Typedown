@@ -36,6 +36,14 @@ Manche Dienste begrenzen die Zahl der Anfragen (kostenlose Jianguoyun-Konten etw
 - **Bilder**: Bilder neben dem Dokument und an anderen Orten auf diesem PC werden mitgeschickt (höchstens 8 MB pro Bild, insgesamt etwa 9 MB; was darüber hinausgeht, bleibt weg, und das Ergebnis weist darauf hin). Bilder aus dem Web werden nicht mitgepackt, und das Handy lädt sie erst, wenn Sie im Menü des Lesers **Load web pictures** (Webbilder laden) wählen.
 - **Ein neues, nicht gespeichertes Dokument** lässt sich ebenfalls senden; solange es geöffnet bleibt, aktualisiert erneutes Senden dasselbe Dokument.
 
+### Mehrere auf einmal
+
+- **In den Bearbeitungsbereich ziehen**: Ziehen Sie eine oder mehrere Markdown- oder Textdateien (oder einen Ordner: die Dateien direkt darin) aus dem Datei-Explorer oder der Seitenleiste in den Bearbeitungsbereich. Darauf erscheinen zwei Flächen, **Öffnen** und ein Streifen **An Handy senden** am unteren Rand; die Fläche unter dem Mauszeiger ist hervorgehoben. Auf **An Handy senden** abgelegt, kommen die Dateien zuerst auf eine Karte, nie direkt aufs Handy; auf **Öffnen** abgelegt, werden sie wie bisher geöffnet.
+- **Mehrere in der Seitenleiste**: Ctrl+Klick markiert Dateien einzeln, Shift+Klick eine ganze Reihe; klicken Sie mit der rechten Maustaste auf eine davon und wählen Sie **n Dokumente an Handy senden…**.
+- **Die Karte**: jedes Dokument mit Name und Größe. Jedes wird zuerst geprüft (gesetzt, Bilder gepackt), und Senden ist bereit, sobald alle so weit sind; eines, das nicht gesendet werden kann, ist ausgegraut, mit dem Grund (zu groß, nicht lesbar, über der Größengrenze pro Dokument oder der heutigen Anzahl). Über das Relay steht dort auch, wie viele davon gesendet werden können. Ein Dokument mit ungespeicherten Änderungen geht so, wie es im Editor steht. Bei zwei oder mehr Handys haken Sie die an, an die gesendet werden soll. Wählen Sie **n senden**.
+- **Während des Sendens**: Die Dokumente werden im Hintergrund gesetzt und nacheinander gesendet, ohne Tabwechsel, und Sie bearbeiten weiter. Die Statusleiste zeigt „Wird gesendet: 2/5“ neben dem Handy-Symbol, mit einer Schaltfläche zum Abbrechen. Danach listet ein Hinweis jedes Ergebnis auf; **Nicht gesendete erneut senden (n)** sendet den Rest. Wird während des Sendens das letzte Fenster geschlossen, fragt die App zuerst: weiter senden oder abbrechen und schließen.
+- Bis zu 20 auf einmal: Werden mehr als 20 abgelegt, wird keines gesendet; legen Sie sie also in kleineren Gruppen ab. Dateien, die weder Markdown noch Text sind, bleiben außen vor.
+
 ## Empfangen und Lesen auf dem Handy
 
 - **Empfangen**: Das Handy sucht nach neuen Dokumenten, wenn Sie die App öffnen oder zu ihr zurückkehren und wenn Sie die Liste herunterziehen.

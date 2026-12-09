@@ -36,6 +36,14 @@ Sommige diensten beperken het aantal verzoeken (gratis Jianguoyun-accounts ongev
 - **Afbeeldingen**: afbeeldingen naast het document en elders op deze pc gaan mee (elk maximaal 8 MB, samen ongeveer 9 MB; wat daarboven komt, blijft achter en het resultaat meldt dat). Webafbeeldingen worden niet meegestuurd, en de telefoon laadt ze pas als je in het menu van de lezer **Load web pictures** (Webafbeeldingen laden) kiest.
 - **Een nieuw, niet-opgeslagen document** kun je ook versturen; stuur je het opnieuw terwijl het open blijft, dan wordt hetzelfde document bijgewerkt.
 
+### Meerdere tegelijk
+
+- **Naar het bewerkingsgebied slepen**: sleep een of meer Markdown- of tekstbestanden (of een map: de bestanden die er direct in staan) vanuit Verkenner of de zijbalk naar het bewerkingsgebied. Daarop verschijnen twee vlakken, **Openen** en onderaan een strook **Naar telefoon sturen**; het vlak onder de aanwijzer licht op. Zet je ze neer op **Naar telefoon sturen**, dan gaan de bestanden eerst naar een kaart, nooit meteen naar de telefoon; zet je ze neer op **Openen**, dan worden ze geopend zoals altijd.
+- **Meerdere in de zijbalk**: Ctrl+klik selecteert bestanden een voor een, Shift+klik een reeks; klik met de rechtermuisknop op een ervan en kies **n documenten naar telefoon sturen…**.
+- **De kaart**: elk document met zijn naam en grootte. Elk wordt eerst gecontroleerd (opgemaakt, afbeeldingen ingepakt), en versturen kan zodra ze allemaal klaar zijn; een document dat niet mee kan, is grijs met de reden (te groot, kan niet worden gelezen, boven de limiet per document of het aantal van vandaag). Via de relay staat er ook hoeveel ervan kunnen worden verstuurd. Een document met niet-opgeslagen wijzigingen gaat zoals het in de editor staat. Met twee telefoons of meer vink je aan naar welke het gaat. Kies **n versturen**.
+- **Tijdens het versturen**: de documenten worden op de achtergrond een voor een opgemaakt en verstuurd, zonder van tabblad te wisselen, en je kunt gewoon verder bewerken. De statusbalk toont naast het telefoonpictogram ‘Bezig met verzenden: 2/5’, met een knop om te stoppen. Als het klaar is, somt een melding elk resultaat op; **Niet-verstuurde opnieuw proberen (n)** verstuurt de rest. Sluit je tijdens het versturen het laatste venster, dan wordt eerst gevraagd: doorgaan met versturen, of stoppen en sluiten.
+- Maximaal 20 tegelijk: zet je er meer dan 20 neer, dan wordt er geen enkele verstuurd, dus zet ze in kleinere groepen neer. Bestanden die geen Markdown of tekst zijn, blijven achter.
+
 ## Ontvangen en lezen op de telefoon
 
 - **Ontvangen**: de telefoon kijkt of er nieuwe documenten zijn als je de app opent of ernaar terugkeert, en als je de lijst omlaag trekt.

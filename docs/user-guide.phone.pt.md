@@ -36,6 +36,14 @@ Alguns serviços limitam os pedidos (as contas gratuitas do Jianguoyun, cerca de
 - **Imagens**: as imagens junto ao documento e noutros locais deste PC seguem com ele (no máximo 8 MB cada, cerca de 9 MB no total; as que excederem o limite ficam de fora e o resultado indica-o). As imagens da Web não são incluídas, e o telemóvel só as carrega quando escolher **Load web pictures** (Carregar imagens da Web) no menu do leitor.
 - **Um documento novo por guardar** também pode ser enviado; enviá-lo novamente enquanto continuar aberto atualiza o mesmo documento.
 
+### Vários de uma vez
+
+- **Arrastar para a área de edição**: arraste um ou mais ficheiros Markdown ou de texto (ou uma pasta: os ficheiros diretamente nela) do Explorador de Ficheiros ou da barra lateral para a área de edição. Aparecem nela duas zonas, **Abrir** e uma faixa **Enviar para o telemóvel** ao longo do fundo; a que está sob o ponteiro fica realçada. Largados em **Enviar para o telemóvel**, os ficheiros vão primeiro para um cartão, nunca diretamente para o telemóvel; largados em **Abrir**, abrem como antes.
+- **Vários na barra lateral**: Ctrl+clique seleciona ficheiros um a um, Shift+clique uma sequência deles; clique com o botão direito num deles e escolha **Enviar n documentos para o telemóvel…**.
+- **O cartão**: cada documento com o nome e o tamanho. Cada um é verificado primeiro (composto, imagens empacotadas), e o envio fica disponível quando todos estiverem prontos; um que não possa seguir aparece a cinzento com o motivo (demasiado grande, não pode ser lido, acima do limite de tamanho por documento ou do número de hoje). Através do servidor de retransmissão, indica também quantos deles podem ser enviados. Um documento com alterações por guardar segue tal como está no editor. Com dois ou mais telemóveis, marque aqueles para onde enviar. Escolha **Enviar n**.
+- **Durante o envio**: os documentos são compostos e enviados em segundo plano, um a um, sem mudar de separador, e pode continuar a editar. A barra de estado mostra «A enviar 2/5» junto ao ícone do telemóvel, com um botão para parar. No fim, um aviso lista cada resultado; **Reenviar os não enviados (n)** envia os restantes. Fechar a última janela durante o envio pergunta primeiro: continuar a enviar, ou parar e fechar.
+- Até 20 de cada vez: se largar mais de 20, nenhum é enviado, por isso largue-os em grupos mais pequenos. Os ficheiros que não sejam Markdown nem texto ficam de fora.
+
 ## Receber e ler no telemóvel
 
 - **Receção**: o telemóvel procura documentos novos quando abre a aplicação ou volta a ela, e quando puxa a lista para baixo.

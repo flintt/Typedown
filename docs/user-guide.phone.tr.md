@@ -36,6 +36,14 @@ Bazı hizmetler istek sayısını sınırlar (Jianguoyun ücretsiz hesaplarında
 - **Resimler**: belgenin yanındaki ve bu bilgisayarın başka yerlerindeki resimler de birlikte gönderilir (her biri en fazla 8 MB, toplamda yaklaşık 9 MB; bunu aşanlar atlanır ve sonuçta belirtilir). Web resimleri pakete eklenmez ve okuyucunun menüsünde **Load web pictures** (Web resimlerini yükle) seçeneğini seçene kadar telefon onları yüklemez.
 - **Kaydedilmemiş yeni bir belge** de gönderilebilir; belge açık kaldığı sürece yeniden göndermek aynı belgeyi günceller.
 
+### Birkaç belge birden
+
+- **Düzenleme alanına sürükleme**: bir veya daha fazla Markdown ya da metin dosyasını (veya bir klasörü: doğrudan içindeki dosyalar) Dosya Gezgini'nden ya da kenar çubuğundan düzenleme alanına sürükleyin. Alanın üzerinde iki bölge belirir: **Aç** ve alt kenar boyunca bir **Telefona gönder** şeridi; işaretçinin altındaki bölge vurgulanır. **Telefona gönder** üzerine bırakılan dosyalar önce bir karta gider, asla doğrudan telefona gitmez; **Aç** üzerine bırakılanlar eskisi gibi açılır.
+- **Kenar çubuğunda birkaç dosya**: Ctrl+tıklama dosyaları tek tek, Shift+tıklama art arda bir grubu seçer; bunlardan birine sağ tıklayıp **n belgeyi telefona gönder…** seçeneğini seçin.
+- **Kart**: her belge adı ve boyutuyla listelenir. Her biri önce denetlenir (dizilir, resimleri paketlenir) ve hepsi hazır olduğunda gönderilebilir; gönderilemeyen bir belge nedeniyle birlikte gri görünür (çok büyük, okunamıyor, belge başına boyut sınırını ya da bugünkü sayıyı aşıyor). Aktarıcı üzerinden gönderirken kart bunlardan kaçının gönderilebileceğini de belirtir. Kaydedilmemiş değişiklikleri olan bir belge düzenleyicide nasılsa öyle gider. İki veya daha fazla telefon varsa gönderilecek olanları işaretleyin. **n belgeyi gönder** seçeneğini seçin.
+- **Gönderim sırasında**: belgeler arka planda tek tek dizilir ve gönderilir, sekme değiştirilmez ve siz düzenlemeye devam edersiniz. Durum çubuğu telefon simgesinin yanında "Gönderiliyor 2/5" gösterir ve yanında durdurma düğmesi vardır. Bitince bir bildirim her sonucu listeler; **Gönderilmeyen n belgeyi yeniden dene** kalanları gönderir. Gönderim sırasında son pencereyi kapatmak önce sorar: göndermeye devam mı, yoksa durdurup kapatmak mı.
+- Bir seferde en fazla 20: 20'den fazlası bırakılırsa hiçbiri gönderilmez, bu yüzden onları daha küçük gruplar hâlinde bırakın. Markdown ya da metin olmayan dosyalar atlanır.
+
 ## Telefonda alma ve okuma
 
 - **Alma**: telefon, uygulamayı açtığınızda ya da uygulamaya geri döndüğünüzde ve listeyi aşağı çektiğinizde yeni belgeleri denetler.

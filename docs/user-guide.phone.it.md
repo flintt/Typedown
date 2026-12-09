@@ -36,6 +36,14 @@ Alcuni servizi limitano le richieste (gli account gratuiti di Jianguoyun circa 6
 - **Immagini**: le immagini accanto al documento e altrove su questo PC vengono inviate insieme (al massimo 8 MB ciascuna, circa 9 MB in tutto; quelle oltre il limite restano escluse e il risultato lo segnala). Le immagini web non vengono incluse e il telefono non le carica finché non scegli **Load web pictures** (Carica immagini web) nel menu del lettore.
 - **Un nuovo documento non salvato** si può inviare lo stesso; reinviandolo mentre resta aperto si aggiorna lo stesso documento.
 
+### Più documenti insieme
+
+- **Trascinare sull’area di modifica**: trascina uno o più file Markdown o di testo (o una cartella: i file che contiene direttamente) da Esplora file o dalla barra laterale sull’area di modifica. Vi compaiono due aree, **Apri** e una striscia **Invia al telefono** lungo il bordo inferiore; quella sotto il puntatore si illumina. Rilasciati su **Invia al telefono**, i file passano prima da una scheda, mai direttamente al telefono; rilasciati su **Apri**, si aprono come prima.
+- **Più file nella barra laterale**: Ctrl+clic seleziona i file uno per uno, Shift+clic un intervallo consecutivo; fai clic con il tasto destro su uno di essi e scegli **Invia n documenti al telefono…**.
+- **La scheda**: ogni documento con nome e dimensione. Ciascuno viene prima controllato (impaginato, immagini incluse), e Invia è pronto quando lo sono tutti; quello che non può partire è in grigio, con il motivo (troppo grande, illeggibile, oltre il limite di dimensione per documento o il numero di oggi). Tramite il relay indica anche quanti se ne possono inviare. Un documento con modifiche non salvate parte così com’è nell’editor. Con due o più telefoni, spunta quelli a cui inviare. Scegli **Invia (n)**.
+- **Durante l’invio**: i documenti vengono impaginati e inviati in background, uno alla volta, senza passare da una scheda all’altra, e tu continui a modificare. La barra di stato mostra "Invio 2/5" accanto all’icona del telefono, con un pulsante per fermarlo. Alla fine, un avviso elenca ogni risultato; **Riprova i non inviati (n)** invia il resto. Chiudendo l’ultima finestra durante l’invio, prima viene chiesto se continuare a inviare oppure fermarsi e chiudere.
+- Fino a 20 alla volta: se ne rilasci più di 20 non ne viene inviato nessuno, quindi rilasciali in gruppi più piccoli. I file che non sono Markdown o testo vengono esclusi.
+
 ## Ricevere e leggere sul telefono
 
 - **Ricezione**: il telefono cerca nuovi documenti quando apri l’app o ci torni, e quando trascini l’elenco verso il basso.

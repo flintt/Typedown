@@ -36,6 +36,14 @@ Algunos servicios limitan las solicitudes (las cuentas gratuitas de Jianguoyun, 
 - **Imágenes**: las imágenes junto al documento y en otros lugares de este PC se envían con él (8 MB cada una como máximo, unos 9 MB en total; las que superen ese límite se quedan fuera y el resultado lo indica). Las imágenes web no se empaquetan, y el teléfono no las carga hasta que eliges **Load web pictures** (Cargar imágenes web) en el menú del lector.
 - **Un documento nuevo sin guardar** también se puede enviar; si lo vuelves a enviar mientras sigue abierto, se actualiza el mismo.
 
+### Varios a la vez
+
+- **Arrastrar al área de edición**: arrastra uno o varios archivos Markdown o de texto (o una carpeta: los archivos que están directamente en ella) desde el Explorador de archivos o la barra lateral al área de edición. En ella aparecen dos zonas, **Abrir** y una franja **Enviar al teléfono** a lo largo de su parte inferior; la que está bajo el puntero se ilumina. Si los sueltas en **Enviar al teléfono**, los archivos van primero a una tarjeta, nunca directamente al teléfono; si los sueltas en **Abrir**, se abren como siempre.
+- **Varios en la barra lateral**: Ctrl+clic selecciona archivos uno a uno, y Shift+clic, un intervalo seguido; haz clic derecho en uno de ellos y elige **Enviar n documentos al teléfono…**.
+- **La tarjeta**: cada documento con su nombre y tamaño. Primero se comprueba cada uno (se compone y se empaquetan sus imágenes), y Enviar está disponible cuando lo están todos; el que no puede enviarse aparece atenuado con el motivo (demasiado grande, no se puede leer, supera el límite de tamaño por documento o el número de hoy). Con el servidor de retransmisión indica también cuántos de ellos se pueden enviar. Un documento con cambios sin guardar se envía tal como está en el editor. Con dos teléfonos o más, marca a cuáles enviarlos. Elige **Enviar n**.
+- **Durante el envío**: los documentos se componen y se envían en segundo plano, uno a uno, sin cambiar de pestaña, y tú sigues editando. La barra de estado muestra «Enviando 2/5» junto al icono del teléfono, con un botón para detenerlo. Al terminar, un aviso enumera cada resultado; **Reintentar los no enviados (n)** envía el resto. Si cierras la última ventana durante el envío, primero se te pregunta: seguir enviando, o detener y cerrar.
+- Hasta 20 a la vez: si sueltas más de 20 no se envía ninguno, así que suéltalos en grupos más pequeños. Los archivos que no son Markdown ni texto se omiten.
+
 ## Recepción y lectura en el teléfono
 
 - **Recepción**: el teléfono busca documentos nuevos al abrir la aplicación o volver a ella, y al deslizar la lista hacia abajo.

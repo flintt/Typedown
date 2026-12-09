@@ -36,6 +36,14 @@ Sebagian layanan membatasi jumlah permintaan (akun gratis Jianguoyun sekitar 600
 - **Gambar**: gambar di samping dokumen dan di tempat lain di PC ini ikut terkirim (maksimal 8 MB per gambar, sekitar 9 MB total; gambar yang melebihi batas dilewati dan hasilnya akan menyebutkannya). Gambar dari web tidak dikemas, dan ponsel tidak memuatnya sampai Anda memilih **Load web pictures** (Muat gambar web) di menu pembaca.
 - **Dokumen baru yang belum disimpan** juga bisa dikirim; mengirimnya lagi selama dokumen masih terbuka akan memperbarui dokumen yang sama.
 
+### Beberapa sekaligus
+
+- **Seret ke area penyuntingan**: seret satu atau beberapa file Markdown atau teks (atau sebuah folder: file yang langsung ada di dalamnya) dari File Explorer atau bilah samping ke area penyuntingan. Dua area muncul di sana, **Buka** dan jalur **Kirim ke ponsel** di sepanjang bagian bawahnya; area yang berada di bawah penunjuk menyala. Jika dilepas di **Kirim ke ponsel**, file masuk ke kartu lebih dulu, tidak pernah langsung ke ponsel; jika dilepas di **Buka**, file dibuka seperti biasa.
+- **Beberapa di bilah samping**: Ctrl+klik memilih file satu per satu, Shift+klik serangkaian file berurutan; klik kanan salah satunya lalu pilih **Kirim n dokumen ke ponsel…**.
+- **Kartu**: setiap dokumen dengan nama dan ukurannya. Masing-masing diperiksa dulu (ditata, gambar dikemas), dan Kirim siap setelah semuanya siap; dokumen yang tidak bisa dikirim tampil redup beserta alasannya (terlalu besar, tidak bisa dibaca, melebihi batas ukuran per dokumen atau jumlah hari ini). Lewat relay, kartu juga menyebutkan berapa di antaranya yang bisa dikirim. Dokumen dengan perubahan yang belum disimpan dikirim apa adanya seperti di editor. Jika ada dua ponsel atau lebih, centang ponsel tujuannya. Pilih **Kirim n**.
+- **Selama pengiriman**: dokumen ditata dan dikirim di latar belakang, satu per satu, tanpa berpindah tab, dan Anda tetap bisa menyunting. Bilah status menampilkan "Mengirim 2/5" di samping ikon ponsel, dengan tombol untuk menghentikannya. Setelah selesai, sebuah pemberitahuan mencantumkan setiap hasil; **Kirim ulang n yang belum terkirim** mengirim sisanya. Menutup jendela terakhir saat pengiriman berlangsung akan menanyakan dulu: tetap mengirim, atau berhenti dan menutup.
+- Hingga 20 sekaligus: jika lebih dari 20 yang dilepas, tidak ada yang dikirim, jadi lepaskan dalam kelompok yang lebih kecil. File yang bukan Markdown atau teks dilewati.
+
 ## Menerima dan membaca di ponsel
 
 - **Menerima**: ponsel memeriksa dokumen baru saat Anda membuka aplikasi atau kembali ke aplikasi, dan saat Anda menarik daftar ke bawah.
