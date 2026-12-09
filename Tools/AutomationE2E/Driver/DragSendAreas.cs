@@ -195,6 +195,7 @@ internal static partial class Program
         // Held over the folder a moment before it is let go, as a hand does (and as FT05 does).
         await DragAlong(window, CenterOf(await DsTreeRow(window, $"ds13-{run}-5")), new[] { folderRow }, 40, 25, async _ => { await Task.Delay(1000); treeSeen = DropLabels(window); });
         notes.Add("the tree's drag, in the log: " + string.Join(" | ", LogLines("side bar:").TakeLast(4)));
+        await CheckAreasGone(c, windowId, window, "the move in the tree");
         events = DropEvents(await DropTrace(c, windowId));
         var moved = Path.Combine(inside, Path.GetFileName(files[4]));
         Check(await Eventually(() => Task.FromResult(File.Exists(moved) && !File.Exists(files[4])), 8000), "dropped on a folder of the tree, the file moves into it, as before");

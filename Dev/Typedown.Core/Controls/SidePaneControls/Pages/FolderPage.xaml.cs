@@ -1223,6 +1223,10 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 if (e.DataView.Contains(StandardDataFormats.StorageItems) &&
                     target?.Type == ExplorerItem.ExplorerItemType.Folder)
                 {
+                    // The drag ends here: said now - the row it came from may go with the move (the tree made again) and never
+                    // say its end, and the drop areas' layer stayed over the editing area until the mouse was seen up (DS13).
+                    EditionHooks.SetSideBarDrag(null, null);
+                    page.dragging = false;
                     var items = await e.DataView.GetStorageItemsAsync();
                     e.AcceptedOperation = DataPackageOperation.Move;
                     Log.Debug($"side bar: {items.Count} item(s) dropped on folder '{target.Name}': moved there");
