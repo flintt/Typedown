@@ -643,132 +643,132 @@
     <value>{1} 중 {0}을(를) 보낸 뒤 업로드가 끊겼습니다(연결이 느리거나 불안정함). 다시 시도하세요.</value>
   </data>
   <data name="batchTitle" xml:space="preserve">
-    <value>Send to phone</value>
+    <value>휴대폰으로 보내기</value>
   </data>
   <data name="batchSendSelected" xml:space="preserve">
-    <value>Send {0} documents to phone…</value>
+    <value>문서 {0}개를 휴대폰으로 보내기…</value>
   </data>
   <data name="batchChecking" xml:space="preserve">
-    <value>Checking…</value>
+    <value>확인 중…</value>
   </data>
   <data name="batchRowSize" xml:space="preserve">
     <value>{0} KB</value>
   </data>
   <data name="batchUnsaved" xml:space="preserve">
-    <value>sent as it is in the editor now (not saved yet)</value>
+    <value>편집기의 현재 내용으로 보냄(아직 저장 안 됨)</value>
   </data>
   <data name="batchJoin" xml:space="preserve">
-    <value>{0}; {1}</value>
+    <value>{0}, {1}</value>
   </data>
   <data name="batchSentence" xml:space="preserve">
     <value>{0}.</value>
   </data>
   <data name="batchResultLine" xml:space="preserve">
-    <value>{0} — {1}</value>
+    <value>{0}: {1}</value>
   </data>
   <data name="batchMissing" xml:space="preserve">
-    <value>The file is no longer there.</value>
+    <value>파일이 더 이상 원래 위치에 없습니다.</value>
   </data>
   <data name="batchUnreadable" xml:space="preserve">
-    <value>The file can't be read (it may be in use by another program).</value>
+    <value>파일을 읽을 수 없습니다(다른 프로그램에서 사용 중일 수 있음).</value>
   </data>
   <data name="batchSourceTooLarge" xml:space="preserve">
-    <value>The file is too large to send ({0} MB).</value>
+    <value>파일이 너무 커서 보낼 수 없습니다({0} MB).</value>
   </data>
   <data name="batchNotRendered" xml:space="preserve">
-    <value>The document could not be rendered.</value>
+    <value>문서를 렌더링할 수 없습니다.</value>
   </data>
   <data name="batchOverDocument" xml:space="preserve">
-    <value>Too large for one document.</value>
+    <value>문서 하나의 크기 한도를 초과합니다.</value>
   </data>
   <data name="batchOverPerDay" xml:space="preserve">
-    <value>Over today's number of documents for the relay. Try again tomorrow.</value>
+    <value>중계 서버의 오늘 문서 수 한도를 초과했습니다. 내일 다시 시도하세요.</value>
   </data>
   <data name="batchOverSpace" xml:space="preserve">
-    <value>Not enough space left on the relay.</value>
+    <value>중계 서버에 남은 공간이 부족합니다.</value>
   </data>
   <data name="batchCanSend" xml:space="preserve">
-    <value>{0} of {1} can be sent</value>
+    <value>{1}개 중 {0}개 보낼 수 있음</value>
   </data>
   <data name="batchCountOverPerDay" xml:space="preserve">
-    <value>{0} over today's limit ({1} documents a day)</value>
+    <value>{0}개는 오늘 한도 초과(하루 문서 {1}개)</value>
   </data>
   <data name="batchCountOverSpace" xml:space="preserve">
-    <value>{0} over the space left on the relay</value>
+    <value>{0}개는 중계 서버 남은 공간 초과</value>
   </data>
   <data name="batchCountOverDocument" xml:space="preserve">
-    <value>{0} over the size limit per document</value>
+    <value>{0}개는 문서당 크기 한도 초과</value>
   </data>
   <data name="batchCountProblem" xml:space="preserve">
-    <value>{0} can't be read or rendered</value>
+    <value>{0}개는 읽거나 렌더링할 수 없음</value>
   </data>
   <data name="batchUsageUnknown" xml:space="preserve">
-    <value>The relay could not be asked what is used so far.</value>
+    <value>중계 서버에서 지금까지의 사용량을 확인하지 못했습니다.</value>
   </data>
   <data name="batchTooMany" xml:space="preserve">
-    <value>{0} documents were dropped. Up to {1} can be sent at a time: drop them in smaller groups. Nothing was sent.</value>
+    <value>문서 {0}개를 끌어 놓았습니다. 한 번에 최대 {1}개까지 보낼 수 있으니 나누어 끌어 놓으세요. 아무것도 보내지 않았습니다.</value>
   </data>
   <data name="batchNothing" xml:space="preserve">
-    <value>Nothing to send: none of these is a Markdown or text file.</value>
+    <value>보낼 항목이 없습니다. Markdown 또는 텍스트 파일이 하나도 없습니다.</value>
   </data>
   <data name="batchOthers" xml:space="preserve">
-    <value>{0} other files are not Markdown or text and were left out.</value>
+    <value>Markdown 또는 텍스트 파일이 아닌 다른 파일 {0}개는 제외했습니다.</value>
   </data>
   <data name="batchTruncated" xml:space="preserve">
-    <value>Only the first {0} dropped items were looked at.</value>
+    <value>끌어 놓은 항목 중 처음 {0}개만 확인했습니다.</value>
   </data>
   <data name="batchSend" xml:space="preserve">
-    <value>Send {0}</value>
+    <value>{0}개 보내기</value>
   </data>
   <data name="batchNoPhone" xml:space="preserve">
-    <value>No phone added yet. Add one in Phone reading… first.</value>
+    <value>아직 추가된 휴대폰이 없습니다. 먼저 '휴대폰에서 읽기…'에서 휴대폰을 추가하세요.</value>
   </data>
   <data name="batchTo" xml:space="preserve">
-    <value>To: {0}</value>
+    <value>받는 휴대폰: {0}</value>
   </data>
   <data name="batchToWhich" xml:space="preserve">
-    <value>Send to:</value>
+    <value>보낼 휴대폰:</value>
   </data>
   <data name="batchProgress" xml:space="preserve">
-    <value>Sending {0}/{1}</value>
+    <value>보내는 중 {0}/{1}</value>
   </data>
   <data name="batchWaiting" xml:space="preserve">
-    <value>Waiting for the relay…</value>
+    <value>중계 서버 대기 중…</value>
   </data>
   <data name="batchStopping" xml:space="preserve">
-    <value>Stopping…</value>
+    <value>중지하는 중…</value>
   </data>
   <data name="batchCancel" xml:space="preserve">
-    <value>Stop sending</value>
+    <value>보내기 중지</value>
   </data>
   <data name="batchCanceled" xml:space="preserve">
-    <value>not sent (stopped)</value>
+    <value>보내지 않음(중지됨)</value>
   </data>
   <data name="batchNotTried" xml:space="preserve">
-    <value>not sent</value>
+    <value>보내지 않음</value>
   </data>
   <data name="batchNotTriedOffline" xml:space="preserve">
-    <value>not sent (can't connect; check the network and try again)</value>
+    <value>보내지 않음(연결할 수 없음, 네트워크를 확인하고 다시 시도하세요)</value>
   </data>
   <data name="batchNotTriedBusy" xml:space="preserve">
-    <value>not sent (the relay is busy; try again in a while)</value>
+    <value>보내지 않음(중계 서버가 혼잡함, 잠시 후 다시 시도하세요)</value>
   </data>
   <data name="batchDoneAll" xml:space="preserve">
-    <value>Sent {0} documents to the phone. Pull down on the phone to get them.</value>
+    <value>문서 {0}개를 휴대폰으로 보냈습니다. 휴대폰에서 아래로 당겨 새로 고치면 받을 수 있습니다.</value>
   </data>
   <data name="batchDoneSome" xml:space="preserve">
-    <value>Sent {0} of {1} documents to the phone.</value>
+    <value>문서 {1}개 중 {0}개를 휴대폰으로 보냈습니다.</value>
   </data>
   <data name="batchRetry" xml:space="preserve">
-    <value>Try the {0} unsent again</value>
+    <value>보내지 않은 {0}개 다시 시도</value>
   </data>
   <data name="batchCloseAsk" xml:space="preserve">
-    <value>{0} documents have not been sent to the phone yet:</value>
+    <value>아직 휴대폰으로 보내지 않은 문서 {0}개:</value>
   </data>
   <data name="batchKeepSending" xml:space="preserve">
-    <value>Keep sending</value>
+    <value>계속 보내기</value>
   </data>
   <data name="batchStopAndClose" xml:space="preserve">
-    <value>Stop sending and close</value>
+    <value>보내기를 중지하고 닫기</value>
   </data>
 </root>

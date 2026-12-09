@@ -643,132 +643,132 @@
     <value>Վերբեռնումը ընդհատվեց {1}-ից {0} ուղարկելուց հետո (դանդաղ կամ անկայուն կապ)։ Կրկին փորձեք։</value>
   </data>
   <data name="batchTitle" xml:space="preserve">
-    <value>Send to phone</value>
+    <value>Ուղարկել հեռախոսին</value>
   </data>
   <data name="batchSendSelected" xml:space="preserve">
-    <value>Send {0} documents to phone…</value>
+    <value>Ուղարկել {0} փաստաթուղթ հեռախոսին…</value>
   </data>
   <data name="batchChecking" xml:space="preserve">
-    <value>Checking…</value>
+    <value>Ստուգվում է…</value>
   </data>
   <data name="batchRowSize" xml:space="preserve">
-    <value>{0} KB</value>
+    <value>{0} ԿԲ</value>
   </data>
   <data name="batchUnsaved" xml:space="preserve">
-    <value>sent as it is in the editor now (not saved yet)</value>
+    <value>կուղարկվի այնպես, ինչպես հիմա է խմբագրիչում (դեռ պահված չէ)</value>
   </data>
   <data name="batchJoin" xml:space="preserve">
-    <value>{0}; {1}</value>
+    <value>{0}․ {1}</value>
   </data>
   <data name="batchSentence" xml:space="preserve">
-    <value>{0}.</value>
+    <value>{0}։</value>
   </data>
   <data name="batchResultLine" xml:space="preserve">
     <value>{0} — {1}</value>
   </data>
   <data name="batchMissing" xml:space="preserve">
-    <value>The file is no longer there.</value>
+    <value>Ֆայլն այլևս այնտեղ չէ։</value>
   </data>
   <data name="batchUnreadable" xml:space="preserve">
-    <value>The file can't be read (it may be in use by another program).</value>
+    <value>Ֆայլը հնարավոր չէ կարդալ (հնարավոր է՝ այն օգտագործում է մեկ այլ ծրագիր)։</value>
   </data>
   <data name="batchSourceTooLarge" xml:space="preserve">
-    <value>The file is too large to send ({0} MB).</value>
+    <value>Ֆայլը չափազանց մեծ է ուղարկելու համար ({0} ՄԲ)։</value>
   </data>
   <data name="batchNotRendered" xml:space="preserve">
-    <value>The document could not be rendered.</value>
+    <value>Փաստաթուղթը հնարավոր չեղավ ցուցադրել։</value>
   </data>
   <data name="batchOverDocument" xml:space="preserve">
-    <value>Too large for one document.</value>
+    <value>Չափազանց մեծ է մեկ փաստաթղթի համար։</value>
   </data>
   <data name="batchOverPerDay" xml:space="preserve">
-    <value>Over today's number of documents for the relay. Try again tomorrow.</value>
+    <value>Գերազանցվել է միջնորդ սերվերի այսօրվա փաստաթղթերի քանակը։ Փորձեք կրկին վաղը։</value>
   </data>
   <data name="batchOverSpace" xml:space="preserve">
-    <value>Not enough space left on the relay.</value>
+    <value>Միջնորդ սերվերում բավարար տեղ չի մնացել։</value>
   </data>
   <data name="batchCanSend" xml:space="preserve">
-    <value>{0} of {1} can be sent</value>
+    <value>{1}-ից {0}-ը կարելի է ուղարկել</value>
   </data>
   <data name="batchCountOverPerDay" xml:space="preserve">
-    <value>{0} over today's limit ({1} documents a day)</value>
+    <value>{0}-ը գերազանցում է այսօրվա սահմանաչափը (օրական {1} փաստաթուղթ)</value>
   </data>
   <data name="batchCountOverSpace" xml:space="preserve">
-    <value>{0} over the space left on the relay</value>
+    <value>{0}-ը չի տեղավորվում միջնորդ սերվերում մնացած տեղում</value>
   </data>
   <data name="batchCountOverDocument" xml:space="preserve">
-    <value>{0} over the size limit per document</value>
+    <value>{0}-ը գերազանցում է մեկ փաստաթղթի չափի սահմանաչափը</value>
   </data>
   <data name="batchCountProblem" xml:space="preserve">
-    <value>{0} can't be read or rendered</value>
+    <value>{0}-ը հնարավոր չէ կարդալ կամ ցուցադրել</value>
   </data>
   <data name="batchUsageUnknown" xml:space="preserve">
-    <value>The relay could not be asked what is used so far.</value>
+    <value>Չհաջողվեց միջնորդ սերվերից պարզել, թե որքան է օգտագործվել մինչ այժմ։</value>
   </data>
   <data name="batchTooMany" xml:space="preserve">
-    <value>{0} documents were dropped. Up to {1} can be sent at a time: drop them in smaller groups. Nothing was sent.</value>
+    <value>Քաշվել է {0} փաստաթուղթ։ Մեկ անգամում կարելի է ուղարկել առավելագույնը {1}․ քաշեք դրանք ավելի փոքր խմբերով։ Ոչինչ չի ուղարկվել։</value>
   </data>
   <data name="batchNothing" xml:space="preserve">
-    <value>Nothing to send: none of these is a Markdown or text file.</value>
+    <value>Ուղարկելու բան չկա․ դրանցից ոչ մեկը Markdown կամ տեքստային ֆայլ չէ։</value>
   </data>
   <data name="batchOthers" xml:space="preserve">
-    <value>{0} other files are not Markdown or text and were left out.</value>
+    <value>Եվս {0} ֆայլ Markdown կամ տեքստ չէ և բաց է թողնվել։</value>
   </data>
   <data name="batchTruncated" xml:space="preserve">
-    <value>Only the first {0} dropped items were looked at.</value>
+    <value>Դիտարկվել են քաշված տարրերից միայն առաջին {0}-ը։</value>
   </data>
   <data name="batchSend" xml:space="preserve">
-    <value>Send {0}</value>
+    <value>Ուղարկել ({0})</value>
   </data>
   <data name="batchNoPhone" xml:space="preserve">
-    <value>No phone added yet. Add one in Phone reading… first.</value>
+    <value>Հեռախոս դեռ ավելացված չէ։ Նախ ավելացրեք այն «Ընթերցում հեռախոսով…» բաժնում։</value>
   </data>
   <data name="batchTo" xml:space="preserve">
-    <value>To: {0}</value>
+    <value>Ստացող՝ {0}</value>
   </data>
   <data name="batchToWhich" xml:space="preserve">
-    <value>Send to:</value>
+    <value>Ում ուղարկել՝</value>
   </data>
   <data name="batchProgress" xml:space="preserve">
-    <value>Sending {0}/{1}</value>
+    <value>Ուղարկվում է {0}/{1}</value>
   </data>
   <data name="batchWaiting" xml:space="preserve">
-    <value>Waiting for the relay…</value>
+    <value>Սպասում միջնորդ սերվերին…</value>
   </data>
   <data name="batchStopping" xml:space="preserve">
-    <value>Stopping…</value>
+    <value>Դադարեցվում է…</value>
   </data>
   <data name="batchCancel" xml:space="preserve">
-    <value>Stop sending</value>
+    <value>Դադարեցնել ուղարկումը</value>
   </data>
   <data name="batchCanceled" xml:space="preserve">
-    <value>not sent (stopped)</value>
+    <value>չի ուղարկվել (դադարեցվել է)</value>
   </data>
   <data name="batchNotTried" xml:space="preserve">
-    <value>not sent</value>
+    <value>չի ուղարկվել</value>
   </data>
   <data name="batchNotTriedOffline" xml:space="preserve">
-    <value>not sent (can't connect; check the network and try again)</value>
+    <value>չի ուղարկվել (հնարավոր չէ միանալ․ ստուգեք ցանցը և նորից փորձեք)</value>
   </data>
   <data name="batchNotTriedBusy" xml:space="preserve">
-    <value>not sent (the relay is busy; try again in a while)</value>
+    <value>չի ուղարկվել (միջնորդ սերվերը զբաղված է․ փորձեք մի փոքր ուշ)</value>
   </data>
   <data name="batchDoneAll" xml:space="preserve">
-    <value>Sent {0} documents to the phone. Pull down on the phone to get them.</value>
+    <value>Հեռախոսին ուղարկվել է {0} փաստաթուղթ։ Հեռախոսում քաշեք ներքև՝ դրանք ստանալու համար։</value>
   </data>
   <data name="batchDoneSome" xml:space="preserve">
-    <value>Sent {0} of {1} documents to the phone.</value>
+    <value>Հեռախոսին ուղարկվել է {1}-ից {0} փաստաթուղթ։</value>
   </data>
   <data name="batchRetry" xml:space="preserve">
-    <value>Try the {0} unsent again</value>
+    <value>Կրկին ուղարկել չուղարկված {0}-ը</value>
   </data>
   <data name="batchCloseAsk" xml:space="preserve">
-    <value>{0} documents have not been sent to the phone yet:</value>
+    <value>{0} փաստաթուղթ դեռ չի ուղարկվել հեռախոսին՝</value>
   </data>
   <data name="batchKeepSending" xml:space="preserve">
-    <value>Keep sending</value>
+    <value>Շարունակել ուղարկումը</value>
   </data>
   <data name="batchStopAndClose" xml:space="preserve">
-    <value>Stop sending and close</value>
+    <value>Դադարեցնել ուղարկումը և փակել</value>
   </data>
 </root>

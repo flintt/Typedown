@@ -643,19 +643,19 @@
     <value>{1}లో {0} పంపిన తర్వాత అప్‌లోడ్ తెగిపోయింది (నెమ్మదిగా లేదా అస్థిరంగా ఉన్న కనెక్షన్). మళ్లీ ప్రయత్నించండి.</value>
   </data>
   <data name="batchTitle" xml:space="preserve">
-    <value>Send to phone</value>
+    <value>ఫోన్‌కు పంపండి</value>
   </data>
   <data name="batchSendSelected" xml:space="preserve">
-    <value>Send {0} documents to phone…</value>
+    <value>{0} పత్రాలను ఫోన్‌కు పంపండి…</value>
   </data>
   <data name="batchChecking" xml:space="preserve">
-    <value>Checking…</value>
+    <value>తనిఖీ చేస్తోంది…</value>
   </data>
   <data name="batchRowSize" xml:space="preserve">
     <value>{0} KB</value>
   </data>
   <data name="batchUnsaved" xml:space="preserve">
-    <value>sent as it is in the editor now (not saved yet)</value>
+    <value>ఇప్పుడు ఎడిటర్‌లో ఉన్నట్లే పంపబడుతుంది (ఇంకా సేవ్ చేయలేదు)</value>
   </data>
   <data name="batchJoin" xml:space="preserve">
     <value>{0}; {1}</value>
@@ -667,108 +667,108 @@
     <value>{0} — {1}</value>
   </data>
   <data name="batchMissing" xml:space="preserve">
-    <value>The file is no longer there.</value>
+    <value>ఫైల్ ఇప్పుడు అక్కడ లేదు.</value>
   </data>
   <data name="batchUnreadable" xml:space="preserve">
-    <value>The file can't be read (it may be in use by another program).</value>
+    <value>ఫైల్‌ను చదవలేకపోయింది (దాన్ని వేరే ప్రోగ్రామ్ ఉపయోగిస్తూ ఉండవచ్చు).</value>
   </data>
   <data name="batchSourceTooLarge" xml:space="preserve">
-    <value>The file is too large to send ({0} MB).</value>
+    <value>ఫైల్ పంపడానికి చాలా పెద్దది ({0} MB).</value>
   </data>
   <data name="batchNotRendered" xml:space="preserve">
-    <value>The document could not be rendered.</value>
+    <value>పత్రాన్ని ప్రదర్శించలేకపోయింది.</value>
   </data>
   <data name="batchOverDocument" xml:space="preserve">
-    <value>Too large for one document.</value>
+    <value>ఒక పత్రం పరిమితి కంటే పెద్దది.</value>
   </data>
   <data name="batchOverPerDay" xml:space="preserve">
-    <value>Over today's number of documents for the relay. Try again tomorrow.</value>
+    <value>రిలేకు ఈ రోజు పత్రాల సంఖ్య పరిమితి దాటింది. రేపు మళ్లీ ప్రయత్నించండి.</value>
   </data>
   <data name="batchOverSpace" xml:space="preserve">
-    <value>Not enough space left on the relay.</value>
+    <value>రిలేలో తగినంత స్థలం మిగిలి లేదు.</value>
   </data>
   <data name="batchCanSend" xml:space="preserve">
-    <value>{0} of {1} can be sent</value>
+    <value>పంపగలిగేవి: {1}లో {0}</value>
   </data>
   <data name="batchCountOverPerDay" xml:space="preserve">
-    <value>{0} over today's limit ({1} documents a day)</value>
+    <value>ఈ రోజు పరిమితి దాటేవి: {0} (రోజుకు {1} పత్రాలు)</value>
   </data>
   <data name="batchCountOverSpace" xml:space="preserve">
-    <value>{0} over the space left on the relay</value>
+    <value>రిలేలో మిగిలిన స్థలాన్ని మించేవి: {0}</value>
   </data>
   <data name="batchCountOverDocument" xml:space="preserve">
-    <value>{0} over the size limit per document</value>
+    <value>ఒక్కో పత్రం పరిమాణ పరిమితి దాటేవి: {0}</value>
   </data>
   <data name="batchCountProblem" xml:space="preserve">
-    <value>{0} can't be read or rendered</value>
+    <value>చదవలేనివి లేదా ప్రదర్శించలేనివి: {0}</value>
   </data>
   <data name="batchUsageUnknown" xml:space="preserve">
-    <value>The relay could not be asked what is used so far.</value>
+    <value>ఇప్పటివరకు ఎంత ఉపయోగించారో రిలేను అడగలేకపోయింది.</value>
   </data>
   <data name="batchTooMany" xml:space="preserve">
-    <value>{0} documents were dropped. Up to {1} can be sent at a time: drop them in smaller groups. Nothing was sent.</value>
+    <value>లాగి వదిలిన పత్రాలు: {0}. ఒకేసారి గరిష్టంగా {1} పంపవచ్చు: చిన్న గుంపులుగా లాగి వదలండి. ఏదీ పంపబడలేదు.</value>
   </data>
   <data name="batchNothing" xml:space="preserve">
-    <value>Nothing to send: none of these is a Markdown or text file.</value>
+    <value>పంపడానికి ఏమీ లేదు: వీటిలో ఏదీ Markdown లేదా టెక్స్ట్ ఫైల్ కాదు.</value>
   </data>
   <data name="batchOthers" xml:space="preserve">
-    <value>{0} other files are not Markdown or text and were left out.</value>
+    <value>Markdown లేదా టెక్స్ట్ కానందున వదిలేసిన ఇతర ఫైల్‌లు: {0}.</value>
   </data>
   <data name="batchTruncated" xml:space="preserve">
-    <value>Only the first {0} dropped items were looked at.</value>
+    <value>లాగి వదిలిన వాటిలో మొదటి {0} అంశాలు మాత్రమే పరిశీలించబడ్డాయి.</value>
   </data>
   <data name="batchSend" xml:space="preserve">
-    <value>Send {0}</value>
+    <value>పంపండి ({0})</value>
   </data>
   <data name="batchNoPhone" xml:space="preserve">
-    <value>No phone added yet. Add one in Phone reading… first.</value>
+    <value>ఇంకా ఫోన్ జోడించలేదు. ముందుగా “ఫోన్‌లో చదవడం…”లో ఒకటి జోడించండి.</value>
   </data>
   <data name="batchTo" xml:space="preserve">
-    <value>To: {0}</value>
+    <value>దీనికి: {0}</value>
   </data>
   <data name="batchToWhich" xml:space="preserve">
-    <value>Send to:</value>
+    <value>వీటికి పంపండి:</value>
   </data>
   <data name="batchProgress" xml:space="preserve">
-    <value>Sending {0}/{1}</value>
+    <value>పంపుతోంది {0}/{1}</value>
   </data>
   <data name="batchWaiting" xml:space="preserve">
-    <value>Waiting for the relay…</value>
+    <value>రిలే కోసం వేచి ఉంది…</value>
   </data>
   <data name="batchStopping" xml:space="preserve">
-    <value>Stopping…</value>
+    <value>ఆపుతోంది…</value>
   </data>
   <data name="batchCancel" xml:space="preserve">
-    <value>Stop sending</value>
+    <value>పంపడం ఆపండి</value>
   </data>
   <data name="batchCanceled" xml:space="preserve">
-    <value>not sent (stopped)</value>
+    <value>పంపబడలేదు (ఆపివేయబడింది)</value>
   </data>
   <data name="batchNotTried" xml:space="preserve">
-    <value>not sent</value>
+    <value>పంపబడలేదు</value>
   </data>
   <data name="batchNotTriedOffline" xml:space="preserve">
-    <value>not sent (can't connect; check the network and try again)</value>
+    <value>పంపబడలేదు (కనెక్ట్ కాలేకపోయింది; నెట్‌వర్క్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి)</value>
   </data>
   <data name="batchNotTriedBusy" xml:space="preserve">
-    <value>not sent (the relay is busy; try again in a while)</value>
+    <value>పంపబడలేదు (రిలే రద్దీగా ఉంది; కొంతసేపటి తర్వాత మళ్లీ ప్రయత్నించండి)</value>
   </data>
   <data name="batchDoneAll" xml:space="preserve">
-    <value>Sent {0} documents to the phone. Pull down on the phone to get them.</value>
+    <value>ఫోన్‌కు పంపిన పత్రాలు: {0}. పొందడానికి ఫోన్‌లో కిందికి లాగండి.</value>
   </data>
   <data name="batchDoneSome" xml:space="preserve">
-    <value>Sent {0} of {1} documents to the phone.</value>
+    <value>ఫోన్‌కు పంపిన పత్రాలు: {1}లో {0}.</value>
   </data>
   <data name="batchRetry" xml:space="preserve">
-    <value>Try the {0} unsent again</value>
+    <value>పంపనివాటిని మళ్లీ ప్రయత్నించండి ({0})</value>
   </data>
   <data name="batchCloseAsk" xml:space="preserve">
-    <value>{0} documents have not been sent to the phone yet:</value>
+    <value>ఇంకా ఫోన్‌కు పంపని పత్రాలు ({0}):</value>
   </data>
   <data name="batchKeepSending" xml:space="preserve">
-    <value>Keep sending</value>
+    <value>పంపడం కొనసాగించండి</value>
   </data>
   <data name="batchStopAndClose" xml:space="preserve">
-    <value>Stop sending and close</value>
+    <value>పంపడం ఆపి మూసివేయండి</value>
   </data>
 </root>

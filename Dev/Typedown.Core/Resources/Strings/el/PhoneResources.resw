@@ -643,22 +643,22 @@
     <value>Η μεταφόρτωση διακόπηκε μετά από {0} από {1} (αργή ή ασταθής σύνδεση). Δοκιμάστε ξανά.</value>
   </data>
   <data name="batchTitle" xml:space="preserve">
-    <value>Send to phone</value>
+    <value>Αποστολή στο τηλέφωνο</value>
   </data>
   <data name="batchSendSelected" xml:space="preserve">
-    <value>Send {0} documents to phone…</value>
+    <value>Αποστολή {0} εγγράφων στο τηλέφωνο…</value>
   </data>
   <data name="batchChecking" xml:space="preserve">
-    <value>Checking…</value>
+    <value>Έλεγχος…</value>
   </data>
   <data name="batchRowSize" xml:space="preserve">
     <value>{0} KB</value>
   </data>
   <data name="batchUnsaved" xml:space="preserve">
-    <value>sent as it is in the editor now (not saved yet)</value>
+    <value>θα σταλεί όπως είναι τώρα στον επεξεργαστή (δεν έχει αποθηκευτεί ακόμη)</value>
   </data>
   <data name="batchJoin" xml:space="preserve">
-    <value>{0}; {1}</value>
+    <value>{0}· {1}</value>
   </data>
   <data name="batchSentence" xml:space="preserve">
     <value>{0}.</value>
@@ -667,108 +667,108 @@
     <value>{0} — {1}</value>
   </data>
   <data name="batchMissing" xml:space="preserve">
-    <value>The file is no longer there.</value>
+    <value>Το αρχείο δεν υπάρχει πλέον.</value>
   </data>
   <data name="batchUnreadable" xml:space="preserve">
-    <value>The file can't be read (it may be in use by another program).</value>
+    <value>Δεν είναι δυνατή η ανάγνωση του αρχείου (ίσως χρησιμοποιείται από άλλο πρόγραμμα).</value>
   </data>
   <data name="batchSourceTooLarge" xml:space="preserve">
-    <value>The file is too large to send ({0} MB).</value>
+    <value>Το αρχείο είναι πολύ μεγάλο για αποστολή ({0} MB).</value>
   </data>
   <data name="batchNotRendered" xml:space="preserve">
-    <value>The document could not be rendered.</value>
+    <value>Δεν ήταν δυνατή η απόδοση του εγγράφου.</value>
   </data>
   <data name="batchOverDocument" xml:space="preserve">
-    <value>Too large for one document.</value>
+    <value>Υπερβαίνει το μέγιστο μέγεθος ενός εγγράφου.</value>
   </data>
   <data name="batchOverPerDay" xml:space="preserve">
-    <value>Over today's number of documents for the relay. Try again tomorrow.</value>
+    <value>Συμπληρώθηκε ο σημερινός αριθμός εγγράφων του διακομιστή αναμετάδοσης. Δοκιμάστε ξανά αύριο.</value>
   </data>
   <data name="batchOverSpace" xml:space="preserve">
-    <value>Not enough space left on the relay.</value>
+    <value>Δεν υπάρχει αρκετός ελεύθερος χώρος στον διακομιστή αναμετάδοσης.</value>
   </data>
   <data name="batchCanSend" xml:space="preserve">
-    <value>{0} of {1} can be sent</value>
+    <value>Μπορούν να σταλούν {0} από {1}</value>
   </data>
   <data name="batchCountOverPerDay" xml:space="preserve">
-    <value>{0} over today's limit ({1} documents a day)</value>
+    <value>{0} πέραν του σημερινού ορίου ({1} έγγραφα την ημέρα)</value>
   </data>
   <data name="batchCountOverSpace" xml:space="preserve">
-    <value>{0} over the space left on the relay</value>
+    <value>{0} πέραν του ελεύθερου χώρου στον διακομιστή αναμετάδοσης</value>
   </data>
   <data name="batchCountOverDocument" xml:space="preserve">
-    <value>{0} over the size limit per document</value>
+    <value>{0} πέραν του ορίου μεγέθους ανά έγγραφο</value>
   </data>
   <data name="batchCountProblem" xml:space="preserve">
-    <value>{0} can't be read or rendered</value>
+    <value>{0} χωρίς δυνατότητα ανάγνωσης ή απόδοσης</value>
   </data>
   <data name="batchUsageUnknown" xml:space="preserve">
-    <value>The relay could not be asked what is used so far.</value>
+    <value>Δεν ήταν δυνατό να ληφθεί από τον διακομιστή αναμετάδοσης η χρήση μέχρι στιγμής.</value>
   </data>
   <data name="batchTooMany" xml:space="preserve">
-    <value>{0} documents were dropped. Up to {1} can be sent at a time: drop them in smaller groups. Nothing was sent.</value>
+    <value>Αποθέσατε {0} έγγραφα. Μπορούν να σταλούν έως {1} τη φορά: αποθέστε τα σε μικρότερες ομάδες. Δεν στάλθηκε τίποτα.</value>
   </data>
   <data name="batchNothing" xml:space="preserve">
-    <value>Nothing to send: none of these is a Markdown or text file.</value>
+    <value>Δεν υπάρχει τίποτα για αποστολή: κανένα από αυτά δεν είναι αρχείο Markdown ή κειμένου.</value>
   </data>
   <data name="batchOthers" xml:space="preserve">
-    <value>{0} other files are not Markdown or text and were left out.</value>
+    <value>Άλλα αρχεία που δεν είναι Markdown ή κειμένου παραλείφθηκαν: {0}.</value>
   </data>
   <data name="batchTruncated" xml:space="preserve">
-    <value>Only the first {0} dropped items were looked at.</value>
+    <value>Εξετάστηκαν μόνο τα πρώτα {0} στοιχεία που αποτέθηκαν.</value>
   </data>
   <data name="batchSend" xml:space="preserve">
-    <value>Send {0}</value>
+    <value>Αποστολή ({0})</value>
   </data>
   <data name="batchNoPhone" xml:space="preserve">
-    <value>No phone added yet. Add one in Phone reading… first.</value>
+    <value>Δεν έχει προστεθεί ακόμη τηλέφωνο. Προσθέστε πρώτα ένα από την επιλογή «Ανάγνωση στο τηλέφωνο…».</value>
   </data>
   <data name="batchTo" xml:space="preserve">
-    <value>To: {0}</value>
+    <value>Προς: {0}</value>
   </data>
   <data name="batchToWhich" xml:space="preserve">
-    <value>Send to:</value>
+    <value>Αποστολή σε:</value>
   </data>
   <data name="batchProgress" xml:space="preserve">
-    <value>Sending {0}/{1}</value>
+    <value>Αποστολή {0}/{1}</value>
   </data>
   <data name="batchWaiting" xml:space="preserve">
-    <value>Waiting for the relay…</value>
+    <value>Αναμονή για τον διακομιστή αναμετάδοσης…</value>
   </data>
   <data name="batchStopping" xml:space="preserve">
-    <value>Stopping…</value>
+    <value>Διακοπή…</value>
   </data>
   <data name="batchCancel" xml:space="preserve">
-    <value>Stop sending</value>
+    <value>Διακοπή αποστολής</value>
   </data>
   <data name="batchCanceled" xml:space="preserve">
-    <value>not sent (stopped)</value>
+    <value>δεν στάλθηκε (διακόπηκε)</value>
   </data>
   <data name="batchNotTried" xml:space="preserve">
-    <value>not sent</value>
+    <value>δεν στάλθηκε</value>
   </data>
   <data name="batchNotTriedOffline" xml:space="preserve">
-    <value>not sent (can't connect; check the network and try again)</value>
+    <value>δεν στάλθηκε (δεν είναι δυνατή η σύνδεση· ελέγξτε το δίκτυο και δοκιμάστε ξανά)</value>
   </data>
   <data name="batchNotTriedBusy" xml:space="preserve">
-    <value>not sent (the relay is busy; try again in a while)</value>
+    <value>δεν στάλθηκε (ο διακομιστής αναμετάδοσης είναι απασχολημένος· δοκιμάστε ξανά σε λίγο)</value>
   </data>
   <data name="batchDoneAll" xml:space="preserve">
-    <value>Sent {0} documents to the phone. Pull down on the phone to get them.</value>
+    <value>Έγγραφα που στάλθηκαν στο τηλέφωνο: {0}. Σύρετε προς τα κάτω στο τηλέφωνο για λήψη.</value>
   </data>
   <data name="batchDoneSome" xml:space="preserve">
-    <value>Sent {0} of {1} documents to the phone.</value>
+    <value>Έγγραφα που στάλθηκαν στο τηλέφωνο: {0} από {1}.</value>
   </data>
   <data name="batchRetry" xml:space="preserve">
-    <value>Try the {0} unsent again</value>
+    <value>Νέα αποστολή των μη απεσταλμένων ({0})</value>
   </data>
   <data name="batchCloseAsk" xml:space="preserve">
-    <value>{0} documents have not been sent to the phone yet:</value>
+    <value>Έγγραφα που δεν έχουν σταλεί ακόμη στο τηλέφωνο ({0}):</value>
   </data>
   <data name="batchKeepSending" xml:space="preserve">
-    <value>Keep sending</value>
+    <value>Συνέχιση αποστολής</value>
   </data>
   <data name="batchStopAndClose" xml:space="preserve">
-    <value>Stop sending and close</value>
+    <value>Διακοπή αποστολής και κλείσιμο</value>
   </data>
 </root>

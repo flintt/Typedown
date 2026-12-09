@@ -643,132 +643,132 @@
     <value>ការផ្ទុកឡើងត្រូវបានកាត់ផ្ដាច់បន្ទាប់ពីផ្ញើ {0} នៃ {1} (ការតភ្ជាប់យឺត ឬមិនស្ថិតស្ថេរ)។ សូមព្យាយាមម្ដងទៀត។</value>
   </data>
   <data name="batchTitle" xml:space="preserve">
-    <value>Send to phone</value>
+    <value>ផ្ញើទៅទូរសព្ទ</value>
   </data>
   <data name="batchSendSelected" xml:space="preserve">
-    <value>Send {0} documents to phone…</value>
+    <value>ផ្ញើឯកសារ {0} ទៅទូរសព្ទ…</value>
   </data>
   <data name="batchChecking" xml:space="preserve">
-    <value>Checking…</value>
+    <value>កំពុងពិនិត្យ…</value>
   </data>
   <data name="batchRowSize" xml:space="preserve">
     <value>{0} KB</value>
   </data>
   <data name="batchUnsaved" xml:space="preserve">
-    <value>sent as it is in the editor now (not saved yet)</value>
+    <value>នឹងផ្ញើតាមខ្លឹមសារបច្ចុប្បន្ននៅក្នុងកម្មវិធីកែសម្រួល (មិនទាន់រក្សាទុក)</value>
   </data>
   <data name="batchJoin" xml:space="preserve">
     <value>{0}; {1}</value>
   </data>
   <data name="batchSentence" xml:space="preserve">
-    <value>{0}.</value>
+    <value>{0}។</value>
   </data>
   <data name="batchResultLine" xml:space="preserve">
     <value>{0} — {1}</value>
   </data>
   <data name="batchMissing" xml:space="preserve">
-    <value>The file is no longer there.</value>
+    <value>ឯកសារមិននៅទីនោះទៀតទេ។</value>
   </data>
   <data name="batchUnreadable" xml:space="preserve">
-    <value>The file can't be read (it may be in use by another program).</value>
+    <value>មិនអាចអានឯកសារបានទេ (ប្រហែលជាកម្មវិធីផ្សេងកំពុងប្រើវា)។</value>
   </data>
   <data name="batchSourceTooLarge" xml:space="preserve">
-    <value>The file is too large to send ({0} MB).</value>
+    <value>ឯកសារធំពេកសម្រាប់ផ្ញើ ({0} MB)។</value>
   </data>
   <data name="batchNotRendered" xml:space="preserve">
-    <value>The document could not be rendered.</value>
+    <value>មិនអាចបង្ហាញឯកសារបានទេ។</value>
   </data>
   <data name="batchOverDocument" xml:space="preserve">
-    <value>Too large for one document.</value>
+    <value>ធំពេកសម្រាប់ឯកសារមួយ។</value>
   </data>
   <data name="batchOverPerDay" xml:space="preserve">
-    <value>Over today's number of documents for the relay. Try again tomorrow.</value>
+    <value>លើសចំនួនឯកសារសម្រាប់ថ្ងៃនេះនៅលើម៉ាស៊ីនបញ្ជូនតហើយ។ សូមព្យាយាមម្ដងទៀតនៅថ្ងៃស្អែក។</value>
   </data>
   <data name="batchOverSpace" xml:space="preserve">
-    <value>Not enough space left on the relay.</value>
+    <value>ទំហំផ្ទុកដែលនៅសល់លើម៉ាស៊ីនបញ្ជូនតមិនគ្រប់គ្រាន់ទេ។</value>
   </data>
   <data name="batchCanSend" xml:space="preserve">
-    <value>{0} of {1} can be sent</value>
+    <value>អាចផ្ញើបាន {0} ក្នុងចំណោម {1}</value>
   </data>
   <data name="batchCountOverPerDay" xml:space="preserve">
-    <value>{0} over today's limit ({1} documents a day)</value>
+    <value>{0} លើសដែនកំណត់ថ្ងៃនេះ ({1} ឯកសារក្នុងមួយថ្ងៃ)</value>
   </data>
   <data name="batchCountOverSpace" xml:space="preserve">
-    <value>{0} over the space left on the relay</value>
+    <value>{0} លើសទំហំផ្ទុកដែលនៅសល់លើម៉ាស៊ីនបញ្ជូនត</value>
   </data>
   <data name="batchCountOverDocument" xml:space="preserve">
-    <value>{0} over the size limit per document</value>
+    <value>{0} លើសដែនកំណត់ទំហំក្នុងមួយឯកសារ</value>
   </data>
   <data name="batchCountProblem" xml:space="preserve">
-    <value>{0} can't be read or rendered</value>
+    <value>{0} មិនអាចអាន ឬបង្ហាញបានទេ</value>
   </data>
   <data name="batchUsageUnknown" xml:space="preserve">
-    <value>The relay could not be asked what is used so far.</value>
+    <value>មិនអាចសួរម៉ាស៊ីនបញ្ជូនតថាបានប្រើប៉ុន្មានហើយរហូតមកដល់ពេលនេះទេ។</value>
   </data>
   <data name="batchTooMany" xml:space="preserve">
-    <value>{0} documents were dropped. Up to {1} can be sent at a time: drop them in smaller groups. Nothing was sent.</value>
+    <value>បានទម្លាក់ឯកសារ {0}។ អាចផ្ញើបានច្រើនបំផុត {1} ក្នុងមួយលើក៖ សូមទម្លាក់ពួកវាជាក្រុមតូចៗ។ មិនបានផ្ញើអ្វីទាំងអស់។</value>
   </data>
   <data name="batchNothing" xml:space="preserve">
-    <value>Nothing to send: none of these is a Markdown or text file.</value>
+    <value>គ្មានអ្វីត្រូវផ្ញើទេ៖ គ្មានមួយណាជាឯកសារ Markdown ឬឯកសារអត្ថបទទេ។</value>
   </data>
   <data name="batchOthers" xml:space="preserve">
-    <value>{0} other files are not Markdown or text and were left out.</value>
+    <value>ឯកសារផ្សេងទៀតចំនួន {0} មិនមែនជា Markdown ឬអត្ថបទ ហើយត្រូវបានរំលង។</value>
   </data>
   <data name="batchTruncated" xml:space="preserve">
-    <value>Only the first {0} dropped items were looked at.</value>
+    <value>បានពិនិត្យតែធាតុ {0} ដំបូងដែលបានទម្លាក់ប៉ុណ្ណោះ។</value>
   </data>
   <data name="batchSend" xml:space="preserve">
-    <value>Send {0}</value>
+    <value>ផ្ញើ {0}</value>
   </data>
   <data name="batchNoPhone" xml:space="preserve">
-    <value>No phone added yet. Add one in Phone reading… first.</value>
+    <value>មិនទាន់បានបន្ថែមទូរសព្ទទេ។ សូមបន្ថែមមួយនៅក្នុង «អានលើទូរសព្ទ…» ជាមុនសិន។</value>
   </data>
   <data name="batchTo" xml:space="preserve">
-    <value>To: {0}</value>
+    <value>ទៅ៖ {0}</value>
   </data>
   <data name="batchToWhich" xml:space="preserve">
-    <value>Send to:</value>
+    <value>ផ្ញើទៅ៖</value>
   </data>
   <data name="batchProgress" xml:space="preserve">
-    <value>Sending {0}/{1}</value>
+    <value>កំពុងផ្ញើ {0}/{1}</value>
   </data>
   <data name="batchWaiting" xml:space="preserve">
-    <value>Waiting for the relay…</value>
+    <value>កំពុងរង់ចាំម៉ាស៊ីនបញ្ជូនត…</value>
   </data>
   <data name="batchStopping" xml:space="preserve">
-    <value>Stopping…</value>
+    <value>កំពុងបញ្ឈប់…</value>
   </data>
   <data name="batchCancel" xml:space="preserve">
-    <value>Stop sending</value>
+    <value>បញ្ឈប់ការផ្ញើ</value>
   </data>
   <data name="batchCanceled" xml:space="preserve">
-    <value>not sent (stopped)</value>
+    <value>មិនបានផ្ញើ (បានបញ្ឈប់)</value>
   </data>
   <data name="batchNotTried" xml:space="preserve">
-    <value>not sent</value>
+    <value>មិនបានផ្ញើ</value>
   </data>
   <data name="batchNotTriedOffline" xml:space="preserve">
-    <value>not sent (can't connect; check the network and try again)</value>
+    <value>មិនបានផ្ញើ (មិនអាចភ្ជាប់បាន; សូមពិនិត្យបណ្ដាញ ហើយព្យាយាមម្ដងទៀត)</value>
   </data>
   <data name="batchNotTriedBusy" xml:space="preserve">
-    <value>not sent (the relay is busy; try again in a while)</value>
+    <value>មិនបានផ្ញើ (ម៉ាស៊ីនបញ្ជូនតរវល់; សូមព្យាយាមម្ដងទៀតបន្តិចទៀត)</value>
   </data>
   <data name="batchDoneAll" xml:space="preserve">
-    <value>Sent {0} documents to the phone. Pull down on the phone to get them.</value>
+    <value>បានផ្ញើឯកសារ {0} ទៅទូរសព្ទ។ ទាញចុះក្រោមនៅលើទូរសព្ទ ដើម្បីទទួលពួកវា។</value>
   </data>
   <data name="batchDoneSome" xml:space="preserve">
-    <value>Sent {0} of {1} documents to the phone.</value>
+    <value>បានផ្ញើឯកសារ {0} ក្នុងចំណោម {1} ទៅទូរសព្ទ។</value>
   </data>
   <data name="batchRetry" xml:space="preserve">
-    <value>Try the {0} unsent again</value>
+    <value>ផ្ញើ {0} ដែលមិនទាន់បានផ្ញើម្ដងទៀត</value>
   </data>
   <data name="batchCloseAsk" xml:space="preserve">
-    <value>{0} documents have not been sent to the phone yet:</value>
+    <value>នៅមានឯកសារ {0} មិនទាន់បានផ្ញើទៅទូរសព្ទ៖</value>
   </data>
   <data name="batchKeepSending" xml:space="preserve">
-    <value>Keep sending</value>
+    <value>បន្តផ្ញើ</value>
   </data>
   <data name="batchStopAndClose" xml:space="preserve">
-    <value>Stop sending and close</value>
+    <value>បញ្ឈប់ការផ្ញើ ហើយបិទ</value>
   </data>
 </root>
