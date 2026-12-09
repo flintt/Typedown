@@ -222,7 +222,7 @@ internal static partial class Program
         var run = Guid.NewGuid().ToString("N").Substring(0, 8);
         var (folder, files) = DsDocs("DS14", run, 4);
         var themeBefore = (int?)(await c.Call("test.settings.get", new { windowId, name = "AppTheme" }))["value"];
-        string? userTheme = null;
+        string? userTheme = null, paleTheme = null, duskTheme = null;
         var customBefore = (string?)(await c.Call("test.settings.get", new { windowId, name = "CustomTheme" }))["value"];
         async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
         async Task CloseDropped()
@@ -352,6 +352,11 @@ internal static partial class Program
             var themesFolder = (string)(await c.Call("test.theme.menu", new { windowId, reload = false }))["folder"]!;
             Directory.CreateDirectory(themesFolder);
             userTheme = Path.Combine(themesFolder, $"ds14-own-{run}.css");
+            // And two whose accent all but is their page (a light one and a dark one): the borders must still be seen.
+            paleTheme = Path.Combine(themesFolder, $"ds14-pale-{run}.css");
+            File.WriteAllText(paleTheme, "/* Typedown theme\n * name: DS14 pale\n * base: light\n * accent: #ededed\n * background: #f4f4f4\n * foreground: #222222\n */\n:root { --editorBgColor: #f4f4f4; --editorColor: #222222; }\n", new System.Text.UTF8Encoding(false));
+            duskTheme = Path.Combine(themesFolder, $"ds14-dusk-{run}.css");
+            File.WriteAllText(duskTheme, "/* Typedown theme\n * name: DS14 dusk\n * base: dark\n * accent: #303030\n * background: #282828\n * foreground: #e8e8e8\n */\n:root { --editorBgColor: #282828; --editorColor: #e8e8e8; }\n", new System.Text.UTF8Encoding(false));
             File.WriteAllText(userTheme, "/* Typedown theme\n * name: DS14 own\n * base: light\n * accent: #2e8b57\n * background: #fff8e7\n * surface: #f3ead2\n * foreground: #2b2b2b\n * border: #e0d4b0\n */\n:root { --editorBgColor: #fff8e7; --editorColor: #2b2b2b; }\n", new System.Text.UTF8Encoding(false));
             await c.Call("test.theme.menu", new { windowId, reload = true });
             // What each must show: the theme's own accent and page (the app's light and dark: Windows' accent, the app's
@@ -362,6 +367,8 @@ internal static partial class Program
                 (1, "", "light", systemAccent, "#F9F9F9"), (2, "", "dark", systemAccent, "#282828"),
                 (1, "sepia", "sepia", "#A1683A", "#F4ECD8"), (2, "dracula", "dracula", "#BD93F9", "#282A36"),
                 (1, Path.GetFileNameWithoutExtension(userTheme), "own", "#2E8B57", "#FFF8E7"),
+                (1, Path.GetFileNameWithoutExtension(paleTheme), "pale", "#EDEDED", "#F4F4F4"),
+                (2, Path.GetFileNameWithoutExtension(duskTheme), "dusk", "#303030", "#282828"),
             })
             {
                 await c.Call("test.settings.set", new { windowId, name = "AppTheme", value = theme });
@@ -389,6 +396,11 @@ internal static partial class Program
                 Check(string.Equals((string?)colors["page"], page, StringComparison.OrdinalIgnoreCase), $"{name}: and its page colour {page}: {colors["page"]}");
                 Check((double)colors["litShare"]! <= 0.2 && (double)colors["idleShare"]! < (double)colors["litShare"]!, $"{name}: the fills are tints of the accent, the lit one stronger: {colors["litShare"]} and {colors["idleShare"]}");
                 Check(tint < 1.6 && !string.Equals((string?)colors["litFill"], (string?)colors["accent"], StringComparison.OrdinalIgnoreCase), $"{name}: the lit fill is a light tint over the page, not a block of the accent ({tint:0.00} against the page)");
+                var border = Contrast((string)colors["border"]!, (string)colors["page"]!);
+                var idleBorder = Contrast((string)colors["idleBorder"]!, (string)colors["page"]!);
+                notes.Add($"{name}: the lit border {colors["border"]} at {border:0.00} against the page, the other {colors["idleBorder"]} at {idleBorder:0.00}");
+                Check(border >= 3 && idleBorder >= 1.5, $"{name}: the borders are seen on the page - the lit one {border:0.00} (3 at least), the other {idleBorder:0.00} (1.5 at least)");
+                Check(!string.Equals((string?)colors["litFill"], (string?)colors["idleFill"], StringComparison.OrdinalIgnoreCase), $"{name}: the lit fill is told from the other");
                 Check(onLit >= 4.5 && onIdle >= 4.5, $"{name}: the words read on the lit fill ({onLit:0.0}) and on the other ({onIdle:0.0})");
             }
         }
@@ -398,7 +410,8 @@ internal static partial class Program
             try { await c.Call("test.settings.set", new { windowId, name = "CustomTheme", value = customBefore ?? "" }); } catch { }
             try { await c.Call("test.settings.set", new { windowId, name = "SidePaneOnRight", value = false }); } catch { }
             try { await CloseDropped(); } catch { }
-            if (userTheme != null) try { File.Delete(userTheme); await c.Call("test.theme.menu", new { windowId, reload = true }); } catch { }
+            foreach (var made in new[] { userTheme, paleTheme, duskTheme }) if (made != null) try { File.Delete(made); } catch { }
+            try { await c.Call("test.theme.menu", new { windowId, reload = true }); } catch { }
         }
     });
 
