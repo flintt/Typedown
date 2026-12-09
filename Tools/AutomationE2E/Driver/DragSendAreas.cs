@@ -212,8 +212,9 @@ internal static partial class Program
     /// DS14 (rows 40-44): files dragged from Explorer. Over the side bar nothing shows and a drop there opens the file, as
     /// before the feature; over the editing area the areas show; side bar, editing area, side bar, editing area, strip -
     /// they change at the edge only. With the side bar on the right the same, the areas beside it; with the side bar
-    /// hidden the areas take the whole width. In a light, a dark and two custom themes the words read against what they
-    /// are on (contrast 4.5 at least), a picture of each taken during the drag.
+    /// hidden the areas take the whole width. In a light, a dark, two built-in custom themes and one of the reader's own the
+    /// areas take that theme's accent and page and the words read against them (contrast 4.5 at least), a picture of each taken
+    /// during the drag.
     /// </summary>
     private static Task DS14(List<string> notes) => OnStaging("DS14", notes, new string?[] { "DS14 phone" }, async (c, windowId, window, heading, phones, set) =>
     {
@@ -221,6 +222,7 @@ internal static partial class Program
         var run = Guid.NewGuid().ToString("N").Substring(0, 8);
         var (folder, files) = DsDocs("DS14", run, 4);
         var themeBefore = (int?)(await c.Call("test.settings.get", new { windowId, name = "AppTheme" }))["value"];
+        string? userTheme = null;
         var customBefore = (string?)(await c.Call("test.settings.get", new { windowId, name = "CustomTheme" }))["value"];
         async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
         async Task CloseDropped()
@@ -346,7 +348,21 @@ internal static partial class Program
             }
             static double Contrast(string a, string b) { var (x, y) = (Luminance(a), Luminance(b)); return (Math.Max(x, y) + 0.05) / (Math.Min(x, y) + 0.05); }
             var centre = (((int)wide[0] + (int)wide[2]) / 2, ((int)wide[1] + (int)wide[3]) / 2);
-            foreach (var (theme, custom, name) in new[] { (1, "", "light"), (2, "", "dark"), (1, "sepia", "sepia"), (2, "dracula", "dracula") })
+            // A theme of the reader's own too, from the themes folder, with an accent and a page of its own.
+            var themesFolder = (string)(await c.Call("test.theme.menu", new { windowId, reload = false }))["folder"]!;
+            Directory.CreateDirectory(themesFolder);
+            userTheme = Path.Combine(themesFolder, $"ds14-own-{run}.css");
+            File.WriteAllText(userTheme, "/* Typedown theme\n * name: DS14 own\n * base: light\n * accent: #2e8b57\n * background: #fff8e7\n * surface: #f3ead2\n * foreground: #2b2b2b\n * border: #e0d4b0\n */\n:root { --editorBgColor: #fff8e7; --editorColor: #2b2b2b; }\n", new System.Text.UTF8Encoding(false));
+            await c.Call("test.theme.menu", new { windowId, reload = true });
+            // What each must show: the theme's own accent and page (the app's light and dark: Windows' accent, the app's
+            // page colours), and words that read on both.
+            var systemAccent = (string)(await DropTrace(c, windowId))["colors"]!["system"]!;
+            foreach (var (theme, custom, name, accent, page) in new[]
+            {
+                (1, "", "light", systemAccent, "#F9F9F9"), (2, "", "dark", systemAccent, "#282828"),
+                (1, "sepia", "sepia", "#A1683A", "#F4ECD8"), (2, "dracula", "dracula", "#BD93F9", "#282A36"),
+                (1, Path.GetFileNameWithoutExtension(userTheme), "own", "#2E8B57", "#FFF8E7"),
+            })
             {
                 await c.Call("test.settings.set", new { windowId, name = "AppTheme", value = theme });
                 await c.Call("test.settings.set", new { windowId, name = "CustomTheme", value = custom });
@@ -362,6 +378,8 @@ internal static partial class Program
                 var onPage = Contrast((string)colors!["onPage"]!, (string)colors["page"]!);
                 var onAccent = Contrast((string)colors["onAccent"]!, (string)colors["accent"]!);
                 notes.Add($"{name}: {colors.ToString(Formatting.None)}; contrast on the page {onPage:0.0}, on the accent {onAccent:0.0}");
+                Check(string.Equals((string?)colors["theme"], accent, StringComparison.OrdinalIgnoreCase), $"{name}: the areas take the theme's accent {accent}: {colors["theme"]}");
+                Check(string.Equals((string?)colors["page"], page, StringComparison.OrdinalIgnoreCase), $"{name}: and its page colour {page}: {colors["page"]}");
                 Check(onPage >= 4.5 && onAccent >= 4.5, $"{name}: the words read against the page ({onPage:0.0}) and against the accent ({onAccent:0.0})");
             }
         }
@@ -371,6 +389,7 @@ internal static partial class Program
             try { await c.Call("test.settings.set", new { windowId, name = "CustomTheme", value = customBefore ?? "" }); } catch { }
             try { await c.Call("test.settings.set", new { windowId, name = "SidePaneOnRight", value = false }); } catch { }
             try { await CloseDropped(); } catch { }
+            if (userTheme != null) try { File.Delete(userTheme); await c.Call("test.theme.menu", new { windowId, reload = true }); } catch { }
         }
     });
 

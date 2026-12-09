@@ -412,6 +412,12 @@ namespace Typedown.Mobile
             Trace(overStrip ? "strip" : "open", x, y);
         }
 
+        private static global::Windows.UI.Color SystemAccent()
+        {
+            try { return new global::Windows.UI.ViewManagement.UISettings().GetColorValue(global::Windows.UI.ViewManagement.UIColorType.Accent); }
+            catch (Exception) { return Microsoft.UI.Colors.DodgerBlue; }
+        }
+
         private (global::Windows.UI.Color Accent, global::Windows.UI.Color Page) Colors()
         {
             var accent = Application.Current.Resources.TryGetValue("SystemAccentColor", out var value) && value is global::Windows.UI.Color color
@@ -472,6 +478,7 @@ namespace Typedown.Mobile
         {
             var px = AreaOnScreen();
             var (accent, page) = Colors();
+            var themeAccent = accent;
             accent = LitColor(accent);
             static string Hex(global::Windows.UI.Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
             var o = new System.Text.Json.Nodes.JsonObject
@@ -481,6 +488,8 @@ namespace Typedown.Mobile
                 ["shown"] = shown, ["armed"] = sideBar != null, ["active"] = active,
                 ["colors"] = new System.Text.Json.Nodes.JsonObject
                 {
+                    // The accent the theme gives (before it is made darker or lighter for its words), Windows' own.
+                    ["theme"] = Hex(themeAccent), ["system"] = Hex(SystemAccent()),
                     ["accent"] = Hex(accent), ["page"] = Hex(page), ["onAccent"] = Hex(Readable(accent)), ["onPage"] = Hex(Readable(page)),
                 },
             };
