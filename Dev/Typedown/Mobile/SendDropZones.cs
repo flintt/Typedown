@@ -387,37 +387,30 @@ namespace Typedown.Mobile
             catch (Exception ex) { Log.Debug($"drop areas: watching for the drag's end: {ex.Message}"); }
         }
 
-        // The area under the pointer in the accent colour; the other in the page's own colour with the accent's border.
-        // The words in a colour read against each (the app's theme, a custom theme's page and Windows' own light or dark
-        // need not agree: nothing here is taken from a theme resource).
-        // How much of the accent is in an area's fill, over the page: the one under the pointer a light tint, the other
-        // barely one - not a block of colour (the user, 2026-12-09: "a big solid block, too loud").
-        internal const double LitShare = 0.14, IdleShare = 0.04;
-
-        /// <summary>The page with this share of the accent in it (what a translucent accent over the page looks like).</summary>
-        internal static global::Windows.UI.Color Tint(global::Windows.UI.Color page, global::Windows.UI.Color accent, double share)
-        {
-            byte Mix(byte p, byte a) => (byte)Math.Round(p + (a - p) * share);
-            return global::Windows.UI.Color.FromArgb(0xFF, Mix(page.R, accent.R), Mix(page.G, accent.G), Mix(page.B, accent.B));
-        }
+        // The fills a light tint of the accent over the page (the user, 2026-12-09: "a big solid block, too loud"), the
+        // borders the accent - made darker or lighter where it would not be seen on the page (DropZoneColors, tested alone).
+        private static Rgb ToRgb(global::Windows.UI.Color c) => new(c.R, c.G, c.B);
+        private static global::Windows.UI.Color FromRgb(Rgb c) => global::Windows.UI.Color.FromArgb(0xFF, c.R, c.G, c.B);
 
         private void Light(bool overStrip, int x = 0, int y = 0)
         {
             if (lit == overStrip) return;
             lit = overStrip;
             var (accent, page) = Colors();
+            var set = DropZoneColors.For(ToRgb(accent), ToRgb(page));
             void Paint(Border zone, TextBlock label, FontIcon icon, bool on)
             {
                 // A tint of the accent over the page; the border the accent itself, thin - solid and a little wider under the
                 // pointer, faint on the other; the words in the theme's text colour (or white / near black where that does not
                 // read), the icon in the accent where it reads.
-                var fill = Tint(page, accent, on ? LitShare : IdleShare);
+                var fill = FromRgb(on ? set.LitFill : set.IdleFill);
+                var border = FromRgb(on ? set.Border : set.IdleBorder);
                 zone.Background = new SolidColorBrush(fill);
-                zone.BorderBrush = new SolidColorBrush(on ? accent : global::Windows.UI.Color.FromArgb(0x80, accent.R, accent.G, accent.B));
+                zone.BorderBrush = new SolidColorBrush(border);
                 zone.BorderThickness = new Thickness(on ? 2 : 1);
                 var words = WordsOn(fill);
                 label.Foreground = new SolidColorBrush(words);
-                icon.Foreground = new SolidColorBrush(Contrast(accent, fill) >= 3 ? accent : words);
+                icon.Foreground = new SolidColorBrush(Contrast(FromRgb(set.Border), fill) >= 3 ? FromRgb(set.Border) : words);
                 label.FontWeight = on ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Normal;
                 AutomationProperties.SetItemStatus(label, on ? "lit" : "");
             }
@@ -466,17 +459,7 @@ namespace Typedown.Mobile
             return Readable(page);
         }
 
-        private static double Luminance(global::Windows.UI.Color c)
-        {
-            static double Channel(byte v) { var x = v / 255.0; return x <= 0.03928 ? x / 12.92 : Math.Pow((x + 0.055) / 1.055, 2.4); }
-            return 0.2126 * Channel(c.R) + 0.7152 * Channel(c.G) + 0.0722 * Channel(c.B);
-        }
-
-        private static double Contrast(global::Windows.UI.Color a, global::Windows.UI.Color b)
-        {
-            var (x, y) = (Luminance(a), Luminance(b));
-            return (Math.Max(x, y) + 0.05) / (Math.Min(x, y) + 0.05);
-        }
+        private static double Contrast(global::Windows.UI.Color a, global::Windows.UI.Color b) => DropZoneColors.Contrast(ToRgb(a), ToRgb(b));
 
         /// <summary>White or near black, whichever reads better on the colour (by contrast ratio).</summary>
         internal static global::Windows.UI.Color Readable(global::Windows.UI.Color on)
@@ -504,8 +487,9 @@ namespace Typedown.Mobile
             var px = AreaOnScreen();
             var (accent, page) = Colors();
             var themeAccent = accent;
-            var litFill = Tint(page, accent, LitShare);
-            var idleFill = Tint(page, accent, IdleShare);
+            var set = DropZoneColors.For(ToRgb(accent), ToRgb(page));
+            var litFill = FromRgb(set.LitFill);
+            var idleFill = FromRgb(set.IdleFill);
             static string Hex(global::Windows.UI.Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
             var o = new System.Text.Json.Nodes.JsonObject
             {
@@ -518,7 +502,9 @@ namespace Typedown.Mobile
                     ["theme"] = Hex(themeAccent), ["system"] = Hex(SystemAccent()),
                     ["accent"] = Hex(accent), ["page"] = Hex(page),
                     // The fills (the accent's share in them) and the words on each.
-                    ["litFill"] = Hex(litFill), ["idleFill"] = Hex(idleFill), ["litShare"] = LitShare, ["idleShare"] = IdleShare,
+                    ["litFill"] = Hex(litFill), ["idleFill"] = Hex(idleFill), ["litShare"] = DropZoneColors.LitShare, ["idleShare"] = DropZoneColors.IdleShare,
+                    // The borders as drawn (the accent, or the nearest colour seen on the page).
+                    ["border"] = Hex(FromRgb(set.Border)), ["idleBorder"] = Hex(FromRgb(set.IdleBorder)),
                     ["onLit"] = Hex(WordsOn(litFill)), ["onIdle"] = Hex(WordsOn(idleFill)),
                 },
             };
