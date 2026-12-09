@@ -368,19 +368,28 @@ internal static partial class Program
                 await c.Call("test.settings.set", new { windowId, name = "CustomTheme", value = custom });
                 await Task.Delay(1500);
                 JObject? colors = null;
-                await DragFiles(new[] { files[3] }, new[] { centre }, async _ =>
+                var shown = new List<string>();
+                // Over Open, then over the strip: a picture of each, the button held.
+                var stripHere = await StripAt(c, windowId);
+                await DragFiles(new[] { files[3] }, new[] { centre, stripHere }, async p =>
                 {
-                    colors = (JObject)(await DropTrace(c, windowId))["colors"]!;
-                    notes.Add($"shot, {name}: " + Screenshot($"DS14-theme-{name}"));
-                    Chord("Esc");
-                    await Task.Delay(400);
+                    await Task.Delay(300);
+                    colors ??= (JObject)(await DropTrace(c, windowId))["colors"]!;
+                    shown.Add(DropLabels(window));
+                    notes.Add($"shot, {name}, {(p == 0 ? "Open" : "Send to phone")} lit: " + Screenshot($"DS14-theme-{name}-{(p == 0 ? "open" : "send")}"));
+                    if (p == 1) { Chord("Esc"); await Task.Delay(400); }
                 });
-                var onPage = Contrast((string)colors!["onPage"]!, (string)colors["page"]!);
-                var onAccent = Contrast((string)colors["onAccent"]!, (string)colors["accent"]!);
-                notes.Add($"{name}: {colors.ToString(Formatting.None)}; contrast on the page {onPage:0.0}, on the accent {onAccent:0.0}");
+                var onLit = Contrast((string)colors!["onLit"]!, (string)colors["litFill"]!);
+                var onIdle = Contrast((string)colors["onIdle"]!, (string)colors["idleFill"]!);
+                var tint = Contrast((string)colors["litFill"]!, (string)colors["page"]!);
+                var solid = Contrast((string)colors["accent"]!, (string)colors["page"]!);
+                notes.Add($"{name}: {colors.ToString(Formatting.None)}; words on the lit fill {onLit:0.0}, on the other {onIdle:0.0}; the lit fill against the page {tint:0.00} (the accent itself {solid:0.00})");
+                Check(shown.Count == 2 && shown[0].Contains("open[Open|lit]") && shown[1].EndsWith("|lit]") && !shown[1].Contains("open[Open|lit]"), $"{name}: Open lit, then Send to phone lit: " + string.Join(" / ", shown));
                 Check(string.Equals((string?)colors["theme"], accent, StringComparison.OrdinalIgnoreCase), $"{name}: the areas take the theme's accent {accent}: {colors["theme"]}");
                 Check(string.Equals((string?)colors["page"], page, StringComparison.OrdinalIgnoreCase), $"{name}: and its page colour {page}: {colors["page"]}");
-                Check(onPage >= 4.5 && onAccent >= 4.5, $"{name}: the words read against the page ({onPage:0.0}) and against the accent ({onAccent:0.0})");
+                Check((double)colors["litShare"]! <= 0.2 && (double)colors["idleShare"]! < (double)colors["litShare"]!, $"{name}: the fills are tints of the accent, the lit one stronger: {colors["litShare"]} and {colors["idleShare"]}");
+                Check(tint < 1.6 && !string.Equals((string?)colors["litFill"], (string?)colors["accent"], StringComparison.OrdinalIgnoreCase), $"{name}: the lit fill is a light tint over the page, not a block of the accent ({tint:0.00} against the page)");
+                Check(onLit >= 4.5 && onIdle >= 4.5, $"{name}: the words read on the lit fill ({onLit:0.0}) and on the other ({onIdle:0.0})");
             }
         }
         finally
