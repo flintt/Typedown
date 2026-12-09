@@ -1030,6 +1030,11 @@ internal static partial class Program
     /// </summary>
     private static async Task DS12(List<string> notes)
     {
+        if (StagingRelay is not { } stagingRelay)
+        {
+            notes.Add("skipped: TL_STAGING_RELAY not set - DS12 sends through a staging relay");
+            return;
+        }
         var c = await Session("e2e DS12");
         SetProcessDpiAwarenessContext(new IntPtr(-4));
         var run = Guid.NewGuid().ToString("N").Substring(0, 8);
@@ -1050,7 +1055,7 @@ internal static partial class Program
         {
             await Eventually(async () => (await EditionGet(c, windowId, "phone.testPhone")) != "", 15000, 300);
             await Set("phone.consent", "given");
-            await Set("phone.relay", StagingRelay);
+            await Set("phone.relay", stagingRelay);
             await Set("phone.reset");
             Check(await Result() == "reset", "a new test inbox on the staging relay");
             await Set("phone.addTestPhone", "DS12 phone");
