@@ -390,20 +390,34 @@ namespace Typedown.Mobile
         // The area under the pointer in the accent colour; the other in the page's own colour with the accent's border.
         // The words in a colour read against each (the app's theme, a custom theme's page and Windows' own light or dark
         // need not agree: nothing here is taken from a theme resource).
+        // How much of the accent is in an area's fill, over the page: the one under the pointer a light tint, the other
+        // barely one - not a block of colour (the user, 2026-12-09: "a big solid block, too loud").
+        internal const double LitShare = 0.14, IdleShare = 0.04;
+
+        /// <summary>The page with this share of the accent in it (what a translucent accent over the page looks like).</summary>
+        internal static global::Windows.UI.Color Tint(global::Windows.UI.Color page, global::Windows.UI.Color accent, double share)
+        {
+            byte Mix(byte p, byte a) => (byte)Math.Round(p + (a - p) * share);
+            return global::Windows.UI.Color.FromArgb(0xFF, Mix(page.R, accent.R), Mix(page.G, accent.G), Mix(page.B, accent.B));
+        }
+
         private void Light(bool overStrip, int x = 0, int y = 0)
         {
             if (lit == overStrip) return;
             lit = overStrip;
             var (accent, page) = Colors();
-            accent = LitColor(accent);
-            static Brush Solid(global::Windows.UI.Color c, byte alpha) => new SolidColorBrush(global::Windows.UI.Color.FromArgb(alpha, c.R, c.G, c.B));
             void Paint(Border zone, TextBlock label, FontIcon icon, bool on)
             {
-                zone.Background = on ? Solid(accent, 0xF2) : Solid(page, 0xE0);
-                zone.BorderBrush = Solid(accent, on ? (byte)0xFF : (byte)0xB0);
-                var words = new SolidColorBrush(on ? Readable(accent) : WordsOnPage(page));
-                label.Foreground = words;
-                icon.Foreground = words;
+                // A tint of the accent over the page; the border the accent itself, thin - solid and a little wider under the
+                // pointer, faint on the other; the words in the theme's text colour (or white / near black where that does not
+                // read), the icon in the accent where it reads.
+                var fill = Tint(page, accent, on ? LitShare : IdleShare);
+                zone.Background = new SolidColorBrush(fill);
+                zone.BorderBrush = new SolidColorBrush(on ? accent : global::Windows.UI.Color.FromArgb(0x80, accent.R, accent.G, accent.B));
+                zone.BorderThickness = new Thickness(on ? 2 : 1);
+                var words = WordsOn(fill);
+                label.Foreground = new SolidColorBrush(words);
+                icon.Foreground = new SolidColorBrush(Contrast(accent, fill) >= 3 ? accent : words);
                 label.FontWeight = on ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Normal;
                 AutomationProperties.SetItemStatus(label, on ? "lit" : "");
             }
@@ -438,9 +452,9 @@ namespace Typedown.Mobile
             return (global::Windows.UI.Color.FromArgb(0xFF, accent.R, accent.G, accent.B), page);
         }
 
-        /// <summary>The words on the page's colour: the theme's own text colour when it reads there (4.5 to 1), else white
-        /// or near black.</summary>
-        private global::Windows.UI.Color WordsOnPage(global::Windows.UI.Color page)
+        /// <summary>The words on an area's fill: the theme's own text colour when it reads there (4.5 to 1), else white or
+        /// near black.</summary>
+        private global::Windows.UI.Color WordsOn(global::Windows.UI.Color page)
         {
             try
             {
@@ -462,19 +476,6 @@ namespace Typedown.Mobile
         {
             var (x, y) = (Luminance(a), Luminance(b));
             return (Math.Max(x, y) + 0.05) / (Math.Min(x, y) + 0.05);
-        }
-
-        /// <summary>The lit area's colour: the accent, a little darker (under white words) or lighter (under dark ones)
-        /// until the words read on it - Windows' own blue with white on it is just short of 4.5 to 1.</summary>
-        internal static global::Windows.UI.Color LitColor(global::Windows.UI.Color accent)
-        {
-            var words = Readable(accent);
-            var white = words.R > 0x80;
-            for (var i = 0; i < 12 && Contrast(words, accent) < 4.6; i++)
-                accent = white
-                    ? global::Windows.UI.Color.FromArgb(0xFF, (byte)(accent.R * 0.93), (byte)(accent.G * 0.93), (byte)(accent.B * 0.93))
-                    : global::Windows.UI.Color.FromArgb(0xFF, (byte)(accent.R + (255 - accent.R) * 0.07), (byte)(accent.G + (255 - accent.G) * 0.07), (byte)(accent.B + (255 - accent.B) * 0.07));
-            return accent;
         }
 
         /// <summary>White or near black, whichever reads better on the colour (by contrast ratio).</summary>
@@ -503,7 +504,8 @@ namespace Typedown.Mobile
             var px = AreaOnScreen();
             var (accent, page) = Colors();
             var themeAccent = accent;
-            accent = LitColor(accent);
+            var litFill = Tint(page, accent, LitShare);
+            var idleFill = Tint(page, accent, IdleShare);
             static string Hex(global::Windows.UI.Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
             var o = new System.Text.Json.Nodes.JsonObject
             {
@@ -514,7 +516,10 @@ namespace Typedown.Mobile
                 {
                     // The accent the theme gives (before it is made darker or lighter for its words), Windows' own.
                     ["theme"] = Hex(themeAccent), ["system"] = Hex(SystemAccent()),
-                    ["accent"] = Hex(accent), ["page"] = Hex(page), ["onAccent"] = Hex(Readable(accent)), ["onPage"] = Hex(WordsOnPage(page)),
+                    ["accent"] = Hex(accent), ["page"] = Hex(page),
+                    // The fills (the accent's share in them) and the words on each.
+                    ["litFill"] = Hex(litFill), ["idleFill"] = Hex(idleFill), ["litShare"] = LitShare, ["idleShare"] = IdleShare,
+                    ["onLit"] = Hex(WordsOn(litFill)), ["onIdle"] = Hex(WordsOn(idleFill)),
                 },
             };
             lock (trace) o["events"] = new System.Text.Json.Nodes.JsonArray(trace.Select(t => (System.Text.Json.Nodes.JsonNode)t).ToArray());
