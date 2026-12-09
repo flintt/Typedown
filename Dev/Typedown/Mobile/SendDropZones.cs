@@ -401,7 +401,7 @@ namespace Typedown.Mobile
             {
                 zone.Background = on ? Solid(accent, 0xF2) : Solid(page, 0xE0);
                 zone.BorderBrush = Solid(accent, on ? (byte)0xFF : (byte)0xB0);
-                var words = new SolidColorBrush(Readable(on ? accent : page));
+                var words = new SolidColorBrush(on ? Readable(accent) : WordsOnPage(page));
                 label.Foreground = words;
                 icon.Foreground = words;
                 label.FontWeight = on ? Microsoft.UI.Text.FontWeights.SemiBold : Microsoft.UI.Text.FontWeights.Normal;
@@ -418,14 +418,38 @@ namespace Typedown.Mobile
             catch (Exception) { return Microsoft.UI.Colors.DodgerBlue; }
         }
 
+        /// <summary>
+        /// The theme's colours, read at each drag (a theme changed since is the next drag's): its accent as the rest of the
+        /// app takes it - a custom theme's own (built in or the reader's, ThemeFiles), else Windows' - and its page, the
+        /// editor's background (Common.GetPageBackground). Not SystemAccentColor and a fixed white: the areas were blue and
+        /// white over Dracula's purple and dark page (the user, 2026-12-09).
+        /// </summary>
         private (global::Windows.UI.Color Accent, global::Windows.UI.Color Page) Colors()
         {
-            var accent = Application.Current.Resources.TryGetValue("SystemAccentColor", out var value) && value is global::Windows.UI.Color color
-                ? color : Microsoft.UI.Colors.DodgerBlue;
+            var accent = SystemAccent();
             var page = Microsoft.UI.Colors.White;
-            try { if (window.AppViewModel?.ServiceProvider is { } services) page = services.GetPageBackground(); }
-            catch (Exception ex) { Log.Debug($"drop areas: the page's colour: {ex.Message}"); }
-            return (accent, page);
+            try
+            {
+                var custom = ThemeFiles.Find(window.AppViewModel?.SettingsViewModel?.CustomTheme);
+                if (ThemeFiles.Brush(custom?.Accent) is SolidColorBrush themed) accent = themed.Color;
+                if (window.AppViewModel?.ServiceProvider is { } services) page = services.GetPageBackground();
+            }
+            catch (Exception ex) { Log.Debug($"drop areas: the theme's colours: {ex.Message}"); }
+            return (global::Windows.UI.Color.FromArgb(0xFF, accent.R, accent.G, accent.B), page);
+        }
+
+        /// <summary>The words on the page's colour: the theme's own text colour when it reads there (4.5 to 1), else white
+        /// or near black.</summary>
+        private global::Windows.UI.Color WordsOnPage(global::Windows.UI.Color page)
+        {
+            try
+            {
+                var custom = ThemeFiles.Find(window.AppViewModel?.SettingsViewModel?.CustomTheme);
+                if (ThemeFiles.Brush(custom?.Foreground) is SolidColorBrush text && Contrast(text.Color, page) >= 4.5)
+                    return global::Windows.UI.Color.FromArgb(0xFF, text.Color.R, text.Color.G, text.Color.B);
+            }
+            catch (Exception ex) { Log.Debug($"drop areas: the theme's text colour: {ex.Message}"); }
+            return Readable(page);
         }
 
         private static double Luminance(global::Windows.UI.Color c)
@@ -490,7 +514,7 @@ namespace Typedown.Mobile
                 {
                     // The accent the theme gives (before it is made darker or lighter for its words), Windows' own.
                     ["theme"] = Hex(themeAccent), ["system"] = Hex(SystemAccent()),
-                    ["accent"] = Hex(accent), ["page"] = Hex(page), ["onAccent"] = Hex(Readable(accent)), ["onPage"] = Hex(Readable(page)),
+                    ["accent"] = Hex(accent), ["page"] = Hex(page), ["onAccent"] = Hex(Readable(accent)), ["onPage"] = Hex(WordsOnPage(page)),
                 },
             };
             lock (trace) o["events"] = new System.Text.Json.Nodes.JsonArray(trace.Select(t => (System.Text.Json.Nodes.JsonNode)t).ToArray());
