@@ -11,6 +11,7 @@ import {
 } from './review'
 import { renumberedAt } from './orderedLists'
 import { isBreakAndMarks } from './reviewMap'
+import { isDelimiter } from './reviewOriginal'
 
 /**
  * How the document in review is shown, as Word's views (the user, 2026-12-08): 'markup' the text with its revisions
@@ -247,7 +248,12 @@ function absorbWriting(text: string, region: { from: number, to: number } | null
     // An ordered list's number moved on (an item put in above it) is writing even beside the item put in.
     const listNumber = (r: Revision) => r.kind === 'replace' && kind(r.oldText) === 'n' && kind(r.newText) === 'n' &&
         /^[ \t]*(?:>[ \t]?)*[ \t]*\d*$/.test(text.slice(text.lastIndexOf('\n', r.curStart - 1) + 1, r.curStart)) && /^\d*[.)]/.test(text.slice(r.curEnd))
-    const writing = state.revisions.filter((r, i) => writingOnly[i] && (listNumber(r) ||
+    // A table's delimiter row grown or shrunk by a column (a pipe put in or taken out) is not writing: the column's header
+    // cell stays a revision, and a baseline with the one and not the other had no table - the original view showed a
+    // paragraph of pipes (the user on 1.4.5.23). Its dashes padded again are writing still.
+    const lineAt = (t: string, at: number) => { const s = t.lastIndexOf('\n', at - 1) + 1, e = t.indexOf('\n', at); return t.slice(s, e < 0 ? t.length : e) }
+    const column = (r: Revision) => (r.oldText + r.newText).includes('|') && isDelimiter(lineAt(text, r.curStart))
+    const writing = state.revisions.filter((r, i) => writingOnly[i] && !column(r) && (listNumber(r) ||
         !touched(r) || ((sameKindOfMark(r) || (r.kind !== 'replace' && !(r.newText + r.oldText).includes('\n'))) && !besideWords(i) && !atCaret(r))))
     if (writing.length) {
         state.baseline = acceptAll(state.baseline, writing)

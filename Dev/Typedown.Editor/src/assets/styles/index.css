@@ -2161,6 +2161,14 @@ tr.ag-review-ghost td { text-decoration: line-through var(--reviewDel) 1.5px; }
   cursor: default;
   /* Nothing selected in it to copy: a copy is the document's own text (the editor's selection), never the original's. */
   user-select: none;
+  /* No bar of its own: the host's one bar shows and moves it while it is there (services/scrollbar, setScrollerOver) -
+     its own beside the host's made two (the user on 1.4.5.23). */
+  scrollbar-width: none;
+}
+#td-review-original::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 #td-review-original .td-review-original-banner {
   position: sticky;

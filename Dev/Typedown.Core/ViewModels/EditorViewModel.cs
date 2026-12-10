@@ -229,6 +229,9 @@ namespace Typedown.Core.ViewModels
             EventCenter.GetObservable<EditorEventArgs>("ScrollSettled").Subscribe(x => Log.Debug($"settle: {x.Args}"));
             // View > Hide Done Items: its folds changing and a scroll to keep the caret's line (services/hideDone.ts).
             EventCenter.GetObservable<EditorEventArgs>("HideDoneLog").Subscribe(x => Log.Debug($"hide done: {x.Args?["what"]}"));
+            // Review mode's original view drawn (services/reviewOriginal): its mode, size, the tables it has, those whose
+            // delimiter row was mended and those drawn as tables, how long - no text.
+            EventCenter.GetObservable<EditorEventArgs>("ReviewOriginalDrawn").Subscribe(x => Log.Debug($"review original drawn: {x.Args?.ToString(Newtonsoft.Json.Formatting.None)}"));
             // The page going far with nobody at it while a long document is drawn, and what the drawing knew then.
             // The page: the first visual edit of this load may rewrite part of it (or no longer: 10 s gone, reading mode).
             // Shown only for the load on screen; a later load has taken the card away already (NoteLoad).

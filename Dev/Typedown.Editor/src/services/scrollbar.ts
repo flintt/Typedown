@@ -14,6 +14,10 @@ export const currentLoadId = () => loadId
 // What scrolls: the page, or an element that scrolls itself in its place - the source editor, which draws only the
 // lines on screen (components/CodeMirror). The host's scroll bar shows and moves that one; its own bars are hidden.
 let scroller: HTMLElement | null = null
+// Something shown over the editor that scrolls itself (review mode's original view, services/reviewOriginal): while it
+// is there the host's bar is its - the page has one bar, the host's, and the element draws none of its own.
+let over: HTMLElement | null = null
+const active = () => over ?? scroller
 /** An element that scrolls in the page's place (null: the page again). */
 export const setScroller = (element: HTMLElement | null) => {
     if (scroller === element) return
@@ -22,9 +26,19 @@ export const setScroller = (element: HTMLElement | null) => {
     scroller?.addEventListener('scroll', scheduleScrollState, { passive: true })
     scheduleScrollState()
 }
+/** The editor's own scroller (the source editor's), null for the page: what an element shown over it hands back to. */
+export const editorScroller = () => scroller
+/** An element over the editor that the host's bar shows and moves while it is there (null: the editor's again). */
+export const setScrollerOver = (element: HTMLElement | null) => {
+    if (over === element) return
+    over?.removeEventListener('scroll', scheduleScrollState)
+    over = element
+    over?.addEventListener('scroll', scheduleScrollState, { passive: true })
+    scheduleScrollState()
+}
 
 const postScrollState = () => {
-    const s = scroller
+    const s = active()
     transport.postMessage('OnScroll', {
         loadId,
         viewportWidth: s ? s.clientWidth : window.innerWidth,
@@ -66,8 +80,9 @@ addEventListener('resize', scheduleScrollState)
 
 transport.addListener<{ scrollX: number, scrollY: number }>('OnScroll', ({ scrollX, scrollY }) => {
     const equals = (a: number, b: number) => Math.abs(a - b) < 1
-    if (scroller) {
-        if (!equals(scrollX, scroller.scrollLeft) || !equals(scrollY, scroller.scrollTop)) scroller.scrollTo(scrollX, scrollY)
+    const s = active()
+    if (s) {
+        if (!equals(scrollX, s.scrollLeft) || !equals(scrollY, s.scrollTop)) s.scrollTo(scrollX, scrollY)
         return
     }
     if (!equals(scrollX, window.scrollX) || !equals(scrollY, window.scrollY)) {
