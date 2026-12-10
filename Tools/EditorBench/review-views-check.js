@@ -174,6 +174,46 @@ const { openEditor } = require('./harness');
         await page.evaluate(() => window.__deliver('ReviewSet', { review: { on: true, view: 'markup' }, loadId: 72 }));
         await pause(500);
 
+        // Rejecting over a baseline stored with such a table (header 2 cells, delimiter row 3 - as review mode kept it
+        // before) never writes that table into the document: the text written has as many delimiter cells as header
+        // cells, its alignment kept; accepting leaves the text as it is.
+        const brokenBase = '# T\n\n| A | B |\n| :-- | --: | --- |\n| a1 | b1 |\n\nThe end.\n'
+        const wideText = '# T\n\n| A | B | C |\n| :-- | --: | --- |\n| a1 | b1 | c1 |\n\nThe end.\n'
+        const tableOk = t => {
+            const lines = t.split('\n'), cells = l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').length
+            const d = lines.findIndex(l => /^\|?\s*:?-+/.test(l) && l.includes('|'))
+            return d > 0 && cells(lines[d - 1]) === cells(lines[d])
+        }
+        let brokenLoad = 74
+        const loadBroken = async () => {
+            const id = ++brokenLoad
+            await page.evaluate(({ text, baseline, id }) => {
+                delete window.__last.FileLoaded;
+                window.__deliver('LoadFile', { text, loadId: id, basePath: '/tmp', review: { on: true, view: 'markup', baseline, revisions: [] } });
+            }, { text: wideText, baseline: brokenBase, id });
+            await page.waitForFunction(id => window.__last.FileLoaded?.loadId === id, { timeout: 60000 }, id);
+            await pause(700);
+        }
+        await loadBroken();
+        await page.evaluate(() => window.__deliver('ReviewCommand', { command: 'rejectAll' }));
+        await pause(700);
+        let written = await flush();
+        check(tableOk(written) && !written.includes('C') && /\| :-- \| --: \|/.test(written), 'reject all over a broken baseline: the table written is a table (2 delimiter cells, alignment kept)', written);
+        check(await page.evaluate(() => document.querySelectorAll('#ag-editor-id table').length) === 1, 'reject all: the editor shows it as a table');
+        r = await review();
+        check(r.revisions.length === 0 && tableOk(r.baseline), 'reject all: nothing left to review, the baseline mended too', r);
+        await loadBroken();
+        await page.evaluate(() => window.__deliver('ReviewCommand', { command: 'next' }));
+        await pause(300);
+        await page.evaluate(() => window.__deliver('ReviewCommand', { command: 'reject' }));
+        await pause(700);
+        written = await flush();
+        check(tableOk(written), 'rejecting the one revision in the table: the table written is a table', written);
+        await loadBroken();
+        await page.evaluate(() => window.__deliver('ReviewCommand', { command: 'acceptAll' }));
+        await pause(700);
+        check((await flush()) === wideText, 'accept all over a broken baseline: the text as it was', await flush());
+
         // One scroll bar in the original view (the user on 1.4.5.23: two - the original's own beside the host's). The
         // host draws the page's one bar from what the page reports (OnScroll, services/scrollbar): while the original is
         // shown that is the original, which draws no bar of its own; and the place is kept from view to view.
@@ -182,12 +222,12 @@ const { openEditor } = require('./harness');
         const longText = longBase.replace('Paragraph 80 has', 'Paragraph 80 now has')
         await page.evaluate(({ text, baseline }) => {
             delete window.__last.FileLoaded;
-            window.__deliver('LoadFile', { text, loadId: 73, basePath: '/tmp', review: { on: true, view: 'markup', baseline, revisions: [], labels: { held: 'HELD', original: 'ORIGINAL BANNER' } } });
+            window.__deliver('LoadFile', { text, loadId: 90, basePath: '/tmp', review: { on: true, view: 'markup', baseline, revisions: [], labels: { held: 'HELD', original: 'ORIGINAL BANNER' } } });
         }, { text: longText, baseline: longBase });
-        await page.waitForFunction(() => window.__last.FileLoaded?.loadId === 73, { timeout: 60000 });
+        await page.waitForFunction(() => window.__last.FileLoaded?.loadId === 90, { timeout: 60000 });
         await pause(800);
         const setLongView = async view => {
-            await page.evaluate(view => window.__deliver('ReviewSet', { review: { on: true, view, labels: { held: 'HELD', original: 'ORIGINAL BANNER' } }, loadId: 73 }), view);
+            await page.evaluate(view => window.__deliver('ReviewSet', { review: { on: true, view, labels: { held: 'HELD', original: 'ORIGINAL BANNER' } }, loadId: 90 }), view);
             await pause(900);
         };
         // The paragraph at the top of what the reader sees (below the banner), by its number.
