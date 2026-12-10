@@ -129,6 +129,134 @@ const { openEditor } = require('./harness');
         await page.evaluate(() => window.__deliver('ReviewSet', { review: null, loadId: 70 }));
         await pause(500);
         check(await original() === null && await page.evaluate(() => !document.body.classList.contains('read-only')), 'review off: the original gone, the editor editable');
+
+        // Tables in the original view (the user on 1.4.5.23: some tables shown as lines of pipes). What review mode takes
+        // into the baseline as writing - a table's delimiter row grown by a column, cells padded again - left a baseline
+        // whose table has more columns in its delimiter row than in its header: no table to Markdown. Every table of the
+        // original is a table: a column added, a row put in, a cell written longer (the column padded), a table put in
+        // (not in the original), a table deleted (in it), both in the visual editor and in source mode's... (source mode
+        // shows the Markdown: only the visual editor renders).
+        const tablesBase = [
+            '# Tables', '',
+            '| A | B |', '| --- | --- |', '| a1 | b1 |', '| a2 | b2 |', '',
+            'Between.', '',
+            '| Name | Value |', '| ---- | ----- |', '| x | 1 |', '| y | 2 |', '',
+            '| Kept | Cell |', '| --- | --- |', '| short | s |', '',
+            '| Gone | Table |', '| --- | --- |', '| g | t |', '',
+            'The end.', '',
+        ].join('\n')
+        const tablesText = [
+            '# Tables', '',
+            '| A | B | C |', '| --- | --- | --- |', '| a1 | b1 | c1 |', '| a2 | b2 | c2 |', '',
+            'Between.', '',
+            '| Name | Value |', '| ---- | ----- |', '| x | 1 |', '| new | 9 |', '| y | 2 |', '',
+            '| Kept                     | Cell |', '| ------------------------ | ---- |', '| short and much longer now | s    |', '',
+            '| Put | In |', '| --- | --- |', '| p | i |', '',
+            'The end.', '',
+        ].join('\n')
+        await page.evaluate(({ text, baseline }) => {
+            delete window.__last.FileLoaded;
+            window.__deliver('LoadFile', { text, loadId: 72, basePath: '/tmp', review: { on: true, view: 'markup', baseline, revisions: [], labels: { held: 'HELD', original: 'ORIGINAL BANNER' } } });
+        }, { text: tablesText, baseline: tablesBase });
+        await page.waitForFunction(() => window.__last.FileLoaded?.loadId === 72, { timeout: 60000 });
+        await pause(800);
+        await page.evaluate(() => window.__deliver('ReviewSet', { review: { on: true, view: 'original', labels: { held: 'HELD', original: 'ORIGINAL BANNER' } }, loadId: 72 }));
+        await page.waitForFunction(() => !!document.getElementById('td-review-original'), { timeout: 10000 }).catch(() => {});
+        await pause(900);
+        const tables = await page.evaluate(() => {
+            const o = document.getElementById('td-review-original');
+            return o ? { tables: o.querySelectorAll('table').length, pipes: [...o.querySelectorAll('p')].filter(p => /\|\s*-{3,}/.test(p.textContent)).length, heads: [...o.querySelectorAll('table thead tr')].map(r => r.children.length) } : null;
+        });
+        check(tables && tables.tables === 4 && tables.pipes === 0, 'original: every table of the original is a table (4), none a line of pipes', { tables, baseline: (await review()).baseline });
+        check(tables && JSON.stringify(tables.heads) === JSON.stringify([2, 2, 2, 2]), 'original: each table with the columns it had (the column added is not there)', tables);
+        const tablesShown = await page.evaluate(() => document.getElementById('td-review-original')?.innerText ?? '');
+        check(tablesShown.includes('Gone') && !tablesShown.includes('Put') && !tablesShown.includes('new') && !tablesShown.includes('c1'), 'original: the deleted table there, the put-in table, row and column not', tablesShown);
+        await page.evaluate(() => window.__deliver('ReviewSet', { review: { on: true, view: 'markup' }, loadId: 72 }));
+        await pause(500);
+
+        // One scroll bar in the original view (the user on 1.4.5.23: two - the original's own beside the host's). The
+        // host draws the page's one bar from what the page reports (OnScroll, services/scrollbar): while the original is
+        // shown that is the original, which draws no bar of its own; and the place is kept from view to view.
+        const many = Array.from({ length: 160 }, (_, i) => `Paragraph ${i} has enough words in it to be a line of its own.`)
+        const longBase = many.join('\n\n') + '\n'
+        const longText = longBase.replace('Paragraph 80 has', 'Paragraph 80 now has')
+        await page.evaluate(({ text, baseline }) => {
+            delete window.__last.FileLoaded;
+            window.__deliver('LoadFile', { text, loadId: 73, basePath: '/tmp', review: { on: true, view: 'markup', baseline, revisions: [], labels: { held: 'HELD', original: 'ORIGINAL BANNER' } } });
+        }, { text: longText, baseline: longBase });
+        await page.waitForFunction(() => window.__last.FileLoaded?.loadId === 73, { timeout: 60000 });
+        await pause(800);
+        const setLongView = async view => {
+            await page.evaluate(view => window.__deliver('ReviewSet', { review: { on: true, view, labels: { held: 'HELD', original: 'ORIGINAL BANNER' } }, loadId: 73 }), view);
+            await pause(900);
+        };
+        // The paragraph at the top of what the reader sees (below the banner), by its number.
+        const topParagraph = () => page.evaluate(() => {
+            const o = document.getElementById('td-review-original');
+            const x = Math.round(window.innerWidth / 2);
+            for (let y = 60; y < 400; y += 8) {
+                const e = document.elementFromPoint(x, y);
+                const line = e && e.closest('p, .CodeMirror-line');
+                const m = line && /Paragraph (\d+)/.exec(line.textContent || '');
+                if (m && (!o || o.contains(line))) return Number(m[1]);
+                // Source mode's original: one block of text - the line at that height, by the lines above it.
+                if (o && e && e.closest('.td-review-original-source')) {
+                    const pre = e.closest('.td-review-original-source');
+                    const lh = parseFloat(getComputedStyle(pre).lineHeight) || 24;
+                    const n = Math.floor((y - pre.getBoundingClientRect().top) / lh);
+                    const text = pre.textContent.split('\n').slice(n).join('\n');
+                    const t = /Paragraph (\d+)/.exec(text);
+                    if (t) return Number(t[1]);
+                }
+            }
+            return null;
+        });
+        const bars = () => page.evaluate(() => {
+            const o = document.getElementById('td-review-original');
+            const s = window.__last.OnScroll;
+            return {
+                own: o ? o.offsetWidth - o.clientWidth : null,
+                overlayMax: o ? o.scrollHeight - o.clientHeight : null,
+                reportedMax: s ? s.maximumY : null,
+                reportedY: s ? s.scrollY : null,
+                overlayY: o ? o.scrollTop : null,
+            };
+        });
+        const near = (a, b) => a !== null && b !== null && Math.abs(a - b) <= 8;
+        for (const source of [false, true]) {
+            const where = source ? 'source mode' : 'visual editor';
+            await mode(source, false);
+            await setLongView('markup');
+            // Halfway down the document.
+            await page.evaluate(source => {
+                const cm = document.querySelector('.CodeMirror-scroll');
+                if (source && cm) cm.scrollTop = (cm.scrollHeight - cm.clientHeight) / 2;
+                else window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2);
+            }, source);
+            await pause(500);
+            const before = await topParagraph();
+            await setLongView('original');
+            const b = await bars();
+            check(b.own === 0, `${where}, original: the original draws no scroll bar of its own (only the host's)`, b);
+            check(b.overlayMax > 0 && b.reportedMax !== null && Math.abs(b.reportedMax - b.overlayMax) <= 2, `${where}, original: the host's one bar shows the original (its height reported)`, b);
+            const there = await topParagraph();
+            check(near(there, before), `${where}: showing the original keeps the place (paragraph ${before} at the top)`, { before, there });
+            // The host's bar moves the original.
+            await page.evaluate(() => window.__deliver('OnScroll', { scrollX: 0, scrollY: 400 }));
+            await pause(400);
+            check(Math.abs(((await bars()).overlayY ?? -1) - 400) <= 2, `${where}, original: the host's bar scrolls the original`, await bars());
+            // Further down in the original, then back to the revisions: the same place.
+            await page.evaluate(() => { const o = document.getElementById('td-review-original'); o.scrollTop = (o.scrollHeight - o.clientHeight) * 0.8; });
+            await pause(500);
+            const down = await topParagraph();
+            await setLongView('markup');
+            const back = await topParagraph();
+            check(near(back, down), `${where}: back to show revisions, the place the original was at (paragraph ${down})`, { down, back });
+            const after = await bars();
+            check(after.reportedMax !== null && after.overlayMax === null, `${where}, markup again: the host's bar is the editor's again`, after);
+        }
+        await mode(false, false);
+
         check(errors.length === 0, 'no page errors', errors);
     } catch (e) {
         console.log('FAIL ' + (e && e.stack || e));
