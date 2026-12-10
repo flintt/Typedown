@@ -11,7 +11,7 @@ import {
 } from './review'
 import { renumberedAt } from './orderedLists'
 import { isBreakAndMarks } from './reviewMap'
-import { isDelimiter, repairedTables } from './reviewOriginal'
+import { isDelimiter, repairedTables } from './reviewTables'
 
 /**
  * How the document in review is shown, as Word's views (the user, 2026-12-08): 'markup' the text with its revisions
