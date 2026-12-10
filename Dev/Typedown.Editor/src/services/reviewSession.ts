@@ -11,7 +11,7 @@ import {
 } from './review'
 import { renumberedAt } from './orderedLists'
 import { isBreakAndMarks } from './reviewMap'
-import { isDelimiter } from './reviewOriginal'
+import { isDelimiter, repairedTables } from './reviewOriginal'
 
 /**
  * How the document in review is shown, as Word's views (the user, 2026-12-08): 'markup' the text with its revisions
@@ -338,6 +338,20 @@ function reject(revisions: Revision[]) {
     // An item put in or taken out of a numbered list: the list numbered again its own way (on from its first, all one
     // number), so that rejecting every revision gives the baseline back to the byte (orderedLists.ts).
     for (const r of [...revisions].sort((a, b) => b.curStart - a.curStart)) next = renumberedAt(text, next, r.curStart)
+    // Never a table its delimiter row breaks written into the document: a baseline kept before 1.4.6's fix can have a
+    // delimiter row with more cells than its header (a column's delimiter taken in as writing, its header cell left a
+    // revision), and rejecting gave the file that - a paragraph of pipes (the user on 1.4.5.23). The tables the reject
+    // wrote are mended (as many delimiter cells as header cells, their alignment kept), and the baseline's with them, so
+    // nothing is left to review there.
+    const touched = changedRegion(text, next)
+    if (touched) {
+        const mended = repairedTables(next, touched)
+        if (mended.repaired) {
+            next = mended.text
+            const base = repairedTables(state.baseline)
+            if (base.repaired) { state.baseline = base.text; state.baselineChanged = true }
+        }
+    }
     state.outcomes.push(...revisions.map(r => outcomeOf(r, 'rejected')))
     const ids = new Set(revisions.map(r => r.id))
     // The text without them: the other revisions keep what they are (no change region - nobody new made them).

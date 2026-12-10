@@ -52,8 +52,12 @@ export const isDelimiter = (line: string) => line.includes('|') && line.includes
  * written with as many cells as its header, the alignment of those kept. Only for showing: the baseline is not changed.
  * `found`: the tables there are (a delimiter row under a row with a pipe), `repaired`: those written again.
  */
-export function repairedTables(markdown: string): { text: string, found: number, repaired: number } {
+export function repairedTables(markdown: string, within?: { from: number, to: number }): { text: string, found: number, repaired: number } {
     const lines = markdown.split('\n')
+    // Each line's start: with `within`, only a table whose header or delimiter row is in that part of the text.
+    const starts: number[] = []
+    for (let i = 0, at = 0; i < lines.length; at += lines[i].length + 1, i++) starts.push(at)
+    const touches = (i: number) => !within || (starts[i - 1] <= within.to && within.from <= starts[i] + lines[i].length)
     let fence = '', found = 0, repaired = 0
     for (let i = 0; i < lines.length; i++) {
         const m = FENCE.exec(lines[i])
@@ -62,7 +66,7 @@ export function repairedTables(markdown: string): { text: string, found: number,
         found++
         const head = tableCells(lines[i - 1]).length
         const cells = tableCells(lines[i])
-        if (cells.length === head) continue
+        if (cells.length === head || !touches(i)) continue
         const kept = cells.slice(0, head).map(c => c.trim())
         while (kept.length < head) kept.push('---')
         lines[i] = '| ' + kept.join(' | ') + ' |'
