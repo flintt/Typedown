@@ -49,6 +49,13 @@ typedownctl settings set ui.language ja --base-revision 12
 typedownctl settings set appearance.theme dark --base-revision 13     # 或 custom:sepia；也可写完整 JSON
 ```
 
+**署名**：默认所有 typedownctl 的修改都记在“typedownctl”名下。加全局选项 `--as "名字"`，或设环境变量 `TYPEDOWNCTL_AUTHOR`（两者都有时以 `--as` 为准），修改就记成“名字 (typedownctl)”：审阅模式的修订作者、状态栏的来源筛选（每个名字单独一项，可以只看、只接受或只拒绝它的修订）、导出 Word 时的修订作者都用这个名字，几个代理或脚本同时改一篇文档时能分开。名字去掉首尾空格后最多 40 个字符，不能有换行、制表符等控制字符，否则命令直接报用法错误（退出码 2），什么也不改。这只是自报的标签，不是身份验证。已经记下的修订不会改名。
+
+```
+typedownctl --as "校对助手" replace-text <documentId> --base-revision 6 --find "旧说法" --replacement "新说法" --expected-count 1
+TYPEDOWNCTL_AUTHOR="翻译脚本" typedownctl replace <documentId> --base-revision 7 --stdin < new.md      # PowerShell：$env:TYPEDOWNCTL_AUTHOR = "翻译脚本"
+```
+
 `--reveal` 把文档的窗口和标签切到前台；`--reveal-change` 还会把改动处滚进视野（已经在屏幕上就不滚，光标不动），适合你看着程序改长文档的时候。
 
 `view` 返回时新视图已经画在屏幕上，可以直接截图——做说明书插图时不用重开程序。

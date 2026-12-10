@@ -22,9 +22,9 @@ namespace Typedown.Cli
     {
         public const int Ok = 0, Usage = 2, NotRunning = 3, Incompatible = 4, NotFound = 5, Conflict = 6, NotReady = 7, SaveFailed = 8, Other = 9;
 
-        public const string Help = $@"{Brand.CliName} - control a running {Brand.Name} through its local automation API
+        public static readonly string Help = $@"{Brand.CliName} - control a running {Brand.Name} through its local automation API
 
-usage: {Brand.CliName} [--json] [--endpoint NAME] [--client-id UUID] <command> [options]
+usage: {Brand.CliName} [--json] [--endpoint NAME] [--client-id UUID] [--as NAME] <command> [options]
 
   status                                  application, version and windows
   windows                                 open windows
@@ -48,6 +48,11 @@ usage: {Brand.CliName} [--json] [--endpoint NAME] [--client-id UUID] <command> [
                                           how the window shows its document; no option only reads it
   mcp [--endpoint NAME]                   run as an MCP server on stdin/stdout, for AI agents
 
+--as NAME (or the environment variable {AuthorVariable}; --as wins) says who the edits are by: review mode, its
+source filter and Word export's tracked changes show them as ""NAME ({Brand.CliName})"" instead of ""{Brand.CliName}"", so each
+agent or script is a source of its own. A label you choose, not a proof of who you are. At most {MaxAuthorLength} characters,
+no control characters.
+
 --reveal brings the document's window and tab to the front; --reveal-change also scrolls the first changed passage
 into view when it is off screen (the cursor stays).
 Document text uses \n line endings; text with \r is refused unless --lf converts it on the way in.
@@ -59,19 +64,52 @@ Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5
         private readonly TextWriter stdout;
         private readonly TextWriter stderr;
         private readonly Func<string, CancellationToken, Task<Stream>> connect;
+        private readonly Func<string, string?> environment;
 
-        public Cli(TextReader stdin, TextWriter stdout, TextWriter stderr, Func<string, CancellationToken, Task<Stream>>? connect = null)
+        public Cli(TextReader stdin, TextWriter stdout, TextWriter stderr, Func<string, CancellationToken, Task<Stream>>? connect = null, Func<string, string?>? environment = null)
         {
             this.stdin = stdin;
             this.stdout = stdout;
             this.stderr = stderr;
             this.connect = connect ?? ConnectPipeAsync;
+            this.environment = environment ?? Environment.GetEnvironmentVariable;
         }
 
-        private sealed class UsageException : Exception
+        public sealed class UsageException : Exception
         {
             public UsageException(string message) : base(message) { }
         }
+
+        /// <summary>The longest name --as takes, in UTF-16 units (what the window title's client list shows whole).</summary>
+        public const int MaxAuthorLength = 40;
+
+        /// <summary>The environment variable that names the edits when --as does not (TYPEDOWNCTL_AUTHOR by the CLI's name).</summary>
+        public static string AuthorVariable => Brand.CliName.ToUpperInvariant() + "_AUTHOR";
+
+        /// <summary>
+        /// The client name initialize declares, which review mode, its source filter and Word's w:author show for this
+        /// call's edits: "NAME (typedownctl)" for a name from --as or else from the environment, "typedownctl" with
+        /// neither (the user, 2026-12-10: different agents as different authors). A self-declared label, as every client
+        /// name is. Trimmed; empty, longer than MaxAuthorLength or with a control character (bidi overrides and line
+        /// separators too) refused. An empty or blank environment variable is as none, an empty --as is a mistake.
+        /// </summary>
+        public static string ClientName(string? option, string? environmentValue)
+        {
+            string raw, from;
+            // "--as --json ...": the value forgotten, the next option taken for it.
+            if (option != null && option.StartsWith("--")) throw new UsageException($"--as needs a value: a name, not the option '{option}'");
+            if (option != null) (raw, from) = (option, "--as");
+            else if (!string.IsNullOrWhiteSpace(environmentValue)) (raw, from) = (environmentValue!, AuthorVariable);
+            else return Brand.CliName;
+            var name = raw.Trim();
+            if (name.Length == 0) throw new UsageException($"{from} needs a name, not an empty one");
+            if (name.Any(IsControl)) throw new UsageException($"{from}: the name has a control character (a line break, tab, escape or text-direction mark); give a plain name");
+            if (name.Length > MaxAuthorLength) throw new UsageException($"{from}: the name is {name.Length} characters, at most {MaxAuthorLength}");
+            return $"{name} ({Brand.CliName})";
+        }
+
+        private static bool IsControl(char c) =>
+            char.IsControl(c) || c is '\u200E' or '\u200F' or '\u061C' or '\u2028' or '\u2029' || (c >= '\u202A' && c <= '\u202E') || (c >= '\u2066' && c <= '\u2069');
 
         private sealed class Args
         {
@@ -129,6 +167,7 @@ Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5
                 args.Flag("json");
                 var endpoint = args.Value("endpoint") ?? DefaultEndpoint();
                 var clientId = args.Value("client-id") ?? ClientId.Load();
+                var clientName = ClientName(args.Value("as"), environment(AuthorVariable));
                 var (method, parameters, scopes) = Build(command, args);
 
                 Stream stream;
@@ -143,7 +182,7 @@ Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5
                     var initialize = new JObject
                     {
                         ["apiVersion"] = AutomationSession.ApiVersion,
-                        ["client"] = new JObject { ["id"] = clientId, ["name"] = Brand.CliName, ["version"] = typeof(Cli).Assembly.GetName().Version?.ToString() ?? "" },
+                        ["client"] = new JObject { ["id"] = clientId, ["name"] = clientName, ["version"] = typeof(Cli).Assembly.GetName().Version?.ToString() ?? "" },
                         ["requestedScopes"] = new JArray(scopes),
                     };
                     var init = await CallAsync(framing, 1, "system.initialize", initialize, cancellationToken).ConfigureAwait(false);

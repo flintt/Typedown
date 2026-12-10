@@ -109,7 +109,7 @@ function Copy-Document([string]$from, [string]$to) {
     $text = [IO.File]::ReadAllText($from)
     if ($brand.BrandHasLinux -ne 'true') { $text = [regex]::Replace($text, '(?s)<!-- linux -->.*?<!-- /linux -->', '') }
     if ($brand.BrandName -ne 'Typedown') {
-        $text = $text.Replace('typedownctl', $cli).Replace('Typedown.Automation.v1', $brand.BrandName + '.Automation.v1')  # brand-ok: from Typedown's names
+        $text = $text.Replace('typedownctl', $cli).Replace('TYPEDOWNCTL_', $cli.ToUpperInvariant() + '_').Replace('Typedown.Automation.v1', $brand.BrandName + '.Automation.v1')  # brand-ok: from Typedown's names
         $text = $text.Replace('Program Files\Typedown', 'Program Files\' + $brand.BrandName).Replace('Program Files\\Typedown', 'Program Files\\' + $brand.BrandName)
         $text = $text.Replace('claude mcp add typedown', 'claude mcp add ' + $brand.BrandName.ToLowerInvariant()).Replace('"typedown": {', '"' + $brand.BrandName.ToLowerInvariant() + '": {')
         $text = [regex]::Replace($text, '(?<![\w/\\.-])Typedown(?![-_.]\w|\w)', $brand.BrandName)

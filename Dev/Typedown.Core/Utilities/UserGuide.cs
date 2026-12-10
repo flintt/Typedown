@@ -49,6 +49,7 @@ namespace Typedown.Core.Utilities
         {
             if (Typedown.Automation.Brand.Name == "Typedown") return text; // brand-ok: the name the guide is written with
             text = text.Replace("typedownctl", Typedown.Automation.Brand.CliName); // brand-ok
+            text = text.Replace("TYPEDOWNCTL_", Typedown.Automation.Brand.CliName.ToUpperInvariant() + "_"); // brand-ok: its environment variables
             return Regex.Replace(text, @"(?<![\w/\\.-])Typedown(?![-_.]\w|\w)", Typedown.Automation.Brand.Name); // brand-ok
         }
 

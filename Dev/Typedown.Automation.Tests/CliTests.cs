@@ -30,12 +30,16 @@ namespace Typedown.Automation.Tests
 
         public Task DisposeAsync() => server.StopAsync();
 
-        private async Task<(int exit, string stdout, string stderr)> Run(string stdin, params string[] args)
+        private Task<(int exit, string stdout, string stderr)> Run(string stdin, params string[] args) => RunWith(null, stdin, args);
+
+        // As Run, with the environment variables the CLI reads given here (none set unless named).
+        private async Task<(int exit, string stdout, string stderr)> RunWith(System.Collections.Generic.IDictionary<string, string>? environment, string stdin, params string[] args)
         {
             var output = new StringWriter();
             var error = new StringWriter();
             var all = new System.Collections.Generic.List<string>(args) { "--endpoint", endpoint, "--client-id", "5c05cf79-35ef-4ff5-9dce-cf3fcb63b42c" };
-            var exit = await new Cli.Cli(new StringReader(stdin), output, error).RunAsync(all.ToArray()).WaitAsync(TimeSpan.FromSeconds(20));
+            string? Variable(string name) => environment != null && environment.TryGetValue(name, out var v) ? v : null;
+            var exit = await new Cli.Cli(new StringReader(stdin), output, error, environment: Variable).RunAsync(all.ToArray()).WaitAsync(TimeSpan.FromSeconds(20));
             return (exit, output.ToString(), error.ToString());
         }
 
@@ -190,6 +194,131 @@ namespace Typedown.Automation.Tests
             Assert.Equal(2, exit);
             (exit, _, _) = await Run("", "view", FakeHost.WindowId, "--size", "300x300");
             Assert.Equal(2, exit);
+        }
+
+        // ---- --as and TYPEDOWNCTL_AUTHOR: who the edits are by (the user, 2026-12-10) -------------------------------
+
+        private static string Ctl => Brand.CliName;
+        private static string AuthorVariable => Brand.CliName.ToUpperInvariant() + "_AUTHOR";
+
+        private Task<(int exit, string stdout, string stderr)> Edit(System.Collections.Generic.IDictionary<string, string>? environment, params string[] before) =>
+            RunWith(environment, "", before.Concat(new[] { "--json", "replace-text", doc.DocumentId, "--base-revision", "0", "--find", "old", "--replacement", "new", "--expected-count", "1" }).ToArray());
+
+        [Fact]
+        public async Task Without_a_name_the_edit_is_the_command_lines_own()
+        {
+            var (exit, _, _) = await Edit(null);
+            Assert.Equal(0, exit);
+            Assert.Equal(Ctl, doc.LastApply!.Source!.Name);
+        }
+
+        [Fact]
+        public async Task As_names_the_edit_trimmed_and_marked_as_the_command_lines()
+        {
+            var (exit, stdout, _) = await Edit(null, "--as", "  Agent A  ");
+            Assert.Equal(0, exit);
+            Assert.Equal(1, (int)JObject.Parse(stdout)["revision"]!);
+            Assert.Equal($"Agent A ({Ctl})", doc.LastApply!.Source!.Name);
+        }
+
+        [Fact]
+        public async Task The_option_may_come_after_the_command()
+        {
+            var (exit, _, _) = await RunWith(null, "", "replace-text", doc.DocumentId, "--base-revision", "0", "--find", "old", "--replacement", "new", "--expected-count", "1", "--as", "审校助手");
+            Assert.Equal(0, exit);
+            Assert.Equal($"审校助手 ({Ctl})", doc.LastApply!.Source!.Name);
+        }
+
+        [Fact]
+        public async Task The_environment_names_the_edit_when_the_option_does_not()
+        {
+            var (exit, _, _) = await Edit(new System.Collections.Generic.Dictionary<string, string> { [AuthorVariable] = "Agent B" });
+            Assert.Equal(0, exit);
+            Assert.Equal($"Agent B ({Ctl})", doc.LastApply!.Source!.Name);
+        }
+
+        [Fact]
+        public async Task The_option_wins_over_the_environment()
+        {
+            var (exit, _, _) = await Edit(new System.Collections.Generic.Dictionary<string, string> { [AuthorVariable] = "Agent B" }, "--as", "Agent A");
+            Assert.Equal(0, exit);
+            Assert.Equal($"Agent A ({Ctl})", doc.LastApply!.Source!.Name);
+        }
+
+        [Fact]
+        public async Task A_blank_environment_variable_is_as_none()
+        {
+            var (exit, _, _) = await Edit(new System.Collections.Generic.Dictionary<string, string> { [AuthorVariable] = "  " });
+            Assert.Equal(0, exit);
+            Assert.Equal(Ctl, doc.LastApply!.Source!.Name);
+        }
+
+        [Fact]
+        public async Task Forty_characters_are_taken()
+        {
+            var name = new string('n', 40);
+            var (exit, _, _) = await Edit(null, "--as", name);
+            Assert.Equal(0, exit);
+            Assert.Equal($"{name} ({Ctl})", doc.LastApply!.Source!.Name);
+        }
+
+        public static TheoryData<string, string> BadNames => new()
+        {
+            { "", "empty" },
+            { "   ", "empty" },
+            { new string('n', 41), "40" },
+            { "Agent\nB", "control" },
+            { "Agent\tB", "control" },
+            { "Agent\u0007B", "control" },
+            { "Agent\u202EB", "control" },
+            { "Agent\u2066B", "control" },
+            { "Agent\u2028B", "control" },
+        };
+
+        [Theory]
+        [MemberData(nameof(BadNames))]
+        public async Task A_bad_name_is_refused_before_anything_is_sent(string name, string said)
+        {
+            var (exit, stdout, stderr) = await Edit(null, "--as", name);
+            Assert.Equal(Cli.Cli.Usage, exit);
+            Assert.Equal("cli_usage", (string)JObject.Parse(stdout)["error"]!["data"]!["kind"]!);
+            Assert.Contains("--as", stderr);
+            Assert.Contains(said, stderr);
+            Assert.Null(doc.LastApply);
+            Assert.Equal("# Title\n\nold text\n", doc.Text);
+        }
+
+        [Fact]
+        public async Task A_bad_name_in_the_environment_is_refused_and_named()
+        {
+            var (exit, _, stderr) = await Edit(new System.Collections.Generic.Dictionary<string, string> { [AuthorVariable] = "bad\u001bname" });
+            Assert.Equal(Cli.Cli.Usage, exit);
+            Assert.Contains(AuthorVariable, stderr);
+            Assert.Null(doc.LastApply);
+        }
+
+        // Last on the line, or followed by another option (the value forgotten): refused, not taken as the name.
+        [Fact]
+        public async Task As_without_a_value_is_a_usage_error()
+        {
+            var output = new StringWriter();
+            var error = new StringWriter();
+            var exit = await new Cli.Cli(new StringReader(""), output, error).RunAsync(new[] { "status", "--as" }).WaitAsync(TimeSpan.FromSeconds(20));
+            Assert.Equal(Cli.Cli.Usage, exit);
+            Assert.Contains("--as needs a value", error.ToString());
+            var (exit2, _, stderr) = await RunWith(null, "", "status", "--as");
+            Assert.Equal(Cli.Cli.Usage, exit2);
+            Assert.Contains("--as needs a value", stderr);
+            Assert.Contains("--endpoint", stderr);
+        }
+
+        [Fact]
+        public void The_help_says_how_and_that_it_proves_nothing()
+        {
+            Assert.Contains("--as NAME", Cli.Cli.Help);
+            Assert.Contains(AuthorVariable, Cli.Cli.Help);
+            Assert.Contains($"NAME ({Ctl})", Cli.Cli.Help);
+            Assert.Contains("not a proof", Cli.Cli.Help);
         }
     }
 }
