@@ -170,7 +170,7 @@ namespace Typedown.Automation
     }
 
     /// <summary>
-    /// Points in the write path where a test build can hold an edit (docs/automation-api-analysis-plan.md, the test
+    /// Points in the write path where a test build can hold an edit (docs/testing.md, the test
     /// host). The application passes none; the automation test host passes its barriers.
     /// </summary>
     public interface IEditBarriers

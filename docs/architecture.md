@@ -57,8 +57,8 @@ flowchart LR
 
 - 修改 `Dev/Typedown.Editor` 后必须重建 `Dev/Typedown/Resources/Statics`；打包脚本会拒绝比源码旧的 bundle。
 - 新增 WebView 消息时，先定义方向、payload、响应、超时和文档身份，再修改两端并补协议测试。
-- 新增语言时同步代码、四个资源文件和 package manifest。
+- 新增语言时同步支持语言列表、资源文件和 package manifest，详见[本地化规范](localization.md)。
 - 修改版本时同步应用项目、程序集、MSIX manifest 和 Inno Setup。
-- 修改数据库模型时生成 migration，保留旧库 fixture；禁止用 `EnsureCreated` 代替升级。
+- 变更数据库表结构时，在 `StorageDb` 中实现升级步骤，并用旧库 fixture 验证升级后的数据。
 - Core 不能引用桌面宿主。需要 Windows API 的实现留在宿主，通过现有接口注入 Core。
 - 发布候选必须执行 [Windows 真机验证](windows-verification.md)。

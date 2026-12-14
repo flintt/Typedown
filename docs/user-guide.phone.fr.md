@@ -35,7 +35,7 @@ Un PC peut ajouter plusieurs téléphones et un téléphone plusieurs PC (jusqu�
 ## Confidentialité et sécurité
 
 - Les documents sont chiffrés sur le PC avec une clé générée aléatoirement (AES-256-GCM) et transitent par le relais Typeleaf, qui ne conserve que le texte chiffré et ne peut pas le lire ; aucun compte n’est à créer.
-- Le relais supprime le texte chiffré dès que tous les téléphones l’ont reçu ; ce qui n’est pas récupéré est supprimé au bout de 3 à 15 jours selon le quota.
+- Le relais supprime le contenu chiffré dès que tous les téléphones associés en ont confirmé la réception. Avec le quota gratuit, les documents en attente sont conservés au maximum 3 jours.
 - Les clés, les jetons et les documents restent sur le PC et le téléphone ; les données du téléphone sont exclues des sauvegardes du système. L’option **App lock** (Verrouillage de l’application) de l’application du téléphone demande le verrouillage d’écran du téléphone à l’ouverture et masque son contenu dans les applications récentes et sur les captures d’écran.
 
 ## Retirer et ajouter de nouveau

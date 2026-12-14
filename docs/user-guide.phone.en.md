@@ -33,7 +33,7 @@ A PC can add several phones and a phone can add several PCs (up to 8 devices per
 ## Privacy and security
 
 - Documents are encrypted on the PC with a randomly made key (AES-256-GCM) and pass through the Typeleaf relay, which only holds ciphertext and cannot read it; there is no account to make.
-- The relay deletes the ciphertext as soon as every phone has it; anything not collected goes after 3 to 15 days, depending on the allowance.
+- The relay deletes the ciphertext once all paired phones confirm receipt. On the free allowance, uncollected documents are kept for up to 3 days.
 - Keys, tokens and documents stay on the PC and the phone; the phone's data is left out of system backups. The phone app's **App lock** asks for the phone's screen lock when it opens and hides its content from recent apps and screenshots.
 
 ## Removing and adding again

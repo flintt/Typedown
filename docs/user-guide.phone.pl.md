@@ -35,7 +35,7 @@ Komputer może dodać kilka telefonów, a telefon kilka komputerów (do 8 urząd
 ## Prywatność i bezpieczeństwo
 
 - Dokumenty są szyfrowane na komputerze losowo wygenerowanym kluczem (AES-256-GCM) i przechodzą przez przekaźnik Typeleaf, który przechowuje tylko zaszyfrowane dane i nie może ich odczytać; nie trzeba zakładać konta.
-- Przekaźnik usuwa zaszyfrowane dane, gdy tylko odbiorą je wszystkie telefony; nieodebrane znikają po 3–15 dniach, zależnie od limitów.
+- Serwer pośredniczący usuwa zaszyfrowane dane, gdy wszystkie sparowane telefony potwierdzą odbiór. W ramach bezpłatnego limitu nieodebrane dokumenty są przechowywane do 3 dni.
 - Klucze, tokeny i dokumenty pozostają na komputerze i telefonie; dane na telefonie są wyłączone z kopii zapasowych systemu. Opcja **App lock** (Blokada aplikacji) w aplikacji na telefonie wymaga przy otwieraniu blokady ekranu telefonu i ukrywa treść na liście ostatnich aplikacji i na zrzutach ekranu.
 
 ## Usuwanie i ponowne dodawanie

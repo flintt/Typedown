@@ -22,7 +22,7 @@ markdown printed after "back to muya" must be identical to the value shown befor
 
 Setup once with `npm ci` in this directory (Chrome at `/opt/google/chrome/chrome`, or set `CHROME`).
 `npm run check:source` runs the source-text mapping checks that gate automation writes (stage 0a of
-`docs/automation-api-analysis-plan.md`).
+`docs/testing.md`).
 
 Other checks (all take `STATICS=<dir>` or default to the built editor):
 
@@ -119,7 +119,7 @@ Other checks (all take `STATICS=<dir>` or default to the built editor):
 
   The maths in the fixture is measured twice over: KaTeX writes a visible `.katex-html` tree and a hidden
   `.katex-mathml` one for screen readers. Since a whole-document load builds the page from an HTML string
-  (see `docs/editor-performance.md`), the hidden tree is parsed as real MathML instead of as elements that
+  (see the [September 2026 measurements](../../docs/archive/editor-performance.md)), the hidden tree is parsed as real MathML instead of as elements that
   merely happen to be called `math` — one element fewer, different metrics, and nothing visible changes. That
   is what the baseline was re-recorded for.
 - `outline-follow-check.js` — reading mode has no caret, so the outline follows the page. Two things have

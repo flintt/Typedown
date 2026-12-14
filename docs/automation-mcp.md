@@ -1,6 +1,6 @@
 # MCP 服务器：typedownctl mcp
 
-`typedownctl mcp` 是一个 MCP 服务器（stdio），让支持 MCP 的 AI 工具（例如 Claude Code、Claude Desktop）读写你在 Typedown 里打开的文档。它走的是本机自动化接口（见 [automation.md](automation.md)），所以先在 **设置 → 通用 → 允许本机自动化** 里打开开关。有程序连着时，窗口标题会显示；AI 每改一次，标题会写明是哪个 AI 改了哪个文档，改动的文字会短暂高亮。
+`typedownctl mcp` 是一个 MCP 服务器（stdio），让支持 MCP 的 AI 工具（例如 Claude Code、Claude Desktop）读写你在 Typedown 里打开的文档。它走的是本机自动化接口（见 [automation.md](automation.md)），所以先在 **设置 → 常规 → 允许本机自动化** 里打开开关。有程序连着时，窗口标题会显示；AI 每改一次，标题会写明是哪个 AI 改了哪个文档，改动的文字会短暂高亮。
 
 ## 注册
 

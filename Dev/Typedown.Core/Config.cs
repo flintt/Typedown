@@ -67,7 +67,7 @@ namespace Typedown.Core
         public static string AppName => Typedown.Automation.Brand.Name;
 
         /// <summary>
-        /// True in the automation test host build (docs/automation-api-analysis-plan.md, 10.7): everything it keeps -
+        /// True in the automation test host build (docs/testing.md): everything it keeps -
         /// settings, session, backups, logs, WebView2 data - lives under <see cref="AutomationTestRoot"/>, and its
         /// single-instance names differ, so it never reads or writes the everyday Typedown's data.
         /// </summary>

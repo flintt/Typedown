@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The shared view models, controls, pages and services, ported from the UWP class library to WinUI 3 on .NET 10
-       (docs/winui3-dotnet10-migration.md). Sources are picked up by the SDK's globbing; the strings stay .resw files. -->
+       (docs/architecture.md). Sources are picked up by the SDK's globbing; the strings stay .resw files. -->
   <PropertyGroup>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformVersion>10.0.26100.0</TargetPlatformVersion>

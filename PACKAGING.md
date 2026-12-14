@@ -17,8 +17,9 @@ CI 的普通分支构建只保留小型 installer artifact；`v*` tag 构建才�
 
 - .NET 10 SDK（应用是 WinUI 3 + .NET 10，单项目构建和打包都用 `dotnet`，不需要 Visual Studio；Windows SDK 构建工具由 NuGet 包提供）；
 - Node.js 20 和 Yarn；
-- Inno Setup 6，仅在生成 `.exe` 安装包时需要；
-- .NET 9 SDK，用于独立可靠性测试。
+- Inno Setup 6，仅在生成 `.exe` 安装包时需要。
+
+应用、可靠性测试和自动化测试共用 .NET 10 SDK。[测试清单](docs/testing.md)
 
 先构建和测试编辑器：
 

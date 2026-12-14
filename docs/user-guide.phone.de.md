@@ -35,7 +35,7 @@ Ein PC kann mehrere Handys hinzufügen und ein Handy mehrere PCs (bis zu 8 Gerä
 ## Datenschutz und Sicherheit
 
 - Dokumente werden auf dem PC mit einem zufällig erzeugten Schlüssel verschlüsselt (AES-256-GCM) und laufen über das Typeleaf-Relay, das nur den Geheimtext speichert und ihn nicht lesen kann; ein Konto ist nicht nötig.
-- Das Relay löscht den Geheimtext, sobald alle Handys ihn abgeholt haben; nicht Abgeholtes wird je nach Kontingent nach 3 bis 15 Tagen gelöscht.
+- Das Relay löscht den Geheimtext, sobald alle gekoppelten Handys den Empfang bestätigt haben. Im kostenlosen Kontingent bleiben nicht abgeholte Dokumente höchstens 3 Tage gespeichert.
 - Schlüssel, Tokens und Dokumente bleiben auf dem PC und dem Handy; die Daten auf dem Handy sind von Systemsicherungen ausgenommen. Die Funktion **App lock** (App-Sperre) der Handy-App verlangt beim Öffnen die Displaysperre des Handys und verbirgt den Inhalt in den zuletzt verwendeten Apps und auf Screenshots.
 
 ## Entfernen und erneut hinzufügen
