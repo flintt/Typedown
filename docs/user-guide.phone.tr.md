@@ -35,7 +35,7 @@ Bir bilgisayara birden fazla telefon, bir telefona da birden fazla bilgisayar ek
 ## Gizlilik ve güvenlik
 
 - Belgeler bilgisayarda rastgele oluşturulan bir anahtarla (AES-256-GCM) şifrelenir ve yalnızca şifreli metni tutan, onu okuyamayan Typeleaf aktarıcısından geçer; hesap oluşturmanız gerekmez.
-- Aktarıcı, her telefon şifreli metni aldığı anda onu siler; alınmayanlar kotaya göre 3 ila 15 gün sonra silinir.
+- Eşleştirilmiş tüm telefonlar alımı onayladığında aktarıcı şifreli içeriği siler. Ücretsiz kotada henüz alınmamış belgeler en fazla 3 gün saklanır.
 - Anahtarlar, belirteçler ve belgeler bilgisayarda ve telefonda kalır; telefonun verileri sistem yedeklerine dahil edilmez. Telefon uygulamasındaki **App lock** (Uygulama kilidi), uygulama açılırken telefonun ekran kilidini ister ve içeriği son uygulamalar ekranında ve ekran görüntülerinde gizler.
 
 ## Kaldırma ve yeniden ekleme

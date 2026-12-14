@@ -4,8 +4,9 @@ Typedown 的测试分几层，越往下越接近真实使用，也越慢、越�
 
 | 层 | 在哪里 | 测什么 | 运行环境 | CI |
 | --- | --- | --- | --- | --- |
-| 可靠性单元测试 | `Tests/Typedown.ReliabilityTests` | 设置文件、SQLite 迁移、原子写入与备份、安装清单和架构 | Windows（.NET 9） | 每次构建 |
-| 自动化单元测试 | `Dev/Typedown.Automation.Tests` | 自动化协议、方法表、文档编辑与冲突、CLI、MCP、示例客户端、屏障、应用与测试宿主分离、S3 签名、上传记录 | Windows 或 Linux（.NET 9） | 否，本地跑 |
+| 可靠性单元测试 | `Tests/Typedown.ReliabilityTests` | 设置文件、SQLite 迁移、原子写入与备份、安装清单和架构 | Windows（.NET 10） | Build 工作流的 reliability 作业 |
+| 自动化单元测试 | `Dev/Typedown.Automation.Tests` | 自动化协议、方法表、文档编辑与冲突、CLI、MCP、示例客户端、屏障、应用与测试宿主分离、S3 签名、上传记录 | Windows 或 Linux（.NET 10） | Build 工作流的 unit 作业（Linux） |
+| 手机协议测试 | `Tests/Typedown.MobileProtocolTests` | 收发协议的测试向量、中转响应和配对 | .NET 10 | 本地运行 |
 | 编辑器单元测试 | `Dev/Typedown.Editor/src/**/*.test.*` | 编辑器前端的纯逻辑 | Node 20（jest） | 每次构建 |
 | 编辑器集成检查 | `Tools/EditorBench/*-check.js` | 构建好的编辑器在无头 Chrome 里加载、切换模式、编辑后源码是否被改写 | Node + Chrome | 下面列出的几项 |
 | Windows 端到端测试 | `Tools/AutomationE2E` | 真实窗口、真实按键、WebView2、多窗口、保存、主题、图片上传等，通过自动化接口和 UI Automation 驱动 | Windows 桌面会话 | 否，本地跑 |
@@ -18,7 +19,8 @@ Uno 版（Typedown-Uno 仓库）有自己的检查脚本，见那边的 `docs/te
 
 ```bash
 dotnet test Tests/Typedown.ReliabilityTests/Typedown.ReliabilityTests.csproj -c Release
-dotnet test Dev/Typedown.Automation.Tests/Typedown.Automation.Tests.csproj
+dotnet test Dev/Typedown.Automation.Tests/Typedown.Automation.Tests.csproj -c Release
+dotnet test Tests/Typedown.MobileProtocolTests/Typedown.MobileProtocolTests.csproj -c Release
 ```
 
 ```bash
@@ -29,7 +31,7 @@ CI=true yarn test --watchAll=false --runInBand
 
 ## 编辑器集成检查
 
-先构建编辑器（`Dev/Typedown.Editor` 里 `node scripts/copy-mermaid.js`，再 `yarn build`），产物在 `Dev/Typedown/Resources/Statics`。然后：
+先构建编辑器（在 `Dev/Typedown.Editor` 里运行 `yarn build`，会自动复制 Mermaid 资源），产物在 `Dev/Typedown/Resources/Statics`。然后：
 
 ```bash
 cd Tools/EditorBench
@@ -62,7 +64,7 @@ CI 的“Test editor integration”一步运行这些：
 - `export-mermaid-error-check.js`: A document with a Mermaid diagram whose text Mermaid cannot read, rendered as the exports render it (RenderXhtml, the path of the PDF, HTML and other exports).
 - `renderer-failure-check.js`: What the page does when a part of it fails: a renderer that cannot be loaded (Mermaid's script refused), and an error nothing catches.
 - `spec-check.js`: Drives every CommonMark 0.31.2 example through the editor and locks what comes back out.
-- `link-image-check.js`: A picture inside a link ([![alt](src)](url)) is drawn inside the link, in its own box.
+- `link-image-check.js`: A picture inside a link (`[![alt](src)](url)`) is drawn inside the link, in its own box.
 - `remote-image-check.js`: Pictures on the web (todo #18, "network images do not show").
 - `diagram-picture-check.js`: Diagrams rendered as pictures (RenderXhtml with diagramsAsPictures, what a host turning the document into another format asks for): a big diagram still becomes a picture - drawn at twice its size it went past the browser's canvas limits and came out empty ("data:,") - and each picture's text says what it was: the diagram's kind and the start of its source, not just "diagram".
 - `table-backspace-check.js`: Backspace in a table cell stays in that cell: one Backspace too many after emptying a cell went to the end of the cell before, the next deleted that cell's text and what was typed next landed there - a reader saw "a cell emptied takes no typing" and lost its neighbour's text.
@@ -159,7 +161,7 @@ powershell -ExecutionPolicy Bypass -File Tools\Installer\build-local.ps1 -Automa
 ```powershell
 # 在桌面会话里
 powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\run-windows-e2e.ps1 `
-  -TestHost Dev\Typedown\bin\AutomationTestHost -Driver Tools\AutomationE2E\Driver\bin\Release\net8.0-windows `
+  -TestHost Dev\Typedown\bin\AutomationTestHost\x64\Release\net10.0-windows10.0.26100.0\win-x64 -Driver Tools\AutomationE2E\Driver\bin\Release\net8.0-windows `
   -Artifacts <结果目录> [-Only S0,IU01]
 
 # 从 SSH：通过“仅用户登录时运行”的计划任务在桌面会话里跑同一个脚本，等它结束并打印 result.json
@@ -172,7 +174,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 - 运行期间别动这台机器的键盘鼠标：用例会发真实按键、点击和拖放。
 - `IU02` 需要一个 S3 服务：设了 `E2E_S3_ENDPOINT`（和 `E2E_S3_ACCESS_KEY`、`E2E_S3_SECRET_KEY`）就用它，否则用 `rclone serve s3` 在本机临时起一个（`E2E_RCLONE` 指向 `rclone.exe`）；都没有就失败并说明原因。
 
-各用例的设计和运行环境要求见 [自动化方案](automation-api-analysis-plan.md) 第 10.6、10.7 节。
+[Windows 运行脚本](../Tools/AutomationE2E/run-windows-e2e.ps1)会把本次用例的结果和日志写入指定的产物目录。
 
 ### 用例
 
@@ -416,7 +418,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | KU02 | Keep unsaved changes when closing: the web view's browser process ended first (as an update of the app does), the window still closes without a question and the untitled document in a tab not shown comes back with its text |
 | PS01 | the side pane on the right (Settings > View): right of the document, which is not mirrored; its splitter dragged left widens it; off, it is on the left again |
 | PS03 | the side pane's keys: in the document Ctrl+Shift+B opens it at its files, Ctrl+Shift+O goes to its outline, again closes it, a block folded away opened out by its key |
-| XM04 | the outline's and a link's menus by real right-clicks: Copy link to heading copies [Beta](#beta), Collapse all and Expand all fold and open the outline, Edit link chooses the address and typing replaces it |
+| XM04 | the outline's and a link's menus by real right-clicks: Copy link to heading copies a Markdown link to the Beta heading, Collapse all and Expand all fold and open the outline, Edit link chooses the address and typing replaces it |
 | XM09 | context menus by real right-clicks where XM01 and TM01 do not reach: a heading, a list item, a picture, a plain text file, a folder in the tree, a recent folder on the home page, and the menu key and Shift+F10 in a paragraph |
 | XM07 | the editor's context menu in German, French, Russian and Portuguese against English: its width, its longest entry and a screenshot each; no wider than half the screen |
 | XM06 | a greyed menu item says why: a tab of a document not saved yet, Add to favourites with the list full (how many it holds), Reopen with encoding with changes not saved |

@@ -1,4 +1,4 @@
-// A picture inside a link ([![alt](src)](url)) is drawn inside the link, in its own box. Its icons were <a> elements
+// A picture inside a link (`[![alt](src)](url)`) is drawn inside the link, in its own box. Its icons were <a> elements
 // inside the link's <a>; a page built from the HTML closes the link at the first of them, so the box came out empty
 // and the picture landed after the link. A small document is built that way (a big one is drawn in pieces and was
 // spared, which is why showcase-check passed).

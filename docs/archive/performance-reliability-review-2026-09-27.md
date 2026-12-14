@@ -35,7 +35,7 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 代码已经有保存串行锁、内容快照哈希、`loadId` 过滤、保存前 `FlushContent`、同目录临时文件写入、目录枚举过期结果过滤、滚动按帧合并、状态去重、编辑器全文任务节流及撤销历史容量限制。不能按旧版本把这些项目重新列为“尚未实现”。
 
-[2026-09-18 审查记录](../CODE_REVIEW.md)是历史记录。例如其“文件仍直接覆盖写入”的描述已被 `SafeFile` 主路径取代；当前问题是**失败回退仍不安全**。已有 [编辑器性能记录](editor-performance.md)含历史测量，但本轮没有复测其中的延迟或内存数值。
+[2026-09-18 审查记录](CODE_REVIEW.md)是历史记录。例如其“文件仍直接覆盖写入”的描述已被 `SafeFile` 主路径取代；当前问题是**失败回退仍不安全**。已有 [编辑器性能记录](editor-performance.md)含历史测量，但本轮没有复测其中的延迟或内存数值。
 
 ## 详细发现
 
@@ -43,9 +43,9 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 **依据（代码可确认）**：
 
-- [FileViewModel.cs](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L404) 的 `Save` 只给保存操作加锁。`SaveCore` 在 429 行捕获 `path`，430 行等待 `FlushContentAsync`，之后从全局 `EditorViewModel.Markdown` 取内容并立即写入；路径复核在写入之后。`SaveAsCore` 在 475 行也存在等待后读取活动文档的问题。
-- [TabsViewModel.cs](../Dev/Typedown.Core/ViewModels/TabsViewModel.cs#L160) 的 `SwitchTo` 不使用该锁，`switching` 仅抑制属性同步，没有阻止其他切换进入；其等待后也不再检查目标标签是否还存在。
-- [FileViewModel.cs](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L248) 的 `LoadFile` 在读盘及备份对话框之后直接更新共享状态，没有关联发起时的文档操作身份。
+- [FileViewModel.cs](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L404) 的 `Save` 只给保存操作加锁。`SaveCore` 在 429 行捕获 `path`，430 行等待 `FlushContentAsync`，之后从全局 `EditorViewModel.Markdown` 取内容并立即写入；路径复核在写入之后。`SaveAsCore` 在 475 行也存在等待后读取活动文档的问题。
+- [TabsViewModel.cs](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/ViewModels/TabsViewModel.cs#L160) 的 `SwitchTo` 不使用该锁，`switching` 仅抑制属性同步，没有阻止其他切换进入；其等待后也不再检查目标标签是否还存在。
+- [FileViewModel.cs](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L248) 的 `LoadFile` 在读盘及备份对话框之后直接更新共享状态，没有关联发起时的文档操作身份。
 
 **触发推演**：A 保存进入刷新等待，期间切到 B；等待结束后读取 B 的正文，却仍以 A 的路径写盘。写完才发现路径改变并返回失败，不能撤销已经发生的覆盖。连续打开文件时，较慢的旧读取也可能覆盖较新的活动文档状态。
 
@@ -55,7 +55,7 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 ### R02 — 新建标签共用了旧文档的撤销历史
 
-**依据（代码可确认）**：[TabsViewModel.SnapshotActive](../Dev/Typedown.Core/ViewModels/TabsViewModel.cs#L104) 将 `editor.History` 的引用放进旧标签；`BeginNewTab` 只新建并激活标签，没有把 `EditorViewModel.History` 切换到新标签的历史。随后 [LoadFile 第 298 行](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L298)或 `NewFileFun` 调用当前 `History.InitHistory`；[InitHistory](../Dev/Typedown.Core/Models/RuntimeModels/ContentHistory.cs#L211)先清空原对象。虽然 [DocumentTab](../Dev/Typedown.Core/Models/RuntimeModels/DocumentTab.cs)自己创建了历史，但该打开路径没有使用它。
+**依据（代码可确认）**：[TabsViewModel.SnapshotActive](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/ViewModels/TabsViewModel.cs#L104) 将 `editor.History` 的引用放进旧标签；`BeginNewTab` 只新建并激活标签，没有把 `EditorViewModel.History` 切换到新标签的历史。随后 [LoadFile 第 298 行](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L298)或 `NewFileFun` 调用当前 `History.InitHistory`；[InitHistory](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Models/RuntimeModels/ContentHistory.cs#L211)先清空原对象。虽然 [DocumentTab](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Models/RuntimeModels/DocumentTab.cs)自己创建了历史，但该打开路径没有使用它。
 
 **影响**：A 编辑后新开 B，A 保存的历史引用实际被初始化为 B；切回 A 再编辑、撤销，可能丢掉 A 的历史，甚至回到 B 的历史内容。且 `BeginNewTab` 路径未经过 `SwitchTo` 新增的刷新步骤，旧文档节流中的编辑也可能未纳入快照。
 
@@ -67,9 +67,9 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 **依据（代码可确认）**：
 
-- [FlushContentAsync](../Dev/Typedown.Core/ViewModels/EditorViewModel.cs#L491)等待响应或 500 ms 超时，但不返回哪一种完成，也不检查 `PostMessage` 的发送结果。
-- [前端响应](../Dev/Typedown.Editor/src/components/Editor/index.tsx#L130)携带 `text`，宿主 `OnContentFlushed` 只取 token、完成等待，既不校验文档/loadId，也不消费正文。当前正确性依赖先到达的 `MarkdownChange` 和当前加载状态。
-- [MainWindow.OnClosing](../Dev/Typedown/Windows/MainWindow.cs#L257)先调用 `AutoSaveFile`，后者先比较宿主哈希才决定是否进入保存/刷新；[AskToSaveAll](../Dev/Typedown.Core/ViewModels/TabsViewModel.cs#L249)也是先依据宿主 `Saved` 判断。前端的大文档报告存在 [250 ms 节流窗口](../Dev/Typedown.Editor/src/components/Muya/lib/index.js#L121)。
+- [FlushContentAsync](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/ViewModels/EditorViewModel.cs#L491)等待响应或 500 ms 超时，但不返回哪一种完成，也不检查 `PostMessage` 的发送结果。
+- [前端响应](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Editor/src/components/Editor/index.tsx#L130)携带 `text`，宿主 `OnContentFlushed` 只取 token、完成等待，既不校验文档/loadId，也不消费正文。当前正确性依赖先到达的 `MarkdownChange` 和当前加载状态。
+- [MainWindow.OnClosing](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown/Windows/MainWindow.cs#L257)先调用 `AutoSaveFile`，后者先比较宿主哈希才决定是否进入保存/刷新；[AskToSaveAll](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/ViewModels/TabsViewModel.cs#L249)也是先依据宿主 `Saved` 判断。前端的大文档报告存在 [250 ms 节流窗口](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Editor/src/components/Muya/lib/index.js#L121)。
 
 **触发推演**：宿主仍认为文件已保存时，用户在尚未报告的时间窗内再次编辑并关闭，关闭路径可能跳过刷新和提示。页面繁忙导致刷新超时时，也会继续写旧内容并可能标记成功。
 
@@ -79,7 +79,7 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 ### R04 — 备份设计尚未覆盖多标签文档
 
-**依据（代码可确认）**：[FileViewModel 第 119–167 行](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L119)的定时保存/备份只访问当前 ViewModel；[AutoBackup.GetBackupFilePath](../Dev/Typedown.Core/Services/AutoBackup.cs#L11)把 null 路径统一转换为空字符串。`AutoBackupFile` 在正文为空或全空白时删除备份，没有把“用户清空了文件”视为可恢复修订。
+**依据（代码可确认）**：[FileViewModel 第 119–167 行](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L119)的定时保存/备份只访问当前 ViewModel；[AutoBackup.GetBackupFilePath](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Services/AutoBackup.cs#L11)把 null 路径统一转换为空字符串。`AutoBackupFile` 在正文为空或全空白时删除备份，没有把“用户清空了文件”视为可恢复修订。
 
 **影响**：切走的脏标签可能长期不再备份；多个未命名文档映射到同一备份文件。清空正文的有效编辑无法恢复。未变动的脏正文又可能每五秒重复写盘和强制刷新。
 
@@ -89,13 +89,13 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 ### R05 — 原子写入的回退破坏了安全保证
 
-**依据（代码可确认）**：[SafeFile.WriteAllBytesAtomicAsync](../Dev/Typedown.Core/Utilities/SafeFile.cs#L35)主路径写临时文件并替换；替换抛出 `IOException`、`UnauthorizedAccessException` 等异常时，执行 `File.Copy(tempPath, path, overwrite: true)`。覆盖复制不是一次原子提交，异常类别也不等于“文件系统不支持原子替换”。`finally` 随后尝试删除临时文件。
+**依据（代码可确认）**：[SafeFile.WriteAllBytesAtomicAsync](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Utilities/SafeFile.cs#L35)主路径写临时文件并替换；替换抛出 `IOException`、`UnauthorizedAccessException` 等异常时，执行 `File.Copy(tempPath, path, overwrite: true)`。覆盖复制不是一次原子提交，异常类别也不等于“文件系统不支持原子替换”。`finally` 随后尝试删除临时文件。
 
 **影响**：复制过程中发生中断或错误时，目标可能只剩部分内容；完整临时副本又可能被清理。备份同样调用此工具，因此两个保护层共有这一失败模式。
 
 **建议**：替换失败时优先保持原文件并返回明确错误；对短暂共享冲突作有界重试。确实不支持原子替换的存储应采用单独设计且可恢复的协议，不能静默降级。保留失败时的完整临时内容供恢复，并制定过期清理规则。验证替换后的属性、权限和同步盘行为，不把“Hidden/Temporary”注释等同于所有同步软件都一定忽略。
 
-**测试缺口**：[SafeFileCheck](../Tools/SafeFileCheck/Program.cs)只覆盖成功写和临时文件名过长导致的早期失败，不能证明提交阶段失败仍安全。
+**测试缺口**：[SafeFileCheck](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Tools/SafeFileCheck/Program.cs)只覆盖成功写和临时文件名过长导致的早期失败，不能证明提交阶段失败仍安全。
 
 **验收**：对临时写、flush、替换、回退及清理分别注入异常/中断；在 Windows 本地盘及实际使用的网络/同步目录验证。结果应是旧文件完整或新文件完整，不能接受截断内容。
 
@@ -103,8 +103,8 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 **依据（代码可确认）**：
 
-- [ScheduleReloadFromDisk](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L890)在自身写入后一秒直接丢弃事件，没有到期复查。
-- [HandleExternalFileChange 第 933–947 行](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L933)等待读取后先写全局 `FileFormat`，再检查当前路径是否仍匹配。
+- [ScheduleReloadFromDisk](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L890)在自身写入后一秒直接丢弃事件，没有到期复查。
+- [HandleExternalFileChange 第 933–947 行](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L933)等待读取后先写全局 `FileFormat`，再检查当前路径是否仍匹配。
 - `reloadDialogOpened` 仅覆盖对话框阶段，读取阶段可以重入；文件监控未处理 `Error` 后的全量校验。
 
 **建议**：事件只表示“需要复查”，忽略期内置 dirty 标记，到期按磁盘版本/内容重新核对。一次只运行一个重载读取，将 `{text, format, documentId}` 保存在局部快照，身份复核后再一起提交。监控溢出或失效时触发重新扫描；后台标签也记录待复查状态。
@@ -113,7 +113,7 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 ### R07 — 文本解码不是无损的
 
-**依据（代码可确认）**：[TextFileFormat.ReadAsync/DetectEncoding](../Dev/Typedown.Core/Utilities/TextFileFormat.cs#L33)对没有 BOM 的文件使用默认 UTF-8 解码，没有启用非法字节异常或记录解码损失。当前文件树已经支持普通文本，GBK 等内容可能出现替代字符，再保存即覆盖原字节。
+**依据（代码可确认）**：[TextFileFormat.ReadAsync/DetectEncoding](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Utilities/TextFileFormat.cs#L33)对没有 BOM 的文件使用默认 UTF-8 解码，没有启用非法字节异常或记录解码损失。当前文件树已经支持普通文本，GBK 等内容可能出现替代字符，再保存即覆盖原字节。
 
 **建议**：先严格校验 UTF-8；无法无损解码时阻止自动覆盖，提供明确编码选择或只读查看。不要依赖猜测编码后无提示自动保存。保留原始字节或恢复副本，记录转换动作。
 
@@ -123,9 +123,9 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 **依据（代码可确认）**：
 
-1. [AccessHistory 第 133 行](../Dev/Typedown.Core/Services/AccessHistory.cs#L133)裁剪文件夹列表时用了 `FileRecentlyOpened.Count - 1`。没有文件历史、打开第 11 个不同文件夹时会尝试 `RemoveAt(-1)`；两种列表长度不同时也可能删除错误位置。
-2. [RecordFileHistory](../Dev/Typedown.Core/Services/AccessHistory.cs#L25)每次新增数据库行，保存成功也会调用它；模型以递增 Id 为主键，没有按路径去重。`Take(10)` 发生在内存去重之前，同一文件的多条近期记录会挤掉其他文件。
-3. [初始化](../Dev/Typedown.Core/Services/AccessHistory.cs#L145)仅在成功时完成 `initializedTask`；数据库读取/迁移失败后，`EnsureInitialized` 的等待不会收到失败结果。
+1. [AccessHistory 第 133 行](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Services/AccessHistory.cs#L133)裁剪文件夹列表时用了 `FileRecentlyOpened.Count - 1`。没有文件历史、打开第 11 个不同文件夹时会尝试 `RemoveAt(-1)`；两种列表长度不同时也可能删除错误位置。
+2. [RecordFileHistory](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Services/AccessHistory.cs#L25)每次新增数据库行，保存成功也会调用它；模型以递增 Id 为主键，没有按路径去重。`Take(10)` 发生在内存去重之前，同一文件的多条近期记录会挤掉其他文件。
+3. [初始化](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Services/AccessHistory.cs#L145)仅在成功时完成 `initializedTask`；数据库读取/迁移失败后，`EnsureInitialized` 的等待不会收到失败结果。
 
 **建议**：立即修正列表索引；将“最近访问”设计为规范化路径唯一记录并更新时间，或为事件历史单独保留有期限的表。不必每次自动保存都更新“最近打开”。初始化要传递错误并允许重试，异步后台任务必须有异常观测。
 
@@ -135,10 +135,10 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 **依据（代码路径可确认；卡顿程度待测）**：
 
-- [SafeFile 第 47–48 行](../Dev/Typedown.Core/Utilities/SafeFile.cs#L47)异步写后同步 `Flush(true)`，后续还有同步替换/复制；没有显式把整个持久化阶段移出调用方 UI 上下文。
-- [TextFileFormat](../Dev/Typedown.Core/Utilities/TextFileFormat.cs#L33)读盘后全量解码、扫描换行；保存前构造完整文本/字节副本。
-- [CursorMemory.Flush](../Dev/Typedown.Core/Services/CursorMemory.cs#L93)由 UI 定时器调用，同步序列化并写文件，写前就清 dirty，失败不会主动重试；[SessionMemory.Save](../Dev/Typedown.Core/Services/SessionMemory.cs#L46)也直接同步覆盖 JSON。
-- [ContentHistory](../Dev/Typedown.Core/Models/RuntimeModels/ContentHistory.cs#L17)的 32M 字符上限是每个历史对象，不是窗口总预算，也不包含 pending 与其他正文副本。隔离历史对象后，多个大标签会放大总内存占用。
+- [SafeFile 第 47–48 行](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Utilities/SafeFile.cs#L47)异步写后同步 `Flush(true)`，后续还有同步替换/复制；没有显式把整个持久化阶段移出调用方 UI 上下文。
+- [TextFileFormat](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Utilities/TextFileFormat.cs#L33)读盘后全量解码、扫描换行；保存前构造完整文本/字节副本。
+- [CursorMemory.Flush](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Services/CursorMemory.cs#L93)由 UI 定时器调用，同步序列化并写文件，写前就清 dirty，失败不会主动重试；[SessionMemory.Save](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Services/SessionMemory.cs#L46)也直接同步覆盖 JSON。
+- [ContentHistory](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Models/RuntimeModels/ContentHistory.cs#L17)的 32M 字符上限是每个历史对象，不是窗口总预算，也不包含 pending 与其他正文副本。隔离历史对象后，多个大标签会放大总内存占用。
 
 **建议**：文档状态快照在 UI 线程捕获，编码、刷新和持久化进入受控后台队列；只将完成结果送回 UI。元数据使用可恢复写入，成功后按修订清 dirty。设置窗口级历史总预算、单文档额度和回收规则，同时保留最基本撤销能力。
 
@@ -146,7 +146,7 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 ### R10 — 目录树需要限制提前加载与并发
 
-**依据（代码可确认）**：[ExplorerItem.OnIsExpandedChanged](../Dev/Typedown.Core/Models/RuntimeModels/ExplorerItem.cs#L108)把子节点全部设为 `IsWatching`；[CreateChild](../Dev/Typedown.Core/Models/RuntimeModels/ExplorerItem.cs#L247)也继承父节点展开状态。于是展开一个有大量子文件夹的目录，会对尚未展开的子目录同时执行 `Task.Run` 枚举并建立监控。过期版本检查阻止旧结果提交，但没有停止已经运行的 I/O。
+**依据（代码可确认）**：[ExplorerItem.OnIsExpandedChanged](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Models/RuntimeModels/ExplorerItem.cs#L108)把子节点全部设为 `IsWatching`；[CreateChild](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Models/RuntimeModels/ExplorerItem.cs#L247)也继承父节点展开状态。于是展开一个有大量子文件夹的目录，会对尚未展开的子目录同时执行 `Task.Run` 枚举并建立监控。过期版本检查阻止旧结果提交，但没有停止已经运行的 I/O。
 
 **建议**：以“展开时加载”为默认，只为折叠节点保留是否有子项的轻量信息；必要的预取使用有界队列、取消令牌和预算。监控采用共享或按需策略，UI 集合分批提交，避免每个后台任务完成都触发大量布局。
 
@@ -154,20 +154,20 @@ P1：优先在下一次面向用户的测试版本前修复和验证；P2：随�
 
 ### R11 — 继续优化全文工作前，先固定行为和性能基线
 
-**依据（代码可确认）**：[Muya.dispatchChangeContentChange](../Dev/Typedown.Editor/src/components/Muya/lib/index.js#L150)仍获得全文 Markdown/光标、字数、大纲；[transport.ts](../Dev/Typedown.Editor/src/services/transport.ts#L42)先全文 JSON 序列化再扫描前后缀做差分；宿主解析完整状态并计算正文哈希。差分减少传输字节，不等于这些 CPU/分配开销也变为增量。当前 `content-visibility` 只减少部分布局，全文模型和 DOM 仍存在。
+**依据（代码可确认）**：[Muya.dispatchChangeContentChange](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Editor/src/components/Muya/lib/index.js#L150)仍获得全文 Markdown/光标、字数、大纲；[transport.ts](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Editor/src/services/transport.ts#L42)先全文 JSON 序列化再扫描前后缀做差分；宿主解析完整状态并计算正文哈希。差分减少传输字节，不等于这些 CPU/分配开销也变为增量。当前 `content-visibility` 只减少部分布局，全文模型和 DOM 仍存在。
 
 **建议**：
 
 1. 测清全文导出、统计、大纲、JSON、宿主哈希/历史各阶段 CPU 和分配，再优先缓存未变化结果、按块修订增量维护统计与大纲。
 2. 文档同步和 UI 辅助状态分开频率，但“保存/关闭/切换”必须受 R01–R03 的一致性协议约束，不能仅靠加大延迟优化。
 3. 只有打开/切换仍达不到产品目标时，再评估分块渲染或视口虚拟化；在实验分支验证 IME、查找、表格、光标、大纲、打印/导出，避免立即更换内核或复活已知有状态泄漏的多实例缓存。
-4. [webpack 配置](../Dev/Typedown.Editor/config-overrides.js)强制单 chunk；图表/导出等功能的懒加载可作为后续实验，但必须证明 WebView2 本地资源加载和离线使用仍可靠。
+4. [webpack 配置](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Editor/config-overrides.js)强制单 chunk；图表/导出等功能的懒加载可作为后续实验，但必须证明 WebView2 本地资源加载和离线使用仍可靠。
 
 **验收**：固定机器、浏览器、语料和电源模式；覆盖 1万/10万/30万/100万字符及高密度表格/代码/公式；报告打开、切换、按键 p50/p95/p99、长任务、消息数/字节、托管堆/JS 堆。单独测浏览器桩和真实 Windows 宿主，不能把仓库历史基准数值当成本次结果。
 
 ### R12 — 消息协议需要错误收敛与生命周期管理
 
-**依据（代码可确认）**：[remoteFunction](../Dev/Typedown.Editor/src/services/transport.ts#L28)仅在收到响应时删除监听器，没有超时、取消或发送失败清理；宿主 [Transport.EmitWebViewMessage](../Dev/Typedown.Core/Services/Transport.cs#L28)的 JSON 解析与差分处理在 invoke 分支异常捕获之外，直接使用字典、Substring 范围和 `JToken.Parse`。差分没有基线版本或请求全量重发的路径。
+**依据（代码可确认）**：[remoteFunction](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Editor/src/services/transport.ts#L28)仅在收到响应时删除监听器，没有超时、取消或发送失败清理；宿主 [Transport.EmitWebViewMessage](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/Dev/Typedown.Core/Services/Transport.cs#L28)的 JSON 解析与差分处理在 invoke 分支异常捕获之外，直接使用字典、Substring 范围和 `JToken.Parse`。差分没有基线版本或请求全量重发的路径。
 
 **影响**：页面重载/宿主未回包时 Promise 和监听器滞留；异常载荷或基线失步不能局部恢复，`async void` 异常可能进入应用级异常处理。这里描述容错缺口，不据此认定存在可利用安全漏洞。
 
@@ -187,7 +187,7 @@ CI=true npm test -- --watchAll=false --runInBand
 
 这些测试覆盖 transport/scrollbar，不能证明宿主保存、标签、编码、崩溃恢复正确。本环境 PATH 中无 `dotnet`，没有执行 C# 检查器、Windows 构建或桌面 UI 测试；本轮也没有重建前端或运行性能基准。
 
-当前 CI 已有翻译检查、前端测试/构建以及 Windows x64/ARM64 打包。检查 [.github/workflows/build.yml](../.github/workflows/build.yml)后，未发现运行 `Tools/SafeFileCheck`、`Tools/WatcherSaveCheck`、`Tools/EditorBench` 或 C# 测试的步骤。
+当前 CI 已有翻译检查、前端测试/构建以及 Windows x64/ARM64 打包。检查 [.github/workflows/build.yml](https://github.com/flintt/Typedown/blob/7591897f2d19d720f004faa9d9739ed591bd6627/.github/workflows/build.yml)后，未发现运行 `Tools/SafeFileCheck`、`Tools/WatcherSaveCheck`、`Tools/EditorBench` 或 C# 测试的步骤。
 
 建议的测试层次：
 
@@ -237,7 +237,7 @@ CI=true npm test -- --watchAll=false --runInBand
 
 ### F01 · P1 — 先让调用方使用刷新结果
 
-**位置**：[EditorViewModel.cs:496](../Dev/Typedown.Core/ViewModels/EditorViewModel.cs#L496)、[TabsViewModel.cs:254](../Dev/Typedown.Core/ViewModels/TabsViewModel.cs#L254)、[FileViewModel.cs:452](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L452)。
+**位置**：[EditorViewModel.cs:496](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/ViewModels/EditorViewModel.cs#L496)、[TabsViewModel.cs:254](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/ViewModels/TabsViewModel.cs#L254)、[FileViewModel.cs:452](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L452)。
 
 目前 `FlushContentAsync` 确实返回超时与否，但 `SaveCore`、`SaveAsCore`、`SwitchTo`、`AskToSaveAll` 和分享流程全部只执行 `await`，没有使用返回值。响应超过 500 ms 时，窗口关闭仍会拿旧的 `Saved` 判断，保存仍会写已知旧缓冲。`MarkdownEditor == null` 或 `!FileLoaded` 又返回 true，将“没有获得有效编辑器快照”与成功混为一谈；token 响应仍未校验文档/loadId。
 
@@ -247,7 +247,7 @@ CI=true npm test -- --watchAll=false --runInBand
 
 ### F02 · P1 — 新历史对象必须有对应的失败回滚
 
-**位置**：[TabsViewModel.cs:126–147](../Dev/Typedown.Core/ViewModels/TabsViewModel.cs#L126)。
+**位置**：[TabsViewModel.cs:126–147](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/ViewModels/TabsViewModel.cs#L126)。
 
 本轮将 `EditorViewModel.History` 切换到新标签，正常流程正确。但 `AbortNewTab` 仍只恢复 `ActiveTab`，没有恢复编辑器历史。它的“加载失败前未触碰编辑器”注释已不成立。
 
@@ -259,7 +259,7 @@ CI=true npm test -- --watchAll=false --runInBand
 
 ### F03 · P1 — 后台备份循环没有在普通自动保存成功时执行
 
-**位置**：[FileViewModel.cs:119–189](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L119)。
+**位置**：[FileViewModel.cs:119–189](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L119)。
 
 后台标签循环放在 `AutoBackupFile` 内，但定时器在启用自动保存时，只有活动文档 `AutoSaveFile()` 返回 false 才调用它。活动文档有路径且没有变化时，该方法直接返回 true；正常保存成功也返回 true。
 
@@ -271,7 +271,7 @@ CI=true npm test -- --watchAll=false --runInBand
 
 ### F04 · P1 — BackupHash 应标记已落盘快照，并在删除时失效
 
-**位置**：[FileViewModel.cs:179–185](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L179)、[保存后删除备份:475–477](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L475)、[DocumentTab.cs](../Dev/Typedown.Core/Models/RuntimeModels/DocumentTab.cs#L38)。
+**位置**：[FileViewModel.cs:179–185](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L179)、[保存后删除备份:475–477](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L475)、[DocumentTab.cs](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/Models/RuntimeModels/DocumentTab.cs#L38)。
 
 存在三个独立问题：
 
@@ -285,7 +285,7 @@ CI=true npm test -- --watchAll=false --runInBand
 
 ### F05 · P1 — 有损解码保护不应被普通 Ctrl+S 绕过
 
-**位置**：[FileViewModel.cs:412–420](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L412)、[TextFileFormat.cs:42–78](../Dev/Typedown.Core/Utilities/TextFileFormat.cs#L42)。
+**位置**：[FileViewModel.cs:412–420](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L412)、[TextFileFormat.cs:42–78](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/Utilities/TextFileFormat.cs#L42)。
 
 `LossyDecode` 的字节往返检测比仅检查 U+FFFD 更可靠，自动保存拦截值得保留。但 `if (!alert && LossyDecode)` 只限制自动保存。`alert` 的语义是是否显示错误，**不是用户确认过有损编码转换**。普通 Ctrl+S 或关闭提示中的“保存”仍可将替代字符覆盖原始字节，且没有针对编码损失的提示。
 
@@ -297,7 +297,7 @@ CI=true npm test -- --watchAll=false --runInBand
 
 ### F06 · P1 — 有界重试不是原子回退策略
 
-**位置**：[SafeFile.cs:64–95](../Dev/Typedown.Core/Utilities/SafeFile.cs#L64)。
+**位置**：[SafeFile.cs:64–95](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/Utilities/SafeFile.cs#L64)。
 
 新增重试可以改善短暂共享冲突，且使用 `Task.Delay` 没有忙等。但最终仍执行 `File.Copy(overwrite: true)`，随后在 finally 删除临时文件。重试降低进入危险路径的概率，没有改变进入后的完整性风险。
 
@@ -307,7 +307,7 @@ CI=true npm test -- --watchAll=false --runInBand
 
 ### F07 · P1 — 路径复核补丁要继续升级到文档身份
 
-**位置**：[SaveCore/SaveAsCore](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L452)、[LoadFile](../Dev/Typedown.Core/ViewModels/FileViewModel.cs#L271)。
+**位置**：[SaveCore/SaveAsCore](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L452)、[LoadFile](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/ViewModels/FileViewModel.cs#L271)。
 
 新增路径复核已堵住“保存 A 等待后直接切到路径不同的 B”这一条路径，值得保留。但两个未命名标签的 `FilePath` 都是 null，另存为等待期间切到另一个未命名标签仍通过检查。同一路径关闭重开也不能用路径区分会话。`LoadFile` 的读盘和备份等待没有相应操作身份校验，现有 `switching` 标志仍不是异步操作互斥。
 
@@ -317,7 +317,7 @@ CI=true npm test -- --watchAll=false --runInBand
 
 ### F08 · P2 — 限并发之后还要跳过排队期间过期的枚举
 
-**位置**：[ExplorerItem.cs:56](../Dev/Typedown.Core/Models/RuntimeModels/ExplorerItem.cs#L56)、[153–166](../Dev/Typedown.Core/Models/RuntimeModels/ExplorerItem.cs#L153)。
+**位置**：[ExplorerItem.cs:56](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/Models/RuntimeModels/ExplorerItem.cs#L56)、[153–166](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/Models/RuntimeModels/ExplorerItem.cs#L153)。
 
 SemaphoreSlim 确实约束了正在枚举的数量，但每个请求先排队，取得许可后不复核 disposed/version，仍对已切走的目录执行完整扫描，最后才丢弃结果。大量旧请求可阻塞用户新选的目录。`Math.Max(2, ProcessorCount)` 将 I/O 并发绑到 CPU 核数，在高核机器或同一慢网络共享上未必合适；它也没有限制等待请求数和长期监控句柄数。
 
@@ -327,7 +327,7 @@ SemaphoreSlim 确实约束了正在枚举的数量，但每个请求先排队，
 
 ### F09 · P2 — 查找后更新不等于数据库级 upsert
 
-**位置**：[AccessHistory.cs:25–38](../Dev/Typedown.Core/Services/AccessHistory.cs#L25)、[91–102](../Dev/Typedown.Core/Services/AccessHistory.cs#L91)、[AppDbContext.cs](../Dev/Typedown.Core/Services/AppDbContext.cs)。
+**位置**：[AccessHistory.cs:25–38](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/Services/AccessHistory.cs#L25)、[91–102](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/Services/AccessHistory.cs#L91)、[AppDbContext.cs](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Core/Services/AppDbContext.cs)。
 
 本轮索引修复和初始化 finally 可以独立视为已修复。按路径查询再更新也能减少单一顺序调用的新行数。但没有新增唯一约束/迁移：两个独立 DbContext 可以同时查不到后各自插入；大小写/分隔符不同的同一路径仍分开；旧版本留下的重复记录仍存在，`Take(10)` 后内存去重仍会让它们挤掉其他文档。新查询还需要评估大历史表上的路径索引。
 
@@ -339,7 +339,7 @@ SemaphoreSlim 确实约束了正在枚举的数量，但每个请求先排队，
 
 ### F10 · P2 — RPC 清理测试还需覆盖监听器和长任务生命周期
 
-**位置**：[transport.ts](../Dev/Typedown.Editor/src/services/transport.ts#L28)、[remote/common.ts](../Dev/Typedown.Editor/src/services/remote/common.ts#L5)、[transport.test.ts](../Dev/Typedown.Editor/src/services/transport.test.ts#L74)。
+**位置**：[transport.ts](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Editor/src/services/transport.ts#L28)、[remote/common.ts](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Editor/src/services/remote/common.ts#L5)、[transport.test.ts](https://github.com/flintt/Typedown/blob/d2be3d3aa323b5edcffa83649cf52037758c38d3/Dev/Typedown.Editor/src/services/transport.test.ts#L74)。
 
 常规请求在回复、超时、发送抛错时执行清理，新增测试覆盖了 Promise 的结果，这部分改善明确。但 export/print 设置 timeout=0，注释声称它们“总会回答，不能累积”，宿主失联或停止处理时并没有这种保证。请求还没有调用者取消或会话结束时批量结束的机制，宿主解析和差分恢复没有改动。
 
@@ -435,11 +435,11 @@ Windows CI 新增 `reliability` job。它在应用打包前运行上述测试并
 
 新增并从 README 链接以下维护文档：
 
-- [当前架构](architecture.md)；
-- [WebView 消息协议](editor-protocol.md)；
-- [本地化规范](localization.md)；
-- [打包与发布](../PACKAGING.md)；
-- [Windows 真机验证](windows-verification.md)。
+- [当前架构](../architecture.md)；
+- [WebView 消息协议](../editor-protocol.md)；
+- [本地化规范](../localization.md)；
+- [打包与发布](../../PACKAGING.md)；
+- [Windows 真机验证](../windows-verification.md)。
 
 ### 验证结果与边界
 
@@ -449,4 +449,4 @@ Windows CI 新增 `reliability` job。它在应用打包前运行上述测试并
 - 翻译：74/74 语言、471/471 键完整；
 - workflow YAML 可解析，差异检查无空白错误。
 
-Windows 编译使用临时检出和编译占位的 editor `index.html`，只证明 C#/XAML 工程集成正确，不等同于带完整前端 bundle 的可运行安装包或 UI 冒烟。发布前仍按 [Windows 真机验证](windows-verification.md) 使用真实构建产物执行打开、输入、保存、切换、恢复和安装升级检查。上文 F01–F07 的文档状态一致性问题不能因为本批基础设施测试通过而关闭。
+Windows 编译使用临时检出和编译占位的 editor `index.html`，只证明 C#/XAML 工程集成正确，不等同于带完整前端 bundle 的可运行安装包或 UI 冒烟。发布前仍按 [Windows 真机验证](../windows-verification.md) 使用真实构建产物执行打开、输入、保存、切换、恢复和安装升级检查。上文 F01–F07 的文档状态一致性问题不能因为本批基础设施测试通过而关闭。

@@ -35,7 +35,7 @@ Un PC puede añadir varios teléfonos y un teléfono puede añadir varios PC (ha
 ## Privacidad y seguridad
 
 - Los documentos se cifran en el PC con una clave generada al azar (AES-256-GCM) y pasan por el servidor de retransmisión de Typeleaf, que solo guarda el texto cifrado y no puede leerlo; no hace falta crear ninguna cuenta.
-- El servidor de retransmisión elimina el texto cifrado en cuanto todos los teléfonos lo tienen; lo que no se recoja se elimina al cabo de 3 a 15 días, según los límites.
+- El servidor de retransmisión elimina el contenido cifrado cuando todos los teléfonos vinculados confirman la recepción. Con la cuota gratuita, los documentos pendientes se conservan hasta 3 días.
 - Las claves, los tokens y los documentos se quedan en el PC y en el teléfono; los datos del teléfono quedan fuera de las copias de seguridad del sistema. La opción **App lock** (Bloqueo de la aplicación) de la aplicación del teléfono pide el bloqueo de pantalla del teléfono al abrirse y oculta su contenido en las aplicaciones recientes y en las capturas de pantalla.
 
 ## Quitar y volver a añadir

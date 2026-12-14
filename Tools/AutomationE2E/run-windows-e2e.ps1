@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Runs the automation end-to-end cases (docs/automation-api-analysis-plan.md, 10.6/10.7) in the logged-on desktop
+    Runs the automation end-to-end cases (docs/testing.md) in the logged-on desktop
     session. Not for SSH (session 0 cannot show the editor): start-interactive.ps1 runs this through a scheduled task.
 
     1. A fresh run id and data root %LOCALAPPDATA%\Typedown-AutomationTests\<runId>: the test host keeps everything

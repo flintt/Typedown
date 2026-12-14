@@ -4,7 +4,7 @@
 **更新日期**：2026-09-29
 
 
-本附录记录三轮审阅意见的处理。当前实施约束以 [automation-api-analysis-plan.md](automation-api-analysis-plan.md) 和 [automation-api-spec.md](automation-api-spec.md) 为准；本表用于保留取舍理由，不作为重复规格。
+本附录记录三轮审阅意见的处理。当前实施约束以 [automation-api-analysis-plan.md](automation-api-analysis-plan.md) 和 [automation-api-spec.md](../automation-api-spec.md) 为准；本表用于保留取舍理由，不作为重复规格。
 
 | 审阅意见 | 处理 | 结论与理由 |
 | --- | --- | --- |

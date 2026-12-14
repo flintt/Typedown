@@ -5,7 +5,7 @@
 **适用范围**：Windows Typedown 与 Typedown Uno
 **结论**：建议建设，但先交付 Windows 文档 MVP，服务两个已经存在的调用方：可靠性端到端测试，以及由人观察的 AI 辅助编辑。接口默认关闭，只允许当前系统用户连接。文档线先完成源文本映射稳定性、首次可视编辑语义基线、稳定身份、revision、可控竞态测试和最小读写接口；设置多写入者作为独立修复线并行推进，不阻塞文档 MVP。随后增加观察体验、MCP、设置接口、事件订阅与 Uno 对齐。
 
-相关文档：[v1 协议规格](automation-api-spec.md)、[审阅处理记录](automation-api-review-decisions.md)、[原始审阅](automation-api-review.md)、[当前架构](architecture.md)、[WebView 消息协议](editor-protocol.md)。
+相关文档：[v1 协议规格](../automation-api-spec.md)、[审阅处理记录](automation-api-review-decisions.md)、[原始审阅](automation-api-review.md)、[当前架构](../architecture.md)、[WebView 消息协议](../editor-protocol.md)。
 
 ## 1. 背景与需求
 
@@ -129,7 +129,7 @@ flowchart LR
 
 ## 5. 协议与一致性决策摘要
 
-完整消息结构、方法、错误码、scope 和资源限制见 [v1 协议规格](automation-api-spec.md)。实施计划依赖以下已经冻结的边界：
+完整消息结构、方法、错误码、scope 和资源限制见 [v1 协议规格](../automation-api-spec.md)。实施计划依赖以下已经冻结的边界：
 
 - 本机 IPC 使用 JSON-RPC 2.0 和 `Content-Length` framing；Windows 使用当前用户可访问的命名管道，Uno 使用权限为 `0600` 的 Unix Domain Socket。
 - `system.initialize` 协商 API 版本、能力、`requestedScopes`、持久的自报 `client.id` 和服务端 `clientSessionId`。自报 ID 只用于关联，不能作为授权凭据。
