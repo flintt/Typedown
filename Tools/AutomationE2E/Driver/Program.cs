@@ -207,6 +207,7 @@ internal static partial class Program
             await Case("PR50 own storage (WsgiDAV, stand-in phone): a document acknowledged and nothing more sent - opening Phone reading (File > Export, real clicks) cleans up its content, marker and ack on the server", PR50);
             await Case("PR51 own storage: a phone that finished pairing after Phone reading stopped watching - Send to phone from the status bar looks once, finds it and sends (no \"No phone added yet\"), the stand-in phone receives it", PR51);
             await Case("PR54 a phone removed in Phone reading's dialog and paired again at once by the QR code the same dialog shows (staging relay and own storage WsgiDAV, the stand-in with the same device id): the dialog says it is added by its name, the notice too, it is listed within seconds; it stays (reopened; own storage: its record is not removed again) and a document sent reaches it", PR54);
+            await Case("MC02 Send to phone through MCP and typedownctl (staging relay, two stand-in phones): the phones listed by name; a document sent by id to all, a file by path to one phone by name - the relay lists each to the phones it is for, the window names the client; switch off, not agreed, an unknown phone and a path that is not a document are refused and nothing is uploaded", MC02);
             await Case("PR55 Start over on the relay (staging): the inbox left behind has its phones removed - the old phone is answered 401 there, the new inbox is a fresh one on the same relay, the log says so", PR55);
             await Case("IN01 several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step", IN01);
             await Case("VI01 Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves", VI01);
@@ -4192,17 +4193,17 @@ internal static partial class Program
             process.StandardInput.AutoFlush = true;
         }
 
-        public async Task<JObject> Send(string method, object parameters)
+        public async Task<JObject> Send(string method, object parameters, int timeoutMs = 20000)
         {
             var request = new JObject { ["jsonrpc"] = "2.0", ["id"] = ++id, ["method"] = method, ["params"] = JToken.FromObject(parameters) };
             await process.StandardInput.WriteLineAsync(request.ToString(Formatting.None));
             var line = process.StandardOutput.ReadLineAsync();
-            if (await Task.WhenAny(line, Task.Delay(20000)) != line) throw new CaseFailed($"typedown-mcp did not answer {method}");
+            if (await Task.WhenAny(line, Task.Delay(timeoutMs)) != line) throw new CaseFailed($"typedown-mcp did not answer {method}");
             return JObject.Parse(await line ?? throw new CaseFailed("typedown-mcp closed its output: " + process.StandardError.ReadToEnd()));
         }
 
-        public async Task<JObject> Tool(string name, object arguments) =>
-            (JObject)(await Send("tools/call", new { name, arguments }))["result"]!;
+        public async Task<JObject> Tool(string name, object arguments, int timeoutMs = 20000) =>
+            (JObject)(await Send("tools/call", new { name, arguments }, timeoutMs))["result"]!;
 
         /// <summary>Closing its input is how an agent host stops it; it must then exit by itself.</summary>
         public bool CloseAndWait()
