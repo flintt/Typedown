@@ -180,7 +180,7 @@ internal static partial class Program
     /// The drag of SEL01 (and the edition's review-mode case): pressed at the start of P1, moved slowly down over the
     /// blocks, held still now and then, sampled at each; what went wrong added to <paramref name="failures"/>.
     /// </summary>
-    private static async Task DragSelectDown(Client c, string windowId, IntPtr window, string label, List<string> failures, List<string> notes)
+    private static async Task DragSelectDown(Client c, string windowId, IntPtr window, string label, List<string> failures, List<string> notes, string[]? stops = null)
     {
         async Task<JToken?> Eval(string script) => (await c.Call("test.editor.eval", new { windowId, script }))["result"];
         int screenW = GetSystemMetrics(0), screenH = GetSystemMetrics(1);
@@ -190,8 +190,9 @@ internal static partial class Program
         try
         {
                 // The points: the first paragraph's start, then blocks down the page (their middle, a little in).
-                var labels = new[] { "Paragraph P2:", "Paragraph P3:", "Paragraph P5:", "item L1", "nested L3", "task L4", "cell T1", "cell T3", "const C2", "Paragraph P6:", "Paragraph P7:" };
-                var pointsScript = "JSON.stringify((() => { const find = t => { const cm = document.querySelector('.CodeMirror'); const all = [...document.querySelectorAll(cm ? '.CodeMirror-line' : '#ag-editor-id p, #ag-editor-id li, #ag-editor-id td, #ag-editor-id pre code span, #ag-editor-id .ag-paragraph-content')].filter(e => e.textContent.includes(t) && e.getBoundingClientRect().height); const e = all.filter(e => !all.some(o => o !== e && e.contains(o)))[0]; if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.left + Math.min(60, r.width / 2)), y: Math.round(r.top + Math.min(r.height / 2, 11)), left: Math.round(r.left + 2) } }; return " + Newtonsoft.Json.JsonConvert.SerializeObject(new[] { "Paragraph P1:" }.Concat(labels)) + ".map(find) })())";
+                // (A stop "sel:<selector>": that element, near its start - a revision's deleted text, drawn before it.)
+            var labels = stops ?? new[] { "Paragraph P2:", "Paragraph P3:", "Paragraph P5:", "item L1", "nested L3", "task L4", "cell T1", "cell T3", "const C2", "Paragraph P6:", "Paragraph P7:" };
+                var pointsScript = "JSON.stringify((() => { const find = t => { if (t.startsWith('sel:')) { const e = document.querySelector(t.slice(4)); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.left + 6), y: Math.round(r.top + Math.min(r.height / 2, 11)), left: Math.round(r.left + 2) } } const cm = document.querySelector('.CodeMirror'); const all = [...document.querySelectorAll(cm ? '.CodeMirror-line' : '#ag-editor-id p, #ag-editor-id li, #ag-editor-id td, #ag-editor-id pre code span, #ag-editor-id .ag-paragraph-content')].filter(e => e.textContent.includes(t) && e.getBoundingClientRect().height); const e = all.filter(e => !all.some(o => o !== e && e.contains(o)))[0]; if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.left + Math.min(60, r.width / 2)), y: Math.round(r.top + Math.min(r.height / 2, 11)), left: Math.round(r.left + 2) } }; return " + Newtonsoft.Json.JsonConvert.SerializeObject(new[] { "Paragraph P1:" }.Concat(labels)) + ".map(find) })())";
                 var points = JArray.Parse((string?)await Eval(pointsScript) ?? "[]");
                 if (points.Any(p => p.Type != JTokenType.Object)) { failures.Add($"{label}: a block not on the page ({points})"); return; }
                 var screen = new List<(int X, int Y, int Cx, int Cy)>();
