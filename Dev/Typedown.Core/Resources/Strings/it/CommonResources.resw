@@ -166,7 +166,7 @@
     <comment>对话框/取消</comment>
   </data>
   <data name="CaseSensitive" xml:space="preserve">
-    <value>Sensibile alle maiuscole e minuscole</value>
+    <value>Maiuscole/minuscole</value>
     <comment>编辑/查找和替换/选项/区分大小写</comment>
   </data>
   <data name="Character" xml:space="preserve">
@@ -258,7 +258,7 @@
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Personalizza</value>
+    <value>Personalizzato</value>
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
@@ -278,7 +278,7 @@
     <comment>数据</comment>
   </data>
   <data name="DecreaseHeadingLevel" xml:space="preserve">
-    <value>Riduci livello di intestazione</value>
+    <value>Riduci livello titolo</value>
     <comment>段落/降低标题级别</comment>
   </data>
   <data name="Default" xml:space="preserve">
@@ -406,7 +406,7 @@
     <comment>格式</comment>
   </data>
   <data name="FormatCode" xml:space="preserve">
-    <value>Formato codice</value>
+    <value>Formatta codice</value>
     <comment>代码块/格式化代码</comment>
   </data>
   <data name="General" xml:space="preserve">
@@ -422,31 +422,31 @@
     <comment>段落/标题</comment>
   </data>
   <data name="Heading1" xml:space="preserve">
-    <value>Intestazione 1</value>
+    <value>Titolo 1</value>
     <comment>段落/一级标题</comment>
   </data>
   <data name="Heading2" xml:space="preserve">
-    <value>Intestazione 2</value>
+    <value>Titolo 2</value>
     <comment>段落/二级标题</comment>
   </data>
   <data name="Heading3" xml:space="preserve">
-    <value>Intestazione 3</value>
+    <value>Titolo 3</value>
     <comment>段落/三级标题</comment>
   </data>
   <data name="Heading4" xml:space="preserve">
-    <value>Intestazione 4</value>
+    <value>Titolo 4</value>
     <comment>段落/四级标题</comment>
   </data>
   <data name="Heading5" xml:space="preserve">
-    <value>Intestazione 5</value>
+    <value>Titolo 5</value>
     <comment>段落/五级标题</comment>
   </data>
   <data name="Heading6" xml:space="preserve">
-    <value>Intestazione 6</value>
+    <value>Titolo 6</value>
     <comment>段落/六级标题</comment>
   </data>
   <data name="Help" xml:space="preserve">
-    <value>Aiuto</value>
+    <value>Guida</value>
     <comment>应用程序帮助</comment>
   </data>
   <data name="Highlight" xml:space="preserve">
@@ -478,7 +478,7 @@
     <comment>文件/导入</comment>
   </data>
   <data name="IncreaseHeadingLevel" xml:space="preserve">
-    <value>Aumenta livello intestazione</value>
+    <value>Aumenta livello titolo</value>
     <comment>段落/提升标题级别</comment>
   </data>
   <data name="Inline" xml:space="preserve">
@@ -550,11 +550,11 @@
     <comment>应用主题/浅色</comment>
   </data>
   <data name="Line" xml:space="preserve">
-    <value>Linea</value>
+    <value>Riga</value>
     <comment>行(单数)</comment>
   </data>
   <data name="LineHeight" xml:space="preserve">
-    <value>Altezza linea</value>
+    <value>Interlinea</value>
     <comment>设置/行高</comment>
   </data>
   <data name="Lines" xml:space="preserve">
@@ -566,7 +566,7 @@
     <comment>段落/链接引用</comment>
   </data>
   <data name="LoadImageFail" xml:space="preserve">
-    <value>Caricamento immagine non riuscito</value>
+    <value>Impossibile aprire l'immagine</value>
     <comment>加载图片失败</comment>
   </data>
   <data name="Math" xml:space="preserve">
@@ -702,11 +702,11 @@
     <comment>文件/在新窗口中打开</comment>
   </data>
   <data name="OpenRecent" xml:space="preserve">
-    <value>Apri recente</value>
+    <value>Apri recenti</value>
     <comment>文件/打开最近</comment>
   </data>
   <data name="OpenSourceSoftware" xml:space="preserve">
-    <value>Software Open Source</value>
+    <value>Software open source</value>
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
@@ -714,7 +714,7 @@
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
-    <value>Schema</value>
+    <value>Struttura</value>
     <comment>侧栏/大纲</comment>
   </data>
   <data name="Paragraph" xml:space="preserve">
@@ -798,7 +798,7 @@
     <comment>图片另存为</comment>
   </data>
   <data name="Search" xml:space="preserve">
-    <value>Ricerca</value>
+    <value>Cerca</value>
     <comment>搜索</comment>
   </data>
   <data name="SelectAll" xml:space="preserve">
@@ -834,7 +834,7 @@
     <comment>状态栏</comment>
   </data>
   <data name="Stop" xml:space="preserve">
-    <value>Arresta</value>
+    <value>Interrompi</value>
     <comment>停止操作</comment>
   </data>
   <data name="Strikethrough" xml:space="preserve">
@@ -850,7 +850,7 @@
     <comment>段落/表格</comment>
   </data>
   <data name="TaskList" xml:space="preserve">
-    <value>Lista di attività</value>
+    <value>Elenco attività</value>
     <comment>段落/任务列表</comment>
   </data>
   <data name="Theme" xml:space="preserve">
@@ -862,7 +862,7 @@
     <comment>标题</comment>
   </data>
   <data name="Toc" xml:space="preserve">
-    <value>Indice</value>
+    <value>Sommario</value>
     <comment>内容目录</comment>
   </data>
   <data name="Total" xml:space="preserve">
@@ -878,7 +878,7 @@
     <comment>视图/打字机模式</comment>
   </data>
   <data name="Underline" xml:space="preserve">
-    <value>Sottolinea</value>
+    <value>Sottolineato</value>
     <comment>格式/下划线</comment>
   </data>
   <data name="Undo" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>Punti elenco</value>
+    <value>Elenco puntato</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -898,7 +898,7 @@
     <comment>上传图片</comment>
   </data>
   <data name="UseRegexp" xml:space="preserve">
-    <value>Corrispondenza espressione regolare</value>
+    <value>Espressione regolare</value>
     <comment>编辑/查找和替换/选项/正则匹配</comment>
   </data>
   <data name="UseSystemSetting" xml:space="preserve">
@@ -910,7 +910,7 @@
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
-    <value>Vedi</value>
+    <value>Visualizza</value>
     <comment>查看</comment>
   </data>
   <data name="Website" xml:space="preserve">
@@ -938,7 +938,7 @@
     <comment>词(复数)</comment>
   </data>
   <data name="YAMLFrontMatter" xml:space="preserve">
-    <value>Materia frontale YAML</value>
+    <value>YAML Front Matter</value>
     <comment>YAML Front Matter</comment>
   </data>
   <data name="Zoom" xml:space="preserve">
@@ -956,7 +956,7 @@
     <comment>视图/隐藏整项删除线和已勾选的任务（阅读和可视编辑都管）</comment>
   </data>
   <data name="Scratchpad" xml:space="preserve">
-    <value>Blocco appunti</value>
+    <value>Taccuino</value>
     <comment>视图/暂存区（独立小窗口，所有窗口和标签共用）；也是它的窗口标题</comment>
   </data>
   <data name="ScratchpadTopmost" xml:space="preserve">
@@ -968,7 +968,7 @@
     <comment>暂存区文本框空着时的提示</comment>
   </data>
   <data name="PutInScratchpad" xml:space="preserve">
-    <value>Metti nel blocco appunti</value>
+    <value>Metti nel taccuino</value>
     <comment>编辑器右键：把选中内容放到暂存区末尾</comment>
   </data>
   <data name="HideDoneRun" xml:space="preserve">
@@ -1080,7 +1080,7 @@
     <value>Paragrafi</value>
   </data>
   <data name="Stats.Headings" xml:space="preserve">
-    <value>Intestazioni</value>
+    <value>Titoli</value>
   </data>
   <data name="Stats.Images" xml:space="preserve">
     <value>Immagini</value>
@@ -1137,7 +1137,7 @@
     <value>Riapri con codifica</value>
   </data>
   <data name="StatusBarItem.CurrentHeading" xml:space="preserve">
-    <value>Intestazione corrente</value>
+    <value>Titolo corrente</value>
   </data>
   <data name="StatusBarItem.SaveState" xml:space="preserve">
     <value>Stato del salvataggio</value>
@@ -1485,5 +1485,25 @@
   </data>
   <data name="LinkRunsProgram.Content" xml:space="preserve">
     <value>È un programma o uno script e verrà eseguito.</value>
+  </data>
+  <data name="Marks" xml:space="preserve">
+    <value>Contrassegni</value>
+    <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
+  </data>
+  <data name="ToggleMark" xml:space="preserve">
+    <value>Aggiungi/rimuovi contrassegno</value>
+    <comment>编辑/标记/添加或取消光标所在块的标记</comment>
+  </data>
+  <data name="NextMark" xml:space="preserve">
+    <value>Contrassegno successivo</value>
+    <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
+  </data>
+  <data name="PreviousMark" xml:space="preserve">
+    <value>Contrassegno precedente</value>
+    <comment>编辑/标记/跳到上一个标记</comment>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>Cancella i contrassegni di questo documento</value>
+    <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
 </root>

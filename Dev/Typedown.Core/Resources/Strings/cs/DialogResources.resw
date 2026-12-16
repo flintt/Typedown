@@ -146,7 +146,7 @@
     <comment>恢复文件对话框/删除</comment>
   </data>
   <data name="Don'tSave" xml:space="preserve">
-    <value>Neukládejte</value>
+    <value>Neukládat</value>
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Zavřeno bez uložení; neuložené změny byly zahozeny.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Soubor {0} byl obnoven z ukládání, které nebylo dokončeno.</value>
   </data>
 </root>

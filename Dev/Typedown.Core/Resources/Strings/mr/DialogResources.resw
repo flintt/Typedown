@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AsKToSaveContent" xml:space="preserve">
-    <value>आपल्याकडे न वाचवलेले बदल आहेत</value>
+    <value>आपल्याकडे जतन न केलेले बदल आहेत</value>
     <comment>未保存对话框/您有未保存的更改</comment>
   </data>
   <data name="AsKToSaveTitle" xml:space="preserve">
@@ -146,11 +146,11 @@
     <comment>恢复文件对话框/删除</comment>
   </data>
   <data name="Don'tSave" xml:space="preserve">
-    <value>बचत करू नका</value>
+    <value>जतन करू नका</value>
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>चूक</value>
+    <value>त्रुटी</value>
     <comment>对话框/错误</comment>
   </data>
   <data name="ExportErrorTitle" xml:space="preserve">
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>जतन न करता बंद केले; जतन न केलेले बदल टाकून दिले.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>पूर्ण न झालेल्या जतनातून {0} पुनर्संचयित केले.</value>
   </data>
 </root>

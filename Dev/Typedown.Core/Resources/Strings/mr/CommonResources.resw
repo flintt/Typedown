@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Add" xml:space="preserve">
-    <value>मिळवणे</value>
+    <value>जोडा</value>
     <comment>添加</comment>
   </data>
   <data name="AlignCenter" xml:space="preserve">
@@ -138,7 +138,7 @@
     <comment>全部</comment>
   </data>
   <data name="Application" xml:space="preserve">
-    <value>अर्ज</value>
+    <value>ॲप्लिकेशन</value>
     <comment>应用程序</comment>
   </data>
   <data name="Auto" xml:space="preserve">
@@ -182,7 +182,7 @@
     <comment>图表</comment>
   </data>
   <data name="Clear" xml:space="preserve">
-    <value>पारदर्शी</value>
+    <value>साफ करा</value>
     <comment>清除</comment>
   </data>
   <data name="ClearFormat" xml:space="preserve">
@@ -222,7 +222,7 @@
     <comment>编辑/复制为 HTML 代码</comment>
   </data>
   <data name="CopyAsMarkdown" xml:space="preserve">
-    <value>मार्कडाउन म्हणून कॉपी करा</value>
+    <value>Markdown म्हणून कॉपी करा</value>
     <comment>编辑/复制为 Markdown</comment>
   </data>
   <data name="CopyAsPath" xml:space="preserve">
@@ -262,7 +262,7 @@
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
-    <value>Custom Shortcuts</value>
+    <value>सानुकूल शॉर्टकट</value>
     <comment>自定义快捷键</comment>
   </data>
   <data name="Cut" xml:space="preserve">
@@ -330,7 +330,7 @@
     <comment>启用</comment>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>चूक</value>
+    <value>त्रुटी</value>
     <comment>错误</comment>
   </data>
   <data name="Export" xml:space="preserve">
@@ -342,7 +342,7 @@
     <comment>文件/导出/导出设置</comment>
   </data>
   <data name="ExportToPDF" xml:space="preserve">
-    <value>पीडीएफ म्हणून निर्यात करा</value>
+    <value>PDF म्हणून निर्यात करा</value>
     <comment>文件/导出/导出为PDF</comment>
   </data>
   <data name="Feedback" xml:space="preserve">
@@ -398,7 +398,7 @@
     <comment>脚注</comment>
   </data>
   <data name="FootnoteNotFound" xml:space="preserve">
-    <value>तळटीप मार्कर सापडला नाही [^{ओळखकर्ता}]:</value>
+    <value>तळटीप मार्कर सापडला नाही [^{identifier}]:</value>
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
@@ -450,7 +450,7 @@
     <comment>应用程序帮助</comment>
   </data>
   <data name="Highlight" xml:space="preserve">
-    <value>ठळक मुद्दे</value>
+    <value>हायलाइट करा</value>
     <comment>格式/高亮</comment>
   </data>
   <data name="HorizontalLine" xml:space="preserve">
@@ -458,11 +458,11 @@
     <comment>水平分割线</comment>
   </data>
   <data name="Hyperlink" xml:space="preserve">
-    <value>Hyperlink</value>
+    <value>हायपरलिंक</value>
     <comment>格式/超链接</comment>
   </data>
   <data name="Image" xml:space="preserve">
-    <value>फोटो</value>
+    <value>प्रतिमा</value>
     <comment>格式/图像</comment>
   </data>
   <data name="ImageAlt" xml:space="preserve">
@@ -506,7 +506,7 @@
     <comment>输入数学公式...</comment>
   </data>
   <data name="InputYAMLFrontMatter" xml:space="preserve">
-    <value>इनपुट याएमएल फ्रंट मैटर...</value>
+    <value>YAML फ्रंट मॅटर इनपुट करा...</value>
     <comment>输入 YAML Front Matter...</comment>
   </data>
   <data name="InsertColumnLeft" xml:space="preserve">
@@ -570,7 +570,7 @@
     <comment>加载图片失败</comment>
   </data>
   <data name="Math" xml:space="preserve">
-    <value>गणित[ संपादन]</value>
+    <value>गणित</value>
     <comment>数学</comment>
   </data>
   <data name="MathBlock" xml:space="preserve">
@@ -586,7 +586,7 @@
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
-    <value>जलपरी</value>
+    <value>Mermaid</value>
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
@@ -690,7 +690,7 @@
     <comment>文件/打开文件位置</comment>
   </data>
   <data name="OpenFolder" xml:space="preserve">
-    <value>ओपन फोल्डर</value>
+    <value>फोल्डर उघडा</value>
     <comment>文件/打开文件夹</comment>
   </data>
   <data name="OpenImageLocation" xml:space="preserve">
@@ -710,7 +710,7 @@
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
-    <value>ऑर्डर केलेली यादी</value>
+    <value>क्रमांकित यादी</value>
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
@@ -758,7 +758,7 @@
     <comment>表格/删除行</comment>
   </data>
   <data name="Rename" xml:space="preserve">
-    <value>नाम बदला</value>
+    <value>नाव बदला</value>
     <comment>文件/重命名</comment>
   </data>
   <data name="Replace" xml:space="preserve">
@@ -766,7 +766,7 @@
     <comment>编辑/查找和替换/替换</comment>
   </data>
   <data name="ReplaceAll" xml:space="preserve">
-    <value>सर्वांची जागा घ्या</value>
+    <value>सर्व बदला</value>
     <comment>编辑/查找和替换/替换全部</comment>
   </data>
   <data name="ResizeTable" xml:space="preserve">
@@ -782,7 +782,7 @@
     <comment>插入表格/行数</comment>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>बचत करणे</value>
+    <value>जतन करा</value>
     <comment>文件/保存</comment>
   </data>
   <data name="SaveAs" xml:space="preserve">
@@ -794,7 +794,7 @@
     <comment>文件/已保存</comment>
   </data>
   <data name="SaveImageAs" xml:space="preserve">
-    <value>प्रतिमा वाचवा...</value>
+    <value>प्रतिमा म्हणून जतन करा...</value>
     <comment>图片另存为</comment>
   </data>
   <data name="Search" xml:space="preserve">
@@ -838,7 +838,7 @@
     <comment>停止操作</comment>
   </data>
   <data name="Strikethrough" xml:space="preserve">
-    <value>मारा</value>
+    <value>स्ट्राइकथ्रू</value>
     <comment>格式/删除线</comment>
   </data>
   <data name="Strong" xml:space="preserve">
@@ -878,7 +878,7 @@
     <comment>视图/打字机模式</comment>
   </data>
   <data name="Underline" xml:space="preserve">
-    <value>अधोरेखित करणे</value>
+    <value>अधोरेखित</value>
     <comment>格式/下划线</comment>
   </data>
   <data name="Undo" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>गोळ्या</value>
+    <value>बुलेट</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -906,7 +906,7 @@
     <comment>使用系统设置</comment>
   </data>
   <data name="VegaChart" xml:space="preserve">
-    <value>वेगा चार्ट</value>
+    <value>Vega चार्ट</value>
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
@@ -922,7 +922,7 @@
     <comment>编辑/查找和替换/选项/全字匹配</comment>
   </data>
   <data name="Window" xml:space="preserve">
-    <value>खिडकी</value>
+    <value>विंडो</value>
     <comment>窗口</comment>
   </data>
   <data name="Word" xml:space="preserve">
@@ -934,11 +934,11 @@
     <comment>字数</comment>
   </data>
   <data name="Words" xml:space="preserve">
-    <value>शब्द[ संपादन]</value>
+    <value>शब्द</value>
     <comment>词(复数)</comment>
   </data>
   <data name="YAMLFrontMatter" xml:space="preserve">
-    <value>याएमएल फ्रंट मामला</value>
+    <value>YAML फ्रंट मॅटर</value>
     <comment>YAML Front Matter</comment>
   </data>
   <data name="Zoom" xml:space="preserve">
@@ -1485,5 +1485,25 @@
   </data>
   <data name="LinkRunsProgram.Content" xml:space="preserve">
     <value>हा प्रोग्राम किंवा स्क्रिप्ट आहे आणि तो चालेल.</value>
+  </data>
+  <data name="Marks" xml:space="preserve">
+    <value>खुणा</value>
+    <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
+  </data>
+  <data name="ToggleMark" xml:space="preserve">
+    <value>खूण लावा/काढा</value>
+    <comment>编辑/标记/添加或取消光标所在块的标记</comment>
+  </data>
+  <data name="NextMark" xml:space="preserve">
+    <value>पुढील खूण</value>
+    <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
+  </data>
+  <data name="PreviousMark" xml:space="preserve">
+    <value>मागील खूण</value>
+    <comment>编辑/标记/跳到上一个标记</comment>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>या दस्तऐवजातील खुणा साफ करा</value>
+    <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
 </root>

@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { remote } from "services/remote";
 import transport from "services/transport";
 import './index.scss'
-import ExportHtml from "services/exportHtml";
+import ExportHtml, { readOnlyPage } from "services/exportHtml";
 import { errorText } from "services/errorText";
 import { htmlToMarkdown } from "services/importHtml";
 import { DEFAULT_TURNDOWN_CONFIG } from "components/Muya/lib/config";
@@ -20,8 +20,10 @@ import { applyHostBackground } from "services/theme";
 import { absoluteImageUrls, svgImagesAsPng } from "services/localPaths";
 import { diagramsToPictures } from "services/diagramPicture";
 import { markStartup, sendStartupMarks } from "services/startupMarks";
-import { markedMarkdown, markRendered } from "services/reviewExport";
-import { command as reviewCommand, revisionsForExport, connectReviewHost, installReviewActions, noteChangeMoved, noteChangeSource, refresh as refreshReview, reportNow as reportReview, ReviewPayload, setReview } from "services/reviewSession";
+import { markedForExport, markRendered } from "services/reviewExport";
+import { connectMarksHost, loadMarks, marksCommand, StoredMark, syncMarks } from "services/marks";
+import { command as reviewCommand, revisionsForExport, connectReviewHost, installReviewActions, noteChangeMoved, noteChangeSource, presentNow as presentReviewOriginal, refresh as refreshReview, registerOriginalPresenter, reportNow as reportReview, ReviewPayload, reviewLabels, setReview } from "services/reviewSession";
+import { showOriginal } from "services/reviewOriginal";
 
 /** The style element with this id, appended to the head on first use. */
 const styleElement = (id: string) => {
@@ -198,13 +200,21 @@ const Editor: React.FC = () => {
     // PNG on white (the export's light theme), for a format that cannot show SVG. A [TOC] line is an empty
     // div.table-of-contents, for the host to fill with that format's own table of contents (it was left out). With
     // mathAsTex each formula is its TeX (span.math-tex, span.math-tex-display) rather than KaTeX's drawing.
-    useEffect(() => transport.addListener<{ token: number, diagramsAsPictures?: boolean, mathAsTex?: boolean, revisions?: boolean }>('RenderXhtml', async ({ token, diagramsAsPictures, mathAsTex, revisions }) => {
-        flushRef.current?.()
+    // With a source: that text is rendered instead - a document that is not the one shown (several sent to the phone,
+    // when the page kept off screen for it cannot do it) - and the one shown is not touched: nothing flushed, no revisions.
+    useEffect(() => transport.addListener<{ token: number, diagramsAsPictures?: boolean, mathAsTex?: boolean, revisions?: boolean, source?: string }>('RenderXhtml', async ({ token, diagramsAsPictures, mathAsTex, revisions, source: given }) => {
+        const other = typeof given === 'string'
+        if (!other) flushRef.current?.()
         try {
             // Review mode's revisions, when the host keeps them (Word): marked in the text, turned into <ins> and <del>.
-            const marked = revisions ? revisionsForExport() : null
-            const source = markdownRef.current ?? ''
-            const html = await new ExportHtml(marked ? markedMarkdown(source, marked) : source, { ...optionsRef.current, diagramsAsPictures, mathAsTex }).renderHtml('<div class="table-of-contents"></div>')
+            const marked = revisions && !other ? revisionsForExport() : null
+            const source = other ? given! : (markdownRef.current ?? '')
+            // The text with the revisions marked in it, checked to read as the document does (markedForExport): a
+            // revision whose marks would undo a table or a block is left out, the text there as it is now.
+            const checked = marked ? markedForExport(source, marked, markdown => readOnlyPage(markdown, optionsRef.current)) : null
+            if (checked?.left) console.log(`word export: ${checked.left} of ${marked!.length} revisions left out - with their marks the page did not read as the document`)
+            const withMarks = checked?.text
+            const html = await new ExportHtml(withMarks ?? source, { ...optionsRef.current, diagramsAsPictures, mathAsTex }).renderHtml('<div class="table-of-contents"></div>')
             const body = new DOMParser().parseFromString(`<!DOCTYPE html><html><body>${html}</body></html>`, 'text/html').body
             if (diagramsAsPictures) {
                 // Local SVGs already visible in the editor are drawn into PNGs for a format that takes no SVG,
@@ -305,6 +315,8 @@ const Editor: React.FC = () => {
         }
         // Review mode: the text the host put in (a load, an undo, an edit) against the baseline.
         refreshReview()
+        // The marks follow an undo or an automation edit (a load brought its own, loadMarks).
+        syncMarks(markdownRef.current)
         const set = pendingSetRef.current
         if (set) {
             pendingSetRef.current = null
@@ -336,6 +348,7 @@ const Editor: React.FC = () => {
             resetUserIntent()
             flushFileLoaded()
             refreshReview()
+            syncMarks(markdown)
             return
         }
         // Host history text on its way into the editor: until it is there, a report (a late one about the text
@@ -346,6 +359,7 @@ const Editor: React.FC = () => {
         if (pendingEditRef.current) {
             markdownRef.current = markdown
             refreshReview()
+            syncMarks(markdown)
             return
         }
         if (markdownRef.current != markdown) {
@@ -355,6 +369,7 @@ const Editor: React.FC = () => {
             transport.postMessage('MarkdownChange', { text: markdown, loadId: loadIdRef.current, origin: takeChangeOrigin(), edit });
             noteChangeMoved(edit.moved)
             refreshReview()
+            syncMarks(markdown)
         }
     }, [flushFileLoaded])
 
@@ -430,7 +445,7 @@ const Editor: React.FC = () => {
 
     useEffect(() => {
         markStartup('settings asked')
-        remote.getSettings().then(({ markdown, basePath, cursor, scrollTop, scrollAnchor, loadId, review, ...opt }: any) => {
+        remote.getSettings().then(({ markdown, basePath, cursor, scrollTop, scrollAnchor, loadId, review, marks, documentPath, ...opt }: any) => {
             markStartup('settings received')
             const apply = () => {
                 setReview(review, true)
@@ -439,6 +454,7 @@ const Editor: React.FC = () => {
                 setScrollLoadId(loadId)
                 setOptions(opt)
                 OnFileLoaded();
+                loadMarks(marks, markdown ?? '', documentPath, loadId)
                 setContentFromHost(markdown, cursor ?? undefined, scrollTop, false, scrollAnchor ?? null)
             }
             // A long document (the start-up restoring a tab) is shown first as its first screen, in the theme's colours
@@ -570,7 +586,7 @@ const Editor: React.FC = () => {
     // load the host still wants can matter, and the host's stale-report rule already says which that is.
     // Review mode's state the host sent for a load not in yet (ReviewSet).
     const deferredReviewRef = useRef<{ loadId: number, review: ReviewPayload | null } | null>(null)
-    const pendingLoadRef = useRef<{ text: string, basePath: string, cursor?: any, scrollTop?: number | null, scrollAnchor?: ScrollAnchor | null, loadId?: number, hold?: number, review?: ReviewPayload | null } | null>(null)
+    const pendingLoadRef = useRef<{ text: string, basePath: string, path?: string | null, cursor?: any, scrollTop?: number | null, scrollAnchor?: ScrollAnchor | null, loadId?: number, hold?: number, review?: ReviewPayload | null, marks?: StoredMark[] | null } | null>(null)
 
     if (!holdRef.current) holdRef.current = new InputHold({
         // Keys that are not text are not kept: reading mode, and Vim's commands in source mode.
@@ -588,7 +604,7 @@ const Editor: React.FC = () => {
     // the host's answer, the newer load, came first. Taking the older one after it left the page reporting a load
     // the host had dropped, and nothing the page said was heard again (R04).
     const isStaleLoad = (loadId?: number) => typeof loadId === 'number' && typeof loadIdRef.current === 'number' && loadId < loadIdRef.current
-    useEffect(() => transport.addListener<{ text: string, basePath: string, path?: string | null, cursor?: any, scrollTop?: number | null, scrollAnchor?: ScrollAnchor | null, loadId?: number, hold?: number, review?: ReviewPayload | null }>('LoadFile', (load) => {
+    useEffect(() => transport.addListener<{ text: string, basePath: string, path?: string | null, cursor?: any, scrollTop?: number | null, scrollAnchor?: ScrollAnchor | null, loadId?: number, hold?: number, review?: ReviewPayload | null, marks?: StoredMark[] | null }>('LoadFile', (load) => {
         if (isStaleLoad(load.loadId)) return
         // The blocks folded in this document (services/blockFold), before it is drawn.
         setFoldDocument(load.path)
@@ -614,7 +630,7 @@ const Editor: React.FC = () => {
             const pending = pendingLoadRef.current
             pendingLoadRef.current = null
             if (!pending || isStaleLoad(pending.loadId)) return
-            const { text, basePath, cursor, scrollTop, scrollAnchor, loadId, hold, review } = pending
+            const { text, basePath, path, cursor, scrollTop, scrollAnchor, loadId, hold, review, marks } = pending
             // Review mode's state for the document coming (none: not in review), before its text is in; the host's newer
             // word for this load, if it came first (ReviewSet below).
             reportReview()
@@ -626,6 +642,7 @@ const Editor: React.FC = () => {
             appliedHoldRef.current = hold
             setScrollLoadId(loadId)
             OnFileLoaded();
+            loadMarks(marks, text ?? '', path, loadId)
             setContentFromHost(text, cursor ?? undefined, scrollTop, false, scrollAnchor ?? null)
         })
     }), [OnFileLoaded, setContentFromHost]);
@@ -694,6 +711,14 @@ const Editor: React.FC = () => {
         if (typeof loadId === 'number' && loadId !== loadIdRef.current) return
         setReview(review, false)
     }), []);
+    // Marks (services/marks.ts, the user's 54, 2026-12-03): toggle, next, previous, clear, from the host's keys and menus.
+    useEffect(() => transport.addListener<{ command: string }>('MarksCommand', ({ command }) => marksCommand(command)), []);
+    useEffect(() => connectMarksHost({
+        text: () => markdownRef.current ?? '',
+        flush: () => { flushRef.current?.({ ifPending: true }) },
+        loadId: () => loadIdRef.current,
+        caretLine: () => { const c = cursorRef.current; const line = c?.focus?.line ?? c?.anchor?.line; return typeof line === 'number' ? line : null },
+    }), []);
     useEffect(() => transport.addListener<{ command: string, source?: string | null }>('ReviewCommand', ({ command, source }) => reviewCommand(command, source)), []);
     useEffect(() => {
         installReviewActions()
@@ -716,6 +741,23 @@ const Editor: React.FC = () => {
             },
         })
     }, [setContentFromHost]);
+
+    // Review mode's original view (services/reviewOriginal.ts): the baseline over the editor, and the editor held
+    // read-only under it - what is pending of the typing sent first. Drawn again when the editor's mode changes (source
+    // mode shows the original's Markdown).
+    const [originalHeld, setOriginalHeld] = useState(false)
+    useEffect(() => registerOriginalPresenter(baseline => {
+        const held = baseline !== null
+        if (held) flushRef.current?.({ ifPending: true })
+        setOriginalHeld(held)
+        const o = optionsRef.current
+        void showOriginal(baseline, {
+            source: !!(o?.sourceCode || o?.plainTextShown),
+            banner: reviewLabels().original || 'Original: the text before the revisions (read-only)',
+            options: o ?? undefined,
+        })
+    }), []);
+    useEffect(() => { presentReviewOriginal(true) }, [options?.sourceCode, options?.plainTextShown]);
 
     useEffect(() => transport.addListener<{ open: number }>('SearchOpenChange', ({ open }) => {
         setSearchOpen(open)
@@ -745,6 +787,11 @@ const Editor: React.FC = () => {
         const timer = setTimeout(() => { modeHeldOverRef.current = true; setModeHeldOver(t => t + 1) }, 500)
         return () => clearTimeout(timer)
     }, [modeHeld])
+
+    // The original view shown: the editor read-only under it (as reading mode: no caret, no edits from the keys, the
+    // menus or the host's commands).
+    const heldOptions = React.useMemo(() => shownOptions && originalHeld && !shownOptions.readOnly ? { ...shownOptions, readOnly: true } : shownOptions, [shownOptions, originalHeld])
+    shownOptions = heldOptions
 
     if (!shownOptions) {
         return <></>

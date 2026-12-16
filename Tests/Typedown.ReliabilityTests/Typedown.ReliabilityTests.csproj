@@ -22,6 +22,7 @@
     <Compile Include="../../Dev/Typedown.Core/Services/SessionMemory.cs" Link="Production/SessionMemory.cs" />
     <Compile Include="../../Dev/Typedown.Core/Services/JsonSettingsStore.cs" Link="Production/JsonSettingsStore.cs" />
     <Compile Include="../../Dev/Typedown.Core/Utilities/SafeFile.cs" Link="Production/SafeFile.cs" />
+    <Compile Include="../../Dev/Typedown.Core/Utilities/DropZoneColors.cs" Link="Production/DropZoneColors.cs" />
     <Compile Include="../../Dev/Typedown.Core/Utilities/SnapshotWriter.cs" Link="Production/SnapshotWriter.cs" />
     <Compile Include="../../Dev/Typedown.Core/Models/RuntimeModels/ContentHistory.cs" Link="Production/ContentHistory.cs" />
     <Compile Include="../../Dev/Typedown.Core/Models/RuntimeModels/CursorState.cs" Link="Production/CursorState.cs" />
@@ -43,6 +44,13 @@
     <Compile Include="../../Dev/Typedown.Core/Services/FavoritesStore.cs" Link="Production/FavoritesStore.cs" />
     <Compile Include="../../Dev/Typedown.Core/Services/FirstEditMutes.cs" Link="Production/FirstEditMutes.cs" />
     <Compile Include="../../Dev/Typedown.Core/Services/StorageDb.cs" Link="Production/StorageDb.cs" />
+    <!-- The secrets' file (DPAPI stood in for) and Save's two steps with their time limit (2026-12-04, hp). -->
+    <Compile Include="../../Dev/Typedown.Core/Utilities/SecretStore.cs" Link="Production/SecretStore.cs" />
+    <Compile Include="../../Dev/Typedown.Core/Services/SecretSaving.cs" Link="Production/SecretSaving.cs" />
+    <!-- The exports a window asked its page for: the file stays on the host's side (the audit of 2026-12-07, A3). -->
+    <Compile Include="../../Dev/Typedown.Core/Services/PendingExports.cs" Link="Production/PendingExports.cs" />
+    <!-- An open or a new document on its way into the editor: nothing saved or backed up meanwhile (A5). -->
+    <Compile Include="../../Dev/Typedown.Core/Services/DocumentArrival.cs" Link="Production/DocumentArrival.cs" />
     <!-- LegacyEf: the EF Core model and migration earlier versions open the database with (the app reads and writes it
          through StorageDb now), to show a database goes from one to the other and back. -->
   </ItemGroup>

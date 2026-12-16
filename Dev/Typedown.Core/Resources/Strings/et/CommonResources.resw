@@ -162,7 +162,7 @@
     <comment>浏览本地文件</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Tühistama</value>
+    <value>Loobu</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="CaseSensitive" xml:space="preserve">
@@ -258,7 +258,7 @@
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Komme</value>
+    <value>Kohandatud</value>
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
@@ -286,7 +286,7 @@
     <comment>默认</comment>
   </data>
   <data name="Delete" xml:space="preserve">
-    <value>Kustutama</value>
+    <value>Kustuta</value>
     <comment>删除</comment>
   </data>
   <data name="DeleteImageFile" xml:space="preserve">
@@ -366,7 +366,7 @@
     <comment>编辑/查找和替换</comment>
   </data>
   <data name="FindNext" xml:space="preserve">
-    <value>Leia järgmine</value>
+    <value>Otsi järgmine</value>
     <comment>编辑/查找和替换/查找下一个</comment>
   </data>
   <data name="FindPrevious" xml:space="preserve">
@@ -398,7 +398,7 @@
     <comment>脚注</comment>
   </data>
   <data name="FootnoteNotFound" xml:space="preserve">
-    <value>Allmärkuse markerit ei leitud [^{identifikaator}]:</value>
+    <value>Allmärkuse markerit ei leitud [^{identifier}]:</value>
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
@@ -586,7 +586,7 @@
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
-    <value>Merineitsi</value>
+    <value>Mermaid</value>
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
@@ -726,7 +726,7 @@
     <comment>编辑/粘贴</comment>
   </data>
   <data name="PasteAsPlainText" xml:space="preserve">
-    <value>Lihttekstina kleepimine</value>
+    <value>Kleebi lihttekstina</value>
     <comment>编辑/粘贴为纯文本</comment>
   </data>
   <data name="Path" xml:space="preserve">
@@ -782,7 +782,7 @@
     <comment>插入表格/行数</comment>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>Salvestama</value>
+    <value>Salvesta</value>
     <comment>文件/保存</comment>
   </data>
   <data name="SaveAs" xml:space="preserve">
@@ -842,7 +842,7 @@
     <comment>格式/删除线</comment>
   </data>
   <data name="Strong" xml:space="preserve">
-    <value>Paks</value>
+    <value>Paksus</value>
     <comment>格式/加粗</comment>
   </data>
   <data name="Table" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>Täppe</value>
+    <value>Täpploend</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -902,7 +902,7 @@
     <comment>编辑/查找和替换/选项/正则匹配</comment>
   </data>
   <data name="UseSystemSetting" xml:space="preserve">
-    <value>Süsteemisätete kasutamine</value>
+    <value>Kasuta süsteemi sätteid</value>
     <comment>使用系统设置</comment>
   </data>
   <data name="VegaChart" xml:space="preserve">
@@ -1194,7 +1194,7 @@
     <value>Eemalda loendist</value>
   </data>
   <data name="HomePage.Settings" xml:space="preserve">
-    <value>Sätted</value>
+    <value>Seaded</value>
   </data>
   <data name="EditorOpening" xml:space="preserve">
     <value>Avamine…</value>
@@ -1485,5 +1485,25 @@
   </data>
   <data name="LinkRunsProgram.Content" xml:space="preserve">
     <value>See on programm või skript ja see käivitatakse.</value>
+  </data>
+  <data name="Marks" xml:space="preserve">
+    <value>Märgid</value>
+    <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
+  </data>
+  <data name="ToggleMark" xml:space="preserve">
+    <value>Lülita märk sisse/välja</value>
+    <comment>编辑/标记/添加或取消光标所在块的标记</comment>
+  </data>
+  <data name="NextMark" xml:space="preserve">
+    <value>Järgmine märk</value>
+    <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
+  </data>
+  <data name="PreviousMark" xml:space="preserve">
+    <value>Eelmine märk</value>
+    <comment>编辑/标记/跳到上一个标记</comment>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>Tühjenda selle dokumendi märgid</value>
+    <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
 </root>

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Luk</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Ny kode</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Åbn læseren på telefonen, og scan denne kode. Den virker én gang i 10 minutter og skjules efter et minut. Tag ikke et skærmbillede af den, og del den ikke.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Koden er skjult. Vælg Ny kode for at vise en igen.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Ingen telefoner endnu.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Denne pc's registrering på relæserveren er ikke længere gyldig. Start forfra under Læsning på telefon.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Relæserveren svarede: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Relæserveren kan ikke nås. Tjek netværket, og prøv igen.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Ikke set i {0} dage: måske nulstillet eller afinstalleret. Fjern den, hvis den ikke bruges længere.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Har du ikke appen endnu? Scan denne kode med din telefon, eller åbn siden nedenfor for at hente Typeleaf Markdown til Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Relæserveren er under vedligeholdelse. Prøv igen senere.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Relæserveren drives af Typeleaf, en version af denne app udgivet i Microsoft Store; den er gratis at bruge inden for grænserne nedenfor.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Den tilbydes som en bekvemmelighed: den er måske ikke altid tilgængelig, og dens pålidelighed er ikke garanteret. Det er planen, at du i stedet kan bruge dit eget WebDAV-lager.</value>
+    <value>Den tilbydes som en bekvemmelighed: den er måske ikke altid tilgængelig, og dens pålidelighed er ikke garanteret. Du kan i stedet bruge dit eget WebDAV- eller S3-lager.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Sendt via Typeleafs relæserver.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Sendt via dit lager: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Skift…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Send via dit eget WebDAV- eller S3-lager i stedet for Typeleafs relæserver. Dokumenterne krypteres på denne pc og ligger i den mappe, du vælger, indtil alle telefoner har dem; telefonerne læser dem derfra. Intet går via Typeleafs servere, og der er ingen grænser ud over dit lagers egne.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, en NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-kompatibelt (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Slutpunkt</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Brugernavn</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Adgangskode</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Område (tomt: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Adgangsnøgle-id</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Hemmelig adgangsnøgle</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adresser i stiformat (MinIO; ikke til Aliyun OSS eller Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonerne bruger andre loginoplysninger (anbefalet: nogle, der kun kan læse og skrive i denne mappe)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Telefonernes brugernavn eller adgangsnøgle-id</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Telefonernes adgangskode eller hemmelige nøgle</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Test forbindelsen</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Tester…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Forbundet: mappen kan skrives, læses og vises ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Gem og brug</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Udfyld adressen, brugernavnet og adgangskoden (og bucket ved S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Denne mappe indeholder allerede en anden pc's eller apps telefonindbakke. Vælger du Gem og brug igen, overtages den: telefonerne, der blev tilføjet der, modtager ikke længere fra den pc og skal tilføjes igen her. Vælg en anden mappe til denne pc for at beholde begge.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>De telefoner, der er tilføjet indtil nu, skal tilføjes igen efter denne ændring. Vælg Gem og brug igen for at fortsætte.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Lageret godkendte ikke brugernavnet og adgangskoden (eller adgangsnøglen og den hemmelige nøgle).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Lageret tillader ikke disse loginoplysninger at bruge denne mappe eller bucket.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Bucket eller mappe blev ikke fundet på lageret.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Lageret kan ikke nås. Tjek adressen og netværket, og prøv igen.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Lagerets certifikat blev ikke godkendt (udløbet, selvsigneret eller til et andet navn).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Ukrypteret http er kun tilladt på det lokale netværk. Brug en https-adresse.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Det er ikke en webadresse (den begynder med https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucket ligger i et andet område: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Lagermappen indeholder nu en anden indbakke (startet forfra fra en anden pc eller app), så de telefoner, der er tilføjet her, modtager ikke længere fra den.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Scan denne kode på telefonen, og skriv derefter adgangssætningen. Koden indeholder dit lagers loginoplysninger og indbakkens nøgle: den skjules efter et minut. Tag ikke et skærmbillede af den, og del den ikke.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Adgangssætning til QR-koden (mindst 6 tegn; du skriver den på telefonen)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Vis QR-kode</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Adgangssætningen skal have mindst 6 tegn.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Tilføj først dit lager manuelt på telefonen (samme adresse, mappe og loginoplysninger), vælg derefter Indtast parringskode, og skriv koden nedenfor. Den virker én gang i 10 minutter. Hold dette vindue åbent, indtil telefonen er tilføjet.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, tilføjet {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Når du fjerner en telefon, holder du kun op med at vente på den: den beholder lagerets loginoplysninger og denne indbakkes nøgle. For at lukke den ude skal du ændre den adgangskode, den bruger, derefter vælge Start forfra og tilføje de andre telefoner igen.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Start forfra opretter en ny indbakke i samme mappe med en ny nøgle; derefter skal alle telefoner tilføjes igen.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Brug mit eget lager…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Tilføj en telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Brug QR-koden i stedet</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-koden er skjult: den vises kun et minut ad gangen.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Vis en ny QR-kode</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-koden indeholder dit lagers loginoplysninger og er derfor låst med en adgangssætning: vælg en her, og skriv den på telefonen efter scanningen.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ingen app på telefonen endnu? Hent Typeleaf Markdown til Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Denne lille kode åbner kun downloadsiden; den tilføjer ikke telefonen.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Omdøb</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Hent en ny kode</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Dit lager afviser anmodninger lige nu ({0}), sandsynligvis fordi der var for mange: nogle tjenester, f.eks. Jianguoyun, begrænser antallet pr. konto. Prøv igen om {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Dine WebDAV- og S3-lagre, gemt én gang til alt, der bruger dem (Send til telefon, billedupload). Adgangskoder og hemmelige nøgler opbevares på denne pc, krypteret til din Windows-konto. Fjerner du en forbindelse her, slettes intet på lageret.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Der er endnu ikke tilføjet cloudlager.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Tilføj cloudlager…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Rediger</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Navn (som vist her)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Logget ind ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Fjern "{0}"? Intet slettes på lageret; afsendelse gennem det (Send til telefon, billedupload) stopper, indtil et andet vælges.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Tilbage til Læsning på telefon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Gem</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Hvor dokumenter sendes hen</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleafs relæ (gratis, intet at sætte op)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Dit cloudlager</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Der er endnu ikke tilføjet cloudlager: tilføj et under Indstillinger &gt; Cloudlager.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Mappe til telefonernes indbakke</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Cloudlager</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Der blev ikke fundet nogen mappe på denne adresse. Tjek adressen: slutter den med den delte mappes navn og "/" (f.eks. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Serverens certifikatkæde er ufuldstændig: den sender sit certifikat uden mellemcertifikatet. Installer hele kæden på serveren (f.eks. fullchain.pem), og prøv igen.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Serverens certifikat er til et andet navn. En IP-adresse passer ikke til et certifikat udstedt til et domænenavn: brug navnet i certifikatet.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Vis større</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Klik et vilkårligt sted, eller tryk på Esc for at lukke</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Intet svar fra {0} inden for {1} s. Kontrollér adresse og port; over en VPN kan navnet føre til en anden server; en port, der ikke taler HTTPS (TLS), svarer aldrig.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Stoppet: ikke testet.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: hver mappe direkte under /dav/ bliver sin egen synkroniseringsmappe. Læg denne i en eksisterende synkroniseringsmappe, f.eks. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Denne mappe findes ikke på lageret: {0}. Opret den der først, eller vælg Opret mappe for at oprette den nu (på Jianguoyun bliver en mappe direkte under /dav/ en ny synkroniseringsmappe).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Opret mappe</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Noget gik galt. Detaljerne står i loggen.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Lageret havde selv et problem. Prøv igen om lidt.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Lageret svarede på en måde, som denne app ikke kan bruge. Kontrollér, at adressen er WebDAV- eller S3-adressen (ikke en webside), og prøv igen.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Forbundet. Gemmer…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Forbindelsen virker ({0} ms). Den er ikke gemt endnu: klik på Gem for at beholde den.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Gemningen blev ikke færdig inden for {0} sekunder, så forbindelsen er ikke gemt. Klik på Gem igen.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Adgangskoden kunne ikke opbevares på denne pc, så forbindelsen er ikke gemt. Klik på Gem igen.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Forbindelsen kunne ikke skrives på denne pc, så den er ikke gemt. Klik på Gem igen.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” er tilføjet.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” er gemt.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Indtast adgangskoden igen: den lå i Windows Legitimationsstyring, som ikke svarer. Klik på Rediger.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Nøglerne til læsning på telefonen ligger stadig i Windows Legitimationsstyring, som ikke svarer. Prøv igen senere eller efter genstart af pc'en. Hvis det fortsætter, skal du klikke på Start forfra og tilføje dine telefoner igen.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Cloudlageret til afsendelse skal have sin adgangskode igen: klik på Rediger under Indstillinger &gt; Cloudlager.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Indlæser…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Der er ikke tilføjet nogen telefon endnu. Tilføj en, så sendes dette dokument til den.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Cloudlageret, der blev sendt igennem, {0}, er fjernet. Klik på Skift… for at vælge et andet lager eller relæet.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>et fjernet cloudlager</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dette dokument er {0} MB med billeder; relæserveren tager op til {1} MB pr. dokument{2}. Brug færre eller mindre billeder, eller del dokumentet op.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Relæserveren tager op til {0} dokumenter om dagen: prøv igen i morgen.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Pladsen til dine telefoner på relæserveren er fuld: {0} MB tilbage af {1} MB. Telefoner, der har læst dokumenter, frigør plads, når de bekræfter modtagelsen; dokumenter udløber efter {2} dage.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relæserver: op til {0} MB pr. dokument, gemmes i {1} dage.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relæserver: op til {0} MB pr. dokument, gemmes i {1} dage, indtil {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} billeder blev gjort mindre for at passe til relæserverens grænse.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, sidst set {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} har fjernet denne pc (på telefonen eller ved at rydde dens data). Den modtager ikke længere fra denne pc.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} er fjernet.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Send til valgte telefoner…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Send til telefoner</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Send »{0}« til:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Denne relæserver kan ikke sende til valgte telefoner: dokumentet går til dem alle.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>For kun at sende til valgte telefoner skal du først opdatere Typeleaf Markdown til 0.9.19 eller nyere på: {0}. Indtil da går dokumentet til alle telefoner.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Relæserveren tog ikke imod valget af telefoner, så intet blev sendt (det ville være gået til alle telefoner). »Send til telefon« sender til dem alle.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} er ikke længere i denne indbakke, så intet blev sendt.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Kun til: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ikke til {0}: ikke længere i denne indbakke.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mindre kode (kræver Typeleaf Markdown 0.9.19 eller nyere)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Uploaden blev afbrudt undervejs (en langsom eller ustabil forbindelse). Prøv igen.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Uploaden blev afbrudt efter {0} af {1} (en langsom eller ustabil forbindelse). Prøv igen.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Send til telefon</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Send {0} dokumenter til telefon…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Kontrollerer…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>sendes, som det står i editoren nu (ikke gemt endnu)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Filen findes ikke længere.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Filen kan ikke læses (den bruges muligvis af et andet program).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Filen er for stor til at blive sendt ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Dokumentet kunne ikke gengives.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>For stort til ét dokument.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Dagens antal dokumenter for relæserveren er nået. Prøv igen i morgen.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Der er ikke nok plads tilbage på relæserveren.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{0} af {1} kan sendes</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} over dagens grænse ({1} dokumenter om dagen)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} over den plads, der er tilbage på relæserveren</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} over størrelsesgrænsen pr. dokument</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} kan ikke læses eller gengives</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Relæserveren kunne ikke oplyse, hvor meget der er brugt indtil nu.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Der blev trukket {0} dokumenter ind. Der kan højst sendes {1} ad gangen: træk dem ind i mindre grupper. Intet blev sendt.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Intet at sende: ingen af disse er Markdown- eller tekstfiler.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Andre filer, der ikke er Markdown eller tekst, blev udeladt: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Kun de første {0} elementer, der blev trukket ind, blev gennemgået.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Send {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Der er ikke tilføjet nogen telefon endnu. Tilføj først en under "Læsning på telefon…".</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Til: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Send til:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Sender {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Venter på relæserveren…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Stopper…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Stop afsendelse</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>ikke sendt (stoppet)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>ikke sendt</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>ikke sendt (kan ikke oprette forbindelse; tjek netværket, og prøv igen)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>ikke sendt (relæserveren har travlt; prøv igen om lidt)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Dokumenter sendt til telefonen: {0}. Træk ned på telefonen for at hente dem.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>{0} af {1} dokumenter er sendt til telefonen.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Prøv ikke-sendte igen ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Dokumenter, der endnu ikke er sendt til telefonen ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Fortsæt afsendelse</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Stop afsendelse, og luk</value>
   </data>
 </root>

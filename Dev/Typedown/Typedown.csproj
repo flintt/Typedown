@@ -51,7 +51,7 @@
 		<!-- Kept in a trimmed build: the Explorer file drop wraps the window's OLE drop targets (FileDropTarget). -->
 		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
 		<PublishAot>false</PublishAot>
-		<Version>1.4.5</Version>
+		<Version>1.4.6</Version>
 		<!-- Shown as "File description" in Explorer and "Open with", and indexed by Start menu search (upstream #28): a search
 		     for "markdown" finds the installed app. An MSIX shows its manifest's DisplayName there instead, the Start menu's
 		     name, which stays the product's alone. -->
@@ -127,18 +127,32 @@
 		                  GlobalPropertiesToRemove="WindowsPackageType;GenerateAppxPackageOnBuild;AppxBundle;UapAppxPackageBuildMode;AppxPackageSigningEnabled;AppxPackageDir;PackageCertificateKeyFile;PackageCertificatePassword" />
 	</ItemGroup>
 
+	<!-- An edition's own build properties (the Edition folder of the edition's repository, as below; Typedown has none). -->
+	<Import Project="..\Edition\Edition.props" Condition="Exists('..\Edition\Edition.props')" />
+
 	<!-- Send to phone (Dev/Typedown/Mobile, docs/user-guide.phone*.md): in every build unless /p:SendToPhone=false, which
 	     leaves out its code, its entries and its setting (a fork that does not want the relay). The relay it talks to is
 	     /p:SendToPhoneRelay (send.typeleaf.uk, a free service run by Typeleaf, by default). A checkout without the protocol
 	     project builds without it as well. -->
 	<PropertyGroup>
 		<SendToPhone Condition="'$(SendToPhone)' == '' and Exists('..\Typedown.MobileProtocol\Typedown.MobileProtocol.csproj')">true</SendToPhone>
+		<!-- The automation test host talks to a test relay when the build names one: /p:SendToPhoneTestRelay, the
+		     environment variable of that name, or an edition's Edition.props (above). The E2E cases open many test
+		     inboxes, and a relay limits how many one address may open in a day. No address is written here: without
+		     one the test host talks to the relay of every build. -->
+		<SendToPhoneRelay Condition="'$(SendToPhoneRelay)' == '' and '$(AutomationTestHost)' == 'true' and '$(SendToPhoneTestRelay)' != ''">$(SendToPhoneTestRelay)</SendToPhoneRelay>
 		<SendToPhoneRelay Condition="'$(SendToPhoneRelay)' == ''">https://send.typeleaf.uk/</SendToPhoneRelay>
 		<DefineConstants Condition="'$(SendToPhone)' != 'true'">$(DefineConstants);NO_SEND_TO_PHONE</DefineConstants>
 	</PropertyGroup>
 	<ItemGroup Condition="'$(SendToPhone)' == 'true'">
 		<AssemblyMetadata Include="SendToPhoneRelay" Value="$(SendToPhoneRelay)" />
 		<Content Include="..\..\docs\user-guide.phone*.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Guide\%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<!-- The user's own storage (WebDAV, S3; Dev/Typedown/Storage): connections for Send to phone, and later remote documents. -->
+	<ItemGroup>
+		<ProjectReference Include="..\Typedown.Storage\Typedown.Storage.csproj"
+		                  GlobalPropertiesToRemove="WindowsPackageType;GenerateAppxPackageOnBuild;AppxBundle;UapAppxPackageBuildMode;AppxPackageSigningEnabled;AppxPackageDir;PackageCertificateKeyFile;PackageCertificatePassword" />
 	</ItemGroup>
 
 	<!-- The phone companion's protocol, where the repository has it (the same packaging properties kept off it). -->
@@ -169,9 +183,10 @@
 		<!-- And the third-party notices beside it (written by Tools/Licenses/third-party-notices.py). -->
 		<Content Include="..\..\ThirdPartyNotices.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="ThirdPartyNotices.txt" />
 		<!-- The theme document ships next to the themes, and a copy lands in the user's themes folder. -->
-		<!-- The user guide, Chinese and English, for Help > User guide (UserGuide.cs): in every build, the Store's too. -->
-		<Content Include="..\..\docs\user-guide.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Guide\user-guide.md" />
-		<Content Include="..\..\docs\user-guide.en.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Guide\user-guide.en.md" />
+		<!-- The user guide for Help > User guide (UserGuide.cs, GuidePages.cs): Simplified Chinese (user-guide.md), English and
+		     its translations (user-guide.<two letters>.md, user-guide.zh-Hant.md), in every build, the Store's too. Not
+		     user-guide.*.md: that would take the phone pages, which only builds with Send to phone have, and the edition's. -->
+		<Content Include="..\..\docs\user-guide.md;..\..\docs\user-guide.??.md;..\..\docs\user-guide.zh-Hant.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Guide\%(Filename)%(Extension)" />
 		<!-- An edition's supplement to the guide, where the edition has one (none in Typedown). -->
 		<Content Include="..\..\docs\user-guide.edition*.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Guide\%(Filename)%(Extension)" />
 		<Content Include="..\..\docs\custom-theme.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Themes\custom-theme.md" />

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Loka</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nýr kóði</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Í lagi</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Opnaðu lesforritið í símanum og skannaðu þennan kóða. Hann virkar einu sinni, í 10 mínútur, og hverfur eftir mínútu; ekki taka skjámynd af honum eða deila honum.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kóðinn er falinn. Veldu Nýr kóði til að birta nýjan.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Engir símar enn.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Skráning þessarar tölvu á milliþjóninum er ekki lengur gild. Byrjaðu aftur í Lestur í síma.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Milliþjónninn svaraði: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Ekki næst í milliþjóninn. Athugaðu nettenginguna og reyndu aftur.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Hefur ekki sést í {0} daga: hefur kannski verið endurstilltur eða forritið fjarlægt. Fjarlægðu hann ef hann er ekki lengur í notkun.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Ertu ekki með símaforritið? Skannaðu þennan kóða með símanum eða opnaðu síðuna hér fyrir neðan til að fá Typeleaf Markdown fyrir Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Unnið er að viðhaldi á milliþjóninum. Reyndu aftur síðar.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Milliþjóninn rekur Typeleaf, útgáfa af þessu forriti sem gefin er út í Microsoft Store; hann er ókeypis innan markanna hér fyrir neðan.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Hann er boðinn til þæginda: hann er ekki endilega alltaf tiltækur og áreiðanleiki hans er ekki tryggður. Fyrirhugað er að þú getir notað þína eigin WebDAV-geymslu í staðinn.</value>
+    <value>Hann er boðinn til þæginda: hann er ekki endilega alltaf tiltækur og áreiðanleiki hans er ekki tryggður. Þú getur notað þína eigin WebDAV- eða S3-geymslu í staðinn.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Sent í gegnum milliþjón Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Sent í gegnum geymsluna þína: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Breyta…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Sendu í gegnum þína eigin WebDAV- eða S3-geymslu í stað milliþjóns Typeleaf. Skjöl eru dulkóðuð á þessari tölvu og geymd í möppunni sem þú velur þar til allir símar hafa fengið þau; símarnir lesa þau þaðan. Ekkert fer um netþjóna Typeleaf og engin takmörk gilda önnur en takmörk geymslunnar þinnar.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-samhæft (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Vistfang</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Endapunktur</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Notandanafn</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Lykilorð</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Fata (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Svæði (autt: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Auðkenni aðgangslykils</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Leynilegur aðgangslykill</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Vistföng á slóðarformi (MinIO; ekki fyrir Aliyun OSS eða Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Símar nota önnur auðkenni (mælt með: auðkennum sem geta aðeins lesið og skrifað í þessa möppu)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Notandanafn eða auðkenni aðgangslykils símanna</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Lykilorð eða leynilykill símanna</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Prófa tengingu</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Prófar…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Tengt: hægt er að skrifa í möppuna, lesa hana og birta innihald hennar ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Vista og nota</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Hætta við</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Fylltu inn vistfang, notandanafn og lykilorð (og fötu fyrir S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Þessi mappa geymir þegar símainnhólf annarrar tölvu eða forrits. Ef þú velur „Vista og nota“ aftur tekurðu það yfir: símarnir sem bætt var við þar hætta að fá frá þeirri tölvu og þarf að bæta þeim við hér aftur. Til að halda báðum skaltu velja aðra möppu fyrir þessa tölvu.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Eftir þessa breytingu þarf að tengja aftur þá síma sem þegar hafa verið tengdir. Veldu Vista og nota aftur til að halda áfram.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Geymslan samþykkti ekki notandanafnið og lykilorðið (eða aðgangslykilinn og leynilykilinn).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Geymslan leyfir ekki þessum auðkennum að nota þessa möppu eða fötu.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Fatan eða mappan fannst ekki í geymslunni.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Ekki næst í geymsluna. Athugaðu vistfangið og nettenginguna og reyndu aftur.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Skilríki geymslunnar voru ekki samþykkt (útrunnin, sjálfundirrituð eða fyrir annað nafn).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Óvarið http er aðeins leyft á staðarneti. Notaðu https-vistfang.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Þetta er ekki veffang (það byrjar á https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Fatan er á öðru svæði: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Mappan í geymslunni geymir nú annað innhólf (byrjað upp á nýtt úr annarri tölvu eða forriti), svo símarnir sem tengdir voru hér fá ekki lengur sendingar þaðan.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Skannaðu þennan kóða í símanum og sláðu svo inn lykilfrasann. Kóðinn geymir auðkenni geymslunnar þinnar og lykil innhólfsins: hann hverfur eftir mínútu; ekki taka skjámynd af honum eða deila honum.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Lykilfrasi QR-kóðans (minnst 6 stafir; þú slærð hann inn í símanum)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Sýna QR-kóða</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Lykilfrasinn þarf að vera minnst 6 stafir.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Bættu fyrst geymslunni þinni handvirkt við í símanum (sama vistfang, mappa og auðkenni), veldu svo Slá inn pörunarkóða og sláðu inn kóðann hér fyrir neðan. Hann virkar einu sinni, í 10 mínútur; hafðu þennan glugga opinn þar til síminn hefur verið tengdur.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, bætt við {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Þegar sími er fjarlægður er aðeins hætt að bíða eftir honum: hann heldur auðkennum geymslunnar og lykli þessa innhólfs. Til að loka á hann skaltu breyta lykilorðinu sem hann notar, velja síðan Byrja upp á nýtt og tengja hina símana aftur.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Byrja upp á nýtt býr til nýtt innhólf í sömu möppu, með nýjum lykli; þá þarf að tengja alla síma aftur.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Nota mína eigin geymslu…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Bæta við síma</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Nota QR-kóðann í staðinn</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-kóðinn er falinn: hann er aðeins sýndur í eina mínútu í senn.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Sýna nýjan QR-kóða</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-kóðinn geymir innskráningarupplýsingar geymslunnar þinnar og er því læstur með lykilfrasa: veldu hann hér og sláðu hann inn í símanum eftir skönnun.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ekkert forrit í símanum enn? Sæktu Typeleaf Markdown fyrir Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Þessi litli kóði opnar aðeins niðurhalssíðuna; hann bætir símanum ekki við.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Endurnefna</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Fá nýjan kóða</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Geymslan hafnar beiðnum í bili ({0}), líklega vegna þess að þær voru of margar: sumar þjónustur, svo sem Jianguoyun, takmarka fjölda beiðna á hvern aðgang. Reyndu aftur eftir {1} mín.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>WebDAV- og S3-geymslurnar þínar, vistaðar einu sinni fyrir allt sem notar þær (Senda í síma, myndupphleðsla). Aðgangsorð og leynilyklar eru geymd á þessari tölvu, dulkóðuð fyrir Windows-aðganginn þinn. Að fjarlægja tengingu hér eyðir engu í geymslunni.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Engri skýjageymslu hefur verið bætt við enn.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Bæta við skýjageymslu…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Breyta</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Heiti (eins og það birtist hér)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Innskráð ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Fjarlægja „{0}“? Engu er eytt í geymslunni; sending í gegnum hana (Senda í síma, myndupphleðsla) stöðvast þar til önnur er valin.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Aftur í Lestur í síma</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Vista</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Hvert skjölin fara</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Endurvarpi Typeleaf (ókeypis, ekkert að setja upp)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Skýjageymslan þín</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Engri skýjageymslu hefur verið bætt við enn: bættu við einni í Stillingar &gt; Skýjageymsla.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Mappa fyrir innhólf símanna</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Skýjageymsla</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Engin mappa fannst á þessu vistfangi. Athugaðu vistfangið: endar það á heiti sameiginlegu möppunnar og „/“ (t.d. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Skilríkjakeðja þjónsins er ófullgerð: hann sendir skilríki sín án milliskilríkisins. Settu alla keðjuna upp á þjóninum (t.d. fullchain.pem) og reyndu aftur.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Skilríki þjónsins eru fyrir annað heiti. IP-tala passar ekki við skilríki fyrir lén: notaðu heitið sem skilríkin eru fyrir.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Sýna stærra</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Smelltu hvar sem er eða ýttu á Esc til að loka</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Ekkert svar frá {0} á {1} s. Athugaðu vistfang og gátt; um VPN getur nafnið vísað á annan þjón; gátt sem talar ekki HTTPS (TLS) svarar aldrei.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stöðva</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Stöðvað: ekki prófað.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: hver mappa beint undir /dav/ verður sérstök samstillingarmappa. Settu þessa inn í samstillingarmöppu sem er til, t.d. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Þessi mappa er ekki í geymslunni: {0}. Búðu hana til þar fyrst, eða veldu „Búa til möppu“ til að búa hana til núna (á Jianguoyun verður mappa beint undir /dav/ ný samstillingarmappa).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Búa til möppu</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Eitthvað fór úrskeiðis. Nánar í annálnum.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Geymslan lenti í eigin vandræðum. Reyndu aftur eftir smástund.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Geymslan svaraði á þann hátt sem þetta forrit getur ekki notað. Athugaðu að vistfangið sé WebDAV- eða S3-vistfang (ekki vefsíða) og reyndu aftur.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Tengt. Vistar…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Tengingin virkar ({0} ms). Hún er ekki vistuð enn: smelltu á Vista til að halda henni.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Vistun lauk ekki innan {0} sekúndna, svo tengingin er ekki vistuð. Smelltu aftur á Vista.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Ekki tókst að geyma aðgangsorðið á þessari tölvu, svo tengingin er ekki vistuð. Smelltu aftur á Vista.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Ekki tókst að skrifa tenginguna á þessa tölvu, svo hún er ekki vistuð. Smelltu aftur á Vista.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>„{0}“ bætt við.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>„{0}“ vistað.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Sláðu aðgangsorðið inn aftur: það var geymt í Windows Credential Manager, sem svarar ekki. Smelltu á Breyta.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Lyklar lestrar í síma eru enn í Windows Credential Manager, sem svarar ekki. Reyndu aftur síðar eða eftir að tölvan hefur verið endurræst. Ef þetta helst svona skaltu smella á Byrja upp á nýtt og bæta símunum við aftur.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Skýjageymslan sem notuð er til að senda þarf aðgangsorðið aftur: í Stillingar &gt; Skýjageymsla skaltu smella á Breyta.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Hleður…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Engum síma hefur verið bætt við enn. Bættu einum við og þetta skjal verður sent í hann.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Skýjageymslan sem notuð var til að senda, {0}, hefur verið fjarlægð. Smelltu á Breyta… til að velja aðra geymslu eða miðlarann.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>fjarlægð skýjageymsla</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Þetta skjal er {0} MB með myndum; milliþjónninn tekur við allt að {1} MB á skjal{2}. Notaðu færri eða minni myndir, eða skiptu skjalinu upp.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Milliþjónninn tekur við allt að {0} skjölum á dag: reyndu aftur á morgun.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Plássið fyrir símana þína á milliþjóninum er fullt: {0} MB eftir af {1} MB. Símar sem hafa lesið skjöl losa pláss þegar þeir staðfesta móttöku; skjöl renna út eftir {2} daga.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Milliþjónn: allt að {0} MB á skjal, geymt í {1} daga.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Milliþjónn: allt að {0} MB á skjal, geymt í {1} daga, til {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Myndir minnkaðar til að rúmast innan marka milliþjónsins: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Sími</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, síðast séður {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} hefur fjarlægt þessa tölvu (í símanum eða með því að hreinsa gögnin). Hann tekur ekki lengur á móti frá þessari tölvu.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} hefur verið fjarlægður.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Senda í valda síma…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Senda í síma</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Senda „{0}“ í:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Senda</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Þessi milliþjónn getur ekki sent í valda síma: skjalið fer í þá alla.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Til að senda aðeins í valda síma skaltu fyrst uppfæra Typeleaf Markdown í 0.9.19 eða nýrri á: {0}. Þangað til fer skjalið í alla síma.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Milliþjónninn tók ekki við vali á símum, svo ekkert var sent (það hefði farið í alla síma). „Senda í síma“ sendir í þá alla.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} er ekki lengur í þessu innhólfi, svo ekkert var sent.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Aðeins í: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ekki í: {0} – ekki lengur í þessu innhólfi.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Minni kóði (krefst Typeleaf Markdown 0.9.19 eða nýrra)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Upphleðslan rofnaði í miðjum klíðum (hæg eða óstöðug tenging). Reyndu aftur.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Upphleðslan rofnaði eftir {0} af {1} (hæg eða óstöðug tenging). Reyndu aftur.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Senda í síma</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Senda valin skjöl í síma ({0})…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Athuga…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>sent eins og það er núna í ritlinum (ekki vistað enn)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Skráin er ekki lengur á sínum stað.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Ekki er hægt að lesa skrána (annað forrit gæti verið að nota hana).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Skráin er of stór til að senda hana ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Ekki tókst að birta skjalið.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Of stórt fyrir eitt skjal.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Hámarksfjölda skjala á milliþjóninum í dag er náð. Reyndu aftur á morgun.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Ekki er nóg pláss eftir á milliþjóninum.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Hægt að senda: {0} af {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>yfir hámarki dagsins: {0} (hámark {1} á dag)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>umfram plássið sem eftir er á milliþjóninum: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>yfir stærðarmörkum á hvert skjal: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>ekki hægt að lesa eða birta: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Ekki tókst að fá upplýsingar frá milliþjóninum um hve mikið hefur verið notað.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Skjöl dregin hingað: {0}. Hægt er að senda allt að {1} í einu: dragðu þau í minni hópum. Ekkert var sent.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Ekkert að senda: ekkert af þessu er Markdown- eða textaskrá.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Aðrar skrár sem eru ekki Markdown eða texti voru skildar út undan: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Aðeins fyrstu {0} atriðin sem dregin voru hingað voru skoðuð.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Senda ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Engum síma hefur verið bætt við enn. Bættu fyrst einum við í „Lestur í síma…“.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Til: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Senda í:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Sendi {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Bíð eftir milliþjóninum…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Stöðva…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Stöðva sendingu</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>ekki sent (stöðvað)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>ekki sent</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>ekki sent (tenging tókst ekki; athugaðu nettenginguna og reyndu aftur)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>ekki sent (milliþjónninn er upptekinn; reyndu aftur eftir smástund)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Skjöl send í símann: {0}. Dragðu niður í símanum til að sækja þau.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Skjöl send í símann: {0} af {1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Reyna aftur við ósend ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Skjöl sem hafa ekki enn verið send í símann ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Halda áfram að senda</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Stöðva sendingu og loka</value>
   </data>
 </root>

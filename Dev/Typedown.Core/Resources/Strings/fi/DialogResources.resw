@@ -170,7 +170,7 @@
     <comment>环境检查对话框/立即安装</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>OKEI</value>
+    <value>OK</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="NoClipboardText" xml:space="preserve">
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Suljettu tallentamatta; tallentamattomat muutokset hylättiin.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} palautettiin keskeneräisestä tallennuksesta.</value>
   </data>
 </root>

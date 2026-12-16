@@ -126,7 +126,7 @@
     <comment>未保存对话框/是否要保存更改？</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>منسوخ</value>
+    <value>منسوخ کریں</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="Confirm" xml:space="preserve">
@@ -190,7 +190,7 @@
     <comment>打开文件对话框/读取失败</comment>
   </data>
   <data name="Recover" xml:space="preserve">
-    <value>بحالی</value>
+    <value>بحال کریں</value>
     <comment>恢复文件对话框/恢复</comment>
   </data>
   <data name="RecoverContent" xml:space="preserve">
@@ -308,7 +308,7 @@
     <value>اس دستاویز میں کوئی مقامی تصویر نہیں ہے۔</value>
   </data>
   <data name="UploadImages.NoConfig" xml:space="preserve">
-    <value>کوئی اپ لوڈ ترتیب منتخب نہیں ہے۔ سیٹنگیں &gt; روپ &gt; اس کے ذریعے اپ لوڈ کریں میں سے ایک منتخب کریں۔</value>
+    <value>کوئی اپ لوڈ ترتیب منتخب نہیں ہے۔ سیٹنگیں &gt; تصویر &gt; اس کے ذریعے اپ لوڈ کریں میں سے ایک منتخب کریں۔</value>
   </data>
   <data name="UploadImages.OpenSettings" xml:space="preserve">
     <value>سیٹنگیں کھولیں</value>
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>محفوظ کیے بغیر بند کیا گیا؛ غیر محفوظ تبدیلیاں ترک کر دی گئیں۔</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} کو ایک نامکمل محفوظ کاری سے بحال کیا گیا۔</value>
   </data>
 </root>

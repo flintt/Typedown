@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>ଏକ WYSIWYG ମାର୍କଡାଉନ୍ ସମ୍ପାଦକ</value>
+    <value>ଏକ WYSIWYG Markdown ସମ୍ପାଦକ</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>ମାର୍କଡାଉନ୍ ଟ୍ୟାଗ୍ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ</value>
+    <value>ମେଳ ଖାଉଥିବା Markdown ଟ୍ୟାଗ୍ ସ୍ୱୟଂ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>ସ୍ୱୟଂ ସମ୍ପୂର୍ଣ୍ଣ ମାର୍କଡାଉନ ଟ୍ୟାଗ୍</value>
+    <value>Markdown ଟ୍ୟାଗ୍ ସ୍ୱୟଂ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -206,7 +206,7 @@
     <comment>编辑器/编辑器行高倍数</comment>
   </data>
   <data name="Editor.LineHeight.Title" xml:space="preserve">
-    <value>ଲାଇନ୍ ଉଚ୍ଚତା[ସମ୍ପାଦନା]</value>
+    <value>ଲାଇନ୍ ଉଚ୍ଚତା</value>
     <comment>编辑器/行高</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Description" xml:space="preserve">
@@ -226,7 +226,7 @@
     <comment>编辑器/拼写检查</comment>
   </data>
   <data name="Editor.Style" xml:space="preserve">
-    <value>ଶୈଳୀ[ସମ୍ପାଦନା]</value>
+    <value>ଶୈଳୀ</value>
     <comment>编辑器/样式</comment>
   </data>
   <data name="Editor.TabSize.Description" xml:space="preserve">
@@ -302,23 +302,23 @@
     <comment>导出/上</comment>
   </data>
   <data name="Export.PDFConfigModel.Orientation.Text" xml:space="preserve">
-    <value>ଦିଗଦର୍ଶନ[ସମ୍ପାଦନା]</value>
+    <value>ଦିଗ</value>
     <comment>导出/方向</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Height" xml:space="preserve">
-    <value>ଉଚ୍ଚତା[ସମ୍ପାଦନା]</value>
+    <value>ଉଚ୍ଚତା</value>
     <comment>导出/高</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Text" xml:space="preserve">
-    <value>ପୃଷ୍ଠାର ଆକାର[ସମ୍ପାଦନା]</value>
+    <value>ପୃଷ୍ଠାର ଆକାର</value>
     <comment>导出/页面大小</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Width" xml:space="preserve">
-    <value>ପ୍ରସ୍ଥ[ସମ୍ପାଦନା]</value>
+    <value>ପ୍ରସ୍ଥ</value>
     <comment>导出/宽</comment>
   </data>
   <data name="Export.Title" xml:space="preserve">
-    <value>ରପ୍ତାନି[ସମ୍ପାଦନା]</value>
+    <value>ରପ୍ତାନି</value>
     <comment>导出/导出</comment>
   </data>
   <data name="Export.Type" xml:space="preserve">
@@ -390,7 +390,7 @@
     <comment>通用/最小化时释放内存</comment>
   </data>
   <data name="General.Language.Description" xml:space="preserve">
-    <value>ପ୍ରୟୋଗ ଭାଷା[ସମ୍ପାଦନା]</value>
+    <value>ପ୍ରୟୋଗ ଭାଷା</value>
     <comment>通用/应用显示的语言</comment>
   </data>
   <data name="General.Language.Title" xml:space="preserve">
@@ -438,7 +438,7 @@
     <comment>通用/启动操作</comment>
   </data>
   <data name="General.Title" xml:space="preserve">
-    <value>ଜେନେରାଲ</value>
+    <value>ସାଧାରଣ</value>
     <comment>通用/常规</comment>
   </data>
   <data name="Image.InsertActions.CopyToPath" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>ଅନ୍ଧାର</value>
+    <value>ଗାଢ଼</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>ଆଲୋକ[ସମ୍ପାଦନା]</value>
+    <value>ହାଲୁକା</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -658,7 +658,7 @@
     <comment>视图/显示状态栏</comment>
   </data>
   <data name="View.Title" xml:space="preserve">
-    <value>ଦେଖାଯିବା[ସମ୍ପାଦନା]</value>
+    <value>ରୂପ</value>
     <comment>视图/外观</comment>
   </data>
   <data name="View.Topmost.Description" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>ଏକ ରିଲେ ମାଧ୍ୟମରେ ଫୋନ୍‌ରେ ଡକ୍ୟୁମେଣ୍ଟ୍ ପଢ଼ନ୍ତୁ: ଫାଇଲ୍ &gt; ରପ୍ତାନି &gt; ଫୋନ୍‌କୁ ପଠାନ୍ତୁ, ଟ୍ୟାବ୍ ଓ ଫାଇଲ୍ ମେନୁ, ଏବଂ ଷ୍ଟାଟସ୍ ବାର୍। ବନ୍ଦ: ସବୁ ଲୁଚିଯାଏ, ଏବଂ ରିଲେକୁ କିଛି ପଠାଯାଏ ନାହିଁ।</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>ଏହି ଅପଲୋଡ୍‌ର ନିଜସ୍ୱ ସେଟିଂସ୍ (ତଳେ)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି WebDAV ଷ୍ଟୋରେଜ୍ ସେଭ୍ ହୋଇନାହିଁ: "କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ ଯୋଡ଼ନ୍ତୁ…" ଦ୍ୱାରା ଗୋଟିଏ ଯୋଡ଼ନ୍ତୁ।</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>ଏହି ଅପଲୋଡ୍ ବ୍ୟବହାର କରୁଥିବା କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ ଆଉ ସେଭ୍ ହୋଇନାହିଁ: ଏହାର ସେଟିଂସ୍‌ରେ ଅନ୍ୟ ଏକ ବାଛନ୍ତୁ।</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>ଫଟୋ ଅପଲୋଡ୍‌କୁ ଫେରନ୍ତୁ</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>"{0}"କୁ ଅପଲୋଡ୍ ବିଫଳ ହେଲା: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>ଫଟୋ ପାଇଁ ଫୋଲ୍ଡର୍</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>ଆବଶ୍ୟକ: ଏଡିଟର୍ ଓ ଆପଣଙ୍କ ପାଠକମାନେ ଆପଣଙ୍କ WebDAV ପାସୱାର୍ଡ ବିନା ଛବି ଖୋଲନ୍ତି, ତେଣୁ WebDAV ଠିକଣାର ଲିଙ୍କ୍ ଦେଖାଯିବ ନାହିଁ। ଏପରି ଏକ ଠିକଣା ଦିଅନ୍ତୁ ଯେଉଁଠି ସେହି ଫାଇଲ୍ ସାଇନ୍ ଇନ୍ ବିନା ପଢ଼ିହେବ (ୱେବ୍ ସର୍ଭର୍ କିମ୍ବା ସାର୍ବଜନୀନ ସେୟାର୍); ଲିଙ୍କ୍ ଏହି ଠିକଣା, ତା’ପରେ ଫୋଲ୍ଡର୍ ଓ ଫାଇଲ୍ ନାମ।</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAVକୁ ଅପଲୋଡ୍ ପାଇଁ ସେଭ୍ ହୋଇଥିବା WebDAV ଷ୍ଟୋରେଜ୍ ଓ ସାର୍ବଜନୀନ URL ଦରକାର।</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket ପୂରଣ କରନ୍ତୁ: ଛବିଗୁଡ଼ିକ ଯାଉଥିବା bucket।</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

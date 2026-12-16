@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>প্ৰয়োগৰ বিষয়ে</value>
+    <value>এপ্লিকেচনৰ বিষয়ে</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>এজন ৱাইএছআইৱাইজি মাৰ্কডাউন সম্পাদক</value>
+    <value>এজন WYSIWYG Markdown সম্পাদক</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>স্বয়ং সম্পূৰ্ণ মিলা মাৰ্কডাউন টেগ</value>
+    <value>মিলা Markdown টেগ স্বয়ংক্ৰিয়ভাৱে সম্পূৰ্ণ কৰক</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>স্বয়ং সম্পূৰ্ণ মাৰ্কডাউন টেগসমূহ</value>
+    <value>Markdown টেগসমূহ স্বয়ংক্ৰিয়ভাৱে সম্পূৰ্ণ কৰক</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>আন্ধাৰ</value>
+    <value>গাঢ়</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -686,7 +686,7 @@
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
-    <value>খিৰিকী</value>
+    <value>উইন্ডো</value>
     <comment>视图/窗口</comment>
   </data>
   <data name="Editor.FontFamily.Placeholder" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>এটা ৰিলে চাৰ্ভাৰৰ জৰিয়তে ফোনত নথি পঢ়ক: ফাইল &gt; ৰপ্তানি &gt; ফোনলৈ পঠিয়াওক, টেব আৰু ফাইল মেনু, আৰু স্থিতি বাৰ। অফ: সকলো লুকুওৱা থাকে, আৰু ৰিলে চাৰ্ভাৰলৈ একো পঠিওৱা নহয়।</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ক্লাউড ষ্ট'ৰেজ</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>এই আপলোডৰ নিজা ছেটিং (তলত)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>এতিয়ালৈকে কোনো WebDAV ষ্ট'ৰেজ ছেভ কৰা হোৱা নাই: "ক্লাউড ষ্ট'ৰেজ যোগ কৰক…"ৰে এটা যোগ কৰক।</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>এই আপলোডে ব্যৱহাৰ কৰা ক্লাউড ষ্ট'ৰেজ আৰু ছেভ কৰা নাই: ইয়াৰ ছেটিঙত আন এটা বাছক।</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>ছবি আপলোডলৈ উভতি যাওক</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>"{0}"লৈ আপলোড বিফল হ'ল: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>ছবিৰ বাবে ফ'ল্ডাৰ</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>প্ৰয়োজনীয়: সম্পাদক আৰু আপোনাৰ পাঠকে আপোনাৰ WebDAV পাছৱৰ্ড অবিহনে ছবি খোলে, গতিকে WebDAV ঠিকনালৈ লিংক দেখা নাযাব। এনে এটা ঠিকনা দিয়ক য'ত একেবোৰ ফাইল ছাইন ইন নকৰাকৈ পঢ়িব পাৰি (ৱেব ছাৰ্ভাৰ বা ৰাজহুৱা শ্বেয়াৰ); লিংকটো এই ঠিকনা, তাৰ পিছত ফ'ল্ডাৰ আৰু ফাইলৰ নাম।</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAVলৈ আপলোডৰ বাবে ছেভ কৰা WebDAV ষ্ট'ৰেজ আৰু ৰাজহুৱা URL লাগে।</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket পূৰণ কৰক: ছবিবোৰ যোৱা bucket।</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

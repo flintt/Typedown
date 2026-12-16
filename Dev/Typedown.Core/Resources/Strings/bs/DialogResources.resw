@@ -146,7 +146,7 @@
     <comment>恢复文件对话框/删除</comment>
   </data>
   <data name="Don'tSave" xml:space="preserve">
-    <value>Nemoj da spašavaš.</value>
+    <value>Nemoj sačuvati</value>
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Zatvoreno bez čuvanja; nesačuvane promjene su odbačene.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} je vraćen iz spremanja koje nije završeno.</value>
   </data>
 </root>

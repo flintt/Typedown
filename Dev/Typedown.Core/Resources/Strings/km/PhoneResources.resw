@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>បិទ</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>កូដថ្មី</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>យល់ព្រម</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>នៅលើទូរសព្ទ សូមបើកកម្មវិធីអាន ហើយស្កេនកូដនេះ។ វាប្រើបានតែម្ដង ក្នុងរយៈពេល 10 នាទី ហើយនឹងលាក់បន្ទាប់ពីមួយនាទី។ កុំថតរូបអេក្រង់ ឬចែករំលែកវា។</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>កូដត្រូវបានលាក់។ ជ្រើស «កូដថ្មី» ដើម្បីបង្ហាញកូដម្ដងទៀត។</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>មិនទាន់មានទូរសព្ទនៅឡើយទេ។</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>ការចុះឈ្មោះរបស់កុំព្យូទ័រនេះនៅលើម៉ាស៊ីនបញ្ជូនត លែងមានសុពលភាពហើយ។ សូមចាប់ផ្ដើមម្ដងទៀតនៅក្នុង «អានលើទូរសព្ទ»។</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>ម៉ាស៊ីនបញ្ជូនតបានឆ្លើយតប៖ {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>មិនអាចភ្ជាប់ទៅម៉ាស៊ីនបញ្ជូនតបានទេ។ សូមពិនិត្យបណ្ដាញ ហើយព្យាយាមម្ដងទៀត។</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>មិនបានឃើញរយៈពេល {0} ថ្ងៃ៖ ប្រហែលជាត្រូវបានកំណត់ឡើងវិញ ឬលុបកម្មវិធីចេញ។ សូមដកវាចេញ ប្រសិនបើលែងប្រើ។</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>មិនទាន់មានកម្មវិធីទូរសព្ទមែនទេ? ស្កេនកូដនេះដោយទូរសព្ទរបស់អ្នក ឬបើកទំព័រខាងក្រោម ដើម្បីទាញយក Typeleaf Markdown សម្រាប់ Android។</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>ម៉ាស៊ីនបញ្ជូនតកំពុងថែទាំ។ សូមព្យាយាមម្ដងទៀតពេលក្រោយ។</value>
   </data>
@@ -289,6 +277,498 @@
     <value>ម៉ាស៊ីនបញ្ជូនតនេះ ដំណើរការដោយ Typeleaf ដែលជាកំណែមួយនៃកម្មវិធីនេះ បានបោះពុម្ពផ្សាយនៅក្នុង Microsoft Store។ អ្នកអាចប្រើវាដោយឥតគិតថ្លៃ ក្នុងដែនកំណត់ខាងក្រោម។</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>វាត្រូវបានផ្តល់ជូនសម្រាប់ភាពងាយស្រួលប៉ុណ្ណោះ៖ វាប្រហែលជាមិនអាចប្រើបានជានិច្ចទេ ហើយភាពជឿជាក់របស់វាមិនត្រូវបានធានាទេ។ ការប្រើទំហំផ្ទុក WebDAV ផ្ទាល់ខ្លួនរបស់អ្នកជំនួសវិញ កំពុងត្រូវបានគ្រោងទុក។</value>
+    <value>វាត្រូវបានផ្តល់ជូនសម្រាប់ភាពងាយស្រួលប៉ុណ្ណោះ៖ វាប្រហែលជាមិនអាចប្រើបានជានិច្ចទេ ហើយភាពជឿជាក់របស់វាមិនត្រូវបានធានាទេ។ អ្នកអាចប្រើទំហំផ្ទុក WebDAV ឬ S3 ផ្ទាល់ខ្លួនរបស់អ្នកជំនួសវិញបាន។</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>បានផ្ញើតាមម៉ាស៊ីនបញ្ជូនតរបស់ Typeleaf។</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>បានផ្ញើតាមទំហំផ្ទុករបស់អ្នក៖ {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>ផ្លាស់ប្ដូរ…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>ផ្ញើតាមទំហំផ្ទុក WebDAV ឬ S3 ផ្ទាល់ខ្លួនរបស់អ្នក ជំនួសឱ្យម៉ាស៊ីនបញ្ជូនតរបស់ Typeleaf។ ឯកសារត្រូវបានអ៊ិនគ្រីបនៅលើកុំព្យូទ័រនេះ ហើយរក្សាទុកក្នុងថតដែលអ្នកជ្រើស រហូតដល់ទូរសព្ទទាំងអស់ទទួលបាន ហើយទូរសព្ទអានវាពីទីនោះ។ គ្មានអ្វីឆ្លងកាត់ម៉ាស៊ីនមេរបស់ Typeleaf ទេ ហើយគ្មានដែនកំណត់អ្វីក្រៅពីដែនកំណត់នៃទំហំផ្ទុករបស់អ្នកឡើយ។</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>ត្រូវគ្នានឹង S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>អាសយដ្ឋាន</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>ចំណុចបញ្ចប់ (Endpoint)</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ឈ្មោះអ្នកប្រើ</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>ពាក្យសម្ងាត់</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ធុង (Bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>តំបន់ (ទទេ៖ us-east-1; Cloudflare R2៖ auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID កូនសោចូលប្រើ</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>កូនសោចូលប្រើសម្ងាត់</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>អាសយដ្ឋានតាមរចនាប័ទ្មផ្លូវ (MinIO; មិនមែនសម្រាប់ Aliyun OSS ឬ Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ទូរសព្ទប្រើព័ត៌មានសម្គាល់ផ្សេង (ណែនាំ៖ ព័ត៌មានដែលអាចអាន និងសរសេរតែថតនេះប៉ុណ្ណោះ)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ឈ្មោះអ្នកប្រើ ឬ ID កូនសោចូលប្រើរបស់ទូរសព្ទ</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ពាក្យសម្ងាត់ ឬកូនសោសម្ងាត់របស់ទូរសព្ទ</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>សាកល្បងការតភ្ជាប់</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>កំពុងសាកល្បង…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>បានតភ្ជាប់៖ ថតអាចសរសេរ អាន និងរាយបញ្ជីបាន ({0} ms)។</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>រក្សាទុក និងប្រើ</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>បោះបង់</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>សូមបំពេញអាសយដ្ឋាន ឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ (និងធុងសម្រាប់ S3)។</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ថតនេះមានប្រអប់ទទួលទូរសព្ទរបស់កុំព្យូទ័រ ឬកម្មវិធីផ្សេងរួចហើយ។ ការជ្រើស "រក្សាទុក ហើយប្រើ" ម្ដងទៀតនឹងកាន់កាប់វា៖ ទូរសព្ទដែលបានបន្ថែមនៅទីនោះនឹងឈប់ទទួលពីកុំព្យូទ័រនោះ ហើយត្រូវបន្ថែមម្ដងទៀតនៅទីនេះ។ ដើម្បីរក្សាទាំងពីរ សូមជ្រើសថតផ្សេងសម្រាប់កុំព្យូទ័រនេះ។</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ក្រោយការផ្លាស់ប្ដូរនេះ ទូរសព្ទដែលបានបន្ថែមរហូតមកដល់ពេលនេះត្រូវបន្ថែមម្ដងទៀត។ សូមជ្រើស «រក្សាទុក និងប្រើ» ម្ដងទៀត ដើម្បីបន្ត។</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>ទំហំផ្ទុកមិនទទួលយកឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ (ឬកូនសោចូលប្រើ និងកូនសោសម្ងាត់) ទេ។</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ទំហំផ្ទុកមិនអនុញ្ញាតឱ្យព័ត៌មានសម្គាល់ទាំងនេះប្រើថត ឬធុងនេះទេ។</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>រកមិនឃើញធុង ឬថតនៅលើទំហំផ្ទុកទេ។</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>មិនអាចភ្ជាប់ទៅទំហំផ្ទុកបានទេ។ សូមពិនិត្យអាសយដ្ឋាន និងបណ្ដាញ ហើយព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>វិញ្ញាបនបត្ររបស់ទំហំផ្ទុកមិនត្រូវបានទទួលយកទេ (ផុតកំណត់ ចុះហត្ថលេខាដោយខ្លួនឯង ឬសម្រាប់ឈ្មោះផ្សេង)។</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http ធម្មតាត្រូវបានអនុញ្ញាតតែនៅលើបណ្ដាញមូលដ្ឋានប៉ុណ្ណោះ។ សូមប្រើអាសយដ្ឋាន https។</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>នោះមិនមែនជាអាសយដ្ឋានវេបទេ (វាចាប់ផ្ដើមដោយ https://)។</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ធុងស្ថិតនៅតំបន់ផ្សេង៖ {0}។</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>ថតក្នុងទំហំផ្ទុកឥឡូវមានប្រអប់សំបុត្រផ្សេង (បានចាប់ផ្ដើមឡើងវិញពីកុំព្យូទ័រ ឬកម្មវិធីផ្សេង) ដូច្នេះទូរសព្ទដែលបានបន្ថែមនៅទីនេះលែងទទួលពីវាទៀតហើយ។</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>នៅលើទូរសព្ទ សូមស្កេនកូដនេះ រួចវាយឃ្លាសម្ងាត់។ កូដនេះមានព័ត៌មានសម្គាល់នៃទំហំផ្ទុករបស់អ្នក និងកូនសោរបស់ប្រអប់សំបុត្រ៖ វានឹងលាក់បន្ទាប់ពីមួយនាទី។ កុំថតរូបអេក្រង់ ឬចែករំលែកវា។</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>ឃ្លាសម្ងាត់នៃកូដ QR (យ៉ាងតិច 6 តួអក្សរ; អ្នកវាយវានៅលើទូរសព្ទ)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>បង្ហាញកូដ QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>ឃ្លាសម្ងាត់ត្រូវមានយ៉ាងតិច 6 តួអក្សរ។</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>នៅលើទូរសព្ទ សូមបន្ថែមទំហំផ្ទុករបស់អ្នកដោយដៃជាមុនសិន (អាសយដ្ឋាន ថត និងព័ត៌មានសម្គាល់ដូចគ្នា) រួចជ្រើស «បញ្ចូលកូដផ្គូផ្គង» ហើយវាយកូដខាងក្រោម។ វាប្រើបានតែម្ដង ក្នុងរយៈពេល 10 នាទី។ សូមទុកផ្ទាំងនេះឱ្យបើក រហូតដល់ទូរសព្ទត្រូវបានបន្ថែម។</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0} បានបន្ថែម {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ការដកទូរសព្ទចេញគ្រាន់តែឈប់រង់ចាំវាប៉ុណ្ណោះ៖ វានៅតែមានព័ត៌មានសម្គាល់នៃទំហំផ្ទុក និងកូនសោនៃប្រអប់សំបុត្រនេះ។ ដើម្បីផ្ដាច់វា សូមប្ដូរពាក្យសម្ងាត់ដែលវាប្រើ រួចជ្រើស «ចាប់ផ្ដើមឡើងវិញ» ហើយបន្ថែមទូរសព្ទផ្សេងទៀតម្ដងទៀត។</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«ចាប់ផ្ដើមឡើងវិញ» នឹងបង្កើតប្រអប់សំបុត្រថ្មីក្នុងថតដដែល ជាមួយកូនសោថ្មី ហើយបន្ទាប់មក ទូរសព្ទទាំងអស់ត្រូវបន្ថែមម្ដងទៀត។</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>ប្រើទំហំផ្ទុកផ្ទាល់ខ្លួនរបស់ខ្ញុំ…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>បន្ថែមទូរសព្ទ</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>ប្រើកូដ QR ជំនួសវិញ</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>កូដ QR ត្រូវបានលាក់៖ វាបង្ហាញតែមួយនាទីក្នុងមួយលើក។</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>បង្ហាញកូដ QR ថ្មី</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>កូដ QR មានព័ត៌មានសម្គាល់ចូលនៃទំហំផ្ទុករបស់អ្នក ដូច្នេះវាត្រូវបានចាក់សោដោយឃ្លាសម្ងាត់៖ ជ្រើសរើសមួយនៅទីនេះ ហើយវាយវានៅលើទូរសព្ទក្រោយស្កេន។</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ទូរសព្ទមិនទាន់មានកម្មវិធីទេឬ? ទាញយក Typeleaf Markdown សម្រាប់ Android៖</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>កូដតូចនេះគ្រាន់តែបើកទំព័រទាញយក វាមិនបន្ថែមទូរសព្ទទេ។</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>ប្ដូរឈ្មោះ</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>យកកូដថ្មី</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>ទំហំផ្ទុករបស់អ្នកកំពុងបដិសេធសំណើបណ្ដោះអាសន្ន ({0}) ប្រហែលជាដោយសារសំណើច្រើនពេក៖ សេវាមួយចំនួនដូចជា Jianguoyun កំណត់ចំនួនសំណើរបស់គណនីនីមួយៗ។ សូមព្យាយាមម្ដងទៀតក្នុងរយៈពេល {1} នាទី។</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>ទំហំផ្ទុក WebDAV និង S3 របស់អ្នក រក្សាទុកម្ដងសម្រាប់អ្វីៗទាំងអស់ដែលប្រើវា (ផ្ញើទៅទូរសព្ទ, ការផ្ទុករូបភាពឡើង)។ ពាក្យសម្ងាត់ និងកូនសោសម្ងាត់ត្រូវបានរក្សាទុកនៅលើកុំព្យូទ័រនេះ ដោយអ៊ិនគ្រីបសម្រាប់គណនី Windows របស់អ្នក។ ការដកការតភ្ជាប់នៅទីនេះមិនលុបអ្វីលើទំហំផ្ទុកទេ។</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>មិនទាន់បានបន្ថែមទំហំផ្ទុកលើពពកនៅឡើយទេ។</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>បន្ថែមទំហំផ្ទុកលើពពក…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>កែ</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>ឈ្មោះ (ដូចបង្ហាញនៅទីនេះ)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>បានចូលហើយ ({0} ms)។</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>ដក "{0}" ឬ? គ្មានអ្វីលើទំហំផ្ទុកត្រូវបានលុបទេ ការផ្ញើតាមវា (ផ្ញើទៅទូរសព្ទ, ការផ្ទុករូបភាពឡើង) នឹងឈប់រហូតដល់ជ្រើសមួយផ្សេង។</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ត្រឡប់ទៅការអានលើទូរសព្ទ</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>រក្សាទុក</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>ឯកសារទៅណា</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>ឧបករណ៍បញ្ជូនបន្តរបស់ Typeleaf (ឥតគិតថ្លៃ មិនបាច់កំណត់)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>ទំហំផ្ទុកលើពពករបស់អ្នក</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>មិនទាន់បានបន្ថែមទំហំផ្ទុកលើពពកទេ៖ បន្ថែមនៅក្នុង ការកំណត់ &gt; ទំហំផ្ទុកលើពពក។</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ថតប្រអប់ទទួលរបស់ទូរសព្ទ</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ទំហំផ្ទុកលើពពក</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>រកមិនឃើញថតនៅអាសយដ្ឋាននេះទេ។ សូមពិនិត្យអាសយដ្ឋាន៖ តើវាបញ្ចប់ដោយឈ្មោះថតដែលបានចែករំលែក និង "/" ឬទេ (ឧ. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ខ្សែវិញ្ញាបនបត្ររបស់ម៉ាស៊ីនមេមិនពេញលេញ៖ វាផ្ញើវិញ្ញាបនបត្ររបស់ខ្លួនដោយគ្មានវិញ្ញាបនបត្រកណ្ដាល។ សូមដំឡើងខ្សែពេញលេញនៅលើម៉ាស៊ីនមេ (ឧ. fullchain.pem) ហើយព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>វិញ្ញាបនបត្ររបស់ម៉ាស៊ីនមេគឺសម្រាប់ឈ្មោះផ្សេង។ អាសយដ្ឋាន IP មិនត្រូវនឹងវិញ្ញាបនបត្រដែលចេញសម្រាប់ឈ្មោះដែនទេ៖ សូមប្រើឈ្មោះក្នុងវិញ្ញាបនបត្រ។</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>បង្ហាញធំជាងនេះ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>ចុចកន្លែងណាក៏បាន ឬចុច Esc ដើម្បីបិទ</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>គ្មានចម្លើយពី {0} ក្នុងរយៈពេល {1} វិនាទី។ ពិនិត្យអាសយដ្ឋាន និងច្រក៖ តាម VPN ឈ្មោះអាចនាំទៅម៉ាស៊ីនមេផ្សេង៖ ច្រកដែលមិននិយាយ HTTPS (TLS) មិនដែលឆ្លើយទេ។</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>បញ្ឈប់</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>បានបញ្ឈប់៖ មិនបានសាកល្បង។</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun៖ ថតនីមួយៗនៅក្រោម /dav/ ផ្ទាល់ ក្លាយជាថតធ្វើសមកាលកម្មដាច់ដោយឡែក។ សូមដាក់ថតនេះនៅក្នុងថតធ្វើសមកាលកម្មដែលមានស្រាប់ ឧទាហរណ៍ 我的坚果云/ (My Nutstore)។</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>ថតនេះមិនមាននៅលើទំហំផ្ទុកទេ៖ {0}។ បង្កើតវានៅទីនោះជាមុនសិន ឬជ្រើស "បង្កើតថត" ដើម្បីបង្កើតឥឡូវ (នៅលើ Jianguoyun ថតនៅក្រោម /dav/ ផ្ទាល់ ក្លាយជាថតធ្វើសមកាលកម្មថ្មី)។</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>បង្កើតថត</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>មានបញ្ហាអ្វីមួយ។ ព័ត៌មានលម្អិតមាននៅក្នុងកំណត់ហេតុ។</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ទំហំផ្ទុកមានបញ្ហាផ្ទាល់ខ្លួន។ សូមព្យាយាមម្ដងទៀតបន្តិចក្រោយ។</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ទំហំផ្ទុកបានឆ្លើយតាមរបៀបដែលកម្មវិធីនេះមិនអាចប្រើបាន។ ពិនិត្យថាអាសយដ្ឋានជាអាសយដ្ឋាន WebDAV ឬ S3 (មិនមែនទំព័រវេប) ហើយព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>បានភ្ជាប់។ កំពុងរក្សាទុក…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>ការតភ្ជាប់ដំណើរការ ({0} ms)។ វាមិនទាន់បានរក្សាទុកទេ៖ ចុច រក្សាទុក ដើម្បីរក្សាវាទុក។</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>ការរក្សាទុកមិនបានបញ្ចប់ក្នុង {0} វិនាទីទេ ដូច្នេះការតភ្ជាប់មិនបានរក្សាទុកទេ។ ចុច រក្សាទុក ដើម្បីព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>មិនអាចរក្សាពាក្យសម្ងាត់នៅលើកុំព្យូទ័រនេះបានទេ ដូច្នេះការតភ្ជាប់មិនបានរក្សាទុកទេ។ ចុច រក្សាទុក ដើម្បីព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>មិនអាចសរសេរការតភ្ជាប់នៅលើកុំព្យូទ័រនេះបានទេ ដូច្នេះវាមិនបានរក្សាទុកទេ។ ចុច រក្សាទុក ដើម្បីព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>បានបន្ថែម “{0}”។</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>បានរក្សាទុក “{0}”។</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត៖ វាត្រូវបានរក្សាទុកក្នុង Windows Credential Manager ដែលមិនឆ្លើយតប។ ចុច កែ។</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>កូនសោនៃការអាននៅលើទូរសព្ទនៅតែស្ថិតក្នុង Windows Credential Manager ដែលមិនឆ្លើយតប។ សូមព្យាយាមម្ដងទៀតពេលក្រោយ ឬបន្ទាប់ពីចាប់ផ្ដើមកុំព្យូទ័រឡើងវិញ។ បើនៅតែដូច្នេះ ចុច ចាប់ផ្ដើមឡើងវិញ ហើយបន្ថែមទូរសព្ទរបស់អ្នកម្ដងទៀត។</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>ទំហំផ្ទុកលើពពកដែលប្រើសម្រាប់ផ្ញើត្រូវការពាក្យសម្ងាត់ម្ដងទៀត៖ ក្នុង ការកំណត់ &gt; ទំហំផ្ទុកលើពពក ចុច កែ។</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>កំពុងផ្ទុក…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>មិនទាន់បានបន្ថែមទូរសព្ទទេ។ បន្ថែមមួយ ហើយឯកសារនេះនឹងត្រូវបានផ្ញើទៅវា។</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>ទំហំផ្ទុកលើពពកដែលប្រើសម្រាប់ផ្ញើ {0} ត្រូវបានដកចេញ។ ចុច ផ្លាស់ប្ដូរ… ដើម្បីជ្រើសទំហំផ្ទុកផ្សេង ឬម៉ាស៊ីនបញ្ជូនបន្ត។</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ទំហំផ្ទុកលើពពកដែលបានដកចេញ</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ឯកសារនេះមានទំហំ {0} MB រួមទាំងរូបភាព។ ម៉ាស៊ីនបញ្ជូនតទទួលបានរហូតដល់ {1} MB ក្នុងមួយឯកសារ{2}។ សូមប្រើរូបភាពតិចជាងនេះ ឬតូចជាងនេះ ឬបំបែកឯកសារ។</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>ម៉ាស៊ីនបញ្ជូនតទទួលបានរហូតដល់ {0} ឯកសារក្នុងមួយថ្ងៃ៖ សូមព្យាយាមម្ដងទៀតនៅថ្ងៃស្អែក។</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ទំហំសម្រាប់ទូរសព្ទរបស់អ្នកនៅលើម៉ាស៊ីនបញ្ជូនតពេញហើយ៖ នៅសល់ {0} MB ក្នុងចំណោម {1} MB។ ទូរសព្ទដែលបានអានឯកសារ នឹងបញ្ចេញទំហំនៅពេលពួកវាបញ្ជាក់ថាបានទទួល។ ឯកសារផុតកំណត់បន្ទាប់ពី {2} ថ្ងៃ។</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>ម៉ាស៊ីនបញ្ជូនត៖ រហូតដល់ {0} MB ក្នុងមួយឯកសារ រក្សាទុក {1} ថ្ងៃ។</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>ម៉ាស៊ីនបញ្ជូនត៖ រហូតដល់ {0} MB ក្នុងមួយឯកសារ រក្សាទុក {1} ថ្ងៃ រហូតដល់ {2}។</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>រូបភាពចំនួន {0} ត្រូវបានបង្រួម ដើម្បីឱ្យសមនឹងដែនកំណត់របស់ម៉ាស៊ីនបញ្ជូនត។</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ទូរសព្ទ</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0} ឃើញចុងក្រោយ {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} បានដកកុំព្យូទ័រនេះចេញ (នៅលើទូរសព្ទ ឬដោយសម្អាតទិន្នន័យរបស់វា)។ វាលែងទទួលពីកុំព្យូទ័រនេះទៀតហើយ។</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>បានដក {0} ចេញ។</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ផ្ញើទៅទូរសព្ទដែលបានជ្រើស…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ផ្ញើទៅទូរសព្ទ</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>ផ្ញើ «{0}» ទៅ៖</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ផ្ញើ</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ម៉ាស៊ីនបញ្ជូនតនេះមិនអាចផ្ញើទៅទូរសព្ទដែលបានជ្រើសបានទេ៖ ឯកសារនឹងទៅទូរសព្ទទាំងអស់។</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>ដើម្បីផ្ញើទៅតែទូរសព្ទដែលបានជ្រើស សូមធ្វើបច្ចុប្បន្នភាព Typeleaf Markdown ទៅ 0.9.19 ឬថ្មីជាងនេះជាមុនសិននៅលើ៖ {0}។ រហូតដល់ពេលនោះ ឯកសារនឹងទៅទូរសព្ទទាំងអស់។</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>ម៉ាស៊ីនបញ្ជូនតមិនបានទទួលការជ្រើសទូរសព្ទទេ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ (វានឹងទៅទូរសព្ទគ្រប់គ្រឿង)។ «ផ្ញើទៅទូរសព្ទ» ផ្ញើទៅទាំងអស់។</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} លែងនៅក្នុងប្រអប់សំបុត្រនេះហើយ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ។</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>តែទៅ៖ {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>មិនទៅ {0}៖ លែងនៅក្នុងប្រអប់សំបុត្រនេះហើយ។</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>កូដតូចជាង (ត្រូវការ Typeleaf Markdown 0.9.19 ឬថ្មីជាងនេះ)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>ការផ្ទុកឡើងត្រូវបានកាត់ផ្ដាច់ពាក់កណ្ដាលទី (ការតភ្ជាប់យឺត ឬមិនស្ថិតស្ថេរ)។ សូមព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>ការផ្ទុកឡើងត្រូវបានកាត់ផ្ដាច់បន្ទាប់ពីផ្ញើ {0} នៃ {1} (ការតភ្ជាប់យឺត ឬមិនស្ថិតស្ថេរ)។ សូមព្យាយាមម្ដងទៀត។</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>ផ្ញើទៅទូរសព្ទ</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>ផ្ញើឯកសារ {0} ទៅទូរសព្ទ…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>កំពុងពិនិត្យ…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>នឹងផ្ញើតាមខ្លឹមសារបច្ចុប្បន្ននៅក្នុងកម្មវិធីកែសម្រួល (មិនទាន់រក្សាទុក)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}។</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>ឯកសារមិននៅទីនោះទៀតទេ។</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>មិនអាចអានឯកសារបានទេ (ប្រហែលជាកម្មវិធីផ្សេងកំពុងប្រើវា)។</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>ឯកសារធំពេកសម្រាប់ផ្ញើ ({0} MB)។</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>មិនអាចបង្ហាញឯកសារបានទេ។</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>ធំពេកសម្រាប់ឯកសារមួយ។</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>លើសចំនួនឯកសារសម្រាប់ថ្ងៃនេះនៅលើម៉ាស៊ីនបញ្ជូនតហើយ។ សូមព្យាយាមម្ដងទៀតនៅថ្ងៃស្អែក។</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>ទំហំផ្ទុកដែលនៅសល់លើម៉ាស៊ីនបញ្ជូនតមិនគ្រប់គ្រាន់ទេ។</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>អាចផ្ញើបាន {0} ក្នុងចំណោម {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} លើសដែនកំណត់ថ្ងៃនេះ ({1} ឯកសារក្នុងមួយថ្ងៃ)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} លើសទំហំផ្ទុកដែលនៅសល់លើម៉ាស៊ីនបញ្ជូនត</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} លើសដែនកំណត់ទំហំក្នុងមួយឯកសារ</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} មិនអាចអាន ឬបង្ហាញបានទេ</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>មិនអាចសួរម៉ាស៊ីនបញ្ជូនតថាបានប្រើប៉ុន្មានហើយរហូតមកដល់ពេលនេះទេ។</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>បានទម្លាក់ឯកសារ {0}។ អាចផ្ញើបានច្រើនបំផុត {1} ក្នុងមួយលើក៖ សូមទម្លាក់ពួកវាជាក្រុមតូចៗ។ មិនបានផ្ញើអ្វីទាំងអស់។</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>គ្មានអ្វីត្រូវផ្ញើទេ៖ គ្មានមួយណាជាឯកសារ Markdown ឬឯកសារអត្ថបទទេ។</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>ឯកសារផ្សេងទៀតចំនួន {0} មិនមែនជា Markdown ឬអត្ថបទ ហើយត្រូវបានរំលង។</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>បានពិនិត្យតែធាតុ {0} ដំបូងដែលបានទម្លាក់ប៉ុណ្ណោះ។</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>ផ្ញើ {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>មិនទាន់បានបន្ថែមទូរសព្ទទេ។ សូមបន្ថែមមួយនៅក្នុង «អានលើទូរសព្ទ…» ជាមុនសិន។</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>ទៅ៖ {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>ផ្ញើទៅ៖</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>កំពុងផ្ញើ {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>កំពុងរង់ចាំម៉ាស៊ីនបញ្ជូនត…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>កំពុងបញ្ឈប់…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>បញ្ឈប់ការផ្ញើ</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>មិនបានផ្ញើ (បានបញ្ឈប់)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>មិនបានផ្ញើ</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>មិនបានផ្ញើ (មិនអាចភ្ជាប់បាន; សូមពិនិត្យបណ្ដាញ ហើយព្យាយាមម្ដងទៀត)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>មិនបានផ្ញើ (ម៉ាស៊ីនបញ្ជូនតរវល់; សូមព្យាយាមម្ដងទៀតបន្តិចទៀត)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>បានផ្ញើឯកសារ {0} ទៅទូរសព្ទ។ ទាញចុះក្រោមនៅលើទូរសព្ទ ដើម្បីទទួលពួកវា។</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>បានផ្ញើឯកសារ {0} ក្នុងចំណោម {1} ទៅទូរសព្ទ។</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>ផ្ញើ {0} ដែលមិនទាន់បានផ្ញើម្ដងទៀត</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>នៅមានឯកសារ {0} មិនទាន់បានផ្ញើទៅទូរសព្ទ៖</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>បន្តផ្ញើ</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>បញ្ឈប់ការផ្ញើ ហើយបិទ</value>
   </data>
 </root>

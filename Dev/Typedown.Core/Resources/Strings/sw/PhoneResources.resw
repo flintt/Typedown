@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Funga</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Msimbo mpya</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Sawa</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Kwenye simu, fungua programu ya kusoma na uchanganue msimbo huu. Unafanya kazi mara moja, kwa dakika 10, na hufichwa baada ya dakika moja; usiupige picha ya skrini wala kuushiriki.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Msimbo umefichwa. Chagua Msimbo mpya ili kuonyesha mwingine.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Bado hakuna simu.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Usajili wa kompyuta hii kwenye seva ya kati si halali tena. Anza upya katika Kusoma kwenye simu.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Seva ya kati ilijibu: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Seva ya kati haifikiki. Kagua mtandao na ujaribu tena.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Haijaonekana kwa siku {0}: huenda imewekwa upya au programu imeondolewa. Iondoe ikiwa haitumiki tena.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Bado huna programu kwenye simu? Changanua msimbo huu kwa simu yako, au fungua ukurasa ulio hapa chini, ili upate Typeleaf Markdown ya Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Seva ya kati iko katika matengenezo. Tafadhali jaribu tena baadaye.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Seva ya kati inaendeshwa na Typeleaf, toleo la programu hii lililochapishwa kwenye Microsoft Store; ni bure kutumia ndani ya vikomo vilivyo hapa chini.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Inatolewa kwa urahisi tu: huenda isipatikane kila wakati, na uaminifu wake haujahakikishwa. Kutumia hifadhi yako mwenyewe ya WebDAV badala yake kumepangwa.</value>
+    <value>Inatolewa kwa urahisi tu: huenda isipatikane kila wakati, na uaminifu wake haujahakikishwa. Unaweza kutumia hifadhi yako mwenyewe ya WebDAV au S3 badala yake.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Imetumwa kupitia seva ya kati ya Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Imetumwa kupitia hifadhi yako: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Badilisha…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Tuma kupitia hifadhi yako mwenyewe ya WebDAV au S3 badala ya seva ya kati ya Typeleaf. Hati husimbwa fiche kwenye kompyuta hii na kuhifadhiwa kwenye folda unayochagua hadi kila simu iwe imezipata; simu huzisoma kutoka hapo. Hakuna kinachopita kwenye seva za Typeleaf, na hakuna vikomo isipokuwa vya hifadhi yako.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Inayooana na S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Anwani</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Sehemu ya mwisho (endpoint)</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Jina la mtumiaji</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Nenosiri</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Ndoo (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Eneo (tupu: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Kitambulisho cha ufunguo wa ufikiaji</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Ufunguo wa siri wa ufikiaji</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Anwani za mtindo wa njia (MinIO; si kwa Aliyun OSS wala Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Simu zitumie vitambulisho vingine (inapendekezwa: vinavyoweza tu kusoma na kuandika folda hii)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Jina la mtumiaji au kitambulisho cha ufunguo wa ufikiaji cha simu</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Nenosiri au ufunguo wa siri wa simu</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Jaribu muunganisho</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Inajaribu…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Imeunganishwa: folda inaweza kuandikwa, kusomwa na kuorodheshwa ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Hifadhi na utumie</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Ghairi</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Jaza anwani, jina la mtumiaji na nenosiri (na ndoo kwa S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Folda hii tayari ina kikasha cha simu cha kompyuta au programu nyingine. Kuchagua tena “Hifadhi na utumie” kunakichukua: simu zilizoongezwa huko hazipokei tena kutoka kwa kompyuta hiyo na lazima ziongezwe tena hapa. Ili kubaki na vyote viwili, chagua folda nyingine kwa kompyuta hii.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Simu zilizoongezwa hadi sasa lazima ziongezwe tena baada ya badiliko hili. Chagua Hifadhi na utumie tena ili kuendelea.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Hifadhi haikukubali jina la mtumiaji na nenosiri (au ufunguo wa ufikiaji na siri).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Hifadhi hairuhusu vitambulisho hivi kutumia folda au ndoo hii.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Ndoo au folda haikupatikana kwenye hifadhi.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Hifadhi haifikiki. Kagua anwani na mtandao, kisha ujaribu tena.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Cheti cha hifadhi hakikukubaliwa (kimeisha muda, kimejisaini chenyewe au ni cha jina lingine).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http isiyosimbwa inaruhusiwa tu kwenye mtandao wa karibu. Tumia anwani ya https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Hiyo si anwani ya wavuti (huanza na https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Ndoo iko katika eneo jingine: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Folda ya hifadhi sasa ina kikasha kingine (kilianzishwa upya kutoka kompyuta au programu nyingine), kwa hivyo simu zilizoongezwa hapa hazipokei tena kutoka kwake.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Kwenye simu, changanua msimbo huu, kisha uandike kaulisiri. Msimbo una vitambulisho vya hifadhi yako na ufunguo wa kikasha: hufichwa baada ya dakika moja; usiupige picha ya skrini wala kuushiriki.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Kaulisiri ya msimbo wa QR (angalau herufi 6; unaiandika kwenye simu)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Onyesha msimbo wa QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Kaulisiri inahitaji angalau herufi 6.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Kwenye simu, kwanza ongeza hifadhi yako kwa mkono (anwani, folda na vitambulisho vilevile), kisha chagua Weka msimbo wa kuoanisha na uandike msimbo ulio hapa chini. Unafanya kazi mara moja, kwa dakika 10; acha dirisha hili wazi hadi simu iongezwe.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, iliongezwa {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Kuondoa simu kunaacha tu kuisubiri: bado ina vitambulisho vya hifadhi na ufunguo wa kikasha hiki. Ili kuikatia ufikiaji, badilisha nenosiri inalotumia, kisha Anza upya na uongeze simu nyingine tena.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Anza upya hufungua kikasha kipya kwenye folda ileile, chenye ufunguo mpya; kisha kila simu itabidi iongezwe tena.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Tumia hifadhi yangu mwenyewe…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Ongeza simu</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Tumia msimbo wa QR badala yake</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Msimbo wa QR umefichwa: unaonyeshwa kwa dakika moja tu kila mara.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Onyesha msimbo mpya wa QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Msimbo wa QR una vitambulisho vya hifadhi yako, kwa hiyo unafungwa kwa kaulisiri: chagua moja hapa, kisha uiandike kwenye simu baada ya kuchanganua.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Bado huna programu kwenye simu? Pata Typeleaf Markdown kwa Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Msimbo huu mdogo hufungua ukurasa wa kupakua tu; hauongezi simu.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Badilisha jina</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Pata msimbo mpya</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Hifadhi yako inakataa maombi kwa sasa ({0}), huenda kwa sababu yalikuwa mengi mno: baadhi ya huduma, kama Jianguoyun, hupunguza idadi ya maombi kwa kila akaunti. Jaribu tena baada ya dakika {1}.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Hifadhi zako za WebDAV na S3, zimehifadhiwa mara moja kwa kila kinachozitumia (Tuma kwa simu, upakiaji wa picha). Manenosiri na funguo za siri huhifadhiwa kwenye Kompyuta hii, zikiwa zimesimbwa kwa akaunti yako ya Windows. Kuondoa muunganisho hapa hakufuti chochote kwenye hifadhi.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Bado hakuna hifadhi ya wingu iliyoongezwa.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Ongeza hifadhi ya wingu…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Hariri</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Jina (kama linavyoonyeshwa hapa)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Umeingia ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Ungependa kuondoa “{0}”? Hakuna kinachofutwa kwenye hifadhi; kutuma kupitia hiyo (Tuma kwa simu, upakiaji wa picha) kunasimama hadi uchague nyingine.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Rudi kwenye Kusoma kwenye simu</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Hifadhi</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Hati zinaenda wapi</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Kipitisho cha Typeleaf (bila malipo, hakuna cha kuweka)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Hifadhi yako ya wingu</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Bado hakuna hifadhi ya wingu iliyoongezwa: ongeza moja katika Mipangilio &gt; Hifadhi ya wingu.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Folda ya kikasha cha simu</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Hifadhi ya wingu</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Hakuna folda iliyopatikana kwenye anwani hii. Kagua anwani: je, inaishia kwa jina la folda iliyoshirikiwa na “/” (kwa mfano https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Mnyororo wa vyeti vya seva haujakamilika: inatuma cheti chake bila cheti cha kati. Sakinisha mnyororo kamili kwenye seva (kwa mfano fullchain.pem), kisha ujaribu tena.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Cheti cha seva ni cha jina jingine. Anwani ya IP hailingani na cheti kilichotolewa kwa jina la kikoa: tumia jina lililo kwenye cheti.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Onyesha kubwa zaidi</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Bofya popote au bonyeza Esc ili kufunga</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Hakuna jibu kutoka {0} ndani ya sekunde {1}. Kagua anwani na lango; kupitia VPN jina linaweza kuelekeza kwenye seva nyingine; lango lisilozungumza HTTPS (TLS) halijibu kamwe.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Simamisha</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Imesimamishwa: haijajaribiwa.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: kila folda iliyo moja kwa moja chini ya /dav/ huwa folda ya kusawazisha ya peke yake. Weka hii ndani ya folda ya kusawazisha iliyopo, kwa mfano 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Folda hii haipo kwenye hifadhi: {0}. Iunde huko kwanza, au chagua “Unda folda” ili kuiunda sasa (kwenye Jianguoyun, folda iliyo moja kwa moja chini ya /dav/ huwa folda mpya ya kusawazisha).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Unda folda</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Kuna kitu kimeharibika. Maelezo yako kwenye kumbukumbu.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Hifadhi ilipata tatizo lake yenyewe. Jaribu tena baada ya muda.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Hifadhi ilijibu kwa namna ambayo programu hii haiwezi kutumia. Hakikisha anwani ni anwani ya WebDAV au S3 (si ukurasa wa wavuti), kisha ujaribu tena.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Imeunganishwa. Inahifadhi…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Muunganisho unafanya kazi ({0} ms). Bado haujahifadhiwa: bofya Hifadhi ili kuuweka.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Kuhifadhi hakukukamilika ndani ya sekunde {0}, kwa hivyo muunganisho haujahifadhiwa. Bofya Hifadhi ili ujaribu tena.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Nenosiri halikuweza kuhifadhiwa kwenye Kompyuta hii, kwa hivyo muunganisho haujahifadhiwa. Bofya Hifadhi ili ujaribu tena.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Muunganisho haukuweza kuandikwa kwenye Kompyuta hii, kwa hivyo haujahifadhiwa. Bofya Hifadhi ili ujaribu tena.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” imeongezwa.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” imehifadhiwa.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Weka nenosiri tena: lilikuwa kwenye Windows Credential Manager, ambayo haijibu. Bofya Hariri.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Funguo za kusoma kwenye simu bado ziko kwenye Windows Credential Manager, ambayo haijibu. Jaribu tena baadaye au baada ya kuwasha upya Kompyuta. Ikiendelea hivyo, bofya Anza upya na uongeze simu zako tena.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Hifadhi ya wingu inayotumika kutuma inahitaji nenosiri lake tena: katika Mipangilio &gt; Hifadhi ya wingu, bofya Hariri.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Inapakia…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Bado hakuna simu iliyoongezwa. Ongeza moja, na hati hii itatumwa kwayo.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Hifadhi ya wingu iliyotumika kutuma, {0}, imeondolewa. Bofya Badilisha… ili uchague hifadhi nyingine au kipelekaji.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>hifadhi ya wingu iliyoondolewa</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Hati hii ni MB {0} pamoja na picha zake; seva ya kati inapokea hadi MB {1} kwa kila hati{2}. Tumia picha chache au ndogo zaidi, au igawanye hati.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Seva ya kati inapokea hadi hati {0} kwa siku: jaribu tena kesho.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Nafasi ya simu zako kwenye seva ya kati imejaa: zimebaki MB {0} kati ya MB {1}. Simu zilizosoma hati huachilia nafasi zinapothibitisha kuzipokea; muda wa hati huisha baada ya siku {2}.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Seva ya kati: hadi MB {0} kwa kila hati, huhifadhiwa siku {1}.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Seva ya kati: hadi MB {0} kwa kila hati, huhifadhiwa siku {1}, hadi {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Picha {0} zimepunguzwa ukubwa ili zitoshee kikomo cha seva ya kati.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Simu</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, ilionekana mwisho {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} imeondoa kompyuta hii (kwenye simu, au kwa kufuta data yake). Haipokei tena kutoka kwenye kompyuta hii.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} imeondolewa.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Tuma kwa simu ulizochagua…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Tuma kwa simu</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Tuma “{0}” kwa:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Tuma</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Seva hii ya kati haiwezi kutuma kwa simu ulizochagua: hati inaenda kwa simu zote.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Ili kutuma kwa simu ulizochagua pekee, kwanza sasisha Typeleaf Markdown hadi 0.9.19 au mpya zaidi kwenye: {0}. Hadi wakati huo hati inaenda kwa simu zote.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Seva ya kati haikukubali chaguo la simu, kwa hivyo hakuna kilichotumwa (kingeenda kwa kila simu). “Tuma kwa simu” hutuma kwa simu zote.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} haipo tena kwenye kikasha hiki, kwa hivyo hakuna kilichotumwa.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Kwa hizi tu: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Si kwa {0}: haipo tena kwenye kikasha hiki.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Msimbo mdogo zaidi (unahitaji Typeleaf Markdown 0.9.19 au mpya zaidi)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Upakiaji ulikatika katikati (muunganisho wa polepole au usio thabiti). Jaribu tena.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Upakiaji ulikatika baada ya {0} kati ya {1} (muunganisho wa polepole au usio thabiti). Jaribu tena.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Tuma kwa simu</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Tuma hati {0} kwa simu…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Inakagua…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>itatumwa jinsi ilivyo kwenye kihariri sasa (bado haijahifadhiwa)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Faili haipo tena.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Faili haiwezi kusomwa (huenda inatumiwa na programu nyingine).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Faili ni kubwa mno kutumwa ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Hati haikuweza kuonyeshwa.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Ni kubwa mno kwa hati moja.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Imezidi idadi ya hati za leo kwa seva ya kati. Jaribu tena kesho.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Hakuna nafasi ya kutosha iliyobaki kwenye seva ya kati.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Zinazoweza kutumwa: {0} kati ya {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>zinazozidi kikomo cha leo: {0} (hati {1} kwa siku)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>zinazozidi nafasi iliyobaki kwenye seva ya kati: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>zinazozidi kikomo cha ukubwa kwa kila hati: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>zisizoweza kusomwa au kuonyeshwa: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Haikuwezekana kuuliza seva ya kati kiasi kilichotumika hadi sasa.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Umedondosha hati {0}. Hati zisizozidi {1} zinaweza kutumwa kwa mara moja: zidondoshe kwa vikundi vidogo. Hakuna kilichotumwa.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Hakuna cha kutuma: hakuna kati ya hizi iliyo faili ya Markdown au ya maandishi.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Faili nyingine zisizo za Markdown au maandishi zimeachwa: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Vipengee {0} vya kwanza vilivyodondoshwa ndivyo pekee vilivyoangaliwa.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Tuma {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Bado hakuna simu iliyoongezwa. Kwanza ongeza moja katika “Kusoma kwenye simu…”.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Kwa: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Tuma kwa:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Inatuma {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Inasubiri seva ya kati…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Inasimamisha…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Acha kutuma</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>haikutumwa (imesimamishwa)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>haikutumwa</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>haikutumwa (haiwezi kuunganisha; kagua mtandao na ujaribu tena)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>haikutumwa (seva ya kati ina shughuli nyingi; jaribu tena baada ya muda)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Hati zilizotumwa kwa simu: {0}. Vuta chini kwenye simu ili kuzipata.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Hati zilizotumwa kwa simu: {0} kati ya {1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Jaribu tena zisizotumwa ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Hati ambazo bado hazijatumwa kwa simu ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Endelea kutuma</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Acha kutuma na ufunge</value>
   </data>
 </root>

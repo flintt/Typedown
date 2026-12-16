@@ -142,7 +142,9 @@ const pasteCtrl = ContentState => {
 
       if (URL_REG.test(href) && href === text) {
         const span = document.createElement('span')
-        span.innerHTML = text
+        // As text: the address is the link's decoded text, and as HTML an address with "<img onerror=...>" in it
+        // became that element and ran (the 2026-12-07 audit's A4; MarkText's paste XSS).
+        span.textContent = text
         link.replaceWith(span)
       }
     }

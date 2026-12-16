@@ -278,7 +278,8 @@ namespace Typedown.Core.Controls
             PrimaryButton.Click -= OnPrimaryButtonClick;
             SecondaryButton.Click -= OnSecondaryButtonClick;
             CloseButton.Click -= OnCloseButtonClick;
-            Closed?.Invoke(this, new(result.Task.Result));
+            // Unloaded without a button pressed (its window closed): none, never a wait for a result that will not come.
+            Closed?.Invoke(this, new(result.Task.IsCompleted ? result.Task.Result : ContentDialogResult.None)); // ui-wait-ok: completed, checked
             FocusManager.GettingFocus -= OnFocusManagerGettingFocus;
             if (prevFocusedElement is FrameworkElement ele && ele.IsLoaded)
                 await FocusManager.TryFocusAsync(ele, FocusState.Programmatic);

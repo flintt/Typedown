@@ -21,6 +21,10 @@ namespace Typedown.Utilities
 
         public FrameworkElement Container { get; private set; }
 
+        /// <summary>A web view's core was made (at a window's start, after its browser ended, a print preview's): its own
+        /// child windows - each with the browser's drop target - are there from now on.</summary>
+        public static event Action<WebViewController> Made;
+
         public WebView2 WebView { get; private set; }
 
         public CoreWebView2 CoreWebView2 => WebView?.CoreWebView2;
@@ -46,6 +50,8 @@ namespace Typedown.Utilities
                 StartupTiming.Reached("web view added");
                 await WebView.EnsureCoreWebView2Async(environment);
                 StartupTiming.Reached("web view ready");
+                // Its windows are there now: whoever puts their own drop targets on a window's children does it again.
+                try { Made?.Invoke(this); } catch (Exception ex) { Log.Debug($"webview: told of the new web view: {ex.Message}"); }
                 return WebView.CoreWebView2 != null;
             }
             catch (Exception ex)

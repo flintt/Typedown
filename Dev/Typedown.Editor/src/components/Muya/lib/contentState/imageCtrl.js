@@ -1,6 +1,7 @@
 import { URL_REG, DATA_URL_REG } from '../config'
 import { correctImageSrc, getImageInfo } from '../utils/getImageInfo'
 import { getImageInfo as getImageSrc } from '../utils'
+import { encodeImageUrl } from '../utils/imageUrl'
 
 const imageCtrl = ContentState => {
   /**
@@ -33,7 +34,7 @@ const imageCtrl = ContentState => {
     // Only encode URLs but not local paths or data URLs
     let imgUrl
     if (URL_REG.test(src)) {
-      imgUrl = encodeURI(src)
+      imgUrl = encodeImageUrl(src)
     } else if (DATA_URL_REG.test(src)) {
       imgUrl = src
     } else {

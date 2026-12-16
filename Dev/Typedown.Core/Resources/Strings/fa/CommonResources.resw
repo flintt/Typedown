@@ -222,7 +222,7 @@
     <comment>编辑/复制为 HTML 代码</comment>
   </data>
   <data name="CopyAsMarkdown" xml:space="preserve">
-    <value>کپی به عنوان علامت گذاری</value>
+    <value>کپی به‌صورت Markdown</value>
     <comment>编辑/复制为 Markdown</comment>
   </data>
   <data name="CopyAsPath" xml:space="preserve">
@@ -242,7 +242,7 @@
     <comment>复制图片到...</comment>
   </data>
   <data name="CopyPasteAs" xml:space="preserve">
-    <value>کپی / خمیر به عنوان...</value>
+    <value>کپی / جای‌گذاری به‌صورت...</value>
     <comment>编辑/复制/粘贴为...</comment>
   </data>
   <data name="CopyToPath" xml:space="preserve">
@@ -282,7 +282,7 @@
     <comment>段落/降低标题级别</comment>
   </data>
   <data name="Default" xml:space="preserve">
-    <value>پیش فرض</value>
+    <value>پیش‌فرض</value>
     <comment>默认</comment>
   </data>
   <data name="Delete" xml:space="preserve">
@@ -326,7 +326,7 @@
     <comment>格式/斜体</comment>
   </data>
   <data name="Enable" xml:space="preserve">
-    <value>فعال</value>
+    <value>فعال کردن</value>
     <comment>启用</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -338,11 +338,11 @@
     <comment>文件/导出</comment>
   </data>
   <data name="ExportSettings" xml:space="preserve">
-    <value>تنظیمات صادرات</value>
+    <value>تنظیمات صادر کردن</value>
     <comment>文件/导出/导出设置</comment>
   </data>
   <data name="ExportToPDF" xml:space="preserve">
-    <value>صادرات به عنوان پی دی اف</value>
+    <value>صادر کردن به‌صورت PDF</value>
     <comment>文件/导出/导出为PDF</comment>
   </data>
   <data name="Feedback" xml:space="preserve">
@@ -398,7 +398,7 @@
     <comment>脚注</comment>
   </data>
   <data name="FootnoteNotFound" xml:space="preserve">
-    <value>نشانگر پاورقی یافت نشد [^{شناسه}]:</value>
+    <value>نشانگر پاورقی یافت نشد [^{identifier}]:</value>
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
@@ -586,7 +586,7 @@
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
-    <value>پری دریایی</value>
+    <value>Mermaid</value>
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
@@ -674,7 +674,7 @@
     <comment>开关/关</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>باشه</value>
+    <value>تأیید</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="On" xml:space="preserve">
@@ -710,7 +710,7 @@
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
-    <value>لیست سفارش داده شده</value>
+    <value>فهرست شماره‌دار</value>
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
@@ -726,7 +726,7 @@
     <comment>编辑/粘贴</comment>
   </data>
   <data name="PasteAsPlainText" xml:space="preserve">
-    <value>خمیر به عنوان متن ساده</value>
+    <value>جای‌گذاری به‌صورت متن ساده</value>
     <comment>编辑/粘贴为纯文本</comment>
   </data>
   <data name="Path" xml:space="preserve">
@@ -882,7 +882,7 @@
     <comment>格式/下划线</comment>
   </data>
   <data name="Undo" xml:space="preserve">
-    <value>خنثیسازی</value>
+    <value>واگرد</value>
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
@@ -906,7 +906,7 @@
     <comment>使用系统设置</comment>
   </data>
   <data name="VegaChart" xml:space="preserve">
-    <value>نمودار وگا</value>
+    <value>نمودار Vega</value>
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
@@ -938,7 +938,7 @@
     <comment>词(复数)</comment>
   </data>
   <data name="YAMLFrontMatter" xml:space="preserve">
-    <value>یامل ماده جلو</value>
+    <value>سرآیند YAML</value>
     <comment>YAML Front Matter</comment>
   </data>
   <data name="Zoom" xml:space="preserve">
@@ -1485,5 +1485,25 @@
   </data>
   <data name="LinkRunsProgram.Content" xml:space="preserve">
     <value>این یک برنامه یا اسکریپت است و اجرا خواهد شد.</value>
+  </data>
+  <data name="Marks" xml:space="preserve">
+    <value>نشانه‌ها</value>
+    <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
+  </data>
+  <data name="ToggleMark" xml:space="preserve">
+    <value>افزودن/برداشتن نشانه</value>
+    <comment>编辑/标记/添加或取消光标所在块的标记</comment>
+  </data>
+  <data name="NextMark" xml:space="preserve">
+    <value>نشانهٔ بعدی</value>
+    <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
+  </data>
+  <data name="PreviousMark" xml:space="preserve">
+    <value>نشانهٔ قبلی</value>
+    <comment>编辑/标记/跳到上一个标记</comment>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>پاک کردن نشانه‌های این سند</value>
+    <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
 </root>

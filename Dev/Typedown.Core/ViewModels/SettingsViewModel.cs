@@ -453,10 +453,18 @@ namespace Typedown.Core.ViewModels
 
         /// <summary>The reader agreed once to Send to phone's relay (a service run by Typeleaf): asked before its first request.</summary>
         public bool SendToPhoneConsented { get => GetSettingValue(false); set => SetSettingValue(value); }
+        // Phone reading's own-storage QR code in its smaller form (TLP2:L:, protocol §7.2), which phone apps before 0.9.19
+        // cannot read: the JSON form by default for now, the reader's switch remembered.
+        public bool PhoneQrCompact { get => GetSettingValue(false); set => SetSettingValue(value); }
 
         public ExportAfterAction AfterExport { get => GetSettingValue(OpenFolderAfterExport ? ExportAfterAction.OpenFolder : ExportAfterAction.Notify); set => SetSettingValue(value); }
         public bool FileExportDatabaseInitialized { get => GetSettingValue(false); set => SetSettingValue(value); }
         public bool ImageUploadDatabaseInitialized { get => GetSettingValue(false); set => SetSettingValue(value); }
+
+        /// <summary>The S3 uploads' own fields were moved over to saved connections (Settings > Cloud storage), once: an
+        /// upload set back to its own fields afterwards stays so (ImageUpload.MoveToSavedConnectionsAsync).</summary>
+        public bool ImageUploadConnectionsMoved { get => GetSettingValue(false); set => SetSettingValue(value); }
+
         public IServiceProvider ServiceProvider { get; }
 
         public Command<Unit> ResetSettingsCommand { get; } = new();

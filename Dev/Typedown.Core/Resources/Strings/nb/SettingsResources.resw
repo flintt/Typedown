@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>Om søknad</value>
+    <value>Om programmet</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -338,7 +338,7 @@
     <comment>导出/PDF</comment>
   </data>
   <data name="General.Application" xml:space="preserve">
-    <value>Søknad</value>
+    <value>Program</value>
     <comment>通用/应用</comment>
   </data>
   <data name="General.AutoSave.Description" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Skikk</value>
+    <value>Egendefinert</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -406,11 +406,11 @@
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
-    <value>Egendefinerte snarveier</value>
+    <value>Egendefinerte hurtigtaster</value>
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Snarveier</value>
+    <value>Hurtigtaster</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -514,7 +514,7 @@
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>Snarveier</value>
+    <value>Hurtigtaster</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Les dokumenter på telefonen via et relé: Fil &gt; Eksporter &gt; Send til telefon, fane- og filmenyene og statuslinjen. Av: alt skjult, og ingenting sendes til reléet.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Skylagring</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Denne opplastingens egne innstillinger (nedenfor)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Ingen WebDAV-lagring er lagret ennå: legg til en med «Legg til skylagring…».</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Skylagringen denne opplastingen bruker, er ikke lagret lenger: velg en annen i innstillingene.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Tilbake til bildeopplasting</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Opplasting til «{0}» mislyktes: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Mappe for bilder</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Påkrevd: redigeringsprogrammet og leserne dine åpner bilder uten WebDAV-passordet ditt, så en lenke til WebDAV-adressen ville ikke vises. Skriv inn en adresse der de samme filene kan leses uten pålogging (en webserver eller offentlig deling); lenken er denne adressen, så mappen og filnavnet.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Opplasting til WebDAV krever en lagret WebDAV-lagring og en offentlig URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Fyll ut Bucket: bucketen bildene legges i.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

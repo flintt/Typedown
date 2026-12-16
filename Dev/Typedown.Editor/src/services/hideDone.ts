@@ -51,7 +51,7 @@ function struck(el: Element): boolean {
 }
 
 // What done() said of each block, until something in it changes (the observer's records, forgotten below): each key
-// looked at every block of the document again - the user's orbit document (75k characters) spent 6 to 10 ms a key in it.
+// looked at every block of the document again - a user's document (75k characters) spent 6 to 10 ms a key in it.
 let doneOf = new WeakMap<Element, boolean>()
 let doneReading = false
 
@@ -77,6 +77,15 @@ function done(el: Element): boolean {
         if (box && (box.classList.contains('ag-checkbox-checked') || (box as HTMLInputElement).checked)) return true
     }
     return struck(el)
+}
+
+/**
+ * Done, as Hide Done Items has it: a ticked task, a list item struck through whole; a paragraph struck through whole (not
+ * one in a list item, which goes with its item). Put in Scratchpad leaves these out (the user, 2026-12-03).
+ */
+export function isDoneBlock(el: Element): boolean {
+    if (el.tagName === 'P' && el.closest('li')) return false
+    return done(el)
 }
 
 // Drawn again: marked again at once, before the page is painted. A block's class set anew (the editor marking the active

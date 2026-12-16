@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Dún</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Cód nua</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Ar an bhfón, oscail an léitheoir agus scan an cód seo. Oibríonn sé uair amháin, ar feadh 10 nóiméad, agus ceiltear é tar éis nóiméid; ná glac gabháil scáileáin de agus ná comhroinn é.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Tá an cód ceilte. Roghnaigh Cód nua chun ceann eile a thaispeáint.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Níl aon fhón ann fós.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Níl clárú an ríomhaire seo ar an bhfreastalaí athsheachadta bailí a thuilleadh. Tosaigh arís in Léamh ar an bhfón.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>D'fhreagair an freastalaí athsheachadta: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Ní féidir teacht ar an bhfreastalaí athsheachadta. Seiceáil an líonra agus bain triail eile as.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Gan feiceáil le {0} lá: b'fhéidir gur athshocraíodh nó gur díshuiteáladh é. Bain é mura n-úsáidtear é a thuilleadh.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Níl aip fóin agat fós? Scan an cód seo le d'fhón, nó oscail an leathanach thíos, chun Typeleaf Markdown do Android a fháil.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Tá obair chothabhála ar siúl ar an bhfreastalaí athsheachadta. Bain triail eile as ar ball.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Is é Typeleaf, leagan den aip seo atá foilsithe sa Microsoft Store, a ritheann an freastalaí athsheachadta; tá sé saor in aisce le húsáid laistigh de na teorainneacha thíos.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Cuirtear ar fáil é mar áis amháin: b'fhéidir nach mbeidh sé ar fáil i gcónaí, agus níl a iontaofacht ráthaithe. Tá sé beartaithe go mbeidh tú in ann do stóras WebDAV féin a úsáid ina ionad.</value>
+    <value>Cuirtear ar fáil é mar áis amháin: b'fhéidir nach mbeidh sé ar fáil i gcónaí, agus níl a iontaofacht ráthaithe. Is féidir leat do stóras WebDAV nó S3 féin a úsáid ina ionad.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Seolta tríd an bhfreastalaí athsheachadta de chuid Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Seolta trí do stóras: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Athraigh…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Seol trí do stóras WebDAV nó S3 féin in ionad fhreastalaí athsheachadta Typeleaf. Criptítear doiciméid ar an ríomhaire seo agus coinnítear iad san fhillteán a roghnaíonn tú go dtí go mbeidh siad ag gach fón; léann na fóin as sin iad. Ní théann aon ní trí fhreastalaithe Typeleaf, agus níl aon teorainn ann ach teorainneacha do stórais.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Comhoiriúnach le S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Seoladh</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Críochphointe</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Ainm úsáideora</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Pasfhocal</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Buicéad</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Réigiún (folamh: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Aitheantas na heochrach rochtana</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Eochair rúnda rochtana</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Seoltaí i stíl conaire (MinIO; ní d'Aliyun OSS ná do Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Úsáideann na fóin dintiúir eile (molta: dintiúir nach féidir leo ach an fillteán seo a léamh agus scríobh ann)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Ainm úsáideora nó aitheantas eochrach rochtana na bhfón</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Pasfhocal nó eochair rúnda na bhfón</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Tástáil an nasc</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Á thástáil…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Ceangailte: is féidir scríobh san fhillteán, é a léamh agus a liostú ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Sábháil agus úsáid</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Cealaigh</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Líon isteach an seoladh, an t-ainm úsáideora agus an pasfhocal (agus an buicéad do S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Tá bosca isteach fóin ríomhaire nó aipe eile san fhillteán seo cheana. Má roghnaíonn tú Sábháil agus úsáid arís, glacfar seilbh air: ní fhaigheann na fóin a cuireadh leis ansin aon rud ón ríomhaire sin a thuilleadh agus caithfear iad a chur leis arís anseo. Chun an dá cheann a choinneáil, roghnaigh fillteán eile don ríomhaire seo.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Caithfear na fóin a cuireadh leis go dtí seo a chur leis arís tar éis an athraithe seo. Roghnaigh Sábháil agus úsáid arís chun leanúint ar aghaidh.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Níor ghlac an stóras leis an ainm úsáideora agus an pasfhocal (nó leis an eochair rochtana agus an rún).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Ní cheadaíonn an stóras do na dintiúir seo an fillteán nó an buicéad seo a úsáid.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Níor aimsíodh an buicéad nó an fillteán ar an stóras.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Ní féidir teacht ar an stóras. Seiceáil an seoladh agus an líonra, agus bain triail eile as.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Níor glacadh le teastas an stórais (imithe in éag, féinsínithe nó d'ainm eile).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Ní cheadaítear http gan chriptiú ach ar an líonra áitiúil. Úsáid seoladh https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Ní seoladh gréasáin é sin (tosaíonn sé le https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Tá an buicéad i réigiún eile: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Tá bosca isteach eile i bhfillteán an stórais anois (tosaíodh as an nua ó ríomhaire nó aip eile), mar sin ní fhaigheann na fóin a cuireadh leis anseo aon ní uaidh a thuilleadh.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Ar an bhfón, scan an cód seo, ansin clóscríobh an pasfhrása. Tá dintiúir do stórais agus eochair an bhosca isteach sa chód: ceiltear é tar éis nóiméid; ná glac gabháil scáileáin de agus ná comhroinn é.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Pasfhrása an chóid QR (6 charachtar ar a laghad; clóscríobhann tú ar an bhfón é)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Taispeáin an cód QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Caithfidh 6 charachtar ar a laghad a bheith sa phasfhrása.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Ar an bhfón, cuir do stóras leis de láimh ar dtús (an seoladh, an fillteán agus na dintiúir chéanna), ansin roghnaigh Cuir isteach cód péireála agus clóscríobh an cód thíos. Oibríonn sé uair amháin, ar feadh 10 nóiméad; coinnigh an fhuinneog seo oscailte go dtí go mbeidh an fón curtha leis.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, curtha leis {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Nuair a bhaintear fón, ní stoptar ach ag fanacht leis: coinníonn sé dintiúir an stórais agus eochair an bhosca isteach seo. Chun é a ghearradh amach, athraigh an pasfhocal a úsáideann sé, ansin roghnaigh Tosaigh as an nua agus cuir na fóin eile leis arís.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Cruthaíonn Tosaigh as an nua bosca isteach nua san fhillteán céanna, le heochair nua; ansin caithfear gach fón a chur leis arís.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Úsáid mo stóras féin…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Cuir fón leis</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Úsáid an cód QR ina ionad</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Tá an cód QR i bhfolach: ní thaispeántar é ach ar feadh nóiméid ag an am.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Taispeáin cód QR nua</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Tá dintiúir do stórais sa chód QR, mar sin tá sé faoi ghlas le pasfhrása: roghnaigh ceann anseo, agus clóscríobh ar an bhfón é tar éis scanadh.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Níl an aip ar an bhfón fós? Faigh Typeleaf Markdown do Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ní osclaíonn an cód beag seo ach an leathanach íoslódála; ní chuireann sé an fón leis.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Athainmnigh</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Faigh cód nua</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Tá do stóras ag diúltú d’iarratais faoi láthair ({0}), is dóigh mar go raibh an iomarca acu ann: cuireann seirbhísí áirithe, ar nós Jianguoyun, teorainn leis an líon is féidir le cuntas a dhéanamh. Bain triail eile as i gceann {1} nóim.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Do stórais WebDAV agus S3, sábháilte uair amháin do gach rud a úsáideann iad (Seol chuig an bhfón, uaslódáil íomhánna). Coinnítear pasfhocail agus eochracha rúnda ar an ríomhaire seo, criptithe do do chuntas Windows. Ní scriostar aon rud ar an stóras má bhaintear nasc anseo.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Níl aon stóras scamaill curtha leis fós.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Cuir stóras scamaill leis…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Cuir in eagar</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Ainm (mar a thaispeántar anseo)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Sínithe isteach ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Bain “{0}”? Ní scriostar aon rud ar an stóras; stopann seoladh tríd (Seol chuig an bhfón, uaslódáil íomhánna) go roghnaítear ceann eile.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Ar ais chuig Léamh ar an bhfón</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Sábháil</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Cá dtéann doiciméid</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Athsheachadán Typeleaf (saor in aisce, gan socrú)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Do stóras scamaill</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Níl aon stóras scamaill curtha leis fós: cuir ceann leis i Socruithe &gt; Stóras scamaill.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Fillteán bhosca isteach na bhfón</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Stóras scamaill</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Níor aimsíodh fillteán ag an seoladh seo. Seiceáil an seoladh: an gcríochnaíonn sé le hainm an fhillteáin chomhroinnte agus “/” (mar shampla https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Tá slabhra teastas an fhreastalaí neamhiomlán: seolann sé a theastas gan an teastas idirmheánach. Suiteáil an slabhra iomlán ar an bhfreastalaí (mar shampla fullchain.pem) agus bain triail eile as.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Is d’ainm eile teastas an fhreastalaí. Ní mheaitseálann seoladh IP teastas a eisíodh d’ainm fearainn: úsáid an t-ainm atá sa teastas.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Taispeáin níos mó</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Cliceáil áit ar bith nó brúigh Esc chun é a dhúnadh</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Gan freagra ó {0} i {1} s. Seiceáil an seoladh agus an port; thar VPN d’fhéadfadh an t-ainm dul chuig freastalaí eile; ní fhreagraíonn port nach labhraíonn HTTPS (TLS) choíche.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Stoptha: gan tástáil.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: bíonn gach fillteán díreach faoi /dav/ ina fhillteán sioncronaithe dá chuid féin. Cuir an ceann seo taobh istigh d’fhillteán sioncronaithe atá ann, mar shampla 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Níl an fillteán seo ar an stóras: {0}. Cruthaigh ansin é ar dtús, nó roghnaigh Cruthaigh fillteán chun é a dhéanamh anois (ar Jianguoyun, bíonn fillteán díreach faoi /dav/ ina fhillteán sioncronaithe nua).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Cruthaigh fillteán</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Chuaigh rud éigin mícheart. Tá na sonraí sa logchomhad.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Bhí fadhb dá chuid féin ag an stóras. Bain triail eile as i gceann tamaill.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Thug an stóras freagra nach féidir leis an aip seo a úsáid. Seiceáil gurb é seoladh WebDAV nó S3 an seoladh (ní leathanach gréasáin), agus bain triail eile as.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Ceangailte. Á shábháil…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Tá an ceangal ag obair ({0} ms). Níl sé sábháilte fós: cliceáil Sábháil chun é a choinneáil.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Níor críochnaíodh an sábháil laistigh de {0} soicind, mar sin níl an ceangal sábháilte. Cliceáil Sábháil chun triail eile a bhaint as.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Níorbh fhéidir an pasfhocal a stóráil ar an ríomhaire seo, mar sin níl an ceangal sábháilte. Cliceáil Sábháil chun triail eile a bhaint as.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Níorbh fhéidir an ceangal a scríobh ar an ríomhaire seo, mar sin níl sé sábháilte. Cliceáil Sábháil chun triail eile a bhaint as.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Cuireadh “{0}” leis.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Sábháladh “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Cuir isteach an pasfhocal arís: bhí sé i mBainisteoir Dintiúr Windows, nach bhfuil ag freagairt. Cliceáil Cuir in eagar.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Tá eochracha na léitheoireachta ar an bhfón fós i mBainisteoir Dintiúr Windows, nach bhfuil ag freagairt. Bain triail eile as ar ball nó tar éis an ríomhaire a atosú. Má leanann sé mar sin, cliceáil Tosaigh as an nua agus cuir do chuid fón leis arís.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Tá pasfhocal an stórais scamaill a úsáidtear le seoladh ag teastáil arís: in Socruithe &gt; Stóras scamaill, cliceáil Cuir in eagar.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Á lódáil…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Níor cuireadh fón leis fós. Cuir ceann leis, agus seolfar an doiciméad seo chuige.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Baineadh an stóras scamaill a úsáideadh le seoladh, {0}. Cliceáil Athraigh… chun stóras eile nó an athsheachadán a roghnú.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>stóras scamaill a baineadh</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Tá an doiciméad seo {0} MB lena chuid íomhánna; glacann an freastalaí athsheachadta le suas le {1} MB in aghaidh an doiciméid{2}. Úsáid níos lú íomhánna nó íomhánna níos lú, nó roinn an doiciméad.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Glacann an freastalaí athsheachadta le suas le {0} doiciméad sa lá: bain triail eile as amárach.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Tá an spás do d'fhóin ar an bhfreastalaí athsheachadta lán: {0} MB fágtha as {1} MB. Saorann fóin a léigh doiciméid spás nuair a dhearbhaíonn siad go bhfuair siad iad; téann doiciméid in éag tar éis {2} lá.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Freastalaí athsheachadta: suas le {0} MB in aghaidh an doiciméid, coinnítear é {1} lá.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Freastalaí athsheachadta: suas le {0} MB in aghaidh an doiciméid, coinnítear é {1} lá, go dtí {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Íomhánna a laghdaíodh le go luífidís le teorainn an fhreastalaí athsheachadta: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Fón</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, le feiceáil go deireanach {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>Bhain {0} an ríomhaire seo (ar an bhfón, nó trína shonraí a ghlanadh). Ní fhaigheann sé aon rud ón ríomhaire seo a thuilleadh.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Baineadh {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Seol chuig fóin roghnaithe…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Seol chuig fóin</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Seol “{0}” chuig:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Seol</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ní féidir leis an bhfreastalaí athsheachadta seo seoladh chuig fóin roghnaithe: téann an doiciméad chuig gach ceann acu.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Chun seoladh chuig fóin roghnaithe amháin, nuashonraigh Typeleaf Markdown go 0.9.19 nó níos déanaí ar dtús ar: {0}. Go dtí sin téann an doiciméad chuig gach fón.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Níor ghlac an freastalaí athsheachadta leis an rogha fón, mar sin níor seoladh aon rud (rachadh sé chuig gach fón). Seolann “Seol chuig an bhfón” chuig gach ceann acu.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>Níl {0} sa bhosca isteach seo a thuilleadh, mar sin níor seoladh aon rud.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Chuig seo amháin: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ní chuig {0}: níl sé sa bhosca isteach seo a thuilleadh.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Cód níos lú (teastaíonn Typeleaf Markdown 0.9.19 nó níos déanaí)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Gearradh an t-uaslódáil i lár báire (nasc mall nó éagobhsaí). Bain triail eile as.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Gearradh an t-uaslódáil tar éis {0} as {1} (nasc mall nó éagobhsaí). Bain triail eile as.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Seol chuig an bhfón</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Seol doiciméid chuig an bhfón ({0})…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Á sheiceáil…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>seolfar é mar atá sé san eagarthóir anois (níor sábháladh fós)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Níl an comhad ann a thuilleadh.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Ní féidir an comhad a léamh (b’fhéidir go bhfuil ríomhchlár eile á úsáid).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Tá an comhad rómhór le seoladh ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Níorbh fhéidir an doiciméad a rindreáil.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Rómhór do dhoiciméad amháin.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Tá líon na ndoiciméad don lá inniu sroichte ar an bhfreastalaí athsheachadta. Bain triail eile as amárach.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Níl go leor spáis fágtha ar an bhfreastalaí athsheachadta.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Is féidir {0} as {1} a sheoladh</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} os cionn theorainn an lae inniu ({1} doiciméad sa lá)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} os cionn an spáis atá fágtha ar an bhfreastalaí athsheachadta</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} os cionn na teorann méide in aghaidh an doiciméid</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} nach féidir a léamh ná a rindreáil</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Níorbh fhéidir a fháil amach ón bhfreastalaí athsheachadta cé mhéad atá in úsáid go dtí seo.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Scaoileadh {0} doiciméad. Is féidir suas le {1} a sheoladh ag an am céanna: scaoil iad i ngrúpaí níos lú. Níor seoladh aon rud.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Níl aon rud le seoladh: níl aon cheann díobh ina chomhad Markdown ná téacs.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Fágadh comhaid eile ar lár nach comhaid Markdown ná téacs iad: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Níor scrúdaíodh ach na chéad {0} mír a scaoileadh.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Seol ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Níor cuireadh fón leis fós. Cuir ceann leis in “Léamh ar an bhfón…” ar dtús.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Chuig: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Seol chuig:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Ag seoladh {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Ag fanacht leis an bhfreastalaí athsheachadta…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Á stopadh…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Stop an seoladh</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>níor seoladh (stopadh)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>níor seoladh</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>níor seoladh (ní féidir ceangal; seiceáil an líonra agus bain triail eile as)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>níor seoladh (tá an freastalaí athsheachadta gnóthach; bain triail eile as ar ball)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Doiciméid seolta chuig an bhfón: {0}. Tarraing anuas ar an bhfón chun iad a fháil.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Doiciméid seolta chuig an bhfón: {0} as {1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Seol arís na cinn nár seoladh ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Doiciméid nár seoladh chuig an bhfón fós ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Lean ar aghaidh ag seoladh</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Stop an seoladh agus dún</value>
   </data>
 </root>

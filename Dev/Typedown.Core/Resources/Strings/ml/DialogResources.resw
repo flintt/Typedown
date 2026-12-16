@@ -126,7 +126,7 @@
     <comment>未保存对话框/是否要保存更改？</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>ക്യാൻസൽ ചെയ്യ്</value>
+    <value>റദ്ദാക്കുക</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="Confirm" xml:space="preserve">
@@ -146,7 +146,7 @@
     <comment>恢复文件对话框/删除</comment>
   </data>
   <data name="Don'tSave" xml:space="preserve">
-    <value>രക്ഷിക്കരുത്</value>
+    <value>സംരക്ഷിക്കരുത്</value>
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -214,7 +214,7 @@
     <comment>文件保存对话框/保存</comment>
   </data>
   <data name="SaveErrorTitle" xml:space="preserve">
-    <value>Save പരാജയപ്പെട്ടു</value>
+    <value>സംരക്ഷിക്കൽ പരാജയപ്പെട്ടു</value>
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>സംരക്ഷിക്കാതെ അടച്ചു; സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ ഉപേക്ഷിച്ചു.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>പൂർത്തിയാകാത്ത ഒരു സംരക്ഷണത്തിൽ നിന്ന് {0} പുനഃസ്ഥാപിച്ചു.</value>
   </data>
 </root>

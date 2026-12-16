@@ -146,7 +146,7 @@
     <comment>恢复文件对话框/删除</comment>
   </data>
   <data name="Don'tSave" xml:space="preserve">
-    <value>Peidiwch Arbed</value>
+    <value>Peidio â chadw</value>
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -170,7 +170,7 @@
     <comment>环境检查对话框/立即安装</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>OCÊ</value>
+    <value>Iawn</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="NoClipboardText" xml:space="preserve">
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Caewyd heb gadw; taflwyd y newidiadau heb eu cadw.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Cafodd {0} ei adfer o gadw na orffennodd.</value>
   </data>
 </root>

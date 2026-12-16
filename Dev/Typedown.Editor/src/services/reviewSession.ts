@@ -11,11 +11,21 @@ import {
 } from './review'
 import { renumberedAt } from './orderedLists'
 import { isBreakAndMarks } from './reviewMap'
+import { isDelimiter, repairedTables } from './reviewTables'
+
+/**
+ * How the document in review is shown, as Word's views (the user, 2026-12-08): 'markup' the text with its revisions
+ * marked - the only view where they are accepted or rejected; 'final' the text as it is, nothing marked; 'original' the
+ * text before the revisions (the baseline), read-only, over the editor, which keeps the document's own text.
+ */
+export type ReviewShowing = 'markup' | 'final' | 'original'
 
 /** What the host sends with a document in review (or in ReviewSet): null or on false, no review. */
 export interface ReviewPayload {
     on: boolean
-    /** Show the revisions (false: the document as if all were accepted). */
+    /** The view (absent: by `show`, the host's word before there were three). */
+    view?: ReviewShowing
+    /** Show the revisions (false: the document as if all were accepted) - the view before there were three. */
     show?: boolean
     /** Only one source's revisions shown and acted on ('' the reader's); null or absent: all. */
     filter?: string | null
@@ -24,7 +34,16 @@ export interface ReviewPayload {
     /** Who the differences nobody is known for are from (a program's write to a tab in the background). */
     fallback?: RevisionSource | null
     /** The words the page shows, in the interface's language. */
-    labels?: { accept?: string, reject?: string, you?: string, locale?: string, formats?: Record<string, string>, changes?: Record<string, string> }
+    labels?: ReviewLabels
+}
+
+/** The page's words from the host, in the interface's language. */
+export interface ReviewLabels {
+    accept?: string, reject?: string, you?: string, locale?: string, formats?: Record<string, string>, changes?: Record<string, string>
+    /** Why nothing was accepted or rejected: the revisions are not shown (the final or the original view). */
+    held?: string
+    /** The banner over the original view: what it is, and that it is read-only. */
+    original?: string
 }
 
 /** How an editor shows the revisions: Muya's and CodeMirror's. Offsets are in the Markdown. */
@@ -70,7 +89,7 @@ export interface ReviewOutcome {
 
 interface State {
     on: boolean
-    show: boolean
+    view: ReviewShowing
     filter: string | null
     baseline: string
     revisions: Revision[]
@@ -80,15 +99,44 @@ interface State {
     lastText: string | null
     baselineChanged: boolean
     outcomes: ReviewOutcome[]
-    labels: { accept: string, reject: string, you: string, locale?: string, formats?: Record<string, string>, changes?: Record<string, string> }
+    labels: ReviewLabels & { accept: string, reject: string, you: string }
 }
 
 const state: State = {
-    on: false, show: true, filter: null, baseline: '', revisions: [], pending: null, fallback: YOU, lastText: null,
+    on: false, view: 'markup', filter: null, baseline: '', revisions: [], pending: null, fallback: YOU, lastText: null,
     baselineChanged: false, outcomes: [], labels: { accept: '✓', reject: '✗', you: '' },
 }
 
 export const reviewActive = () => state.on
+
+/** The view the document in review is shown in ('markup' when not in review). */
+export const reviewShowing = (): ReviewShowing => state.on ? state.view : 'markup'
+
+/**
+ * Whether the page holds the document read-only for review: the original view is shown over it, and nothing may change
+ * the text under it - typing would go into a text the reader does not see (the editor's own read-only switch is on).
+ */
+export const reviewHoldsText = () => state.on && state.view === 'original'
+
+// Who shows the original view (the editor shell: the baseline rendered over the editor); null: none to show.
+let presentOriginal: ((baseline: string | null) => void) | null = null
+let presented: string | null = null
+
+export function registerOriginalPresenter(present: (baseline: string | null) => void): () => void {
+    presentOriginal = present
+    presented = null
+    present(null)
+    setTimeout(() => presentNow(), 0)
+    return () => { if (presentOriginal === present) { presentOriginal = null; presented = null } }
+}
+
+/** The original view brought up to date (shown, its text changed, gone); `force`: drawn again (the editor's mode changed). */
+export function presentNow(force = false) {
+    const baseline = reviewHoldsText() ? state.baseline : null
+    if (!force && baseline === presented) return
+    presented = baseline
+    presentOriginal?.(baseline)
+}
 
 /** The page's text now and the way to put new text in (as the reader's edit, reported to the host): the editor shell's. */
 export interface ReviewHost {
@@ -115,6 +163,7 @@ export function setReview(payload: ReviewPayload | null | undefined, newDocument
         state.lastText = null
         hideActions()
         if (was) view?.clear()
+        presentNow()
         return
     }
     const p = payload!
@@ -128,11 +177,14 @@ export function setReview(payload: ReviewPayload | null | undefined, newDocument
         state.baselineChanged = false
     }
     state.on = true
-    state.show = p.show !== false
+    const was = state.view
+    state.view = p.view === 'final' || p.view === 'original' || p.view === 'markup' ? p.view : p.show === false ? 'final' : 'markup'
+    if (state.view !== was) { hideActions(); readingAt = null }
     state.filter = p.filter ?? null
     state.fallback = p.fallback ?? YOU
     if (p.labels) state.labels = { ...state.labels, ...Object.fromEntries(Object.entries(p.labels).filter(([, v]) => !!v)) }
     if (!newDocument) refresh()
+    presentNow()
 }
 
 // The page's clock for revisions; a test moves it on (window.__typedownReviewClockOffset, ms) instead of waiting.
@@ -196,7 +248,12 @@ function absorbWriting(text: string, region: { from: number, to: number } | null
     // An ordered list's number moved on (an item put in above it) is writing even beside the item put in.
     const listNumber = (r: Revision) => r.kind === 'replace' && kind(r.oldText) === 'n' && kind(r.newText) === 'n' &&
         /^[ \t]*(?:>[ \t]?)*[ \t]*\d*$/.test(text.slice(text.lastIndexOf('\n', r.curStart - 1) + 1, r.curStart)) && /^\d*[.)]/.test(text.slice(r.curEnd))
-    const writing = state.revisions.filter((r, i) => writingOnly[i] && (listNumber(r) ||
+    // A table's delimiter row grown or shrunk by a column (a pipe put in or taken out) is not writing: the column's header
+    // cell stays a revision, and a baseline with the one and not the other had no table - the original view showed a
+    // paragraph of pipes (the user on 1.4.5.23). Its dashes padded again are writing still.
+    const lineAt = (t: string, at: number) => { const s = t.lastIndexOf('\n', at - 1) + 1, e = t.indexOf('\n', at); return t.slice(s, e < 0 ? t.length : e) }
+    const column = (r: Revision) => (r.oldText + r.newText).includes('|') && isDelimiter(lineAt(text, r.curStart))
+    const writing = state.revisions.filter((r, i) => writingOnly[i] && !column(r) && (listNumber(r) ||
         !touched(r) || ((sameKindOfMark(r) || (r.kind !== 'replace' && !(r.newText + r.oldText).includes('\n'))) && !besideWords(i) && !atCaret(r))))
     if (writing.length) {
         state.baseline = acceptAll(state.baseline, writing)
@@ -205,7 +262,7 @@ function absorbWriting(text: string, region: { from: number, to: number } | null
     }
 }
 
-const shown = () => !state.show ? [] : state.filter === null ? state.revisions : state.revisions.filter(r => r.source === state.filter)
+const shown = () => state.view !== 'markup' ? [] : state.filter === null ? state.revisions : state.revisions.filter(r => r.source === state.filter)
 
 function redraw() {
     if (!view) return
@@ -215,6 +272,8 @@ function redraw() {
     // its buttons.
     for (const r of state.revisions) r.structure = structureChange(state.baseline, text, r) ?? undefined
     view.draw(shown(), text)
+    // The baseline taken in (writing only, services above): the original view with it.
+    presentNow()
 }
 
 // ---- reporting ----
@@ -279,6 +338,20 @@ function reject(revisions: Revision[]) {
     // An item put in or taken out of a numbered list: the list numbered again its own way (on from its first, all one
     // number), so that rejecting every revision gives the baseline back to the byte (orderedLists.ts).
     for (const r of [...revisions].sort((a, b) => b.curStart - a.curStart)) next = renumberedAt(text, next, r.curStart)
+    // Never a table its delimiter row breaks written into the document: a baseline kept before 1.4.6's fix can have a
+    // delimiter row with more cells than its header (a column's delimiter taken in as writing, its header cell left a
+    // revision), and rejecting gave the file that - a paragraph of pipes (the user on 1.4.5.23). The tables the reject
+    // wrote are mended (as many delimiter cells as header cells, their alignment kept), and the baseline's with them, so
+    // nothing is left to review there.
+    const touched = changedRegion(text, next)
+    if (touched) {
+        const mended = repairedTables(next, touched)
+        if (mended.repaired) {
+            next = mended.text
+            const base = repairedTables(state.baseline)
+            if (base.repaired) { state.baseline = base.text; state.baselineChanged = true }
+        }
+    }
     state.outcomes.push(...revisions.map(r => outcomeOf(r, 'rejected')))
     const ids = new Set(revisions.map(r => r.id))
     // The text without them: the other revisions keep what they are (no change region - nobody new made them).
@@ -296,14 +369,48 @@ function reject(revisions: Revision[]) {
 const byId = (id: string | null) => (id && state.revisions.find(r => r.id === id)) || null
 
 /**
+ * Whether revisions may be accepted or rejected now: only while they are shown (the user, 2026-12-08: "审阅在不显示时候
+ * 不能接受或拒绝") - in the final view nothing is marked, in the original the text is not the document's - and not in
+ * reading mode. Asked in another view: refused, and the reader told why (`tell`).
+ */
+function mayAct(tell: boolean): boolean {
+    if (!state.on) return false
+    if (state.view !== 'markup') {
+        if (tell) showNotice(state.labels.held || 'Accept and reject work only while the revisions are shown.')
+        return false
+    }
+    return !reading()
+}
+
+let noticeTimer = 0
+
+/** A word to the reader at the foot of the page for a few seconds (why a key did nothing). */
+function showNotice(text: string) {
+    let el = document.getElementById('td-review-notice')
+    if (!el) {
+        el = document.createElement('div')
+        el.id = 'td-review-notice'
+        el.setAttribute('role', 'status')
+        el.setAttribute('aria-live', 'polite')
+        document.body.appendChild(el)
+    }
+    const notice = el
+    notice.textContent = text
+    notice.classList.add('td-review-notice-shown')
+    clearTimeout(noticeTimer)
+    noticeTimer = window.setTimeout(() => notice.classList.remove('td-review-notice-shown'), 3500)
+}
+
+/**
  * The context menu's review items (the 2026-11-11 menu report): the revision under the pointer as the right button went
  * down - its id and its source - and whether the pointer was on a deleted block drawn where it was (a ghost: not the
  * document's text, nothing to edit). Null when review is off.
  */
 export function reviewAtTarget(target: Element | null): { revision: string | null, source: string | null, ghost: boolean } | null {
     if (!state.on || !target) return null
-    // Reading mode: no revision for the menu's Accept and Reject (still whether it is a deleted block, which is not text).
-    const id = reading() ? null : view?.revisionOf(target) ?? null
+    // Reading mode, the final and the original view: no revision for the menu's Accept and Reject (still whether it is a
+    // deleted block, which is not text).
+    const id = !mayAct(false) ? null : view?.revisionOf(target) ?? null
     const r = byId(id)
     return { revision: r ? r.id : null, source: r?.source ?? null, ghost: !!target.closest('.ag-review-ghost') }
 }
@@ -311,7 +418,7 @@ export function reviewAtTarget(target: Element | null): { revision: string | nul
 /** The menu's Accept this, Reject this, Accept all from this source: on the revision right-clicked. */
 export function actOnRevision(id: string, how: 'accept' | 'reject' | 'acceptSource') {
     const r = byId(id)
-    if (!state.on || !r || reading()) return
+    if (!r || !mayAct(true)) return
     if (how === 'accept') accept([r])
     else if (how === 'reject') reject([r])
     else accept(shown().filter(x => x.source === r.source))
@@ -343,9 +450,12 @@ export function command(name: string, source?: string | null) {
     switch (name) {
         case 'next': return go(false)
         case 'previous': return go(true)
+        // The host refused an accept or a reject (not the markup view): said why.
+        case 'held': mayAct(true); return
     }
-    // Reading mode only looks: next and previous, nothing accepted or rejected.
-    if (reading()) return
+    // Reading mode only looks: next and previous, nothing accepted or rejected; nor the views without the revisions shown
+    // (said why).
+    if (!['accept', 'reject', 'acceptAll', 'rejectAll'].includes(name) || !mayAct(true)) return
     switch (name) {
         case 'accept': { const r = atCaret(); if (r) accept([r]); return }
         case 'reject': { const r = atCaret(); if (r) reject([r]); return }
@@ -358,7 +468,11 @@ export function command(name: string, source?: string | null) {
 export function onReviewKey(e: KeyboardEvent): boolean {
     if (!state.on || !e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return false
     const name = e.key === 'ArrowDown' ? 'next' : e.key === 'ArrowUp' ? 'previous' : e.key === 'Enter' ? 'accept' : e.key === 'Backspace' ? 'reject' : null
-    if (!name || (reading() && (name === 'accept' || name === 'reject'))) return false
+    if (!name) return false
+    // Next and previous have nothing to go to with the revisions not shown; accept and reject are refused (said why),
+    // the key taken all the same (Alt+Backspace is not to delete a word).
+    if (state.view !== 'markup' && (name === 'next' || name === 'previous')) return false
+    if (state.view === 'markup' && reading() && (name === 'accept' || name === 'reject')) return false
     e.preventDefault()
     e.stopPropagation()
     command(name)
@@ -434,7 +548,7 @@ export function reviewReadingChanged() {
  * the revision outlined too (next and previous); not given, it stays as it was for the same revision (a scroll).
  */
 export function showActionsFor(id: string | null, outline?: boolean) {
-    if (!state.on || !id || !state.show || id === quietUntilOther || reading()) return hideActions()
+    if (!state.on || !id || state.view !== 'markup' || id === quietUntilOther || reading()) return hideActions()
     outlined = outline ?? (id === actionsFor && outlined)
     const rect = view?.rectOf(id)
     if (!rect) return hideActions()
@@ -538,7 +652,7 @@ export function revisionsForExport(): Revision[] | null {
 
 /** For page checks: the state as the page holds it. */
 (window as any).__typedownReview = () => ({
-    on: state.on, show: state.show, filter: state.filter, baseline: state.baseline,
+    on: state.on, show: state.view === 'markup', view: state.view, filter: state.filter, baseline: state.baseline,
     revisions: state.revisions.map(r => ({ id: r.id, kind: r.kind, oldText: r.oldText, newText: r.newText, source: r.source, curStart: r.curStart, group: r.group, format: r.format })),
     actionsFor,
     paths: { ...diffPaths },

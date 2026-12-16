@@ -30,6 +30,47 @@ public class RelayClientTests
     }
 
     [TestMethod]
+    public async Task SecondRevisionAnswers()
+    {
+        // Protocol §9.1: the list of devices with each record's description and the relay's features; X-Recipients sent
+        // with an upload for some phones only; a record fetched, none (404) as null; 409 unknown_recipients's ids.
+        var inbox = Ids.ToText(Ids.New());
+        var sha = new string('a', 64);
+        HttpRequestMessage? seen = null;
+        var answers = new Dictionary<string, (HttpStatusCode, string, string)>
+        {
+            ["GET /devices"] = (HttpStatusCode.OK, "{\"devices\":[{\"device\":\"p1\",\"kind\":\"phone\",\"revoked\":false,\"record\":{\"sha256\":\"" + sha + "\",\"size\":239,\"updated\":\"2026-12-05T08:00:00Z\"}},{\"device\":\"p2\",\"kind\":\"phone\",\"revoked\":false}],\"features\":[\"acks\",\"records\",\"to\"]}", "application/json"),
+            ["PUT /objects/o"] = (HttpStatusCode.OK, "{\"id\":\"o\",\"to\":[\"p1\"],\"phones\":[\"p1\",\"p2\"]}", "application/json"),
+            ["GET /devices/p1/record"] = (HttpStatusCode.OK, "TLM1", "application/octet-stream"),
+            ["GET /devices/p2/record"] = (HttpStatusCode.NotFound, "{\"error\":\"not_found\"}", "application/json"),
+            ["PUT /objects/x"] = (HttpStatusCode.Conflict, "{\"error\":\"unknown_recipients\",\"unknown\":[\"p9\"]}", "application/json"),
+        };
+        var relay = new RelayClient(new HttpClient(new Handler(r =>
+        {
+            seen = r;
+            var key = r.Method.Method + " " + r.RequestUri!.AbsolutePath[("/v1/inboxes/" + inbox).Length..];
+            var (status, body, type) = answers[key];
+            return Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, type) });
+        })), new Uri("https://relay.test/"));
+        var look = await relay.Look(inbox, "t");
+        Assert.IsTrue(look.Features.Contains(Features.To));
+        Assert.AreEqual(sha, look.Devices[0].Record!.Sha256);
+        Assert.AreEqual(239, look.Devices[0].Record!.Size);
+        Assert.IsNull(look.Devices[1].Record);
+        var p1 = Ids.ToText(Ids.New());
+        var marker = await relay.Upload(inbox, "t", "o", [1, 2, 3], [p1]);
+        Assert.AreEqual(p1, seen!.Headers.GetValues("X-Recipients").Single());
+        CollectionAssert.AreEqual(new[] { "p1" }, Recipients.OfMarker(marker));
+        await relay.Upload(inbox, "t", "o", [1, 2, 3]);
+        Assert.IsFalse(seen!.Headers.Contains("X-Recipients"), "every phone: no header");
+        CollectionAssert.AreEqual("TLM1"u8.ToArray(), await relay.Record(inbox, "t", "p1"));
+        Assert.IsNull(await relay.Record(inbox, "t", "p2"));
+        var conflict = await Assert.ThrowsExceptionAsync<RelayException>(() => relay.Upload(inbox, "t", "x", [1], [p1]));
+        Assert.AreEqual("unknown_recipients", conflict.Code);
+        CollectionAssert.AreEqual(new[] { "p9" }, RelayClient.UnknownRecipients(conflict).ToArray());
+    }
+
+    [TestMethod]
     public async Task APageInsteadOfTheRelaysAnswerIsAnUnexpectedResponse()
     {
         var portal = Client(HttpStatusCode.OK, "<html><body>Sign in to the Wi-Fi</body></html>");
@@ -61,6 +102,53 @@ public class RelayClientTests
         // client in the process - and an id it cannot read is held as "pair", which then held the pairing test after it.
         try { await Client((HttpStatusCode)429, "{\"error\":\"rate_limited\",\"retry_after\":60}", "application/json").NewCode("heldheldheldheldheldheld22", "t"); Assert.Fail(); }
         catch (RelayException e) { Assert.AreEqual(60, (int)e.Detail!["retry_after"]!); }
+    }
+
+    // Made-up numbers: an allowance with an end, and one without.
+    const string WithEnd = "{\"tier\":\"other\",\"document_bytes\":8388608,\"stored_bytes\":16777216,\"days\":5,\"per_day\":50,\"until\":\"2030-01-01T00:00:00Z\"}";
+    const string Free = "{\"tier\":\"free\",\"document_bytes\":2097152,\"stored_bytes\":5242880,\"days\":3,\"per_day\":20}";
+
+    [TestMethod]
+    public async Task OpeningUploadingAndListingDevicesGiveTheInboxsLimits()
+    {
+        var opened = await Client(HttpStatusCode.OK, "{\"token\":\"d.s\",\"limits\":" + WithEnd + "}", "application/json").Open("i", "d");
+        Assert.AreEqual("d.s", opened.Token);
+        Assert.AreEqual(new RelayLimits("other", 8 * 1024 * 1024, 16 * 1024 * 1024, 5, 50, new DateTimeOffset(2030, 1, 1, 0, 0, 0, TimeSpan.Zero)), opened.Limits);
+
+        var marker = await Client(HttpStatusCode.OK, "{\"id\":\"o\",\"phones\":[],\"limits\":" + Free + ",\"later\":1}", "application/json").Upload("i", "t", "o", [1]);
+        Assert.AreEqual(new RelayLimits("free", 2 * 1024 * 1024, 5 * 1024 * 1024, 3, 20, null), RelayLimits.From(marker));
+
+        var (devices, limits) = await Client(HttpStatusCode.OK, "{\"devices\":[],\"limits\":" + Free + "}", "application/json").DevicesAndLimits("i", "t");
+        Assert.AreEqual(0, devices.Count);
+        Assert.AreEqual(2 * 1024 * 1024, limits!.DocumentBytes);
+
+        // A refusal of a limit carries them too.
+        try { await Client((HttpStatusCode)413, "{\"error\":\"file_too_large\",\"limit\":2097152,\"limits\":" + Free + "}", "application/json").Upload("i", "t", "o", [1]); Assert.Fail(); }
+        catch (RelayException e) { Assert.AreEqual(3, RelayLimits.From(e.Detail)!.Days); }
+    }
+
+    [TestMethod]
+    public async Task LimitsMissingOrUnreadableAreNull()
+    {
+        // An older relay: the answer as before, no limits.
+        Assert.IsNull((await Client(HttpStatusCode.OK, "{\"token\":\"d.s\"}", "application/json").Open("i", "d")).Limits);
+        Assert.IsNull((await Client(HttpStatusCode.OK, "{\"devices\":[]}", "application/json").DevicesAndLimits("i", "t")).Limits);
+        Assert.IsNull(RelayLimits.From(null));
+        foreach (var limits in new[]
+        {
+            "5", "[]", "{}", "{\"tier\":\"free\"}",
+            "{\"document_bytes\":1,\"stored_bytes\":1,\"days\":1,\"per_day\":1}",
+            "{\"tier\":\"free\",\"document_bytes\":\"2097152\",\"stored_bytes\":5242880,\"days\":3,\"per_day\":20}",
+            "{\"tier\":\"free\",\"document_bytes\":0,\"stored_bytes\":5242880,\"days\":3,\"per_day\":20}",
+            "{\"tier\":\"free\",\"document_bytes\":2097152,\"stored_bytes\":5242880,\"days\":-3,\"per_day\":20}",
+            "{\"tier\":\"free\",\"document_bytes\":2097152,\"stored_bytes\":5242880,\"days\":3.5,\"per_day\":20}",
+        })
+            Assert.IsNull(RelayLimits.From(JsonNode.Parse("{\"limits\":" + limits + "}") as JsonObject), limits);
+        // A tier this client does not know is kept as it is (the numbers count); an end it cannot read is no end.
+        var other = RelayLimits.From(JsonNode.Parse("{\"limits\":{\"tier\":\"later\",\"document_bytes\":3,\"stored_bytes\":4,\"days\":5,\"per_day\":6,\"until\":\"soon\",\"new\":true}}") as JsonObject);
+        Assert.AreEqual(new RelayLimits("later", 3, 4, 5, 6, null), other);
+        // The token still decides an open: limits do not make a bad answer good.
+        Assert.AreEqual("unexpected_response", await Code(() => Client(HttpStatusCode.OK, "{\"limits\":" + Free + "}", "application/json").Open("i", "d")));
     }
 
     /// <summary>A relay in memory: the slot's files, the inbox's devices, registration codes.</summary>

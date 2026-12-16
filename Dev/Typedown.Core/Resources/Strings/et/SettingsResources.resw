@@ -134,7 +134,7 @@
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
-    <value>Tagasiside saatmine</value>
+    <value>Saada tagasisidet</value>
     <comment>关于/发送反馈</comment>
   </data>
   <data name="About.Title" xml:space="preserve">
@@ -318,7 +318,7 @@
     <comment>导出/宽</comment>
   </data>
   <data name="Export.Title" xml:space="preserve">
-    <value>Eksportima</value>
+    <value>Eksport</value>
     <comment>导出/导出</comment>
   </data>
   <data name="Export.Type" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Komme</value>
+    <value>Kohandatud</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -446,11 +446,11 @@
     <comment>图片/复制到路径</comment>
   </data>
   <data name="Image.InsertActions.Upload" xml:space="preserve">
-    <value>Laadige pilt üles</value>
+    <value>Laadi pilt üles</value>
     <comment>图片/上传图片</comment>
   </data>
   <data name="Image.Title" xml:space="preserve">
-    <value>Piltide</value>
+    <value>Pilt</value>
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
@@ -518,7 +518,7 @@
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Laadi üles seaded</value>
+    <value>Üleslaadimise sätted</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Valgus</value>
+    <value>Hele</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Lugege dokumente telefonis vahendusserveri kaudu: Fail &gt; Ekspordi &gt; Saada telefoni, vahekaardi- ja failimenüüd ning olekuriba. Väljas: kõik on peidetud ja vahendusserverisse ei saadeta midagi.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Pilvesalvestus</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Selle üleslaadimise oma sätted (allpool)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Ühtegi WebDAV-salvestusruumi pole veel salvestatud: lisage see nupuga „Lisa pilvesalvestus…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Pilvesalvestus, mida see üleslaadimine kasutab, pole enam salvestatud: valige selle sätetes teine.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Tagasi piltide üleslaadimise juurde</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Üleslaadimine kohta „{0}” ebaõnnestus: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Piltide kaust</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Kohustuslik: redaktor ja teie lugejad avavad pilte ilma teie WebDAV-paroolita, seega link WebDAV-aadressile ei kuvaks pilti. Sisestage aadress, kus samu faile saab lugeda sisse logimata (veebiserver või avalik jagamine); link on see aadress, siis kaust ja failinimi.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV-i üleslaadimiseks on vaja salvestatud WebDAV-salvestusruumi ja avalikku URL-i.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Täitke Bucket: bucket, kuhu pildid lähevad.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Sulge</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Uus kood</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Avage telefonis lugemisrakendus ja skannige see kood. See töötab üks kord ja 10 minutit ning peidetakse minuti pärast; ärge tehke sellest kuvatõmmist ega jagage seda.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kood on peidetud. Uue kuvamiseks valige Uus kood.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Telefone veel pole.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Selle arvuti registreering vahendusserveris ei kehti enam. Alustage uuesti jaotises Telefonis lugemine.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Vahendusserver vastas: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Vahendusserveriga ei saa ühendust. Kontrollige võrku ja proovige uuesti.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Pole {0} päeva ühendust võtnud: võib-olla lähtestatud või desinstallitud. Eemaldage see, kui seda enam ei kasutata.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Telefonirakendust veel pole? Skannige see kood telefoniga või avage allolev leht, et hankida Androidile Typeleaf Markdown.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Vahendusserveris on hooldus. Proovige hiljem uuesti.</value>
   </data>
@@ -274,7 +262,7 @@
     <value>Selle rakenduse tasuta piirangud: kuni 2 MB dokumendi kohta, 5 MB korraga, säilitatakse 3 päeva, 20 dokumenti päevas.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Enne sisselülitamist ei saadeta vahendusserverisse midagi. Seaded &gt; Eksportima &gt; Saada telefoni peidab selle uuesti.</value>
+    <value>Enne sisselülitamist ei saadeta vahendusserverisse midagi. Seaded &gt; Eksport &gt; Saada telefoni peidab selle uuesti.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Lülita sisse</value>
@@ -289,6 +277,498 @@
     <value>Vahendusserverit haldab Typeleaf – selle rakenduse Microsoft Store'is avaldatud versioon; allpool toodud piirides on selle kasutamine tasuta.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Seda pakutakse vaid mugavuse huvides: see ei pruugi alati saadaval olla ja selle töökindlus pole tagatud. Plaanis on võimaldada selle asemel kasutada oma WebDAV-salvestusruumi.</value>
+    <value>Seda pakutakse vaid mugavuse huvides: see ei pruugi alati saadaval olla ja selle töökindlus pole tagatud. Selle asemel võite kasutada oma WebDAV- või S3-salvestusruumi.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Saadetud Typeleafi vahendusserveri kaudu.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Saadetud teie salvestusruumi kaudu: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Muuda…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Saatke Typeleafi vahendusserveri asemel oma WebDAV- või S3-salvestusruumi kaudu. Dokumendid krüptitakse selles arvutis ja hoitakse teie valitud kaustas, kuni kõik telefonid on need kätte saanud; telefonid loevad need sealt. Midagi ei liigu läbi Typeleafi serverite ja ainsad piirangud on teie salvestusruumi omad.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-ühilduv (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Aadress</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Lõpp-punkt</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Kasutajanimi</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Parool</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Ämber</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Piirkond (tühi: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Juurdepääsuvõtme ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Salajane juurdepääsuvõti</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Teekonnalaadsed aadressid (MinIO; mitte Aliyun OSS-i ega Tencent COS-i jaoks)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonid kasutavad teisi mandaate (soovitatav: sellised, millega saab ainult selles kaustas lugeda ja kirjutada)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Telefonide kasutajanimi või juurdepääsuvõtme ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Telefonide parool või salajane võti</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testi ühendust</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testimine…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Ühendatud: kausta saab kirjutada, lugeda ja selle sisu loetleda ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Salvesta ja kasuta</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Loobu</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Sisestage aadress, kasutajanimi ja parool (ning S3 puhul ämber).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Selles kaustas on juba teise arvuti või rakenduse telefonipostkast. Kui valite uuesti „Salvesta ja kasuta”, võetakse see üle: sinna lisatud telefonid ei saa sellest arvutist enam midagi ja tuleb siin uuesti lisada. Mõlema säilitamiseks valige sellele arvutile teine kaust.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Seni lisatud telefonid tuleb pärast seda muudatust uuesti lisada. Jätkamiseks valige uuesti Salvesta ja kasuta.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Salvestusruum ei aktsepteerinud kasutajanime ja parooli (või juurdepääsuvõtit ja saladust).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Salvestusruum ei luba nende mandaatidega seda kausta või ämbrit kasutada.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Ämbrit või kausta ei leitud salvestusruumist.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Salvestusruumiga ei saa ühendust. Kontrollige aadressi ja võrku ning proovige uuesti.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Salvestusruumi sertifikaati ei aktsepteeritud (aegunud, iseallkirjastatud või mõne teise nime jaoks).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Krüptimata http on lubatud ainult kohtvõrgus. Kasutage https-aadressi.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>See pole veebiaadress (see algab kujul https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Ämber on teises piirkonnas: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Salvestusruumi kaustas on nüüd teine postkast (alustati uuesti mõnest teisest arvutist või rakendusest), seega siin lisatud telefonid ei saa sealt enam midagi kätte.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Skannige see kood telefonis ja tippige seejärel paroolifraas. Kood sisaldab teie salvestusruumi mandaate ja postkasti võtit: see peidetakse minuti pärast; ärge tehke sellest kuvatõmmist ega jagage seda.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR-koodi paroolifraas (vähemalt 6 märki; tipite selle telefonis)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Kuva QR-kood</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Paroolifraasis peab olema vähemalt 6 märki.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Lisage telefonis kõigepealt käsitsi oma salvestusruum (sama aadress, kaust ja mandaadid), seejärel valige Sisesta sidumiskood ja tippige allolev kood. See töötab üks kord ja 10 minutit; hoidke see aken avatuna, kuni telefon on lisatud.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, lisatud {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Telefoni eemaldamine lõpetab ainult selle ootamise: talle jäävad salvestusruumi mandaadid ja selle postkasti võti. Juurdepääsu katkestamiseks muutke tema kasutatavat parooli, seejärel valige Alusta uuesti ja lisage teised telefonid uuesti.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Alusta uuesti loob samasse kausta uue postkasti uue võtmega; seejärel tuleb kõik telefonid uuesti lisada.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Kasuta oma salvestusruumi…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Lisa telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Kasuta hoopis QR-koodi</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-kood on peidetud: seda näidatakse korraga ainult minut.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Kuva uus QR-kood</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-kood sisaldab teie salvestusruumi mandaate, seepärast lukustatakse see paroolifraasiga: valige see siin ja tippige pärast skannimist telefonis.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Telefonis pole veel rakendust? Hankige Typeleaf Markdown Androidile:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>See väike kood avab ainult allalaadimislehe; telefoni see ei lisa.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Nimeta ümber</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Hangi uus kood</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Salvestusruum keeldub praegu päringutest ({0}), tõenäoliselt liiga paljude päringute tõttu: mõni teenus, näiteks Jianguoyun, piirab konto päringute arvu. Proovige uuesti {1} min pärast.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Teie WebDAV- ja S3-salvestusruumid, salvestatud üks kord kõige jaoks, mis neid kasutab (Saada telefoni, piltide üleslaadimine). Paroole ja salavõtmeid hoitakse selles arvutis, krüptituna teie Windowsi konto jaoks. Ühenduse eemaldamine siin ei kustuta salvestusruumist midagi.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Pilvesalvestust pole veel lisatud.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Lisa pilvesalvestus…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Muuda</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nimi (nagu siin kuvatakse)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Sisse logitud ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Kas eemaldada „{0}”? Salvestusruumist ei kustutata midagi; selle kaudu saatmine (Saada telefoni, piltide üleslaadimine) peatub, kuni valite teise.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Tagasi telefonis lugemise juurde</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Salvesta</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Kuhu dokumendid lähevad</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleafi relee (tasuta, midagi pole vaja seadistada)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Teie pilvesalvestus</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Pilvesalvestust pole veel lisatud: lisage see jaotises Sätted &gt; Pilvesalvestus.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Telefonide postkasti kaust</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Pilvesalvestus</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Sellelt aadressilt kausta ei leitud. Kontrollige aadressi: kas see lõpeb jagatud kausta nime ja „/“-ga (nt https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Serveri sertifikaadiahel on puudulik: server saadab oma sertifikaadi ilma vahesertifikaadita. Paigaldage serverisse täielik ahel (nt fullchain.pem) ja proovige uuesti.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Serveri sertifikaat on teise nime jaoks. IP-aadress ei sobi domeeninimele väljastatud sertifikaadiga: kasutage sertifikaadis olevat nime.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Kuva suuremalt</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Sulgemiseks klõpsake kuhu tahes või vajutage Esc</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0} ei vastanud {1} s jooksul. Kontrollige aadressi ja porti; VPN-i kaudu võib nimi viia teise serverisse; port, mis ei räägi HTTPS-i (TLS), ei vasta kunagi.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Peata</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Peatatud: testimata.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: iga kaust otse /dav/ all muutub omaette sünkroonimiskaustaks. Pange see olemasoleva sünkroonimiskausta sisse, näiteks 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Seda kausta salvestusruumis pole: {0}. Looge see enne seal või valige „Loo kaust”, et see kohe luua (Jianguoyunis muutub kaust otse /dav/ all uueks sünkroonimiskaustaks).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Loo kaust</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Midagi läks valesti. Üksikasjad on logis.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Salvestusruumil oli oma probleem. Proovige mõne aja pärast uuesti.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Salvestusruum vastas viisil, mida see rakendus kasutada ei saa. Kontrollige, et aadress on WebDAV- või S3-aadress (mitte veebileht), ja proovige uuesti.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Ühendatud. Salvestamine…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Ühendus töötab ({0} ms). Seda pole veel salvestatud: hoidmiseks klõpsake Salvesta.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Salvestamine ei lõppenud {0} sekundiga, seega ühendust ei salvestatud. Klõpsake uuesti Salvesta.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Parooli ei saanud selles arvutis hoida, seega ühendust ei salvestatud. Klõpsake uuesti Salvesta.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Ühendust ei saanud selles arvutis kirjutada, seega seda ei salvestatud. Klõpsake uuesti Salvesta.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Lisati „{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Salvestati „{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Sisestage parool uuesti: see oli Windowsi mandaadihalduris, mis ei vasta. Klõpsake Muuda.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Telefonis lugemise võtmed on endiselt Windowsi mandaadihalduris, mis ei vasta. Proovige hiljem või pärast arvuti taaskäivitamist uuesti. Kui see jääb nii, klõpsake Alusta uuesti ja lisage telefonid uuesti.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Saatmiseks kasutatav pilvesalvestus vajab uuesti parooli: jaotises Seaded &gt; Pilvesalvestus klõpsake Muuda.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Laadimine…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Telefoni pole veel lisatud. Lisage üks ja see dokument saadetakse sinna.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Saatmiseks kasutatud pilvesalvestus {0} on eemaldatud. Klõpsake Muuda…, et valida muu salvestus või relee.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>eemaldatud pilvesalvestus</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>See dokument on koos piltidega {0} MB; vahendusserver võtab vastu kuni {1} MB dokumendi kohta{2}. Kasutage vähem või väiksemaid pilte või jagage dokument osadeks.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Vahendusserver võtab vastu kuni {0} dokumenti päevas: proovige homme uuesti.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Teie telefonide ruum vahendusserveris on täis: {1} MB-st on alles {0} MB. Dokumente lugenud telefonid vabastavad ruumi, kui nad kättesaamist kinnitavad; dokumendid aeguvad {2} päeva pärast.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Vahendusserver: kuni {0} MB dokumendi kohta, hoitakse {1} päeva.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Vahendusserver: kuni {0} MB dokumendi kohta, hoitakse {1} päeva, kuni {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Vahendusserveri piiri sisse mahtumiseks vähendatud pilte: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, viimati nähtud {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} on selle arvuti eemaldanud (telefonis või andmed kustutades). See ei võta sellest arvutist enam midagi vastu.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} on eemaldatud.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Saada valitud telefonidesse…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Saada telefonidesse</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Saada „{0}“:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Saada</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>See vahendusserver ei saa saata valitud telefonidesse: dokument läheb kõigisse.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Ainult valitud telefonidesse saatmiseks värskendage esmalt Typeleaf Markdown versioonile 0.9.19 või uuemale: {0}. Seni läheb dokument kõigisse telefonidesse.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Vahendusserver ei võtnud telefonide valikut vastu, seega midagi ei saadetud (see oleks läinud igasse telefoni). „Saada telefoni“ saadab kõigisse.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} pole enam selles postkastis, seega midagi ei saadetud.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Ainult: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Mitte: {0} – pole enam selles postkastis.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Väiksem kood (vajab Typeleaf Markdown 0.9.19 või uuemat)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Üleslaadimine katkes poole pealt (aeglane või ebastabiilne ühendus). Proovige uuesti.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Üleslaadimine katkes pärast {0} / {1} (aeglane või ebastabiilne ühendus). Proovige uuesti.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Saada telefoni</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Saada telefoni {0} dokumenti…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Kontrollin…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>saadetakse redaktoris praegu oleval kujul (pole veel salvestatud)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Faili pole enam olemas.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Faili ei saa lugeda (võib-olla kasutab seda mõni teine programm).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Fail on saatmiseks liiga suur ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Dokumenti ei õnnestunud renderdada.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Liiga suur ühe dokumendi jaoks.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Vahendusserveri tänane dokumentide arv on täis. Proovige homme uuesti.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Vahendusserveris pole piisavalt vaba ruumi.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Saata saab {0}/{1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} ületab tänase piirangu ({1} dokumenti päevas)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} ei mahu vahendusserveri vabasse ruumi</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} ületab dokumendi suuruspiirangu</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} puhul lugemine või renderdamine ebaõnnestub</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Vahendusserverilt ei õnnestunud küsida, kui palju on seni kasutatud.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Lohistati {0} dokumenti. Korraga saab saata kuni {1}: lohistage need väiksemate rühmadena. Midagi ei saadetud.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Pole midagi saata: ükski neist pole Markdown- ega tekstifail.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Muud failid, mis pole Markdown- ega tekstifailid, jäeti välja: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Läbi vaadati ainult lohistatud üksustest esimesed {0}.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Saada ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Telefoni pole veel lisatud. Lisage telefon kõigepealt jaotises „Telefonis lugemine…”.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Saaja: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Saada:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Saadan {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Ootan vahendusserverit…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Peatan…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Peata saatmine</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>saatmata (peatatud)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>saatmata</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>saatmata (ühendus puudub; kontrollige võrku ja proovige uuesti)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>saatmata (vahendusserver on hõivatud; proovige mõne aja pärast uuesti)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Telefoni saadetud dokumente: {0}. Nende saamiseks tõmmake telefonis alla.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Telefoni saadetud dokumente: {0}/{1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Saada saatmata dokumendid uuesti ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Dokumendid, mis pole veel telefoni saadetud ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Jätka saatmist</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Peata saatmine ja sulge</value>
   </data>
 </root>

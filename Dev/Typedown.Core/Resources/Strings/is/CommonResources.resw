@@ -138,7 +138,7 @@
     <comment>全部</comment>
   </data>
   <data name="Application" xml:space="preserve">
-    <value>Umsókn</value>
+    <value>Forrit</value>
     <comment>应用程序</comment>
   </data>
   <data name="Auto" xml:space="preserve">
@@ -162,7 +162,7 @@
     <comment>浏览本地文件</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Afturkalla</value>
+    <value>Hætta við</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="CaseSensitive" xml:space="preserve">
@@ -258,11 +258,11 @@
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Venja</value>
+    <value>Sérsniðið</value>
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
-    <value>Sérsniðin flýtileiðir</value>
+    <value>Sérsniðnar flýtivísanir</value>
     <comment>自定义快捷键</comment>
   </data>
   <data name="Cut" xml:space="preserve">
@@ -322,11 +322,11 @@
     <comment>嵌入链接</comment>
   </data>
   <data name="Emphasis" xml:space="preserve">
-    <value>Skáletrun</value>
+    <value>Skáletrað</value>
     <comment>格式/斜体</comment>
   </data>
   <data name="Enable" xml:space="preserve">
-    <value>Gera kleift</value>
+    <value>Virkja</value>
     <comment>启用</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -338,7 +338,7 @@
     <comment>文件/导出</comment>
   </data>
   <data name="ExportSettings" xml:space="preserve">
-    <value>Flytja út stillingar</value>
+    <value>Útflutningsstillingar</value>
     <comment>文件/导出/导出设置</comment>
   </data>
   <data name="ExportToPDF" xml:space="preserve">
@@ -586,7 +586,7 @@
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
-    <value>Hafmey</value>
+    <value>Mermaid</value>
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
@@ -674,7 +674,7 @@
     <comment>开关/关</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>ÓKEI</value>
+    <value>Í lagi</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="On" xml:space="preserve">
@@ -710,7 +710,7 @@
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
-    <value>Pantaður listi</value>
+    <value>Númeraður listi</value>
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
@@ -762,7 +762,7 @@
     <comment>文件/重命名</comment>
   </data>
   <data name="Replace" xml:space="preserve">
-    <value>Skipta</value>
+    <value>Skipta út</value>
     <comment>编辑/查找和替换/替换</comment>
   </data>
   <data name="ReplaceAll" xml:space="preserve">
@@ -782,7 +782,7 @@
     <comment>插入表格/行数</comment>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>Spara</value>
+    <value>Vista</value>
     <comment>文件/保存</comment>
   </data>
   <data name="SaveAs" xml:space="preserve">
@@ -802,7 +802,7 @@
     <comment>搜索</comment>
   </data>
   <data name="SelectAll" xml:space="preserve">
-    <value>Veldu allt</value>
+    <value>Velja allt</value>
     <comment>全选</comment>
   </data>
   <data name="SelectFile" xml:space="preserve">
@@ -838,7 +838,7 @@
     <comment>停止操作</comment>
   </data>
   <data name="Strikethrough" xml:space="preserve">
-    <value>Gegnumhögg</value>
+    <value>Yfirstrikað</value>
     <comment>格式/删除线</comment>
   </data>
   <data name="Strong" xml:space="preserve">
@@ -878,7 +878,7 @@
     <comment>视图/打字机模式</comment>
   </data>
   <data name="Underline" xml:space="preserve">
-    <value>Undirstrika</value>
+    <value>Undirstrikað</value>
     <comment>格式/下划线</comment>
   </data>
   <data name="Undo" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>Kúlur</value>
+    <value>Punktalisti</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -894,7 +894,7 @@
     <comment>应用程序更新</comment>
   </data>
   <data name="UploadImage" xml:space="preserve">
-    <value>Hladdu upp mynd</value>
+    <value>Hlaða upp mynd</value>
     <comment>上传图片</comment>
   </data>
   <data name="UseRegexp" xml:space="preserve">
@@ -1485,5 +1485,25 @@
   </data>
   <data name="LinkRunsProgram.Content" xml:space="preserve">
     <value>Þetta er forrit eða skrifta og það verður keyrt.</value>
+  </data>
+  <data name="Marks" xml:space="preserve">
+    <value>Merki</value>
+    <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
+  </data>
+  <data name="ToggleMark" xml:space="preserve">
+    <value>Kveikja/slökkva á merki</value>
+    <comment>编辑/标记/添加或取消光标所在块的标记</comment>
+  </data>
+  <data name="NextMark" xml:space="preserve">
+    <value>Næsta merki</value>
+    <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
+  </data>
+  <data name="PreviousMark" xml:space="preserve">
+    <value>Fyrra merki</value>
+    <comment>编辑/标记/跳到上一个标记</comment>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>Hreinsa merki í þessu skjali</value>
+    <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
 </root>

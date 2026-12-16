@@ -90,10 +90,13 @@ public static class PairingQr
         return Prefix + Base64Url.EncodeToString(CanonicalJson.Serialize(outer));
     }
 
-    public static bool IsLocked(string text) => Outer(text).ContainsKey("lock");
+    public static bool IsLocked(string text) => OwnCompactQr.IsCompact(text) || Outer(text).ContainsKey("lock");
 
+    /// <summary>Any form of the pairing code read as its payload: the JSON form (locked or not), the compact relay code
+    /// (TLP2:R:) and the compact own-storage one (TLP2:L:, always locked, protocol §7.2).</summary>
     public static JsonObject Decode(string text, string? passphrase = null)
     {
+        if (OwnCompactQr.IsCompact(text)) return OwnCompactQr.Decode(text, passphrase);
         var obj = Outer(text);
         if (obj["lock"] is not JsonObject lockObj) return obj;
         if ((string?)lockObj["kdf"] != "argon2id") throw new ProtocolRejectedException("unknown lock");
@@ -127,6 +130,8 @@ public static class PairingQr
     static JsonObject Outer(string text)
     {
         if (text.StartsWith(CompactPrefix, StringComparison.OrdinalIgnoreCase)) return DecodeCompact(text, RelayClient.DefaultUri.ToString());
+        // TLP2: with a letter this version does not know.
+        if (text.StartsWith("TLP2:", StringComparison.OrdinalIgnoreCase)) throw new ProtocolRejectedException("pairing code version: update the app");
         if (!text.StartsWith("typeleaf-pair:", StringComparison.Ordinal)) throw new ProtocolRejectedException("not a pairing code");
         if (!text.StartsWith(Prefix, StringComparison.Ordinal)) throw new ProtocolRejectedException("pairing code version: update the app");
         return CanonicalJson.ParseObject(Base64Url.DecodeFromChars(text.AsSpan(Prefix.Length)));

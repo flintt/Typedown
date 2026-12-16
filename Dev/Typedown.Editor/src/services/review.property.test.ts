@@ -146,7 +146,7 @@ test('compared about a change: a deletion at the end or the start is kept in the
     }
 })
 
-// A long passage written in (the user's orbit document, 2026-11-24: 75k characters, half of it new, a passage of 20,032
+// A long passage written in (a user's document, 2026-11-24: 75k characters, half of it new, a passage of 20,032
 // added whole): a key typed or deleted inside it is the same addition made longer or shorter - it was compared again
 // with the baseline at each key, 70 to 270 ms.
 test('a key typed or deleted inside a long passage added: the addition grows or shrinks, as the whole gives', () => {

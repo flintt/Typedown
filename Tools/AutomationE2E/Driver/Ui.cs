@@ -136,9 +136,43 @@ internal static partial class Program
     /// window: the point must be in a window of the test window's process. The window is not activated first - that
     /// would close the menu.
     /// </summary>
+    /// <summary>Where ClickInPopup clicked last and what was there (HD01's notes: a menu entry's click now and then did
+    /// nothing after the scratchpad's cases).</summary>
+    private static string? lastPopupClick;
+
     private static async Task ClickInPopup(IntPtr window, AutomationElement element)
     {
+        // Clicked where the screen has the entry, as UI Automation finds it at the point - not only where its rectangle
+        // says. After the scratchpad's cases View > Hide Done Items' click did nothing now and then (816, 817, 825, 834,
+        // 838): the menu's rows were 34 px high one time and 26 the next, and its rectangle could be the other layout's
+        // - the click went to the row above. Looked for up and down the rectangle's column when the middle is not it.
         var (x, y) = CenterOf(element);
+        var moved = "";
+        bool Hits(int px, int py)
+        {
+            try
+            {
+                var at = AutomationElement.FromPoint(new System.Windows.Point(px, py));
+                for (var e = at; e != null; e = TreeWalker.ControlViewWalker.GetParent(e))
+                {
+                    if (Automation.Compare(e, element)) return true;
+                    if (e.Current.ControlType == ControlType.Menu || e.Current.ControlType == ControlType.Window) break;
+                }
+            }
+            catch { }
+            return false;
+        }
+        for (var attempt = 0; attempt < 5 && !Hits(x, y); attempt++)
+        {
+            await Task.Delay(150);
+            (x, y) = CenterOf(element);
+            if (Hits(x, y)) break;
+            var found = false;
+            for (var dy = 4; dy <= 60 && !found; dy += 4)
+                foreach (var ty in new[] { y - dy, y + dy })
+                    if (Hits(x, ty)) { moved = $" (its rectangle's middle {x},{y} is not it; it is at {x},{ty})"; y = ty; found = true; break; }
+            if (found) break;
+        }
         var under = WindowFromPoint(new POINT { X = x, Y = y });
         GetWindowThreadProcessId(window, out var windowProcess);
         GetWindowThreadProcessId(under, out var underProcess);
@@ -147,6 +181,11 @@ internal static partial class Program
             var name = new System.Text.StringBuilder(256);
             GetClassName(under, name, 256);
             throw new CaseFailed($"the menu item at ({x}, {y}) is not in the test window's process: {name} is there");
+        }
+        {
+            var cls = new System.Text.StringBuilder(256);
+            GetClassName(under, cls, 256);
+            lastPopupClick = $"({x}, {y}) on {cls} for '{element.Current.Name}' {element.Current.BoundingRectangle}{moved}";
         }
         // Moved there as a mouse moves (SendInput), not placed (SetCursorPos sends no pointer move): a menu item that
         // had not seen the pointer come in took the press now and then as nothing, and the command did not run.

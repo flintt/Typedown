@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Bezárás</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Új kód</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Nyissa meg az olvasóalkalmazást a telefonon, és olvassa be ezt a kódot. Egyszer használható, 10 percig érvényes, és egy perc után elrejtődik; ne készítsen róla képernyőképet, és ne ossza meg.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>A kód el van rejtve. Válassza az Új kód lehetőséget, hogy újra megjelenjen egy.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Még nincs telefon hozzáadva.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Ennek a gépnek a regisztrációja a továbbítószerveren már nem érvényes. Kezdje újra az Olvasás telefonon ablakban.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>A továbbítószerver válasza: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>A továbbítószerver nem érhető el. Ellenőrizze a hálózatot, és próbálja újra.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} napja nem jelentkezett: talán visszaállították vagy eltávolították az alkalmazást. Ha már nem használja, távolítsa el.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Még nincs meg a telefonos alkalmazás? Olvassa be ezt a kódot a telefonjával, vagy nyissa meg az alábbi oldalt, és töltse le a Typeleaf Markdown Android-alkalmazást.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>A továbbítószerver karbantartás alatt áll. Próbálja újra később.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>A továbbítószervert a Typeleaf üzemelteti, amely ennek az alkalmazásnak a Microsoft Store-ban közzétett változata; az alábbi korlátokon belül ingyenesen használható.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Csak kényelmi szolgáltatásként érhető el: előfordulhat, hogy nem mindig elérhető, és a megbízhatósága nem garantált. Tervben van, hogy helyette saját WebDAV-tárhelyet is használhasson.</value>
+    <value>Csak kényelmi szolgáltatásként érhető el: előfordulhat, hogy nem mindig elérhető, és a megbízhatósága nem garantált. Helyette saját WebDAV- vagy S3-tárhelyet is használhat.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>A Typeleaf továbbítószerverén keresztül elküldve.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Az Ön tárhelyén keresztül elküldve: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Módosítás…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Küldjön saját WebDAV- vagy S3-tárhelyén keresztül a Typeleaf továbbítószervere helyett. A dokumentumok ezen a gépen titkosítva lesznek, és a választott mappában maradnak, amíg minden telefon meg nem kapja őket; a telefonok onnan olvassák be őket. Semmi sem halad át a Typeleaf szerverein, és csak a tárhelye korlátai érvényesek.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-kompatibilis (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Cím</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Végpont</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Felhasználónév</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Jelszó</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Régió (üres: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Hozzáférési kulcs azonosítója</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Titkos hozzáférési kulcs</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Útvonal stílusú címek (MinIO; Aliyun OSS-hez és Tencent COS-hez nem)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>A telefonok más hitelesítő adatokat használnak (ajánlott: olyanokat, amelyek csak ezt a mappát olvashatják és írhatják)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>A telefonok felhasználóneve vagy hozzáférésikulcs-azonosítója</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>A telefonok jelszava vagy titkos kulcsa</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Kapcsolat tesztelése</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Tesztelés…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Csatlakozva: a mappa írható, olvasható és listázható ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Mentés és használat</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Adja meg a címet, a felhasználónevet és a jelszót (S3 esetén a bucketet is).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Ebben a mappában már egy másik számítógép vagy alkalmazás telefonos postafiókja van. Ha ismét a „Mentés és használat” lehetőséget választja, átveszi: az ott hozzáadott telefonok többé nem kapnak attól a számítógéptől, és itt újra hozzá kell adni őket. Ha mindkettőt meg akarja tartani, válasszon másik mappát ehhez a számítógéphez.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>A módosítás után az eddig hozzáadott telefonokat újra hozzá kell adni. A folytatáshoz válassza újra a Mentés és használat lehetőséget.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>A tárhely nem fogadta el a felhasználónevet és a jelszót (vagy a hozzáférési kulcsot és a titkos kulcsot).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>A tárhely nem engedi, hogy ezekkel a hitelesítő adatokkal használja ezt a mappát vagy bucketet.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>A bucket vagy a mappa nem található a tárhelyen.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>A tárhely nem érhető el. Ellenőrizze a címet és a hálózatot, majd próbálja újra.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>A tárhely tanúsítványa nem fogadható el (lejárt, önaláírt vagy más névre szól).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Titkosítatlan http csak a helyi hálózaton engedélyezett. Használjon https címet.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Ez nem webcím (https:// előtaggal kezdődik).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>A bucket egy másik régióban van: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>A tárhely mappájában most egy másik postafiók van (egy másik gépről vagy alkalmazásból újrakezdve), így az itt hozzáadott telefonok már nem kapnak belőle.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>A telefonon olvassa be ezt a kódot, majd írja be a jelmondatot. A kód tartalmazza a tárhely hitelesítő adatait és a postafiók kulcsát: egy perc múlva elrejtődik; ne készítsen róla képernyőképet, és ne ossza meg.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>A QR-kód jelmondata (legalább 6 karakter; a telefonon kell beírnia)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR-kód megjelenítése</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>A jelmondatnak legalább 6 karakterből kell állnia.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>A telefonon először adja hozzá kézzel a tárhelyét (ugyanazzal a címmel, mappával és hitelesítő adatokkal), majd válassza a Párosítókód megadása lehetőséget, és írja be az alábbi kódot. Egyszer használható, 10 percig érvényes; tartsa nyitva ezt az ablakot, amíg a telefon hozzáadása be nem fejeződik.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, hozzáadva: {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Egy telefon eltávolításával csak már nem várunk rá: megmaradnak nála a tárhely hitelesítő adatai és a postafiók kulcsa. A kizárásához változtassa meg az általa használt jelszót, majd válassza az Újrakezdés lehetőséget, és adja hozzá újra a többi telefont.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Az Újrakezdés új postafiókot hoz létre ugyanabban a mappában, új kulccsal; utána minden telefont újra hozzá kell adni.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Saját tárhely használata…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Telefon hozzáadása</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Inkább QR-kód</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>A QR-kód el van rejtve: egyszerre csak egy percig látható.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Új QR-kód megjelenítése</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>A QR-kód a tárhely hitelesítő adatait tartalmazza, ezért jelmondattal zároljuk: itt válasszon egyet, és a beolvasás után írja be a telefonon.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Még nincs alkalmazás a telefonon? Töltse le a Typeleaf Markdownt Androidra:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ez a kis kód csak a letöltési oldalt nyitja meg; nem adja hozzá a telefont.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Átnevezés</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Új kód kérése</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>A tárhely most elutasítja a kéréseket ({0}), valószínűleg mert túl sok volt belőlük: egyes szolgáltatások, például a Jianguoyun, fiókonként korlátozzák a kérések számát. Próbálja újra {1} perc múlva.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>A WebDAV- és S3-tárhelyei, egyszer elmentve mindenhez, ami használja őket (Küldés telefonra, képfeltöltés). A jelszavakat és a titkos kulcsokat ez a gép tárolja, az Ön Windows-fiókjához titkosítva. Egy kapcsolat itteni eltávolítása semmit nem töröl a tárhelyről.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Még nincs felhőtárhely hozzáadva.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Felhőtárhely hozzáadása…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Szerkesztés</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Név (ahogy itt látszik)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Bejelentkezve ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Eltávolítja ezt: „{0}”? A tárhelyről semmi sem törlődik; a rajta keresztüli küldés (Küldés telefonra, képfeltöltés) leáll, amíg nem választ másikat.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Vissza az Olvasás telefonon részhez</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Hová kerülnek a dokumentumok</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>A Typeleaf továbbítója (ingyenes, nincs mit beállítani)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Az Ön felhőtárhelye</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Még nincs felhőtárhely hozzáadva: adjon hozzá egyet a Beállítások &gt; Felhőtárhely alatt.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>A telefonok beérkező mappája</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Felhőtárhely</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Ezen a címen nem található mappa. Ellenőrizze a címet: a megosztott mappa nevével és „/” jellel végződik (például https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>A kiszolgáló tanúsítványlánca hiányos: a saját tanúsítványát a köztes tanúsítvány nélkül küldi. Telepítse a teljes láncot a kiszolgálóra (például fullchain.pem), majd próbálja újra.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>A kiszolgáló tanúsítványa más névre szól. Egy IP-cím nem egyezik a tartománynévre kiállított tanúsítvánnyal: használja a tanúsítványban szereplő nevet.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Nagyobb nézet</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Bezárás: kattintson bárhová, vagy nyomja meg az Esc billentyűt</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Nincs válasz innen: {0}, {1} mp alatt. Ellenőrizze a címet és a portot; VPN-en a név másik szerverre vezethet; az a port, amely nem beszél HTTPS-t (TLS), sosem válaszol.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Leállítás</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Leállítva: nincs tesztelve.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: minden közvetlenül a /dav/ alatti mappa külön szinkronizálási mappa lesz. Ezt tegye egy meglévő szinkronizálási mappába, például 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Ez a mappa nincs a tárhelyen: {0}. Hozza létre előbb ott, vagy válassza a „Mappa létrehozása” lehetőséget, hogy most létrejöjjön (a Jianguoyunon a közvetlenül a /dav/ alatti mappa új szinkronizálási mappa lesz).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Mappa létrehozása</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Valami hiba történt. A részletek a naplóban vannak.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>A tárhelynek saját hibája volt. Próbálja újra kicsit később.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>A tárhely olyan választ adott, amelyet ez az alkalmazás nem tud használni. Ellenőrizze, hogy a cím a WebDAV- vagy S3-cím-e (nem weboldal), és próbálja újra.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Csatlakozva. Mentés…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>A kapcsolat működik ({0} ms). Még nincs mentve: a megtartásához kattintson a(z) Mentés gombra.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>A mentés nem fejeződött be {0} másodperc alatt, ezért a kapcsolat nincs mentve. Kattintson újra a(z) Mentés gombra.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>A jelszót nem sikerült tárolni ezen a gépen, ezért a kapcsolat nincs mentve. Kattintson újra a(z) Mentés gombra.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>A kapcsolatot nem sikerült kiírni ezen a gépen, ezért nincs mentve. Kattintson újra a(z) Mentés gombra.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>„{0}” hozzáadva.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>„{0}” mentve.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Adja meg újra a jelszót: a Windows Hitelesítőadat-kezelőben volt, amely nem válaszol. Kattintson a(z) Szerkesztés gombra.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>A telefonos olvasás kulcsai még a Windows Hitelesítőadat-kezelőben vannak, amely nem válaszol. Próbálja újra később vagy a gép újraindítása után. Ha így marad, kattintson a(z) Újrakezdés gombra, és adja hozzá újra a telefonjait.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>A küldéshez használt felhőtárhelynek újra kell a jelszava: a(z) Beállítások &gt; Felhőtárhely helyen kattintson a(z) Szerkesztés gombra.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Betöltés…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Még nincs hozzáadott telefon. Adjon hozzá egyet, és ez a dokumentum oda kerül.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>A küldéshez használt felhőtárhely, {0}, el lett távolítva. Kattintson a(z) Módosítás… gombra, és válasszon másik tárhelyet vagy a közvetítőt.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>egy eltávolított felhőtárhely</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ez a dokumentum a képeivel együtt {0} MB; a továbbítószerver dokumentumonként legfeljebb {1} MB-ot fogad{2}. Használjon kevesebb vagy kisebb képet, vagy ossza fel a dokumentumot.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>A továbbítószerver naponta legfeljebb {0} dokumentumot fogad: próbálja újra holnap.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>A telefonjai helye a továbbítószerveren megtelt: {1} MB-ból {0} MB maradt. A dokumentumokat elolvasó telefonok helyet szabadítanak fel, amikor nyugtázzák az átvételt; a dokumentumok {2} nap után lejárnak.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Továbbítószerver: dokumentumonként legfeljebb {0} MB, {1} napig tárolva.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Továbbítószerver: dokumentumonként legfeljebb {0} MB, {1} napig tárolva, eddig: {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} kép kicsinyítve, hogy beférjen a továbbítószerver korlátjába.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, utoljára látva: {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>A(z) {0} eltávolította ezt a gépet (a telefonon vagy az adatai törlésével). Már nem fogad küldeményt erről a gépről.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>A(z) {0} eltávolítva.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Küldés kiválasztott telefonokra…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Küldés telefonokra</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>„{0}” küldése ide:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Küldés</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ez a továbbítószerver nem tud kiválasztott telefonokra küldeni: a dokumentum mindegyikre eljut.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Ha csak a kiválasztott telefonokra szeretne küldeni, először frissítse a Typeleaf Markdownt 0.9.19-es vagy újabb verzióra ezeken: {0}. Addig a dokumentum minden telefonra eljut.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>A továbbítószerver nem fogadta el a telefonok kiválasztását, ezért semmi sem lett elküldve (minden telefonra eljutott volna). A „Küldés telefonra” mindegyikre küld.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>A(z) {0} már nincs ebben a postafiókban, ezért semmi sem lett elküldve.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Csak ide: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Nem ide: {0} – már nincs ebben a postafiókban.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kisebb kód (Typeleaf Markdown 0.9.19 vagy újabb szükséges)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>A feltöltés félúton megszakadt (lassú vagy instabil kapcsolat). Próbálja újra.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>A feltöltés {0} / {1} után megszakadt (lassú vagy instabil kapcsolat). Próbálja újra.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Küldés telefonra</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>{0} dokumentum küldése telefonra…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Ellenőrzés…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>a szerkesztő jelenlegi tartalma lesz elküldve (még nincs mentve)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>A fájl már nincs a helyén.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>A fájl nem olvasható (lehet, hogy egy másik program használja).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>A fájl túl nagy a küldéshez ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>A dokumentumot nem sikerült megjeleníteni.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Túl nagy egyetlen dokumentumnak.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Túllépi a továbbítószerver mai dokumentumkeretét. Próbálja újra holnap.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Nincs elég szabad hely a továbbítószerveren.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{1} dokumentumból {0} elküldhető</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} túllépi a mai keretet (napi {1} dokumentum)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} nem fér el a továbbítószerveren maradt helyen</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} túllépi a dokumentumonkénti méretkorlátot</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} nem olvasható vagy nem jeleníthető meg</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Nem sikerült lekérdezni a továbbítószervertől, mennyi van eddig felhasználva.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0} dokumentumot húzott ide. Egyszerre legfeljebb {1} küldhető: húzza át őket kisebb csoportokban. Semmi sem lett elküldve.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Nincs mit küldeni: ezek közül egyik sem Markdown- vagy szövegfájl.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>További {0} fájl nem Markdown vagy szöveg, ezek kimaradtak.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Csak az első {0} idehúzott elem lett megvizsgálva.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Küldés ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Még nincs hozzáadott telefon. Először adjon hozzá egyet az „Olvasás telefonon…” menüpontban.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Címzett: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Címzett telefonok:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Küldés: {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Várakozás a továbbítószerverre…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Leállítás…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Küldés leállítása</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>nincs elküldve (leállítva)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>nincs elküldve</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>nincs elküldve (nem sikerült csatlakozni; ellenőrizze a hálózatot, és próbálja újra)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>nincs elküldve (a továbbítószerver foglalt; próbálja újra kicsit később)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>{0} dokumentum elküldve a telefonra. A fogadáshoz húzza le a képernyőt a telefonon.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>{1} dokumentumból {0} elküldve a telefonra.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>El nem küldöttek újraküldése ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>{0} dokumentum még nincs elküldve a telefonra:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Küldés folytatása</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Küldés leállítása és bezárás</value>
   </data>
 </root>

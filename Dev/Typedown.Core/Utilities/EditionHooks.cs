@@ -130,6 +130,43 @@ namespace Typedown.Core.Utilities
             return items;
         }
 
+        private static readonly List<Func<AppViewModel, IReadOnlyList<string>, IEnumerable<MenuFlyoutItemBase>>> selectionMenu = new();
+
+        /// <summary>Entries for the menu of several files chosen in the side bar (Ctrl or Shift and a click): what can be
+        /// done with all of them at once (Send to phone). Made afresh each time the menu opens; with none, the row's own
+        /// menu opens as for one file.</summary>
+        public static void AddSelectionMenuItems(Func<AppViewModel, IReadOnlyList<string>, IEnumerable<MenuFlyoutItemBase>> build)
+        {
+            lock (selectionMenu) selectionMenu.Add(build);
+        }
+
+        internal static IReadOnlyList<MenuFlyoutItemBase> SelectionMenuItems(AppViewModel viewModel, IReadOnlyList<string> files)
+        {
+            List<Func<AppViewModel, IReadOnlyList<string>, IEnumerable<MenuFlyoutItemBase>>> builders;
+            lock (selectionMenu) builders = selectionMenu.ToList();
+            var items = new List<MenuFlyoutItemBase>();
+            foreach (var build in builders)
+            {
+                try { items.AddRange(build(viewModel, files) ?? Enumerable.Empty<MenuFlyoutItemBase>()); }
+                catch (Exception ex) { Log.WriteLocal("EditionMenu", ex.ToString()); }
+            }
+            return items;
+        }
+
+        /// <summary>The files and folders a drag that started in the side bar carries (null: none under way): what is
+        /// dropped on the window's own drop areas, which do not get the paths from the drag's data.</summary>
+        public static IReadOnlyList<string> SideBarDrag { get; private set; }
+
+        /// <summary>A drag started in the side bar (its files and folders, the row dragged) or ended (null, null).</summary>
+        public static event Action<IReadOnlyList<string>, Microsoft.UI.Xaml.UIElement> SideBarDragChanged;
+
+        internal static void SetSideBarDrag(IReadOnlyList<string> paths, Microsoft.UI.Xaml.UIElement source)
+        {
+            SideBarDrag = paths;
+            try { SideBarDragChanged?.Invoke(paths, source); }
+            catch (Exception ex) { Log.WriteLocal("EditionMenu", "a side bar drag: " + ex); }
+        }
+
         public static void AddFolderMenuItems(Func<AppViewModel, string, IEnumerable<MenuFlyoutItemBase>> build)
         {
             lock (folderMenu) folderMenu.Add(build);
@@ -443,6 +480,8 @@ namespace Typedown.Core.Utilities
             {
                 // Typedown's own record by path follows here too: every rename in the folder pane comes this way.
                 Services.FirstEditMutes.Shared.Follow(oldPath, newPath, keepOld: false);
+                // A document's marks (the user's 54, 2026-12-03) go with it, and those of the documents in a folder renamed.
+                Services.DocumentMarks.Follow(oldPath, newPath, keepOld: false);
                 PathRenamed?.Invoke(oldPath, newPath);
             }
             catch (Exception ex)
@@ -460,6 +499,9 @@ namespace Typedown.Core.Utilities
             {
                 try { Services.FirstEditMutes.Shared.Follow(oldPath, newPath, keepOld: oldPath != null && System.IO.File.Exists(oldPath), window.TabsViewModel?.ActiveTab?.DocumentId); }
                 catch (Exception ex) { Log.WriteLocal("FirstEditMutesFollow", ex.ToString()); }
+                // So do its marks (the user's 54, 2026-12-03), an untitled document's too once it is saved.
+                try { window.EditorViewModel?.MarksFollow(oldPath, keepOld: oldPath != null && System.IO.File.Exists(oldPath)); }
+                catch (Exception ex) { Log.WriteLocal("MarksFollow", ex.ToString()); }
             }
             if (Activity == null || window == null) return;
             try
@@ -539,6 +581,27 @@ namespace Typedown.Core.Utilities
             catch (Exception ex)
             {
                 Log.WriteLocal("EditionReview", ex.ToString());
+            }
+        }
+
+        /// <summary>
+        /// Whether a window's document is shown but held from editing, apart from reading mode: the page shows another
+        /// text over it (review mode's original view, the text before its revisions) and the reader's own edits - the
+        /// keys, undo and redo, a paste - would go into a text not seen. The page holds itself read-only meanwhile; this
+        /// holds the host's own (EditorViewModel.EditingHeld). An automation client's edits still go in. Typedown sets none.
+        /// </summary>
+        public static Func<AppViewModel, bool> EditingHeld { get; set; }
+
+        internal static bool IsEditingHeld(AppViewModel window)
+        {
+            try
+            {
+                return window != null && EditingHeld?.Invoke(window) == true;
+            }
+            catch (Exception ex)
+            {
+                Log.WriteLocal("EditionEditingHeld", ex.ToString());
+                return false;
             }
         }
 

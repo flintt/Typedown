@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Fermer</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nouveau code</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Sur le téléphone, ouvrez l’application de lecture et scannez ce code. Il fonctionne une seule fois, pendant 10 minutes, et se masque au bout d’une minute ; n’en faites pas de capture d’écran et ne le partagez pas.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Le code est masqué. Choisissez Nouveau code pour en afficher un autre.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Aucun téléphone pour l'instant.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>L'inscription de ce PC sur le relais n'est plus valide. Recommencez dans Lecture sur téléphone.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Le relais a répondu : {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Le relais est injoignable. Vérifiez le réseau et réessayez.</value>
@@ -202,7 +193,7 @@
     <value>« Recommencer » ouvre une nouvelle boîte de réception sur le relais ; chaque téléphone devra ensuite être ajouté de nouveau.</value>
   </data>
   <data name="lost" xml:space="preserve">
-    <value>Les réglages de lecture sur téléphone de ce PC sont absents ou illisibles : il ne peut plus joindre les téléphones ajoutés auparavant.</value>
+    <value>Les paramètres de lecture sur téléphone de ce PC sont absents ou illisibles : il ne peut plus joindre les téléphones ajoutés auparavant.</value>
   </data>
   <data name="removePending" xml:space="preserve">
     <value>Le retrait du téléphone n’est pas terminé ; il sera retenté au prochain envoi ou à la prochaine ouverture de Lecture sur téléphone.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Pas vu depuis {0} jours : peut-être réinitialisé ou désinstallé. Retirez-le s’il ne sert plus.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Pas encore l’application sur le téléphone ? Scannez ce code avec le téléphone, ou ouvrez la page ci-dessous, pour obtenir Typeleaf Markdown pour Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Le relais est en maintenance. Réessayez plus tard.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Le relais est géré par Typeleaf, une version de cette application publiée sur le Microsoft Store ; son utilisation est gratuite dans les limites ci-dessous.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Il est proposé par commodité : il peut ne pas être toujours disponible et sa fiabilité n’est pas garantie. Il est prévu de pouvoir utiliser à la place votre propre stockage WebDAV.</value>
+    <value>Il est proposé par commodité : il peut ne pas être toujours disponible et sa fiabilité n’est pas garantie. Vous pouvez utiliser à la place votre propre stockage WebDAV ou S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Envoyé par le relais de Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Envoyé par votre stockage : {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Modifier…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Envoyez par votre propre stockage WebDAV ou S3 au lieu du relais de Typeleaf. Les documents sont chiffrés sur ce PC et conservés dans le dossier de votre choix jusqu’à ce que chaque téléphone les ait reçus ; les téléphones les lisent depuis ce dossier. Rien ne passe par les serveurs de Typeleaf, et les seules limites sont celles de votre stockage.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, un NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Compatible S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Point de terminaison</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nom d’utilisateur</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Compartiment</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Région (vide : us-east-1 ; Cloudflare R2 : auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID de clé d’accès</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Clé d’accès secrète</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adresses de type chemin (MinIO ; pas pour Aliyun OSS ni Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Les téléphones utilisent d’autres identifiants (recommandé : des identifiants qui peuvent seulement lire et écrire dans ce dossier)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nom d’utilisateur ou ID de clé d’accès des téléphones</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Mot de passe ou clé secrète des téléphones</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Tester la connexion</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Test en cours…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Connecté : le dossier est accessible en écriture, en lecture et en listage ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Enregistrer et utiliser</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Renseignez l’adresse, le nom d’utilisateur et le mot de passe (et le compartiment pour S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Ce dossier contient déjà la boîte de réception d’un autre PC ou d’une autre application. Choisir à nouveau « Enregistrer et utiliser » la reprend : les téléphones ajoutés là-bas ne reçoivent plus rien de ce PC et doivent être ajoutés à nouveau ici. Pour garder les deux, choisissez un autre dossier pour ce PC.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Les téléphones ajoutés jusqu’ici devront être ajoutés de nouveau après ce changement. Choisissez de nouveau « Enregistrer et utiliser » pour continuer.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Le stockage n’a pas accepté le nom d’utilisateur et le mot de passe (ou la clé d’accès et le secret).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Le stockage n’autorise pas ces identifiants à utiliser ce dossier ou ce compartiment.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Le compartiment ou le dossier est introuvable sur le stockage.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Le stockage est injoignable. Vérifiez l’adresse et le réseau, puis réessayez.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Le certificat du stockage n’a pas été accepté (expiré, auto-signé ou émis pour un autre nom).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Le http non chiffré n’est autorisé que sur le réseau local. Utilisez une adresse https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Ce n’est pas une adresse web (elle commence par https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Le compartiment se trouve dans une autre région : {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Le dossier du stockage contient maintenant une autre boîte de réception (recommencée depuis un autre PC ou une autre application) : les téléphones ajoutés ici n’en reçoivent plus rien.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Sur le téléphone, scannez ce code, puis tapez la phrase secrète. Le code contient les identifiants de votre stockage et la clé de la boîte de réception : il se masque au bout d’une minute ; n’en faites pas de capture d’écran et ne le partagez pas.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Phrase secrète du code QR (au moins 6 caractères ; vous la tapez sur le téléphone)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Afficher le code QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>La phrase secrète doit comporter au moins 6 caractères.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Sur le téléphone, ajoutez d’abord votre stockage à la main (même adresse, même dossier, mêmes identifiants), puis choisissez « Saisir un code d’association » et tapez le code ci-dessous. Il fonctionne une fois, pendant 10 minutes ; gardez cette fenêtre ouverte jusqu’à l’ajout du téléphone.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ajouté {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Retirer un téléphone cesse seulement de l’attendre : il garde les identifiants du stockage et la clé de cette boîte de réception. Pour lui couper l’accès, changez le mot de passe qu’il utilise, puis choisissez « Recommencer » et ajoutez de nouveau les autres téléphones.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>« Recommencer » crée une nouvelle boîte de réception dans le même dossier, avec une nouvelle clé ; chaque téléphone devra ensuite être ajouté de nouveau.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Utiliser mon propre stockage…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Ajouter un téléphone</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Utiliser plutôt le code QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Le code QR est masqué : il ne s’affiche qu’une minute à la fois.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Afficher un nouveau code QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Le code QR contient les identifiants de votre stockage ; il est donc verrouillé par une phrase secrète : choisissez-la ici, puis tapez-la sur le téléphone après le scan.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Pas encore d’application sur le téléphone ? Obtenez Typeleaf Markdown pour Android :</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ce petit code ouvre seulement la page de téléchargement ; il n’ajoute pas le téléphone.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Renommer</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Obtenir un nouveau code</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Votre stockage refuse les requêtes pour le moment ({0}), très probablement parce qu’il y en a eu trop : certains services, comme Jianguoyun, limitent le nombre de requêtes par compte. Réessayez dans {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Vos stockages WebDAV et S3, enregistrés une fois pour tout ce qui les utilise (Envoyer au téléphone, mise en ligne d’images). Les mots de passe et les clés secrètes sont conservés sur ce PC, chiffrés pour votre compte Windows. Supprimer une connexion ici n’efface rien sur le stockage.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Aucun stockage cloud ajouté pour l’instant.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Ajouter un stockage cloud…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nom (tel qu’affiché ici)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Connecté ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Supprimer « {0} » ? Rien n’est effacé sur le stockage ; Envoyer au téléphone et la mise en ligne d’images par ce stockage s’arrêtent jusqu’à ce qu’un autre soit choisi.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Retour à la lecture sur téléphone</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Où vont les documents</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Le relais de Typeleaf (gratuit, rien à configurer)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Votre stockage cloud</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Aucun stockage cloud ajouté : ajoutez-en un dans Paramètres &gt; Stockage cloud.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Dossier de la boîte de réception des téléphones</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Stockage cloud</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Aucun dossier à cette adresse. Vérifiez l’adresse : se termine-t-elle par le nom du dossier partagé et « / » (par exemple https://nas:5006/share/) ?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>La chaîne de certificats du serveur est incomplète : il envoie son certificat sans le certificat intermédiaire. Installez la chaîne complète sur le serveur (par exemple fullchain.pem), puis réessayez.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Le certificat du serveur est pour un autre nom. Une adresse IP ne correspond pas à un certificat délivré pour un nom de domaine : utilisez le nom du certificat.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Agrandir</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Cliquez n’importe où ou appuyez sur Échap pour fermer</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Aucune réponse de {0} en {1} s. Vérifiez l’adresse et le port ; via un VPN, le nom peut mener à un autre serveur ; un port qui ne parle pas HTTPS (TLS) ne répond jamais.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Arrêté : non testé.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun : chaque dossier placé directement sous /dav/ devient un dossier de synchronisation à part. Mettez celui-ci dans un dossier de synchronisation existant, par exemple 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Ce dossier n’existe pas sur le stockage : {0}. Créez-le d’abord, ou choisissez « Créer le dossier » pour le créer maintenant (sur Jianguoyun, un dossier directement sous /dav/ devient un nouveau dossier de synchronisation).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Créer le dossier</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Un problème est survenu. Les détails sont dans le journal.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Le stockage a rencontré un problème de son côté. Réessayez dans un moment.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Le stockage a répondu d’une façon que cette application ne peut pas utiliser. Vérifiez que l’adresse est bien celle du WebDAV ou du S3 (pas une page web), puis réessayez.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Connecté. Enregistrement…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>La connexion fonctionne ({0} ms). Elle n’est pas encore enregistrée : cliquez sur Enregistrer.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>L’enregistrement ne s’est pas terminé en {0} secondes : la connexion n’est pas enregistrée. Cliquez de nouveau sur Enregistrer.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Le mot de passe n’a pas pu être conservé sur ce PC : la connexion n’est pas enregistrée. Cliquez de nouveau sur Enregistrer.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>La connexion n’a pas pu être écrite sur ce PC : elle n’est pas enregistrée. Cliquez de nouveau sur Enregistrer.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>« {0} » ajouté.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>« {0} » enregistré.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Saisissez de nouveau le mot de passe : il était conservé dans le Gestionnaire d’identification Windows, qui ne répond pas. Cliquez sur Modifier.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Les clés de la lecture sur téléphone sont encore dans le Gestionnaire d’identification Windows, qui ne répond pas. Réessayez plus tard ou après avoir redémarré le PC. Si cela continue, cliquez sur Recommencer et ajoutez de nouveau vos téléphones.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Le stockage cloud utilisé pour l’envoi a besoin de son mot de passe : dans Paramètres &gt; Stockage cloud, cliquez sur Modifier.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Chargement…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Aucun téléphone ajouté pour l’instant. Ajoutez-en un, et ce document lui sera envoyé.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Le stockage cloud utilisé pour l’envoi, {0}, a été supprimé. Cliquez sur Modifier… pour choisir un autre stockage ou le relais.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>un stockage cloud supprimé</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ce document fait {0} Mo avec ses images ; le relais accepte jusqu’à {1} Mo par document{2}. Utilisez moins d’images ou des images plus petites, ou divisez le document.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Le relais accepte jusqu’à {0} documents par jour : réessayez demain.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>L’espace de vos téléphones sur le relais est plein : il reste {0} Mo sur {1} Mo. Les téléphones qui ont lu des documents libèrent de l’espace en confirmant leur réception ; les documents expirent au bout de {2} jours.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relais : jusqu’à {0} Mo par document, conservé {1} jours.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relais : jusqu’à {0} Mo par document, conservé {1} jours, jusqu’au {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} images ont été réduites pour respecter la limite du relais.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Téléphone</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, vu pour la dernière fois {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} a retiré ce PC (sur le téléphone ou en effaçant ses données). Il ne reçoit plus rien de ce PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} est retiré.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Envoyer aux téléphones choisis…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Envoyer aux téléphones</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Envoyer « {0} » à :</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ce relais ne peut pas envoyer aux téléphones choisis : le document part vers tous.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Pour n’envoyer qu’aux téléphones choisis, mettez d’abord à jour Typeleaf Markdown en version 0.9.19 ou ultérieure sur : {0}. D’ici là, le document part vers tous les téléphones.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Le relais n’a pas pris en compte le choix des téléphones : rien n’a été envoyé (le document serait parti vers tous les téléphones). « Envoyer au téléphone » envoie à tous.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} n’est plus dans cette boîte de réception : rien n’a été envoyé.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Uniquement à : {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Pas à {0} : n’est plus dans cette boîte de réception.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Code plus petit (nécessite Typeleaf Markdown 0.9.19 ou ultérieur)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>L'envoi a été interrompu en cours de route (connexion lente ou instable). Réessayez.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>L'envoi a été interrompu après {0} sur {1} (connexion lente ou instable). Réessayez.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Envoyer au téléphone</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Envoyer {0} documents au téléphone…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Vérification…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} Ko</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>envoyé tel qu’il est actuellement dans l’éditeur (pas encore enregistré)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0} ; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Le fichier n’existe plus.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Impossible de lire le fichier (il est peut-être utilisé par un autre programme).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Le fichier est trop volumineux pour être envoyé ({0} Mo).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Le rendu du document a échoué.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Trop volumineux pour un seul document.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Nombre de documents du jour atteint sur le relais. Réessayez demain.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Espace insuffisant sur le relais.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Documents envoyables : {0} sur {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} au-delà de la limite du jour ({1} documents par jour)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} au-delà de l’espace restant sur le relais</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} au-delà de la taille maximale par document</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} en échec de lecture ou de rendu</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Impossible de connaître l’utilisation actuelle du relais.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Vous avez déposé {0} documents. Vous pouvez en envoyer {1} au maximum à la fois : déposez-les par petits groupes. Rien n’a été envoyé.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Rien à envoyer : aucun de ces fichiers n’est un fichier Markdown ou texte.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Autres fichiers ignorés, car ni Markdown ni texte : {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Seuls les {0} premiers éléments déposés ont été examinés.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Envoyer ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Aucun téléphone ajouté pour l’instant. Ajoutez-en un d’abord dans « Lecture sur téléphone… ».</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>À : {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Envoyer à :</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Envoi {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>En attente du relais…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Arrêt…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Arrêter l’envoi</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>non envoyé (arrêté)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>non envoyé</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>non envoyé (connexion impossible ; vérifiez le réseau et réessayez)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>non envoyé (le relais est occupé ; réessayez dans un moment)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Documents envoyés au téléphone : {0}. Tirez vers le bas sur le téléphone pour les recevoir.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Documents envoyés au téléphone : {0} sur {1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Réessayer les envois restants ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Documents pas encore envoyés au téléphone ({0}) :</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Continuer l’envoi</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Arrêter l’envoi et fermer</value>
   </data>
 </root>

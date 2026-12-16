@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>ਇੱਕ WYSIWYG ਮਾਰਕਡਾਊਨ ਐਡੀਟਰName</value>
+    <value>ਇੱਕ WYSIWYG Markdown ਐਡੀਟਰ</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>ਮੇਲ ਖਾਂਦੇ ਮਾਰਕਡਾਊਨ ਟੈਗ ਨੂੰ ਆਟੋ ਪੂਰਾ ਕਰੋ</value>
+    <value>ਮੇਲ ਖਾਂਦੇ Markdown ਟੈਗ ਨੂੰ ਆਟੋ ਪੂਰਾ ਕਰੋ</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>ਆਟੋ- ਪੂਰੇ ਮਾਰਕਡਾਊਨ ਟੈਗ</value>
+    <value>Markdown ਟੈਗ ਆਟੋ ਪੂਰੇ ਕਰੋ</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -478,7 +478,7 @@
     <comment>图片/FTP</comment>
   </data>
   <data name="ImageUpload.Methods.Git" xml:space="preserve">
-    <value>GitGenericName</value>
+    <value>Git</value>
     <comment>图片/Git</comment>
   </data>
   <data name="ImageUpload.Methods.OSS" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>ਹਨੇਰਾ</value>
+    <value>ਗੂੜ੍ਹਾ</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>ਰੋਸ਼ਨੀ</value>
+    <value>ਹਲਕਾ</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -686,7 +686,7 @@
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
-    <value>ਖਿੜਕੀ</value>
+    <value>ਵਿੰਡੋ</value>
     <comment>视图/窗口</comment>
   </data>
   <data name="Editor.FontFamily.Placeholder" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>ਰਿਲੇ ਰਾਹੀਂ ਫ਼ੋਨ 'ਤੇ ਦਸਤਾਵੇਜ਼ ਪੜ੍ਹੋ: ਫਾਇਲ &gt; ਐਕਸਪੋਰਟ &gt; ਫ਼ੋਨ 'ਤੇ ਭੇਜੋ, ਟੈਬ ਅਤੇ ਫਾਇਲ ਮੀਨੂ, ਅਤੇ ਸਥਿਤੀ ਪੱਟੀ। ਬੰਦ: ਸਭ ਲੁਕੇ ਹੋਏ, ਅਤੇ ਰਿਲੇ ਨੂੰ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ਕਲਾਊਡ ਸਟੋਰੇਜ</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>ਇਸ ਅੱਪਲੋਡ ਦੀਆਂ ਆਪਣੀਆਂ ਸੈਟਿੰਗਾਂ (ਹੇਠਾਂ)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>ਹਾਲੇ ਕੋਈ WebDAV ਸਟੋਰੇਜ ਸੰਭਾਲੀ ਨਹੀਂ ਗਈ: "ਕਲਾਊਡ ਸਟੋਰੇਜ ਜੋੜੋ…" ਨਾਲ ਇੱਕ ਜੋੜੋ।</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>ਇਹ ਅੱਪਲੋਡ ਜੋ ਕਲਾਊਡ ਸਟੋਰੇਜ ਵਰਤਦਾ ਹੈ ਉਹ ਹੁਣ ਸੰਭਾਲੀ ਹੋਈ ਨਹੀਂ: ਇਸ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਹੋਰ ਚੁਣੋ।</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>ਚਿੱਤਰ ਅੱਪਲੋਡ 'ਤੇ ਵਾਪਸ ਜਾਓ</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>"{0}" 'ਤੇ ਅੱਪਲੋਡ ਅਸਫਲ ਰਿਹਾ: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>ਚਿੱਤਰਾਂ ਲਈ ਫੋਲਡਰ</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>ਲਾਜ਼ਮੀ: ਐਡੀਟਰ ਅਤੇ ਤੁਹਾਡੇ ਪਾਠਕ ਤੁਹਾਡੇ WebDAV ਪਾਸਵਰਡ ਤੋਂ ਬਿਨਾਂ ਤਸਵੀਰਾਂ ਖੋਲ੍ਹਦੇ ਹਨ, ਇਸ ਲਈ WebDAV ਪਤੇ ਦਾ ਲਿੰਕ ਨਹੀਂ ਦਿਖੇਗਾ। ਅਜਿਹਾ ਪਤਾ ਦਿਓ ਜਿੱਥੇ ਉਹੀ ਫ਼ਾਈਲਾਂ ਸਾਈਨ ਇਨ ਕੀਤੇ ਬਿਨਾਂ ਪੜ੍ਹੀਆਂ ਜਾ ਸਕਣ (ਵੈੱਬ ਸਰਵਰ ਜਾਂ ਜਨਤਕ ਸ਼ੇਅਰ); ਲਿੰਕ ਇਹ ਪਤਾ, ਫਿਰ ਫੋਲਡਰ ਅਤੇ ਫ਼ਾਈਲ ਦਾ ਨਾਂ ਹੈ।</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV 'ਤੇ ਅੱਪਲੋਡ ਲਈ ਸੰਭਾਲੀ WebDAV ਸਟੋਰੇਜ ਅਤੇ ਜਨਤਕ URL ਚਾਹੀਦਾ ਹੈ।</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket ਭਰੋ: ਉਹ bucket ਜਿਸ ਵਿੱਚ ਤਸਵੀਰਾਂ ਜਾਂਦੀਆਂ ਹਨ।</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

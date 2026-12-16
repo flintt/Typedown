@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Uždaryti</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Naujas kodas</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Gerai</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Telefone atidarykite skaitytuvą ir nuskaitykite šį kodą. Jis veikia vieną kartą, 10 minučių, ir po minutės pasislepia; nedarykite jo ekrano kopijos ir niekam nesiųskite.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kodas paslėptas. Pasirinkite „Naujas kodas“, kad vėl būtų parodytas.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Telefonų dar nėra.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Šio kompiuterio registracija tarpiniame serveryje nebegalioja. Pradėkite iš naujo lange „Skaitymas telefone“.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Tarpinis serveris atsakė: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Nepavyksta pasiekti tarpinio serverio. Patikrinkite tinklą ir bandykite dar kartą.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Nematytas {0} d.: galbūt atkurtas arba programa pašalinta. Pašalinkite jį, jei nebenaudojamas.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Dar neturite telefono programėlės? Nuskaitykite šį kodą telefonu arba atidarykite toliau nurodytą puslapį, kad gautumėte Typeleaf Markdown, skirtą Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Tarpinis serveris šiuo metu prižiūrimas. Bandykite vėliau.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Tarpinį serverį valdo Typeleaf – šios programos versija, išleista Microsoft Store; juo galima naudotis nemokamai neviršijant toliau nurodytų ribų.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Tai tik patogumo funkcija: ji gali būti ne visada pasiekiama, o jos patikimumas negarantuojamas. Planuojama galimybė vietoj jos naudoti savo WebDAV saugyklą.</value>
+    <value>Tai tik patogumo funkcija: ji gali būti ne visada pasiekiama, o jos patikimumas negarantuojamas. Vietoj jos galite naudoti savo WebDAV arba S3 saugyklą.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Siunčiama per Typeleaf tarpinį serverį.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Siunčiama per jūsų saugyklą: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Keisti…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Siųskite per savo WebDAV arba S3 saugyklą, o ne per Typeleaf tarpinį serverį. Dokumentai šifruojami šiame kompiuteryje ir laikomi jūsų pasirinktame aplanke, kol juos gauna visi telefonai; telefonai juos skaito iš ten. Niekas neina per Typeleaf serverius, o vienintelės ribos – jūsų saugyklos.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Suderinama su S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresas</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Galinis taškas</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Naudotojo vardas</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Slaptažodis</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Talpykla</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regionas (tuščias: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Prieigos rakto ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Slaptasis prieigos raktas</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Kelio stiliaus adresai (MinIO; ne Aliyun OSS ar Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonai naudoja kitus prisijungimo duomenis (rekomenduojama: tokius, kurie gali tik skaityti ir rašyti šiame aplanke)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Telefonų naudotojo vardas arba prieigos rakto ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Telefonų slaptažodis arba slaptasis raktas</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Tikrinti ryšį</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Tikrinama…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Prisijungta: į aplanką galima rašyti, iš jo skaityti ir jį peržiūrėti ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Įrašyti ir naudoti</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Atšaukti</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Įveskite adresą, naudotojo vardą ir slaptažodį (o S3 atveju – ir talpyklą).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Šiame aplanke jau yra kito kompiuterio ar programos telefonų gautieji. Dar kartą pasirinkus „Įrašyti ir naudoti“, jie bus perimti: ten pridėti telefonai nebegaus iš to kompiuterio ir juos reikės pridėti čia iš naujo. Norėdami išlaikyti abu, šiam kompiuteriui pasirinkite kitą aplanką.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Po šio pakeitimo iki šiol pridėtus telefonus reikės pridėti iš naujo. Norėdami tęsti, dar kartą pasirinkite „Įrašyti ir naudoti“.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Saugykla nepriėmė naudotojo vardo ir slaptažodžio (arba prieigos rakto ir slaptojo rakto).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Saugykla neleidžia su šiais prisijungimo duomenimis naudoti šio aplanko ar talpyklos.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Saugykloje nerasta talpykla ar aplankas.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Nepavyksta pasiekti saugyklos. Patikrinkite adresą ir tinklą, tada bandykite dar kartą.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Saugyklos sertifikatas nepriimtas (pasibaigęs, pasirašytas savarankiškai arba skirtas kitam vardui).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Paprastas http leidžiamas tik vietiniame tinkle. Naudokite https adresą.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Tai ne žiniatinklio adresas (jis prasideda https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Talpykla yra kitame regione: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Saugyklos aplanke dabar yra kita pašto dėžutė (pradėta iš naujo kitame kompiuteryje ar programoje), todėl čia pridėti telefonai iš jos nebegauna.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Telefone nuskaitykite šį kodą, tada įveskite slaptafrazę. Kode yra jūsų saugyklos prisijungimo duomenys ir pašto dėžutės raktas: jis pasislepia po minutės; nedarykite jo ekrano kopijos ir niekam nesiųskite.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR kodo slaptafrazė (bent 6 simboliai; ją įvesite telefone)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Rodyti QR kodą</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Slaptafrazėje turi būti bent 6 simboliai.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Telefone pirmiausia rankiniu būdu pridėkite savo saugyklą (tą patį adresą, aplanką ir prisijungimo duomenis), tada pasirinkite „Įvesti susiejimo kodą“ ir įrašykite toliau pateiktą kodą. Jis veikia vieną kartą, 10 minučių; neuždarykite šio lango, kol telefonas bus pridėtas.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, pridėtas {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Pašalinus telefoną, tik nebelaukiama, kol jis atsiims dokumentus: jame lieka saugyklos prisijungimo duomenys ir šios pašto dėžutės raktas. Norėdami jį visiškai atjungti, pakeiskite jo naudojamą slaptažodį, tada pasirinkite „Pradėti iš naujo“ ir vėl pridėkite kitus telefonus.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Pradėjus iš naujo, tame pačiame aplanke sukuriama nauja pašto dėžutė su nauju raktu; tada visus telefonus reikia pridėti iš naujo.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Naudoti savo saugyklą…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Pridėti telefoną</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Verčiau naudoti QR kodą</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR kodas paslėptas: jis rodomas tik po minutę.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Rodyti naują QR kodą</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR kode yra jūsų saugyklos prisijungimo duomenys, todėl jis užrakinamas slaptafraze: pasirinkite ją čia ir nuskaitę įveskite telefone.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Telefone dar nėra programėlės? Gaukite „Typeleaf Markdown“, skirtą „Android“:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Šis mažas kodas tik atveria atsisiuntimo puslapį; jis nepriduria telefono.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Pervardyti</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Gauti naują kodą</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Saugykla šiuo metu atmeta užklausas ({0}), greičiausiai todėl, kad jų buvo per daug: kai kurios paslaugos, pvz., Jianguoyun, riboja paskyros užklausų skaičių. Bandykite dar kartą po {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Jūsų WebDAV ir S3 saugyklos, įrašytos vieną kartą viskam, kas jas naudoja (Siųsti į telefoną, vaizdų įkėlimas). Slaptažodžiai ir slaptieji raktai laikomi šiame kompiuteryje, užšifruoti jūsų „Windows“ paskyrai. Pašalinus ryšį čia, saugykloje niekas neištrinama.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Dar nepridėta jokia debesų saugykla.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Pridėti debesų saugyklą…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Redaguoti</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Pavadinimas (kaip rodomas čia)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Prisijungta ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Pašalinti „{0}“? Saugykloje niekas neištrinama; siuntimas per ją (Siųsti į telefoną, vaizdų įkėlimas) sustos, kol pasirinksite kitą.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Atgal į Skaitymą telefone</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Įrašyti</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Kur keliauja dokumentai</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>„Typeleaf“ retransliatorius (nemokamai, nieko nereikia nustatyti)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Jūsų debesų saugykla</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Dar nepridėta jokia debesų saugykla: pridėkite skiltyje Nustatymai &gt; Debesų saugykla.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Telefonų gautųjų aplankas</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Debesų saugykla</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Šiuo adresu aplankas nerastas. Patikrinkite adresą: ar jis baigiasi bendrinamo aplanko pavadinimu ir „/“ (pvz., https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Serverio sertifikatų grandinė nepilna: jis siunčia savo sertifikatą be tarpinio. Įdiekite serveryje visą grandinę (pvz., fullchain.pem) ir bandykite dar kartą.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Serverio sertifikatas skirtas kitam pavadinimui. IP adresas neatitinka sertifikato, išduoto domeno vardui: naudokite sertifikate nurodytą pavadinimą.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Rodyti didesnį</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Spustelėkite bet kur arba paspauskite Esc, kad uždarytumėte</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Jokio atsakymo iš {0} per {1} s. Patikrinkite adresą ir prievadą; per VPN vardas gali vesti į kitą serverį; prievadas, kuris nekalba HTTPS (TLS), niekada neatsako.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stabdyti</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Sustabdyta: nepatikrinta.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: kiekvienas aplankas tiesiai po /dav/ tampa atskiru sinchronizavimo aplanku. Įdėkite šį į esamą sinchronizavimo aplanką, pvz., 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Šio aplanko saugykloje nėra: {0}. Pirmiausia sukurkite jį ten arba pasirinkite „Kurti aplanką“, kad sukurtumėte dabar („Jianguoyun“ aplankas tiesiai po /dav/ tampa nauju sinchronizavimo aplanku).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Kurti aplanką</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Kažkas nepavyko. Išsami informacija – žurnale.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Saugykla turėjo savo problemą. Bandykite dar kartą po kurio laiko.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Saugykla atsakė taip, kad ši programa negali to panaudoti. Patikrinkite, ar adresas yra WebDAV arba S3 adresas (ne tinklalapis), ir bandykite dar kartą.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Prisijungta. Įrašoma…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Ryšys veikia ({0} ms). Jis dar neįrašytas: spustelėkite Įrašyti, kad jį išsaugotumėte.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Įrašymas nebaigtas per {0} s, todėl ryšys neįrašytas. Spustelėkite Įrašyti dar kartą.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Slaptažodžio nepavyko išsaugoti šiame kompiuteryje, todėl ryšys neįrašytas. Spustelėkite Įrašyti dar kartą.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Ryšio nepavyko įrašyti šiame kompiuteryje, todėl jis neįrašytas. Spustelėkite Įrašyti dar kartą.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Pridėta „{0}“.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Įrašyta „{0}“.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Įveskite slaptažodį iš naujo: jis buvo „Windows“ kredencialų tvarkytuve, kuris neatsako. Spustelėkite Redaguoti.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Skaitymo telefone raktai vis dar yra „Windows“ kredencialų tvarkytuve, kuris neatsako. Bandykite vėliau arba iš naujo paleidę kompiuterį. Jei taip ir liks, spustelėkite Pradėti iš naujo ir vėl pridėkite telefonus.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Siuntimui naudojamai debesų saugyklai vėl reikia slaptažodžio: Parametrai &gt; Debesų saugykla spustelėkite Redaguoti.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Įkeliama…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Telefonas dar nepridėtas. Pridėkite jį, ir šis dokumentas bus išsiųstas į jį.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Siuntimui naudota debesų saugykla {0} pašalinta. Spustelėkite Keisti…, kad pasirinktumėte kitą saugyklą arba retransliatorių.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>pašalinta debesų saugykla</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Šis dokumentas su paveikslėliais užima {0} MB; tarpinis serveris priima iki {1} MB vienam dokumentui{2}. Naudokite mažiau arba mažesnių paveikslėlių arba padalykite dokumentą.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Tarpinis serveris per dieną priima iki {0} dokumentų: bandykite rytoj.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Jūsų telefonams skirta vieta tarpiniame serveryje pilna: liko {0} MB iš {1} MB. Dokumentus perskaitę telefonai atlaisvina vietą, kai patvirtina gavimą; dokumentų galiojimas baigiasi po {2} d.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Tarpinis serveris: iki {0} MB vienam dokumentui, saugoma {1} d.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Tarpinis serveris: iki {0} MB vienam dokumentui, saugoma {1} d., iki {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Sumažinta paveikslėlių, kad tilptų į tarpinio serverio ribą: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefonas</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, paskutinį kartą matytas {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} pašalino šį kompiuterį (telefone arba išvalęs savo duomenis). Jis nebegauna nieko iš šio kompiuterio.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} pašalintas.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Siųsti į pasirinktus telefonus…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Siųsti į telefonus</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Siųsti „{0}“ į:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Siųsti</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Šis tarpinis serveris negali siųsti į pasirinktus telefonus: dokumentas keliauja į visus.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Norėdami siųsti tik į pasirinktus telefonus, pirmiausia atnaujinkite „Typeleaf Markdown“ į 0.9.19 ar naujesnę versiją šiuose telefonuose: {0}. Iki tol dokumentas keliauja į visus telefonus.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Tarpinis serveris nepriėmė telefonų pasirinkimo, todėl niekas neišsiųsta (būtų nukeliavę į kiekvieną telefoną). „Siųsti į telefoną“ siunčia į visus.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} nebėra šioje pašto dėžutėje, todėl niekas neišsiųsta.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Tik: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ne: {0} – nebėra šioje pašto dėžutėje.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mažesnis kodas (reikia „Typeleaf Markdown“ 0.9.19 ar naujesnės)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Įkėlimas nutrūko pusiaukelėje (lėtas arba nestabilus ryšys). Bandykite dar kartą.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Įkėlimas nutrūko po {0} iš {1} (lėtas arba nestabilus ryšys). Bandykite dar kartą.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Siųsti į telefoną</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Siųsti dokumentus į telefoną ({0})…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Tikrinama…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>bus išsiųstas toks, koks dabar yra rengyklėje (dar neišsaugotas)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Failo nebėra.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Nepavyksta perskaityti failo (galbūt jį naudoja kita programa).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Failas per didelis, kad būtų išsiųstas ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Nepavyko atvaizduoti dokumento.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Per didelis vienam dokumentui.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Viršytas šiandienos tarpinio serverio dokumentų skaičius. Bandykite rytoj.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Tarpiniame serveryje nepakanka vietos.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Galima išsiųsti: {0} iš {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>viršija šiandienos ribą ({1} dok. per dieną): {0}</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>viršija likusią tarpinio serverio vietą: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>viršija vieno dokumento dydžio ribą: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>nepavyksta perskaityti ar atvaizduoti: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Nepavyko sužinoti iš tarpinio serverio, kiek jau išnaudota.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Nutempta dokumentų: {0}. Vienu metu galima išsiųsti ne daugiau kaip {1}: tempkite mažesnėmis grupėmis. Niekas neišsiųsta.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Nėra ką siųsti: nė vienas iš šių failų nėra Markdown ar tekstinis.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Praleista kitų failų, kurie nėra Markdown ar tekstiniai: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Peržiūrėta tik pirmųjų nutemptų elementų: {0}.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Siųsti ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Telefonas dar nepridėtas. Pirmiausia pridėkite jį per „Skaitymas telefone…“.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Kam: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Siųsti į:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Siunčiama {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Laukiama tarpinio serverio…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Stabdoma…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Stabdyti siuntimą</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>neišsiųsta (sustabdyta)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>neišsiųsta</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>neišsiųsta (nepavyksta prisijungti; patikrinkite tinklą ir bandykite dar kartą)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>neišsiųsta (tarpinis serveris užimtas; bandykite po kurio laiko)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Į telefoną išsiųsta dokumentų: {0}. Telefone patraukite žemyn, kad gautumėte.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Į telefoną išsiųsta dokumentų: {0} iš {1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Bandyti dar kartą siųsti neišsiųstus ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Dokumentai, dar neišsiųsti į telefoną ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Toliau siųsti</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Stabdyti siuntimą ir uždaryti</value>
   </data>
 </root>

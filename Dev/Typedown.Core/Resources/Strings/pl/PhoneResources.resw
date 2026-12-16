@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Zamknij</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nowy kod</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Na telefonie otwórz aplikację do czytania i zeskanuj ten kod. Działa jeden raz przez 10 minut i znika po minucie; nie rób mu zrzutu ekranu i nikomu go nie wysyłaj.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kod jest ukryty. Wybierz Nowy kod, aby pokazać kolejny.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Nie ma jeszcze telefonów.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Rejestracja tego komputera na przekaźniku jest już nieważna. Zacznij od nowa w oknie Czytanie na telefonie.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Przekaźnik odpowiedział: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Nie można połączyć się z przekaźnikiem. Sprawdź sieć i spróbuj ponownie.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Brak kontaktu od {0} dni: może zresetowany lub odinstalowany. Usuń go, jeśli nie jest już używany.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Nie masz jeszcze aplikacji w telefonie? Zeskanuj ten kod telefonem lub otwórz stronę poniżej, aby pobrać Typeleaf Markdown na Androida.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Przekaźnik jest w trakcie konserwacji. Spróbuj ponownie później.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Przekaźnik prowadzi Typeleaf, wersja tej aplikacji opublikowana w Microsoft Store; można z niego korzystać bezpłatnie w ramach poniższych limitów.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>To jedynie udogodnienie: może nie zawsze być dostępne, a jego niezawodność nie jest gwarantowana. Planowana jest możliwość korzystania zamiast tego z własnego magazynu WebDAV.</value>
+    <value>To jedynie udogodnienie: może nie zawsze być dostępne, a jego niezawodność nie jest gwarantowana. Zamiast tego możesz używać własnego magazynu WebDAV lub S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Wysłano przez przekaźnik Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Wysłano przez Twój magazyn: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Zmień…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Wysyłaj przez własny magazyn WebDAV lub S3 zamiast przez przekaźnik Typeleaf. Dokumenty są szyfrowane na tym komputerze i przechowywane w wybranym folderze, dopóki nie odbierze ich każdy telefon; telefony odczytują je stamtąd. Nic nie przechodzi przez serwery Typeleaf, a jedyne limity to limity Twojego magazynu.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Zgodny z S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Punkt końcowy</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nazwa użytkownika</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Hasło</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Zasobnik</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Region (pusty: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Identyfikator klucza dostępu</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Tajny klucz dostępu</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adresy w stylu ścieżki (MinIO; nie dla Aliyun OSS ani Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefony używają innych danych logowania (zalecane: takich, które mogą tylko odczytywać i zapisywać ten folder)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nazwa użytkownika lub identyfikator klucza dostępu telefonów</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Hasło lub tajny klucz telefonów</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testuj połączenie</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testowanie…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Połączono: folder można zapisywać, odczytywać i wyświetlać jego zawartość ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Zapisz i używaj</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Wpisz adres, nazwę użytkownika i hasło (a dla S3 także zasobnik).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Ten folder zawiera już skrzynkę odbiorczą telefonu innego komputera lub aplikacji. Ponowne „Zapisz i używaj” przejmie ją: dodane tam telefony przestaną odbierać z tamtego komputera i trzeba je dodać tu od nowa. Aby zachować oba, wybierz dla tego komputera inny folder.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Po tej zmianie dotychczas dodane telefony trzeba dodać ponownie. Wybierz ponownie „Zapisz i używaj”, aby kontynuować.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Magazyn nie zaakceptował nazwy użytkownika i hasła (ani klucza dostępu i tajnego klucza).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Magazyn nie pozwala tym danym logowania korzystać z tego folderu lub zasobnika.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Nie znaleziono zasobnika ani folderu w magazynie.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Nie można połączyć się z magazynem. Sprawdź adres i sieć, a następnie spróbuj ponownie.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Certyfikat magazynu nie został zaakceptowany (wygasł, jest z podpisem własnym lub wystawiono go dla innej nazwy).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Zwykłe http jest dozwolone tylko w sieci lokalnej. Użyj adresu https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>To nie jest adres internetowy (zaczyna się od https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Zasobnik jest w innym regionie: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Folder magazynu zawiera teraz inną skrzynkę (rozpoczętą od nowa z innego komputera lub aplikacji), więc telefony dodane tutaj nie odbierają już z niej dokumentów.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Na telefonie zeskanuj ten kod, a następnie wpisz hasło. Kod zawiera dane logowania do Twojego magazynu i klucz skrzynki: ukrywa się po minucie; nie rób zrzutu ekranu ani go nie udostępniaj.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Hasło kodu QR (co najmniej 6 znaków; wpisujesz je na telefonie)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Pokaż kod QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Hasło musi mieć co najmniej 6 znaków.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Na telefonie najpierw dodaj ręcznie swój magazyn (ten sam adres, folder i dane logowania), następnie wybierz „Wpisz kod parowania” i wpisz poniższy kod. Działa raz, przez 10 minut; nie zamykaj tego okna, dopóki telefon nie zostanie dodany.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, dodano {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Usunięcie telefonu oznacza tylko, że przestajesz na niego czekać: zachowuje on dane logowania do magazynu i klucz tej skrzynki. Aby go odciąć, zmień hasło, którego używa, a następnie wybierz „Zacznij od nowa” i dodaj pozostałe telefony ponownie.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>„Zacznij od nowa” tworzy nową skrzynkę w tym samym folderze, z nowym kluczem; potem każdy telefon trzeba dodać ponownie.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Użyj własnego magazynu…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Dodaj telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Użyj zamiast tego kodu QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Kod QR jest ukryty: jest wyświetlany tylko przez minutę.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Pokaż nowy kod QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Kod QR zawiera dane logowania do Twojego magazynu, dlatego jest zablokowany hasłem: wybierz je tutaj i wpisz na telefonie po zeskanowaniu.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Nie masz jeszcze aplikacji na telefonie? Pobierz Typeleaf Markdown na Androida:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ten mały kod otwiera tylko stronę pobierania; nie dodaje telefonu.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Zmień nazwę</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Pobierz nowy kod</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Magazyn odrzuca teraz żądania ({0}), najpewniej dlatego, że było ich za dużo: niektóre usługi, np. Jianguoyun, ograniczają liczbę żądań na konto. Spróbuj ponownie za {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Twoje magazyny WebDAV i S3, zapisane raz dla wszystkiego, co z nich korzysta (Wyślij na telefon, przesyłanie obrazów). Hasła i klucze tajne są przechowywane na tym komputerze, zaszyfrowane dla Twojego konta Windows. Usunięcie tu połączenia nie usuwa niczego z magazynu.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Nie dodano jeszcze magazynu w chmurze.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Dodaj magazyn w chmurze…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Edytuj</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nazwa (wyświetlana tutaj)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Zalogowano ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Usunąć „{0}”? Nic nie zostanie usunięte z magazynu; wysyłanie przez niego (Wyślij na telefon, przesyłanie obrazów) zatrzyma się, dopóki nie wybierzesz innego.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Wróć do czytania na telefonie</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Dokąd trafiają dokumenty</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Przekaźnik Typeleaf (bezpłatny, bez konfiguracji)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Twój magazyn w chmurze</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Nie dodano jeszcze magazynu w chmurze: dodaj go w Ustawienia &gt; Magazyn w chmurze.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Folder skrzynki odbiorczej telefonów</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Magazyn w chmurze</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Pod tym adresem nie znaleziono folderu. Sprawdź adres: czy kończy się nazwą folderu udostępnionego i „/” (np. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Łańcuch certyfikatów serwera jest niepełny: wysyła on swój certyfikat bez certyfikatu pośredniego. Zainstaluj na serwerze pełny łańcuch (np. fullchain.pem) i spróbuj ponownie.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Certyfikat serwera jest wystawiony na inną nazwę. Adres IP nie pasuje do certyfikatu wystawionego dla nazwy domeny: użyj nazwy z certyfikatu.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Pokaż większy</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Kliknij w dowolnym miejscu lub naciśnij Esc, aby zamknąć</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Brak odpowiedzi od {0} w ciągu {1} s. Sprawdź adres i port; przez VPN nazwa może prowadzić do innego serwera; port, który nie mówi HTTPS (TLS), nigdy nie odpowiada.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Zatrzymaj</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Zatrzymano: nie sprawdzono.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: każdy folder bezpośrednio w /dav/ staje się osobnym folderem synchronizacji. Umieść ten w istniejącym folderze synchronizacji, np. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Tego folderu nie ma w magazynie: {0}. Najpierw utwórz go tam albo wybierz „Utwórz folder”, by utworzyć go teraz (w Jianguoyun folder bezpośrednio w /dav/ staje się nowym folderem synchronizacji).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Utwórz folder</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Coś poszło nie tak. Szczegóły są w dzienniku.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Magazyn miał własny problem. Spróbuj ponownie za chwilę.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Magazyn odpowiedział w sposób, którego ta aplikacja nie może użyć. Sprawdź, czy adres to adres WebDAV lub S3 (a nie strona internetowa), i spróbuj ponownie.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Połączono. Zapisywanie…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Połączenie działa ({0} ms). Nie jest jeszcze zapisane: kliknij Zapisz, aby je zachować.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Zapisywanie nie zakończyło się w ciągu {0} s, więc połączenie nie zostało zapisane. Kliknij ponownie Zapisz.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Nie udało się przechować hasła na tym komputerze, więc połączenie nie zostało zapisane. Kliknij ponownie Zapisz.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Nie udało się zapisać połączenia na tym komputerze. Kliknij ponownie Zapisz.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Dodano „{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Zapisano „{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Wpisz hasło ponownie: było przechowywane w Menedżerze poświadczeń systemu Windows, który nie odpowiada. Kliknij Edytuj.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Klucze czytania na telefonie są nadal w Menedżerze poświadczeń systemu Windows, który nie odpowiada. Spróbuj później lub po ponownym uruchomieniu komputera. Jeśli nic się nie zmieni, kliknij Zacznij od nowa i dodaj telefony ponownie.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Magazyn w chmurze używany do wysyłania wymaga ponownego wpisania hasła: w Ustawienia &gt; Magazyn w chmurze kliknij Edytuj.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Wczytywanie…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Nie dodano jeszcze telefonu. Dodaj go, a ten dokument zostanie do niego wysłany.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Magazyn w chmurze używany do wysyłania, {0}, został usunięty. Kliknij Zmień…, aby wybrać inny magazyn lub przekaźnik.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>usunięty magazyn w chmurze</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ten dokument razem z obrazami ma {0} MB; przekaźnik przyjmuje do {1} MB na dokument{2}. Użyj mniej lub mniejszych obrazów albo podziel dokument.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Przekaźnik przyjmuje do {0} dokumentów dziennie: spróbuj ponownie jutro.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Miejsce dla Twoich telefonów na przekaźniku jest pełne: zostało {0} MB z {1} MB. Telefony, które przeczytały dokumenty, zwalniają miejsce, gdy potwierdzą ich odbiór; dokumenty wygasają po {2} dniach.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Przekaźnik: do {0} MB na dokument, przechowywany {1} dni.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Przekaźnik: do {0} MB na dokument, przechowywany {1} dni, do {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Zmniejszono obrazy, aby zmieścić się w limicie przekaźnika: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, ostatnio widziany {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} usunął ten komputer (na telefonie lub przez wyczyszczenie danych). Nie odbiera już niczego z tego komputera.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Usunięto: {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Wyślij na wybrane telefony…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Wysyłanie na telefony</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Wyślij „{0}” do:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Wyślij</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ten przekaźnik nie może wysyłać na wybrane telefony: dokument trafi do wszystkich.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Aby wysyłać tylko na wybrane telefony, najpierw zaktualizuj Typeleaf Markdown do wersji 0.9.19 lub nowszej na: {0}. Do tego czasu dokument trafia do wszystkich telefonów.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Przekaźnik nie przyjął wyboru telefonów, więc nic nie wysłano (dokument trafiłby do każdego telefonu). „Wyślij na telefon” wysyła do wszystkich.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} nie jest już w tej skrzynce, więc nic nie wysłano.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Tylko do: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Nie wysłano do: {0} – nie jest już w tej skrzynce.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mniejszy kod (wymaga Typeleaf Markdown 0.9.19 lub nowszego)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Przesyłanie zostało przerwane w połowie (wolne lub niestabilne połączenie). Spróbuj ponownie.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Przesyłanie zostało przerwane po {0} z {1} (wolne lub niestabilne połączenie). Spróbuj ponownie.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Wyślij na telefon</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Wyślij zaznaczone ({0}) na telefon…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Sprawdzanie…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>zostanie wysłany w obecnej postaci z edytora (jeszcze niezapisany)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Pliku już tam nie ma.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Nie można odczytać pliku (może jest używany przez inny program).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Plik jest za duży, aby go wysłać ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Nie udało się wyświetlić dokumentu.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Za duży jak na jeden dokument.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Przekroczono dzisiejszą liczbę dokumentów na przekaźniku. Spróbuj ponownie jutro.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Za mało wolnego miejsca na przekaźniku.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Można wysłać: {0} z {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>ponad dzisiejszy limit: {0} (limit dzienny: {1})</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>ponad wolne miejsce na przekaźniku: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>ponad limit rozmiaru dokumentu: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>nie można odczytać lub wyświetlić: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Nie udało się zapytać przekaźnika, ile już wykorzystano.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Upuszczone dokumenty: {0}. Naraz można wysłać najwyżej {1}: upuszczaj je w mniejszych grupach. Nic nie zostało wysłane.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Nie ma czego wysłać: żaden z tych plików nie jest plikiem Markdown ani tekstowym.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Pominięte inne pliki (nie Markdown ani tekst): {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Sprawdzono tylko pierwsze upuszczone elementy (najwyżej {0}).</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Wyślij ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Nie dodano jeszcze telefonu. Najpierw dodaj go w „Czytanie na telefonie…”.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Do: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Wyślij do:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Wysyłanie {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Oczekiwanie na przekaźnik…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Zatrzymywanie…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Zatrzymaj wysyłanie</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>nie wysłano (zatrzymano)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>nie wysłano</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>nie wysłano (brak połączenia; sprawdź sieć i spróbuj ponownie)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>nie wysłano (przekaźnik jest zajęty; spróbuj ponownie za chwilę)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Wysłane dokumenty na telefon: {0}. Przeciągnij w dół na telefonie, aby je odebrać.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Wysłano na telefon: {0} z {1} dokumentów.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Wyślij ponownie niewysłane ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Dokumenty jeszcze niewysłane na telefon ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Kontynuuj wysyłanie</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Zatrzymaj wysyłanie i zamknij</value>
   </data>
 </root>

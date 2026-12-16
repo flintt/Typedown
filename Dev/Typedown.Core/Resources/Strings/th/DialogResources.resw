@@ -150,7 +150,7 @@
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>ความผิดพลาด</value>
+    <value>ข้อผิดพลาด</value>
     <comment>对话框/错误</comment>
   </data>
   <data name="ExportErrorTitle" xml:space="preserve">
@@ -170,7 +170,7 @@
     <comment>环境检查对话框/立即安装</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>ตกลง, ได้</value>
+    <value>ตกลง</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="NoClipboardText" xml:space="preserve">
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>ปิดโดยไม่บันทึก การเปลี่ยนแปลงที่ยังไม่ได้บันทึกถูกทิ้งไป</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>กู้คืน {0} จากการบันทึกที่ไม่เสร็จสมบูรณ์แล้ว</value>
   </data>
 </root>

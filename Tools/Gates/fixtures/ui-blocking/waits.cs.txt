@@ -1,0 +1,15 @@
+// The gate's own test (ui-blocking-check.py --self-test): the lines marked BAD must be found, the others not.
+class Fixture
+{
+    async void OnClick()
+    {
+        var text = LoadAsync().Result; // BAD
+        SaveAsync().Wait(); // BAD
+        var x = ReadAsync().GetAwaiter().GetResult(); // BAD
+        mutex.WaitOne(1000); // BAD
+        System.Threading.Thread.Sleep(50); // BAD
+        ImageBatchUpload.Result result;
+        // a comment: task.Result and Thread.Sleep( are not code
+        var y = done.Task.Result; // ui-wait-ok: awaited above
+    }
+}

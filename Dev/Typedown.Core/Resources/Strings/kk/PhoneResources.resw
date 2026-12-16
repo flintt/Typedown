@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Жабу</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Жаңа код</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Жарайды</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Телефонда оқу қолданбасын ашып, осы кодты сканерлеңіз. Ол бір рет, 10 минут ішінде жарамды және бір минуттан кейін жасырылады; оның скриншотын түсірмеңіз және ешкімге бермеңіз.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Код жасырылды. Қайта көрсету үшін «Жаңа код» түймесін таңдаңыз.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Әзірге телефон жоқ.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Бұл компьютердің аралық сервердегі тіркелуі енді жарамсыз. «Телефоннан оқу» бөлімінде қайта бастаңыз.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Аралық сервер жауабы: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Аралық серверге қосылу мүмкін емес. Желіні тексеріп, қайталап көріңіз.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} күн бойы көрінбеді: қалпына келтірілген немесе жойылған болуы мүмкін. Енді пайдаланылмаса, жойыңыз.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Телефон қолданбасы әлі жоқ па? Android үшін Typeleaf Markdown алу үшін осы кодты телефонмен сканерлеңіз немесе төмендегі бетті ашыңыз.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Аралық серверде техникалық қызмет көрсетілуде. Кейінірек қайталап көріңіз.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Аралық серверді Typeleaf басқарады – бұл осы қолданбаның Microsoft Store-да жарияланған нұсқасы; төмендегі шектеулер аясында оны тегін пайдалануға болады.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Бұл тек ыңғайлылық үшін ұсынылады: ол әрқашан қолжетімді болмауы мүмкін және оның сенімділігіне кепілдік берілмейді. Оның орнына өз WebDAV қоймаңызды пайдалану жоспарланған.</value>
+    <value>Бұл тек ыңғайлылық үшін ұсынылады: ол әрқашан қолжетімді болмауы мүмкін және оның сенімділігіне кепілдік берілмейді. Оның орнына өз WebDAV немесе S3 қоймаңызды пайдалана аласыз.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf аралық сервері арқылы жіберілді.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Сіздің қоймаңыз арқылы жіберілді: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Өзгерту…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf аралық серверінің орнына өз WebDAV немесе S3 қоймаңыз арқылы жіберіңіз. Құжаттар осы компьютерде шифрланып, әр телефон алғанша сіз таңдаған қалтада сақталады; телефондар оларды сол жерден оқиды. Ештеңе Typeleaf серверлері арқылы өтпейді, ал шектеулер тек қоймаңыздікі.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-үйлесімді (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Мекенжай</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Соңғы нүкте</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Пайдаланушы аты</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Құпиясөз</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Бакет</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Аймақ (бос: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Қатынас кілтінің ID-і</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Құпия қатынас кілті</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Жол стиліндегі мекенжайлар (MinIO; Aliyun OSS не Tencent COS үшін емес)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Телефондар басқа тіркелгі деректерін пайдаланады (ұсынылады: тек осы қалтаны оқи және жаза алатындар)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Телефондардың пайдаланушы аты немесе қатынас кілтінің ID-і</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Телефондардың құпиясөзі немесе құпия кілті</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Қосылымды тексеру</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Тексерілуде…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Қосылды: қалтаға жазуға, оны оқуға және тізімдеуге болады ({0} мс).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Сақтау және пайдалану</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Бас тарту</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Мекенжайды, пайдаланушы атын және құпиясөзді толтырыңыз (S3 үшін бакетті де).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Бұл қалтада басқа компьютердің немесе қолданбаның телефон кіріс жәшігі бар. «Сақтау және пайдалану» қайта таңдалса, ол иеленеді: онда қосылған телефондар сол компьютерден енді алмайды және оларды мұнда қайта қосу керек. Екеуін де сақтау үшін бұл компьютерге басқа қалта таңдаңыз.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Бұл өзгерістен кейін осы уақытқа дейін қосылған телефондарды қайта қосу керек. Жалғастыру үшін «Сақтау және пайдалану» тармағын қайта таңдаңыз.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Қойма пайдаланушы аты мен құпиясөзді (не қатынас кілті мен құпия кілтті) қабылдамады.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Қойма осы тіркелгі деректеріне бұл қалтаны не бакетті пайдалануға рұқсат бермейді.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Қоймада бакет не қалта табылмады.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Қоймаға қосылу мүмкін емес. Мекенжай мен желіні тексеріп, қайталап көріңіз.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Қойманың сертификаты қабылданбады (мерзімі өткен, өздігінен қол қойылған не басқа атқа берілген).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Қарапайым http тек жергілікті желіде рұқсат етіледі. https мекенжайын пайдаланыңыз.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Бұл веб-мекенжай емес (ол https:// деп басталады).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Бакет басқа аймақта: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Қойма қалтасында енді басқа кіріс жәшігі бар (басқа компьютерден не қолданбадан қайта басталған), сондықтан мұнда қосылған телефондар одан енді ештеңе алмайды.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Телефонда осы кодты сканерлеп, содан кейін құпия фразаны теріңіз. Кодта қоймаңыздың тіркелгі деректері мен кіріс жәшігінің кілті бар: ол бір минуттан кейін жасырылады; оның скриншотын жасамаңыз және ешкімге бермеңіз.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR кодының құпия фразасы (кемінде 6 таңба; оны телефонда тересіз)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR кодын көрсету</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Құпия фраза кемінде 6 таңбадан тұруы керек.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Телефонда алдымен қоймаңызды қолмен қосыңыз (сол мекенжай, қалта және тіркелгі деректері), содан кейін «Жұптау кодын енгізу» тармағын таңдап, төмендегі кодты теріңіз. Ол бір рет, 10 минут ішінде жарамды; телефон қосылғанша осы терезені жаппаңыз.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, қосылған: {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Телефонды жою оны күтуді ғана тоқтатады: онда қойманың тіркелгі деректері мен осы кіріс жәшігінің кілті қалады. Оның қатынасын толық жабу үшін ол пайдаланатын құпиясөзді өзгертіңіз, содан кейін «Қайта бастау» тармағын таңдап, басқа телефондарды қайта қосыңыз.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«Қайта бастау» сол қалтада жаңа кілтпен жаңа кіріс жәшігін жасайды; содан кейін әр телефонды қайта қосу керек.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Өз қоймамды пайдалану…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Телефон қосу</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Оның орнына QR кодын пайдалану</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR коды жасырылды: ол бір мезгілде тек бір минут көрсетіледі.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Жаңа QR кодын көрсету</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR кодында қоймаңыздың тіркелгі деректері бар, сондықтан ол құпия фразамен құлыпталады: оны осында таңдап, сканерлегеннен кейін телефонда теріңіз.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Телефонда әлі қолданба жоқ па? Android үшін Typeleaf Markdown алыңыз:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Бұл кішкентай код тек жүктеп алу бетін ашады; ол телефонды қоспайды.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Атын өзгерту</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Жаңа код алу</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Қойма қазір сұрауларды қабылдамай тұр ({0}), бәлкім, олар тым көп болғандықтан: Jianguoyun сияқты кейбір қызметтер бір тіркелгінің сұрау санын шектейді. {1} минуттан кейін қайталап көріңіз.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>WebDAV және S3 қоймаларыңыз, оларды пайдаланатын бәрі үшін бір рет сақталған (Телефонға жіберу, суреттерді жүктеп салу). Құпиясөздер мен құпия кілттер осы компьютерде Windows тіркелгіңіз үшін шифрланып сақталады. Мұнда қосылымды жою қоймадағы ештеңені жоймайды.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Бұлттық қойма әлі қосылмаған.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Бұлттық қойма қосу…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Өңдеу</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Атауы (осында көрсетілгендей)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Кіру орындалды ({0} мс).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>«{0}» жойылсын ба? Қоймада ештеңе жойылмайды; ол арқылы жіберу (Телефонға жіберу, суреттерді жүктеп салу) басқасы таңдалғанша тоқтайды.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Телефонда оқуға оралу</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Сақтау</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Құжаттар қайда барады</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf релесі (тегін, баптау қажет емес)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Бұлттық қоймаңыз</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Бұлттық қойма әлі қосылмаған: Параметрлер &gt; Бұлттық қойма бөлімінде қосыңыз.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Телефондардың кіріс жәшігі қалтасы</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Бұлттық қойма</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Бұл мекенжайда қалта табылмады. Мекенжайды тексеріңіз: ол ортақ қалтаның атауымен және «/» таңбасымен аяқтала ма (мысалы, https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Сервердің сертификаттар тізбегі толық емес: ол өз сертификатын аралық сертификатсыз жібереді. Серверге толық тізбекті (мысалы, fullchain.pem) орнатып, қайталап көріңіз.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Сервердің сертификаты басқа атауға арналған. IP мекенжайы домен атауына берілген сертификатқа сәйкес келмейді: сертификаттағы атауды пайдаланыңыз.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Үлкейтіп көрсету</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Жабу үшін кез келген жерді басыңыз немесе Esc пернесін басыңыз</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0} {1} с ішінде жауап бермеді. Мекенжай мен портты тексеріңіз; VPN арқылы атау басқа серверге апаруы мүмкін; HTTPS (TLS) сөйлемейтін порт ешқашан жауап бермейді.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Тоқтату</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Тоқтатылды: тексерілмеді.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ ішіндегі тікелей әр қалта бөлек синхрондау қалтасына айналады. Мұны бар синхрондау қалтасының ішіне қойыңыз, мысалы 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Бұл қалта қоймада жоқ: {0}. Алдымен оны сол жерде жасаңыз немесе қазір жасау үшін «Қалта жасау» таңдаңыз (Jianguoyun-да /dav/ ішіндегі тікелей қалта жаңа синхрондау қалтасына айналады).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Қалта жасау</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Бірдеңе дұрыс болмады. Толығырақ журналда.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Қойманың өзінде ақау болды. Біраздан соң қайталап көріңіз.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Қойма бұл қолданба пайдалана алмайтындай жауап берді. Мекенжай WebDAV немесе S3 мекенжайы (веб-бет емес) екенін тексеріп, қайталап көріңіз.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Қосылды. Сақталуда…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Байланыс жұмыс істейді ({0} мс). Ол әлі сақталмаған: сақтау үшін «Сақтау» түймесін басыңыз.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Сақтау {0} секунд ішінде аяқталмады, сондықтан байланыс сақталмады. «Сақтау» түймесін қайта басыңыз.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Құпиясөзді осы компьютерде сақтау мүмкін болмады, сондықтан байланыс сақталмады. «Сақтау» түймесін қайта басыңыз.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Байланысты осы компьютерге жазу мүмкін болмады, сондықтан ол сақталмады. «Сақтау» түймесін қайта басыңыз.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>«{0}» қосылды.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>«{0}» сақталды.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Құпиясөзді қайта енгізіңіз: ол жауап бермейтін Windows тіркелгі деректері реттегішінде болған. «Өңдеу» түймесін басыңыз.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Телефонда оқу кілттері әлі де жауап бермейтін Windows тіркелгі деректері реттегішінде. Кейінірек немесе компьютерді қайта іске қосқаннан кейін қайталап көріңіз. Солай қалса, «Қайта бастау» түймесін басып, телефондарды қайта қосыңыз.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Жіберуге арналған бұлттық қоймаға құпиясөзді қайта енгізу керек: «Параметрлер» &gt; «Бұлттық қойма» ішінде «Өңдеу» түймесін басыңыз.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Жүктелуде…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Әзірге телефон қосылмаған. Біреуін қосыңыз, сонда бұл құжат соған жіберіледі.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Жіберуге қолданылған бұлттық қойма {0} жойылды. Басқа қойманы не ретрансляторды таңдау үшін «Өзгерту…» түймесін басыңыз.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>жойылған бұлттық қойма</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Бұл құжат суреттерімен бірге {0} МБ; аралық сервер бір құжатқа {1} МБ-қа дейін қабылдайды{2}. Суреттерді азайтыңыз не кішірейтіңіз немесе құжатты бөліңіз.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Аралық сервер күніне {0} құжатқа дейін қабылдайды: ертең қайталап көріңіз.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Аралық сервердегі телефондарыңызға арналған орын толды: {1} МБ-тан {0} МБ қалды. Құжаттарды оқыған телефондар алғанын растағанда орын босатады; құжаттардың мерзімі {2} күннен кейін өтеді.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Аралық сервер: бір құжатқа {0} МБ-қа дейін, {1} күн сақталады.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Аралық сервер: бір құжатқа {0} МБ-қа дейін, {1} күн сақталады, {2} дейін.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Аралық сервер шегіне сыю үшін кішірейтілген суреттер: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Телефон</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, соңғы рет көрінген: {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} бұл компьютерді жойды (телефонда немесе деректерін тазалау арқылы). Ол енді бұл компьютерден ештеңе алмайды.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} жойылды.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Таңдалған телефондарға жіберу…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Телефондарға жіберу</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>«{0}» жіберу:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Жіберу</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Бұл аралық сервер таңдалған телефондарға жібере алмайды: құжат бәріне барады.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Тек таңдалған телефондарға жіберу үшін алдымен Typeleaf Markdown-ды 0.9.19 немесе одан кейінгі нұсқаға жаңартыңыз: {0}. Оған дейін құжат барлық телефонға барады.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Аралық сервер телефондарды таңдауды қабылдамады, сондықтан ештеңе жіберілмеді (құжат әр телефонға барар еді). «Телефонға жіберу» бәріне жібереді.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} енді бұл кіріс жәшігінде жоқ, сондықтан ештеңе жіберілмеді.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Тек: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Жіберілмеді: {0} — енді бұл кіріс жәшігінде жоқ.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Кішірек код (Typeleaf Markdown 0.9.19 немесе жаңарағы қажет)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Жүктеп салу жарты жолда үзілді (баяу немесе тұрақсыз байланыс). Қайталап көріңіз.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Жүктеп салу {1} ішінен {0} жіберілгенде үзілді (баяу немесе тұрақсыз байланыс). Қайталап көріңіз.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Телефонға жіберу</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>{0} құжатты телефонға жіберу…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Тексерілуде…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} КБ</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>редактордағы қазіргі күйінде жіберіледі (әлі сақталмаған)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Файл енді орнында жоқ.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Файлды оқу мүмкін емес (оны басқа бағдарлама пайдаланып жатқан болуы мүмкін).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Файл жіберу үшін тым үлкен ({0} МБ).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Құжатты көрсету мүмкін болмады.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Бір құжат үшін тым үлкен.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Аралық сервердің бүгінгі құжат саны шегінен асты. Ертең қайталап көріңіз.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Аралық серверде бос орын жеткіліксіз.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{1} құжаттың {0} құжатын жіберуге болады</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} құжат бүгінгі шектен асады (күніне {1} құжат)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} құжат аралық серверде қалған орынға сыймайды</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} құжат бір құжаттың өлшем шегінен асады</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} құжатты оқу немесе көрсету мүмкін емес</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Аралық серверден осы уақытқа дейін қанша пайдаланылғанын білу мүмкін болмады.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0} құжат сүйреп әкелінді. Бір рет ең көбі {1} құжат жіберуге болады: оларды кішірек топтармен сүйреп әкеліңіз. Ештеңе жіберілген жоқ.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Жіберетін ештеңе жоқ: бұлардың ешқайсысы Markdown немесе мәтіндік файл емес.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Тағы {0} файл Markdown немесе мәтін емес, сондықтан алынып тасталды.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Сүйреп әкелінген элементтердің тек алғашқы {0} элементі қаралды.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Жіберу ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Әзірге телефон қосылмаған. Алдымен «Телефоннан оқу…» бөлімінде біреуін қосыңыз.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Кімге: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Кімге жіберу:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Жіберілуде {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Аралық серверді күтуде…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Тоқтатылуда…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Жіберуді тоқтату</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>жіберілмеді (тоқтатылды)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>жіберілмеді</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>жіберілмеді (қосылу мүмкін емес; желіні тексеріп, қайталап көріңіз)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>жіберілмеді (аралық сервер бос емес; біраздан кейін қайталап көріңіз)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Телефонға {0} құжат жіберілді. Алу үшін телефонда төмен қарай тартыңыз.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Телефонға {1} құжаттың {0} құжаты жіберілді.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Жіберілмеген {0} құжатты қайта жіберу</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>{0} құжат әлі телефонға жіберілген жоқ:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Жіберуді жалғастыру</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Жіберуді тоқтатып, жабу</value>
   </data>
 </root>

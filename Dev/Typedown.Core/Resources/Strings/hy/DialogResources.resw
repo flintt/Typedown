@@ -146,7 +146,7 @@
     <comment>恢复文件对话框/删除</comment>
   </data>
   <data name="Don'tSave" xml:space="preserve">
-    <value>Մի խնայիր</value>
+    <value>Չպահպանել</value>
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -218,7 +218,7 @@
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
-    <value>Սահմանել Shortcut բանալի</value>
+    <value>Սահմանել ստեղնային համակցություն</value>
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
@@ -278,7 +278,7 @@
     <value>Պահել</value>
   </data>
   <data name="Reload" xml:space="preserve">
-    <value>Վերբեռնել</value>
+    <value>Կրկին բեռնել</value>
   </data>
   <data name="ReloadFromDiskContent" xml:space="preserve">
     <value>Ֆայլը փոխվել է սկավառակի վրա։ Վերբեռնումը կչեղարկի չպահպանված փոփոխությունները։</value>
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Փակվեց առանց պահելու. չպահված փոփոխությունները մերժվեցին։</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0}-ը վերականգնվեց չավարտված պահպանումից։</value>
   </data>
 </root>

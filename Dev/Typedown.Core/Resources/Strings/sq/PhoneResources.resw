@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Mbyll</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Kod i ri</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Në telefon, hap aplikacionin e leximit dhe skano këtë kod. Funksionon një herë, për 10 minuta, dhe fshihet pas një minute; mos i bëj pamje ekrani dhe mos ia jep askujt.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kodi është i fshehur. Zgjidh Kod i ri për të shfaqur një tjetër.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Ende asnjë telefon.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Regjistrimi i këtij PC-je në serverin ndërmjetës nuk është më i vlefshëm. Fillo nga e para te Leximi në telefon.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Serveri ndërmjetës u përgjigj: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Serveri ndërmjetës nuk mund të arrihet. Kontrollo rrjetin dhe provo sërish.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Nuk është parë prej {0} ditësh: ndoshta është rivendosur ose çinstaluar. Hiqe nëse nuk përdoret më.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Nuk e ke ende aplikacionin në telefon? Skano këtë kod me telefonin ose hap faqen më poshtë për të marrë Typeleaf Markdown për Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Serveri ndërmjetës është në mirëmbajtje. Provo sërish më vonë.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Serveri ndërmjetës drejtohet nga Typeleaf, një version i këtij aplikacioni i publikuar në Microsoft Store; përdorimi është falas brenda kufijve më poshtë.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Ofrohet vetëm për lehtësi: mund të mos jetë gjithmonë i disponueshëm dhe besueshmëria e tij nuk garantohet. Është planifikuar mundësia që në vend të tij të përdorësh hapësirën tënde ruajtëse WebDAV.</value>
+    <value>Ofrohet vetëm për lehtësi: mund të mos jetë gjithmonë i disponueshëm dhe besueshmëria e tij nuk garantohet. Në vend të tij mund të përdorësh hapësirën tënde ruajtëse WebDAV ose S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>U dërgua përmes serverit ndërmjetës të Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>U dërgua përmes hapësirës tënde ruajtëse: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Ndrysho…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Dërgo përmes hapësirës tënde ruajtëse WebDAV ose S3 në vend të serverit ndërmjetës të Typeleaf. Dokumentet shifrohen në këtë PC dhe mbahen në dosjen që zgjedh derisa t'i ketë çdo telefon; telefonat i lexojnë prej andej. Asgjë nuk kalon përmes serverëve të Typeleaf dhe kufijtë e vetëm janë ata të hapësirës tënde ruajtëse.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, një NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>I përputhshëm me S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Pika fundore</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Emri i përdoruesit</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Fjalëkalimi</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Kova (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Rajoni (bosh: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID-ja e çelësit të qasjes</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Çelësi sekret i qasjes</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adresa në stilin e shtegut (MinIO; jo për Aliyun OSS ose Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonat përdorin kredenciale të tjera (rekomandohet: të tilla që mund vetëm të lexojnë dhe të shkruajnë në këtë dosje)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Emri i përdoruesit ose ID-ja e çelësit të qasjes për telefonat</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Fjalëkalimi ose çelësi sekret për telefonat</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testo lidhjen</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Po testohet…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>U lidh: në dosje mund të shkruhet, të lexohet dhe të listohet ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Ruaj dhe përdor</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Anulo</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Plotëso adresën, emrin e përdoruesit dhe fjalëkalimin (dhe kovën për S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Kjo dosje përmban tashmë kutinë hyrëse të telefonave të një kompjuteri ose aplikacioni tjetër. Zgjedhja sërish e “Ruaj dhe përdor” e merr përsipër: telefonat e shtuar atje nuk marrin më nga ai kompjuter dhe duhen shtuar sërish këtu. Për t’i mbajtur të dyja, zgjidhni një dosje tjetër për këtë kompjuter.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Telefonat e shtuar deri tani duhen shtuar sërish pas këtij ndryshimi. Zgjidh sërish Ruaj dhe përdor për të vazhduar.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Hapësira ruajtëse nuk e pranoi emrin e përdoruesit dhe fjalëkalimin (ose çelësin e qasjes dhe sekretin).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Hapësira ruajtëse nuk i lejon këto kredenciale të përdorin këtë dosje ose kovë.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Kova ose dosja nuk u gjet në hapësirën ruajtëse.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Hapësira ruajtëse nuk mund të arrihet. Kontrollo adresën dhe rrjetin, pastaj provo sërish.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Certifikata e hapësirës ruajtëse nuk u pranua (e skaduar, e vetënënshkruar ose për një emër tjetër).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http i thjeshtë lejohet vetëm në rrjetin lokal. Përdor një adresë https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Kjo nuk është adresë uebi (ajo fillon me https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Kova është në një rajon tjetër: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Dosja e hapësirës ruajtëse tani ka një kuti tjetër hyrëse (filluar nga e para nga një PC ose aplikacion tjetër), prandaj telefonat e shtuar këtu nuk marrin më prej saj.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Në telefon, skano këtë kod, pastaj shkruaj frazëkalimin. Kodi përmban kredencialet e hapësirës tënde ruajtëse dhe çelësin e kutisë hyrëse: fshihet pas një minute; mos i bëj pamje ekrani dhe mos e ndaj me të tjerë.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Frazëkalimi i kodit QR (të paktën 6 karaktere; e shkruan në telefon)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Shfaq kodin QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Frazëkalimi duhet të ketë të paktën 6 karaktere.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Në telefon, shto fillimisht me dorë hapësirën tënde ruajtëse (të njëjtën adresë, dosje dhe kredenciale), pastaj zgjidh Fut kodin e çiftimit dhe shkruaj kodin më poshtë. Funksionon një herë, për 10 minuta; mbaje këtë dritare të hapur derisa të shtohet telefoni.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, shtuar {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Heqja e një telefoni thjesht ndalon pritjen për të: ai i mban kredencialet e hapësirës ruajtëse dhe çelësin e kësaj kutie hyrëse. Për ta shkëputur, ndrysho fjalëkalimin që përdor, pastaj zgjidh Fillo nga e para dhe shto sërish telefonat e tjerë.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Fillo nga e para krijon një kuti të re hyrëse në të njëjtën dosje, me një çelës të ri; pastaj çdo telefon duhet shtuar sërish.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Përdor hapësirën time ruajtëse…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Shto një telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Përdor kodin QR në vend të saj</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Kodi QR është fshehur: shfaqet vetëm një minutë herë pas here.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Shfaq një kod të ri QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Kodi QR përmban kredencialet e hapësirës tënde ruajtëse, ndaj kyçet me një frazëkalim: zgjidh një këtu dhe shkruaje në telefon pas skanimit.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ende pa aplikacion në telefon? Merr Typeleaf Markdown për Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ky kod i vogël hap vetëm faqen e shkarkimit; nuk e shton telefonin.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Riemërto</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Merr një kod të ri</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Hapësira ruajtëse po refuzon kërkesat për momentin ({0}), ka shumë gjasa sepse ishin shumë: disa shërbime, si Jianguoyun, kufizojnë sa kërkesa mund të bëjë një llogari. Provo sërish pas {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Hapësirat e tua ruajtëse WebDAV dhe S3, të ruajtura një herë për gjithçka që i përdor (Dërgo në telefon, ngarkimi i figurave). Fjalëkalimet dhe çelësat sekretë mbahen në këtë PC, të enkriptuar për llogarinë tënde Windows. Heqja e një lidhjeje këtu nuk fshin asgjë në hapësirën ruajtëse.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Ende nuk është shtuar ruajtje në re.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Shto ruajtje në re…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Redakto</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Emri (siç shfaqet këtu)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>U identifikove ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Të hiqet “{0}”? Asgjë nuk fshihet në hapësirën ruajtëse; dërgimi përmes saj (Dërgo në telefon, ngarkimi i figurave) ndalet derisa të zgjedhësh një tjetër.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Kthehu te Leximi në telefon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Ruaj</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Ku shkojnë dokumentet</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Releja e Typeleaf (falas, pa konfigurim)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Ruajtja jote në re</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Ende nuk është shtuar ruajtje në re: shto një te Cilësimet &gt; Ruajtje në re.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Dosja e kutisë hyrëse të telefonave</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Ruajtje në re</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Nuk u gjet asnjë dosje në këtë adresë. Kontrollo adresën: a mbaron me emrin e dosjes së ndarë dhe “/” (për shembull https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Zinxhiri i certifikatave të serverit është i paplotë: ai dërgon certifikatën e vet pa certifikatën e ndërmjetme. Instalo zinxhirin e plotë në server (për shembull fullchain.pem) dhe provo sërish.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Certifikata e serverit është për një emër tjetër. Një adresë IP nuk përputhet me një certifikatë të lëshuar për një emër domeni: përdor emrin e certifikatës.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Shfaq më të madh</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Kliko kudo ose shtyp Esc për ta mbyllur</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Asnjë përgjigje nga {0} në {1} s. Kontrolloni adresën dhe portën; përmes VPN emri mund të çojë në një server tjetër; një portë që nuk flet HTTPS (TLS) nuk përgjigjet kurrë.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Ndalo</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>U ndal: nuk u testua.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: çdo dosje drejtpërdrejt nën /dav/ bëhet dosje sinkronizimi më vete. Vendoseni këtë brenda një dosjeje sinkronizimi ekzistuese, p.sh. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Kjo dosje nuk është në hapësirën ruajtëse: {0}. Krijojeni fillimisht atje, ose zgjidhni “Krijo dosje” për ta krijuar tani (në Jianguoyun, një dosje drejtpërdrejt nën /dav/ bëhet dosje e re sinkronizimi).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Krijo dosje</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Diçka shkoi keq. Hollësitë janë në regjistër.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Hapësira ruajtëse pati një problem të vetin. Provoni sërish pak më vonë.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Hapësira ruajtëse u përgjigj në një mënyrë që ky aplikacion nuk mund ta përdorë. Kontrolloni që adresa të jetë adresa WebDAV ose S3 (jo një faqe uebi) dhe provoni sërish.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>U lidh. Po ruhet…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Lidhja funksionon ({0} ms). Ende nuk është ruajtur: kliko Ruaj për ta mbajtur.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Ruajtja nuk përfundoi brenda {0} sekondave, prandaj lidhja nuk u ruajt. Kliko Ruaj për të provuar përsëri.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Fjalëkalimi nuk u mbajt dot në këtë PC, prandaj lidhja nuk u ruajt. Kliko Ruaj për të provuar përsëri.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Lidhja nuk u shkrua dot në këtë PC, prandaj nuk u ruajt. Kliko Ruaj për të provuar përsëri.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>U shtua “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>U ruajt “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Fute sërish fjalëkalimin: ishte në Menaxherin e kredencialeve të Windows, i cili nuk përgjigjet. Kliko Redakto.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Çelësat e leximit në telefon janë ende në Menaxherin e kredencialeve të Windows, i cili nuk përgjigjet. Provo më vonë ose pasi të rinisësh PC-në. Nëse mbetet kështu, kliko Fillo nga e para dhe shto sërish telefonat.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Ruajtja në re që përdoret për dërgim ka nevojë sërish për fjalëkalimin: te Rregullimet &gt; Ruajtje në re, kliko Redakto.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Po ngarkohet…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Ende nuk është shtuar asnjë telefon. Shto një dhe ky dokument do t’i dërgohet.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Ruajtja në re që përdorej për dërgim, {0}, u hoq. Kliko Ndrysho… për të zgjedhur një ruajtje tjetër ose stafetën.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>një ruajtje në re e hequr</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ky dokument është {0} MB me figurat e tij; serveri ndërmjetës pranon deri në {1} MB për dokument{2}. Përdor më pak figura ose figura më të vogla, ose ndaje dokumentin.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Serveri ndërmjetës pranon deri në {0} dokumente në ditë: provo sërish nesër.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Hapësira për telefonat e tu në serverin ndërmjetës është plot: kanë mbetur {0} MB nga {1} MB. Telefonat që i kanë lexuar dokumentet lirojnë hapësirë kur konfirmojnë marrjen; dokumentet skadojnë pas {2} ditësh.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Serveri ndërmjetës: deri në {0} MB për dokument, ruhet {1} ditë.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Serveri ndërmjetës: deri në {0} MB për dokument, ruhet {1} ditë, deri më {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} figura u zvogëluan për të hyrë në kufirin e serverit ndërmjetës.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, parë së fundi {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} e ka hequr këtë PC (në telefon ose duke fshirë të dhënat e tij). Nuk merr më asgjë nga ky PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} u hoq.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Dërgo te telefonat e zgjedhur…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Dërgo te telefonat</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Dërgo “{0}” te:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Dërgo</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ky server ndërmjetës nuk mund të dërgojë te telefonat e zgjedhur: dokumenti shkon te të gjithë.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Për të dërguar vetëm te telefonat e zgjedhur, përditëso fillimisht Typeleaf Markdown në 0.9.19 ose më të ri në: {0}. Deri atëherë dokumenti shkon te të gjithë telefonat.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Serveri ndërmjetës nuk e pranoi zgjedhjen e telefonave, ndaj nuk u dërgua asgjë (do të kishte shkuar te çdo telefon). “Dërgo në telefon” dërgon te të gjithë.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} nuk është më në këtë kuti hyrëse, ndaj nuk u dërgua asgjë.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Vetëm te: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Jo te {0}: nuk është më në këtë kuti hyrëse.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kod më i vogël (kërkon Typeleaf Markdown 0.9.19 ose më të ri)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Ngarkimi u ndërpre në mes (lidhje e ngadaltë ose e paqëndrueshme). Provoni përsëri.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Ngarkimi u ndërpre pas {0} nga {1} (lidhje e ngadaltë ose e paqëndrueshme). Provoni përsëri.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Dërgo në telefon</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Dërgo {0} dokumente në telefon…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Po kontrollohet…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>dërgohet siç është tani në redaktues (ende i paruajtur)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Skedari nuk ndodhet më aty.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Skedari nuk mund të lexohet (mund të jetë në përdorim nga një program tjetër).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Skedari është shumë i madh për t’u dërguar ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Dokumenti nuk u shfaq dot.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Shumë i madh për një dokument.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Mbi numrin e dokumenteve që pranon sot serveri ndërmjetës. Provo sërish nesër.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Nuk ka hapësirë të mjaftueshme në serverin ndërmjetës.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Mund të dërgohen: {0} nga {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>mbi kufirin e sotëm: {0} (kufiri ditor: {1})</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>mbi hapësirën e mbetur në serverin ndërmjetës: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>mbi kufirin e madhësisë për dokument: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>nuk mund të lexohen ose të shfaqen: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Serveri ndërmjetës nuk u pyet dot sa është përdorur deri tani.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Dokumente të lëshuara: {0}. Mund të dërgosh deri në {1} njëherësh: lëshoji në grupe më të vogla. Nuk u dërgua asgjë.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Asgjë për të dërguar: asnjëri prej tyre nuk është skedar Markdown ose tekst.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>U lanë jashtë skedarë të tjerë (jo Markdown ose tekst): {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>U shqyrtuan vetëm elementet e para të lëshuara (deri në {0}).</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Dërgo {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Ende nuk është shtuar asnjë telefon. Shto një fillimisht te «Leximi në telefon…».</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Për: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Dërgo te:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Po dërgohet {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Në pritje të serverit ndërmjetës…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Po ndalohet…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Ndalo dërgimin</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>nuk u dërgua (u ndal)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>nuk u dërgua</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>nuk u dërgua (s’ka lidhje; kontrollo rrjetin dhe provo sërish)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>nuk u dërgua (serveri ndërmjetës është i zënë; provo sërish pas pak)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Dokumente të dërguara në telefon: {0}. Tërhiq poshtë në telefon për t’i marrë.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Të dërguara në telefon: {0} nga {1} dokumente.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Riprovo të padërguarat ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Dokumente që ende nuk janë dërguar në telefon ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Vazhdo dërgimin</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Ndalo dërgimin dhe mbyll</value>
   </data>
 </root>

@@ -470,7 +470,7 @@
     <comment>图片/复制到路径</comment>
   </data>
   <data name="Image.InsertActions.Upload" xml:space="preserve">
-    <value>تحميل صورة</value>
+    <value>رفع صورة</value>
     <comment>图片/上传图片</comment>
   </data>
   <data name="Image.Title" xml:space="preserve">
@@ -1127,5 +1127,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>اقرأ المستندات على هاتفك عبر خادم ترحيل: الملف &gt; تصدير &gt; إرسال إلى الهاتف، وقائمتا علامة التبويب والملف، وشريط الحالة. عند الإيقاف: يُخفى كل ذلك ولا يُرسَل أي شيء إلى خادم الترحيل.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>التخزين السحابي</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>إعدادات هذا الرفع الخاصة (أدناه)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>لا يوجد تخزين WebDAV محفوظ بعد: أضف واحدًا عبر "إضافة تخزين سحابي…".</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>التخزين السحابي الذي يستخدمه هذا الرفع لم يعد محفوظًا: اختر غيره في إعداداته.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>العودة إلى رفع الصور</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>فشل الرفع إلى "{0}": {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>مجلد الصور</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>مطلوب: يفتح المحرر وقراؤك الصور دون كلمة مرور WebDAV الخاصة بك، لذا لن يظهر رابط إلى عنوان WebDAV. أدخل عنوانًا يمكن فيه قراءة الملفات نفسها دون تسجيل الدخول (خادم ويب أو مشاركة عامة)؛ الرابط هو هذا العنوان ثم المجلد واسم الملف.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>يحتاج الرفع إلى WebDAV إلى تخزين WebDAV محفوظ وURL عام.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>املأ Bucket: الـ Bucket الذي توضع فيه الصور.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

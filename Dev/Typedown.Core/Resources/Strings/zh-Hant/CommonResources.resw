@@ -122,7 +122,7 @@
     <comment>添加</comment>
   </data>
   <data name="AlignCenter" xml:space="preserve">
-    <value>居中對齊</value>
+    <value>置中對齊</value>
     <comment>段落/居中对齐</comment>
   </data>
   <data name="AlignLeft" xml:space="preserve">
@@ -158,7 +158,7 @@
     <comment>浏览文件夹</comment>
   </data>
   <data name="BrowseLocalFiles" xml:space="preserve">
-    <value>瀏覽本地檔</value>
+    <value>瀏覽本機檔案</value>
     <comment>浏览本地文件</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -170,11 +170,11 @@
     <comment>编辑/查找和替换/选项/区分大小写</comment>
   </data>
   <data name="Character" xml:space="preserve">
-    <value>字</value>
+    <value>字元</value>
     <comment>字符(单数)</comment>
   </data>
   <data name="Characters" xml:space="preserve">
-    <value>字</value>
+    <value>字元</value>
     <comment>字符(复数)</comment>
   </data>
   <data name="Chart" xml:space="preserve">
@@ -190,11 +190,11 @@
     <comment>格式/清除样式</comment>
   </data>
   <data name="ClearRecentFiles" xml:space="preserve">
-    <value>清除最近檔</value>
+    <value>清除最近的檔案</value>
     <comment>文件/打开最近文件/清除最近文件</comment>
   </data>
   <data name="ClickToAddAnImage" xml:space="preserve">
-    <value>點擊添加一張圖片</value>
+    <value>按一下以新增圖片</value>
     <comment>点击添加一张图片</comment>
   </data>
   <data name="Close" xml:space="preserve">
@@ -206,11 +206,11 @@
     <comment>代码</comment>
   </data>
   <data name="CodeFences" xml:space="preserve">
-    <value>代碼塊</value>
+    <value>程式碼區塊</value>
     <comment>代码围栏</comment>
   </data>
   <data name="Columns" xml:space="preserve">
-    <value>列</value>
+    <value>欄</value>
     <comment>插入表格/列数</comment>
   </data>
   <data name="Copy" xml:space="preserve">
@@ -218,7 +218,7 @@
     <comment>编辑/复制</comment>
   </data>
   <data name="CopyAsHTMLCode" xml:space="preserve">
-    <value>複製為 HTML 代碼</value>
+    <value>複製為 HTML</value>
     <comment>编辑/复制为 HTML 代码</comment>
   </data>
   <data name="CopyAsMarkdown" xml:space="preserve">
@@ -226,7 +226,7 @@
     <comment>编辑/复制为 Markdown</comment>
   </data>
   <data name="CopyAsPath" xml:space="preserve">
-    <value>複製檔案位址</value>
+    <value>複製路徑</value>
     <comment>文件浏览框/复制文件地址</comment>
   </data>
   <data name="CopyAsPlainText" xml:space="preserve">
@@ -242,7 +242,7 @@
     <comment>复制图片到...</comment>
   </data>
   <data name="CopyPasteAs" xml:space="preserve">
-    <value>複製/貼上...</value>
+    <value>複製/貼上為...</value>
     <comment>编辑/复制/粘贴为...</comment>
   </data>
   <data name="CopyToPath" xml:space="preserve">
@@ -254,7 +254,7 @@
     <comment>创建</comment>
   </data>
   <data name="CtrlAndClickOpenLink" xml:space="preserve">
-    <value>Ctrl+按兩下 打開連結</value>
+    <value>Ctrl+按一下以開啟連結</value>
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
@@ -262,7 +262,7 @@
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
-    <value>自定義快速鍵</value>
+    <value>自訂快速鍵</value>
     <comment>自定义快捷键</comment>
   </data>
   <data name="Cut" xml:space="preserve">
@@ -274,7 +274,7 @@
     <comment>应用主题/深色</comment>
   </data>
   <data name="Data" xml:space="preserve">
-    <value>數據</value>
+    <value>資料</value>
     <comment>数据</comment>
   </data>
   <data name="DecreaseHeadingLevel" xml:space="preserve">
@@ -298,7 +298,7 @@
     <comment>删除表格</comment>
   </data>
   <data name="Duplicate" xml:space="preserve">
-    <value>重複</value>
+    <value>建立複本</value>
     <comment>段落/重复</comment>
   </data>
   <data name="Edit" xml:space="preserve">
@@ -314,7 +314,7 @@
     <comment>编辑器</comment>
   </data>
   <data name="EditorInitErrorMessage" xml:space="preserve">
-    <value>編輯器初始化失敗，請嘗試更新 Microsoft WebView2 Runtime 到最新版本，如果仍然無法正常使用，可以向我們提交反饋。</value>
+    <value>編輯器初始化失敗，請嘗試將 Microsoft WebView2 Runtime 更新到最新版本，如果仍然無法正常使用，可以向我們提交意見回饋。</value>
     <comment>编辑器初始化失败，请尝试更新 Microsoft WebView2 Runtime 到最新版本，如果仍然无法正常使用，可以向我们提交反馈。</comment>
   </data>
   <data name="EmbedLink" xml:space="preserve">
@@ -338,11 +338,11 @@
     <comment>文件/导出</comment>
   </data>
   <data name="ExportSettings" xml:space="preserve">
-    <value>匯出設置</value>
+    <value>匯出設定</value>
     <comment>文件/导出/导出设置</comment>
   </data>
   <data name="ExportToPDF" xml:space="preserve">
-    <value>匯出為PDF</value>
+    <value>匯出為 PDF</value>
     <comment>文件/导出/导出为PDF</comment>
   </data>
   <data name="Feedback" xml:space="preserve">
@@ -362,19 +362,19 @@
     <comment>编辑/查找和替换/查找</comment>
   </data>
   <data name="FindAndReplace" xml:space="preserve">
-    <value>查找和替換</value>
+    <value>尋找和取代</value>
     <comment>编辑/查找和替换</comment>
   </data>
   <data name="FindNext" xml:space="preserve">
-    <value>查找下一個</value>
+    <value>尋找下一個</value>
     <comment>编辑/查找和替换/查找下一个</comment>
   </data>
   <data name="FindPrevious" xml:space="preserve">
-    <value>查找上一個</value>
+    <value>尋找上一個</value>
     <comment>编辑/查找和替换/查找上一个</comment>
   </data>
   <data name="FlowChart" xml:space="preserve">
-    <value>Flow Chart</value>
+    <value>流程圖</value>
     <comment>Flow Chart</comment>
   </data>
   <data name="FocusMode" xml:space="preserve">
@@ -390,15 +390,15 @@
     <comment>设置/字体</comment>
   </data>
   <data name="FontSize" xml:space="preserve">
-    <value>字體大小</value>
+    <value>字型大小</value>
     <comment>设置/字体大小</comment>
   </data>
   <data name="Footnote" xml:space="preserve">
-    <value>腳注</value>
+    <value>註腳</value>
     <comment>脚注</comment>
   </data>
   <data name="FootnoteNotFound" xml:space="preserve">
-    <value>未找到腳註標記 [^{identifier}]：</value>
+    <value>找不到註腳標記 [^{identifier}]：</value>
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
@@ -406,15 +406,15 @@
     <comment>格式</comment>
   </data>
   <data name="FormatCode" xml:space="preserve">
-    <value>格式化代碼</value>
+    <value>格式化程式碼</value>
     <comment>代码块/格式化代码</comment>
   </data>
   <data name="General" xml:space="preserve">
-    <value>通用</value>
+    <value>一般</value>
     <comment>通用</comment>
   </data>
   <data name="GoTo" xml:space="preserve">
-    <value>轉到</value>
+    <value>移至</value>
     <comment>转到</comment>
   </data>
   <data name="Heading" xml:space="preserve">
@@ -454,7 +454,7 @@
     <comment>格式/高亮</comment>
   </data>
   <data name="HorizontalLine" xml:space="preserve">
-    <value>水平分割線</value>
+    <value>水平線</value>
     <comment>水平分割线</comment>
   </data>
   <data name="Hyperlink" xml:space="preserve">
@@ -470,7 +470,7 @@
     <comment>Img标签Alt属性</comment>
   </data>
   <data name="ImageUploadSettings" xml:space="preserve">
-    <value>圖片上傳設置</value>
+    <value>圖片上傳設定</value>
     <comment>图片上传设置</comment>
   </data>
   <data name="Import" xml:space="preserve">
@@ -486,15 +486,15 @@
     <comment>内联</comment>
   </data>
   <data name="InlineCode" xml:space="preserve">
-    <value>內聯代碼</value>
+    <value>行內程式碼</value>
     <comment>格式/内联代码</comment>
   </data>
   <data name="InlineMath" xml:space="preserve">
-    <value>內聯公式</value>
+    <value>行內公式</value>
     <comment>格式/内联公式</comment>
   </data>
   <data name="InputFootnoteDefine" xml:space="preserve">
-    <value>輸入腳註定義...</value>
+    <value>輸入註腳定義...</value>
     <comment>输入脚注定义...</comment>
   </data>
   <data name="InputLanguageIdentifier" xml:space="preserve">
@@ -510,15 +510,15 @@
     <comment>输入 YAML Front Matter...</comment>
   </data>
   <data name="InsertColumnLeft" xml:space="preserve">
-    <value>在左邊插入列</value>
+    <value>在左側插入欄</value>
     <comment>在左边插入列</comment>
   </data>
   <data name="InsertColumnRight" xml:space="preserve">
-    <value>在右邊插入列</value>
+    <value>在右側插入欄</value>
     <comment>在右边插入列</comment>
   </data>
   <data name="InsertImage" xml:space="preserve">
-    <value>插入圖像</value>
+    <value>插入圖片</value>
     <comment>格式/插入图像</comment>
   </data>
   <data name="InsertParagraphAfter" xml:space="preserve">
@@ -530,11 +530,11 @@
     <comment>段落/在上方插入段落</comment>
   </data>
   <data name="InsertRowAbove" xml:space="preserve">
-    <value>在上方插入行</value>
+    <value>在上方插入列</value>
     <comment>段落/在上方插入行</comment>
   </data>
   <data name="InsertRowBelow" xml:space="preserve">
-    <value>在下方插入行</value>
+    <value>在下方插入列</value>
     <comment>段落/在下方插入行</comment>
   </data>
   <data name="Language" xml:space="preserve">
@@ -574,7 +574,7 @@
     <comment>数学</comment>
   </data>
   <data name="MathBlock" xml:space="preserve">
-    <value>公式塊</value>
+    <value>公式區塊</value>
     <comment>公式块</comment>
   </data>
   <data name="Maximize" xml:space="preserve">
@@ -622,7 +622,7 @@
     <comment>文件浏览框/新建文件</comment>
   </data>
   <data name="NewFolder" xml:space="preserve">
-    <value>新建資料夾</value>
+    <value>新增資料夾</value>
     <comment>文件浏览框/新建文件夹</comment>
   </data>
   <data name="NewWindow" xml:space="preserve">
@@ -650,11 +650,11 @@
     <comment>自动操作/无操作</comment>
   </data>
   <data name="NoExportConfigs" xml:space="preserve">
-    <value>無匯出配置</value>
+    <value>無匯出設定檔</value>
     <comment>无导出配置</comment>
   </data>
   <data name="NoImageUploadConfiguration" xml:space="preserve">
-    <value>無圖片上傳配置</value>
+    <value>無圖片上傳設定檔</value>
     <comment>无图片上传配置</comment>
   </data>
   <data name="None" xml:space="preserve">
@@ -662,11 +662,11 @@
     <comment>无</comment>
   </data>
   <data name="NoRecentFiles" xml:space="preserve">
-    <value>無最近檔</value>
+    <value>沒有最近的檔案</value>
     <comment>文件/打开最近/无最近文件</comment>
   </data>
   <data name="NotSet" xml:space="preserve">
-    <value>未設置</value>
+    <value>未設定</value>
     <comment>未设置</comment>
   </data>
   <data name="Off" xml:space="preserve">
@@ -686,19 +686,19 @@
     <comment>文件/打开</comment>
   </data>
   <data name="OpenFileLocation" xml:space="preserve">
-    <value>打開檔案位置</value>
+    <value>開啟檔案位置</value>
     <comment>文件/打开文件位置</comment>
   </data>
   <data name="OpenFolder" xml:space="preserve">
-    <value>打開資料夾</value>
+    <value>開啟資料夾</value>
     <comment>文件/打开文件夹</comment>
   </data>
   <data name="OpenImageLocation" xml:space="preserve">
-    <value>打開圖片位置</value>
+    <value>開啟圖片位置</value>
     <comment>打开图片位置</comment>
   </data>
   <data name="OpenInNewWindow" xml:space="preserve">
-    <value>在新視窗中打開</value>
+    <value>在新視窗中開啟</value>
     <comment>文件/在新窗口中打开</comment>
   </data>
   <data name="OpenRecent" xml:space="preserve">
@@ -706,11 +706,11 @@
     <comment>文件/打开最近</comment>
   </data>
   <data name="OpenSourceSoftware" xml:space="preserve">
-    <value>開源軟體</value>
+    <value>開放原始碼軟體</value>
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
-    <value>有序清單</value>
+    <value>編號清單</value>
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
@@ -726,7 +726,7 @@
     <comment>编辑/粘贴</comment>
   </data>
   <data name="PasteAsPlainText" xml:space="preserve">
-    <value>粘貼為純文字</value>
+    <value>貼上為純文字</value>
     <comment>编辑/粘贴为纯文本</comment>
   </data>
   <data name="Path" xml:space="preserve">
@@ -734,7 +734,7 @@
     <comment>文件/路径</comment>
   </data>
   <data name="PlantUMLDiagram" xml:space="preserve">
-    <value>PlantUML Diagram</value>
+    <value>PlantUML 圖表</value>
     <comment>PlantUML Diagram</comment>
   </data>
   <data name="Print" xml:space="preserve">
@@ -746,15 +746,15 @@
     <comment>段落/引用</comment>
   </data>
   <data name="Redo" xml:space="preserve">
-    <value>重做</value>
+    <value>取消復原</value>
     <comment>编辑/重做</comment>
   </data>
   <data name="RemoveColumn" xml:space="preserve">
-    <value>刪除列</value>
+    <value>刪除欄</value>
     <comment>表格/删除列</comment>
   </data>
   <data name="RemoveRow" xml:space="preserve">
-    <value>刪除行</value>
+    <value>刪除列</value>
     <comment>表格/删除行</comment>
   </data>
   <data name="Rename" xml:space="preserve">
@@ -766,7 +766,7 @@
     <comment>编辑/查找和替换/替换</comment>
   </data>
   <data name="ReplaceAll" xml:space="preserve">
-    <value>替換全部</value>
+    <value>全部取代</value>
     <comment>编辑/查找和替换/替换全部</comment>
   </data>
   <data name="ResizeTable" xml:space="preserve">
@@ -778,11 +778,11 @@
     <comment>还原默认设置</comment>
   </data>
   <data name="Rows" xml:space="preserve">
-    <value>行</value>
+    <value>列</value>
     <comment>插入表格/行数</comment>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>保存</value>
+    <value>儲存</value>
     <comment>文件/保存</comment>
   </data>
   <data name="SaveAs" xml:space="preserve">
@@ -810,7 +810,7 @@
     <comment>选择文件</comment>
   </data>
   <data name="SequenceDiagram" xml:space="preserve">
-    <value>Sequence Diagram</value>
+    <value>循序圖</value>
     <comment>Sequence Diagram</comment>
   </data>
   <data name="Settings" xml:space="preserve">
@@ -822,7 +822,7 @@
     <comment>快捷键</comment>
   </data>
   <data name="SidePane" xml:space="preserve">
-    <value>側欄</value>
+    <value>側邊欄</value>
     <comment>侧栏</comment>
   </data>
   <data name="SourceCodeMode" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>無序列表</value>
+    <value>項目符號清單</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -898,15 +898,15 @@
     <comment>上传图片</comment>
   </data>
   <data name="UseRegexp" xml:space="preserve">
-    <value>正則匹配</value>
+    <value>使用規則運算式</value>
     <comment>编辑/查找和替换/选项/正则匹配</comment>
   </data>
   <data name="UseSystemSetting" xml:space="preserve">
-    <value>使用系統設置</value>
+    <value>使用系統設定</value>
     <comment>使用系统设置</comment>
   </data>
   <data name="VegaChart" xml:space="preserve">
-    <value>Vega Chart</value>
+    <value>Vega 圖表</value>
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
@@ -918,7 +918,7 @@
     <comment>网站</comment>
   </data>
   <data name="WholeWord" xml:space="preserve">
-    <value>全字</value>
+    <value>全字相符</value>
     <comment>编辑/查找和替换/选项/全字匹配</comment>
   </data>
   <data name="Window" xml:space="preserve">
@@ -926,7 +926,7 @@
     <comment>窗口</comment>
   </data>
   <data name="Word" xml:space="preserve">
-    <value>詞</value>
+    <value>字詞</value>
     <comment>词(单数)</comment>
   </data>
   <data name="WordCount" xml:space="preserve">
@@ -934,7 +934,7 @@
     <comment>字数</comment>
   </data>
   <data name="Words" xml:space="preserve">
-    <value>詞</value>
+    <value>字詞</value>
     <comment>词(复数)</comment>
   </data>
   <data name="YAMLFrontMatter" xml:space="preserve">
@@ -954,7 +954,7 @@
     <comment>阅读模式</comment>
   </data>
   <data name="HideDone" xml:space="preserve">
-    <value>隱藏已完成項</value>
+    <value>隱藏已完成項目</value>
     <comment>视图/隐藏整项删除线和已勾选的任务（阅读和可视编辑都管）</comment>
   </data>
   <data name="Scratchpad" xml:space="preserve">
@@ -1033,11 +1033,11 @@
     <comment>未命名</comment>
   </data>
   <data name="NextTab" xml:space="preserve">
-    <value>下一個標籤頁</value>
+    <value>下一個索引標籤</value>
     <comment>下一个标签页</comment>
   </data>
   <data name="PreviousTab" xml:space="preserve">
-    <value>上一個標籤頁</value>
+    <value>上一個索引標籤</value>
     <comment>上一个标签页</comment>
   </data>
   <data name="FolderPane.RevealCurrentFile" xml:space="preserve">
@@ -1051,7 +1051,7 @@
     <value>在資料夾中搜尋</value>
   </data>
   <data name="LastUsedTab" xml:space="preserve">
-    <value>上次使用的分頁</value>
+    <value>上次使用的索引標籤</value>
   </data>
   <data name="AutomationConnected" xml:space="preserve">
     <value>自動化已連線</value>
@@ -1067,7 +1067,7 @@
     <comment>编辑器页面：PlantUML 绘制关闭时代替图表的提示</comment>
   </data>
   <data name="UploadLocalImages" xml:space="preserve">
-    <value>上傳本地圖片</value>
+    <value>上傳本機圖片</value>
   </data>
   <data name="ExportedTo" xml:space="preserve">
     <value>已匯出至 {0}</value>
@@ -1124,16 +1124,16 @@
     <value>未儲存</value>
   </data>
   <data name="SaveState.Paused" xml:space="preserve">
-    <value>自動保存已暫停</value>
+    <value>自動儲存已暫停</value>
   </data>
   <data name="SaveState.ClickToSave" xml:space="preserve">
-    <value>按一下即可保存</value>
+    <value>按一下即可儲存</value>
   </data>
   <data name="SaveState.BlankHeldBack" xml:space="preserve">
-    <value>文件內容為空，但磁碟上的檔案不是空的，且並非經由編輯清空，因此自動保存沒有覆寫該檔案。</value>
+    <value>文件內容為空，但磁碟上的檔案不是空的，且並非經由編輯清空，因此自動儲存沒有覆寫該檔案。</value>
   </data>
   <data name="SaveState.EncodingHeldBack" xml:space="preserve">
-    <value>無法無損讀取此檔案（可能不是 UTF-8 編碼），因此自動保存不會覆寫它。只有在顯示的內容正確時才手動保存。</value>
+    <value>無法無損讀取此檔案（可能不是 UTF-8 編碼），因此自動儲存不會覆寫它。只有在顯示的內容正確時才手動儲存。</value>
   </data>
   <data name="SaveState.WriteFailed" xml:space="preserve">
     <value>寫入檔案失敗：{0}</value>
@@ -1154,7 +1154,7 @@
     <value>目前標題</value>
   </data>
   <data name="StatusBarItem.SaveState" xml:space="preserve">
-    <value>保存狀態</value>
+    <value>儲存狀態</value>
   </data>
   <data name="Recent.Folders" xml:space="preserve">
     <value>資料夾</value>
@@ -1238,7 +1238,7 @@
     <value>顯示所有結果</value>
   </data>
   <data name="FindResults.Title" xml:space="preserve">
-    <value>本文搜尋</value>
+    <value>在文件中搜尋</value>
   </data>
   <data name="FindResults.Total" xml:space="preserve">
     <value>結果：{0} 個</value>
@@ -1250,7 +1250,7 @@
     <value>沒有結果</value>
   </data>
   <data name="FindResults.GivenUp" xml:space="preserve">
-    <value>運算式太慢</value>
+    <value>規則運算式太慢</value>
   </data>
   <data name="FindResults.Position" xml:space="preserve">
     <value>第 {0} 個，共 {1} 個</value>
@@ -1461,7 +1461,7 @@
     <value>上次儲存 {0}</value>
   </data>
   <data name="Favorites.Full" xml:space="preserve">
-    <value>收藏已滿（最多 {0} 個）</value>
+    <value>我的最愛已滿（最多 {0} 個）</value>
   </data>
   <data name="Tab.NotSavedYet" xml:space="preserve">
     <value>尚未儲存為檔案</value>
@@ -1499,5 +1499,25 @@
   </data>
   <data name="LinkRunsProgram.Content" xml:space="preserve">
     <value>這是程式或指令碼，開啟就會執行。</value>
+  </data>
+  <data name="Marks" xml:space="preserve">
+    <value>標記</value>
+    <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
+  </data>
+  <data name="ToggleMark" xml:space="preserve">
+    <value>新增/取消標記</value>
+    <comment>编辑/标记/添加或取消光标所在块的标记</comment>
+  </data>
+  <data name="NextMark" xml:space="preserve">
+    <value>下一個標記</value>
+    <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
+  </data>
+  <data name="PreviousMark" xml:space="preserve">
+    <value>上一個標記</value>
+    <comment>编辑/标记/跳到上一个标记</comment>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>清除本文件的所有標記</value>
+    <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
 </root>

@@ -126,7 +126,7 @@
     <comment>未保存对话框/是否要保存更改？</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Ezeztatu</value>
+    <value>Utzi</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="Confirm" xml:space="preserve">
@@ -218,11 +218,11 @@
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
-    <value>Metodo-tekla laburtua ezarri</value>
+    <value>Ezarri laster-tekla</value>
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
-    <value>Metodo-tekla laburtua okupatuta</value>
+    <value>Laster-tekla erabilita dago</value>
     <comment>快捷键已被占用</comment>
   </data>
   <data name="UploadFailedTitle" xml:space="preserve">
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Gorde gabe itxi da; gorde gabeko aldaketak baztertu dira.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} amaitu ez zen gordetze batetik leheneratu da.</value>
   </data>
 </root>

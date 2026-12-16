@@ -8,7 +8,8 @@ using Newtonsoft.Json.Linq;
 /// <summary>
 /// The settings pages' controls as a person meets them. SV01: every switch and list on each page is on the screen whole
 /// in a narrow window and in languages that run long - "Join the lines of a paragraph in reading mode" pushed its switch
-/// out of the window (its text's column was sized to the text and never wrapped). SC01: every list on the pages, each of
+/// out of the window (its text's column was sized to the text and never wrapped). Traditional Chinese, Russian, Polish and
+/// Turkish since their texts were reviewed (2026-12-06: some names grew, "Działaj w tle", "Сочетания клавиш"). SC01: every list on the pages, each of
 /// its choices made in it - the setting set past the page (PL01) missed that choosing Pele or Mermaid in its list ended
 /// the app (the list and the setting swapping them until the stack overflowed).
 /// </summary>
@@ -66,7 +67,7 @@ internal static partial class Program
             // Narrow, as a window beside another one is: 900 view pixels wide.
             MbSetWindowPos(window, IntPtr.Zero, placed.Left, placed.Top, (int)(900 * scale), (int)(700 * scale), 0x0004 | 0x0010);
             await Task.Delay(500);
-            foreach (var language in new[] { "en", "de", "fr", "ja", "zh-Hans" })
+            foreach (var language in new[] { "en", "de", "fr", "ja", "zh-Hans", "zh-Hant", "ru", "pl", "tr" })
             {
                 await SetSetting(c, "ui.language", language);
                 await Task.Delay(1500);

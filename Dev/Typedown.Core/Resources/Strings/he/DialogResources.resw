@@ -170,7 +170,7 @@
     <comment>环境检查对话框/立即安装</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>אוקיי</value>
+    <value>אישור</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="NoClipboardText" xml:space="preserve">
@@ -275,7 +275,7 @@
     <value>השתמש בקישור הקודם</value>
   </data>
   <data name="Keep" xml:space="preserve">
-    <value>שמור</value>
+    <value>השאר</value>
   </data>
   <data name="Reload" xml:space="preserve">
     <value>טען מחדש</value>
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>נסגר ללא שמירה; השינויים שלא נשמרו נזרקו.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} שוחזר משמירה שלא הסתיימה.</value>
   </data>
 </root>

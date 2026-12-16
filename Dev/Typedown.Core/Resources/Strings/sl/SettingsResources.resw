@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>Urejevalnik označevanja WYSIWYG</value>
+    <value>Urejevalnik Markdown WYSIWYG</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Običaj</value>
+    <value>Po meri</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -446,11 +446,11 @@
     <comment>图片/复制到路径</comment>
   </data>
   <data name="Image.InsertActions.Upload" xml:space="preserve">
-    <value>Nalaganje slike</value>
+    <value>Naloži sliko</value>
     <comment>图片/上传图片</comment>
   </data>
   <data name="Image.Title" xml:space="preserve">
-    <value>Podoba</value>
+    <value>Slika</value>
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
@@ -518,7 +518,7 @@
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Nalaganje nastavitev</value>
+    <value>Nastavitve nalaganja</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>Temen</value>
+    <value>Temna</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,11 +546,11 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Luč</value>
+    <value>Svetla</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
-    <value>Temo programa</value>
+    <value>Tema programa</value>
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Berite dokumente v telefonu prek posrednika: Datoteka &gt; Izvoz &gt; Pošlji v telefon, meniji zavihkov in datotek ter vrstica stanja. Izklopljeno: vse skrito in posredniku se nič ne pošlje.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Shramba v oblaku</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Lastne nastavitve tega nalaganja (spodaj)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Shranjene shrambe WebDAV še ni: dodajte jo z »Dodaj shrambo v oblaku …«.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Shramba v oblaku, ki jo uporablja to nalaganje, ni več shranjena: v njegovih nastavitvah izberite drugo.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Nazaj na nalaganje slik</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Nalaganje v »{0}« ni uspelo: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Mapa za slike</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Obvezno: urejevalnik in vaši bralci odpirajo slike brez vašega gesla WebDAV, zato se povezava na naslov WebDAV ne bi prikazala. Vnesite naslov, kjer se iste datoteke berejo brez prijave (spletni strežnik ali javna skupna raba); povezava je ta naslov, nato mapa in ime datoteke.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Nalaganje v WebDAV zahteva shranjeno shrambo WebDAV in javni URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Izpolnite Bucket: bucket, v katerega gredo slike.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

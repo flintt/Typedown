@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Tanca</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Codi nou</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>D'acord</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Al telèfon, obriu l'aplicació de lectura i escanegeu aquest codi. Funciona una vegada, durant 10 minuts, i s'amaga al cap d'un minut; no en feu cap captura de pantalla ni el compartiu.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>El codi està amagat. Trieu Codi nou per tornar-ne a mostrar un.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Encara no hi ha cap telèfon.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>El registre d'aquest PC al servidor intermediari ja no és vàlid. Torneu a començar a Lectura al telèfon.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>El servidor intermediari ha respost: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>No es pot accedir al servidor intermediari. Comproveu la xarxa i torneu-ho a provar.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Fa {0} dies que no es veu: potser s'ha restablert o desinstal·lat. Elimineu-lo si ja no s'utilitza.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Encara no teniu l'aplicació al telèfon? Escanegeu aquest codi amb el telèfon, o obriu la pàgina de sota, per obtenir Typeleaf Markdown per a Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>El servidor intermediari està en manteniment. Torneu-ho a provar més tard.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>El servidor intermediari el gestiona Typeleaf, una versió d'aquesta aplicació publicada a Microsoft Store; és d'ús gratuït dins dels límits següents.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>S'ofereix només per comoditat: pot ser que no sempre estigui disponible i no se'n garanteix la fiabilitat. Està previst que pugueu utilitzar el vostre propi emmagatzematge WebDAV en lloc seu.</value>
+    <value>S'ofereix només per comoditat: pot ser que no sempre estigui disponible i no se'n garanteix la fiabilitat. En lloc seu, podeu utilitzar el vostre propi emmagatzematge WebDAV o S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Enviat a través del servidor intermediari de Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Enviat a través del vostre emmagatzematge: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Canvia…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Envieu a través del vostre propi emmagatzematge WebDAV o S3 en lloc del servidor intermediari de Typeleaf. Els documents es xifren en aquest PC i es guarden a la carpeta que trieu fins que tots els telèfons els tenen; els telèfons els llegeixen d'allà. Res no passa pels servidors de Typeleaf i no hi ha més límits que els del vostre emmagatzematge.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, un NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Compatible amb S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adreça</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Punt final</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nom d'usuari</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Contrasenya</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Contenidor (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regió (buit: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Identificador de la clau d'accés</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Clau d'accés secreta</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adreces amb estil de camí (MinIO; no per a Aliyun OSS ni Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Els telèfons fan servir altres credencials (recomanat: unes que només puguin llegir i escriure en aquesta carpeta)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nom d'usuari o identificador de la clau d'accés dels telèfons</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Contrasenya o clau secreta dels telèfons</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Prova la connexió</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>S'està provant…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Connectat: es pot escriure, llegir i llistar la carpeta ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Desa i utilitza</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Cancel·la</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Ompliu l'adreça, el nom d'usuari i la contrasenya (i el contenidor per a S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Aquesta carpeta ja conté la safata d'entrada del telèfon d'un altre PC o aplicació. Tornar a triar «Desa i utilitza» la pren: els telèfons afegits allà deixen de rebre d'aquell PC i cal tornar-los a afegir aquí. Per conservar-les totes dues, trieu una altra carpeta per a aquest PC.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Després d'aquest canvi caldrà tornar a afegir els telèfons afegits fins ara. Trieu Desa i utilitza de nou per continuar.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>L'emmagatzematge no ha acceptat el nom d'usuari i la contrasenya (o la clau d'accés i la clau secreta).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>L'emmagatzematge no permet que aquestes credencials facin servir aquesta carpeta o contenidor.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>No s'ha trobat el contenidor o la carpeta a l'emmagatzematge.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>No es pot accedir a l'emmagatzematge. Comproveu l'adreça i la xarxa i torneu-ho a provar.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>No s'ha acceptat el certificat de l'emmagatzematge (caducat, autosignat o per a un altre nom).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>L'http sense xifrar només es permet a la xarxa local. Utilitzeu una adreça https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Això no és una adreça web (comença per https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>El contenidor és en una altra regió: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>La carpeta de l'emmagatzematge ara conté una altra safata d'entrada (s'ha tornat a començar des d'un altre PC o aplicació), de manera que els telèfons afegits aquí ja no en reben res.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Al telèfon, escanegeu aquest codi i després escriviu la frase de contrasenya. El codi conté les credencials del vostre emmagatzematge i la clau de la safata d'entrada: s'amaga al cap d'un minut; no en feu cap captura de pantalla ni el compartiu.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Frase de contrasenya del codi QR (com a mínim 6 caràcters; l'escriureu al telèfon)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Mostra el codi QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>La frase de contrasenya ha de tenir com a mínim 6 caràcters.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Al telèfon, primer afegiu el vostre emmagatzematge a mà (la mateixa adreça, carpeta i credencials), després trieu Introdueix el codi d'aparellament i escriviu el codi de sota. Funciona una vegada, durant 10 minuts; mantingueu aquesta finestra oberta fins que s'hagi afegit el telèfon.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, afegit {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Eliminar un telèfon només fa que se'l deixi d'esperar: conserva les credencials de l'emmagatzematge i la clau d'aquesta safata d'entrada. Per tallar-li l'accés, canvieu la contrasenya que fa servir, trieu Torna a començar i torneu a afegir els altres telèfons.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Torna a començar crea una safata d'entrada nova a la mateixa carpeta, amb una clau nova; després caldrà tornar a afegir cada telèfon.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Utilitza el meu propi emmagatzematge…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Afegeix un telèfon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Utilitza el codi QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>El codi QR s'ha amagat: només es mostra un minut cada vegada.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Mostra un codi QR nou</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>El codi QR conté les credencials del vostre emmagatzematge, per això es bloqueja amb una frase de contrasenya: trieu-ne una aquí i escriviu-la al telèfon després d'escanejar.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Encara no teniu l'aplicació al telèfon? Obteniu Typeleaf Markdown per a Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Aquest codi petit només obre la pàgina de baixada; no afegeix el telèfon.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Canvia el nom</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Obtén un codi nou</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>L'emmagatzematge rebutja sol·licituds de moment ({0}), segurament perquè n'hi ha hagut massa: alguns serveis, com Jianguoyun, limiten les sol·licituds per compte. Torneu-ho a provar d'aquí a {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Els vostres emmagatzematges WebDAV i S3, desats una vegada per a tot el que els fa servir (Envia al telèfon, pujada d'imatges). Les contrasenyes i les claus secretes es guarden en aquest PC, xifrades per al vostre compte del Windows. Treure aquí una connexió no esborra res de l'emmagatzematge.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Encara no heu afegit cap emmagatzematge al núvol.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Afegeix emmagatzematge al núvol…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Edita</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nom (com es mostra aquí)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Sessió iniciada ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Voleu treure «{0}»? No s'esborra res de l'emmagatzematge; l'enviament a través seu (Envia al telèfon, pujada d'imatges) s'atura fins que en trieu un altre.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Torna a Lectura al telèfon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Desa</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>On van els documents</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>El repetidor de Typeleaf (gratuït, res a configurar)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>El vostre emmagatzematge al núvol</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Encara no heu afegit cap emmagatzematge al núvol: afegiu-ne un a Configuració &gt; Emmagatzematge al núvol.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Carpeta de la safata d'entrada dels telèfons</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Emmagatzematge al núvol</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>No s'ha trobat cap carpeta en aquesta adreça. Comproveu l'adreça: acaba amb el nom de la carpeta compartida i «/» (per exemple https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>La cadena de certificats del servidor és incompleta: envia el seu certificat sense el certificat intermedi. Instal·leu la cadena completa al servidor (per exemple fullchain.pem) i torneu-ho a provar.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>El certificat del servidor és per a un altre nom. Una adreça IP no coincideix amb un certificat emès per a un nom de domini: feu servir el nom del certificat.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Mostra més gran</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Feu clic a qualsevol lloc o premeu Esc per tancar</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Cap resposta de {0} en {1} s. Comproveu l'adreça i el port; a través d'una VPN el nom pot portar a un altre servidor; un port que no parla HTTPS (TLS) no respon mai.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Atura</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Aturat: no s'ha provat.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: cada carpeta directament sota /dav/ esdevé una carpeta de sincronització pròpia. Poseu aquesta dins d'una carpeta de sincronització existent, per exemple 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Aquesta carpeta no és a l'emmagatzematge: {0}. Creeu-la primer allà, o trieu «Crea la carpeta» per crear-la ara (a Jianguoyun, una carpeta directament sota /dav/ esdevé una nova carpeta de sincronització).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Crea la carpeta</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Alguna cosa ha anat malament. Els detalls són al registre.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>L'emmagatzematge ha tingut un problema propi. Torneu-ho a provar d'aquí a una estona.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>L'emmagatzematge ha respost d'una manera que aquesta aplicació no pot fer servir. Comproveu que l'adreça sigui la de WebDAV o S3 (no una pàgina web) i torneu-ho a provar.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Connectat. S’està desant…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>La connexió funciona ({0} ms). Encara no està desada: feu clic a Desa per conservar-la.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>El desament no ha acabat en {0} segons, així que la connexió no s’ha desat. Feu clic a Desa per tornar-ho a provar.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>No s’ha pogut guardar la contrasenya en aquest PC, així que la connexió no s’ha desat. Feu clic a Desa per tornar-ho a provar.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>No s’ha pogut escriure la connexió en aquest PC, així que no s’ha desat. Feu clic a Desa per tornar-ho a provar.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>S’ha afegit «{0}».</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>S’ha desat «{0}».</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Torneu a escriure la contrasenya: era a l’Administrador de credencials del Windows, que no respon. Feu clic a Edita.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Les claus de la lectura al telèfon encara són a l’Administrador de credencials del Windows, que no respon. Torneu-ho a provar més tard o després de reiniciar el PC. Si continua igual, feu clic a Torna a començar i torneu a afegir els telèfons.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Cal tornar a escriure la contrasenya de l’emmagatzematge al núvol que s’usa per enviar: a Configuració &gt; Emmagatzematge al núvol, feu clic a Edita.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>S’està carregant…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Encara no hi ha cap telèfon afegit. Afegiu-ne un i aquest document s’hi enviarà.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>S’ha suprimit l’emmagatzematge al núvol que s’usava per enviar, {0}. Feu clic a Canvia… per triar-ne un altre o el relé.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>un emmagatzematge al núvol suprimit</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Aquest document fa {0} MB amb les imatges; el servidor intermediari admet fins a {1} MB per document{2}. Feu servir menys imatges o més petites, o dividiu el document.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>El servidor intermediari admet fins a {0} documents al dia: torneu-ho a provar demà.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>L'espai per als vostres telèfons al servidor intermediari és ple: queden {0} MB de {1} MB. Els telèfons que han llegit documents alliberen espai quan en confirmen la recepció; els documents caduquen al cap de {2} dies.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Servidor intermediari: fins a {0} MB per document, es conserva {1} dies.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Servidor intermediari: fins a {0} MB per document, es conserva {1} dies, fins al {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>S'han reduït {0} imatges perquè càpiguen dins el límit del servidor intermediari.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telèfon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, vist per última vegada {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ha eliminat aquest PC (al telèfon, o esborrant-ne les dades). Ja no rep res d'aquest PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>S'ha eliminat {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Envia als telèfons triats…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Envia als telèfons</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Envia «{0}» a:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Envia</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Aquest servidor intermediari no pot enviar a telèfons triats: el document arriba a tots.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Per enviar només als telèfons triats, primer actualitzeu Typeleaf Markdown a la versió 0.9.19 o posterior a: {0}. Fins aleshores el document arriba a tots els telèfons.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>El servidor intermediari no ha acceptat la tria de telèfons, de manera que no s'ha enviat res (hauria arribat a tots els telèfons). «Envia al telèfon» envia a tots.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ja no és en aquesta safata d'entrada, de manera que no s'ha enviat res.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Només a: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>No a {0}: ja no és en aquesta safata d'entrada.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Codi més petit (cal Typeleaf Markdown 0.9.19 o posterior)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>La pujada s'ha interromput a mig camí (una connexió lenta o inestable). Torneu-ho a provar.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>La pujada s'ha interromput després de {0} de {1} (una connexió lenta o inestable). Torneu-ho a provar.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Envia al telèfon</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Envia {0} documents al telèfon…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>S'està comprovant…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>s'envia tal com és ara a l'editor (encara no s'ha desat)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>El fitxer ja no hi és.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>No es pot llegir el fitxer (potser l'està fent servir un altre programa).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>El fitxer és massa gran per enviar-lo ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>No s'ha pogut renderitzar el document.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Massa gran per a un sol document.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>S'ha arribat al nombre de documents d'avui per al servidor intermediari. Torneu-ho a provar demà.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>No queda prou espai al servidor intermediari.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Es poden enviar: {0} de {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>per sobre del límit d'avui: {0} ({1} documents al dia)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>per sobre de l'espai que queda al servidor intermediari: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>per sobre del límit de mida per document: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>no es poden llegir ni renderitzar: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>No s'ha pogut consultar al servidor intermediari quant s'ha fet servir fins ara.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>S'han deixat anar {0} documents. Com a màxim se'n poden enviar {1} alhora: deixeu-los anar en grups més petits. No s'ha enviat res.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>No hi ha res per enviar: cap d'aquests fitxers no és Markdown ni text.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>S'han omès altres fitxers que no són Markdown ni text: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Només s'han examinat els primers {0} elements deixats anar.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Envia'n {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Encara no hi ha cap telèfon afegit. Primer afegiu-ne un a «Lectura al telèfon…».</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Per a: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Envia a:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>S'està enviant {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>S'està esperant el servidor intermediari…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>S'està aturant…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Atura l'enviament</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>no s'ha enviat (aturat)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>no s'ha enviat</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>no s'ha enviat (no es pot connectar; comproveu la xarxa i torneu-ho a provar)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>no s'ha enviat (el servidor intermediari està ocupat; torneu-ho a provar d'aquí a una estona)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Documents enviats al telèfon: {0}. Llisqueu cap avall al telèfon per rebre'ls.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>S'han enviat {0} de {1} documents al telèfon.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Torna a enviar els no enviats ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Documents que encara no s'han enviat al telèfon ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Continua enviant</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Atura l'enviament i tanca</value>
   </data>
 </root>

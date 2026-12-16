@@ -318,7 +318,7 @@ Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5
         /// </summary>
         public static JToken SettingValue(string key, string text)
         {
-            try { return JToken.Parse(text); }
+            try { return JsonText.Parse(text); }
             catch (JsonException) { }
             var trimmed = text.Trim();
             if (trimmed.StartsWith("{") && trimmed.EndsWith("}"))
@@ -333,7 +333,7 @@ Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5
                             double.TryParse(word, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out _);
                         return literal ? word : JsonConvert.ToString(word);
                     });
-                try { return JToken.Parse(quoted); }
+                try { return JsonText.Parse(quoted); }
                 catch (JsonException) { }
             }
             if (key == "appearance.theme")

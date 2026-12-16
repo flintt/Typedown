@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>ብዛዕባ ኣወዓዕላኡ</value>
+    <value>ብዛዕባ ኣፕሊኬሽን</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -130,11 +130,11 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>ዊሲዊግ ማርክዳውን ዚበሃል ኣሰናዳኢ</value>
+    <value>WYSIWYG Markdown ኣሰናዳኢ</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
-    <value>መልሲ ለኣኽ</value>
+    <value>ርእይቶ ለኣኽ</value>
     <comment>关于/发送反馈</comment>
   </data>
   <data name="About.Title" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>ልምዲ</value>
+    <value>ብሕታዊ</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -542,15 +542,15 @@
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
-    <value>ነየናይ ኣፕሊኬሽን ፍረ ነገር ከም ዜርኢ ምረጽ</value>
+    <value>ነየናይ ኣፕሊኬሽን ገጽታ ከም ዜርኢ ምረጽ</value>
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>ብርሃን</value>
+    <value>ብሩህ</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
-    <value>ፍረ ነገር ኣፕሊኬሽን</value>
+    <value>ገጽታ ኣፕሊኬሽን</value>
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>ብመመሓላለፊ ሰርቨር ሰነዳት ኣብ ተሌፎንካ ኣንብብ፦ ፋይል &gt; ሰደድ &gt; ናብ ተሌፎን ስደድ፡ ሜኑታት ታብን ፋይልን፡ ከምኡ'ውን ባር ኩነታት። ጠፊኡ፦ ኩሎም ይሕብኡ፡ ናብቲ መመሓላለፊ ሰርቨር ድማ ዝለኣኽ ነገር የለን።</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ናይ ደመና መኽዘን</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>ናይዚ ምጽዓን ናይ ባዕሉ ቅጥዒታት (ኣብ ታሕቲ)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>ገና ዝተዓቀበ WebDAV መኽዘን የለን፤ ብ“ናይ ደመና መኽዘን ወስኽ…” ሓደ ወስኽ።</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>እዚ ምጽዓን ዝጥቀመሉ ናይ ደመና መኽዘን ድሕሪ ሕጂ ኣይተዓቀበን፤ ኣብ ቅጥዒታቱ ካልእ ምረጽ።</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>ናብ ምጽዓን ምስሊ ተመለስ</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>ናብ “{0}” ምጽዓን ኣይተዓወተን፦ {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>ፎልደር ንምስልታት</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>ኣድላዪ፦ እቲ ኣርታዒን ኣንበብትኻን ብዘይ ናይ WebDAV ቃል ምሕላፍካ ምስልታት ይኸፍቱ፤ ስለዚ ናብ ኣድራሻ WebDAV ዝመልከት ሊንክ ኣይርአን። እቶም ተመሳሰልቲ ፋይላት ብዘይ ምእታው ዝንበቡሉ ኣድራሻ ኣእቱ (ናይ መርበብ ሰርቨር ወይ ህዝባዊ ምክፋል)፤ እቲ ሊንክ እዚ ኣድራሻ፡ ድሕሪኡ ፎልደርን ስም ፋይልን እዩ።</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>ናብ WebDAV ምጽዓን ዝተዓቀበ WebDAV መኽዘንን ህዝባዊ URLን የድሊ።</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket ምልእ፦ ምስልታት ዝኣትውሉ bucket።</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

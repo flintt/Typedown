@@ -38,7 +38,8 @@ jobs:
       - run: python3 Tools/Branding/check-brand.py
       # The case, test.* method and editor check lists of docs/testing.md come from the code (Tools/Docs/testing-index.py).
       - run: python3 Tools/Docs/testing-index.py
-      # Help > User guide opens the Chinese or the English guide: the two keep the same sections (user-guide-check.py).
+      # Help > User guide opens the guide in the interface's language: the translations keep the same sections, code,
+      # links and shortcuts (user-guide-check.py).
       - run: python3 Tools/Docs/user-guide-check.py
       # An edition that keeps a case list of its own (docs/edition-testing.md) checks it the same way.
       - run: if [ -f Tools/Docs/edition-testing-index.py ]; then python3 Tools/Docs/edition-testing-index.py; fi
@@ -133,6 +134,10 @@ jobs:
           node mermaid-edit-check.js
           node mermaid-typed-check.js
           node security-check.js
+          node xss-open-check.js
+          node xss-paste-check.js
+          node xss-export-check.js
+          node csp-check.js
           node reading-copy-check.js
           node paste-web-check.js
           node source-replace-check.js
@@ -154,6 +159,7 @@ jobs:
           node bracket-math-check.js
           node new-from-clipboard-check.js
           node xhtml-footnote-check.js
+          node export-tables-check.js
           node export-anchors-check.js
           node wordcount-mode-check.js
           node wordcount-plain-switch-check.js
@@ -190,6 +196,7 @@ jobs:
           node review-check.js
           node review-layout-check.js
           node review-reading-check.js
+          node review-views-check.js
           node review-typing-perf-check.js
           node outline-move-check.js
           node outline-click-jump-check.js

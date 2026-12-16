@@ -126,11 +126,11 @@
     <comment>段落/居中对齐</comment>
   </data>
   <data name="AlignLeft" xml:space="preserve">
-    <value>Выровнять слева</value>
+    <value>Выровнять по левому краю</value>
     <comment>段落/左对齐</comment>
   </data>
   <data name="AlignRight" xml:space="preserve">
-    <value>Выровнять справа</value>
+    <value>Выровнять по правому краю</value>
     <comment>段落/右对齐</comment>
   </data>
   <data name="All" xml:space="preserve">
@@ -162,7 +162,7 @@
     <comment>浏览本地文件</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Отменить</value>
+    <value>Отмена</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="CaseSensitive" xml:space="preserve">
@@ -190,7 +190,7 @@
     <comment>格式/清除样式</comment>
   </data>
   <data name="ClearRecentFiles" xml:space="preserve">
-    <value>Очистить последние файлы</value>
+    <value>Очистить недавние файлы</value>
     <comment>文件/打开最近文件/清除最近文件</comment>
   </data>
   <data name="ClickToAddAnImage" xml:space="preserve">
@@ -206,7 +206,7 @@
     <comment>代码</comment>
   </data>
   <data name="CodeFences" xml:space="preserve">
-    <value>Блок кода</value>
+    <value>Блоки кода</value>
     <comment>代码围栏</comment>
   </data>
   <data name="Columns" xml:space="preserve">
@@ -302,7 +302,7 @@
     <comment>段落/重复</comment>
   </data>
   <data name="Edit" xml:space="preserve">
-    <value>Изменить</value>
+    <value>Правка</value>
     <comment>编辑</comment>
   </data>
   <data name="EditImage" xml:space="preserve">
@@ -338,7 +338,7 @@
     <comment>文件/导出</comment>
   </data>
   <data name="ExportSettings" xml:space="preserve">
-    <value>Настройки экспорта</value>
+    <value>Параметры экспорта</value>
     <comment>文件/导出/导出设置</comment>
   </data>
   <data name="ExportToPDF" xml:space="preserve">
@@ -374,7 +374,7 @@
     <comment>编辑/查找和替换/查找上一个</comment>
   </data>
   <data name="FlowChart" xml:space="preserve">
-    <value>Диаграмма потока</value>
+    <value>Блок-схема</value>
     <comment>Flow Chart</comment>
   </data>
   <data name="FocusMode" xml:space="preserve">
@@ -450,7 +450,7 @@
     <comment>应用程序帮助</comment>
   </data>
   <data name="Highlight" xml:space="preserve">
-    <value>Выделить</value>
+    <value>Выделение цветом</value>
     <comment>格式/高亮</comment>
   </data>
   <data name="HorizontalLine" xml:space="preserve">
@@ -470,7 +470,7 @@
     <comment>Img标签Alt属性</comment>
   </data>
   <data name="ImageUploadSettings" xml:space="preserve">
-    <value>Настройки загрузки изображений</value>
+    <value>Параметры загрузки изображений</value>
     <comment>图片上传设置</comment>
   </data>
   <data name="Import" xml:space="preserve">
@@ -490,7 +490,7 @@
     <comment>格式/内联代码</comment>
   </data>
   <data name="InlineMath" xml:space="preserve">
-    <value>Встроенная математика</value>
+    <value>Встроенная формула</value>
     <comment>格式/内联公式</comment>
   </data>
   <data name="InputFootnoteDefine" xml:space="preserve">
@@ -502,7 +502,7 @@
     <comment>输入语言标识符...</comment>
   </data>
   <data name="InputMathFormula" xml:space="preserve">
-    <value>Ввод математики...</value>
+    <value>Ввод формулы...</value>
     <comment>输入数学公式...</comment>
   </data>
   <data name="InputYAMLFrontMatter" xml:space="preserve">
@@ -522,11 +522,11 @@
     <comment>格式/插入图像</comment>
   </data>
   <data name="InsertParagraphAfter" xml:space="preserve">
-    <value>Вставить параграф после</value>
+    <value>Вставить абзац после</value>
     <comment>段落/在下方插入段落</comment>
   </data>
   <data name="InsertParagraphBefore" xml:space="preserve">
-    <value>Вставить параграф до</value>
+    <value>Вставить абзац до</value>
     <comment>段落/在上方插入段落</comment>
   </data>
   <data name="InsertRowAbove" xml:space="preserve">
@@ -554,7 +554,7 @@
     <comment>行(单数)</comment>
   </data>
   <data name="LineHeight" xml:space="preserve">
-    <value>Межстрочный интервал</value>
+    <value>Междустрочный интервал</value>
     <comment>设置/行高</comment>
   </data>
   <data name="Lines" xml:space="preserve">
@@ -562,7 +562,7 @@
     <comment>行(复数)</comment>
   </data>
   <data name="LinkReference" xml:space="preserve">
-    <value>Ссылочная ссылка</value>
+    <value>Определение ссылки</value>
     <comment>段落/链接引用</comment>
   </data>
   <data name="LoadImageFail" xml:space="preserve">
@@ -574,11 +574,11 @@
     <comment>数学</comment>
   </data>
   <data name="MathBlock" xml:space="preserve">
-    <value>Математический блок</value>
+    <value>Блок формулы</value>
     <comment>公式块</comment>
   </data>
   <data name="Maximize" xml:space="preserve">
-    <value>Максимизировать</value>
+    <value>Развернуть</value>
     <comment>窗口/最大化</comment>
   </data>
   <data name="MenuBar" xml:space="preserve">
@@ -590,7 +590,7 @@
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
-    <value>Минимизировать</value>
+    <value>Свернуть</value>
     <comment>窗口/最小化</comment>
   </data>
   <data name="Minutes" xml:space="preserve">
@@ -614,15 +614,15 @@
     <comment>名称不能为空</comment>
   </data>
   <data name="New" xml:space="preserve">
-    <value>Новый</value>
+    <value>Создать</value>
     <comment>文件/新建</comment>
   </data>
   <data name="NewFile" xml:space="preserve">
-    <value>Новый файл</value>
+    <value>Создать файл</value>
     <comment>文件浏览框/新建文件</comment>
   </data>
   <data name="NewFolder" xml:space="preserve">
-    <value>Новая папка</value>
+    <value>Создать папку</value>
     <comment>文件浏览框/新建文件夹</comment>
   </data>
   <data name="NewWindow" xml:space="preserve">
@@ -686,7 +686,7 @@
     <comment>文件/打开</comment>
   </data>
   <data name="OpenFileLocation" xml:space="preserve">
-    <value>Открыть местоположение файла</value>
+    <value>Открыть расположение файла</value>
     <comment>文件/打开文件位置</comment>
   </data>
   <data name="OpenFolder" xml:space="preserve">
@@ -694,7 +694,7 @@
     <comment>文件/打开文件夹</comment>
   </data>
   <data name="OpenImageLocation" xml:space="preserve">
-    <value>Открыть местоположение изображения</value>
+    <value>Открыть расположение изображения</value>
     <comment>打开图片位置</comment>
   </data>
   <data name="OpenInNewWindow" xml:space="preserve">
@@ -702,15 +702,15 @@
     <comment>文件/在新窗口中打开</comment>
   </data>
   <data name="OpenRecent" xml:space="preserve">
-    <value>Открыть последние</value>
+    <value>Открыть недавние</value>
     <comment>文件/打开最近</comment>
   </data>
   <data name="OpenSourceSoftware" xml:space="preserve">
-    <value>Открытое программное обеспечение с открытым исходным кодом</value>
+    <value>Программное обеспечение с открытым исходным кодом</value>
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
-    <value>Упорядоченный список</value>
+    <value>Нумерованный список</value>
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
@@ -734,7 +734,7 @@
     <comment>文件/路径</comment>
   </data>
   <data name="PlantUMLDiagram" xml:space="preserve">
-    <value>PlantUML Diagram</value>
+    <value>Диаграмма PlantUML</value>
     <comment>PlantUML Diagram</comment>
   </data>
   <data name="Print" xml:space="preserve">
@@ -814,11 +814,11 @@
     <comment>Sequence Diagram</comment>
   </data>
   <data name="Settings" xml:space="preserve">
-    <value>Настройки</value>
+    <value>Параметры</value>
     <comment>设置</comment>
   </data>
   <data name="ShortcutKey" xml:space="preserve">
-    <value>Горячие клавиши</value>
+    <value>Сочетания клавиш</value>
     <comment>快捷键</comment>
   </data>
   <data name="SidePane" xml:space="preserve">
@@ -842,7 +842,7 @@
     <comment>格式/删除线</comment>
   </data>
   <data name="Strong" xml:space="preserve">
-    <value>Жирный</value>
+    <value>Полужирный</value>
     <comment>格式/加粗</comment>
   </data>
   <data name="Table" xml:space="preserve">
@@ -878,7 +878,7 @@
     <comment>视图/打字机模式</comment>
   </data>
   <data name="Underline" xml:space="preserve">
-    <value>Подчеркивание</value>
+    <value>Подчёркнутый</value>
     <comment>格式/下划线</comment>
   </data>
   <data name="Undo" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>Маркеры</value>
+    <value>Маркированный список</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -898,11 +898,11 @@
     <comment>上传图片</comment>
   </data>
   <data name="UseRegexp" xml:space="preserve">
-    <value>Регулярное выражение совпадения</value>
+    <value>Регулярные выражения</value>
     <comment>编辑/查找和替换/选项/正则匹配</comment>
   </data>
   <data name="UseSystemSetting" xml:space="preserve">
-    <value>Использовать системные настройки</value>
+    <value>Использовать параметр системы</value>
     <comment>使用系统设置</comment>
   </data>
   <data name="VegaChart" xml:space="preserve">
@@ -910,7 +910,7 @@
     <comment>Vega Chart</comment>
   </data>
   <data name="View" xml:space="preserve">
-    <value>Просмотр</value>
+    <value>Вид</value>
     <comment>查看</comment>
   </data>
   <data name="Website" xml:space="preserve">
@@ -918,7 +918,7 @@
     <comment>网站</comment>
   </data>
   <data name="WholeWord" xml:space="preserve">
-    <value>Целое слово</value>
+    <value>Слово целиком</value>
     <comment>编辑/查找和替换/选项/全字匹配</comment>
   </data>
   <data name="Window" xml:space="preserve">
@@ -1049,7 +1049,7 @@
     <value>Редактирование этого документа в визуальном режиме может изменить часть его HTML-кода. Чтобы сохранить его как есть, редактируйте в режиме исходного кода.</value>
   </data>
   <data name="PlantUmlOff" xml:space="preserve">
-    <value>Диаграммы PlantUML отключены (для отрисовки код отправляется на plantuml.com). Включите их в разделе Настройки &gt; Редактор.</value>
+    <value>Диаграммы PlantUML отключены (для отрисовки код отправляется на plantuml.com). Включите их в разделе Параметры &gt; Редактор.</value>
     <comment>编辑器页面：PlantUML 绘制关闭时代替图表的提示</comment>
   </data>
   <data name="UploadLocalImages" xml:space="preserve">
@@ -1368,15 +1368,15 @@
     <comment>右键点在图表上：复制图表（Markdown 和图片）</comment>
   </data>
   <data name="ReviewAcceptHere" xml:space="preserve">
-    <value>Принять это изменение</value>
+    <value>Принять это исправление</value>
     <comment>审阅模式右键点在修订上：接受这处修订</comment>
   </data>
   <data name="ReviewRejectHere" xml:space="preserve">
-    <value>Отклонить это изменение</value>
+    <value>Отклонить это исправление</value>
     <comment>审阅模式右键点在修订上：拒绝这处修订</comment>
   </data>
   <data name="ReviewAcceptSource" xml:space="preserve">
-    <value>Принять все изменения из того же источника</value>
+    <value>Принять все исправления из этого источника</value>
     <comment>审阅模式右键点在修订上：接受同一来源（程序、人）的全部修订</comment>
   </data>
   <data name="Recent.MenuHint" xml:space="preserve">
@@ -1485,5 +1485,25 @@
   </data>
   <data name="LinkRunsProgram.Content" xml:space="preserve">
     <value>Это программа или сценарий, и он будет запущен.</value>
+  </data>
+  <data name="Marks" xml:space="preserve">
+    <value>Метки</value>
+    <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
+  </data>
+  <data name="ToggleMark" xml:space="preserve">
+    <value>Поставить/снять метку</value>
+    <comment>编辑/标记/添加或取消光标所在块的标记</comment>
+  </data>
+  <data name="NextMark" xml:space="preserve">
+    <value>Следующая метка</value>
+    <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
+  </data>
+  <data name="PreviousMark" xml:space="preserve">
+    <value>Предыдущая метка</value>
+    <comment>编辑/标记/跳到上一个标记</comment>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>Удалить все метки в этом документе</value>
+    <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
 </root>

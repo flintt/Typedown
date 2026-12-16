@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Închide</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Cod nou</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Pe telefon, deschide aplicația de citire și scanează acest cod. Funcționează o singură dată, timp de 10 minute, și se ascunde după un minut; nu face captură de ecran și nu-l trimite nimănui.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Codul este ascuns. Alege Cod nou pentru a afișa altul.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Niciun telefon încă.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Înregistrarea acestui PC pe releu nu mai este validă. Reia de la capăt în Citire pe telefon.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Releul a răspuns: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Releul nu poate fi contactat. Verifică rețeaua și încearcă din nou.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Nevăzut de {0} zile: poate a fost resetat sau dezinstalat. Elimină-l dacă nu mai este folosit.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Nu ai încă aplicația pe telefon? Scanează acest cod cu telefonul sau deschide pagina de mai jos pentru a obține Typeleaf Markdown pentru Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Releul este în mentenanță. Încearcă din nou mai târziu.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Releul este administrat de Typeleaf, o versiune a acestei aplicații publicată în Microsoft Store; se poate folosi gratuit în limitele de mai jos.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Este oferit doar pentru comoditate: s-ar putea să nu fie mereu disponibil, iar fiabilitatea sa nu este garantată. Este planificată posibilitatea de a folosi în schimb propriul spațiu de stocare WebDAV.</value>
+    <value>Este oferit doar pentru comoditate: s-ar putea să nu fie mereu disponibil, iar fiabilitatea sa nu este garantată. Poți folosi în schimb propriul spațiu de stocare WebDAV sau S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Trimis prin releul Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Trimis prin spațiul tău de stocare: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Schimbă…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Trimite prin propriul spațiu de stocare WebDAV sau S3 în loc de releul Typeleaf. Documentele sunt criptate pe acest PC și păstrate în folderul ales până când le are fiecare telefon; telefoanele le citesc de acolo. Nimic nu trece prin serverele Typeleaf și singurele limite sunt cele ale spațiului tău de stocare.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, un NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Compatibil S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresă</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Punct final</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nume de utilizator</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Parolă</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regiune (gol: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID cheie de acces</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Cheie de acces secretă</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adrese în stil cale (MinIO; nu pentru Aliyun OSS sau Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefoanele folosesc alte date de autentificare (recomandat: unele care pot doar citi și scrie în acest folder)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Numele de utilizator sau ID-ul cheii de acces pentru telefoane</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Parola sau cheia secretă pentru telefoane</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testează conexiunea</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Se testează…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Conectat: în folder se poate scrie, citi și lista ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Salvează și folosește</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Completează adresa, numele de utilizator și parola (și bucketul, pentru S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Acest folder conține deja căsuța pentru telefoane a altui PC sau a altei aplicații. Alegerea din nou a „Salvează și folosește” o preia: telefoanele adăugate acolo nu mai primesc de la acel PC și trebuie adăugate din nou aici. Ca să le păstrați pe amândouă, alegeți alt folder pentru acest PC.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Telefoanele adăugate până acum trebuie adăugate din nou după această schimbare. Alege din nou Salvează și folosește pentru a continua.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Spațiul de stocare nu a acceptat numele de utilizator și parola (sau cheia de acces și secretul).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Spațiul de stocare nu permite acestor date de autentificare să folosească acest folder sau bucket.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Bucketul sau folderul nu a fost găsit în spațiul de stocare.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Spațiul de stocare nu poate fi accesat. Verifică adresa și rețeaua, apoi încearcă din nou.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Certificatul spațiului de stocare nu a fost acceptat (expirat, autosemnat sau pentru alt nume).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http simplu este permis doar în rețeaua locală. Folosește o adresă https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Aceasta nu este o adresă web (începe cu https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucketul este în altă regiune: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Folderul de stocare conține acum altă căsuță (luată de la capăt de pe alt PC sau din altă aplicație), așa că telefoanele adăugate aici nu mai primesc nimic din el.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Pe telefon, scanează acest cod, apoi tastează fraza de acces. Codul conține datele de autentificare ale spațiului tău de stocare și cheia căsuței: se ascunde după un minut; nu face captură de ecran și nu-l partaja.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Fraza de acces pentru codul QR (cel puțin 6 caractere; o tastezi pe telefon)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Afișează codul QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Fraza de acces trebuie să aibă cel puțin 6 caractere.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Pe telefon, adaugă mai întâi manual spațiul de stocare (aceeași adresă, același folder și aceleași date de autentificare), apoi alege Introdu codul de asociere și tastează codul de mai jos. Funcționează o singură dată, timp de 10 minute; ține fereastra deschisă până se adaugă telefonul.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, adăugat {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Eliminarea unui telefon doar oprește așteptarea lui: acesta păstrează datele de autentificare ale spațiului de stocare și cheia acestei căsuțe. Ca să-i tai accesul, schimbă parola pe care o folosește, apoi alege Ia de la capăt și adaugă din nou celelalte telefoane.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Ia de la capăt creează o nouă căsuță în același folder, cu o cheie nouă; apoi fiecare telefon trebuie adăugat din nou.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Folosește propriul spațiu de stocare…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Adaugă un telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Folosește codul QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Codul QR este ascuns: se afișează doar câte un minut.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Afișează un cod QR nou</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Codul QR conține datele de acces la spațiul tău de stocare, așa că este blocat cu o frază de acces: alege-o aici și tasteaz-o pe telefon după scanare.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Nu ai încă aplicația pe telefon? Descarcă Typeleaf Markdown pentru Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Acest cod mic deschide doar pagina de descărcare; nu adaugă telefonul.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Redenumește</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Obține un cod nou</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Spațiul de stocare refuză momentan cererile ({0}), cel mai probabil pentru că au fost prea multe: unele servicii, precum Jianguoyun, limitează numărul de cereri pe cont. Încearcă din nou peste {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Spațiile tale de stocare WebDAV și S3, salvate o dată pentru tot ce le folosește (Trimite pe telefon, încărcarea imaginilor). Parolele și cheile secrete sunt păstrate pe acest PC, criptate pentru contul dvs. Windows. Eliminarea unei conexiuni aici nu șterge nimic din stocare.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Nu ai adăugat încă stocare în cloud.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Adaugă stocare în cloud…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Editează</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nume (cum apare aici)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Conectat ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Elimini „{0}”? Nu se șterge nimic din stocare; trimiterea prin ea (Trimite pe telefon, încărcarea imaginilor) se oprește până alegi alta.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Înapoi la Citire pe telefon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Unde ajung documentele</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Releul Typeleaf (gratuit, nimic de configurat)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Stocarea ta în cloud</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Nu ai adăugat încă stocare în cloud: adaugă una în Setări &gt; Stocare în cloud.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Dosarul de mesaje primite al telefoanelor</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Stocare în cloud</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Nu s-a găsit niciun dosar la această adresă. Verifică adresa: se termină cu numele dosarului partajat și „/” (de exemplu https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Lanțul de certificate al serverului este incomplet: își trimite certificatul fără certificatul intermediar. Instalează lanțul complet pe server (de exemplu fullchain.pem), apoi încearcă din nou.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Certificatul serverului este pentru alt nume. O adresă IP nu se potrivește cu un certificat emis pentru un nume de domeniu: folosește numele din certificat.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Afișează mai mare</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Fă clic oriunde sau apasă Esc pentru a închide</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Niciun răspuns de la {0} în {1} s. Verificați adresa și portul; printr-un VPN numele poate duce la alt server; un port care nu vorbește HTTPS (TLS) nu răspunde niciodată.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Oprește</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Oprit: netestat.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: fiecare folder aflat direct sub /dav/ devine un folder de sincronizare separat. Puneți-l pe acesta într-un folder de sincronizare existent, de exemplu 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Acest folder nu există în stocare: {0}. Creați-l mai întâi acolo sau alegeți „Creează folder” ca să-l creați acum (pe Jianguoyun, un folder aflat direct sub /dav/ devine un nou folder de sincronizare).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Creează folder</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Ceva nu a mers bine. Detaliile sunt în jurnal.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Stocarea a avut o problemă proprie. Încercați din nou peste puțin timp.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Stocarea a răspuns într-un mod pe care această aplicație nu îl poate folosi. Verificați că adresa este cea WebDAV sau S3 (nu o pagină web) și încercați din nou.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Conectat. Se salvează…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Conexiunea funcționează ({0} ms). Încă nu este salvată: faceți clic pe Salvează pentru a o păstra.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Salvarea nu s-a terminat în {0} secunde, așa că conexiunea nu este salvată. Faceți din nou clic pe Salvează.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Parola nu a putut fi păstrată pe acest PC, așa că conexiunea nu este salvată. Faceți din nou clic pe Salvează.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Conexiunea nu a putut fi scrisă pe acest PC, așa că nu este salvată. Faceți din nou clic pe Salvează.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>S-a adăugat „{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>S-a salvat „{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Introduceți din nou parola: era în Managerul de acreditări Windows, care nu răspunde. Faceți clic pe Editează.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Cheile cititului pe telefon sunt încă în Managerul de acreditări Windows, care nu răspunde. Încercați mai târziu sau după repornirea PC-ului. Dacă rămâne așa, faceți clic pe Ia de la capăt și adăugați din nou telefoanele.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Stocarea în cloud folosită pentru trimitere are nevoie din nou de parolă: în Setări &gt; Stocare în cloud, faceți clic pe Editează.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Se încarcă…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Încă nu ați adăugat niciun telefon. Adăugați unul, iar acest document îi va fi trimis.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Stocarea în cloud folosită pentru trimitere, {0}, a fost eliminată. Faceți clic pe Schimbă… pentru a alege altă stocare sau releul.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>o stocare în cloud eliminată</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Acest document are {0} MB cu imaginile; releul acceptă până la {1} MB pe document{2}. Folosește mai puține imagini sau imagini mai mici ori împarte documentul.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Releul acceptă până la {0} documente pe zi: încearcă din nou mâine.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Spațiul pentru telefoanele tale pe releu este plin: au rămas {0} MB din {1} MB. Telefoanele care au citit documentele eliberează spațiu când confirmă primirea; documentele expiră după {2} zile.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Releu: până la {0} MB pe document, păstrat {1} zile.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Releu: până la {0} MB pe document, păstrat {1} zile, până la {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Imagini micșorate pentru a se încadra în limita releului: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, văzut ultima dată {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} a eliminat acest PC (pe telefon sau prin ștergerea datelor). Nu mai primește nimic de la acest PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} a fost eliminat.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Trimite pe telefoanele alese…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Trimite pe telefoane</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Trimite „{0}” pe:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Trimite</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Acest releu nu poate trimite pe telefoanele alese: documentul ajunge pe toate.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Pentru a trimite doar pe telefoanele alese, actualizează mai întâi Typeleaf Markdown la 0.9.19 sau mai nou pe: {0}. Până atunci documentul ajunge pe toate telefoanele.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Releul nu a preluat alegerea telefoanelor, așa că nu s-a trimis nimic (ar fi ajuns pe fiecare telefon). „Trimite pe telefon” trimite pe toate.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} nu mai este în această căsuță, așa că nu s-a trimis nimic.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Doar pe: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Nu pe {0}: nu mai este în această căsuță.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Cod mai mic (necesită Typeleaf Markdown 0.9.19 sau mai nou)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Încărcarea s-a întrerupt la jumătatea drumului (o conexiune lentă sau instabilă). Încercați din nou.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Încărcarea s-a întrerupt după {0} din {1} (o conexiune lentă sau instabilă). Încercați din nou.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Trimite pe telefon</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Trimite pe telefon documentele selectate ({0})…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Se verifică…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>se trimite așa cum este acum în editor (nesalvat încă)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Fișierul nu mai există.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Fișierul nu poate fi citit (poate fi folosit de alt program).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Fișierul este prea mare pentru a fi trimis ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Documentul nu a putut fi afișat.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Prea mare pentru un singur document.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Depășește numărul de documente acceptat azi de releu. Încearcă din nou mâine.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Nu mai este destul spațiu pe releu.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Se pot trimite: {0} din {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>peste limita de azi: {0} (limita zilnică: {1})</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>peste spațiul rămas pe releu: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>peste limita de mărime per document: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>nu pot fi citite sau afișate: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Nu s-a putut afla de la releu cât s-a folosit până acum.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Documente plasate: {0}. Se pot trimite cel mult {1} odată: plasează-le în grupuri mai mici. Nu s-a trimis nimic.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Nimic de trimis: niciunul nu este fișier Markdown sau text.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Alte fișiere omise (nu sunt Markdown sau text): {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Au fost verificate doar primele elemente plasate (cel mult {0}).</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Trimite ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Încă nu ai adăugat niciun telefon. Adaugă unul mai întâi în „Citire pe telefon…”.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Către: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Trimite către:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Se trimite {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Se așteaptă releul…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Se oprește…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Oprește trimiterea</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>netrimis (oprit)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>netrimis</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>netrimis (nu se poate conecta; verifică rețeaua și încearcă din nou)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>netrimis (releul este ocupat; încearcă din nou peste puțin timp)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Documente trimise pe telefon: {0}. Trage în jos pe telefon ca să le primești.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Trimise pe telefon: {0} din {1} documente.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Reîncearcă documentele netrimise ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Documente încă netrimise pe telefon ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Continuă trimiterea</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Oprește trimiterea și închide</value>
   </data>
 </root>

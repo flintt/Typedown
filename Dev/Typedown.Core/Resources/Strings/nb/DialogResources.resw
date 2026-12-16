@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Lukket uten å lagre; de ulagrede endringene ble forkastet.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} ble gjenopprettet fra en lagring som ikke ble fullført.</value>
+  </data>
 </root>

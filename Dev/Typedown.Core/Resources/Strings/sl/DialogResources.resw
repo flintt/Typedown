@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Zaprto brez shranjevanja; neshranjene spremembe so zavržene.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} je bil obnovljen iz shranjevanja, ki se ni dokončalo.</value>
+  </data>
 </root>

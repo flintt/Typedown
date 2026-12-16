@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Zapri</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nova koda</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>V redu</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>V telefonu odprite bralnik in skenirajte to kodo. Deluje enkrat, 10 minut, in se po minuti skrije; ne zajemajte posnetka zaslona in je ne delite.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Koda je skrita. Izberite Nova koda, da prikažete novo.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Še ni telefonov.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Registracija tega računalnika na posredniku ni več veljavna. Začnite znova v Branju v telefonu.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Posrednik je odgovoril: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Posrednik ni dosegljiv. Preverite omrežje in poskusite znova.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Ni bil viden {0} dni: morda je bil ponastavljen ali odstranjen. Odstranite ga, če se ne uporablja več.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>V telefonu še nimate aplikacije? Skenirajte to kodo s telefonom ali odprite spodnjo stran, da dobite Typeleaf Markdown za Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Na posredniku poteka vzdrževanje. Poskusite znova pozneje.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Posrednik upravlja Typeleaf, različica te aplikacije, objavljena v Microsoft Store; v okviru spodnjih omejitev je uporaba brezplačna.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Na voljo je zgolj za udobje: morda ne bo vedno dosegljiv, njegova zanesljivost pa ni zagotovljena. Načrtovana je možnost, da namesto tega uporabite lastno shrambo WebDAV.</value>
+    <value>Na voljo je zgolj za udobje: morda ne bo vedno dosegljiv, njegova zanesljivost pa ni zagotovljena. Namesto tega lahko uporabite lastno shrambo WebDAV ali S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Poslano prek posrednika Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Poslano prek vaše shrambe: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Spremeni…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Pošiljajte prek lastne shrambe WebDAV ali S3 namesto prek posrednika Typeleaf. Dokumenti so šifrirani na tem računalniku in shranjeni v izbrani mapi, dokler jih ne prejme vsak telefon; telefoni jih berejo od tam. Nič ne gre prek strežnikov Typeleaf, edine omejitve pa so omejitve vaše shrambe.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Združljivo s S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Končna točka</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Uporabniško ime</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Geslo</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Vedro</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regija (prazno: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID ključa za dostop</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Skrivni ključ za dostop</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Naslovi v slogu poti (MinIO; ne za Aliyun OSS ali Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefoni uporabljajo druge poverilnice (priporočeno: take, ki lahko samo berejo in pišejo v to mapo)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Uporabniško ime ali ID ključa za dostop telefonov</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Geslo ali skrivni ključ telefonov</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Preizkusi povezavo</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Preizkušanje…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Povezano: v mapo je mogoče pisati, jo brati in izpisati njeno vsebino ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Shrani in uporabi</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Prekliči</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Izpolnite naslov, uporabniško ime in geslo (za S3 pa še vedro).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Ta mapa že vsebuje prejeto pošto telefonov drugega računalnika ali aplikacije. Ponovna izbira »Shrani in uporabi« jo prevzame: telefoni, dodani tam, od tistega računalnika ne prejemajo več in jih je treba tukaj dodati znova. Če želite obdržati oboje, za ta računalnik izberite drugo mapo.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Doslej dodane telefone je treba po tej spremembi dodati znova. Za nadaljevanje znova izberite Shrani in uporabi.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Shramba ni sprejela uporabniškega imena in gesla (ali ključa za dostop in skrivnega ključa).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Shramba tem poverilnicam ne dovoli uporabe te mape ali vedra.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Vedra ali mape v shrambi ni mogoče najti.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Shramba ni dosegljiva. Preverite naslov in omrežje ter poskusite znova.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Potrdilo shrambe ni bilo sprejeto (poteklo, samopodpisano ali za drugo ime).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Navaden http je dovoljen samo v lokalnem omrežju. Uporabite naslov https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>To ni spletni naslov (ta se začne s https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Vedro je v drugi regiji: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Mapa v shrambi zdaj vsebuje drug nabiralnik (začet znova iz drugega računalnika ali aplikacije), zato telefoni, dodani tukaj, iz nje ne prejemajo več.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>V telefonu skenirajte to kodo, nato vtipkajte geslo. Koda vsebuje poverilnice vaše shrambe in ključ nabiralnika: po minuti se skrije; ne zajemite posnetka zaslona in je ne delite.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Geslo za kodo QR (vsaj 6 znakov; vtipkate ga v telefonu)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Pokaži kodo QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Geslo mora imeti vsaj 6 znakov.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>V telefonu najprej ročno dodajte svojo shrambo (isti naslov, mapo in poverilnice), nato izberite Vnesi kodo za seznanjanje in vtipkajte spodnjo kodo. Deluje enkrat, 10 minut; to okno pustite odprto, dokler telefon ni dodan.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, dodan {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Odstranitev telefona pomeni le, da se nanj ne čaka več: ohrani poverilnice shrambe in ključ tega nabiralnika. Če mu želite odvzeti dostop, spremenite geslo, ki ga uporablja, nato izberite Začni znova in ponovno dodajte druge telefone.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Začni znova ustvari nov nabiralnik v isti mapi z novim ključem; nato je treba vsak telefon dodati znova.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Uporabi lastno shrambo…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Dodaj telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Namesto tega uporabi kodo QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Koda QR je skrita: prikaže se le za minuto naenkrat.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Pokaži novo kodo QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Koda QR vsebuje poverilnice vaše shrambe, zato je zaklenjena z geslom: izberite ga tukaj in ga po skeniranju vtipkajte v telefon.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>V telefonu še nimate aplikacije? Prenesite Typeleaf Markdown za Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Ta majhna koda le odpre stran za prenos; telefona ne doda.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Preimenuj</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Pridobi novo kodo</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Shramba trenutno zavrača zahteve ({0}), najverjetneje ker jih je bilo preveč: nekatere storitve, na primer Jianguoyun, omejujejo število zahtev na račun. Poskusite znova čez {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Vaše shrambe WebDAV in S3, shranjene enkrat za vse, kar jih uporablja (Pošlji v telefon, nalaganje slik). Gesla in skrivni ključi so shranjeni v tem računalniku, šifrirani za vaš račun Windows. Odstranitev povezave tukaj v shrambi ne izbriše ničesar.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Shramba v oblaku še ni dodana.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Dodaj shrambo v oblaku…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Uredi</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Ime (kot je prikazano tukaj)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Prijavljeni ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Želite odstraniti »{0}«? V shrambi se nič ne izbriše; pošiljanje prek nje (Pošlji v telefon, nalaganje slik) se ustavi, dokler ne izberete druge.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Nazaj na Branje v telefonu</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Shrani</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Kam gredo dokumenti</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleafov posrednik (brezplačno, nič za nastaviti)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Vaša shramba v oblaku</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Shramba v oblaku še ni dodana: dodajte jo v Nastavitve &gt; Shramba v oblaku.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Mapa za nabiralnik telefonov</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Shramba v oblaku</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Na tem naslovu ni mape. Preverite naslov: ali se konča z imenom skupne mape in »/« (na primer https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Veriga potrdil strežnika je nepopolna: pošilja svoje potrdilo brez vmesnega potrdila. Na strežnik namestite celotno verigo (na primer fullchain.pem) in poskusite znova.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Potrdilo strežnika je za drugo ime. Naslov IP se ne ujema s potrdilom, izdanim za ime domene: uporabite ime iz potrdila.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Pokaži večje</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Za zapiranje kliknite kjer koli ali pritisnite Esc</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Ni odgovora od {0} v {1} s. Preverite naslov in vrata; prek VPN lahko ime vodi na drug strežnik; vrata, ki ne govorijo HTTPS (TLS), nikoli ne odgovorijo.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Ustavi</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Ustavljeno: ni preizkušeno.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: vsaka mapa neposredno pod /dav/ postane samostojna sinhronizacijska mapa. To postavite v obstoječo sinhronizacijsko mapo, npr. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Te mape ni v shrambi: {0}. Najprej jo ustvarite tam ali izberite »Ustvari mapo«, da jo ustvarite zdaj (na Jianguoyun mapa neposredno pod /dav/ postane nova sinhronizacijska mapa).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Ustvari mapo</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Nekaj je šlo narobe. Podrobnosti so v dnevniku.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Shramba je imela svojo težavo. Poskusite znova čez nekaj časa.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Shramba je odgovorila na način, ki ga ta aplikacija ne more uporabiti. Preverite, ali je naslov naslov WebDAV ali S3 (ne spletna stran), in poskusite znova.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Povezano. Shranjevanje …</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Povezava deluje ({0} ms). Še ni shranjena: kliknite Shrani, da jo obdržite.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Shranjevanje se ni končalo v {0} sekundah, zato povezava ni shranjena. Znova kliknite Shrani.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Gesla ni bilo mogoče hraniti v tem računalniku, zato povezava ni shranjena. Znova kliknite Shrani.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Povezave ni bilo mogoče zapisati v tem računalniku, zato ni shranjena. Znova kliknite Shrani.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Dodano »{0}«.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Shranjeno »{0}«.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Znova vnesite geslo: bilo je v upravitelju poverilnic sistema Windows, ki se ne odziva. Kliknite Uredi.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Ključi branja v telefonu so še vedno v upravitelju poverilnic sistema Windows, ki se ne odziva. Poskusite pozneje ali po vnovičnem zagonu računalnika. Če ostane tako, kliknite Začni znova in znova dodajte telefone.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Shramba v oblaku za pošiljanje znova potrebuje geslo: v Nastavitve &gt; Shramba v oblaku kliknite Uredi.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Nalaganje …</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Telefon še ni dodan. Dodajte ga in ta dokument mu bo poslan.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Shramba v oblaku za pošiljanje, {0}, je bila odstranjena. Kliknite Spremeni…, da izberete drugo shrambo ali posrednik.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>odstranjena shramba v oblaku</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ta dokument ima s slikami {0} MB; posrednik sprejme do {1} MB na dokument{2}. Uporabite manj ali manjše slike ali pa dokument razdelite.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Posrednik sprejme do {0} dokumentov na dan: poskusite znova jutri.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Prostor za vaše telefone na posredniku je poln: ostaja {0} MB od {1} MB. Telefoni, ki so dokumente prebrali, sprostijo prostor, ko potrdijo prejem; dokumenti potečejo po {2} dneh.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Posrednik: do {0} MB na dokument, hrani se {1} dni.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Posrednik: do {0} MB na dokument, hrani se {1} dni, do {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Pomanjšane slike, da ustrezajo omejitvi posrednika: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, nazadnje viden {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} je odstranil ta računalnik (v telefonu ali z izbrisom podatkov). Od tega računalnika ne prejema več ničesar.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} je odstranjen.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Pošlji v izbrane telefone…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Pošiljanje v telefone</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Pošlji »{0}« v:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Pošlji</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ta posrednik ne more pošiljati v izbrane telefone: dokument gre v vse.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Če želite pošiljati samo v izbrane telefone, najprej posodobite Typeleaf Markdown na različico 0.9.19 ali novejšo v: {0}. Do takrat gre dokument v vse telefone.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Posrednik ni sprejel izbire telefonov, zato ni bilo poslano nič (dokument bi šel v vsak telefon). »Pošlji v telefon« pošlje v vse.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ni več v tem nabiralniku, zato ni bilo poslano nič.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Samo v: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ne v: {0} – ni več v tem nabiralniku.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Manjša koda (zahteva Typeleaf Markdown 0.9.19 ali novejši)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Nalaganje se je prekinilo na pol poti (počasna ali nestabilna povezava). Poskusite znova.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Nalaganje se je prekinilo po {0} od {1} (počasna ali nestabilna povezava). Poskusite znova.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Pošlji v telefon</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Pošlji izbrane ({0}) v telefon…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Preverjanje…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>poslano v trenutni obliki iz urejevalnika (še ni shranjeno)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Datoteke ni več tam.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Datoteke ni mogoče prebrati (morda jo uporablja drug program).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Datoteka je prevelika za pošiljanje ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Dokumenta ni bilo mogoče upodobiti.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Preveliko za en dokument.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Presežena današnja omejitev števila dokumentov na posredniku. Poskusite znova jutri.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Na posredniku ni dovolj prostora.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Mogoče poslati: {0} od {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>nad današnjo omejitvijo: {0} (dnevna omejitev: {1})</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>nad prostim prostorom na posredniku: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>nad omejitvijo velikosti dokumenta: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>ni mogoče prebrati ali upodobiti: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Posrednika ni bilo mogoče vprašati, koliko je že porabljeno.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Število spuščenih dokumentov: {0}. Naenkrat jih lahko pošljete največ {1}: spustite jih v manjših skupinah. Nič ni bilo poslano.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Ni česa poslati: nobena od teh datotek ni datoteka Markdown ali besedilna datoteka.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Izpuščene druge datoteke (niso Markdown ali besedilo): {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Pregledani so bili samo prvi spuščeni elementi (največ {0}).</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Pošlji ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Telefon še ni dodan. Najprej ga dodajte v »Branje v telefonu…«.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Prejemnik: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Pošlji v:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Pošiljanje {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Čakanje na posrednika…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Ustavljanje…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Ustavi pošiljanje</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>ni poslano (ustavljeno)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>ni poslano</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>ni poslano (povezave ni mogoče vzpostaviti; preverite omrežje in poskusite znova)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>ni poslano (posrednik je zaseden; poskusite znova čez nekaj časa)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Število dokumentov, poslanih v telefon: {0}. V telefonu povlecite navzdol, da jih prejmete.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>V telefon poslano: {0} od {1} dokumentov.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Znova pošlji neposlane ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Dokumenti, ki še niso bili poslani v telefon ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Nadaljuj pošiljanje</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Ustavi pošiljanje in zapri</value>
   </data>
 </root>

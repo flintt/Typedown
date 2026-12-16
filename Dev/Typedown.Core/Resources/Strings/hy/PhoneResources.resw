@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Փակել</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Նոր կոդ</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Լավ</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Հեռախոսում բացեք ընթերցիչը և սկանավորեք այս կոդը։ Այն գործում է մեկ անգամ, 10 րոպե, և մեկ րոպե անց թաքնվում է․ մի՛ արեք դրա սքրինշոթը և մի՛ կիսվեք այն։</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Կոդը թաքցված է։ Ընտրեք «Նոր կոդ»՝ նորից կոդ ցուցադրելու համար։</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Հեռախոսներ դեռ չկան։</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Այս համակարգչի գրանցումը միջնորդ սերվերում այլևս վավեր չէ։ Սկսեք նորից «Ընթերցում հեռախոսով» պատուհանում։</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Միջնորդ սերվերը պատասխանեց՝ {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Միջնորդ սերվերը հասանելի չէ։ Ստուգեք ցանցը և նորից փորձեք։</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Չի երևացել {0} օր․ հնարավոր է՝ վերակայվել կամ ապատեղադրվել է։ Հեռացրեք այն, եթե այլևս չի օգտագործվում։</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Հեռախոսի հավելվածը դեռ չունե՞ք։ Սկանավորեք այս կոդը հեռախոսով կամ բացեք ստորև նշված էջը՝ Android-ի համար Typeleaf Markdown-ը ստանալու համար։</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Միջնորդ սերվերում տեխնիկական աշխատանքներ են ընթանում։ Խնդրում ենք փորձել ավելի ուշ։</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Միջնորդ սերվերը սպասարկում է Typeleaf-ը՝ այս հավելվածի տարբերակը, որը հրապարակված է Microsoft Store-ում, և ստորև նշված սահմաններում այն անվճար է։</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Այն առաջարկվում է միայն հարմարության համար՝ կարող է միշտ հասանելի չլինել, և դրա հուսալիությունը երաշխավորված չէ։ Նախատեսվում է դրա փոխարեն ձեր սեփական WebDAV պահոցն օգտագործելու հնարավորություն։</value>
+    <value>Այն առաջարկվում է միայն հարմարության համար՝ կարող է միշտ հասանելի չլինել, և դրա հուսալիությունը երաշխավորված չէ։ Դրա փոխարեն կարող եք օգտագործել ձեր սեփական WebDAV կամ S3 պահոցը։</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Ուղարկվել է Typeleaf-ի միջնորդ սերվերի միջոցով։</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Ուղարկվել է ձեր պահոցի միջոցով՝ {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Փոխել…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Ուղարկեք ձեր սեփական WebDAV կամ S3 պահոցի միջոցով՝ Typeleaf-ի միջնորդ սերվերի փոխարեն։ Փաստաթղթերը գաղտնագրվում են այս համակարգչում և պահվում ձեր ընտրած թղթապանակում, մինչև բոլոր հեռախոսները ստանան դրանք․ հեռախոսները դրանք կարդում են այնտեղից։ Ոչինչ չի անցնում Typeleaf-ի սերվերներով, և սահմանափակումները միայն ձեր պահոցինն են։</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-համատեղելի (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Հասցե</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Վերջնակետ</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Օգտանուն</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Գաղտնաբառ</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Բաքեթ</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Տարածաշրջան (դատարկ՝ us-east-1; Cloudflare R2՝ auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Մուտքի բանալու ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Գաղտնի մուտքի բանալի</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Ուղու ոճի հասցեներ (MinIO; ոչ Aliyun OSS-ի կամ Tencent COS-ի համար)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Հեռախոսներն օգտագործում են այլ մուտքի տվյալներ (խորհուրդ է տրվում՝ այնպիսիք, որոնք կարող են միայն կարդալ և գրել այս թղթապանակում)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Հեռախոսների օգտանունը կամ մուտքի բանալու ID-ն</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Հեռախոսների գաղտնաբառը կամ գաղտնի բանալին</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Ստուգել կապը</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Ստուգվում է…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Միացված է․ թղթապանակում կարելի է գրել, կարդալ և ցուցակագրել ({0} մվ)։</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Պահպանել և օգտագործել</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Չեղարկել</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Լրացրեք հասցեն, օգտանունը և գաղտնաբառը (իսկ S3-ի համար՝ նաև բաքեթը)։</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Այս թղթապանակում արդեն կա մեկ այլ համակարգչի կամ հավելվածի հեռախոսների մուտքի արկղը։ Կրկին «Պահել և օգտագործել» ընտրելը կվերցնի այն․ այնտեղ ավելացված հեռախոսներն այլևս չեն ստանա այդ համակարգչից և պետք է կրկին ավելացվեն այստեղ։ Երկուսն էլ պահելու համար ընտրեք այլ թղթապանակ այս համակարգչի համար։</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Այս փոփոխությունից հետո մինչ այժմ ավելացված հեռախոսները պետք է նորից ավելացվեն։ Շարունակելու համար նորից ընտրեք «Պահպանել և օգտագործել»։</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Պահոցը չընդունեց օգտանունը և գաղտնաբառը (կամ մուտքի բանալին և գաղտնի բանալին)։</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Պահոցը թույլ չի տալիս այս մուտքի տվյալներով օգտագործել այս թղթապանակը կամ բաքեթը։</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Բաքեթը կամ թղթապանակը չգտնվեց պահոցում։</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Պահոցը հասանելի չէ։ Ստուգեք հասցեն և ցանցը, ապա նորից փորձեք։</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Պահոցի վկայագիրը չընդունվեց (ժամկետանց է, ինքնաստորագրված է կամ այլ անվան համար է)։</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Պարզ http-ն թույլատրված է միայն տեղային ցանցում։ Օգտագործեք https հասցե։</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Սա վեբ հասցե չէ (այն սկսվում է https://-ով)։</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Բաքեթն այլ տարածաշրջանում է՝ {0}։</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Պահոցի թղթապանակում այժմ այլ փոստարկղ է (նորից սկսված այլ համակարգչից կամ հավելվածից), ուստի այստեղ ավելացված հեռախոսներն այլևս դրանից չեն ստանում։</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Հեռախոսում սկանավորեք այս կոդը, ապա մուտքագրեք գաղտնափրազը։ Կոդը պարունակում է ձեր պահոցի մուտքի տվյալները և փոստարկղի բանալին․ այն թաքնվում է մեկ րոպե անց․ մի՛ արեք դրա սքրինշոթ և մի՛ կիսվեք դրանով։</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR կոդի գաղտնափրազ (առնվազն 6 նիշ․ այն մուտքագրում եք հեռախոսում)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Ցույց տալ QR կոդը</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Գաղտնափրազը պետք է ունենա առնվազն 6 նիշ։</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Հեռախոսում նախ ձեռքով ավելացրեք ձեր պահոցը (նույն հասցեն, թղթապանակը և մուտքի տվյալները), ապա ընտրեք «Մուտքագրել զուգակցման կոդը» և մուտքագրեք ստորև նշված կոդը։ Այն գործում է մեկ անգամ, 10 րոպե․ այս պատուհանը բաց պահեք, մինչև հեռախոսն ավելացվի։</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ավելացվել է {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Հեռախոսը հեռացնելիս պարզապես դադարում ենք սպասել դրան․ այն պահպանում է պահոցի մուտքի տվյալները և այս փոստարկղի բանալին։ Այն ամբողջովին անջատելու համար փոխեք նրա օգտագործած գաղտնաբառը, ապա ընտրեք «Սկսել նորից» և նորից ավելացրեք մյուս հեռախոսները։</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«Սկսել նորից»-ը նույն թղթապանակում նոր փոստարկղ է ստեղծում՝ նոր բանալիով․ դրանից հետո բոլոր հեռախոսները պետք է նորից ավելացվեն։</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Օգտագործել իմ սեփական պահոցը…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Ավելացնել հեռախոս</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Փոխարենը օգտագործել QR կոդը</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR կոդը թաքցված է․ այն ցուցադրվում է միայն մեկ րոպե։</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Ցույց տալ նոր QR կոդ</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR կոդը պարունակում է ձեր պահոցի մուտքի տվյալները, ուստի կողպվում է գաղտնափրազով․ ընտրեք այն այստեղ և սկանավորելուց հետո մուտքագրեք հեռախոսում։</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Հեռախոսում դեռ հավելված չկա՞։ Ստացեք Typeleaf Markdown-ը Android-ի համար․</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Այս փոքր կոդը միայն բացում է ներբեռնման էջը, հեռախոսը չի ավելացնում։</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Վերանվանել</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Ստանալ նոր կոդ</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Պահոցը հիմա մերժում է հարցումները ({0}), ամենայն հավանականությամբ՝ չափազանց շատ լինելու պատճառով․ որոշ ծառայություններ, օրինակ՝ Jianguoyun-ը, սահմանափակում են հաշվի հարցումների քանակը։ Փորձեք կրկին {1} րոպեից։</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Ձեր WebDAV և S3 պահոցները՝ պահված մեկ անգամ այն ամենի համար, ինչ օգտագործում է դրանք (Ուղարկել հեռախոսին, պատկերների վերբեռնում)։ Գաղտնաբառերն ու գաղտնի բանալիները պահվում են այս համակարգչում՝ գաղտնագրված ձեր Windows հաշվի համար։ Կապն այստեղ հեռացնելը պահոցում ոչինչ չի ջնջում։</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Ամպային պահոց դեռ չի ավելացվել։</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Ավելացնել ամպային պահոց…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Խմբագրել</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Անուն (ինչպես ցուցադրվում է այստեղ)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Մուտք է գործված ({0} մվ)։</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Հեռացնե՞լ «{0}»-ը։ Պահոցում ոչինչ չի ջնջվում, դրանով ուղարկելը (Ուղարկել հեռախոսին, պատկերների վերբեռնում) կդադարի, մինչև այլ բան ընտրեք։</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Վերադառնալ Հեռախոսով կարդալուն</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Պահել</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Ուր են գնում փաստաթղթերը</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf-ի ռելեն (անվճար, կարգավորում պետք չէ)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Ձեր ամպային պահոցը</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Ամպային պահոց դեռ չի ավելացվել. ավելացրեք Կարգավորումներ &gt; Ամպային պահոց բաժնում։</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Հեռախոսների մուտքի արկղի թղթապանակ</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Ամպային պահոց</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Այս հասցեում թղթապանակ չի գտնվել։ Ստուգեք հասցեն. արդյո՞ք այն ավարտվում է ընդհանուր թղթապանակի անունով և «/»-ով (օր.՝ https://nas:5006/share/)։</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Սերվերի վկայականների շղթան թերի է. այն ուղարկում է իր վկայականն առանց միջանկյալի։ Սերվերում տեղադրեք ամբողջական շղթան (օր.՝ fullchain.pem) և նորից փորձեք։</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Սերվերի վկայականը այլ անվան համար է։ IP հասցեն չի համապատասխանում տիրույթի անվան համար տրված վկայականին. օգտագործեք վկայականի անունը։</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Ցույց տալ ավելի մեծ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Փակելու համար սեղմեք ցանկացած տեղ կամ Esc</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0}-ից պատասխան չկա {1} վ-ում։ Ստուգեք հասցեն և պորտը․ VPN-ով անունը կարող է տանել այլ սերվեր․ HTTPS (TLS) չխոսող պորտը երբեք չի պատասխանում։</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Կանգնեցնել</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Կանգնեցված է․ չի ստուգվել։</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun․ /dav/-ի անմիջապես տակ գտնվող յուրաքանչյուր թղթապանակ դառնում է առանձին համաժամեցման թղթապանակ։ Տեղադրեք սա գոյություն ունեցող համաժամեցման թղթապանակի մեջ, օրինակ՝ 我的坚果云/ (My Nutstore)։</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Այս թղթապանակը պահոցում չկա․ {0}։ Նախ ստեղծեք այն այնտեղ կամ ընտրեք «Ստեղծել թղթապանակ»՝ հիմա ստեղծելու համար (Jianguoyun-ում /dav/-ի անմիջապես տակ թղթապանակը դառնում է նոր համաժամեցման թղթապանակ)։</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Ստեղծել թղթապանակ</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Ինչ-որ բան սխալ գնաց։ Մանրամասները մատյանում են։</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Պահոցն ինքը խնդիր ունեցավ։ Փորձեք կրկին մի փոքր ուշ։</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Պահոցը պատասխանեց այնպես, որ այս հավելվածը չի կարող օգտագործել։ Ստուգեք, որ հասցեն WebDAV-ի կամ S3-ի հասցեն է (ոչ վեբ էջ), և կրկին փորձեք։</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Միացված է։ Պահվում է…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Կապն աշխատում է ({0} մվ)։ Այն դեռ պահված չէ․ սեղմեք «Պահել»՝ պահելու համար։</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Պահելը {0} վայրկյանում չավարտվեց, ուստի կապը պահված չէ։ Կրկին սեղմեք «Պահել»։</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Գաղտնաբառը չհաջողվեց պահել այս համակարգչում, ուստի կապը պահված չէ։ Կրկին սեղմեք «Պահել»։</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Կապը չհաջողվեց գրել այս համակարգչում, ուստի այն պահված չէ։ Կրկին սեղմեք «Պահել»։</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>«{0}»-ն ավելացվեց։</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>«{0}»-ն պահվեց։</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Կրկին մուտքագրեք գաղտնաբառը․ այն պահվում էր Windows-ի հավատարմագրերի կառավարիչում, որը չի պատասխանում։ Սեղմեք «Խմբագրել»։</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Հեռախոսով ընթերցման բանալիները դեռ Windows-ի հավատարմագրերի կառավարիչում են, որը չի պատասխանում։ Փորձեք ավելի ուշ կամ համակարգիչը վերագործարկելուց հետո։ Եթե այդպես մնա, սեղմեք «Սկսել նորից» և կրկին ավելացրեք հեռախոսները։</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Ուղարկելու ամպային պահոցին կրկին գաղտնաբառ է պետք․ «Պարամետրեր» &gt; «Ամպային պահոց»-ում սեղմեք «Խմբագրել»։</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Բեռնվում է…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Հեռախոս դեռ ավելացված չէ։ Ավելացրեք մեկը, և այս փաստաթուղթը կուղարկվի դրան։</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Ուղարկելու ամպային պահոցը՝ {0}, հեռացվել է։ Սեղմեք «Փոխել…»՝ այլ պահոց կամ ռելեն ընտրելու համար։</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>հեռացված ամպային պահոց</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Այս փաստաթուղթը պատկերներով {0} ՄԲ է, իսկ միջնորդ սերվերն ընդունում է մինչև {1} ՄԲ մեկ փաստաթղթի համար{2}։ Օգտագործեք ավելի քիչ կամ ավելի փոքր պատկերներ, կամ բաժանեք փաստաթուղթը։</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Միջնորդ սերվերն օրական ընդունում է մինչև {0} փաստաթուղթ․ փորձեք կրկին վաղը։</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Միջնորդ սերվերում ձեր հեռախոսների տարածքը լցված է․ {1} ՄԲ-ից մնացել է {0} ՄԲ։ Փաստաթղթերը կարդացած հեռախոսներն ազատում են տեղը, երբ հաստատում են ստացումը, իսկ փաստաթղթերի ժամկետը լրանում է {2} օր հետո։</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Միջնորդ սերվեր՝ մինչև {0} ՄԲ մեկ փաստաթղթի համար, պահվում է {1} օր։</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Միջնորդ սերվեր՝ մինչև {0} ՄԲ մեկ փաստաթղթի համար, պահվում է {1} օր, մինչև {2}։</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Միջնորդ սերվերի սահմանաչափին համապատասխանելու համար փոքրացվել է {0} պատկեր։</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Հեռախոս</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, վերջին անգամ՝ {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0}-ը հեռացրել է այս համակարգիչը (հեռախոսում կամ տվյալները մաքրելով)։ Այն այլևս չի ստանում այս համակարգչից։</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0}-ը հեռացված է։</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Ուղարկել ընտրված հեռախոսներին…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Ուղարկել հեռախոսներին</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Ուղարկել «{0}»-ը՝</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Ուղարկել</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Այս միջնորդ սերվերը չի կարող ուղարկել ընտրված հեռախոսներին․ փաստաթուղթը գնում է բոլորին։</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Միայն ընտրված հեռախոսներին ուղարկելու համար նախ թարմացրեք Typeleaf Markdown-ը 0.9.19 կամ ավելի նոր տարբերակի՝ {0}։ Մինչ այդ փաստաթուղթը գնում է բոլոր հեռախոսներին։</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Միջնորդ սերվերը չընդունեց հեռախոսների ընտրությունը, ուստի ոչինչ չուղարկվեց (այն կգնար բոլոր հեռախոսներին)։ «Ուղարկել հեռախոսին»-ը ուղարկում է բոլորին։</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0}-ն այլևս այս փոստարկղում չէ, ուստի ոչինչ չուղարկվեց։</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Միայն՝ {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ոչ՝ {0}․ այլևս այս փոստարկղում չէ։</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Ավելի փոքր կոդ (պահանջում է Typeleaf Markdown 0.9.19 կամ ավելի նոր)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Վերբեռնումը կիսատ ընդհատվեց (դանդաղ կամ անկայուն կապ)։ Կրկին փորձեք։</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Վերբեռնումը ընդհատվեց {1}-ից {0} ուղարկելուց հետո (դանդաղ կամ անկայուն կապ)։ Կրկին փորձեք։</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Ուղարկել հեռախոսին</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Ուղարկել {0} փաստաթուղթ հեռախոսին…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Ստուգվում է…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} ԿԲ</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>կուղարկվի այնպես, ինչպես հիմա է խմբագրիչում (դեռ պահված չէ)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}․ {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}։</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Ֆայլն այլևս այնտեղ չէ։</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Ֆայլը հնարավոր չէ կարդալ (հնարավոր է՝ այն օգտագործում է մեկ այլ ծրագիր)։</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Ֆայլը չափազանց մեծ է ուղարկելու համար ({0} ՄԲ)։</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Փաստաթուղթը հնարավոր չեղավ ցուցադրել։</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Չափազանց մեծ է մեկ փաստաթղթի համար։</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Գերազանցվել է միջնորդ սերվերի այսօրվա փաստաթղթերի քանակը։ Փորձեք կրկին վաղը։</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Միջնորդ սերվերում բավարար տեղ չի մնացել։</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{1}-ից {0}-ը կարելի է ուղարկել</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0}-ը գերազանցում է այսօրվա սահմանաչափը (օրական {1} փաստաթուղթ)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0}-ը չի տեղավորվում միջնորդ սերվերում մնացած տեղում</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0}-ը գերազանցում է մեկ փաստաթղթի չափի սահմանաչափը</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0}-ը հնարավոր չէ կարդալ կամ ցուցադրել</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Չհաջողվեց միջնորդ սերվերից պարզել, թե որքան է օգտագործվել մինչ այժմ։</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Քաշվել է {0} փաստաթուղթ։ Մեկ անգամում կարելի է ուղարկել առավելագույնը {1}․ քաշեք դրանք ավելի փոքր խմբերով։ Ոչինչ չի ուղարկվել։</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Ուղարկելու բան չկա․ դրանցից ոչ մեկը Markdown կամ տեքստային ֆայլ չէ։</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Եվս {0} ֆայլ Markdown կամ տեքստ չէ և բաց է թողնվել։</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Դիտարկվել են քաշված տարրերից միայն առաջին {0}-ը։</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Ուղարկել ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Հեռախոս դեռ ավելացված չէ։ Նախ ավելացրեք այն «Ընթերցում հեռախոսով…» բաժնում։</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Ստացող՝ {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Ում ուղարկել՝</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Ուղարկվում է {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Սպասում միջնորդ սերվերին…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Դադարեցվում է…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Դադարեցնել ուղարկումը</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>չի ուղարկվել (դադարեցվել է)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>չի ուղարկվել</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>չի ուղարկվել (հնարավոր չէ միանալ․ ստուգեք ցանցը և նորից փորձեք)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>չի ուղարկվել (միջնորդ սերվերը զբաղված է․ փորձեք մի փոքր ուշ)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Հեռախոսին ուղարկվել է {0} փաստաթուղթ։ Հեռախոսում քաշեք ներքև՝ դրանք ստանալու համար։</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Հեռախոսին ուղարկվել է {1}-ից {0} փաստաթուղթ։</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Կրկին ուղարկել չուղարկված {0}-ը</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>{0} փաստաթուղթ դեռ չի ուղարկվել հեռախոսին՝</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Շարունակել ուղարկումը</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Դադարեցնել ուղարկումը և փակել</value>
   </data>
 </root>

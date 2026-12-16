@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>একটি WYSIWYG মার্কডাউন সম্পাদক</value>
+    <value>একটি WYSIWYG Markdown সম্পাদক</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>স্বয়ংক্রিয়সম্পূর্ণ ম্যাচিং মার্কডাউন ট্যাগ</value>
+    <value>মিলে যাওয়া Markdown ট্যাগ স্বয়ংক্রিয়ভাবে সম্পূর্ণ করুন</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>স্বয়ংক্রিয়ভাবে সম্পূর্ণ মার্কডাউন ট্যাগ</value>
+    <value>Markdown ট্যাগ স্বয়ংক্রিয়ভাবে সম্পূর্ণ করুন</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -330,7 +330,7 @@
     <comment>导出/HTML</comment>
   </data>
   <data name="Export.Types.Image" xml:space="preserve">
-    <value>প্রতিচ্ছবি</value>
+    <value>ছবি</value>
     <comment>导出/Image</comment>
   </data>
   <data name="Export.Types.PDF" xml:space="preserve">
@@ -450,7 +450,7 @@
     <comment>图片/上传图片</comment>
   </data>
   <data name="Image.Title" xml:space="preserve">
-    <value>প্রতিচ্ছবি</value>
+    <value>ছবি</value>
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>অদৃশ্য</value>
+    <value>গাঢ়</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -658,7 +658,7 @@
     <comment>视图/显示状态栏</comment>
   </data>
   <data name="View.Title" xml:space="preserve">
-    <value>উপস্থিতি</value>
+    <value>চেহারা</value>
     <comment>视图/外观</comment>
   </data>
   <data name="View.Topmost.Description" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>একটি রিলে সার্ভারের মাধ্যমে ফোনে নথি পড়ুন: ফাইল &gt; এক্সপোর্ট &gt; ফোনে পাঠান, ট্যাব ও ফাইল মেনু এবং স্ট্যাটাস বার। বন্ধ: সবকিছু লুকানো থাকে এবং রিলে সার্ভারে কিছুই পাঠানো হয় না।</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ক্লাউড স্টোরেজ</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>এই আপলোডের নিজস্ব সেটিংস (নিচে)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>এখনও কোনো WebDAV স্টোরেজ সেভ করা নেই: "ক্লাউড স্টোরেজ যোগ করুন…" দিয়ে একটি যোগ করুন।</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>এই আপলোড যে ক্লাউড স্টোরেজ ব্যবহার করে তা আর সেভ করা নেই: এর সেটিংসে অন্য একটি বেছে নিন।</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>ছবি আপলোডে ফিরে যান</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>"{0}"-এ আপলোড ব্যর্থ হয়েছে: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>ছবির জন্য ফোল্ডার</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>আবশ্যক: এডিটর ও আপনার পাঠকেরা আপনার WebDAV পাসওয়ার্ড ছাড়াই ছবি খোলে, তাই WebDAV ঠিকানার লিঙ্ক দেখা যাবে না। এমন একটি ঠিকানা দিন যেখানে একই ফাইল সাইন ইন ছাড়াই পড়া যায় (ওয়েব সার্ভার বা পাবলিক শেয়ার); লিঙ্কটি হবে এই ঠিকানা, তারপর ফোল্ডার ও ফাইলের নাম।</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV-এ আপলোডের জন্য সেভ করা WebDAV স্টোরেজ ও একটি পাবলিক URL দরকার।</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket পূরণ করুন: যে bucket-এ ছবিগুলো যাবে।</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

@@ -218,7 +218,7 @@
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
-    <value>Setarea tastei de comenzi rapide</value>
+    <value>Setează comanda rapidă</value>
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Închis fără salvare; modificările nesalvate au fost renunțate.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} a fost restaurat dintr-o salvare care nu s-a terminat.</value>
   </data>
 </root>

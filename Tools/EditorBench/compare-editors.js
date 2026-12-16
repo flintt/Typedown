@@ -1,7 +1,7 @@
 // Types the same document into two editor builds and reports what each costs, so "it feels faster" can be
 // checked rather than argued about.
 //
-//   node compare-editors.js [pathToOtherBundle]
+//   node compare-editors.js <pathToOtherBundle>
 //
 // Ours is driven through the WebView2 stub the other checks here use. The other build (the WinUI 3 fork's
 // CodeMirror editor) falls back to its own fake host in a plain browser, so it is driven through that.
@@ -10,7 +10,8 @@
 const puppeteer = require('puppeteer-core'); const http = require('http'); const fs = require('fs'); const path = require('path');
 
 const ours = path.resolve(process.env.STATICS || '../../Dev/Typedown/Resources/Statics');
-const theirs = path.resolve(process.argv[2] || '/root/repos/typedown-awarson/Dev/Typedown.WinUI/Resources/Statics');
+if (!process.argv[2]) { console.error('usage: node compare-editors.js <the other build\'s Resources/Statics folder>'); process.exit(2); }
+const theirs = path.resolve(process.argv[2]);
 
 // One document, used by both: headings, paragraphs, lists, code, tables — about 80k characters.
 const markdown = Array.from({ length: 120 }, (_, i) => [

@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>מנהג</value>
+    <value>מותאם אישית</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>חשוך</value>
+    <value>כהה</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>אור</value>
+    <value>בהיר</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>קריאת מסמכים בטלפון דרך שרת ממסר: קובץ &gt; ייצא &gt; שליחה לטלפון, תפריטי הכרטיסייה והקובץ ושורת המצב. כבוי: הכול מוסתר ושום דבר לא נשלח לשרת הממסר.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>אחסון בענן</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>ההגדרות של ההעלאה הזו עצמה (למטה)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>עדיין לא נשמר אחסון WebDAV: הוסיפו אחד דרך "הוספת אחסון בענן…".</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>האחסון בענן שההעלאה הזו משתמשת בו כבר לא שמור: בחרו אחר בהגדרות שלה.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>חזרה להעלאת תמונות</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>ההעלאה אל "{0}" נכשלה: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>תיקייה לתמונות</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>חובה: העורך והקוראים שלכם פותחים תמונות בלי סיסמת ה-WebDAV שלכם, ולכן קישור לכתובת ה-WebDAV לא יוצג. הזינו כתובת שבה אותם קבצים נקראים בלי התחברות (שרת אינטרנט או שיתוף ציבורי); הקישור הוא הכתובת הזו, ואחריה התיקייה ושם הקובץ.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>העלאה ל-WebDAV דורשת אחסון WebDAV שמור ו-URL ציבורי.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>מלאו את Bucket: ה-Bucket שאליו נכנסות התמונות.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

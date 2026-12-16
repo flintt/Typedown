@@ -38,8 +38,8 @@ namespace Typedown.Core.Services
 
         private static HttpClient CreateClient(CookieContainer cookies)
         {
-            var handler = new HttpClientHandler { AllowAutoRedirect = false, UseCookies = true, CookieContainer = cookies };
-            var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(30) };
+            // The app's one HTTP configuration (connect 10 s, kept-alive connections not trusted long), its own cookies.
+            var client = Typedown.Storage.StorageHttp.Create(TimeSpan.FromSeconds(30), null, h => { h.AllowAutoRedirect = false; h.UseCookies = true; h.CookieContainer = cookies; });
             client.DefaultRequestHeaders.UserAgent.ParseAdd(Typedown.Automation.Brand.Name);
             return client;
         }

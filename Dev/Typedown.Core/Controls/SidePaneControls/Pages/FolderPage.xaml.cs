@@ -83,7 +83,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 .StartWith(ui.FolderRevealActiveFile)
                 .Subscribe(_ =>
                 {
-                    if (ui.TakeFolderRevealActiveFile()) RevealCurrentFile();
+                    if (ui.TakeFolderRevealActiveFile()) RevealCurrentFile(keepRoot: true);
                 }));
         }
 
@@ -132,23 +132,42 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         private void OnRevealCurrentFileClick(object sender, RoutedEventArgs e) => RevealCurrentFile();
 
-        // The tree moved to the current file's folder, and the file found in it (the button, and a tab's Show in Side Bar).
-        private async void RevealCurrentFile()
+        // The tree moved to the current file's folder, and the file found in it: brought into view, selected and given
+        // the keyboard (the button). A tab's Show in Side Bar keeps the root when the file is under it, as a reader
+        // asking where the file is in the folder they work in expects (the user's list, 53, 2026-12-03: it did not
+        // scroll to the file or highlight it).
+        private async void RevealCurrentFile(bool keepRoot = false)
         {
-            if (string.IsNullOrEmpty(FileViewModel?.FilePath)) return;
-            var folder = Path.GetDirectoryName(FileViewModel.FilePath);
-            // A folder that was opened wins over the sticky root, so the button moves it as "Set as root" would;
-            // only setting the sticky root left the tree where it was.
-            if (FileViewModel.WorkFolderIsExplicit)
+            try
             {
-                if (!await SetRootAsync(folder)) return;
+                var path = FileViewModel?.FilePath;
+                if (string.IsNullOrEmpty(path)) return;
+                var root = WorkFolderExplorerItem?.FullPath;
+                if (!keepRoot || string.IsNullOrEmpty(root) || !IsInsideFolder(path, root))
+                {
+                    var folder = Path.GetDirectoryName(path);
+                    // A folder that was opened wins over the sticky root, so the button moves it as "Set as root" would;
+                    // only setting the sticky root left the tree where it was.
+                    if (FileViewModel.WorkFolderIsExplicit)
+                    {
+                        if (!await SetRootAsync(folder)) return;
+                    }
+                    else
+                    {
+                        stickyRoot = folder;
+                        UpdateWorkFolder();
+                    }
+                }
+                var item = await RevealPath(path);
+                Log.Debug($"FolderPage.RevealCurrentFile: '{path}' {(item == null ? "not under the root" : "shown")}");
+                if (item == null) return;
+                UpdateSelectedItem(WorkFolderExplorerItem);
+                await ShowRow(item, "RevealCurrentFile");
             }
-            else
+            catch (Exception ex)
             {
-                stickyRoot = folder;
-                UpdateWorkFolder();
+                Log.Debug($"FolderPage.RevealCurrentFile: {ex.Message}");
             }
-            RevealActiveFile();
         }
 
         // ---- the root: up, the folders above, favourite and recent folders, Open folder ----
@@ -433,33 +452,99 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 Log.Debug($"FolderPage.RevealFolder: '{path}' {(item == null ? "not under the root" : "shown")}");
                 if (item == null) return;
                 item.IsExpanded = true;
-                // Selected through its row, once the tree has made it: a row the tree makes takes the tree's own
-                // selection, and the two-way binding then wrote false back to an item selected before (FQ01, w10:
-                // the folder shown open, not selected, the keyboard elsewhere). Files are put right as their rows
-                // load (OnTreeViewItemLoaded); a folder is not, so this waits for its row and checks it held.
-                muxc.TreeViewItem row = null;
-                var focused = false;
-                for (var attempt = 0; attempt < 60; attempt++)
-                {
-                    if (row == null && TreeView.ContainerFromItem(item) is muxc.TreeViewItem made)
-                    {
-                        row = made;
-                        row.StartBringIntoView();
-                    }
-                    if (row != null)
-                    {
-                        if (!row.IsSelected) row.IsSelected = true;
-                        focused = FocusManager.GetFocusedElement(XamlRoot) == row || row.Focus(FocusState.Programmatic) && FocusManager.GetFocusedElement(XamlRoot) == row;
-                        if (row.IsSelected && item.IsSelected && focused) break;
-                    }
-                    await System.Threading.Tasks.Task.Delay(50);
-                }
-                Log.Debug($"FolderPage.RevealFolder: row {(row == null ? "never made" : "made")}, selected {row?.IsSelected == true && item.IsSelected}, focused {focused}");
+                await ShowRow(item, "RevealFolder");
             }
             catch (Exception ex)
             {
                 Log.Debug($"FolderPage.RevealFolder: {ex.Message}");
             }
+        }
+
+        /// <summary>
+        /// An item the tree has (its folders opened) brought into view, selected and given the keyboard. Selected through
+        /// its row, once the tree has made it: a row the tree makes takes the tree's own selection, and the two-way
+        /// binding then wrote false back to an item selected before (FQ01, a test PC: the folder shown open, not selected, the
+        /// keyboard elsewhere). Files are put right as their rows load (OnTreeViewItemLoaded); a folder is not, so this
+        /// waits for its row and checks it held.
+        /// </summary>
+        private async System.Threading.Tasks.Task ShowRow(ExplorerItem item, string caller)
+        {
+            var row = await MakeRow(item);
+            var focused = false;
+            for (var attempt = 0; attempt < 60; attempt++)
+            {
+                if (row == null && TreeView.ContainerFromItem(item) is muxc.TreeViewItem made) row = made;
+                if (row != null)
+                {
+                    if (attempt == 0 || !row.IsSelected) row.StartBringIntoView();
+                    if (!row.IsSelected) row.IsSelected = true;
+                    focused = FocusManager.GetFocusedElement(XamlRoot) == row || row.Focus(FocusState.Programmatic) && FocusManager.GetFocusedElement(XamlRoot) == row;
+                    if (row.IsSelected && item.IsSelected && focused) break;
+                }
+                await System.Threading.Tasks.Task.Delay(50);
+            }
+            Log.Debug($"FolderPage.{caller}: row {(row == null ? "never made" : "made")}, selected {row?.IsSelected == true && item.IsSelected}, focused {focused}");
+        }
+
+        /// <summary>
+        /// The item's row, made by scrolling the tree to it. The tree is a list underneath that makes rows only near what
+        /// is shown, so a file far below the view had no row to bring into view or select (the user's list, 53,
+        /// 2026-12-03); and a folder's own nodes are made only once its row was. So the list is scrolled to each folder
+        /// on the way down, opened, then to the item.
+        /// </summary>
+        private async System.Threading.Tasks.Task<muxc.TreeViewItem> MakeRow(ExplorerItem item)
+        {
+            var chain = new List<ExplorerItem>();
+            if (!PathTo(WorkFolderExplorerItem, item, chain)) return null;
+            var scroller = FindList(TreeView);
+            var nodes = TreeView.RootNodes;
+            muxc.TreeViewItem row = null;
+            foreach (var step in chain)
+            {
+                muxc.TreeViewNode node = null;
+                for (var attempt = 0; attempt < 40 && (node = nodes.FirstOrDefault(n => ReferenceEquals(n.Content, step))) == null; attempt++)
+                    await System.Threading.Tasks.Task.Delay(50);
+                if (node == null) return null;
+                row = null;
+                for (var attempt = 0; attempt < 40; attempt++)
+                {
+                    if ((row = TreeView.ContainerFromNode(node) as muxc.TreeViewItem) != null) break;
+                    // Guarded: the list may not hold the node yet (its folder just opened).
+                    try { scroller?.ScrollIntoView(node); }
+                    catch (ArgumentException) { }
+                    await System.Threading.Tasks.Task.Delay(50);
+                }
+                if (step != item) node.IsExpanded = true;
+                nodes = node.Children;
+            }
+            return row;
+        }
+
+        // The items from below the root down to the item.
+        private static bool PathTo(ExplorerItem from, ExplorerItem item, List<ExplorerItem> chain)
+        {
+            foreach (var child in from?.Children ?? Enumerable.Empty<ExplorerItem>())
+            {
+                chain.Add(child);
+                if (child == item || PathTo(child, item, chain)) return true;
+                chain.RemoveAt(chain.Count - 1);
+            }
+            return false;
+        }
+
+        private ListView treeList;
+
+        // The TreeView shows its flattened nodes in a ListView of its own; that is what can scroll a row into view (as TocPage).
+        private ListView FindList(DependencyObject root)
+        {
+            if (treeList != null) return treeList;
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                if (child is ListView found) return treeList = found;
+                if (FindList(child) is ListView deeper) return deeper;
+            }
+            return null;
         }
 
         /// <summary>The folders from the root down to <paramref name="path"/> opened; its item, or null when it is not under the root.</summary>
@@ -519,6 +604,25 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             var flyout = sender as MenuFlyout;
             var item = (flyout?.Target as FrameworkElement)?.DataContext as ExplorerItem ?? GetExplorerItemFromMenuFlyout(sender);
             if (flyout == null || item == null) return;
+            // What the menu of several chosen files hid last time is back.
+            foreach (var hidden in hiddenForSelection) hidden.Visibility = Visibility.Visible;
+            hiddenForSelection.Clear();
+            // Several files chosen (Ctrl or Shift and a click) and the menu opened on one of them: what can be done with all
+            // of them (EditionHooks.AddSelectionMenuItems), and nothing of one file's own. On any other row the choice ends.
+            var chosen = MarkedFiles();
+            if (item.IsMarked && chosen.Count >= 2 && EditionHooks.SelectionMenuItems(ViewModel, chosen) is { Count: > 0 } forAll)
+            {
+                foreach (var old in editionFolderItems) flyout.Items.Remove(old);
+                editionFolderItems.Clear();
+                foreach (var entry in flyout.Items.Where(x => x.Visibility == Visibility.Visible).ToList())
+                {
+                    entry.Visibility = Visibility.Collapsed;
+                    hiddenForSelection.Add(entry);
+                }
+                foreach (var entry in forAll) { entry.DataContext = item; flyout.Items.Add(entry); editionFolderItems.Add(entry); }
+                return;
+            }
+            if (!item.IsMarked) ClearMarks();
             var kind = item.Type == ExplorerItem.ExplorerItemType.Folder ? "Folder" : "File";
             foreach (var entry in flyout.Items)
                 if (entry.Tag is "Folder" or "File")
@@ -551,6 +655,80 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         }
 
         private readonly List<MenuFlyoutItemBase> editionFolderItems = new();
+        private readonly List<MenuFlyoutItemBase> hiddenForSelection = new();
+
+        // ---- several files chosen: Ctrl and a click adds or takes out one, Shift and a click takes the rows from the last
+        // one clicked to this one. Files only. A plain click opens as always and ends the choice.
+        private readonly List<ExplorerItem> marked = new();
+        private ExplorerItem markAnchor;
+        private static Brush markBrush;
+        private static readonly Brush noMarkBrush = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+
+        internal static Brush MarkBrush(bool marked)
+        {
+            if (!marked) return noMarkBrush;
+            if (markBrush == null)
+            {
+                var accent = Application.Current.Resources.TryGetValue("SystemAccentColor", out var value) && value is global::Windows.UI.Color color
+                    ? color : Microsoft.UI.Colors.DodgerBlue;
+                markBrush = new SolidColorBrush(global::Windows.UI.Color.FromArgb(0x55, accent.R, accent.G, accent.B));
+            }
+            return markBrush;
+        }
+
+        internal static string MarkStatus(bool marked) => marked ? "marked" : "";
+
+        /// <summary>The chosen files' paths, in the tree's order.</summary>
+        internal IReadOnlyList<string> MarkedFiles()
+        {
+            marked.RemoveAll(m => !m.IsMarked);
+            if (marked.Count == 0 || WorkFolderExplorerItem == null) return Array.Empty<string>();
+            var rows = VisibleFiles(WorkFolderExplorerItem).ToList();
+            return marked.Where(m => rows.Contains(m)).OrderBy(m => rows.IndexOf(m)).Select(m => m.FullPath).ToList();
+        }
+
+        private void ClearMarks()
+        {
+            foreach (var item in marked) item.IsMarked = false;
+            marked.Clear();
+            markAnchor = null;
+        }
+
+        private void SetMark(ExplorerItem item, bool on)
+        {
+            item.IsMarked = on;
+            if (on) { if (!marked.Contains(item)) marked.Add(item); }
+            else marked.Remove(item);
+        }
+
+        private void MarkByClick(ExplorerItem item, bool range)
+        {
+            if (range && markAnchor != null && WorkFolderExplorerItem != null)
+            {
+                var rows = VisibleFiles(WorkFolderExplorerItem).ToList();
+                int from = rows.IndexOf(markAnchor), to = rows.IndexOf(item);
+                if (from >= 0 && to >= 0)
+                {
+                    var anchor = markAnchor;
+                    ClearMarks();
+                    markAnchor = anchor;
+                    foreach (var row in rows.Skip(Math.Min(from, to)).Take(Math.Abs(from - to) + 1)) SetMark(row, true);
+                    return;
+                }
+            }
+            SetMark(item, !item.IsMarked);
+            markAnchor = item;
+        }
+
+        // The file rows as the tree shows them, top to bottom: those of open folders only.
+        private static IEnumerable<ExplorerItem> VisibleFiles(ExplorerItem folder)
+        {
+            foreach (var child in folder.Children.ToList())
+            {
+                if (child.Type == ExplorerItem.ExplorerItemType.File) { if (!child.IsNotice) yield return child; }
+                else if (child.IsExpanded) foreach (var inner in VisibleFiles(child)) yield return inner;
+            }
+        }
 
         private void OnItemContextFlyoutOpened(object sender, object e)
         {
@@ -814,12 +992,12 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             };
             await source.Task;
             textblock.Visibility = Visibility.Visible;
-            if (source.Task.Result != Path.GetFileName(item.FullPath))
+            if (source.Task.Result != Path.GetFileName(item.FullPath)) // ui-wait-ok: awaited just before
             {
                 Try("rename", () =>
                 {
                     var oldPath = item.FullPath;
-                    var newPath = Path.Combine(Path.GetDirectoryName(oldPath), source.Task.Result);
+                    var newPath = Path.Combine(Path.GetDirectoryName(oldPath), source.Task.Result); // ui-wait-ok: awaited just before
                     if (oldPath == ViewModel.FileViewModel.FilePath)
                         ViewModel.FileViewModel.RenameFile(newPath);
                     else if (FileOperation.Rename(oldPath, newPath))
@@ -878,12 +1056,35 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         // deferred by the system double-click interval so a double click can cancel it (otherwise the first click
         // has already replaced the current document and the double click has nothing left to do).
         private System.Threading.CancellationTokenSource pendingSingleClickOpen;
+        // A row is being dragged (from its DragStarting to its DropCompleted): a release then is not a click.
+        private bool dragging;
 
         private async void OnTreeViewItemPointerReleased(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
         {
             try
             {
                 var kind = e.GetCurrentPoint(sender as UIElement).Properties.PointerUpdateKind;
+                if (dragging)
+                {
+                    // The one release a drag's start brings; a later one is a click again, whether or not the drag's end
+                    // was heard.
+                    pendingSingleClickOpen?.Cancel();
+                    dragging = false;
+                    return;
+                }
+                if (kind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonReleased)
+                {
+                    // Ctrl or Shift and a click on a file chooses it with others (nothing opens); a plain click ends the choice.
+                    var several = e.KeyModifiers.HasFlag(global::Windows.System.VirtualKeyModifiers.Control) || e.KeyModifiers.HasFlag(global::Windows.System.VirtualKeyModifiers.Shift);
+                    if (several && (sender as muxc.TreeViewItem)?.DataContext is ExplorerItem clicked && clicked.Type == ExplorerItem.ExplorerItemType.File && !clicked.IsNotice)
+                    {
+                        pendingSingleClickOpen?.Cancel();
+                        MarkByClick(clicked, e.KeyModifiers.HasFlag(global::Windows.System.VirtualKeyModifiers.Shift));
+                        UpdateSelectedItem(WorkFolderExplorerItem);
+                        return;
+                    }
+                    ClearMarks();
+                }
                 if (kind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonReleased &&
                     (sender as muxc.TreeViewItem).DataContext is ExplorerItem item &&
                     item.Type == ExplorerItem.ExplorerItemType.File && !item.IsNotice &&
@@ -950,22 +1151,41 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 if (sender is not muxc.TreeViewItem treeViewItem || treeViewItem.GetAncestor<FolderPage>() is not FolderPage page)
                     return;
                 var item = page.GetExplorerItemFromTreeViewItem(sender);
-                if (item?.Type == ExplorerItem.ExplorerItemType.File)
+                if (item == null) return;
+                // A drag is not a click: the open a press and release would make (after the double-click time) is called
+                // off, and the release the drag's start brings does not make one. It opened the dragged file a moment into
+                // the drag, which rebuilt the tree under it - the drag died before it reached a folder, and the side bar
+                // flickered.
+                page.pendingSingleClickOpen?.Cancel();
+                page.dragging = true;
+                // One of several chosen files dragged: all of them go. What the drag carries is noted for the window's own
+                // drop areas (EditionHooks.SideBarDrag) until the drag ends, however it ends.
+                var all = item.IsMarked ? page.MarkedFiles() : Array.Empty<string>();
+                EditionHooks.SetSideBarDrag(all.Count >= 2 ? all : new[] { item.FullPath }, treeViewItem);
+                Log.Debug($"side bar: a drag of {Math.Max(1, all.Count)} item(s) starts");
+                global::Windows.Foundation.TypedEventHandler<UIElement, DropCompletedEventArgs> ended = null;
+                ended = (_, _) => { treeViewItem.DropCompleted -= ended; page.dragging = false; EditionHooks.SetSideBarDrag(null, null); };
+                treeViewItem.DropCompleted += ended;
+                // The drag's data is put in once the files are found (an await): the drag is held for it (a deferral) - set
+                // after the handler had returned, the drag went without it and a folder of the tree refused it (no move).
+                var deferral = args.GetDeferral();
+                try
                 {
-                    var file = await StorageFile.GetFileFromPathAsync(item.FullPath);
-                    args.Data.SetStorageItems(new List<IStorageItem>() { file });
+                    var items = new List<IStorageItem>();
+                    if (all.Count >= 2) foreach (var path in all) items.Add(await StorageFile.GetFileFromPathAsync(path));
+                    else if (item.Type == ExplorerItem.ExplorerItemType.File) items.Add(await StorageFile.GetFileFromPathAsync(item.FullPath));
+                    else if (item.Type == ExplorerItem.ExplorerItemType.Folder) items.Add(await StorageFolder.GetFolderFromPathAsync(item.FullPath));
+                    args.Data.SetStorageItems(items);
                 }
-                if (item?.Type == ExplorerItem.ExplorerItemType.Folder)
-                {
-                    var folder = await StorageFolder.GetFolderFromPathAsync(item.FullPath);
-                    args.Data.SetStorageItems(new List<IStorageItem>() { folder });
-                }
+                finally { deferral.Complete(); }
             }
             catch
             {
                 // Ignore
             }
         }
+
+        private ExplorerItem lastRefusedOver, lastTakenOver;
 
         internal static void OnItemDragOver(object sender, DragEventArgs e)
         {
@@ -978,6 +1198,13 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     target.Type == ExplorerItem.ExplorerItemType.Folder)
                 {
                     e.AcceptedOperation = DataPackageOperation.Move;
+                    if (page.lastTakenOver != target) { page.lastTakenOver = target; Log.Debug($"side bar: a drag over folder '{target.Name}': a move"); }
+                }
+                else if (target?.Type == ExplorerItem.ExplorerItemType.Folder && page.lastRefusedOver != target)
+                {
+                    // Once a folder: what a drag over it carries when it is not taken (the log says why a move did not happen).
+                    page.lastRefusedOver = target;
+                    Log.Debug($"side bar: a drag over folder '{target.Name}' not taken: it carries {string.Join(", ", e.DataView.AvailableFormats)}");
                 }
             }
             catch
@@ -996,8 +1223,13 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 if (e.DataView.Contains(StandardDataFormats.StorageItems) &&
                     target?.Type == ExplorerItem.ExplorerItemType.Folder)
                 {
+                    // The drag ends here: said now - the row it came from may go with the move (the tree made again) and never
+                    // say its end, and the drop areas' layer stayed over the editing area until the mouse was seen up (DS13).
+                    EditionHooks.SetSideBarDrag(null, null);
+                    page.dragging = false;
                     var items = await e.DataView.GetStorageItemsAsync();
                     e.AcceptedOperation = DataPackageOperation.Move;
+                    Log.Debug($"side bar: {items.Count} item(s) dropped on folder '{target.Name}': moved there");
                     var collection = new StringCollection();
                     items.ToList().ForEach(x => collection.Add(x.Path));
                     page.FileOperation.Move(collection, target.FullPath);

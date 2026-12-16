@@ -80,12 +80,14 @@ import 'components/Muya/themes/default.css'
 import { noteScroll, recentScrolls } from 'services/scrollWriters'
 import { FIND_EDIT_REFRESH_MS, findResultsOpen, noteFindChange, setFindProvider } from 'services/findResults'
 import { previewOf } from 'services/findPreview'
-import { applyHideDone, setHideDone, setHideDoneLoad } from 'services/hideDone'
+import { applyHideDone, isDoneBlock, setHideDone, setHideDoneLoad } from 'services/hideDone'
 import { visualCaretTop } from 'services/caretTop'
 import { markStartup } from 'services/startupMarks'
-import { actOnRevision, registerReviewView, reviewActive, reviewAtTarget, reviewLabels, reviewReadingChanged } from 'services/reviewSession'
+import { actOnRevision, registerReviewView, reviewActive, reviewAtTarget, reviewHoldsText, reviewLabels, reviewReadingChanged } from 'services/reviewSession'
 import { ghostsOf, leafMarks, leafPointOf, LeafMap, mapLeaves, markdownOffsetOf } from 'services/reviewMap'
 import { ghostLayer, tagLayer } from 'services/reviewGhosts'
+import { leadLength, lineOf, lineOffset, registerMarksView } from 'services/marks'
+import { marksLayer } from 'services/marksLayer'
 import { wordingOf } from 'services/review'
 import { trySearch } from 'services/common'
 
@@ -1006,10 +1008,17 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
     }), [editor]);
 
     // Host -> editor: the selection as Markdown, as Copy as Markdown has it (a template's {{selection}}); nothing selected: ''.
-    useEffect(() => transport.addListener<{ token: number }>('QuerySelectionMarkdown', ({ token }) => {
+    // `skipDone` (Put in Scratchpad): the done items in it left out, as Hide Done Items has them (the user, 2026-12-03:
+    // copying and the rest keep them); `left` says how many were.
+    useEffect(() => transport.addListener<{ token: number, skipDone?: boolean }>('QuerySelectionMarkdown', ({ token, skipDone }) => {
         let text = ''
-        try { text = (editor as any)?.contentState?.getClipBoardData()?.text ?? '' } catch (e) { console.log(e) }
-        transport.postMessage('SelectionMarkdown', { token, text })
+        let left = 0
+        try {
+            const data = (editor as any)?.contentState?.getClipBoardData(skipDone ? { leaveOut: isDoneBlock } : undefined)
+            text = data?.text ?? ''
+            left = data?.left ?? 0
+        } catch (e) { console.log(e) }
+        transport.postMessage('SelectionMarkdown', { token, text, left })
     }), [editor]);
 
     useEffect(() => transport.addListener('InsertParagraph', pos => {
@@ -1416,6 +1425,8 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
     }, [editor])
 
     useEffect(() => transport.addListener<{ value: string, opt: unknown }>('Replace', ({ value, opt }) => {
+        // Review mode's original view shown over the text: it is held, nothing replaced in it unseen.
+        if (reviewHoldsText()) return
         runPendingSearch()
         markEdited(shownRef)
         editor?.replace(value, opt)
@@ -1731,6 +1742,72 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             },
         })
         return () => { unregister(); ghosts?.dispose(); tags?.dispose() }
+    }, [editor])
+
+    // The document's marks (services/marks.ts, the user's 54, 2026-12-03): their lines found among the leaf blocks as
+    // review mode finds its revisions (services/reviewMap.ts), drawn beside them (services/marksLayer.ts); the caret's
+    // line by the same map, and put on a mark's line by it.
+    useEffect(() => {
+        if (!editor) return
+        const muya = editor as any
+        const contentState = muya.contentState
+        // A leaf's element, or the nearest of its blocks drawn with one.
+        const elementOf = (key: string): HTMLElement | null => {
+            try {
+                for (let block = contentState.getBlock(key); block; block = contentState.getParent(block)) {
+                    const el = document.getElementById(block.key)
+                    if (el) return el
+                }
+            } catch (err) {
+                console.log(err)
+            }
+            return null
+        }
+        const layer = muya.container ? marksLayer(muya.container, elementOf) : null
+        const mapOf = (text: string) => mapLeaves(text, muya.reviewLeaves())
+        const pointOf = (map: LeafMap, text: string, line: number) => {
+            const at = lineOffset(text, line)
+            const end = text.indexOf('\n', at)
+            return leafPointOf(map, at + leadLength(text.slice(at, end < 0 ? text.length : end)))
+        }
+        let pending = 0
+        const unregister = registerMarksView({
+            caretLine(text) {
+                const caret = muya.reviewCaret()
+                const offset = caret ? markdownOffsetOf(mapOf(text), caret.key, caret.offset) : null
+                return offset === null ? null : lineOf(text, offset)
+            },
+            goTo(text, line) {
+                const point = pointOf(mapOf(text), text, line)
+                if (point) muya.setReviewCaret(point.key, point.offset)
+            },
+            draw(text, lines) {
+                clearTimeout(pending)
+                if (!lines.length) { layer?.draw([]); return }
+                // Once the typing pauses for a moment: the map is the whole document's.
+                pending = window.setTimeout(() => {
+                    const map = mapOf(text)
+                    layer?.draw(lines.map(line => pointOf(map, text, line)?.key).filter((k): k is string => !!k))
+                }, 60)
+            },
+            readOnly: () => !!muya.options?.readOnly,
+            topLine(text) {
+                const map = mapOf(text)
+                for (const key of map.order) {
+                    const r = elementOf(key)?.getBoundingClientRect()
+                    if (!r || !r.height || r.bottom <= 0) continue
+                    const offset = markdownOffsetOf(map, key, 0)
+                    if (offset !== null) return lineOf(text, offset)
+                }
+                return null
+            },
+            inView(text, line) {
+                const point = pointOf(mapOf(text), text, line)
+                const r = point ? elementOf(point.key)?.getBoundingClientRect() : null
+                return !!r && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight
+            },
+        })
+        return () => { clearTimeout(pending); unregister(); layer?.dispose() }
     }, [editor])
 
     useEffect(() => {

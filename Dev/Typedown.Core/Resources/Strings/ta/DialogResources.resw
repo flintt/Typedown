@@ -126,7 +126,7 @@
     <comment>未保存对话框/是否要保存更改？</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>ரத்து</value>
+    <value>ரத்துசெய்</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="Confirm" xml:space="preserve">
@@ -150,7 +150,7 @@
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>தவறு</value>
+    <value>பிழை</value>
     <comment>对话框/错误</comment>
   </data>
   <data name="ExportErrorTitle" xml:space="preserve">
@@ -190,7 +190,7 @@
     <comment>打开文件对话框/读取失败</comment>
   </data>
   <data name="Recover" xml:space="preserve">
-    <value>திருப்பிக்டகொடு</value>
+    <value>மீட்டமை</value>
     <comment>恢复文件对话框/恢复</comment>
   </data>
   <data name="RecoverContent" xml:space="preserve">
@@ -308,7 +308,7 @@
     <value>இந்த ஆவணத்தில் உள்ளூர் படங்கள் இல்லை.</value>
   </data>
   <data name="UploadImages.NoConfig" xml:space="preserve">
-    <value>பதிவேற்ற உள்ளமைவு எதுவும் தேர்ந்தெடுக்கப்படவில்லை. அமைப்புகள் &gt; உருவம் &gt; இதைக் கொண்டு பதிவேற்று என்பதில் ஒன்றைத் தேர்ந்தெடுக்கவும்.</value>
+    <value>பதிவேற்ற உள்ளமைவு எதுவும் தேர்ந்தெடுக்கப்படவில்லை. அமைப்புகள் &gt; படம் &gt; இதைக் கொண்டு பதிவேற்று என்பதில் ஒன்றைத் தேர்ந்தெடுக்கவும்.</value>
   </data>
   <data name="UploadImages.OpenSettings" xml:space="preserve">
     <value>அமைப்புகளைத் திற</value>
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>சேமிக்காமல் மூடப்பட்டது; சேமிக்கப்படாத மாற்றங்கள் கைவிடப்பட்டன.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>முடிவடையாத சேமிப்பிலிருந்து {0} மீட்டமைக்கப்பட்டது.</value>
   </data>
 </root>

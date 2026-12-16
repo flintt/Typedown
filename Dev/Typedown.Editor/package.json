@@ -29,6 +29,7 @@
     "@marktext/file-icons": "^1.0.6",
     "classnames": "^2.3.1",
     "codemirror": "^5.65.1",
+    "d3-dsv": "^3.0.1",
     "domino": "^2.1.6",
     "dompurify": "3.4.16",
     "element-resize-detector": "^1.2.4",

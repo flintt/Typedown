@@ -308,3 +308,57 @@ internal static partial class Program
         }
     }
 }
+
+/// <summary>
+/// FT05: a file of the tree dragged onto a folder of the tree with the real mouse moves into it, and the drag opens
+/// nothing. The release a drag's start brings was taken for a click: the dragged file opened half a second into the
+/// drag, the tree was rebuilt under it and the drag died - no move (found by DS13, 2026-12-08); and the drag's file was
+/// put in after its handler had returned, so a folder had nothing to take.
+/// </summary>
+internal static partial class Program
+{
+    private static async Task FT05(List<string> notes)
+    {
+        using var c = await Session("e2e FT05");
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var top = Path.Combine(fixtures, $"ft05-{run}");
+        var inside = Path.Combine(top, $"inside-{run}");
+        Directory.CreateDirectory(inside);
+        var file = Path.Combine(top, $"ft05-{run}-moved.md");
+        File.WriteAllText(file, "# FT05 moved\n\ndragged into the folder\n");
+        File.WriteAllText(Path.Combine(top, $"ft05-{run}-stays.md"), "# FT05 stays\n");
+        var id = await Open(c, Fixture($"ft05-{run}.md", "# FT05\n\nthe document shown\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
+        try
+        {
+            Check((bool)(await c.Call("test.folder.open", new { windowId, path = top }))["opened"]!, "the folder opens in the tree");
+            await CloseFolderSearch(window);
+            await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } });
+            AutomationElement? RowOf(string part) => Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TreeItem))
+                .Cast<AutomationElement>().FirstOrDefault(e => (e.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))?.Current.Name ?? e.Current.Name).Contains(part));
+            AutomationElement? from = null, to = null;
+            Check(await Eventually(() => Task.FromResult((from = RowOf($"ft05-{run}-moved")) != null && (to = RowOf($"inside-{run}")) != null), 10000), "the file's and the folder's rows are in the tree");
+            var shownBefore = (string?)(await Docs()).FirstOrDefault(d => (bool?)d["active"] == true)?["path"];
+            // Slowly, as a hand drags: the open a click would make comes after the double-click time, inside the drag.
+            await Drag(window, CenterOf(from!), CenterOf(to!), 40, async () => { await Task.Delay(1200); notes.Add("shot, over the folder: " + Screenshot("FT05-1-over-folder")); });
+            var target = Path.Combine(inside, Path.GetFileName(file));
+            var moved = await Eventually(() => Task.FromResult(File.Exists(target) && !File.Exists(file)), 8000);
+            notes.Add($"after the drop: in the folder {File.Exists(target)}, where it was {File.Exists(file)}; the log: {string.Join(" | ", LogLines("side bar:").TakeLast(4))}");
+            Check(!(await Docs()).Any(d => ((string?)d["path"] ?? "").Contains($"ft05-{run}-moved")), "the drag opened nothing: no tab for the dragged file");
+            Check((string?)(await Docs()).FirstOrDefault(d => (bool?)d["active"] == true)?["path"] == shownBefore, "the document shown is the same");
+            Check(moved, "dropped on the folder, the file moves into it");
+            // A click after the drag opens as a click does.
+            await Task.Delay(800);
+            await Click(window, RowOf($"ft05-{run}-stays")!);
+            Check(await Eventually(async () => (await Docs()).Any(d => ((string?)d["path"] ?? "").Contains($"ft05-{run}-stays")), 5000), "a click on a row after the drag opens it, as always");
+        }
+        finally
+        {
+            foreach (var d in await Docs())
+                if (((string?)d["path"] ?? "").Contains($"ft05-{run}")) try { await c.Call("document.close", new { documentId = (string)d["documentId"]! }); } catch { }
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
+}

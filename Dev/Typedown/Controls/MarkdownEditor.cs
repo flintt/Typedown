@@ -773,6 +773,10 @@ namespace Typedown.Controls
                     case LocalLink.Kind.NotLocal:
                         Core.Utilities.Common.OpenUrl(uri);
                         return;
+                    // Not there, but a save of it cut off part way left it beside its name: opened, it is put back (the open does).
+                    case LocalLink.Kind.Missing when target.Path != null && FileTypeHelper.IsMarkdownFile(target.Path) && Core.Utilities.SafeFile.HasUnfinishedSave(target.Path):
+                        Utilities.Common.OpenNewWindow(new[] { target.Path });
+                        return;
                     case LocalLink.Kind.Missing:
                         Log.Debug($"editor: a link's file is not there: {Core.Utilities.LogText.Address(target.Path)}");
                         await AppContentDialog.Create(Locale.GetString("DocumentCheck.MissingFile"), target.Path, Locale.GetDialogString("Ok")).ShowAsync(XamlRoot);

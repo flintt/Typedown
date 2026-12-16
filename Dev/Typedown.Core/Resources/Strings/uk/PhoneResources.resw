@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Закрити</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Новий код</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Відкрийте на телефоні застосунок для читання й відскануйте цей код. Він діє один раз протягом 10 хвилин і ховається за хвилину; не робіть його знімок екрана й нікому не пересилайте.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Код приховано. Виберіть «Новий код», щоб показати новий.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Телефонів ще немає.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Реєстрація цього ПК на ретрансляторі більше не дійсна. Почніть заново в розділі «Читання на телефоні».</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Відповідь ретранслятора: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Не вдається зв’язатися з ретранслятором. Перевірте мережу й спробуйте ще раз.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Не на зв’язку {0} дн.: можливо, скинуто або видалено застосунок. Видаліть його, якщо він більше не використовується.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Ще немає застосунку на телефоні? Відскануйте цей код телефоном або відкрийте сторінку нижче, щоб отримати Typeleaf Markdown для Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>На ретрансляторі тривають технічні роботи. Спробуйте пізніше.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Ретранслятор підтримує Typeleaf — версія цього застосунку, опублікована в Microsoft Store; ним можна користуватися безкоштовно в межах наведених нижче обмежень.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Функція надається лише для зручності: вона може бути доступна не завжди, і її надійність не гарантується. Планується можливість натомість використовувати власне сховище WebDAV.</value>
+    <value>Функція надається лише для зручності: вона може бути доступна не завжди, і її надійність не гарантується. Натомість ви можете використовувати власне сховище WebDAV або S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Надсилається через ретранслятор Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Надсилається через ваше сховище: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Змінити…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Надсилайте через власне сховище WebDAV або S3 замість ретранслятора Typeleaf. Документи шифруються на цьому ПК і зберігаються у вибраній вами папці, доки їх не отримає кожен телефон; телефони читають їх звідти. Ніщо не проходить через сервери Typeleaf, а обмеження — лише ті, що має ваше сховище.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Сумісне з S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Адреса</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Кінцева точка</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Ім’я користувача</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Бакет</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Регіон (порожньо: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Ідентифікатор ключа доступу</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Секретний ключ доступу</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Адреси у стилі шляху (MinIO; не для Aliyun OSS чи Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Телефони використовують інші облікові дані (рекомендовано: такі, що можуть лише читати й записувати цю папку)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Ім’я користувача або ідентифікатор ключа доступу для телефонів</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Пароль або секретний ключ для телефонів</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Перевірити з’єднання</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Перевірка…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>З’єднано: у папку можна записувати, читати з неї та переглядати її вміст ({0} мс).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Зберегти й використовувати</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Заповніть адресу, ім’я користувача й пароль (а для S3 — ще й бакет).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>У цій папці вже є вхідні телефона іншого ПК або застосунку. Повторне «Зберегти й використати» перебере їх: телефони, додані там, більше не отримуватимуть від того ПК, і їх треба буде додати тут знову. Щоб зберегти обидва, виберіть для цього ПК іншу папку.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Після цієї зміни всі додані досі телефони доведеться додати знову. Виберіть «Зберегти й використовувати» ще раз, щоб продовжити.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Сховище не прийняло ім’я користувача й пароль (або ключ доступу й секретний ключ).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Сховище не дозволяє цим обліковим даним користуватися цією папкою чи бакетом.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Бакет або папку не знайдено у сховищі.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Не вдається зв’язатися зі сховищем. Перевірте адресу й мережу та спробуйте ще раз.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Сертифікат сховища не прийнято (прострочений, самопідписаний або виданий для іншого імені).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Незахищений http дозволено лише в локальній мережі. Використайте адресу https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Це не вебадреса (вона починається з https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Бакет розташований в іншому регіоні: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>У папці сховища тепер інша скринька (хтось почав заново з іншого ПК або застосунку), тож додані тут телефони більше не отримують із неї документів.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Відскануйте цей код на телефоні, потім введіть парольну фразу. Код містить облікові дані вашого сховища й ключ скриньки: він ховається за хвилину; не робіть його знімок екрана й нікому не пересилайте.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Парольна фраза для QR-коду (щонайменше 6 символів; ви вводите її на телефоні)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Показати QR-код</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Парольна фраза має містити щонайменше 6 символів.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>На телефоні спершу вручну додайте своє сховище (ту саму адресу, папку й облікові дані), потім виберіть «Ввести код пов’язування» й введіть код нижче. Він діє один раз протягом 10 хвилин; не закривайте це вікно, доки телефон не буде додано.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, додано {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Видалення телефона лише означає, що на нього більше не чекають: облікові дані сховища й ключ цієї скриньки в нього залишаються. Щоб відрізати йому доступ, змініть пароль, яким він користується, потім виберіть «Почати заново» й знову додайте інші телефони.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«Почати заново» створює нову скриньку в тій самій папці з новим ключем; після цього кожен телефон доведеться додати знову.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Використовувати власне сховище…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Додати телефон</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Натомість використати QR-код</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-код приховано: він показується лише хвилину.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Показати новий QR-код</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-код містить облікові дані вашого сховища, тому його захищено парольною фразою: задайте її тут і введіть на телефоні після сканування.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>На телефоні ще немає застосунку? Установіть Typeleaf Markdown для Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Цей маленький код лише відкриває сторінку завантаження; він не додає телефон.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Перейменувати</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Отримати новий код</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Сховище зараз відхиляє запити ({0}), найімовірніше, тому що їх було забагато: деякі сервіси, як-от Jianguoyun, обмежують кількість запитів для облікового запису. Спробуйте ще раз через {1} хв.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Ваші сховища WebDAV і S3, збережені один раз для всього, що ними користується (Надіслати на телефон, завантаження зображень). Паролі та секретні ключі зберігаються на цьому ПК, зашифровані для вашого облікового запису Windows. Видалення підключення тут нічого не видаляє в сховищі.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Хмарне сховище ще не додано.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Додати хмарне сховище…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Змінити</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Назва (як показано тут)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Вхід виконано ({0} мс).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Видалити «{0}»? У сховищі нічого не видаляється; надсилання через нього (Надіслати на телефон, завантаження зображень) зупиниться, доки не буде вибрано інше.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Назад до читання на телефоні</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Зберегти</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Куди надсилати документи</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Ретранслятор Typeleaf (безкоштовно, без налаштування)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Ваше хмарне сховище</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Хмарне сховище ще не додано: додайте його в «Параметри &gt; Хмарне сховище».</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Папка для вхідних телефонів</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Хмарне сховище</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>За цією адресою папку не знайдено. Перевірте адресу: чи закінчується вона назвою спільної папки та «/» (наприклад, https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Ланцюжок сертифікатів сервера неповний: він надсилає свій сертифікат без проміжного. Установіть на сервері повний ланцюжок (наприклад, fullchain.pem) і спробуйте ще раз.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Сертифікат сервера видано для іншого імені. IP-адреса не збігається із сертифікатом, виданим для доменного імені: використовуйте ім’я із сертифіката.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Показати більшим</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Клацніть будь-де або натисніть Esc, щоб закрити</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Немає відповіді від {0} за {1} с. Перевірте адресу й порт; через VPN ім'я може вести на інший сервер; порт, що не працює за HTTPS (TLS), ніколи не відповідає.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Зупинити</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Зупинено: не перевірено.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: кожна папка безпосередньо в /dav/ стає окремою папкою синхронізації. Розмістіть цю в наявній папці синхронізації, наприклад 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Цієї папки немає в сховищі: {0}. Спершу створіть її там або натисніть «Створити папку», щоб створити зараз (у Jianguoyun папка безпосередньо в /dav/ стає новою папкою синхронізації).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Створити папку</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Щось пішло не так. Подробиці — в журналі.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>У сховища виникла власна проблема. Спробуйте трохи пізніше.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Сховище відповіло так, що застосунок не може це використати. Перевірте, що адреса — це адреса WebDAV або S3 (а не вебсторінка), і спробуйте знову.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Підключено. Збереження…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Підключення працює ({0} мс). Воно ще не збережене: натисніть «Зберегти».</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Збереження не завершилося за {0} с, тому підключення не збережене. Натисніть «Зберегти» ще раз.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Не вдалося зберегти пароль на цьому ПК, тому підключення не збережене. Натисніть «Зберегти» ще раз.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Не вдалося записати підключення на цьому ПК, воно не збережене. Натисніть «Зберегти» ще раз.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Додано: «{0}».</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Збережено: «{0}».</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Введіть пароль ще раз: він зберігався в диспетчері облікових даних Windows, який не відповідає. Натисніть «Змінити».</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Ключі читання на телефоні досі в диспетчері облікових даних Windows, який не відповідає. Спробуйте пізніше або після перезапуску ПК. Якщо нічого не зміниться, натисніть «Почати заново» і додайте телефони знову.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Для хмарного сховища, через яке йде надсилання, потрібно знову ввести пароль: у «Параметри» &gt; «Хмарне сховище» натисніть «Змінити».</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Завантаження…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Телефон ще не додано. Додайте його, і цей документ буде надіслано на нього.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Хмарне сховище, через яке йшло надсилання, {0}, видалено. Натисніть «Змінити…», щоб вибрати інше сховище або ретранслятор.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>видалене хмарне сховище</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Цей документ разом із зображеннями займає {0} МБ; ретранслятор приймає до {1} МБ на документ{2}. Використайте менше зображень або менші зображення чи розділіть документ.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Ретранслятор приймає до {0} документів на день: спробуйте завтра.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Місце для ваших телефонів на ретрансляторі заповнено: залишилось {0} МБ із {1} МБ. Телефони, що прочитали документи, звільняють місце, коли підтверджують отримання; строк зберігання документів спливає через {2} дн.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Ретранслятор: до {0} МБ на документ, зберігається {1} дн.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Ретранслятор: до {0} МБ на документ, зберігається {1} дн., до {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Зменшено зображень, щоб вкластися в ліміт ретранслятора: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Телефон</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, востаннє на зв’язку {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} видалив цей ПК (на самому телефоні або через очищення даних). Він більше не отримує нічого з цього ПК.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} видалено.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Надіслати на вибрані телефони…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Надсилання на телефони</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Надіслати «{0}» на:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Надіслати</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Цей ретранслятор не може надсилати на вибрані телефони: документ отримають усі.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Щоб надсилати лише на вибрані телефони, спершу оновіть Typeleaf Markdown до версії 0.9.19 або новішої на: {0}. Доти документ отримують усі телефони.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Ретранслятор не прийняв вибір телефонів, тому нічого не надіслано (документ отримав би кожен телефон). «Надіслати на телефон» надсилає на всі.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} більше немає в цій скриньці, тому нічого не надіслано.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Лише на: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Не надіслано: {0} — більше немає в цій скриньці.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Менший код (потрібен Typeleaf Markdown 0.9.19 або новіший)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Завантаження обірвалося на півдорозі (повільне або нестабільне з'єднання). Спробуйте ще раз.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Завантаження обірвалося після {0} з {1} (повільне або нестабільне з'єднання). Спробуйте ще раз.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Надіслати на телефон</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Надіслати документи на телефон ({0})…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Перевірка…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} КБ</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>буде надіслано так, як зараз у редакторі (ще не збережено)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Файлу більше немає на місці.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Не вдається прочитати файл (можливо, його використовує інша програма).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Файл завеликий для надсилання ({0} МБ).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Не вдалося відобразити документ.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Завеликий для одного документа.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Перевищено денну кількість документів для ретранслятора. Спробуйте завтра.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>На ретрансляторі залишилося недостатньо місця.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Можна надіслати: {0} з {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>понад сьогоднішній ліміт: {0} (денний ліміт — {1})</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>понад вільне місце на ретрансляторі: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>понад ліміт розміру одного документа: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>не вдається прочитати чи відобразити: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Не вдалося дізнатися в ретранслятора, скільки вже використано.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Перетягнуто документів: {0}. За один раз можна надіслати не більше {1}: перетягуйте їх меншими групами. Нічого не надіслано.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Нема чого надсилати: серед цих файлів немає ні Markdown, ні текстових.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Інші файли, що не є Markdown чи текстом, пропущено: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Переглянуто лише перші {0} з перетягнутих елементів.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Надіслати ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Телефон ще не додано. Спочатку додайте його в «Читання на телефоні…».</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Кому: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Надіслати на:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Надсилання {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Очікування ретранслятора…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Зупинення…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Зупинити надсилання</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>не надіслано (зупинено)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>не надіслано</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>не надіслано (не вдається підключитися; перевірте мережу й спробуйте ще раз)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>не надіслано (ретранслятор зайнятий; спробуйте трохи згодом)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Надіслано документів на телефон: {0}. Потягніть униз на телефоні, щоб отримати.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Надіслано документів на телефон: {0} з {1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Повторити ненадіслані ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Документи, ще не надіслані на телефон ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Продовжити надсилання</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Зупинити надсилання й закрити</value>
   </data>
 </root>

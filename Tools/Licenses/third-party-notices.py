@@ -3,6 +3,15 @@
 
     python3 Tools/Licenses/third-party-notices.py            write ThirdPartyNotices.txt at the repository root
     python3 Tools/Licenses/third-party-notices.py --check    exit 1 if the file there is not what would be written
+    python3 Tools/Licenses/third-party-notices.py --check-direct
+                                                             exit 1 if a package the projects or package.json name
+                                                             has no entry at its version (the fast gate's)
+
+--check reads what writing does - the editor's node_modules and the NuGet cache - and is run where the file is written
+(before a release: Tools/dev/release.md). --check-direct needs neither: the packages named by the projects that ship
+and by the editor's package.json, at the versions the project files and yarn.lock give, each looked for among the
+file's entries. A dependency added without the file written again fails it on any machine; what a package brings in
+turn is seen by --check only.
 
 Only what ships is listed, not the tools that build it. The editor page (Dev/Typedown.Editor, bundled by webpack into
 Dev/Typedown/Resources/Statics) brings the packages named under "dependencies" in its package.json and, through them,
@@ -17,8 +26,9 @@ extension) the copyright lines and the terms, and a NOTICE file is copied as it 
 Then what is not a package: the code copied into the editor's source (Muya from MarkText with its marked parser, the
 sequence diagrams and Snap.svg in src/assets/libs, Pele in public/) and the fonts the page ships
 (Statics/static/media), each with the licence file next to it where the folder has one (VENDORED below says where
-each comes from). And the host's NuGet packages: the PackageReference items of the projects that ship (PROJECTS: the
-app, its library, the automation library, the command line and its MCP server; not the tests), with what their
+each comes from). And the host's NuGet packages: the PackageReference items of the projects that ship - the app and
+the command line (SHIPPED) and every project they reference, and those reference in turn (ProjectReference, followed
+from the project files; not the test host, which is never packaged, nor the tests) - with what their
 .nuspec files ask for in turn (the dependency group nearest net10.0), read from the NuGet cache (NUGET_PACKAGES, else
 ~/.nuget/packages). A reference with ExcludeAssets="all" ships nothing and is left out, so are the build tools
 (Fody, the Windows SDK build tools, analyzers) and the System.* packages .NET itself already has. Microsoft's own
@@ -62,14 +72,16 @@ NPM_NOTES = {
 EXPECTED = ["codemirror", "katex", "mermaid", "d3", "dagre-d3-es", "cytoscape", "vega", "vega-lite", "vega-embed",
             "prismjs", "dompurify", "turndown", "snabbdom", "react", "react-dom", "flowchart.js", "snapsvg-cjs",
             "underscore", "webfontloader", "@marktext/file-icons", "github-markdown-css", "element-resize-detector"]
-# The projects whose packages ship with the program.
-PROJECTS = [
+# What ships: the app and the command line beside it. The projects they reference are found from the project files
+# (shipped_projects): a list kept by hand had five, and Typedown.MobileProtocol and Typedown.Storage, referenced by the
+# app from 1.4.5, were not on it - BouncyCastle.Cryptography and QRCoder shipped without a notice (the audit of
+# 2026-12-07, D-6).
+SHIPPED = [
     "Dev/Typedown/Typedown.csproj",
-    "Dev/Typedown.Core/Typedown.Core.csproj",
-    "Dev/Typedown.Automation/Typedown.Automation.csproj",
     "Tools/Typedown.Cli/Typedown.Cli.csproj",
-    "Tools/Typedown.Mcp/Typedown.Mcp.csproj",
 ]
+# Referenced by the app only in a build that is never packaged (/p:AutomationTestHost=true).
+NOT_SHIPPED = {"Dev/Typedown.Automation.TestHost/Typedown.Automation.TestHost.csproj"}
 # NuGet packages that only build: nothing of theirs is in the output.
 NUGET_BUILD_ONLY = {"fody", "microsoft.windows.sdk.buildtools", "microsoft.windows.sdk.buildtools.msix",
                     "microsoft.entityframeworkcore.analyzers", "microsoft.windows.cswin32"}
@@ -683,12 +695,29 @@ def installed_version(pid, wanted):
     return up[0] if up else None
 
 
+def shipped_projects():
+    """SHIPPED and what they reference, and those in turn: repository paths, in the order found. A reference to a
+    project this checkout does not have is left out (the app builds without it: Send to phone's protocol)."""
+    found = []
+    todo = list(SHIPPED)
+    while todo:
+        proj = todo.pop(0)
+        path = os.path.join(ROOT, proj)
+        if proj in found or proj in NOT_SHIPPED or not os.path.isfile(path):
+            continue
+        found.append(proj)
+        root = ET.fromstring(read(path).encode("utf-8"))
+        for el in root.iter("ProjectReference"):
+            inc = (el.get("Include") or "").replace("\\", "/")
+            if inc:
+                todo.append(rel(os.path.normpath(os.path.join(os.path.dirname(path), inc))))
+    return found
+
+
 def project_references():
     refs = {}
-    for proj in PROJECTS:
+    for proj in shipped_projects():
         path = os.path.join(ROOT, proj)
-        if not os.path.isfile(path):
-            continue
         root = ET.fromstring(read(path).encode("utf-8"))
         for el in root.iter("PackageReference"):
             pid, ver = el.get("Include"), el.get("Version")
@@ -892,10 +921,71 @@ def build():
     return render(entries, standards), entries, problems
 
 
+def lock_versions():
+    """yarn.lock: {"name@range": version}."""
+    out = {}
+    keys = []
+    for line in read(os.path.join(EDITOR, "yarn.lock")).split("\n"):
+        if line and not line.startswith((" ", "#")) and line.endswith(":"):
+            keys = [k.strip().strip('"') for k in line[:-1].split(",")]
+        elif line.startswith("  version ") and keys:
+            for k in keys:
+                out[k] = line.split('"')[1]
+            keys = []
+    return out
+
+
+def check_direct():
+    """The packages named by the shipped projects and by package.json, each with an entry at its version."""
+    try:
+        listed = re.findall(r"^={80}\n(.+)\n={80}$", read(OUTPUT), re.M)
+    except OSError:
+        print(f"third-party-notices: no {rel(OUTPUT)}", file=sys.stderr)
+        return 1
+    have = {h.lower() for h in listed}
+    names = {h.rsplit(" ", 1)[0].lower() for h in listed}
+    missing = []
+    count = 0
+    for key, ref in sorted(project_references().items()):
+        if ref["excluded"] or key in NUGET_BUILD_ONLY:
+            continue
+        count += 1
+        if f"{key} {ref['version'].lower()}" not in have:
+            missing.append(f"NuGet {ref['id']} {ref['version']}")
+    pkg = json.loads(read(os.path.join(EDITOR, "package.json")))
+    lock = lock_versions()
+    for name, spec in sorted(pkg.get("dependencies", {}).items()):
+        if name in BUILD_ONLY:
+            continue
+        count += 1
+        version = lock.get(f"{name}@{spec}")
+        if version is None:
+            missing.append(f"npm {name}@{spec}: not in yarn.lock")
+        elif f"{name} {version}".lower() not in have:
+            missing.append(f"npm {name} {version}")
+    for name in sorted(BUNDLED):
+        count += 1
+        if name.lower() not in names:
+            missing.append(f"npm {name}")
+    for m in missing:
+        print(f"third-party-notices: no entry in {rel(OUTPUT)} for {m}", file=sys.stderr)
+    if missing:
+        print(f"third-party-notices: write it again where the editor's node_modules and the NuGet packages are: "
+              f"python3 {rel(os.path.abspath(__file__))}", file=sys.stderr)
+        return 1
+    print(f"third-party-notices: the {count} packages named by {len(shipped_projects())} projects and package.json "
+          f"each have their entry in {rel(OUTPUT)}")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="Write ThirdPartyNotices.txt (see the module docstring).")
     ap.add_argument("--check", action="store_true", help="exit 1 if ThirdPartyNotices.txt is out of date")
+    ap.add_argument("--check-direct", action="store_true",
+                    help="exit 1 if a package named by the projects or package.json has no entry at its version")
     args = ap.parse_args()
+    if args.check_direct:
+        return check_direct()
     text, entries, problems = build()
     for p in sorted(set(problems)):
         print("third-party-notices: " + p, file=sys.stderr)

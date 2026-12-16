@@ -318,7 +318,7 @@
     <comment>导出/宽</comment>
   </data>
   <data name="Export.Title" xml:space="preserve">
-    <value>I-export ang</value>
+    <value>I-export</value>
     <comment>导出/导出</comment>
   </data>
   <data name="Export.Type" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Pasadyang</value>
+    <value>Custom</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -406,7 +406,7 @@
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
-    <value>Pasadyang mga shortcut</value>
+    <value>Mga custom na shortcut</value>
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
@@ -502,7 +502,7 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>Pag-upload ng pagsubok</value>
+    <value>Subukan ang pag-upload</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
@@ -518,7 +518,7 @@
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Mag upload ng Mga Setting</value>
+    <value>Mga Setting ng Pag-upload</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Liwanag</value>
+    <value>Maliwanag</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Magbasa ng mga dokumento sa iyong telepono sa pamamagitan ng isang relay: File &gt; I-export &gt; Ipadala sa telepono, ang mga menu ng tab at file, at ang status bar. Naka-off: nakatago lahat, at walang ipinapadala sa relay.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Cloud storage</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Sariling settings ng upload na ito (sa ibaba)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Wala pang naka-save na WebDAV storage: magdagdag gamit ang “Magdagdag ng cloud storage…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Hindi na naka-save ang cloud storage na ginagamit ng upload na ito: pumili ng iba sa settings nito.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Bumalik sa pag-upload ng imahe</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Nabigo ang pag-upload sa “{0}”: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Folder para sa mga imahe</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Kailangan: binubuksan ng editor at ng iyong mga mambabasa ang mga larawan nang wala ang iyong WebDAV password, kaya hindi lalabas ang link sa WebDAV address. Maglagay ng address kung saan mababasa ang parehong mga file nang hindi nagsa-sign in (web server o pampublikong share); ang link ay ang address na ito, saka ang folder at ang pangalan ng file.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Kailangan ng pag-upload sa WebDAV ang naka-save na WebDAV storage at pampublikong URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Punan ang Bucket: ang bucket na paglalagyan ng mga larawan.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

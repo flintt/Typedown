@@ -37,4 +37,12 @@
         <MenuFlyoutItem x:Name="ReplaceOneItem" Text="{u:LocaleString Key=ReplaceOne}" Command="{x:Bind Float.ReplaceOneCommand}"/>
         <MenuFlyoutItem x:Name="ReplaceAllItem" Text="{u:LocaleString Key=ReplaceAll}" Command="{x:Bind Float.ReplaceAllCommand}"/>
     </MenuFlyoutSubItem>
+    <!-- Marks in the document, kept out of the file (the user's 54, 2026-12-03). -->
+    <MenuFlyoutSubItem x:Name="MarksMenu" AutomationProperties.AutomationId="MarksMenu" Text="{u:LocaleString Key=Marks}">
+        <MenuFlyoutItem x:Name="ToggleMarkItem" AutomationProperties.AutomationId="ToggleMarkItem" Text="{u:LocaleString Key=ToggleMark}" Command="{x:Bind Editor.MarksCommand}" CommandParameter="toggle"/>
+        <MenuFlyoutItem x:Name="NextMarkItem" AutomationProperties.AutomationId="NextMarkItem" Text="{u:LocaleString Key=NextMark}" Command="{x:Bind Editor.MarksCommand}" CommandParameter="next" IsEnabled="{x:Bind Editor.HasMarks, Mode=OneWay}"/>
+        <MenuFlyoutItem x:Name="PreviousMarkItem" AutomationProperties.AutomationId="PreviousMarkItem" Text="{u:LocaleString Key=PreviousMark}" Command="{x:Bind Editor.MarksCommand}" CommandParameter="previous" IsEnabled="{x:Bind Editor.HasMarks, Mode=OneWay}"/>
+        <MenuFlyoutSeparator/>
+        <MenuFlyoutItem x:Name="ClearMarksItem" AutomationProperties.AutomationId="ClearMarksItem" Text="{u:LocaleString Key=ClearMarks}" Command="{x:Bind Editor.MarksCommand}" CommandParameter="clear" IsEnabled="{x:Bind Editor.HasMarks, Mode=OneWay}"/>
+    </MenuFlyoutSubItem>
 </local:MenuBarItemBase>

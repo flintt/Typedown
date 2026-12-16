@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>ഓട്ടോ കംപ്ലീറ്റ് മാച്ചിംഗ് മാർക്ക്ഡൗൺ ടാഗ്</value>
+    <value>പൊരുത്തപ്പെടുന്ന Markdown ടാഗ് സ്വയം പൂർത്തിയാക്കുക</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>ഓട്ടോ സമ്പൂർണ്ണ മാർക്ക്ഡൗൺ ടാഗുകൾ</value>
+    <value>Markdown ടാഗുകൾ സ്വയം പൂർത്തിയാക്കുക</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>അന്ധകാരം</value>
+    <value>ഇരുണ്ട</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,11 +546,11 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>വെളിച്ചം</value>
+    <value>ഇളം</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
-    <value>ആപ്പ് പ്രമേയം</value>
+    <value>ആപ്പ് തീം</value>
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>ഒരു റിലേ വഴി ഫോണിൽ ഡോക്യുമെന്റുകൾ വായിക്കുക: ഫയല് &gt; കയറ്റുമതി &gt; ഫോണിലേക്ക് അയയ്ക്കുക, ടാബ്, ഫയൽ മെനുകൾ, സ്റ്റാറ്റസ് ബാർ. ഓഫ്: എല്ലാം മറയ്ക്കുന്നു, റിലേയിലേക്ക് ഒന്നും അയയ്ക്കില്ല.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ക്ലൗഡ് സംഭരണം</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>ഈ അപ്‌ലോഡിന്റെ സ്വന്തം ക്രമീകരണങ്ങൾ (താഴെ)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>ഇതുവരെ WebDAV സംഭരണം സംരക്ഷിച്ചിട്ടില്ല: "ക്ലൗഡ് സംഭരണം ചേർക്കുക…" വഴി ഒന്ന് ചേർക്കുക.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>ഈ അപ്‌ലോഡ് ഉപയോഗിക്കുന്ന ക്ലൗഡ് സംഭരണം ഇനി സംരക്ഷിച്ചിട്ടില്ല: അതിന്റെ ക്രമീകരണങ്ങളിൽ മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>ചിത്രം അപ്‌ലോഡിലേക്ക് മടങ്ങുക</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>"{0}" ലേക്കുള്ള അപ്‌ലോഡ് പരാജയപ്പെട്ടു: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>ചിത്രങ്ങൾക്കുള്ള ഫോൾഡർ</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>ആവശ്യമാണ്: എഡിറ്ററും നിങ്ങളുടെ വായനക്കാരും നിങ്ങളുടെ WebDAV പാസ്‌വേഡ് ഇല്ലാതെ ചിത്രങ്ങൾ തുറക്കുന്നു, അതിനാൽ WebDAV വിലാസത്തിലേക്കുള്ള ലിങ്ക് കാണിക്കില്ല. സൈൻ ഇൻ ചെയ്യാതെ അതേ ഫയലുകൾ വായിക്കാവുന്ന ഒരു വിലാസം നൽകുക (വെബ് സെർവർ അല്ലെങ്കിൽ പൊതു പങ്കിടൽ); ലിങ്ക് ഈ വിലാസം, തുടർന്ന് ഫോൾഡറും ഫയൽ നാമവും ആണ്.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV-ലേക്ക് അപ്‌ലോഡ് ചെയ്യാൻ സംരക്ഷിച്ച WebDAV സംഭരണവും പൊതു URL-ഉം വേണം.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket പൂരിപ്പിക്കുക: ചിത്രങ്ങൾ പോകുന്ന bucket.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

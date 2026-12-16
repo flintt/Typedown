@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>Um umsókn</value>
+    <value>Um forritið</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -330,7 +330,7 @@
     <comment>导出/HTML</comment>
   </data>
   <data name="Export.Types.Image" xml:space="preserve">
-    <value>Ímynd</value>
+    <value>Mynd</value>
     <comment>导出/Image</comment>
   </data>
   <data name="Export.Types.PDF" xml:space="preserve">
@@ -338,7 +338,7 @@
     <comment>导出/PDF</comment>
   </data>
   <data name="General.Application" xml:space="preserve">
-    <value>Umsókn</value>
+    <value>Forrit</value>
     <comment>通用/应用</comment>
   </data>
   <data name="General.AutoSave.Description" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Venja</value>
+    <value>Sérsniðið</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -390,7 +390,7 @@
     <comment>通用/最小化时释放内存</comment>
   </data>
   <data name="General.Language.Description" xml:space="preserve">
-    <value>Tungumál umsóknar</value>
+    <value>Tungumál forrits</value>
     <comment>通用/应用显示的语言</comment>
   </data>
   <data name="General.Language.Title" xml:space="preserve">
@@ -446,11 +446,11 @@
     <comment>图片/复制到路径</comment>
   </data>
   <data name="Image.InsertActions.Upload" xml:space="preserve">
-    <value>Hladdu upp mynd</value>
+    <value>Hlaða upp mynd</value>
     <comment>图片/上传图片</comment>
   </data>
   <data name="Image.Title" xml:space="preserve">
-    <value>Ímynd</value>
+    <value>Mynd</value>
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
@@ -506,7 +506,7 @@
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
-    <value>Hladdu upp myndum</value>
+    <value>Hlaða upp myndum</value>
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
@@ -518,7 +518,7 @@
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Hlaða upp stillingum</value>
+    <value>Upphleðslustillingar</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>Dökkur</value>
+    <value>Dökkt</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Ljós</value>
+    <value>Ljóst</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Lestu skjöl í símanum um milliþjón: Skrá &gt; Flytja út &gt; Senda í síma, flipa- og skráavalmyndir og stöðustikan. Slökkt: allt þetta falið og ekkert sent á milliþjóninn.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Skýjageymsla</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Eigin stillingar þessarar upphleðslu (hér fyrir neðan)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Engin WebDAV-geymsla vistuð enn: bættu einni við með „Bæta við skýjageymslu…“.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Skýjageymslan sem þessi upphleðsla notar er ekki lengur vistuð: veldu aðra í stillingum hennar.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Til baka í myndupphleðslu</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Upphleðsla í „{0}“ mistókst: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Mappa fyrir myndir</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Nauðsynlegt: ritillinn og lesendur þínir opna myndir án WebDAV-lykilorðsins þíns, svo tengill á WebDAV-vistfangið myndi ekki birtast. Sláðu inn vistfang þar sem sömu skrár eru læsilegar án innskráningar (vefþjónn eða opinber deiling); tengillinn er þetta vistfang, svo mappan og skráarheitið.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Upphleðsla í WebDAV krefst vistaðrar WebDAV-geymslu og opinberrar vefslóðar.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Fylltu út Bucket: bucket-ið sem myndirnar fara í.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

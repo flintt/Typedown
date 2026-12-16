@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Fechar</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Novo código</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>No telemóvel, abra a aplicação de leitura e leia este código QR. Funciona uma única vez, durante 10 minutos, e desaparece ao fim de um minuto; não faça capturas de ecrã nem o partilhe.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>O código está oculto. Escolha Novo código para mostrar outro.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Ainda não há telemóveis.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>O registo deste PC no servidor de retransmissão já não é válido. Recomece em Leitura no telemóvel.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>O servidor de retransmissão respondeu: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Não é possível contactar o servidor de retransmissão. Verifique a rede e tente novamente.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Sem contacto há {0} dias: talvez reposto ou desinstalado. Remova-o se já não for usado.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Ainda não tem a aplicação no telemóvel? Leia este código com o telemóvel ou abra a página abaixo para obter o Typeleaf Markdown para Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>O servidor de retransmissão está em manutenção. Tente novamente mais tarde.</value>
   </data>
@@ -286,9 +274,501 @@
     <value>Enviar para o telemóvel</value>
   </data>
   <data name="consentWho" xml:space="preserve">
-    <value>O servidor de retransmissão é gerido pela Typeleaf, uma versão desta aplicação publicada na Microsoft Store; a sua utilização é gratuita dentro dos limites abaixo.</value>
+    <value>O servidor de retransmissão é gerido pelo Typeleaf, uma versão desta aplicação publicada na Microsoft Store; a sua utilização é gratuita dentro dos limites abaixo.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>É disponibilizado apenas por conveniência: pode nem sempre estar disponível e a sua fiabilidade não é garantida. Está prevista a possibilidade de utilizar, em alternativa, o seu próprio armazenamento WebDAV.</value>
+    <value>É disponibilizado apenas por conveniência: pode nem sempre estar disponível e a sua fiabilidade não é garantida. Em alternativa, pode usar o seu próprio armazenamento WebDAV ou S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Enviado através do servidor de retransmissão do Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Enviado através do seu armazenamento: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Alterar…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Envie através do seu próprio armazenamento WebDAV ou S3 em vez do servidor de retransmissão do Typeleaf. Os documentos são cifrados neste PC e guardados na pasta que escolher até todos os telemóveis os terem; os telemóveis leem-nos a partir daí. Nada passa pelos servidores do Typeleaf, e os únicos limites são os do seu armazenamento.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, um NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Compatível com S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Endereço</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Endpoint</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nome de utilizador</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Palavra-passe</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Região (vazio: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID da chave de acesso</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Chave de acesso secreta</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Endereços no estilo de caminho (MinIO; não para Aliyun OSS nem Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Os telemóveis usam outras credenciais (recomendado: credenciais que só possam ler e escrever nesta pasta)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nome de utilizador ou ID da chave de acesso dos telemóveis</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Palavra-passe ou chave secreta dos telemóveis</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testar ligação</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>A testar…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Ligado: é possível escrever, ler e listar a pasta ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Guardar e usar</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Preencha o endereço, o nome de utilizador e a palavra-passe (e o bucket, para S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Esta pasta já contém a caixa de entrada do telemóvel de outro PC ou aplicação. Escolher novamente «Guardar e usar» assume-a: os telemóveis adicionados lá deixam de receber desse PC e têm de ser adicionados de novo aqui. Para manter ambos, escolha outra pasta para este PC.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Os telemóveis adicionados até agora terão de ser adicionados novamente após esta alteração. Escolha «Guardar e usar» novamente para continuar.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>O armazenamento não aceitou o nome de utilizador e a palavra-passe (ou a chave de acesso e o segredo).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>O armazenamento não permite que estas credenciais usem esta pasta ou bucket.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>O bucket ou a pasta não foi encontrado no armazenamento.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Não é possível aceder ao armazenamento. Verifique o endereço e a rede e tente novamente.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>O certificado do armazenamento não foi aceite (expirado, autoassinado ou para outro nome).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>O http simples só é permitido na rede local. Use um endereço https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Isso não é um endereço web (começa por https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>O bucket está noutra região: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>A pasta do armazenamento contém agora outra caixa de entrada (recomeçada a partir de outro PC ou aplicação), por isso os telemóveis adicionados aqui deixaram de receber dela.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>No telemóvel, leia este código e depois escreva a frase-passe. O código contém as credenciais do seu armazenamento e a chave da caixa de entrada: oculta-se após um minuto; não faça uma captura de ecrã nem o partilhe.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Frase-passe do código QR (pelo menos 6 caracteres; escreve-a no telemóvel)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Mostrar código QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>A frase-passe precisa de pelo menos 6 caracteres.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>No telemóvel, adicione primeiro o seu armazenamento manualmente (o mesmo endereço, pasta e credenciais), depois escolha «Introduzir código de emparelhamento» e escreva o código abaixo. Funciona uma vez, durante 10 minutos; mantenha esta janela aberta até o telemóvel ser adicionado.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, adicionado {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Remover um telemóvel apenas deixa de esperar por ele: mantém as credenciais do armazenamento e a chave desta caixa de entrada. Para lhe cortar o acesso, altere a palavra-passe que ele usa, depois escolha «Recomeçar» e adicione novamente os outros telemóveis.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«Recomeçar» cria uma nova caixa de entrada na mesma pasta, com uma nova chave; depois, cada telemóvel terá de ser adicionado novamente.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Usar o meu próprio armazenamento…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Adicionar um telemóvel</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Usar antes o código QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>O código QR está oculto: só é mostrado durante um minuto de cada vez.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Mostrar um novo código QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>O código QR contém as credenciais do seu armazenamento, por isso é bloqueado com uma frase-passe: escolha-a aqui e escreva-a no telemóvel depois de ler o código.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ainda não tem a aplicação no telemóvel? Obtenha o Typeleaf Markdown para Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Este código pequeno só abre a página de transferência; não adiciona o telemóvel.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Mudar o nome</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Obter um novo código</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>O armazenamento está a recusar pedidos por agora ({0}), muito provavelmente por terem sido demasiados: alguns serviços, como o Jianguoyun, limitam os pedidos por conta. Tente novamente dentro de {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Os seus armazenamentos WebDAV e S3, guardados uma vez para tudo o que os usa (Enviar para o telemóvel, carregamento de imagens). As palavras-passe e as chaves secretas ficam guardadas neste PC, cifradas para a sua conta Windows. Remover aqui uma ligação não apaga nada no armazenamento.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Ainda não adicionou armazenamento na nuvem.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Adicionar armazenamento na nuvem…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nome (como aparece aqui)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Sessão iniciada ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Remover “{0}”? Nada é apagado no armazenamento; o envio através dele (Enviar para o telemóvel, carregamento de imagens) para até escolher outro.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Voltar a Leitura no telemóvel</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Para onde vão os documentos</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>O servidor de retransmissão do Typeleaf (grátis, nada a configurar)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>O seu armazenamento na nuvem</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Ainda não adicionou armazenamento na nuvem: adicione um em Definições &gt; Armazenamento na nuvem.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Pasta da caixa de entrada dos telemóveis</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Armazenamento na nuvem</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Não foi encontrada nenhuma pasta neste endereço. Verifique o endereço: termina com o nome da pasta partilhada e “/” (por exemplo https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>A cadeia de certificados do servidor está incompleta: envia o seu certificado sem o certificado intermédio. Instale a cadeia completa no servidor (por exemplo fullchain.pem) e tente novamente.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>O certificado do servidor é para outro nome. Um endereço IP não corresponde a um certificado emitido para um nome de domínio: use o nome do certificado.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Mostrar maior</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Clique em qualquer lado ou prima Esc para fechar</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Sem resposta de {0} em {1} s. Verifique o endereço e a porta; através de uma VPN o nome pode levar a outro servidor; uma porta que não fala HTTPS (TLS) nunca responde.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Parado: não testado.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: cada pasta diretamente em /dav/ torna-se uma pasta de sincronização própria. Coloque esta dentro de uma pasta de sincronização existente, por exemplo 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Esta pasta não existe no armazenamento: {0}. Crie-a lá primeiro ou escolha «Criar pasta» para a criar agora (no Jianguoyun, uma pasta diretamente em /dav/ torna-se uma nova pasta de sincronização).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Criar pasta</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Algo correu mal. Os detalhes estão no registo.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>O armazenamento teve um problema próprio. Tente novamente daqui a pouco.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>O armazenamento respondeu de uma forma que esta aplicação não consegue usar. Verifique se o endereço é o de WebDAV ou S3 (não uma página web) e tente novamente.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Ligado. A guardar…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>A ligação funciona ({0} ms). Ainda não está guardada: clique em Guardar para a manter.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>A gravação não terminou em {0} segundos, por isso a ligação não foi guardada. Clique em Guardar para tentar novamente.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Não foi possível guardar a palavra-passe neste PC, por isso a ligação não foi guardada. Clique em Guardar para tentar novamente.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Não foi possível escrever a ligação neste PC, por isso não foi guardada. Clique em Guardar para tentar novamente.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>«{0}» adicionado.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>«{0}» guardado.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Introduza novamente a palavra-passe: estava no Gestor de Credenciais do Windows, que não responde. Clique em Editar.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>As chaves da leitura no telemóvel ainda estão no Gestor de Credenciais do Windows, que não responde. Tente mais tarde ou depois de reiniciar o PC. Se continuar assim, clique em Recomeçar e adicione novamente os seus telemóveis.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>O armazenamento na nuvem usado para enviar precisa novamente da palavra-passe: em Definições &gt; Armazenamento na nuvem, clique em Editar.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>A carregar…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Ainda não foi adicionado nenhum telemóvel. Adicione um e este documento será enviado para ele.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>O armazenamento na nuvem usado para enviar, {0}, foi removido. Clique em Alterar… para escolher outro armazenamento ou o servidor de retransmissão.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>um armazenamento na nuvem removido</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Este documento tem {0} MB com as imagens; o servidor de retransmissão aceita até {1} MB por documento{2}. Use menos imagens ou imagens mais pequenas, ou divida o documento.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>O servidor de retransmissão aceita até {0} documentos por dia: tente novamente amanhã.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>O espaço para os seus telemóveis no servidor de retransmissão está cheio: restam {0} MB de {1} MB. Os telemóveis que leram documentos libertam espaço quando confirmam a receção; os documentos expiram ao fim de {2} dias.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Servidor de retransmissão: até {0} MB por documento, guardado {1} dias.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Servidor de retransmissão: até {0} MB por documento, guardado {1} dias, até {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} imagens foram reduzidas para caber no limite do servidor de retransmissão.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telemóvel</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, visto pela última vez {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} removeu este PC (no telemóvel ou ao apagar os dados). Já não recebe nada deste PC.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} foi removido.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Enviar para os telemóveis escolhidos…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Enviar para telemóveis</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Enviar «{0}» para:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Este servidor de retransmissão não consegue enviar para os telemóveis escolhidos: o documento vai para todos.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Para enviar apenas para os telemóveis escolhidos, atualize primeiro o Typeleaf Markdown para a versão 0.9.19 ou posterior em: {0}. Até lá, o documento vai para todos os telemóveis.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>O servidor de retransmissão não aceitou a escolha de telemóveis, por isso nada foi enviado (teria ido para todos os telemóveis). «Enviar para o telemóvel» envia para todos.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} já não está nesta caixa de entrada, por isso nada foi enviado.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Apenas para: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Não para {0}: já não está nesta caixa de entrada.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Código mais pequeno (requer Typeleaf Markdown 0.9.19 ou posterior)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>O envio foi interrompido a meio (uma ligação lenta ou instável). Tente novamente.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>O envio foi interrompido após {0} de {1} (uma ligação lenta ou instável). Tente novamente.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Enviar para o telemóvel</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Enviar {0} documentos para o telemóvel…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>A verificar…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>enviado tal como está agora no editor (ainda não guardado)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>O ficheiro já não existe.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Não é possível ler o ficheiro (pode estar a ser utilizado por outro programa).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>O ficheiro é demasiado grande para enviar ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Não foi possível apresentar o documento.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Demasiado grande para um documento.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Excede o número de documentos de hoje no servidor de retransmissão. Tente novamente amanhã.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Não há espaço suficiente no servidor de retransmissão.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Podem ser enviados: {0} de {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>acima do limite de hoje: {0} ({1} documentos por dia)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>acima do espaço livre no servidor de retransmissão: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>acima do limite de tamanho por documento: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>impossíveis de ler ou apresentar: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Não foi possível perguntar ao servidor de retransmissão quanto já foi utilizado.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Foram largados {0} documentos. Pode enviar no máximo {1} de cada vez: largue-os em grupos mais pequenos. Nada foi enviado.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Nada para enviar: nenhum destes é um ficheiro Markdown ou de texto.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Outros ficheiros ignorados (não são Markdown nem texto): {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Só foram analisados os primeiros {0} itens largados.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Enviar {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Ainda não foi adicionado nenhum telemóvel. Adicione um primeiro em «Leitura no telemóvel…».</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Para: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Enviar para:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>A enviar {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>A aguardar o servidor de retransmissão…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>A parar…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Parar o envio</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>não enviado (interrompido)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>não enviado</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>não enviado (sem ligação; verifique a rede e tente novamente)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>não enviado (o servidor de retransmissão está ocupado; tente novamente daqui a pouco)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Documentos enviados para o telemóvel: {0}. Deslize para baixo no telemóvel para os receber.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Enviados para o telemóvel: {0} de {1} documentos.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Reenviar os não enviados ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Documentos ainda não enviados para o telemóvel ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Continuar a enviar</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Parar o envio e fechar</value>
   </data>
 </root>

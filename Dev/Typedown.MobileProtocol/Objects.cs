@@ -70,8 +70,11 @@ public static class ObjectCodec
 /// <summary>The completion marker written after an object (protocol §4.2).</summary>
 public static class ReadyMarker
 {
-    public static byte[] Create(byte[] objectId, byte[] blob, string created, string expires) =>
-        CanonicalJson.Serialize(new JsonObject
+    /// <param name="to">The recipients (protocol §4.6, the second revision): the phones it is for, written sorted and
+    /// without repeats; none - every phone, and the marker byte for byte the first revision's.</param>
+    public static byte[] Create(byte[] objectId, byte[] blob, string created, string expires, IEnumerable<string>? to = null)
+    {
+        var marker = new JsonObject
         {
             ["v"] = 1,
             ["id"] = Ids.ToText(objectId),
@@ -79,15 +82,19 @@ public static class ReadyMarker
             ["sha256"] = Convert.ToHexStringLower(SHA256.HashData(blob)),
             ["created"] = created,
             ["expires"] = expires,
-        });
+        };
+        if (Recipients.Normalize(to) is { Count: > 0 } list) marker["to"] = new JsonArray(list.Select(d => (JsonNode)d).ToArray());
+        return CanonicalJson.Serialize(marker);
+    }
 
     /// <summary>The marker matches the downloaded object: same id, size and SHA-256 (protocol §4.4, 1).</summary>
     public static void Check(byte[] marker, byte[] objectId, byte[] blob)
     {
         var m = CanonicalJson.ParseObject(marker);
-        if ((int?)m["v"] != 1) throw new ProtocolRejectedException("marker version: update the app");
-        if ((string?)m["id"] != Ids.ToText(objectId) || (long?)m["size"] != blob.Length
-            || (string?)m["sha256"] != Convert.ToHexStringLower(SHA256.HashData(blob)))
+        if (!(m["v"] is JsonValue v && v.TryGetValue<int>(out var version)) || version != 1) throw new ProtocolRejectedException("marker version: update the app");
+        static string? Text(JsonNode? n) => n is JsonValue x && x.TryGetValue<string>(out var t) ? t : null;
+        if (Text(m["id"]) != Ids.ToText(objectId) || !(m["size"] is JsonValue sv && sv.TryGetValue<long>(out var size) && size == blob.Length)
+            || Text(m["sha256"]) != Convert.ToHexStringLower(SHA256.HashData(blob)))
             throw new ProtocolRejectedException("object does not match its marker");
     }
 }

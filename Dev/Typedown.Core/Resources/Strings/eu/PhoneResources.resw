@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Itxi</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Kode berria</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Ados</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Telefonoan, ireki irakurgailua eta eskaneatu kode hau. Behin bakarrik balio du, 10 minutuz, eta minutu bat igarotakoan ezkutatu egiten da; ez atera pantaila-argazkirik eta ez partekatu.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kodea ezkutatuta dago. Aukeratu Kode berria berriro bat erakusteko.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Oraindik ez dago telefonorik.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>PC honek tarteko zerbitzarian duen erregistroak ez du balio jada. Hasi berriro Telefonoan irakurtzea atalean.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Tarteko zerbitzariak erantzun du: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Ezin da tarteko zerbitzarira iritsi. Egiaztatu sarea eta saiatu berriro.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} egun konektatu gabe: agian berrezarri edo desinstalatu egin da. Kendu, erabiltzen ez bada.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Ez duzu oraindik telefonoko aplikaziorik? Eskaneatu kode hau telefonoarekin, edo ireki beheko orria, Androiderako Typeleaf Markdown lortzeko.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Tarteko zerbitzaria mantentze-lanetan dago. Saiatu berriro geroago.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Tarteko zerbitzaria Typeleaf-ek kudeatzen du, Microsoft Store-n argitaratutako aplikazio honen bertsio batek; doan erabil daiteke beheko mugen barruan.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Erosotasunerako baino ez da eskaintzen: baliteke beti erabilgarri ez egotea, eta ez da haren fidagarritasuna bermatzen. Horren ordez zure WebDAV biltegiratzea erabili ahal izatea aurreikusita dago.</value>
+    <value>Erosotasunerako baino ez da eskaintzen: baliteke beti erabilgarri ez egotea, eta ez da haren fidagarritasuna bermatzen. Horren ordez, zure WebDAV edo S3 biltegiratzea erabil dezakezu.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf-en tarteko zerbitzariaren bidez bidalia.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Zure biltegiratzearen bidez bidalia: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Aldatu…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Bidali zure WebDAV edo S3 biltegiratzearen bidez, Typeleaf-en tarteko zerbitzariaren ordez. Dokumentuak PC honetan zifratzen dira eta aukeratzen duzun karpetan gordetzen dira telefono guztiek jaso arte; telefonoek handik irakurtzen dituzte. Ezer ez da Typeleaf-en zerbitzarietatik igarotzen, eta zure biltegiratzearen mugak baino ez daude.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS bat, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3rekin bateragarria (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Helbidea</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Amaiera-puntua</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Erabiltzaile-izena</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Pasahitza</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucketa</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Eskualdea (hutsik: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Sarbide-gakoaren IDa</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Sarbide-gako sekretua</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Bide-estiloko helbideak (MinIO; ez Aliyun OSS edo Tencent COS-erako)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonoek beste kredentzial batzuk erabiltzen dituzte (gomendatua: karpeta honetan irakurri eta idatzi baino egin ezin dutenak)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Telefonoen erabiltzaile-izena edo sarbide-gakoaren IDa</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Telefonoen pasahitza edo gako sekretua</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Probatu konexioa</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Probatzen…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Konektatuta: karpetan idatzi, irakurri eta edukia zerrendatu daiteke ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Gorde eta erabili</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Utzi</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Bete helbidea, erabiltzaile-izena eta pasahitza (eta bucketa S3rako).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Karpeta honek dagoeneko beste ordenagailu edo aplikazio baten telefono-sarrera-ontzia du. «Gorde eta erabili» berriro aukeratzeak bere gain hartzen du: han gehitutako telefonoek ez dute gehiago ordenagailu horretatik jasoko, eta hemen berriro gehitu behar dira. Biak gordetzeko, aukeratu beste karpeta bat ordenagailu honentzat.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Orain arte gehitutako telefonoak berriro gehitu behar dira aldaketa honen ondoren. Jarraitzeko, aukeratu berriro Gorde eta erabili.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Biltegiratzeak ez ditu onartu erabiltzaile-izena eta pasahitza (edo sarbide-gakoa eta sekretua).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Biltegiratzeak ez die kredentzial hauei karpeta edo bucket hau erabiltzen uzten.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Ez da aurkitu bucketa edo karpeta biltegiratzean.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Ezin da biltegiratzera iritsi. Egiaztatu helbidea eta sarea, eta saiatu berriro.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Ez da onartu biltegiratzearen ziurtagiria (iraungita, autosinatua edo beste izen baterako).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http zifratu gabea sare lokalean bakarrik onartzen da. Erabili https helbide bat.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Hori ez da web-helbide bat (https:// hasiera du).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucketa beste eskualde batean dago: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Biltegiratzeko karpetak beste sarrera-ontzi bat du orain (beste PC edo aplikazio batetik hasi da berriro), beraz hemen gehitutako telefonoek ez dute handik gehiago jasotzen.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Telefonoan, eskaneatu kode hau eta idatzi pasaesaldia. Kodeak zure biltegiratzearen kredentzialak eta sarrera-ontziaren gakoa ditu: minutu bat igarotakoan ezkutatu egiten da; ez atera pantaila-argazkirik eta ez partekatu.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR kodearen pasaesaldia (gutxienez 6 karaktere; telefonoan idatziko duzu)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Erakutsi QR kodea</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Pasaesaldiak gutxienez 6 karaktere behar ditu.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Telefonoan, gehitu lehenik zure biltegiratzea eskuz (helbide, karpeta eta kredentzial berak), gero aukeratu Idatzi parekatze-kodea eta idatzi beheko kodea. Behin bakarrik balio du, 10 minutuz; utzi leiho hau irekita telefonoa gehitu arte.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, gehitua: {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Telefono bat kentzeak hari itxaroteari uztea besterik ez dakar: biltegiratzearen kredentzialak eta sarrera-ontzi honen gakoa gordetzen ditu. Sarbidea mozteko, aldatu erabiltzen duen pasahitza, gero aukeratu Hasi berriro eta gehitu berriro gainerako telefonoak.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Hasi berriro aukerak sarrera-ontzi berri bat sortzen du karpeta berean, gako berri batekin; ondoren, telefono guztiak berriro gehitu behar dira.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Erabili nire biltegiratzea…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Gehitu telefono bat</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Erabili QR kodea horren ordez</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR kodea ezkutatuta dago: minutu batez bakarrik erakusten da aldi bakoitzean.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Erakutsi QR kode berri bat</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR kodeak zure biltegiratzearen kredentzialak ditu; beraz, pasaesaldi batekin blokeatzen da: aukeratu bat hemen, eta idatzi telefonoan eskaneatu ondoren.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Telefonoan ez duzu aplikaziorik oraindik? Lortu Typeleaf Markdown Androiderako:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Kode txiki honek deskarga-orria soilik irekitzen du; ez du telefonoa gehitzen.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Aldatu izena</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Lortu kode berri bat</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Biltegiratzeak eskaerak baztertzen ditu oraingoz ({0}), seguruenik gehiegi izan direlako: zerbitzu batzuek, Jianguoyunek esaterako, kontu bakoitzaren eskaerak mugatzen dituzte. Saiatu berriro {1} min barru.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Zure WebDAV eta S3 biltegiratzeak, behin gordeta erabiltzen dituen guztirako (Bidali telefonora, irudiak igotzea). Pasahitzak eta gako sekretuak ordenagailu honetan gordetzen dira, zure Windows kontuarentzat enkriptatuta. Hemen konexio bat kentzeak ez du ezer ezabatzen biltegiratzean.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Oraindik ez da hodeiko biltegiratzerik gehitu.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Gehitu hodeiko biltegiratzea…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Editatu</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Izena (hemen erakusten den bezala)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Saioa hasita ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" kendu? Biltegiratzean ez da ezer ezabatzen; haren bidezko bidalketa (Bidali telefonora, irudiak igotzea) gelditu egingo da beste bat aukeratu arte.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Itzuli Telefonoan irakurtzera</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Gorde</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Nora doaz dokumentuak</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf-en errelea (doan, ezer konfiguratu gabe)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Zure hodeiko biltegiratzea</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Oraindik ez da hodeiko biltegiratzerik gehitu: gehitu bat Ezarpenak &gt; Hodeiko biltegiratzea atalean.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Telefonoen sarrera-ontziaren karpeta</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Hodeiko biltegiratzea</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Ez da karpetarik aurkitu helbide honetan. Egiaztatu helbidea: partekatutako karpetaren izenarekin eta "/" ikurrarekin amaitzen da (adibidez https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Zerbitzariaren ziurtagiri-katea osatu gabe dago: bere ziurtagiria bitarteko ziurtagiririk gabe bidaltzen du. Instalatu kate osoa zerbitzarian (adibidez fullchain.pem) eta saiatu berriro.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Zerbitzariaren ziurtagiria beste izen baterako da. IP helbide bat ez dator bat domeinu-izen baterako ziurtagiriarekin: erabili ziurtagiriko izena.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Erakutsi handiago</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Sakatu edonon edo sakatu Esc ixteko</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Ez dago {0}(r)en erantzunik {1} s-tan. Egiaztatu helbidea eta ataka; VPN bidez izenak beste zerbitzari batera eraman dezake; HTTPS (TLS) hitz egiten ez duen atakak ez du inoiz erantzuten.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Gelditu</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Geldituta: probatu gabe.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/-en zuzenean dagoen karpeta bakoitza sinkronizazio-karpeta bereizi bihurtzen da. Jarri hau lehendik dagoen sinkronizazio-karpeta baten barruan, adibidez 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Karpeta hau ez dago biltegiratzean: {0}. Sortu lehenengo bertan, edo aukeratu «Sortu karpeta» orain sortzeko (Jianguoyun-en /dav/-en zuzenean dagoen karpeta sinkronizazio-karpeta berri bihurtzen da).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Sortu karpeta</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Zerbait gaizki joan da. Xehetasunak erregistroan daude.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Biltegiratzeak bere arazo bat izan du. Saiatu berriro pixka bat barru.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Biltegiratzeak aplikazio honek erabili ezin duen moduan erantzun du. Egiaztatu helbidea WebDAV edo S3 helbidea dela (ez web-orri bat) eta saiatu berriro.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Konektatuta. Gordetzen…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Konexioak funtzionatzen du ({0} ms). Oraindik ez dago gordeta: egin klik Gorde botoian gordetzeko.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Gordetzea ez da {0} segundotan amaitu; beraz, konexioa ez da gorde. Egin klik berriro Gorde botoian.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Ezin izan da pasahitza ordenagailu honetan gorde; beraz, konexioa ez da gorde. Egin klik berriro Gorde botoian.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Ezin izan da konexioa ordenagailu honetan idatzi; beraz, ez da gorde. Egin klik berriro Gorde botoian.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>«{0}» gehitu da.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>«{0}» gorde da.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Idatzi berriro pasahitza: Windows-eko kredentzialen kudeatzailean zegoen, eta ez du erantzuten. Egin klik Editatu botoian.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Telefonoan irakurtzeko gakoak Windows-eko kredentzialen kudeatzailean daude oraindik, eta ez du erantzuten. Saiatu geroago edo ordenagailua berrabiarazi ondoren. Horrela jarraitzen badu, egin klik Hasi berriro botoian eta gehitu berriro telefonoak.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Bidaltzeko erabiltzen den hodeiko biltegiratzeak pasahitza behar du berriro: Konfigurazioa &gt; Hodeiko biltegiratzea atalean, egin klik Editatu botoian.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Kargatzen…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Oraindik ez da telefonorik gehitu. Gehitu bat, eta dokumentu hau hara bidaliko da.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Bidaltzeko erabiltzen zen hodeiko biltegiratzea, {0}, kendu egin da. Egin klik Aldatu… botoian beste biltegiratze bat edo errelea aukeratzeko.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>kendutako hodeiko biltegiratze bat</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dokumentu honek {0} MB ditu irudiekin; tarteko zerbitzariak gehienez {1} MB onartzen ditu dokumentuko{2}. Erabili irudi gutxiago edo txikiagoak, edo zatitu dokumentua.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Tarteko zerbitzariak gehienez {0} dokumentu onartzen ditu egunean: saiatu berriro bihar.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Tarteko zerbitzarian zure telefonoentzako tokia beteta dago: {0} MB geratzen dira {1} MB-tik. Dokumentuak irakurri dituzten telefonoek tokia askatzen dute jaso dituztela berresten dutenean; dokumentuak {2} egunen buruan iraungitzen dira.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Tarteko zerbitzaria: gehienez {0} MB dokumentuko, {1} egunez gordeta.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Tarteko zerbitzaria: gehienez {0} MB dokumentuko, {1} egunez gordeta, {2} arte.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Tarteko zerbitzariaren mugan sartzeko txikitutako irudiak: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefono</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, azken konexioa: {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} gailuak PC hau kendu du (telefonoan edo datuak garbituta). Ez du PC honetatik ezer jasotzen jada.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} kendu da.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Bidali aukeratutako telefonoetara…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Bidali telefonoetara</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Bidali «{0}» hona:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Bidali</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Tarteko zerbitzari honek ezin du aukeratutako telefonoetara bidali: dokumentua guztietara doa.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Aukeratutako telefonoetara soilik bidaltzeko, eguneratu lehenik Typeleaf Markdown 0.9.19 bertsiora edo berriagora hauetan: {0}. Bitartean, dokumentua telefono guztietara doa.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Tarteko zerbitzariak ez du telefonoen aukera onartu; beraz, ez da ezer bidali (telefono guztietara joango zen). «Bidali telefonora» aukerak guztietara bidaltzen du.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ez dago jada sarrera-ontzi honetan; beraz, ez da ezer bidali.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Hauetara soilik: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ez hauetara: {0} (ez dago jada sarrera-ontzi honetan).</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kode txikiagoa (Typeleaf Markdown 0.9.19 edo berriagoa behar da)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Igoera erdibidean eten da (konexio motela edo ezegonkorra). Saiatu berriro.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Igoera eten da {1}(e)tik {0} bidali ondoren (konexio motela edo ezegonkorra). Saiatu berriro.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Bidali telefonora</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Bidali {0} dokumentu telefonora…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Egiaztatzen…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>editorean orain dagoen bezala bidaliko da (oraindik gorde gabe)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Fitxategia ez dago jada.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Ezin da fitxategia irakurri (baliteke beste programa bat hura erabiltzen ari izatea).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Fitxategia handiegia da bidaltzeko ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Ezin izan da dokumentua errendatu.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Handiegia dokumentu bakarrerako.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Tarteko zerbitzariaren gaurko dokumentu kopurua gainditu da. Saiatu berriro bihar.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Ez dago leku nahikorik tarteko zerbitzarian.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{1} dokumentutatik {0} bidal daitezke</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} gaurko mugaren gainetik (egunean {1} dokumentu)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} tarteko zerbitzarian geratzen den tokiaren gainetik</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} dokumentu bakoitzeko tamaina-mugaren gainetik</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} ezin dira irakurri edo errendatu</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Ezin izan zaio tarteko zerbitzariari galdetu orain arte zenbat erabili den.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0} dokumentu jaregin dira. Gehienez {1} bidal daitezke aldi berean: jaregin itzazu talde txikiagotan. Ez da ezer bidali.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Ez dago bidaltzekorik: horietako bat ere ez da Markdown edo testu-fitxategia.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Markdown edo testua ez diren beste fitxategi batzuk kanpoan utzi dira: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Jaregindako lehen {0} elementuak bakarrik aztertu dira.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Bidali ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Oraindik ez da telefonorik gehitu. Gehitu bat lehenengo “Telefonoan irakurtzea…” atalean.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Hartzailea: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Bidali hona:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Bidaltzen {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Tarteko zerbitzariaren zain…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Gelditzen…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Gelditu bidalketa</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>bidali gabe (geldituta)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>bidali gabe</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>bidali gabe (ezin da konektatu; egiaztatu sarea eta saiatu berriro)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>bidali gabe (tarteko zerbitzaria lanpetuta dago; saiatu berriro geroxeago)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Telefonora bidalitako dokumentuak: {0}. Telefonoan, pasatu hatza behera jasotzeko.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Telefonora bidalitako dokumentuak: {0}/{1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Saiatu berriro bidali gabeekin ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Oraindik telefonora bidali gabeko dokumentuak ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Jarraitu bidaltzen</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Gelditu bidalketa eta itxi</value>
   </data>
 </root>

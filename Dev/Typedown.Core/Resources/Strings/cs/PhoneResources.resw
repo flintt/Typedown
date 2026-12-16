@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Zavřít</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nový kód</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>V telefonu otevřete čtečku a naskenujte tento kód. Platí jen jednou a 10 minut, po minutě se skryje; nepořizujte jeho snímek obrazovky ani ho nesdílejte.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kód je skrytý. Nový zobrazíte volbou Nový kód.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Zatím žádné telefony.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Registrace tohoto počítače na přenosovém serveru už neplatí. Začněte znovu v okně Čtení v telefonu.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Přenosový server odpověděl: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Přenosový server není dostupný. Zkontrolujte síť a zkuste to znovu.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Bez spojení {0} dní: možná byl resetován nebo odinstalován. Pokud se už nepoužívá, odeberte ho.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Ještě nemáte aplikaci v telefonu? Naskenujte tento kód telefonem nebo otevřete stránku níže a stáhněte si Typeleaf Markdown pro Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Na přenosovém serveru probíhá údržba. Zkuste to prosím později.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Přenosový server provozuje Typeleaf, verze této aplikace vydaná v obchodě Microsoft Store; v rámci níže uvedených limitů je zdarma.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Nabízí se jen pro pohodlí: nemusí být vždy k dispozici a jeho spolehlivost není zaručena. Plánuje se možnost používat místo něj vlastní úložiště WebDAV.</value>
+    <value>Nabízí se jen pro pohodlí: nemusí být vždy k dispozici a jeho spolehlivost není zaručena. Místo něj můžete použít vlastní úložiště WebDAV nebo S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Odesláno přes přenosový server Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Odesláno přes vaše úložiště: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Změnit…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Odesílejte přes vlastní úložiště WebDAV nebo S3 místo přenosového serveru Typeleaf. Dokumenty se šifrují na tomto počítači a zůstávají ve zvolené složce, dokud je nemají všechny telefony; telefony si je odtud přečtou. Nic nejde přes servery Typeleaf a neplatí žádné limity kromě limitů vašeho úložiště.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Kompatibilní s S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Koncový bod</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Uživatelské jméno</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Heslo</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Kontejner (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Oblast (prázdné: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID přístupového klíče</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Tajný přístupový klíč</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adresy ve stylu cesty (MinIO; ne pro Aliyun OSS ani Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefony používají jiné přihlašovací údaje (doporučeno: takové, které smějí jen číst a zapisovat do této složky)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Uživatelské jméno nebo ID přístupového klíče pro telefony</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Heslo nebo tajný klíč pro telefony</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Otestovat připojení</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testuje se…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Připojeno: do složky lze zapisovat, číst z ní a vypsat ji ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Uložit a použít</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Vyplňte adresu, uživatelské jméno a heslo (a u S3 také kontejner).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Tato složka už obsahuje schránku telefonů jiného počítače nebo aplikace. Opětovné „Uložit a použít“ ji převezme: telefony přidané tam přestanou z toho počítače dostávat a je třeba je přidat znovu zde. Chcete-li zachovat obojí, zvolte pro tento počítač jinou složku.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Dosud přidané telefony bude po této změně nutné přidat znovu. Pokračujte tak, že znovu zvolíte Uložit a použít.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Úložiště nepřijalo uživatelské jméno a heslo (nebo přístupový a tajný klíč).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Úložiště nepovoluje těmto přihlašovacím údajům používat tuto složku nebo kontejner.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Kontejner nebo složka nebyly v úložišti nalezeny.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Úložiště není dostupné. Zkontrolujte adresu a síť a zkuste to znovu.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Certifikát úložiště nebyl přijat (vypršel, je podepsaný sám sebou nebo patří k jinému názvu).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Nešifrované http je povoleno jen v místní síti. Použijte adresu https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>To není webová adresa (začíná na https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Kontejner je v jiné oblasti: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Složka úložiště teď obsahuje jinou schránku (začalo se znovu z jiného počítače nebo aplikace), takže telefony přidané zde z ní už nedostávají dokumenty.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>V telefonu naskenujte tento kód a pak zadejte heslovou frázi. Kód obsahuje přihlašovací údaje k vašemu úložišti a klíč schránky: po minutě se skryje; nepořizujte jeho snímek obrazovky ani ho nesdílejte.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Heslová fráze QR kódu (nejméně 6 znaků; zadáte ji v telefonu)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Zobrazit QR kód</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Heslová fráze musí mít nejméně 6 znaků.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>V telefonu nejdřív ručně přidejte své úložiště (stejnou adresu, složku a přihlašovací údaje), pak zvolte Zadat párovací kód a napište kód níže. Platí jen jednou a 10 minut; nechte toto okno otevřené, dokud se telefon nepřidá.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, přidán {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Odebráním telefonu se na něj jen přestane čekat: přihlašovací údaje k úložišti i klíč této schránky si ponechá. Chcete-li mu přístup odebrat, změňte heslo, které používá, pak zvolte Začít znovu a ostatní telefony přidejte znovu.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Začít znovu vytvoří ve stejné složce novou schránku s novým klíčem; všechny telefony pak bude nutné přidat znovu.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Použít vlastní úložiště…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Přidat telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Použít raději QR kód</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR kód je skrytý: zobrazuje se vždy jen na minutu.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Zobrazit nový QR kód</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR kód obsahuje přihlašovací údaje k vašemu úložišti, proto je zamčený heslovou frází: zvolte ji zde a po naskenování ji zadejte v telefonu.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ještě nemáte aplikaci v telefonu? Stáhněte si Typeleaf Markdown pro Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Tento malý kód jen otevře stránku ke stažení; telefon nepřidá.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Přejmenovat</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Získat nový kód</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Úložiště teď odmítá požadavky ({0}), nejspíš proto, že jich bylo příliš mnoho: některé služby, např. Jianguoyun, omezují počet požadavků na účet. Zkuste to znovu za {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Vaše úložiště WebDAV a S3, uložená jednou pro vše, co je používá (Odeslat do telefonu, nahrávání obrázků). Hesla a tajné klíče se uchovávají v tomto počítači, zašifrované pro váš účet Windows. Odebrání připojení zde na úložišti nic nesmaže.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Zatím jste nepřidali žádné cloudové úložiště.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Přidat cloudové úložiště…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Upravit</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Název (jak se zde zobrazí)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Přihlášeno ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Odebrat „{0}“? Na úložišti se nic nesmaže; odesílání přes něj (Odeslat do telefonu, nahrávání obrázků) se zastaví, dokud nevyberete jiné.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Zpět na Čtení v telefonu</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Kam dokumenty jdou</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Přenosový server Typeleaf (zdarma, bez nastavení)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Vaše cloudové úložiště</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Zatím jste nepřidali žádné cloudové úložiště: přidejte ho v Nastavení &gt; Cloudové úložiště.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Složka pro doručenou poštu telefonů</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Cloudové úložiště</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Na této adrese nebyla nalezena žádná složka. Zkontrolujte adresu: končí názvem sdílené složky a „/“ (například https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Řetěz certifikátů serveru je neúplný: server posílá svůj certifikát bez zprostředkujícího certifikátu. Nainstalujte na server celý řetěz (např. fullchain.pem) a zkuste to znovu.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Certifikát serveru je pro jiný název. IP adresa neodpovídá certifikátu vydanému pro doménové jméno: použijte název z certifikátu.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Zobrazit větší</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Kliknutím kamkoli nebo klávesou Esc zavřete</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Žádná odpověď od {0} za {1} s. Zkontrolujte adresu a port; přes VPN může název vést na jiný server; port, který nemluví HTTPS (TLS), nikdy neodpoví.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Zastavit</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Zastaveno: neotestováno.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: každá složka přímo pod /dav/ se stane samostatnou synchronizační složkou. Umístěte tuto do existující synchronizační složky, např. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Tato složka na úložišti není: {0}. Nejprve ji tam vytvořte, nebo zvolte „Vytvořit složku“ a vytvořte ji hned (na Jianguoyun se složka přímo pod /dav/ stane novou synchronizační složkou).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Vytvořit složku</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Něco se pokazilo. Podrobnosti jsou v protokolu.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Úložiště mělo vlastní potíž. Zkuste to za chvíli znovu.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Úložiště odpovědělo způsobem, který tato aplikace nedokáže použít. Zkontrolujte, že adresa je adresou WebDAV nebo S3 (ne webové stránky), a zkuste to znovu.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Připojeno. Ukládání…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Připojení funguje ({0} ms). Ještě není uložené: klikněte na Uložit.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Ukládání neskončilo do {0} s, takže připojení není uložené. Klikněte znovu na Uložit.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Heslo se na tomto počítači nepodařilo uchovat, takže připojení není uložené. Klikněte znovu na Uložit.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Připojení se na tomto počítači nepodařilo zapsat, takže není uložené. Klikněte znovu na Uložit.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Přidáno „{0}“.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Uloženo „{0}“.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Zadejte heslo znovu: bylo ve Správci pověření systému Windows, který neodpovídá. Klikněte na Upravit.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Klíče čtení v telefonu jsou stále ve Správci pověření systému Windows, který neodpovídá. Zkuste to později nebo po restartování počítače. Pokud to tak zůstane, klikněte na Začít znovu a přidejte telefony znovu.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Cloudové úložiště pro odesílání potřebuje znovu heslo: v Nastavení &gt; Cloudové úložiště klikněte na Upravit.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Načítání…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Zatím není přidán žádný telefon. Přidejte ho a tento dokument se do něj odešle.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Cloudové úložiště používané k odesílání, {0}, bylo odebráno. Klikněte na Změnit… a vyberte jiné úložiště nebo přenosový server.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>odebrané cloudové úložiště</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Tento dokument má i s obrázky {0} MB; přenosový server přijme nejvýše {1} MB na dokument{2}. Použijte méně nebo menší obrázky, nebo dokument rozdělte.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Přenosový server přijme nejvýše {0} dokumentů denně: zkuste to znovu zítra.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Místo pro vaše telefony na přenosovém serveru je plné: zbývá {0} MB z {1} MB. Telefony, které dokumenty přečetly, uvolní místo, když potvrdí jejich přijetí; dokumenty vyprší po {2} dnech.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Přenosový server: nejvýše {0} MB na dokument, uchováno {1} dní.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Přenosový server: nejvýše {0} MB na dokument, uchováno {1} dní, do {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Zmenšené obrázky, aby se vešly do limitu přenosového serveru: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, naposledy připojen {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} odebral tento počítač (v telefonu nebo vymazáním dat). Z tohoto počítače už nic nepřijímá.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} je odebrán.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Odeslat do vybraných telefonů…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Odeslat do telefonů</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Odeslat „{0}“ do:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Odeslat</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Tento přenosový server neumí odesílat do vybraných telefonů: dokument dostanou všechny.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Chcete-li odesílat jen do vybraných telefonů, nejprve aktualizujte Typeleaf Markdown na verzi 0.9.19 nebo novější v: {0}. Do té doby dokument dostanou všechny telefony.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Přenosový server nepřijal výběr telefonů, takže nic nebylo odesláno (dokument by dostal každý telefon). „Odeslat do telefonu“ odesílá do všech.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} už v této schránce není, takže nic nebylo odesláno.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Pouze do: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ne do: {0} – už v této schránce není.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Menší kód (vyžaduje Typeleaf Markdown 0.9.19 nebo novější)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Nahrávání se v půlce přerušilo (pomalé nebo nestabilní připojení). Zkuste to znovu.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Nahrávání se přerušilo po {0} z {1} (pomalé nebo nestabilní připojení). Zkuste to znovu.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Odeslat do telefonu</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Odeslat vybrané dokumenty do telefonu ({0})…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Kontrola…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>odešle se tak, jak je teď v editoru (zatím neuloženo)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Soubor už neexistuje.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Soubor nelze přečíst (možná ho používá jiný program).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Soubor je k odeslání příliš velký ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Dokument se nepodařilo vykreslit.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Příliš velký na jeden dokument.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Dnešní počet dokumentů pro přenosový server je vyčerpán. Zkuste to znovu zítra.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Na přenosovém serveru nezbývá dost místa.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Lze odeslat: {0} z {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>nad dnešní limit: {0} (nejvýše {1} dokumentů denně)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>nad zbývající místo na přenosovém serveru: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>nad limit velikosti jednoho dokumentu: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>nelze přečíst nebo vykreslit: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Od přenosového serveru se nepodařilo zjistit, kolik je zatím využito.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Počet přetažených dokumentů: {0}. Najednou lze odeslat nejvýše {1}: přetáhněte je po menších skupinách. Nic nebylo odesláno.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Není co odeslat: žádný z těchto souborů není soubor Markdown ani textový soubor.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Další soubory, které nejsou Markdown ani text, byly vynechány: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Prohlédnuto bylo jen prvních {0} přetažených položek.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Odeslat ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Zatím není přidán žádný telefon. Nejdřív ho přidejte v „Čtení v telefonu…“.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Komu: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Odeslat do:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Odesílání {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Čekání na přenosový server…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Zastavování…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Zastavit odesílání</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>neodesláno (zastaveno)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>neodesláno</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>neodesláno (nelze se připojit; zkontrolujte síť a zkuste to znovu)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>neodesláno (přenosový server je vytížený; zkuste to znovu za chvíli)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Do telefonu odesláno dokumentů: {0}. V telefonu je načtete potažením dolů.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Do telefonu odesláno dokumentů: {0} z {1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Znovu odeslat neodeslané ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Dokumenty, které ještě nebyly odeslány do telefonu ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Pokračovat v odesílání</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Zastavit odesílání a zavřít</value>
   </data>
 </root>

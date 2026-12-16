@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>Ynglŷn â Application</value>
+    <value>Ynghylch yr ap</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -346,11 +346,11 @@
     <comment>通用/打开后应用会在文件发生修改时自动保存</comment>
   </data>
   <data name="General.AutoSave.Title" xml:space="preserve">
-    <value>Auto arbed</value>
+    <value>Cadw awtomatig</value>
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Arfer</value>
+    <value>Addasedig</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -410,7 +410,7 @@
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Hwylus</value>
+    <value>Llwybrau byr</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -514,7 +514,7 @@
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>Hwylus</value>
+    <value>Llwybrau byr</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Darllenwch ddogfennau ar eich ffôn drwy weinydd cyfnewid: Ffeil &gt; Allforio &gt; Anfon i'r ffôn, dewislenni'r tab a'r ffeil a'r bar statws. I ffwrdd: y cyfan wedi'i guddio, a dim yn cael ei anfon i'r gweinydd cyfnewid.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Storfa cwmwl</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Gosodiadau’r uwchlwytho hwn ei hun (isod)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Dim storfa WebDAV wedi’i chadw eto: ychwanegwch un gydag “Ychwanegu storfa cwmwl…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Nid yw’r storfa cwmwl y mae’r uwchlwytho hwn yn ei defnyddio wedi’i chadw mwyach: dewiswch un arall yn ei osodiadau.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Yn ôl i uwchlwytho delweddau</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Methodd uwchlwytho i “{0}”: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Ffolder ar gyfer delweddau</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Gofynnol: mae’r golygydd a’ch darllenwyr yn agor lluniau heb eich cyfrinair WebDAV, felly ni fyddai dolen i’r cyfeiriad WebDAV yn dangos. Rhowch gyfeiriad lle gellir darllen yr un ffeiliau heb fewngofnodi (gweinydd gwe neu rannu cyhoeddus); y ddolen yw’r cyfeiriad hwn, yna’r ffolder ac enw’r ffeil.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Mae uwchlwytho i WebDAV angen storfa WebDAV wedi’i chadw ac URL cyhoeddus.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Llenwch Bucket: y bucket y mae’r lluniau’n mynd iddo.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

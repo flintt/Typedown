@@ -1,0 +1,369 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
+
+/// <summary>
+/// Marks in a document (the user's 54, 2026-12-03: "文档可以添加标记，快捷键在标记之间快速跳动"), through real keys and the
+/// real menu. MK01: Ctrl+F2 marks three blocks (a paragraph, a list item far down, the last paragraph); a ribbon beside
+/// each; F2 and Shift+F2 put the caret on the next and previous one, round the document, each brought into view; the file
+/// on disk is not touched; a paragraph typed above moves them along; saved, closed and opened again they are there; the
+/// file changed outside (lines added above, the last marked paragraph deleted) they are found by their text, the one whose
+/// text is gone dropped; source mode shows them on their lines and jumps; reading mode jumps; Edit > Marks > Clear takes
+/// them all, also after reopening. MK02: the keys are in Settings > Shortcuts and can be changed.
+/// </summary>
+internal static partial class Program
+{
+    private static string MarksFixture()
+    {
+        var lines = new List<string> { "# MK01 marks", "", "Intro paragraph.", "" };
+        for (var i = 1; i <= 40; i++) { lines.Add($"Filler paragraph {i} with some words to fill the line."); lines.Add(""); }
+        lines.AddRange(new[] { "- alpha item", "- beta item", "- gamma item", "" });
+        for (var i = 41; i <= 80; i++) { lines.Add($"Filler paragraph {i} with some words to fill the line."); lines.Add(""); }
+        lines.Add("Closing paragraph at the end.");
+        return string.Join("\n", lines) + "\n";
+    }
+
+    // The block the caret is in (its text) and whether it is in the window, in the visual editor.
+    private const string MarkCaretScript = @"JSON.stringify((() => {
+        const n = getSelection().anchorNode; const e = n && (n.nodeType === 1 ? n : n.parentElement);
+        const b = e && e.closest('#ag-editor-id li, #ag-editor-id p, #ag-editor-id h1');
+        if (!b) return { text: null };
+        const r = b.getBoundingClientRect();
+        return { text: b.textContent.trim(), top: Math.round(r.top), bottom: Math.round(r.bottom), inView: r.top >= 0 && r.bottom <= innerHeight, focus: document.hasFocus() };
+    })())";
+
+    // The marks the page has, and the ribbons drawn: each with the text of the block beside it.
+    private const string MarksShownScript = @"JSON.stringify((() => {
+        const m = window.__typedownMarks || { marks: [] };
+        const ribbons = [...document.querySelectorAll('.td-marks .td-mark')].map(x => {
+            const r = x.getBoundingClientRect(); const y = r.top + r.height / 2;
+            const beside = [...document.querySelectorAll('#ag-editor-id li, #ag-editor-id p, #ag-editor-id h1')].filter(b => { const q = b.getBoundingClientRect(); return q.height && y >= q.top && y <= q.bottom && !b.querySelector('li') }).map(b => b.textContent.trim());
+            return { top: Math.round(r.top), left: Math.round(r.left), beside: beside[beside.length - 1] || null };
+        });
+        return { marks: m.marks, ribbons, cm: (() => { const e = document.querySelector('.CodeMirror'); if (!e) return 0; const cm = e.CodeMirror; let n = 0; for (let i = 0; i < cm.lineCount(); i++) if ((cm.lineInfo(i).wrapClass || '').includes('cm-td-mark')) n++; return n })() };
+    })())";
+
+    private static async Task MK01(List<string> notes)
+    {
+        var original = MarksFixture();
+        var path = Fixture("mk01.md", original);
+        using var c = await Session("e2e MK01");
+        var id = await Open(c, path);
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<JObject> Eval(string script) => JObject.Parse((string?)(await c.Call("test.editor.eval", new { windowId, script }))["result"] ?? "{}");
+        async Task<JObject> Shown() => await Eval(MarksShownScript);
+        async Task<string[]> MarkTexts() => ((JArray?)(await Shown())["marks"] ?? new JArray()).Select(m => (string)m["text"]!).ToArray();
+        async Task<JObject> Caret() => await Eval(MarkCaretScript);
+        async Task Focus()
+        {
+            await Activate(window);
+            await c.Call("test.editor.focus", new { windowId });
+            await Task.Delay(300);
+        }
+        // A key, then the caret's block once it is the one expected (or 3 s).
+        async Task<JObject> PressFor(string chord, string expected)
+        {
+            Chord(chord);
+            JObject at = new();
+            await Eventually(async () => ((string?)(at = await Caret())["text"] ?? "").Contains(expected), 3000, 150);
+            notes.Add($"{chord}: {at.ToString(Newtonsoft.Json.Formatting.None)}");
+            return at;
+        }
+        async Task Reopen()
+        {
+            await c.Call("document.close", new { documentId = id, discard = true });
+            await Task.Delay(800);
+            id = await Open(c, path);
+            windowId = await WindowIdOf(c, id);
+            await Task.Delay(1500);
+        }
+        var wanted = new[] { "Intro paragraph.", "beta item", "Closing paragraph at the end." };
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "visual", bounds = new { x = 40, y = 40, width = 1300, height = 850 } });
+            await Task.Delay(800);
+
+            // Ctrl+F2 on three blocks: a paragraph at the top, a list item far down (clicked once scrolled to), the last one.
+            await ClickEditorText(c, windowId, window, "Intro paragraph");
+            Chord("Ctrl+F2");
+            await Eval("JSON.stringify((() => { [...document.querySelectorAll('#ag-editor-id li')].find(l => l.textContent.includes('beta item')).scrollIntoView({ block: 'center' }); return {} })())");
+            await Task.Delay(500);
+            await ClickEditorText(c, windowId, window, "beta item");
+            Chord("Ctrl+F2");
+            await Focus();
+            Chord("Ctrl+End");
+            await Task.Delay(400);
+            Chord("Ctrl+F2");
+            string[] texts = Array.Empty<string>();
+            await Eventually(async () => (texts = await MarkTexts()).Length == 3, 4000);
+            Check(texts.SequenceEqual(wanted), $"Ctrl+F2 marked the three blocks ({string.Join(" | ", texts)})");
+            await Task.Delay(500);
+            var shown = await Shown();
+            notes.Add("shown at the end: " + shown.ToString(Newtonsoft.Json.Formatting.None));
+            Check(((JArray)shown["ribbons"]!).Any(r => ((string?)r["beside"] ?? "").Contains("Closing paragraph at the end.")), "a ribbon beside the last paragraph, in the margin");
+            notes.Add("shot, marks: " + Screenshot("MK01-1-marked"));
+
+            // F2 from the top: the list item (scrolled into view), the last paragraph, round to the first; Shift+F2 back.
+            await Focus();
+            Chord("Ctrl+Home");
+            await Task.Delay(400);
+            var at = await PressFor("F2", "Intro paragraph");
+            Check(((string?)at["text"] ?? "").Contains("Intro paragraph"), "F2 from the heading: the caret on the first mark");
+            at = await PressFor("F2", "beta item");
+            Check(((string?)at["text"] ?? "").Contains("beta item") && (bool?)at["inView"] == true, $"F2 again: the caret on the list item far down, in the window ({at})");
+            at = await PressFor("F2", "Closing");
+            Check(((string?)at["text"] ?? "").Contains("Closing") && (bool?)at["inView"] == true, $"F2 again: the last paragraph ({at})");
+            at = await PressFor("F2", "Intro paragraph");
+            Check(((string?)at["text"] ?? "").Contains("Intro paragraph") && (bool?)at["inView"] == true, $"F2 at the last mark goes round to the first ({at})");
+            at = await PressFor("Shift+F2", "Closing");
+            Check(((string?)at["text"] ?? "").Contains("Closing"), $"Shift+F2 from the first mark goes round to the last ({at})");
+            notes.Add("shot, after Shift+F2: " + Screenshot("MK01-2-previous"));
+
+            // Not in the file: the file and the document as they were.
+            Check(File.ReadAllText(path).Replace("\r", "") == original, "the file on disk is unchanged");
+            Check(((string?)(await Get(c, id))["text"] ?? "").Replace("\r", "") == original, "the document's text is unchanged");
+
+            // A paragraph typed above them: they move along.
+            // (Paragraph > Insert paragraph before, by its key, with the caret in the marked paragraph: Ctrl+Home, End, Enter
+            // left the caret at the heading's start now and then, the typing went into the heading - job 832.)
+            // The page back at its top first: Shift+F2 left it at the end, the intro off screen (a click there: y outOfRange, job 837).
+            await Focus();
+            Chord("Ctrl+Home");
+            await Task.Delay(500);
+            await ClickEditorText(c, windowId, window, "Intro paragraph");
+            Chord("Ctrl+Shift+Enter");
+            await Task.Delay(300);
+            TypeText("Added line above.");
+            await Eventually(async () => ((string?)(await Get(c, id))["text"] ?? "").Contains("Added line above."), 4000);
+            await Task.Delay(800);
+            var lines = ((string?)(await Get(c, id))["text"] ?? "").Replace("\r", "").Split('\n');
+            var marks = (JArray?)(await Shown())["marks"] ?? new JArray();
+            notes.Add("after the edit above: " + marks.ToString(Newtonsoft.Json.Formatting.None));
+            Check(marks.Count == 3 && marks.All(m => (int)m["line"]! < lines.Length && lines[(int)m["line"]!].Contains((string)m["text"]!)), "the marks moved with their blocks after a paragraph typed above");
+            at = await PressFor("F2", "Intro paragraph");
+            Check(((string?)at["text"] ?? "").Contains("Intro paragraph"), "F2 from the new paragraph: the first mark, below it");
+
+            // Saved, closed and opened again: still there.
+            Chord("Ctrl+S");
+            await Eventually(async () => File.ReadAllText(path).Contains("Added line above."), 4000);
+            var saved = File.ReadAllText(path).Replace("\r", "");
+            notes.Add("saved, its start: " + string.Join("\\n", saved.Split('\n').Take(6)));
+            // What the editor wrote is its own business (the blank lines it puts round the new paragraph); the marks are in none of it.
+            Check(saved.Contains("Added line above.") && System.Text.RegularExpressions.Regex.Replace(saved.Replace("Added line above.", ""), "\n{3,}", "\n\n") == original, "the saved file is the text with the typed paragraph, nothing of the marks");
+            await Reopen();
+            await Eventually(async () => (texts = await MarkTexts()).Length == 3, 6000);
+            Check(texts.SequenceEqual(wanted), $"closed and opened again, the three marks are there ({string.Join(" | ", texts)})");
+
+            // Changed outside: lines added at the top, the last marked paragraph gone.
+            await c.Call("document.close", new { documentId = id, discard = true });
+            await Task.Delay(800);
+            var outside = "# MK01 marks\n\nOne.\n\nTwo.\n\nThree.\n\n" + saved.Substring(saved.IndexOf("Added line above.", StringComparison.Ordinal)).Replace("Closing paragraph at the end.\n", "");
+            File.WriteAllText(path, outside);
+            id = await Open(c, path);
+            windowId = await WindowIdOf(c, id);
+            await Eventually(async () => (texts = await MarkTexts()).Length == 2, 6000);
+            marks = (JArray?)(await Shown())["marks"] ?? new JArray();
+            lines = outside.Split('\n');
+            notes.Add("after the change outside: " + marks.ToString(Newtonsoft.Json.Formatting.None));
+            Check(texts.SequenceEqual(new[] { "Intro paragraph.", "beta item" }), $"changed outside: the two whose text is there found again, the deleted one dropped ({string.Join(" | ", texts)})");
+            Check(marks.All(m => lines[(int)m["line"]!].Contains((string)m["text"]!)), "each on the line its text is on now");
+
+            // Source mode: on their lines, and F2 goes there.
+            await c.Call("window.setView", new { windowId, mode = "source" });
+            await Task.Delay(1200);
+            var cm = await Shown();
+            Check((int?)cm["cm"] == 2, $"source mode: the two lines marked ({cm["cm"]})");
+            await Focus();
+            Chord("Ctrl+Home");
+            await Task.Delay(300);
+            const string cmLine = "JSON.stringify((() => { const cm = document.querySelector('.CodeMirror').CodeMirror; const l = cm.getCursor().line; const r = cm.cursorCoords(null, 'window'); return { line: l, text: cm.getLine(l), inView: r.top >= 0 && r.bottom <= innerHeight } })())";
+            Chord("F2");
+            JObject src = new();
+            await Eventually(async () => ((string?)(src = await Eval(cmLine))["text"] ?? "").Contains("Intro"), 3000);
+            Chord("F2");
+            await Eventually(async () => ((string?)(src = await Eval(cmLine))["text"] ?? "").Contains("beta"), 3000);
+            notes.Add("source mode after F2 F2: " + src.ToString(Newtonsoft.Json.Formatting.None));
+            Check((string?)src["text"] == "- beta item" && (bool?)src["inView"] == true, "source mode: F2 twice puts the caret on the list item's line, in view");
+            notes.Add("shot, source mode: " + Screenshot("MK01-3-source"));
+
+            // Reading mode: F2 brings the mark into the window.
+            await c.Call("window.setView", new { windowId, mode = "visual" });
+            await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = true });
+            await Task.Delay(1200);
+            await Eval("JSON.stringify((() => { scrollTo(0, 0); return {} })())");
+            await Focus();
+            Chord("F2");
+            Chord("F2");
+            JObject reading = new();
+            const string betaView = "JSON.stringify((() => { const b = [...document.querySelectorAll('#ag-editor-id li')].find(l => l.textContent.includes('beta item')); const r = b.getBoundingClientRect(); return { top: Math.round(r.top), inView: r.top >= 0 && r.bottom <= innerHeight, y: Math.round(scrollY) } })())";
+            await Eventually(async () => (bool?)(reading = await Eval(betaView))["inView"] == true, 3000);
+            notes.Add("reading mode after F2 F2: " + reading.ToString(Newtonsoft.Json.Formatting.None));
+            Check((bool?)reading["inView"] == true && (int?)reading["y"] > 0, "reading mode: F2 twice scrolls the list item into the window");
+            notes.Add("shot, reading mode: " + Screenshot("MK01-4-reading"));
+            await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false });
+            await Task.Delay(800);
+
+            // Edit > Marks > Clear marks in this document, by the real menu: none, and none after reopening.
+            await InvokeMenuBarItem(window, "ClearMarksItem", submenu: "MarksMenu");
+            notes.Add($"Edit > Marks > Clear: {lastMenuBarItemSkipped ?? "invoked"}");
+            await Eventually(async () => (await MarkTexts()).Length == 0, 3000);
+            shown = await Shown();
+            Check(((JArray)shown["marks"]!).Count == 0 && ((JArray)shown["ribbons"]!).Count == 0, "Edit > Marks > Clear: no marks, no ribbons");
+            await Reopen();
+            await Task.Delay(800);
+            Check((await MarkTexts()).Length == 0, "opened again after clearing: none");
+        }
+        finally
+        {
+            try { await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false }); } catch { }
+            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+        }
+    }
+
+    private static async Task MK02(List<string> notes)
+    {
+        using var c = await Session("e2e MK02");
+        var path = Fixture("mk02.md", "# MK02\n\nFirst.\n\nSecond.\n\nThird.\n");
+        var id = await Open(c, path);
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<string> Section() => (string?)(await c.Call("test.settings.layout", new { windowId }))["section"] ?? "";
+        async Task<string> CaretText() => (string?)JObject.Parse((string?)(await c.Call("test.editor.eval", new { windowId, script = MarkCaretScript }))["result"] ?? "{}")["text"] ?? "";
+        var before = (await c.Call("test.settings.get", new { windowId, name = "ShortcutNextMark" }))["value"];
+        try
+        {
+            // The rows of the shortcuts page: the four commands there, by their settings.
+            await c.Call("test.window.navigate", new { windowId, route = "Settings/Shortcut" });
+            Check(await Eventually(async () => await Section() == "Shortcut", 4000), "the shortcuts page shown");
+            var box = await WaitFor(window, "ShortcutSearchBox");
+            var edit = box.FindFirst(System.Windows.Automation.TreeScope.Descendants, new System.Windows.Automation.PropertyCondition(System.Windows.Automation.AutomationElement.ControlTypeProperty, System.Windows.Automation.ControlType.Edit)) ?? box;
+            foreach (var (setting, zh, en) in new[] { ("ShortcutToggleMark", "添加/取消标记", "Toggle Mark"), ("ShortcutNextMark", "下一个标记", "Next Mark"), ("ShortcutPreviousMark", "上一个标记", "Previous Mark"), ("ShortcutClearMarks", "清除本文档", "Clear Marks") })
+            {
+                var found = false;
+                foreach (var search in new[] { zh, en })
+                {
+                    ((System.Windows.Automation.ValuePattern)edit.GetCurrentPattern(System.Windows.Automation.ValuePattern.Pattern)).SetValue(search);
+                    await Task.Delay(600);
+                    try { await WaitFor(window, "Shortcut." + setting, 2500); found = true; break; } catch (CaseFailed) { }
+                }
+                Check(found, $"Settings > Shortcuts lists {setting}");
+            }
+            // Next mark given Alt+Shift+F2 (Alt is Menu: 2, Shift 4).
+            await c.Call("test.settings.set", new { windowId, name = "ShortcutNextMark", value = new { Modifiers = 6, Key = 113 } });
+            await c.Call("test.window.navigate", new { windowId, route = "Settings/General" });
+            await Eventually(async () => await Section() == "", 4000);
+            await Task.Delay(1000);
+
+            await ClickEditorText(c, windowId, window, "Third.");
+            Chord("Ctrl+F2");
+            await Activate(window);
+            await c.Call("test.editor.focus", new { windowId });
+            await Task.Delay(300);
+            Chord("Ctrl+Home");
+            var top = "";
+            await Eventually(async () => (top = await CaretText()).Contains("MK02"), 3000);
+            Check(top.Contains("MK02"), $"Ctrl+Home: the caret on the heading ('{top}')");
+            Chord("F2");
+            await Task.Delay(800);
+            var afterF2 = await CaretText();
+            Check(!afterF2.Contains("Third."), $"F2 given away does nothing (the caret in '{afterF2}')");
+            Chord("Alt+Shift+F2");
+            var afterNew = "";
+            await Eventually(async () => (afterNew = await CaretText()).Contains("Third."), 3000);
+            Check(afterNew.Contains("Third."), $"Alt+Shift+F2, given to Next mark, goes to the mark ('{afterNew}')");
+            Check(File.ReadAllText(path).Replace("\r", "") == "# MK02\n\nFirst.\n\nSecond.\n\nThird.\n", "the file unchanged");
+        }
+        finally
+        {
+            try { await c.Call("test.settings.set", new { windowId, name = "ShortcutNextMark", value = before }); } catch { }
+            try { if (await Section() != "") { await c.Call("test.window.navigate", new { windowId, route = "Settings/General" }); await Task.Delay(500); } } catch { }
+            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+        }
+    }
+
+    /// <summary>
+    /// MK03 (the user, 2026-12-04, trial 1.4.5.5: "F2添加标记不是在光标的位置"): Ctrl+F2 marks the block the caret is in, in
+    /// a long document with Hide Done Items on (struck items folded above) and a code fence in a quotation that is a list item's text
+    /// ("1. > ```text") - the page did not see that fence, took its closing one for an opening, and marked that line for
+    /// every block below.
+    /// A real click on a paragraph far down, Ctrl+F2: the stored mark is that paragraph's and its ribbon is beside it; a
+    /// list item after the fence likewise; after switching tabs away and back, Ctrl+F2 with no click toggles the block the
+    /// caret is in.
+    /// </summary>
+    private static async Task MK03(List<string> notes)
+    {
+        var lines = new List<string> { "# MK03", "", "1. First item", "2. Second item", "   1. > ```text", "      > code in a quote", "      > ```", "3. Second item after the fence", "" };
+        for (var i = 1; i <= 30; i++)
+        {
+            lines.Add($"- ~~done item {i} struck through~~");
+            if (i % 5 == 0) { lines.Add($"- open item {i}"); lines.Add(""); lines.Add($"Filler paragraph {i} with some words to fill the line."); lines.Add(""); }
+        }
+        lines.AddRange(new[] { "", "Target paragraph far down.", "", "Closing words." });
+        var original = string.Join("\n", lines) + "\n";
+        var path = Fixture("mk03.md", original);
+        using var c = await Session("e2e MK03");
+        var other = await Open(c, Fixture("mk03-other.md", "# Other\n\nSomething else.\n"));
+        var id = await Open(c, path);
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<JObject> Eval(string script) => JObject.Parse((string?)(await c.Call("test.editor.eval", new { windowId, script }))["result"] ?? "{}");
+        async Task<string[]> MarkTexts() => ((JArray?)(await Eval(MarksShownScript))["marks"] ?? new JArray()).Select(m => (string)m["text"]!).ToArray();
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "visual", bounds = new { x = 40, y = 40, width = 1300, height = 850 } });
+            await c.Call("test.settings.set", new { windowId, name = "HideDone", value = true });
+            await Task.Delay(1200);
+
+            // A real click on the paragraph far down (brought on screen first), Ctrl+F2.
+            await Eval("JSON.stringify((() => { [...document.querySelectorAll('#ag-editor-id p')].find(p => p.textContent.includes('Target paragraph')).scrollIntoView({ block: 'center' }); return {} })())");
+            await Task.Delay(500);
+            await ClickEditorText(c, windowId, window, "Target paragraph far down");
+            Chord("Ctrl+F2");
+            string[] texts = Array.Empty<string>();
+            await Eventually(async () => (texts = await MarkTexts()).Length == 1, 3000);
+            // The ribbons are placed a moment after the marks change (once the typing pauses, then the next frame).
+            var shown = await Eval(MarksShownScript);
+            await Eventually(async () => ((JArray)(shown = await Eval(MarksShownScript))["ribbons"]!).Count > 0, 3000);
+            notes.Add("after Ctrl+F2 on the target: " + shown.ToString(Newtonsoft.Json.Formatting.None));
+            Check(texts.SequenceEqual(new[] { "Target paragraph far down." }), $"the mark is the clicked paragraph's ({string.Join(" | ", texts)})");
+            Check(((JArray)shown["ribbons"]!).Any(r => ((string?)r["beside"] ?? "").Contains("Target paragraph far down.")), "its ribbon is beside that paragraph");
+            notes.Add("shot: " + Screenshot("MK03-1-target"));
+
+            // The list item after the unclosed fence.
+            await Eval("JSON.stringify((() => { scrollTo(0, 0); return {} })())");
+            await Task.Delay(400);
+            await ClickEditorText(c, windowId, window, "Second item after the fence");
+            Chord("Ctrl+F2");
+            await Eventually(async () => (texts = await MarkTexts()).Length == 2, 3000);
+            Check(texts.SequenceEqual(new[] { "Second item after the fence", "Target paragraph far down." }), $"the list item after the fence marked as itself ({string.Join(" | ", texts)})");
+
+            // Away and back: Ctrl+F2 with no click toggles the block the caret is in.
+            await c.Call("document.focus", new { documentId = other });
+            await Task.Delay(1000);
+            await c.Call("document.focus", new { documentId = id });
+            await Task.Delay(1500);
+            await Activate(window);
+            await c.Call("test.editor.focus", new { windowId });
+            await Task.Delay(400);
+            var caret = await Eval(MarkCaretScript);
+            var before = await MarkTexts();
+            Chord("Ctrl+F2");
+            await Eventually(async () => !(texts = await MarkTexts()).SequenceEqual(before), 3000);
+            notes.Add($"back on the tab: caret {caret.ToString(Newtonsoft.Json.Formatting.None)}, marks {string.Join(" | ", before)} -> {string.Join(" | ", texts)}");
+            var caretText = (string?)caret["text"] ?? "";
+            var changed = texts.Except(before).Concat(before.Except(texts)).ToArray();
+            Check(changed.Length == 1 && caretText.Contains(changed[0]), $"back on the tab, Ctrl+F2 toggles the caret's block ('{caretText}'; changed: {string.Join(" | ", changed)})");
+
+            Check(File.ReadAllText(path).Replace("\r", "") == original, "the file on disk is unchanged");
+        }
+        finally
+        {
+            try { await c.Call("test.settings.set", new { windowId, name = "HideDone", value = false }); } catch { }
+            foreach (var d in new[] { id, other }) try { await c.Call("document.close", new { documentId = d, discard = true }); } catch { }
+        }
+    }
+}

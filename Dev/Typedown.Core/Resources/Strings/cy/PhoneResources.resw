@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Cau</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Cod newydd</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Iawn</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Ar y ffôn, agorwch yr ap darllen a sganiwch y cod hwn. Mae'n gweithio unwaith, am 10 munud, ac yn cuddio ar ôl munud; peidiwch â thynnu sgrinlun ohono na'i rannu.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Mae'r cod wedi'i guddio. Dewiswch Cod newydd i ddangos un eto.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Dim ffonau eto.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Nid yw cofrestriad y PC hwn ar y gweinydd cyfnewid yn ddilys mwyach. Dechreuwch eto yn Darllen ar y ffôn.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Atebodd y gweinydd cyfnewid: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Does dim modd cyrraedd y gweinydd cyfnewid. Gwiriwch y rhwydwaith a rhowch gynnig arall arni.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Heb ei weld ers {0} diwrnod: efallai iddo gael ei ailosod neu ei ddadosod. Tynnwch ef os nad yw'n cael ei ddefnyddio mwyach.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Dim ap ffôn eto? Sganiwch y cod hwn gyda'ch ffôn, neu agorwch y dudalen isod, i gael Typeleaf Markdown ar gyfer Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Mae gwaith cynnal a chadw ar y gweinydd cyfnewid. Rhowch gynnig arall arni nes ymlaen.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Typeleaf sy'n rhedeg y gweinydd cyfnewid, sef fersiwn o'r ap hwn a gyhoeddwyd yn y Microsoft Store; mae'n rhad ac am ddim i'w ddefnyddio o fewn y terfynau isod.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Mae'n cael ei gynnig er hwylustod: efallai na fydd ar gael bob amser, ac nid oes sicrwydd o'i ddibynadwyedd. Mae cynlluniau i chi allu defnyddio eich storfa WebDAV eich hun yn lle hynny.</value>
+    <value>Mae'n cael ei gynnig er hwylustod: efallai na fydd ar gael bob amser, ac nid oes sicrwydd o'i ddibynadwyedd. Gallwch ddefnyddio eich storfa WebDAV neu S3 eich hun yn lle hynny.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Anfonwyd drwy weinydd cyfnewid Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Anfonwyd drwy eich storfa: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Newid…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Anfonwch drwy eich storfa WebDAV neu S3 eich hun yn lle gweinydd cyfnewid Typeleaf. Caiff dogfennau eu hamgryptio ar y PC hwn a'u cadw yn y ffolder a ddewiswch nes bod pob ffôn wedi'u cael; mae'r ffonau'n eu darllen oddi yno. Does dim yn mynd drwy weinyddion Typeleaf, a does dim terfynau heblaw rhai eich storfa.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Cydnaws ag S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Cyfeiriad</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Pwynt terfyn</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Enw defnyddiwr</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Cyfrinair</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bwced</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Rhanbarth (gwag: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID yr allwedd mynediad</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Allwedd mynediad gyfrinachol</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Cyfeiriadau ar ffurf llwybr (MinIO; nid ar gyfer Aliyun OSS na Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Mae'r ffonau'n defnyddio manylion mewngofnodi eraill (argymhellir: rhai sy'n gallu darllen ac ysgrifennu'r ffolder hwn yn unig)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Enw defnyddiwr neu ID allwedd mynediad y ffonau</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Cyfrinair neu allwedd gyfrinachol y ffonau</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Profi'r cysylltiad</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Wrthi'n profi…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Wedi cysylltu: mae modd ysgrifennu i'r ffolder, ei ddarllen a'i restru ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Cadw a defnyddio</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Canslo</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Llenwch y cyfeiriad, yr enw defnyddiwr a'r cyfrinair (a'r bwced ar gyfer S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Mae’r ffolder hon eisoes yn dal mewnflwch ffôn PC neu ap arall. Mae dewis Cadw a defnyddio eto yn ei gymryd drosodd: mae’r ffonau a ychwanegwyd yno’n peidio â derbyn gan y PC hwnnw a rhaid eu hychwanegu eto yma. I gadw’r ddau, dewiswch ffolder arall ar gyfer y PC hwn.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Rhaid ychwanegu'r ffonau a ychwanegwyd hyd yma eto ar ôl y newid hwn. Dewiswch Cadw a defnyddio eto i barhau.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Ni dderbyniodd y storfa'r enw defnyddiwr a'r cyfrinair (na'r allwedd mynediad a'r allwedd gyfrinachol).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Nid yw'r storfa'n caniatáu i'r manylion mewngofnodi hyn ddefnyddio'r ffolder neu'r bwced hwn.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Ni chafwyd hyd i'r bwced na'r ffolder ar y storfa.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Does dim modd cyrraedd y storfa. Gwiriwch y cyfeiriad a'r rhwydwaith, a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Ni dderbyniwyd tystysgrif y storfa (wedi dod i ben, wedi'i hunanlofnodi neu ar gyfer enw arall).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Dim ond ar y rhwydwaith lleol y caniateir http plaen. Defnyddiwch gyfeiriad https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Nid cyfeiriad gwe yw hwnnw (mae'n dechrau gyda https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Mae'r bwced mewn rhanbarth arall: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Mae ffolder y storfa bellach yn dal mewnflwch arall (wedi dechrau eto o PC neu ap arall), felly nid yw'r ffonau a ychwanegwyd yma'n derbyn ohono mwyach.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Ar y ffôn, sganiwch y cod hwn, yna teipiwch y cyfrinymadrodd. Mae'r cod yn dal manylion mewngofnodi eich storfa ac allwedd y mewnflwch: mae'n cuddio ar ôl munud; peidiwch â thynnu sgrinlun ohono na'i rannu.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Cyfrinymadrodd y cod QR (o leiaf 6 nod; rydych chi'n ei deipio ar y ffôn)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Dangos y cod QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Rhaid i'r cyfrinymadrodd fod o leiaf 6 nod.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Ar y ffôn, ychwanegwch eich storfa â llaw yn gyntaf (yr un cyfeiriad, ffolder a manylion mewngofnodi), yna dewiswch Rhoi cod paru a theipiwch y cod isod. Mae'n gweithio unwaith, am 10 munud; cadwch y ffenestr hon ar agor nes bod y ffôn wedi'i ychwanegu.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ychwanegwyd {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Mae tynnu ffôn ond yn peidio ag aros amdano: mae'n cadw manylion mewngofnodi'r storfa ac allwedd y mewnflwch hwn. I'w dorri i ffwrdd, newidiwch y cyfrinair mae'n ei ddefnyddio, yna dewiswch Dechrau eto ac ychwanegu'r ffonau eraill eto.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Mae Dechrau eto yn creu mewnflwch newydd yn yr un ffolder, gydag allwedd newydd; wedyn rhaid ychwanegu pob ffôn eto.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Defnyddio fy storfa fy hun…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Ychwanegu ffôn</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Defnyddio’r cod QR yn lle hynny</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Mae’r cod QR wedi’i guddio: dim ond am funud ar y tro y caiff ei ddangos.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Dangos cod QR newydd</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Mae’r cod QR yn cynnwys manylion mewngofnodi eich storfa, felly mae wedi’i gloi â chyfrinymadrodd: dewiswch un yma, a’i deipio ar y ffôn ar ôl sganio.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Dim ap ar y ffôn eto? Cael Typeleaf Markdown ar gyfer Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Dim ond agor y dudalen lwytho i lawr mae’r cod bach hwn; nid yw’n ychwanegu’r ffôn.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Ailenwi</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Cael cod newydd</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Mae eich storfa’n gwrthod ceisiadau am y tro ({0}), yn fwyaf tebyg am fod gormod ohonynt: mae rhai gwasanaethau, fel Jianguoyun, yn cyfyngu ar faint y caiff cyfrif eu gwneud. Rhowch gynnig arall arni ymhen {1} munud.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Eich storfeydd WebDAV ac S3, wedi’u cadw unwaith ar gyfer popeth sy’n eu defnyddio (Anfon i’r ffôn, uwchlwytho delweddau). Caiff cyfrineiriau ac allweddi cyfrinachol eu cadw ar y cyfrifiadur hwn, wedi’u hamgryptio ar gyfer eich cyfrif Windows. Nid yw tynnu cysylltiad yma’n dileu dim ar y storfa.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Dim storfa cwmwl wedi’i hychwanegu eto.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Ychwanegu storfa cwmwl…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Golygu</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Enw (fel y’i dangosir yma)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Wedi mewngofnodi ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Tynnu “{0}”? Ni chaiff dim ei ddileu ar y storfa; mae anfon drwyddi (Anfon i’r ffôn, uwchlwytho delweddau) yn peidio nes dewis un arall.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Yn ôl i Ddarllen ar y ffôn</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Cadw</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>I ble mae dogfennau’n mynd</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Ras gyfnewid Typeleaf (am ddim, dim i’w osod)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Eich storfa cwmwl</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Dim storfa cwmwl wedi’i hychwanegu eto: ychwanegwch un yn Gosodiadau &gt; Storfa cwmwl.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Ffolder mewnflwch y ffonau</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Storfa cwmwl</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Ni chafwyd ffolder yn y cyfeiriad hwn. Gwiriwch y cyfeiriad: ydy e’n gorffen gydag enw’r ffolder a rennir a “/” (er enghraifft https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Mae cadwyn tystysgrifau’r gweinydd yn anghyflawn: mae’n anfon ei dystysgrif heb y dystysgrif ganolraddol. Gosodwch y gadwyn lawn ar y gweinydd (er enghraifft fullchain.pem) a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Mae tystysgrif y gweinydd ar gyfer enw arall. Nid yw cyfeiriad IP yn cyfateb i dystysgrif ar gyfer enw parth: defnyddiwch yr enw sydd ar y dystysgrif.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Dangos yn fwy</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Cliciwch unrhyw le neu pwyswch Esc i gau</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Dim ateb gan {0} mewn {1} e. Gwiriwch y cyfeiriad a’r porth; dros VPN gall yr enw arwain at weinydd arall; nid yw porth nad yw’n siarad HTTPS (TLS) byth yn ateb.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stopio</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Wedi stopio: heb ei brofi.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: mae pob ffolder yn union o dan /dav/ yn dod yn ffolder cysoni ar wahân. Rhowch hon y tu mewn i ffolder cysoni sy’n bodoli, er enghraifft 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Nid yw’r ffolder hon ar y storfa: {0}. Crëwch hi yno yn gyntaf, neu dewiswch Creu ffolder i’w gwneud nawr (ar Jianguoyun mae ffolder yn union o dan /dav/ yn dod yn ffolder cysoni newydd).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Creu ffolder</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Aeth rhywbeth o’i le. Mae’r manylion yn y log.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Cafodd y storfa broblem ei hun. Rhowch gynnig arall arni ymhen ychydig.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Atebodd y storfa mewn ffordd na all yr ap hwn ei defnyddio. Gwiriwch mai’r cyfeiriad WebDAV neu S3 yw’r cyfeiriad (nid tudalen we), a rhowch gynnig arall arni.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Wedi cysylltu. Yn cadw…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Mae’r cysylltiad yn gweithio ({0} ms). Nid yw wedi’i gadw eto: cliciwch Cadw i’w gadw.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Ni orffennodd y cadw o fewn {0} eiliad, felly nid yw’r cysylltiad wedi’i gadw. Cliciwch Cadw i roi cynnig arall arni.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Methwyd cadw’r cyfrinair ar y cyfrifiadur hwn, felly nid yw’r cysylltiad wedi’i gadw. Cliciwch Cadw i roi cynnig arall arni.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Methwyd ysgrifennu’r cysylltiad ar y cyfrifiadur hwn, felly nid yw wedi’i gadw. Cliciwch Cadw i roi cynnig arall arni.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Wedi ychwanegu “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Wedi cadw “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Rhowch y cyfrinair eto: roedd yn Windows Credential Manager, nad yw’n ateb. Cliciwch Golygu.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Mae allweddi darllen ar y ffôn yn dal yn Windows Credential Manager, nad yw’n ateb. Rhowch gynnig arall arni’n nes ymlaen neu ar ôl ailgychwyn y cyfrifiadur. Os yw’n aros fel hyn, cliciwch Dechrau eto ac ychwanegwch eich ffonau eto.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Mae angen rhoi cyfrinair y storfa cwmwl a ddefnyddir i anfon eto: yn Gosodiadau &gt; Storfa cwmwl, cliciwch Golygu.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Wrthi’n llwytho…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Does dim ffôn wedi’i ychwanegu eto. Ychwanegwch un, a chaiff y ddogfen hon ei hanfon ato.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Mae’r storfa cwmwl a ddefnyddiwyd i anfon, {0}, wedi’i thynnu. Cliciwch Newid… i ddewis storfa arall neu’r gyfnewidfa.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>storfa cwmwl a dynnwyd</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Mae'r ddogfen hon yn {0} MB gyda'i lluniau; mae'r gweinydd cyfnewid yn derbyn hyd at {1} MB y ddogfen{2}. Defnyddiwch lai o luniau neu luniau llai, neu rhannwch y ddogfen.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Mae'r gweinydd cyfnewid yn derbyn hyd at {0} dogfen y dydd: rhowch gynnig arall arni yfory.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Mae'r lle i'ch ffonau ar y gweinydd cyfnewid yn llawn: {0} MB ar ôl o {1} MB. Mae ffonau sydd wedi darllen dogfennau'n rhyddhau lle pan fyddan nhw'n cadarnhau eu derbyn; mae dogfennau'n dod i ben ar ôl {2} diwrnod.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Gweinydd cyfnewid: hyd at {0} MB y ddogfen, cedwir am {1} diwrnod.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Gweinydd cyfnewid: hyd at {0} MB y ddogfen, cedwir am {1} diwrnod, tan {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Lluniau a wnaed yn llai i ffitio terfyn y gweinydd cyfnewid: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Ffôn</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, gwelwyd ddiwethaf {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>Mae {0} wedi tynnu'r PC hwn (ar y ffôn, neu drwy glirio ei ddata). Nid yw'n derbyn o'r PC hwn mwyach.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Mae {0} wedi'i dynnu.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Anfon i ffonau dewisol…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Anfon i ffonau</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Anfon “{0}” i:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Anfon</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Ni all y gweinydd cyfnewid hwn anfon i ffonau dewisol: mae'r ddogfen yn mynd i bob un.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>I anfon i ffonau dewisol yn unig, diweddarwch Typeleaf Markdown i 0.9.19 neu'n hwyrach yn gyntaf ar: {0}. Tan hynny mae'r ddogfen yn mynd i bob ffôn.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Ni dderbyniodd y gweinydd cyfnewid y dewis o ffonau, felly ni anfonwyd dim (byddai wedi mynd i bob ffôn). Mae “Anfon i'r ffôn” yn anfon i bob un.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>Nid yw {0} yn y mewnflwch hwn mwyach, felly ni anfonwyd dim.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>I'r rhain yn unig: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Nid i {0}: nid yw yn y mewnflwch hwn mwyach.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Cod llai (angen Typeleaf Markdown 0.9.19 neu'n hwyrach)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Cafodd y llwytho ei dorri ar ei hanner (cysylltiad araf neu ansefydlog). Rhowch gynnig arall arni.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Cafodd y llwytho ei dorri ar ôl {0} o {1} (cysylltiad araf neu ansefydlog). Rhowch gynnig arall arni.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Anfon i'r ffôn</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Anfon {0} dogfen i'r ffôn…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Wrthi'n gwirio…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>yn cael ei hanfon fel y mae yn y golygydd nawr (heb ei chadw eto)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Dydy'r ffeil ddim yno bellach.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Does dim modd darllen y ffeil (efallai bod rhaglen arall yn ei defnyddio).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Mae'r ffeil yn rhy fawr i'w hanfon ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Doedd dim modd rendro'r ddogfen.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Rhy fawr i un ddogfen.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Mae nifer y dogfennau ar gyfer y gweinydd cyfnewid heddiw wedi'i gyrraedd. Rhowch gynnig arall arni yfory.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Does dim digon o le ar ôl ar y gweinydd cyfnewid.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Gellir anfon {0} o {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} dros derfyn heddiw ({1} dogfen y dydd)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} dros y lle sydd ar ôl ar y gweinydd cyfnewid</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} dros y terfyn maint ar gyfer un ddogfen</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} na ellir eu darllen na'u rendro</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Doedd dim modd holi'r gweinydd cyfnewid faint sydd wedi'i ddefnyddio hyd yma.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Cafodd {0} dogfen eu gollwng. Gellir anfon hyd at {1} ar y tro: gollyngwch nhw mewn grwpiau llai. Ni anfonwyd dim.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Dim i'w anfon: does dim un o'r rhain yn ffeil Markdown na thestun.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Gadawyd {0} ffeil arall allan am nad ydyn nhw'n Markdown na thestun.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Dim ond y {0} eitem gyntaf a ollyngwyd a archwiliwyd.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Anfon {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Does dim ffôn wedi'i ychwanegu eto. Ychwanegwch un yn “Darllen ar y ffôn…” yn gyntaf.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>At: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Anfon at:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Wrthi'n anfon {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Yn aros am y gweinydd cyfnewid…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Wrthi'n stopio…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Stopio anfon</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>heb ei hanfon (wedi stopio)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>heb ei hanfon</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>heb ei hanfon (methu cysylltu; gwiriwch y rhwydwaith a rhowch gynnig arall arni)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>heb ei hanfon (mae'r gweinydd cyfnewid yn brysur; rhowch gynnig arall arni ymhen ychydig)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Wedi anfon {0} dogfen i'r ffôn. Tynnwch i lawr ar y ffôn i'w cael.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Wedi anfon {0} o {1} dogfen i'r ffôn.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Anfon y {0} sydd heb eu hanfon eto</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Mae {0} dogfen heb eu hanfon i'r ffôn eto:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Dal ati i anfon</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Stopio anfon a chau</value>
   </data>
 </root>

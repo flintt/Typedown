@@ -129,7 +129,7 @@ namespace Typedown.Automation.Tests
 
             answer.Status = HttpStatusCode.Forbidden;
             answer.Reply = "<Error><Code>SignatureDoesNotMatch</Code><Message>The request signature we calculated does not match</Message></Error>";
-            var error = await Assert.ThrowsAsync<InvalidOperationException>(() => S3Uploader.UploadAsync(new HttpClient(answer), target, file));
+            var error = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => S3Uploader.UploadAsync(new HttpClient(answer), target, file));
             Assert.Contains("403", error.Message);
             Assert.Contains("SignatureDoesNotMatch", error.Message);
         }

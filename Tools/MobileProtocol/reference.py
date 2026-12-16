@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Reference implementation of the Typeleaf mobile protocol, version 1 (docs/mobile-protocol.md), and its test vectors.
+Includes the second revision (2026-12-05, format version still 1): device records with names and features, recipients,
+batch acknowledgements and the compact own-storage QR code.
 
     python3 Tools/MobileProtocol/reference.py           # check, then write docs/mobile-protocol-vectors.json
     python3 Tools/MobileProtocol/reference.py --check   # check only (the vectors file must match what it would write)
@@ -215,6 +217,10 @@ def qr_read_compact(text: str) -> dict:
 def qr_read(text: str, passphrase: str = None) -> dict:
     if text[:len(COMPACT_PREFIX)].upper() == COMPACT_PREFIX:
         return qr_read_compact(text)
+    if text[:len(OWN_PREFIX)].upper() == OWN_PREFIX:
+        return qr_read_own_compact(text, passphrase)
+    if text[:5].upper() == "TLP2:":
+        raise Rejected("pairing code version: update the app")
     if not text.startswith("typeleaf-pair:"):
         raise Rejected("not a pairing code")
     if not text.startswith(QR_PREFIX):
@@ -374,6 +380,448 @@ def open_bundle(ke: bytes, slot: str, blob: bytes) -> dict:
         raise Rejected("bundle authentication failed")
 
 
+# ---------------------------------------------------------------------------------------- own storage (§6, §7.0)
+
+import ipaddress
+import urllib.parse
+
+
+def inbox_file(inbox_text: str, created: str) -> bytes:
+    """tlm-inbox.json at the inbox's root."""
+    return compact_json({"v": 1, "inbox": inbox_text, "created": created})
+
+
+def ack_file(at: str) -> bytes:
+    """acks/<object>.<device>.json: a small JSON rather than an empty file (some services handle those badly)."""
+    return compact_json({"v": 1, "at": at})
+
+
+def storage_paths(object_text: str, device_text: str) -> dict:
+    """Where things are, relative to the inbox's root (§6)."""
+    return {"inbox": "tlm-inbox.json", "object": "objects/%s.tlm" % object_text, "marker": "objects/%s.json" % object_text,
+            "device": "devices/%s.tlm" % device_text, "device_marker": "devices/%s.json" % device_text,
+            "ack": "acks/%s.%s.json" % (object_text, device_text), "pair_slot": "pair/KQP/a"}
+
+
+def parse_ack_name(name: str):
+    """acks/<object>.<device>.json -> (object, device), or None for anything else."""
+    m = re.fullmatch(r"([a-z2-7]{26})\.([a-z2-7]{26})\.json", name)
+    return (m.group(1), m.group(2)) if m else None
+
+
+CREDENTIALS = ("user", "pass", "akid", "secret")
+
+
+def own_storage_bundle(payload: dict) -> dict:
+    """The key bundle of a pairing by code on own storage (§8.3): the QR code's inner JSON without the credentials."""
+    return {k: v for k, v in payload.items() if k not in CREDENTIALS}
+
+
+def plain_http_allowed(url: str) -> bool:
+    """https always; http only to a host on the local network (§7.0)."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme == "https":
+        return True
+    if parts.scheme != "http":
+        return False
+    host = (parts.hostname or "").lower()
+    if host == "localhost" or host.endswith(".local"):
+        return True
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    if ip.version == 4:
+        return any(ip in ipaddress.ip_network(n) for n in ("127.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16"))
+    return ip == ipaddress.ip_address("::1") or any(ip in ipaddress.ip_network(n) for n in ("fc00::/7", "fe80::/10"))
+
+
+def uri_encode(text: str, keep_slash: bool) -> str:
+    """RFC 3986 unreserved characters kept, everything else %XX (upper case), as SigV4 wants it."""
+    return urllib.parse.quote(text, safe="-_.~" + ("/" if keep_slash else ""))
+
+
+def webdav_url(url: str, directory: str, rel: str = "") -> str:
+    """The address of a path under the inbox's root: url, then dir and the path, each segment encoded."""
+    base = url if url.endswith("/") else url + "/"
+    segments = [x for x in (directory + rel).split("/")]
+    return base + "/".join(uri_encode(x, False) for x in segments)
+
+
+def s3_url(endpoint: str, bucket: str, key: str, style: str) -> str:
+    """An object's address, path style (endpoint/bucket/key) or virtual host (bucket.endpoint/key)."""
+    parts = urllib.parse.urlsplit(endpoint if "://" in endpoint else "https://" + endpoint)
+    path = "/" + uri_encode(key, True)
+    if style == "path":
+        return "%s://%s/%s%s" % (parts.scheme, parts.netloc, uri_encode(bucket, False), path if key else "/")
+    return "%s://%s.%s%s" % (parts.scheme, bucket, parts.netloc, path)
+
+
+def sigv4(method: str, url: str, headers: dict, payload_hash: str, akid: str, secret: str, region: str, amz_date: str) -> dict:
+    """Signature Version 4 for S3: the canonical request, the string to sign and the Authorization header. headers: the
+    signed headers (host is added from the URL); their names lower case."""
+    parts = urllib.parse.urlsplit(url)
+    query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+    canonical_query = "&".join("%s=%s" % (uri_encode(k, False), uri_encode(v, False)) for k, v in sorted(query))
+    signed = dict((k.lower(), v.strip()) for k, v in headers.items())
+    signed["host"] = parts.netloc
+    names = sorted(signed)
+    canonical = "\n".join([method, parts.path or "/", canonical_query, "".join("%s:%s\n" % (n, signed[n]) for n in names),
+                           ";".join(names), payload_hash])
+    scope = "%s/%s/s3/aws4_request" % (amz_date[:8], region)
+    to_sign = "\n".join(["AWS4-HMAC-SHA256", amz_date, scope, hashlib.sha256(canonical.encode()).hexdigest()])
+    key = ("AWS4" + secret).encode()
+    for part in (amz_date[:8], region, "s3", "aws4_request"):
+        key = hmac.new(key, part.encode(), hashlib.sha256).digest()
+    signature = hmac.new(key, to_sign.encode(), hashlib.sha256).hexdigest()
+    return {"canonical_request": canonical, "string_to_sign": to_sign, "signature": signature,
+            "authorization": "AWS4-HMAC-SHA256 Credential=%s/%s,SignedHeaders=%s,Signature=%s" % (akid, scope, ";".join(names), signature)}
+
+
+EMPTY_SHA256 = hashlib.sha256(b"").hexdigest()
+
+# ---------------------------------------------------------------- second revision (§4.5-§4.7, §7.2; format still 1)
+#
+# New optional fields and endpoints only: old readers ignore them (§2.1). Each part below is what the clients and the
+# relay must agree on; the relay's own storage of it is its business.
+
+# Features a relay names in its answers (§9.1) and a device in its record (§4.5): what each side may count on.
+FEATURES = ("acks", "records", "to")
+NAME_MAX = 60                 # characters of a device name, as writers keep it and readers show it
+RECORD_MAX = 2048             # bytes of a device record object on the relay
+ACKS_MAX = 100                # ids in one batch acknowledgement
+RECIPIENTS_MAX = 8            # ids in X-Recipients (an inbox has at most 8 devices)
+
+
+def device_record_body(device_text: str, kind: str, name: str, added: str, features=None) -> bytes:
+    """A device record's plaintext (§4.3, §4.5): the name cut to NAME_MAX characters; 'features' only when there are any."""
+    body = {"v": 1, "device": device_text, "kind": kind, "name": unicodedata.normalize("NFC", name.strip())[:NAME_MAX],
+            "added": added}
+    if features:
+        body["features"] = sorted(set(features))
+    return compact_json(body)
+
+
+def read_device_record(blob: bytes, keys: dict, inbox: bytes, device_text: str) -> dict:
+    """Opens a device record: a type 3 object whose id is the device's own, naming that device. Raises Rejected."""
+    kind, oid, _, plain = open_object(blob, keys, inbox, id_bytes(device_text))
+    if kind != "device":
+        raise Rejected("not a device record")
+    body = json.loads(plain)
+    if body.get("v") != 1 or body.get("device") != device_text or body.get("kind") not in ("phone", "pc") \
+            or not isinstance(body.get("name"), str):
+        raise Rejected("not a device record")
+    return body
+
+
+def display_name(record, device_text: str, word: str = "Phone") -> str:
+    """What the PC shows for a device: its record's name (control characters dropped, NAME_MAX characters), else the
+    word for a phone in the user's language and the first 4 characters of its id, upper case."""
+    name = ""
+    if record is not None:
+        name = "".join(c for c in record.get("name", "") if unicodedata.category(c)[0] != "C").strip()[:NAME_MAX]
+    return name or "%s %s" % (word, device_text[:4].upper())
+
+
+def relay_record_put(inbox_text: str, blob: bytes) -> dict:
+    """A device's own record to the relay (§9.1): PUT .../devices/me/record, the body the sealed record."""
+    return {"method": "PUT", "path": "/v1/inboxes/%s/devices/me/record" % inbox_text,
+            "headers": {"content-length": str(len(blob)), "x-content-sha256": hashlib.sha256(blob).hexdigest()}}
+
+
+def relay_accepts_record(blob: bytes, inbox: bytes, device: bytes) -> str:
+    """The relay's checks of a device record (what it can check: the header, never the content). '' or the error."""
+    if len(blob) > RECORD_MAX:
+        return "file_too_large"
+    if len(blob) < PREFIX_LEN + 16 or blob[:4] != MAGIC or blob[5] != TYPES["device"]:
+        return "not_an_object"
+    if blob[4] != FORMAT_VERSION:
+        return "upgrade_required"
+    if blob[6:22] != inbox or blob[22:38] != device:
+        return "wrong_header"
+    return ""
+
+
+def normalize_recipients(ids) -> list:
+    """A recipients list as written (§4.6): canonical ids, no repeats, sorted; at most RECIPIENTS_MAX; empty -> []."""
+    out = sorted(set(ids or []))
+    for i in out:
+        id_bytes(i)
+    if len(out) > RECIPIENTS_MAX:
+        raise Rejected("too many recipients")
+    return out
+
+
+def marker_v2(object_id: bytes, blob: bytes, created: str, expires: str, to=None) -> bytes:
+    """A ready marker (§4.2) with the optional recipients (§4.6); without them byte for byte the v1 marker."""
+    m = json.loads(ready_marker(object_id, blob, created, expires))
+    to = normalize_recipients(to)
+    if to:
+        m["to"] = to
+    return compact_json(m)
+
+
+def for_me(marker: dict, device_text: str) -> bool:
+    """A reader takes an object only if it has no 'to' or 'to' names it (own storage: the phone; relay: the server).
+    A 'to' that is not a list of canonical id strings makes the marker invalid: not for anyone (§4.6, 2026-12-05)."""
+    if "to" not in marker or marker["to"] is None:
+        return True
+    to = marker["to"]
+    if not isinstance(to, list) or not all(isinstance(x, str) for x in to):
+        return False
+    try:
+        for x in to:
+            id_bytes(x)
+    except Exception:
+        return False
+    return not to or device_text in to
+
+
+def deliverable_to(to, phones) -> set:
+    """Whom an object waits for: its listed phones still in the inbox, or every phone when it has no list."""
+    return set(phones) & set(to) if to else set(phones)
+
+
+def may_delete(to, phones, acked_by) -> bool:
+    """§6.4 with recipients: every phone it waits for has acknowledged it, and it waits for one at least - except an
+    object with a list none of whose phones is left: nobody can take it any more."""
+    waiting = deliverable_to(to, phones)
+    if not waiting:
+        return bool(to)
+    return waiting <= set(acked_by)
+
+
+def replaces(previous_to, new_to) -> bool:
+    """A new version deletes the previous one (§6.4) only if it goes to everyone the previous one went to."""
+    if not new_to:
+        return True
+    if not previous_to:
+        return False
+    return set(previous_to) <= set(new_to)
+
+
+def recall_recipients(sent_lists) -> list:
+    """§4.6 (2026-12-05, V2-c): a recall goes to the union of every list the document was sent to; if any send had no
+    list (every phone), the recall has none either."""
+    out = set()
+    for to in sent_lists:
+        if not to:
+            return []
+        out |= set(to)
+    return normalize_recipients(out)
+
+
+def waited_for(listed_devices, own_device) -> set:
+    """§6.4 (2026-12-05, B1): an own-storage object waits for every device listed in devices/ but the PC's own, its record
+    readable or not (a phone rewriting its record is still there)."""
+    return set(listed_devices) - {own_device}
+
+
+def remove_again(listed_devices, removed: dict, records: dict) -> tuple:
+    """§6.3 (2026-12-06): the devices the PC removed whose records are listed again. removed: id -> (removed_at, added
+    then or None); records: id -> the 'added' of its record now (None: it does not open). A record with another 'added'
+    (or, that not known, one later than the removal) paired again; any other is removed again. -> (again, rejoined)."""
+    again, rejoined = set(), set()
+    for d in set(listed_devices) & set(removed):
+        at, then = removed[d]
+        added = records.get(d)
+        paired = bool(added) and (added != then if then is not None else parse_rfc3339(added) > at)
+        (rejoined if paired else again).add(d)
+    return again, rejoined
+
+
+def parse_rfc3339(text: str) -> float:
+    import datetime as _dt
+    return _dt.datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc).timestamp()
+
+
+def relay_put_request(inbox_text: str, object_text: str, blob: bytes, to=None) -> dict:
+    """An upload (§9.1): the body is the .tlm as before; the recipients, when chosen, in the header X-Recipients."""
+    headers = {"content-length": str(len(blob)), "x-content-sha256": hashlib.sha256(blob).hexdigest()}
+    to = normalize_recipients(to)
+    if to:
+        headers["x-recipients"] = ",".join(to)
+    return {"method": "PUT", "path": "/v1/inboxes/%s/objects/%s" % (inbox_text, object_text), "headers": headers}
+
+
+def parse_recipients_header(value) -> list:
+    """The relay's reading of X-Recipients: absent or empty -> [] (all phones); else comma-separated ids."""
+    if value is None or not value.strip():
+        return []
+    try:
+        return normalize_recipients(x.strip() for x in value.split(","))
+    except (AssertionError, ValueError, Rejected):
+        raise Rejected("bad_recipients")
+
+
+def batch_ack_request(inbox_text: str, ids) -> dict:
+    """A batch acknowledgement (§9.1): POST .../acks {"ids":[…]}, at most ACKS_MAX, repeats dropped (order kept)."""
+    seen, out = set(), []
+    for i in ids:
+        id_bytes(i)
+        if i not in seen:
+            seen.add(i)
+            out.append(i)
+    if not out or len(out) > ACKS_MAX:
+        raise Rejected("1 to %d ids" % ACKS_MAX)
+    return {"method": "POST", "path": "/v1/inboxes/%s/acks" % inbox_text, "body": compact_json({"ids": out}).decode()}
+
+
+def batch_ack_answer(ids, deleted: set) -> bytes:
+    """The relay's answer: one result per id, in the request's order; 'deleted' as the single ack answers it."""
+    return compact_json({"results": [{"deleted": i in deleted, "id": i} for i in ids]})
+
+
+# ---- Base45 (RFC 9285) and the compact own-storage QR code (§7.2)
+
+B45 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:"
+
+
+def base45(data: bytes) -> str:
+    out = []
+    for i in range(0, len(data) - 1, 2):
+        n = data[i] * 256 + data[i + 1]
+        n, c = divmod(n, 45)
+        e, d = divmod(n, 45)
+        out += [B45[c], B45[d], B45[e]]
+    if len(data) % 2:
+        d, c = divmod(data[-1], 45)
+        out += [B45[c], B45[d]]
+    return "".join(out)
+
+
+def unbase45(text: str) -> bytes:
+    vals = [B45.index(ch) for ch in text]       # ValueError on a character outside the alphabet
+    if len(vals) % 3 == 1:
+        raise Rejected("not Base45")
+    out = bytearray()
+    for i in range(0, len(vals), 3):
+        chunk = vals[i:i + 3]
+        n = sum(v * 45 ** k for k, v in enumerate(chunk))
+        if len(chunk) == 3:
+            if n > 0xFFFF:
+                raise Rejected("not Base45")
+            out += bytes([n >> 8, n & 0xFF])
+        else:
+            if n > 0xFF:
+                raise Rejected("not Base45")
+            out.append(n)
+    return bytes(out)
+
+
+OWN_PREFIX = "TLP2:L:"
+OWN_LOCK_FORMAT = 1                       # Argon2id + AES-256-GCM
+OWN_KINDS = {"webdav": 1, "s3": 2}
+OWN_KIND_NAMES = {v: k for k, v in OWN_KINDS.items()}
+# Tag -> the JSON field it carries, by kind (§7.2). 15: a compact JSON object of any other fields.
+OWN_TAGS = {1: ("name", "name"), 2: ("url", "url"), 3: ("dir", "prefix"), 4: ("user", "akid"), 5: ("pass", "secret"),
+            6: (None, "bucket"), 7: (None, "region"), 8: (None, "style")}
+OWN_EXTRA = 15
+OWN_FIXED = ("v", "t", "inbox", "kid", "key")
+ARGON_MAX = {"m": 262144, "t": 10, "p": 16}   # what readers accept (the phone's limits since 0.9.14)
+
+
+def own_inner(payload: dict) -> bytes:
+    """The compact binary of an own-storage QR payload; None when it cannot be written so (then the JSON form)."""
+    t = payload.get("t")
+    if payload.get("v") != 1 or t not in OWN_KINDS:
+        return None
+    key = unb64u(payload["key"])
+    if len(key) != 32:
+        return None
+    out = bytearray([OWN_KINDS[t]]) + id_bytes(payload["inbox"]) + id_bytes(payload["kid"]) + key
+    col = 0 if t == "webdav" else 1
+    used = set(OWN_FIXED)
+    for tag, names in sorted(OWN_TAGS.items()):
+        field = names[col]
+        if field is None or field not in payload:
+            continue
+        value = payload[field]
+        if not isinstance(value, str):
+            return None
+        raw = value.encode("utf-8")
+        if len(raw) > 255:
+            return None
+        out += bytes([tag, len(raw)]) + raw
+        used.add(field)
+    extra = {k: v for k, v in payload.items() if k not in used}
+    if extra:
+        raw = compact_json(extra)
+        if len(raw) > 255:
+            return None
+        out += bytes([OWN_EXTRA, len(raw)]) + raw
+    return bytes(out)
+
+
+def own_inner_read(data: bytes) -> dict:
+    if len(data) < 65 or data[0] not in OWN_KIND_NAMES:
+        raise Rejected("not a pairing code")
+    t = OWN_KIND_NAMES[data[0]]
+    col = 0 if t == "webdav" else 1
+    out = {"v": 1, "t": t, "inbox": id_text(data[1:17]), "kid": id_text(data[17:33]), "key": b64u(data[33:65])}
+    seen, i = set(), 65
+    while i < len(data):
+        if i + 2 > len(data):
+            raise Rejected("not a pairing code")
+        tag, n = data[i], data[i + 1]
+        value = data[i + 2:i + 2 + n]
+        if len(value) != n or tag in seen:
+            raise Rejected("not a pairing code")
+        seen.add(tag)
+        i += 2 + n
+        if tag == OWN_EXTRA:
+            extra = json.loads(value.decode("utf-8"))
+            if not isinstance(extra, dict):
+                raise Rejected("not a pairing code")
+            for k, v in extra.items():
+                out.setdefault(k, v)              # never over a field of the fixed part or a tag
+        elif tag in OWN_TAGS and OWN_TAGS[tag][col] is not None:
+            out[OWN_TAGS[tag][col]] = value.decode("utf-8")
+        # Any other tag: a field this reader does not know, ignored (as JSON readers ignore unknown fields, §2.1).
+    return out
+
+
+def own_lock_header(salt: bytes, nonce: bytes, m: int, t: int, p: int) -> bytes:
+    assert len(salt) == 16 and len(nonce) == 12
+    return bytes([OWN_LOCK_FORMAT, t, p]) + struct.pack(">I", m) + salt + nonce
+
+
+OWN_HEADER_LEN = 3 + 4 + 16 + 12
+
+
+def qr_text_own_compact(payload: dict, passphrase: str, salt: bytes, nonce: bytes, m=65536, t=3, p=1):
+    """The compact own-storage code (§7.2): TLP2:L: and Base45 of header ‖ AES-256-GCM(inner); None if the payload
+    cannot be written so (the JSON form then)."""
+    inner = own_inner(payload)
+    if inner is None:
+        return None
+    header = own_lock_header(salt, nonce, m, t, p)
+    ct = AESGCM(lock_key(passphrase, salt, m, t, p)).encrypt(nonce, inner, OWN_PREFIX.encode() + header)
+    return OWN_PREFIX + base45(header + ct)
+
+
+def qr_read_own_compact(text: str, passphrase: str = None) -> dict:
+    try:
+        blob = unbase45(text[len(OWN_PREFIX):].upper())
+    except ValueError:
+        raise Rejected("not a pairing code")
+    if blob[:1] != bytes([OWN_LOCK_FORMAT]):
+        raise Rejected("pairing code version: update the app" if blob else "not a pairing code")
+    if len(blob) < OWN_HEADER_LEN + 16 + 65:
+        raise Rejected("not a pairing code")
+    t, p, m = blob[1], blob[2], struct.unpack(">I", blob[3:7])[0]
+    if not (8 <= m <= ARGON_MAX["m"] and 1 <= t <= ARGON_MAX["t"] and 1 <= p <= ARGON_MAX["p"] and m >= 8 * p):
+        raise Rejected("not a pairing code")
+    if passphrase is None:
+        raise Rejected("passphrase needed")
+    salt, nonce = blob[7:23], blob[23:35]
+    try:
+        inner = AESGCM(lock_key(passphrase, salt, m, t, p)).decrypt(nonce, blob[OWN_HEADER_LEN:],
+                                                                     OWN_PREFIX.encode() + blob[:OWN_HEADER_LEN])
+    except Exception:
+        raise Rejected("wrong passphrase")
+    return own_inner_read(inner)
+
 # ------------------------------------------------------------------------------------------------------- the vectors
 
 
@@ -475,6 +923,109 @@ def build_vectors() -> dict:
                     "TT_hex": run["TT"].hex(), "Ke_hex": ke.hex(), "Ka_hex": ka.hex(), "KcA_hex": kca.hex(),
                     "KcB_hex": kcb.hex(), "cA_hex": ca.hex(), "cB_hex": cb.hex(),
                     "bundle_payload": bundle_payload, "bundle_hex": bundle.hex()}
+
+    # Own storage (§6, §7.0, §8.3).
+    s3 = {"v": 1, "t": "s3", "name": "DESKTOP-1", "url": "https://s3.eu-central-1.amazonaws.com", "region": "eu-central-1",
+          "bucket": "my-notes", "prefix": "typeleaf-inbox/", "style": "host", "akid": "AKIAEXAMPLEPHONE",
+          "secret": "phone-secret-1", "inbox": id_text(inbox), "kid": id_text(key_id), "key": b64u(content_key)}
+    akid, secret = "AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+    list_url = s3_url("http://192.168.1.5:9000", "notes", "", "path") + "?list-type=2&prefix=" + uri_encode(
+        "typeleaf-inbox/objects/", False) + "&delimiter=%2F"
+    v["storage"] = {
+        "inbox_file_text": inbox_file(id_text(inbox), created).decode(),
+        "ack_text": ack_file(created).decode(),
+        "paths": storage_paths(id_text(package_id), id_text(phone)),
+        "s3_payload": s3, "s3_text": qr_text(s3),
+        "bundle_payload": own_storage_bundle(webdav),
+        "webdav_url": {"url": "https://nas.example/dav/", "dir": "Typeleaf Inbox/", "path": "objects/x.tlm",
+                       "address": webdav_url("https://nas.example/dav/", "Typeleaf Inbox/", "objects/x.tlm")},
+        "s3_urls": {"path": s3_url("http://192.168.1.5:9000", "notes", "typeleaf-inbox/objects/x.tlm", "path"),
+                    "host": s3_url("https://oss-cn-hangzhou.aliyuncs.com", "notes", "typeleaf-inbox/objects/x.tlm", "host")},
+        "sigv4": {
+            "aws_get_object": dict(sigv4("GET", "https://examplebucket.s3.amazonaws.com/test.txt",
+                                         {"range": "bytes=0-9", "x-amz-content-sha256": EMPTY_SHA256, "x-amz-date": "20130524T000000Z"},
+                                         EMPTY_SHA256, akid, secret, "us-east-1", "20130524T000000Z"),
+                                   method="GET", url="https://examplebucket.s3.amazonaws.com/test.txt", akid=akid, secret=secret,
+                                   region="us-east-1", amz_date="20130524T000000Z",
+                                   headers={"range": "bytes=0-9", "x-amz-content-sha256": EMPTY_SHA256, "x-amz-date": "20130524T000000Z"}),
+            "list_path_style": dict(sigv4("GET", list_url, {"x-amz-content-sha256": EMPTY_SHA256, "x-amz-date": "20261201T080000Z"},
+                                          EMPTY_SHA256, "phone1", "phone-secret-1", "us-east-1", "20261201T080000Z"),
+                                    method="GET", url=list_url, akid="phone1", secret="phone-secret-1", region="us-east-1",
+                                    amz_date="20261201T080000Z",
+                                    headers={"x-amz-content-sha256": EMPTY_SHA256, "x-amz-date": "20261201T080000Z"}),
+        },
+        "plain_http": {u: plain_http_allowed(u) for u in (
+            "https://dav.example.com/", "http://dav.example.com/", "http://192.168.1.5:9000", "http://10.0.0.2/dav/",
+            "http://172.20.1.1/", "http://172.32.0.1/", "http://100.101.102.103:8781", "http://100.128.0.1/", "http://localhost:8080/", "http://nas.local/", "http://[::1]:9000/",
+            "http://[fd00::5]/", "http://8.8.8.8/", "ftp://192.168.1.5/")},
+    }
+    v.update(build_vectors_v2(inbox, key_id, content_key, pc, phone, package_id, blob, webdav, s3, created, expires))
+    return v
+
+
+def build_vectors_v2(inbox, key_id, content_key, pc, phone, package_id, blob, webdav, s3, created, expires) -> dict:
+    """The second revision's vectors (format still 1): new keys only; the ones above stay byte for byte."""
+    phone2, phone3 = fixed("device phone 2", 16), fixed("device phone 3", 16)
+    v = {}
+
+    # A phone's device record with its features (§4.5), sealed as on the relay and on own storage (object id = device).
+    body = device_record_body(id_text(phone), "phone", "  Pixel 8 Pro\u3000(工作)  ", created, features=["to"])
+    salt, nonce = fixed("record v2 salt", 16), fixed("record v2 nonce", 12)
+    record = seal_object("device", inbox, phone, key_id, content_key, salt, nonce, body)
+    v["device_record"] = {
+        "name_typed_text": "  Pixel 8 Pro\u3000(工作)  ", "body_text": body.decode(), "salt_hex": salt.hex(),
+        "nonce_hex": nonce.hex(), "object_b64u": b64u(record),
+        "relay_put": relay_record_put(id_text(inbox), record),
+        "own_paths": {"record": "devices/%s.tlm" % id_text(phone), "marker": "devices/%s.json" % id_text(phone)},
+        "display": {"with_record": display_name(json.loads(body), id_text(phone)),
+                    "without_record": display_name(None, id_text(phone2)),
+                    "control_characters": display_name({"name": "\u0007\n"}, id_text(phone3), "手机")},
+        "relay_refuses": {
+            "type 1": relay_accepts_record(blob, inbox, package_id),
+            "another device's id": relay_accepts_record(record, inbox, phone2),
+            "too large": relay_accepts_record(record[:82] + bytes(RECORD_MAX), inbox, phone)},
+    }
+
+    # Recipients (§4.6): a marker with 'to', the relay's upload header, who sees what, when it may be deleted.
+    to = [id_text(phone2), id_text(phone)]
+    phones = [id_text(phone), id_text(phone2), id_text(phone3)]
+    marker = marker_v2(package_id, blob, created, expires, to)
+    v["recipients"] = {
+        "to": normalize_recipients(to), "phones": phones,
+        "marker_text": marker.decode(),
+        "marker_without_to_text": marker_v2(package_id, blob, created, expires).decode(),
+        "relay_put": relay_put_request(id_text(inbox), id_text(package_id), blob, to),
+        "visible": {p: for_me(json.loads(marker), p) for p in phones},
+        "may_delete": {
+            "listed phones both acked": may_delete(to, phones, [id_text(phone), id_text(phone2)]),
+            "one listed phone acked": may_delete(to, phones, [id_text(phone), id_text(phone3)]),
+            "no list, two of three acked": may_delete([], phones, [id_text(phone), id_text(phone2)]),
+            "listed phones all removed": may_delete(to, [id_text(phone3)], []),
+            "no list, no phones": may_delete([], [], [])},
+        "replaces": {"all after one": replaces([id_text(phone)], []), "one after all": replaces([], [id_text(phone)]),
+                     "superset": replaces([id_text(phone)], to), "other phone": replaces([id_text(phone)], [id_text(phone2)])},
+    }
+
+    # Batch acknowledgement (§9.1).
+    ids = [id_text(package_id), id_text(fixed("recall", 16)), id_text(package_id)]
+    req = batch_ack_request(id_text(inbox), ids)
+    v["batch_ack"] = {"ids": ids, "request": req,
+                      "answer_text": batch_ack_answer(json.loads(req["body"])["ids"], {id_text(package_id)}).decode()}
+
+    # Base45 (RFC 9285 section 4's examples) and the compact own-storage QR codes (§7.2).
+    v["base45"] = {"AB": base45(b"AB"), "Hello!!": base45(b"Hello!!"), "base-45": base45(b"base-45"),
+                   "ietf!": base45(b"ietf!")}
+    lock = ("correct horse", fixed("qr own salt", 16), fixed("qr own nonce", 12))
+    own = {"passphrase_text": lock[0], "salt_hex": lock[1].hex(), "nonce_hex": lock[2].hex(), "m": 65536, "t": 3, "p": 1,
+           "argon2id_key_hex": lock_key(lock[0], lock[1], 65536, 3, 1).hex()}
+    # The v1 payloads with a folder of another name (the vectors' new lines carry no product name).
+    webdav, s3 = dict(webdav, dir="Phone Inbox/"), dict(s3, prefix="phone-inbox/")
+    for name, payload in (("webdav", webdav), ("s3", s3)):
+        own[name] = {"payload": payload, "inner_hex": own_inner(payload).hex(),
+                     "text": qr_text_own_compact(payload, *lock)}
+    extra = dict(webdav, hint="kept in tag 15")
+    own["extra"] = {"payload": extra, "inner_hex": own_inner(extra).hex()}
+    v["qr_own_compact"] = own
     return v
 
 
@@ -578,6 +1129,129 @@ def check(v: dict):
                        pairing_aad(slot))
     # A phone that typed the wrong secret computes other confirmation keys: its cA cannot match what the PC expects.
     expect(wrong["keys"][4].hex() != pr["cA_hex"], "a wrong secret gives a confirmation the PC refuses")
+
+    st = v["storage"]
+    aws = st["sigv4"]["aws_get_object"]
+    # AWS's own example (S3 API reference, "Signature Calculations for the Authorization Header", GET Object).
+    expect(aws["signature"] == "f0e8bdb87c964420e857bd35b5d6ed310bd44f0170aba48dd91039c6036bdb41",
+           "S3 SigV4 matches AWS's documented GET Object example")
+    expect(qr_read(st["s3_text"]) == st["s3_payload"] and not any(k in st["bundle_payload"] for k in CREDENTIALS),
+           "the S3 QR code decodes; an own-storage key bundle carries no credentials")
+    expect(parse_ack_name(st["paths"]["ack"][len("acks/"):]) == (v["package"]["object_id_text"], ids["phone_device_text"])
+           and parse_ack_name("x.y.json") is None, "ack names parse back to object and device")
+    expect(st["plain_http"]["http://192.168.1.5:9000"] and not st["plain_http"]["http://dav.example.com/"]
+           and not st["plain_http"]["http://172.32.0.1/"] and st["plain_http"]["http://[fd00::5]/"],
+           "plain http only to the local network")
+    expect(st["webdav_url"]["address"] == "https://nas.example/dav/Typeleaf%20Inbox/objects/x.tlm",
+           "a WebDAV address encodes each segment of dir and path")
+    check_v2(v, inbox, keys)
+
+
+def refused(fn, *args):
+    try:
+        fn(*args)
+        return False
+    except (Rejected, AssertionError, ValueError):
+        return True
+
+
+def check_v2(v: dict, inbox: bytes, keys: dict):
+    a, b, c = id_text(fixed("device phone 2", 16)), id_text(fixed("device phone 3", 16)), id_text(fixed("device pc", 16))
+    expect(recall_recipients([[a], [b]]) == sorted([a, b]) and recall_recipients([[a], []]) == [],
+           "a recall goes to every list the document was sent to, or to every phone (V2-c)")
+    expect(waited_for([a, b, c], c) == {a, b}, "an object waits for every listed device but the PC's own (B1)")
+    t0, t1 = "2026-12-05T08:00:00Z", "2026-12-06T08:00:00Z"
+    removed = {b: (parse_rfc3339(t1) - 60, t0)}
+    expect(remove_again([a, b], removed, {b: t0}) == ({b}, set()) and remove_again([a, b], removed, {b: t1}) == (set(), {b})
+           and remove_again([a, b], removed, {b: None}) == ({b}, set())
+           and remove_again([b], {b: (parse_rfc3339(t0), None)}, {b: t1}) == (set(), {b}),
+           "a removed phone's record back: the same 'added' (a rename) removed again, another (paired again) kept")
+    ids = v["ids"]
+    dr = v["device_record"]
+    rec = read_device_record(unb64u(dr["object_b64u"]), keys, inbox, ids["phone_device_text"])
+    expect(rec["name"] == "Pixel 8 Pro\u3000(工作)" and rec["features"] == ["to"]
+           and dr["display"]["with_record"] == rec["name"] and dr["display"]["without_record"].startswith("Phone ")
+           and len(dr["display"]["without_record"]) == 10 and dr["display"]["control_characters"].startswith("手机 "),
+           "device record v2: name trimmed, features sorted; the PC's fallback name 'Phone XXXX'")
+    expect(refused(read_device_record, unb64u(dr["object_b64u"]), keys, inbox, ids["pc_device_text"])
+           and refused(read_device_record, unb64u(v["command_recall"]["object_b64u"]), keys, inbox,
+                       v["command_recall"]["object_id_text"]),
+           "a device record is refused under another device's id; a command is not a device record")
+    old_reader = json.loads(dr["body_text"])
+    expect(set(old_reader) - {"features"} == {"v", "device", "kind", "name", "added"},
+           "device record v2 adds only 'features' (old readers ignore it)")
+    expect(relay_accepts_record(unb64u(dr["object_b64u"]), inbox, id_bytes(ids["phone_device_text"])) == ""
+           and dr["relay_refuses"] == {"type 1": "not_an_object", "another device's id": "wrong_header",
+                                       "too large": "file_too_large"},
+           "the relay takes a device's own record only (type 3, its id, at most %d bytes)" % RECORD_MAX)
+
+    r = v["recipients"]
+    m = json.loads(r["marker_text"])
+    expect(m["to"] == r["to"] and r["marker_without_to_text"] == v["package"]["ready_marker_text"],
+           "a marker with 'to'; without it the v1 marker byte for byte")
+    expect(r["visible"] == {r["phones"][0]: True, r["phones"][1]: True, r["phones"][2]: False}
+           and parse_recipients_header(r["relay_put"]["headers"]["x-recipients"]) == r["to"]
+           and parse_recipients_header(None) == [] and parse_recipients_header(" ") == [],
+           "recipients: only listed phones see it; X-Recipients round trip; absent = all phones")
+    expect(refused(parse_recipients_header, "abc") and refused(normalize_recipients, [id_text(fixed("r%d" % i, 16)) for i in range(9)]),
+           "X-Recipients: a bad id or more than %d refused" % RECIPIENTS_MAX)
+    expect(r["may_delete"] == {"listed phones both acked": True, "one listed phone acked": False,
+                               "no list, two of three acked": False, "listed phones all removed": True,
+                               "no list, no phones": False}
+           and r["replaces"] == {"all after one": True, "one after all": False, "superset": True, "other phone": False},
+           "deletion counts only listed phones; a new version replaces only an object for no more phones")
+
+    b = v["batch_ack"]
+    expect(json.loads(b["request"]["body"])["ids"] == b["ids"][:2]
+           and [x["id"] for x in json.loads(b["answer_text"])["results"]] == b["ids"][:2],
+           "batch ack: repeats dropped, one result per id in order")
+    expect(refused(batch_ack_request, ids["inbox_text"], []) and
+           refused(batch_ack_request, ids["inbox_text"], [id_text(fixed("a%d" % i, 16)) for i in range(ACKS_MAX + 1)]),
+           "batch ack: 1 to %d ids" % ACKS_MAX)
+
+    b45 = v["base45"]
+    expect(b45 == {"AB": "BB8", "Hello!!": "%69 VD92EX0", "base-45": "UJCLQE7W581", "ietf!": "QED8WEX0"}
+           and unbase45("QED8WEX0") == b"ietf!" and refused(unbase45, "GGW") and refused(unbase45, "ZZZ"),
+           "Base45 matches RFC 9285's examples; out-of-range groups refused")
+    # The last character of Base45 is never a space (36): a final pair gives at most 65535 // 2025 = 32, a final byte
+    # 255 // 45 = 5. So trimming a scanned text cannot cut a code.
+    expect(all(base45(bytes([a, b]))[-1] != " " for a in range(256) for b in range(256)) and
+           all(base45(bytes([a]))[-1] != " " for a in range(256)), "Base45 text never ends in a space")
+
+    q = v["qr_own_compact"]
+    for name in ("webdav", "s3"):
+        o = q[name]
+        expect(o["text"].startswith(OWN_PREFIX) and all(c in B45 for c in o["text"])
+               and qr_read(o["text"], q["passphrase_text"]) == o["payload"]
+               == qr_read(qr_text(o["payload"], (q["passphrase_text"], bytes.fromhex(q["salt_hex"]),
+                                                 bytes.fromhex(q["nonce_hex"]), q["m"], q["t"], q["p"])), q["passphrase_text"])
+               and qr_read(o["text"].lower().replace(OWN_PREFIX.lower(), OWN_PREFIX), q["passphrase_text"]) == o["payload"],
+               "compact own-storage code (%s): QR alphanumeric characters only; reads as the JSON form does" % name)
+    expect(own_inner_read(bytes.fromhex(q["extra"]["inner_hex"])) == q["extra"]["payload"],
+           "fields without a tag travel in tag 15 and come back")
+    text = q["webdav"]["text"]
+    expect(refused(qr_read, text, "wrong horse") and refused(qr_read, text) and refused(qr_read, text[:-3], q["passphrase_text"]),
+           "compact own-storage code: wrong or no passphrase, cut short: refused")
+    blob = unbase45(text[len(OWN_PREFIX):])
+    try:
+        qr_read(OWN_PREFIX + base45(bytes([2]) + blob[1:]), q["passphrase_text"])
+        expect(False, "an unknown lock format asks for an update")
+    except Rejected as e:
+        expect("update" in str(e), "an unknown lock format asks for an update")
+    try:
+        qr_read("TLP2:X:ABC")
+        expect(False, "an unknown TLP2 letter asks for an update")
+    except Rejected as e:
+        expect("update" in str(e), "an unknown TLP2 letter asks for an update")
+    bad = OWN_PREFIX + base45(blob[:1] + bytes([11]) + blob[2:])
+    expect(refused(qr_read, bad, q["passphrase_text"]), "Argon2id settings past the readers' limits refused before any work")
+    unknown_tag = bytes.fromhex(q["webdav"]["inner_hex"]) + bytes([9, 2]) + b"xy"
+    expect(own_inner_read(unknown_tag) == q["webdav"]["payload"], "an unknown tag is skipped")
+    expect(refused(own_inner_read, bytes.fromhex(q["webdav"]["inner_hex"]) + bytes([1, 1]) + b"x"),
+           "a repeated tag is refused")
+    expect(own_inner(dict(q["webdav"]["payload"], t="relay")) is None and
+           own_inner(dict(q["webdav"]["payload"], **{"pass": "x" * 300})) is None,
+           "relay payloads and fields over 255 bytes keep the JSON form")
 
 
 def main():

@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Κλείσιμο</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Νέος κωδικός</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Στο τηλέφωνο, ανοίξτε την εφαρμογή ανάγνωσης και σαρώστε αυτόν τον κωδικό. Λειτουργεί μία φορά, για 10 λεπτά, και κρύβεται μετά από ένα λεπτό· μην τραβήξετε στιγμιότυπο οθόνης και μην τον κοινοποιήσετε.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Ο κωδικός είναι κρυφός. Επιλέξτε Νέος κωδικός για να εμφανιστεί ξανά.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Δεν υπάρχουν ακόμη τηλέφωνα.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Η εγγραφή αυτού του υπολογιστή στον διακομιστή αναμετάδοσης δεν ισχύει πλέον. Ξεκινήστε από την αρχή στην Ανάγνωση στο τηλέφωνο.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Ο διακομιστής αναμετάδοσης απάντησε: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Δεν είναι δυνατή η σύνδεση με τον διακομιστή αναμετάδοσης. Ελέγξτε το δίκτυο και δοκιμάστε ξανά.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Χωρίς επικοινωνία εδώ και {0} ημέρες: ίσως έγινε επαναφορά ή απεγκατάσταση. Καταργήστε το αν δεν χρησιμοποιείται πλέον.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Δεν έχετε ακόμη την εφαρμογή; Σαρώστε αυτόν τον κωδικό με το τηλέφωνό σας ή ανοίξτε την παρακάτω σελίδα για να αποκτήσετε το Typeleaf Markdown για Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Ο διακομιστής αναμετάδοσης βρίσκεται υπό συντήρηση. Δοκιμάστε ξανά αργότερα.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Τον διακομιστή αναμετάδοσης λειτουργεί η Typeleaf, μια έκδοση αυτής της εφαρμογής που διατίθεται στο Microsoft Store· η χρήση του είναι δωρεάν εντός των παρακάτω ορίων.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Προσφέρεται απλώς για διευκόλυνση: ενδέχεται να μην είναι πάντα διαθέσιμος και η αξιοπιστία του δεν είναι εγγυημένη. Σχεδιάζεται η δυνατότητα να χρησιμοποιείτε στη θέση του τον δικό σας χώρο αποθήκευσης WebDAV.</value>
+    <value>Προσφέρεται απλώς για διευκόλυνση: ενδέχεται να μην είναι πάντα διαθέσιμος και η αξιοπιστία του δεν είναι εγγυημένη. Μπορείτε να χρησιμοποιήσετε στη θέση του τον δικό σας χώρο αποθήκευσης WebDAV ή S3.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Αποστέλλεται μέσω του διακομιστή αναμετάδοσης του Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Αποστέλλεται μέσω του χώρου αποθήκευσής σας: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Αλλαγή…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Στείλτε μέσω του δικού σας χώρου αποθήκευσης WebDAV ή S3 αντί για τον διακομιστή αναμετάδοσης του Typeleaf. Τα έγγραφα κρυπτογραφούνται σε αυτόν τον υπολογιστή και φυλάσσονται στον φάκελο που επιλέγετε μέχρι να τα λάβει κάθε τηλέφωνο· τα τηλέφωνα τα διαβάζουν από εκεί. Τίποτα δεν περνά από τους διακομιστές του Typeleaf και τα μόνα όρια είναι αυτά του χώρου αποθήκευσής σας.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Συμβατό με S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Διεύθυνση</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Τελικό σημείο</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Όνομα χρήστη</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Κωδικός πρόσβασης</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Κάδος</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Περιοχή (κενό: us-east-1· Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Αναγνωριστικό κλειδιού πρόσβασης</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Μυστικό κλειδί πρόσβασης</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Διευθύνσεις τύπου διαδρομής (MinIO· όχι για Aliyun OSS ή Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Τα τηλέφωνα χρησιμοποιούν άλλα διαπιστευτήρια (συνιστάται: διαπιστευτήρια που μπορούν μόνο να διαβάζουν και να γράφουν σε αυτόν τον φάκελο)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Όνομα χρήστη ή αναγνωριστικό κλειδιού πρόσβασης των τηλεφώνων</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Κωδικός πρόσβασης ή μυστικό κλειδί των τηλεφώνων</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Δοκιμή σύνδεσης</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Δοκιμή…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Συνδέθηκε: ο φάκελος επιτρέπει εγγραφή, ανάγνωση και εμφάνιση περιεχομένων ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Αποθήκευση και χρήση</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Άκυρο</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Συμπληρώστε τη διεύθυνση, το όνομα χρήστη και τον κωδικό πρόσβασης (και τον κάδο για S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Αυτός ο φάκελος περιέχει ήδη τα εισερχόμενα τηλεφώνου άλλου υπολογιστή ή εφαρμογής. Αν επιλέξετε ξανά «Αποθήκευση και χρήση», τα αναλαμβάνει: τα τηλέφωνα που προστέθηκαν εκεί δεν λαμβάνουν πλέον από εκείνον τον υπολογιστή και πρέπει να προστεθούν ξανά εδώ. Για να κρατήσετε και τα δύο, επιλέξτε άλλον φάκελο για αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Τα τηλέφωνα που έχουν προστεθεί μέχρι τώρα πρέπει να προστεθούν ξανά μετά από αυτήν την αλλαγή. Επιλέξτε ξανά Αποθήκευση και χρήση για να συνεχίσετε.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης δεν αποδέχτηκε το όνομα χρήστη και τον κωδικό πρόσβασης (ή το κλειδί πρόσβασης και το μυστικό).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης δεν επιτρέπει σε αυτά τα διαπιστευτήρια να χρησιμοποιούν αυτόν τον φάκελο ή κάδο.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Ο κάδος ή ο φάκελος δεν βρέθηκε στον χώρο αποθήκευσης.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Δεν είναι δυνατή η πρόσβαση στον χώρο αποθήκευσης. Ελέγξτε τη διεύθυνση και το δίκτυο και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Το πιστοποιητικό του χώρου αποθήκευσης δεν έγινε αποδεκτό (έχει λήξει, είναι αυτο-υπογεγραμμένο ή αφορά άλλο όνομα).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Το απλό http επιτρέπεται μόνο στο τοπικό δίκτυο. Χρησιμοποιήστε διεύθυνση https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Αυτή δεν είναι διεύθυνση ιστού (ξεκινά με https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Ο κάδος βρίσκεται σε άλλη περιοχή: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Ο φάκελος του χώρου αποθήκευσης περιέχει πλέον άλλη θυρίδα εισερχομένων (έγινε έναρξη από την αρχή από άλλον υπολογιστή ή εφαρμογή), οπότε τα τηλέφωνα που προστέθηκαν εδώ δεν λαμβάνουν πλέον από αυτόν.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Στο τηλέφωνο, σαρώστε αυτόν τον κωδικό και έπειτα πληκτρολογήστε τη φράση πρόσβασης. Ο κωδικός περιέχει τα διαπιστευτήρια του χώρου αποθήκευσής σας και το κλειδί της θυρίδας εισερχομένων: κρύβεται μετά από ένα λεπτό· μην τραβήξετε στιγμιότυπο οθόνης και μην τον κοινοποιήσετε.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Φράση πρόσβασης για τον κωδικό QR (τουλάχιστον 6 χαρακτήρες· την πληκτρολογείτε στο τηλέφωνο)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Εμφάνιση κωδικού QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Η φράση πρόσβασης χρειάζεται τουλάχιστον 6 χαρακτήρες.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Στο τηλέφωνο, προσθέστε πρώτα χειροκίνητα τον χώρο αποθήκευσής σας (την ίδια διεύθυνση, φάκελο και διαπιστευτήρια), έπειτα επιλέξτε Εισαγωγή κωδικού σύζευξης και πληκτρολογήστε τον παρακάτω κωδικό. Λειτουργεί μία φορά, για 10 λεπτά· αφήστε αυτό το παράθυρο ανοιχτό μέχρι να προστεθεί το τηλέφωνο.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, προστέθηκε {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Η κατάργηση ενός τηλεφώνου απλώς σταματά την αναμονή για αυτό: διατηρεί τα διαπιστευτήρια του χώρου αποθήκευσης και το κλειδί αυτής της θυρίδας εισερχομένων. Για να το αποκόψετε, αλλάξτε τον κωδικό πρόσβασης που χρησιμοποιεί, έπειτα επιλέξτε Έναρξη από την αρχή και προσθέστε ξανά τα υπόλοιπα τηλέφωνα.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Η Έναρξη από την αρχή δημιουργεί νέα θυρίδα εισερχομένων στον ίδιο φάκελο, με νέο κλειδί· στη συνέχεια κάθε τηλέφωνο πρέπει να προστεθεί ξανά.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Χρήση του δικού μου χώρου αποθήκευσης…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Προσθήκη τηλεφώνου</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Χρήση του κωδικού QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Ο κωδικός QR κρύφτηκε: εμφανίζεται μόνο για ένα λεπτό κάθε φορά.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Εμφάνιση νέου κωδικού QR</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Ο κωδικός QR περιέχει τα διαπιστευτήρια του χώρου αποθήκευσής σας, γι’ αυτό κλειδώνεται με φράση πρόσβασης: επιλέξτε μία εδώ και πληκτρολογήστε την στο τηλέφωνο μετά τη σάρωση.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Δεν έχετε ακόμη την εφαρμογή στο τηλέφωνο; Κατεβάστε το Typeleaf Markdown για Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Αυτός ο μικρός κωδικός ανοίγει μόνο τη σελίδα λήψης· δεν προσθέτει το τηλέφωνο.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Μετονομασία</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Νέος κωδικός</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης απορρίπτει προς το παρόν αιτήματα ({0}), πιθανότατα επειδή ήταν πάρα πολλά: ορισμένες υπηρεσίες, όπως το Jianguoyun, περιορίζουν τα αιτήματα ανά λογαριασμό. Δοκιμάστε ξανά σε {1} λεπτά.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Οι χώροι αποθήκευσης WebDAV και S3, αποθηκευμένοι μία φορά για ό,τι τους χρησιμοποιεί (Αποστολή στο τηλέφωνο, αποστολή εικόνων). Οι κωδικοί πρόσβασης και τα μυστικά κλειδιά φυλάσσονται σε αυτόν τον υπολογιστή, κρυπτογραφημένα για τον λογαριασμό σας Windows. Η κατάργηση μιας σύνδεσης εδώ δεν διαγράφει τίποτα από τον χώρο αποθήκευσης.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Δεν έχει προστεθεί ακόμη αποθήκευση στο cloud.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Προσθήκη αποθήκευσης στο cloud…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Επεξεργασία</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Όνομα (όπως εμφανίζεται εδώ)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Συνδεθήκατε ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Κατάργηση του «{0}»; Τίποτα δεν διαγράφεται από τον χώρο αποθήκευσης· η αποστολή μέσω αυτού (Αποστολή στο τηλέφωνο, αποστολή εικόνων) σταματά μέχρι να επιλέξετε άλλον.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Επιστροφή στην Ανάγνωση στο τηλέφωνο</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Πού πηγαίνουν τα έγγραφα</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Ο αναμεταδότης της Typeleaf (δωρεάν, χωρίς ρυθμίσεις)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Η αποθήκευσή σας στο cloud</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Δεν έχει προστεθεί ακόμη αποθήκευση στο cloud: προσθέστε στις Ρυθμίσεις &gt; Αποθήκευση στο cloud.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Φάκελος εισερχομένων των τηλεφώνων</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Αποθήκευση στο cloud</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Δεν βρέθηκε φάκελος σε αυτή τη διεύθυνση. Ελέγξτε τη διεύθυνση: τελειώνει με το όνομα του κοινόχρηστου φακέλου και «/» (για παράδειγμα https://nas:5006/share/);</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Η αλυσίδα πιστοποιητικών του διακομιστή είναι ελλιπής: στέλνει το πιστοποιητικό του χωρίς το ενδιάμεσο. Εγκαταστήστε την πλήρη αλυσίδα στον διακομιστή (π.χ. fullchain.pem) και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Το πιστοποιητικό του διακομιστή είναι για άλλο όνομα. Μια διεύθυνση IP δεν ταιριάζει με πιστοποιητικό για όνομα τομέα: χρησιμοποιήστε το όνομα του πιστοποιητικού.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Εμφάνιση σε μεγαλύτερο μέγεθος</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Κάντε κλικ οπουδήποτε ή πατήστε Esc για κλείσιμο</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Καμία απάντηση από {0} σε {1} δ. Ελέγξτε τη διεύθυνση και τη θύρα· μέσω VPN το όνομα μπορεί να οδηγεί σε άλλον διακομιστή· μια θύρα που δεν μιλά HTTPS (TLS) δεν απαντά ποτέ.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Διακοπή</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Διακόπηκε: δεν ελέγχθηκε.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: κάθε φάκελος ακριβώς κάτω από το /dav/ γίνεται ξεχωριστός φάκελος συγχρονισμού. Βάλτε αυτόν μέσα σε υπάρχοντα φάκελο συγχρονισμού, π.χ. 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Αυτός ο φάκελος δεν υπάρχει στον χώρο αποθήκευσης: {0}. Δημιουργήστε τον πρώτα εκεί ή επιλέξτε «Δημιουργία φακέλου» για να τον φτιάξετε τώρα (στο Jianguoyun ένας φάκελος ακριβώς κάτω από το /dav/ γίνεται νέος φάκελος συγχρονισμού).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Δημιουργία φακέλου</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Κάτι πήγε στραβά. Οι λεπτομέρειες βρίσκονται στο αρχείο καταγραφής.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης είχε δικό του πρόβλημα. Δοκιμάστε ξανά σε λίγο.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης απάντησε με τρόπο που αυτή η εφαρμογή δεν μπορεί να χρησιμοποιήσει. Ελέγξτε ότι η διεύθυνση είναι η διεύθυνση WebDAV ή S3 (όχι ιστοσελίδα) και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Συνδέθηκε. Αποθήκευση…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Η σύνδεση λειτουργεί ({0} ms). Δεν έχει αποθηκευτεί ακόμη: κάντε κλικ στο «Αποθήκευση» για να την κρατήσετε.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Η αποθήκευση δεν ολοκληρώθηκε μέσα σε {0} δευτερόλεπτα, οπότε η σύνδεση δεν αποθηκεύτηκε. Κάντε ξανά κλικ στο «Αποθήκευση».</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Ο κωδικός πρόσβασης δεν φυλάχτηκε σε αυτόν τον υπολογιστή, οπότε η σύνδεση δεν αποθηκεύτηκε. Κάντε ξανά κλικ στο «Αποθήκευση».</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Η σύνδεση δεν γράφτηκε σε αυτόν τον υπολογιστή, οπότε δεν αποθηκεύτηκε. Κάντε ξανά κλικ στο «Αποθήκευση».</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Προστέθηκε το «{0}».</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Αποθηκεύτηκε το «{0}».</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Πληκτρολογήστε ξανά τον κωδικό πρόσβασης: φυλασσόταν στη Διαχείριση διαπιστευτηρίων των Windows, η οποία δεν απαντά. Κάντε κλικ στο «Επεξεργασία».</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Τα κλειδιά της ανάγνωσης στο τηλέφωνο βρίσκονται ακόμη στη Διαχείριση διαπιστευτηρίων των Windows, η οποία δεν απαντά. Δοκιμάστε αργότερα ή μετά από επανεκκίνηση του υπολογιστή. Αν συνεχιστεί, κάντε κλικ στο «Έναρξη από την αρχή» και προσθέστε ξανά τα τηλέφωνά σας.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης cloud για την αποστολή χρειάζεται ξανά τον κωδικό του: στο «Ρυθμίσεις» &gt; «Αποθήκευση στο cloud» κάντε κλικ στο «Επεξεργασία».</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Φόρτωση…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Δεν έχει προστεθεί ακόμη τηλέφωνο. Προσθέστε ένα και αυτό το έγγραφο θα σταλεί σε αυτό.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Ο χώρος αποθήκευσης cloud για την αποστολή, {0}, καταργήθηκε. Κάντε κλικ στο «Αλλαγή…» για να επιλέξετε άλλο χώρο ή τον αναμεταδότη.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ένας χώρος αποθήκευσης cloud που καταργήθηκε</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Αυτό το έγγραφο είναι {0} MB μαζί με τις εικόνες του· ο διακομιστής αναμετάδοσης δέχεται έως {1} MB ανά έγγραφο{2}. Χρησιμοποιήστε λιγότερες ή μικρότερες εικόνες ή χωρίστε το έγγραφο.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Ο διακομιστής αναμετάδοσης δέχεται έως {0} έγγραφα την ημέρα: δοκιμάστε ξανά αύριο.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Ο χώρος για τα τηλέφωνά σας στον διακομιστή αναμετάδοσης γέμισε: απομένουν {0} MB από {1} MB. Τα τηλέφωνα που διάβασαν έγγραφα ελευθερώνουν χώρο όταν επιβεβαιώνουν τη λήψη· τα έγγραφα λήγουν μετά από {2} ημέρες.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Διακομιστής αναμετάδοσης: έως {0} MB ανά έγγραφο, διατηρείται {1} ημέρες.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Διακομιστής αναμετάδοσης: έως {0} MB ανά έγγραφο, διατηρείται {1} ημέρες, έως {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Εικόνες που μικρύνθηκαν για να χωρέσουν στο όριο του διακομιστή αναμετάδοσης: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Τηλέφωνο</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, τελευταία σύνδεση {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>Το {0} κατάργησε αυτόν τον υπολογιστή (στο τηλέφωνο ή διαγράφοντας τα δεδομένα του). Δεν λαμβάνει πλέον από αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Το {0} καταργήθηκε.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Αποστολή σε επιλεγμένα τηλέφωνα…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Αποστολή σε τηλέφωνα</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Αποστολή του «{0}» σε:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Αποστολή</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Αυτός ο διακομιστής αναμετάδοσης δεν μπορεί να στείλει σε επιλεγμένα τηλέφωνα: το έγγραφο πηγαίνει σε όλα.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Για αποστολή μόνο σε επιλεγμένα τηλέφωνα, ενημερώστε πρώτα το Typeleaf Markdown στην έκδοση 0.9.19 ή νεότερη στα: {0}. Μέχρι τότε το έγγραφο πηγαίνει σε όλα τα τηλέφωνα.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Ο διακομιστής αναμετάδοσης δεν δέχτηκε την επιλογή τηλεφώνων, οπότε δεν στάλθηκε τίποτα (θα πήγαινε σε κάθε τηλέφωνο). Η «Αποστολή στο τηλέφωνο» στέλνει σε όλα.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>Το {0} δεν είναι πλέον σε αυτή τη θυρίδα εισερχομένων, οπότε δεν στάλθηκε τίποτα.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Μόνο σε: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Όχι σε: {0} (δεν είναι πλέον σε αυτή τη θυρίδα εισερχομένων).</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Μικρότερος κωδικός (απαιτεί Typeleaf Markdown 0.9.19 ή νεότερο)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Η μεταφόρτωση διακόπηκε στη μέση (αργή ή ασταθής σύνδεση). Δοκιμάστε ξανά.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Η μεταφόρτωση διακόπηκε μετά από {0} από {1} (αργή ή ασταθής σύνδεση). Δοκιμάστε ξανά.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Αποστολή στο τηλέφωνο</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Αποστολή {0} εγγράφων στο τηλέφωνο…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Έλεγχος…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>θα σταλεί όπως είναι τώρα στον επεξεργαστή (δεν έχει αποθηκευτεί ακόμη)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}· {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Το αρχείο δεν υπάρχει πλέον.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Δεν είναι δυνατή η ανάγνωση του αρχείου (ίσως χρησιμοποιείται από άλλο πρόγραμμα).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Το αρχείο είναι πολύ μεγάλο για αποστολή ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η απόδοση του εγγράφου.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Υπερβαίνει το μέγιστο μέγεθος ενός εγγράφου.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Συμπληρώθηκε ο σημερινός αριθμός εγγράφων του διακομιστή αναμετάδοσης. Δοκιμάστε ξανά αύριο.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Δεν υπάρχει αρκετός ελεύθερος χώρος στον διακομιστή αναμετάδοσης.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Μπορούν να σταλούν {0} από {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} πέραν του σημερινού ορίου ({1} έγγραφα την ημέρα)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} πέραν του ελεύθερου χώρου στον διακομιστή αναμετάδοσης</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} πέραν του ορίου μεγέθους ανά έγγραφο</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} χωρίς δυνατότητα ανάγνωσης ή απόδοσης</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Δεν ήταν δυνατό να ληφθεί από τον διακομιστή αναμετάδοσης η χρήση μέχρι στιγμής.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Αποθέσατε {0} έγγραφα. Μπορούν να σταλούν έως {1} τη φορά: αποθέστε τα σε μικρότερες ομάδες. Δεν στάλθηκε τίποτα.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Δεν υπάρχει τίποτα για αποστολή: κανένα από αυτά δεν είναι αρχείο Markdown ή κειμένου.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Άλλα αρχεία που δεν είναι Markdown ή κειμένου παραλείφθηκαν: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Εξετάστηκαν μόνο τα πρώτα {0} στοιχεία που αποτέθηκαν.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Αποστολή ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Δεν έχει προστεθεί ακόμη τηλέφωνο. Προσθέστε πρώτα ένα από την επιλογή «Ανάγνωση στο τηλέφωνο…».</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Προς: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Αποστολή σε:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Αποστολή {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Αναμονή για τον διακομιστή αναμετάδοσης…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Διακοπή…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Διακοπή αποστολής</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>δεν στάλθηκε (διακόπηκε)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>δεν στάλθηκε</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>δεν στάλθηκε (δεν είναι δυνατή η σύνδεση· ελέγξτε το δίκτυο και δοκιμάστε ξανά)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>δεν στάλθηκε (ο διακομιστής αναμετάδοσης είναι απασχολημένος· δοκιμάστε ξανά σε λίγο)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Έγγραφα που στάλθηκαν στο τηλέφωνο: {0}. Σύρετε προς τα κάτω στο τηλέφωνο για λήψη.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Έγγραφα που στάλθηκαν στο τηλέφωνο: {0} από {1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Νέα αποστολή των μη απεσταλμένων ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Έγγραφα που δεν έχουν σταλεί ακόμη στο τηλέφωνο ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Συνέχιση αποστολής</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Διακοπή αποστολής και κλείσιμο</value>
   </data>
 </root>

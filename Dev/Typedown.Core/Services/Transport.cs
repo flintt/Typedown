@@ -44,7 +44,7 @@ namespace Typedown.Services
 
         private async System.Threading.Tasks.Task Emit(IMarkdownEditor sender, string json)
         {
-            var msg = JsonConvert.DeserializeObject<EditorMessage>(json, Core.Config.EditorJsonSerializerSettings);
+            var msg = EditorMessages.Read(json);
             var prevDic = sender == null ? previousOfNone : previous.GetValue(sender, _ => new Dictionary<string, string>());
             switch (msg.Type)
             {
@@ -63,40 +63,22 @@ namespace Typedown.Services
                     EventCenter.EmitEvent(msg.Name, new EditorEventArgs(msg.Name, msg.Args));
                     break;
                 case "diffmsg":
-                    if (msg.Diff)
+                    // A change needs the text it was made from: without it (or out of its range) the message is dropped
+                    // and logged, not applied to another text.
+                    if (!EditorMessages.Apply(prevDic, msg, out _))
                     {
-                        // A change needs the text it was made from: without it (or out of its range) the message is dropped
-                        // and logged, not applied to another text.
-                        if (!prevDic.TryGetValue(msg.Name, out var baseText) || msg.Start < 0 || msg.End < msg.Start || msg.End > baseText.Length)
-                        {
-                            // Out of step with the page: this copy is dropped (the changes after it, made from a text it
-                            // does not have, are dropped too until a whole one comes), and the page asked to send the
-                            // next one whole (R12: they could fit and read as another text).
-                            prevDic.Remove(msg.Name);
-                            sender?.PostMessage("ResyncMessage", new { name = msg.Name });
-                            throw new InvalidOperationException($"'{msg.Name}' changed from a text this page did not send; the page asked for it whole");
-                        }
-                        prevDic[msg.Name] = baseText.Substring(0, msg.Start) + msg.Args + baseText.Substring(msg.End);
+                        // Out of step with the page: this copy is dropped (the changes after it, made from a text it
+                        // does not have, are dropped too until a whole one comes), and the page asked to send the
+                        // next one whole (R12: they could fit and read as another text).
+                        sender?.PostMessage("ResyncMessage", new { name = msg.Name });
+                        throw new InvalidOperationException($"'{msg.Name}' changed from a text this page did not send; the page asked for it whole");
                     }
-                    else
-                        prevDic[msg.Name] = msg.Args.ToString();
                     // Handed on as text: a handler reads it once, into a token tree (Args) or straight into its own
                     // types. The state report was read into a tree and then from the tree into its types - twice over
                     // for every report, which with a long outline was most of what a report cost here.
                     EventCenter.EmitEvent(msg.Name, new EditorEventArgs(msg.Name, prevDic[msg.Name]));
                     break;
             }
-        }
-
-        public class EditorMessage
-        {
-            public string Id { get; set; }
-            public string Name { get; set; }
-            public JToken Args { get; set; }
-            public string Type { get; set; }
-            public bool Diff { get; set; }
-            public int Start { get; set; }
-            public int End { get; set; }
         }
     }
 }

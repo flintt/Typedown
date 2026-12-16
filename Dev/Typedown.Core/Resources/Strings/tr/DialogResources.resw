@@ -146,7 +146,7 @@
     <comment>恢复文件对话框/删除</comment>
   </data>
   <data name="Don'tSave" xml:space="preserve">
-    <value>Kaydetmeyin</value>
+    <value>Kaydetme</value>
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
@@ -162,15 +162,15 @@
     <comment>文件导入对话框/导入失败</comment>
   </data>
   <data name="InsertTableTitle" xml:space="preserve">
-    <value>Tablo Ekle</value>
+    <value>Tablo ekle</value>
     <comment>表格对话框/插入表格</comment>
   </data>
   <data name="InstallNow" xml:space="preserve">
-    <value>Şimdi Yükle</value>
+    <value>Şimdi yükle</value>
     <comment>环境检查对话框/立即安装</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>TAMAM</value>
+    <value>Tamam</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="NoClipboardText" xml:space="preserve">
@@ -182,11 +182,11 @@
     <comment>对话框/快捷键已被其他程序占用，{0} 是按键</comment>
   </data>
   <data name="PleasePressTheKeyCombination" xml:space="preserve">
-    <value>Lütfen tuş kombinasyonuna basın</value>
+    <value>Lütfen tuş birleşimine basın</value>
     <comment>请按下组合键</comment>
   </data>
   <data name="ReadErrorTitle" xml:space="preserve">
-    <value>Yükleme başarısız oldu</value>
+    <value>Okunamadı</value>
     <comment>打开文件对话框/读取失败</comment>
   </data>
   <data name="Recover" xml:space="preserve">
@@ -202,11 +202,11 @@
     <comment>恢复文件对话框/是否要恢复文件？</comment>
   </data>
   <data name="ResizeTableTitle" xml:space="preserve">
-    <value>Tabloyu Yeniden Boyutlandır</value>
+    <value>Tabloyu yeniden boyutlandır</value>
     <comment>表格对话框/调整表格</comment>
   </data>
   <data name="RestoreSettingsContent" xml:space="preserve">
-    <value>Uygulamanın varsayılan ayarlarını geri yüklemek için Tamam</value>
+    <value>Uygulamanın varsayılan ayarları geri yüklensin mi?</value>
     <comment>确定恢复应用默认设置？</comment>
   </data>
   <data name="Save" xml:space="preserve">
@@ -214,23 +214,23 @@
     <comment>文件保存对话框/保存</comment>
   </data>
   <data name="SaveErrorTitle" xml:space="preserve">
-    <value>Kaydet başarısız oldu</value>
+    <value>Kaydedilemedi</value>
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
-    <value>Kısayol tuşunu ayarlama</value>
+    <value>Kısayol tuşunu ayarla</value>
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
-    <value>Kısayol tuşu dolu</value>
+    <value>Kısayol tuşu zaten kullanılıyor</value>
     <comment>快捷键已被占用</comment>
   </data>
   <data name="UploadFailedTitle" xml:space="preserve">
-    <value>Yükleme başarısız oldu</value>
+    <value>Karşıya yükleme başarısız oldu</value>
     <comment>上传失败</comment>
   </data>
   <data name="UploadSuccessfulTitle" xml:space="preserve">
-    <value>Yükleme başarılı</value>
+    <value>Karşıya yükleme başarılı</value>
     <comment>上传成功</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledContent" xml:space="preserve">
@@ -238,11 +238,11 @@
     <comment>环境检查对话框/您需要安装 WebView2 运行时才能正常运行该软件。</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledTitle" xml:space="preserve">
-    <value>WebView2 Runtime Yüklü Değil</value>
+    <value>WebView2 Çalışma Zamanı yüklü değil</value>
     <comment>环境检查对话框/WebView2 运行时未安装</comment>
   </data>
   <data name="HedgeDocShare.ChangedPrompt" xml:space="preserve">
-    <value>Bu belge daha önce paylaşıldı ama o zamandan beri değişti. HedgeDoc 1.x mevcut bir notu güncelleyemez, bu yüzden yeniden yükleme yeni bağlantılı yeni bir not oluşturur.</value>
+    <value>Bu belge daha önce paylaşıldı ama o zamandan beri değişti. HedgeDoc 1.x mevcut bir notu güncelleyemez, bu yüzden yeniden karşıya yükleme yeni bağlantılı yeni bir not oluşturur.</value>
   </data>
   <data name="HedgeDocShare.CopyLink" xml:space="preserve">
     <value>Bağlantıyı kopyala</value>
@@ -254,13 +254,13 @@
     <value>Bu bağlantıya sahip herkes notu düzenleyebilir.</value>
   </data>
   <data name="HedgeDocShare.NotConfigured" xml:space="preserve">
-    <value>Önce Ayarlar → Dışa Aktar bölümünde HedgeDoc sunucu adresini ayarlayın.</value>
+    <value>Önce Ayarlar → Dışa aktarma bölümünde HedgeDoc sunucu adresini ayarlayın.</value>
   </data>
   <data name="HedgeDocShare.OpenInBrowser" xml:space="preserve">
     <value>Tarayıcıda aç</value>
   </data>
   <data name="HedgeDocShare.ReUpload" xml:space="preserve">
-    <value>Yeniden yükle (yeni bağlantı)</value>
+    <value>Yeniden karşıya yükle (yeni bağlantı)</value>
   </data>
   <data name="HedgeDocShare.ReadOnlyLink" xml:space="preserve">
     <value>Salt okunur bağlantı</value>
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Kaydedilmeden kapatıldı; kaydedilmemiş değişiklikler atıldı.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0}, tamamlanmayan bir kaydetmeden geri yüklendi.</value>
   </data>
 </root>

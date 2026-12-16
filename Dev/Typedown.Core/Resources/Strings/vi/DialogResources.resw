@@ -162,7 +162,7 @@
     <comment>文件导入对话框/导入失败</comment>
   </data>
   <data name="InsertTableTitle" xml:space="preserve">
-    <value>Chèn Bảng</value>
+    <value>Chèn bảng</value>
     <comment>表格对话框/插入表格</comment>
   </data>
   <data name="InstallNow" xml:space="preserve">
@@ -174,11 +174,11 @@
     <comment>对话框/确定</comment>
   </data>
   <data name="NoClipboardText" xml:space="preserve">
-    <value>Khay nhớ tạm không có văn bản.</value>
+    <value>Bảng tạm không có văn bản.</value>
     <comment>对话框/剪贴板里没有文字</comment>
   </data>
   <data name="GlobalShortcutTaken" xml:space="preserve">
-    <value>{0} đã được chương trình khác sử dụng. Hãy chọn phím khác cho «Mới từ khay nhớ tạm» trong Cài đặt &gt; Phím tắt.</value>
+    <value>{0} đã được chương trình khác sử dụng. Hãy chọn phím khác cho «Mới từ bảng tạm» trong Cài đặt &gt; Phím tắt.</value>
     <comment>对话框/快捷键已被其他程序占用，{0} 是按键</comment>
   </data>
   <data name="PleasePressTheKeyCombination" xml:space="preserve">
@@ -206,7 +206,7 @@
     <comment>表格对话框/调整表格</comment>
   </data>
   <data name="RestoreSettingsContent" xml:space="preserve">
-    <value>OK để khôi phục cài đặt mặc định của ứng dụng</value>
+    <value>Nhấn OK để khôi phục cài đặt mặc định của ứng dụng</value>
     <comment>确定恢复应用默认设置？</comment>
   </data>
   <data name="Save" xml:space="preserve">
@@ -222,7 +222,7 @@
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
-    <value>Phím tắt bị chiếm dụng</value>
+    <value>Phím tắt đã được dùng</value>
     <comment>快捷键已被占用</comment>
   </data>
   <data name="UploadFailedTitle" xml:space="preserve">
@@ -234,11 +234,11 @@
     <comment>上传成功</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledContent" xml:space="preserve">
-    <value>Bạn cần cài đặt thời gian chạy WebView2 để chạy phần mềm này đúng cách.</value>
+    <value>Bạn cần cài đặt WebView2 Runtime để chạy phần mềm này đúng cách.</value>
     <comment>环境检查对话框/您需要安装 WebView2 运行时才能正常运行该软件。</comment>
   </data>
   <data name="WebView2RuntimeNotInstalledTitle" xml:space="preserve">
-    <value>Thời gian chạy WebView2 chưa được cài đặt</value>
+    <value>Chưa cài đặt WebView2 Runtime</value>
     <comment>环境检查对话框/WebView2 运行时未安装</comment>
   </data>
   <data name="HedgeDocShare.ChangedPrompt" xml:space="preserve">
@@ -362,7 +362,7 @@
     <value>Tệp trên đĩa đã bị thay đổi, và bạn có thay đổi chưa lưu. Không bản nào bị mất: bản bạn không giữ được lưu thành bản sao trong {0}, và sau khi tải lại, Ctrl+Z sẽ đưa bản của bạn trở lại.</value>
   </data>
   <data name="SaveAsTargetOpen" xml:space="preserve">
-    <value>Tệp này đang mở trong một tab hoặc cửa sổ khác. Hãy đóng nó ở đó trước, hoặc lưu với tên khác.</value>
+    <value>Tệp này đang mở trong một thẻ hoặc cửa sổ khác. Hãy đóng nó ở đó trước, hoặc lưu với tên khác.</value>
     <comment>另存为选中的文件已在另一个标签或窗口里打开时的提示：没有写入</comment>
   </data>
   <data name="CloseTabNotShown" xml:space="preserve">
@@ -370,7 +370,7 @@
     <comment>关窗口时，有未保存修改的标签切不过去（编辑页没有交出上一个文档的内容），没法问是否保存；窗口不关。{0} 是标签名</comment>
   </data>
   <data name="Image.Base64.TooLarge" xml:space="preserve">
-    <value>Ảnh này {0} KB, lớn hơn {1} KB đặt cho việc nhúng (Cài đặt &gt; Hình ảnh), nên đã được chèn mà không nhúng.</value>
+    <value>Ảnh này {0} KB, lớn hơn {1} KB đặt cho việc nhúng (Cài đặt &gt; Ảnh), nên đã được chèn mà không nhúng.</value>
   </data>
   <data name="DeleteConfigConfirm" xml:space="preserve">
     <value>Xóa "{0}"? Không thể hoàn tác.</value>
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Đã đóng mà không lưu; các thay đổi chưa lưu đã bị bỏ.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Đã khôi phục {0} từ một lần lưu chưa hoàn tất.</value>
   </data>
 </root>

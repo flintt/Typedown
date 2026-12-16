@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>ዕጸው</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>ሓድሽ ኮድ</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ሕራይ</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ኣብ ተሌፎን፡ ኣንባቢ ኣፕ ክፈት እሞ ነዚ ኮድ ስካን ግበሮ። ሓንሳብ ጥራይ፡ ኣብ ውሽጢ 10 ደቒቕ ይሰርሕ፡ ድሕሪ ሓደ ደቒቕ ድማ ይሕባእ፤ ስክሪንሾት ኣይተውስዶ ወይ ኣይተካፍሎ።</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>እቲ ኮድ ተሓቢኡ ኣሎ። ካልእ ንምርኣይ ሓድሽ ኮድ ምረጽ።</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>ገና ተሌፎን የለን።</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>ምዝገባ ናይዚ PC ኣብቲ መመሓላለፊ ሰርቨር ድሕሪ ሕጂ ዘይሰርሕ እዩ። ኣብ ብተሌፎን ምንባብ እንደገና ጀምር።</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>እቲ መመሓላለፊ ሰርቨር መለሰ፦ {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>ናብቲ መመሓላለፊ ሰርቨር ክብጻሕ ኣይከኣለን። ኔትዎርክ ኣረጋግጽ እሞ እንደገና ፈትን።</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>ን{0} መዓልታት ኣይተራእየን፦ ምናልባት ዳግም ተቐሚጡ ወይ ተሰሪዙ ይኸውን። ድሕሪ ሕጂ ዘይጥቀመሉ እንተኾይኑ ኣወግዶ።</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ገና ኣብ ተሌፎን ኣፕ የብልካን? Typeleaf Markdown ን Android ንምርካብ ነዚ ኮድ ብተሌፎንካ ስካን ግበሮ፡ ወይ ነቲ ኣብ ታሕቲ ዘሎ ገጽ ክፈቶ።</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>እቲ መመሓላለፊ ሰርቨር ኣብ ጽገና እዩ ዘሎ። በጃኻ ጸኒሕካ እንደገና ፈትን።</value>
   </data>
@@ -289,6 +277,498 @@
     <value>እቲ መመሓላለፊ ሰርቨር ብTypeleaf እዩ ዝካየድ፡ ንሱ ድማ ኣብ Microsoft Store ዝተዘርግሐ ሓደ ስሪት ናይዚ ኣፕ እዩ፤ ኣብ ውሽጢ እቶም ኣብ ታሕቲ ዘለዉ ደረታት ብነጻ ክትጥቀመሉ ትኽእል።</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>እዚ ንምቹእነት ጥራይ እዩ ዝቐርብ፦ ኩሉ ግዜ ዘይርከብ ክኸውን ይኽእል፡ ኣስተማማኒነቱ ድማ ኣይውሓስን። ኣብ ክንዳኡ ናይ ገዛእ ርእስኻ WebDAV መኽዘን ምጥቃም ተመዲቡ ኣሎ።</value>
+    <value>እዚ ንምቹእነት ጥራይ እዩ ዝቐርብ፦ ኩሉ ግዜ ዘይርከብ ክኸውን ይኽእል፡ ኣስተማማኒነቱ ድማ ኣይውሓስን። ኣብ ክንዳኡ ናይ ገዛእ ርእስኻ WebDAV ወይ S3 መኽዘን ክትጥቀም ትኽእል ኢኻ።</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>ብመመሓላለፊ ሰርቨር Typeleaf ተላኢኹ።</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>ብመኽዘንካ ተላኢኹ፦ {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>ቀይር…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>ኣብ ክንዳ መመሓላለፊ ሰርቨር Typeleaf፡ ብናይ ገዛእ ርእስኻ WebDAV ወይ S3 መኽዘን ስደድ። ሰነዳት ኣብዚ PC ይምስጠሩ፡ ነፍሲ ወከፍ ተሌፎን ክሳብ ዝረኽቦም ድማ ኣብቲ ዝመረጽካዮ ማህደር ይጸንሑ፤ ተሌፎናት ካብኡ የንብብዎም። ዋላ ሓደ ነገር ብሰርቨራት Typeleaf ኣይሓልፍን፡ ብዘይካ ናይ መኽዘንካ ደረት ድማ ካልእ ደረት የለን።</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud፡ NAS፡ …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>ምስ S3 ዝሰማማዕ (Amazon S3፡ Cloudflare R2፡ MinIO፡ Aliyun OSS፡ Tencent COS፡ …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>ኣድራሻ</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>መወዳእታ ነጥቢ (endpoint)</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ስም ተጠቃሚ</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>መሕለፊ ቃል</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ባልዲ (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>ዞባ (ባዶ፦ us-east-1፤ Cloudflare R2፦ auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>መለለዪ መፍትሕ ኣተዓዳድማ</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>ምስጢራዊ መፍትሕ ኣተዓዳድማ</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>ኣድራሻታት ብቕዲ መንገዲ (MinIO፤ ንAliyun OSS ወይ Tencent COS ኣይኮነን)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ተሌፎናት ካልእ መረጋገጺታት ይጥቀማ (ይምከር፦ ነዚ ማህደር ጥራይ ከንብባን ክጽሕፋን ዝኽእላ)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ስም ተጠቃሚ ወይ መለለዪ መፍትሕ ኣተዓዳድማ ናይ ተሌፎናት</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>መሕለፊ ቃል ወይ ምስጢራዊ መፍትሕ ናይ ተሌፎናት</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>ምትእስሳር ፈትን</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>ይፍተን ኣሎ…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>ተራኺቡ፦ ኣብቲ ማህደር ምጽሓፍ፡ ምንባብን ዝርዝር ምርኣይን ይከኣል ({0} ms)።</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>ዕቅብ እሞ ተጠቐም</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ሰርዝ</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>ኣድራሻ፡ ስም ተጠቃሚን መሕለፊ ቃልን ምልእ (ን S3 ድማ ባልዲ)።</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>እዚ ፎልደር ድሮ ናይ ካልእ ኮምፒተር ወይ መተግበሪ ናይ ተሌፎን መእተዊ ሳጹን ኣለዎ። “ዓቅብን ተጠቐምን” እንደገና ምምራጽ ይወርሶ፦ ኣብኡ ዝተወሰኹ ተሌፎናት ካብቲ ኮምፒተር ድሕሪ ሕጂ ኣይቅበሉን፡ ኣብዚ እንደገና ክውሰኹ ኣለዎም። ክልቲኡ ንምዕቃብ ነዚ ኮምፒተር ካልእ ፎልደር ምረጽ።</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ድሕሪ እዚ ለውጢ፡ እተን ክሳብ ሕጂ ዝተወሰኻ ተሌፎናት እንደገና ክውሰኻ ኣለወን። ንምቕጻል ዕቅብ እሞ ተጠቐም እንደገና ምረጽ።</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>እቲ መኽዘን ነቲ ስም ተጠቃሚን መሕለፊ ቃልን (ወይ መፍትሕ ኣተዓዳድማን ምስጢርን) ኣይተቐበሎን።</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>እቲ መኽዘን ነዞም መረጋገጺታት ነዚ ማህደር ወይ ባልዲ ክጥቀሙ ኣይፈቅድን።</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>እቲ ባልዲ ወይ ማህደር ኣብቲ መኽዘን ኣይተረኽበን።</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>ናብቲ መኽዘን ክበጽሕ ኣይከኣለን። ኣድራሻን መርበብን ኣረጋግጽ፡ ከም ብሓድሽ ድማ ፈትን።</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>ሰርተፊኬት እቲ መኽዘን ኣይተቐበልናዮን (ግዜኡ ዝሓለፎ፡ ባዕሉ ዝፈረመ ወይ ናይ ካልእ ስም)።</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>ዘይተመስጠረ http ኣብ ከባቢያዊ መርበብ ጥራይ ይፍቀድ። ኣድራሻ https ተጠቐም።</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>እዚ ኣድራሻ መርበብ ኣይኮነን (ብ https:// ይጅምር)።</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>እቲ ባልዲ ኣብ ካልእ ዞባ እዩ ዘሎ፦ {0}።</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>ማህደር እቲ መኽዘን ሕጂ ካልእ መእተዊ ሳጹን ሒዙ ኣሎ (ካብ ካልእ PC ወይ ኣፕ እንደገና ተጀሚሩ)፡ ስለዚ እተን ኣብዚ ዝተወሰኻ ተሌፎናት ካብኡ ኣይቕበላን።</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ኣብ ተሌፎን ነዚ ኮድ ስካን ግበሮ፡ ድሕሪኡ ምስጢራዊ ሓረግ ጸሓፍ። እቲ ኮድ መረጋገጺታት መኽዘንካን መፍትሕ እቲ መእተዊ ሳጹንን ሒዙ ኣሎ፦ ድሕሪ ሓደ ደቒቕ ይሕባእ፤ ስክሪንሾት ኣይተውስዶ ወይ ኣይተካፍሎ።</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>ምስጢራዊ ሓረግ ናይ QR ኮድ (እንተወሓደ 6 ፊደላት፤ ኣብ ተሌፎን ትጽሕፎ)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR ኮድ ኣርኢ</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>እቲ ምስጢራዊ ሓረግ እንተወሓደ 6 ፊደላት የድልዮ።</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ኣብ ተሌፎን፡ ቅድም መኽዘንካ ብኢድ ወስኽ (ተመሳሳሊ ኣድራሻ፡ ማህደርን መረጋገጺታትን)፡ ድሕሪኡ ኮድ ምትእስሳር ኣእቱ ምረጽ እሞ ነቲ ኣብ ታሕቲ ዘሎ ኮድ ጸሓፍ። ሓንሳብ ጥራይ፡ ኣብ ውሽጢ 10 ደቒቕ ይሰርሕ፤ እቲ ተሌፎን ክሳብ ዝውሰኽ ነዚ መስኮት ክፉት ግደፎ።</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}፡ ዝተወሰኸሉ {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ተሌፎን ምውጋድ ነታ ተሌፎን ምጽባይ ጥራይ የቋርጽ፦ መረጋገጺታት እቲ መኽዘንን መፍትሕ እዚ መእተዊ ሳጹንን ኣብኣ ይተርፉ። ንምቁራጻ፡ እቲ እትጥቀመሉ መሕለፊ ቃል ቀይር፡ ድሕሪኡ እንደገና ጀምር እሞ ነተን ካልኦት ተሌፎናት እንደገና ወስኸን።</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>እንደገና ጀምር ኣብቲ ሓደ ማህደር ብሓድሽ መፍትሕ ሓድሽ መእተዊ ሳጹን ይፈጥር፤ ድሕሪኡ ነፍሲ ወከፍ ተሌፎን እንደገና ክውሰኽ ኣለዎ።</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>ናይ ገዛእ ርእሰይ መኽዘን ተጠቐም…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ተሌፎን ወስኽ</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>ኣብ ክንድኡ QR ኮድ ተጠቐም</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>እቲ QR ኮድ ተሓቢኡ ኣሎ፤ ኣብ ሓደ ግዜ ንሓደ ደቒቕ ጥራይ ይርአ።</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>ሓድሽ QR ኮድ ኣርኢ</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>እቲ QR ኮድ ናይ መኽዘንካ መረጋገጺታት ሒዙ ስለ ዘሎ ብምስጢራዊ ሓረግ ይዕጾ፦ ኣብዚ ሓደ ምረጽ፡ ድሕሪ ስካን ድማ ኣብ ተሌፎን ጸሓፎ።</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ኣብ ተሌፎን ገና ኣፕ የለን? Typeleaf Markdown ን Android ርኸብ፦</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>እዚ ንእሽቶ ኮድ ገጽ ምውራድ ጥራይ ይኸፍት፤ ተሌፎን ኣይውስኽን።</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>ስም ቀይር</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>ሓድሽ ኮድ ርኸብ</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>መኽዘንካ ሕጂ ሕቶታት ይነጽግ ኣሎ ({0})፡ ብዙሕ ግዜ ሕቶታት ስለ ዝበዝሑ እዩ፦ ገለ ኣገልግሎታት ከም Jianguoyun ንሓደ ሕሳብ ዝግበር ሕቶታት ይደርቱ። ድሕሪ {1} ደቒቕ ከም ብሓድሽ ፈትን።</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>ናይ WebDAV ከምኡ’ውን S3 መኽዘናትካ፡ ንዝጥቀመሎም ኩሉ ሓደ ግዜ ዝተዓቀቡ (ናብ ተሌፎን ስደድ፣ ምጽዓን ምስሊ)። መሕለፊ ቃላትን ምስጢራዊ መፍትሕታትን ንናይ Windows ሕሳብኩም ተመስጢሮም ኣብዚ ኮምፒተር ይዕቀቡ። ኣብዚ ምትእስሳር ምእላይ ኣብ መኽዘን ዝኾነ ነገር ኣይድምስስን።</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>ገና ናይ ደመና መኽዘን ኣይተወሰኸን።</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>ናይ ደመና መኽዘን ወስኽ…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>ኣርትዕ</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>ስም (ከምቲ ኣብዚ ዝርአ)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>ኣቲኻ ኣለኻ ({0} ms)።</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>“{0}” ይእለ? ኣብ መኽዘን ዝድምሰስ የለን፤ ብኡ ምስዳድ (ናብ ተሌፎን ስደድ፣ ምጽዓን ምስሊ) ካልእ ክሳዕ ትመርጽ ይቋረጽ።</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ናብ ኣብ ተሌፎን ምንባብ ተመለስ</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>ዓቅብ</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>ሰነዳት ናበይ ይኸዱ</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>ናይ Typeleaf ሪለይ (ብናጻ፡ ዝቕረጽ የብሉን)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>ናይ ደመና መኽዘንካ</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>ገና ናይ ደመና መኽዘን ኣይተወሰኸን፦ ኣብ ቅጥዕታት &gt; ናይ ደመና መኽዘን ወስኽ።</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ናይ ተሌፎናት ኣታዊ ሳጹን ማህደር</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ናይ ደመና መኽዘን</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ኣብዚ ኣድራሻ ማህደር ኣይተረኽበን። ኣድራሻ ኣረጋግጽ፦ ብስም እቲ ዝተኻፈለ ማህደርን “/”ን ድዩ ዝውዳእ (ንኣብነት https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ሰንሰለት ምስክር ወረቐት ናይቲ ሰርቨር ዘይምሉእ እዩ፦ ምስክር ወረቐቱ ብዘይ ማእከላይ ምስክር ወረቐት ይሰድድ። ምሉእ ሰንሰለት (ንኣብነት fullchain.pem) ኣብ ሰርቨር ኣእትውን ከም ብሓድሽ ፈትንን።</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>ምስክር ወረቐት ናይቲ ሰርቨር ንኻልእ ስም እዩ። IP ኣድራሻ ምስ ንስም ዶሜን ዝተዋህበ ምስክር ወረቐት ኣይሰማማዕን፦ ነቲ ኣብ ምስክር ወረቐት ዘሎ ስም ተጠቐም።</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>ዓብዪ ጌርካ ኣርኢ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>ንምዕጻው ኣብ ዝኾነ ቦታ ጠውቕ ወይ Esc ጠውቕ</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>ካብ {0} ኣብ {1} ካልኢት መልሲ የለን። ኣድራሻን ፖርትን ኣረጋግጽ፤ ብVPN እቲ ስም ናብ ካልእ ሰርቨር ክመርሕ ይኽእል፤ HTTPS (TLS) ዘይዛረብ ፖርት ፈጺሙ ኣይምልስን።</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>ደው ኣብል</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>ደው ኢሉ፦ ኣይተፈተነን።</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun፦ ኣብ ትሕቲ /dav/ ብቐጥታ ዘሎ ነፍሲ ወከፍ ፎልደር ናይ ባዕሉ ፎልደር ምትእስሳር ይኸውን። እዚ ኣብ ውሽጢ ዘሎ ፎልደር ምትእስሳር ኣቐምጦ፡ ንኣብነት 我的坚果云/ (My Nutstore)።</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>እዚ ፎልደር ኣብ መኽዘን የለን፦ {0}። መጀመርታ ኣብኡ ፍጠሮ፡ ወይ ሕጂ ንምፍጣር “ፎልደር ፍጠር” ምረጽ (ኣብ Jianguoyun ብቐጥታ ኣብ ትሕቲ /dav/ ዘሎ ፎልደር ሓድሽ ፎልደር ምትእስሳር ይኸውን)።</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ፎልደር ፍጠር</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>ገለ ጌጋ ተፈጢሩ። ዝርዝር ኣብ መዝገብ ኣሎ።</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>እቲ መኽዘን ናይ ባዕሉ ጸገም ኣጋጢምዎ። ድሕሪ ቁሩብ ግዜ እንደገና ፈትን።</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>እቲ መኽዘን እዚ መተግበሪ ክጥቀመሉ ብዘይክእል መንገዲ መሊሱ። እቲ ኣድራሻ ናይ WebDAV ወይ S3 ኣድራሻ (ገጽ መርበብ ዘይኮነ) ምዃኑ ኣረጋግጽ፡ እንደገና ፈትን።</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>ተራኺቡ። ይዕቀብ ኣሎ…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>እቲ ርክብ ይሰርሕ ኣሎ ({0} ms)። ገና ኣይተዓቀበን፦ ንምዕቃቡ ዓቅብ ጠውቑ።</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>ምዕቃብ ኣብ ውሽጢ {0} ካልኢት ኣይተወድአን፣ ስለዚ እቲ ርክብ ኣይተዓቀበን። ንምድጋም ዓቅብ ጠውቑ።</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>እቲ መሕለፊ ቃል ኣብዚ ኮምፒተር ክዕቀብ ኣይከኣለን፣ ስለዚ እቲ ርክብ ኣይተዓቀበን። ንምድጋም ዓቅብ ጠውቑ።</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>እቲ ርክብ ኣብዚ ኮምፒተር ክጽሓፍ ኣይከኣለን፣ ስለዚ ኣይተዓቀበን። ንምድጋም ዓቅብ ጠውቑ።</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” ተወሲኹ።</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” ተዓቂቡ።</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>መሕለፊ ቃል ደጊምኩም ኣእትዉ፦ መልሲ ዘይህብ Windows Credential Manager ውሽጢ ነይሩ። ኣርትዕ ጠውቑ።</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>መፍትሕታት ምንባብ ብተሌፎን ገና ኣብቲ መልሲ ዘይህብ Windows Credential Manager ኣለዉ። ጸኒሕኩም ወይ ድማ ኮምፒተር ዳግም ምስ ጀመርኩም ፈትኑ። ከምኡ እንተቐጺሉ እንደገና ጀምር ጠዊቕኩም ተሌፎናትኩም ደጊምኩም ወስኹ።</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>እቲ ንምልኣኽ ዝጥቀመሉ ናይ ደመና መኽዘን መሕለፊ ቃሉ ደጊሙ የድልዮ፦ ኣብ ኵነታት &gt; ናይ ደመና መኽዘን ኣርትዕ ጠውቑ።</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>ይጽዕን ኣሎ…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ገና ዝተወሰኸ ተሌፎን የለን። ሓደ ወስኹ፣ እዚ ሰነድ ናብኡ ክለኣኽ እዩ።</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>ንምልኣኽ ዝጥቀመሉ ዝነበረ ናይ ደመና መኽዘን {0} ተኣልዩ። ካልእ መኽዘን ወይ ቅብብል ንምምራጽ ቀይር… ጠውቑ።</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ዝተኣለየ ናይ ደመና መኽዘን</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>እዚ ሰነድ ምስ ስእልታቱ {0} MB እዩ፤ መመሓላለፊ ሰርቨር ንሓደ ሰነድ ክሳብ {1} MB{2} ይቕበል። ውሑድ ወይ ንኣሽቱ ስእልታት ተጠቐም፡ ወይ ነቲ ሰነድ ምቀሎ።</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>መመሓላለፊ ሰርቨር ኣብ መዓልቲ ክሳብ {0} ሰነዳት ይቕበል፦ ጽባሕ እንደገና ፈትን።</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ኣብ መመሓላለፊ ሰርቨር ንተሌፎናትካ ዘሎ ቦታ መሊኡ ኣሎ፦ ካብ {1} MB {0} MB ተሪፉ። ሰነዳት ዘንበባ ተሌፎናት ምቕባለን ምስ ኣረጋገጻ ቦታ ይለቕቓ፤ ግዜ ሰነዳት ድሕሪ {2} መዓልታት ይሓልፍ።</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>መመሓላለፊ ሰርቨር፦ ንሓደ ሰነድ ክሳብ {0} MB፡ ን{1} መዓልታት ይዕቀብ።</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>መመሓላለፊ ሰርቨር፦ ንሓደ ሰነድ ክሳብ {0} MB፡ ን{1} መዓልታት ይዕቀብ፡ ክሳብ {2}።</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ኣብ ደረት መመሓላለፊ ሰርቨር ንክኣትዋ {0} ስእልታት ተነኣኢሰን።</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ተሌፎን</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}፡ ናይ መወዳእታ ዝተራእየሉ {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ነዚ PC ኣወጊዱዎ (ኣብ ተሌፎን፡ ወይ ዳታኡ ብምድምሳስ)። ድሕሪ ሕጂ ካብዚ PC ኣይቕበልን።</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} ተወጊዱ።</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ናብ ዝተመርጹ ተሌፎናት ስደድ…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ናብ ተሌፎናት ስደድ</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>«{0}» ስደድ ናብ፦</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ስደድ</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>እዚ መመሓላለፊ ሰርቨር ናብ ዝተመርጹ ተሌፎናት ጥራይ ክሰድድ ኣይክእልን፦ እቲ ሰነድ ናብ ኩሎም ይኸይድ።</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>ናብ ዝተመርጹ ተሌፎናት ጥራይ ንምስዳድ፡ መጀመርታ Typeleaf Markdown ናብ 0.9.19 ወይ ዝሓደሰ ኣሐድሶ ኣብ፦ {0}። ክሳብ ሽዑ እቲ ሰነድ ናብ ኩሎም ተሌፎናት ይኸይድ።</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>እቲ መመሓላለፊ ሰርቨር ምርጫ ተሌፎናት ኣይተቐበለን፡ ስለዚ ዋላ ሓንቲ ኣይተሰደደን (ናብ ኩሉ ተሌፎን ምኸደ ነይሩ)። «ናብ ተሌፎን ስደድ» ናብ ኩሎም ይሰድድ።</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ድሕሪ ሕጂ ኣብዚ መእተዊ ሳጹን የለን፡ ስለዚ ዋላ ሓንቲ ኣይተሰደደን።</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>ናብዚኦም ጥራይ፦ {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>ናብ {0} ኣይተሰደደን፦ ድሕሪ ሕጂ ኣብዚ መእተዊ ሳጹን የለን።</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>ዝነኣሰ ኮድ (Typeleaf Markdown 0.9.19 ወይ ዝሓደሰ የድሊ)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>ምጽዓን ኣብ ማእከል ተቛሪጹ (ደንጓዪ ወይ ዘይርጉእ ምትእስሳር)። እንደገና ፈትኑ።</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>ምጽዓን ካብ {1} {0} ድሕሪ ምልኣኽ ተቛሪጹ (ደንጓዪ ወይ ዘይርጉእ ምትእስሳር)። እንደገና ፈትኑ።</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>ናብ ተሌፎን ስደድ</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>{0} ሰነዳት ናብ ተሌፎን ስደድ…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>ይምርመር ኣሎ…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>ከምቲ ሕጂ ኣብ መዳለዊ ዘሎ ክለኣኽ እዩ (ገና ኣይተዓቀበን)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}፤ {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}።</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0}፦ {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>እቲ ፋይል ኣብቲ ቦታ የለን።</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>እቲ ፋይል ክንበብ ኣይከኣለን (ብኻልእ ፕሮግራም ይጥቀመሉ ይኸውን)።</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>እቲ ፋይል ንምልኣኽ ኣዝዩ ዓቢ እዩ ({0} MB)።</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>እቲ ሰነድ ክቐርብ ኣይከኣለን።</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>ንሓደ ሰነድ ካብ ዝፍቀድ ይዓቢ።</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>ናይ ሎሚ ደረት ብዝሒ ሰነዳት ናይቲ መመሓላለፊ ሰርቨር ተሓሊፉ። ጽባሕ እንደገና ፈትን።</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>ኣብቲ መመሓላለፊ ሰርቨር እኹል ዝተረፈ ቦታ የለን።</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>ክለኣኹ ዝኽእሉ፦ {0} ካብ {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>ናይ ሎሚ ደረት ዝሓለፉ፦ {0} (ኣብ መዓልቲ {1} ሰነዳት)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>ካብቲ ኣብ መመሓላለፊ ሰርቨር ዝተረፈ ቦታ ዝዓበዩ፦ {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>ደረት ዓቐን ነፍሲ ወከፍ ሰነድ ዝሓለፉ፦ {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>ክንበቡ ወይ ክቐርቡ ዘይከኣሉ፦ {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>ክሳብ ሕጂ ክንደይ ከም ዝተጠቕመ ነቲ መመሓላለፊ ሰርቨር ክሕተት ኣይከኣለን።</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>ተሰሒቦም ዝኣተዉ ሰነዳት፦ {0}። ብሓንሳብ ክሳብ {1} ጥራይ ክለኣኹ ይኽእሉ፦ ብንኣሽቱ ጉጅለታት ሰሒብካ ኣእቱ። ዋላ ሓደ ኣይተላእከን።</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>ዝለኣኽ የለን፦ ካብዚኦም ሓደ እኳ Markdown ወይ ፋይል ጽሑፍ ኣይኮነን።</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Markdown ወይ ጽሑፍ ስለ ዘይኮኑ ዝተገደፉ ካልኦት ፋይላት፦ {0}።</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>ካብቶም ተሰሒቦም ዝኣተዉ እቶም ቀዳሞት {0} ጥራይ እዮም ተራእዮም።</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>ስደድ ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>ገና ዝተወሰኸ ተሌፎን የለን። መጀመርያ ኣብ “ብተሌፎን ምንባብ…” ሓደ ወስኽ።</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>ናብ፦ {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>ዝለኣኸሎም ተሌፎናት፦</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>ይለኣኽ ኣሎ {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>ነቲ መመሓላለፊ ሰርቨር ይጽበ ኣሎ…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>ደው ይብል ኣሎ…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>ምልኣኽ ኣቋርጽ</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>ኣይተላእከን (ተቛሪጹ)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>ኣይተላእከን</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>ኣይተላእከን (ክራኸብ ኣይከኣለን፤ ኔትዎርክ ኣረጋግጽ እሞ እንደገና ፈትን)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>ኣይተላእከን (እቲ መመሓላለፊ ሰርቨር ተጸሚዱ ኣሎ፤ ድሕሪ ቍሩብ ግዜ እንደገና ፈትን)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>ናብ ተሌፎን ዝተላእኩ ሰነዳት፦ {0}። ንምቕባሎም ኣብ ተሌፎን ናብ ታሕቲ ስሓብ።</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>ናብ ተሌፎን ዝተላእኩ ሰነዳት፦ {0} ካብ {1}።</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>ዘይተላእኩ እንደገና ፈትን ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>ገና ናብ ተሌፎን ዘይተላእኩ ሰነዳት ({0})፦</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>ምልኣኽ ቀጽል</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>ምልኣኽ ኣቋርጽ እሞ ዕጸው</value>
   </data>
 </root>

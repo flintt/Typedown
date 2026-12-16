@@ -129,6 +129,20 @@ namespace Typedown.Core.ViewModels
         public Command<Unit> SelectAllCommand { get; } = new();
         public Command<string> FindCommand { get; } = new();
 
+        /// <summary>
+        /// The marks' commands for the page (the user's 54, 2026-12-03): toggle (the caret's block), next, previous, clear
+        /// (all of the document). The page keeps the marks while the document is shown and reports them (MarksChanged).
+        /// </summary>
+        public Command<string> MarksCommand { get; } = new();
+
+        /// <summary>The document's marks as the page last reported them for the load shown (the host's for a load not yet in).</summary>
+        public List<DocumentMarks.Mark> Marks { get; private set; }
+
+        /// <summary>How many marks the document shown has: next, previous and clear do nothing without one.</summary>
+        public int MarkCount { get; private set; }
+
+        public bool HasMarks => MarkCount > 0;
+
         public IMarkdownEditor MarkdownEditor => ServiceProvider.GetService<IMarkdownEditor>();
         public IClipboard Clipboard => ServiceProvider.GetService<IClipboard>();
         public AutoBackup AutoBackup => ServiceProvider.GetService<AutoBackup>();
@@ -158,6 +172,7 @@ namespace Typedown.Core.ViewModels
             // where it is drawn at once): no "Opening…" over it from then on.
             EventCenter.GetObservable<EditorEventArgs>("LoadPreviewShown").Subscribe(x => { if (x.Args?["loadId"]?.Value<int?>() == LoadId) { LongLoadPending = false; LeavingCover = false; } });
             EventCenter.GetObservable<EditorEventArgs>("DocumentEditApplied").Subscribe(x => OnDocumentEditApplied(x.Args));
+            EventCenter.GetObservable<EditorEventArgs>("MarksChanged").Subscribe(x => OnMarksChanged(x.Args));
             // Review mode's revisions as the page has them now (services/reviewSession.ts): for the edition, which keeps them
             // with the document. Only those of the load shown: a report of the document just left is about another one.
             EventCenter.GetObservable<EditorEventArgs>("ReviewState").Subscribe(x =>
@@ -197,7 +212,7 @@ namespace Typedown.Core.ViewModels
             EventCenter.GetObservable<EditorEventArgs>("CodeMirrorSelectionChange").Subscribe(x => OnCodeMirrorSelectionChange(x.Args));
             EventCenter.GetObservable<EditorEventArgs>("ReadingSelectionChange").Subscribe(x => OnReadingSelectionChange(x.Args));
             // A paste the page caught from the browser (its own would put the clipboard's HTML into the document as is).
-            EventCenter.GetObservable<EditorEventArgs>("PasteRequested").Subscribe(x => { if (!Settings.ReadOnly && !Settings.SourceCode) Paste(x.Args?["type"]?.ToString() ?? "normal"); });
+            EventCenter.GetObservable<EditorEventArgs>("PasteRequested").Subscribe(x => { if (!EditingHeld && !Settings.SourceCode) Paste(x.Args?["type"]?.ToString() ?? "normal"); });
             EventCenter.GetObservable<EditorEventArgs>("StateChange").Subscribe(x => OnStateChange(StateReport.Read(x)));
             // An undo or redo the page did not make itself (the browser's, CodeMirror's): the host's history makes it, as
             // the shortcut does (and not in reading mode).
@@ -214,6 +229,9 @@ namespace Typedown.Core.ViewModels
             EventCenter.GetObservable<EditorEventArgs>("ScrollSettled").Subscribe(x => Log.Debug($"settle: {x.Args}"));
             // View > Hide Done Items: its folds changing and a scroll to keep the caret's line (services/hideDone.ts).
             EventCenter.GetObservable<EditorEventArgs>("HideDoneLog").Subscribe(x => Log.Debug($"hide done: {x.Args?["what"]}"));
+            // Review mode's original view drawn (services/reviewOriginal): its mode, size, the tables it has, those whose
+            // delimiter row was mended and those drawn as tables, how long - no text.
+            EventCenter.GetObservable<EditorEventArgs>("ReviewOriginalDrawn").Subscribe(x => Log.Debug($"review original drawn: {x.Args?.ToString(Newtonsoft.Json.Formatting.None)}"));
             // The page going far with nobody at it while a long document is drawn, and what the drawing knew then.
             // The page: the first visual edit of this load may rewrite part of it (or no longer: 10 s gone, reading mode).
             // Shown only for the load on screen; a later load has taken the card away already (NoteLoad).
@@ -258,12 +276,13 @@ namespace Typedown.Core.ViewModels
             // The reader's undo and redo (context menu, Edit menu, Ctrl+Z/Y) do nothing in reading mode, where the history's
             // undo replaced the text all the same. An automation client's document.undo still works there, as its
             // writes do.
-            UndoCommand.OnExecute.Subscribe(_ => { if (!Settings.ReadOnly) Undo(); });
-            RedoCommand.OnExecute.Subscribe(_ => { if (!Settings.ReadOnly) Redo(); });
+            UndoCommand.OnExecute.Subscribe(_ => { if (!EditingHeld) Undo(); });
+            RedoCommand.OnExecute.Subscribe(_ => { if (!EditingHeld) Redo(); });
             // The mode for an edition's activity (EditionHooks.Activity).
             foreach (var mode in new[] { nameof(Settings.ReadOnly), nameof(Settings.SourceCode), nameof(Settings.FocusMode), nameof(Settings.Typewriter) })
                 Settings.WhenPropertyChanged(mode).Subscribe(_ => EditionHooks.ReportActivity(ActivityKind.ModeChanged, AppViewModel));
             FindCommand.OnExecute.Subscribe(x => Find(x));
+            MarksCommand.OnExecute.Subscribe(command => MarkdownEditor?.PostMessage("MarksCommand", new { command }));
             PasteCommand.OnExecute.Subscribe(x => Paste(x));
             CutCommand.OnExecute.Subscribe(x => Cut(x));
             CopyCommand.OnExecute.Subscribe(x => Copy(x));
@@ -384,11 +403,66 @@ namespace Typedown.Core.ViewModels
                 ScrollAnchor = Settings.RememberCursorPosition ? ScrollAnchorOf(FileViewModel.FilePath) : null,
                 LoadId = NoteLoad(Markdown, pageEmpty: true),
                 Review = ReviewForLoad(),
+                // The page loading again shows the document the window has, with the marks it has now (an untitled one's too).
+                Marks = Marks ?? MarksForLoad(),
+                DocumentPath = FileViewModel.FilePath,
             };
+        }
+
+        /// <summary>
+        /// The marks kept for the document being loaded (none for an untitled one): the page puts them on its text, and
+        /// reports them back as they came out (MarksChanged).
+        /// </summary>
+        private List<DocumentMarks.Mark> MarksForLoad()
+        {
+            var marks = DocumentMarks.Get(FileViewModel.FilePath);
+            Marks = marks;
+            MarkCount = marks?.Count ?? 0;
+            return marks;
+        }
+
+        /// <summary>
+        /// The page's marks for a document: those of the load shown are the window's document's (by its path now, which
+        /// a rename or a save as may have changed since the load); a late report of the document left is kept by the path
+        /// it came with.
+        /// </summary>
+        private void OnMarksChanged(JToken arg)
+        {
+            List<DocumentMarks.Mark> marks;
+            try { marks = arg?["marks"]?.ToObject<List<DocumentMarks.Mark>>() ?? new(); }
+            catch (Exception ex) { Log.Debug($"marks: report not read ({ex.Message})"); return; }
+            var id = arg?["loadId"];
+            var current = id == null || id.Type != JTokenType.Integer || id.Value<int>() == LoadId;
+            var path = current ? FileViewModel.FilePath : arg?["path"]?.ToString();
+            if (current)
+            {
+                Marks = marks;
+                MarkCount = marks.Count;
+            }
+            if (!string.IsNullOrEmpty(path)) DocumentMarks.Set(path, marks);
+            Log.Debug($"marks: {marks.Count} for {System.IO.Path.GetFileName(path) ?? "untitled"}{(current ? "" : $" (load {id}, left)")}");
+        }
+
+        /// <summary>
+        /// The window's document renamed, moved or saved under another name (an untitled one saved): its marks go with it,
+        /// the old file (still there after a save as) keeping its own.
+        /// </summary>
+        public void MarksFollow(string oldPath, bool keepOld)
+        {
+            var path = FileViewModel.FilePath;
+            if (string.IsNullOrEmpty(path)) return;
+            if (!string.IsNullOrEmpty(oldPath) && !keepOld) DocumentMarks.Set(oldPath, null);
+            DocumentMarks.Set(path, Marks);
         }
 
         /// <summary>Review mode's state for the document being loaded, as the edition has it (null: not in review).</summary>
         private object ReviewForLoad() => EditionHooks.ReviewFor(AppViewModel, FileViewModel.FilePath, ServiceProvider.GetService<TabsViewModel>()?.ActiveTab?.DocumentId);
+
+        /// <summary>
+        /// The reader's own edits held: reading mode, or the edition's hold (review mode's original view shows the text
+        /// before the revisions over the document: an undo or a paste would change a text not seen, EditionHooks.EditingHeld).
+        /// </summary>
+        public bool EditingHeld => Settings.ReadOnly || EditionHooks.IsEditingHeld(AppViewModel);
 
         /// <summary>Review mode's state for the document shown changed (turned on or off, shown, filtered): the page takes it.</summary>
         public void PostReview(object review) => MarkdownEditor?.PostMessage("ReviewSet", new { review, loadId = LoadId });
@@ -478,7 +552,7 @@ namespace Typedown.Core.ViewModels
             var scrollAnchor = Settings.RememberCursorPosition ? ScrollAnchorOf(FileViewModel.FilePath) : null;
             loadClock = text != null && text.Length > 200000 ? System.Diagnostics.Stopwatch.StartNew() : null;
             loadText = text;
-            MarkdownEditor?.PostMessage("LoadFile", new { text, basePath = FileViewModel.ImageBasePath, path = FileViewModel.FilePath, cursor, scrollTop, scrollAnchor, loadId = NoteLoad(text), hold = inputHold, review = ReviewForLoad() });
+            MarkdownEditor?.PostMessage("LoadFile", new { text, basePath = FileViewModel.ImageBasePath, path = FileViewModel.FilePath, cursor, scrollTop, scrollAnchor, loadId = NoteLoad(text), hold = inputHold, review = ReviewForLoad(), marks = MarksForLoad() });
             Log.Debug($"load {LoadId}: {System.IO.Path.GetFileName(FileViewModel.FilePath) ?? "untitled"}, {text?.Length ?? 0} chars, from {Callers()}");
         }
 
@@ -498,7 +572,7 @@ namespace Typedown.Core.ViewModels
         {
             var json = CursorMemory.GetScrollAnchor(path);
             if (string.IsNullOrEmpty(json)) return null;
-            try { return JObject.Parse(json); } catch { return null; }
+            try { return Typedown.Automation.JsonText.ParseObject(json); } catch { return null; }
         }
 
         // Scroll offset per file: reading mode has no caret, so this is what brings it back to the same place.
@@ -851,7 +925,7 @@ namespace Typedown.Core.ViewModels
             {
                 MarkdownEditor.PostMessage("FlushContent", new { token });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs));
-                return finished == waiter.Task ? waiter.Task.Result : null;
+                return finished == waiter.Task ? waiter.Task.Result : null; // ui-wait-ok: the page has answered (awaited WhenAny)
             }
             finally
             {
@@ -946,7 +1020,7 @@ namespace Typedown.Core.ViewModels
             public bool TocUnchanged { get; set; }
 
             public static StateReport Read(EditorEventArgs e) =>
-                e.Text != null ? Newtonsoft.Json.JsonConvert.DeserializeObject<StateReport>(e.Text) : e.Args?.ToObject<StateReport>();
+                e.Text != null ? Newtonsoft.Json.JsonConvert.DeserializeObject<StateReport>(e.Text, Typedown.Automation.JsonText.Settings) : e.Args?.ToObject<StateReport>();
         }
 
         public void OnStateChange(JToken arg) => OnStateChange(arg?.ToObject<StateReport>());
@@ -1236,7 +1310,7 @@ namespace Typedown.Core.ViewModels
                 MarkdownEditor.PostMessage("FlushContent", new { token, keepSource });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(wait));
                 if (finished != waiter.Task) Log.Debug($"editor: flush {token} not answered in {wait} ms (load {LoadId}, {Markdown?.Length ?? 0} chars)");
-                return finished == waiter.Task && waiter.Task.Result;
+                return finished == waiter.Task && waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
             }
             finally
             {
@@ -1364,7 +1438,7 @@ namespace Typedown.Core.ViewModels
                 var from = source == null ? null : new { name = source.Name, session = source.SessionId };
                 MarkdownEditor.PostMessage("ApplyDocumentEdit", new { operationId, targetRevision, baseContentHash, text, scrollToChange, loadId = LoadId, source = from });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs));
-                return finished == waiter.Task ? waiter.Task.Result : null;
+                return finished == waiter.Task ? waiter.Task.Result : null; // ui-wait-ok: the page has answered (awaited WhenAny)
             }
             finally
             {
@@ -1402,7 +1476,7 @@ namespace Typedown.Core.ViewModels
                 MarkdownEditor.PostMessage("QueryNormalization", new { token });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs));
                 if (finished != waiter.Task) return null;
-                var reply = waiter.Task.Result;
+                var reply = waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
                 var id = reply?["loadId"];
                 return id != null && id.Type == JTokenType.Integer && id.Value<int>() == loadId && loadId == LoadId ? reply : null;
             }
@@ -1444,9 +1518,9 @@ namespace Typedown.Core.ViewModels
             {
                 MarkdownEditor.PostMessage("QueryNotDrawn", new { token });
                 if (await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) != waiter.Task) return (found, null);
-                foreach (var item in waiter.Task.Result?["found"] as JArray ?? new JArray())
+                foreach (var item in waiter.Task.Result?["found"] as JArray ?? new JArray()) // ui-wait-ok: the page has answered (awaited WhenAny)
                     found.Add(((string)item["kind"] ?? "", (string)item["source"] ?? ""));
-                var headings = (waiter.Task.Result?["headings"] as JArray)?.Select(h => ((string)h["slug"] ?? "", (string)h["text"] ?? "")).ToList();
+                var headings = (waiter.Task.Result?["headings"] as JArray)?.Select(h => ((string)h["slug"] ?? "", (string)h["text"] ?? "")).ToList(); // ui-wait-ok: the page has answered (awaited WhenAny)
                 return (found, headings);
             }
             finally
@@ -1461,9 +1535,11 @@ namespace Typedown.Core.ViewModels
         /// the XHTML namespace): for turning it into another format. Null when the page did not answer in time; an
         /// exception with the page's message when it could not render. With <paramref name="diagramsAsPictures"/> each
         /// diagram is a PNG on white (an img with a data: address) instead of an SVG; with <paramref name="mathAsTex"/> each
-        /// formula is its TeX (span.math-tex, span.math-tex-display) instead of KaTeX's drawing.
+        /// formula is its TeX (span.math-tex, span.math-tex-display) instead of KaTeX's drawing. With a
+        /// <paramref name="source"/> that text is rendered instead of the document shown, which is left as it is (nothing
+        /// flushed, the tab not switched): another document rendered by this window's page.
         /// </summary>
-        public async Task<string> RenderXhtmlAsync(int timeoutMs, bool diagramsAsPictures = false, bool mathAsTex = false, bool revisions = false)
+        public async Task<string> RenderXhtmlAsync(int timeoutMs, bool diagramsAsPictures = false, bool mathAsTex = false, bool revisions = false, string source = null)
         {
             if (MarkdownEditor == null) return null;
             var token = ++normalizationToken;
@@ -1472,9 +1548,9 @@ namespace Typedown.Core.ViewModels
             try
             {
                 // revisions: review mode's marked as <ins> and <del> (services/reviewExport.ts), for a format that keeps them.
-                MarkdownEditor.PostMessage("RenderXhtml", new { token, diagramsAsPictures, mathAsTex, revisions });
+                MarkdownEditor.PostMessage("RenderXhtml", new { token, diagramsAsPictures, mathAsTex, revisions, source });
                 if (await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) != waiter.Task) return null;
-                var reply = waiter.Task.Result;
+                var reply = waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
                 if (reply?["error"] != null) throw new InvalidOperationException(reply["error"].ToString());
                 return reply?["xhtml"]?.ToString();
             }
@@ -1500,7 +1576,7 @@ namespace Typedown.Core.ViewModels
             {
                 MarkdownEditor.PostMessage("ConvertPicture", new { token, data = $"data:{mime};base64,{Convert.ToBase64String(bytes)}" });
                 if (await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) != waiter.Task) return null;
-                var reply = waiter.Task.Result;
+                var reply = waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
                 if (reply?["error"] != null) Log.Debug($"picture: not drawn as PNG ({mime}): {reply["error"]}");
                 var png = reply?["png"]?.ToString();
                 return string.IsNullOrEmpty(png) ? null : Convert.FromBase64String(png);
@@ -1513,9 +1589,18 @@ namespace Typedown.Core.ViewModels
 
         private async void PutInScratchpad()
         {
-            var text = await SelectionMarkdownAsync(2000);
-            Log.Debug($"scratchpad: put in {(text == null ? "nothing (the page did not answer)" : $"{text.Length} characters")}");
-            if (string.IsNullOrWhiteSpace(text) || !Settings.ScratchpadEnabled) return;
+            // The done items in the selection left out, as View > Hide Done Items has them (ticked tasks, items struck
+            // through whole): the user, 2026-12-03 - copying, cutting and the rest keep them. The scratchpad has no word of
+            // its own to say it: the log does. Only done items selected: nothing put in, the scratchpad still shown (the
+            // key is seen to have been taken).
+            var (text, left) = await SelectionAsync(2000, skipDone: true);
+            Log.Debug($"scratchpad: put in {(text == null ? "nothing (the page did not answer)" : $"{text.Length} characters")}{(left > 0 ? $", {left} done items left out" : "")}");
+            if (text == null || !Settings.ScratchpadEnabled) return;
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                if (left > 0) Scratchpad.Show();
+                return;
+            }
             Scratchpad.Shared.Append(text);
             Scratchpad.Show();
         }
@@ -1524,16 +1609,21 @@ namespace Typedown.Core.ViewModels
         /// The text selected, as Markdown (the visual editor's as Copy as Markdown has it, the source's as it is): empty
         /// when nothing is; null when the page did not answer in time. For the edition (a template's {{selection}}).
         /// </summary>
-        public async Task<string> SelectionMarkdownAsync(int timeoutMs)
+        public async Task<string> SelectionMarkdownAsync(int timeoutMs) => (await SelectionAsync(timeoutMs, false)).text;
+
+        // skipDone: the visual editor leaves the done items out; `left`, how many.
+        private async Task<(string text, int left)> SelectionAsync(int timeoutMs, bool skipDone)
         {
-            if (MarkdownEditor == null) return null;
+            if (MarkdownEditor == null) return (null, 0);
             var token = ++normalizationToken;
             var waiter = new TaskCompletionSource<JToken>(TaskCreationOptions.RunContinuationsAsynchronously);
             styleWaiters[token] = waiter;
             try
             {
-                MarkdownEditor.PostMessage("QuerySelectionMarkdown", new { token });
-                return await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) == waiter.Task ? waiter.Task.Result?["text"]?.ToString() ?? "" : null;
+                MarkdownEditor.PostMessage("QuerySelectionMarkdown", new { token, skipDone });
+                if (await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) != waiter.Task) return (null, 0);
+                var reply = waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
+                return (reply?["text"]?.ToString() ?? "", reply?["left"]?.Value<int?>() ?? 0);
             }
             finally
             {
@@ -1551,7 +1641,7 @@ namespace Typedown.Core.ViewModels
             try
             {
                 MarkdownEditor.PostMessage("QueryEditorStyle", new { token });
-                return await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) == waiter.Task ? waiter.Task.Result : null;
+                return await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs)) == waiter.Task ? waiter.Task.Result : null; // ui-wait-ok: the page has answered (awaited WhenAny)
             }
             finally
             {
@@ -1601,9 +1691,10 @@ namespace Typedown.Core.ViewModels
             reloadWaiters[loadId] = waiter;
             try
             {
-                MarkdownEditor.PostMessage("LoadFile", new { text, basePath = FileViewModel.ImageBasePath, path = FileViewModel.FilePath, cursor, scrollTop, loadId, review = ReviewForLoad() });
+                // The same document again: its marks as they are now, put on the text it has now (by their text).
+                MarkdownEditor.PostMessage("LoadFile", new { text, basePath = FileViewModel.ImageBasePath, path = FileViewModel.FilePath, cursor, scrollTop, loadId, review = ReviewForLoad(), marks = Marks ?? MarksForLoad() });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(timeoutMs));
-                return finished == waiter.Task ? waiter.Task.Result : null;
+                return finished == waiter.Task ? waiter.Task.Result : null; // ui-wait-ok: the page has answered (awaited WhenAny)
             }
             finally
             {

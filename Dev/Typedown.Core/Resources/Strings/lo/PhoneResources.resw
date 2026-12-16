@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>ປິດ</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>ລະຫັດໃໝ່</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ຕົກລົງ</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ໃນໂທລະສັບ, ເປີດແອັບອ່ານ ແລ້ວສະແກນລະຫັດນີ້. ມັນໃຊ້ໄດ້ເທື່ອດຽວ, ພາຍໃນ 10 ນາທີ, ແລະ ຈະເຊື່ອງຫຼັງຈາກໜຶ່ງນາທີ; ຢ່າຖ່າຍຮູບໜ້າຈໍ ຫຼື ແບ່ງປັນມັນ.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>ລະຫັດຖືກເຊື່ອງແລ້ວ. ເລືອກ ລະຫັດໃໝ່ ເພື່ອສະແດງອີກຄັ້ງ.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>ຍັງບໍ່ມີໂທລະສັບເທື່ອ.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>ການລົງທະບຽນຂອງຄອມພິວເຕີນີ້ໃນເຊີບເວີສົ່ງຕໍ່ໃຊ້ບໍ່ໄດ້ອີກແລ້ວ. ເລີ່ມໃໝ່ໃນ ອ່ານໃນໂທລະສັບ.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>ເຊີບເວີສົ່ງຕໍ່ຕອບກັບ: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>ບໍ່ສາມາດເຊື່ອມຕໍ່ເຊີບເວີສົ່ງຕໍ່ໄດ້. ກວດສອບເຄືອຂ່າຍ ແລ້ວລອງໃໝ່.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>ບໍ່ເຫັນມາ {0} ມື້ແລ້ວ: ອາດຈະຖືກຣີເຊັດ ຫຼື ຖອນການຕິດຕັ້ງ. ເອົາອອກຖ້າບໍ່ໃຊ້ແລ້ວ.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ຍັງບໍ່ມີແອັບໂທລະສັບບໍ? ສະແກນລະຫັດນີ້ດ້ວຍໂທລະສັບຂອງທ່ານ ຫຼື ເປີດໜ້າຂ້າງລຸ່ມນີ້ ເພື່ອຮັບ Typeleaf Markdown ສຳລັບ Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>ເຊີບເວີສົ່ງຕໍ່ກຳລັງບຳລຸງຮັກສາ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>ເຊີບເວີສົ່ງຕໍ່ດຳເນີນການໂດຍ Typeleaf, ເຊິ່ງເປັນເວີຊັນໜຶ່ງຂອງແອັບນີ້ທີ່ເຜີຍແຜ່ໃນ Microsoft Store; ໃຊ້ໄດ້ຟຣີພາຍໃນຂີດຈຳກັດຂ້າງລຸ່ມນີ້.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>ສິ່ງນີ້ສະໜອງໃຫ້ເພື່ອຄວາມສະດວກເທົ່ານັ້ນ: ອາດບໍ່ພ້ອມໃຊ້ງານຕະຫຼອດເວລາ, ແລະ ບໍ່ຮັບປະກັນຄວາມໜ້າເຊື່ອຖື. ມີແຜນຈະຮອງຮັບການໃຊ້ບ່ອນເກັບຂໍ້ມູນ WebDAV ຂອງທ່ານເອງແທນ.</value>
+    <value>ສິ່ງນີ້ສະໜອງໃຫ້ເພື່ອຄວາມສະດວກເທົ່ານັ້ນ: ອາດບໍ່ພ້ອມໃຊ້ງານຕະຫຼອດເວລາ, ແລະ ບໍ່ຮັບປະກັນຄວາມໜ້າເຊື່ອຖື. ທ່ານສາມາດໃຊ້ບ່ອນເກັບຂໍ້ມູນ WebDAV ຫຼື S3 ຂອງທ່ານເອງແທນໄດ້.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>ສົ່ງຜ່ານເຊີບເວີສົ່ງຕໍ່ຂອງ Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>ສົ່ງຜ່ານບ່ອນເກັບຂໍ້ມູນຂອງທ່ານ: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>ປ່ຽນ…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>ສົ່ງຜ່ານບ່ອນເກັບຂໍ້ມູນ WebDAV ຫຼື S3 ຂອງທ່ານເອງແທນເຊີບເວີສົ່ງຕໍ່ຂອງ Typeleaf. ເອກະສານຖືກເຂົ້າລະຫັດຢູ່ຄອມພິວເຕີນີ້ ແລະ ເກັບໄວ້ໃນໂຟນເດີທີ່ທ່ານເລືອກຈົນກວ່າໂທລະສັບທຸກເຄື່ອງຈະໄດ້ຮັບ; ໂທລະສັບອ່ານມັນຈາກບ່ອນນັ້ນ. ບໍ່ມີຫຍັງຜ່ານເຊີບເວີຂອງ Typeleaf, ແລະ ບໍ່ມີຂີດຈຳກັດນອກຈາກຂອງບ່ອນເກັບຂໍ້ມູນທ່ານເອງ.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>ເຂົ້າກັນໄດ້ກັບ S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>ທີ່ຢູ່</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>ຈຸດເຊື່ອມຕໍ່ (endpoint)</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ຊື່ຜູ້ໃຊ້</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>ລະຫັດຜ່ານ</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ບັກເກັດ</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>ພາກພື້ນ (ຫວ່າງ: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID ກະແຈເຂົ້າເຖິງ</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>ກະແຈເຂົ້າເຖິງລັບ</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>ທີ່ຢູ່ແບບເສັ້ນທາງ (MinIO; ບໍ່ແມ່ນສຳລັບ Aliyun OSS ຫຼື Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ໂທລະສັບໃຊ້ຂໍ້ມູນເຂົ້າສູ່ລະບົບອື່ນ (ແນະນຳ: ແບບທີ່ອ່ານ ແລະ ຂຽນໄດ້ສະເພາະໂຟນເດີນີ້)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ຊື່ຜູ້ໃຊ້ ຫຼື ID ກະແຈເຂົ້າເຖິງຂອງໂທລະສັບ</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ລະຫັດຜ່ານ ຫຼື ກະແຈລັບຂອງໂທລະສັບ</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>ທົດສອບການເຊື່ອມຕໍ່</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>ກຳລັງທົດສອບ…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>ເຊື່ອມຕໍ່ແລ້ວ: ໂຟນເດີສາມາດຂຽນ, ອ່ານ ແລະ ສະແດງລາຍການໄດ້ ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>ບັນທຶກ ແລະ ໃຊ້</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ຍົກເລີກ</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>ປ້ອນທີ່ຢູ່, ຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານ (ແລະ ບັກເກັດສຳລັບ S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ໂຟນເດີນີ້ມີກ່ອງຂາເຂົ້າໂທລະສັບຂອງ PC ຫຼື ແອັບອື່ນແລ້ວ. ການເລືອກ "ບັນທຶກ ແລະ ໃຊ້" ອີກຈະຍຶດເອົາມັນ: ໂທລະສັບທີ່ເພີ່ມຢູ່ນັ້ນຈະບໍ່ໄດ້ຮັບຈາກ PC ນັ້ນອີກ ແລະ ຕ້ອງເພີ່ມໃໝ່ຢູ່ນີ້. ເພື່ອຮັກສາທັງສອງ, ໃຫ້ເລືອກໂຟນເດີອື່ນສຳລັບ PC ນີ້.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ຫຼັງຈາກການປ່ຽນແປງນີ້ ໂທລະສັບທີ່ເພີ່ມໄວ້ແລ້ວຕ້ອງເພີ່ມໃໝ່. ເລືອກ ບັນທຶກ ແລະ ໃຊ້ ອີກຄັ້ງເພື່ອດຳເນີນຕໍ່.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນບໍ່ຍອມຮັບຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານ (ຫຼື ກະແຈເຂົ້າເຖິງ ແລະ ກະແຈລັບ).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນບໍ່ອະນຸຍາດໃຫ້ຂໍ້ມູນເຂົ້າສູ່ລະບົບເຫຼົ່ານີ້ໃຊ້ໂຟນເດີ ຫຼື ບັກເກັດນີ້.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ບໍ່ພົບບັກເກັດ ຫຼື ໂຟນເດີໃນບ່ອນເກັບຂໍ້ມູນ.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>ບໍ່ສາມາດເຊື່ອມຕໍ່ບ່ອນເກັບຂໍ້ມູນໄດ້. ກວດສອບທີ່ຢູ່ ແລະ ເຄືອຂ່າຍ, ແລ້ວລອງໃໝ່.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>ໃບຢັ້ງຢືນຂອງບ່ອນເກັບຂໍ້ມູນບໍ່ຖືກຍອມຮັບ (ໝົດອາຍຸ, ລົງນາມເອງ ຫຼື ສຳລັບຊື່ອື່ນ).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http ທຳມະດາອະນຸຍາດສະເພາະໃນເຄືອຂ່າຍທ້ອງຖິ່ນເທົ່ານັ້ນ. ໃຊ້ທີ່ຢູ່ https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>ນັ້ນບໍ່ແມ່ນທີ່ຢູ່ເວັບ (ມັນເລີ່ມດ້ວຍ https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ບັກເກັດຢູ່ໃນພາກພື້ນອື່ນ: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>ໂຟນເດີບ່ອນເກັບຂໍ້ມູນຕອນນີ້ມີກ່ອງຂາເຂົ້າອື່ນ (ເລີ່ມໃໝ່ຈາກຄອມພິວເຕີ ຫຼື ແອັບອື່ນ), ສະນັ້ນໂທລະສັບທີ່ເພີ່ມຢູ່ນີ້ຈະບໍ່ໄດ້ຮັບຈາກມັນອີກ.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ໃນໂທລະສັບ, ສະແກນລະຫັດນີ້, ແລ້ວພິມວະລີລະຫັດຜ່ານ. ລະຫັດນີ້ມີຂໍ້ມູນເຂົ້າສູ່ລະບົບບ່ອນເກັບຂໍ້ມູນຂອງທ່ານ ແລະ ກະແຈຂອງກ່ອງຂາເຂົ້າ: ມັນຈະເຊື່ອງຫຼັງຈາກໜຶ່ງນາທີ; ຢ່າຖ່າຍຮູບໜ້າຈໍ ຫຼື ແບ່ງປັນມັນ.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>ວະລີລະຫັດຜ່ານຂອງ QR ໂຄດ (ຢ່າງໜ້ອຍ 6 ຕົວອັກສອນ; ທ່ານພິມມັນໃນໂທລະສັບ)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>ສະແດງ QR ໂຄດ</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>ວະລີລະຫັດຜ່ານຕ້ອງມີຢ່າງໜ້ອຍ 6 ຕົວອັກສອນ.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ໃນໂທລະສັບ, ທຳອິດໃຫ້ເພີ່ມບ່ອນເກັບຂໍ້ມູນຂອງທ່ານດ້ວຍຕົນເອງ (ທີ່ຢູ່, ໂຟນເດີ ແລະ ຂໍ້ມູນເຂົ້າສູ່ລະບົບດຽວກັນ), ແລ້ວເລືອກ ປ້ອນລະຫັດຈັບຄູ່ ແລະ ພິມລະຫັດຂ້າງລຸ່ມນີ້. ມັນໃຊ້ໄດ້ເທື່ອດຽວ, ພາຍໃນ 10 ນາທີ; ເປີດໜ້າຕ່າງນີ້ໄວ້ຈົນກວ່າໂທລະສັບຈະຖືກເພີ່ມ.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ເພີ່ມເມື່ອ {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ການເອົາໂທລະສັບອອກພຽງແຕ່ເຊົາລໍຖ້າມັນ: ມັນຍັງມີຂໍ້ມູນເຂົ້າສູ່ລະບົບບ່ອນເກັບຂໍ້ມູນ ແລະ ກະແຈຂອງກ່ອງຂາເຂົ້ານີ້. ເພື່ອຕັດມັນອອກ, ໃຫ້ປ່ຽນລະຫັດຜ່ານທີ່ມັນໃຊ້, ແລ້ວ ເລີ່ມໃໝ່ ແລະ ເພີ່ມໂທລະສັບອື່ນໃໝ່.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>ເລີ່ມໃໝ່ ຈະສ້າງກ່ອງຂາເຂົ້າໃໝ່ໃນໂຟນເດີດຽວກັນ, ດ້ວຍກະແຈໃໝ່; ຫຼັງຈາກນັ້ນໂທລະສັບທຸກເຄື່ອງຕ້ອງເພີ່ມໃໝ່.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>ໃຊ້ບ່ອນເກັບຂໍ້ມູນຂອງຂ້ອຍເອງ…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ເພີ່ມໂທລະສັບ</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>ໃຊ້ QR ໂຄດແທນ</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR ໂຄດຖືກເຊື່ອງແລ້ວ: ມັນສະແດງເທື່ອລະໜຶ່ງນາທີເທົ່ານັ້ນ.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>ສະແດງ QR ໂຄດໃໝ່</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR ໂຄດມີຂໍ້ມູນເຂົ້າສູ່ລະບົບຂອງບ່ອນເກັບຂໍ້ມູນຂອງທ່ານ, ຈຶ່ງຖືກລັອກດ້ວຍວະລີລະຫັດຜ່ານ: ເລືອກວະລີຢູ່ນີ້, ແລ້ວພິມມັນໃນໂທລະສັບຫຼັງສະແກນ.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ໂທລະສັບຍັງບໍ່ມີແອັບບໍ? ດາວໂຫຼດ Typeleaf Markdown ສຳລັບ Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>ໂຄດນ້ອຍນີ້ພຽງແຕ່ເປີດໜ້າດາວໂຫຼດ; ມັນບໍ່ໄດ້ເພີ່ມໂທລະສັບ.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>ປ່ຽນຊື່</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>ຂໍໂຄດໃໝ່</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຂອງທ່ານກຳລັງປະຕິເສດຄຳຂໍຊົ່ວຄາວ ({0}), ອາດເປັນເພາະມີຄຳຂໍຫຼາຍເກີນໄປ: ບາງບໍລິການ ເຊັ່ນ Jianguoyun ຈຳກັດຈຳນວນຄຳຂໍຂອງແຕ່ລະບັນຊີ. ລອງໃໝ່ໃນອີກ {1} ນາທີ.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນ WebDAV ແລະ S3 ຂອງທ່ານ, ບັນທຶກເທື່ອດຽວສຳລັບທຸກຢ່າງທີ່ໃຊ້ (ສົ່ງໄປໂທລະສັບ, ການອັບໂຫຼດຮູບພາບ). ລະຫັດຜ່ານ ແລະ ກະແຈລັບຖືກເກັບໄວ້ໃນ PC ນີ້ ໂດຍເຂົ້າລະຫັດສຳລັບບັນຊີ Windows ຂອງທ່ານ. ການລຶບການເຊື່ອມຕໍ່ຢູ່ນີ້ບໍ່ລຶບຫຍັງໃນບ່ອນເກັບຂໍ້ມູນ.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>ຍັງບໍ່ໄດ້ເພີ່ມບ່ອນເກັບຂໍ້ມູນຄລາວ.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>ເພີ່ມບ່ອນເກັບຂໍ້ມູນຄລາວ…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>ແກ້ໄຂ</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>ຊື່ (ຕາມທີ່ສະແດງຢູ່ນີ້)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>ເຂົ້າສູ່ລະບົບແລ້ວ ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>ລຶບ "{0}" ບໍ? ບໍ່ມີຫຍັງໃນບ່ອນເກັບຂໍ້ມູນຖືກລຶບ; ການສົ່ງຜ່ານມັນ (ສົ່ງໄປໂທລະສັບ, ການອັບໂຫຼດຮູບພາບ) ຈະຢຸດຈົນກວ່າຈະເລືອກອັນອື່ນ.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ກັບໄປທີ່ການອ່ານໃນໂທລະສັບ</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>ບັນທຶກ</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>ເອກະສານໄປໃສ</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>ຣີເລຂອງ Typeleaf (ຟຣີ, ບໍ່ຕ້ອງຕັ້ງຄ່າ)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວຂອງທ່ານ</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>ຍັງບໍ່ໄດ້ເພີ່ມບ່ອນເກັບຂໍ້ມູນຄລາວ: ເພີ່ມໃນ ການຕັ້ງຄ່າ &gt; ບ່ອນເກັບຂໍ້ມູນຄລາວ.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ໂຟນເດີກ່ອງຂາເຂົ້າຂອງໂທລະສັບ</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວ</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ບໍ່ພົບໂຟນເດີຢູ່ທີ່ຢູ່ນີ້. ກວດສອບທີ່ຢູ່: ລົງທ້າຍດ້ວຍຊື່ໂຟນເດີທີ່ແບ່ງປັນ ແລະ "/" ບໍ (ເຊັ່ນ https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ລະບົບໃບຢັ້ງຢືນຂອງເຊີບເວີບໍ່ຄົບ: ມັນສົ່ງໃບຢັ້ງຢືນຂອງຕົນໂດຍບໍ່ມີໃບຢັ້ງຢືນກາງ. ຕິດຕັ້ງລະບົບໃບຢັ້ງຢືນເຕັມໃນເຊີບເວີ (ເຊັ່ນ fullchain.pem) ແລ້ວລອງໃໝ່.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>ໃບຢັ້ງຢືນຂອງເຊີບເວີແມ່ນສຳລັບຊື່ອື່ນ. ທີ່ຢູ່ IP ບໍ່ກົງກັບໃບຢັ້ງຢືນທີ່ອອກໃຫ້ຊື່ໂດເມນ: ໃຊ້ຊື່ທີ່ຢູ່ໃນໃບຢັ້ງຢືນ.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>ສະແດງໃຫຍ່ຂຶ້ນ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>ຄລິກບ່ອນໃດກໍໄດ້ ຫຼື ກົດ Esc ເພື່ອປິດ</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>ບໍ່ມີຄຳຕອບຈາກ {0} ໃນ {1} ວິ. ກວດເບິ່ງທີ່ຢູ່ ແລະ ພອດ; ຜ່ານ VPN ຊື່ອາດນຳໄປຫາເຊີບເວີອື່ນ; ພອດທີ່ບໍ່ໃຊ້ HTTPS (TLS) ຈະບໍ່ຕອບເລີຍ.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>ຢຸດ</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>ຢຸດແລ້ວ: ບໍ່ໄດ້ທົດສອບ.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: ແຕ່ລະໂຟນເດີທີ່ຢູ່ໃຕ້ /dav/ ໂດຍກົງ ຈະກາຍເປັນໂຟນເດີຊິງຄ໌ແຍກຕ່າງຫາກ. ໃຫ້ວາງອັນນີ້ໄວ້ໃນໂຟນເດີຊິງຄ໌ທີ່ມີຢູ່ແລ້ວ, ເຊັ່ນ 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>ບໍ່ມີໂຟນເດີນີ້ໃນບ່ອນເກັບຂໍ້ມູນ: {0}. ສ້າງມັນຢູ່ທີ່ນັ້ນກ່ອນ, ຫຼື ເລືອກ "ສ້າງໂຟນເດີ" ເພື່ອສ້າງດຽວນີ້ (ໃນ Jianguoyun ໂຟນເດີທີ່ຢູ່ໃຕ້ /dav/ ໂດຍກົງ ຈະກາຍເປັນໂຟນເດີຊິງຄ໌ໃໝ່).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ສ້າງໂຟນເດີ</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>ມີບາງຢ່າງຜິດພາດ. ລາຍລະອຽດຢູ່ໃນບັນທຶກ.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນມີບັນຫາຂອງມັນເອງ. ລອງໃໝ່ອີກຈັກໜ້ອຍ.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຕອບໃນແບບທີ່ແອັບນີ້ໃຊ້ບໍ່ໄດ້. ກວດເບິ່ງວ່າທີ່ຢູ່ແມ່ນທີ່ຢູ່ WebDAV ຫຼື S3 (ບໍ່ແມ່ນໜ້າເວັບ) ແລ້ວລອງໃໝ່.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>ເຊື່ອມຕໍ່ແລ້ວ. ກຳລັງບັນທຶກ…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>ການເຊື່ອມຕໍ່ໃຊ້ໄດ້ ({0} ms). ຍັງບໍ່ໄດ້ບັນທຶກ: ຄລິກ ບັນທຶກ ເພື່ອເກັບໄວ້.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>ການບັນທຶກບໍ່ສຳເລັດພາຍໃນ {0} ວິນາທີ ດັ່ງນັ້ນການເຊື່ອມຕໍ່ຍັງບໍ່ໄດ້ບັນທຶກ. ຄລິກ ບັນທຶກ ເພື່ອລອງໃໝ່.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>ບໍ່ສາມາດເກັບລະຫັດຜ່ານໄວ້ໃນ PC ນີ້ໄດ້ ດັ່ງນັ້ນການເຊື່ອມຕໍ່ຍັງບໍ່ໄດ້ບັນທຶກ. ຄລິກ ບັນທຶກ ເພື່ອລອງໃໝ່.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>ບໍ່ສາມາດຂຽນການເຊື່ອມຕໍ່ລົງໃນ PC ນີ້ໄດ້ ດັ່ງນັ້ນມັນຍັງບໍ່ໄດ້ບັນທຶກ. ຄລິກ ບັນທຶກ ເພື່ອລອງໃໝ່.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>ເພີ່ມ “{0}” ແລ້ວ.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>ບັນທຶກ “{0}” ແລ້ວ.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>ໃສ່ລະຫັດຜ່ານອີກຄັ້ງ: ມັນເຄີຍເກັບໄວ້ໃນ Windows Credential Manager ເຊິ່ງບໍ່ຕອບສະໜອງ. ຄລິກ ແກ້ໄຂ.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ກະແຈການອ່ານໃນໂທລະສັບຍັງຢູ່ໃນ Windows Credential Manager ເຊິ່ງບໍ່ຕອບສະໜອງ. ລອງໃໝ່ພາຍຫຼັງ ຫຼື ຫຼັງຈາກເປີດ PC ຄືນໃໝ່. ຖ້າຍັງເປັນແບບນີ້ ໃຫ້ຄລິກ ເລີ່ມໃໝ່ ແລ້ວເພີ່ມໂທລະສັບຂອງທ່ານອີກຄັ້ງ.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວທີ່ໃຊ້ສົ່ງຕ້ອງການລະຫັດຜ່ານອີກຄັ້ງ: ໃນ ການຕັ້ງຄ່າ &gt; ບ່ອນເກັບຂໍ້ມູນຄລາວ ຄລິກ ແກ້ໄຂ.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>ກຳລັງໂຫຼດ…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ຍັງບໍ່ໄດ້ເພີ່ມໂທລະສັບ. ເພີ່ມໜຶ່ງເຄື່ອງ ແລ້ວເອກະສານນີ້ຈະຖືກສົ່ງໄປຫາມັນ.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວທີ່ໃຊ້ສົ່ງ {0} ຖືກລຶບອອກແລ້ວ. ຄລິກ ປ່ຽນ… ເພື່ອເລືອກບ່ອນເກັບອື່ນ ຫຼື ຣີເລ.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວທີ່ຖືກລຶບອອກ</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ເອກະສານນີ້ມີຂະໜາດ {0} MB ລວມຮູບພາບ; ເຊີບເວີສົ່ງຕໍ່ຮັບໄດ້ສູງສຸດ {1} MB ຕໍ່ເອກະສານ{2}. ໃຊ້ຮູບພາບໜ້ອຍລົງ ຫຼື ນ້ອຍລົງ, ຫຼື ແບ່ງເອກະສານ.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>ເຊີບເວີສົ່ງຕໍ່ຮັບໄດ້ສູງສຸດ {0} ເອກະສານຕໍ່ມື້: ລອງໃໝ່ມື້ອື່ນ.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ພື້ນທີ່ສຳລັບໂທລະສັບຂອງທ່ານໃນເຊີບເວີສົ່ງຕໍ່ເຕັມແລ້ວ: ເຫຼືອ {0} MB ຈາກ {1} MB. ໂທລະສັບທີ່ອ່ານເອກະສານແລ້ວຈະປ່ອຍພື້ນທີ່ເມື່ອຢືນຢັນການຮັບ; ເອກະສານໝົດອາຍຸຫຼັງຈາກ {2} ມື້.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>ເຊີບເວີສົ່ງຕໍ່: ສູງສຸດ {0} MB ຕໍ່ເອກະສານ, ເກັບໄວ້ {1} ມື້.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>ເຊີບເວີສົ່ງຕໍ່: ສູງສຸດ {0} MB ຕໍ່ເອກະສານ, ເກັບໄວ້ {1} ມື້, ຈົນຮອດ {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ຫຍໍ້ຮູບພາບ {0} ຮູບລົງ ເພື່ອໃຫ້ພໍດີກັບຂີດຈຳກັດຂອງເຊີບເວີສົ່ງຕໍ່.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ໂທລະສັບ</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, ເຫັນຫຼ້າສຸດ {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ໄດ້ເອົາຄອມພິວເຕີນີ້ອອກແລ້ວ (ໃນໂທລະສັບ ຫຼື ໂດຍການລຶບຂໍ້ມູນຂອງມັນ). ມັນບໍ່ຮັບຈາກຄອມພິວເຕີນີ້ອີກແລ້ວ.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>ເອົາ {0} ອອກແລ້ວ.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ສົ່ງໄປໂທລະສັບທີ່ເລືອກ…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ສົ່ງໄປໂທລະສັບ</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>ສົ່ງ “{0}” ໄປ:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ສົ່ງ</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ເຊີບເວີສົ່ງຕໍ່ນີ້ບໍ່ສາມາດສົ່ງໄປໂທລະສັບທີ່ເລືອກໄດ້: ເອກະສານຈະໄປທຸກເຄື່ອງ.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>ເພື່ອສົ່ງໄປສະເພາະໂທລະສັບທີ່ເລືອກ, ໃຫ້ອັບເດດ Typeleaf Markdown ເປັນ 0.9.19 ຫຼື ໃໝ່ກວ່າກ່ອນໃນ: {0}. ຈົນກວ່າຈະຮອດຕອນນັ້ນ ເອກະສານຈະໄປໂທລະສັບທຸກເຄື່ອງ.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>ເຊີບເວີສົ່ງຕໍ່ບໍ່ຮັບການເລືອກໂທລະສັບ, ຈຶ່ງບໍ່ໄດ້ສົ່ງຫຍັງ (ມັນຈະໄປໂທລະສັບທຸກເຄື່ອງ). “ສົ່ງໄປໂທລະສັບ” ຈະສົ່ງໄປທຸກເຄື່ອງ.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ບໍ່ຢູ່ໃນກ່ອງຂາເຂົ້ານີ້ອີກແລ້ວ, ຈຶ່ງບໍ່ໄດ້ສົ່ງຫຍັງ.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>ສະເພາະ: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>ບໍ່ສົ່ງໄປ {0}: ບໍ່ຢູ່ໃນກ່ອງຂາເຂົ້ານີ້ອີກແລ້ວ.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>ລະຫັດນ້ອຍລົງ (ຕ້ອງການ Typeleaf Markdown 0.9.19 ຫຼື ໃໝ່ກວ່າ)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>ການອັບໂຫລດຖືກຕັດກາງທາງ (ການເຊື່ອມຕໍ່ຊ້າ ຫຼື ບໍ່ສະຖຽນ). ລອງໃໝ່ອີກຄັ້ງ.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>ການອັບໂຫລດຖືກຕັດຫຼັງຈາກສົ່ງ {0} ຈາກ {1} (ການເຊື່ອມຕໍ່ຊ້າ ຫຼື ບໍ່ສະຖຽນ). ລອງໃໝ່ອີກຄັ້ງ.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>ສົ່ງໄປໂທລະສັບ</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>ສົ່ງ {0} ເອກະສານໄປໂທລະສັບ…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>ກຳລັງກວດສອບ…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>ສົ່ງຕາມເນື້ອຫາປັດຈຸບັນໃນຕົວແກ້ໄຂ (ຍັງບໍ່ໄດ້ບັນທຶກ)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>ບໍ່ມີໄຟລ໌ນີ້ຢູ່ບ່ອນເດີມແລ້ວ.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>ບໍ່ສາມາດອ່ານໄຟລ໌ໄດ້ (ອາດກຳລັງຖືກໃຊ້ໂດຍໂປຣແກຣມອື່ນ).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>ໄຟລ໌ໃຫຍ່ເກີນໄປທີ່ຈະສົ່ງ ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>ບໍ່ສາມາດສະແດງເອກະສານນີ້ໄດ້.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>ໃຫຍ່ເກີນຂີດຈຳກັດຂອງໜຶ່ງເອກະສານ.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>ເກີນຈຳນວນເອກະສານຂອງມື້ນີ້ສຳລັບເຊີບເວີສົ່ງຕໍ່ແລ້ວ. ລອງໃໝ່ມື້ອື່ນ.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>ພື້ນທີ່ທີ່ເຫຼືອໃນເຊີບເວີສົ່ງຕໍ່ບໍ່ພຽງພໍ.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>ສົ່ງໄດ້ {0} ຈາກ {1} ເອກະສານ</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} ເອກະສານເກີນຂີດຈຳກັດຂອງມື້ນີ້ ({1} ເອກະສານຕໍ່ມື້)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} ເອກະສານເກີນພື້ນທີ່ທີ່ເຫຼືອໃນເຊີບເວີສົ່ງຕໍ່</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} ເອກະສານເກີນຂະໜາດສູງສຸດຕໍ່ເອກະສານ</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} ເອກະສານອ່ານ ຫຼື ສະແດງບໍ່ໄດ້</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>ບໍ່ສາມາດສອບຖາມເຊີບເວີສົ່ງຕໍ່ໄດ້ວ່າໃຊ້ໄປເທົ່າໃດແລ້ວ.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>ລາກເອກະສານມາ {0} ເອກະສານ. ສົ່ງໄດ້ສູງສຸດເທື່ອລະ {1} ເອກະສານ: ກະລຸນາລາກມາເປັນກຸ່ມນ້ອຍລົງ. ບໍ່ໄດ້ສົ່ງຫຍັງເລີຍ.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>ບໍ່ມີຫຍັງໃຫ້ສົ່ງ: ບໍ່ມີໄຟລ໌ໃດເປັນໄຟລ໌ Markdown ຫຼື ໄຟລ໌ຂໍ້ຄວາມ.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>ອີກ {0} ໄຟລ໌ບໍ່ແມ່ນ Markdown ຫຼື ຂໍ້ຄວາມ ແລະ ຖືກຂ້າມໄປ.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>ກວດເບິ່ງສະເພາະ {0} ລາຍການທຳອິດທີ່ລາກມາເທົ່ານັ້ນ.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>ສົ່ງ {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>ຍັງບໍ່ໄດ້ເພີ່ມໂທລະສັບ. ກະລຸນາເພີ່ມໃນ “ອ່ານໃນໂທລະສັບ…” ກ່ອນ.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>ຫາ: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>ສົ່ງຫາ:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>ກຳລັງສົ່ງ {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>ກຳລັງລໍຖ້າເຊີບເວີສົ່ງຕໍ່…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>ກຳລັງຢຸດ…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>ຢຸດການສົ່ງ</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>ບໍ່ໄດ້ສົ່ງ (ຢຸດແລ້ວ)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>ບໍ່ໄດ້ສົ່ງ</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>ບໍ່ໄດ້ສົ່ງ (ເຊື່ອມຕໍ່ບໍ່ໄດ້: ກວດສອບເຄືອຂ່າຍ ແລ້ວລອງໃໝ່)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>ບໍ່ໄດ້ສົ່ງ (ເຊີບເວີສົ່ງຕໍ່ບໍ່ຫວ່າງ: ລອງໃໝ່ໃນພາຍຫຼັງ)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>ສົ່ງ {0} ເອກະສານໄປໂທລະສັບແລ້ວ. ດຶງລົງໃນໂທລະສັບເພື່ອຮັບ.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>ສົ່ງ {0} ຈາກ {1} ເອກະສານໄປໂທລະສັບແລ້ວ.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>ລອງສົ່ງ {0} ເອກະສານທີ່ຍັງບໍ່ໄດ້ສົ່ງອີກຄັ້ງ</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>ຍັງມີ {0} ເອກະສານທີ່ຍັງບໍ່ໄດ້ສົ່ງໄປໂທລະສັບ:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>ສືບຕໍ່ສົ່ງ</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>ຢຸດການສົ່ງ ແລະ ປິດ</value>
   </data>
 </root>

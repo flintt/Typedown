@@ -6,6 +6,7 @@ export default function htmlRuby (h, cursor, block, token, outerClass) {
   const { children } = token
   const { start, end } = token.range
   const content = this.highlight(h, block, start, end, token)
+  // The document's own HTML: htmlToVNode sanitizes it (snabbdom.js).
   const vNode = htmlToVNode(token.raw)
 
   const previewSelector = `span.${CLASS_OR_ID.AG_RUBY_RENDER}`

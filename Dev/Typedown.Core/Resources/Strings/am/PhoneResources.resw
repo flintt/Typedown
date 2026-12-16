@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>ዝጋ</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>አዲስ ኮድ</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>እሺ</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>በስልኩ ላይ የንባብ መተግበሪያውን ይክፈቱና ይህን ኮድ ይቃኙ። አንድ ጊዜ ብቻ፣ ለ10 ደቂቃ ይሠራል፤ ከአንድ ደቂቃ በኋላ ይደበቃል። ቅጽበታዊ ገጽ እይታ አያንሱት፣ ለሌሎችም አያጋሩት።</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>ኮዱ ተደብቋል። እንደገና ለማሳየት አዲስ ኮድ የሚለውን ይምረጡ።</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>እስካሁን ምንም ስልክ የለም።</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>የዚህ ኮምፒውተር በአስተላላፊው ላይ ያለው ምዝገባ ከእንግዲህ የሚሰራ አይደለም። በስልክ ማንበብ ውስጥ እንደገና ይጀምሩ።</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>አስተላላፊው መለሰ፦ {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>አስተላላፊውን ማግኘት አልተቻለም። አውታረ መረቡን ያረጋግጡና እንደገና ይሞክሩ።</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>ለ{0} ቀናት አልታየም፦ ምናልባት ዳግም ተጀምሯል ወይም ተራግፏል። ከእንግዲህ ጥቅም ላይ ካልዋለ ያስወግዱት።</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>የስልክ መተግበሪያው ገና የለዎትም? ለAndroid የሚሆነውን Typeleaf Markdown ለማግኘት ይህን ኮድ በስልክዎ ይቃኙ፣ ወይም ከታች ያለውን ገጽ ይክፈቱ።</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>አስተላላፊው በጥገና ላይ ነው። እባክዎ ቆይተው እንደገና ይሞክሩ።</value>
   </data>
@@ -289,6 +277,498 @@
     <value>አስተላላፊው የሚሠራው በTypeleaf ነው፤ Typeleaf በMicrosoft Store የታተመ የዚህ መተግበሪያ ስሪት ነው። ከታች ባሉት ገደቦች ውስጥ በነጻ መጠቀም ይችላሉ።</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>የሚቀርበው ለምቾት ብቻ ነው፦ ሁልጊዜ ላይገኝ ይችላል፣ አስተማማኝነቱም ዋስትና የለውም። በምትኩ የራስዎን WebDAV ማከማቻ መጠቀም ታቅዷል።</value>
+    <value>የሚቀርበው ለምቾት ብቻ ነው፦ ሁልጊዜ ላይገኝ ይችላል፣ አስተማማኝነቱም ዋስትና የለውም። በምትኩ የራስዎን WebDAV ወይም S3 ማከማቻ መጠቀም ይችላሉ።</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>በTypeleaf አስተላላፊ በኩል ተልኳል።</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>በማከማቻዎ በኩል ተልኳል፦ {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>ቀይር…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>ከTypeleaf አስተላላፊ ይልቅ በራስዎ WebDAV ወይም S3 ማከማቻ በኩል ይላኩ። ሰነዶች በዚህ ኮምፒውተር ላይ ይመሰጠራሉ፤ እያንዳንዱ ስልክ እስኪቀበላቸው ድረስ በመረጡት አቃፊ ውስጥ ይቀመጣሉ፤ ስልኮቹ ከዚያ ያነቧቸዋል። ምንም ነገር በTypeleaf አገልጋዮች በኩል አያልፍም፤ ከማከማቻዎ ገደቦች በስተቀር ሌላ ገደብ የለም።</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud፣ NAS፣ …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>ከS3 ጋር ተኳሃኝ (Amazon S3፣ Cloudflare R2፣ MinIO፣ Aliyun OSS፣ Tencent COS፣ …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>አድራሻ</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>የመድረሻ ነጥብ (endpoint)</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>የተጠቃሚ ስም</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>የይለፍ ቃል</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ባልዲ (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>ክልል (ባዶ፦ us-east-1፤ Cloudflare R2፦ auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>የመዳረሻ ቁልፍ መታወቂያ</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>ሚስጥራዊ የመዳረሻ ቁልፍ</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>የዱካ ቅጥ አድራሻዎች (MinIO፤ ለAliyun OSS ወይም Tencent COS አይደለም)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ስልኮች ሌላ የመግቢያ ማስረጃ ይጠቀማሉ (የሚመከር፦ ይህን አቃፊ ብቻ ማንበብና መጻፍ የሚችል)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>የስልኮች የተጠቃሚ ስም ወይም የመዳረሻ ቁልፍ መታወቂያ</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>የስልኮች የይለፍ ቃል ወይም ሚስጥራዊ ቁልፍ</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>ግንኙነቱን ፈትሽ</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>በመፈተሽ ላይ…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>ተገናኝቷል፦ በአቃፊው መጻፍ፣ ማንበብና ዝርዝሩን ማየት ይቻላል ({0} ms)።</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>አስቀምጥና ተጠቀም</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ይቅር</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>አድራሻውን፣ የተጠቃሚ ስሙንና የይለፍ ቃሉን ይሙሉ (ለS3 ደግሞ ባልዲውን)።</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ይህ አቃፊ የሌላ ኮምፒውተር ወይም መተግበሪያ የስልክ ገቢ ሳጥን አለው። “አስቀምጥና ተጠቀም”ን እንደገና መምረጥ ይረከበዋል፤ እዚያ የታከሉ ስልኮች ከዚያ ኮምፒውተር መቀበል ያቆማሉ፣ እዚህ እንደገና መታከል አለባቸው። ሁለቱንም ለማቆየት ለዚህ ኮምፒውተር ሌላ አቃፊ ይምረጡ።</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>እስካሁን የታከሉት ስልኮች ከዚህ ለውጥ በኋላ እንደገና መታከል አለባቸው። ለመቀጠል አስቀምጥና ተጠቀም የሚለውን እንደገና ይምረጡ።</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>ማከማቻው የተጠቃሚ ስሙንና የይለፍ ቃሉን (ወይም የመዳረሻ ቁልፉንና ሚስጥራዊ ቁልፉን) አልተቀበለም።</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ማከማቻው እነዚህ የመግቢያ ማስረጃዎች ይህን አቃፊ ወይም ባልዲ እንዲጠቀሙ አይፈቅድም።</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ባልዲው ወይም አቃፊው በማከማቻው ላይ አልተገኘም።</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>ማከማቻውን ማግኘት አልተቻለም። አድራሻውንና አውታረ መረቡን ያረጋግጡና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>የማከማቻው ሰርቲፊኬት ተቀባይነት አላገኘም (ጊዜው ያለፈበት፣ በራሱ የተፈረመ ወይም ለሌላ ስም የተሰጠ)።</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>ያልተመሰጠረ http የሚፈቀደው በአካባቢያዊ አውታረ መረብ ላይ ብቻ ነው። https አድራሻ ይጠቀሙ።</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>ይህ የድር አድራሻ አይደለም (በhttps:// ይጀምራል)።</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ባልዲው በሌላ ክልል ውስጥ ነው፦ {0}።</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>የማከማቻው አቃፊ አሁን ሌላ የገቢ ሳጥን ይዟል (ከሌላ ኮምፒውተር ወይም መተግበሪያ እንደገና ተጀምሯል)፤ ስለዚህ እዚህ የታከሉት ስልኮች ከዚያ መቀበል አይችሉም።</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>በስልኩ ላይ ይህን ኮድ ይቃኙ፣ ከዚያ የይለፍ ሐረጉን ይተይቡ። ኮዱ የማከማቻዎን የመግቢያ ማስረጃዎችና የገቢ ሳጥኑን ቁልፍ ይዟል፦ ከአንድ ደቂቃ በኋላ ይደበቃል። ቅጽበታዊ ገጽ እይታ አያንሱት፣ ለሌሎችም አያጋሩት።</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>የQR ኮድ የይለፍ ሐረግ (ቢያንስ 6 ቁምፊዎች፤ በስልኩ ላይ ይተይቡታል)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR ኮድ አሳይ</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>የይለፍ ሐረጉ ቢያንስ 6 ቁምፊዎች ሊኖሩት ይገባል።</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>በስልኩ ላይ መጀመሪያ ማከማቻዎን በእጅ ያክሉ (ተመሳሳይ አድራሻ፣ አቃፊና የመግቢያ ማስረጃዎች)፣ ከዚያ የማጣመሪያ ኮድ አስገባ የሚለውን ይምረጡና ከታች ያለውን ኮድ ይተይቡ። አንድ ጊዜ ብቻ፣ ለ10 ደቂቃ ይሠራል፤ ስልኩ እስኪታከል ድረስ ይህን መስኮት ክፍት ያድርጉት።</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}፣ የታከለው {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ስልክን ማስወገድ እሱን መጠበቅ ብቻ ያቆማል፦ የማከማቻውን የመግቢያ ማስረጃዎችና የዚህን የገቢ ሳጥን ቁልፍ ይዞ ይቆያል። ሙሉ በሙሉ ለማቋረጥ የሚጠቀመውን የይለፍ ቃል ይቀይሩ፣ ከዚያ እንደገና ጀምር የሚለውን ይምረጡና ሌሎቹን ስልኮች እንደገና ያክሉ።</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>እንደገና ጀምር በዚያው አቃፊ ውስጥ በአዲስ ቁልፍ አዲስ የገቢ ሳጥን ይፈጥራል፤ ከዚያ እያንዳንዱ ስልክ እንደገና መታከል አለበት።</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>የራሴን ማከማቻ ተጠቀም…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ስልክ አክል</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>በምትኩ QR ኮዱን ይጠቀሙ</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR ኮዱ ተደብቋል፤ በአንድ ጊዜ ለአንድ ደቂቃ ብቻ ይታያል።</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>አዲስ QR ኮድ አሳይ</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR ኮዱ የማከማቻዎን ምስክርነቶች ይዟል፤ ስለዚህ በይለፍ ሐረግ ይቆለፋል፦ እዚህ አንዱን ይምረጡ፣ ከቃኙ በኋላ በስልኩ ላይ ይተይቡት።</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>በስልኩ ላይ መተግበሪያው ገና የለም? Typeleaf Markdownን ለAndroid ያግኙ፦</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>ይህ ትንሽ ኮድ የማውረጃ ገጹን ብቻ ይከፍታል፤ ስልኩን አያክልም።</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>እንደገና ሰይም</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>አዲስ ኮድ ያግኙ</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>ማከማቻዎ ለጊዜው ጥያቄዎችን እየከለከለ ነው ({0})፤ ምናልባት ጥያቄዎቹ በጣም ብዙ ስለነበሩ ነው፦ እንደ Jianguoyun ያሉ አንዳንድ አገልግሎቶች አንድ መለያ የሚያደርጋቸውን ጥያቄዎች ይገድባሉ። ከ{1} ደቂቃ በኋላ እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>የእርስዎ WebDAV እና S3 ማከማቻዎች፣ ለሚጠቀማቸው ሁሉ አንድ ጊዜ የተቀመጡ (ወደ ስልክ ላክ፣ ምስል ስቀላ)። የይለፍ ቃላት እና ሚስጥራዊ ቁልፎች ለWindows መለያዎ ተመስጥረው በዚህ ፒሲ ላይ ይቀመጣሉ። እዚህ ግንኙነት ማስወገድ በማከማቻው ላይ ምንም አይሰርዝም።</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>እስካሁን የደመና ማከማቻ አልታከለም።</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>የደመና ማከማቻ አክል…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>አርትዕ</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>ስም (እዚህ እንደሚታየው)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>ገብተዋል ({0} ሚሴ)።</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>“{0}” ይወገድ? በማከማቻው ላይ ምንም አይሰረዝም፤ በእሱ በኩል መላክ (ወደ ስልክ ላክ፣ ምስል ስቀላ) ሌላ እስኪመረጥ ይቆማል።</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ወደ በስልክ ማንበብ ተመለስ</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>አስቀምጥ</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>ሰነዶች የሚሄዱበት</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>የTypeleaf ማስተላለፊያ (ነፃ፣ ምንም ማዋቀር የለም)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>የእርስዎ የደመና ማከማቻ</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>እስካሁን የደመና ማከማቻ አልታከለም፦ በቅንብሮች &gt; የደመና ማከማቻ ውስጥ ያክሉ።</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>የስልኮቹ ገቢ ሳጥን አቃፊ</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>የደመና ማከማቻ</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>በዚህ አድራሻ አቃፊ አልተገኘም። አድራሻውን ያረጋግጡ፦ በተጋራው አቃፊ ስምና በ“/” ያበቃል? (ለምሳሌ https://nas:5006/share/)</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>የአገልጋዩ የምስክር ወረቀት ሰንሰለት ያልተሟላ ነው፦ የራሱን የምስክር ወረቀት ያለ መካከለኛው ይልካል። ሙሉውን ሰንሰለት (ለምሳሌ fullchain.pem) በአገልጋዩ ላይ ይጫኑና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>የአገልጋዩ የምስክር ወረቀት ለሌላ ስም ነው። የIP አድራሻ ለጎራ ስም ከተሰጠ የምስክር ወረቀት ጋር አይዛመድም፦ በምስክር ወረቀቱ ያለውን ስም ይጠቀሙ።</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>ትልቅ አድርገህ አሳይ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>ለመዝጋት የትም ቦታ ጠቅ ያድርጉ ወይም Esc ይጫኑ</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>ከ{0} በ{1} ሰከንድ ውስጥ ምላሽ የለም። አድራሻውንና ፖርቱን ያረጋግጡ፤ በVPN ላይ ስሙ ወደ ሌላ አገልጋይ ሊመራ ይችላል፤ HTTPS (TLS) የማይናገር ፖርት በጭራሽ አይመልስም።</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>አቁም</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>ቆሟል፦ አልተሞከረም።</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun፦ በ/dav/ ስር በቀጥታ የሚፈጠር እያንዳንዱ አቃፊ የራሱ የማመሳሰያ አቃፊ ይሆናል። ይህንን ባለ የማመሳሰያ አቃፊ ውስጥ ያስቀምጡ፤ ለምሳሌ 我的坚果云/ (My Nutstore)።</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>ይህ አቃፊ በማከማቻው ላይ የለም፦ {0}። መጀመሪያ እዚያ ይፍጠሩት፣ ወይም አሁን ለመፍጠር “አቃፊ ፍጠር”ን ይምረጡ (በJianguoyun በ/dav/ ስር በቀጥታ ያለ አቃፊ አዲስ የማመሳሰያ አቃፊ ይሆናል)።</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>አቃፊ ፍጠር</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>የሆነ ችግር ተፈጥሯል። ዝርዝሩ በምዝግብ ማስታወሻው ውስጥ አለ።</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ማከማቻው በራሱ ችግር ገጥሞታል። ትንሽ ቆይተው እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ማከማቻው ይህ መተግበሪያ ሊጠቀምበት በማይችል መንገድ መለሰ። አድራሻው የWebDAV ወይም S3 አድራሻ (ድረ-ገጽ ያልሆነ) መሆኑን ያረጋግጡና እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>ተገናኝቷል። በማስቀመጥ ላይ…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>ግንኙነቱ ይሠራል ({0} ሚሴ)። ገና አልተቀመጠም፦ ለማቆየት አስቀምጥን ጠቅ ያድርጉ።</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>ማስቀመጡ በ{0} ሰከንድ ውስጥ አልተጠናቀቀም፣ ስለዚህ ግንኙነቱ አልተቀመጠም። እንደገና ለመሞከር አስቀምጥን ጠቅ ያድርጉ።</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>የይለፍ ቃሉ በዚህ ፒሲ ላይ ሊቀመጥ አልቻለም፣ ስለዚህ ግንኙነቱ አልተቀመጠም። እንደገና ለመሞከር አስቀምጥን ጠቅ ያድርጉ።</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>ግንኙነቱ በዚህ ፒሲ ላይ ሊጻፍ አልቻለም፣ ስለዚህ አልተቀመጠም። እንደገና ለመሞከር አስቀምጥን ጠቅ ያድርጉ።</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” ታክሏል።</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” ተቀምጧል።</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>የይለፍ ቃሉን እንደገና ያስገቡ፦ መልስ በማይሰጠው Windows Credential Manager ውስጥ ነበር። አርትዕን ጠቅ ያድርጉ።</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>በስልክ የማንበብ ቁልፎች አሁንም መልስ በማይሰጠው Windows Credential Manager ውስጥ ናቸው። ቆይተው ወይም ፒሲውን እንደገና ካስጀመሩ በኋላ ይሞክሩ። እንደዚሁ ከቀጠለ እንደገና ጀምርን ጠቅ አድርገው ስልኮችዎን እንደገና ያክሉ።</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>ለመላክ የሚያገለግለው የደመና ማከማቻ የይለፍ ቃሉን እንደገና ይፈልጋል፦ በምርጫዎች &gt; የደመና ማከማቻ ውስጥ አርትዕን ጠቅ ያድርጉ።</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>በመጫን ላይ…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>እስካሁን ምንም ስልክ አልታከለም። አንድ ያክሉ፣ ይህ ሰነድ ወደ እሱ ይላካል።</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>ለመላክ ይጠቀምበት የነበረው የደመና ማከማቻ {0} ተወግዷል። ሌላ ማከማቻ ወይም ቅብብሎሹን ለመምረጥ ቀይር…ን ጠቅ ያድርጉ።</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>የተወገደ የደመና ማከማቻ</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ይህ ሰነድ ከምስሎቹ ጋር {0} MB ነው፤ አስተላላፊው በአንድ ሰነድ እስከ {1} MB{2} ብቻ ይቀበላል። ያነሱ ወይም ትናንሽ ምስሎችን ይጠቀሙ፣ ወይም ሰነዱን ይከፋፍሉ።</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>አስተላላፊው በቀን እስከ {0} ሰነዶች ይቀበላል፤ ነገ እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>በአስተላላፊው ላይ ለስልኮችዎ ያለው ቦታ ሞልቷል፦ ከ{1} MB {0} MB ቀርቷል። ሰነዶችን ያነበቡ ስልኮች መቀበላቸውን ሲያረጋግጡ ቦታ ይለቀቃል፤ ሰነዶች ከ{2} ቀናት በኋላ ጊዜያቸው ያልፋል።</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>አስተላላፊ፦ በአንድ ሰነድ እስከ {0} MB፣ ለ{1} ቀናት ይቆያል።</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>አስተላላፊ፦ በአንድ ሰነድ እስከ {0} MB፣ ለ{1} ቀናት ይቆያል፣ እስከ {2}።</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ከአስተላላፊው ገደብ ጋር እንዲስማሙ {0} ምስሎች ተቀንሰዋል።</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ስልክ</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}፣ ለመጨረሻ ጊዜ የታየው {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ይህን ኮምፒውተር አስወግዷል (በስልኩ ላይ፣ ወይም ውሂቡን በማጽዳት)። ከእንግዲህ ከዚህ ኮምፒውተር አይቀበልም።</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} ተወግዷል።</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ወደ የተመረጡ ስልኮች ላክ…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ወደ ስልኮች ላክ</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>«{0}»ን ላክ ወደ፦</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ላክ</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ይህ አስተላላፊ ወደ የተመረጡ ስልኮች ብቻ መላክ አይችልም፦ ሰነዱ ወደ ሁሉም ይሄዳል።</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>ወደ የተመረጡ ስልኮች ብቻ ለመላክ፣ መጀመሪያ Typeleaf Markdownን ወደ 0.9.19 ወይም ከዚያ በኋላ ያዘምኑ በ፦ {0}። እስከዚያ ድረስ ሰነዱ ወደ ሁሉም ስልኮች ይሄዳል።</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>አስተላላፊው የስልኮችን ምርጫ አልተቀበለም፤ ስለዚህ ምንም አልተላከም (ወደ ሁሉም ስልኮች ይሄድ ነበር)። «ወደ ስልክ ላክ» ወደ ሁሉም ይልካል።</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ከእንግዲህ በዚህ የገቢ ሳጥን ውስጥ የለም፤ ስለዚህ ምንም አልተላከም።</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>ወደ፦ {0} ብቻ</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>ወደ {0} አልተላከም፦ ከእንግዲህ በዚህ የገቢ ሳጥን ውስጥ የለም።</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>ያነሰ ኮድ (Typeleaf Markdown 0.9.19 ወይም ከዚያ በኋላ ያስፈልጋል)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>መስቀሉ በመሀል ተቋርጧል (ቀርፋፋ ወይም ያልተረጋጋ ግንኙነት)። እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>መስቀሉ ከ{1} ውስጥ {0} ከተላከ በኋላ ተቋርጧል (ቀርፋፋ ወይም ያልተረጋጋ ግንኙነት)። እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>ወደ ስልክ ላክ</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>{0} ሰነዶችን ወደ ስልክ ላክ…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>በማረጋገጥ ላይ…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>አሁን በአርታኢው ውስጥ እንዳለ ይላካል (ገና አልተቀመጠም)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}፤ {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}።</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>ፋይሉ ከእንግዲህ እዚያ የለም።</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>ፋይሉን ማንበብ አይቻልም (ምናልባት ሌላ ፕሮግራም እየተጠቀመበት ሊሆን ይችላል)።</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>ፋይሉ ለመላክ በጣም ትልቅ ነው ({0} MB)።</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>ሰነዱን ማሳየት አልተቻለም።</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>ለአንድ ሰነድ በጣም ትልቅ ነው።</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>ለአስተላላፊው የዛሬው የሰነዶች ብዛት ገደብ ተደርሷል። ነገ እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>በአስተላላፊው ላይ በቂ ቦታ አልቀረም።</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>ከ{1} ውስጥ {0} መላክ ይቻላል</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} የዛሬውን ገደብ አልፈዋል (በቀን {1} ሰነዶች)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} በአስተላላፊው ላይ ከቀረው ቦታ በላይ ናቸው</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} ከአንድ ሰነድ የመጠን ገደብ በላይ ናቸው</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} ማንበብ ወይም ማሳየት አይቻልም</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>እስካሁን ምን ያህል ጥቅም ላይ እንደዋለ አስተላላፊውን መጠየቅ አልተቻለም።</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0} ሰነዶች ተጎትተው ገብተዋል። በአንድ ጊዜ እስከ {1} ብቻ መላክ ይቻላል፤ በትናንሽ ቡድኖች ይጎትቷቸው። ምንም አልተላከም።</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>የሚላክ ነገር የለም፦ ከእነዚህ አንዳቸውም Markdown ወይም የጽሑፍ ፋይል አይደሉም።</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Markdown ወይም ጽሑፍ ያልሆኑ ሌሎች ፋይሎች ተትተዋል፦ {0}።</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>የተጎተቱት የመጀመሪያዎቹ {0} ንጥሎች ብቻ ታይተዋል።</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>{0} ላክ</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>እስካሁን ምንም ስልክ አልታከለም። መጀመሪያ በ«በስልክ ማንበብ…» ውስጥ አንድ ያክሉ።</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>ለ፦ {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>ላክ ወደ፦</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>በመላክ ላይ {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>አስተላላፊውን በመጠበቅ ላይ…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>በማቆም ላይ…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>መላክ አቁም</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>አልተላከም (ቆሟል)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>አልተላከም</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>አልተላከም (መገናኘት አልተቻለም፤ አውታረ መረቡን ያረጋግጡና እንደገና ይሞክሩ)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>አልተላከም (አስተላላፊው ሥራ በዝቶበታል፤ ትንሽ ቆይተው እንደገና ይሞክሩ)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>ወደ ስልኩ የተላኩ ሰነዶች፦ {0}። ለመቀበል በስልኩ ላይ ወደ ታች ይጎትቱ።</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>ከ{1} ሰነዶች ውስጥ {0} ወደ ስልኩ ተልከዋል።</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>ያልተላኩትን ({0}) እንደገና ሞክር</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>ገና ወደ ስልኩ ያልተላኩ ሰነዶች ({0})፦</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>መላክ ቀጥል</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>መላክ አቁምና ዝጋ</value>
   </data>
 </root>

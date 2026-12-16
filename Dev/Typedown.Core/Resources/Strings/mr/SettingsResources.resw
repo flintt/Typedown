@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>अर्ज करण्याविषयी</value>
+    <value>ॲप्लिकेशनबद्दल</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>ए डब्ल्यूवायएसआईडब्ल्यूवाईजी मार्कडाउन संपादक</value>
+    <value>एक WYSIWYG Markdown संपादक</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>ऑटो कंप्लीट मॅचिंग मार्कडाउन टॅग</value>
+    <value>जुळणारे Markdown टॅग आपोआप पूर्ण करा</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>ऑटो कंप्लीट मार्कडाउन टैग</value>
+    <value>Markdown टॅग आपोआप पूर्ण करा</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -310,7 +310,7 @@
     <comment>导出/高</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Text" xml:space="preserve">
-    <value>पृष्ठ आकार[ संपादन]</value>
+    <value>पृष्ठ आकार</value>
     <comment>导出/页面大小</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Width" xml:space="preserve">
@@ -338,7 +338,7 @@
     <comment>导出/PDF</comment>
   </data>
   <data name="General.Application" xml:space="preserve">
-    <value>अर्ज</value>
+    <value>ॲप्लिकेशन</value>
     <comment>通用/应用</comment>
   </data>
   <data name="General.AutoSave.Description" xml:space="preserve">
@@ -358,7 +358,7 @@
     <comment>通用/数据</comment>
   </data>
   <data name="General.KeepRun.Description" xml:space="preserve">
-    <value>खिडकी बंद केल्यानंतर प्रक्रिया चालू ठेवा</value>
+    <value>विंडो बंद केल्यानंतर प्रक्रिया चालू ठेवा</value>
     <comment>通用/关闭窗口后是否保留进程加速下次启动</comment>
   </data>
   <data name="General.KeepRun.Title" xml:space="preserve">
@@ -414,7 +414,7 @@
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
-    <value>अर्ज सुरू झाल्यावर कारवाई</value>
+    <value>ॲप्लिकेशन सुरू झाल्यावर करायची क्रिया</value>
     <comment>通用/当应用启动时进行的操作</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.NewFile" xml:space="preserve">
@@ -450,7 +450,7 @@
     <comment>图片/上传图片</comment>
   </data>
   <data name="Image.Title" xml:space="preserve">
-    <value>फोटो</value>
+    <value>प्रतिमा</value>
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>अंधार</value>
+    <value>गडद</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>उजेड</value>
+    <value>फिकट</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -686,7 +686,7 @@
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
-    <value>खिडकी</value>
+    <value>विंडो</value>
     <comment>视图/窗口</comment>
   </data>
   <data name="Editor.FontFamily.Placeholder" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>रिलेद्वारे फोनवर दस्तऐवज वाचा: फाइल &gt; निर्यात &gt; फोनवर पाठवा, टॅब आणि फाइल मेनू आणि स्टेटस बार. बंद: हे सर्व लपवले जाते आणि रिलेवर काहीही पाठवले जात नाही.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>क्लाउड स्टोरेज</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>या अपलोडच्या स्वतःच्या सेटिंग्ज (खाली)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>अजून कोणतेही WebDAV स्टोरेज जतन केलेले नाही: "क्लाउड स्टोरेज जोडा…" ने एक जोडा.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>हा अपलोड वापरत असलेले क्लाउड स्टोरेज आता जतन केलेले नाही: त्याच्या सेटिंग्जमध्ये दुसरे निवडा.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>प्रतिमा अपलोडवर परत जा</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>"{0}" वर अपलोड अयशस्वी: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>प्रतिमांसाठी फोल्डर</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>आवश्यक: संपादक आणि तुमचे वाचक तुमच्या WebDAV पासवर्डशिवाय चित्रे उघडतात, त्यामुळे WebDAV पत्त्याची लिंक दिसणार नाही. जिथे त्याच फाइल्स साइन इन न करता वाचता येतात असा पत्ता द्या (वेब सर्व्हर किंवा सार्वजनिक शेअर); लिंक हा पत्ता, नंतर फोल्डर आणि फाइलचे नाव असते.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV वर अपलोडसाठी जतन केलेले WebDAV स्टोरेज आणि सार्वजनिक URL हवे.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket भरा: ज्यात चित्रे जातात ते bucket.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

@@ -54,6 +54,9 @@ namespace Typedown.Windows
         /// </summary>
         private readonly Microsoft.UI.Xaml.Controls.Grid rootGrid = new();
 
+        /// <summary>The window's root: what is laid over the whole window goes in it (the drop areas while files are dragged over).</summary>
+        internal Microsoft.UI.Xaml.Controls.Grid RootGrid => rootGrid;
+
         public IServiceProvider ServiceProvider => ServiceScope?.ServiceProvider;
 
         public KeyboardAccelerator KeyboardAccelerator => ServiceProvider?.GetService<IKeyboardAccelerator>() as KeyboardAccelerator;
@@ -83,6 +86,8 @@ namespace Typedown.Windows
             StartupTiming.Reached("window object");
             Handle = WinRT.Interop.WindowNative.GetWindowHandle(this);
             allWindows.Add(this);
+            // Its thread watched, in every build: a block of 2 s or more is logged (locally only) with what came before it.
+            UiWatchdog.Watch(DispatcherQueue, "window " + allWindows.Count);
             TrySetPrimaryLanguage();
             StartupTiming.Reached("window language");
             // Applied again whenever the setting changes: the windows and dialogs opened after it then come up
@@ -497,7 +502,20 @@ namespace Typedown.Windows
             // itself and did nothing with it. The OLE drop targets of the window and its children are wrapped once they
             // are registered, a moment after the content loads (again later, for one registered late).
             _ = DispatcherQueue.RunIdleAsync(_ => Utilities.FileDropTarget.Install(this));
+            // A web view made later (a slow start, its browser ended and made again, a print preview) has child windows
+            // with the browser's own drop target, which took a drag from Explorer itself: the areas for it went as the
+            // pointer came over the page (a reader on 1.4.5.20). Wrapped too, once they are there.
+            Utilities.WebViewController.Made -= OnWebViewMade;
+            Utilities.WebViewController.Made += OnWebViewMade;
             _ = Task.Delay(2000).ContinueWith(_ => DispatcherQueue.TryEnqueueSafe(() => Utilities.FileDropTarget.Install(this)));
+        }
+
+        private void OnWebViewMade(Utilities.WebViewController made)
+        {
+            if (IsGoingAway) { Utilities.WebViewController.Made -= OnWebViewMade; return; }
+            // The browser makes its child windows a moment after the core: looked for at once and twice more.
+            foreach (var after in new[] { 0, 500, 2000 })
+                _ = Task.Delay(after).ContinueWith(_ => DispatcherQueue.TryEnqueueSafe(() => Utilities.FileDropTarget.Install(this)));
         }
 
         private void OnAppWindowChanged(AppWindow sender, AppWindowChangedEventArgs args)
@@ -607,10 +625,6 @@ namespace Typedown.Windows
         /// <summary>The window that was most recently active; files opened from the shell land here as tabs.</summary>
         public static MainWindow LastActive { get; private set; }
 
-        /// <summary>When a main window last lost the keyboard (Environment.TickCount64): the scratchpad tells by it whether
-        /// it was reached from this app or from another (ScratchpadWindow, what its closing gives the keyboard back to).</summary>
-        public static long LastDeactivatedAt { get; private set; } = long.MinValue / 2;
-
         private void OnActivated(object sender, WindowActivatedEventArgs e)
         {
             var wasActive = IsActive;
@@ -620,7 +634,10 @@ namespace Typedown.Windows
                 Typedown.Core.Utilities.EditionHooks.ReportActivity(IsActive ? Typedown.Core.Utilities.ActivityKind.WindowActivated : Typedown.Core.Utilities.ActivityKind.WindowDeactivated, AppViewModel);
             if (KeyboardAccelerator != null) KeyboardAccelerator.IsEnable = IsActive;
             if (IsActive) LastActive = this;
-            else if (wasActive) LastDeactivatedAt = Environment.TickCount64;
+            // Where the keyboard goes when the app loses it: the scratchpad tells by it whether it was reached from this app or
+            // from another program (ScratchpadWindow, what its closing gives the keyboard back to; #62).
+            if (IsActive && !wasActive) ScratchpadWindow.NoteAppActivated();
+            else if (!IsActive && wasActive) ScratchpadWindow.NoteAppDeactivated(Handle, DispatcherQueue);
             micaBackdrop?.SetActive(IsActive);
             if (IsActive) ScheduleEditorLayoutCheck();
         }
@@ -639,6 +656,11 @@ namespace Typedown.Windows
                     if (!isClosing)
                     {
                         isClosing = true;
+#if !NO_SEND_TO_PHONE
+                        // Documents still on their way to the phone and this is the last window: asked first (keep sending,
+                        // or stop and close).
+                        if (!await Mobile.PhoneReading.MayCloseAsync(this)) return;
+#endif
                         // The tab the reader is on, before the saving: it switches to each unsaved tab to save it or
                         // ask, and the session then named the last of them the active one.
                         var shown = AppViewModel.TabsViewModel.ActiveTab;

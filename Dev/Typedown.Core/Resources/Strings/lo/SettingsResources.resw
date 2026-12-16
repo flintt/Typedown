@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>ກ່ຽວກັບການນໍາໃຊ້</value>
+    <value>ກ່ຽວກັບແອັບພລິເຄຊັນ</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -130,11 +130,11 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>ບັນນາທິການ WYSIWYG Markdown</value>
+    <value>ຕົວແກ້ໄຂ WYSIWYG Markdown</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
-    <value>ສົ່ງFeedback</value>
+    <value>ສົ່ງຄຳຄິດເຫັນ</value>
     <comment>关于/发送反馈</comment>
   </data>
   <data name="About.Title" xml:space="preserve">
@@ -218,7 +218,7 @@
     <comment>编辑器/自动检测语言</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Title" xml:space="preserve">
-    <value>ພາສາລາວ</value>
+    <value>ພາສາ</value>
     <comment>编辑器/语言</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Title" xml:space="preserve">
@@ -238,7 +238,7 @@
     <comment>编辑器/默认缩进</comment>
   </data>
   <data name="Editor.Title" xml:space="preserve">
-    <value>ບັນນາທິການ</value>
+    <value>ຕົວແກ້ໄຂ</value>
     <comment>编辑器/编辑器</comment>
   </data>
   <data name="Export.AddConfig.Description" xml:space="preserve">
@@ -318,7 +318,7 @@
     <comment>导出/宽</comment>
   </data>
   <data name="Export.Title" xml:space="preserve">
-    <value>ການສົ່ງອອກ</value>
+    <value>ສົ່ງອອກ</value>
     <comment>导出/导出</comment>
   </data>
   <data name="Export.Type" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>ຄ່າທໍານຽມ</value>
+    <value>ກຳນົດເອງ</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -394,7 +394,7 @@
     <comment>通用/应用显示的语言</comment>
   </data>
   <data name="General.Language.Title" xml:space="preserve">
-    <value>ພາສາລາວ</value>
+    <value>ພາສາ</value>
     <comment>通用/语言</comment>
   </data>
   <data name="General.RestoreDefault.Description" xml:space="preserve">
@@ -406,11 +406,11 @@
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
-    <value>ຄ່າທໍານຽມທາງ</value>
+    <value>ປຸ່ມລັດກຳນົດເອງ</value>
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>ສັ້ນ</value>
+    <value>ປຸ່ມລັດ</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -438,7 +438,7 @@
     <comment>通用/启动操作</comment>
   </data>
   <data name="General.Title" xml:space="preserve">
-    <value>ສາມັນ</value>
+    <value>ທົ່ວໄປ</value>
     <comment>通用/常规</comment>
   </data>
   <data name="Image.InsertActions.CopyToPath" xml:space="preserve">
@@ -502,7 +502,7 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>ການອັບໂຫຼດການທົດສອບ</value>
+    <value>ທົດສອບການອັບໂຫຼດ</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
@@ -514,11 +514,11 @@
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>ສັ້ນ</value>
+    <value>ປຸ່ມລັດ</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>ອັບໂຫຼດການຕັ້ງຄ່າ</value>
+    <value>ການຕັ້ງຄ່າການອັບໂຫຼດ</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -546,11 +546,11 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>ແສງສະຫວ່າງ</value>
+    <value>ແຈ້ງ</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
-    <value>ຫົວຂໍ້App</value>
+    <value>ຊຸດຮູບແບບແອັບ</value>
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
@@ -658,7 +658,7 @@
     <comment>视图/显示状态栏</comment>
   </data>
   <data name="View.Title" xml:space="preserve">
-    <value>ການປາກົດຕົວ</value>
+    <value>ລັກສະນະ</value>
     <comment>视图/外观</comment>
   </data>
   <data name="View.Topmost.Description" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>ອ່ານເອກະສານໃນໂທລະສັບຂອງທ່ານຜ່ານເຊີບເວີສົ່ງຕໍ່: ໄຟລ໌ &gt; ການສົ່ງອອກ &gt; ສົ່ງໄປໂທລະສັບ, ເມນູແຖບ ແລະ ໄຟລ໌, ແລະ ແຖບສະຖານະ. ປິດ: ທັງໝົດຖືກເຊື່ອງ ແລະ ບໍ່ມີຫຍັງຖືກສົ່ງໄປເຊີບເວີສົ່ງຕໍ່.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວ</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>ການຕັ້ງຄ່າຂອງການອັບໂຫຼດນີ້ເອງ (ຂ້າງລຸ່ມ)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>ຍັງບໍ່ມີບ່ອນເກັບຂໍ້ມູນ WebDAV ທີ່ບັນທຶກໄວ້: ເພີ່ມອັນໜຶ່ງດ້ວຍ "ເພີ່ມບ່ອນເກັບຂໍ້ມູນຄລາວ…".</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>ບ່ອນເກັບຂໍ້ມູນຄລາວທີ່ການອັບໂຫຼດນີ້ໃຊ້ບໍ່ໄດ້ບັນທຶກໄວ້ແລ້ວ: ເລືອກອັນອື່ນໃນການຕັ້ງຄ່າຂອງມັນ.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>ກັບໄປທີ່ການອັບໂຫຼດຮູບພາບ</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>ອັບໂຫຼດໄປ "{0}" ບໍ່ສຳເລັດ: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>ໂຟນເດີສຳລັບຮູບພາບ</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>ຈຳເປັນ: ຕົວແກ້ໄຂ ແລະ ຜູ້ອ່ານຂອງທ່ານເປີດຮູບພາບໂດຍບໍ່ມີລະຫັດຜ່ານ WebDAV ຂອງທ່ານ, ສະນັ້ນລິ້ງໄປທີ່ທີ່ຢູ່ WebDAV ຈະບໍ່ສະແດງ. ໃສ່ທີ່ຢູ່ທີ່ອ່ານໄຟລ໌ດຽວກັນໄດ້ໂດຍບໍ່ຕ້ອງເຂົ້າສູ່ລະບົບ (ເວັບເຊີບເວີ ຫຼື ການແບ່ງປັນສາທາລະນະ); ລິ້ງແມ່ນທີ່ຢູ່ນີ້, ຕາມດ້ວຍໂຟນເດີ ແລະ ຊື່ໄຟລ໌.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>ການອັບໂຫຼດໄປ WebDAV ຕ້ອງມີບ່ອນເກັບຂໍ້ມູນ WebDAV ທີ່ບັນທຶກໄວ້ ແລະ URL ສາທາລະນະ.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>ໃສ່ Bucket: bucket ທີ່ຮູບພາບຈະໄປ.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

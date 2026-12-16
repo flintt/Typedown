@@ -130,11 +130,11 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>የWYSIWYG ማርክዳውን አዘጋጅ</value>
+    <value>የWYSIWYG Markdown አርታዒ</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
-    <value>Feedback መላክ</value>
+    <value>አስተያየት ላክ</value>
     <comment>关于/发送反馈</comment>
   </data>
   <data name="About.Title" xml:space="preserve">
@@ -238,7 +238,7 @@
     <comment>编辑器/默认缩进</comment>
   </data>
   <data name="Editor.Title" xml:space="preserve">
-    <value>አዘጋጅ</value>
+    <value>አርታዒ</value>
     <comment>编辑器/编辑器</comment>
   </data>
   <data name="Export.AddConfig.Description" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>ልማድ</value>
+    <value>ብጁ</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -406,11 +406,11 @@
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
-    <value>የተለመዱ አቋራጭ መንገድ</value>
+    <value>ብጁ አቋራጮች</value>
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>አቋራጭ መንገድ</value>
+    <value>አቋራጮች</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -438,7 +438,7 @@
     <comment>通用/启动操作</comment>
   </data>
   <data name="General.Title" xml:space="preserve">
-    <value>ጄኔራል</value>
+    <value>አጠቃላይ</value>
     <comment>通用/常规</comment>
   </data>
   <data name="Image.InsertActions.CopyToPath" xml:space="preserve">
@@ -446,7 +446,7 @@
     <comment>图片/复制到路径</comment>
   </data>
   <data name="Image.InsertActions.Upload" xml:space="preserve">
-    <value>ምስልን አውርድ</value>
+    <value>ምስል ስቀል</value>
     <comment>图片/上传图片</comment>
   </data>
   <data name="Image.Title" xml:space="preserve">
@@ -454,7 +454,7 @@
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
-    <value>የአውርድ ቅንብር ጨምር</value>
+    <value>የመስቀል ቅንብር አክል</value>
     <comment>图片/添加上传配置</comment>
   </data>
   <data name="ImageUpload.Configs" xml:space="preserve">
@@ -462,7 +462,7 @@
     <comment>图片/上传配置</comment>
   </data>
   <data name="ImageUpload.DeleteConfig" xml:space="preserve">
-    <value>ቅንብርን አጥፉ</value>
+    <value>ቅንብርን ሰርዝ</value>
     <comment>删除此配置</comment>
   </data>
   <data name="ImageUpload.ImportFromFile" xml:space="preserve">
@@ -502,11 +502,11 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>የሙከራ አውደ-ምርመራ</value>
+    <value>መስቀልን ሞክር</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
-    <value>የአውደ-ምስሎችን</value>
+    <value>ምስሎችን ስቀል</value>
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
@@ -514,11 +514,11 @@
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>አቋራጭ መንገድ</value>
+    <value>አቋራጮች</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>የአውርድ ምርጫዎች</value>
+    <value>የመስቀል ቅንብሮች</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -542,15 +542,15 @@
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
-    <value>የትኛውን የመተግበሪያ ጭብጥ ይምረጡ</value>
+    <value>የትኛውን የመተግበሪያ ገጽታ ይምረጡ</value>
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>ብርሃን</value>
+    <value>ፈካ ያለ</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
-    <value>የመተግበሪያ ጭብጥ</value>
+    <value>የመተግበሪያ ገጽታ</value>
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>በአስተላላፊ በኩል ሰነዶችን በስልክዎ ያንብቡ፦ ፋይል &gt; ኤክስፖርት &gt; ወደ ስልክ ላክ፣ የትር እና የፋይል ምናሌዎች እና የሁኔታ አሞሌ። ሲጠፋ፦ ሁሉም ይደበቃሉ፣ ወደ አስተላላፊውም ምንም አይላክም።</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>የደመና ማከማቻ</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>የዚህ ስቀላ የራሱ ቅንብሮች (ከታች)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>እስካሁን የተቀመጠ WebDAV ማከማቻ የለም፤ በ“የደመና ማከማቻ አክል…” አንዱን ያክሉ።</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>ይህ ስቀላ የሚጠቀምበት የደመና ማከማቻ ከአሁን በኋላ አልተቀመጠም፤ በቅንብሮቹ ውስጥ ሌላ ይምረጡ።</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>ወደ ምስል ስቀላ ተመለስ</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>ወደ “{0}” መስቀል አልተሳካም፦ {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>ለምስሎች አቃፊ</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>ያስፈልጋል፦ አርታዒውና አንባቢዎችዎ ምስሎችን ያለ WebDAV የይለፍ ቃልዎ ይከፍታሉ፤ ስለዚህ ወደ WebDAV አድራሻው የሚያመለክት አገናኝ አይታይም። ተመሳሳይ ፋይሎች ያለ መግባት የሚነበቡበትን አድራሻ ያስገቡ (የድር አገልጋይ ወይም ይፋዊ ማጋሪያ)፤ አገናኙ ይህ አድራሻ፣ ከዚያ አቃፊውና የፋይሉ ስም ነው።</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>ወደ WebDAV መስቀል የተቀመጠ WebDAV ማከማቻና ይፋዊ URL ይፈልጋል።</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket ይሙሉ፦ ምስሎቹ የሚገቡበት bucket።</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

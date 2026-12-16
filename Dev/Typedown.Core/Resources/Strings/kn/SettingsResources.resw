@@ -130,7 +130,7 @@
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>WYSIWYG ಮಾರ್ಕ್ ಡೌನ್ ಸಂಪಾದಕ</value>
+    <value>WYSIWYG Markdown ಸಂಪಾದಕ</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>ಮ್ಯಾಚಿಂಗ್ ಮಾರ್ಕ್ ಡೌನ್ ಟ್ಯಾಗ್ ಅನ್ನು ಸ್ವಯಂ ಪೂರ್ಣಗೊಳಿಸಿ</value>
+    <value>ಹೊಂದಾಣಿಕೆಯ Markdown ಟ್ಯಾಗ್ ಅನ್ನು ಸ್ವಯಂ ಪೂರ್ಣಗೊಳಿಸಿ</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>ಮಾರ್ಕ್ ಡೌನ್ ಟ್ಯಾಗ್ ಗಳನ್ನು ಸ್ವಯಂ ಪೂರ್ಣಗೊಳಿಸಿ</value>
+    <value>Markdown ಟ್ಯಾಗ್‌ಗಳನ್ನು ಸ್ವಯಂ ಪೂರ್ಣಗೊಳಿಸಿ</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>ಗ್ರಾಹಕೀಯ</value>
+    <value>ಕಸ್ಟಮ್</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>ಬೆಳಕು</value>
+    <value>ತಿಳಿ</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -686,7 +686,7 @@
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
-    <value>ಕಿಟಕಿ</value>
+    <value>ವಿಂಡೋ</value>
     <comment>视图/窗口</comment>
   </data>
   <data name="Editor.FontFamily.Placeholder" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>ರಿಲೇ ಮೂಲಕ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಓದಿ: ಫೈಲ್ &gt; ರಫ್ತು &gt; ಫೋನ್‌ಗೆ ಕಳುಹಿಸಿ, ಟ್ಯಾಬ್ ಮತ್ತು ಫೈಲ್ ಮೆನುಗಳು ಹಾಗೂ ಸ್ಥಿತಿ ಪಟ್ಟಿ. ಆಫ್: ಇವೆಲ್ಲವೂ ಮರೆಯಾಗುತ್ತವೆ ಮತ್ತು ರಿಲೇಗೆ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆ</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>ಈ ಅಪ್‌ಲೋಡ್‌ನ ಸ್ವಂತ ಸೆಟ್ಟಿಂಗ್‌ಗಳು (ಕೆಳಗೆ)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>ಇನ್ನೂ ಯಾವ WebDAV ಸಂಗ್ರಹಣೆಯನ್ನೂ ಉಳಿಸಿಲ್ಲ: "ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆ ಸೇರಿಸಿ…" ಮೂಲಕ ಒಂದನ್ನು ಸೇರಿಸಿ.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>ಈ ಅಪ್‌ಲೋಡ್ ಬಳಸುವ ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆ ಇನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ: ಅದರ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಬೇರೊಂದನ್ನು ಆರಿಸಿ.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>ಚಿತ್ರ ಅಪ್‌ಲೋಡ್‌ಗೆ ಹಿಂತಿರುಗಿ</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>"{0}" ಗೆ ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>ಚಿತ್ರಗಳಿಗಾಗಿ ಫೋಲ್ಡರ್</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>ಅಗತ್ಯ: ಸಂಪಾದಕ ಮತ್ತು ನಿಮ್ಮ ಓದುಗರು ನಿಮ್ಮ WebDAV ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲದೆ ಚಿತ್ರಗಳನ್ನು ತೆರೆಯುತ್ತಾರೆ, ಹಾಗಾಗಿ WebDAV ವಿಳಾಸದ ಲಿಂಕ್ ತೋರುವುದಿಲ್ಲ. ಅದೇ ಫೈಲ್‌ಗಳನ್ನು ಸೈನ್ ಇನ್ ಇಲ್ಲದೆ ಓದಬಹುದಾದ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ (ವೆಬ್ ಸರ್ವರ್ ಅಥವಾ ಸಾರ್ವಜನಿಕ ಹಂಚಿಕೆ); ಲಿಂಕ್ ಈ ವಿಳಾಸ, ನಂತರ ಫೋಲ್ಡರ್ ಮತ್ತು ಫೈಲ್ ಹೆಸರು.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಉಳಿಸಿದ WebDAV ಸಂಗ್ರಹಣೆ ಮತ್ತು ಸಾರ್ವಜನಿಕ URL ಬೇಕು.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket ಭರ್ತಿ ಮಾಡಿ: ಚಿತ್ರಗಳು ಹೋಗುವ bucket.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

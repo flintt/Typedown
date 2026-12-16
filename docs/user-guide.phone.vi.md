@@ -7,17 +7,27 @@ Typedown có thể gửi tài liệu Markdown bạn đang soạn sang điện th
 ## Chuẩn bị
 
 1. Cài ứng dụng **Typeleaf Markdown** trên điện thoại (Android 8.0 trở lên). Nơi tải (Google Play hoặc tải APK trực tiếp): https://typeleaf.uk/phone
-2. Trên máy tính, mở Typedown và chọn **Tệp → Xuất → Đọc trên điện thoại…**: một cửa sổ hiện mã QR.
+2. Trên máy tính, mở Typedown và chọn **Tệp → Xuất → Đọc trên điện thoại…**. Khi chưa thêm điện thoại nào, cửa sổ vào thẳng **Thêm điện thoại** và hiện một mã QR (mã nhỏ bên dưới chỉ để mở trang tải ứng dụng, không dùng để ghép nối). Khi đã có điện thoại, cửa sổ hiện danh sách điện thoại trước; **Thêm điện thoại** sẽ hiện mã QR.
 3. Trong ứng dụng điện thoại, chọn **Scan pairing code** (Quét mã ghép nối) rồi quét mã QR trên máy tính. Khi điện thoại báo đã thêm và cửa sổ trên máy tính cho thấy đã thêm một điện thoại là xong.
 
-Mã QR là chìa khóa hộp thư của máy tính này: mã tự ẩn sau khoảng một phút (**Mã mới** hiện lại mã) và chỉ dùng được một lần, trong 10 phút. Đừng chụp màn hình mã hay gửi cho bất kỳ ai.
+Mã QR là chìa khóa hộp thư của máy tính này: mã tự ẩn sau khoảng một phút (**Hiện mã QR mới** hiện một mã khác) và chỉ dùng được một lần, trong 10 phút. Đừng chụp màn hình mã hay gửi cho bất kỳ ai. Mã QR và mã ghép nối mỗi lần chỉ hiện một loại, bấm liên kết bên dưới để chuyển; **Hủy** quay lại danh sách điện thoại.
 
 ### Nếu điện thoại không quét được mã
 
-- **Mã ghép nối**: trong cửa sổ **Đọc trên điện thoại…** trên máy tính, chọn **Không quét được? Dùng mã ghép nối**; cửa sổ hiện 8 chữ cái (ví dụ `KQPM-TXRD`). Trên điện thoại, chọn **Enter pairing code** (Nhập mã ghép nối) và gõ các chữ đó (không phân biệt hoa thường; có thể bỏ dấu gạch ngang). Mã ghép nối chỉ dùng được một lần, trong 10 phút; nhập sai một lần là mã hết hiệu lực, và bạn cần lấy mã mới trên máy tính. Giữ cửa sổ trên máy tính mở trong khi ghép nối.
+- **Mã ghép nối**: trong cửa sổ **Đọc trên điện thoại…** trên máy tính, chọn **Không quét được? Dùng mã ghép nối**; mã QR được thay bằng 8 chữ cái (ví dụ `KQPM-TXRD`), bấm **Dùng mã QR** để quay lại. Trên điện thoại, chọn **Enter pairing code** (Nhập mã ghép nối) và gõ các chữ đó (không phân biệt hoa thường; có thể bỏ dấu gạch ngang). Mã ghép nối chỉ dùng được một lần, trong 10 phút; nhập sai một lần là mã hết hiệu lực, và bạn cần lấy mã mới trên máy tính. Giữ cửa sổ trên máy tính mở trong khi ghép nối.
 - **Paste pairing text** (Dán nội dung ghép nối): văn bản của mã QR cũng có thể được chuyển sang điện thoại bằng cách khác rồi dán vào bằng **Paste pairing text**.
 
-Một máy tính có thể thêm nhiều điện thoại, và một điện thoại có thể thêm nhiều máy tính (tối đa 8 thiết bị mỗi hộp thư, tính cả máy tính).
+Một máy tính có thể thêm nhiều điện thoại, và một điện thoại có thể thêm nhiều máy tính (tối đa 8 thiết bị mỗi hộp thư, tính cả máy tính). Nút bút chì cạnh một điện thoại trong danh sách dùng để đặt tên cho điện thoại đó (tên chỉ lưu trên máy tính này).
+
+### Gửi qua lưu trữ đám mây của riêng bạn
+
+Thay vì máy chủ chuyển tiếp mặc định, bạn có thể dùng lưu trữ WebDAV của riêng mình (Nextcloud, NAS, Jianguoyun…) hoặc lưu trữ tương thích S3 (Cloudflare R2, MinIO, Aliyun OSS, Tencent COS…):
+
+1. Trong **Cài đặt → Lưu trữ đám mây**, chọn **Thêm lưu trữ đám mây…**, điền tên, địa chỉ, tên người dùng và mật khẩu (với S3: điểm cuối, khu vực và khóa truy cập), chọn **Kiểm tra kết nối**, rồi **Lưu**. Mật khẩu và khóa được giữ trên PC này, được mã hóa cho tài khoản Windows của bạn; xóa một kết nối ở trang này không xóa gì trên bộ lưu trữ.
+2. Trong **Đọc trên điện thoại…**, chọn **Thay đổi…** ở trên cùng, chọn bộ lưu trữ đó trong **Tài liệu được gửi tới đâu**, nhập thư mục làm hộp thư cho điện thoại (với S3 thì cả bucket) – nên cho điện thoại dùng thông tin đăng nhập khác – rồi chọn **Lưu và dùng**. Khi chưa thêm bộ lưu trữ nào, **Thêm lưu trữ đám mây…** sẽ mở trang cài đặt, thêm xong thì bấm **Quay lại Đọc trên điện thoại** để tiếp tục.
+3. Khi thêm điện thoại, trước hết bạn đặt một cụm mật khẩu cho mã QR (ít nhất 6 ký tự), rồi chọn **Hiện mã QR**; sau khi quét, nhập cùng cụm mật khẩu đó trên điện thoại. Mã này khá dày: nếu điện thoại không đọc được, **Hiện lớn hơn** (hoặc bấm vào mã) sẽ phóng mã ra cả cửa sổ; bấm vào bất kỳ đâu hoặc nhấn Esc để đóng.
+
+Một số dịch vụ giới hạn số yêu cầu (tài khoản miễn phí của Jianguoyun khoảng 600 lần trong 30 phút) và vượt quá thì trả về 503 trong một lúc. Máy tính chỉ kiểm tra điện thoại mới mỗi 5 giây trong lúc đang hiện mã QR hoặc mã ghép nối; khi nhận 503, máy tính dừng lại, nêu lý do ở đầu cửa sổ, và vài phút sau lại dùng được.
 
 ## Gửi
 
@@ -25,6 +35,14 @@ Một máy tính có thể thêm nhiều điện thoại, và một điện tho�
 - Gửi lại cùng một tài liệu sẽ cập nhật tài liệu đó trên điện thoại, và điện thoại giữ lại phiên bản trước (**Previous version** (Phiên bản trước) trong menu của tài liệu).
 - **Hình ảnh**: hình ảnh cạnh tài liệu và ở nơi khác trên máy tính này được gửi kèm (tối đa 8 MB mỗi hình, tổng cộng khoảng 9 MB; hình vượt quá sẽ bị bỏ qua và kết quả sẽ nói rõ). Hình ảnh trên web không được đóng gói, và điện thoại không tải chúng cho đến khi bạn chọn **Load web pictures** (Tải hình ảnh từ web) trong menu của trình đọc.
 - **Tài liệu mới chưa lưu** cũng gửi được; gửi lại trong lúc tài liệu vẫn mở sẽ cập nhật cùng một tài liệu.
+
+### Gửi nhiều tài liệu cùng lúc
+
+- **Kéo vào vùng soạn thảo**: kéo một hoặc nhiều tệp Markdown hoặc tệp văn bản (hoặc một thư mục: các tệp nằm trực tiếp trong đó) từ File Explorer hoặc thanh bên vào vùng soạn thảo. Trên đó hiện hai vùng, **Mở** và dải **Gửi sang điện thoại** dọc cạnh dưới; vùng nằm dưới con trỏ sẽ sáng lên. Thả vào **Gửi sang điện thoại** thì các tệp được đưa vào một thẻ trước, không bao giờ gửi thẳng sang điện thoại; thả vào **Mở** thì chúng được mở như trước.
+- **Chọn nhiều trên thanh bên**: Ctrl+nhấp chuột để chọn từng tệp, Shift+nhấp chuột để chọn một dãy liền nhau; bấm chuột phải vào một trong số đó và chọn **Gửi n tài liệu sang điện thoại…**.
+- **Thẻ**: mỗi tài liệu kèm tên và kích thước. Từng tài liệu được kiểm tra trước (dàn trang, đóng gói hình ảnh), và có thể gửi khi tất cả đã sẵn sàng; tài liệu nào không gửi được sẽ bị làm mờ kèm lý do (quá lớn, không đọc được, vượt giới hạn kích thước mỗi tài liệu hoặc số lượng trong ngày). Khi gửi qua máy chủ chuyển tiếp, thẻ còn cho biết gửi được bao nhiêu tài liệu trong số đó. Tài liệu có thay đổi chưa lưu sẽ được gửi đúng như đang hiện trong trình soạn thảo. Nếu có từ hai điện thoại trở lên, đánh dấu những điện thoại cần gửi tới. Chọn **Gửi n**.
+- **Trong khi gửi**: các tài liệu được dàn trang và gửi ở chế độ nền, lần lượt từng cái, không chuyển tab, và bạn vẫn tiếp tục soạn thảo. Thanh trạng thái hiện "Đang gửi 2/5" cạnh biểu tượng điện thoại, kèm một nút để dừng. Khi xong, một thông báo liệt kê kết quả của từng tài liệu; **Gửi lại n tài liệu chưa gửi** sẽ gửi phần còn lại. Đóng cửa sổ cuối cùng trong khi đang gửi sẽ hỏi trước: tiếp tục gửi, hay dừng và đóng.
+- Tối đa 20 tài liệu mỗi lần: thả hơn 20 tài liệu thì không tài liệu nào được gửi, nên hãy thả theo từng nhóm nhỏ hơn. Các tệp không phải Markdown hoặc văn bản sẽ bị bỏ qua.
 
 ## Nhận và đọc trên điện thoại
 
@@ -51,7 +69,8 @@ Một máy tính có thể thêm nhiều điện thoại, và một điện tho�
 
 ## Khắc phục sự cố
 
-- **Mã đã được dùng hoặc đã hết hạn**: hiện mã QR mới hoặc lấy mã ghép nối mới trên máy tính.
+- **Mã đã được dùng hoặc đã hết hạn**: trên máy tính, chọn **Hiện mã QR mới** hoặc **Lấy mã mới**.
+- **Bộ lưu trữ tạm thời từ chối yêu cầu (503)**: nhiều khả năng do số yêu cầu vượt giới hạn của dịch vụ; hãy thử lại sau vài phút.
 - **Điện thoại báo một máy tính đã gỡ nó**: hiện lại mã QR trên máy tính đó và quét.
 - **Không nhận được gì**: kéo danh sách xuống để kiểm tra lại; nếu vẫn không có, hãy kiểm tra máy tính đã báo gửi xong chưa và điện thoại này có còn trong danh sách **Đọc trên điện thoại…** trên máy tính không.
 - **Điện thoại báo một số tài liệu cần cập nhật ứng dụng**: máy tính đã dùng định dạng mới hơn; hãy cập nhật ứng dụng điện thoại.

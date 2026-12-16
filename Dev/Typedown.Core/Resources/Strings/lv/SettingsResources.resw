@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>Automātiski pabeigt atbilstošo iezīmēšanas tagu</value>
+    <value>Automātiski pabeigt atbilstošo Markdown tagu</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>Automātiski pabeigt iezīmēšanas tagus</value>
+    <value>Automātiski pabeigt Markdown tagus</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -318,7 +318,7 @@
     <comment>导出/宽</comment>
   </data>
   <data name="Export.Title" xml:space="preserve">
-    <value>Eksporta</value>
+    <value>Eksportēšana</value>
     <comment>导出/导出</comment>
   </data>
   <data name="Export.Type" xml:space="preserve">
@@ -338,7 +338,7 @@
     <comment>导出/PDF</comment>
   </data>
   <data name="General.Application" xml:space="preserve">
-    <value>Lietojumprogrammu</value>
+    <value>Lietojumprogramma</value>
     <comment>通用/应用</comment>
   </data>
   <data name="General.AutoSave.Description" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Paraža</value>
+    <value>Pielāgots</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -406,11 +406,11 @@
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
-    <value>Pielāgotas saīsnes</value>
+    <value>Pielāgoti īsinājumtaustiņi</value>
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Saīsnes</value>
+    <value>Īsinājumtaustiņi</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -450,7 +450,7 @@
     <comment>图片/上传图片</comment>
   </data>
   <data name="Image.Title" xml:space="preserve">
-    <value>Attēlu</value>
+    <value>Attēls</value>
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
@@ -514,7 +514,7 @@
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>Saīsnes</value>
+    <value>Īsinājumtaustiņi</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
@@ -837,7 +837,7 @@
     <value>Pārlādēt motīvus</value>
   </data>
   <data name="View.CustomTheme.Title" xml:space="preserve">
-    <value>Pielāgots motīvs</value>
+    <value>Pielāgots dizains</value>
   </data>
   <data name="View.Image.CopyPath.Placeholder" xml:space="preserve">
     <value>piem., ./${filename}.assets — mainīgie: ${filename} ${filedir} ${year} ${month} ${day}</value>
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Lasiet dokumentus tālrunī, izmantojot starpniekserveri: Fails &gt; Eksportēt &gt; Sūtīt uz tālruni, cilnes un faila izvēlnes un statusa josla. Izslēgts: viss paslēpts, un uz starpniekserveri nekas netiek sūtīts.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Mākoņkrātuve</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Šīs augšupielādes pašas iestatījumi (zemāk)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Vēl nav saglabātas WebDAV krātuves: pievienojiet to ar “Pievienot mākoņkrātuvi…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Mākoņkrātuve, ko izmanto šī augšupielāde, vairs nav saglabāta: izvēlieties citu tās iestatījumos.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Atpakaļ uz attēlu augšupielādi</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Augšupielāde uz “{0}” neizdevās: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Attēlu mape</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Obligāti: redaktors un jūsu lasītāji atver attēlus bez jūsu WebDAV paroles, tāpēc saite uz WebDAV adresi netiktu parādīta. Ievadiet adresi, kur tos pašus failus var lasīt bez pierakstīšanās (tīmekļa serveris vai publiska koplietošana); saite ir šī adrese, pēc tam mape un faila nosaukums.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Augšupielādei uz WebDAV vajag saglabātu WebDAV krātuvi un publisku URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Aizpildiet Bucket: bucket, kurā nonāk attēli.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

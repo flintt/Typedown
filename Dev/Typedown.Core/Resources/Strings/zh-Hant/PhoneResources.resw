@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>關閉</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>換一個 QR 碼</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>確定</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>在手機上開啟閱讀 App，掃描這個 QR 碼。它 10 分鐘內有效、只能用一次，約 1 分鐘後自動隱藏；請勿截圖，也不要傳給別人。</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>QR 碼已隱藏。按「換一個 QR 碼」重新顯示一個。</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>還沒有加入手機。</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>這台電腦在中繼伺服器上的登記已經失效，請在「手機閱讀」中重新開始。</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>中繼伺服器傳回了錯誤：{0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>連不上中繼伺服器，請檢查網路後再試一次。</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>已 {0} 天沒有連線，可能已重設或解除安裝；不再使用可以移除。</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>手機上還沒有 App？用手機掃描這個 QR 碼，或開啟下面的網頁，下載 Android 版 Typeleaf Markdown。</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>中繼伺服器正在維護，請稍後再試。</value>
   </data>
@@ -286,9 +274,501 @@
     <value>中繼伺服器由 Typeleaf 提供。Typeleaf 是本軟體的另一個版本，已在 Microsoft Store 上架；在下面的額度內可以免費使用。</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>這只是為了方便使用，不保證一直可用，也不保證可靠。以後會支援改用你自己的 WebDAV 儲存空間。</value>
+    <value>這只是為了方便使用，不保證一直可用，也不保證可靠。你也可以改用自己的 WebDAV 或 S3 儲存空間。</value>
   </data>
   <data name="send" xml:space="preserve">
     <value>傳送到手機</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>透過 Typeleaf 的中繼伺服器傳送。</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>透過你的儲存空間傳送：{0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>變更…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>不經過 Typeleaf 的中繼伺服器，改用你自己的 WebDAV 或 S3 儲存空間傳送。文件在這台電腦上加密，存放在你選的資料夾裡，直到每支手機都收到；手機從那裡讀取。不經過 Typeleaf 的任何伺服器，除了你的儲存空間本身，沒有額度限制。</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV（Nextcloud、NAS 等…）</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>相容 S3（Amazon S3、Cloudflare R2、MinIO、Aliyun OSS、Tencent COS 等…）</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>位址</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>端點</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>使用者名稱</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>密碼</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>儲存貯體</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>區域（留空：us-east-1；Cloudflare R2：auto）</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>存取金鑰 ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>祕密存取金鑰</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>路徑形式的位址（MinIO 用；Aliyun OSS、Tencent COS 請勿勾選）</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>手機使用另一組憑證（建議用只能讀寫這個資料夾的憑證）</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>手機的使用者名稱或存取金鑰 ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>手機的密碼或祕密存取金鑰</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>測試連線</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>正在測試…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>已連線：這個資料夾可以寫入、讀取和列出（{0} 毫秒）。</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>儲存並使用</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>請填寫位址、使用者名稱和密碼（S3 還要填儲存貯體）。</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>這個資料夾裡已經有另一台電腦或另一個應用程式的手機收件匣。再按一次「儲存並使用」就會接管它：在那裡新增的手機將不再收到那台電腦傳送的文件，需要在這裡重新新增。想兩邊都保留，請為這台電腦另選一個資料夾。</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>這樣變更後，之前加入的手機都要重新加入。再點一次「儲存並使用」繼續。</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>儲存空間不接受這個使用者名稱和密碼（或存取金鑰和祕密存取金鑰）。</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>儲存空間不允許這組憑證使用這個資料夾或儲存貯體。</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>在儲存空間上找不到這個儲存貯體或資料夾。</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>連不上儲存空間。請檢查位址和網路，再試一次。</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>儲存空間的憑證未被接受（已過期、是自我簽署的，或對應的是別的名稱）。</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>只有在區域網路內才允許使用未加密的 http。請使用 https 位址。</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>這不是網址（應以 https:// 開頭）。</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>這個儲存貯體在另一個區域：{0}。</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>儲存空間的資料夾裡現在是另一個收件匣（另一台電腦或應用程式在那裡重新開始了），所以這裡加入的手機已經收不到它的文件。</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>在手機上掃描這個 QR 碼，然後輸入通關密語。QR 碼裡含有你的儲存空間憑證和收件匣的金鑰：約 1 分鐘後自動隱藏；請勿截圖，也不要傳給別人。</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR 碼通關密語（至少 6 個字元；要在手機上輸入）</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>顯示 QR 碼</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>通關密語至少需要 6 個字元。</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>在手機上先手動加入你的儲存空間（相同的位址、資料夾和憑證），然後選「輸入配對碼」，輸入下面的配對碼。10 分鐘內有效、只能用一次；手機加入完成前請不要關閉這個視窗。</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}，加入於 {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>移除手機只是不再等它取文件：它仍然有儲存空間的憑證和這個收件匣的金鑰。要徹底斷開它，請變更它使用的密碼，然後點「重新開始」，再重新加入其他手機。</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>「重新開始」會在同一個資料夾裡新建一個收件匣，使用新的金鑰；之後每支手機都要重新加入。</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>使用我自己的儲存空間…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>新增手機</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>改用 QR 碼</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR 碼已隱藏：每次只顯示 1 分鐘。</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>顯示新的 QR 碼</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR 碼裡有你的儲存空間憑證，所以要用通關密語加密：在這裡設定一個，手機掃描後輸入同一個通關密語。</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>手機上還沒有 App？先安裝 Android 版 Typeleaf Markdown：</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>這個小 QR 碼只會開啟下載頁面，不是用來新增手機的。</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>重新命名</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>換一個配對碼</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>儲存空間暫時拒絕要求（{0}），很可能是要求太多了：有些服務（例如堅果雲）會限制每個帳號的要求次數。請 {1} 分鐘後再試。</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>你的 WebDAV 和 S3 儲存空間，儲存一次，所有用到的地方都能用（傳送到手機、圖片上傳）。密碼和祕密存取金鑰加密保存在這台電腦上，只有你的 Windows 帳戶能解開。在這裡移除連線不會刪除儲存空間上的任何檔案。</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>還沒有新增雲端儲存空間。</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>新增雲端儲存空間…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>編輯</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>名稱（在這裡顯示）</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>已登入（{0} 毫秒）。</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>移除「{0}」？儲存空間上的檔案不會被刪除；透過它傳送（傳送到手機、圖片上傳）會停止，直到另選一個。</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>返回手機閱讀</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>文件傳到哪裡</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf 的中繼伺服器（免費，無需設定）</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>你的雲端儲存空間</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>還沒有新增雲端儲存空間：請在「設定 &gt; 雲端儲存空間」中新增。</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>手機收件匣所在的資料夾</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>雲端儲存空間</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>在這個位址找不到資料夾。請檢查位址：結尾是不是共用資料夾的名稱加「/」（例如 https://nas:5006/share/）？</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>伺服器的憑證鏈不完整：它只傳送了自己的憑證，沒有中繼憑證。請在伺服器上安裝完整憑證鏈（例如 fullchain.pem）後再試。</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>伺服器的憑證是給另一個名稱的。IP 位址和為網域名稱簽發的憑證對不上：請使用憑證對應的名稱。</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>放大顯示</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>點一下任意處或按 Esc 關閉</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0} 在 {1} 秒內沒有回應。請檢查位址和連接埠；使用 VPN 時這個名稱可能指向別的伺服器；不是 HTTPS（TLS）的連接埠永遠不會回應。</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>已停止：未測試。</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>堅果雲：/dav/ 底下直接建立的每個資料夾都會成為新的同步資料夾。請把這個資料夾放在既有的同步資料夾裡，例如「我的坚果云/」。</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>儲存空間上沒有這個資料夾：{0}。請先在那裡建立，或按「建立資料夾」現在建立（在堅果雲上，/dav/ 底下直接建立的資料夾會成為新的同步資料夾）。</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>建立資料夾</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>發生問題，詳情請見記錄。</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>儲存服務本身發生問題，請稍後再試。</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>儲存空間的回應無法使用。請確認位址是 WebDAV 或 S3 的位址（不是網頁位址），然後再試。</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>已連線，正在儲存…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>連線正常（{0} 毫秒）。尚未儲存：按「儲存」儲存這個連線。</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>儲存未在 {0} 秒內完成，這個連線尚未儲存。請再按「儲存」試一次。</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>無法將密碼儲存在這台電腦上，這個連線尚未儲存。請再按「儲存」試一次。</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>無法將這個連線寫入這台電腦，它尚未儲存。請再按「儲存」試一次。</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>已新增「{0}」。</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>已儲存「{0}」。</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>需要重新輸入密碼：它原本存放在 Windows 認證管理員中，而認證管理員沒有回應。請按「編輯」。</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>手機閱讀的金鑰仍在 Windows 認證管理員中，而認證管理員沒有回應。請稍後或重新啟動電腦後再試；如果一直如此，請按「重新開始」，再重新新增手機。</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>傳送用的雲端儲存空間需要重新輸入密碼：請在「設定 &gt; 雲端儲存空間」中按「編輯」。</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>正在載入…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>尚未新增手機。新增一支後，這份文件就會傳送過去。</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>手機閱讀用來傳送的雲端儲存空間 {0} 已被移除。按「變更…」另選一個儲存空間或改用中繼伺服器。</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>已移除的雲端儲存空間</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>這份文件連同圖片有 {0} MB；中繼伺服器每份最多接收 {1} MB{2}。請減少圖片、改用較小的圖片，或把文件拆開傳送。</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value>（{0}）</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>中繼伺服器每天最多接收 {0} 份文件，請明天再試。</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>中繼伺服器上留給你手機的空間已滿：{1} MB 中還剩 {0} MB。手機讀過的文件在確認收到後會騰出空間；文件 {2} 天後到期刪除。</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>中繼伺服器：每份最多 {0} MB，保留 {1} 天。</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>中繼伺服器：每份最多 {0} MB，保留 {1} 天，到 {2} 為止。</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>為符合中繼伺服器的上限，有 {0} 張圖片已縮小。</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>手機</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}，最近一次連線：{1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} 已在手機上移除了這台電腦（或清除了資料），不再接收這台電腦傳送的文件。</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>已移除{0}。</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>傳送到選定的手機…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>傳送到手機</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>將「{0}」傳送到：</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>傳送</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>這個中繼伺服器不支援只傳給選定的手機：文件會傳給所有手機。</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>要只傳給選定的手機，請先在以下手機上把 Typeleaf Markdown 更新到 0.9.19 或更新版本：{0}。在此之前，文件會傳給所有手機。</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>中繼伺服器沒有接受所選的手機，所以沒有傳送（否則會傳給每支手機）。「傳送到手機」會傳給所有手機。</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} 已不在這個收件匣裡，所以沒有傳送。</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>僅傳給：{0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>未傳給 {0}：已不在這個收件匣裡。</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>更小的 QR 碼（需要 Typeleaf Markdown 0.9.19 或更新版本）</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>上傳到一半中斷了（網路慢或不穩定）。請再試一次。</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>傳了 {0} / {1} 時上傳中斷了（網路慢或不穩定）。請再試一次。</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>傳送到手機</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>傳送 {0} 篇到手機…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>檢查中…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>依編輯器裡目前的內容傳送（尚未儲存）</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}；{1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}。</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>檔案已不在原處。</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>檔案無法讀取（可能正被其他程式使用）。</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>檔案太大，無法傳送（{0} MB）。</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>這篇文件轉譯失敗。</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>超過單篇上限。</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>超過中繼伺服器今天的篇數上限，請明天再試。</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>中繼伺服器上剩餘空間不足。</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{1} 篇裡 {0} 篇可以傳送</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} 篇超過今天的篇數上限（每天 {1} 篇）</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} 篇超過中繼伺服器剩餘空間</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} 篇超過單篇上限</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} 篇無法讀取或轉譯失敗</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>暫時問不到中繼伺服器已用了多少。</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>共拖入 {0} 篇文件，一次最多傳送 {1} 篇，請分批拖入。這次一篇都沒有傳送。</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>沒有可傳送的：其中沒有 Markdown 或文字檔。</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>另有 {0} 個不是 Markdown 或文字檔，已略過。</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>只查看了拖入的前 {0} 項。</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>傳送 {0} 篇</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>還沒有新增手機。請先在「手機閱讀…」裡新增。</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>傳給：{0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>傳給：</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>正在傳送 {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>等待中繼伺服器…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>正在停止…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>停止傳送</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>未傳送（已停止）</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>未傳送</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>未傳送（無法連線，請檢查網路後重試）</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>未傳送（中繼伺服器忙碌，請稍後重試）</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>已傳送 {0} 篇到手機。在手機上下拉即可收取。</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>已傳送 {0} 篇到手機（共 {1} 篇）。</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>重試未傳送的 {0} 篇</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>還有 {0} 篇文件沒有傳送到手機：</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>繼續傳送</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>停止傳送並關閉</value>
   </data>
 </root>

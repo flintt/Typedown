@@ -14,7 +14,7 @@
 
 /** Elements that are syntax, tools or drawn copies of a source kept elsewhere. */
 const SKIP = [
-    '.ag-remove', '.ag-output-remove', '.ag-math-marker', '.ag-front-icon', '.ag-code-copy', '.ag-language-input',
+    '.ag-remove', '.ag-output-remove', '.ag-math-marker', '.ag-front-icon', '.ag-code-copy', '.ag-block-fold', '.ag-language-input',
     '.ag-math-render', '.ag-container-preview', '.ag-footnote-backlink', '.ag-image-container', '.ag-ruby-render',
     '.ag-html-preview', '.ag-copy-remove', '.ag-tool-bar', '[data-role="hr"]', 'input:not(.ag-task-list-item-checkbox)',
 ].join(',');

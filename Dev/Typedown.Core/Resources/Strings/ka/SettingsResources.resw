@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>განაცხადის შესახებ</value>
+    <value>აპის შესახებ</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>საბაჟო</value>
+    <value>მორგებული</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -502,11 +502,11 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>სატესტო ატვირთეთ</value>
+    <value>სატესტო ატვირთვა</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
-    <value>ატვირთეთ სურათები</value>
+    <value>სურათების ატვირთვა</value>
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
@@ -546,11 +546,11 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>მსუბუქი</value>
+    <value>ღია</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
-    <value>აპების თემა</value>
+    <value>აპის თემა</value>
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>დოკუმენტების ტელეფონზე კითხვა შუამავალი სერვერით: ფაილი &gt; ექსპორტი &gt; ტელეფონზე გაგზავნა, ჩანართისა და ფაილის მენიუები და სტატუსის ზოლი. გამორთულია: ყველა დამალულია და შუამავალ სერვერზე არაფერი იგზავნება.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>ღრუბლოვანი საცავი</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>ამ ატვირთვის საკუთარი პარამეტრები (ქვემოთ)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>შენახული WebDAV საცავი ჯერ არ არის: დაამატეთ „ღრუბლოვანი საცავის დამატება…“-ით.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>ღრუბლოვანი საცავი, რომელსაც ეს ატვირთვა იყენებს, აღარ არის შენახული: აირჩიეთ სხვა მის პარამეტრებში.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>სურათების ატვირთვაზე დაბრუნება</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>„{0}“-ზე ატვირთვა ვერ მოხერხდა: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>სურათების საქაღალდე</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>სავალდებულოა: რედაქტორი და თქვენი მკითხველები სურათებს თქვენი WebDAV პაროლის გარეშე ხსნიან, ამიტომ WebDAV მისამართის ბმული არ გამოჩნდება. შეიყვანეთ მისამართი, სადაც იგივე ფაილები შესვლის გარეშე იკითხება (ვებსერვერი ან საჯარო გაზიარება); ბმული არის ეს მისამართი, შემდეგ საქაღალდე და ფაილის სახელი.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV-ზე ატვირთვას სჭირდება შენახული WebDAV საცავი და საჯარო URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>შეავსეთ Bucket: bucket, სადაც სურათები მიდის.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

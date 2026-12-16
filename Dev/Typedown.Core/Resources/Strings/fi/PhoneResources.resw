@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Sulje</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Uusi koodi</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Avaa puhelimessa lukusovellus ja skannaa tämä koodi. Se toimii kerran 10 minuutin ajan ja piilotetaan minuutin kuluttua. Älä ota siitä kuvakaappausta äläkä jaa sitä.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Koodi on piilotettu. Näytä uusi valitsemalla Uusi koodi.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Ei vielä puhelimia.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Tämän tietokoneen rekisteröinti välityspalvelimella ei ole enää voimassa. Aloita alusta kohdassa Lukeminen puhelimella.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Välityspalvelin vastasi: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Välityspalvelimeen ei saada yhteyttä. Tarkista verkko ja yritä uudelleen.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Ei yhteyttä {0} päivään: ehkä palautettu tehdasasetuksiin tai poistettu. Poista se, jos sitä ei enää käytetä.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Eikö puhelinsovellusta ole vielä? Skannaa tämä koodi puhelimella tai avaa alla oleva sivu ja hanki Typeleaf Markdown Androidille.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Välityspalvelinta huolletaan. Yritä myöhemmin uudelleen.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Välityspalvelinta ylläpitää Typeleaf, tämän sovelluksen Microsoft Storessa julkaistu versio; sen käyttö on maksutonta alla olevissa rajoissa.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Sitä tarjotaan vain käytön helpottamiseksi: se ei välttämättä ole aina käytettävissä, eikä sen luotettavuutta taata. Suunnitteilla on mahdollisuus käyttää sen sijaan omaa WebDAV-tallennustilaa.</value>
+    <value>Sitä tarjotaan vain käytön helpottamiseksi: se ei välttämättä ole aina käytettävissä, eikä sen luotettavuutta taata. Voit käyttää sen sijaan omaa WebDAV- tai S3-tallennustilaasi.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Lähetetty Typeleafin välityspalvelimen kautta.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Lähetetty oman tallennustilasi kautta: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Muuta…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Lähetä oman WebDAV- tai S3-tallennustilasi kautta Typeleafin välityspalvelimen sijaan. Asiakirjat salataan tällä tietokoneella ja säilytetään valitsemassasi kansiossa, kunnes jokainen puhelin on saanut ne; puhelimet lukevat ne sieltä. Mikään ei kulje Typeleafin palvelimien kautta, eikä rajoja ole muita kuin tallennustilasi omat.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-yhteensopiva (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Osoite</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Päätepiste</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Käyttäjänimi</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Salasana</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Säilö</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Alue (tyhjä: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Käyttöavaimen tunnus</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Salainen käyttöavain</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Polkumuotoiset osoitteet (MinIO; ei Aliyun OSS:lle eikä Tencent COS:lle)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Puhelimet käyttävät muita tunnuksia (suositus: tunnukset, joilla voi vain lukea tätä kansiota ja kirjoittaa siihen)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Puhelinten käyttäjänimi tai käyttöavaimen tunnus</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Puhelinten salasana tai salainen avain</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testaa yhteys</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testataan…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Yhdistetty: kansioon voi kirjoittaa, sitä voi lukea ja sen sisällön voi luetella ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Tallenna ja käytä</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Täytä osoite, käyttäjänimi ja salasana (sekä S3:lle säilö).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Tässä kansiossa on jo toisen tietokoneen tai sovelluksen puhelinten saapuneet-kansio. Kun valitset uudelleen ”Tallenna ja käytä”, se otetaan haltuun: sinne lisätyt puhelimet eivät enää saa siltä tietokoneelta mitään ja ne on lisättävä tänne uudelleen. Jos haluat säilyttää molemmat, valitse tälle tietokoneelle toinen kansio.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Tähän mennessä lisätyt puhelimet on lisättävä uudelleen tämän muutoksen jälkeen. Jatka valitsemalla Tallenna ja käytä uudelleen.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Tallennustila ei hyväksynyt käyttäjänimeä ja salasanaa (tai käyttöavainta ja salaisuutta).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Tallennustila ei salli näiden tunnusten käyttää tätä kansiota tai säilöä.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Säilöä tai kansiota ei löytynyt tallennustilasta.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Tallennustilaan ei saada yhteyttä. Tarkista osoite ja verkko ja yritä uudelleen.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Tallennustilan varmennetta ei hyväksytty (vanhentunut, itse allekirjoitettu tai eri nimelle).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Salaamaton http on sallittu vain lähiverkossa. Käytä https-osoitetta.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Tämä ei ole verkko-osoite (se alkaa https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Säilö on eri alueella: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Tallennustilan kansiossa on nyt toinen saapuneiden kansio (aloitettu alusta toiselta tietokoneelta tai sovellukselta), joten täällä lisätyt puhelimet eivät enää vastaanota siitä.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Skannaa tämä koodi puhelimella ja kirjoita sitten tunnuslause. Koodi sisältää tallennustilasi tunnukset ja saapuneiden kansion avaimen: se piilotetaan minuutin kuluttua. Älä ota siitä kuvakaappausta äläkä jaa sitä.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR-koodin tunnuslause (vähintään 6 merkkiä; kirjoitat sen puhelimeen)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Näytä QR-koodi</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Tunnuslauseessa on oltava vähintään 6 merkkiä.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Lisää puhelimessa ensin tallennustilasi käsin (sama osoite, kansio ja tunnukset), valitse sitten Syötä pariliitoskoodi ja kirjoita alla oleva koodi. Se toimii kerran 10 minuutin ajan. Pidä tämä ikkuna auki, kunnes puhelin on lisätty.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, lisätty {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Puhelimen poistaminen vain lopettaa sen odottamisen: sille jäävät tallennustilan tunnukset ja tämän saapuneiden kansion avain. Katkaise sen pääsy vaihtamalla sen käyttämä salasana, valitse sitten Aloita alusta ja lisää muut puhelimet uudelleen.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Aloita alusta luo samaan kansioon uuden saapuneiden kansion uudella avaimella; sen jälkeen kaikki puhelimet on lisättävä uudelleen.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Käytä omaa tallennustilaa…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Lisää puhelin</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Käytä mieluummin QR-koodia</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-koodi on piilotettu: se näytetään kerrallaan vain minuutin.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Näytä uusi QR-koodi</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-koodissa on tallennustilasi tunnistetiedot, joten se lukitaan tunnuslauseella: valitse se tässä ja kirjoita se puhelimeen skannauksen jälkeen.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Eikö puhelimessa ole vielä sovellusta? Hanki Typeleaf Markdown Androidille:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Tämä pieni koodi avaa vain lataussivun; se ei lisää puhelinta.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Nimeä uudelleen</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Hae uusi koodi</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Tallennustila torjuu nyt pyyntöjä ({0}), luultavasti koska niitä oli liikaa: jotkin palvelut, kuten Jianguoyun, rajoittavat tilin pyyntöjen määrää. Yritä uudelleen {1} min kuluttua.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>WebDAV- ja S3-tallennustilasi, tallennettuna kerran kaikelle, mikä niitä käyttää (Lähetä puhelimeen, kuvien lataus). Salasanat ja salaiset avaimet säilytetään tällä tietokoneella salattuina Windows-tiliäsi varten. Yhteyden poistaminen täältä ei poista tallennustilasta mitään.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Pilvitallennusta ei ole vielä lisätty.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Lisää pilvitallennus…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Muokkaa</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nimi (tässä näkyvä)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Kirjautunut ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Poistetaanko ”{0}”? Tallennustilasta ei poisteta mitään; sen kautta lähettäminen (Lähetä puhelimeen, kuvien lataus) pysähtyy, kunnes valitset toisen.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Takaisin puhelimella lukemiseen</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Tallenna</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Minne asiakirjat menevät</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleafin välityspalvelu (ilmainen, ei asetuksia)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Pilvitallennuksesi</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Pilvitallennusta ei ole vielä lisätty: lisää se kohdassa Asetukset &gt; Pilvitallennus.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Puhelinten saapuneiden kansio</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Pilvitallennus</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Tästä osoitteesta ei löytynyt kansiota. Tarkista osoite: päättyykö se jaetun kansion nimeen ja merkkiin ”/” (esimerkiksi https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Palvelimen varmenneketju on puutteellinen: se lähettää varmenteensa ilman välivarmennetta. Asenna palvelimelle koko ketju (esimerkiksi fullchain.pem) ja yritä uudelleen.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Palvelimen varmenne on toiselle nimelle. IP-osoite ei vastaa verkkotunnukselle myönnettyä varmennetta: käytä varmenteen nimeä.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Näytä suurempana</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Sulje napsauttamalla mihin tahansa tai painamalla Esc</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Ei vastausta kohteesta {0} {1} sekunnissa. Tarkista osoite ja portti; VPN:n kautta nimi voi johtaa toiseen palvelimeen; portti, joka ei puhu HTTPS:ää (TLS), ei vastaa koskaan.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Pysäytä</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Pysäytetty: ei testattu.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: jokaisesta suoraan /dav/-kansion alla olevasta kansiosta tulee oma synkronointikansionsa. Laita tämä olemassa olevan synkronointikansion sisään, esimerkiksi 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Tätä kansiota ei ole tallennustilassa: {0}. Luo se ensin sinne tai valitse ”Luo kansio” luodaksesi sen nyt (Jianguoyunissa suoraan /dav/-kansion alla olevasta kansiosta tulee uusi synkronointikansio).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Luo kansio</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Jokin meni vikaan. Tiedot ovat lokissa.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Tallennustilassa oli oma ongelmansa. Yritä hetken päästä uudelleen.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Tallennustila vastasi tavalla, jota tämä sovellus ei voi käyttää. Tarkista, että osoite on WebDAV- tai S3-osoite (ei verkkosivu), ja yritä uudelleen.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Yhdistetty. Tallennetaan…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Yhteys toimii ({0} ms). Sitä ei ole vielä tallennettu: säilytä se valitsemalla Tallenna.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Tallennus ei valmistunut {0} sekunnissa, joten yhteyttä ei tallennettu. Valitse Tallenna uudelleen.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Salasanaa ei voitu säilyttää tällä tietokoneella, joten yhteyttä ei tallennettu. Valitse Tallenna uudelleen.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Yhteyttä ei voitu kirjoittaa tälle tietokoneelle, joten sitä ei tallennettu. Valitse Tallenna uudelleen.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Lisättiin ”{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Tallennettiin ”{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Anna salasana uudelleen: se oli Windowsin tunnistetietojen hallinnassa, joka ei vastaa. Valitse Muokkaa.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Puhelimella lukemisen avaimet ovat yhä Windowsin tunnistetietojen hallinnassa, joka ei vastaa. Yritä myöhemmin uudelleen tai tietokoneen uudelleenkäynnistyksen jälkeen. Jos tilanne jatkuu, valitse Aloita alusta ja lisää puhelimesi uudelleen.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Lähettämiseen käytettävä pilvitallennus tarvitsee salasanansa uudelleen: valitse Muokkaa kohdassa Asetukset &gt; Pilvitallennus.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Ladataan…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Puhelinta ei ole vielä lisätty. Lisää puhelin, niin tämä asiakirja lähetetään siihen.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Lähettämiseen käytetty pilvitallennus {0} on poistettu. Valitse Muuta… ja valitse toinen tallennus tai välityspalvelin.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>poistettu pilvitallennus</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Tämä asiakirja on kuvineen {0} Mt; välityspalvelin ottaa vastaan enintään {1} Mt asiakirjaa kohti{2}. Käytä vähemmän tai pienempiä kuvia tai jaa asiakirja osiin.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Välityspalvelin ottaa vastaan enintään {0} asiakirjaa päivässä: yritä huomenna uudelleen.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Puhelimiesi tila välityspalvelimella on täynnä: {1} Mt:stä jäljellä {0} Mt. Asiakirjat lukeneet puhelimet vapauttavat tilaa, kun ne kuittaavat vastaanoton; asiakirjat vanhenevat {2} päivän kuluttua.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Välityspalvelin: enintään {0} Mt asiakirjaa kohti, säilytetään {1} päivää.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Välityspalvelin: enintään {0} Mt asiakirjaa kohti, säilytetään {1} päivää, {2} asti.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Välityspalvelimen rajaan mahtumiseksi pienennetyt kuvat: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Puhelin</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, viimeksi nähty {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} on poistanut tämän tietokoneen (puhelimessa tai tyhjentämällä tietonsa). Se ei enää vastaanota tältä tietokoneelta.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} on poistettu.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Lähetä valittuihin puhelimiin…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Lähetä puhelimiin</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Lähetä ”{0}” kohteisiin:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Lähetä</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Tämä välityspalvelin ei voi lähettää valittuihin puhelimiin: asiakirja menee kaikkiin.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Jos haluat lähettää vain valittuihin puhelimiin, päivitä ensin Typeleaf Markdown versioon 0.9.19 tai uudempaan näissä: {0}. Siihen asti asiakirja menee kaikkiin puhelimiin.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Välityspalvelin ei hyväksynyt puhelinten valintaa, joten mitään ei lähetetty (se olisi mennyt jokaiseen puhelimeen). ”Lähetä puhelimeen” lähettää kaikkiin.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} ei ole enää tässä saapuneiden kansiossa, joten mitään ei lähetetty.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Vain: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Ei: {0} – ei ole enää tässä saapuneiden kansiossa.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Pienempi koodi (vaatii Typeleaf Markdown 0.9.19:n tai uudemman)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Lataus palvelimelle katkesi kesken (hidas tai epävakaa yhteys). Yritä uudelleen.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Lataus palvelimelle katkesi, kun {0} / {1} oli lähetetty (hidas tai epävakaa yhteys). Yritä uudelleen.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Lähetä puhelimeen</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Lähetä {0} asiakirjaa puhelimeen…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Tarkistetaan…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>lähetetään sellaisena kuin se on nyt editorissa (ei vielä tallennettu)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Tiedostoa ei ole enää olemassa.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Tiedostoa ei voi lukea (se voi olla toisen ohjelman käytössä).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Tiedosto on liian suuri lähetettäväksi ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Asiakirjaa ei voitu hahmontaa.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Liian suuri yhdeksi asiakirjaksi.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Välityspalvelimen tämän päivän asiakirjamäärä on täynnä. Yritä huomenna uudelleen.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Välityspalvelimella ei ole tarpeeksi tilaa jäljellä.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Lähetettävissä {0}/{1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} ylittää tämän päivän rajan ({1} asiakirjaa päivässä)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} ei mahdu välityspalvelimen jäljellä olevaan tilaan</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} ylittää asiakirjakohtaisen kokorajan</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} ei ole luettavissa tai hahmonnettavissa</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Välityspalvelimelta ei saatu tietoa tähänastisesta käytöstä.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Vedit tähän {0} asiakirjaa. Kerralla voi lähettää enintään {1}: vedä ne pienemmissä erissä. Mitään ei lähetetty.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Ei lähetettävää: mikään näistä ei ole Markdown- tai tekstitiedosto.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Muita tiedostoja, jotka eivät ole Markdown- tai tekstitiedostoja, jätettiin pois: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Vain {0} ensimmäistä vedettyä kohdetta tarkistettiin.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Lähetä {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Puhelinta ei ole vielä lisätty. Lisää puhelin ensin kohdassa ”Lukeminen puhelimella…”.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Vastaanottaja: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Lähetä:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Lähetetään {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Odotetaan välityspalvelinta…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Pysäytetään…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Pysäytä lähetys</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>ei lähetetty (pysäytetty)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>ei lähetetty</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>ei lähetetty (yhteyttä ei saada; tarkista verkko ja yritä uudelleen)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>ei lähetetty (välityspalvelin on varattu; yritä hetken päästä uudelleen)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Puhelimeen lähetettyjä asiakirjoja: {0}. Hae ne vetämällä puhelimessa alas.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Puhelimeen lähetettyjä asiakirjoja: {0}/{1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Lähetä lähettämättömät uudelleen ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Asiakirjoja, joita ei ole vielä lähetetty puhelimeen ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Jatka lähettämistä</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Pysäytä lähetys ja sulje</value>
   </data>
 </root>

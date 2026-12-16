@@ -166,7 +166,7 @@
     <comment>对话框/取消</comment>
   </data>
   <data name="CaseSensitive" xml:space="preserve">
-    <value>Sensible a mayúsculas y minúsculas</value>
+    <value>Coincidir mayúsculas y minúsculas</value>
     <comment>编辑/查找和替换/选项/区分大小写</comment>
   </data>
   <data name="Character" xml:space="preserve">
@@ -182,15 +182,15 @@
     <comment>图表</comment>
   </data>
   <data name="Clear" xml:space="preserve">
-    <value>Limpiar</value>
+    <value>Borrar</value>
     <comment>清除</comment>
   </data>
   <data name="ClearFormat" xml:space="preserve">
-    <value>Limpiar formato</value>
+    <value>Borrar formato</value>
     <comment>格式/清除样式</comment>
   </data>
   <data name="ClearRecentFiles" xml:space="preserve">
-    <value>Limpiar archivos recientes</value>
+    <value>Borrar archivos recientes</value>
     <comment>文件/打开最近文件/清除最近文件</comment>
   </data>
   <data name="ClickToAddAnImage" xml:space="preserve">
@@ -254,7 +254,7 @@
     <comment>创建</comment>
   </data>
   <data name="CtrlAndClickOpenLink" xml:space="preserve">
-    <value>Ctrl+Clic para abrir el enlace</value>
+    <value>Ctrl+Clic para abrir el vínculo</value>
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
@@ -262,7 +262,7 @@
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
-    <value>Accesos directos personalizados</value>
+    <value>Métodos abreviados personalizados</value>
     <comment>自定义快捷键</comment>
   </data>
   <data name="Cut" xml:space="preserve">
@@ -278,11 +278,11 @@
     <comment>数据</comment>
   </data>
   <data name="DecreaseHeadingLevel" xml:space="preserve">
-    <value>Disminuir nivel de encabezado</value>
+    <value>Disminuir nivel de título</value>
     <comment>段落/降低标题级别</comment>
   </data>
   <data name="Default" xml:space="preserve">
-    <value>Por defecto</value>
+    <value>Predeterminado</value>
     <comment>默认</comment>
   </data>
   <data name="Delete" xml:space="preserve">
@@ -314,11 +314,11 @@
     <comment>编辑器</comment>
   </data>
   <data name="EditorInitErrorMessage" xml:space="preserve">
-    <value>Falló la inicialización del editor. Por favor, intente actualizar Microsoft WebView2 Runtime a la última versión. Si aún no puede usarlo normalmente, puede enviarnos sus comentarios.</value>
+    <value>No se pudo inicializar el editor. Intenta actualizar Microsoft WebView2 Runtime a la última versión. Si sigue sin funcionar correctamente, puedes enviarnos tus comentarios.</value>
     <comment>编辑器初始化失败，请尝试更新 Microsoft WebView2 Runtime 到最新版本，如果仍然无法正常使用，可以向我们提交反馈。</comment>
   </data>
   <data name="EmbedLink" xml:space="preserve">
-    <value>Insertar enlace</value>
+    <value>Insertar vínculo</value>
     <comment>嵌入链接</comment>
   </data>
   <data name="Emphasis" xml:space="preserve">
@@ -406,7 +406,7 @@
     <comment>格式</comment>
   </data>
   <data name="FormatCode" xml:space="preserve">
-    <value>Formato de código</value>
+    <value>Dar formato al código</value>
     <comment>代码块/格式化代码</comment>
   </data>
   <data name="General" xml:space="preserve">
@@ -418,31 +418,31 @@
     <comment>转到</comment>
   </data>
   <data name="Heading" xml:space="preserve">
-    <value>Encabezado</value>
+    <value>Título</value>
     <comment>段落/标题</comment>
   </data>
   <data name="Heading1" xml:space="preserve">
-    <value>Encabezado 1</value>
+    <value>Título 1</value>
     <comment>段落/一级标题</comment>
   </data>
   <data name="Heading2" xml:space="preserve">
-    <value>Encabezado 2</value>
+    <value>Título 2</value>
     <comment>段落/二级标题</comment>
   </data>
   <data name="Heading3" xml:space="preserve">
-    <value>Encabezado 3</value>
+    <value>Título 3</value>
     <comment>段落/三级标题</comment>
   </data>
   <data name="Heading4" xml:space="preserve">
-    <value>Encabezado 4</value>
+    <value>Título 4</value>
     <comment>段落/四级标题</comment>
   </data>
   <data name="Heading5" xml:space="preserve">
-    <value>Encabezado 5</value>
+    <value>Título 5</value>
     <comment>段落/五级标题</comment>
   </data>
   <data name="Heading6" xml:space="preserve">
-    <value>Encabezado 6</value>
+    <value>Título 6</value>
     <comment>段落/六级标题</comment>
   </data>
   <data name="Help" xml:space="preserve">
@@ -470,7 +470,7 @@
     <comment>Img标签Alt属性</comment>
   </data>
   <data name="ImageUploadSettings" xml:space="preserve">
-    <value>Configuración de carga de imagen</value>
+    <value>Configuración de subida de imágenes</value>
     <comment>图片上传设置</comment>
   </data>
   <data name="Import" xml:space="preserve">
@@ -478,7 +478,7 @@
     <comment>文件/导入</comment>
   </data>
   <data name="IncreaseHeadingLevel" xml:space="preserve">
-    <value>Aumentar nivel de encabezado</value>
+    <value>Aumentar nivel de título</value>
     <comment>段落/提升标题级别</comment>
   </data>
   <data name="Inline" xml:space="preserve">
@@ -490,31 +490,31 @@
     <comment>格式/内联代码</comment>
   </data>
   <data name="InlineMath" xml:space="preserve">
-    <value>Matemáticas en línea</value>
+    <value>Fórmula en línea</value>
     <comment>格式/内联公式</comment>
   </data>
   <data name="InputFootnoteDefine" xml:space="preserve">
-    <value>Definición de nota al pie...</value>
+    <value>Escribir definición de nota al pie...</value>
     <comment>输入脚注定义...</comment>
   </data>
   <data name="InputLanguageIdentifier" xml:space="preserve">
-    <value>Identificador de idioma de entrada...</value>
+    <value>Escribir identificador de lenguaje...</value>
     <comment>输入语言标识符...</comment>
   </data>
   <data name="InputMathFormula" xml:space="preserve">
-    <value>Entrada de fórmula matemática...</value>
+    <value>Escribir fórmula...</value>
     <comment>输入数学公式...</comment>
   </data>
   <data name="InputYAMLFrontMatter" xml:space="preserve">
-    <value>Entrada YAML Front Matter...</value>
+    <value>Escribir YAML Front Matter...</value>
     <comment>输入 YAML Front Matter...</comment>
   </data>
   <data name="InsertColumnLeft" xml:space="preserve">
-    <value>Insertar columna izquierda</value>
+    <value>Insertar columna a la izquierda</value>
     <comment>在左边插入列</comment>
   </data>
   <data name="InsertColumnRight" xml:space="preserve">
-    <value>Insertar columna derecha</value>
+    <value>Insertar columna a la derecha</value>
     <comment>在右边插入列</comment>
   </data>
   <data name="InsertImage" xml:space="preserve">
@@ -554,7 +554,7 @@
     <comment>行(单数)</comment>
   </data>
   <data name="LineHeight" xml:space="preserve">
-    <value>Altura de línea</value>
+    <value>Interlineado</value>
     <comment>设置/行高</comment>
   </data>
   <data name="Lines" xml:space="preserve">
@@ -562,7 +562,7 @@
     <comment>行(复数)</comment>
   </data>
   <data name="LinkReference" xml:space="preserve">
-    <value>Referencia de enlace</value>
+    <value>Referencia de vínculo</value>
     <comment>段落/链接引用</comment>
   </data>
   <data name="LoadImageFail" xml:space="preserve">
@@ -574,7 +574,7 @@
     <comment>数学</comment>
   </data>
   <data name="MathBlock" xml:space="preserve">
-    <value>Bloque de matemáticas</value>
+    <value>Bloque de fórmula</value>
     <comment>公式块</comment>
   </data>
   <data name="Maximize" xml:space="preserve">
@@ -634,7 +634,7 @@
     <comment>新建/从剪贴板新建</comment>
   </data>
   <data name="UpdateCard.Available" xml:space="preserve">
-    <value>La versión {0} está disponible (tiene la {1}).</value>
+    <value>La versión {0} está disponible (tienes la {1}).</value>
     <comment>更新提示卡片/有新版本 {0}，当前 {1}</comment>
   </data>
   <data name="UpdateCard.Download" xml:space="preserve">
@@ -654,7 +654,7 @@
     <comment>无导出配置</comment>
   </data>
   <data name="NoImageUploadConfiguration" xml:space="preserve">
-    <value>No hay configuración de carga de imagen</value>
+    <value>No hay configuración de subida de imágenes</value>
     <comment>无图片上传配置</comment>
   </data>
   <data name="None" xml:space="preserve">
@@ -818,7 +818,7 @@
     <comment>设置</comment>
   </data>
   <data name="ShortcutKey" xml:space="preserve">
-    <value>Atajos</value>
+    <value>Métodos abreviados</value>
     <comment>快捷键</comment>
   </data>
   <data name="SidePane" xml:space="preserve">
@@ -898,7 +898,7 @@
     <comment>上传图片</comment>
   </data>
   <data name="UseRegexp" xml:space="preserve">
-    <value>Coincidencia de expresión regular</value>
+    <value>Usar expresiones regulares</value>
     <comment>编辑/查找和替换/选项/正则匹配</comment>
   </data>
   <data name="UseSystemSetting" xml:space="preserve">
@@ -918,7 +918,7 @@
     <comment>网站</comment>
   </data>
   <data name="WholeWord" xml:space="preserve">
-    <value>Palabra completa</value>
+    <value>Solo palabras completas</value>
     <comment>编辑/查找和替换/选项/全字匹配</comment>
   </data>
   <data name="Window" xml:space="preserve">
@@ -949,7 +949,7 @@
     <value>Pantalla completa</value>
   </data>
   <data name="ReadOnlyMode" xml:space="preserve">
-    <value>Modo lectura</value>
+    <value>Modo de lectura</value>
   </data>
   <data name="HideDone" xml:space="preserve">
     <value>Ocultar lo terminado</value>
@@ -1001,11 +1001,11 @@
     <value>Contraer todo</value>
   </data>
   <data name="TocPane.MoveTooDeep" xml:space="preserve">
-    <value>No se movió: un encabezado pasaría del nivel 6.</value>
+    <value>No se movió: un título pasaría del nivel 6.</value>
     <comment>大纲/拖动标题：移过去会超过 6 级，未移动</comment>
   </data>
   <data name="TocPane.MoveTooDeepNamed" xml:space="preserve">
-    <value>No se movió: «{0}» es un encabezado de nivel {1} y pasaría a nivel {2}, pero Markdown solo tiene seis niveles. Sube primero su nivel y vuelve a arrastrar.</value>
+    <value>No se movió: «{0}» es un título de nivel {1} y pasaría a nivel {2}, pero Markdown solo tiene seis niveles. Sube primero su nivel y vuelve a arrastrar.</value>
     <comment>大纲拖动被拒：{0} 是哪个标题，{1} 现在几级，{2} 放进去会变成几级</comment>
   </data>
   <data name="TocPane.MoveIntoItself" xml:space="preserve">
@@ -1046,7 +1046,7 @@
     <value>{0} editó {1}</value>
   </data>
   <data name="FirstEditWarning" xml:space="preserve">
-    <value>Editar este documento en modo visual puede reescribir parte de su HTML. Para conservarlo tal cual, edítalo en modo código fuente.</value>
+    <value>Editar este documento en modo visual puede reescribir parte de su HTML. Para conservarlo tal cual, edítalo en modo de código fuente.</value>
   </data>
   <data name="PlantUmlOff" xml:space="preserve">
     <value>Los diagramas PlantUML están desactivados (dibujarlos envía el código a plantuml.com). Actívalos en Configuración &gt; Editor.</value>
@@ -1080,7 +1080,7 @@
     <value>Párrafos</value>
   </data>
   <data name="Stats.Headings" xml:space="preserve">
-    <value>Encabezados</value>
+    <value>Títulos</value>
   </data>
   <data name="Stats.Images" xml:space="preserve">
     <value>Imágenes</value>
@@ -1113,13 +1113,13 @@
     <value>Guardado automático en pausa</value>
   </data>
   <data name="SaveState.ClickToSave" xml:space="preserve">
-    <value>Haga clic para guardar</value>
+    <value>Haz clic para guardar</value>
   </data>
   <data name="SaveState.BlankHeldBack" xml:space="preserve">
     <value>El documento está vacío pero el archivo en disco no, y ninguna edición lo vació, así que el guardado automático no sobrescribió el archivo.</value>
   </data>
   <data name="SaveState.EncodingHeldBack" xml:space="preserve">
-    <value>Este archivo no se pudo leer sin pérdidas (¿una codificación distinta de UTF-8?), así que el guardado automático no lo sobrescribe. Guárdelo usted solo si el texto mostrado es correcto.</value>
+    <value>Este archivo no se pudo leer sin pérdidas (¿una codificación distinta de UTF-8?), así que el guardado automático no lo sobrescribe. Guárdalo tú mismo solo si el texto que se muestra es correcto.</value>
   </data>
   <data name="SaveState.WriteFailed" xml:space="preserve">
     <value>No se pudo escribir el archivo: {0}</value>
@@ -1137,7 +1137,7 @@
     <value>Volver a abrir con codificación</value>
   </data>
   <data name="StatusBarItem.CurrentHeading" xml:space="preserve">
-    <value>Encabezado actual</value>
+    <value>Título actual</value>
   </data>
   <data name="StatusBarItem.SaveState" xml:space="preserve">
     <value>Estado de guardado</value>
@@ -1152,7 +1152,7 @@
     <value>Borrar carpetas recientes</value>
   </data>
   <data name="Recent.RemoveHint" xml:space="preserve">
-    <value>Haz clic derecho o pulsa Supr para quitarlo de esta lista</value>
+    <value>Haz clic con el botón derecho o pulsa Supr para quitarlo de esta lista</value>
   </data>
   <data name="FolderPane.Up" xml:space="preserve">
     <value>Subir un nivel</value>
@@ -1230,7 +1230,7 @@
     <value>Resultados: {0}</value>
   </data>
   <data name="FindResults.TooMany" xml:space="preserve">
-    <value>Demasiados resultados: siga escribiendo</value>
+    <value>Demasiados resultados: sigue escribiendo</value>
   </data>
   <data name="FindResults.None" xml:space="preserve">
     <value>Sin resultados</value>
@@ -1380,7 +1380,7 @@
     <comment>审阅模式右键点在修订上：接受同一来源（程序、人）的全部修订</comment>
   </data>
   <data name="Recent.MenuHint" xml:space="preserve">
-    <value>Haga clic con el botón derecho para ver más; pulse Supr para quitarlo de la lista</value>
+    <value>Haz clic con el botón derecho para ver más; pulsa Supr para quitarlo de esta lista</value>
     <comment>“打开最近”里条目的提示：右键看更多操作，按 Delete 从列表中移除</comment>
   </data>
   <data name="ImageMenu.ExtractToFolder" xml:space="preserve">
@@ -1423,10 +1423,10 @@
     <value>Imagen no encontrada</value>
   </data>
   <data name="DocumentCheck.MissingFile" xml:space="preserve">
-    <value>Archivo enlazado no encontrado</value>
+    <value>Archivo vinculado no encontrado</value>
   </data>
   <data name="DocumentCheck.MissingHeading" xml:space="preserve">
-    <value>Ningún título con este ancla</value>
+    <value>No hay ningún título con esta ancla</value>
   </data>
   <data name="DocumentCheck.NotDrawn" xml:space="preserve">
     <value>Fórmula o diagrama que no se puede dibujar</value>
@@ -1447,7 +1447,7 @@
     <value>Guardado por última vez {0}</value>
   </data>
   <data name="Favorites.Full" xml:space="preserve">
-    <value>Favoritos completos ({0} como máximo)</value>
+    <value>Favoritos llenos ({0} como máximo)</value>
   </data>
   <data name="Tab.NotSavedYet" xml:space="preserve">
     <value>Aún no se ha guardado en un archivo</value>
@@ -1456,7 +1456,7 @@
     <value>El archivo indica su propia codificación</value>
   </data>
   <data name="Encoding.ReopenUnsaved" xml:space="preserve">
-    <value>Guarde primero los cambios</value>
+    <value>Guarda primero los cambios</value>
   </data>
   <data name="DetailsBlock" xml:space="preserve">
     <value>Bloque plegable</value>
@@ -1485,5 +1485,25 @@
   </data>
   <data name="LinkRunsProgram.Content" xml:space="preserve">
     <value>Es un programa o un script y se ejecutará.</value>
+  </data>
+  <data name="Marks" xml:space="preserve">
+    <value>Marcas</value>
+    <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
+  </data>
+  <data name="ToggleMark" xml:space="preserve">
+    <value>Poner/quitar marca</value>
+    <comment>编辑/标记/添加或取消光标所在块的标记</comment>
+  </data>
+  <data name="NextMark" xml:space="preserve">
+    <value>Marca siguiente</value>
+    <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
+  </data>
+  <data name="PreviousMark" xml:space="preserve">
+    <value>Marca anterior</value>
+    <comment>编辑/标记/跳到上一个标记</comment>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>Borrar las marcas de este documento</value>
+    <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
 </root>

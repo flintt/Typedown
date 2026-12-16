@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Sluiten</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nieuwe code</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Open op de telefoon de leesapp en scan deze code. Hij werkt één keer, 10 minuten lang, en verdwijnt na een minuut; maak er geen schermafbeelding van en deel hem niet.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>De code is verborgen. Kies Nieuwe code om er weer een te tonen.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Nog geen telefoons.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>De registratie van deze pc bij de relay is niet meer geldig. Begin opnieuw bij Lezen op telefoon.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>De relay antwoordde: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>De relay is niet bereikbaar. Controleer het netwerk en probeer het opnieuw.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Al {0} dagen niet gezien: misschien gereset of verwijderd. Verwijder hem als hij niet meer wordt gebruikt.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Nog geen app op je telefoon? Scan deze code met je telefoon of open de pagina hieronder om Typeleaf Markdown voor Android te krijgen.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>De relay is in onderhoud. Probeer het later opnieuw.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>De relay wordt beheerd door Typeleaf, een versie van deze app die in de Microsoft Store is gepubliceerd; gebruik is gratis binnen de onderstaande limieten.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Dit wordt alleen voor het gemak aangeboden: het is mogelijk niet altijd beschikbaar en de betrouwbaarheid is niet gegarandeerd. Het is de bedoeling dat je in plaats daarvan je eigen WebDAV-opslag kunt gebruiken.</value>
+    <value>Dit wordt alleen voor het gemak aangeboden: het is mogelijk niet altijd beschikbaar en de betrouwbaarheid is niet gegarandeerd. Je kunt in plaats daarvan je eigen WebDAV- of S3-opslag gebruiken.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Verzonden via de relay van Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Verzonden via je opslag: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Wijzigen…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Verzend via je eigen WebDAV- of S3-opslag in plaats van via de relay van Typeleaf. Documenten worden op deze pc versleuteld en bewaard in de map die je kiest, tot elke telefoon ze heeft; de telefoons lezen ze daar. Niets gaat via de servers van Typeleaf, en de enige limieten zijn die van je opslag.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, een NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-compatibel (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Eindpunt</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Gebruikersnaam</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Wachtwoord</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Regio (leeg: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Toegangssleutel-ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Geheime toegangssleutel</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Adressen in padstijl (MinIO; niet voor Aliyun OSS of Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefoons gebruiken andere inloggegevens (aanbevolen: gegevens die alleen deze map kunnen lezen en schrijven)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Gebruikersnaam of toegangssleutel-ID van de telefoons</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Wachtwoord of geheime sleutel van de telefoons</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Verbinding testen</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testen…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Verbonden: de map kan worden beschreven, gelezen en weergegeven ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Opslaan en gebruiken</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Vul het adres, de gebruikersnaam en het wachtwoord in (en voor S3 de bucket).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Deze map bevat al de telefooninbox van een andere pc of app. Nogmaals ‘Opslaan en gebruiken’ neemt hem over: de telefoons die daar zijn toegevoegd ontvangen niets meer van die pc en moeten hier opnieuw worden toegevoegd. Wil je beide houden, kies dan een andere map voor deze pc.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>De tot nu toe toegevoegde telefoons moeten na deze wijziging opnieuw worden toegevoegd. Kies nogmaals ‘Opslaan en gebruiken’ om door te gaan.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>De opslag heeft de gebruikersnaam en het wachtwoord (of de toegangssleutel en het geheim) niet geaccepteerd.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>De opslag staat deze inloggegevens niet toe deze map of bucket te gebruiken.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>De bucket of map is niet gevonden op de opslag.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>De opslag is niet bereikbaar. Controleer het adres en het netwerk en probeer het opnieuw.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Het certificaat van de opslag is niet geaccepteerd (verlopen, zelfondertekend of voor een andere naam).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Gewone http is alleen toegestaan op het lokale netwerk. Gebruik een https-adres.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Dat is geen webadres (het begint met https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>De bucket staat in een andere regio: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>De opslagmap bevat nu een andere inbox (opnieuw begonnen vanaf een andere pc of app), dus de telefoons die hier zijn toegevoegd, ontvangen er niets meer van.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Scan deze code op de telefoon en typ dan de wachtzin. De code bevat de inloggegevens van je opslag en de sleutel van de inbox: hij wordt na een minuut verborgen; maak er geen schermafbeelding van en deel hem niet.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Wachtzin voor de QR-code (minstens 6 tekens; je typt hem op de telefoon)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR-code tonen</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>De wachtzin moet minstens 6 tekens hebben.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Voeg op de telefoon eerst je opslag handmatig toe (hetzelfde adres, dezelfde map en inloggegevens), kies dan ‘Koppelcode invoeren’ en typ de code hieronder. Hij werkt één keer, 10 minuten lang; houd dit venster open tot de telefoon is toegevoegd.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, toegevoegd {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Een telefoon verwijderen betekent alleen dat er niet meer op hem wordt gewacht: hij houdt de inloggegevens van de opslag en de sleutel van deze inbox. Om hem af te sluiten wijzig je het wachtwoord dat hij gebruikt, kies je ‘Opnieuw beginnen’ en voeg je de andere telefoons opnieuw toe.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>‘Opnieuw beginnen’ maakt een nieuwe inbox in dezelfde map, met een nieuwe sleutel; daarna moet elke telefoon opnieuw worden toegevoegd.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Mijn eigen opslag gebruiken…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Telefoon toevoegen</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>In plaats daarvan de QR-code gebruiken</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>De QR-code is verborgen: hij wordt telkens maar een minuut getoond.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Nieuwe QR-code tonen</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>De QR-code bevat de inloggegevens van je opslag en is daarom vergrendeld met een wachtzin: kies die hier en typ hem na het scannen op de telefoon.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Nog geen app op de telefoon? Download Typeleaf Markdown voor Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Deze kleine code opent alleen de downloadpagina; hij voegt de telefoon niet toe.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Naam wijzigen</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Nieuwe code</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Je opslag weigert op dit moment verzoeken ({0}), waarschijnlijk omdat het er te veel waren: sommige diensten, zoals Jianguoyun, beperken het aantal per account. Probeer het over {1} min. opnieuw.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Je WebDAV- en S3-opslag, één keer opgeslagen voor alles wat ze gebruikt (Naar telefoon sturen, afbeeldingen uploaden). Wachtwoorden en geheime sleutels worden op deze pc bewaard, versleuteld voor je Windows-account. Een verbinding hier verwijderen wist niets op de opslag.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Nog geen cloudopslag toegevoegd.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Cloudopslag toevoegen…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Bewerken</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Naam (zoals hier getoond)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Aangemeld ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" verwijderen? Er wordt niets op de opslag gewist; versturen via deze opslag (Naar telefoon sturen, afbeeldingen uploaden) stopt tot je een andere kiest.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Terug naar Lezen op telefoon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Waar documenten heen gaan</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>De relay van Typeleaf (gratis, niets in te stellen)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Je cloudopslag</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Nog geen cloudopslag toegevoegd: voeg er een toe via Instellingen &gt; Cloudopslag.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Map voor de inbox van de telefoons</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Cloudopslag</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Op dit adres is geen map gevonden. Controleer het adres: eindigt het op de naam van de gedeelde map en "/" (bijvoorbeeld https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>De certificaatketen van de server is onvolledig: hij stuurt zijn certificaat zonder het tussencertificaat. Installeer de volledige keten op de server (bijvoorbeeld fullchain.pem) en probeer het opnieuw.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Het certificaat van de server is voor een andere naam. Een IP-adres past niet bij een certificaat voor een domeinnaam: gebruik de naam van het certificaat.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Groter tonen</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Klik ergens of druk op Esc om te sluiten</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Geen antwoord van {0} binnen {1} s. Controleer het adres en de poort; via een VPN kan de naam naar een andere server leiden; een poort die geen HTTPS (TLS) spreekt, antwoordt nooit.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Gestopt: niet getest.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: elke map direct onder /dav/ wordt een eigen synchronisatiemap. Zet deze in een bestaande synchronisatiemap, bijvoorbeeld 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Deze map staat niet op de opslag: {0}. Maak hem daar eerst aan, of kies ‘Map maken’ om hem nu te maken (bij Jianguoyun wordt een map direct onder /dav/ een nieuwe synchronisatiemap).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Map maken</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Er ging iets mis. De details staan in het logboek.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>De opslag had zelf een probleem. Probeer het over een tijdje opnieuw.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>De opslag antwoordde op een manier die deze app niet kan gebruiken. Controleer of het adres het WebDAV- of S3-adres is (geen webpagina) en probeer het opnieuw.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Verbonden. Bezig met opslaan…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>De verbinding werkt ({0} ms). Ze is nog niet opgeslagen: klik op Opslaan om ze te bewaren.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Het opslaan was niet binnen {0} seconden klaar, dus de verbinding is niet opgeslagen. Klik opnieuw op Opslaan.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Het wachtwoord kon niet op deze pc worden bewaard, dus de verbinding is niet opgeslagen. Klik opnieuw op Opslaan.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>De verbinding kon niet op deze pc worden geschreven en is niet opgeslagen. Klik opnieuw op Opslaan.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>‘{0}’ toegevoegd.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>‘{0}’ opgeslagen.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Voer het wachtwoord opnieuw in: het stond in Windows Referentiebeheer, dat niet reageert. Klik op Bewerken.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>De sleutels voor lezen op de telefoon staan nog in Windows Referentiebeheer, dat niet reageert. Probeer het later opnieuw of na het herstarten van de pc. Blijft het zo, klik dan op Opnieuw beginnen en voeg je telefoons opnieuw toe.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>De cloudopslag waarmee je verstuurt heeft het wachtwoord opnieuw nodig: klik in Instellingen &gt; Cloudopslag op Bewerken.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Laden…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Nog geen telefoon toegevoegd. Voeg er een toe, dan wordt dit document ernaartoe gestuurd.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>De cloudopslag waarmee werd verstuurd, {0}, is verwijderd. Klik op Wijzigen… om andere opslag of de relay te kiezen.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>verwijderde cloudopslag</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dit document is {0} MB met de afbeeldingen; de relay neemt tot {1} MB per document{2}. Gebruik minder of kleinere afbeeldingen, of splits het document.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>De relay neemt tot {0} documenten per dag: probeer het morgen opnieuw.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>De ruimte voor je telefoons op de relay is vol: nog {0} MB van {1} MB. Telefoons die documenten hebben gelezen, maken ruimte vrij zodra ze de ontvangst bevestigen; documenten verlopen na {2} dagen.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relay: tot {0} MB per document, {1} dagen bewaard.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relay: tot {0} MB per document, {1} dagen bewaard, tot {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} afbeeldingen zijn verkleind om binnen de limiet van de relay te passen.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefoon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, laatst gezien {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} heeft deze pc verwijderd (op de telefoon of door de gegevens te wissen). Hij ontvangt niets meer van deze pc.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} is verwijderd.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Naar gekozen telefoons sturen…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Naar telefoons sturen</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>‘{0}’ sturen naar:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Sturen</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Deze relay kan niet naar gekozen telefoons sturen: het document gaat naar alle telefoons.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Om alleen naar gekozen telefoons te sturen, werk je eerst Typeleaf Markdown bij naar 0.9.19 of later op: {0}. Tot dan gaat het document naar alle telefoons.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>De relay heeft de keuze van telefoons niet overgenomen, dus er is niets verstuurd (het zou naar elke telefoon zijn gegaan). ‘Naar telefoon sturen’ stuurt naar alle telefoons.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} zit niet meer in deze inbox, dus er is niets verstuurd.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Alleen naar: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Niet naar {0}: niet meer in deze inbox.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kleinere code (vereist Typeleaf Markdown 0.9.19 of later)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Het uploaden werd halverwege afgebroken (een trage of onstabiele verbinding). Probeer het opnieuw.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Het uploaden werd afgebroken na {0} van {1} (een trage of onstabiele verbinding). Probeer het opnieuw.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Naar telefoon sturen</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>{0} documenten naar telefoon sturen…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Controleren…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>wordt verstuurd zoals het nu in de editor staat (nog niet opgeslagen)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Het bestand bestaat niet meer.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Het bestand kan niet worden gelezen (mogelijk is het in gebruik door een ander programma).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Het bestand is te groot om te versturen ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Het document kan niet worden weergegeven.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Te groot voor één document.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Boven het aantal documenten dat de relay vandaag aanneemt. Probeer het morgen opnieuw.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Niet genoeg ruimte meer op de relay.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Te versturen: {0} van {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} boven de daglimiet ({1} documenten per dag)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} boven de resterende ruimte op de relay</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} boven de maximale grootte per document</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} niet te lezen of weer te geven</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Kan de relay niet vragen hoeveel er al is gebruikt.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Er zijn {0} documenten neergezet. Je kunt er maximaal {1} tegelijk versturen: zet ze in kleinere groepen neer. Er is niets verstuurd.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Niets te versturen: geen van deze bestanden is een Markdown- of tekstbestand.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Weggelaten bestanden (geen Markdown of tekst): {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Alleen de eerste {0} neergezette items zijn bekeken.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>{0} versturen</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Nog geen telefoon toegevoegd. Voeg er eerst een toe in ‘Lezen op telefoon…’.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Aan: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Versturen naar:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Bezig met verzenden: {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Wachten op de relay…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Stoppen…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Verzenden stoppen</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>niet verstuurd (gestopt)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>niet verstuurd</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>niet verstuurd (geen verbinding; controleer het netwerk en probeer het opnieuw)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>niet verstuurd (de relay is bezet; probeer het straks opnieuw)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Documenten naar de telefoon verstuurd: {0}. Trek op de telefoon naar beneden om ze te ontvangen.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>{0} van de {1} documenten naar de telefoon verstuurd.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Niet-verstuurde opnieuw proberen ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Nog niet naar de telefoon verstuurde documenten ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Doorgaan met verzenden</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Verzenden stoppen en sluiten</value>
   </data>
 </root>

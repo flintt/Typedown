@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Isara</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Bagong code</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Sa telepono, buksan ang reader at i-scan ang code na ito. Isang beses lang ito gagana, sa loob ng 10 minuto, at itatago pagkalipas ng isang minuto; huwag itong i-screenshot o ibahagi.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Nakatago ang code. Piliin ang Bagong code para magpakita ulit ng isa.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Wala pang telepono.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Hindi na valid ang pagkakarehistro ng PC na ito sa relay. Magsimula ulit sa Pagbasa sa telepono.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Sumagot ang relay: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Hindi maabot ang relay. Tingnan ang network at subukan ulit.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Hindi nakita sa loob ng {0} araw: baka na-reset o na-uninstall. Alisin ito kung hindi na ginagamit.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Wala pang app sa telepono? I-scan ang code na ito gamit ang iyong telepono, o buksan ang page sa ibaba, para makuha ang Typeleaf Markdown para sa Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Kasalukuyang mina-maintain ang relay. Pakisubukan ulit mamaya.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Ang relay ay pinapatakbo ng Typeleaf, isang bersyon ng app na ito na inilathala sa Microsoft Store; libre itong gamitin sa loob ng mga limitasyon sa ibaba.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Iniaalok ito bilang kaginhawahan lamang: maaaring hindi ito palaging available, at hindi garantisado ang pagiging maaasahan nito. Nakaplano ang paggamit ng sarili mong WebDAV storage sa halip nito.</value>
+    <value>Iniaalok ito bilang kaginhawahan lamang: maaaring hindi ito palaging available, at hindi garantisado ang pagiging maaasahan nito. Maaari mong gamitin ang sarili mong WebDAV o S3 storage sa halip nito.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Ipinadala sa relay ng Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Ipinadala sa iyong storage: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Baguhin…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Magpadala sa sarili mong WebDAV o S3 storage sa halip na sa relay ng Typeleaf. Ine-encrypt ang mga dokumento sa PC na ito at itinatago sa folder na pipiliin mo hanggang matanggap ng bawat telepono; doon ito binabasa ng mga telepono. Walang dumadaan sa mga server ng Typeleaf, at walang limitasyon maliban sa sa iyong storage.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, isang NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Tugma sa S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Endpoint</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Rehiyon (walang laman: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID ng access key</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Lihim na access key</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Mga address na path-style (MinIO; hindi para sa Aliyun OSS o Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Iba ang kredensyal na gagamitin ng mga telepono (inirerekomenda: mga kayang magbasa at magsulat lang sa folder na ito)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Username o ID ng access key ng mga telepono</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Password o lihim na key ng mga telepono</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Subukan ang koneksyon</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Sinusubukan…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Nakakonekta: maaaring sulatan, basahin at ilista ang folder ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>I-save at gamitin</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Kanselahin</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Ilagay ang address, ang username at ang password (at ang bucket para sa S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>May phone inbox na ng ibang PC o app ang folder na ito. Kapag pinili muli ang “I-save at gamitin”, aagawin ito: ang mga teleponong idinagdag doon ay hindi na makakatanggap mula sa PC na iyon at kailangang idagdag muli rito. Para mapanatili ang dalawa, pumili ng ibang folder para sa PC na ito.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Kailangang idagdag ulit ang mga teleponong naidagdag na pagkatapos ng pagbabagong ito. Piliin ulit ang I-save at gamitin para magpatuloy.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Hindi tinanggap ng storage ang username at password (o ang access key at lihim na key).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Hindi pinapayagan ng storage na gamitin ng mga kredensyal na ito ang folder o bucket na ito.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Hindi nakita sa storage ang bucket o folder.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Hindi maabot ang storage. Suriin ang address at ang network, at subukan ulit.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Hindi tinanggap ang certificate ng storage (expired, self-signed o para sa ibang pangalan).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Sa lokal na network lang pinapayagan ang karaniwang http. Gumamit ng https na address.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Hindi iyan web address (nagsisimula ito sa https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Nasa ibang rehiyon ang bucket: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Iba nang inbox ang nasa folder ng storage (nagsimula ulit mula sa ibang PC o app), kaya hindi na tumatanggap mula rito ang mga teleponong idinagdag dito.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Sa telepono, i-scan ang code na ito, at saka i-type ang passphrase. Nasa code ang mga kredensyal ng iyong storage at ang key ng inbox: itatago ito pagkalipas ng isang minuto; huwag itong i-screenshot o ibahagi.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Passphrase ng QR code (hindi bababa sa 6 na character; ita-type mo ito sa telepono)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Ipakita ang QR code</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Kailangan ng passphrase ng hindi bababa sa 6 na character.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Sa telepono, idagdag muna nang mano-mano ang iyong storage (parehong address, folder at mga kredensyal), pagkatapos ay piliin ang Ilagay ang pairing code at i-type ang code sa ibaba. Isang beses lang ito gagana, sa loob ng 10 minuto; panatilihing bukas ang window na ito hanggang maidagdag ang telepono.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, idinagdag {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Ang pag-alis ng telepono ay pagtigil lang sa paghihintay dito: nasa kanya pa rin ang mga kredensyal ng storage at ang key ng inbox na ito. Para tuluyan itong putulin, palitan ang password na ginagamit nito, pagkatapos ay Magsimula ulit at idagdag ulit ang ibang telepono.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Ang Magsimula ulit ay gagawa ng bagong inbox sa parehong folder, na may bagong key; pagkatapos ay kailangang idagdag ulit ang bawat telepono.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Gamitin ang sarili kong storage…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Magdagdag ng telepono</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Gamitin na lang ang QR code</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Nakatago ang QR code: isang minuto lang ito ipinapakita bawat beses.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Magpakita ng bagong QR code</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Nasa QR code ang mga credential ng iyong storage, kaya naka-lock ito ng passphrase: pumili ng isa rito, at i-type ito sa telepono pagkatapos mag-scan.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Wala pang app sa telepono? Kunin ang Typeleaf Markdown para sa Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Binubuksan lang ng maliit na code na ito ang download page; hindi nito idinadagdag ang telepono.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Palitan ang pangalan</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Kumuha ng bagong code</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Tumatanggi muna ang storage mo sa mga request ({0}), malamang dahil sobrang dami: may mga serbisyo, gaya ng Jianguoyun, na naglilimita sa dami ng request ng bawat account. Subukan ulit pagkalipas ng {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Ang iyong WebDAV at S3 storage, na-save nang isang beses para sa lahat ng gumagamit nito (Ipadala sa telepono, pag-upload ng imahe). Ang mga password at secret key ay itinatago sa PC na ito, naka-encrypt para sa iyong Windows account. Walang nabubura sa storage kapag inalis dito ang isang koneksyon.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Wala pang naidagdag na cloud storage.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Magdagdag ng cloud storage…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>I-edit</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Pangalan (gaya ng ipinapakita rito)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Naka-sign in ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Alisin ang “{0}”? Walang mabubura sa storage; titigil ang pagpapadala sa pamamagitan nito (Ipadala sa telepono, pag-upload ng imahe) hanggang pumili ng iba.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Bumalik sa Pagbasa sa telepono</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>I-save</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Saan napupunta ang mga dokumento</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Ang relay ng Typeleaf (libre, walang ise-set up)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Ang iyong cloud storage</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Wala pang naidagdag na cloud storage: magdagdag sa Settings &gt; Cloud storage.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Folder ng inbox ng mga telepono</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Cloud storage</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Walang nakitang folder sa address na ito. Suriin ang address: nagtatapos ba ito sa pangalan ng shared folder at “/” (halimbawa https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Kulang ang certificate chain ng server: ipinapadala nito ang certificate nito nang walang intermediate certificate. I-install ang buong chain sa server (halimbawa fullchain.pem), saka subukan ulit.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Para sa ibang pangalan ang certificate ng server. Hindi tugma ang IP address sa certificate na ibinigay para sa domain name: gamitin ang pangalang nasa certificate.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Ipakita nang mas malaki</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Mag-click kahit saan o pindutin ang Esc para isara</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Walang sagot mula sa {0} sa loob ng {1} s. Suriin ang address at port; sa VPN, maaaring humantong ang pangalan sa ibang server; hindi kailanman sasagot ang port na hindi nagsasalita ng HTTPS (TLS).</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Ihinto</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Inihinto: hindi nasubukan.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: bawat folder na direktang nasa ilalim ng /dav/ ay nagiging sariling sync folder. Ilagay ito sa loob ng isang umiiral na sync folder, halimbawa 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Wala ang folder na ito sa storage: {0}. Gawin muna ito roon, o piliin ang “Gumawa ng folder” para gawin ito ngayon (sa Jianguoyun, nagiging bagong sync folder ang folder na direktang nasa ilalim ng /dav/).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Gumawa ng folder</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>May nangyaring mali. Nasa log ang mga detalye.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Nagkaroon ng sariling problema ang storage. Subukang muli maya-maya.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Sumagot ang storage sa paraang hindi magagamit ng app na ito. Tiyaking ang address ay WebDAV o S3 address (hindi web page), at subukang muli.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Nakakonekta na. Sine-save…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Gumagana ang koneksyon ({0} ms). Hindi pa ito naka-save: i-click ang I-save para itago ito.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Hindi natapos ang pag-save sa loob ng {0} segundo, kaya hindi naka-save ang koneksyon. I-click ang I-save para subukan ulit.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Hindi maitago ang password sa PC na ito, kaya hindi naka-save ang koneksyon. I-click ang I-save para subukan ulit.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Hindi maisulat ang koneksyon sa PC na ito, kaya hindi ito naka-save. I-click ang I-save para subukan ulit.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Naidagdag ang “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Na-save ang “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Ilagay ulit ang password: nakatago ito sa Windows Credential Manager, na hindi sumasagot. I-click ang I-edit.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Nasa Windows Credential Manager pa ang mga key ng pagbasa sa phone, at hindi ito sumasagot. Subukan ulit mamaya o pagkatapos i-restart ang PC. Kung ganito pa rin, i-click ang Magsimula ulit at idagdag ulit ang iyong mga phone.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Kailangang ilagay ulit ang password ng cloud storage na ginagamit sa pagpapadala: sa Mga Setting &gt; Cloud storage, i-click ang I-edit.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Naglo-load…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Wala pang naidagdag na phone. Magdagdag ng isa, at ipapadala rito ang dokumentong ito.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Inalis na ang cloud storage na ginagamit sa pagpapadala, {0}. I-click ang Baguhin… para pumili ng ibang storage o ng relay.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>isang cloud storage na inalis na</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Ang dokumentong ito ay {0} MB kasama ang mga larawan nito; tumatanggap ang relay ng hanggang {1} MB bawat dokumento{2}. Gumamit ng mas kaunti o mas maliliit na larawan, o hatiin ang dokumento.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Tumatanggap ang relay ng hanggang {0} dokumento bawat araw: subukang muli bukas.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Puno na ang espasyo para sa iyong mga telepono sa relay: {0} MB ang natitira sa {1} MB. Nagbabakante ng espasyo ang mga teleponong nakabasa ng mga dokumento kapag kinumpirma nilang natanggap ang mga ito; nag-e-expire ang mga dokumento pagkalipas ng {2} araw.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relay: hanggang {0} MB bawat dokumento, itinatago nang {1} araw.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relay: hanggang {0} MB bawat dokumento, itinatago nang {1} araw, hanggang {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} larawan ang pinaliit para magkasya sa limitasyon ng relay.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telepono</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, huling nakita {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>Inalis ng {0} ang PC na ito (sa telepono, o sa pag-clear ng data nito). Hindi na ito tumatanggap mula sa PC na ito.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Naalis na ang {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Ipadala sa mga piniling telepono…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Ipadala sa mga telepono</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Ipadala ang “{0}” sa:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Ipadala</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Hindi makapagpadala ang relay na ito sa mga piniling telepono: mapupunta ang dokumento sa lahat.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Para magpadala lang sa mga piniling telepono, i-update muna ang Typeleaf Markdown sa 0.9.19 o mas bago sa: {0}. Hanggang doon, mapupunta ang dokumento sa lahat ng telepono.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Hindi tinanggap ng relay ang pagpili ng mga telepono, kaya walang naipadala (mapupunta sana ito sa bawat telepono). Ang “Ipadala sa telepono” ay nagpapadala sa lahat.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>Wala na ang {0} sa inbox na ito, kaya walang naipadala.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Sa mga ito lang: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Hindi sa {0}: wala na sa inbox na ito.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mas maliit na code (kailangan ang Typeleaf Markdown 0.9.19 o mas bago)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Naputol ang pag-upload sa kalagitnaan (mabagal o pabago-bagong koneksyon). Subukang muli.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Naputol ang pag-upload pagkatapos ng {0} sa {1} (mabagal o pabago-bagong koneksyon). Subukang muli.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Ipadala sa telepono</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Ipadala ang {0} dokumento sa telepono…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Sinusuri…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>ipapadala kung ano ito ngayon sa editor (hindi pa naka-save)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Wala na roon ang file.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Hindi mabasa ang file (maaaring ginagamit ito ng ibang program).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Masyadong malaki ang file para ipadala ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Hindi ma-render ang dokumento.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Masyadong malaki para sa isang dokumento.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Lampas na sa bilang ng dokumento ng relay para ngayong araw. Subukan ulit bukas.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Hindi sapat ang natitirang espasyo sa relay.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{0} sa {1} ang maipapadala</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} ang lampas sa limitasyon ngayong araw ({1} dokumento bawat araw)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} ang lampas sa natitirang espasyo sa relay</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} ang lampas sa limitasyon ng laki bawat dokumento</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} ang hindi mabasa o ma-render</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Hindi matanong sa relay kung gaano na karami ang nagamit.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0} dokumento ang na-drop. Hanggang {1} lang ang maipapadala nang sabay-sabay: i-drop ang mga ito nang paunti-unti. Walang naipadala.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Walang maipapadala: wala sa mga ito ang Markdown o text file.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>{0} pang file ang hindi Markdown o text at hindi isinama.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Ang unang {0} na na-drop na item lang ang tiningnan.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Ipadala ang {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Wala pang naidagdag na telepono. Magdagdag muna ng isa sa “Pagbasa sa telepono…”.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Para sa: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Ipadala sa:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Ipinapadala {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Hinihintay ang relay…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Itinitigil…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Itigil ang pagpapadala</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>hindi naipadala (itinigil)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>hindi naipadala</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>hindi naipadala (hindi makakonekta; tingnan ang network at subukan ulit)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>hindi naipadala (abala ang relay; subukan ulit maya-maya)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Naipadala sa telepono ang {0} dokumento. Hilahin pababa sa telepono para makuha ang mga ito.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Naipadala sa telepono ang {0} sa {1} dokumento.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Ipadala ulit ang {0} hindi naipadala</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>{0} dokumento ang hindi pa naipapadala sa telepono:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Ituloy ang pagpapadala</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Itigil ang pagpapadala at isara</value>
   </data>
 </root>

@@ -21,7 +21,15 @@
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="utilities:QuickOpenCandidate">
                     <StackPanel Padding="0,4" AutomationProperties.Name="{x:Bind Name}">
-                        <TextBlock Text="{x:Bind Name}" TextTrimming="CharacterEllipsis"/>
+                        <!-- A favourite's star: why it is listed ahead of a better match. -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <FontIcon FontSize="12" Glyph="&#xE734;" Opacity="0.8" Margin="0,0,6,0" Visibility="{x:Bind Favorite}" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{x:Bind Name}" TextTrimming="CharacterEllipsis"/>
+                        </Grid>
                         <TextBlock Text="{x:Bind Relative}" FontSize="12" Opacity="0.65" TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
                 </DataTemplate>

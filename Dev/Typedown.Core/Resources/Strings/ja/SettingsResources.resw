@@ -122,19 +122,19 @@
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
-    <value>Microsoftストアページ</value>
+    <value>Microsoft Store のページ</value>
     <comment>关于/应用商店页面</comment>
   </data>
   <data name="About.BasedOnOpenSourceSoftware" xml:space="preserve">
-    <value>オープンソースソフトウェアを基にした</value>
+    <value>オープンソース ソフトウェアに基づいています</value>
     <comment>关于/基于开源软件</comment>
   </data>
   <data name="About.Introduction" xml:space="preserve">
-    <value>WYSIWYG Markdownエディター</value>
+    <value>WYSIWYG Markdown エディター</value>
     <comment>关于/一款所见即所得 Markdown 编辑器</comment>
   </data>
   <data name="About.SendFeedback" xml:space="preserve">
-    <value>フィードバックを送信する</value>
+    <value>フィードバックの送信</value>
     <comment>关于/发送反馈</comment>
   </data>
   <data name="About.Title" xml:space="preserve">
@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>マッチするMarkdownタグを自動補完する</value>
+    <value>対応する Markdown 記号を自動補完する</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>Markdownタグを自動補完する</value>
+    <value>Markdown 記号を自動補完する</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -166,19 +166,19 @@
     <comment>编辑器/自动补全引号</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Description" xml:space="preserve">
-    <value>デフォルトのコピー/カットコンテンツを選択する</value>
+    <value>コピー/切り取りの既定の内容を選択します</value>
     <comment>编辑器/选择默认的复制/剪切内容</comment>
   </data>
   <data name="Editor.DefaultCopyCutFormat.Title" xml:space="preserve">
-    <value>デフォルトのコピー/カットコンテンツ</value>
+    <value>既定のコピー/切り取り内容</value>
     <comment>编辑器/默认复制/剪切内容</comment>
   </data>
   <data name="Editor.EditorAreaWidth.Description" xml:space="preserve">
-    <value>エディタコンテンツの最大幅</value>
+    <value>エディターの内容の最大幅</value>
     <comment>编辑器/编辑器内容最大宽度</comment>
   </data>
   <data name="Editor.EditorAreaWidth.Title" xml:space="preserve">
-    <value>コンテンツ幅</value>
+    <value>内容の幅</value>
     <comment>编辑器/内容宽度</comment>
   </data>
   <data name="Editor.Extension" xml:space="preserve">
@@ -186,7 +186,7 @@
     <comment>编辑器/扩展</comment>
   </data>
   <data name="Editor.FontSize.Description" xml:space="preserve">
-    <value>エディタのデフォルトフォントサイズ</value>
+    <value>エディターの既定のフォントサイズ</value>
     <comment>编辑器/编辑器默认字号</comment>
   </data>
   <data name="Editor.FontSize.Title" xml:space="preserve">
@@ -194,7 +194,7 @@
     <comment>编辑器/字体大小</comment>
   </data>
   <data name="Editor.FontFamily.Description" xml:space="preserve">
-    <value>エディタで使用するフォント</value>
+    <value>エディターの内容に使用するフォント。空欄にすると既定のフォントを使用します。</value>
     <comment>编辑器/编辑器使用的字体</comment>
   </data>
   <data name="Editor.FontFamily.Title" xml:space="preserve">
@@ -202,7 +202,7 @@
     <comment>编辑器/字体</comment>
   </data>
   <data name="Editor.LineHeight.Description" xml:space="preserve">
-    <value>エディタ行の高さの倍数</value>
+    <value>エディターの行の高さ（倍数）</value>
     <comment>编辑器/编辑器行高倍数</comment>
   </data>
   <data name="Editor.LineHeight.Title" xml:space="preserve">
@@ -210,11 +210,11 @@
     <comment>编辑器/行高</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Description" xml:space="preserve">
-    <value>構文エラーを検索して強調表示する</value>
+    <value>スペルミスを見つけて強調表示する</value>
     <comment>编辑器/查找并高亮语法错误</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Auto" xml:space="preserve">
-    <value>自動言語検出</value>
+    <value>言語を自動検出</value>
     <comment>编辑器/自动检测语言</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Title" xml:space="preserve">
@@ -230,15 +230,15 @@
     <comment>编辑器/样式</comment>
   </data>
   <data name="Editor.TabSize.Description" xml:space="preserve">
-    <value>引用とリストのデフォルトインデントスペースを調整する</value>
+    <value>引用とリストの既定のインデント幅を調整します</value>
     <comment>编辑器/调整引用和列表的默认缩进空格</comment>
   </data>
   <data name="Editor.TabSize.Title" xml:space="preserve">
-    <value>デフォルトインデント</value>
+    <value>既定のインデント</value>
     <comment>编辑器/默认缩进</comment>
   </data>
   <data name="Editor.Title" xml:space="preserve">
-    <value>エディタ</value>
+    <value>エディター</value>
     <comment>编辑器/编辑器</comment>
   </data>
   <data name="Export.AddConfig.Description" xml:space="preserve">
@@ -246,7 +246,7 @@
     <comment>导出/自定义导出格式、样式</comment>
   </data>
   <data name="Export.AddConfig.Title" xml:space="preserve">
-    <value>エクスポート設定を追加する</value>
+    <value>エクスポート設定を追加</value>
     <comment>导出/添加导出配置</comment>
   </data>
   <data name="Export.Configs" xml:space="preserve">
@@ -254,11 +254,11 @@
     <comment>导出/导出配置</comment>
   </data>
   <data name="Export.ExportFileType" xml:space="preserve">
-    <value>エクスポートファイルタイプ</value>
+    <value>エクスポートするファイルの種類</value>
     <comment>导出文件类型</comment>
   </data>
   <data name="Export.OpenFolderAfterExport.Title" xml:space="preserve">
-    <value>エクスポート後にフォルダを開く</value>
+    <value>エクスポート後にフォルダーを開く</value>
     <comment>导出/导出完成后打开所在文件夹</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Landscape" xml:space="preserve">
@@ -302,7 +302,7 @@
     <comment>导出/上</comment>
   </data>
   <data name="Export.PDFConfigModel.Orientation.Text" xml:space="preserve">
-    <value>方向</value>
+    <value>向き</value>
     <comment>导出/方向</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Height" xml:space="preserve">
@@ -322,7 +322,7 @@
     <comment>导出/导出</comment>
   </data>
   <data name="Export.Type" xml:space="preserve">
-    <value>エクスポートフォーマット</value>
+    <value>エクスポート形式</value>
     <comment>导出/导出格式</comment>
   </data>
   <data name="Export.Types.HTML" xml:space="preserve">
@@ -362,7 +362,7 @@
     <comment>通用/关闭窗口后是否保留进程加速下次启动</comment>
   </data>
   <data name="General.KeepRun.Title" xml:space="preserve">
-    <value>起動し続ける</value>
+    <value>実行を続ける</value>
     <comment>通用/保持运行</comment>
   </data>
   <data name="General.GlobalNewFromClipboard.Description" xml:space="preserve">
@@ -398,7 +398,7 @@
     <comment>通用/语言</comment>
   </data>
   <data name="General.RestoreDefault.Description" xml:space="preserve">
-    <value>アプリケーションのデフォルト設定を復元する</value>
+    <value>アプリケーションの設定を既定に戻します</value>
     <comment>通用/还原应用默认设置</comment>
   </data>
   <data name="General.RestoreDefault.Title" xml:space="preserve">
@@ -418,7 +418,7 @@
     <comment>通用/当应用启动时进行的操作</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.NewFile" xml:space="preserve">
-    <value>新規ファイル</value>
+    <value>新しいファイルを開く</value>
     <comment>通用/新建文件</comment>
   </data>
   <data name="General.StartupAction.FileStartupAction.OpenLast" xml:space="preserve">
@@ -426,15 +426,15 @@
     <comment>通用/打开上次使用的文件</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenFolder" xml:space="preserve">
-    <value>指定されたフォルダを開く</value>
+    <value>指定したフォルダーを開く</value>
     <comment>通用/打开指定文件夹</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenLast" xml:space="preserve">
-    <value>最後に使用したフォルダを開く</value>
+    <value>最後に使用したフォルダーを開く</value>
     <comment>通用/打开上次使用的文件夹</comment>
   </data>
   <data name="General.StartupAction.Title" xml:space="preserve">
-    <value>スタートアップ</value>
+    <value>起動時</value>
     <comment>通用/启动操作</comment>
   </data>
   <data name="General.Title" xml:space="preserve">
@@ -462,7 +462,7 @@
     <comment>图片/上传配置</comment>
   </data>
   <data name="ImageUpload.DeleteConfig" xml:space="preserve">
-    <value>設定を削除する</value>
+    <value>設定を削除</value>
     <comment>删除此配置</comment>
   </data>
   <data name="ImageUpload.ImportFromFile" xml:space="preserve">
@@ -494,7 +494,7 @@
     <comment>图片/SCP</comment>
   </data>
   <data name="ImageUpload.PickerFile" xml:space="preserve">
-    <value>ピッカーファイル</value>
+    <value>ファイルを選択</value>
     <comment>选择文件</comment>
   </data>
   <data name="ImageUpload.SaveToFile" xml:space="preserve">
@@ -502,11 +502,11 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>アップロードをテストする</value>
+    <value>アップロードのテスト</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
-    <value>画像をアップロードする</value>
+    <value>画像のアップロード</value>
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
@@ -522,7 +522,7 @@
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
-    <value>より高速なレスポンスのために閉じる</value>
+    <value>オフにすると応答が速くなります</value>
     <comment>视图/关闭可获得更快的响应速度</comment>
   </data>
   <data name="View.AnimationEnable.Title" xml:space="preserve">
@@ -538,15 +538,15 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>Dark</value>
+    <value>ダーク</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
-    <value>アプリのテーマとして表示するものを選択します</value>
+    <value>表示するアプリのテーマを選択します</value>
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Light</value>
+    <value>ライト</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -574,19 +574,19 @@
     <comment>图片/插入时自动转义图片URL</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Description" xml:space="preserve">
-    <value>保存されていないファイルまたはクリップボードの画像にデフォルトの画像ルートディレクトリを使用する</value>
+    <value>未保存のファイルやクリップボードの画像に使用する既定の画像ルートディレクトリ</value>
     <comment>图片/未保存文件或剪贴板图片默认使用的图片根目录</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Title" xml:space="preserve">
-    <value>デフォルトの画像ルートディレクトリ</value>
+    <value>既定の画像ルートディレクトリ</value>
     <comment>图片/默认图片根目录</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.CopyPath.Title" xml:space="preserve">
-    <value>クリップボードの画像をコピーする</value>
+    <value>クリップボードの画像のコピー先</value>
     <comment>图片/复制剪贴板图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Description" xml:space="preserve">
-    <value>クリップボードの画像ファイルやWeb画像は含まれません</value>
+    <value>クリップボードの画像ファイルや Web 画像は含みません</value>
     <comment>图片/不包括剪贴板图片文件</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Title" xml:space="preserve">
@@ -598,7 +598,7 @@
     <comment>图片/当插入图片时执行的操作</comment>
   </data>
   <data name="View.Image.InsertAction.Local.CopyPath.Title" xml:space="preserve">
-    <value>ローカルの画像をコピーする</value>
+    <value>ローカルの画像のコピー先</value>
     <comment>图片/复制本地图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Local.Title" xml:space="preserve">
@@ -610,11 +610,11 @@
     <comment>图片/图片插入操作</comment>
   </data>
   <data name="View.Image.InsertAction.Web.CopyPath.Title" xml:space="preserve">
-    <value>ネットワーク画像をコピーする</value>
+    <value>Web 画像のコピー先</value>
     <comment>图片/复制网络图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Web.Title" xml:space="preserve">
-    <value>ネットワーク画像</value>
+    <value>Web 画像</value>
     <comment>图片/网络图片</comment>
   </data>
   <data name="View.Image.PreferRelativeImagePaths.Description" xml:space="preserve">
@@ -646,7 +646,7 @@
     <comment>视图/选择是否显示侧栏</comment>
   </data>
   <data name="View.SidePaneOpen.Title" xml:space="preserve">
-    <value>表示される側面バー</value>
+    <value>サイドバーを表示</value>
     <comment>视图/显示侧栏</comment>
   </data>
   <data name="View.StatusBarOpen.Description" xml:space="preserve">
@@ -662,15 +662,15 @@
     <comment>视图/外观</comment>
   </data>
   <data name="View.Topmost.Description" xml:space="preserve">
-    <value>ウィンドウを常に最前面に表示する</value>
+    <value>ウィンドウを常に手前に表示する</value>
     <comment>视图/使窗口始终在顶部</comment>
   </data>
   <data name="View.Topmost.Title" xml:space="preserve">
-    <value>最上位</value>
+    <value>常に手前に表示</value>
     <comment>视图/置于顶层</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Description" xml:space="preserve">
-    <value>サイドペインとタブバーにマイカ効果を表示し、編集エリアはテーマの単色のままにします</value>
+    <value>サイドバーとタブバーにマイカ効果を表示し、編集エリアはテーマの単色のままにします</value>
     <comment>视图/开启后编辑区域具有云母背景效果</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Title" xml:space="preserve">
@@ -678,7 +678,7 @@
     <comment>视图/编辑区域使用云母材质</comment>
   </data>
   <data name="View.UseMicaMaterial.Description" xml:space="preserve">
-    <value>ウィンドウの背景にマイカ効果を有効にする</value>
+    <value>ウィンドウの背景をマイカにします（Windows 11 が必要）</value>
     <comment>视图/开启后窗口背景具有云母背景效果</comment>
   </data>
   <data name="View.UseMicaMaterial.Title" xml:space="preserve">
@@ -738,7 +738,7 @@
     <value>4 スペースのインデント（Markdown 標準）</value>
   </data>
   <data name="Editor.PreferLooseListItem.Title" xml:space="preserve">
-    <value>ルーズなリスト項目</value>
+    <value>リスト項目を空行で区切る</value>
   </data>
   <data name="Editor.PreferLooseListItem.Description" xml:space="preserve">
     <value>ソース内で新しいリスト項目の間に空行を入れます</value>
@@ -759,10 +759,10 @@
     <value>ブラック（OLED）</value>
   </data>
   <data name="View.SidePaneDefaultPage.Title" xml:space="preserve">
-    <value>サイドパネルの既定ページ</value>
+    <value>サイドバーの既定のページ</value>
   </data>
   <data name="View.SidePaneDefaultPage.Description" xml:space="preserve">
-    <value>起動時にサイドパネルが表示するページ</value>
+    <value>起動時にサイドバーに表示するページ</value>
   </data>
   <data name="View.Image.CopyPath.Placeholder" xml:space="preserve">
     <value>例: ./${filename}.assets — 変数: ${filename} ${filedir} ${year} ${month} ${day}</value>
@@ -777,7 +777,7 @@
     <value>カスタム CSS</value>
   </data>
   <data name="View.CustomCss.Description" xml:space="preserve">
-    <value>エディターと書き出した HTML/PDF に適用する追加スタイル</value>
+    <value>エディターとエクスポートした HTML/PDF に適用する追加スタイル</value>
   </data>
   <data name="View.CustomCss.Placeholder" xml:space="preserve">
     <value>例: .markdown-body h1 { color: #c00; } または :root { --editorBgColor: #111; }</value>
@@ -875,7 +875,7 @@
     <value>動作が「画像をアップロード」の挿入画像と、ファイル &gt; ローカル画像をアップロード で使われるアップロード設定</value>
   </data>
   <data name="ImageUpload.S3.KeyPrefix" xml:space="preserve">
-    <value>Bucket 内のフォルダー</value>
+    <value>バケット内のフォルダー</value>
   </data>
   <data name="ImageUpload.S3.PublicUrl" xml:space="preserve">
     <value>公開 URL</value>
@@ -902,7 +902,7 @@
     <value>Vim キー</value>
   </data>
   <data name="Editor.VimMode.Description" xml:space="preserve">
-    <value>ソースモードで Vim を使用 (:w で保存、:q でタブを閉じる)。読み取りモードでは j/k、gg/G、]]、/ で移動。ビジュアルエディターでは使えません。</value>
+    <value>ソースモードで Vim を使用 (:w で保存、:q でタブを閉じる)。閲覧モードでは j/k、gg/G、]]、/ で移動。ビジュアルエディターでは使えません。</value>
   </data>
   <data name="About.OpenLogFolder" xml:space="preserve">
     <value>ログ フォルダーを開く</value>
@@ -951,7 +951,7 @@
     <value>最近開いたファイルを記録する</value>
   </data>
   <data name="General.RecordRecent.Description" xml:space="preserve">
-    <value>開いたファイルとフォルダーが「ファイル &gt; 最近開いたもの」とホームに表示されます。オフにすると新しい項目は追加されません。</value>
+    <value>開いたファイルとフォルダーが「ファイル &gt; 最近使った項目」とホームに表示されます。オフにすると新しい項目は追加されません。</value>
   </data>
   <data name="General.ClearRecent.Title" xml:space="preserve">
     <value>最近の履歴をクリア</value>
@@ -972,7 +972,7 @@
     <value>新しいタブにもホームを表示</value>
   </data>
   <data name="General.HomeOnNewTab.Description" xml:space="preserve">
-    <value>新しいタブ（ファイル &gt; 新規、+ ボタン）で空のドキュメントの代わりにホームを表示します</value>
+    <value>新しいタブ（ファイル &gt; 新規、+ ボタン）で空の文書の代わりにホームを表示します</value>
   </data>
   <data name="Editor.ShowBlankLines.Title" xml:space="preserve">
     <value>余分な空行を表示する</value>
@@ -981,10 +981,10 @@
     <value>段落間の空行が、編集時と同じように閲覧モードや HTML・PDF へのエクスポートでも余白として表示されます。ファイルの内容は変わりません</value>
   </data>
   <data name="Editor.ProgressiveRendering.Title" xml:space="preserve">
-    <value>長いドキュメントを段階的に描画する</value>
+    <value>長い文書を段階的に描画する</value>
   </data>
   <data name="Editor.ProgressiveRendering.Description" xml:space="preserve">
-    <value>長いドキュメントは前回の位置で開き、残りはバックグラウンドで描画されます。長いドキュメントを開くときに表示がおかしい場合はオフにしてください。その場合は全体を一度に描画します</value>
+    <value>長い文書は前回の位置で開き、残りはバックグラウンドで描画されます。長い文書を開くときに表示がおかしい場合はオフにしてください。その場合は全体を一度に描画します</value>
   </data>
   <data name="View.SidePaneOnRight.Title" xml:space="preserve">
     <value>サイドバーを右側に表示</value>
@@ -1005,10 +1005,10 @@
     <value>Markdown 記号 (**、#、リンクのアドレス) をカーソルのある場所だけでなく、すべての段落で表示します</value>
   </data>
   <data name="Editor.PredictHeights.Title" xml:space="preserve">
-    <value>長いドキュメントのレイアウトを予測する（試験的）</value>
+    <value>長い文書のレイアウトを予測する（試験的）</value>
   </data>
   <data name="Editor.PredictHeights.Description" xml:space="preserve">
-    <value>長いドキュメントを段階的に描画する間、まだ表示されていない部分の高さを推定ではなくテキストから計算するため、スクロールバーやアウトラインからのジャンプがより正確になります。試験的な機能です</value>
+    <value>長い文書を段階的に描画する間、まだ表示されていない部分の高さを推定ではなくテキストから計算するため、スクロールバーやアウトラインからのジャンプがより正確になります。試験的な機能です</value>
   </data>
   <data name="General.TabWheelWraps.Title" xml:space="preserve">
     <value>マウスホイールでタブを循環する</value>
@@ -1096,7 +1096,7 @@
     <value>ファイルとアウトラインを同時に表示</value>
   </data>
   <data name="View.SidePaneStacked.Description" xml:space="preserve">
-    <value>サイドペインの上にファイル、下にアウトラインを表示し、それぞれ見出し行まで折りたためます（2 つのタブの代わり）。</value>
+    <value>サイドバーの上にファイル、下にアウトラインを表示し、それぞれ見出し行まで折りたためます（2 つのタブの代わり）。</value>
   </data>
   <data name="Editor.TableColumnWidths.Title" xml:space="preserve">
     <value>表の列幅</value>
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>中継サーバーを使って、文書をスマートフォンで読めます（ファイル &gt; エクスポート &gt; スマートフォンに送る、タブとファイルのメニュー、ステータスバー）。オフにすると、これらはすべて非表示になり、中継サーバーには何も送信されません。</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>クラウド ストレージ</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>このアップロード独自の設定 (下)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>保存された WebDAV ストレージはまだありません。「クラウド ストレージを追加…」で追加してください。</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>このアップロードが使うクラウド ストレージはもう保存されていません。設定で別のものを選んでください。</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>画像のアップロードに戻る</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>「{0}」へのアップロードに失敗しました: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>画像のフォルダー</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>必須: エディターや読者は WebDAV のパスワードなしで画像を開くため、WebDAV のアドレスへのリンクでは画像が表示されません。同じファイルをサインインせずに読めるアドレス (Web サーバーや公開共有) を入力してください。リンクはこのアドレスにフォルダーとファイル名を付けたものです。</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>WebDAV へのアップロードには、保存された WebDAV ストレージと公開 URL が必要です。</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket を入力してください（画像を入れるバケット）。</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

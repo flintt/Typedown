@@ -125,16 +125,146 @@ internal static partial class Program
             SetForegroundWindow(otherWindow);
             await Eventually(() => Task.FromResult(GetForegroundWindow() == otherWindow), 5000, 100);
             Check(GetForegroundWindow() == otherWindow, "the other program is in front, the scratchpad pinned over it");
+            // At once (the x clicked within a second of going to Notepad - runs 816 and 817 took that as reached from the
+            // app), then again after a pause: the same at any speed.
+            foreach (var pause in new[] { 0, 1500 })
+            {
+                if (pause > 0)
+                {
+                    await ShowPad();
+                    SetForegroundWindow(otherWindow);
+                    await Eventually(() => Task.FromResult(GetForegroundWindow() == otherWindow), 5000, 100);
+                    await Task.Delay(pause);
+                }
+                await ClickX();
+                var front = GetForegroundWindow();
+                notes.Add($"after the x ({pause} ms after going to Notepad): in front {(front == otherWindow ? "Notepad" : front == window ? "the app" : front.ToString())}");
+                notes.Add("shot, after the x over Notepad: " + Screenshot($"SK02-1-over-notepad-{pause}"));
+                Check(front != window, $"closed over another program ({pause} ms after going to it), the app is not brought forward");
+                Check(front == otherWindow, "the other program keeps the keyboard");
+            }
+
+            // Notepad, then the app, then the pad clicked: reached from the app again - its x gives the app the keyboard.
+            await ShowPad();
+            SetForegroundWindow(otherWindow);
+            await Eventually(() => Task.FromResult(GetForegroundWindow() == otherWindow), 5000, 100);
+            await Front();
             await ClickX();
-            var front = GetForegroundWindow();
-            notes.Add($"after the x: in front {(front == otherWindow ? "Notepad" : front == window ? "the app" : front.ToString())}");
-            notes.Add("shot, after the x over Notepad: " + Screenshot("SK02-1-over-notepad"));
-            Check(front != window, "closed over another program, the app is not brought forward");
-            Check(front == otherWindow, "the other program keeps the keyboard");
+            Check(GetForegroundWindow() == window, "Notepad, then the app, then the x: the app has the keyboard");
         }
         finally
         {
-            try { other?.Kill(); } catch { }
+            // Notepad closed and the app given the keyboard back: the case after (HD01 in runs 816 and 817) opened the
+            // View menu with nothing of the app's in front, and it never opened.
+            try { other?.Kill(); other?.WaitForExit(3000); } catch { }
+            try { if ((bool?)(await State())["shown"] == true) Chord("Esc"); } catch { }
+            try { await Front(); } catch { }
+            try { await c.Call("test.settings.set", new { windowId, name = "ScratchpadEnabled", value = false }); } catch { }
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
+
+    /// <summary>
+    /// SK03 (the user, 2026-12-03): Put in Scratchpad leaves the done items of the selection out - ticked tasks, items and
+    /// paragraphs struck through whole, as View > Hide Done Items has them; a done item's items go with it. Copy keeps
+    /// them. A selection of done items only puts nothing in (the scratchpad is still shown); a selection within one done
+    /// item's text is put in as it is.
+    /// </summary>
+    private static async Task SK03(List<string> notes)
+    {
+        const string original = "# SK03\n\n- keep one\n- [ ] open task\n- [x] ticked task\n- ~~struck item~~\n  - child of struck\n- parent stays\n  - [x] done child\n  - open child\n- last kept\n\n~~struck paragraph~~\n\nSome ~~partly~~ struck.\n\nend line\n";
+        using var c = await Session("e2e SK03");
+        var id = await Open(c, Fixture("sp03.md", original));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<JObject> State() => (JObject)await c.Call("test.scratchpad.state", new { windowId });
+        // From the start of the line with `from` to the end of the one with `to`, as a person selects: a click, Home,
+        // Shift+Down till the line, Shift+End.
+        async Task Select(string from, string to)
+        {
+            await ClickEditorText(c, windowId, window, from);
+            Chord("Home");
+            var literal = Newtonsoft.Json.JsonConvert.ToString(to);
+            for (var i = 0; i < 20; i++)
+            {
+                var there = (bool?)(await c.Call("test.editor.eval", new { windowId, script = "(() => { const n = getSelection().focusNode; const e = n && (n.nodeType === 1 ? n : n.parentElement); const line = e && e.closest('.ag-paragraph-content'); return !!line && line.textContent.includes(" + literal + ") })()" }))["result"];
+                if (there == true) break;
+                Chord("Shift+Down");
+                await Task.Delay(120);
+            }
+            Chord("Shift+End");
+            await Task.Delay(400);
+        }
+        async Task<string> PutIn()
+        {
+            await c.Call("test.scratchpad.set", new { windowId, text = "" });
+            await Task.Delay(200);
+            Chord("Ctrl+Alt+J");
+            await Eventually(async () => (bool?)(await State())["shown"] == true, 5000, 100);
+            await Task.Delay(600);
+            return ((string?)(await State())["text"] ?? "").Replace("\r\n", "\n");
+        }
+        async Task Back()
+        {
+            Chord("Esc");
+            await Eventually(async () => (bool?)(await State())["shown"] == false, 4000, 100);
+            await Activate(window);
+            await Task.Delay(300);
+        }
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "visual", bounds = new { x = 40, y = 40, width = 1100, height = 860 } });
+            await c.Call("test.settings.set", new { windowId, name = "ScratchpadEnabled", value = true });
+            await Eventually(async () => await PageShows(c, windowId, "end line"), 15000, 200);
+
+            // Copy keeps the done items.
+            // To the end with Ctrl+Shift+End (Shift+Down from the list's first item did not go on in the browser check,
+            // scratchpad-done-check.js).
+            await ClickEditorText(c, windowId, window, "keep one");
+            Chord("Home");
+            Chord("Ctrl+Shift+End");
+            await Task.Delay(400);
+            SetClipboardText("before the copy");
+            Chord("Ctrl+C");
+            await Eventually(() => Task.FromResult(ClipboardText() != "before the copy"), 3000, 100);
+            var copied = ClipboardText() ?? "";
+            notes.Add("copied: " + copied.Replace("\n", "\\n"));
+            foreach (var kept in new[] { "keep one", "ticked task", "struck item", "child of struck", "done child", "struck paragraph", "end line" })
+                Check(copied.Contains(kept), $"Ctrl+C copies '{kept}' (done items included, as before)");
+
+            // Put in: the same selection, the done items left out.
+            var put = await PutIn();
+            notes.Add("put in: " + put.Replace("\n", "\\n"));
+            notes.Add("shot, the scratchpad: " + Screenshot("SK03-1-put-in"));
+            foreach (var kept in new[] { "keep one", "open task", "parent stays", "open child", "last kept", "Some", "partly", "end line" })
+                Check(put.Contains(kept), $"put in: '{kept}' is there");
+            foreach (var left in new[] { "ticked task", "struck item", "child of struck", "done child", "struck paragraph" })
+                Check(!put.Contains(left), $"put in: '{left}' (done, or in a done item) is left out");
+            Check(put.IndexOf("parent stays") < put.IndexOf("open child") && put.IndexOf("open child") < put.IndexOf("last kept"), "in the order of the page");
+            Check((string)(await Get(c, id))["text"]! == original, "the document is unchanged");
+            await Back();
+
+            // Done items only: nothing put in, the scratchpad still shown.
+            await Select("ticked task", "child of struck");
+            put = await PutIn();
+            notes.Add("done items only, put in: '" + put + "'");
+            Check(put == "", "a selection of done items only puts nothing in: '" + put + "'");
+            Check((bool?)(await State())["shown"] == true, "and the scratchpad is shown");
+            await Back();
+
+            // Within one done item's text: put in as it is (the reader chose those words).
+            await ClickEditorText(c, windowId, window, "ticked task");
+            Chord("Home");
+            Chord("Shift+End");
+            await Task.Delay(400);
+            put = await PutIn();
+            notes.Add("within a done item, put in: '" + put + "'");
+            Check(put.Contains("ticked task"), "a selection within one done item's text is put in: '" + put + "'");
+            await Back();
+        }
+        finally
+        {
+            try { await c.Call("test.scratchpad.set", new { windowId, text = "" }); } catch { }
             try { await c.Call("test.settings.set", new { windowId, name = "ScratchpadEnabled", value = false }); } catch { }
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }

@@ -194,7 +194,7 @@
     <comment>编辑器/字体大小</comment>
   </data>
   <data name="Editor.FontFamily.Description" xml:space="preserve">
-    <value>Шрифт, используемый в редакторе</value>
+    <value>Шрифт текста в редакторе. Оставьте пустым, чтобы использовать шрифт по умолчанию.</value>
     <comment>编辑器/编辑器使用的字体</comment>
   </data>
   <data name="Editor.FontFamily.Title" xml:space="preserve">
@@ -202,11 +202,11 @@
     <comment>编辑器/字体</comment>
   </data>
   <data name="Editor.LineHeight.Description" xml:space="preserve">
-    <value>Множитель высоты строки редактора</value>
+    <value>Множитель междустрочного интервала в редакторе</value>
     <comment>编辑器/编辑器行高倍数</comment>
   </data>
   <data name="Editor.LineHeight.Title" xml:space="preserve">
-    <value>Высота строки</value>
+    <value>Междустрочный интервал</value>
     <comment>编辑器/行高</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Description" xml:space="preserve">
@@ -246,11 +246,11 @@
     <comment>导出/自定义导出格式、样式</comment>
   </data>
   <data name="Export.AddConfig.Title" xml:space="preserve">
-    <value>Добавить настройки экспорта</value>
+    <value>Добавить конфигурацию экспорта</value>
     <comment>导出/添加导出配置</comment>
   </data>
   <data name="Export.Configs" xml:space="preserve">
-    <value>Экспорт конфигураций</value>
+    <value>Конфигурации экспорта</value>
     <comment>导出/导出配置</comment>
   </data>
   <data name="Export.ExportFileType" xml:space="preserve">
@@ -398,7 +398,7 @@
     <comment>通用/语言</comment>
   </data>
   <data name="General.RestoreDefault.Description" xml:space="preserve">
-    <value>Восстановить настройки приложения по умолчанию</value>
+    <value>Восстановить параметры приложения по умолчанию</value>
     <comment>通用/还原应用默认设置</comment>
   </data>
   <data name="General.RestoreDefault.Title" xml:space="preserve">
@@ -406,11 +406,11 @@
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
-    <value>Пользовательские ярлыки</value>
+    <value>Пользовательские сочетания клавиш</value>
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Ярлыки</value>
+    <value>Сочетания клавиш</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -454,15 +454,15 @@
     <comment>图片/图片</comment>
   </data>
   <data name="ImageUpload.AddConfig.Title" xml:space="preserve">
-    <value>Добавить настройку загрузки</value>
+    <value>Добавить конфигурацию загрузки</value>
     <comment>图片/添加上传配置</comment>
   </data>
   <data name="ImageUpload.Configs" xml:space="preserve">
-    <value>Загрузка конфигураций</value>
+    <value>Конфигурации загрузки</value>
     <comment>图片/上传配置</comment>
   </data>
   <data name="ImageUpload.DeleteConfig" xml:space="preserve">
-    <value>Удалить настройку</value>
+    <value>Удалить конфигурацию</value>
     <comment>删除此配置</comment>
   </data>
   <data name="ImageUpload.ImportFromFile" xml:space="preserve">
@@ -470,7 +470,7 @@
     <comment>从文件导入</comment>
   </data>
   <data name="ImageUpload.Method" xml:space="preserve">
-    <value>Метод загрузки</value>
+    <value>Способ загрузки</value>
     <comment>图片/上传方式</comment>
   </data>
   <data name="ImageUpload.Methods.FTP" xml:space="preserve">
@@ -506,7 +506,7 @@
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
-    <value>Загрузить изображения</value>
+    <value>Загрузка изображений</value>
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
@@ -514,15 +514,15 @@
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>Ярлыки</value>
+    <value>Сочетания клавиш</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Настройки загрузки</value>
+    <value>Параметры загрузки</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
-    <value>Закрыть для более быстрого ответа</value>
+    <value>Отключите для более быстрого отклика</value>
     <comment>视图/关闭可获得更快的响应速度</comment>
   </data>
   <data name="View.AnimationEnable.Title" xml:space="preserve">
@@ -530,7 +530,7 @@
     <comment>视图/窗口动画</comment>
   </data>
   <data name="View.AppCompactMode.Description" xml:space="preserve">
-    <value>Полоса меню и заголовок на одной строке</value>
+    <value>Строка меню и заголовок окна в одной строке</value>
     <comment>视图/菜单栏与标题在同一行显示</comment>
   </data>
   <data name="View.AppCompactMode.Title" xml:space="preserve">
@@ -538,15 +538,15 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>Темный</value>
+    <value>Тёмная</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
-    <value>Выберите тему приложения, которую хотите отобразить</value>
+    <value>Выберите тему приложения</value>
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Светлый</value>
+    <value>Светлая</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -554,7 +554,7 @@
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
-    <value>Перед относительным путем добавьте "./"</value>
+    <value>Добавлять «./» перед относительным путём</value>
     <comment>图片/相对路径前添加 "./"</comment>
   </data>
   <data name="View.Image.AutoCopyRelativePathImage.Description" xml:space="preserve">
@@ -586,7 +586,7 @@
     <comment>图片/复制剪贴板图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Description" xml:space="preserve">
-    <value>Не включает файлы изображений и веб-изображения в буфер обмена</value>
+    <value>Не относится к файлам изображений и веб-изображениям в буфере обмена</value>
     <comment>图片/不包括剪贴板图片文件</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Title" xml:space="preserve">
@@ -618,11 +618,11 @@
     <comment>图片/网络图片</comment>
   </data>
   <data name="View.Image.PreferRelativeImagePaths.Description" xml:space="preserve">
-    <value>Приоритет использования относительного пути при вставке изображений</value>
+    <value>Предпочитать относительный путь при вставке изображений</value>
     <comment>图片/插入图片时优先采用相对路径</comment>
   </data>
   <data name="View.Image.PreferRelativeImagePaths.Title" xml:space="preserve">
-    <value>Приоритет использования относительного пути</value>
+    <value>Предпочитать относительные пути</value>
     <comment>图片/优先使用相对路径</comment>
   </data>
   <data name="View.Image.Upload" xml:space="preserve">
@@ -630,7 +630,7 @@
     <comment>图片/图片上传</comment>
   </data>
   <data name="View.Image.UploadConfigs.Description" xml:space="preserve">
-    <value>Установить метод загрузки изображений</value>
+    <value>Настройка способа загрузки изображений</value>
     <comment>图片/设置图片上传方式</comment>
   </data>
   <data name="View.Image.UploadConfigs.Title" xml:space="preserve">
@@ -646,15 +646,15 @@
     <comment>视图/选择是否显示侧栏</comment>
   </data>
   <data name="View.SidePaneOpen.Title" xml:space="preserve">
-    <value>Показать боковую панель</value>
+    <value>Показывать боковую панель</value>
     <comment>视图/显示侧栏</comment>
   </data>
   <data name="View.StatusBarOpen.Description" xml:space="preserve">
-    <value>Выберите, показывать ли нижнюю панель состояния</value>
+    <value>Выберите, показывать ли строку состояния внизу окна</value>
     <comment>视图/选择是否显示底部状态栏</comment>
   </data>
   <data name="View.StatusBarOpen.Title" xml:space="preserve">
-    <value>Показать панель состояния</value>
+    <value>Показывать строку состояния</value>
     <comment>视图/显示状态栏</comment>
   </data>
   <data name="View.Title" xml:space="preserve">
@@ -662,11 +662,11 @@
     <comment>视图/外观</comment>
   </data>
   <data name="View.Topmost.Description" xml:space="preserve">
-    <value>Сделать окно всегда на верху</value>
+    <value>Окно всегда поверх других окон</value>
     <comment>视图/使窗口始终在顶部</comment>
   </data>
   <data name="View.Topmost.Title" xml:space="preserve">
-    <value>Поверх всего</value>
+    <value>Поверх других окон</value>
     <comment>视图/置于顶层</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Description" xml:space="preserve">
@@ -678,11 +678,11 @@
     <comment>视图/编辑区域使用云母材质</comment>
   </data>
   <data name="View.UseMicaMaterial.Description" xml:space="preserve">
-    <value>Включить эффект мусковита для фона окна</value>
+    <value>Фон окна с эффектом «Слюда» (требуется Windows 11)</value>
     <comment>视图/开启后窗口背景具有云母背景效果</comment>
   </data>
   <data name="View.UseMicaMaterial.Title" xml:space="preserve">
-    <value>Использовать материал мусковита</value>
+    <value>Использовать материал «Слюда»</value>
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
@@ -993,7 +993,7 @@
     <value>Показывать боковую панель справа от документа, а не слева</value>
   </data>
   <data name="General.KeepUnsavedOnClose.Title" xml:space="preserve">
-    <value>Сохранять несохранённые изменения при закрытии</value>
+    <value>Хранить несохранённые изменения при закрытии</value>
   </data>
   <data name="General.KeepUnsavedOnClose.Description" xml:space="preserve">
     <value>Закрывать без вопроса о сохранении: несохранённые документы вернутся такими, какими были, по-прежнему несохранёнными, вместе с вкладками последнего сеанса</value>
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Чтение документов на телефоне через ретранслятор: Файл &gt; Экспорт &gt; Отправить на телефон, меню вкладки и файла, строка состояния. Выключено: всё скрыто, и на ретранслятор ничего не отправляется.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Облачное хранилище</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Собственные параметры этой загрузки (ниже)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Сохранённых хранилищ WebDAV пока нет: добавьте его кнопкой «Добавить облачное хранилище…».</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Облачное хранилище, которое использует эта загрузка, больше не сохранено: выберите другое в её параметрах.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Назад к загрузке изображений</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Не удалось загрузить в «{0}»: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Папка для изображений</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Обязательно: редактор и ваши читатели открывают изображения без вашего пароля WebDAV, поэтому ссылка на адрес WebDAV не отобразится. Укажите адрес, по которому те же файлы читаются без входа (веб-сервер или общий доступ); ссылка — это этот адрес, затем папка и имя файла.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Для загрузки в WebDAV нужны сохранённое хранилище WebDAV и публичный URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Заполните Bucket: bucket, куда попадают изображения.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

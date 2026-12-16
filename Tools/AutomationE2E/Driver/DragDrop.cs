@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -52,7 +52,13 @@ internal static partial class Program
     /// An OLE drag of files from this process to a point on screen: started with the left button down over a small
     /// window of the driver's, moved to the point in steps (the target sees DragEnter and DragOver), released there.
     /// </summary>
-    private static async Task DragFiles(string[] files, (int x, int y) to)
+    private static Task DragFiles(string[] files, (int x, int y) to) => DragFiles(files, new[] { to }, null);
+
+    /// <summary>
+    /// The same drag along several points, the button held all the way and released at the last: <paramref name="at"/>
+    /// runs at each point reached (its index), while the target shows what it shows during a drag (the drop areas).
+    /// </summary>
+    private static async Task DragFiles(string[] files, (int x, int y)[] path, Func<int, Task>? at)
     {
         var started = new TaskCompletionSource<bool>();
         var done = new TaskCompletionSource<bool>();
@@ -83,14 +89,28 @@ internal static partial class Program
         if (await Task.WhenAny(started.Task, Task.Delay(3000)) != started.Task) throw new CaseFailed("the drag did not start");
         await Task.Delay(200);
         // To the point in steps, a real move each (OLE follows the mouse, not the cursor's position).
-        for (var i = 1; i <= 20; i++)
+        var from = (x: 50, y: 50);
+        try
         {
-            SetCursorPos(50 + (to.x - 50) * i / 20, 50 + (to.y - 50) * i / 20);
-            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dx = 0, dy = 0, dwFlags = 0x0001 } } });
-            await Task.Delay(40);
+            for (var p = 0; p < path.Length; p++)
+            {
+                var to = path[p];
+                for (var i = 1; i <= 20; i++)
+                {
+                    SetCursorPos(from.x + (to.x - from.x) * i / 20, from.y + (to.y - from.y) * i / 20);
+                    Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dx = 0, dy = 0, dwFlags = 0x0001 } } });
+                    await Task.Delay(40);
+                }
+                from = to;
+                await Task.Delay(400);
+                if (at != null) await at(p);
+            }
         }
-        await Task.Delay(400);
-        Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+        finally
+        {
+            // Released whatever a check during the drag said: a button left down would hold the next case's mouse.
+            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+        }
         if (await Task.WhenAny(done.Task, Task.Delay(5000)) != done.Task) throw new CaseFailed("the drag did not end");
         thread.Join(2000);
     }

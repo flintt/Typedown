@@ -45,6 +45,9 @@ const loadRenderer = async (name) => {
         break
       case 'vega-lite':
         m = await import('vega-embed')
+        // Delimited data read without new Function (vegaFormats.js): the page's Content-Security-Policy.
+        // Loaded here with Vega, not at the top: d3-dsv is an ES module the unit tests' loader does not read.
+        ;(await import('./vegaFormats')).useSafeDelimitedFormats((await import('vega')).formats)
         rendererCache.set(name, m.default)
         break
       default:

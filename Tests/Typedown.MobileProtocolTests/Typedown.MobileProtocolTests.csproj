@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Typedown.MobileProtocol against docs/mobile-protocol-vectors.json (written by Tools/MobileProtocol/reference.py). -->
+  <!-- Typedown.MobileProtocol against docs/mobile-protocol-vectors.json (written by Tools/MobileProtocol/reference.py), and
+       Typedown.Storage (WebDAV, S3) with the inbox on it: in memory always, against real servers with TYPELEAF_STORAGE_E2E=1. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

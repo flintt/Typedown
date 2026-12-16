@@ -150,7 +150,7 @@
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>Λάθος</value>
+    <value>Σφάλμα</value>
     <comment>对话框/错误</comment>
   </data>
   <data name="ExportErrorTitle" xml:space="preserve">
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Έκλεισε χωρίς αποθήκευση· οι μη αποθηκευμένες αλλαγές απορρίφθηκαν.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>Το {0} επαναφέρθηκε από μια αποθήκευση που δεν ολοκληρώθηκε.</value>
   </data>
 </root>

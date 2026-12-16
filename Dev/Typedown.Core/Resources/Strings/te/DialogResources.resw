@@ -126,7 +126,7 @@
     <comment>未保存对话框/是否要保存更改？</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>రద్దు</value>
+    <value>రద్దు చేయి</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="Confirm" xml:space="preserve">
@@ -138,7 +138,7 @@
     <comment>创建文件对话框/新建文档失败</comment>
   </data>
   <data name="CreateFolderErrorTitle" xml:space="preserve">
-    <value>కొత్త సంచికను రూపొందించడం విఫలమైంది</value>
+    <value>కొత్త ఫోల్డర్‌ను సృష్టించడం విఫలమైంది</value>
     <comment>创建文件夹对话框/新建文件夹失败</comment>
   </data>
   <data name="Delete" xml:space="preserve">
@@ -150,7 +150,7 @@
     <comment>未保存对话框/不保存</comment>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>పొరపాటు</value>
+    <value>లోపం</value>
     <comment>对话框/错误</comment>
   </data>
   <data name="ExportErrorTitle" xml:space="preserve">
@@ -308,7 +308,7 @@
     <value>ఈ డాక్యుమెంట్ లో స్థానిక ఇమేజ్ లు లేవు.</value>
   </data>
   <data name="UploadImages.NoConfig" xml:space="preserve">
-    <value>అప్ లోడ్ కాన్ఫిగరేషన్ ఏదీ ఎంచుకోలేదు. సెట్టింగ్ లు &gt; విగ్రహం &gt; దీనితో అప్ లోడ్ చేయండి లో ఒకదాన్ని ఎంచుకోండి.</value>
+    <value>అప్ లోడ్ కాన్ఫిగరేషన్ ఏదీ ఎంచుకోలేదు. సెట్టింగ్ లు &gt; చిత్రం &gt; దీనితో అప్ లోడ్ చేయండి లో ఒకదాన్ని ఎంచుకోండి.</value>
   </data>
   <data name="UploadImages.OpenSettings" xml:space="preserve">
     <value>సెట్టింగ్ లను తెరవండి</value>
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>సేవ్ చేయకుండా మూసివేయబడింది; సేవ్ చేయని మార్పులు విస్మరించబడ్డాయి.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>పూర్తి కాని సేవ్ నుండి {0} పునరుద్ధరించబడింది.</value>
   </data>
 </root>

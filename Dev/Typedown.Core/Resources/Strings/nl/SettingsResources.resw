@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>Automatisch bijpassend markdown-label aanvullen</value>
+    <value>Bijpassende Markdown-tekens automatisch aanvullen</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>Markdown-labels automatisch aanvullen</value>
+    <value>Markdown-tekens automatisch aanvullen</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -194,7 +194,7 @@
     <comment>编辑器/字体大小</comment>
   </data>
   <data name="Editor.FontFamily.Description" xml:space="preserve">
-    <value>Lettertype gebruikt in de editor</value>
+    <value>Lettertype voor de inhoud van de editor. Laat leeg om het standaardlettertype te gebruiken.</value>
     <comment>编辑器/编辑器使用的字体</comment>
   </data>
   <data name="Editor.FontFamily.Title" xml:space="preserve">
@@ -202,7 +202,7 @@
     <comment>编辑器/字体</comment>
   </data>
   <data name="Editor.LineHeight.Description" xml:space="preserve">
-    <value>Meervoudige regelhoogte van de editor</value>
+    <value>Regelhoogte van de editor (als veelvoud)</value>
     <comment>编辑器/编辑器行高倍数</comment>
   </data>
   <data name="Editor.LineHeight.Title" xml:space="preserve">
@@ -210,7 +210,7 @@
     <comment>编辑器/行高</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Description" xml:space="preserve">
-    <value>Syntaxfouten vinden en markeren</value>
+    <value>Spelfouten vinden en markeren</value>
     <comment>编辑器/查找并高亮语法错误</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Auto" xml:space="preserve">
@@ -230,11 +230,11 @@
     <comment>编辑器/样式</comment>
   </data>
   <data name="Editor.TabSize.Description" xml:space="preserve">
-    <value>Standaard inspringingsspatie voor citaten en lijsten aanpassen</value>
+    <value>Standaardinspringing voor citaten en lijsten aanpassen</value>
     <comment>编辑器/调整引用和列表的默认缩进空格</comment>
   </data>
   <data name="Editor.TabSize.Title" xml:space="preserve">
-    <value>Standaard inspringing</value>
+    <value>Standaardinspringing</value>
     <comment>编辑器/默认缩进</comment>
   </data>
   <data name="Editor.Title" xml:space="preserve">
@@ -282,7 +282,7 @@
     <comment>导出/页首和页脚</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Bottom" xml:space="preserve">
-    <value>Onderaan</value>
+    <value>Onder</value>
     <comment>导出/下</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Left" xml:space="preserve">
@@ -298,11 +298,11 @@
     <comment>导出/边距</comment>
   </data>
   <data name="Export.PDFConfigModel.Margins.Top" xml:space="preserve">
-    <value>Bovenkant</value>
+    <value>Boven</value>
     <comment>导出/上</comment>
   </data>
   <data name="Export.PDFConfigModel.Orientation.Text" xml:space="preserve">
-    <value>Richting</value>
+    <value>Afdrukstand</value>
     <comment>导出/方向</comment>
   </data>
   <data name="Export.PDFConfigModel.PageSize.Height" xml:space="preserve">
@@ -358,15 +358,15 @@
     <comment>通用/数据</comment>
   </data>
   <data name="General.KeepRun.Description" xml:space="preserve">
-    <value>Proces blijven draaien na het sluiten van het venster</value>
+    <value>Het proces actief houden na het sluiten van het venster</value>
     <comment>通用/关闭窗口后是否保留进程加速下次启动</comment>
   </data>
   <data name="General.KeepRun.Title" xml:space="preserve">
-    <value>Blijven draaien</value>
+    <value>Actief blijven</value>
     <comment>通用/保持运行</comment>
   </data>
   <data name="General.GlobalNewFromClipboard.Description" xml:space="preserve">
-    <value>Druk in een willekeurig programma op de sneltoets van Nieuw van klembord: het venster komt naar voren met de tekst van het klembord in een nieuw tabblad. De app moet actief zijn; de toets stelt u in bij Sneltoetsen, en andere programma's krijgen hem niet meer zolang dit aan staat.</value>
+    <value>Druk in een willekeurig programma op de sneltoets van Nieuw van klembord: het venster komt naar voren met de tekst van het klembord in een nieuw tabblad. De app moet actief zijn; de toets stel je in bij Sneltoetsen, en andere programma's krijgen hem niet meer zolang dit aan staat.</value>
     <comment>通用/在任何程序里按快捷键从剪贴板新建</comment>
   </data>
   <data name="General.GlobalNewFromClipboard.Title" xml:space="preserve">
@@ -378,7 +378,7 @@
     <comment>通用/暂存区开关</comment>
   </data>
   <data name="General.Scratchpad.Description" xml:space="preserve">
-    <value>Een klein venster voor tekst die u even bewaart, hetzelfde in alle vensters en tabbladen. Beeld &gt; Kladblok of de sneltoets toont en verbergt het.</value>
+    <value>Een klein venster voor tekst die je even bewaart, hetzelfde in alle vensters en tabbladen. Beeld &gt; Kladblok of de sneltoets toont en verbergt het.</value>
     <comment>通用/暂存区开关的说明</comment>
   </data>
   <data name="General.ReleaseMemoryWhenMinimized.Description" xml:space="preserve">
@@ -398,19 +398,19 @@
     <comment>通用/语言</comment>
   </data>
   <data name="General.RestoreDefault.Description" xml:space="preserve">
-    <value>Toepassingsstandaardinstellingen herstellen</value>
+    <value>Standaardinstellingen van de app herstellen</value>
     <comment>通用/还原应用默认设置</comment>
   </data>
   <data name="General.RestoreDefault.Title" xml:space="preserve">
-    <value>App herstellen</value>
+    <value>App opnieuw instellen</value>
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
-    <value>Aangepaste snelkoppelingen</value>
+    <value>Aangepaste sneltoetsen</value>
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Snelkoppelingen</value>
+    <value>Sneltoetsen</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -494,15 +494,15 @@
     <comment>图片/SCP</comment>
   </data>
   <data name="ImageUpload.PickerFile" xml:space="preserve">
-    <value>Bestandkiezer</value>
+    <value>Bestand kiezen</value>
     <comment>选择文件</comment>
   </data>
   <data name="ImageUpload.SaveToFile" xml:space="preserve">
-    <value>Opslaan naar bestand</value>
+    <value>Opslaan in bestand</value>
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>Test upload</value>
+    <value>Upload testen</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
@@ -510,7 +510,7 @@
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
-    <value>App herstarten om wijzigingen door te voeren</value>
+    <value>Start de app opnieuw om de wijzigingen toe te passen</value>
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
@@ -518,11 +518,11 @@
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Upload-instellingen</value>
+    <value>Uploadinstellingen</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
-    <value>Sluiten voor snellere reactie</value>
+    <value>Uitschakelen voor snellere reactie</value>
     <comment>视图/关闭可获得更快的响应速度</comment>
   </data>
   <data name="View.AnimationEnable.Title" xml:space="preserve">
@@ -554,7 +554,7 @@
     <comment>视图/应用主题</comment>
   </data>
   <data name="View.Image.AddSymbolBeforeRelativePath.Title" xml:space="preserve">
-    <value>Voeg "./" toe voor een relatief pad</value>
+    <value>"./" toevoegen vóór een relatief pad</value>
     <comment>图片/相对路径前添加 "./"</comment>
   </data>
   <data name="View.Image.AutoCopyRelativePathImage.Description" xml:space="preserve">
@@ -574,7 +574,7 @@
     <comment>图片/插入时自动转义图片URL</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Description" xml:space="preserve">
-    <value>Standaardafbeeldingsmap voor onopgeslagen bestanden of klembordafbeeldingen</value>
+    <value>Standaardafbeeldingsmap voor niet-opgeslagen bestanden of klembordafbeeldingen</value>
     <comment>图片/未保存文件或剪贴板图片默认使用的图片根目录</comment>
   </data>
   <data name="View.Image.DefaultImageBasePath.Title" xml:space="preserve">
@@ -582,7 +582,7 @@
     <comment>图片/默认图片根目录</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.CopyPath.Title" xml:space="preserve">
-    <value>Kopieer klembordafbeeldingen naar</value>
+    <value>Klembordafbeeldingen kopiëren naar</value>
     <comment>图片/复制剪贴板图片到</comment>
   </data>
   <data name="View.Image.InsertAction.Clipboard.Description" xml:space="preserve">
@@ -594,7 +594,7 @@
     <comment>图片/剪贴板图片</comment>
   </data>
   <data name="View.Image.InsertAction.Description" xml:space="preserve">
-    <value>Actie uitvoeren bij het invoegen van afbeeldingen</value>
+    <value>Actie bij het invoegen van afbeeldingen</value>
     <comment>图片/当插入图片时执行的操作</comment>
   </data>
   <data name="View.Image.InsertAction.Local.CopyPath.Title" xml:space="preserve">
@@ -606,7 +606,7 @@
     <comment>图片/本地图片</comment>
   </data>
   <data name="View.Image.InsertAction.Title" xml:space="preserve">
-    <value>Afbeeldingsinvoegactie</value>
+    <value>Actie bij invoegen van afbeelding</value>
     <comment>图片/图片插入操作</comment>
   </data>
   <data name="View.Image.InsertAction.Web.CopyPath.Title" xml:space="preserve">
@@ -634,11 +634,11 @@
     <comment>图片/设置图片上传方式</comment>
   </data>
   <data name="View.Image.UploadConfigs.Title" xml:space="preserve">
-    <value>Afbeelding upload configuraties</value>
+    <value>Uploadconfiguraties voor afbeeldingen</value>
     <comment>图片/图片上传配置</comment>
   </data>
   <data name="View.Layout" xml:space="preserve">
-    <value>Layout</value>
+    <value>Indeling</value>
     <comment>视图/布局</comment>
   </data>
   <data name="View.SidePaneOpen.Description" xml:space="preserve">
@@ -646,7 +646,7 @@
     <comment>视图/选择是否显示侧栏</comment>
   </data>
   <data name="View.SidePaneOpen.Title" xml:space="preserve">
-    <value>Toon zijbalk</value>
+    <value>Zijbalk tonen</value>
     <comment>视图/显示侧栏</comment>
   </data>
   <data name="View.StatusBarOpen.Description" xml:space="preserve">
@@ -654,7 +654,7 @@
     <comment>视图/选择是否显示底部状态栏</comment>
   </data>
   <data name="View.StatusBarOpen.Title" xml:space="preserve">
-    <value>Toon statusbalk</value>
+    <value>Statusbalk tonen</value>
     <comment>视图/显示状态栏</comment>
   </data>
   <data name="View.Title" xml:space="preserve">
@@ -662,15 +662,15 @@
     <comment>视图/外观</comment>
   </data>
   <data name="View.Topmost.Description" xml:space="preserve">
-    <value>Maak venster altijd bovenop</value>
+    <value>Het venster altijd op de voorgrond houden</value>
     <comment>视图/使窗口始终在顶部</comment>
   </data>
   <data name="View.Topmost.Title" xml:space="preserve">
-    <value>Bovenste</value>
+    <value>Altijd op voorgrond</value>
     <comment>视图/置于顶层</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Description" xml:space="preserve">
-    <value>Het zijpaneel en de tabbalk tonen het mica-effect; het bewerkingsgebied behoudt de effen kleur van het thema</value>
+    <value>De zijbalk en de tabbladbalk tonen het mica-effect; het bewerkingsgebied behoudt de effen kleur van het thema</value>
     <comment>视图/开启后编辑区域具有云母背景效果</comment>
   </data>
   <data name="View.UseEditorMicaMaterial.Title" xml:space="preserve">
@@ -678,11 +678,11 @@
     <comment>视图/编辑区域使用云母材质</comment>
   </data>
   <data name="View.UseMicaMaterial.Description" xml:space="preserve">
-    <value>Schakel het mica-achtergrondeffect in voor de vensterachtergrond</value>
+    <value>Het venster een Mica-achtergrond geven (vereist Windows 11)</value>
     <comment>视图/开启后窗口背景具有云母背景效果</comment>
   </data>
   <data name="View.UseMicaMaterial.Title" xml:space="preserve">
-    <value>Gebruik mica-materiaal</value>
+    <value>Mica-materiaal gebruiken</value>
     <comment>视图/使用云母材质</comment>
   </data>
   <data name="View.Window" xml:space="preserve">
@@ -744,16 +744,16 @@
     <value>Tekstrichting</value>
   </data>
   <data name="General.AskBeforeReload.Description" xml:space="preserve">
-    <value>Indien uit, stil herladen tenzij er niet-opgeslagen wijzigingen zijn</value>
+    <value>Indien uit, zonder vragen opnieuw laden tenzij er niet-opgeslagen wijzigingen zijn</value>
   </data>
   <data name="General.AskBeforeReload.Title" xml:space="preserve">
-    <value>Vragen voor herladen</value>
+    <value>Vragen voor opnieuw laden</value>
   </data>
   <data name="General.AutoReload.Description" xml:space="preserve">
     <value>Het geopende bestand volgen en vernieuwen wanneer een ander programma het wijzigt</value>
   </data>
   <data name="General.AutoReload.Title" xml:space="preserve">
-    <value>Automatisch herladen bij externe wijziging</value>
+    <value>Automatisch opnieuw laden bij externe wijziging</value>
   </data>
   <data name="General.OpenFilesInNewTab.Description" xml:space="preserve">
     <value>Bestanden vanuit Verkenner openen als tabblad in het huidige venster; uit opent een nieuw venster</value>
@@ -780,10 +780,10 @@
     <value>Wachtwoord</value>
   </data>
   <data name="HedgeDocShare.Publish.Description" xml:space="preserve">
-    <value>Publiceert de notitie (/s/…) zodat de gedeelde link niet bewerkt kan worden</value>
+    <value>Publiceert de notitie (/s/…) zodat de gedeelde koppeling niet bewerkt kan worden</value>
   </data>
   <data name="HedgeDocShare.Publish.Title" xml:space="preserve">
-    <value>Ook een alleen-lezen link publiceren</value>
+    <value>Ook een alleen-lezenkoppeling publiceren</value>
   </data>
   <data name="HedgeDocShare.Section" xml:space="preserve">
     <value>Delen met HedgeDoc</value>
@@ -834,7 +834,7 @@
     <value>Themamap openen</value>
   </data>
   <data name="View.CustomTheme.Refresh" xml:space="preserve">
-    <value>Thema's herladen</value>
+    <value>Thema's opnieuw laden</value>
   </data>
   <data name="View.CustomTheme.Title" xml:space="preserve">
     <value>Aangepast thema</value>
@@ -843,22 +843,22 @@
     <value>bijv. ./${filename}.assets — variabelen: ${filename} ${filedir} ${year} ${month} ${day}</value>
   </data>
   <data name="View.SidePaneDefaultPage.Description" xml:space="preserve">
-    <value>Welke pagina het zijpaneel toont bij het starten</value>
+    <value>Welke pagina de zijbalk toont bij het starten</value>
   </data>
   <data name="View.SidePaneDefaultPage.Title" xml:space="preserve">
-    <value>Standaardpagina zijpaneel</value>
+    <value>Standaardpagina van de zijbalk</value>
   </data>
   <data name="General.LocalAutomation.Title" xml:space="preserve">
     <value>Lokale automatisering toestaan</value>
   </data>
   <data name="General.LocalAutomation.Description" xml:space="preserve">
-    <value>Programma's die u op deze computer uitvoert, kunnen geopende documenten lezen en bewerken. De venstertitel toont wanneer er een verbonden is.</value>
+    <value>Programma's die je op deze computer uitvoert, kunnen geopende documenten lezen en bewerken. De venstertitel toont wanneer er een verbonden is.</value>
   </data>
   <data name="General.HighlightAutomationChanges.Title" xml:space="preserve">
     <value>Wijzigingen door programma's markeren</value>
   </data>
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
-    <value>Markeert kort de tekst die een verbonden programma heeft gewijzigd, zodat u ziet wat er is veranderd.</value>
+    <value>Markeert kort de tekst die een verbonden programma heeft gewijzigd, zodat je ziet wat er is veranderd.</value>
   </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML-diagrammen tekenen</value>
@@ -916,7 +916,7 @@
     <comment>关于/正在检查更新</comment>
   </data>
   <data name="About.UpToDate" xml:space="preserve">
-    <value>U hebt de nieuwste versie ({0}).</value>
+    <value>Je hebt de nieuwste versie ({0}).</value>
     <comment>关于/已是最新版本，{0} 是版本号</comment>
   </data>
   <data name="About.UpdateFound" xml:space="preserve">
@@ -984,7 +984,7 @@
     <value>Lange documenten geleidelijk weergeven</value>
   </data>
   <data name="Editor.ProgressiveRendering.Description" xml:space="preserve">
-    <value>Een lang document opent op de plek waar u het verliet en de rest wordt op de achtergrond weergegeven. Schakel dit uit als er iets niet goed lijkt terwijl een lang document opent: het wordt dan in één keer weergegeven</value>
+    <value>Een lang document opent op de plek waar je het verliet en de rest wordt op de achtergrond weergegeven. Schakel dit uit als er iets niet goed lijkt terwijl een lang document opent: het wordt dan in één keer weergegeven</value>
   </data>
   <data name="View.SidePaneOnRight.Title" xml:space="preserve">
     <value>Zijbalk rechts</value>
@@ -1011,7 +1011,7 @@
     <value>Terwijl een lang document in delen wordt getekend, wordt de hoogte van wat nog niet wordt getoond uit de tekst berekend in plaats van geschat, zodat de schuifbalk en sprongen vanuit het overzicht nauwkeuriger zijn. Experimenteel</value>
   </data>
   <data name="General.TabWheelWraps.Title" xml:space="preserve">
-    <value>Muiswiel gaat rond langs de tabbladen</value>
+    <value>Muiswiel loopt rond door de tabbladen</value>
   </data>
   <data name="General.TabWheelWraps.Description" xml:space="preserve">
     <value>Voorbij het laatste tabblad scrollen gaat naar het eerste, en terug; uit stopt bij het eerste en laatste tabblad</value>
@@ -1034,7 +1034,7 @@
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
-    <value>Als dit aan staat, wordt een enkele regeleinde binnen een alinea in leesmodus en in exports als spatie weergegeven, zoals Markdown voorschrijft (geen spatie tussen Chinese of Japanse tekens). Als dit uit staat (standaard), blijft het een regeleinde, zoals tijdens het bewerken. Wilt u een regeleinde in beide gevallen behouden, eindig de regel dan met twee spaties of een backslash</value>
+    <value>Als dit aan staat, wordt een enkel regeleinde binnen een alinea in de leesmodus en in exports als spatie weergegeven, zoals Markdown voorschrijft (geen spatie tussen Chinese of Japanse tekens). Als dit uit staat (standaard), blijft het een regeleinde, zoals tijdens het bewerken. Wil je een regeleinde in beide gevallen behouden, eindig de regel dan met twee spaties of een backslash</value>
   </data>
   <data name="Editor.CodeBlockLineNumbers.Title" xml:space="preserve">
     <value>Regelnummers in codeblokken</value>
@@ -1096,7 +1096,7 @@
     <value>Bestanden en overzicht samen tonen</value>
   </data>
   <data name="View.SidePaneStacked.Description" xml:space="preserve">
-    <value>Het zijpaneel toont bovenaan de bestanden en onderaan het overzicht, elk inklapbaar tot de titel, in plaats van twee tabbladen.</value>
+    <value>De zijbalk toont bovenaan de bestanden en onderaan het overzicht, elk inklapbaar tot de titel, in plaats van twee tabbladen.</value>
   </data>
   <data name="Editor.TableColumnWidths.Title" xml:space="preserve">
     <value>Kolombreedte van tabellen</value>
@@ -1114,12 +1114,45 @@
     <value>Een bestand dat op schijf is gewijzigd opnieuw laden, ook met niet-opgeslagen wijzigingen</value>
   </data>
   <data name="General.ReloadUnsavedWithoutAsking.Description" xml:space="preserve">
-    <value>Met “Vragen voor herladen” uit: de versie op schijf wordt zonder vraag geladen, ook met niet-opgeslagen wijzigingen; die worden als kopie bewaard en komen terug met één keer ongedaan maken</value>
+    <value>Met “Vragen voor opnieuw laden” uit: de versie op schijf wordt zonder vraag geladen, ook met niet-opgeslagen wijzigingen; die worden als kopie bewaard en komen terug met één keer ongedaan maken</value>
   </data>
   <data name="Export.SendToPhone.Title" xml:space="preserve">
     <value>Naar telefoon sturen</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Lees documenten op je telefoon via een relay: Bestand &gt; Exporteren &gt; Naar telefoon sturen, de tab- en bestandsmenu's en de statusbalk. Uit: alles verborgen en niets naar de relay gestuurd.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Cloudopslag</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>De eigen instellingen van deze upload (hieronder)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Nog geen WebDAV-opslag opgeslagen: voeg er een toe met ‘Cloudopslag toevoegen…’.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>De cloudopslag die deze upload gebruikt, is niet meer opgeslagen: kies een andere in de instellingen ervan.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Terug naar afbeeldingen uploaden</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Uploaden naar ‘{0}’ is mislukt: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Map voor afbeeldingen</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Verplicht: de editor en je lezers openen afbeeldingen zonder je WebDAV-wachtwoord, dus een koppeling naar het WebDAV-adres zou niet worden getoond. Vul een adres in waar dezelfde bestanden zonder aanmelden te lezen zijn (een webserver of openbare share); de koppeling is dit adres, dan de map en de bestandsnaam.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Uploaden naar WebDAV vraagt om opgeslagen WebDAV-opslag en een openbare URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Vul Bucket in: de bucket waar de afbeeldingen in komen.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

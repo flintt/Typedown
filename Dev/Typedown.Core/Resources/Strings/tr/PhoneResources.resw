@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Kapat</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Yeni kod</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>Tamam</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Telefonda okuyucu uygulamayı açın ve bu kodu tarayın. Kod 10 dakika boyunca yalnızca bir kez çalışır ve bir dakika sonra gizlenir; ekran görüntüsünü almayın, kimseyle paylaşmayın.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kod gizlendi. Başka bir kod göstermek için Yeni kod'u seçin.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Henüz telefon yok.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Bu bilgisayarın aktarıcıdaki kaydı artık geçerli değil. Telefonda okuma bölümünden yeniden başlayın.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Aktarıcı yanıt verdi: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Aktarıcıya ulaşılamıyor. Ağı denetleyip yeniden deneyin.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} gündür görülmedi: sıfırlanmış ya da kaldırılmış olabilir. Artık kullanılmıyorsa kaldırın.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Telefonda henüz uygulama yok mu? Bu kodu telefonla tarayın ya da aşağıdaki sayfayı açarak Android için Typeleaf Markdown'ı edinin.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Aktarıcı bakımda. Lütfen daha sonra yeniden deneyin.</value>
   </data>
@@ -274,7 +262,7 @@
     <value>Bu uygulamanın ücretsiz sınırları: belge başına en fazla 2 MB, aynı anda 5 MB, 3 gün saklanır, günde 20 belge.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>Siz açana kadar aktarıcıya hiçbir şey gönderilmez. Ayarlar &gt; Dışa aktar &gt; Telefona gönder bölümünden yeniden gizleyebilirsiniz.</value>
+    <value>Siz açana kadar aktarıcıya hiçbir şey gönderilmez. Ayarlar &gt; Dışa aktarma &gt; Telefona gönder bölümünden yeniden gizleyebilirsiniz.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>Aç</value>
@@ -289,6 +277,498 @@
     <value>Aktarıcı, bu uygulamanın Microsoft Store'da yayımlanan bir sürümü olan Typeleaf tarafından işletilir; aşağıdaki sınırlar içinde ücretsiz kullanılabilir.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Yalnızca kolaylık olsun diye sunulur: her zaman kullanılabilir olmayabilir ve güvenilirliği garanti edilmez. Bunun yerine kendi WebDAV depolamanızı kullanma seçeneği planlanmaktadır.</value>
+    <value>Yalnızca kolaylık olsun diye sunulur: her zaman kullanılabilir olmayabilir ve güvenilirliği garanti edilmez. Bunun yerine kendi WebDAV veya S3 depolamanızı kullanabilirsiniz.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf'in aktarıcısı üzerinden gönderildi.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Depolamanız üzerinden gönderildi: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Değiştir…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf'in aktarıcısı yerine kendi WebDAV veya S3 depolamanız üzerinden gönderin. Belgeler bu bilgisayarda şifrelenir ve her telefon alana kadar seçtiğiniz klasörde tutulur; telefonlar onları oradan okur. Hiçbir şey Typeleaf'in sunucularından geçmez ve depolamanızınkiler dışında sınır yoktur.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, bir NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3 uyumlu (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Uç nokta</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Kullanıcı adı</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Bölge (boş: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Erişim anahtarı kimliği</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Gizli erişim anahtarı</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Yol stili adresler (MinIO; Aliyun OSS veya Tencent COS için değil)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonlar başka kimlik bilgileri kullansın (önerilir: yalnızca bu klasörü okuyup yazabilenler)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Telefonların kullanıcı adı veya erişim anahtarı kimliği</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Telefonların parolası veya gizli anahtarı</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Bağlantıyı test et</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Test ediliyor…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Bağlandı: klasöre yazılabiliyor, okunabiliyor ve listelenebiliyor ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Kaydet ve kullan</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Adresi, kullanıcı adını ve parolayı (S3 için bucket'ı da) doldurun.</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Bu klasörde zaten başka bir bilgisayarın ya da uygulamanın telefon gelen kutusu var. “Kaydet ve kullan”ı yeniden seçmek onu devralır: orada eklenen telefonlar o bilgisayardan artık almaz ve burada yeniden eklenmeleri gerekir. İkisini de korumak için bu bilgisayara başka bir klasör seçin.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Bu değişiklikten sonra şimdiye kadar eklenen telefonların yeniden eklenmesi gerekir. Devam etmek için yeniden Kaydet ve kullan'ı seçin.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Depolama kullanıcı adını ve parolayı (veya erişim anahtarını ve gizli anahtarı) kabul etmedi.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Depolama bu kimlik bilgilerinin bu klasörü veya bucket'ı kullanmasına izin vermiyor.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Bucket veya klasör depolamada bulunamadı.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Depolamaya ulaşılamıyor. Adresi ve ağı denetleyip yeniden deneyin.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Depolamanın sertifikası kabul edilmedi (süresi dolmuş, kendinden imzalı veya başka bir ad için).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Şifresiz http yalnızca yerel ağda kullanılabilir. Bir https adresi kullanın.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Bu bir web adresi değil (https:// ile başlar).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucket başka bir bölgede: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Depolama klasöründe artık başka bir gelen kutusu var (başka bir bilgisayardan veya uygulamadan baştan başlandı), bu yüzden burada eklenen telefonlar artık ondan almıyor.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Telefonda bu kodu tarayın, ardından geçiş ifadesini yazın. Kod, depolamanızın kimlik bilgilerini ve gelen kutusunun anahtarını içerir: bir dakika sonra gizlenir; ekran görüntüsünü almayın, kimseyle paylaşmayın.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR kodu geçiş ifadesi (en az 6 karakter; telefonda yazarsınız)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR kodunu göster</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Geçiş ifadesi en az 6 karakter olmalıdır.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Telefonda önce depolamanızı elle ekleyin (aynı adres, klasör ve kimlik bilgileri), ardından Eşleştirme kodu gir'i seçin ve aşağıdaki kodu yazın. Kod 10 dakika boyunca bir kez çalışır; telefon eklenene kadar bu pencereyi açık tutun.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, eklenme: {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Bir telefonu kaldırmak yalnızca onu beklemeyi bırakır: depolamanın kimlik bilgileri ve bu gelen kutusunun anahtarı onda kalır. Erişimini kesmek için kullandığı parolayı değiştirin, sonra Baştan başla'yı seçin ve diğer telefonları yeniden ekleyin.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>“Baştan başla” aynı klasörde yeni bir anahtarla yeni bir gelen kutusu oluşturur; ardından her telefonun yeniden eklenmesi gerekir.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Kendi depolamamı kullan…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Telefon ekle</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Bunun yerine QR kodunu kullan</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR kodu gizlendi: her seferinde yalnızca bir dakika gösterilir.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Yeni QR kodu göster</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR kodu depolamanızın kimlik bilgilerini içerir, bu yüzden bir geçiş ifadesiyle kilitlenir: burada bir tane seçin ve taradıktan sonra telefonda yazın.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Telefonda henüz uygulama yok mu? Android için Typeleaf Markdown'ı edinin:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Bu küçük kod yalnızca indirme sayfasını açar; telefonu eklemez.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Yeniden adlandır</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Yeni kod al</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Depolamanız şu an istekleri reddediyor ({0}); büyük olasılıkla çok fazla istek yapıldı: Jianguoyun gibi bazı hizmetler hesap başına istek sayısını sınırlar. {1} dakika sonra yeniden deneyin.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>WebDAV ve S3 depolamalarınız; bir kez kaydedilir, kullanan her şey için geçerlidir (Telefona gönder, resim yükleme). Parolalar ve gizli anahtarlar bu bilgisayarda, Windows hesabınız için şifrelenmiş olarak saklanır. Burada bir bağlantıyı kaldırmak depolamadaki hiçbir şeyi silmez.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Henüz bulut depolama eklenmedi.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Bulut depolama ekle…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Ad (burada gösterildiği gibi)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Oturum açıldı ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" kaldırılsın mı? Depolamadaki hiçbir şey silinmez; onun üzerinden gönderme (Telefona gönder, resim yükleme) başka biri seçilene kadar durur.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Telefonda okumaya dön</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Belgeler nereye gider</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf'in aktarıcısı (ücretsiz, ayar gerektirmez)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Bulut depolamanız</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Henüz bulut depolama eklenmedi: Ayarlar &gt; Bulut depolama bölümünden ekleyin.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Telefonların gelen kutusu klasörü</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Bulut depolama</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Bu adreste klasör bulunamadı. Adresi kontrol edin: paylaşılan klasörün adı ve "/" ile mi bitiyor (örneğin https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Sunucunun sertifika zinciri eksik: sertifikasını ara sertifika olmadan gönderiyor. Sunucuya tam zinciri (örneğin fullchain.pem) kurup yeniden deneyin.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Sunucunun sertifikası başka bir ad için. IP adresi, alan adı için verilmiş bir sertifikayla eşleşmez: sertifikadaki adı kullanın.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Daha büyük göster</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Kapatmak için herhangi bir yere tıklayın veya Esc tuşuna basın</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0} {1} sn içinde yanıt vermedi. Adresi ve bağlantı noktasını denetleyin; VPN üzerinden ad başka bir sunucuya gidebilir; HTTPS (TLS) konuşmayan bir bağlantı noktası hiç yanıt vermez.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Durduruldu: test edilmedi.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ altında doğrudan oluşturulan her klasör ayrı bir eşitleme klasörü olur. Bunu var olan bir eşitleme klasörünün içine koyun, örneğin 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Bu klasör depolamada yok: {0}. Önce orada oluşturun ya da şimdi oluşturmak için “Klasör oluştur”u seçin (Jianguoyun'da /dav/ altında doğrudan oluşturulan klasör yeni bir eşitleme klasörü olur).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Klasör oluştur</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Bir şeyler ters gitti. Ayrıntılar günlükte.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Depolamanın kendisinde bir sorun oluştu. Biraz sonra yeniden deneyin.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Depolama bu uygulamanın kullanamayacağı bir yanıt verdi. Adresin WebDAV ya da S3 adresi olduğunu (bir web sayfası değil) denetleyip yeniden deneyin.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Bağlandı. Kaydediliyor…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Bağlantı çalışıyor ({0} ms). Henüz kaydedilmedi: saklamak için Kaydet düğmesine tıklayın.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Kaydetme {0} saniye içinde bitmedi, bu yüzden bağlantı kaydedilmedi. Yeniden denemek için Kaydet düğmesine tıklayın.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Parola bu bilgisayarda saklanamadı, bu yüzden bağlantı kaydedilmedi. Yeniden denemek için Kaydet düğmesine tıklayın.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Bağlantı bu bilgisayara yazılamadı, kaydedilmedi. Yeniden denemek için Kaydet düğmesine tıklayın.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” eklendi.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” kaydedildi.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Parolayı yeniden girin: yanıt vermeyen Windows Kimlik Bilgileri Yöneticisi'nde saklanıyordu. Düzenle düğmesine tıklayın.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Telefonda okuma anahtarları hâlâ Windows Kimlik Bilgileri Yöneticisi'nde ve yönetici yanıt vermiyor. Daha sonra ya da bilgisayarı yeniden başlattıktan sonra tekrar deneyin. Böyle sürerse Baştan başla düğmesine tıklayıp telefonlarınızı yeniden ekleyin.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Göndermek için kullanılan bulut depolamanın parolası yeniden girilmeli: Ayarlar &gt; Bulut depolama içinde Düzenle düğmesine tıklayın.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Yükleniyor…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Henüz telefon eklenmedi. Bir telefon ekleyin, bu belge ona gönderilsin.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Göndermek için kullanılan bulut depolama {0} kaldırıldı. Başka bir depolama ya da aktarıcı seçmek için Değiştir… düğmesine tıklayın.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>kaldırılmış bir bulut depolama</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Bu belge resimleriyle birlikte {0} MB; aktarıcı belge başına en çok {1} MB alıyor{2}. Daha az veya daha küçük resim kullanın ya da belgeyi bölün.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Aktarıcı günde en çok {0} belge alıyor: yarın yeniden deneyin.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Aktarıcıda telefonlarınıza ayrılan alan doldu: {1} MB'nin {0} MB'si kaldı. Belgeleri okumuş telefonlar alındığını onayladığında yer açılır; belgelerin süresi {2} gün sonra dolar.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Aktarıcı: belge başına en çok {0} MB, {1} gün saklanır.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Aktarıcı: belge başına en çok {0} MB, {1} gün saklanır, {2} tarihine kadar.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Aktarıcının sınırına sığması için {0} resim küçültüldü.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, son görülme {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} bu bilgisayarı kaldırdı (telefonda ya da verilerini silerek). Artık bu bilgisayardan belge almıyor.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} kaldırıldı.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Seçilen telefonlara gönder…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Telefonlara gönder</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” şuraya gönderilsin:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Gönder</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Bu aktarıcı seçilen telefonlara gönderemez: belge tüm telefonlara gider.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Yalnızca seçilen telefonlara göndermek için önce şu telefonlarda Typeleaf Markdown'ı 0.9.19 veya üstüne güncelleyin: {0}. O zamana kadar belge tüm telefonlara gider.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Aktarıcı telefon seçimini almadı, bu yüzden hiçbir şey gönderilmedi (belge her telefona gidecekti). “Telefona gönder” tüm telefonlara gönderir.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} artık bu gelen kutusunda değil, bu yüzden hiçbir şey gönderilmedi.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Yalnızca: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Gönderilmedi: {0} (artık bu gelen kutusunda değil).</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Daha küçük kod (Typeleaf Markdown 0.9.19 veya üstü gerekir)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Yükleme yarıda kesildi (yavaş veya kararsız bağlantı). Yeniden deneyin.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Yükleme {1} içinden {0} gönderildikten sonra kesildi (yavaş veya kararsız bağlantı). Yeniden deneyin.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Telefona gönder</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>{0} belgeyi telefona gönder…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Denetleniyor…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>düzenleyicide şu an olduğu haliyle gönderilir (henüz kaydedilmedi)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Dosya artık yerinde değil.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Dosya okunamıyor (başka bir program tarafından kullanılıyor olabilir).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Dosya gönderilemeyecek kadar büyük ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Belge işlenemedi.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Tek bir belge için çok büyük.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Aktarıcının bugünkü belge sayısı sınırı aşıldı. Yarın yeniden deneyin.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Aktarıcıda yeterli alan kalmadı.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{1} belgeden {0} tanesi gönderilebilir</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} tanesi bugünkü sınırı aşıyor (günde {1} belge)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} tanesi aktarıcıda kalan alanı aşıyor</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} tanesi belge başına boyut sınırını aşıyor</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} tanesi okunamıyor veya işlenemiyor</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Aktarıcıya şimdiye kadar ne kadar kullanıldığı sorulamadı.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0} belge bırakıldı. Tek seferde en fazla {1} belge gönderilebilir: daha küçük gruplar halinde bırakın. Hiçbir şey gönderilmedi.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Gönderilecek bir şey yok: bunların hiçbiri Markdown veya metin dosyası değil.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Markdown veya metin olmayan diğer {0} dosya dışarıda bırakıldı.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Bırakılan öğelerin yalnızca ilk {0} tanesine bakıldı.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>{0} belgeyi gönder</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Henüz telefon eklenmedi. Önce “Telefonda okuma…” ile bir telefon ekleyin.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Alıcı: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Gönderilecek telefonlar:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Gönderiliyor {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Aktarıcı bekleniyor…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Durduruluyor…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Göndermeyi durdur</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>gönderilmedi (durduruldu)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>gönderilmedi</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>gönderilmedi (bağlanılamıyor; ağı denetleyip yeniden deneyin)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>gönderilmedi (aktarıcı meşgul; biraz sonra yeniden deneyin)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>{0} belge telefona gönderildi. Almak için telefonda aşağı çekin.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>{1} belgeden {0} tanesi telefona gönderildi.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Gönderilmeyen {0} belgeyi yeniden dene</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>{0} belge henüz telefona gönderilmedi:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Göndermeye devam et</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Göndermeyi durdur ve kapat</value>
   </data>
 </root>

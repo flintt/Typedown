@@ -58,6 +58,7 @@ namespace Typedown.Core.Models
                 ImageUploadMethod.Git => typeof(GitConfigModel),
                 ImageUploadMethod.OSS => typeof(OSSConfigModel),
                 ImageUploadMethod.SCP => typeof(SCPConfigModel),
+                ImageUploadMethod.WebDav => typeof(WebDavConfigModel),
                 ImageUploadMethod.PowerShell => typeof(PowerShellModel),
                 _ => typeof(ConfigModel)
             };
@@ -71,6 +72,7 @@ namespace Typedown.Core.Models
                 ImageUploadMethod.Git => "Git",
                 ImageUploadMethod.OSS => "OSS",
                 ImageUploadMethod.SCP => "SCP",
+                ImageUploadMethod.WebDav => "WebDav",
                 ImageUploadMethod.PowerShell => "PowerShell",
                 _ => null
             };
@@ -84,6 +86,7 @@ namespace Typedown.Core.Models
                 ImageUploadMethod.Git => new GitConfigModel(),
                 ImageUploadMethod.OSS => new OSSConfigModel(),
                 ImageUploadMethod.SCP => new SCPConfigModel(),
+                ImageUploadMethod.WebDav => new WebDavConfigModel(),
                 ImageUploadMethod.PowerShell => new PowerShellModel(),
                 _ => null
             };

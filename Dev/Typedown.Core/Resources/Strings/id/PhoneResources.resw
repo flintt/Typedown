@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Tutup</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Kode baru</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Di ponsel, buka aplikasi pembaca dan pindai kode ini. Kode berlaku sekali selama 10 menit dan disembunyikan setelah satu menit; jangan tangkap layar atau bagikan kode ini.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Kode disembunyikan. Pilih Kode baru untuk menampilkan yang lain.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Belum ada ponsel.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Pendaftaran PC ini di relay tidak berlaku lagi. Mulai lagi di Membaca di ponsel.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Relay merespons: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Relay tidak dapat dihubungi. Periksa jaringan lalu coba lagi.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Tidak terlihat selama {0} hari: mungkin direset atau aplikasinya dicopot. Hapus jika tidak dipakai lagi.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Belum ada aplikasinya di ponsel? Pindai kode ini dengan ponsel, atau buka halaman di bawah, untuk mendapatkan Typeleaf Markdown untuk Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Relay sedang dalam pemeliharaan. Coba lagi nanti.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Relay ini dijalankan oleh Typeleaf, versi aplikasi ini yang diterbitkan di Microsoft Store; gratis digunakan dalam batas di bawah ini.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Layanan ini disediakan sekadar untuk kemudahan: mungkin tidak selalu tersedia, dan keandalannya tidak dijamin. Penggunaan penyimpanan WebDAV milik Anda sendiri sebagai gantinya sedang direncanakan.</value>
+    <value>Layanan ini disediakan sekadar untuk kemudahan: mungkin tidak selalu tersedia, dan keandalannya tidak dijamin. Sebagai gantinya, Anda dapat menggunakan penyimpanan WebDAV atau S3 milik Anda sendiri.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Dikirim melalui relay Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Dikirim melalui penyimpanan Anda: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Ubah…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Kirim melalui penyimpanan WebDAV atau S3 milik Anda sendiri, bukan relay Typeleaf. Dokumen dienkripsi di PC ini dan disimpan di folder pilihan Anda sampai setiap ponsel menerimanya; ponsel membacanya dari sana. Tidak ada yang melewati server Typeleaf, dan batasnya hanya batas penyimpanan Anda.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Kompatibel S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Alamat</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Endpoint</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Nama pengguna</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Kata sandi</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Wilayah (kosong: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID kunci akses</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Kunci akses rahasia</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Alamat gaya jalur (MinIO; bukan untuk Aliyun OSS atau Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Ponsel memakai kredensial lain (disarankan: yang hanya bisa membaca dan menulis folder ini)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Nama pengguna atau ID kunci akses untuk ponsel</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Kata sandi atau kunci rahasia untuk ponsel</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Uji koneksi</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Menguji…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Terhubung: folder dapat ditulis, dibaca, dan didaftar isinya ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Simpan dan gunakan</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Isi alamat, nama pengguna, dan kata sandi (serta bucket untuk S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Folder ini sudah berisi kotak masuk ponsel dari PC atau aplikasi lain. Memilih "Simpan dan gunakan" lagi akan mengambil alihnya: ponsel yang ditambahkan di sana tidak lagi menerima dari PC itu dan harus ditambahkan lagi di sini. Untuk mempertahankan keduanya, pilih folder lain untuk PC ini.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Setelah perubahan ini, ponsel yang sudah ditambahkan harus ditambahkan lagi. Pilih “Simpan dan gunakan” lagi untuk melanjutkan.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Penyimpanan tidak menerima nama pengguna dan kata sandi (atau kunci akses dan rahasianya).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Penyimpanan tidak mengizinkan kredensial ini memakai folder atau bucket ini.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Bucket atau folder tidak ditemukan di penyimpanan.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Penyimpanan tidak dapat dihubungi. Periksa alamat dan jaringan, lalu coba lagi.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Sertifikat penyimpanan tidak diterima (kedaluwarsa, ditandatangani sendiri, atau untuk nama lain).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http biasa hanya diizinkan di jaringan lokal. Gunakan alamat https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Itu bukan alamat web (diawali dengan https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucket berada di wilayah lain: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Folder penyimpanan kini berisi kotak masuk lain (dimulai dari awal di PC atau aplikasi lain), jadi ponsel yang ditambahkan di sini tidak lagi menerima darinya.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Di ponsel, pindai kode ini, lalu ketik frasa sandinya. Kode ini memuat kredensial penyimpanan Anda dan kunci kotak masuk: kode disembunyikan setelah satu menit; jangan ambil tangkapan layarnya atau membagikannya.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Frasa sandi kode QR (minimal 6 karakter; Anda mengetiknya di ponsel)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Tampilkan kode QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Frasa sandi minimal 6 karakter.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Di ponsel, tambahkan dulu penyimpanan Anda secara manual (alamat, folder, dan kredensial yang sama), lalu pilih Masukkan kode pemasangan dan ketik kode di bawah. Kode berlaku sekali, selama 10 menit; biarkan jendela ini terbuka sampai ponsel ditambahkan.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, ditambahkan {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Menghapus ponsel hanya berhenti menunggunya: ponsel tetap menyimpan kredensial penyimpanan dan kunci kotak masuk ini. Untuk memutus aksesnya, ubah kata sandi yang dipakainya, lalu pilih “Mulai dari awal” dan tambahkan lagi ponsel lainnya.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>“Mulai dari awal” membuat kotak masuk baru di folder yang sama, dengan kunci baru; setelah itu setiap ponsel harus ditambahkan lagi.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Gunakan penyimpanan saya sendiri…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Tambahkan ponsel</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Gunakan kode QR saja</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Kode QR disembunyikan: kode hanya ditampilkan satu menit setiap kali.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Tampilkan kode QR baru</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Kode QR berisi kredensial penyimpanan Anda, jadi dikunci dengan frasa sandi: pilih di sini, lalu ketikkan di ponsel setelah memindai.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Belum ada aplikasinya di ponsel? Dapatkan Typeleaf Markdown untuk Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Kode kecil ini hanya membuka halaman unduhan; kode ini tidak menambahkan ponsel.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Ganti nama</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Minta kode baru</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Penyimpanan Anda sedang menolak permintaan ({0}), kemungkinan besar karena terlalu banyak: beberapa layanan, seperti Jianguoyun, membatasi jumlah permintaan per akun. Coba lagi dalam {1} menit.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Penyimpanan WebDAV dan S3 Anda, disimpan sekali untuk semua yang memakainya (Kirim ke ponsel, unggahan gambar). Kata sandi dan kunci rahasia disimpan di PC ini, dienkripsi untuk akun Windows Anda. Menghapus koneksi di sini tidak menghapus apa pun di penyimpanan.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Belum ada penyimpanan awan yang ditambahkan.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Tambahkan penyimpanan awan…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Nama (seperti ditampilkan di sini)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Berhasil masuk ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Hapus “{0}”? Tidak ada yang dihapus di penyimpanan; pengiriman melaluinya (Kirim ke ponsel, unggahan gambar) berhenti sampai yang lain dipilih.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Kembali ke Membaca di ponsel</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Ke mana dokumen dikirim</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Relay Typeleaf (gratis, tanpa pengaturan)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Penyimpanan awan Anda</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Belum ada penyimpanan awan: tambahkan di Pengaturan &gt; Penyimpanan awan.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Folder kotak masuk ponsel</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Penyimpanan awan</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Folder tidak ditemukan di alamat ini. Periksa alamatnya: apakah berakhir dengan nama folder bersama dan “/” (misalnya https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Rantai sertifikat server tidak lengkap: server mengirim sertifikatnya tanpa sertifikat perantara. Pasang rantai lengkap di server (misalnya fullchain.pem), lalu coba lagi.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Sertifikat server untuk nama lain. Alamat IP tidak cocok dengan sertifikat yang diterbitkan untuk nama domain: gunakan nama yang tertera di sertifikat.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Tampilkan lebih besar</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Klik di mana saja atau tekan Esc untuk menutup</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Tidak ada jawaban dari {0} dalam {1} dtk. Periksa alamat dan port; lewat VPN nama itu bisa mengarah ke server lain; port yang tidak berbicara HTTPS (TLS) tidak pernah menjawab.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Hentikan</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Dihentikan: tidak diuji.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: setiap folder langsung di bawah /dav/ menjadi folder sinkronisasi tersendiri. Letakkan yang ini di dalam folder sinkronisasi yang sudah ada, misalnya 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Folder ini tidak ada di penyimpanan: {0}. Buat dulu di sana, atau pilih "Buat folder" untuk membuatnya sekarang (di Jianguoyun, folder langsung di bawah /dav/ menjadi folder sinkronisasi baru).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Buat folder</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Terjadi kesalahan. Rinciannya ada di log.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Penyimpanan mengalami masalahnya sendiri. Coba lagi sebentar lagi.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Penyimpanan menjawab dengan cara yang tidak bisa dipakai aplikasi ini. Periksa bahwa alamatnya adalah alamat WebDAV atau S3 (bukan halaman web), lalu coba lagi.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Terhubung. Menyimpan…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Koneksi berfungsi ({0} ms). Koneksi belum disimpan: klik Simpan untuk menyimpannya.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Penyimpanan tidak selesai dalam {0} detik, jadi koneksi tidak disimpan. Klik Simpan untuk mencoba lagi.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Kata sandi tidak dapat disimpan di PC ini, jadi koneksi tidak disimpan. Klik Simpan untuk mencoba lagi.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Koneksi tidak dapat ditulis di PC ini, jadi tidak disimpan. Klik Simpan untuk mencoba lagi.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” ditambahkan.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” disimpan.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Masukkan kata sandi lagi: kata sandi disimpan di Pengelola Kredensial Windows, yang tidak merespons. Klik Edit.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Kunci membaca di ponsel masih ada di Pengelola Kredensial Windows, yang tidak merespons. Coba lagi nanti atau setelah memulai ulang PC. Jika tetap begitu, klik Mulai dari awal dan tambahkan ponsel Anda lagi.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Penyimpanan awan untuk mengirim perlu kata sandinya dimasukkan lagi: di Pengaturan &gt; Penyimpanan awan, klik Edit.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Memuat…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Belum ada ponsel yang ditambahkan. Tambahkan satu, dan dokumen ini dikirim ke ponsel itu.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Penyimpanan awan yang dipakai untuk mengirim, {0}, telah dihapus. Klik Ubah… untuk memilih penyimpanan lain atau relay.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>penyimpanan awan yang telah dihapus</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Dokumen ini berukuran {0} MB beserta gambarnya; relay menerima hingga {1} MB per dokumen{2}. Gunakan lebih sedikit gambar atau gambar yang lebih kecil, atau pecah dokumennya.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Relay menerima hingga {0} dokumen per hari: coba lagi besok.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Ruang untuk ponsel Anda di relay sudah penuh: tersisa {0} MB dari {1} MB. Ponsel yang telah membaca dokumen mengosongkan ruang saat mengonfirmasi penerimaannya; dokumen kedaluwarsa setelah {2} hari.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relay: hingga {0} MB per dokumen, disimpan {1} hari.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relay: hingga {0} MB per dokumen, disimpan {1} hari, sampai {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} gambar diperkecil agar muat dalam batas relay.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Ponsel</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, terakhir terlihat {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} telah menghapus PC ini (di ponsel atau dengan menghapus datanya). Ponsel itu tidak lagi menerima dari PC ini.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} telah dihapus.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Kirim ke ponsel pilihan…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Kirim ke ponsel</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Kirim “{0}” ke:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Kirim</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Relay ini tidak dapat mengirim ke ponsel pilihan: dokumen terkirim ke semuanya.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Untuk mengirim hanya ke ponsel pilihan, perbarui dulu Typeleaf Markdown ke 0.9.19 atau yang lebih baru di: {0}. Sampai saat itu, dokumen terkirim ke semua ponsel.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Relay tidak menerima pilihan ponsel, jadi tidak ada yang dikirim (dokumen akan terkirim ke setiap ponsel). “Kirim ke ponsel” mengirim ke semuanya.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} tidak lagi ada di kotak masuk ini, jadi tidak ada yang dikirim.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Hanya ke: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Tidak ke {0}: tidak lagi ada di kotak masuk ini.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kode lebih kecil (perlu Typeleaf Markdown 0.9.19 atau yang lebih baru)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Unggahan terputus di tengah jalan (koneksi lambat atau tidak stabil). Coba lagi.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Unggahan terputus setelah {0} dari {1} (koneksi lambat atau tidak stabil). Coba lagi.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Kirim ke ponsel</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Kirim {0} dokumen ke ponsel…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Memeriksa…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>dikirim sesuai isinya di editor saat ini (belum disimpan)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>File sudah tidak ada di tempatnya.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>File tidak dapat dibaca (mungkin sedang digunakan oleh program lain).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>File terlalu besar untuk dikirim ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Dokumen tidak dapat dirender.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Terlalu besar untuk satu dokumen.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Melebihi jumlah dokumen hari ini untuk relay. Coba lagi besok.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Ruang yang tersisa di relay tidak cukup.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{0} dari {1} dapat dikirim</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} melebihi batas hari ini ({1} dokumen per hari)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} melebihi ruang yang tersisa di relay</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} melebihi batas ukuran per dokumen</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} tidak dapat dibaca atau dirender</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Tidak dapat menanyakan ke relay berapa yang sudah terpakai sejauh ini.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0} dokumen diseret ke sini. Paling banyak {1} dapat dikirim sekaligus: seret dalam kelompok yang lebih kecil. Tidak ada yang dikirim.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Tidak ada yang dapat dikirim: tidak satu pun berupa file Markdown atau teks.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>{0} file lain bukan Markdown atau teks dan tidak disertakan.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Hanya {0} item pertama yang diseret yang diperiksa.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Kirim {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Belum ada ponsel yang ditambahkan. Tambahkan dulu di “Membaca di ponsel…”.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Ke: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Kirim ke:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Mengirim {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Menunggu relay…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Menghentikan…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Hentikan pengiriman</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>tidak dikirim (dihentikan)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>tidak dikirim</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>tidak dikirim (tidak dapat terhubung; periksa jaringan lalu coba lagi)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>tidak dikirim (relay sedang sibuk; coba lagi nanti)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>{0} dokumen terkirim ke ponsel. Tarik ke bawah di ponsel untuk menerimanya.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>{0} dari {1} dokumen terkirim ke ponsel.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Kirim ulang {0} yang belum terkirim</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>{0} dokumen belum terkirim ke ponsel:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Lanjutkan pengiriman</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Hentikan pengiriman dan tutup</value>
   </data>
 </root>

@@ -346,11 +346,11 @@
     <comment>通用/打开后应用会在文件发生修改时自动保存</comment>
   </data>
   <data name="General.AutoSave.Title" xml:space="preserve">
-    <value>Estalvi automàtic</value>
+    <value>Desament automàtic</value>
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Costum</value>
+    <value>Personalitzat</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Llum</value>
+    <value>Clar</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -690,7 +690,7 @@
     <comment>视图/窗口</comment>
   </data>
   <data name="Editor.FontFamily.Placeholder" xml:space="preserve">
-    <value>Predeterminat</value>
+    <value>Per defecte</value>
   </data>
   <data name="Editor.ListIndentation.Description" xml:space="preserve">
     <value>Sagnat escrit per als elements de llista imbricats. 4 espais coincideix amb Obsidian i amb la majoria d'altres editors</value>
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Llegiu documents al telèfon a través d'un servidor intermediari: Fitxer &gt; Exporta &gt; Envia al telèfon, els menús de la pestanya i del fitxer i la barra d'estat. Desactivat: tot amagat i no s'envia res al servidor intermediari.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Emmagatzematge al núvol</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>La configuració pròpia d'aquesta pujada (a sota)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Encara no hi ha cap emmagatzematge WebDAV desat: afegiu-ne un amb «Afegeix emmagatzematge al núvol…».</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>L'emmagatzematge al núvol que fa servir aquesta pujada ja no està desat: trieu-ne un altre a la seva configuració.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Torna a la pujada d'imatges</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>La pujada a «{0}» ha fallat: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Carpeta per a les imatges</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Obligatori: l'editor i els vostres lectors obren les imatges sense la vostra contrasenya de WebDAV, així que un enllaç a l'adreça WebDAV no es veuria. Introduïu una adreça on els mateixos fitxers es puguin llegir sense iniciar sessió (un servidor web o una compartició pública); l'enllaç és aquesta adreça, després la carpeta i el nom del fitxer.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Pujar a WebDAV requereix un emmagatzematge WebDAV desat i una URL pública.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Ompliu Bucket: el bucket on van les imatges.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

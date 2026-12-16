@@ -406,7 +406,7 @@
     <comment>通用/重置应用</comment>
   </data>
   <data name="General.ShortcutKeys.Description" xml:space="preserve">
-    <value>Shortcuts tad-dwana</value>
+    <value>Shortcuts personalizzati</value>
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
@@ -426,7 +426,7 @@
     <comment>通用/打开上次使用的文件</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenFolder" xml:space="preserve">
-    <value>Iftaħ il-fowlder tad-dwana</value>
+    <value>Iftaħ fowlder personalizzat</value>
     <comment>通用/打开指定文件夹</comment>
   </data>
   <data name="General.StartupAction.FolderStartupAction.OpenLast" xml:space="preserve">
@@ -502,7 +502,7 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>It-tlugħ tat-test</value>
+    <value>Tlugħ ta' prova</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
@@ -518,7 +518,7 @@
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Tella' l-Issettjar</value>
+    <value>Issettjar tat-Tlugħ</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Dawl</value>
+    <value>Ċar</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Aqra d-dokumenti fuq il-mowbajl tiegħek permezz ta' relay: Fajl &gt; Esporta &gt; Ibgħat lill-mowbajl, il-menus tat-tabs u tal-fajls u l-istatus bar. Mitfi: kollha moħbija, u xejn ma jintbagħat lir-relay.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Ħażna fil-cloud</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>L-issettjar proprji ta’ dan it-tlugħ (taħt)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Għad m’hemm l-ebda ħażna WebDAV issejvjata: żid waħda b’“Żid ħażna fil-cloud…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Il-ħażna fil-cloud li juża dan it-tlugħ m’għadhiex issejvjata: agħżel oħra fl-issettjar tiegħu.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Lura għat-tlugħ tal-immaġni</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>It-tlugħ għal “{0}” falla: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Folder għall-immaġni</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Meħtieġ: l-editur u l-qarrejja tiegħek jiftħu l-istampi mingħajr il-password WebDAV tiegħek, għalhekk link għall-indirizz WebDAV ma jidhirx. Daħħal indirizz fejn l-istess fajls jinqraw mingħajr login (server tal-web jew qsim pubbliku); il-link huwa dan l-indirizz, imbagħad il-folder u l-isem tal-fajl.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>It-tlugħ għal WebDAV jeħtieġ ħażna WebDAV issejvjata u URL pubbliku.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Imla Bucket: il-bucket fejn imorru l-istampi.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

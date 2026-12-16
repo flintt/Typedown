@@ -56,7 +56,7 @@ namespace Typedown.Core.Services
 
         private static HttpClient CreateClient()
         {
-            var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
+            var http = Typedown.Storage.StorageHttp.Create(TimeSpan.FromSeconds(20));
             // GitHub's API refuses a request without a User-Agent.
             http.DefaultRequestHeaders.UserAgent.ParseAdd(Typedown.Automation.Brand.Name + "-update-check");
             http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");

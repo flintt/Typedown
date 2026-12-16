@@ -62,6 +62,11 @@
                     <FontIcon Glyph="&#xf000;"/>
                 </muxc:NavigationViewItem.Icon>
             </muxc:NavigationViewItem>
+            <muxc:NavigationViewItem Content="{u:LocaleString Key=CloudStorage.Title}" Tag="CloudStorage" AutomationProperties.AutomationId="SettingsNavCloudStorage">
+                <muxc:NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xe753;"/>
+                </muxc:NavigationViewItem.Icon>
+            </muxc:NavigationViewItem>
             <muxc:NavigationViewItem Content="{u:LocaleString Key=About.Title}" Tag="About">
                 <muxc:NavigationViewItem.Icon>
                     <FontIcon Glyph="&#xe946;"/>

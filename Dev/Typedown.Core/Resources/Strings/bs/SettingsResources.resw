@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Običaj</value>
+    <value>Prilagođeno</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -446,7 +446,7 @@
     <comment>图片/复制到路径</comment>
   </data>
   <data name="Image.InsertActions.Upload" xml:space="preserve">
-    <value>Uploaduj sliku</value>
+    <value>Otpremi sliku</value>
     <comment>图片/上传图片</comment>
   </data>
   <data name="Image.Title" xml:space="preserve">
@@ -502,11 +502,11 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>Test upload</value>
+    <value>Testno otpremanje</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
-    <value>Uploaduj slike</value>
+    <value>Otpremi slike</value>
     <comment>图片/图片上传</comment>
   </data>
   <data name="RestartAppIsRequireForChangesToTakeEffect" xml:space="preserve">
@@ -518,7 +518,7 @@
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Uploaduj postavke</value>
+    <value>Postavke otpremanja</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>Mračan</value>
+    <value>Tamna</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Svjetlo</value>
+    <value>Svijetla</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Čitajte dokumente na telefonu preko posredničkog servera: Datoteka &gt; Izvoz &gt; Pošalji na telefon, meniji kartice i datoteke te statusna traka. Isključeno: sve je sakriveno i ništa se ne šalje posredničkom serveru.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Pohrana u oblaku</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Vlastite postavke ovog uploada (ispod)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Još nema sačuvane WebDAV pohrane: dodajte je pomoću „Dodaj pohranu u oblaku…“.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Pohrana u oblaku koju ovaj upload koristi više nije sačuvana: odaberite drugu u njegovim postavkama.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Nazad na upload slika</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Upload na „{0}“ nije uspio: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Folder za slike</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Obavezno: uređivač i vaši čitaoci otvaraju slike bez vaše WebDAV lozinke, pa se veza na WebDAV adresu ne bi prikazala. Unesite adresu na kojoj se isti fajlovi mogu čitati bez prijave (web server ili javno dijeljenje); veza je ova adresa, zatim folder i ime fajla.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Upload na WebDAV traži sačuvanu WebDAV pohranu i javni URL.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Popunite Bucket: bucket u koji idu slike.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

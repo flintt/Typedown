@@ -214,7 +214,7 @@
     <comment>文件保存对话框/保存</comment>
   </data>
   <data name="SaveErrorTitle" xml:space="preserve">
-    <value>Save ବିଫଳ ହୋଇଛି</value>
+    <value>ସଞ୍ଚୟ ବିଫଳ ହୋଇଛି</value>
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
@@ -296,7 +296,7 @@
     <value>{1} ମଧ୍ୟରୁ {0} ନମ୍ବର ଫଟୋ ଅପଲୋଡ୍ ହେଉଛି…</value>
   </data>
   <data name="UploadImages.Done" xml:space="preserve">
-    <value>{1} ମଧ୍ୟରୁ {0}ଟି ଫଟୋ ଅପଲୋଡ୍ ହୋଇଛି। ଡକ୍ୟୁମେଣ୍ଟରେ ସେଗୁଡ଼ିକର ଠିକଣା ଏବେ ଅପଲୋଡ୍ ହୋଇଥିବା କପିକୁ ସୂଚାଉଛି; Undo ସ୍ଥାନୀୟ ପାଥଗୁଡ଼ିକୁ ଫେରାଇ ଆଣେ।</value>
+    <value>{1} ମଧ୍ୟରୁ {0}ଟି ଫଟୋ ଅପଲୋଡ୍ ହୋଇଛି। ଡକ୍ୟୁମେଣ୍ଟରେ ସେଗୁଡ଼ିକର ଠିକଣା ଏବେ ଅପଲୋଡ୍ ହୋଇଥିବା କପିକୁ ସୂଚାଉଛି; ପୂର୍ବବତ୍ କରନ୍ତୁ ସ୍ଥାନୀୟ ପାଥଗୁଡ଼ିକୁ ଫେରାଇ ଆଣେ।</value>
   </data>
   <data name="UploadImages.Cancelled" xml:space="preserve">
     <value>ବାତିଲ୍ ହୋଇଛି। {1} ମଧ୍ୟରୁ {0}ଟି ଫଟୋ ଅପଲୋଡ୍ ହୋଇଛି, ଏବଂ ଡକ୍ୟୁମେଣ୍ଟରେ ସେଗୁଡ଼ିକର ଠିକଣା ବଦଳାଯାଇଛି।</value>
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>ସେଭ୍ ନ କରି ବନ୍ଦ ହେଲା; ସେଭ୍ ହୋଇନଥିବା ପରିବର୍ତ୍ତନ ବାଦ୍ ଦିଆଗଲା।</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>ସମ୍ପୂର୍ଣ୍ଣ ହୋଇନଥିବା ଏକ ସଞ୍ଚୟରୁ {0} ପୁନଃସ୍ଥାପିତ ହେଲା।</value>
   </data>
 </root>

@@ -423,4 +423,7 @@
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Lukket uden at gemme; de ikke-gemte ændringer blev kasseret.</value>
   </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} blev gendannet fra en gemning, der ikke blev fuldført.</value>
+  </data>
 </root>

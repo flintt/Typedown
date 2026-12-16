@@ -176,6 +176,14 @@ namespace Typedown.Core.ViewModels
             {
                 // Written off the UI thread: every few seconds while the caret moves, and a slow disk held the typing.
                 _ = Task.Run(CursorMemory.Flush);
+                // Between two documents (an open's backup question is up): the editor's text is the one before's and the
+                // window's state on its way to the next one's - nothing of the document shown is saved or backed up
+                // (A5). The tabs in the background are their own snapshots: backed up as ever.
+                if (arrival.Pending)
+                {
+                    await BackupDirtyBackgroundTabsAsync();
+                    return;
+                }
                 if (SettingsViewModel.AutoSave)
                 {
                     EditorViewModel.AutoSavedSucc = await AutoSaveFile();
@@ -208,7 +216,7 @@ namespace Typedown.Core.ViewModels
             {
                 // Not while the reader is asked what to do about a change on disk: written then, the save put their text
                 // over the other version before they answered (and a Reload swapped the two).
-                if (reloadDialogOpened || saveConflictOpen)
+                if (reloadDialogOpened || saveConflictOpen || arrival.Pending)
                     return false;
                 if (SettingsViewModel.AutoSave && EditorViewModel.FileLoaded && (EditorViewModel.FileHash != EditorViewModel.CurrentHash) && FilePath != null)
                     return await Save(false);
@@ -257,6 +265,8 @@ namespace Typedown.Core.ViewModels
 
         private async Task<bool> AutoBackupFile()
         {
+            // Between two documents (DocumentArrival): no backup is written or deleted under either one's name.
+            if (arrival.Pending) return true;
             var active = TabsViewModel?.ActiveTab;
             if (EditorViewModel.FileHash != EditorViewModel.CurrentHash && WorthBackup(FilePath, EditorViewModel.Markdown))
             {
@@ -371,16 +381,16 @@ namespace Typedown.Core.ViewModels
                 return;
             else
                 TabsViewModel?.ActiveTab?.BecomeNewDocument();
-            FilePath = null;
-            FileFormat = TextFileFormat.Default;
-            EditorViewModel.FileHash = Common.SimpleHash(Common.DefaultMarkdwn);
-            // The new document (Services.DocumentOperation): the backup question below is a wait.
+            // Until the new document is in place the editor holds the one before (DocumentArrival): nothing of it is saved
+            // or backed up meanwhile - the backup question below is a wait.
+            using var arriving = arrival.Begin(null);
+            // The new document (Services.DocumentOperation).
             var op = DocumentOperation.Of(TabsViewModel);
             string backup = null;
             // A text asked for (a template) is not traded for an untitled backup: that one stays for the next plain New.
             if (initialText == null && AppViewModel.GetInstances().Where(x => x != AppViewModel).All(x => !string.IsNullOrEmpty(x.FileViewModel.FilePath)))
             {
-                backup = await CheckBackup(FilePath, EditorViewModel.FileHash);
+                backup = await CheckBackup(null, Common.SimpleHash(Common.DefaultMarkdwn));
             }
             // Another tab shown meanwhile: the new document's text does not go into its editor. Its own tab, put away before
             // it had a text, is given the blank one.
@@ -389,14 +399,22 @@ namespace Typedown.Core.ViewModels
                 Log.Debug("new document: another tab was shown while a backup was asked about; left blank");
                 if (op.SameDocument && op.Tab != null)
                 {
+                    // Put away with the window's state of the document before (its path among it): untitled, as it is.
+                    op.Tab.FilePath = null;
+                    op.Tab.FileFormat = TextFileFormat.Default;
                     op.Tab.Markdown = Common.DefaultMarkdwn;
                     op.Tab.CurrentHash = op.Tab.FileHash = Common.SimpleHash(Common.DefaultMarkdwn);
                     op.Tab.Saved = true;
                 }
                 return;
             }
+            // The new document in place, in one step (as an open's file is): no path, the default format and hash, its text.
+            FilePath = null;
+            FileFormat = TextFileFormat.Default;
+            EditorViewModel.FileHash = Common.SimpleHash(Common.DefaultMarkdwn);
             // A text asked for is as an untitled document recovered is: in the editor as its own, not saved, kept by backups.
             ApplyLoadedState(backup ?? initialText ?? Common.DefaultMarkdwn, fromBackup: backup != null || initialText != null);
+            arriving.Dispose();
             if (postMessage)
             {
                 EditorViewModel.PostLoadFile(EditorViewModel.Markdown, backup == null ? initialCursor : null);
@@ -428,6 +446,10 @@ namespace Typedown.Core.ViewModels
         // Files asked to be read, counted: a read that ends after a later one began into the same tab is not shown.
         private int openRequests;
 
+        // An open or a new document on its way into the editor (Services.DocumentArrival): nothing is saved or backed up
+        // from the editor meanwhile.
+        private readonly DocumentArrival arrival = new();
+
         // Files are opened one at a time, in the order asked. Asked at the same moment (several files opened from Explorer,
         // each handed over by a launch of its own; the automation's document.open), each put a tab of its own in front and
         // read its file, and by the time a read ended another one's tab was shown: A08's guard below dropped every one but
@@ -451,6 +473,8 @@ namespace Typedown.Core.ViewModels
                     _ = AppViewModel.XamlRoot?.Content?.DispatcherQueue?.RunIdleAsync(() => { PInvoke.SetForegroundWindow(window); });
                     return false;
                 }
+                // A file not there whose save was cut off part way is put back from what the save left beside it.
+                if (!File.Exists(path)) await PutBackUnfinishedSave(path);
                 // A recent file that is not there stays in the list (greyed out): a network drive or a USB stick may only
                 // be unplugged. The reader removes it if it is gone for good.
                 if (!File.Exists(path))
@@ -463,55 +487,69 @@ namespace Typedown.Core.ViewModels
                     if (!preview) existing.IsPreview = false; // double-click / explicit open pins a preview tab
                     return true;
                 }
-                if (TabsViewModel != null && !(preview ? TabsViewModel.CanReuseActiveTabForPreview : TabsViewModel.IsActiveTabBlank))
-                    startedTab = TabsViewModel.BeginNewTab();
                 var openedAt = System.Diagnostics.Stopwatch.StartNew();
-                // The tab the file goes into: the one begun for it, or the one shown that it reuses.
-                var openingTab = startedTab ?? TabsViewModel?.ActiveTab;
-                var request = ++openRequests;
-                var (text, format) = await TextFileFormat.ReadAsync(path);
-                // A later file asked into the same tab meanwhile (a preview tab, A then B clicked): the one asked last is
-                // shown - B read first and A after put A back over it (the 2026-11-11 recheck of A08).
-                if (startedTab == null && request != openRequests && TabsViewModel?.ActiveTab == openingTab)
+                string text;
+                long readMs;
+                // From here until the file is in place the editor holds the document before (DocumentArrival): nothing is
+                // saved or backed up from it, under this file's name or the other's.
+                using (arrival.Begin(path))
                 {
-                    Log.Debug($"open {System.IO.Path.GetFileName(path)}: another file was asked into this tab while it was read; not opened");
-                    return false;
-                }
-                // Another tab shown while the file was read (a slow disk, a share): the file is not put into it - it took
-                // that tab's path, text and undo history and marked it saved (the audit's A08). The open is dropped, and a
-                // tab begun for it with it.
-                if (TabsViewModel != null && TabsViewModel.ActiveTab != openingTab)
-                {
-                    Log.Debug($"open {System.IO.Path.GetFileName(path)}: another tab was shown while it was read; not opened");
-                    TabsViewModel.DropNewTab(startedTab);
-                    return false;
-                }
-                EditionHooks.ReportDocumentOnDisk(path, text, written: false);
-                // Read: the reused tab now holds another document.
-                if (startedTab == null) TabsViewModel?.ActiveTab?.BecomeNewDocument();
-                var op = DocumentOperation.Of(TabsViewModel, openingTab);
-                FileFormat = format;
-                var readMs = openedAt.ElapsedMilliseconds;
-                EditorViewModel.FirstStart = false;
-                EditorViewModel.FileHash = Common.SimpleHash(text);
-                DiskHash = EditorViewModel.FileHash;
-                FilePath = path;
-                _ = AccessHistory.RecordFileHistory(FilePath);
-                var backup = await CheckBackup(path, EditorViewModel.FileHash);
-                // Another tab shown while the backup was asked about (an automation's switch): nothing of the file goes into
-                // the editor - it belongs to that tab now. Its own tab had its path and hashes already but not its text,
-                // and was put away like that: read again when it is shown (Pending), not saved with another text in it.
-                if (!op.Shown)
-                {
-                    Log.Debug($"open {System.IO.Path.GetFileName(path)}: another tab was shown while the backup was asked about; read when shown");
-                    if (op.SameDocument && op.Tab != null)
+                    if (TabsViewModel != null && !(preview ? TabsViewModel.CanReuseActiveTabForPreview : TabsViewModel.IsActiveTabBlank))
+                        startedTab = TabsViewModel.BeginNewTab();
+                    // The tab the file goes into: the one begun for it, or the one shown that it reuses.
+                    var openingTab = startedTab ?? TabsViewModel?.ActiveTab;
+                    var request = ++openRequests;
+                    TextFileFormat format;
+                    (text, format) = await TextFileFormat.ReadAsync(path);
+                    // A later file asked into the same tab meanwhile (a preview tab, A then B clicked): the one asked last is
+                    // shown - B read first and A after put A back over it (the 2026-11-11 recheck of A08).
+                    if (startedTab == null && request != openRequests && TabsViewModel?.ActiveTab == openingTab)
                     {
-                        op.Tab.FilePath = path;
-                        op.Tab.Pending = true;
+                        Log.Debug($"open {System.IO.Path.GetFileName(path)}: another file was asked into this tab while it was read; not opened");
+                        return false;
                     }
-                    return false;
+                    // Another tab shown while the file was read (a slow disk, a share): the file is not put into it - it took
+                    // that tab's path, text and undo history and marked it saved (the audit's A08). The open is dropped, and a
+                    // tab begun for it with it.
+                    if (TabsViewModel != null && TabsViewModel.ActiveTab != openingTab)
+                    {
+                        Log.Debug($"open {System.IO.Path.GetFileName(path)}: another tab was shown while it was read; not opened");
+                        TabsViewModel.DropNewTab(startedTab);
+                        return false;
+                    }
+                    EditionHooks.ReportDocumentOnDisk(path, text, written: false);
+                    // Read: the reused tab now holds another document.
+                    if (startedTab == null) TabsViewModel?.ActiveTab?.BecomeNewDocument();
+                    var op = DocumentOperation.Of(TabsViewModel, openingTab);
+                    readMs = openedAt.ElapsedMilliseconds;
+                    var fileHash = Common.SimpleHash(text);
+                    // The backup asked about before anything of the window is the file's: the question is a wait (a dialog
+                    // that can stay up for minutes), and with the path and hashes the file's already and the text still the
+                    // document before's, the save timer wrote that text into this file and deleted its backup (A5).
+                    _ = AccessHistory.RecordFileHistory(path);
+                    var backup = await CheckBackup(path, fileHash);
+                    // Another tab shown while the backup was asked about (an automation's switch): nothing of the file goes into
+                    // the editor - it belongs to that tab now. Its own tab was put away without the file's text: given the
+                    // path and read again when it is shown (Pending), not saved with another text in it.
+                    if (!op.Shown)
+                    {
+                        Log.Debug($"open {System.IO.Path.GetFileName(path)}: another tab was shown while the backup was asked about; read when shown");
+                        if (op.SameDocument && op.Tab != null)
+                        {
+                            op.Tab.FilePath = path;
+                            op.Tab.Pending = true;
+                        }
+                        return false;
+                    }
+                    // The file in place, in one step - no wait from here to the text: the path, the format, the hashes and
+                    // the text are one document's at every moment a save or a backup can look.
+                    FileFormat = format;
+                    EditorViewModel.FirstStart = false;
+                    EditorViewModel.FileHash = fileHash;
+                    DiskHash = fileHash;
+                    FilePath = path;
+                    ApplyLoadedState(backup ?? text, fromBackup: backup != null);
                 }
-                ApplyLoadedState(backup ?? text, fromBackup: backup != null);
                 if (postMessage)
                 {
                     var cursor = SettingsViewModel.RememberCursorPosition ? CursorMemory.Get(path) : null;
@@ -749,6 +787,13 @@ namespace Typedown.Core.ViewModels
             {
                 if (disposables.IsDisposed || FilePath != path || !op.Shown)
                     return false;
+                // Between two documents (an open's backup question is up; a save asked meanwhile by the timer, a key or
+                // a client): the editor's text is not this path's document's - nothing is written (A5).
+                if (arrival.Pending)
+                {
+                    Log.Debug("save: asked while another document was on its way into the editor; nothing written");
+                    return false;
+                }
                 return await SaveCore(alert, op);
             }
             finally
@@ -786,6 +831,67 @@ namespace Typedown.Core.ViewModels
                 Log.Debug($"save: '{path}' could not be read to compare before writing ({ex.GetType().Name}); written as before");
                 return null;
             }
+        }
+
+        /// <summary>
+        /// A file that is not there, put back from what a save of it cut off part way left beside it (SafeFile.
+        /// RecoverUnfinishedSave: the power gone or the app ended between the replace's two renames), and said so.
+        /// </summary>
+        private async Task PutBackUnfinishedSave(string path)
+        {
+            var recovered = SafeFile.RecoverUnfinishedSave(path, Log.Debug);
+            if (recovered != null) await NoteSaveRecovered(recovered);
+        }
+
+        // A kept copy's label: the content before a save that did not finish.
+        private const string KeptBeforeSave = "before the save";
+
+        /// <summary>
+        /// A notice that a file was put back from a save that did not finish, naming it. The content before that save,
+        /// when it was left aside (in doubt which is whole), goes to a kept copy (AutoBackup.KeepCopy) - not left beside the
+        /// file under the system's "~RF" name - and the notice says where.
+        /// </summary>
+        private async Task NoteSaveRecovered(SafeFile.SaveRecovery recovered)
+        {
+            string copied = null;
+            var copyFailed = false;
+            if (recovered.KeptAside != null)
+            {
+                try
+                {
+                    var (text, _) = await TextFileFormat.ReadAsync(recovered.KeptAside);
+                    copied = await AutoBackup.KeepCopy(recovered.Path, text, KeptBeforeSave);
+                    if (copied != null) File.Delete(recovered.KeptAside);
+                }
+                catch (Exception ex) { Log.Debug($"save recovery: {Path.GetFileName(recovered.KeptAside)}: not kept as a copy: {ex.Message}"); }
+                copyFailed = copied == null;
+                Log.Debug(copied != null
+                    ? $"save recovery: the content before the save of '{Path.GetFileName(recovered.Path)}' kept as '{Path.GetFileName(copied)}'"
+                    : $"save recovery: the content before the save of '{Path.GetFileName(recovered.Path)}' left beside it as '{Path.GetFileName(recovered.KeptAside)}'");
+            }
+            var ui = AppViewModel?.UIViewModel;
+            if (ui == null) return;
+            var name = Path.GetFileName(recovered.Path);
+            var line = string.Format(Locale.GetDialogString("FileNotice.SaveRecovered") ?? "{0} was restored from a save that did not finish.", name);
+            var also = copied != null
+                ? string.Format(Locale.GetDialogString("FileNotice.CopyKept") ?? "The other version was saved as {0}.", Path.GetFileName(copied))
+                : copyFailed ? Locale.GetDialogString("FileNotice.CopyFailed") ?? "The other version could not be saved as a copy." : null;
+            // Sentences in Chinese and Japanese end in a full stop of their own and go on without a space.
+            if (also != null) line += (line.EndsWith("。") ? "" : " ") + also;
+            ui.ShowNotice(new Notice
+            {
+                Key = "saveRecovered:" + recovered.Path,
+                AutomationId = "SaveRecoveredNotice",
+                Text = line,
+                Where = name,
+                Actions = copied == null ? Array.Empty<NoticeAction>() : new[]
+                {
+                    new NoticeAction { Text = Locale.GetString("Open"), AutomationId = "SaveRecoveredNoticeOpenCopy", Run = () => ui.OpenPath(copied, Common.OpenFile) },
+                    new NoticeAction { Text = Locale.GetString("OpenFileLocation"), AutomationId = "SaveRecoveredNoticeCopyFolder", Run = () => ui.OpenPath(copied, Common.OpenFileLocation) },
+                },
+                InHistory = true,
+                Repeats = true,
+            });
         }
 
         /// <summary>A copy of one version, kept for good (AutoBackup.KeepCopy), the log saying where.</summary>
@@ -1249,8 +1355,15 @@ namespace Typedown.Core.ViewModels
         {
             try
             {
+                // As an export's answer: only for a print this window asked the page for (Print), once.
+                if (TakePendingExport(args)?.IsPrint != true)
+                {
+                    Log.Debug("print: an answer from the page for no print this window asked for; refused");
+                    return false;
+                }
                 if (await ShowExportError(args)) return false;
-                var html = args["html"].ToString();
+                if (args["html"]?.Type != JTokenType.String) return false;
+                var html = (string)args["html"];
                 var fileExport = ServiceProvider.GetService<IFileExport>();
                 await fileExport.Print(Path.GetDirectoryName(FilePath), html, FileName);
                 return true;
@@ -1262,17 +1375,31 @@ namespace Typedown.Core.ViewModels
             }
         }
 
+        // The exports asked of the page and not answered yet: where each is written stays on this side.
+        private readonly PendingExports pendingExports = new();
+
+        private PendingExports.Export TakePendingExport(JToken args) =>
+            pendingExports.Take(args is JObject && args["context"] is JObject context && context["ticket"]?.Type == JTokenType.String ? (string)context["ticket"] : null);
+
         private async Task<bool> ExportCallback(JToken args)
         {
             try
             {
+                // The file and the format are the ones this window chose when it asked (ExportTo): the page's answer
+                // names its ticket and nothing else of it is believed. No ticket, or one answered already: refused,
+                // nothing written, nothing shown (A3).
+                var export = TakePendingExport(args);
+                if (export == null || export.IsPrint)
+                {
+                    Log.Debug("export: an answer from the page for no export this window asked for; refused");
+                    return false;
+                }
                 if (await ShowExportError(args)) return false;
-                var html = args["html"].ToString();
-                var filePath = args["context"]["filePath"].ToString();
-                var configId = args["context"]["configId"].ToObject<int>();
-                var config = await ServiceProvider.GetService<IFileExport>().GetExportConfig(configId);
-                await config.LoadExportConfig().Export(ServiceProvider, html, filePath);
-                Exported(filePath);
+                if (args["html"]?.Type != JTokenType.String) return false;
+                var html = (string)args["html"];
+                var config = await ServiceProvider.GetService<IFileExport>().GetExportConfig(export.ConfigId);
+                await config.LoadExportConfig().Export(ServiceProvider, html, export.FilePath);
+                Exported(export.FilePath);
                 return true;
             }
             catch (Exception ex)
@@ -1342,6 +1469,9 @@ namespace Typedown.Core.ViewModels
         private async Task<bool> RestoreSession()
         {
             var session = SessionMemory.Load();
+            // The session's files whose save was cut off part way, put back as the session was looked at (SessionMemory).
+            foreach (var recovered in SessionMemory.TakeRecovered())
+                await NoteSaveRecovered(recovered);
             if (session == null || TabsViewModel == null) return false;
             var files = session.Files.Where(f => !TryGetOpenedWindow(f, out _)).ToList();
             // Closed on an untitled document kept from its backup (Keep unsaved changes when closing): it is the document the
@@ -1438,6 +1568,7 @@ namespace Typedown.Core.ViewModels
             var path = tab.FilePath;
             // The tab read into (Services.DocumentOperation): closed meanwhile, or given another file, it takes nothing.
             var op = DocumentOperation.Of(TabsViewModel, tab);
+            if (!File.Exists(path)) await PutBackUnfinishedSave(path);
             if (!File.Exists(path)) throw new FileNotFoundException("File does not exist.", path);
             var (text, format) = await TextFileFormat.ReadAsync(path);
             var fileHash = Common.SimpleHash(text);
@@ -1498,7 +1629,7 @@ namespace Typedown.Core.ViewModels
                 {
                     case Enums.FileStartupAction.OpenLast:
                         await AccessHistory.EnsureInitialized();
-                        if (AccessHistory.FileRecentlyOpened.FirstOrDefault() is string lastFile && !TryGetOpenedWindow(lastFile, out _) && File.Exists(lastFile))
+                        if (AccessHistory.FileRecentlyOpened.FirstOrDefault() is string lastFile && !TryGetOpenedWindow(lastFile, out _) && (File.Exists(lastFile) || SafeFile.HasUnfinishedSave(lastFile)))
                             await LoadFile(lastFile, true);
                         break;
                     case Enums.FileStartupAction.RestoreSession:
@@ -1778,7 +1909,8 @@ namespace Typedown.Core.ViewModels
             {
                 type = "export",
                 title = Path.GetFileNameWithoutExtension(filePath),
-                context = new { configId = config.Id, filePath },
+                // The page gives this back with the HTML; the file and the format wait here under it.
+                context = new { ticket = pendingExports.Add(config.Id, filePath) },
                 basePath,
                 // A PDF or a picture folds nothing: every <details> block in it open. An HTML file keeps them as written.
                 openDetails = config.Type == Enums.ExportType.PDF || config.Type == Enums.ExportType.Image,
@@ -1804,6 +1936,7 @@ namespace Typedown.Core.ViewModels
             MarkdownEditor?.PostMessage("Export", new
             {
                 type = "print",
+                context = new { ticket = pendingExports.AddPrint() },
                 basePath = ImageBasePath,
                 title = FileName ?? "untitled"
             });
@@ -1861,7 +1994,7 @@ namespace Typedown.Core.ViewModels
                 window = default;
                 return false;
             }
-            window = AppViewModel.GetInstances().Where(x => x.FileViewModel.FilePath?.ToLower() == filePath.ToLower() || (x.TabsViewModel?.IsOpenInAnyTab(filePath) ?? false)).FirstOrDefault()?.MainWindow ?? default;
+            window = AppViewModel.GetInstances().Where(x => x.FileViewModel.FilePath?.ToLower() == filePath.ToLower() || x.FileViewModel.arrival.IsArriving(filePath) || (x.TabsViewModel?.IsOpenInAnyTab(filePath) ?? false)).FirstOrDefault()?.MainWindow ?? default;
             return window != default;
         }
 
@@ -1884,6 +2017,7 @@ namespace Typedown.Core.ViewModels
         public void Dispose()
         {
             CursorMemory.Flush();
+            DocumentMarks.Flush();
             saveFileTimer.Stop();
             fileReloadTimer.Stop();
             StopWatchFile();

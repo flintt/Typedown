@@ -126,11 +126,11 @@
     <comment>未保存对话框/是否要保存更改？</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>لغو کردن</value>
+    <value>لغو</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="Confirm" xml:space="preserve">
-    <value>درست است</value>
+    <value>تأیید</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="CreateDocErrorTitle" xml:space="preserve">
@@ -154,7 +154,7 @@
     <comment>对话框/错误</comment>
   </data>
   <data name="ExportErrorTitle" xml:space="preserve">
-    <value>صادرات شکست خورد</value>
+    <value>صادر کردن ناموفق بود</value>
     <comment>文件导出对话框/导出失败</comment>
   </data>
   <data name="ImportErrorTitle" xml:space="preserve">
@@ -170,7 +170,7 @@
     <comment>环境检查对话框/立即安装</comment>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>درست است</value>
+    <value>تأیید</value>
     <comment>对话框/确定</comment>
   </data>
   <data name="NoClipboardText" xml:space="preserve">
@@ -254,7 +254,7 @@
     <value>هر کسی که این پیوند را داشته باشد می‌تواند یادداشت را ویرایش کند.</value>
   </data>
   <data name="HedgeDocShare.NotConfigured" xml:space="preserve">
-    <value>نخست نشانی سرور HedgeDoc را در تنظیمات ← صادرات تعیین کنید.</value>
+    <value>نخست نشانی سرور HedgeDoc را در تنظیمات ← صادر کردن تعیین کنید.</value>
   </data>
   <data name="HedgeDocShare.OpenInBrowser" xml:space="preserve">
     <value>باز کردن در مرورگر</value>
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>بدون ذخیره بسته شد؛ تغییرات ذخیره‌ناشده کنار گذاشته شد.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} از ذخیره‌ای که تکمیل نشد بازیابی شد.</value>
   </data>
 </root>

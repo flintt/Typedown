@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Add" xml:space="preserve">
-    <value>కూడండి</value>
+    <value>జోడించు</value>
     <comment>添加</comment>
   </data>
   <data name="AlignCenter" xml:space="preserve">
@@ -162,7 +162,7 @@
     <comment>浏览本地文件</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>రద్దు</value>
+    <value>రద్దు చేయి</value>
     <comment>对话框/取消</comment>
   </data>
   <data name="CaseSensitive" xml:space="preserve">
@@ -174,7 +174,7 @@
     <comment>字符(单数)</comment>
   </data>
   <data name="Characters" xml:space="preserve">
-    <value>పాత్రలు[మార్చు]</value>
+    <value>అక్షరాలు</value>
     <comment>字符(复数)</comment>
   </data>
   <data name="Chart" xml:space="preserve">
@@ -182,11 +182,11 @@
     <comment>图表</comment>
   </data>
   <data name="Clear" xml:space="preserve">
-    <value>స్పష్ట</value>
+    <value>క్లియర్ చేయి</value>
     <comment>清除</comment>
   </data>
   <data name="ClearFormat" xml:space="preserve">
-    <value>స్పష్టమైన ఆకృతి</value>
+    <value>ఫార్మాటింగ్‌ను క్లియర్ చేయి</value>
     <comment>格式/清除样式</comment>
   </data>
   <data name="ClearRecentFiles" xml:space="preserve">
@@ -218,11 +218,11 @@
     <comment>编辑/复制</comment>
   </data>
   <data name="CopyAsHTMLCode" xml:space="preserve">
-    <value>హెచ్ టిఎమ్ ఎల్ వలె కాపీ చేయండి</value>
+    <value>HTML వలె కాపీ చేయండి</value>
     <comment>编辑/复制为 HTML 代码</comment>
   </data>
   <data name="CopyAsMarkdown" xml:space="preserve">
-    <value>మార్క్ డౌన్ వలె కాపీ చేయండి</value>
+    <value>Markdown వలె కాపీ చేయండి</value>
     <comment>编辑/复制为 Markdown</comment>
   </data>
   <data name="CopyAsPath" xml:space="preserve">
@@ -250,7 +250,7 @@
     <comment>操作/复制到路径</comment>
   </data>
   <data name="Create" xml:space="preserve">
-    <value>ఏర్పరచు</value>
+    <value>సృష్టించు</value>
     <comment>创建</comment>
   </data>
   <data name="CtrlAndClickOpenLink" xml:space="preserve">
@@ -258,7 +258,7 @@
     <comment>Ctrl+单击 打开链接</comment>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>ఆచారం</value>
+    <value>అనుకూలం</value>
     <comment>自定义</comment>
   </data>
   <data name="CustomShortcutKeys" xml:space="preserve">
@@ -270,7 +270,7 @@
     <comment>编辑/剪切</comment>
   </data>
   <data name="Dark" xml:space="preserve">
-    <value>చీకటి</value>
+    <value>ముదురు</value>
     <comment>应用主题/深色</comment>
   </data>
   <data name="Data" xml:space="preserve">
@@ -286,7 +286,7 @@
     <comment>默认</comment>
   </data>
   <data name="Delete" xml:space="preserve">
-    <value>పరిహరించు</value>
+    <value>తొలగించు</value>
     <comment>删除</comment>
   </data>
   <data name="DeleteImageFile" xml:space="preserve">
@@ -310,7 +310,7 @@
     <comment>编辑图片</comment>
   </data>
   <data name="Editor" xml:space="preserve">
-    <value>సంపాదకుడు</value>
+    <value>ఎడిటర్</value>
     <comment>编辑器</comment>
   </data>
   <data name="EditorInitErrorMessage" xml:space="preserve">
@@ -330,7 +330,7 @@
     <comment>启用</comment>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>పొరపాటు</value>
+    <value>లోపం</value>
     <comment>错误</comment>
   </data>
   <data name="Export" xml:space="preserve">
@@ -342,7 +342,7 @@
     <comment>文件/导出/导出设置</comment>
   </data>
   <data name="ExportToPDF" xml:space="preserve">
-    <value>పిడిఎఫ్ గా ఎగుమతి చేయండి</value>
+    <value>PDF గా ఎగుమతి చేయండి</value>
     <comment>文件/导出/导出为PDF</comment>
   </data>
   <data name="Feedback" xml:space="preserve">
@@ -394,11 +394,11 @@
     <comment>设置/字体大小</comment>
   </data>
   <data name="Footnote" xml:space="preserve">
-    <value>[మార్చు] ఫుట్ నోట్ లు</value>
+    <value>ఫుట్ నోట్ లు</value>
     <comment>脚注</comment>
   </data>
   <data name="FootnoteNotFound" xml:space="preserve">
-    <value>ఫుట్ నోట్ మార్కర్ కనుగొనబడలేదు [^{ఐడెంటిఫైయర్}]:</value>
+    <value>ఫుట్ నోట్ మార్కర్ కనుగొనబడలేదు [^{identifier}]:</value>
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>了解更多</comment>
   </data>
   <data name="Light" xml:space="preserve">
-    <value>కాంతి</value>
+    <value>లేత</value>
     <comment>应用主题/浅色</comment>
   </data>
   <data name="Line" xml:space="preserve">
@@ -586,7 +586,7 @@
     <comment>菜单栏</comment>
   </data>
   <data name="Mermaid" xml:space="preserve">
-    <value>మత్స్యకన్య</value>
+    <value>Mermaid</value>
     <comment>Mermaid</comment>
   </data>
   <data name="Minimize" xml:space="preserve">
@@ -622,7 +622,7 @@
     <comment>文件浏览框/新建文件</comment>
   </data>
   <data name="NewFolder" xml:space="preserve">
-    <value>కొత్త సంచిక</value>
+    <value>కొత్త ఫోల్డర్</value>
     <comment>文件浏览框/新建文件夹</comment>
   </data>
   <data name="NewWindow" xml:space="preserve">
@@ -710,7 +710,7 @@
     <comment>开源软件</comment>
   </data>
   <data name="OrderedList" xml:space="preserve">
-    <value>ఆర్డర్ చేసిన జాబితా</value>
+    <value>సంఖ్యల జాబితా</value>
     <comment>段落/有序列表</comment>
   </data>
   <data name="Outline" xml:space="preserve">
@@ -742,11 +742,11 @@
     <comment>文件/打印</comment>
   </data>
   <data name="Quote" xml:space="preserve">
-    <value>Quote</value>
+    <value>కోట్</value>
     <comment>段落/引用</comment>
   </data>
   <data name="Redo" xml:space="preserve">
-    <value>Redo</value>
+    <value>మళ్లీ చేయి</value>
     <comment>编辑/重做</comment>
   </data>
   <data name="RemoveColumn" xml:space="preserve">
@@ -778,11 +778,11 @@
     <comment>还原默认设置</comment>
   </data>
   <data name="Rows" xml:space="preserve">
-    <value>వరుసలు[మార్చు]</value>
+    <value>వరుసలు</value>
     <comment>插入表格/行数</comment>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>కాపాడు</value>
+    <value>సేవ్ చేయి</value>
     <comment>文件/保存</comment>
   </data>
   <data name="SaveAs" xml:space="preserve">
@@ -838,11 +838,11 @@
     <comment>停止操作</comment>
   </data>
   <data name="Strikethrough" xml:space="preserve">
-    <value>స్ట్రైక్ ద్వారా</value>
+    <value>స్ట్రైక్‌త్రూ</value>
     <comment>格式/删除线</comment>
   </data>
   <data name="Strong" xml:space="preserve">
-    <value>Bold</value>
+    <value>బోల్డ్</value>
     <comment>格式/加粗</comment>
   </data>
   <data name="Table" xml:space="preserve">
@@ -862,7 +862,7 @@
     <comment>标题</comment>
   </data>
   <data name="Toc" xml:space="preserve">
-    <value>విషయ పట్టిక[మార్చు]</value>
+    <value>విషయ పట్టిక</value>
     <comment>内容目录</comment>
   </data>
   <data name="Total" xml:space="preserve">
@@ -886,7 +886,7 @@
     <comment>编辑/撤销</comment>
   </data>
   <data name="UnorderedList" xml:space="preserve">
-    <value>బుల్లెట్లు..</value>
+    <value>బుల్లెట్లు</value>
     <comment>段落/无序列表</comment>
   </data>
   <data name="Update" xml:space="preserve">
@@ -922,7 +922,7 @@
     <comment>编辑/查找和替换/选项/全字匹配</comment>
   </data>
   <data name="Window" xml:space="preserve">
-    <value>కిటికి</value>
+    <value>విండో</value>
     <comment>窗口</comment>
   </data>
   <data name="Word" xml:space="preserve">
@@ -1485,5 +1485,25 @@
   </data>
   <data name="LinkRunsProgram.Content" xml:space="preserve">
     <value>ఇది ప్రోగ్రామ్ లేదా స్క్రిప్ట్, ఇది రన్ అవుతుంది.</value>
+  </data>
+  <data name="Marks" xml:space="preserve">
+    <value>గుర్తులు</value>
+    <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
+  </data>
+  <data name="ToggleMark" xml:space="preserve">
+    <value>గుర్తు ఉంచు/తీసివేయి</value>
+    <comment>编辑/标记/添加或取消光标所在块的标记</comment>
+  </data>
+  <data name="NextMark" xml:space="preserve">
+    <value>తదుపరి గుర్తు</value>
+    <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
+  </data>
+  <data name="PreviousMark" xml:space="preserve">
+    <value>మునుపటి గుర్తు</value>
+    <comment>编辑/标记/跳到上一个标记</comment>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>ఈ పత్రంలోని గుర్తులను క్లియర్ చేయి</value>
+    <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
 </root>

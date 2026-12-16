@@ -19,6 +19,7 @@
     <Compile Include="..\Typedown.Core\Utilities\SafeFile.cs" Link="Core\SafeFile.cs" />
     <Compile Include="..\Typedown.Core\Utilities\MarkdownImages.cs" Link="Core\MarkdownImages.cs" />
     <Compile Include="..\Typedown.Core\Services\S3Uploader.cs" Link="Core\S3Uploader.cs" />
+    <Compile Include="..\Typedown.Core\Services\StorageImageUpload.cs" Link="Core\StorageImageUpload.cs" />
     <Compile Include="..\Typedown.Core\Services\UploadHistory.cs" Link="Core\UploadHistory.cs" />
     <Compile Include="..\Typedown.Core\Utilities\OutlineMark.cs" Link="Core\OutlineMark.cs" />
     <Compile Include="..\Typedown.Core\Utilities\RecentTime.cs" Link="Core\RecentTime.cs" />
@@ -31,12 +32,17 @@
     <Compile Include="..\Typedown.Core\Utilities\FolderSearchResults.cs" Link="Core\FolderSearchResults.cs" />
     <Compile Include="..\Typedown.Core\Utilities\FindResults.cs" Link="Core\FindResults.cs" />
     <Compile Include="..\Typedown.Core\Utilities\TextFileFormat.cs" Link="Core\TextFileFormat.cs" />
+    <Compile Include="..\Typedown.Core\Utilities\GuidePages.cs" Link="Core\GuidePages.cs" />
+    <!-- The editor page's messages as the host reads them (A1: a timestamp in a string stays the string). -->
+    <Compile Include="..\Typedown.Core\Services\EditorMessages.cs" Link="Core\EditorMessages.cs" />
+    <Compile Include="..\Typedown.Core\Models\EventArgs\EditorEventArgs.cs" Link="Core\EditorEventArgs.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\Typedown.Automation\Unix\UnixSocketListener.cs" Link="Unix\UnixSocketListener.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Typedown.Automation\Typedown.Automation.csproj" />
+    <ProjectReference Include="..\Typedown.Storage\Typedown.Storage.csproj" />
     <ProjectReference Include="..\Typedown.Automation.TestHost\Typedown.Automation.TestHost.csproj" />
     <ProjectReference Include="..\..\Tools\Typedown.Cli\Typedown.Cli.csproj" />
     <ProjectReference Include="..\..\Tools\Typedown.Mcp\Typedown.Mcp.csproj" />

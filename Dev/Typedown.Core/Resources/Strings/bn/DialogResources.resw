@@ -308,7 +308,7 @@
     <value>এই নথিতে কোনো লোকাল ছবি নেই।</value>
   </data>
   <data name="UploadImages.NoConfig" xml:space="preserve">
-    <value>কোনো আপলোড কনফিগারেশন বেছে নেওয়া হয়নি। সেটিংস &gt; প্রতিচ্ছবি &gt; আপলোডের মাধ্যম থেকে একটি বেছে নিন।</value>
+    <value>কোনো আপলোড কনফিগারেশন বেছে নেওয়া হয়নি। সেটিংস &gt; ছবি &gt; আপলোডের মাধ্যম থেকে একটি বেছে নিন।</value>
   </data>
   <data name="UploadImages.OpenSettings" xml:space="preserve">
     <value>সেটিংস খুলুন</value>
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>সংরক্ষণ না করে বন্ধ করা হয়েছে; অসংরক্ষিত পরিবর্তন বাদ দেওয়া হয়েছে।</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>অসম্পূর্ণ একটি সংরক্ষণ থেকে {0} পুনরুদ্ধার করা হয়েছে।</value>
   </data>
 </root>

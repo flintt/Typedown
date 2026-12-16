@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The user's own storage (docs/remote-storage-design.md, docs/mobile-protocol.md §6-§7.0): WebDAV and S3-compatible
+       clients with no SDK, behind one small interface. Used by Send to phone through own storage now and meant for opening
+       and saving remote documents later. No Windows APIs: the tests run it anywhere. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Typedown.Storage</RootNamespace>
+  </PropertyGroup>
+</Project>

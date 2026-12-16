@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>बंद करें</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>नया कोड</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ठीक है</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>फ़ोन पर रीडर खोलें और यह कोड स्कैन करें। यह केवल एक बार, 10 मिनट तक काम करता है और एक मिनट बाद छिप जाता है; इसका स्क्रीनशॉट न लें और इसे किसी से साझा न करें।</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>कोड छिपा है। फिर से कोड दिखाने के लिए नया कोड चुनें।</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>अभी कोई फ़ोन नहीं है।</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>रिले सर्वर पर इस PC का पंजीकरण अब मान्य नहीं है। फ़ोन पर पढ़ना में फिर से शुरू करें।</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>रिले सर्वर ने उत्तर दिया: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>रिले सर्वर तक नहीं पहुँचा जा सका। नेटवर्क जाँचें और फिर से प्रयास करें।</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} दिनों से नहीं देखा गया: शायद रीसेट या अनइंस्टॉल हो गया। अगर अब उपयोग में नहीं है, तो इसे हटा दें।</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>फ़ोन में अभी ऐप नहीं है? Android के लिए Typeleaf Markdown पाने के लिए अपने फ़ोन से यह कोड स्कैन करें, या नीचे दिया गया पेज खोलें।</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>रिले सर्वर का रखरखाव चल रहा है। कृपया बाद में फिर से प्रयास करें।</value>
   </data>
@@ -289,6 +277,498 @@
     <value>रिले सर्वर Typeleaf चलाता है, जो Microsoft Store में प्रकाशित इस ऐप का एक संस्करण है; नीचे दी गई सीमाओं के भीतर इसका उपयोग निःशुल्क है।</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>यह केवल सुविधा के लिए दिया जाता है: यह हमेशा उपलब्ध न भी हो, और इसकी विश्वसनीयता की गारंटी नहीं है। इसके बजाय अपने स्वयं के WebDAV स्टोरेज का उपयोग करने की योजना है।</value>
+    <value>यह केवल सुविधा के लिए दिया जाता है: यह हमेशा उपलब्ध न भी हो, और इसकी विश्वसनीयता की गारंटी नहीं है। इसके बजाय आप अपना स्वयं का WebDAV या S3 स्टोरेज इस्तेमाल कर सकते हैं।</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf के रिले सर्वर से भेजा गया।</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>आपके स्टोरेज से भेजा गया: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>बदलें…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf के रिले सर्वर के बजाय अपने WebDAV या S3 स्टोरेज से भेजें। दस्तावेज़ इसी PC पर एन्क्रिप्ट होते हैं और आपके चुने फ़ोल्डर में तब तक रखे जाते हैं जब तक हर फ़ोन उन्हें न ले ले; फ़ोन उन्हें वहीं से पढ़ते हैं। कुछ भी Typeleaf के सर्वर से होकर नहीं जाता, और आपके स्टोरेज की सीमाओं के अलावा कोई सीमा नहीं है।</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-संगत (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>पता</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>एंडपॉइंट</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>उपयोगकर्ता नाम</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>पासवर्ड</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>बकेट</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>क्षेत्र (खाली: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>एक्सेस कुंजी ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>गुप्त एक्सेस कुंजी</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>पाथ-शैली पते (MinIO; Aliyun OSS या Tencent COS के लिए नहीं)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>फ़ोन दूसरे क्रेडेंशियल इस्तेमाल करें (सुझाव: ऐसे जो केवल इस फ़ोल्डर को पढ़ और लिख सकें)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>फ़ोन का उपयोगकर्ता नाम या एक्सेस कुंजी ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>फ़ोन का पासवर्ड या गुप्त कुंजी</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>कनेक्शन जाँचें</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>जाँच हो रही है…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>कनेक्ट हो गया: फ़ोल्डर में लिखा, पढ़ा और सूचीबद्ध किया जा सकता है ({0} ms)।</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>सहेजें और उपयोग करें</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>पता, उपयोगकर्ता नाम और पासवर्ड भरें (और S3 के लिए बकेट भी)।</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>इस फ़ोल्डर में पहले से किसी दूसरे पीसी या ऐप का फ़ोन इनबॉक्स है। फिर से "सहेजें और उपयोग करें" चुनने पर यह ले लिया जाएगा: वहाँ जोड़े गए फ़ोन उस पीसी से अब नहीं पाएँगे और उन्हें यहाँ फिर से जोड़ना होगा। दोनों रखने के लिए इस पीसी के लिए दूसरा फ़ोल्डर चुनें।</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>इस बदलाव के बाद अब तक जोड़े गए फ़ोन फिर से जोड़ने होंगे। आगे बढ़ने के लिए “सहेजें और उपयोग करें” दोबारा चुनें।</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>स्टोरेज ने उपयोगकर्ता नाम और पासवर्ड (या एक्सेस कुंजी और गुप्त कुंजी) स्वीकार नहीं किए।</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>स्टोरेज इन क्रेडेंशियल को इस फ़ोल्डर या बकेट का उपयोग करने की अनुमति नहीं देता।</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>स्टोरेज पर बकेट या फ़ोल्डर नहीं मिला।</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>स्टोरेज तक नहीं पहुँचा जा सका। पता और नेटवर्क जाँचें, फिर से प्रयास करें।</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>स्टोरेज का प्रमाणपत्र स्वीकार नहीं हुआ (समाप्त, स्व-हस्ताक्षरित या किसी दूसरे नाम का)।</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>सादा http केवल स्थानीय नेटवर्क पर अनुमत है। https पता इस्तेमाल करें।</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>यह वेब पता नहीं है (यह https:// से शुरू होता है)।</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>बकेट किसी दूसरे क्षेत्र में है: {0}।</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>स्टोरेज फ़ोल्डर में अब दूसरा इनबॉक्स है (किसी दूसरे PC या ऐप से फिर से शुरू किया गया), इसलिए यहाँ जोड़े गए फ़ोन को अब उससे कुछ नहीं मिलता।</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>फ़ोन पर यह कोड स्कैन करें, फिर पासफ़्रेज़ टाइप करें। कोड में आपके स्टोरेज के क्रेडेंशियल और इनबॉक्स की कुंजी है: यह एक मिनट बाद छिप जाता है; इसका स्क्रीनशॉट न लें और इसे किसी से साझा न करें।</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR कोड पासफ़्रेज़ (कम से कम 6 अक्षर; इसे आप फ़ोन पर टाइप करेंगे)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR कोड दिखाएँ</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>पासफ़्रेज़ में कम से कम 6 अक्षर होने चाहिए।</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>फ़ोन पर पहले अपना स्टोरेज हाथ से जोड़ें (वही पता, फ़ोल्डर और क्रेडेंशियल), फिर पेयरिंग कोड दर्ज करें चुनें और नीचे दिया गया कोड टाइप करें। यह केवल एक बार, 10 मिनट तक काम करता है; फ़ोन जुड़ने तक यह विंडो खुली रखें।</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, जोड़ा गया {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>फ़ोन हटाने से बस उसका इंतज़ार बंद होता है: उसके पास स्टोरेज के क्रेडेंशियल और इस इनबॉक्स की कुंजी बनी रहती है। उसे पूरी तरह रोकने के लिए वह जिस पासवर्ड का उपयोग करता है उसे बदलें, फिर “फिर से शुरू करें” चुनें और बाकी फ़ोन दोबारा जोड़ें।</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>फिर से शुरू करें उसी फ़ोल्डर में नई कुंजी के साथ नया इनबॉक्स बनाता है; इसके बाद हर फ़ोन को फिर से जोड़ना होगा।</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>मेरा अपना स्टोरेज इस्तेमाल करें…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>फ़ोन जोड़ें</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>इसके बजाय QR कोड उपयोग करें</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR कोड छिपा दिया गया है: यह एक बार में सिर्फ़ एक मिनट दिखता है।</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>नया QR कोड दिखाएँ</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR कोड में आपके स्टोरेज के क्रेडेंशियल हैं, इसलिए इसे पासफ़्रेज़ से लॉक किया जाता है: यहाँ एक चुनें, और स्कैन करने के बाद फ़ोन पर टाइप करें।</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>फ़ोन पर अभी ऐप नहीं है? Android के लिए Typeleaf Markdown लें:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>यह छोटा कोड सिर्फ़ डाउनलोड पेज खोलता है; यह फ़ोन नहीं जोड़ता।</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>नाम बदलें</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>नया कोड लें</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>आपका स्टोरेज अभी अनुरोध अस्वीकार कर रहा है ({0}), सबसे संभव है कि अनुरोध बहुत ज़्यादा हो गए: Jianguoyun जैसी कुछ सेवाएँ हर खाते के अनुरोध सीमित करती हैं। {1} मिनट बाद फिर से प्रयास करें।</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>आपके WebDAV और S3 स्टोरेज, जो भी इनका उपयोग करे उन सबके लिए एक बार सहेजे गए (फ़ोन पर भेजें, छवि अपलोड)। पासवर्ड और गुप्त कुंजियाँ आपके Windows खाते के लिए एन्क्रिप्ट करके इस PC पर रखी जाती हैं। यहाँ कनेक्शन हटाने से स्टोरेज पर कुछ नहीं मिटता।</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>अभी तक कोई क्लाउड स्टोरेज नहीं जोड़ा गया।</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>क्लाउड स्टोरेज जोड़ें…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>नाम (जैसा यहाँ दिखता है)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>साइन इन हो गया ({0} ms)।</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" हटाएँ? स्टोरेज पर कुछ नहीं मिटेगा; इसके ज़रिए भेजना (फ़ोन पर भेजें, छवि अपलोड) तब तक रुका रहेगा जब तक दूसरा न चुना जाए।</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>फ़ोन पर पढ़ने पर वापस जाएँ</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>सहेजें</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>दस्तावेज़ कहाँ जाते हैं</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf का रिले (मुफ़्त, कुछ सेट नहीं करना)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>आपका क्लाउड स्टोरेज</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>अभी तक कोई क्लाउड स्टोरेज नहीं जोड़ा गया: सेटिंग्स &gt; क्लाउड स्टोरेज में जोड़ें।</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>फ़ोनों के इनबॉक्स का फ़ोल्डर</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>क्लाउड स्टोरेज</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>इस पते पर कोई फ़ोल्डर नहीं मिला। पता जाँचें: क्या यह साझा फ़ोल्डर के नाम और "/" पर ख़त्म होता है (जैसे https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>सर्वर की प्रमाणपत्र शृंखला अधूरी है: यह मध्यवर्ती प्रमाणपत्र के बिना अपना प्रमाणपत्र भेजता है। सर्वर पर पूरी शृंखला (जैसे fullchain.pem) इंस्टॉल करें, फिर से प्रयास करें।</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>सर्वर का प्रमाणपत्र किसी दूसरे नाम के लिए है। IP पता डोमेन नाम के लिए जारी प्रमाणपत्र से मेल नहीं खाता: प्रमाणपत्र वाला नाम इस्तेमाल करें।</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>बड़ा दिखाएँ</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>बंद करने के लिए कहीं भी क्लिक करें या Esc दबाएँ</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{1} सेकंड में {0} से कोई उत्तर नहीं। पता और पोर्ट जाँचें; VPN पर नाम किसी दूसरे सर्वर तक ले जा सकता है; जो पोर्ट HTTPS (TLS) नहीं समझता वह कभी उत्तर नहीं देता।</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>रोकें</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>रोका गया: जाँच नहीं हुई।</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ के ठीक नीचे का हर फ़ोल्डर अपना अलग सिंक फ़ोल्डर बन जाता है। इसे किसी मौजूदा सिंक फ़ोल्डर के अंदर रखें, जैसे 我的坚果云/ (My Nutstore)।</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>यह फ़ोल्डर स्टोरेज पर नहीं है: {0}। पहले वहाँ बनाएँ, या अभी बनाने के लिए "फ़ोल्डर बनाएँ" चुनें (Jianguoyun पर /dav/ के ठीक नीचे का फ़ोल्डर नया सिंक फ़ोल्डर बन जाता है)।</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>फ़ोल्डर बनाएँ</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>कुछ गड़बड़ हो गई। विवरण लॉग में है।</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>स्टोरेज में अपनी ही कोई समस्या हुई। थोड़ी देर बाद फिर कोशिश करें।</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>स्टोरेज ने ऐसा उत्तर दिया जिसे यह ऐप इस्तेमाल नहीं कर सकता। जाँचें कि पता WebDAV या S3 का पता है (वेब पेज नहीं), फिर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>कनेक्ट हो गया। सहेजा जा रहा है…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>कनेक्शन काम कर रहा है ({0} ms)। यह अभी सहेजा नहीं गया है: इसे रखने के लिए सहेजें पर क्लिक करें।</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>सहेजना {0} सेकंड में पूरा नहीं हुआ, इसलिए कनेक्शन सहेजा नहीं गया। फिर से कोशिश करने के लिए सहेजें पर क्लिक करें।</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>इस PC पर पासवर्ड नहीं रखा जा सका, इसलिए कनेक्शन सहेजा नहीं गया। फिर से कोशिश करने के लिए सहेजें पर क्लिक करें।</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>इस PC पर कनेक्शन लिखा नहीं जा सका, इसलिए यह सहेजा नहीं गया। फिर से कोशिश करने के लिए सहेजें पर क्लिक करें।</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” जोड़ा गया।</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” सहेजा गया।</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>पासवर्ड फिर से डालें: यह Windows क्रेडेंशियल मैनेजर में रखा था, जो जवाब नहीं दे रहा। संपादित करें पर क्लिक करें।</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>फ़ोन पर पढ़ने की कुंजियाँ अभी भी Windows क्रेडेंशियल मैनेजर में हैं, जो जवाब नहीं दे रहा। बाद में या PC फिर से चालू करने के बाद फिर कोशिश करें। अगर ऐसा ही रहे, तो फिर से शुरू करें पर क्लिक करें और अपने फ़ोन फिर से जोड़ें।</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>भेजने के लिए इस्तेमाल होने वाले क्लाउड स्टोरेज का पासवर्ड फिर से डालना होगा: सेटिंग्स &gt; क्लाउड स्टोरेज में संपादित करें पर क्लिक करें।</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>लोड हो रहा है…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>अभी तक कोई फ़ोन नहीं जोड़ा गया है। एक जोड़ें, और यह दस्तावेज़ उसे भेज दिया जाएगा।</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>भेजने के लिए इस्तेमाल होने वाला क्लाउड स्टोरेज {0} हटा दिया गया है। कोई दूसरा स्टोरेज या रिले चुनने के लिए बदलें… पर क्लिक करें।</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>हटाया गया क्लाउड स्टोरेज</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>यह दस्तावेज़ चित्रों सहित {0} MB का है; रिले सर्वर प्रति दस्तावेज़ {1} MB{2} तक लेता है। कम या छोटे चित्र इस्तेमाल करें, या दस्तावेज़ को बाँट दें।</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>रिले सर्वर दिन में {0} दस्तावेज़ तक लेता है: कल फिर से प्रयास करें।</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>रिले सर्वर पर आपके फ़ोन के लिए जगह भर गई है: {1} MB में से {0} MB बाकी। दस्तावेज़ पढ़ चुके फ़ोन प्राप्ति की पुष्टि करते ही जगह खाली करते हैं; दस्तावेज़ {2} दिन बाद समाप्त हो जाते हैं।</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>रिले: प्रति दस्तावेज़ {0} MB तक, {1} दिन रखा जाता है।</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>रिले: प्रति दस्तावेज़ {0} MB तक, {1} दिन रखा जाता है, {2} तक।</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>रिले की सीमा में लाने के लिए {0} चित्र छोटे किए गए।</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>फ़ोन</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, अंतिम बार देखा गया {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} ने इस PC को हटा दिया है (फ़ोन पर, या उसका डेटा साफ़ करके)। अब यह इस PC से कुछ नहीं पाता।</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} हटा दिया गया।</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>चुने हुए फ़ोन पर भेजें…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>फ़ोन पर भेजें</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” भेजें:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>भेजें</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>यह रिले चुने हुए फ़ोन पर नहीं भेज सकता: दस्तावेज़ सभी फ़ोन पर जाता है।</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>केवल चुने हुए फ़ोन पर भेजने के लिए, पहले इन पर Typeleaf Markdown को 0.9.19 या बाद के संस्करण में अपडेट करें: {0}। तब तक दस्तावेज़ सभी फ़ोन पर जाता है।</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>रिले ने फ़ोन का चुनाव स्वीकार नहीं किया, इसलिए कुछ नहीं भेजा गया (यह हर फ़ोन पर चला जाता)। “फ़ोन पर भेजें” सभी फ़ोन पर भेजता है।</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} अब इस इनबॉक्स में नहीं है, इसलिए कुछ नहीं भेजा गया।</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>केवल: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0} को नहीं: अब इस इनबॉक्स में नहीं है।</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>छोटा कोड (Typeleaf Markdown 0.9.19 या बाद का चाहिए)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>अपलोड बीच में ही कट गया (धीमा या अस्थिर कनेक्शन)। फिर से कोशिश करें।</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>{1} में से {0} भेजने के बाद अपलोड कट गया (धीमा या अस्थिर कनेक्शन)। फिर से कोशिश करें।</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>फ़ोन पर भेजें</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>{0} दस्तावेज़ फ़ोन पर भेजें…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>जाँच हो रही है…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>संपादक में अभी जैसा है वैसा ही भेजा जाएगा (अभी सहेजा नहीं गया)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}।</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>फ़ाइल अब वहाँ नहीं है।</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>फ़ाइल पढ़ी नहीं जा सकती (हो सकता है कोई दूसरा प्रोग्राम उसका उपयोग कर रहा हो)।</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>फ़ाइल भेजने के लिए बहुत बड़ी है ({0} MB)।</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>दस्तावेज़ रेंडर नहीं किया जा सका।</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>एक दस्तावेज़ के लिए बहुत बड़ा है।</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>रिले सर्वर पर आज के दस्तावेज़ों की संख्या पूरी हो चुकी है। कल फिर से प्रयास करें।</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>रिले सर्वर पर पर्याप्त जगह नहीं बची है।</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>भेजे जा सकते हैं: {1} में से {0}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>आज की सीमा से अधिक: {0} (दिन में {1} दस्तावेज़)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>रिले सर्वर पर बची जगह से अधिक: {0}</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>प्रति दस्तावेज़ आकार सीमा से अधिक: {0}</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>पढ़ने या रेंडर करने में विफल: {0}</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>रिले सर्वर से यह पता नहीं चल सका कि अब तक कितना उपयोग हो चुका है।</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>खींचकर छोड़े गए दस्तावेज़: {0}। एक बार में अधिकतम {1} भेजे जा सकते हैं: उन्हें छोटे समूहों में खींचकर छोड़ें। कुछ भी नहीं भेजा गया।</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>भेजने के लिए कुछ नहीं: इनमें से कोई भी Markdown या टेक्स्ट फ़ाइल नहीं है।</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Markdown या टेक्स्ट न होने के कारण शामिल नहीं की गई अन्य फ़ाइलें: {0}।</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>खींचकर छोड़े गए आइटम में से केवल पहले {0} देखे गए।</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>भेजें ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>अभी तक कोई फ़ोन नहीं जोड़ा गया है। पहले “फ़ोन पर पढ़ना…” में एक फ़ोन जोड़ें।</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>प्रति: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>किस फ़ोन पर भेजें:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>भेजा जा रहा है {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>रिले सर्वर की प्रतीक्षा की जा रही है…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>रोका जा रहा है…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>भेजना रोकें</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>नहीं भेजा गया (रोका गया)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>नहीं भेजा गया</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>नहीं भेजा गया (कनेक्ट नहीं हो सका; नेटवर्क जाँचें और फिर से प्रयास करें)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>नहीं भेजा गया (रिले सर्वर व्यस्त है; थोड़ी देर बाद फिर से प्रयास करें)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>फ़ोन पर भेजे गए दस्तावेज़: {0}। इन्हें पाने के लिए फ़ोन पर नीचे की ओर खींचें।</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>फ़ोन पर भेजे गए दस्तावेज़: {1} में से {0}।</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>न भेजे गए दस्तावेज़ फिर से भेजें ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>अभी तक फ़ोन पर न भेजे गए दस्तावेज़ ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>भेजना जारी रखें</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>भेजना रोकें और बंद करें</value>
   </data>
 </root>

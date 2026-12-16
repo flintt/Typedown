@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>סגירה</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>קוד חדש</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>אישור</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>בטלפון, פתחו את אפליקציית הקריאה וסרקו את הקוד הזה. הוא פועל פעם אחת, למשך 10 דקות, ומוסתר אחרי דקה; אל תצלמו אותו במסך ואל תשתפו אותו.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>הקוד מוסתר. בחרו 'קוד חדש' כדי להציג קוד נוסף.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>עדיין אין טלפונים.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>הרישום של המחשב הזה בשרת הממסר כבר אינו בתוקף. התחילו מחדש ב'קריאה בטלפון'.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>שרת הממסר השיב: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>אין גישה לשרת הממסר. בדקו את הרשת ונסו שוב.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>לא נראה {0} ימים: אולי אופס או הוסר. הסירו אותו אם הוא כבר לא בשימוש.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>אין עדיין אפליקציה בטלפון? סרקו את הקוד הזה בטלפון, או פתחו את הדף שלמטה, כדי להוריד את Typeleaf Markdown ל-Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>שרת הממסר בתחזוקה. נסו שוב מאוחר יותר.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>את שרת הממסר מפעילה Typeleaf, גרסה של האפליקציה הזו שפורסמה ב-Microsoft Store; השימוש בו חינמי במסגרת המגבלות שלהלן.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>השירות ניתן לנוחות בלבד: ייתכן שלא יהיה זמין תמיד, ואמינותו אינה מובטחת. מתוכנן לאפשר שימוש באחסון WebDAV משלכם במקומו.</value>
+    <value>השירות ניתן לנוחות בלבד: ייתכן שלא יהיה זמין תמיד, ואמינותו אינה מובטחת. אפשר להשתמש במקומו באחסון WebDAV או S3 משלכם.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>נשלח דרך שרת הממסר של Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>נשלח דרך האחסון שלכם: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>שינוי…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>שלחו דרך אחסון WebDAV או S3 משלכם במקום דרך שרת הממסר של Typeleaf. המסמכים מוצפנים במחשב הזה ונשמרים בתיקייה שתבחרו עד שכל הטלפונים יקבלו אותם; הטלפונים קוראים אותם משם. שום דבר לא עובר דרך השרתים של Typeleaf, ואין מגבלות מלבד אלה של האחסון שלכם.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>תואם S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>כתובת</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>נקודת קצה</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>שם משתמש</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>סיסמה</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>דלי</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>אזור (ריק: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>מזהה מפתח גישה</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>מפתח גישה סודי</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>כתובות בסגנון נתיב (MinIO; לא עבור Aliyun OSS או Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>הטלפונים משתמשים בפרטי גישה אחרים (מומלץ: כאלה שיכולים רק לקרוא ולכתוב בתיקייה הזו)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>שם המשתמש או מזהה מפתח הגישה של הטלפונים</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>הסיסמה או המפתח הסודי של הטלפונים</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>בדיקת חיבור</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>בודק…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>מחובר: אפשר לכתוב בתיקייה, לקרוא ממנה ולהציג את תוכנה ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>שמירה ושימוש</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>מלאו את הכתובת, שם המשתמש והסיסמה (ואת הדלי עבור S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>בתיקייה הזו כבר יש תיבת דואר נכנס לטלפונים של מחשב או אפליקציה אחרים. בחירה חוזרת ב"שמירה ושימוש" משתלטת עליה: הטלפונים שנוספו שם מפסיקים לקבל מאותו מחשב, ויש להוסיף אותם כאן מחדש. כדי לשמור את שתיהן, בחרו תיקייה אחרת למחשב הזה.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>אחרי השינוי הזה יש להוסיף מחדש את הטלפונים שנוספו עד כה. בחרו שוב 'שמירה ושימוש' כדי להמשיך.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>האחסון לא קיבל את שם המשתמש והסיסמה (או את מפתח הגישה והסוד).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>האחסון לא מתיר לפרטי הגישה האלה להשתמש בתיקייה או בדלי הזה.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>הדלי או התיקייה לא נמצאו באחסון.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>אין גישה לאחסון. בדקו את הכתובת ואת הרשת ונסו שוב.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>האישור של האחסון לא התקבל (פג תוקף, בחתימה עצמית או עבור שם אחר).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http לא מוצפן מותר רק ברשת המקומית. השתמשו בכתובת https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>זו לא כתובת אינטרנט (היא מתחילה ב-https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>הדלי נמצא באזור אחר: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>בתיקיית האחסון יש עכשיו תיבת דואר נכנס אחרת (בוצעה התחלה מחדש ממחשב או מאפליקציה אחרים), ולכן הטלפונים שנוספו כאן כבר לא מקבלים ממנה.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>בטלפון, סרקו את הקוד הזה ואז הקלידו את משפט הסיסמה. הקוד מכיל את פרטי הגישה לאחסון שלכם ואת המפתח של תיבת הדואר הנכנס: הוא מוסתר אחרי דקה; אל תצלמו אותו במסך ואל תשתפו אותו.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>משפט סיסמה לקוד QR (6 תווים לפחות; מקלידים אותו בטלפון)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>הצגת קוד QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>משפט הסיסמה צריך להכיל 6 תווים לפחות.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>בטלפון, הוסיפו קודם את האחסון שלכם ידנית (אותה כתובת, תיקייה ופרטי גישה), ואז בחרו 'הזנת קוד צימוד' והקלידו את הקוד שלמטה. הוא פועל פעם אחת, למשך 10 דקות; השאירו את החלון הזה פתוח עד שהטלפון יתווסף.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, נוסף {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>הסרת טלפון רק מפסיקה להמתין לו: נשארים אצלו פרטי הגישה לאחסון והמפתח של תיבת הדואר הנכנס הזו. כדי לנתק אותו, שנו את הסיסמה שהוא משתמש בה, ואז בחרו 'התחלה מחדש' והוסיפו מחדש את שאר הטלפונים.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>'התחלה מחדש' יוצרת תיבת דואר נכנס חדשה באותה תיקייה, עם מפתח חדש; לאחר מכן יש להוסיף מחדש כל טלפון.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>שימוש באחסון משלי…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>הוספת טלפון</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>שימוש בקוד QR במקום</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>קוד ה-QR הוסתר: הוא מוצג דקה אחת בכל פעם.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>הצגת קוד QR חדש</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>קוד ה-QR מכיל את פרטי הגישה לאחסון שלכם, ולכן הוא נעול במשפט סיסמה: בחרו אחד כאן והקלידו אותו בטלפון אחרי הסריקה.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>עדיין אין אפליקציה בטלפון? הורידו את Typeleaf Markdown ל-Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>הקוד הקטן הזה רק פותח את דף ההורדה; הוא לא מוסיף את הטלפון.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>שינוי שם</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>קבלת קוד חדש</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>האחסון שלכם דוחה בקשות כרגע ({0}), כנראה כי היו יותר מדי: יש שירותים, כמו Jianguoyun, שמגבילים את מספר הבקשות לכל חשבון. נסו שוב בעוד {1} דק'.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>אחסוני WebDAV ו-S3 שלכם, נשמרים פעם אחת לכל מה שמשתמש בהם (שליחה לטלפון, העלאת תמונות). סיסמאות ומפתחות סודיים נשמרים במחשב הזה, מוצפנים עבור חשבון Windows שלך. הסרת חיבור כאן לא מוחקת דבר באחסון.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>עדיין לא נוסף אחסון בענן.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>הוספת אחסון בענן…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>עריכה</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>שם (כפי שמוצג כאן)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>מחוברים ({0} אלפיות שנייה).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>להסיר את "{0}"? שום דבר לא נמחק באחסון; השליחה דרכו (שליחה לטלפון, העלאת תמונות) נעצרת עד שתבחרו אחר.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>חזרה לקריאה בטלפון</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>שמירה</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>לאן המסמכים נשלחים</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>הממסר של Typeleaf (חינם, בלי הגדרות)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>האחסון שלכם בענן</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>עדיין לא נוסף אחסון בענן: הוסיפו בהגדרות &gt; אחסון בענן.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>תיקיית תיבת הדואר הנכנס של הטלפונים</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>אחסון בענן</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>לא נמצאה תיקייה בכתובת הזו. בדקו את הכתובת: האם היא מסתיימת בשם התיקייה המשותפת וב-"/" (למשל https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>שרשרת האישורים של השרת חסרה: הוא שולח את האישור שלו בלי אישור הביניים. התקינו בשרת את השרשרת המלאה (למשל fullchain.pem) ונסו שוב.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>האישור של השרת שייך לשם אחר. כתובת IP לא מתאימה לאישור שהונפק לשם דומיין: השתמשו בשם שבאישור.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>הצגה בגודל גדול יותר</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>לסגירה לחצו במקום כלשהו או הקישו Esc</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>אין תשובה מ-{0} תוך {1} שניות. בדקו את הכתובת והפורט; דרך VPN השם עשוי להוביל לשרת אחר; פורט שאינו מדבר HTTPS ‏(TLS) לעולם לא עונה.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>עצירה</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>נעצר: לא נבדק.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: כל תיקייה ישירות תחת ‎/dav/ הופכת לתיקיית סנכרון נפרדת. שימו את זו בתוך תיקיית סנכרון קיימת, למשל 我的坚果云/ ‏(My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>התיקייה הזו לא קיימת באחסון: {0}. צרו אותה שם קודם, או בחרו "יצירת תיקייה" כדי ליצור אותה עכשיו (ב-Jianguoyun תיקייה ישירות תחת ‎/dav/ הופכת לתיקיית סנכרון חדשה).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>יצירת תיקייה</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>משהו השתבש. הפרטים ביומן.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>לאחסון הייתה בעיה משלו. נסו שוב בעוד זמן מה.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>האחסון ענה באופן שהאפליקציה לא יכולה להשתמש בו. ודאו שהכתובת היא כתובת WebDAV או S3 (לא דף אינטרנט) ונסו שוב.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>מחובר. שומר…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>החיבור עובד ({0} אלפיות שנייה). הוא עדיין לא נשמר: לחצו על שמירה כדי לשמור אותו.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>השמירה לא הסתיימה בתוך {0} שניות, ולכן החיבור לא נשמר. לחצו שוב על שמירה.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>לא ניתן היה לשמור את הסיסמה במחשב הזה, ולכן החיבור לא נשמר. לחצו שוב על שמירה.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>לא ניתן היה לכתוב את החיבור במחשב הזה, ולכן הוא לא נשמר. לחצו שוב על שמירה.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>„{0}” נוסף.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>„{0}” נשמר.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>הזינו שוב את הסיסמה: היא נשמרה במנהל האישורים של Windows, שאינו מגיב. לחצו על עריכה.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>המפתחות של הקריאה בטלפון עדיין נמצאים במנהל האישורים של Windows, שאינו מגיב. נסו שוב מאוחר יותר או אחרי הפעלה מחדש של המחשב. אם זה נמשך, לחצו על התחלה מחדש והוסיפו שוב את הטלפונים.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>צריך להזין שוב את הסיסמה של האחסון בענן שמשמש לשליחה: ב-הגדרות &gt; אחסון בענן, לחצו על עריכה.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>טוען…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>עדיין לא נוסף טלפון. הוסיפו טלפון, והמסמך הזה יישלח אליו.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>האחסון בענן ששימש לשליחה, {0}, הוסר. לחצו על שינוי… כדי לבחור אחסון אחר או את הממסר.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>אחסון בענן שהוסר</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>גודל המסמך הזה עם התמונות שלו הוא {0} MB; שרת הממסר מקבל עד {1} MB למסמך{2}. השתמשו בפחות תמונות או בתמונות קטנות יותר, או פצלו את המסמך.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>שרת הממסר מקבל עד {0} מסמכים ביום: נסו שוב מחר.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>השטח לטלפונים שלכם בשרת הממסר מלא: נותרו {0} MB מתוך {1} MB. טלפונים שקראו מסמכים מפנים מקום כשהם מאשרים שקיבלו אותם; תוקף המסמכים פג אחרי {2} ימים.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>שרת ממסר: עד {0} MB למסמך, נשמר {1} ימים.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>שרת ממסר: עד {0} MB למסמך, נשמר {1} ימים, עד {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>תמונות שהוקטנו כדי להתאים למגבלת שרת הממסר: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>טלפון</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, נראה לאחרונה {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} הסיר את המחשב הזה (בטלפון, או על ידי מחיקת הנתונים שלו). הוא כבר לא מקבל דבר מהמחשב הזה.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} הוסר.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>שליחה לטלפונים נבחרים…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>שליחה לטלפונים</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>שליחת ”{0}” אל:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>שליחה</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>שרת הממסר הזה לא יכול לשלוח לטלפונים נבחרים: המסמך נשלח לכולם.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>כדי לשלוח רק לטלפונים נבחרים, יש לעדכן תחילה את Typeleaf Markdown לגרסה 0.9.19 ואילך ב: {0}. עד אז המסמך נשלח לכל הטלפונים.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>שרת הממסר לא קיבל את בחירת הטלפונים, לכן לא נשלח דבר (המסמך היה מגיע לכל טלפון). ”שליחה לטלפון” שולחת לכולם.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} כבר לא בתיבת הדואר הנכנס הזו, לכן לא נשלח דבר.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>רק אל: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>לא אל {0}: כבר לא בתיבת הדואר הנכנס הזו.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>קוד קטן יותר (נדרש Typeleaf Markdown 0.9.19 ואילך)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>ההעלאה נקטעה באמצע (חיבור איטי או לא יציב). נסו שוב.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>ההעלאה נקטעה אחרי {0} מתוך {1} (חיבור איטי או לא יציב). נסו שוב.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>שליחה לטלפון</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>שליחת {0} מסמכים לטלפון…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>בבדיקה…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>יישלח כפי שהוא כעת בעורך (עדיין לא נשמר)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>הקובץ כבר לא נמצא שם.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>לא ניתן לקרוא את הקובץ (ייתכן שתוכנה אחרת משתמשת בו).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>הקובץ גדול מדי לשליחה ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>לא ניתן היה לעבד את המסמך.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>גדול מדי למסמך אחד.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>מכסת המסמכים היומית של שרת הממסר נוצלה. נסו שוב מחר.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>אין מספיק מקום פנוי בשרת הממסר.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>ניתן לשלוח {0} מתוך {1}</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} מעבר למגבלה של היום ({1} מסמכים ביום)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} מעבר למקום שנותר בשרת הממסר</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} מעבר למגבלת הגודל למסמך</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} שלא ניתן לקרוא או לעבד</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>לא ניתן היה לברר מול שרת הממסר כמה נוצל עד כה.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>נגררו {0} מסמכים. ניתן לשלוח עד {1} בכל פעם: גררו אותם בקבוצות קטנות יותר. לא נשלח דבר.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>אין מה לשלוח: אף אחד מהם אינו קובץ Markdown או קובץ טקסט.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>קבצים אחרים שאינם Markdown או טקסט לא נכללו: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>נבדקו רק {0} הפריטים הראשונים שנגררו.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>שליחה ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>עדיין לא נוסף טלפון. הוסיפו טלפון קודם ב"קריאה בטלפון…".</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>אל: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>שליחה אל:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>שולח {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>ממתין לשרת הממסר…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>עוצר…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>עצירת השליחה</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>לא נשלח (נעצר)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>לא נשלח</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>לא נשלח (אין חיבור; בדקו את הרשת ונסו שוב)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>לא נשלח (שרת הממסר עמוס; נסו שוב בעוד זמן מה)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>מסמכים שנשלחו לטלפון: {0}. משכו למטה בטלפון כדי לקבל אותם.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>מסמכים שנשלחו לטלפון: {0} מתוך {1}.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>ניסיון חוזר עבור אלה שלא נשלחו ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>מסמכים שעדיין לא נשלחו לטלפון ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>המשך שליחה</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>עצירת השליחה וסגירה</value>
   </data>
 </root>

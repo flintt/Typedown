@@ -74,7 +74,9 @@ namespace Typedown.Core.Services
         // after the other, and an offline share held the start for about 53 s (the audit of 2026-11-24, P10a).
         private static Dictionary<string, bool?> Look(IEnumerable<string> files)
         {
-            var looks = files.Distinct(StringComparer.OrdinalIgnoreCase).ToDictionary(f => f, f => System.Threading.Tasks.Task.Run(() => FileExists(f)), StringComparer.OrdinalIgnoreCase);
+            // A file not there whose save was cut off part way (SafeFile.RecoverUnfinishedSave) is put back while it is
+            // looked for, and is there: not dropped from the session (nor its unsaved text made an untitled document).
+            var looks = files.Distinct(StringComparer.OrdinalIgnoreCase).ToDictionary(f => f, f => System.Threading.Tasks.Task.Run(() => FileExists(f) || PutBack(f)), StringComparer.OrdinalIgnoreCase);
             // Polled, not waited on: a wait on the window's thread (an STA) pumps its messages, and what the start had
             // queued ran inside it - the test host ended in Microsoft.UI.Xaml right after "session restore starts" (w10,
             // E2E jobs 754 and 758). SpinWait ends in Thread.Sleep, which does not pump; the start is held as it was.
@@ -90,6 +92,24 @@ namespace Typedown.Core.Services
                 if (found[file] == null) Log.Debug($"session: {Path.GetFileName(file)} did not answer in {LookBudget.TotalSeconds:0.#} s (a network place?); kept, its open will tell");
             }
             return found;
+        }
+
+        private static readonly System.Collections.Concurrent.ConcurrentQueue<SafeFile.SaveRecovery> recovered = new();
+
+        private static bool PutBack(string file)
+        {
+            var done = SafeFile.RecoverUnfinishedSave(file, Log.Debug);
+            if (done == null) return false;
+            recovered.Enqueue(done);
+            return true;
+        }
+
+        /// <summary>The session's files put back from a save that did not finish since this was last asked, for the window to say so.</summary>
+        public static List<SafeFile.SaveRecovery> TakeRecovered()
+        {
+            var list = new List<SafeFile.SaveRecovery>();
+            while (recovered.TryDequeue(out var one)) list.Add(one);
+            return list;
         }
 
         /// <summary>The key a tab has in <see cref="Session.Order"/>: its path, or "untitled:" and its document id.</summary>

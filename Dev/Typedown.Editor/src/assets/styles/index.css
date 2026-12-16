@@ -2147,12 +2147,117 @@ tr.ag-review-ghost td { text-decoration: line-through var(--reviewDel) 1.5px; }
 #td-review-actions .td-review-accept { color: var(--reviewIns); }
 #td-review-actions .td-review-reject { color: var(--reviewDel); }
 #td-review-actions button:hover { background: var(--editorColor10, rgba(127, 127, 127, 0.2)); }
+/* Review mode's original view (services/reviewOriginal.ts): the text before the revisions over the editor, in the page's
+   own colours and measures, with a banner saying what it is - read-only, the editor under it held. */
+#td-review-original {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--editorBgColor, #fff);
+  color: var(--editorColor);
+  outline: none;
+  cursor: default;
+  /* Nothing selected in it to copy: a copy is the document's own text (the editor's selection), never the original's. */
+  user-select: none;
+  /* No bar of its own: the host's one bar shows and moves it while it is there (services/scrollbar, setScrollerOver) -
+     its own beside the host's made two (the user on 1.4.5.23). */
+  scrollbar-width: none;
+}
+#td-review-original::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+#td-review-original .td-review-original-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 4px 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--editorColor80, #555);
+  background: var(--editorBgColor, #fff);
+  border-bottom: 1px solid var(--editorColor10, rgba(127, 127, 127, 0.3));
+  box-shadow: inset 0 -2px 0 var(--reviewDel);
+}
+#td-review-original .td-review-original-page {
+  max-width: var(--editorAreaWidth);
+  min-width: 400px;
+  margin: 0 auto;
+  padding: 20px 50px 100px 50px;
+  box-sizing: border-box;
+}
+#td-review-original .td-review-original-page img { max-width: 100%; }
+#td-review-original .td-review-original-source {
+  margin: 0;
+  padding: 0;
+  background: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--codeFontFamily, monospace);
+}
+/* Why a key did nothing (accept or reject with the revisions not shown): at the foot of the page for a moment. */
+#td-review-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: min(36em, 90vw);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--editorColor, #333);
+  background: var(--editorBgColor, #fff);
+  border: 1px solid var(--editorColor10, rgba(127, 127, 127, 0.35));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+#td-review-notice.td-review-notice-shown { opacity: 1; }
+/* Marks (services/marks.ts, the user's 54, 2026-12-03): a small ribbon beside each marked block - in the visual
+   editor's left margin (services/marksLayer.ts), in source mode in the line numbers' column (the prose view, which has
+   none, left of the line). */
+.td-marks {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.td-mark,
+.cm-td-mark-gutter::before,
+.plain-prose .cm-td-mark::before {
+  position: absolute;
+  width: 9px;
+  height: 14px;
+  background: var(--themeColor, #2f80ed);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
+.cm-td-mark-gutter::before,
+.plain-prose .cm-td-mark::before {
+  content: '';
+  top: calc(50% - 7px);
+  z-index: 4;
+}
+.cm-td-mark-gutter::before { left: 2px; }
+.plain-prose .cm-td-mark::before { left: -18px; }
+.cm-td-mark-gutter .CodeMirror-linenumber { color: var(--themeColor, #2f80ed); }
 @media print {
   .ag-review-ins { background: none; text-decoration: none; }
   .ag-review-del-before::before, .ag-review-del-after::after, .ag-review-del-above::before, .ag-review-del-below::after { display: none !important; }
   .td-review-tags { display: none !important; }
+  .td-marks { display: none !important; }
   .ag-review-whole { box-shadow: none; padding-left: 0; }
   #td-review-actions { display: none !important; }
+  #td-review-original, #td-review-notice { display: none !important; }
 }
 
 /* A picture's base64 in source mode, folded to its kind and size (services/dataUriFold). */

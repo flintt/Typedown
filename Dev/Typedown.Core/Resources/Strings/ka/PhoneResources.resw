@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>დახურვა</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>ახალი კოდი</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>კარგი</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ტელეფონზე გახსენით წამკითხველი და დაასკანერეთ ეს კოდი. ის მოქმედებს ერთხელ, 10 წუთის განმავლობაში, და ერთ წუთში იმალება; ნუ გადაუღებთ ეკრანის სურათს და ნუ გაუზიარებთ სხვას.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>კოდი დამალულია. აირჩიეთ „ახალი კოდი“, რომ ისევ გამოჩნდეს.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>ტელეფონები ჯერ არ არის.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>ამ კომპიუტერის რეგისტრაცია შუამავალ სერვერზე აღარ მოქმედებს. დაიწყეთ თავიდან „ტელეფონით კითხვაში“.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>შუამავალმა სერვერმა უპასუხა: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>შუამავალ სერვერთან დაკავშირება ვერ ხერხდება. შეამოწმეთ ქსელი და სცადეთ ხელახლა.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} დღეა არ გამოჩენილა: შესაძლოა გადაყენდა ან აპი წაიშალა. წაშალეთ, თუ აღარ გამოიყენება.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ტელეფონის აპი ჯერ არ გაქვთ? დაასკანერეთ ეს კოდი ტელეფონით ან გახსენით ქვემოთ მოცემული გვერდი, რომ მიიღოთ Typeleaf Markdown Android-ისთვის.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>შუამავალ სერვერზე ტექნიკური სამუშაოები მიმდინარეობს. გთხოვთ, სცადოთ მოგვიანებით.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>შუამავალ სერვერს მართავს Typeleaf — ამ აპის ვერსია, რომელიც Microsoft Store-შია გამოქვეყნებული; ქვემოთ მოცემული ლიმიტების ფარგლებში მისი გამოყენება უფასოა.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>ის მხოლოდ მოხერხებულობისთვის არის შეთავაზებული: შეიძლება ყოველთვის ხელმისაწვდომი არ იყოს და მისი საიმედოობა გარანტირებული არ არის. დაგეგმილია, რომ მის ნაცვლად საკუთარი WebDAV საცავის გამოყენებას შეძლებთ.</value>
+    <value>ის მხოლოდ მოხერხებულობისთვის არის შეთავაზებული: შეიძლება ყოველთვის ხელმისაწვდომი არ იყოს და მისი საიმედოობა გარანტირებული არ არის. მის ნაცვლად შეგიძლიათ საკუთარი WebDAV ან S3 საცავი გამოიყენოთ.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>გაიგზავნა Typeleaf-ის შუამავალი სერვერით.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>გაიგზავნა თქვენი საცავით: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>შეცვლა…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>გაგზავნეთ საკუთარი WebDAV ან S3 საცავით Typeleaf-ის შუამავალი სერვერის ნაცვლად. დოკუმენტები ამ კომპიუტერზე იშიფრება და თქვენ მიერ არჩეულ საქაღალდეში ინახება, სანამ ყველა ტელეფონი არ მიიღებს; ტელეფონები მათ იქიდან კითხულობენ. არაფერი გადის Typeleaf-ის სერვერებზე და შეზღუდვები მხოლოდ თქვენი საცავისაა.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-თავსებადი (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>მისამართი</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>საბოლოო წერტილი</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>მომხმარებლის სახელი</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>პაროლი</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>ბაკეტი</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>რეგიონი (ცარიელი: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>წვდომის გასაღების ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>წვდომის საიდუმლო გასაღები</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>ბილიკის სტილის მისამართები (MinIO; არა Aliyun OSS-ისა და Tencent COS-ისთვის)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ტელეფონები სხვა მონაცემებით შედიან (რეკომენდებულია: ისეთით, რომელსაც მხოლოდ ამ საქაღალდის წაკითხვა და ჩაწერა შეუძლია)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ტელეფონების მომხმარებლის სახელი ან წვდომის გასაღების ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ტელეფონების პაროლი ან საიდუმლო გასაღები</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>კავშირის შემოწმება</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>მოწმდება…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>დაკავშირებულია: საქაღალდეში ჩაწერა, წაკითხვა და ჩამონათვალის ნახვა შესაძლებელია ({0} მწმ).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>შენახვა და გამოყენება</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>გაუქმება</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>შეავსეთ მისამართი, მომხმარებლის სახელი და პაროლი (S3-ისთვის ბაკეტიც).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>ამ საქაღალდეში უკვე არის სხვა კომპიუტერის ან აპის ტელეფონის შემოსულები. „შენახვა და გამოყენება“-ს ხელახლა არჩევა მას გადაიბარებს: იქ დამატებული ტელეფონები იმ კომპიუტერიდან აღარ მიიღებენ და აქ ხელახლა უნდა დაემატონ. ორივეს შესანარჩუნებლად ამ კომპიუტერისთვის სხვა საქაღალდე აირჩიეთ.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>ამ ცვლილების შემდეგ აქამდე დამატებული ტელეფონები ხელახლა უნდა დაემატოს. გასაგრძელებლად კვლავ აირჩიეთ „შენახვა და გამოყენება“.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>საცავმა არ მიიღო მომხმარებლის სახელი და პაროლი (ან წვდომის გასაღები და საიდუმლო).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>საცავი ამ მონაცემებს ამ საქაღალდის ან ბაკეტის გამოყენების უფლებას არ აძლევს.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ბაკეტი ან საქაღალდე საცავში ვერ მოიძებნა.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>საცავთან დაკავშირება ვერ ხერხდება. შეამოწმეთ მისამართი და ქსელი და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>საცავის სერტიფიკატი არ იქნა მიღებული (ვადაგასულია, თვითხელმოწერილია ან სხვა სახელზეა).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>უბრალო http ნებადართულია მხოლოდ ლოკალურ ქსელში. გამოიყენეთ https მისამართი.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>ეს ვებმისამართი არ არის (ის https://-ით იწყება).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>ბაკეტი სხვა რეგიონშია: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>საცავის საქაღალდეში ახლა სხვა საფოსტო ყუთია (თავიდან დაწყებული სხვა კომპიუტერიდან ან აპიდან), ამიტომ აქ დამატებული ტელეფონები მისგან აღარ იღებენ.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ტელეფონზე დაასკანერეთ ეს კოდი, შემდეგ აკრიფეთ საიდუმლო ფრაზა. კოდი შეიცავს თქვენი საცავის მონაცემებს და საფოსტო ყუთის გასაღებს: ის ერთ წუთში იმალება; ნუ გადაუღებთ ეკრანის სურათს და ნურავის გაუზიარებთ.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR კოდის საიდუმლო ფრაზა (მინიმუმ 6 სიმბოლო; მას ტელეფონზე აკრეფთ)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR კოდის ჩვენება</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>საიდუმლო ფრაზა მინიმუმ 6 სიმბოლოსგან უნდა შედგებოდეს.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ტელეფონზე ჯერ ხელით დაამატეთ თქვენი საცავი (იგივე მისამართი, საქაღალდე და მონაცემები), შემდეგ აირჩიეთ „დაწყვილების კოდის შეყვანა“ და აკრიფეთ ქვემოთ მოცემული კოდი. ის მოქმედებს ერთხელ, 10 წუთის განმავლობაში; ეს ფანჯარა ღია დატოვეთ, სანამ ტელეფონი დაემატება.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, დამატებულია {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ტელეფონის წაშლა მხოლოდ მის ლოდინს წყვეტს: მას რჩება საცავის მონაცემები და ამ საფოსტო ყუთის გასაღები. მისი სრულად გასათიშად შეცვალეთ პაროლი, რომელსაც ის იყენებს, შემდეგ აირჩიეთ „თავიდან დაწყება“ და ხელახლა დაამატეთ დანარჩენი ტელეფონები.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>„თავიდან დაწყება“ იმავე საქაღალდეში ახალ საფოსტო ყუთს ქმნის ახალი გასაღებით; შემდეგ ყველა ტელეფონი ხელახლა უნდა დაემატოს.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>ჩემი საკუთარი საცავის გამოყენება…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ტელეფონის დამატება</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>ამის ნაცვლად QR კოდის გამოყენება</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR კოდი დამალულია: ის ერთ ჯერზე მხოლოდ ერთი წუთით ჩანს.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>ახალი QR კოდის ჩვენება</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR კოდი შეიცავს თქვენი საცავის მონაცემებს, ამიტომ ის საიდუმლო ფრაზით იკეტება: აირჩიეთ აქ და სკანირების შემდეგ აკრიფეთ ტელეფონზე.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ტელეფონზე ჯერ აპი არ გაქვთ? ჩამოტვირთეთ Typeleaf Markdown Android-ისთვის:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>ეს პატარა კოდი მხოლოდ ჩამოტვირთვის გვერდს ხსნის; ტელეფონს არ ამატებს.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>გადარქმევა</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>ახალი კოდის მიღება</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>საცავი ახლა უარყოფს მოთხოვნებს ({0}), დიდი ალბათობით იმიტომ, რომ ძალიან ბევრი იყო: ზოგი სერვისი, მაგალითად Jianguoyun, ზღუდავს ერთი ანგარიშის მოთხოვნებს. სცადეთ ხელახლა {1} წუთში.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>თქვენი WebDAV და S3 საცავები, ერთხელ შენახული ყველაფრისთვის, რაც მათ იყენებს (ტელეფონზე გაგზავნა, სურათების ატვირთვა). პაროლები და საიდუმლო გასაღებები ინახება ამ კომპიუტერზე, დაშიფრული თქვენი Windows ანგარიშისთვის. აქ კავშირის წაშლა საცავში არაფერს შლის.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>ღრუბლოვანი საცავი ჯერ არ დამატებულა.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>ღრუბლოვანი საცავის დამატება…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>რედაქტირება</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>სახელი (როგორც აქ ჩანს)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>შესული ხართ ({0} მწმ).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>წაიშალოს „{0}“? საცავში არაფერი წაიშლება; მისი მეშვეობით გაგზავნა (ტელეფონზე გაგზავნა, სურათების ატვირთვა) შეწყდება, სანამ სხვას არ აირჩევთ.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ტელეფონზე კითხვაზე დაბრუნება</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>შენახვა</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>სად მიდის დოკუმენტები</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf-ის რელე (უფასო, არაფრის დაყენება არ სჭირდება)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>თქვენი ღრუბლოვანი საცავი</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>ღრუბლოვანი საცავი ჯერ არ დამატებულა: დაამატეთ პარამეტრები &gt; ღრუბლოვანი საცავი.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ტელეფონების შემოსულების საქაღალდე</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ღრუბლოვანი საცავი</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>ამ მისამართზე საქაღალდე ვერ მოიძებნა. შეამოწმეთ მისამართი: მთავრდება თუ არა გაზიარებული საქაღალდის სახელით და „/“-ით (მაგ. https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>სერვერის სერტიფიკატების ჯაჭვი არასრულია: ის საკუთარ სერტიფიკატს შუალედურის გარეშე აგზავნის. დააყენეთ სერვერზე სრული ჯაჭვი (მაგ. fullchain.pem) და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>სერვერის სერტიფიკატი სხვა სახელისთვისაა. IP მისამართი არ ემთხვევა დომენის სახელზე გაცემულ სერტიფიკატს: გამოიყენეთ სერტიფიკატში მითითებული სახელი.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>გადიდებით ჩვენება</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>დასახურად დააწკაპუნეთ ნებისმიერ ადგილას ან დააჭირეთ Esc-ს</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{0}-დან პასუხი არ მოვიდა {1} წმ-ში. შეამოწმეთ მისამართი და პორტი; VPN-ით სახელი შეიძლება სხვა სერვერზე მიდიოდეს; პორტი, რომელიც HTTPS-ს (TLS) არ ლაპარაკობს, არასდროს პასუხობს.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>შეჩერება</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>შეჩერდა: არ შემოწმებულა.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/-ის პირდაპირ ქვეშ არსებული ყოველი საქაღალდე ცალკე სინქრონიზაციის საქაღალდე ხდება. ეს მოათავსეთ არსებულ სინქრონიზაციის საქაღალდეში, მაგალითად 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>ეს საქაღალდე საცავში არ არის: {0}. ჯერ იქ შექმენით, ან აირჩიეთ „საქაღალდის შექმნა“, რომ ახლავე შეიქმნას (Jianguoyun-ზე /dav/-ის პირდაპირ ქვეშ საქაღალდე ახალ სინქრონიზაციის საქაღალდედ იქცევა).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>საქაღალდის შექმნა</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>რაღაც შეცდომა მოხდა. დეტალები ჟურნალშია.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>საცავს საკუთარი პრობლემა შეექმნა. ცოტა ხანში სცადეთ ხელახლა.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>საცავმა ისე უპასუხა, რომ ამ აპს მისი გამოყენება არ შეუძლია. შეამოწმეთ, რომ მისამართი WebDAV-ის ან S3-ის მისამართია (არა ვებგვერდი) და სცადეთ ხელახლა.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>დაკავშირებულია. ინახება…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>კავშირი მუშაობს ({0} მწმ). ჯერ არ არის შენახული: შესანახად დააწკაპუნეთ „შენახვა“-ს.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>შენახვა {0} წამში არ დასრულდა, ამიტომ კავშირი არ შეინახა. ხელახლა დააწკაპუნეთ „შენახვა“-ს.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>პაროლის შენახვა ამ კომპიუტერზე ვერ მოხერხდა, ამიტომ კავშირი არ შეინახა. ხელახლა დააწკაპუნეთ „შენახვა“-ს.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>კავშირის ჩაწერა ამ კომპიუტერზე ვერ მოხერხდა, ამიტომ არ შეინახა. ხელახლა დააწკაპუნეთ „შენახვა“-ს.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>„{0}“ დაემატა.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>„{0}“ შეინახა.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>ხელახლა შეიყვანეთ პაროლი: ის ინახებოდა Windows-ის სერთიფიკატების მმართველში, რომელიც არ პასუხობს. დააწკაპუნეთ „რედაქტირება“-ს.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ტელეფონზე კითხვის გასაღებები ჯერ კიდევ Windows-ის სერთიფიკატების მმართველშია, რომელიც არ პასუხობს. სცადეთ მოგვიანებით ან კომპიუტერის გადატვირთვის შემდეგ. თუ ასე დარჩება, დააწკაპუნეთ „თავიდან დაწყება“-ს და ხელახლა დაამატეთ ტელეფონები.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>გასაგზავნ ღრუბლოვან საცავს ხელახლა სჭირდება პაროლი: „პარამეტრები“ &gt; „ღრუბლოვანი საცავი“-ში დააწკაპუნეთ „რედაქტირება“-ს.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>იტვირთება…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>ტელეფონი ჯერ არ არის დამატებული. დაამატეთ ერთი და ეს დოკუმენტი მას გაეგზავნება.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>გასაგზავნი ღრუბლოვანი საცავი, {0}, წაიშალა. დააწკაპუნეთ „შეცვლა…“-ს სხვა საცავის ან რეტრანსლატორის ასარჩევად.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>წაშლილი ღრუბლოვანი საცავი</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>ეს დოკუმენტი სურათებთან ერთად {0} მბ-ია; შუამავალი სერვერი ერთ დოკუმენტზე {1} მბ-მდე იღებს{2}. გამოიყენეთ ნაკლები ან უფრო პატარა სურათები, ან დაყავით დოკუმენტი.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>შუამავალი სერვერი დღეში {0} დოკუმენტამდე იღებს: სცადეთ ხვალ.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>შუამავალ სერვერზე თქვენი ტელეფონების ადგილი სავსეა: {1} მბ-დან დარჩა {0} მბ. ტელეფონები, რომლებმაც დოკუმენტები წაიკითხეს, ადგილს ათავისუფლებენ მიღების დადასტურებისას; დოკუმენტებს ვადა {2} დღეში გასდით.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>შუამავალი სერვერი: დოკუმენტზე {0} მბ-მდე, ინახება {1} დღე.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>შუამავალი სერვერი: დოკუმენტზე {0} მბ-მდე, ინახება {1} დღე, {2}-მდე.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>შუამავალი სერვერის ზღვარში ჩასატევად შემცირდა სურათები: {0}.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ტელეფონი</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, ბოლოს ნანახი: {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0}-მა წაშალა ეს კომპიუტერი (ტელეფონზე ან მონაცემების გასუფთავებით). ის აღარ იღებს ამ კომპიუტერიდან.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} წაიშალა.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>არჩეულ ტელეფონებზე გაგზავნა…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ტელეფონებზე გაგზავნა</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>„{0}“-ის გაგზავნა:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>გაგზავნა</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>ეს შუამავალი სერვერი ვერ აგზავნის არჩეულ ტელეფონებზე: დოკუმენტი ყველას მიდის.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>მხოლოდ არჩეულ ტელეფონებზე გასაგზავნად ჯერ განაახლეთ Typeleaf Markdown 0.9.19 ან უფრო ახალ ვერსიამდე: {0}. მანამდე დოკუმენტი ყველა ტელეფონს მიდის.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>შუამავალმა სერვერმა არ მიიღო ტელეფონების არჩევანი, ამიტომ არაფერი გაიგზავნა (ყველა ტელეფონს მივიდოდა). „ტელეფონზე გაგზავნა“ ყველას უგზავნის.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} აღარ არის ამ საფოსტო ყუთში, ამიტომ არაფერი გაიგზავნა.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>მხოლოდ: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>არა: {0} — აღარ არის ამ საფოსტო ყუთში.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>უფრო პატარა კოდი (საჭიროა Typeleaf Markdown 0.9.19 ან უფრო ახალი)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>ატვირთვა შუა გზაზე შეწყდა (ნელი ან არასტაბილური კავშირი). სცადეთ ხელახლა.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>ატვირთვა შეწყდა {1}-დან {0}-ის გაგზავნის შემდეგ (ნელი ან არასტაბილური კავშირი). სცადეთ ხელახლა.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>ტელეფონზე გაგზავნა</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>{0} დოკუმენტის ტელეფონზე გაგზავნა…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>მოწმდება…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>გაიგზავნება ისე, როგორც ახლა რედაქტორშია (ჯერ არ არის შენახული)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>ფაილი იქ აღარ არის.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>ფაილის წაკითხვა ვერ ხერხდება (შესაძლოა, მას სხვა პროგრამა იყენებს).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>ფაილი ზედმეტად დიდია გასაგზავნად ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>დოკუმენტის ჩვენება ვერ მოხერხდა.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>ზედმეტად დიდია ერთი დოკუმენტისთვის.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>გადაჭარბებულია შუამავალი სერვერის დღევანდელი დოკუმენტების ლიმიტი. სცადეთ ხვალ.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>შუამავალ სერვერზე საკმარისი ადგილი აღარ არის.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{1}-დან {0}-ის გაგზავნა შეიძლება</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} აჭარბებს დღევანდელ ლიმიტს (დღეში {1} დოკუმენტი)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} აღარ ეტევა შუამავალ სერვერზე დარჩენილ ადგილში</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} აჭარბებს ერთი დოკუმენტის ზომის ლიმიტს</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0}-ის წაკითხვა ან ჩვენება ვერ ხერხდება</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>შუამავალი სერვერისგან ვერ გავიგეთ, რამდენია აქამდე გამოყენებული.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>ჩაგდებულია {0} დოკუმენტი. ერთად მაქსიმუმ {1}-ის გაგზავნაა შესაძლებელი: ჩააგდეთ ისინი უფრო მცირე ჯგუფებად. არაფერი გაგზავნილა.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>გასაგზავნი არაფერია: არცერთი მათგანი არ არის Markdown ან ტექსტური ფაილი.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>კიდევ {0} ფაილი არ არის Markdown ან ტექსტური და გამოტოვებულია.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>შემოწმდა მხოლოდ პირველი {0} ჩაგდებული ელემენტი.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>გაგზავნა ({0})</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>ტელეფონი ჯერ არ არის დამატებული. ჯერ დაამატეთ ერთი მენიუში „ტელეფონით კითხვა…“.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>მიმღები: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>გაგზავნა:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>იგზავნება {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>შუამავალი სერვერის მოლოდინი…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>ჩერდება…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>გაგზავნის შეწყვეტა</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>არ გაიგზავნა (შეწყდა)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>არ გაიგზავნა</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>არ გაიგზავნა (დაკავშირება ვერ ხერხდება; შეამოწმეთ ქსელი და სცადეთ ხელახლა)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>არ გაიგზავნა (შუამავალი სერვერი დაკავებულია; ცოტა ხანში სცადეთ ხელახლა)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>ტელეფონზე გაიგზავნა {0} დოკუმენტი. მისაღებად ტელეფონზე ჩამოსწიეთ ქვემოთ.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>ტელეფონზე გაიგზავნა {1}-დან {0} დოკუმენტი.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>გაუგზავნელი {0}-ის ხელახლა გაგზავნა</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>{0} დოკუმენტი ჯერ არ გაგზავნილა ტელეფონზე:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>გაგზავნის გაგრძელება</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>გაგზავნის შეწყვეტა და დახურვა</value>
   </data>
 </root>

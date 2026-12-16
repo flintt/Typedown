@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>বন্ধ কৰক</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>নতুন ক'ড</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>ঠিক আছে</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>ফোনত পঢ়া এপটো খুলি এই ক'ডটো স্কেন কৰক। ই এবাৰহে, 10 মিনিটৰ বাবে কাম কৰে আৰু এক মিনিটৰ পিছত লুকুৱাই ৰখা হয়; ইয়াৰ স্ক্ৰীণশ্বট নল'ব বা কাকো নিদিব।</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>ক'ডটো লুকুওৱা হৈছে। আকৌ এটা দেখুৱাবলৈ নতুন ক'ড বাছনি কৰক।</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>এতিয়াও কোনো ফোন নাই।</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>ৰিলে চাৰ্ভাৰত এই পিচিৰ পঞ্জীয়ন আৰু বৈধ নহয়। ফোনত পঢ়াত আকৌ আৰম্ভ কৰক।</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>ৰিলে চাৰ্ভাৰে উত্তৰ দিলে: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>ৰিলে চাৰ্ভাৰলৈ সংযোগ কৰিব পৰা নগ'ল। নেটৱৰ্ক পৰীক্ষা কৰি আকৌ চেষ্টা কৰক।</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} দিন ধৰি দেখা নাই: হয়তো ৰিছেট বা আনইনষ্টল কৰা হৈছে। আৰু ব্যৱহাৰ নকৰিলে আঁতৰাওক।</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>ফোনত এতিয়াও এপটো নাই নেকি? Android-ৰ বাবে Typeleaf Markdown পাবলৈ ফোনেৰে এই ক'ডটো স্কেন কৰক, বা তলৰ পৃষ্ঠাটো খোলক।</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>ৰিলে চাৰ্ভাৰৰ ৰক্ষণাবেক্ষণ চলি আছে। অনুগ্ৰহ কৰি পিছত আকৌ চেষ্টা কৰক।</value>
   </data>
@@ -289,6 +277,498 @@
     <value>ৰিলে চাৰ্ভাৰটো Typeleafএ চলায়, যিটো Microsoft Storeত প্ৰকাশিত এই এপৰ এটা সংস্কৰণ; তলৰ সীমাৰ ভিতৰত ইয়াক বিনামূলীয়াকৈ ব্যৱহাৰ কৰিব পাৰি।</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>এইটো কেৱল সুবিধাৰ বাবে দিয়া হৈছে: ই সদায় উপলব্ধ নহ'বও পাৰে, আৰু ইয়াৰ নিৰ্ভৰযোগ্যতাৰ নিশ্চয়তা নাই। ইয়াৰ সলনি আপোনাৰ নিজৰ WebDAV ষ্ট'ৰেজ ব্যৱহাৰ কৰাৰ পৰিকল্পনা আছে।</value>
+    <value>এইটো কেৱল সুবিধাৰ বাবে দিয়া হৈছে: ই সদায় উপলব্ধ নহ'বও পাৰে, আৰু ইয়াৰ নিৰ্ভৰযোগ্যতাৰ নিশ্চয়তা নাই। ইয়াৰ সলনি আপুনি নিজৰ WebDAV বা S3 ষ্ট'ৰেজ ব্যৱহাৰ কৰিব পাৰে।</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Typeleaf-ৰ ৰিলে চাৰ্ভাৰৰ জৰিয়তে পঠিওৱা হৈছে।</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>আপোনাৰ ষ্ট'ৰেজৰ জৰিয়তে পঠিওৱা হৈছে: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>সলনি কৰক…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Typeleaf-ৰ ৰিলে চাৰ্ভাৰৰ সলনি নিজৰ WebDAV বা S3 ষ্ট'ৰেজৰ জৰিয়তে পঠিয়াওক। নথিবোৰ এই পিচিতে এনক্ৰিপ্ট কৰা হয় আৰু প্ৰতিটো ফোনে নোপোৱালৈকে আপুনি বাছনি কৰা ফ'ল্ডাৰত ৰখা হয়; ফোনবোৰে তাৰ পৰাই পঢ়ে। Typeleaf-ৰ চাৰ্ভাৰৰ মাজেৰে একো নাযায়, আৰু আপোনাৰ ষ্ট'ৰেজৰ সীমাৰ বাহিৰে আন কোনো সীমা নাই।</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-সামঞ্জস্যপূৰ্ণ (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>ঠিকনা</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>এণ্ডপইণ্ট</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>ব্যৱহাৰকাৰীৰ নাম</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>পাছৱৰ্ড</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>বাকেট</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>অঞ্চল (খালী: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>এক্সেছ কী আইডি</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>গোপন এক্সেছ কী</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>পথ-শৈলীৰ ঠিকনা (MinIO; Aliyun OSS বা Tencent COS-ৰ বাবে নহয়)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>ফোনবোৰে বেলেগ প্ৰমাণপত্ৰ ব্যৱহাৰ কৰে (পৰামৰ্শ: কেৱল এই ফ'ল্ডাৰত পঢ়িব আৰু লিখিব পৰা প্ৰমাণপত্ৰ)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>ফোনবোৰৰ ব্যৱহাৰকাৰীৰ নাম বা এক্সেছ কী আইডি</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>ফোনবোৰৰ পাছৱৰ্ড বা গোপন কী</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>সংযোগ পৰীক্ষা কৰক</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>পৰীক্ষা কৰি আছে…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>সংযোগ হ'ল: ফ'ল্ডাৰত লিখিব, পঢ়িব আৰু তালিকা চাব পাৰি ({0} ms)।</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>ছেভ কৰি ব্যৱহাৰ কৰক</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>বাতিল কৰক</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>ঠিকনা, ব্যৱহাৰকাৰীৰ নাম আৰু পাছৱৰ্ড দিয়ক (আৰু S3-ৰ বাবে বাকেটো)।</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>এই ফ'ল্ডাৰত ইতিমধ্যে আন এটা PC বা এপৰ ফোন ইনবক্স আছে। পুনৰ "ছেভ কৰি ব্যৱহাৰ কৰক" বাছিলে ই ল'ব: তাত যোগ কৰা ফোনে সেই PC-ৰ পৰা আৰু নাপায় আৰু ইয়াত পুনৰ যোগ কৰিব লাগিব। দুয়োটা ৰাখিবলৈ এই PC-ৰ বাবে আন ফ'ল্ডাৰ বাছক।</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>এই সলনিৰ পিছত এতিয়ালৈকে যোগ কৰা ফোনবোৰ আকৌ যোগ কৰিব লাগিব। আগবাঢ়িবলৈ আকৌ ছেভ কৰি ব্যৱহাৰ কৰক বাছনি কৰক।</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>ষ্ট'ৰেজে ব্যৱহাৰকাৰীৰ নাম আৰু পাছৱৰ্ড (বা এক্সেছ কী আৰু গোপন কী) গ্ৰহণ নকৰিলে।</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>ষ্ট'ৰেজে এই প্ৰমাণপত্ৰেৰে এই ফ'ল্ডাৰ বা বাকেট ব্যৱহাৰ কৰিবলৈ নিদিয়ে।</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>ষ্ট'ৰেজত বাকেট বা ফ'ল্ডাৰটো পোৱা নগ'ল।</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>ষ্ট'ৰেজলৈ সংযোগ কৰিব পৰা নগ'ল। ঠিকনা আৰু নেটৱৰ্ক পৰীক্ষা কৰি আকৌ চেষ্টা কৰক।</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>ষ্ট'ৰেজৰ চাৰ্টিফিকেট গ্ৰহণ কৰা নহ'ল (ম্যাদ উকলিছে, নিজে স্বাক্ষৰ কৰা বা আন নামৰ বাবে)।</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>সাধাৰণ http কেৱল স্থানীয় নেটৱৰ্কত অনুমোদিত। এটা https ঠিকনা ব্যৱহাৰ কৰক।</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>এইটো ৱেব ঠিকনা নহয় (ই https://ৰে আৰম্ভ হয়)।</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>বাকেটটো আন এটা অঞ্চলত আছে: {0}।</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>ষ্ট'ৰেজৰ ফ'ল্ডাৰত এতিয়া আন এটা ইনবক্স আছে (আন পিচি বা এপৰ পৰা আকৌ আৰম্ভ কৰা হৈছে), গতিকে ইয়াত যোগ কৰা ফোনবোৰে তাৰ পৰা আৰু একো নাপায়।</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>ফোনত এই ক'ডটো স্কেন কৰক, তাৰ পিছত পাছফ্ৰেজ টাইপ কৰক। ক'ডটোত আপোনাৰ ষ্ট'ৰেজৰ প্ৰমাণপত্ৰ আৰু ইনবক্সৰ কী আছে: ই এক মিনিটৰ পিছত লুকুৱাই ৰখা হয়; ইয়াৰ স্ক্ৰীণশ্বট নল'ব বা কাকো নিদিব।</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR ক'ডৰ পাছফ্ৰেজ (অন্ততঃ 6টা আখৰ; আপুনি ইয়াক ফোনত টাইপ কৰিব)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>QR ক'ড দেখুৱাওক</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>পাছফ্ৰেজত অন্ততঃ 6টা আখৰ লাগিব।</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>ফোনত প্ৰথমে নিজে আপোনাৰ ষ্ট'ৰেজ যোগ কৰক (একেই ঠিকনা, ফ'ল্ডাৰ আৰু প্ৰমাণপত্ৰ), তাৰ পিছত পেয়াৰিং ক'ড দিয়ক বাছনি কৰি তলৰ ক'ডটো টাইপ কৰক। ই এবাৰহে, 10 মিনিটৰ বাবে কাম কৰে; ফোন যোগ নোহোৱালৈকে এই উইণ্ড'টো খুলি ৰাখক।</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, যোগ কৰা হৈছে {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>ফোন আঁতৰালে কেৱল তাৰ বাবে অপেক্ষা কৰা বন্ধ হয়: ষ্ট'ৰেজৰ প্ৰমাণপত্ৰ আৰু এই ইনবক্সৰ কী তাৰ ওচৰতে থাকে। তাক সম্পূৰ্ণ বাদ দিবলৈ, ই ব্যৱহাৰ কৰা পাছৱৰ্ড সলনি কৰক, তাৰ পিছত আকৌ আৰম্ভ কৰক বাছনি কৰি বাকী ফোনবোৰ আকৌ যোগ কৰক।</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>আকৌ আৰম্ভ কৰিলে একেটা ফ'ল্ডাৰতে নতুন কীৰ সৈতে এটা নতুন ইনবক্স বনায়; তাৰ পিছত প্ৰতিটো ফোন আকৌ যোগ কৰিব লাগিব।</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>মোৰ নিজৰ ষ্ট'ৰেজ ব্যৱহাৰ কৰক…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>ফোন যোগ কৰক</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>তাৰ সলনি QR ক'ড ব্যৱহাৰ কৰক</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR ক'ডটো লুকুওৱা হৈছে: ইয়াক এবাৰত মাত্ৰ এক মিনিট দেখুওৱা হয়।</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>নতুন QR ক'ড দেখুৱাওক</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR ক'ডত আপোনাৰ ষ্ট'ৰেজৰ ক্ৰেডেনচিয়েল থাকে, সেয়ে ইয়াক পাছফ্ৰেজেৰে লক কৰা হয়: ইয়াত এটা বাছক, আৰু স্কেন কৰাৰ পিছত ফোনত টাইপ কৰক।</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>ফোনত এতিয়াও এপ নাই? Android ৰ বাবে Typeleaf Markdown লওক:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>এই সৰু ক'ডটোৱে কেৱল ডাউনল'ড পৃষ্ঠা খোলে; ই ফোন যোগ নকৰে।</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>নাম সলনি কৰক</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>নতুন ক'ড লওক</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>আপোনাৰ ষ্ট'ৰেজে এতিয়া অনুৰোধ অগ্ৰাহ্য কৰিছে ({0}), সম্ভৱতঃ অনুৰোধ অতি বেছি হোৱাৰ বাবে: Jianguoyun ৰ দৰে কিছুমান সেৱাই এটা একাউণ্টৰ অনুৰোধৰ সংখ্যা সীমিত কৰে। {1} মিনিট পিছত আকৌ চেষ্টা কৰক।</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>আপোনাৰ WebDAV আৰু S3 ষ্ট'ৰেজ, ব্যৱহাৰ কৰা সকলোৰে বাবে এবাৰ ছেভ কৰা (ফোনলৈ পঠিয়াওক, ছবি আপলোড)। পাছৱৰ্ড আৰু গোপন চাবিবোৰ আপোনাৰ Windows একাউণ্টৰ বাবে এনক্ৰিপ্ট কৰি এই PC ত ৰখা হয়। ইয়াত সংযোগ আঁতৰালে ষ্ট'ৰেজৰ একো মচা নহয়।</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>এতিয়ালৈকে কোনো ক্লাউড ষ্ট'ৰেজ যোগ কৰা হোৱা নাই।</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>ক্লাউড ষ্ট'ৰেজ যোগ কৰক…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>সম্পাদনা কৰক</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>নাম (ইয়াত দেখুওৱা ধৰণে)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>ছাইন ইন হ'ল ({0} ms)।</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>"{0}" আঁতৰাবনে? ষ্ট'ৰেজৰ একো মচা নহয়; ইয়াৰ জৰিয়তে পঠোৱা (ফোনলৈ পঠিয়াওক, ছবি আপলোড) আন এটা বাছনি নকৰালৈকে বন্ধ থাকে।</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>ফোনত পঢ়ালৈ উভতি যাওক</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>ছেভ কৰক</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>নথিবোৰ ক'লৈ যায়</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf ৰ ৰিলে (বিনামূলীয়া, একো ছেট আপ কৰিব নালাগে)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>আপোনাৰ ক্লাউড ষ্ট'ৰেজ</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>এতিয়ালৈকে কোনো ক্লাউড ষ্ট'ৰেজ যোগ কৰা হোৱা নাই: ছেটিংছ &gt; ক্লাউড ষ্ট'ৰেজত যোগ কৰক।</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>ফোনৰ ইনবক্সৰ ফ'ল্ডাৰ</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>ক্লাউড ষ্ট'ৰেজ</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>এই ঠিকনাত ফ'ল্ডাৰ পোৱা নগ'ল। ঠিকনাটো পৰীক্ষা কৰক: ই শ্বেয়াৰ কৰা ফ'ল্ডাৰৰ নাম আৰু "/" ৰে শেষ হৈছেনে (যেনে https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>ছাৰ্ভাৰৰ প্ৰমাণপত্ৰ শৃংখল অসম্পূৰ্ণ: ই মধ্যৱৰ্তী প্ৰমাণপত্ৰ নোহোৱাকৈ নিজৰ প্ৰমাণপত্ৰ পঠায়। ছাৰ্ভাৰত সম্পূৰ্ণ শৃংখল (যেনে fullchain.pem) ইনষ্টল কৰি আকৌ চেষ্টা কৰক।</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>ছাৰ্ভাৰৰ প্ৰমাণপত্ৰ আন এটা নামৰ বাবে। IP ঠিকনা ডমেইন নামৰ বাবে দিয়া প্ৰমাণপত্ৰৰ সৈতে নিমিলে: প্ৰমাণপত্ৰৰ নামটো ব্যৱহাৰ কৰক।</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>ডাঙৰকৈ দেখুৱাওক</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>বন্ধ কৰিবলৈ য'তেই ক্লিক কৰক বা Esc টিপক</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>{1} ছেকেণ্ডত {0}ৰ পৰা কোনো উত্তৰ নাই। ঠিকনা আৰু প'ৰ্ট পৰীক্ষা কৰক; VPN-ত নামটোৱে আন ছাৰ্ভাৰলৈ নিব পাৰে; HTTPS (TLS) নজনা প'ৰ্টে কেতিয়াও উত্তৰ নিদিয়ে।</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>ৰখাওক</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>ৰখোৱা হ'ল: পৰীক্ষা কৰা নহ'ল।</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: /dav/ ৰ ঠিক তলৰ প্ৰতিটো ফ'ল্ডাৰ নিজা ছিংক ফ'ল্ডাৰ হৈ পৰে। এইটো এটা থকা ছিংক ফ'ল্ডাৰৰ ভিতৰত ৰাখক, যেনে 我的坚果云/ (My Nutstore)।</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>এই ফ'ল্ডাৰটো ষ্ট'ৰেজত নাই: {0}। প্ৰথমে তাত সৃষ্টি কৰক, বা এতিয়াই সৃষ্টি কৰিবলৈ "ফ'ল্ডাৰ সৃষ্টি কৰক" বাছক (Jianguoyun-ত /dav/ ৰ ঠিক তলৰ ফ'ল্ডাৰ নতুন ছিংক ফ'ল্ডাৰ হয়)।</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ফ'ল্ডাৰ সৃষ্টি কৰক</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>কিবা ভুল হ'ল। বিৱৰণ লগত আছে।</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>ষ্ট'ৰেজৰ নিজৰ এটা সমস্যা হ'ল। অলপ পিছত পুনৰ চেষ্টা কৰক।</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>ষ্ট'ৰেজে এনেদৰে উত্তৰ দিলে যিটো এই এপে ব্যৱহাৰ কৰিব নোৱাৰে। ঠিকনাটো WebDAV বা S3 ৰ ঠিকনা (ৱেব পৃষ্ঠা নহয়) হয়নে চাওক আৰু পুনৰ চেষ্টা কৰক।</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>সংযোগ হ'ল। ছেভ কৰি আছে…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>সংযোগটোৱে কাম কৰিছে ({0} ms)। এতিয়াও ছেভ হোৱা নাই: ৰাখিবলৈ ছেভ কৰক ক্লিক কৰক।</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>{0} ছেকেণ্ডৰ ভিতৰত ছেভ শেষ নহ'ল, সেয়ে সংযোগটো ছেভ হোৱা নাই। আকৌ চেষ্টা কৰিবলৈ ছেভ কৰক ক্লিক কৰক।</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>এই PC ত পাছৱৰ্ড ৰাখিব পৰা নগ'ল, সেয়ে সংযোগটো ছেভ হোৱা নাই। আকৌ চেষ্টা কৰিবলৈ ছেভ কৰক ক্লিক কৰক।</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>এই PC ত সংযোগটো লিখিব পৰা নগ'ল, সেয়ে ই ছেভ হোৱা নাই। আকৌ চেষ্টা কৰিবলৈ ছেভ কৰক ক্লিক কৰক।</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” যোগ কৰা হ'ল।</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” ছেভ কৰা হ'ল।</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>পাছৱৰ্ডটো আকৌ দিয়ক: ই Windows Credential Manager ত আছিল, যিয়ে উত্তৰ দিয়া নাই। সম্পাদনা কৰক ক্লিক কৰক।</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>ফোনত পঢ়াৰ চাবিবোৰ এতিয়াও Windows Credential Manager ত আছে, যিয়ে উত্তৰ দিয়া নাই। পিছত বা PC পুনৰ আৰম্ভ কৰাৰ পিছত আকৌ চেষ্টা কৰক। যদি এনেকৈয়ে থাকে, আকৌ আৰম্ভ কৰক ক্লিক কৰি আপোনাৰ ফোনবোৰ আকৌ যোগ কৰক।</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>পঠিওৱাৰ বাবে ব্যৱহৃত ক্লাউড ষ্ট'ৰেজৰ পাছৱৰ্ড আকৌ দিব লাগিব: সংহতিসমূহ &gt; ক্লাউড ষ্ট'ৰেজ ত সম্পাদনা কৰক ক্লিক কৰক।</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>ল'ড হৈ আছে…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>এতিয়াও কোনো ফোন যোগ কৰা হোৱা নাই। এটা যোগ কৰক, তেতিয়া এই নথিখন তালৈ পঠিওৱা হ'ব।</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>পঠিওৱাৰ বাবে ব্যৱহাৰ কৰা ক্লাউড ষ্ট'ৰেজ {0} আঁতৰোৱা হৈছে। আন এটা ষ্ট'ৰেজ বা ৰিলে বাছিবলৈ সলনি কৰক… ক্লিক কৰক।</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>আঁতৰোৱা ক্লাউড ষ্ট'ৰেজ</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>এই নথিখন ছবিসহ {0} MB; ৰিলে চাৰ্ভাৰে প্ৰতিখন নথিত {1} MB{2} লৈকে লয়। কম বা সৰু ছবি ব্যৱহাৰ কৰক, নাইবা নথিখন ভাগ কৰক।</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>ৰিলে চাৰ্ভাৰে দিনে {0}খন নথিলৈকে লয়: কাইলৈ আকৌ চেষ্টা কৰক।</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>ৰিলে চাৰ্ভাৰত আপোনাৰ ফোনৰ বাবে থকা ঠাই ভৰি পৰিছে: {1} MB ৰ ভিতৰত {0} MB বাকী। নথি পঢ়া ফোনে পোৱাৰ কথা নিশ্চিত কৰিলে ঠাই খালী হয়; নথিৰ ম্যাদ {2} দিনৰ পিছত উকলে।</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>ৰিলে: প্ৰতিখন নথিত {0} MB লৈকে, {1} দিন ৰখা হয়।</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>ৰিলে: প্ৰতিখন নথিত {0} MB লৈকে, {1} দিন ৰখা হয়, {2} লৈকে।</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>ৰিলেৰ সীমাৰ ভিতৰত ৰাখিবলৈ {0} খন ছবি সৰু কৰা হ'ল।</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>ফোন</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, শেষবাৰ দেখা গৈছিল {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0}এ এই পিচিটো আঁতৰাইছে (ফোনত, বা ইয়াৰ ডেটা মচি)। ই এই পিচিৰ পৰা আৰু একো নাপায়।</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} আঁতৰোৱা হ'ল।</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>বাছনি কৰা ফোনলৈ পঠিয়াওক…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ফোনলৈ পঠিয়াওক</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>“{0}” পঠিয়াওক:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>পঠিয়াওক</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>এই ৰিলেই বাছনি কৰা ফোনলৈ পঠিয়াব নোৱাৰে: নথিখন সকলো ফোনলৈ যাব।</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>কেৱল বাছনি কৰা ফোনলৈ পঠিয়াবলৈ, প্ৰথমে এই ফোনসমূহত Typeleaf Markdown 0.9.19 বা পিছৰ সংস্কৰণলৈ আপডেট কৰক: {0}। তেতিয়ালৈকে নথিখন সকলো ফোনলৈ যাব।</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>ৰিলেই ফোন বাছনি গ্ৰহণ নকৰিলে, সেয়ে একো পঠিওৱা নহ'ল (ই সকলো ফোনলৈ গ'লহেঁতেন)। “ফোনলৈ পঠিয়াওক” সকলো ফোনলৈ পঠিয়ায়।</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} এই ইনবক্সত আৰু নাই, সেয়ে একো পঠিওৱা নহ'ল।</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>কেৱল: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>{0}লৈ নহয়: এই ইনবক্সত আৰু নাই।</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>সৰু ক'ড (Typeleaf Markdown 0.9.19 বা পিছৰ সংস্কৰণ লাগিব)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>আপলোড আধাতে বিচ্ছিন্ন হ'ল (লেহেম বা অস্থিৰ সংযোগ)। আকৌ চেষ্টা কৰক।</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>{1}ৰ {0} পঠোৱাৰ পিছত আপলোড বিচ্ছিন্ন হ'ল (লেহেম বা অস্থিৰ সংযোগ)। আকৌ চেষ্টা কৰক।</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>ফোনলৈ পঠিয়াওক</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>{0}খন নথি ফোনলৈ পঠিয়াওক…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>পৰীক্ষা কৰা হৈছে…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>সম্পাদকত এতিয়া যেনে আছে তেনেকৈয়ে পঠিওৱা হ'ব (এতিয়াও ছেভ কৰা হোৱা নাই)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}।</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>ফাইলটো আৰু তাত নাই।</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>ফাইলটো পঢ়িব পৰা নগ'ল (হয়তো আন এটা প্ৰ'গ্ৰামে ব্যৱহাৰ কৰি আছে)।</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>পঠিয়াবলৈ ফাইলটো অতি ডাঙৰ ({0} MB)।</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>নথিখন দেখুৱাব পৰা নগ'ল।</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>এখন নথিৰ বাবে অতি ডাঙৰ।</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>ৰিলে চাৰ্ভাৰৰ আজিৰ নথিৰ সংখ্যাৰ সীমা পাৰ হৈছে। কাইলৈ আকৌ চেষ্টা কৰক।</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>ৰিলে চাৰ্ভাৰত যথেষ্ট ঠাই বাকী নাই।</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{1}খনৰ ভিতৰত {0}খন পঠিয়াব পাৰি</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0}খনে আজিৰ সীমা পাৰ হয় (দিনে {1}খন নথি)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0}খনে ৰিলে চাৰ্ভাৰৰ বাকী থকা ঠাই পাৰ হয়</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0}খনে প্ৰতিখন নথিৰ আকাৰৰ সীমা পাৰ হয়</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0}খন পঢ়িব বা দেখুৱাব নোৱাৰি</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>এতিয়ালৈকে কিমান ব্যৱহাৰ হৈছে, সেয়া ৰিলে চাৰ্ভাৰৰ পৰা জানিব পৰা নগ'ল।</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0}খন নথি টানি অনা হৈছে। এবাৰত সৰ্বাধিক {1}খন পঠিয়াব পাৰি: সৰু সৰু ভাগত টানি আনক। একো পঠিওৱা হোৱা নাই।</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>পঠিয়াবলৈ একো নাই: ইয়াৰে কোনোটোৱেই Markdown বা টেক্সট ফাইল নহয়।</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Markdown বা টেক্সট নোহোৱা আন {0}টা ফাইল বাদ দিয়া হৈছে।</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>টানি অনা প্ৰথম {0}টা বস্তুহে চোৱা হৈছে।</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>{0}খন পঠিয়াওক</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>এতিয়াও কোনো ফোন যোগ কৰা হোৱা নাই। প্ৰথমে “ফোনত পঢ়া…”ত এটা যোগ কৰক।</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>প্ৰাপক: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>ক'লৈ পঠিয়াব:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>পঠিওৱা হৈছে {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>ৰিলে চাৰ্ভাৰৰ বাবে অপেক্ষা কৰা হৈছে…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>ৰখোৱা হৈছে…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>পঠিওৱা ৰখাওক</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>পঠিওৱা হোৱা নাই (ৰখোৱা হ'ল)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>পঠিওৱা হোৱা নাই</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>পঠিওৱা হোৱা নাই (সংযোগ কৰিব পৰা নগ'ল; নেটৱৰ্ক পৰীক্ষা কৰি আকৌ চেষ্টা কৰক)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>পঠিওৱা হোৱা নাই (ৰিলে চাৰ্ভাৰ ব্যস্ত; কিছু সময়ৰ পিছত আকৌ চেষ্টা কৰক)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>{0}খন নথি ফোনলৈ পঠিওৱা হ'ল। পাবলৈ ফোনত তললৈ টানক।</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>{1}খনৰ ভিতৰত {0}খন নথি ফোনলৈ পঠিওৱা হ'ল।</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>পঠিওৱা নোহোৱা {0}খন আকৌ পঠিয়াওক</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>{0}খন নথি এতিয়াও ফোনলৈ পঠিওৱা হোৱা নাই:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>পঠিয়াই থাকক</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>পঠিওৱা ৰখাই বন্ধ কৰক</value>
   </data>
 </root>

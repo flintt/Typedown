@@ -5,7 +5,7 @@
 #endif
 ; A trial build passes its own (/DMyAppVersion=1.4.0.13, build-local.ps1 -TrialVersion) with /DMyFileVersion.
 #ifndef MyAppVersion
-  #define MyAppVersion "1.4.5"
+  #define MyAppVersion "1.4.6"
 #endif
 #ifndef MyFileVersion
   #define MyFileVersion MyAppVersion + ".0"
@@ -34,6 +34,8 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 #endif
 PrivilegesRequired=admin
+; [UninstallDelete] names the user's own secrets file under {localappdata}: meant, see there.
+UsedUserAreasWarning=no
 ChangesAssociations=yes
 UninstallDisplayIcon={app}\{#MyAppExeName}
 CloseApplications=yes
@@ -126,6 +128,13 @@ Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueNa
 ; has put there since.
 Root: HKA; Subkey: "Software\Classes\.md"; ValueType: string; ValueName: ""; ValueData: "{#MyAppAssocKey}"; Tasks: assocmd
 Root: HKA; Subkey: "Software\Classes\.markdown"; ValueType: string; ValueName: ""; ValueData: "{#MyAppAssocKey}"; Tasks: assocmd
+
+[UninstallDelete]
+; The secrets this install kept (cloud storage passwords, Phone reading's keys: SecretStore, sealed for the Windows
+; user) go with it. Settings and documents stay, as before. Only this install's own file: an MSIX of the same app may
+; share the folder and keeps secrets-msix.json. Setup runs elevated as the same user, so {localappdata} is theirs.
+Type: files; Name: "{localappdata}\{#MyAppName}\secrets-exe.json"
+Type: files; Name: "{localappdata}\{#MyAppName}\secrets-exe.json.tmp"
 
 [Run]
 Filename: "{tmp}\MicrosoftEdgeWebview2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Installing WebView2 Runtime..."; Flags: waituntilterminated; Check: not IsWebView2RuntimeInstalled

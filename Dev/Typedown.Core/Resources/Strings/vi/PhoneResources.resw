@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Đóng</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Mã mới</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Trên điện thoại, mở ứng dụng đọc và quét mã này. Mã chỉ dùng được một lần trong 10 phút và tự ẩn sau một phút; đừng chụp màn hình hay chia sẻ mã.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Mã đã bị ẩn. Chọn “Mã mới” để hiện mã khác.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Chưa có điện thoại nào.</value>
@@ -168,9 +162,6 @@
   <data name="unauthorized" xml:space="preserve">
     <value>Đăng ký của máy tính này trên máy chuyển tiếp không còn hợp lệ. Hãy bắt đầu lại trong Đọc trên điện thoại.</value>
   </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Máy chuyển tiếp trả lời: {0}</value>
-  </data>
   <data name="unreachable" xml:space="preserve">
     <value>Không kết nối được máy chuyển tiếp. Kiểm tra mạng rồi thử lại.</value>
   </data>
@@ -178,7 +169,7 @@
     <value>Trang không kịp hiển thị tài liệu.</value>
   </data>
   <data name="untitled" xml:space="preserve">
-    <value>Không có tiêu đề</value>
+    <value>Không tên</value>
   </data>
   <data name="useCode" xml:space="preserve">
     <value>Không quét được? Dùng mã ghép nối</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Đã {0} ngày không liên lạc: có thể đã đặt lại hoặc gỡ cài đặt. Hãy gỡ nếu không còn dùng.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Điện thoại chưa có ứng dụng? Quét mã này bằng điện thoại hoặc mở trang bên dưới để tải Typeleaf Markdown cho Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Máy chuyển tiếp đang bảo trì. Vui lòng thử lại sau.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Máy chuyển tiếp do Typeleaf vận hành – một phiên bản của ứng dụng này được phát hành trên Microsoft Store; bạn được dùng miễn phí trong các giới hạn bên dưới.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Tính năng này chỉ nhằm mang lại sự tiện lợi: có thể không phải lúc nào cũng hoạt động và độ tin cậy không được đảm bảo. Dự kiến sẽ hỗ trợ dùng bộ lưu trữ WebDAV của riêng bạn thay thế.</value>
+    <value>Tính năng này chỉ nhằm mang lại sự tiện lợi: có thể không phải lúc nào cũng hoạt động và độ tin cậy không được đảm bảo. Bạn có thể dùng bộ lưu trữ WebDAV hoặc S3 của riêng mình thay thế.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Gửi qua máy chuyển tiếp của Typeleaf.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Gửi qua bộ lưu trữ của bạn: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Thay đổi…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Gửi qua bộ lưu trữ WebDAV hoặc S3 của riêng bạn thay cho máy chuyển tiếp của Typeleaf. Tài liệu được mã hóa trên máy tính này và giữ trong thư mục bạn chọn cho đến khi mọi điện thoại đều nhận được; điện thoại đọc chúng từ đó. Không có gì đi qua máy chủ của Typeleaf, và giới hạn duy nhất là giới hạn của bộ lưu trữ của bạn.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>Tương thích S3 (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Địa chỉ</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Điểm cuối</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Tên người dùng</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Khu vực (để trống: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>ID khóa truy cập</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Khóa truy cập bí mật</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Địa chỉ kiểu đường dẫn (MinIO; không dùng cho Aliyun OSS hay Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Điện thoại dùng thông tin đăng nhập khác (khuyên dùng: loại chỉ đọc và ghi được thư mục này)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Tên người dùng hoặc ID khóa truy cập của điện thoại</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Mật khẩu hoặc khóa bí mật của điện thoại</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Kiểm tra kết nối</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Đang kiểm tra…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Đã kết nối: có thể ghi, đọc và liệt kê thư mục ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Lưu và dùng</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Hãy điền địa chỉ, tên người dùng và mật khẩu (và bucket nếu dùng S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Thư mục này đã chứa hộp thư điện thoại của một PC hoặc ứng dụng khác. Chọn lại “Lưu và dùng” sẽ tiếp quản nó: các điện thoại đã thêm ở đó sẽ không nhận từ PC kia nữa và phải được thêm lại ở đây. Để giữ cả hai, hãy chọn thư mục khác cho PC này.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Sau thay đổi này, các điện thoại đã thêm đến nay phải được thêm lại. Chọn Lưu và dùng lần nữa để tiếp tục.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Bộ lưu trữ không chấp nhận tên người dùng và mật khẩu (hoặc khóa truy cập và khóa bí mật).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Bộ lưu trữ không cho phép thông tin đăng nhập này dùng thư mục hoặc bucket này.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Không tìm thấy bucket hoặc thư mục trên bộ lưu trữ.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Không kết nối được tới bộ lưu trữ. Hãy kiểm tra địa chỉ và mạng rồi thử lại.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Chứng chỉ của bộ lưu trữ không được chấp nhận (đã hết hạn, tự ký hoặc cấp cho tên khác).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Chỉ được dùng http không mã hóa trong mạng cục bộ. Hãy dùng địa chỉ https.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Đó không phải là địa chỉ web (địa chỉ bắt đầu bằng https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucket nằm ở khu vực khác: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Thư mục lưu trữ giờ chứa một hộp thư khác (đã bắt đầu lại từ một máy tính hoặc ứng dụng khác), nên các điện thoại đã thêm ở đây không còn nhận được từ đó.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Trên điện thoại, quét mã này rồi nhập cụm mật khẩu. Mã chứa thông tin đăng nhập bộ lưu trữ của bạn và khóa của hộp thư: mã tự ẩn sau một phút; đừng chụp màn hình hay chia sẻ mã.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Cụm mật khẩu cho mã QR (ít nhất 6 ký tự; bạn nhập nó trên điện thoại)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Hiện mã QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Cụm mật khẩu cần ít nhất 6 ký tự.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Trên điện thoại, trước tiên hãy thêm bộ lưu trữ của bạn theo cách thủ công (cùng địa chỉ, thư mục và thông tin đăng nhập), rồi chọn Nhập mã ghép nối và gõ mã bên dưới. Mã dùng được một lần trong 10 phút; giữ cửa sổ này mở cho đến khi điện thoại được thêm.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, thêm vào {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Gỡ bỏ một điện thoại chỉ là thôi chờ nó: nó vẫn giữ thông tin đăng nhập bộ lưu trữ và khóa của hộp thư này. Để chặn hẳn, hãy đổi mật khẩu mà nó dùng, rồi chọn Bắt đầu lại và thêm lại các điện thoại khác.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>“Bắt đầu lại” sẽ tạo một hộp thư mới trong cùng thư mục, với khóa mới; sau đó phải thêm lại từng điện thoại.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Dùng bộ lưu trữ của riêng tôi…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Thêm điện thoại</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Dùng mã QR</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Mã QR đã được ẩn: mỗi lần chỉ hiện một phút.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Hiện mã QR mới</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Mã QR chứa thông tin đăng nhập bộ lưu trữ của bạn nên được khóa bằng cụm mật khẩu: chọn một cụm ở đây, rồi nhập nó trên điện thoại sau khi quét.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Điện thoại chưa có ứng dụng? Tải Typeleaf Markdown cho Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Mã nhỏ này chỉ mở trang tải xuống; nó không thêm điện thoại.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Đổi tên</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Lấy mã mới</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Bộ lưu trữ đang tạm từ chối yêu cầu ({0}), nhiều khả năng vì có quá nhiều yêu cầu: một số dịch vụ như Jianguoyun giới hạn số yêu cầu của mỗi tài khoản. Hãy thử lại sau {1} phút.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Bộ lưu trữ WebDAV và S3 của bạn, lưu một lần cho mọi thứ dùng đến (Gửi sang điện thoại, tải ảnh lên). Mật khẩu và khóa bí mật được giữ trên PC này, được mã hóa cho tài khoản Windows của bạn. Xóa một kết nối ở đây không xóa gì trên bộ lưu trữ.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Chưa thêm lưu trữ đám mây nào.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Thêm lưu trữ đám mây…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Tên (hiển thị ở đây)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Đã đăng nhập ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Xóa “{0}”? Không có gì trên bộ lưu trữ bị xóa; việc gửi qua nó (Gửi sang điện thoại, tải ảnh lên) sẽ dừng cho đến khi bạn chọn cái khác.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Quay lại Đọc trên điện thoại</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Tài liệu được gửi tới đâu</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Máy chuyển tiếp của Typeleaf (miễn phí, không cần cài đặt)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Lưu trữ đám mây của bạn</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Chưa thêm lưu trữ đám mây nào: hãy thêm trong Cài đặt &gt; Lưu trữ đám mây.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Thư mục hộp thư đến của điện thoại</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Lưu trữ đám mây</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Không tìm thấy thư mục tại địa chỉ này. Hãy kiểm tra địa chỉ: có kết thúc bằng tên thư mục chia sẻ và “/” không (ví dụ https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Chuỗi chứng chỉ của máy chủ không đầy đủ: máy chủ chỉ gửi chứng chỉ của mình mà không có chứng chỉ trung gian. Hãy cài đầy đủ chuỗi trên máy chủ (ví dụ fullchain.pem) rồi thử lại.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Chứng chỉ của máy chủ dành cho tên khác. Địa chỉ IP không khớp với chứng chỉ cấp cho tên miền: hãy dùng tên ghi trong chứng chỉ.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Hiện lớn hơn</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Nhấp vào bất kỳ đâu hoặc nhấn Esc để đóng</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Không có phản hồi từ {0} trong {1} giây. Kiểm tra địa chỉ và cổng; qua VPN tên có thể dẫn tới máy chủ khác; cổng không dùng HTTPS (TLS) sẽ không bao giờ phản hồi.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Dừng</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Đã dừng: chưa kiểm tra.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: mỗi thư mục ngay dưới /dav/ trở thành một thư mục đồng bộ riêng. Hãy đặt thư mục này bên trong một thư mục đồng bộ có sẵn, ví dụ 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Thư mục này không có trên bộ lưu trữ: {0}. Hãy tạo nó ở đó trước, hoặc chọn “Tạo thư mục” để tạo ngay (trên Jianguoyun, thư mục ngay dưới /dav/ trở thành thư mục đồng bộ mới).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Tạo thư mục</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Đã xảy ra sự cố. Chi tiết có trong nhật ký.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Bộ lưu trữ gặp sự cố của chính nó. Hãy thử lại sau ít phút.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Bộ lưu trữ trả lời theo cách ứng dụng này không dùng được. Hãy kiểm tra địa chỉ là địa chỉ WebDAV hoặc S3 (không phải trang web) rồi thử lại.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Đã kết nối. Đang lưu…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Kết nối hoạt động ({0} ms). Kết nối chưa được lưu: bấm Lưu để giữ lại.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Việc lưu không xong trong {0} giây nên kết nối chưa được lưu. Hãy bấm Lưu để thử lại.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Không thể lưu mật khẩu trên PC này nên kết nối chưa được lưu. Hãy bấm Lưu để thử lại.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Không thể ghi kết nối trên PC này nên kết nối chưa được lưu. Hãy bấm Lưu để thử lại.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>Đã thêm “{0}”.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>Đã lưu “{0}”.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Hãy nhập lại mật khẩu: mật khẩu được giữ trong Trình quản lý thông tin xác thực Windows, nơi này không phản hồi. Bấm Sửa.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Khóa đọc trên điện thoại vẫn nằm trong Trình quản lý thông tin xác thực Windows, nơi này không phản hồi. Hãy thử lại sau hoặc sau khi khởi động lại PC. Nếu vẫn vậy, hãy bấm Bắt đầu lại và thêm lại điện thoại.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Lưu trữ đám mây dùng để gửi cần nhập lại mật khẩu: trong Cài đặt &gt; Lưu trữ đám mây, bấm Sửa.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Đang tải…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Chưa thêm điện thoại nào. Hãy thêm một điện thoại, tài liệu này sẽ được gửi đến đó.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Lưu trữ đám mây dùng để gửi, {0}, đã bị xóa. Bấm Thay đổi… để chọn lưu trữ khác hoặc máy chuyển tiếp.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>một lưu trữ đám mây đã bị xóa</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Tài liệu này có dung lượng {0} MB kèm ảnh; máy chuyển tiếp nhận tối đa {1} MB mỗi tài liệu{2}. Hãy dùng ít ảnh hơn hoặc ảnh nhỏ hơn, hoặc chia nhỏ tài liệu.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Máy chuyển tiếp nhận tối đa {0} tài liệu mỗi ngày: hãy thử lại vào ngày mai.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Dung lượng dành cho điện thoại của bạn trên máy chuyển tiếp đã đầy: còn {0} MB trên {1} MB. Điện thoại đã đọc tài liệu sẽ giải phóng dung lượng khi xác nhận đã nhận; tài liệu hết hạn sau {2} ngày.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Máy chuyển tiếp: tối đa {0} MB mỗi tài liệu, lưu {1} ngày.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Máy chuyển tiếp: tối đa {0} MB mỗi tài liệu, lưu {1} ngày, đến {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>Đã thu nhỏ {0} ảnh để vừa giới hạn của máy chuyển tiếp.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Điện thoại</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, kết nối lần cuối {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} đã gỡ máy tính này (trên điện thoại hoặc do xóa dữ liệu). Điện thoại không còn nhận tài liệu từ máy tính này.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>Đã gỡ {0}.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Gửi sang điện thoại đã chọn…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Gửi sang điện thoại</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Gửi “{0}” đến:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Gửi</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Máy chuyển tiếp này không gửi được đến điện thoại đã chọn: tài liệu sẽ đến tất cả điện thoại.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Để chỉ gửi đến điện thoại đã chọn, trước tiên hãy cập nhật Typeleaf Markdown lên 0.9.19 trở lên trên: {0}. Cho đến lúc đó, tài liệu sẽ đến tất cả điện thoại.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Máy chuyển tiếp không nhận lựa chọn điện thoại, nên chưa gửi gì (nếu gửi thì tài liệu sẽ đến mọi điện thoại). “Gửi sang điện thoại” gửi đến tất cả.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} không còn trong hộp thư này, nên chưa gửi gì.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Chỉ đến: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Không đến {0}: không còn trong hộp thư này.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mã nhỏ hơn (cần Typeleaf Markdown 0.9.19 trở lên)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Quá trình tải lên bị ngắt giữa chừng (kết nối chậm hoặc không ổn định). Hãy thử lại.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Quá trình tải lên bị ngắt sau {0} trên {1} (kết nối chậm hoặc không ổn định). Hãy thử lại.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Gửi sang điện thoại</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Gửi {0} tài liệu sang điện thoại…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Đang kiểm tra…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>sẽ gửi đúng nội dung hiện có trong trình soạn thảo (chưa lưu)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Tệp không còn ở đó nữa.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Không đọc được tệp (có thể tệp đang được chương trình khác sử dụng).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Tệp quá lớn để gửi ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Không thể hiển thị tài liệu.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Quá lớn so với giới hạn của một tài liệu.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Đã vượt số tài liệu trong ngày của máy chuyển tiếp. Hãy thử lại vào ngày mai.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Máy chuyển tiếp không còn đủ dung lượng.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>Có thể gửi {0} trên {1} tài liệu</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} vượt giới hạn hôm nay ({1} tài liệu mỗi ngày)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} vượt dung lượng còn lại trên máy chuyển tiếp</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} vượt giới hạn kích thước mỗi tài liệu</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} không đọc hoặc hiển thị được</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Không hỏi được máy chuyển tiếp đã dùng bao nhiêu.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>Đã thả {0} tài liệu. Mỗi lần chỉ gửi được tối đa {1}: hãy thả thành từng nhóm nhỏ hơn. Chưa gửi gì cả.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Không có gì để gửi: không có tệp nào là tệp Markdown hoặc tệp văn bản.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Đã bỏ qua {0} tệp khác không phải Markdown hoặc văn bản.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Chỉ xem xét {0} mục đầu tiên được thả vào.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Gửi {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Chưa thêm điện thoại nào. Hãy thêm một điện thoại trong «Đọc trên điện thoại…» trước.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Tới: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Gửi tới:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Đang gửi {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Đang chờ máy chuyển tiếp…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Đang dừng…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Dừng gửi</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>chưa gửi (đã dừng)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>chưa gửi</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>chưa gửi (không kết nối được; kiểm tra mạng rồi thử lại)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>chưa gửi (máy chuyển tiếp đang bận; hãy thử lại sau ít phút)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Đã gửi {0} tài liệu sang điện thoại. Kéo xuống trên điện thoại để nhận.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>Đã gửi {0}/{1} tài liệu sang điện thoại.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Gửi lại {0} tài liệu chưa gửi</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Còn {0} tài liệu chưa được gửi sang điện thoại:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Tiếp tục gửi</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Dừng gửi và đóng</value>
   </data>
 </root>

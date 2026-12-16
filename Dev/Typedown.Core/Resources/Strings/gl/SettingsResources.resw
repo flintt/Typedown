@@ -218,7 +218,7 @@
     <comment>编辑器/自动检测语言</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Language.Title" xml:space="preserve">
-    <value>Linguas</value>
+    <value>Idioma</value>
     <comment>编辑器/语言</comment>
   </data>
   <data name="Editor.SpellcheckEnabled.Title" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>通用/自动保存</comment>
   </data>
   <data name="General.Custom" xml:space="preserve">
-    <value>Aduanas</value>
+    <value>Personalizado</value>
     <comment>通用/自定义</comment>
   </data>
   <data name="General.Data" xml:space="preserve">
@@ -394,7 +394,7 @@
     <comment>通用/应用显示的语言</comment>
   </data>
   <data name="General.Language.Title" xml:space="preserve">
-    <value>Linguas</value>
+    <value>Idioma</value>
     <comment>通用/语言</comment>
   </data>
   <data name="General.RestoreDefault.Description" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>Escuras</value>
+    <value>Escuro</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Luz</value>
+    <value>Claro</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Le documentos no teu teléfono a través dun servidor intermediario: Ficheiro &gt; Exportar &gt; Enviar ao teléfono, os menús da lapela e do ficheiro e a barra de estado. Desactivado: todo oculto e non se envía nada ao servidor intermediario.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Almacenamento na nube</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>A configuración propia desta subida (abaixo)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Aínda non hai ningún almacenamento WebDAV gardado: engade un con «Engadir almacenamento na nube…».</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>O almacenamento na nube que usa esta subida xa non está gardado: escolle outro na súa configuración.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Volver á subida de imaxes</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Fallou a subida a «{0}»: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Cartafol para as imaxes</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Obrigatorio: o editor e os teus lectores abren as imaxes sen o teu contrasinal de WebDAV, así que unha ligazón ao enderezo WebDAV non se vería. Escribe un enderezo onde os mesmos ficheiros se poidan ler sen iniciar sesión (un servidor web ou un recurso compartido público); a ligazón é este enderezo, despois o cartafol e o nome do ficheiro.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Subir a WebDAV require un almacenamento WebDAV gardado e unha URL pública.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Enche Bucket: o bucket onde van as imaxes.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

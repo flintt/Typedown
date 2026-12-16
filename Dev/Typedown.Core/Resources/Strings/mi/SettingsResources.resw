@@ -150,11 +150,11 @@
     <comment>编辑器/自动补全括号</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Description" xml:space="preserve">
-    <value>Tūtohu tautohu ōrite aunoa</value>
+    <value>Tūtohu Markdown ōrite aunoa</value>
     <comment>编辑器/自动补全匹配的 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairMarkdownSyntax.Title" xml:space="preserve">
-    <value>Ngā tūtohu tautohu aunoa</value>
+    <value>Ngā tūtohu Markdown aunoa</value>
     <comment>编辑器/自动补全 Markdown 标记</comment>
   </data>
   <data name="Editor.AutoPairQuote.Description" xml:space="preserve">
@@ -318,7 +318,7 @@
     <comment>导出/宽</comment>
   </data>
   <data name="Export.Title" xml:space="preserve">
-    <value>Tuku atu</value>
+    <value>Kaweake</value>
     <comment>导出/导出</comment>
   </data>
   <data name="Export.Type" xml:space="preserve">
@@ -518,7 +518,7 @@
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Tuku atu tautuhinga</value>
+    <value>Ngā tautuhinga tukuatu</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -1120,6 +1120,39 @@
     <value>Tukua ki te waea</value>
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
-    <value>Pānuitia ngā tuhinga i tō waea mā tētahi tūmau takawaenga: Kōnae &gt; Tuku atu &gt; Tukua ki te waea, ngā tahua ripa me ngā tahua kōnae, me te pae tūnga. Weto: ka hunaia katoa, ā, kāore he mea e tukuna ki te tūmau takawaenga.</value>
+    <value>Pānuitia ngā tuhinga i tō waea mā tētahi tūmau takawaenga: Kōnae &gt; Kaweake &gt; Tukua ki te waea, ngā tahua ripa me ngā tahua kōnae, me te pae tūnga. Weto: ka hunaia katoa, ā, kāore he mea e tukuna ki te tūmau takawaenga.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Rokiroki kapua</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Ngā tautuhinga ake o tēnei tukuatu (i raro)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Kāore anō kia tiakina he rokiroki WebDAV: tāpirihia tētahi mā “Tāpiri rokiroki kapua…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Kua kore e tiakina te rokiroki kapua e whakamahia ana e tēnei tukuatu: kōwhiria tētahi atu i ōna tautuhinga.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Hoki ki te tukuatu atahanga</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>I rahua te tukuatu ki “{0}”: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Kōpaki mō ngā atahanga</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Me whai: ka huakina e te ētita me ō kaipānui ngā pikitia me te kore o tō kupuhipa WebDAV, nō reira kāore e kitea he hononga ki te wāhitau WebDAV. Tāurua he wāhitau e taea ai te pānui i aua kōnae anō me te kore e takiuru (he tūmau tukutuku, he tiritiri tūmatanui rānei); ko te hononga tēnei wāhitau, kātahi ko te kōpaki me te ingoa kōnae.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Ko te tukuatu ki WebDAV me whai rokiroki WebDAV kua tiakina me tētahi URL tūmatanui.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Whakakīia te Bucket: te bucket ka haere ai ngā pikitia.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

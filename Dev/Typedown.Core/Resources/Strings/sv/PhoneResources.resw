@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Stäng</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Ny kod</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Öppna läsaren på telefonen och skanna den här koden. Den fungerar en gång, i 10 minuter, och döljs efter en minut. Ta ingen skärmbild av den och dela den inte.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Koden är dold. Välj Ny kod för att visa en ny.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Inga telefoner än.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Den här datorns registrering på reläet gäller inte längre. Börja om i Läsning på telefonen.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Reläet svarade: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Det går inte att nå reläet. Kontrollera nätverket och försök igen.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>Inte sedd på {0} dagar: kanske återställd eller avinstallerad. Ta bort den om den inte används längre.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Har du ingen app på telefonen än? Skanna den här koden med telefonen eller öppna sidan nedan för att hämta Typeleaf Markdown för Android.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Reläet underhålls. Försök igen senare.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Reläet drivs av Typeleaf, en version av den här appen som är publicerad i Microsoft Store; det är gratis att använda inom gränserna nedan.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Det erbjuds enbart som en bekvämlighet: det är kanske inte alltid tillgängligt, och tillförlitligheten garanteras inte. Det är planerat att du ska kunna använda din egen WebDAV-lagring i stället.</value>
+    <value>Det erbjuds enbart som en bekvämlighet: det är kanske inte alltid tillgängligt, och tillförlitligheten garanteras inte. Du kan använda din egen WebDAV- eller S3-lagring i stället.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Skickas via Typeleafs relä.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Skickas via din lagring: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Ändra…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Skicka via din egen WebDAV- eller S3-lagring i stället för Typeleafs relä. Dokumenten krypteras på den här datorn och sparas i mappen du väljer tills alla telefoner har fått dem; telefonerna läser dem därifrån. Inget går via Typeleafs servrar, och de enda gränserna är din lagrings.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, en NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-kompatibel (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adress</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Slutpunkt</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Användarnamn</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Lösenord</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Region (tom: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Åtkomstnyckel-ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Hemlig åtkomstnyckel</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Sökvägsadresser (MinIO; inte för Aliyun OSS eller Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Telefonerna använder andra inloggningsuppgifter (rekommenderas: sådana som bara kan läsa och skriva i den här mappen)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Telefonernas användarnamn eller åtkomstnyckel-ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Telefonernas lösenord eller hemliga nyckel</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Testa anslutningen</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Testar…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Ansluten: det går att skriva, läsa och lista mappen ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Spara och använd</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Fyll i adress, användarnamn och lösenord (och bucket för S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Den här mappen innehåller redan en annan dators eller apps telefoninkorg. Väljer du Spara och använd igen tas den över: telefonerna som lades till där får inte längre något från den datorn och måste läggas till här igen. Välj en annan mapp för den här datorn om du vill behålla båda.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Telefonerna som lagts till hittills måste läggas till igen efter den här ändringen. Välj Spara och använd igen för att fortsätta.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Lagringen godtog inte användarnamnet och lösenordet (eller åtkomstnyckeln och hemligheten).</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Lagringen tillåter inte att de här inloggningsuppgifterna används för den här mappen eller bucketen.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Bucketen eller mappen hittades inte på lagringen.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Det går inte att nå lagringen. Kontrollera adressen och nätverket och försök igen.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Lagringens certifikat godtogs inte (utgånget, självsignerat eller för ett annat namn).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Okrypterad http tillåts bara i det lokala nätverket. Använd en https-adress.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Det är ingen webbadress (den börjar med https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Bucketen finns i en annan region: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Lagringsmappen innehåller nu en annan inkorg (någon har börjat om från en annan dator eller app), så telefonerna som lagts till här tar inte längre emot från den.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Skanna den här koden på telefonen och skriv sedan lösenfrasen. Koden innehåller lagringens inloggningsuppgifter och inkorgens nyckel: den döljs efter en minut. Ta ingen skärmbild av den och dela den inte.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>Lösenfras för QR-koden (minst 6 tecken; du skriver den på telefonen)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Visa QR-kod</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Lösenfrasen måste ha minst 6 tecken.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Lägg först till din lagring manuellt på telefonen (samma adress, mapp och inloggningsuppgifter), välj sedan Ange parkopplingskod och skriv in koden nedan. Den fungerar en gång, i 10 minuter. Håll det här fönstret öppet tills telefonen har lagts till.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, tillagd {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>Att ta bort en telefon betyder bara att den inte längre väntas in: den har kvar lagringens inloggningsuppgifter och inkorgens nyckel. För att stänga ute den, byt lösenordet den använder, välj sedan Börja om och lägg till de andra telefonerna igen.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Börja om skapar en ny inkorg i samma mapp, med en ny nyckel. Därefter måste varje telefon läggas till igen.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Använd min egen lagring…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Lägg till en telefon</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Använd QR-koden i stället</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>QR-koden är dold: den visas bara en minut i taget.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Visa en ny QR-kod</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>QR-koden innehåller inloggningsuppgifterna till din lagring och låses därför med en lösenfras: välj en här och skriv den på telefonen efter skanningen.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Ingen app på telefonen än? Hämta Typeleaf Markdown för Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Den här lilla koden öppnar bara nedladdningssidan; den lägger inte till telefonen.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Byt namn</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Hämta en ny kod</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Lagringen avvisar begäranden just nu ({0}), troligen för att de var för många: vissa tjänster, som Jianguoyun, begränsar antalet per konto. Försök igen om {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Din WebDAV- och S3-lagring, sparad en gång för allt som använder den (Skicka till telefon, bilduppladdning). Lösenord och hemliga nycklar förvaras på den här datorn, krypterade för ditt Windows-konto. Att ta bort en anslutning här raderar ingenting i lagringen.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Ingen molnlagring har lagts till ännu.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Lägg till molnlagring…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Redigera</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Namn (som det visas här)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Inloggad ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Ta bort ”{0}”? Ingenting raderas i lagringen; att skicka genom den (Skicka till telefon, bilduppladdning) stoppas tills en annan väljs.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Tillbaka till Läsning på telefon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Spara</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Vart dokumenten går</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleafs relä (gratis, inget att ställa in)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Din molnlagring</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Ingen molnlagring har lagts till ännu: lägg till en under Inställningar &gt; Molnlagring.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Mapp för telefonernas inkorg</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Molnlagring</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Ingen mapp hittades på den här adressen. Kontrollera adressen: slutar den med den delade mappens namn och ”/” (till exempel https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Serverns certifikatkedja är ofullständig: den skickar sitt certifikat utan mellanliggande certifikat. Installera hela kedjan på servern (till exempel fullchain.pem) och försök igen.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Serverns certifikat gäller ett annat namn. En IP-adress matchar inte ett certifikat för ett domännamn: använd namnet som certifikatet gäller.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Visa större</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Klicka var som helst eller tryck på Esc för att stänga</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Inget svar från {0} på {1} s. Kontrollera adress och port; över VPN kan namnet leda till en annan server; en port som inte talar HTTPS (TLS) svarar aldrig.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stoppa</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Stoppad: inte testad.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: varje mapp direkt under /dav/ blir en egen synkroniseringsmapp. Lägg den här i en befintlig synkroniseringsmapp, till exempel 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Den här mappen finns inte i lagringen: {0}. Skapa den där först, eller välj Skapa mapp för att skapa den nu (på Jianguoyun blir en mapp direkt under /dav/ en ny synkroniseringsmapp).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Skapa mapp</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Något gick fel. Detaljerna finns i loggen.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Lagringen hade ett eget problem. Försök igen om en stund.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Lagringen svarade på ett sätt som den här appen inte kan använda. Kontrollera att adressen är WebDAV- eller S3-adressen (inte en webbsida) och försök igen.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Ansluten. Sparar…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Anslutningen fungerar ({0} ms). Den är inte sparad än: klicka på Spara för att behålla den.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Sparandet blev inte klart inom {0} sekunder, så anslutningen är inte sparad. Klicka på Spara igen.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Lösenordet kunde inte förvaras på den här datorn, så anslutningen är inte sparad. Klicka på Spara igen.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Anslutningen kunde inte skrivas på den här datorn, så den är inte sparad. Klicka på Spara igen.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>”{0}” har lagts till.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>”{0}” har sparats.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Ange lösenordet igen: det låg i Windows Autentiseringshanteraren, som inte svarar. Klicka på Redigera.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Nycklarna för läsning i telefonen ligger fortfarande i Windows Autentiseringshanteraren, som inte svarar. Försök igen senare eller efter att datorn startats om. Om det fortsätter klickar du på Börja om och lägger till telefonerna igen.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Molnlagringen som används för att skicka behöver sitt lösenord igen: klicka på Redigera under Inställningar &gt; Molnlagring.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Läser in…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Ingen telefon har lagts till än. Lägg till en, så skickas det här dokumentet dit.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Molnlagringen som det skickades genom, {0}, har tagits bort. Klicka på Ändra… för att välja en annan lagring eller reläet.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>en borttagen molnlagring</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Det här dokumentet är {0} MB med bilderna; reläet tar emot upp till {1} MB per dokument{2}. Använd färre eller mindre bilder, eller dela upp dokumentet.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Reläet tar emot upp till {0} dokument per dag: försök igen i morgon.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Utrymmet för dina telefoner på reläet är fullt: {0} MB kvar av {1} MB. Telefoner som har läst dokument frigör utrymme när de bekräftar mottagandet; dokument går ut efter {2} dagar.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Relä: upp till {0} MB per dokument, sparas i {1} dagar.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Relä: upp till {0} MB per dokument, sparas i {1} dagar, till {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} bilder gjordes mindre för att rymmas inom reläets gräns.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, senast sedd {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} har tagit bort den här datorn (på telefonen eller genom att rensa dess data). Den tar inte längre emot något från den här datorn.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} har tagits bort.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Skicka till valda telefoner…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Skicka till telefoner</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Skicka ”{0}” till:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Skicka</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Det här reläet kan inte skicka till valda telefoner: dokumentet går till alla.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>För att bara skicka till valda telefoner måste du först uppdatera Typeleaf Markdown till 0.9.19 eller senare på: {0}. Till dess går dokumentet till alla telefoner.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Reläet tog inte emot valet av telefoner, så inget skickades (det hade gått till alla telefoner). ”Skicka till telefonen” skickar till alla.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} finns inte längre i den här inkorgen, så inget skickades.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Bara till: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Inte till {0}: finns inte längre i den här inkorgen.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Mindre kod (kräver Typeleaf Markdown 0.9.19 eller senare)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Uppladdningen avbröts halvvägs (en långsam eller instabil anslutning). Försök igen.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Uppladdningen avbröts efter {0} av {1} (en långsam eller instabil anslutning). Försök igen.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Skicka till telefonen</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Skicka {0} dokument till telefonen…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Kontrollerar…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} kB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>skickas som det ser ut i redigeraren nu (inte sparat än)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Filen finns inte längre kvar.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Det går inte att läsa filen (den kanske används av ett annat program).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Filen är för stor för att skickas ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Det gick inte att återge dokumentet.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>För stort för ett dokument.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Reläets antal dokument för i dag är överskridet. Försök igen i morgon.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Det finns inte tillräckligt med utrymme kvar på reläet.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{0} av {1} kan skickas</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} över dagens gräns ({1} dokument per dag)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} över utrymmet som finns kvar på reläet</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} över storleksgränsen per dokument</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} kan inte läsas eller återges</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Det gick inte att fråga reläet hur mycket som har använts hittills.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0} dokument släpptes. Högst {1} kan skickas åt gången: släpp dem i mindre grupper. Inget skickades.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Inget att skicka: ingen av dessa är en Markdown- eller textfil.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Andra filer som inte är Markdown- eller textfiler har utelämnats: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Bara de första {0} släppta objekten kontrollerades.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Skicka {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Ingen telefon har lagts till än. Lägg först till en under ”Läsning på telefonen…”.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Till: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Skicka till:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Skickar {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Väntar på reläet…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Stoppar…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Sluta skicka</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>inte skickat (stoppat)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>inte skickat</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>inte skickat (kan inte ansluta; kontrollera nätverket och försök igen)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>inte skickat (reläet är upptaget; försök igen om en stund)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>{0} dokument har skickats till telefonen. Dra nedåt på telefonen för att hämta.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>{0} av {1} dokument har skickats till telefonen.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Försök igen med ej skickade ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>{0} dokument har inte skickats till telefonen än:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Fortsätt skicka</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Sluta skicka och stäng</value>
   </data>
 </root>

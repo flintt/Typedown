@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>بستن</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>کد جدید</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>تأیید</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>در تلفن، برنامهٔ خواندن را باز کنید و این کد را اسکن کنید. فقط یک بار و به مدت 10 دقیقه کار می‌کند و پس از یک دقیقه پنهان می‌شود؛ از آن عکس صفحه نگیرید و آن را با کسی هم‌رسانی نکنید.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>کد پنهان شده است. برای نمایش دوباره، «کد جدید» را انتخاب کنید.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>هنوز تلفنی اضافه نشده است.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>ثبت این رایانه در سرور واسط دیگر معتبر نیست. در «خواندن در تلفن» از نو شروع کنید.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>پاسخ سرور واسط: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>دسترسی به سرور واسط ممکن نیست. شبکه را بررسی و دوباره امتحان کنید.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} روز است که دیده نشده: شاید بازنشانی یا حذف نصب شده باشد. اگر دیگر استفاده نمی‌شود، حذفش کنید.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>هنوز برنامهٔ تلفن را ندارید؟ برای دریافت Typeleaf Markdown برای Android، این کد را با تلفن اسکن کنید یا صفحهٔ زیر را باز کنید.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>سرور واسط در حال تعمیر و نگهداری است. لطفاً بعداً دوباره امتحان کنید.</value>
   </data>
@@ -274,7 +262,7 @@
     <value>محدودیت‌های رایگان این برنامه: حداکثر 2 MB برای هر سند، 5 MB در هر بار، نگهداری به مدت 3 روز، 20 سند در روز.</value>
   </data>
   <data name="consentOff" xml:space="preserve">
-    <value>تا وقتی آن را روشن نکنید، چیزی به سرور واسط ارسال نمی‌شود. با تنظیمات &gt; صادرات &gt; ارسال به تلفن دوباره پنهان می‌شود.</value>
+    <value>تا وقتی آن را روشن نکنید، چیزی به سرور واسط ارسال نمی‌شود. با تنظیمات &gt; صادر کردن &gt; ارسال به تلفن دوباره پنهان می‌شود.</value>
   </data>
   <data name="consentOn" xml:space="preserve">
     <value>روشن کردن</value>
@@ -289,6 +277,498 @@
     <value>سرور واسط را Typeleaf اداره می‌کند، نسخه‌ای از همین برنامه که در Microsoft Store منتشر شده است؛ استفاده از آن در محدوده‌های زیر رایگان است.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>این سرویس فقط برای سهولت ارائه می‌شود: ممکن است همیشه در دسترس نباشد و قابلیت اطمینان آن تضمین نمی‌شود. استفاده از فضای ذخیره‌سازی WebDAV خودتان به‌جای آن در برنامه است.</value>
+    <value>این سرویس فقط برای سهولت ارائه می‌شود: ممکن است همیشه در دسترس نباشد و قابلیت اطمینان آن تضمین نمی‌شود. می‌توانید به‌جای آن از فضای ذخیره‌سازی WebDAV یا S3 خودتان استفاده کنید.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>از طریق سرور واسط Typeleaf فرستاده می‌شود.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>از طریق فضای ذخیره‌سازی شما فرستاده می‌شود: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>تغییر…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>به‌جای سرور واسط Typeleaf، از طریق فضای ذخیره‌سازی WebDAV یا S3 خودتان بفرستید. سندها در همین رایانه رمزگذاری می‌شوند و تا وقتی همهٔ تلفن‌ها آن‌ها را دریافت کنند در پوشه‌ای که انتخاب می‌کنید نگه داشته می‌شوند؛ تلفن‌ها آن‌ها را از همان‌جا می‌خوانند. هیچ چیزی از سرورهای Typeleaf عبور نمی‌کند و محدودیتی جز محدودیت‌های فضای ذخیره‌سازی شما وجود ندارد.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud، NAS، …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>سازگار با S3 (Amazon S3، Cloudflare R2، MinIO، Aliyun OSS، Tencent COS، …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>نشانی</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>نقطهٔ پایانی</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>نام کاربری</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>گذرواژه</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>باکت</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>منطقه (خالی: us-east-1؛ Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>شناسهٔ کلید دسترسی</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>کلید دسترسی محرمانه</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>نشانی‌های مسیرمحور (MinIO؛ نه برای Aliyun OSS یا Tencent COS)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>تلفن‌ها از اعتبارنامه‌های دیگری استفاده می‌کنند (پیشنهادی: اعتبارنامه‌هایی که فقط بتوانند در این پوشه بخوانند و بنویسند)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>نام کاربری یا شناسهٔ کلید دسترسی تلفن‌ها</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>گذرواژه یا کلید محرمانهٔ تلفن‌ها</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>آزمایش اتصال</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>در حال آزمایش…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>متصل شد: می‌توان در پوشه نوشت، از آن خواند و محتوایش را فهرست کرد ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>ذخیره و استفاده</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>نشانی، نام کاربری و گذرواژه را وارد کنید (و برای S3 باکت را).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>این پوشه از قبل صندوق ورودی تلفن رایانه یا برنامهٔ دیگری را دارد. انتخاب دوبارهٔ «ذخیره و استفاده» آن را از آنِ خود می‌کند: تلفن‌هایی که آنجا افزوده شده‌اند دیگر از آن رایانه دریافت نمی‌کنند و باید اینجا دوباره افزوده شوند. برای نگه داشتن هر دو، پوشهٔ دیگری برای این رایانه انتخاب کنید.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>پس از این تغییر باید تلفن‌هایی را که تاکنون اضافه شده‌اند دوباره اضافه کنید. برای ادامه، دوباره «ذخیره و استفاده» را انتخاب کنید.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>فضای ذخیره‌سازی نام کاربری و گذرواژه (یا کلید دسترسی و کلید محرمانه) را نپذیرفت.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>فضای ذخیره‌سازی اجازه نمی‌دهد این اعتبارنامه‌ها از این پوشه یا باکت استفاده کنند.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>باکت یا پوشه در فضای ذخیره‌سازی پیدا نشد.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>دسترسی به فضای ذخیره‌سازی ممکن نیست. نشانی و شبکه را بررسی کنید و دوباره امتحان کنید.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>گواهی فضای ذخیره‌سازی پذیرفته نشد (منقضی‌شده، خودامضا یا برای نامی دیگر).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>http بدون رمزگذاری فقط در شبکهٔ محلی مجاز است. از نشانی https استفاده کنید.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>این نشانی وب نیست (با https:// شروع می‌شود).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>باکت در منطقهٔ دیگری است: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>پوشهٔ فضای ذخیره‌سازی اکنون صندوق ورودی دیگری دارد (از رایانه یا برنامهٔ دیگری از نو شروع شده است)، بنابراین تلفن‌هایی که اینجا اضافه شده‌اند دیگر از آن دریافت نمی‌کنند.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>در تلفن، این کد را اسکن کنید و سپس عبارت عبور را تایپ کنید. این کد اعتبارنامه‌های فضای ذخیره‌سازی شما و کلید صندوق ورودی را در خود دارد: پس از یک دقیقه پنهان می‌شود؛ از آن عکس صفحه نگیرید و آن را با کسی هم‌رسانی نکنید.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>عبارت عبور کد QR (دست‌کم 6 نویسه؛ آن را در تلفن تایپ می‌کنید)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>نمایش کد QR</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>عبارت عبور باید دست‌کم 6 نویسه داشته باشد.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>در تلفن، ابتدا فضای ذخیره‌سازی خود را دستی اضافه کنید (همان نشانی، پوشه و اعتبارنامه‌ها)، سپس «وارد کردن کد جفت‌سازی» را انتخاب کنید و کد زیر را تایپ کنید. فقط یک بار و به مدت 10 دقیقه کار می‌کند؛ تا اضافه شدن تلفن این پنجره را باز نگه دارید.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}، اضافه‌شده در {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>حذف یک تلفن فقط به انتظار برای آن پایان می‌دهد: اعتبارنامه‌های فضای ذخیره‌سازی و کلید این صندوق ورودی نزد آن می‌ماند. برای قطع دسترسی آن، گذرواژه‌ای را که استفاده می‌کند تغییر دهید، سپس «شروع دوباره» را بزنید و تلفن‌های دیگر را دوباره اضافه کنید.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>«شروع دوباره» یک صندوق ورودی جدید با کلیدی جدید در همان پوشه می‌سازد؛ پس از آن باید همهٔ تلفن‌ها را دوباره اضافه کنید.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>استفاده از فضای ذخیره‌سازی خودم…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>افزودن تلفن</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>به جای آن از کد QR استفاده کنید</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>کد QR پنهان شد: هر بار فقط یک دقیقه نشان داده می‌شود.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>نمایش کد QR تازه</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>کد QR اطلاعات ورود فضای ذخیره‌سازی شما را دارد، پس با یک عبارت عبور قفل می‌شود: اینجا یکی انتخاب کنید و پس از اسکن آن را در تلفن تایپ کنید.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>هنوز برنامه روی تلفن نیست؟ Typeleaf Markdown را برای Android بگیرید:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>این کد کوچک فقط صفحهٔ دانلود را باز می‌کند؛ تلفن را اضافه نمی‌کند.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>تغییر نام</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>گرفتن کد تازه</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>فضای ذخیره‌سازی فعلاً درخواست‌ها را رد می‌کند ({0})، به احتمال زیاد چون درخواست‌ها بیش از حد بوده‌اند: برخی سرویس‌ها مانند Jianguoyun تعداد درخواست‌های هر حساب را محدود می‌کنند. {1} دقیقهٔ دیگر دوباره امتحان کنید.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>فضاهای ذخیره‌سازی WebDAV و S3 شما، یک بار ذخیره‌شده برای هر چیزی که از آن‌ها استفاده می‌کند (ارسال به تلفن، بارگذاری تصویر). گذرواژه‌ها و کلیدهای مخفی در این رایانه نگه‌داری می‌شوند، رمزگذاری‌شده برای حساب Windows شما. حذف یک اتصال در اینجا چیزی را در فضای ذخیره‌سازی پاک نمی‌کند.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>هنوز فضای ذخیره‌سازی ابری اضافه نشده است.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>افزودن فضای ذخیره‌سازی ابری…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>ویرایش</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>نام (همان‌طور که اینجا نشان داده می‌شود)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>وارد شدید ({0} میلی‌ثانیه).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>«{0}» حذف شود؟ چیزی در فضای ذخیره‌سازی پاک نمی‌شود؛ ارسال از طریق آن (ارسال به تلفن، بارگذاری تصویر) تا انتخاب گزینهٔ دیگر متوقف می‌شود.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>بازگشت به خواندن در تلفن</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>ذخیره</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>سندها کجا می‌روند</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>رله‌ی Typeleaf (رایگان، بدون تنظیم)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>فضای ذخیره‌سازی ابری شما</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>هنوز فضای ذخیره‌سازی ابری اضافه نشده است: از تنظیمات &gt; فضای ذخیره‌سازی ابری یکی اضافه کنید.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>پوشهٔ صندوق ورودی تلفن‌ها</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>فضای ذخیره‌سازی ابری</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>در این نشانی پوشه‌ای پیدا نشد. نشانی را بررسی کنید: آیا با نام پوشهٔ اشتراکی و «/» تمام می‌شود (مثلاً https://nas:5006/share/)؟</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>زنجیرهٔ گواهی سرور ناقص است: گواهی خود را بدون گواهی میانی می‌فرستد. زنجیرهٔ کامل را روی سرور نصب کنید (مثلاً fullchain.pem) و دوباره امتحان کنید.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>گواهی سرور برای نام دیگری است. نشانی IP با گواهی صادرشده برای نام دامنه جور نیست: از نامی که در گواهی آمده استفاده کنید.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>نمایش بزرگ‌تر</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>برای بستن هر جا را کلیک کنید یا Esc را بزنید</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>در {1} ثانیه پاسخی از {0} نیامد. نشانی و درگاه را بررسی کنید؛ از طریق VPN ممکن است نام به سرور دیگری برسد؛ درگاهی که HTTPS (TLS) نمی‌فهمد هرگز پاسخ نمی‌دهد.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>توقف</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>متوقف شد: آزمایش نشد.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: هر پوشه‌ای که مستقیماً زیر ‎/dav/ باشد یک پوشهٔ همگام‌سازی جداگانه می‌شود. این یکی را داخل یک پوشهٔ همگام‌سازی موجود بگذارید، مثلاً 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>این پوشه در فضای ذخیره‌سازی نیست: {0}. اول آن را آنجا بسازید، یا «ایجاد پوشه» را بزنید تا همین حالا ساخته شود (در Jianguoyun پوشه‌ای که مستقیماً زیر ‎/dav/ باشد پوشهٔ همگام‌سازی تازه‌ای می‌شود).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>ایجاد پوشه</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>مشکلی پیش آمد. جزئیات در گزارش است.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>فضای ذخیره‌سازی خودش مشکلی داشت. کمی بعد دوباره امتحان کنید.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>فضای ذخیره‌سازی طوری پاسخ داد که این برنامه نمی‌تواند از آن استفاده کند. بررسی کنید نشانی، نشانی WebDAV یا S3 باشد (نه یک صفحهٔ وب) و دوباره امتحان کنید.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>وصل شد. در حال ذخیره…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>اتصال کار می‌کند ({0} میلی‌ثانیه). هنوز ذخیره نشده است: برای نگه‌داشتن آن روی ذخیره کلیک کنید.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>ذخیره در {0} ثانیه تمام نشد، پس اتصال ذخیره نشد. برای تلاش دوباره روی ذخیره کلیک کنید.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>گذرواژه در این رایانه نگه‌داری نشد، پس اتصال ذخیره نشد. برای تلاش دوباره روی ذخیره کلیک کنید.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>اتصال در این رایانه نوشته نشد، پس ذخیره نشد. برای تلاش دوباره روی ذخیره کلیک کنید.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>«{0}» افزوده شد.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>«{0}» ذخیره شد.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>گذرواژه را دوباره وارد کنید: در مدیر اعتبارنامه Windows نگه‌داری می‌شد که پاسخ نمی‌دهد. روی ویرایش کلیک کنید.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>کلیدهای خواندن در تلفن هنوز در مدیر اعتبارنامه Windows است که پاسخ نمی‌دهد. بعداً یا پس از راه‌اندازی دوباره رایانه دوباره امتحان کنید. اگر همین‌طور ماند، روی شروع دوباره کلیک کنید و تلفن‌ها را دوباره اضافه کنید.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>گذرواژه فضای ذخیره‌سازی ابری که برای ارسال به کار می‌رود باید دوباره وارد شود: در تنظیمات &gt; فضای ذخیره‌سازی ابری روی ویرایش کلیک کنید.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>در حال بارگیری…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>هنوز تلفنی اضافه نشده است. یکی اضافه کنید تا این سند برایش فرستاده شود.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>فضای ذخیره‌سازی ابری که برای ارسال استفاده می‌شد، {0}، حذف شده است. روی تغییر… کلیک کنید تا فضای دیگری یا رله را انتخاب کنید.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>فضای ذخیره‌سازی ابری حذف‌شده</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>حجم این سند همراه تصاویرش {0} مگابایت است؛ سرور واسط برای هر سند تا {1} مگابایت می‌پذیرد{2}. تصاویر کمتر یا کوچک‌تری به کار ببرید، یا سند را تقسیم کنید.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>سرور واسط روزانه تا {0} سند می‌پذیرد: فردا دوباره امتحان کنید.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>فضای تلفن‌های شما روی سرور واسط پر شده است: {0} مگابایت از {1} مگابایت مانده است. تلفن‌هایی که سندها را خوانده‌اند با تأیید دریافت، فضا را آزاد می‌کنند؛ مهلت سندها پس از {2} روز تمام می‌شود.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>سرور واسط: تا {0} مگابایت برای هر سند، نگهداری {1} روز.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>سرور واسط: تا {0} مگابایت برای هر سند، نگهداری {1} روز، تا {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} تصویر کوچک شد تا در محدودیت سرور واسط جا شود.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>تلفن</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}، آخرین اتصال: {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} این رایانه را حذف کرده است (در تلفن یا با پاک کردن داده‌هایش). دیگر چیزی از این رایانه دریافت نمی‌کند.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} حذف شد.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>ارسال به تلفن‌های انتخاب‌شده…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>ارسال به تلفن‌ها</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>ارسال «{0}» به:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>ارسال</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>این سرور واسط نمی‌تواند به تلفن‌های انتخاب‌شده ارسال کند: سند به همهٔ آن‌ها می‌رود.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>برای ارسال فقط به تلفن‌های انتخاب‌شده، ابتدا Typeleaf Markdown را به نسخهٔ 0.9.19 یا بالاتر به‌روز کنید در: {0}. تا آن زمان سند به همهٔ تلفن‌ها می‌رود.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>سرور واسط انتخاب تلفن‌ها را نپذیرفت، بنابراین چیزی ارسال نشد (به همهٔ تلفن‌ها می‌رفت). «ارسال به تلفن» به همهٔ آن‌ها ارسال می‌کند.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} دیگر در این صندوق ورودی نیست، بنابراین چیزی ارسال نشد.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>فقط به: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>نه به {0}: دیگر در این صندوق ورودی نیست.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>کد کوچک‌تر (به Typeleaf Markdown 0.9.19 یا بالاتر نیاز دارد)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>بارگذاری در میانه راه قطع شد (اتصال کند یا ناپایدار). دوباره امتحان کنید.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>بارگذاری پس از ارسال {0} از {1} قطع شد (اتصال کند یا ناپایدار). دوباره امتحان کنید.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>ارسال به تلفن</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>ارسال {0} سند به تلفن…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>در حال بررسی…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>همان‌طور که اکنون در ویرایشگر است ارسال می‌شود (هنوز ذخیره نشده)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}؛ {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>فایل دیگر آنجا نیست.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>فایل خوانده نمی‌شود (ممکن است برنامهٔ دیگری در حال استفاده از آن باشد).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>فایل برای ارسال خیلی بزرگ است ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>نمایش سند ممکن نشد.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>برای یک سند خیلی بزرگ است.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>سقف تعداد سندهای امروز سرور واسط پر شده است. فردا دوباره امتحان کنید.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>فضای کافی در سرور واسط باقی نمانده است.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{0} سند از {1} سند قابل ارسال است</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} سند بیش از سقف امروز (روزانه {1} سند)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} سند بیش از فضای باقی‌ماندهٔ سرور واسط</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} سند بیش از سقف حجم هر سند</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} سند خوانده یا نمایش داده نمی‌شود</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>میزان استفادهٔ تاکنون از سرور واسط دریافت نشد.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0} سند کشیده و رها شد. هر بار حداکثر {1} سند ارسال می‌شود: آن‌ها را در گروه‌های کوچک‌تر رها کنید. چیزی ارسال نشد.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>چیزی برای ارسال نیست: هیچ‌کدام فایل Markdown یا متنی نیست.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>{0} فایل دیگر Markdown یا متنی نبودند و کنار گذاشته شدند.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>فقط {0} مورد اول از موارد رهاشده بررسی شد.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>ارسال {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>هنوز تلفنی اضافه نشده است. ابتدا در «خواندن در تلفن…» یکی اضافه کنید.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>به: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>ارسال به:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>در حال ارسال {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>در انتظار سرور واسط…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>در حال توقف…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>توقف ارسال</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>ارسال نشد (متوقف شد)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>ارسال نشد</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>ارسال نشد (اتصال ممکن نیست؛ شبکه را بررسی و دوباره امتحان کنید)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>ارسال نشد (سرور واسط مشغول است؛ کمی بعد دوباره امتحان کنید)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>{0} سند به تلفن ارسال شد. برای دریافت، صفحه را در تلفن به پایین بکشید.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>{0} سند از {1} سند به تلفن ارسال شد.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>ارسال دوبارهٔ {0} سند ارسال‌نشده</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>{0} سند هنوز به تلفن ارسال نشده است:</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>ادامهٔ ارسال</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>توقف ارسال و بستن</value>
   </data>
 </root>

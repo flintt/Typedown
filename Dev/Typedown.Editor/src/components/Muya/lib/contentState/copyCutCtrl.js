@@ -58,7 +58,10 @@ const copyCutCtrl = ContentState => {
     this.muya.dispatchChange()
   }
 
-  ContentState.prototype.getClipBoardData = function () {
+  // options.leaveOut(original): a block of the selection (a list item, a paragraph) left out when it says so of the block
+  // in the page it was copied from - Put in Scratchpad leaves the done items out (services/hideDone, the user, 2026-12-03);
+  // copy and cut keep them. `left`: how many were.
+  ContentState.prototype.getClipBoardData = function (options = {}) {
     const { start, end } = selection.getCursorRange()
     if (!start || !end) {
       // Reading mode's select-all selects the editor's whole content, which is no cursor range Muya knows; the
@@ -85,6 +88,22 @@ const copyCutCtrl = ContentState => {
     const html = selection.getSelectionHtml()
     const wrapper = document.createElement('div')
     wrapper.innerHTML = html
+    let left = 0
+    // A selection within one block's text is put in as it is: the reader chose those words.
+    const within = start && end && start.key === end.key
+    if (typeof options.leaveOut === 'function' && !within) {
+      // Document order: an item left out takes the items in it along (not counted again).
+      for (const block of [...wrapper.querySelectorAll('li[id], p[id]')]) {
+        if (!wrapper.contains(block)) continue
+        const original = document.getElementById(block.id)
+        if (!original || !options.leaveOut(original)) continue
+        const list = block.parentElement
+        block.remove()
+        left++
+        // A list with nothing left in it goes too (it would be an empty item).
+        if (list && /^(UL|OL)$/.test(list.tagName) && !list.querySelector('li')) list.remove()
+      }
+    }
     const removedElements = wrapper.querySelectorAll(
       `.${CLASS_OR_ID.AG_TOOL_BAR},
       .${CLASS_OR_ID.AG_MATH_RENDER},
@@ -94,8 +113,13 @@ const copyCutCtrl = ContentState => {
       .${CLASS_OR_ID.AG_COPY_REMOVE},
       .${CLASS_OR_ID.AG_LANGUAGE_INPUT},
       .${CLASS_OR_ID.AG_HTML_TAG} br,
+      .${CLASS_OR_ID.AG_HTML_TAG} + br,
+      .ag-block-fold,
       .${CLASS_OR_ID.AG_FRONT_ICON}`
     )
+    // (.ag-html-tag + br: the line break drawn after a <br>'s source, which is copied itself - with both, a <br> came
+    // out twice, "<br>  <br>" in a table's cell. .ag-block-fold: a long table's or code block's fold button, whose
+    // arrow was copied as a line of the text.)
 
     for (const e of removedElements) {
       e.remove()
@@ -198,7 +222,9 @@ const copyCutCtrl = ContentState => {
       const language = block.lang || ''
       const codeContent = cf.querySelector('.ag-code-content')
       const value = escapeHTML(codeContent.textContent)
-      cf.innerHTML = `<code class="language-${language}">${value}</code>`
+      // The language is the fence's info string, the document's own text: escaped, as the code is (one with
+      // "><img onerror=...> in it became that element when the block was copied).
+      cf.innerHTML = `<code class="language-${escapeHTML(language)}">${value}</code>`
     }
 
     const tightListItem = wrapper.querySelectorAll('.ag-tight-list-item')
@@ -274,7 +300,7 @@ const copyCutCtrl = ContentState => {
     // What the selection reads as, without Markdown (services/plainText).
     const plainText = selectionToPlainText()
 
-    return { html: htmlData, text: textData, plainText }
+    return { html: htmlData, text: textData, plainText, left }
   }
 
   // The cells selected in a table: one cell's text; a range as a table - for Word and Excel (HTML, as Copy table puts it)

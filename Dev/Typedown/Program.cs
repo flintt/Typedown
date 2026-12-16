@@ -38,10 +38,26 @@ namespace Typedown
 
         private static void OnFirstChanceException(object sender, System.Runtime.ExceptionServices.FirstChanceExceptionEventArgs e)
         {
+            // A connection's read aborted by this app (995: an idle kept-alive connection dropped after 15 s, or a request
+            // given up as a dialog closed): expected, a burst of identical stack traces each time, and taken for a failure
+            // in reports (2026-12-04 hp, a test PC's check of 1.4.5.9: 20 at a time). One plain line now and then instead.
+            if (IsAbortedRead(e.Exception))
+            {
+                var now = Environment.TickCount64;
+                if (now - lastAbortedRead > 10000) Log.Debug("network: a connection's read ended by the app (an idle connection closed, or a request given up)");
+                lastAbortedRead = now;
+                return;
+            }
             // handled exceptions are normal in places (settings file in use, clipboard formats); keep the flood bounded
             if (System.Threading.Interlocked.Increment(ref firstChanceCount) > 200) return;
             Log.Debug($"exception: {e.Exception.GetType().Name} (0x{e.Exception.HResult:X8}): {LogText.Error(e.Exception.Message)}\n{e.Exception.StackTrace}");
         }
+
+        private static long lastAbortedRead = -100000;
+
+        private static bool IsAbortedRead(Exception ex) =>
+            ex is System.IO.IOException { InnerException: System.Net.Sockets.SocketException { SocketErrorCode: System.Net.Sockets.SocketError.OperationAborted } }
+            || ex is System.Net.Sockets.SocketException { SocketErrorCode: System.Net.Sockets.SocketError.OperationAborted };
 
         private static void OnUnhandledException(object sender, UnhandledExceptionEventArgs e)
         {

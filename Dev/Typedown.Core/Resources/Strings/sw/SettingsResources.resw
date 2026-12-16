@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>Kuhusu Maombi</value>
+    <value>Kuhusu Programu</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -246,7 +246,7 @@
     <comment>导出/自定义导出格式、样式</comment>
   </data>
   <data name="Export.AddConfig.Title" xml:space="preserve">
-    <value>Ongeza usanidi wa kuuza nje</value>
+    <value>Ongeza usanidi wa kuhamisha</value>
     <comment>导出/添加导出配置</comment>
   </data>
   <data name="Export.Configs" xml:space="preserve">
@@ -258,7 +258,7 @@
     <comment>导出文件类型</comment>
   </data>
   <data name="Export.OpenFolderAfterExport.Title" xml:space="preserve">
-    <value>Fungua folda baada ya kuuza nje</value>
+    <value>Fungua folda baada ya kuhamisha</value>
     <comment>导出/导出完成后打开所在文件夹</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Landscape" xml:space="preserve">
@@ -410,7 +410,7 @@
     <comment>通用/自定义快捷键</comment>
   </data>
   <data name="General.ShortcutKeys.Title" xml:space="preserve">
-    <value>Njiamkato</value>
+    <value>Njia za mkato</value>
     <comment>通用/快捷键</comment>
   </data>
   <data name="General.StartupAction.Description" xml:space="preserve">
@@ -502,7 +502,7 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>Upakiaji wa mtihani</value>
+    <value>Jaribu kupakia</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
@@ -514,11 +514,11 @@
     <comment>重启应用后生效</comment>
   </data>
   <data name="Shortcut.Title" xml:space="preserve">
-    <value>Njiamkato</value>
+    <value>Njia za mkato</value>
     <comment>快捷键</comment>
   </data>
   <data name="UploadConfig.Title" xml:space="preserve">
-    <value>Pakia Mipangilio</value>
+    <value>Mipangilio ya Kupakia</value>
     <comment>上传配置</comment>
   </data>
   <data name="View.AnimationEnable.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>Mwanga</value>
+    <value>Angavu</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>Soma hati kwenye simu yako kupitia seva ya kati: Faili &gt; Hamisha &gt; Tuma kwa simu, menyu za kichupo na faili, na upau wa hali. Imezimwa: zote zimefichwa, na hakuna kinachotumwa kwa seva ya kati.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>Hifadhi ya wingu</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>Mipangilio ya upakiaji huu wenyewe (chini)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>Bado hakuna hifadhi ya WebDAV iliyohifadhiwa: ongeza moja kwa “Ongeza hifadhi ya wingu…”.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>Hifadhi ya wingu ambayo upakiaji huu unatumia haijahifadhiwa tena: chagua nyingine katika mipangilio yake.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>Rudi kwenye upakiaji wa picha</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>Kupakia kwenye “{0}” kumeshindikana: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>Folda ya picha</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>Inahitajika: kihariri na wasomaji wako hufungua picha bila nenosiri lako la WebDAV, kwa hivyo kiungo cha anwani ya WebDAV hakitaonyesha. Weka anwani ambapo faili hizo hizo zinasomeka bila kuingia (seva ya wavuti au kushiriki kwa umma); kiungo ni anwani hii, kisha folda na jina la faili.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>Kupakia kwenye WebDAV kunahitaji hifadhi ya WebDAV iliyohifadhiwa na URL ya umma.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Jaza Bucket: bucket ambamo picha zinaingia.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

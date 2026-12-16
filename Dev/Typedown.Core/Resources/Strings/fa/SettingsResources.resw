@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="About.AboutApp" xml:space="preserve">
-    <value>درباره کاربرد</value>
+    <value>درباره برنامه</value>
     <comment>关于/关于应用程序</comment>
   </data>
   <data name="About.AppStorePage" xml:space="preserve">
@@ -258,7 +258,7 @@
     <comment>导出文件类型</comment>
   </data>
   <data name="Export.OpenFolderAfterExport.Title" xml:space="preserve">
-    <value>باز کردن پوشه پس از صادرات</value>
+    <value>باز کردن پوشه پس از صادر کردن</value>
     <comment>导出/导出完成后打开所在文件夹</comment>
   </data>
   <data name="Export.PDFConfig.Orientations.Landscape" xml:space="preserve">
@@ -318,7 +318,7 @@
     <comment>导出/宽</comment>
   </data>
   <data name="Export.Title" xml:space="preserve">
-    <value>صادرات</value>
+    <value>صادر کردن</value>
     <comment>导出/导出</comment>
   </data>
   <data name="Export.Type" xml:space="preserve">
@@ -390,7 +390,7 @@
     <comment>通用/最小化时释放内存</comment>
   </data>
   <data name="General.Language.Description" xml:space="preserve">
-    <value>زبان کاربرد</value>
+    <value>زبان برنامه</value>
     <comment>通用/应用显示的语言</comment>
   </data>
   <data name="General.Language.Title" xml:space="preserve">
@@ -502,7 +502,7 @@
     <comment>保存到文件</comment>
   </data>
   <data name="ImageUpload.TestUpload" xml:space="preserve">
-    <value>آپلود تست</value>
+    <value>آزمایش آپلود</value>
     <comment>测试上传</comment>
   </data>
   <data name="ImageUpload.Title" xml:space="preserve">
@@ -538,7 +538,7 @@
     <comment>视图/紧凑模式</comment>
   </data>
   <data name="View.AppTheme.Dark" xml:space="preserve">
-    <value>تاریک</value>
+    <value>تیره</value>
     <comment>视图/深色</comment>
   </data>
   <data name="View.AppTheme.Description" xml:space="preserve">
@@ -546,7 +546,7 @@
     <comment>视图/选择要显示的应用主题</comment>
   </data>
   <data name="View.AppTheme.Light" xml:space="preserve">
-    <value>نور</value>
+    <value>روشن</value>
     <comment>视图/浅色</comment>
   </data>
   <data name="View.AppTheme.Title" xml:space="preserve">
@@ -1121,5 +1121,38 @@
   </data>
   <data name="Export.SendToPhone.Description" xml:space="preserve">
     <value>خواندن سندها در تلفن از طریق یک سرور واسط: فایل &gt; صادر کردن &gt; ارسال به تلفن، منوهای زبانه و فایل، و نوار وضعیت. خاموش: همه پنهان می‌شوند و چیزی به سرور واسط ارسال نمی‌شود.</value>
+  </data>
+  <data name="CloudStorage.Title" xml:space="preserve">
+    <value>فضای ذخیره‌سازی ابری</value>
+  </data>
+  <data name="ImageUpload.Storage.Own" xml:space="preserve">
+    <value>تنظیمات خودِ این بارگذاری (پایین)</value>
+  </data>
+  <data name="ImageUpload.Storage.NoneWebDav" xml:space="preserve">
+    <value>هنوز فضای ذخیره‌سازی WebDAV ذخیره نشده است: با «افزودن فضای ذخیره‌سازی ابری…» یکی اضافه کنید.</value>
+  </data>
+  <data name="ImageUpload.Storage.Missing" xml:space="preserve">
+    <value>فضای ذخیره‌سازی ابری که این بارگذاری از آن استفاده می‌کند دیگر ذخیره نیست: در تنظیمات آن گزینهٔ دیگری انتخاب کنید.</value>
+  </data>
+  <data name="ImageUpload.Storage.Back" xml:space="preserve">
+    <value>بازگشت به بارگذاری تصویر</value>
+  </data>
+  <data name="ImageUpload.Storage.Failed" xml:space="preserve">
+    <value>بارگذاری در «{0}» ناموفق بود: {1}</value>
+  </data>
+  <data name="ImageUpload.WebDav.Folder" xml:space="preserve">
+    <value>پوشه برای تصاویر</value>
+  </data>
+  <data name="ImageUpload.WebDav.PublicUrlHelp" xml:space="preserve">
+    <value>الزامی: ویرایشگر و خوانندگان شما تصاویر را بدون گذرواژهٔ WebDAV شما باز می‌کنند، پس پیوند به نشانی WebDAV نمایش داده نمی‌شود. نشانی‌ای وارد کنید که همان فایل‌ها در آن بدون ورود خوانده شوند (یک وب‌سرور یا اشتراک عمومی)؛ پیوند همین نشانی است، سپس پوشه و نام فایل.</value>
+  </data>
+  <data name="ImageUpload.WebDav.Incomplete" xml:space="preserve">
+    <value>بارگذاری در WebDAV به یک فضای ذخیره‌سازی WebDAV ذخیره‌شده و یک URL عمومی نیاز دارد.</value>
+  </data>
+  <data name="ImageUpload.S3.BucketMissing" xml:space="preserve">
+    <value>Bucket را پر کنید: Bucketی که تصاویر در آن قرار می‌گیرند.</value>
+  </data>
+  <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
+    <value>WebDAV</value>
   </data>
 </root>

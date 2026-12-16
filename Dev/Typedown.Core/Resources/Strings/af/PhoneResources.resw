@@ -126,17 +126,11 @@
   <data name="close" xml:space="preserve">
     <value>Maak toe</value>
   </data>
-  <data name="newCode" xml:space="preserve">
-    <value>Nuwe kode</value>
-  </data>
   <data name="ok" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="scan" xml:space="preserve">
     <value>Maak die leesprogram op die foon oop en skandeer hierdie kode. Dit werk een keer, vir 10 minute, en word ná 'n minuut versteek; moenie 'n skermskoot daarvan neem of dit deel nie.</value>
-  </data>
-  <data name="hidden" xml:space="preserve">
-    <value>Die kode is versteek. Kies Nuwe kode om weer een te wys.</value>
   </data>
   <data name="noPhones" xml:space="preserve">
     <value>Nog geen fone nie.</value>
@@ -167,9 +161,6 @@
   </data>
   <data name="unauthorized" xml:space="preserve">
     <value>Hierdie rekenaar se registrasie op die aanstuurbediener is nie meer geldig nie. Begin weer in Lees op foon.</value>
-  </data>
-  <data name="relayError" xml:space="preserve">
-    <value>Die aanstuurbediener het geantwoord: {0}</value>
   </data>
   <data name="unreachable" xml:space="preserve">
     <value>Die aanstuurbediener kan nie bereik word nie. Kontroleer die netwerk en probeer weer.</value>
@@ -252,9 +243,6 @@
   <data name="phoneSilent" xml:space="preserve">
     <value>{0} dae nie gesien nie: dalk teruggestel of gedeïnstalleer. Verwyder dit as dit nie meer gebruik word nie.</value>
   </data>
-  <data name="getApp" xml:space="preserve">
-    <value>Nog nie die toep op jou foon nie? Skandeer hierdie kode met jou foon, of maak die bladsy hieronder oop, om Typeleaf Markdown vir Android te kry.</value>
-  </data>
   <data name="maintenance" xml:space="preserve">
     <value>Die aanstuurbediener word tans onderhou. Probeer asseblief later weer.</value>
   </data>
@@ -289,6 +277,498 @@
     <value>Die aanstuurbediener word bestuur deur Typeleaf, 'n weergawe van hierdie toepassing wat in die Microsoft Store gepubliseer is; dit is gratis binne die limiete hieronder.</value>
   </data>
   <data name="consentNoWarranty" xml:space="preserve">
-    <value>Dit word as 'n gerief aangebied: dit is dalk nie altyd beskikbaar nie, en die betroubaarheid daarvan word nie gewaarborg nie. Die gebruik van jou eie WebDAV-berging in plaas daarvan word beplan.</value>
+    <value>Dit word as 'n gerief aangebied: dit is dalk nie altyd beskikbaar nie, en die betroubaarheid daarvan word nie gewaarborg nie. Jy kan eerder jou eie WebDAV- of S3-berging gebruik.</value>
+  </data>
+  <data name="whereRelay" xml:space="preserve">
+    <value>Gestuur via Typeleaf se aanstuurbediener.</value>
+  </data>
+  <data name="whereOwn" xml:space="preserve">
+    <value>Gestuur via jou berging: {0}</value>
+  </data>
+  <data name="change" xml:space="preserve">
+    <value>Verander…</value>
+  </data>
+  <data name="storageIntro" xml:space="preserve">
+    <value>Stuur via jou eie WebDAV- of S3-berging in plaas van Typeleaf se aanstuurbediener. Dokumente word op hierdie rekenaar geënkripteer en in die vouer wat jy kies gehou totdat elke foon dit het; die fone lees dit van daar af. Niks gaan deur Typeleaf se bedieners nie, en daar is geen ander perke as dié van jou berging nie.</value>
+  </data>
+  <data name="storageKindWebDav" xml:space="preserve">
+    <value>WebDAV (Nextcloud, 'n NAS, …)</value>
+  </data>
+  <data name="storageKindS3" xml:space="preserve">
+    <value>S3-versoenbaar (Amazon S3, Cloudflare R2, MinIO, Aliyun OSS, Tencent COS, …)</value>
+  </data>
+  <data name="storageUrl" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="storageEndpoint" xml:space="preserve">
+    <value>Eindpunt</value>
+  </data>
+  <data name="storageUser" xml:space="preserve">
+    <value>Gebruikersnaam</value>
+  </data>
+  <data name="storagePassword" xml:space="preserve">
+    <value>Wagwoord</value>
+  </data>
+  <data name="storageBucket" xml:space="preserve">
+    <value>Emmer (bucket)</value>
+  </data>
+  <data name="storageRegion" xml:space="preserve">
+    <value>Streek (leeg: us-east-1; Cloudflare R2: auto)</value>
+  </data>
+  <data name="storageAccessKey" xml:space="preserve">
+    <value>Toegangsleutel-ID</value>
+  </data>
+  <data name="storageSecretKey" xml:space="preserve">
+    <value>Geheime toegangsleutel</value>
+  </data>
+  <data name="storagePathStyle" xml:space="preserve">
+    <value>Padstyl-adresse (MinIO; nie vir Aliyun OSS of Tencent COS nie)</value>
+  </data>
+  <data name="storagePhoneCreds" xml:space="preserve">
+    <value>Fone gebruik ander aanmeldbewyse (aanbeveel: dié wat net hierdie vouer kan lees en skryf)</value>
+  </data>
+  <data name="storagePhoneUser" xml:space="preserve">
+    <value>Fone se gebruikersnaam of toegangsleutel-ID</value>
+  </data>
+  <data name="storagePhoneSecret" xml:space="preserve">
+    <value>Fone se wagwoord of geheime sleutel</value>
+  </data>
+  <data name="storageTest" xml:space="preserve">
+    <value>Toets verbinding</value>
+  </data>
+  <data name="storageTesting" xml:space="preserve">
+    <value>Toets tans…</value>
+  </data>
+  <data name="storageOk" xml:space="preserve">
+    <value>Gekoppel: daar kan na die vouer geskryf word, dit kan gelees en gelys word ({0} ms).</value>
+  </data>
+  <data name="storageSave" xml:space="preserve">
+    <value>Stoor en gebruik</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Kanselleer</value>
+  </data>
+  <data name="storageMissing" xml:space="preserve">
+    <value>Vul die adres, die gebruikersnaam en die wagwoord in (en die emmer vir S3).</value>
+  </data>
+  <data name="storageReplace" xml:space="preserve">
+    <value>Hierdie vouer bevat reeds die foon-inkassie van ’n ander rekenaar of app. Kies weer Stoor en gebruik om dit oor te neem: die fone wat daar bygevoeg is, ontvang niks meer van daardie rekenaar nie en moet hier weer bygevoeg word. Om albei te hou, kies ’n ander vouer vir hierdie rekenaar.</value>
+  </data>
+  <data name="storageSwitch" xml:space="preserve">
+    <value>Die fone wat tot dusver bygevoeg is, moet ná hierdie verandering weer bygevoeg word. Kies weer Stoor en gebruik om voort te gaan.</value>
+  </data>
+  <data name="storageUnauthorized" xml:space="preserve">
+    <value>Die berging het nie die gebruikersnaam en wagwoord (of die toegangsleutel en geheime sleutel) aanvaar nie.</value>
+  </data>
+  <data name="storageForbidden" xml:space="preserve">
+    <value>Die berging laat nie hierdie aanmeldbewyse toe om hierdie vouer of emmer te gebruik nie.</value>
+  </data>
+  <data name="storageNotFound" xml:space="preserve">
+    <value>Die emmer of vouer is nie op die berging gevind nie.</value>
+  </data>
+  <data name="storageUnreachable" xml:space="preserve">
+    <value>Die berging kan nie bereik word nie. Kontroleer die adres en die netwerk en probeer weer.</value>
+  </data>
+  <data name="storageTls" xml:space="preserve">
+    <value>Die berging se sertifikaat is nie aanvaar nie (verval, selfonderteken of vir 'n ander naam).</value>
+  </data>
+  <data name="storageInsecure" xml:space="preserve">
+    <value>Gewone http word net op die plaaslike netwerk toegelaat. Gebruik 'n https-adres.</value>
+  </data>
+  <data name="storageBadAddress" xml:space="preserve">
+    <value>Dit is nie 'n webadres nie (dit begin met https://).</value>
+  </data>
+  <data name="storageWrongRegion" xml:space="preserve">
+    <value>Die emmer is in 'n ander streek: {0}.</value>
+  </data>
+  <data name="storageReplaced" xml:space="preserve">
+    <value>Die bergingsvouer bevat nou 'n ander inkassie (oorbegin van 'n ander rekenaar of program), dus ontvang die fone wat hier bygevoeg is nie meer daaruit nie.</value>
+  </data>
+  <data name="scanOwn" xml:space="preserve">
+    <value>Skandeer hierdie kode op die foon en tik dan die wagfrase. Die kode bevat jou berging se aanmeldbewyse en die inkassie se sleutel: dit word ná 'n minuut versteek; moenie 'n skermskoot daarvan neem of dit deel nie.</value>
+  </data>
+  <data name="qrPassphrase" xml:space="preserve">
+    <value>QR-kode se wagfrase (minstens 6 karakters; jy tik dit op die foon)</value>
+  </data>
+  <data name="showQr" xml:space="preserve">
+    <value>Wys QR-kode</value>
+  </data>
+  <data name="passphraseShort" xml:space="preserve">
+    <value>Die wagfrase moet minstens 6 karakters hê.</value>
+  </data>
+  <data name="codeHintOwn" xml:space="preserve">
+    <value>Voeg eers jou berging met die hand op die foon by (dieselfde adres, vouer en aanmeldbewyse), kies dan Voer koppelkode in en tik die kode hieronder. Dit werk een keer, vir 10 minute; hou hierdie venster oop totdat die foon bygevoeg is.</value>
+  </data>
+  <data name="ownPhone" xml:space="preserve">
+    <value>{0}, bygevoeg {1}</value>
+  </data>
+  <data name="removeOwnHint" xml:space="preserve">
+    <value>As jy 'n foon verwyder, word daar net nie meer daarvoor gewag nie: dit hou die berging se aanmeldbewyse en hierdie inkassie se sleutel. Om dit af te sny, verander die wagwoord wat dit gebruik, kies dan Begin oor en voeg die ander fone weer by.</value>
+  </data>
+  <data name="startOverOwnHint" xml:space="preserve">
+    <value>Begin oor maak 'n nuwe inkassie in dieselfde vouer, met 'n nuwe sleutel; elke foon moet dan weer bygevoeg word.</value>
+  </data>
+  <data name="consentOwn" xml:space="preserve">
+    <value>Gebruik my eie berging…</value>
+  </data>
+  <data name="addPhone" xml:space="preserve">
+    <value>Voeg ’n foon by</value>
+  </data>
+  <data name="useQr" xml:space="preserve">
+    <value>Gebruik eerder die QR-kode</value>
+  </data>
+  <data name="hiddenNote" xml:space="preserve">
+    <value>Die QR-kode is versteek: dit word net ’n minuut op ’n slag gewys.</value>
+  </data>
+  <data name="showNewQr" xml:space="preserve">
+    <value>Wys ’n nuwe QR-kode</value>
+  </data>
+  <data name="ownQrIntro" xml:space="preserve">
+    <value>Die QR-kode bevat jou berging se aanmeldbewyse, so dit word met ’n wagfrase gesluit: kies een hier en tik dit op die foon ná die skandering.</value>
+  </data>
+  <data name="getAppShort" xml:space="preserve">
+    <value>Nog geen app op die foon nie? Kry Typeleaf Markdown vir Android:</value>
+  </data>
+  <data name="appQrNote" xml:space="preserve">
+    <value>Hierdie klein kode maak net die aflaaibladsy oop; dit voeg nie die foon by nie.</value>
+  </data>
+  <data name="renamePhone" xml:space="preserve">
+    <value>Hernoem</value>
+  </data>
+  <data name="newPairingCode" xml:space="preserve">
+    <value>Kry ’n nuwe kode</value>
+  </data>
+  <data name="storageBusy" xml:space="preserve">
+    <value>Jou berging weier tans versoeke ({0}), heel waarskynlik omdat daar te veel was: sommige dienste, soos Jianguoyun, beperk hoeveel ’n rekening mag maak. Probeer weer oor {1} min.</value>
+  </data>
+  <data name="cloudIntro" xml:space="preserve">
+    <value>Jou WebDAV- en S3-berging, een keer gestoor vir alles wat dit gebruik (Stuur na foon, prentoplaai). Wagwoorde en geheime sleutels word op hierdie rekenaar gehou, geënkripteer vir jou Windows-rekening. As jy ’n verbinding hier verwyder, word niks op die berging uitgevee nie.</value>
+  </data>
+  <data name="cloudEmpty" xml:space="preserve">
+    <value>Nog geen wolkberging bygevoeg nie.</value>
+  </data>
+  <data name="cloudAdd" xml:space="preserve">
+    <value>Voeg wolkberging by…</value>
+  </data>
+  <data name="cloudEdit" xml:space="preserve">
+    <value>Wysig</value>
+  </data>
+  <data name="cloudName" xml:space="preserve">
+    <value>Naam (soos hier gewys)</value>
+  </data>
+  <data name="cloudAccountOk" xml:space="preserve">
+    <value>Aangemeld ({0} ms).</value>
+  </data>
+  <data name="cloudRemoveAsk" xml:space="preserve">
+    <value>Verwyder “{0}”? Niks op die berging word uitgevee nie; stuur daardeur (Stuur na foon, prentoplaai) stop totdat ’n ander gekies word.</value>
+  </data>
+  <data name="cloudBack" xml:space="preserve">
+    <value>Terug na Lees op foon</value>
+  </data>
+  <data name="cloudSave" xml:space="preserve">
+    <value>Stoor</value>
+  </data>
+  <data name="whereTitle" xml:space="preserve">
+    <value>Waarheen dokumente gaan</value>
+  </data>
+  <data name="whereRelayOption" xml:space="preserve">
+    <value>Typeleaf se aflos (gratis, niks om op te stel nie)</value>
+  </data>
+  <data name="whereCloud" xml:space="preserve">
+    <value>Jou wolkberging</value>
+  </data>
+  <data name="whereNoCloud" xml:space="preserve">
+    <value>Nog geen wolkberging bygevoeg nie: voeg een by in Instellings &gt; Wolkberging.</value>
+  </data>
+  <data name="whereFolder" xml:space="preserve">
+    <value>Gids vir die fone se inkassie</value>
+  </data>
+  <data name="cloudEditTitle" xml:space="preserve">
+    <value>Wolkberging</value>
+  </data>
+  <data name="storageBaseNotFound" xml:space="preserve">
+    <value>Geen gids by hierdie adres gevind nie. Kontroleer die adres: eindig dit met die gedeelde gids se naam en “/” (byvoorbeeld https://nas:5006/share/)?</value>
+  </data>
+  <data name="storageTlsChain" xml:space="preserve">
+    <value>Die bediener se sertifikaatketting is onvolledig: dit stuur sy sertifikaat sonder die tussensertifikaat. Installeer die volle ketting op die bediener (byvoorbeeld fullchain.pem) en probeer weer.</value>
+  </data>
+  <data name="storageTlsName" xml:space="preserve">
+    <value>Die bediener se sertifikaat is vir ’n ander naam. ’n IP-adres pas nie by ’n sertifikaat vir ’n domeinnaam nie: gebruik die naam waarvoor die sertifikaat is.</value>
+  </data>
+  <data name="showLarger" xml:space="preserve">
+    <value>Wys groter</value>
+  </data>
+  <data name="largeClose" xml:space="preserve">
+    <value>Klik enige plek of druk Esc om toe te maak</value>
+  </data>
+  <data name="storageNoAnswer" xml:space="preserve">
+    <value>Geen antwoord van {0} binne {1} s nie. Kontroleer die adres en poort; oor ’n VPN kan die naam na ’n ander bediener lei; ’n poort wat nie HTTPS (TLS) praat nie, antwoord nooit.</value>
+  </data>
+  <data name="storageStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="storageStopped" xml:space="preserve">
+    <value>Gestop: nie getoets nie.</value>
+  </data>
+  <data name="storageJianguoyunFolder" xml:space="preserve">
+    <value>Jianguoyun: elke vouer direk onder /dav/ word ’n eie sinkroniseervouer. Plaas hierdie een binne ’n bestaande sinkroniseervouer, byvoorbeeld 我的坚果云/ (My Nutstore).</value>
+  </data>
+  <data name="storageFolderMissing" xml:space="preserve">
+    <value>Hierdie vouer is nie op die berging nie: {0}. Skep dit eers daar, of kies Skep vouer om dit nou te maak (op Jianguoyun word ’n vouer direk onder /dav/ ’n nuwe sinkroniseervouer).</value>
+  </data>
+  <data name="storageCreateFolder" xml:space="preserve">
+    <value>Skep vouer</value>
+  </data>
+  <data name="somethingWrong" xml:space="preserve">
+    <value>Iets het skeefgeloop. Die besonderhede is in die log.</value>
+  </data>
+  <data name="storageServerError" xml:space="preserve">
+    <value>Die berging het self ’n probleem gehad. Probeer later weer.</value>
+  </data>
+  <data name="storageUnexpected" xml:space="preserve">
+    <value>Die berging het geantwoord op ’n manier wat hierdie app nie kan gebruik nie. Kontroleer dat die adres die WebDAV- of S3-adres is (nie ’n webblad nie) en probeer weer.</value>
+  </data>
+  <data name="cloudSaving" xml:space="preserve">
+    <value>Gekoppel. Stoor tans…</value>
+  </data>
+  <data name="cloudTestOkNotSaved" xml:space="preserve">
+    <value>Die verbinding werk ({0} ms). Dit is nog nie gestoor nie: klik Stoor om dit te hou.</value>
+  </data>
+  <data name="cloudSaveNoAnswer" xml:space="preserve">
+    <value>Stoor het nie binne {0} sekondes klaargemaak nie, dus is die verbinding nie gestoor nie. Klik Stoor om weer te probeer.</value>
+  </data>
+  <data name="cloudSaveSecretFailed" xml:space="preserve">
+    <value>Die wagwoord kon nie op hierdie rekenaar gebêre word nie, dus is die verbinding nie gestoor nie. Klik Stoor om weer te probeer.</value>
+  </data>
+  <data name="cloudSaveFileFailed" xml:space="preserve">
+    <value>Die verbinding kon nie op hierdie rekenaar geskryf word nie, dus is dit nie gestoor nie. Klik Stoor om weer te probeer.</value>
+  </data>
+  <data name="cloudAdded" xml:space="preserve">
+    <value>“{0}” bygevoeg.</value>
+  </data>
+  <data name="cloudSavedOne" xml:space="preserve">
+    <value>“{0}” gestoor.</value>
+  </data>
+  <data name="cloudNeedsSecret" xml:space="preserve">
+    <value>Voer die wagwoord weer in: dit is in Windows Credential Manager gehou, wat nie antwoord nie. Klik Wysig.</value>
+  </data>
+  <data name="phoneSecretsNoAnswer" xml:space="preserve">
+    <value>Die sleutels vir lees op die foon is nog in Windows Credential Manager, wat nie antwoord nie. Probeer later weer of nadat jy die rekenaar herbegin het. As dit so bly, klik Begin oor en voeg jou fone weer by.</value>
+  </data>
+  <data name="phoneStorageNeedsSecret" xml:space="preserve">
+    <value>Die wolkberging wat vir stuur gebruik word, het sy wagwoord weer nodig: klik Wysig in Instellings &gt; Wolkberging.</value>
+  </data>
+  <data name="phoneLoading" xml:space="preserve">
+    <value>Laai tans…</value>
+  </data>
+  <data name="sendAfterPhone" xml:space="preserve">
+    <value>Nog geen foon bygevoeg nie. Voeg een by, en hierdie dokument word daarheen gestuur.</value>
+  </data>
+  <data name="phoneStorageGone" xml:space="preserve">
+    <value>Die wolkberging waardeur gestuur is, {0}, is verwyder. Klik Verander… om ’n ander berging of die aflos te kies.</value>
+  </data>
+  <data name="phoneStorageRemoved" xml:space="preserve">
+    <value>’n verwyderde wolkberging</value>
+  </data>
+  <data name="limitTooLarge" xml:space="preserve">
+    <value>Hierdie dokument is {0} MB met sy prente; die aanstuurbediener neem tot {1} MB per dokument{2}. Gebruik minder of kleiner prente, of verdeel die dokument.</value>
+  </data>
+  <data name="limitTier" xml:space="preserve">
+    <value> ({0})</value>
+  </data>
+  <data name="limitPerDay" xml:space="preserve">
+    <value>Die aanstuurbediener neem tot {0} dokumente per dag: probeer môre weer.</value>
+  </data>
+  <data name="limitStorageFull" xml:space="preserve">
+    <value>Die aanstuurbediener se spasie vir jou fone is vol: {0} MB oor van {1} MB. Fone wat dokumente gelees het, maak spasie vry wanneer hulle dit bevestig; dokumente verval ná {2} dae.</value>
+  </data>
+  <data name="relayAllowance" xml:space="preserve">
+    <value>Aanstuurbediener: tot {0} MB per dokument, {1} dae gehou.</value>
+  </data>
+  <data name="relayAllowanceUntil" xml:space="preserve">
+    <value>Aanstuurbediener: tot {0} MB per dokument, {1} dae gehou, tot {2}.</value>
+  </data>
+  <data name="shrunk" xml:space="preserve">
+    <value>{0} prente is kleiner gemaak om binne die aanstuurbediener se perk te pas.</value>
+  </data>
+  <data name="phoneWord" xml:space="preserve">
+    <value>Foon</value>
+  </data>
+  <data name="phoneSeen" xml:space="preserve">
+    <value>{0}, laas gesien {1}</value>
+  </data>
+  <data name="phoneGoneNamed" xml:space="preserve">
+    <value>{0} het hierdie rekenaar verwyder (op die foon, of deur sy data uit te vee). Dit ontvang nie meer van hierdie rekenaar nie.</value>
+  </data>
+  <data name="phoneRemoved" xml:space="preserve">
+    <value>{0} is verwyder.</value>
+  </data>
+  <data name="sendChosen" xml:space="preserve">
+    <value>Stuur na gekose fone…</value>
+  </data>
+  <data name="pickTitle" xml:space="preserve">
+    <value>Stuur na fone</value>
+  </data>
+  <data name="pickIntro" xml:space="preserve">
+    <value>Stuur “{0}” na:</value>
+  </data>
+  <data name="pickSend" xml:space="preserve">
+    <value>Stuur</value>
+  </data>
+  <data name="pickRelayNo" xml:space="preserve">
+    <value>Hierdie aanstuurbediener kan nie na gekose fone stuur nie: die dokument gaan na almal.</value>
+  </data>
+  <data name="pickOwnOld" xml:space="preserve">
+    <value>Om net na gekose fone te stuur, werk eers Typeleaf Markdown op na 0.9.19 of later op: {0}. Tot dan gaan die dokument na alle fone.</value>
+  </data>
+  <data name="recipientsIgnored" xml:space="preserve">
+    <value>Die aanstuurbediener het nie die keuse van fone aanvaar nie, dus is niks gestuur nie (dit sou na elke foon gegaan het). “Stuur na foon” stuur na almal.</value>
+  </data>
+  <data name="recipientsGone" xml:space="preserve">
+    <value>{0} is nie meer in hierdie inkassie nie, dus is niks gestuur nie.</value>
+  </data>
+  <data name="sentOnlyTo" xml:space="preserve">
+    <value>Net na: {0}</value>
+  </data>
+  <data name="sentDropped" xml:space="preserve">
+    <value>Nie na {0} nie: nie meer in hierdie inkassie nie.</value>
+  </data>
+  <data name="qrCompact" xml:space="preserve">
+    <value>Kleiner kode (vereis Typeleaf Markdown 0.9.19 of later)</value>
+  </data>
+  <data name="uploadInterrupted" xml:space="preserve">
+    <value>Die oplaai is halfpad afgesny ('n stadige of onbestendige verbinding). Probeer weer.</value>
+  </data>
+  <data name="uploadInterruptedAt" xml:space="preserve">
+    <value>Die oplaai is afgesny na {0} van {1} ('n stadige of onbestendige verbinding). Probeer weer.</value>
+  </data>
+  <data name="batchTitle" xml:space="preserve">
+    <value>Stuur na foon</value>
+  </data>
+  <data name="batchSendSelected" xml:space="preserve">
+    <value>Stuur {0} dokumente na foon…</value>
+  </data>
+  <data name="batchChecking" xml:space="preserve">
+    <value>Kontroleer tans…</value>
+  </data>
+  <data name="batchRowSize" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="batchUnsaved" xml:space="preserve">
+    <value>gestuur soos dit nou in die redigeerder is (nog nie gestoor nie)</value>
+  </data>
+  <data name="batchJoin" xml:space="preserve">
+    <value>{0}; {1}</value>
+  </data>
+  <data name="batchSentence" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="batchResultLine" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="batchMissing" xml:space="preserve">
+    <value>Die lêer is nie meer daar nie.</value>
+  </data>
+  <data name="batchUnreadable" xml:space="preserve">
+    <value>Die lêer kan nie gelees word nie (dit word dalk deur 'n ander program gebruik).</value>
+  </data>
+  <data name="batchSourceTooLarge" xml:space="preserve">
+    <value>Die lêer is te groot om te stuur ({0} MB).</value>
+  </data>
+  <data name="batchNotRendered" xml:space="preserve">
+    <value>Die dokument kon nie weergegee word nie.</value>
+  </data>
+  <data name="batchOverDocument" xml:space="preserve">
+    <value>Te groot vir een dokument.</value>
+  </data>
+  <data name="batchOverPerDay" xml:space="preserve">
+    <value>Vandag se getal dokumente vir die aanstuurbediener is oorskry. Probeer môre weer.</value>
+  </data>
+  <data name="batchOverSpace" xml:space="preserve">
+    <value>Nie genoeg spasie oor op die aanstuurbediener nie.</value>
+  </data>
+  <data name="batchCanSend" xml:space="preserve">
+    <value>{0} van {1} kan gestuur word</value>
+  </data>
+  <data name="batchCountOverPerDay" xml:space="preserve">
+    <value>{0} oor vandag se limiet ({1} dokumente per dag)</value>
+  </data>
+  <data name="batchCountOverSpace" xml:space="preserve">
+    <value>{0} oor die spasie wat op die aanstuurbediener oor is</value>
+  </data>
+  <data name="batchCountOverDocument" xml:space="preserve">
+    <value>{0} oor die groottelimiet per dokument</value>
+  </data>
+  <data name="batchCountProblem" xml:space="preserve">
+    <value>{0} kan nie gelees of weergegee word nie</value>
+  </data>
+  <data name="batchUsageUnknown" xml:space="preserve">
+    <value>Kon nie by die aanstuurbediener uitvind hoeveel tot dusver gebruik is nie.</value>
+  </data>
+  <data name="batchTooMany" xml:space="preserve">
+    <value>{0} dokumente is ingesleep. Hoogstens {1} kan op 'n slag gestuur word: sleep hulle in kleiner groepe in. Niks is gestuur nie.</value>
+  </data>
+  <data name="batchNothing" xml:space="preserve">
+    <value>Niks om te stuur nie: geeneen hiervan is 'n Markdown- of tekslêer nie.</value>
+  </data>
+  <data name="batchOthers" xml:space="preserve">
+    <value>Ander lêers wat nie Markdown of teks is nie, is uitgelaat: {0}.</value>
+  </data>
+  <data name="batchTruncated" xml:space="preserve">
+    <value>Net die eerste {0} ingesleepte items is bekyk.</value>
+  </data>
+  <data name="batchSend" xml:space="preserve">
+    <value>Stuur {0}</value>
+  </data>
+  <data name="batchNoPhone" xml:space="preserve">
+    <value>Nog geen foon bygevoeg nie. Voeg eers een by in “Lees op foon…”.</value>
+  </data>
+  <data name="batchTo" xml:space="preserve">
+    <value>Aan: {0}</value>
+  </data>
+  <data name="batchToWhich" xml:space="preserve">
+    <value>Stuur na:</value>
+  </data>
+  <data name="batchProgress" xml:space="preserve">
+    <value>Stuur tans {0}/{1}</value>
+  </data>
+  <data name="batchWaiting" xml:space="preserve">
+    <value>Wag vir die aanstuurbediener…</value>
+  </data>
+  <data name="batchStopping" xml:space="preserve">
+    <value>Stop tans…</value>
+  </data>
+  <data name="batchCancel" xml:space="preserve">
+    <value>Hou op stuur</value>
+  </data>
+  <data name="batchCanceled" xml:space="preserve">
+    <value>nie gestuur nie (gestop)</value>
+  </data>
+  <data name="batchNotTried" xml:space="preserve">
+    <value>nie gestuur nie</value>
+  </data>
+  <data name="batchNotTriedOffline" xml:space="preserve">
+    <value>nie gestuur nie (kan nie koppel nie; kontroleer die netwerk en probeer weer)</value>
+  </data>
+  <data name="batchNotTriedBusy" xml:space="preserve">
+    <value>nie gestuur nie (die aanstuurbediener is besig; probeer later weer)</value>
+  </data>
+  <data name="batchDoneAll" xml:space="preserve">
+    <value>Dokumente na die foon gestuur: {0}. Trek op die foon af om hulle te kry.</value>
+  </data>
+  <data name="batchDoneSome" xml:space="preserve">
+    <value>{0} van {1} dokumente na die foon gestuur.</value>
+  </data>
+  <data name="batchRetry" xml:space="preserve">
+    <value>Stuur ongestuurdes weer ({0})</value>
+  </data>
+  <data name="batchCloseAsk" xml:space="preserve">
+    <value>Dokumente wat nog nie na die foon gestuur is nie ({0}):</value>
+  </data>
+  <data name="batchKeepSending" xml:space="preserve">
+    <value>Hou aan stuur</value>
+  </data>
+  <data name="batchStopAndClose" xml:space="preserve">
+    <value>Hou op stuur en maak toe</value>
   </data>
 </root>

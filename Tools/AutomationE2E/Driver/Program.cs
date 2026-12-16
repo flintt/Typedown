@@ -188,6 +188,26 @@ internal static partial class Program
             await Case("IU04 pictures saved and uploaded under the right names: a pasted screenshot goes up as image.png, a second different picture of the same name is copied as \"name (2)\" and the document says so, a new upload configuration starts enabled", IU04);
             await Case("IU05 pictures embedded in the document (base64): a pasted screenshot as a PNG or, chosen, a JPEG; an inserted picture file with its own bytes; its right-click menu saves it into the image folder and embeds it again", IU05);
             await Case("IU06 a picture kept in the document is not shown as its base64 in the visual editor: switched from source mode with the caret below it, and the caret moved up onto it", IU06);
+            await Case("IU07 image upload to S3 through a connection saved in Settings > Cloud storage (MinIO on the test machine): a pasted screenshot and an inserted file are in the bucket as image/png with their bytes, the links are the public URL and the key, the secret is not in the upload's configuration", IU07);
+            await Case("IU08 image upload to WebDAV through a saved connection (WsgiDAV on the test machine): refused and said without a public URL and with a wrong password; then the picture is in the folder (made, ${year} expanded) with its bytes and the link is the public URL, the folder and the name", IU08);
+            await Case("IU09 an older S3 upload configuration moved to a saved connection: endpoint, keys and addressing in a connection with the secret in the locker, the old fields kept, an incomplete one left, no second connection when moved again, the upload goes through it", IU09);
+            await Case("IU10 the upload settings' cloud storage picker: Add cloud storage… goes to Settings > Cloud storage and back with the connection added chosen; folder and public URL saved; S3 on a connection hides the endpoint and keys, its own fields bring them back", IU10);
+            await Case("PR34 Settings > Cloud storage, Test connection against a server that takes the connection and never answers TLS: Stop shown, the window answers meanwhile, \"no answer from host:port\" within the limit; Stop ends a second test at once", PR34);
+            await Case("PR35 with a connection whose folder is missing and one whose server never answers saved, the window answers within 2 s throughout: saving them, Create folder, the File menu, File > Export, the phone icon and Settings again and again; the UI watchdog logs no block", PR35);
+            await Case("PR36 the UI watchdog: the window thread kept busy 3.5 s is logged as blocked, naming the last line before it, and as answering again", PR36);
+            await Case("PR41 Settings > Cloud storage with the credential locker hanging, the real mouse: Test then Cancel says not saved and keeps nothing; Save closes the dialog, the page confirms and lists it, the files hold it (the password sealed), the log has Save's steps; a save slower than its limit says so and the dialog stays, then Save works", PR41);
+            await Case("PR42 the credential locker hanging: a connection whose password is only there is listed as needing it, Edit and Save keep it; Send to phone through it (Save and use, a stand-in phone by QR code, a document sent and received); a new relay inbox; the window answers throughout", PR42);
+            await Case("PR43 Send to phone with no phone added: the status bar's icon (real mouse) opens Phone reading's dialog within 2 s, saying the document goes once one is added, Add phone usable within 2 s more, nothing sent; with the credential locker hanging the dialog says why within 6.5 s and Start over then shows a QR code; the same from File > Export > Phone reading… (loading said first); healthy, Add phone usable within 2 s", PR43);
+            await Case("PR44 the 1.4.5.9 check's findings: with the state file gone and the keys kept, the status bar's icon sends to the inbox's phone (no \"no phone added yet\"); the dialog's list and \"Loading…\" never at once, and closing it logs no aborted reads; with the cloud storage it sent through removed, the dialog names the storage removed and Change… chooses another", PR44);
+            await Case("PR45 the relay's limits on the PC: the Phone reading dialog says the relay's allowance (per document, days kept); a document over the limit has its pictures packed smaller and is sent - the stand-in phone downloads and opens it, within the limit, its pictures as JPEGs, its text and formula as they were; one that cannot fit is not sent and the message says its size and the limit; with the interface in German, Chinese and Japanese the allowance's end and the phone's last look are written in that language's way (01.06.2030, 2030/6/1, 2030/06/01), not the Windows region's", PR45);
+            await Case("PR46 phones' names from their device records (staging relay): a phone without one shows as Phone XXXX, by its name once it uploads one (fetched when its SHA-256 changes, not again otherwise), one that joins with its record by its name at once; Remove says the name", PR46);
+            await Case("PR47 Send to chosen phones… (staging relay): two phones listed by name, one ticked off - the notice says to whom, the relay lists it to the chosen phone only; Send to phone after it reaches both and replaces the one-phone version", PR47);
+            await Case("PR48 a chosen phone removed behind this PC's back (staging relay, 409 unknown_recipients): the phones listed again, it dropped, the rest sent to and the notice says so; the only one chosen gone: nothing sent, the message names it", PR48);
+            await Case("PR49 own storage (WsgiDAV, stand-in phone): the smaller QR code TLP2:L: when switched on (remembered, enlarges) read by the stand-in, the JSON form when off; a phone whose record lacks \"to\": no choice and the dialog names it; once it says \"to\", sent to one phone: its marker has \"to\", only that phone takes it", PR49);
+            await Case("PR50 own storage (WsgiDAV, stand-in phone): a document acknowledged and nothing more sent - opening Phone reading (File > Export, real clicks) cleans up its content, marker and ack on the server", PR50);
+            await Case("PR51 own storage: a phone that finished pairing after Phone reading stopped watching - Send to phone from the status bar looks once, finds it and sends (no \"No phone added yet\"), the stand-in phone receives it", PR51);
+            await Case("PR54 a phone removed in Phone reading's dialog and paired again at once by the QR code the same dialog shows (staging relay and own storage WsgiDAV, the stand-in with the same device id): the dialog says it is added by its name, the notice too, it is listed within seconds; it stays (reopened; own storage: its record is not removed again) and a document sent reaches it", PR54);
+            await Case("PR55 Start over on the relay (staging): the inbox left behind has its phones removed - the old phone is answered 401 there, the new inbox is a fresh one on the same relay, the log says so", PR55);
             await Case("IN01 several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step", IN01);
             await Case("VI01 Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves", VI01);
             await Case("VI02 Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page", VI02);
@@ -195,6 +215,7 @@ internal static partial class Program
             await Case("TC02 a tab closed while its neighbour is not the tab used last: the outline is the shown tab's, with long documents", TC02);
             await Case("TC03 a long document's tab closed and another file opened right after: the file opened is the one shown", TC03);
             await Case("TM01 a tab's menu: Close Tabs to the Right on the second of four leaves the first two, the second shown; Close Others on the first leaves it alone, shown; a file's tab offers Copy as Path, Open File Location and Show in Side Bar", TM01);
+            await Case("TM02 a tab's Show in Side Bar with the tree scrolled to its top: the last of eighty files, then the last of sixty two folders down, each brought into view and selected in the tree, the folders down to it opened, the root where it was", TM02);
             await Case("XM01 the editor's context menu after a real right-click on a paragraph, a link (its address copied), a code block, a display formula and a table cell, in source mode and in reading mode, and on an Open Recent entry: the items each place has and the ones it must not", XM01);
             await Case("XM02 File > Open Recent, an entry's menu, Remove from list with a real right-click and click, twice in a row: each time the entry right-clicked is gone and the others stay; Delete takes out the entry highlighted with the mouse or the keys", XM02);
             await Case("XM03 Open Recent's entry menu has the menus' background in the app's light, dark and black themes, the system's, and dark with a custom theme", XM03);
@@ -220,6 +241,7 @@ internal static partial class Program
             await Case("FT02 a folder in the file tree is shown as a folder that expands after the root changed: up from a folder of files to a folder of folders, and back and forth", FT02);
             await Case("FT03 the same after a big folder was expanded and the root changed, a folder moved in, one renamed from a temporary name and one whose attributes changed", FT03);
             await Case("FT04 a file opened in Repo/docs (the tree following it there) and the root set at once two levels up: Repo expanded shows docs as a folder", FT04);
+            await Case("FT05 a file of the tree dragged onto a folder of the tree with the real mouse moves into it, and the drag opens nothing", FT05);
             await Case("FQ01 the side pane's folder search typed with real keys: file and folder names in the first group, contents below, each counted; five names and a show-all row; a file matching both listed once with its marker; big, hidden, dot-folder and node_modules entries left out; each group folds and opens; a folder result opens it in the tree with the root kept, a content result opens the file", FQ01);
             await Case("FQ02 a folder opened in the side pane and a document opened from beside it: the search finds names in the folder and the file next to the document, led by its folder's name", FQ02);
             await Case("FR01 the find bar's results list (\"Search in document\"): with the Outline in the side pane, Ctrl+F and a word typed with real keys, the bar says 1 of 6; \"Show all results\" lists the count and six entries, each its place and the line around its match; entry 3 clicked with the mouse selects exactly the third match in the editor and the bar says 3 of 6; closing the list shows the Outline again; with the side pane closed the list opens it and closing the list closes it again; closing the find bar closes the list too", FR01);
@@ -253,7 +275,7 @@ internal static partial class Program
             await Case("DG02 every diagram of the showcase document, written into a window just opened, is drawn once", DG02);
             await Case("PL01 Settings > Editor > Draw Mermaid diagrams with: Pele chosen draws a flowchart and an agentflow (which Mermaid cannot), Mermaid chosen again draws the flowchart with Mermaid", PL01);
             await Case("PL02 Settings > Editor > Draw Mermaid diagrams with, chosen in its list on the page: Pele and then Mermaid again, the app lives on and the setting follows", PL02);
-            await Case("SV01 every switch and list of the settings pages is inside a narrow window, in English, German, French, Japanese and Chinese", SV01);
+            await Case("SV01 every switch and list of the settings pages is inside a narrow window, in English, German, French, Japanese, Chinese (Simplified and Traditional), Russian, Polish and Turkish", SV01);
             await Case("SC01 every list of the settings pages, each of its choices made in it as a person makes it: the app lives on and the list shows the choice", SC01);
             await Case("SN01 moving about the settings never leaves them by itself: Help > Shortcuts, General in the pane, its Shortcuts row shows the shortcuts; Ctrl+, leaves them from any section", SN01);
             await Case("SL01 a click low on a settings section stays where it is: scrolled to the bottom of Editor and of General with the wheel, a setting's title and a switch clicked, the page does not scroll back up and the focus is not taken to the first setting", SL01);
@@ -290,6 +312,10 @@ internal static partial class Program
             await Case("KR01 a window closed lets go of its document's folder: renamed and deleted from outside after the close", KR01);
             await Case("PD01 File > Export > PDF in the app writes a PDF with the document's headings as its bookmarks and its picture in it", PD01);
             await Case("SA01 a save whose page does not hand over its text in time writes nothing: Ctrl+S says it failed, auto-save says why in the status bar, the file as it was; answered again, it saves", SA01);
+            await Case("AS01 a file with a crash backup opened while auto-save is on, the restore question left up past two turns of the save timer: the file on disk and its backup stay its own (the document shown before is not written into it), Delete shows the file, Restore the backup, which auto-save then writes into its own file", AS01);
+            await Case("TS01 ISO timestamps (2026-12-07T10:30:00Z, without a zone, with +08:00) pasted twice and typed after, copied, cut and pasted back with real keys, saved, and written alone by a client: the clipboard, the host's text, the file and the client's read hold them as written", TS01);
+            await Case("XP01 the page cannot name a file for the host to write: an export answer with a path, with no ticket, a made-up one or one answered already writes nothing and shows nothing; a print nobody asked for is refused; exports the host asks for are written", XP01);
+            await Case("XS01 script in a document's raw HTML (ruby, img, svg, details, iframe, a javascript: link) does not run when it is opened, read or switched through source mode, nor in pasted web content (a link whose text is its address, markup with handlers); the page's policy stops a handler put straight into it; ruby, kbd and sub still draw", XS01);
             await Case("SB03 the status bar shows whether the document is saved, and when auto-save holds a file back (one it could not read without loss) it says so and why", SB03);
             await Case("SB04 a selection shows its count of the whole in the status bar, and the whole count again once it is gone", SB04);
             await Case("SB05 the status bar shows the file's encoding and line ending: CRLF chosen there is what a save writes, and a GBK file is read again as GB18030 from its menu", SB05);
@@ -303,8 +329,13 @@ internal static partial class Program
             await Case("UN03 Hide Done Items on, a long document of struck notes: Ctrl+Z and Ctrl+Y with real keys move nothing on the screen when the note undone is there, and take the page to it in one step when it is not", UN03);
             await Case("PR28 Send to phone: a tab's menu offers it; the Phone reading dialog links the phone app's page (typeleaf.uk/phone, with its QR code) while no phone is added and not once one is; closed by its guide link no watcher is left; a send from another tab's menu or from the folder tree leaves the reader on their document", PR28);
             await Case("PR29 Send to phone asks before the relay is used (Not now: nothing opens, nothing watches; Turn on: the dialog), and Settings > Export > Send to phone off takes away its entries (the tab menu's, the status bar icon) until it is on again", PR29);
+            await Case("PR40 File > Export > Send to phone clicked while Windows' credential locker does not answer: the window keeps answering Windows throughout and the send ends in a message (1.4.5 hung until Windows closed it)", PR40);
+            await Case("PR30 Send to phone through own WebDAV (the test machine, a stand-in phone on the reference implementation): set up in the dialog (a wrong password told by Test connection, other credentials for the phones), the locked QR code read by the phone, listed by name; a document on the server, read and checked by the reference, acknowledged and deleted at the next send; a newer version replaces one unread; a phone by the 8-letter code added and removed", PR30);
+            await Case("PR31 Send to phone through own S3 (MinIO on the test machine, path style): a phone by the 8-letter code, a document read by the reference and deleted after its ack; Start over (asked twice) empties the prefix and the old phone is told", PR31);
+            await Case("PR33 Own storage asked gently (the test machine's WebDAV through a proxy that counts and can refuse): a phone looked for every 5 s while the QR code is up; told 503 with Retry-After the dialog says so, takes the code down, and nothing is asked again before that time, even when the QR code is asked for again", PR33);
+            await Case("PR32 The Phone reading dialog's states in screenshots, English and Chinese, at 1280x800 and 960x640: the relay (first use, QR code, pairing code, phones, removed) and own storage (storage dialog, test failed and ok, passphrase, QR code, pairing code, phones, start over asked)", PR32);
             await Case("UN02 undo steps by the kind of edit, within the pause: a long paragraph typed fast is several steps; after typing, one Ctrl+Z takes back alone Ctrl+B, a paste, a letter after Home, Backspaces, an automation write", UN02);
-            await Case("KB01 shortcuts given other keys: Last used tab and Zoom in answer theirs and Alt+0 nothing; indent's picker warns, takes F2 alone, the page indents on it; Restore default gives Tab back", KB01);
+            await Case("KB01 shortcuts given other keys: Last used tab and Zoom in answer theirs and Alt+0 nothing; indent's picker warns, takes F4 alone, the page indents on it; Restore default gives Tab back", KB01);
             await Case("ED01 in the visual editor Ctrl+Shift+Right selects by words and Ctrl+Shift+Down to the end of the paragraph, Ctrl+Left/Right move without selecting, Ctrl+F opens the find bar, and the wheel scrolls the page", ED01);
             await Case("ED02 Shift+Enter and Alt+Enter in a table cell put a line break in that cell", ED02);
             await Case("ED03 a real click at the end of the text shown of ~~<u>x</u>~~, **<u>x</u>** and <u>**x**</u>, a real Enter: the line stays whole (its closing tag and marks with it) and the new line is empty, a letter typed goes there; Ctrl+Z gives the one line back", ED03);
@@ -314,6 +345,10 @@ internal static partial class Program
             await Case("NF01 the notices: an export's card as it was (text, Open, Open file location, close), its line kept after the card is closed; the first edit's notice turned off makes a quiet line and no card; the status bar's bell has a dot while some are unread, lists them newest first with their buttons, reads them when opened, Clear all empties it", NF01);
             await Case("SK01 the scratchpad: off, its key does nothing; on, View > Scratchpad shows a window of its own over the others; typed text kept when hidden and shown again (its key in it and in the main window, Esc); Put in Scratchpad adds the selection at the end; its pin lets it go behind; the text, the pin and its place kept over a restart", SK01);
             await Case("SK02 the scratchpad pinned over another program: its x clicked there leaves that program in front (the app is not brought forward); reached from the app, its x gives the app the keyboard back", SK02);
+            await Case("SK03 Put in Scratchpad leaves the done items of a real selection out (ticked tasks, items and paragraphs struck whole, a done item's items with it), the scratchpad's real text checked; Ctrl+C keeps them; done items only: nothing put in; within one done item's text: put in", SK03);
+            await Case("MK01 marks (the user's 54): Ctrl+F2 marks three blocks, a ribbon beside each; F2 and Shift+F2 put the caret on the next and previous, round the document, in view; the file untouched; a paragraph typed above moves them; kept over closing and reopening; changed outside, found by their text and the deleted one dropped; source and reading mode jump; Edit > Marks > Clear takes them all", MK01);
+            await Case("MK03 Ctrl+F2 marks the caret's block in a long document with Hide Done Items on and an unclosed fence in a quotation in a list (the user, 2026-12-04): a clicked paragraph far down and a list item after the fence each get their own mark, the ribbon beside them; back from another tab, Ctrl+F2 toggles the caret's block", MK03);
+            await Case("MK02 the marks' keys are in Settings > Shortcuts; Next mark given Alt+Shift+F2 answers it and F2 then does nothing", MK02);
             await Case("HD01 View > Hide Done Items in the real menu: in reading mode items struck through whole and ticked tasks fold, each run one line a real click opens; an ordered list keeps its numbers; a paragraph with a few words struck stays; the text unchanged; off, nothing hidden", HD01);
             await Case("OL08 a drag in the outline with File > Open Folder's shortcut stored as no key: no picker opens, no key of no key is taken as a shortcut (the user's 32)", OL08);
             await Case("OL09 a heading chosen in the outline, then clicked in the document, then Ctrl+A (a real mouse and keys): the page stays where the outline put it at every frame; a section dropped where a heading in it would go past level 6: refused, a card names the heading, its level and the one it would be", OL09);
@@ -327,6 +362,22 @@ internal static partial class Program
             await Case("MN05 F11 in and out of full screen, minimized, then a file opened from Explorer: the window comes back working", MN05);
             await Case("DP01 the window is per-monitor DPI aware (not stretched, so not blurred, on a scaled screen)", DP01);
             await Case("DR01 files dragged from Explorer onto the editor: a Markdown file opens, a picture goes into the document", DR01);
+            await Case("DS01 one file dragged from Explorer: Open and Send to phone areas show during the drag; on the main area it opens, on the strip a card comes first, Send sends it without opening it", DS01);
+            await Case("DS02 three files (.md, .markdown, .txt) dragged to the strip and sent one by one while words typed in the document shown all arrive and the tab stays; the same file again is the next version", DS02);
+            await Case("DS03 what a drop comes to: other files left out and counted, a picture alone gets no strip, a folder gives its own documents, 25 documents are not taken, 500 files do not stall the card", DS03);
+            await Case("DS04 a file's row dragged from the side bar to the strip is sent and not moved; three rows chosen with Ctrl and one dragged offers all three", DS04);
+            await Case("DS05 several rows chosen with Ctrl and Shift, their menu's Send n documents to phone; with two phones one unticked on the card gets nothing, and the next card remembers", DS05);
+            await Case("DS06 no phone: the card says so and opens Phone reading, then comes back; Cancel sends nothing and uses no version; with Send to phone off there is no strip and no menu entry", DS06);
+            await Case("DS07 unsaved words of the document shown and of a background tab are what the phone gets; a document with diagrams, a formula and a picture rendered off screen is the same as sent from the editor", DS07);
+            await Case("DS08 the relay's allowance against the whole batch on the card: over the size per document, fitting with its picture made smaller, over today's uploads, over the space left, nothing left today", DS08);
+            await Case("DS09 own storage: three files dragged to the strip reach both stand-in phones, no allowance line; one phone chosen; the storage not reached part way, then tried again", DS09);
+            await Case("DS10 part way: cancelled from the status bar, the relay not reached, the day's uploads used up, a short wait asked for - each document's result said, the unsent tried again", DS10);
+            await Case("DS11 a file deleted and one locked between the card and the send fail alone; a 9 MB text file is not rendered; a second drop while the queue runs joins it", DS11);
+            await Case("DS12 closing while the queue runs: another window open asks nothing; the last window asks, Keep sending stays, Stop sending and close ends cleanly", DS12);
+            await Case("DS13 a drag from the side bar is steady: nothing over the side bar, the areas over the editing area only, gone back over the side bar, lit strip, Esc, out and back, a move in the tree - each change at the area's edge only", DS13);
+            await Case("DS14 files from Explorer: nothing over the side bar (a drop there opens, as before), the areas over the editing area; the side bar on the right and hidden; the words read in four themes", DS14);
+            await Case("DS15 a drag held still over the editing area keeps its areas (Open 6 s, the strip 4 s), then drops on the strip - from Explorer and from the side bar, the side bar at the left and the right", DS15);
+            await Case("DS16 the editor's web view made again after the window was up: a drag from Explorer held still over the editing area keeps its areas, the strip gives the card, Open opens", DS16);
             await Case("DM01 the window's top edge is drawn in the app's theme, and a dialog's smoke covers it too: the top row matches the row under it, light and dark", DM01);
             await Case("TH02 View > Theme > Reload themes finds a new theme file and a renamed one; the window draws in the custom theme's base whatever the built-in setting says", TH02);
             await Case("WP01 a web page pasted: headings with #, code fenced with its language and without line numbers, Google Docs bold and italic, late-loaded and relative pictures by their real addresses; with Insert web image copying, its pictures are copied beside the document and their addresses replaced", WP01);
@@ -346,6 +397,8 @@ internal static partial class Program
             await Case("XF01 a file changed outside: unchanged here, it is offered again and reloaded; with changes here, Keep keeps them; without asking, reloaded at once; with changes here and the asking off, still asked (the asking's old meaning), and with \"reload even with unsaved changes\" on, reloaded at once and kept as a copy, one undo back; a tab in the background asks when shown; deleted, the document turns unsaved", XF01);
             await Case("XF03 a file put back to what this window wrote before its last save (a sync folder): asked even with the asking off, the default keeps the reader's text and writes it again, the older version taken is undone by Ctrl+Z", XF03);
             await Case("XF02 a file changed outside while changed here: neither version is lost - a real Enter keeps the reader's (nothing typed into the document), the disk's kept as a copy; Reload keeps the reader's as a copy and one undo away; a change inside the second after a save is offered once it is over; one not seen at all is not written over by the API's save (changed_on_disk; the reader asked even with reloading off) or by hand (asked, Cancel the default); auto-save writes nothing while asked", XF02);
+            await Case("DESK01 a file on the desktop saved with Ctrl+S and the app closed: its icon is where it was (Auto arrange off), after the desktop is read again too, and nothing else is left in the folder", DESK01);
+            await Case("DESK02 a save cut off between the replace's two renames (no file under the name, the content before it aside as \"~RF\", the new content in the save's hidden temp): opened from Open Recent, the new content is shown and back on disk under its name, a notice says so, nothing else is left", DESK02);
             await Case("SS01 the settings in a narrow window: the items end left of the scroll bar, not under it", SS01);
             await Case("LS01 the interface language changed in the settings' General section, which was reached from Help > About: the settings are built again on General, not on About", LS01);
             await Case("KU01 Keep unsaved changes when closing: every window closes without asking, the app exits, and started again it has the titled and the untitled document back as they were, unsaved, without a recovery question", KU01);
@@ -354,7 +407,7 @@ internal static partial class Program
             await Case("PS03 the side pane's keys: in the document Ctrl+Shift+B opens it at its files, Ctrl+Shift+O goes to its outline, again closes it, a block folded away opened out by its key", PS03);
             await Case("XM04 the outline's and a link's menus by real right-clicks: Copy link to heading copies a Markdown link to the Beta heading, Collapse all and Expand all fold and open the outline, Edit link chooses the address and typing replaces it", XM04);
             await Case("XM09 context menus by real right-clicks where XM01 and TM01 do not reach: a heading, a list item, a picture, a plain text file, a folder in the tree, a recent folder on the home page, and the menu key and Shift+F10 in a paragraph", XM09);
-            await Case("XM07 the editor's context menu in German, French, Russian and Portuguese against English: its width, its longest entry and a screenshot each; no wider than half the screen", XM07);
+            await Case("XM07 the editor's context menu in German, French, Russian, Portuguese, Polish, Turkish, Finnish, Greek and Hungarian against English: its width, its longest entry and a screenshot each; no wider than half the screen", XM07);
             await Case("XM06 a greyed menu item says why: a tab of a document not saved yet, Add to favourites with the list full (how many it holds), Reopen with encoding with changes not saved", XM06);
             await Case("XM05 the context menu's format buttons show the format right-clicked: Bold pressed in bold text, Italic in italic, none in plain text; Bold pressed there takes the bold off and shows off after", XM05);
             await Case("XM10 a word with several formats (***x***, <u>**x**</u>, ~~**x**~~) right-clicked: the menu shows each pressed; the inner one pressed comes off and leaves the others, and the one left comes off by the next menu or its shortcut", XM10);
@@ -362,6 +415,7 @@ internal static partial class Program
             await Case("XM12 a format pressed with the caret alone in plain text waits for the text typed, as in Word: Ctrl+B twice leaves the text as it was, the Shift+F10 menu showing Bold pressed in between; Bold from a real right-click's menu then a click on another line leaves no empty marks; Italic from the Shift+F10 menu twice the same; Ctrl+B then \"abc\" is **abc**, Ctrl+B and Ctrl+I both, Ctrl+B twice plain; one Ctrl+Z takes the letters out with their marks", XM12);
             await Case("DC01 File > Check Document lists a picture and a linked file not there, a link to a heading the document lacks and a formula that cannot be drawn, nothing for what is fine; a row clicked finds its place; mended, nothing listed", DC01);
             await Case("QO01 File > Quick Open by Ctrl+P in the editor: letters of a name in order find files in the side pane folder's subfolders (not a hidden folder's), Down then Enter opens the second, Esc opens nothing", QO01);
+            await Case("QO02 Quick Open with favourite files: \"plan\" lists a favourite deeper down ahead of plan.md itself; nothing typed lists the favourites ahead of the file opened lately; Enter opens the favourite", QO02);
             await Case("PS02 with View > Show files and outline together on, the side pane shows the files above and the outline below: the bar between them dragged moves the line, a title clicked folds its block and opens it, both kept with the pane closed and opened; a plain text without headings folds the outline by itself", PS02);
             // An edition's own cases (Edition.<name>.cs beside this file, in the edition's repository); none here.
             var editionCases = new List<(string Name, Func<List<string>, Task> Run)>();
@@ -479,7 +533,7 @@ internal static partial class Program
             // Pictures in several languages take their time; RD02 opens six windows in two themes and measures each menu
             // (about 110 s on its own, so a busy machine took it past two minutes); any other case that runs past two minutes
             // is stuck.
-            var limit = name.StartsWith("SHOT") ? 900 : name.StartsWith("RD02") ? 300 : name.StartsWith("HJ01") ? 600 : name.StartsWith("HJ02") ? 360 : name.StartsWith("JT02") ? 1800 : name.StartsWith("JT03") ? 1200 : name.StartsWith("JT04") ? 900 : name.StartsWith("LT01") ? 300 : name.StartsWith("SV01") || name.StartsWith("SC01") ? 600 : name.StartsWith("SR03") ? 300 : name.StartsWith("MM01") ? 600 : 120;
+            var limit = name.StartsWith("SHOT") || name.StartsWith("PR32") ? 900 : name.StartsWith("RD02") ? 300 : name.StartsWith("HJ01") ? 600 : name.StartsWith("HJ02") ? 360 : name.StartsWith("JT02") ? 1800 : name.StartsWith("JT03") ? 1200 : name.StartsWith("JT04") ? 900 : name.StartsWith("LT01") ? 300 : name.StartsWith("SV01") || name.StartsWith("SC01") ? 600 : name.StartsWith("SR03") ? 300 : name.StartsWith("MM01") ? 600 : name.StartsWith("DS15") ? 600 : name.StartsWith("DS") ? 480 : 120;
             if (await Task.WhenAny(run, Task.Delay(TimeSpan.FromSeconds(limit))) != run) throw new CaseFailed($"the case did not finish within {limit} s");
             await run;
             QueuedWorkThatThrew(notes);
@@ -3242,7 +3296,9 @@ internal static partial class Program
     /// <summary>Why the last InvokeMenuBarItem did not invoke its item ("disabled", "not found"), or null when it did.</summary>
     private static string? lastMenuBarItemSkipped;
 
-    private static async Task InvokeMenuBarItem(IntPtr window, string automationId, bool escapeAfter = true)
+    /// <param name="submenu">The automation id of the submenu holding the item (Edit > Marks): opened first, its items exist
+    /// only once it is.</param>
+    private static async Task InvokeMenuBarItem(IntPtr window, string automationId, bool escapeAfter = true, string? submenu = null)
     {
         var invoked = false;
         lastMenuBarItemSkipped = null;
@@ -3260,6 +3316,15 @@ internal static partial class Program
                 if (!top.TryGetCurrentPattern(System.Windows.Automation.ExpandCollapsePattern.Pattern, out var topPattern)) continue;
                 ((System.Windows.Automation.ExpandCollapsePattern)topPattern).Expand();
                 await Task.Delay(400);
+                if (submenu != null)
+                {
+                    var sub = Deep.First(root, new System.Windows.Automation.PropertyCondition(System.Windows.Automation.AutomationElement.AutomationIdProperty, submenu));
+                    if (sub != null && sub.TryGetCurrentPattern(System.Windows.Automation.ExpandCollapsePattern.Pattern, out var subPattern))
+                    {
+                        ((System.Windows.Automation.ExpandCollapsePattern)subPattern).Expand();
+                        await Task.Delay(400);
+                    }
+                }
                 var item = Deep.First(root, new System.Windows.Automation.PropertyCondition(System.Windows.Automation.AutomationElement.AutomationIdProperty, automationId));
                 if (item == null)
                 {
@@ -3271,7 +3336,13 @@ internal static partial class Program
                 {
                     // A toggle item (the Paragraph menu's Table, Quote) has no Invoke pattern: clicked, as a person does.
                     if (item.TryGetCurrentPattern(System.Windows.Automation.InvokePattern.Pattern, out var invoke)) ((System.Windows.Automation.InvokePattern)invoke).Invoke();
-                    else await ClickInPopup(window, item);
+                    else
+                    {
+                        await ClickInPopup(window, item);
+                        // The menu still open a moment after: the click did not reach the entry (said in lastPopupClick).
+                        await Task.Delay(300);
+                        try { if (!item.Current.IsOffscreen) lastPopupClick += $" - the menu still open after the click, the entry at {item.Current.BoundingRectangle}"; } catch { }
+                    }
                     invoked = true;
                 }
                 else lastMenuBarItemSkipped = "disabled";
@@ -3598,7 +3669,9 @@ internal static partial class Program
         var wrong = await c.Call("test.images.configure", new { windowId, method = "s3", config = new { endpoint, bucket, accessKey, secretKey = secretKey + "x", pathStyle = true } });
         var refused = await c.Call("test.images.uploadAll", new { windowId });
         notes.Add("wrong secret: " + refused.ToString(Formatting.None));
-        Check((int)refused["Uploaded"]! == 0 && ((string?)refused["Failures"]![0]!["Reason"] ?? "").Contains("SignatureDoesNotMatch"), "a wrong secret is refused by the server and reported");
+        // Said in plain words, the storage named; the service's code only in the log (2026-12-04).
+        var reason = (string?)refused["Failures"]![0]!["Reason"] ?? "";
+        Check((int)refused["Uploaded"]! == 0 && reason.Contains("127.0.0.1") && !reason.Contains("SignatureDoesNotMatch") && !reason.Contains("403"), "a wrong secret is refused by the server and reported in plain words: " + reason);
         Check((string)(await Get(c, id))["text"]! == "# IU02\n\n![c](iu02-c.png)\n", "nothing changed in the document");
 
         var configured = await c.Call("test.images.configure", new { windowId, method = "s3", config = new { endpoint, bucket, accessKey, secretKey, pathStyle = true, prefix = "img/${year}" } });

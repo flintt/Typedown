@@ -218,7 +218,7 @@
     <comment>文件保存对话框/保存失败</comment>
   </data>
   <data name="SetShortcutKeyTitle" xml:space="preserve">
-    <value>Mengesetkan kekunci pintasan</value>
+    <value>Set kekunci pintasan</value>
     <comment>设置快捷键</comment>
   </data>
   <data name="ShortcutKeyIsOccupied" xml:space="preserve">
@@ -275,7 +275,7 @@
     <value>Guna pautan sebelumnya</value>
   </data>
   <data name="Keep" xml:space="preserve">
-    <value>Simpan</value>
+    <value>Kekalkan</value>
   </data>
   <data name="Reload" xml:space="preserve">
     <value>Muat semula</value>
@@ -422,5 +422,8 @@
   </data>
   <data name="FileNotice.ClosedUnsaved" xml:space="preserve">
     <value>Ditutup tanpa menyimpan; perubahan yang belum disimpan dibuang.</value>
+  </data>
+  <data name="FileNotice.SaveRecovered" xml:space="preserve">
+    <value>{0} dipulihkan daripada simpanan yang tidak selesai.</value>
   </data>
 </root>

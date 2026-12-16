@@ -148,7 +148,7 @@
     <comment>代码</comment>
   </data>
   <data name="CodeFences" xml:space="preserve">
-    <value>Cercas de código</value>
+    <value>Bloco de código</value>
     <comment>代码围栏</comment>
   </data>
   <data name="Columns" xml:space="preserve">
@@ -340,7 +340,7 @@
     <comment>脚注</comment>
   </data>
   <data name="FootnoteNotFound" xml:space="preserve">
-    <value>Marcador de nota de rodapé não encontrado [^{identificador}]:</value>
+    <value>Marcador de nota de rodapé não encontrado [^{identifier}]:</value>
     <comment>未找到脚注标记 [^{identifier}]:</comment>
   </data>
   <data name="Format" xml:space="preserve">
@@ -424,7 +424,7 @@
     <comment>段落/提升标题级别</comment>
   </data>
   <data name="Inline" xml:space="preserve">
-    <value>Inline</value>
+    <value>Em linha</value>
     <comment>内联</comment>
   </data>
   <data name="InlineCode" xml:space="preserve">
@@ -516,7 +516,7 @@
     <comment>数学</comment>
   </data>
   <data name="MathBlock" xml:space="preserve">
-    <value>Bloco de matemática</value>
+    <value>Bloco de fórmula</value>
     <comment>公式块</comment>
   </data>
   <data name="Maximize" xml:space="preserve">
@@ -760,11 +760,11 @@
     <comment>设置</comment>
   </data>
   <data name="ShortcutKey" xml:space="preserve">
-    <value>Teclas de atalho</value>
+    <value>Atalhos</value>
     <comment>快捷键</comment>
   </data>
   <data name="SidePane" xml:space="preserve">
-    <value>Painel lateral</value>
+    <value>Barra lateral</value>
     <comment>侧栏</comment>
   </data>
   <data name="SourceCodeMode" xml:space="preserve">
@@ -1262,7 +1262,7 @@
     <value>Não mostrar novamente para este documento</value>
   </data>
   <data name="Tab.CloseOthers" xml:space="preserve">
-    <value>Fechar as outras</value>
+    <value>Fechar os outros</value>
     <comment>标签页右键菜单：关闭这个以外的所有标签页</comment>
   </data>
   <data name="Tab.CloseToTheRight" xml:space="preserve">
@@ -1427,5 +1427,25 @@
   </data>
   <data name="LinkRunsProgram.Content" xml:space="preserve">
     <value>É um programa ou script e será executado.</value>
+  </data>
+  <data name="Marks" xml:space="preserve">
+    <value>Marcas</value>
+    <comment>编辑/标记（子菜单；文档里的书签式标记，存在应用数据里，不写进文件）</comment>
+  </data>
+  <data name="ToggleMark" xml:space="preserve">
+    <value>Ativar/desativar marca</value>
+    <comment>编辑/标记/添加或取消光标所在块的标记</comment>
+  </data>
+  <data name="NextMark" xml:space="preserve">
+    <value>Próxima marca</value>
+    <comment>编辑/标记/跳到下一个标记（到末尾回到第一个）</comment>
+  </data>
+  <data name="PreviousMark" xml:space="preserve">
+    <value>Marca anterior</value>
+    <comment>编辑/标记/跳到上一个标记</comment>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>Limpar as marcas deste documento</value>
+    <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
 </root>

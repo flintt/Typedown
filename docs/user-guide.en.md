@@ -129,6 +129,7 @@ In visual editing, typing Markdown syntax turns into formatting right away: `## 
 | Table: add a row below / line break in a cell / leave the table | Enter / Shift+Enter or Alt+Enter / Ctrl+Enter |
 | Find / replace / find next | Ctrl+F / Ctrl+H / F3 |
 | Replace current match / replace all | Ctrl+Shift+1 / Ctrl+Alt+Enter |
+| Toggle mark / next mark / previous mark | Ctrl+F2 / F2 / Shift+F2 |
 | Paste as plain text | Ctrl+Shift+V |
 | Zoom in / zoom out / reset zoom | Ctrl+Shift+= / Ctrl+Shift+- / Ctrl+Shift+0 (Ctrl+wheel zooms too) |
 | Last used tab / tab 1–9 | Alt+0 / Alt+1 … Alt+9 |
@@ -139,6 +140,12 @@ You can change every shortcut under **Settings → General → Shortcuts**. For 
 The last group on the shortcuts page is **Editing Keys (Not Recommended to Change)**: indent / next table cell (Tab), outdent / previous table cell (Shift+Tab), line break within a paragraph (Shift+Enter), line break in a table cell (Alt+Enter), go to the document start / end (Ctrl+Home / Ctrl+End), close the find bar, a dialog or a panel (Esc), preview the selected image (Space), open a link (Ctrl+click while editing; you choose only the modifier keys held while clicking, and in reading mode a plain click opens it), and leave a table (Ctrl+Enter; the same key as **Insert paragraph after** by default, and changing one leaves the other as it was). You can change these too, even to a single key without modifiers; the picker then warns "This key is commonly used while editing. Changing it may conflict with your habits or with other programs." and still lets you confirm; **Restore Default** in the picker puts the key back (every shortcut has it). Once undo, redo, select all and the like are given other keys, the old Ctrl+Z, Ctrl+Y and Ctrl+A do nothing.
 
 **Search in document**: the find bar shows which match you are on and how many there are. Its "Show all results" button opens the side bar's Search in document page: the number of matches and the text around each one (up to 500; with more, it asks you to keep typing). Click one, or pick it with the arrow keys and press Enter, to go there with the match selected. The page's close button takes the side bar back to the page it was on (or closes it again if it was closed); closing the find bar closes the page too.
+
+**Marks**: places you go back to in a long document can be marked, and keys take you from one to the next. With the caret in a paragraph (a heading, a list item or a code block too), press **Ctrl+F2**: a small bookmark ribbon appears in the margin beside the block; press it again to take the mark off. **F2** goes to the next mark and **Shift+F2** to the previous one, round from the last to the first; the caret goes to that block and the page scrolls there. The commands are in **Edit → Marks**, with **Clear Marks in This Document**. In source mode the marks show on the line numbers, and in reading mode F2 and Shift+F2 jump too.
+
+- Marks are not written into the file: the Markdown does not change at all. They are kept in the app's data on this computer by the file's path, so they are still there when you open the document again. Renaming or moving it in the side bar, or **Save As**, takes them along.
+- While you edit, a mark stays with its block (paragraphs added or removed above it, its own text changed). If the file was changed elsewhere, its marks are found again by their text when it is opened, and a mark whose text is no longer there is dropped.
+- A new document that was never saved can have marks too, kept when you save it; but switching to another tab and back before saving loses them.
 
 The **Paragraph** menu also lets you insert charts (Flow Chart, Sequence Diagram, Mermaid, PlantUML Diagram, Vega Chart), footnotes, a horizontal line, YAML front matter and more.
 
@@ -257,11 +264,19 @@ From then on:
 - **File → Upload local images** uploads every local picture in the current document at once
 - Right-click a picture → Image → Upload Image uploads just that one
 
-Two upload methods are available today: **S3 / R2 / OSS / COS** (S3-compatible object storage) and **PowerShell** (your own script, which can talk to any image host).
+Three upload methods are available today: **S3 / R2 / OSS / COS** (S3-compatible object storage), **WebDAV** (a NAS, Nextcloud and so on) and **PowerShell** (your own script, which can talk to any image host). S3 and WebDAV can use an account saved in **Settings → Cloud storage**: the same account serves picture upload and Send to phone, and its password or keys are kept encrypted on this PC, readable only by your Windows account.
 
 ### 5.2 S3 / R2 / OSS / COS
 
 For object storage with an S3 API: Cloudflare R2, Amazon S3, Alibaba Cloud OSS, Tencent Cloud COS, MinIO and so on.
+
+**Cloud storage** at the top of the configuration page chooses the account this upload uses:
+
+- An S3 connection saved in **Settings → Cloud storage**: the Endpoint, Region, access keys and path-style setting are the connection's; the page asks only for **Bucket**, **Folder in bucket** and **Public URL**
+- "This upload's own settings (below)": fill in every field below, as before
+- **Add cloud storage…** opens **Settings → Cloud storage**; once you have added one, click **Back to image upload** at the top of that page and the connection you added is chosen
+
+The first time a version with Cloud storage starts, each S3 upload configuration that is filled in completely becomes a saved connection (named as the configuration, its secret key kept on this PC, encrypted for your Windows account) and uses it from then on; its own fields are kept, so going back to an older version still uploads. When the same account is already saved, that one is used rather than a second one. A configuration whose Endpoint is a plain `http://` address on the internet (not https, not the local network) is not converted and keeps its own fields.
 
 | Field | Description |
 |---|---|
@@ -309,7 +324,23 @@ After you insert `截图.png`, the document contains:
 
 > The bucket must allow public read access, or other people will not see the pictures in your document. For the exact Endpoint and Region format, follow your provider's S3-compatibility documentation.
 
-### 5.3 PowerShell script
+### 5.3 WebDAV
+
+Puts pictures onto a WebDAV connection saved in **Settings → Cloud storage** (a Synology or other NAS, Nextcloud, Jianguoyun and so on).
+
+| Field | Description |
+|---|---|
+| Cloud storage | A saved WebDAV connection; with none yet, click **Add cloud storage…**, add one, then click **Back to image upload** |
+| Folder for images | The folder under the connection's address, for example `images/${year}/${month}`; same variables as in 4.2; missing folders are created |
+| Public URL | **Required.** An address where these files can be read without signing in, for example `https://img.example.com/` |
+
+**Why the public URL is required**: WebDAV asks for a user name and password to read a file, but the editor, your other devices and your readers open pictures without your WebDAV password, so a picture linked to the WebDAV address would not show (and Typedown never writes the password into the document). Enter an address that serves the same files without signing in, such as a Web Station site on the NAS pointing at the same folder, or a reverse proxy that allows anonymous reading (each file must open at address + folder + file name; a share link with a token, as Nextcloud makes, will not do). The link in the document is **public URL + folder for images + file name**; the public URL stands for the connection's address itself (not the folder for images).
+
+**Example**: connection address `https://nas.example.com:5006/photo/`, folder for images `blog/${year}`, public URL `https://img.example.com/` (a website whose root is the NAS's photo shared folder). After you insert `截图.png`, the file is at `https://nas.example.com:5006/photo/blog/2026/截图-3fa2c91b.png` and the document has `![截图](https://img.example.com/blog/2026/截图-3fa2c91b.png)`.
+
+Files are named as on S3 (original name, an 8-character hash, the extension). When the server answers 503 or 429 (too many requests, such as Jianguoyun's limit on free accounts), the message says so and how long to wait, and no request goes to it until then.
+
+### 5.4 PowerShell script
 
 The script defines an `Upload-Image` function. Typedown calls it for each picture it uploads, passing the picture's full path; **the last line the function outputs** is the picture's address.
 
@@ -388,7 +419,7 @@ function Upload-Image($FilePath)
 }
 ```
 
-### 5.4 File → Upload local images
+### 5.5 File → Upload local images
 
 Uploads every **local picture** in the current document and replaces its address in the document with the web address:
 
@@ -425,9 +456,10 @@ Switch themes under **View → Theme**: Light, Dark, Black (OLED), plus several 
 
 Read the document you are editing on your phone: on the PC choose **File → Export → Send to phone** (or the phone icon in the status bar), and the Typeleaf Markdown app on the phone receives it. Formulas and diagrams are typeset on the PC before they go, so the phone shows them offline.
 
+- **Several at once**: drag documents from File Explorer or the side bar onto the editing area and drop them on the **Send to phone** strip at its bottom, or pick several in the side bar and right-click **Send n documents to phone…**. A card asks first; then they are sent one by one in the background.
 - **Adding a phone**: **File → Export → Phone reading…** shows a QR code; scan it with the phone app. If the phone cannot scan it, choose **Cannot scan? Use a pairing code** and type the 8 letters on the phone. The QR code hides after about a minute and works once, for 10 minutes.
 - **Encryption**: documents are encrypted on the PC and pass through the Typeleaf relay, which deletes the ciphertext once every paired phone confirms receipt. On the free allowance, an uncollected document is kept for up to 3 days.
-- **Before the first send**: the relay is run by Typeleaf (a version of this app published in the Microsoft Store) and is free within its limits, but neither its availability nor its reliability is guaranteed. The first time, the app says so and connects only once you choose **Turn on**.
+- **Before the first send**: the relay is run by Typeleaf (a version of this app published in the Microsoft Store) and is free within its limits, but neither its availability nor its reliability is guaranteed. The first time, the app says so and connects only once you choose **Turn on**. You can also send through your own WebDAV or S3 storage instead (no relay limits): in **Phone reading…**, under "Where documents go", click **Change…**.
 - **Several versions on one PC** (Typedown and Typeleaf, or the installer's and the Store's): each has its own inbox and pairings, apart from the others; the same phone can add each, and lists them as different PCs.
 - **Turning it off**: **Settings → Export → Send to phone** off hides every entry (the menus, the tab and file menus, the status bar icon); nothing is sent to the relay then.
 - **Removing a phone**: choose **Remove** beside it in **Phone reading…**. The key then changes: a removed phone cannot read anything sent afterwards.
@@ -447,7 +479,9 @@ Installing the phone app, how sending and receiving work, limits and troubleshoo
 
 - First try **Test upload** on the configuration page and read the error message
 - Make sure the configuration's "Enable" switch is on and that it is selected under **Settings → Image → Upload with**
-- S3: check the Endpoint, Region, key permissions and the bucket's public read setting
+- S3: check the Endpoint, Region, key permissions and the bucket's public read setting; with a saved connection, use **Edit → Test connection** in **Settings → Cloud storage**
+- WebDAV: when it says the folder was not found, check that the connection's address ends with the shared folder's name and `/` (for example `https://nas:5006/share/`); when the server is refusing requests for now, try again after the time it gives
+- When it says the cloud storage this upload uses is no longer saved: the connection was removed in **Settings → Cloud storage**; choose another in the upload configuration
 - PowerShell: make sure the script's last output is the address; you can run `Upload-Image 'C:\某张图片.png'` by hand in a PowerShell window first and look at the output
 
 **Long documents open slowly or look wrong**
