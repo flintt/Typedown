@@ -2,7 +2,11 @@
 // 好像左键松开了，其实并没有"): pressed in the first paragraph and moved slowly down over paragraphs, a list, a table and a
 // code block, with pauses held still on the way, the selection follows the pointer at every step - its far end is in
 // the block under the pointer, it only grows, and it is never let go (the anchor stays where the press was). In the
-// visual editor (also with the caret's block and a selection change re-rendering things on the way) and in source mode.
+// visual editor (also with the caret's block and a selection change re-rendering things on the way) and in source mode;
+// a long drag held at the window's bottom edge (the page scrolls) and back up; and review mode with revisions in every
+// paragraph and in a table's cells - there the selection collapsed to the press whenever its end went into the table
+// (review mode read the caret at each selection change through Muya's getCursorRange, which "fixed" a selection whose
+// end was between two cells by putting it back on the page).
 //
 //   node drag-select-check.js
 const { openEditor } = require('./harness');
@@ -78,6 +82,65 @@ const { openEditor } = require('./harness');
             check(anchored, `${name}: the selection kept its start in P1 all the way`, seen);
             check(followed, `${name}: its far end in the block under the pointer at every step`, seen);
             check(grew, `${name}: it only grew while dragging down`, seen.map(s => s.length));
+        }
+        // A long drag: down past the window's bottom edge and held there (the page scrolls under it), then back up into the
+        // text: the selection still starts where the press was and ends under the pointer.
+        for (const source of [false, true]) {
+            await mode(source, false);
+            const long = ['# Long drag', ''];
+            for (let i = 1; i <= 160; i++) long.push(`Long paragraph Q${i}: with **bold** and *italic* words, a \`code\` span and more text to wrap the line once or twice in the window.`, '');
+            await load(long.join('\n') + '\n', '/tmp/long.md');
+            await pause(800);
+            await page.evaluate(() => { scrollTo(0, 0); const s = document.querySelector('.CodeMirror-scroll'); if (s) s.scrollTop = 0; });
+            await pause(300);
+            const start = await boxOf('Q2:');
+            await page.mouse.move(start.x, start.y);
+            await page.mouse.down();
+            const vh = await page.evaluate(() => innerHeight);
+            const seen = [];
+            for (let k = 1; k <= 10; k++) { await page.mouse.move(start.x + 100, start.y + (vh - 5 - start.y) * k / 10); await pause(30); }
+            for (let k = 0; k < 30; k++) { await page.mouse.move(start.x + 100 + (k % 2), vh - 5); await pause(100); if (k % 10 === 9) seen.push(await (source ? cmState(start.x + 100, vh - 5) : state(start.x + 100, vh - 5))); }
+            for (let k = 1; k <= 10; k++) { await page.mouse.move(start.x + 100, vh - 5 - (vh / 2) * k / 10); await pause(30); }
+            await pause(300);
+            seen.push(await (source ? cmState(start.x + 100, vh / 2) : state(start.x + 100, vh / 2 - 5)));
+            await page.mouse.up();
+            const name = source ? 'source mode' : 'visual editor';
+            const lastOne = seen[seen.length - 1];
+            check(seen.every(s => source ? s.anchor === 4 : (s.anchor || '').includes('Q2:')), `${name}, a long drag: the start kept`, seen);
+            check(seen.slice(0, 3).every((s, i) => !i || (source ? s.length >= seen[i - 1].length : s.length > seen[i - 1].length)), `${name}, a long drag: held at the bottom edge, it grew as the page scrolled`, seen.map(s => s.length));
+            check(source ? lastOne.head === lastOne.under : lastOne.focus === lastOne.under, `${name}, a long drag: back up in the text, its end under the pointer`, lastOne);
+        }
+        // Review mode on, revisions in every paragraph: held still over one (its buttons come after half a second) and moved
+        // on, the selection still follows.
+        {
+            await mode(false, false);
+            const base = md.replace(/with \*\*bold\*\*/g, 'with **strong**').replace(/words to fill/g, 'text to fill').replace(/cell T/g, 'row T');
+            await page.evaluate(({ text, baseline }) => { delete window.__last.FileLoaded; window.__deliver('LoadFile', { text, loadId: 99, basePath: '/tmp', path: 'C:\\r.md', review: { on: true, baseline, revisions: [] } }); }, { text: md, baseline: base });
+            await page.waitForFunction(() => window.__last.FileLoaded?.loadId === 99, { timeout: 60000 });
+            await pause(900);
+            const marked = await page.evaluate(() => document.querySelectorAll('#ag-editor-id [data-rid]').length);
+            check(marked > 3, 'review mode: revisions drawn', marked);
+            const through = ['P2:', 'P4:', 'P6:', 'item L1', 'cell T1', 'cell T3', 'C2', 'P8:', 'P10:'];
+            const start = await boxOf('P1:');
+            await page.mouse.move(start.x, start.y);
+            await page.mouse.down();
+            const seen = [];
+            let last = start;
+            for (const to of through) {
+                // Over the revised word itself where there is one.
+                const b = await page.evaluate(t => { const p = [...document.querySelectorAll('#ag-editor-id p, #ag-editor-id td, #ag-editor-id li, #ag-editor-id pre')].find(e => e.textContent.includes(t)); const r = (p.querySelector('[data-rid]') || p).getBoundingClientRect(); return { x: r.left + Math.min(r.width / 2, 40), y: r.top + r.height / 2 }; }, to);
+                for (let k = 1; k <= 8; k++) { await page.mouse.move(last.x + (b.x - last.x) * k / 8, last.y + (b.y - last.y) * k / 8); await pause(30); }
+                last = b;
+                for (let k = 0; k < 9; k++) { await page.mouse.move(b.x + (k % 2), b.y); await pause(100); }
+                const s = await state(b.x, b.y);
+                s.to = to;
+                s.bar = await page.evaluate(() => { const a = document.querySelector('.td-review-actions, [class*=review-actions]'); if (!a) return null; const r = a.getBoundingClientRect(); return r.height ? { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) } : null; });
+                seen.push(s);
+            }
+            await page.mouse.up();
+            check(seen.every(s => (s.anchor || '').includes('P1:')), 'review mode: the start kept', seen);
+            check(seen.every(s => s.focus && s.focus === s.under), 'review mode: its end under the pointer at every step', seen);
+            check(seen.every((s, i) => !i || s.length > seen[i - 1].length), 'review mode: it grew at every step', seen.map(s => s.length));
         }
         check(errors.length === 0, 'no page errors', errors);
     } catch (e) {
