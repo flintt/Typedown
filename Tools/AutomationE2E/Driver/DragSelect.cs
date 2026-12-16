@@ -267,10 +267,19 @@ internal static partial class Program
     /// in the paragraph pressed; back in the text its end is under the pointer; the page hears no button-up, lost
     /// capture or blur before the release.
     /// </summary>
-    private static async Task SEL03(List<string> notes)
+    private static Task SEL03(List<string> notes) => DragScrollCase(notes, "SEL03", 220);
+
+    /// <summary>
+    /// SEL04: SEL03 in a very long document (the user's: the outline open, hundreds of KB): 3600 paragraphs, a heading
+    /// every ten (360 in the outline) - past the long-document size, its blocks off screen not laid out - the outline's
+    /// mark following the headings the drag scrolls past.
+    /// </summary>
+    private static Task SEL04(List<string> notes) => DragScrollCase(notes, "SEL04", 3600);
+
+    private static async Task DragScrollCase(List<string> notes, string name, int paragraphs)
     {
-        var lines = new List<string> { "# SEL03 a long drag", "" };
-        for (var i = 1; i <= 220; i++)
+        var lines = new List<string> { $"# {name} a long drag", "" };
+        for (var i = 1; i <= paragraphs; i++)
         {
             if (i % 10 == 0) { lines.Add($"## Section {i / 10}"); lines.Add(""); }
             // Done items among open ones (struck through, ticked), as a to-do list has them: Hide Done Items folds them.
@@ -278,8 +287,8 @@ internal static partial class Program
             lines.Add($"Long paragraph Q{i}: with **bold** and *italic* words, more words to fill the line and wrap it once in the window.");
             lines.Add("");
         }
-        var path = Fixture("sel03.md", string.Join("\n", lines) + "\n");
-        using var c = await Session("e2e SEL03");
+        var path = Fixture($"{name.ToLowerInvariant()}.md", string.Join("\n", lines) + "\n");
+        using var c = await Session($"e2e {name}");
         var id = await Open(c, path);
         var windowId = await WindowIdOf(c, id);
         var window = await WindowOf(windowId, c);
@@ -379,7 +388,7 @@ internal static partial class Program
                 var below = held.Where(x => (string?)x["at"] == "below the editor").ToList();
                 if (below.Count > 1 && (int)below[^1]["y"]! - (int)held[0]["y"]! < 1500) failures.Add($"{label}: held below the editor the page did not scroll on ({held[0]["y"]} to {below[^1]["y"]})");
                 if (!((string?)last["anchor"] ?? "").Contains("Q3:") || (int)last["length"]! < 50) failures.Add($"{label}: back in the text the selection is gone ({last.ToString(Newtonsoft.Json.Formatting.None)})");
-                notes.Add("shot: " + Screenshot($"SEL03-{mode}-{(pane == "" ? "none" : pane)}{(hideDone ? "-hidedone" : "")}"));
+                notes.Add("shot: " + Screenshot($"{name}-{mode}-{(pane == "" ? "none" : pane)}{(hideDone ? "-hidedone" : "")}"));
             }
         }
         finally
