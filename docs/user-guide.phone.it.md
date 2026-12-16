@@ -53,7 +53,7 @@ Alcuni servizi limitano le richieste (gli account gratuiti di Jianguoyun circa 6
 ## Privacy e sicurezza
 
 - I documenti vengono cifrati sul PC con una chiave generata a caso (AES-256-GCM) e passano dal relay di Typeleaf, che conserva solo il testo cifrato e non può leggerlo; non serve creare alcun account.
-- Il relay elimina il testo cifrato non appena tutti i telefoni lo hanno ricevuto; ciò che non viene ritirato viene eliminato dopo 3-15 giorni, secondo i limiti.
+- Il relay elimina il contenuto cifrato quando tutti i telefoni abbinati ne confermano la ricezione. Con la quota gratuita, i documenti in attesa vengono conservati per un massimo di 3 giorni.
 - Chiavi, token e documenti restano sul PC e sul telefono; i dati del telefono sono esclusi dai backup di sistema. L’opzione **App lock** (Blocco app) dell’app del telefono chiede il blocco schermo del telefono all’apertura e nasconde il contenuto nelle app recenti e negli screenshot.
 
 ## Rimuovere e aggiungere di nuovo

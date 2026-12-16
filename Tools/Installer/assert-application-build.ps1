@@ -1,6 +1,6 @@
 ﻿<#
     Refuses to package anything that is not the application: an automation test host build (the test.* methods,
-    edit barriers and its own data directory; see docs/automation-api-analysis-plan.md) must never reach an
+    edit barriers and its own data directory; see docs/testing.md) must never reach an
     installer, MSIX or portable zip. Called by build-local.ps1 and the CI packaging step on the folder about to be
     packaged; throws when it finds the test host's assembly or marker.
 #>

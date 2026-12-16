@@ -1,103 +1,49 @@
-<p align="center">
-  <img alt="Typedown Logo" src="./logo.png" width="100px" />
-  <h1 align="center">Typedown</h1>
-</p>
+<p align="center"><img src="./logo.png" width="100" alt="Typedown"></p>
 
-<p align="center">
-  <a href="https://github.com/flintt/Typedown/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/flintt/Typedown?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC"></a>
-  <a href="https://github.com/flintt/Typedown/releases"><img alt="下载量" src="https://img.shields.io/github/downloads/flintt/Typedown/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F"></a>
-  <a href="LICENSE"><img alt="许可证" src="https://img.shields.io/github/license/flintt/Typedown?label=%E8%AE%B8%E5%8F%AF%E8%AF%81"></a>
-</p>
+# Typedown
 
-Windows 平台的所见即所得 Markdown 编辑器，WinUI 界面，编辑内核来自 MarkText 的 Muya。
-本仓库是 [byxiaozhi/Typedown](https://github.com/byxiaozhi/Typedown) 的 fork，在上游基础上持续修 bug、加功能（多标签、全文搜索、会话恢复、HedgeDoc 分享、阅读模式、自定义主题、供脚本和 AI 助手使用的本机自动化……），每个版本的具体改动见 [Releases](https://github.com/flintt/Typedown/releases)。
+**简体中文** · [English](README.en.md)
 
-> A WYSIWYG Markdown editor for Windows (WinUI), forked from [byxiaozhi/Typedown](https://github.com/byxiaozhi/Typedown)
-> and developed further: document tabs, folder-wide search, session restore, HedgeDoc sharing, reading mode, custom
-> themes, and local automation for scripts and AI assistants (a CLI and an MCP server).
-> See the [releases](https://github.com/flintt/Typedown/releases) for what each version changed. It is also in the
-> Microsoft Store as [Typeleaf](https://apps.microsoft.com/detail/9nxbvhm4k005).
+Typedown 是 Windows 上的所见即所得 Markdown 编辑器。可以直接在排好版的页面上写作，也可以随时切换到源码。保存的是普通的 `.md` 文件。
 
-## 下载
+**[Typedown · Windows 下载](https://github.com/flintt/Typedown/releases/latest)** · **[Typeleaf · 微软商店](https://apps.microsoft.com/detail/9nxbvhm4k005)** · **[Typedown-Uno · Linux / macOS 下载](https://github.com/flintt/Typedown-Uno/releases/latest)**
 
-去 **[最新发布](https://github.com/flintt/Typedown/releases/latest)** 下载，x64 和 ARM64 都有：
+[中文使用指南](docs/user-guide.md) · [English user guide](docs/user-guide.en.md) · [版本记录](https://github.com/flintt/Typedown/releases)
 
-| 文件 | 说明 |
-|---|---|
-| `Typedown-windows-x64-*.exe` / `-arm64-*.exe` | 安装包，一路下一步即可 |
-| `Typedown-portable-x64-*.zip` / `-arm64-*.zip` | 便携版，解压即用，不写注册表 |
-| `Typedown_*_x64.msix` / `_ARM64.msix` | MSIX 包；需要先安装同一发布里的 `Typedown-signing-certificate.cer` 到「受信任的根证书颁发机构」 |
+## 下载与安装
 
-也可以从微软商店安装 **Typeleaf**：本仓库在微软商店上架的版本，由商店安装和自动更新，不用手动导入证书。
+支持 Windows 10 1903 及以上版本和 Windows 11。大多数 Intel、AMD 电脑选 **x64**，搭载 Snapdragon 等 ARM 处理器的 Windows 电脑选 **ARM64**。每种架构都有以下三种包。[下载页](https://github.com/flintt/Typedown/releases/latest)
 
-<a href="https://apps.microsoft.com/detail/9nxbvhm4k005?referrer=appbadge&mode=direct">
-  <img src="https://get.microsoft.com/images/zh-cn%20dark.svg" width="200" alt="从 Microsoft Store 获取 Typeleaf"/>
-</a>
+| 适合的场景 | 在发布附件中选哪个文件 |
+| --- | --- |
+| 日常安装和升级 | `Typedown-windows-*.exe`，按安装向导操作 |
+| 想先试用便携版 | `Typedown-portable-*.zip`，解压后运行 `Typedown.exe` |
+| 需要 MSIX 旁加载 | 对应架构的 `.msix` 和同一版本的 `Typedown-signing-certificate.cer`，按发布说明导入证书后安装 |
 
-跨平台（Linux / macOS）请用 Uno 移植版：**[flintt/Typedown-Uno](https://github.com/flintt/Typedown-Uno/releases/latest)**。
+**Typeleaf** 是本仓库 Typedown 的微软商店版，两者共享 Markdown 编辑器核心。
 
-上游作者在微软商店上架的是**上游版本**，不含本仓库的改动：[Microsoft Store](https://apps.microsoft.com/detail/9p8tcw4h2hb4)。
+<a href="https://apps.microsoft.com/detail/9nxbvhm4k005?referrer=appbadge&amp;mode=direct"><img src="https://get.microsoft.com/images/zh-cn%20dark.svg" width="200" alt="从 Microsoft Store 获取 Typeleaf"></a>
 
-主题可以自己写：一个 CSS 文件放进主题文件夹即可，格式见 **[自定义主题](docs/custom-theme.md)**；也可以直接打开 **[中英双语主题配色工具](https://flintt.github.io/Typedown/)**，在浏览器中设计、导入和导出主题。
+## 开始使用
 
-脚本和 AI 助手可以读写你打开的文档、切换窗口的模式和侧栏、调整设置：在 设置 → 通用 里打开“允许本机自动化”（默认关闭）。安装目录里的 `typedownctl.exe` 是命令行工具，`typedownctl mcp` 是给 AI 工具用的 MCP 服务器；用法、能做的事和安全边界见 **[本机自动化](docs/automation.md)** 和 **[MCP](docs/automation-mcp.md)**。
+- **写一篇文档。** 把 Markdown 文件拖进窗口，直接编辑正文。用大纲跳到标题，切到阅读模式看成稿。[中文使用指南](docs/user-guide.md)
+- **管理一组笔记。** 用「文件 → 打开文件夹」打开笔记目录，按 `Ctrl+Shift+F` 搜索文件名和正文。常用文件和文件夹可以加入收藏。
+- **导出或在手机上接着读。** 在「文件 → 导出」选择 PDF 或 HTML。要在手机上读带公式和图表的文档，先用「手机阅读…」配对，再点「发送到手机」。[手机阅读指南](docs/user-guide.phone.md)
+- **调整外观。** 在「视图 → 主题」里切换配色，也可以导入自己的 CSS。[自定义主题](docs/custom-theme.md) · [在线配色工具](https://flintt.github.io/Typedown/)
+- **让脚本或 AI 助手编辑文档。** 在「设置 → 常规」启用「允许本机自动化」，然后使用随应用提供的 `typedownctl` 命令行工具或 MCP 服务。[命令行](docs/automation.md) · [PowerShell 和 Python 示例](docs/automation-examples/README.md) · [MCP 配置](docs/automation-mcp.md)
 
-遇到问题请开 [issue](https://github.com/flintt/Typedown/issues/new/choose)，写清楚版本号（设置 → 关于）、复现步骤和日志（`%LOCALAPPDATA%\Typedown\logs\`）。本仓库的 issue 由 AI（Claude Code）分析和修复。
-
-## 截图
+## 界面截图
 
 | 可视编辑 | 源码模式 |
-|:--:|:--:|
-| <img src="docs/media/visual.png" alt="可视编辑"> | <img src="docs/media/source.png" alt="源码模式"> |
-| **大纲** | **深色主题** |
-| <img src="docs/media/outline.png" alt="大纲"> | <img src="docs/media/dark.png" alt="深色主题"> |
+| :---: | :---: |
+| ![可视编辑中的 Markdown 文档](docs/media/visual.png) | ![同一文档的 Markdown 源码](docs/media/source.png) |
+| **文档大纲** | **深色主题** |
+| ![在侧栏中浏览文档大纲](docs/media/outline.png) | ![深色主题下的编辑窗口](docs/media/dark.png) |
 
-这些截图由 [Tools/Screenshots](Tools/Screenshots) 在一个运行中的 Typedown 里只用本机自动化接口拍下（切换语言、文档、模式、侧栏和主题，不重启）。
+## 开发与反馈
 
-## Building from source
+Windows 宿主使用 WinUI 3 和 .NET 10，编辑区通过 WebView2 加载。首次编译可从编辑器构建说明开始。[Build from source](Dev/Typedown.Editor/README.md) · [打包与发布](PACKAGING.md) · [文档索引](docs/README.md)
 
-维护者文档：[当前架构](docs/architecture.md) · [WebView 消息协议](docs/editor-protocol.md) · [本地化规范](docs/localization.md) · [打包与发布](PACKAGING.md) · [Windows 真机验证](docs/windows-verification.md)
+反馈问题时请附「设置 → 关于」里的版本号、复现步骤和一小段能触发问题的 Markdown。需要附日志时，在同一页点「打开日志文件夹」即可。本仓库由 Claude Code 协助处理反馈，维护者负责验收。提交较大的改动前，欢迎先在 issue 里讨论。[反馈问题或建议](https://github.com/flintt/Typedown/issues/new/choose)
 
-### 1. Prerequisites
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) on Windows 10 (1903 or later) or Windows 11
-- Git for Windows
-- [Node.js](https://nodejs.org/) 20 with [yarn](https://yarnpkg.com/)
-- Optional: Visual Studio 2026 (or another editor) for working on the C# code; [Inno Setup 6](https://jrsoftware.org/isinfo.php) for the installer
-
-The app is WinUI 3 (Windows App SDK, carried with the app) on .NET 10, for x64 and ARM64.
-
-### 2. Clone the repository
-```ps
-git clone https://github.com/flintt/Typedown
-```
-
-### 3. Build the editor
-```ps
-cd Typedown\Dev\Typedown.Editor
-yarn install --frozen-lockfile
-node scripts\copy-mermaid.js
-yarn build
-```
-The editor is built into `Dev\Typedown\Resources\Statics`, where the app loads it from.
-
-### 4. Build and run the app
-```ps
-cd Typedown
-dotnet build Dev\Typedown\Typedown.csproj -c Debug_Local -p:Platform=x64
-Dev\Typedown\bin\x64\Debug_Local\net10.0-windows10.0.26100.0\win-x64\Typedown.exe
-```
-Configurations:
-- Debug: the editor is loaded from http://localhost:3000 (run `yarn start` in `Dev\Typedown.Editor` as well)
-- Debug_Local: the editor is loaded from the built bundle (`Dev\Typedown\Resources\Statics`)
-- Release: what is released
-
-The installer, the portable folder and the MSIX: see [PACKAGING.md](PACKAGING.md) (`Tools\Installer\build-local.ps1` builds the installer the way CI does).
-
-### Contributors
-Want to contribute? Open an [issue](https://github.com/flintt/Typedown/issues) describing what you intend to
-change before sending a [pull request](https://github.com/flintt/Typedown/pulls). Upstream discussions belong
-in [byxiaozhi/Typedown](https://github.com/byxiaozhi/Typedown/issues).
-
-## 许可证
-
-MIT，沿用上游的许可证（见 `LICENSE`）。编辑内核来自 [MarkText](https://github.com/marktext/marktext) 的 Muya（同为 MIT）。
+本项目沿用[上游 Typedown](https://github.com/byxiaozhi/Typedown) 的 MIT 许可证，所见即所得编辑内核来自 MarkText 的 Muya。[许可证](LICENSE) · [第三方声明](ThirdPartyNotices.txt) · [上游原版商店页面](https://apps.microsoft.com/detail/9p8tcw4h2hb4)

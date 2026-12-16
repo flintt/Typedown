@@ -53,7 +53,7 @@ Một số dịch vụ giới hạn số yêu cầu (tài khoản miễn phí c�
 ## Quyền riêng tư và bảo mật
 
 - Tài liệu được mã hóa trên máy tính bằng một khóa tạo ngẫu nhiên (AES-256-GCM) và đi qua máy chủ chuyển tiếp của Typeleaf, nơi chỉ giữ bản mã và không đọc được nội dung; bạn không cần tạo tài khoản.
-- Máy chủ chuyển tiếp xóa bản mã ngay khi mọi điện thoại đã nhận; những gì không được nhận sẽ bị xóa sau 3 đến 15 ngày, tùy hạn mức.
+- Máy chủ chuyển tiếp xóa bản mã khi tất cả điện thoại đã ghép đôi xác nhận đã nhận. Với hạn mức miễn phí, tài liệu chưa được nhận được lưu tối đa 3 ngày.
 - Khóa, mã thông báo và tài liệu chỉ nằm trên máy tính và điện thoại; dữ liệu trên điện thoại không được đưa vào bản sao lưu của hệ thống. **App lock** (Khóa ứng dụng) trong ứng dụng điện thoại yêu cầu khóa màn hình của điện thoại khi mở và ẩn nội dung khỏi danh sách ứng dụng gần đây và ảnh chụp màn hình.
 
 ## Gỡ bỏ và thêm lại

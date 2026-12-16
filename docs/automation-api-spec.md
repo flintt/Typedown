@@ -1,11 +1,11 @@
 # Typedown 外部自动化接口：v1 协议规格
 
-**文档状态**：v1 草案；与实施计划 v5 同步
+**文档状态**：v1 接口规格。已冻结的兼容性约定见第 6 节。
 **编写日期**：2026-09-29
-**适用范围**：Windows Typedown 文档 MVP；Uno 后续复用相同契约
+**适用范围**：Typedown 本机自动化 API v1；平台相关的传输方式见第 5 节。
 **规范用语**：“必须”“不得”表示互操作和可靠性要求；“建议”表示可调整的实现选择。
 
-本文件集中定义传输、初始化、身份、并发、方法、错误码和 scope。实施顺序、测试环境与产品边界见 [automation-api-analysis-plan.md](automation-api-analysis-plan.md)，审阅处理记录见 [automation-api-review-decisions.md](automation-api-review-decisions.md)。
+本文定义传输、初始化、身份、并发、方法、错误码和 scope。首次调用可从[本机自动化](automation.md)和[客户端示例](automation-examples/README.md)开始。
 
 ## 1. 传输、请求与初始化
 

@@ -53,7 +53,7 @@ Sebagian layanan membatasi jumlah permintaan (akun gratis Jianguoyun sekitar 600
 ## Privasi dan keamanan
 
 - Dokumen dienkripsi di PC dengan kunci yang dibuat secara acak (AES-256-GCM) dan melewati relay Typeleaf, yang hanya menyimpan teks terenkripsi dan tidak dapat membacanya; Anda tidak perlu membuat akun.
-- Relay menghapus teks terenkripsi segera setelah semua ponsel menerimanya; yang tidak diambil dihapus setelah 3 sampai 15 hari, tergantung kuota.
+- Server relai menghapus data terenkripsi setelah semua ponsel yang dipasangkan mengonfirmasi penerimaan. Dengan kuota gratis, dokumen yang belum diambil disimpan paling lama 3 hari.
 - Kunci, token, dan dokumen tetap berada di PC dan ponsel; data di ponsel tidak ikut dalam cadangan sistem. **App lock** (Kunci aplikasi) di aplikasi ponsel meminta kunci layar ponsel saat aplikasi dibuka dan menyembunyikan isinya dari daftar aplikasi terbaru dan tangkapan layar.
 
 ## Menghapus dan menambahkan kembali

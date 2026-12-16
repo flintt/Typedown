@@ -53,7 +53,7 @@ Sommige diensten beperken het aantal verzoeken (gratis Jianguoyun-accounts ongev
 ## Privacy en beveiliging
 
 - Documenten worden op de pc versleuteld met een willekeurig gemaakte sleutel (AES-256-GCM) en gaan via de Typeleaf-relay, die alleen versleutelde gegevens bewaart en die niet kan lezen; je hoeft geen account aan te maken.
-- De relay verwijdert de versleutelde gegevens zodra elke telefoon ze heeft; wat niet wordt opgehaald, verdwijnt na 3 tot 15 dagen, afhankelijk van de limieten.
+- De relay verwijdert de versleutelde gegevens zodra alle gekoppelde telefoons de ontvangst hebben bevestigd. Bij gebruik van het gratis quotum worden niet-opgehaalde documenten maximaal 3 dagen bewaard.
 - Sleutels, tokens en documenten blijven op de pc en de telefoon; de gegevens op de telefoon worden niet meegenomen in systeemback-ups. De optie **App lock** (App-vergrendeling) van de telefoonapp vraagt bij het openen om de schermvergrendeling van de telefoon en verbergt de inhoud in recente apps en op schermafbeeldingen.
 
 ## Verwijderen en opnieuw toevoegen

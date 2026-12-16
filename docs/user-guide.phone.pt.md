@@ -53,7 +53,7 @@ Alguns serviços limitam os pedidos (as contas gratuitas do Jianguoyun, cerca de
 ## Privacidade e segurança
 
 - Os documentos são cifrados no PC com uma chave gerada aleatoriamente (AES-256-GCM) e passam pelo servidor de retransmissão do Typeleaf, que só guarda o texto cifrado e não o consegue ler; não é preciso criar conta.
-- O servidor de retransmissão apaga o texto cifrado assim que todos os telemóveis o tiverem recebido; o que não for recolhido é apagado ao fim de 3 a 15 dias, consoante os limites.
+- O servidor de retransmissão apaga o conteúdo cifrado assim que todos os telemóveis emparelhados confirmam a receção. Com a quota gratuita, os documentos por receber são guardados durante um máximo de 3 dias.
 - As chaves, os tokens e os documentos ficam no PC e no telemóvel; os dados do telemóvel ficam excluídos das cópias de segurança do sistema. A opção **App lock** (Bloqueio da aplicação) da aplicação do telemóvel pede o bloqueio de ecrã do telemóvel ao abrir e esconde o conteúdo nas aplicações recentes e nas capturas de ecrã.
 
 ## Remover e voltar a adicionar

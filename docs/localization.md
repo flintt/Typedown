@@ -4,12 +4,13 @@ Typedown 使用 Windows `.resw` 资源。英文是键集合的基准；其他语
 
 ## 资源布局
 
-每个语言目录都必须包含以下四个文件：
+每个语言目录都必须包含以下五个文件：
 
 ```text
 Dev/Typedown.Core/Resources/Strings/<language>/
   CommonResources.resw
   DialogResources.resw
+  PhoneResources.resw
   Resources.resw
   SettingsResources.resw
 ```

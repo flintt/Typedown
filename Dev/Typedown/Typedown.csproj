@@ -3,7 +3,7 @@
 	<Import Project="..\..\Branding.props" />
 
 	<!-- The application: WinUI 3 (Windows App SDK) on .NET 10, ported from the XAML Islands host on .NET Core 3.1
-	     (docs/winui3-dotnet10-migration.md). Built unpackaged for the installer and the portable zip, and as a
+	     (docs/architecture.md). Built unpackaged for the installer and the portable zip, and as a
 	     single-project MSIX with /p:WindowsPackageType=MSIX. -->
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
@@ -194,7 +194,7 @@
 		<Content Include="..\..\Tools\Themes\theme-designer.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Themes\theme-designer.html" />
 	</ItemGroup>
 
-	<!-- The automation test host (docs/automation-api-analysis-plan.md, 10.7): the same application built with
+	<!-- The automation test host (docs/testing.md): the same application built with
 	     /p:AutomationTestHost=true into its own folder, with the edit barriers and test.* methods, its own data root and
 	     single-instance names, and a marker file. Never packaged: build-local.ps1 and CI refuse it. -->
 	<PropertyGroup Condition="'$(AutomationTestHost)' == 'true'">

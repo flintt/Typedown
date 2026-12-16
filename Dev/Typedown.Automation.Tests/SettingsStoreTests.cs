@@ -10,7 +10,7 @@ using Xunit;
 
 namespace Typedown.Automation.Tests
 {
-    /// <summary>The Windows settings store shared by every window (docs/automation-api-analysis-plan.md, stage 0b).</summary>
+    /// <summary>The Windows settings store shared by every window (docs/architecture.md).</summary>
     public class SettingsStoreTests : IDisposable
     {
         private readonly string dir = Path.Combine(Path.GetTempPath(), "td-settings-" + Guid.NewGuid().ToString("N"));
