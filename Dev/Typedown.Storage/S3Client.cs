@@ -42,7 +42,7 @@ public sealed class S3Client(HttpClient http, StorageConnection connection) : St
             request.Content.Headers.ContentType = new MediaTypeHeaderValue(contentType);
         }
         var hash = body == null ? EmptyHash : Convert.ToHexStringLower(SHA256.HashData(body));
-        var amzDate = UtcNow().ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture);
+        var amzDate = (UtcNow() + ClockSkew(Connection.Url)).ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture);
         var headers = new SortedDictionary<string, string>(StringComparer.Ordinal)
         {
             ["host"] = uri.IsDefaultPort ? uri.Host : $"{uri.Host}:{uri.Port}",
@@ -96,38 +96,59 @@ public sealed class S3Client(HttpClient http, StorageConnection connection) : St
         catch (System.Xml.XmlException) { throw new StorageException(StorageError.Unexpected, "listing the buckets: the answer is not S3's", (int)response.StatusCode); }
     }
 
+    /// <summary>At most this many entries from <see cref="List"/> (its pages of 1000 followed until then): a folder of a
+    /// million objects is not read whole into memory. The tree uses <see cref="ListPage"/> and asks for more as shown.</summary>
+    public const int MaxListed = 20_000;
+
     public override async Task<IReadOnlyList<StorageEntry>> List(string folder, CancellationToken ct = default)
     {
-        var prefix = Connection.Folder + folder;
         var entries = new List<StorageEntry>();
         string? token = null;
         do
         {
-            var q = new SortedDictionary<string, string>(StringComparer.Ordinal) { ["delimiter"] = "/", ["list-type"] = "2", ["prefix"] = prefix };
-            if (token != null) q["continuation-token"] = token;
-            using var request = Signed(HttpMethod.Get, ObjectUri("", SigV4.CanonicalQuery(q)), null);
-            using var response = await SendAsync(request, ct);
-            if (!response.IsSuccessStatusCode) throw await FailureOf(response, "listing " + prefix, ct);
-            XElement root;
-            try { root = XDocument.Parse(await response.Content.ReadAsStringAsync(ct)).Root ?? throw new System.Xml.XmlException(); }
-            catch (System.Xml.XmlException) { throw new StorageException(StorageError.Unexpected, "listing " + prefix + ": the answer is not S3's", (int)response.StatusCode); }
-            // Some services leave out the namespace: read either way.
-            XName N(string name) => root.Name.Namespace == S3 ? S3 + name : name;
-            foreach (var c in root.Elements(N("Contents")))
-            {
-                var key = c.Element(N("Key"))?.Value ?? "";
-                if (key.Length <= prefix.Length || !key.StartsWith(prefix, StringComparison.Ordinal)) continue;
-                long.TryParse(c.Element(N("Size"))?.Value, out var size);
-                entries.Add(new StorageEntry(key[prefix.Length..], size, ParseTime(c.Element(N("LastModified"))?.Value), false));
-            }
-            foreach (var p in root.Elements(N("CommonPrefixes")))
-            {
-                var key = p.Element(N("Prefix"))?.Value ?? "";
-                if (key.Length > prefix.Length) entries.Add(new StorageEntry(key[prefix.Length..].TrimEnd('/'), 0, null, true));
-            }
-            token = root.Element(N("IsTruncated"))?.Value == "true" ? root.Element(N("NextContinuationToken"))?.Value : null;
-        } while (token != null);
+            var page = await ListPageCore(folder, token, 1000, false, null, ct);
+            entries.AddRange(page.Entries);
+            token = page.Next;
+        } while (token != null && entries.Count < MaxListed);
         return entries;
+    }
+
+    public override Task<StorageListPage> ListPage(string folder, string? next, int max = 1000, bool deep = false, CancellationToken ct = default) =>
+        ListPageCore(StorageConnection.NormalizeFolder(folder), next, max, deep, Limits.List, ct);
+
+    async Task<StorageListPage> ListPageCore(string folder, string? token, int max, bool deep, TimeSpan? limit, CancellationToken ct)
+    {
+        var prefix = Connection.Folder + folder;
+        var entries = new List<StorageEntry>();
+        var q = new SortedDictionary<string, string>(StringComparer.Ordinal) { ["list-type"] = "2", ["prefix"] = prefix };
+        if (!deep) q["delimiter"] = "/";
+        if (max is > 0 and < 1000) q["max-keys"] = max.ToString(CultureInfo.InvariantCulture);
+        if (token != null) q["continuation-token"] = token;
+        using var response = await SendSigned(() => Signed(HttpMethod.Get, ObjectUri("", SigV4.CanonicalQuery(q)), null), limit, ct);
+        if (!response.IsSuccessStatusCode) throw await FailureOf(response, "listing " + prefix, ct);
+        XElement root;
+        try { root = XDocument.Parse(await response.Content.ReadAsStringAsync(ct)).Root ?? throw new System.Xml.XmlException(); }
+        catch (System.Xml.XmlException) { throw new StorageException(StorageError.Unexpected, "listing " + prefix + ": the answer is not S3's", (int)response.StatusCode); }
+        // Some services leave out the namespace: read either way.
+        XName N(string name) => root.Name.Namespace == S3 ? S3 + name : name;
+        foreach (var c in root.Elements(N("Contents")))
+        {
+            var key = c.Element(N("Key"))?.Value ?? "";
+            // The folder's own marker ("prefix/" itself) is not an entry of it.
+            if (key.Length <= prefix.Length || !key.StartsWith(prefix, StringComparison.Ordinal)) continue;
+            long.TryParse(c.Element(N("Size"))?.Value, out var size);
+            var name = key[prefix.Length..];
+            // Deep: a marker below ("a/b/") is that folder.
+            if (name.EndsWith('/')) { entries.Add(new StorageEntry(name.TrimEnd('/'), 0, null, true)); continue; }
+            entries.Add(new StorageEntry(name, size, ParseTime(c.Element(N("LastModified"))?.Value), false, c.Element(N("ETag"))?.Value));
+        }
+        foreach (var p in root.Elements(N("CommonPrefixes")))
+        {
+            var key = p.Element(N("Prefix"))?.Value ?? "";
+            if (key.Length > prefix.Length) entries.Add(new StorageEntry(key[prefix.Length..].TrimEnd('/'), 0, null, true));
+        }
+        var next = root.Element(N("IsTruncated"))?.Value == "true" ? root.Element(N("NextContinuationToken"))?.Value : null;
+        return new StorageListPage(entries, next);
     }
 
     public override async Task<byte[]?> Get(string path, CancellationToken ct = default)
@@ -204,6 +225,165 @@ public sealed class S3Client(HttpClient http, StorageConnection connection) : St
 
     /// <summary>No folders in a bucket: nothing to make. The bucket itself is the user's to create.</summary>
     public override Task<bool> CreateFolder(string folder, CancellationToken ct = default) => Task.FromResult(false);
+
+    // Per endpoint: how far this PC's clock is from the server's, learnt from a RequestTimeTooSkewed answer's Date.
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<string, TimeSpan> skews = new(StringComparer.OrdinalIgnoreCase);
+
+    static string EndpointOf(string url) => Uri.TryCreate(url, UriKind.Absolute, out var u) ? u.GetLeftPart(UriPartial.Authority) : url;
+
+    /// <summary>The correction signatures to the endpoint use: the server's time less this PC's (zero until a server said
+    /// the time was off). Over 15 minutes the reader is told (docs/remote-tree-design.md §4.1).</summary>
+    public static TimeSpan ClockSkew(string url) => skews.TryGetValue(EndpointOf(url), out var s) ? s : TimeSpan.Zero;
+
+    public static void ClearClockSkew() => skews.Clear();
+
+    /// <summary>A signed request sent; one the server refuses for this PC's time (RequestTimeTooSkewed) signed again with
+    /// the server's time from its answer's Date and sent once more.</summary>
+    async Task<HttpResponseMessage> SendSigned(Func<HttpRequestMessage> make, TimeSpan? limit, CancellationToken ct)
+    {
+        var request = make();
+        var sentAt = UtcNow();
+        HttpResponseMessage response;
+        try { response = await SendAsync(request, ct, limit); }
+        finally { request.Dispose(); }
+        if (response.StatusCode is not (HttpStatusCode.Forbidden or HttpStatusCode.BadRequest) || response.Headers.Date is not { } serverTime) return response;
+        await response.Content.LoadIntoBufferAsync(ct);
+        var body = await response.Content.ReadAsStringAsync(ct);
+        if (!body.Contains("RequestTimeTooSkewed", StringComparison.Ordinal)) return response;
+        skews[EndpointOf(Connection.Url)] = serverTime.UtcDateTime - sentAt;
+        response.Dispose();
+        using var again = make();
+        return await SendAsync(again, ct, limit);
+    }
+
+    public override async Task<StorageFile?> GetFile(string path, long sizeHint = 0, CancellationToken ct = default)
+    {
+        using var response = await SendSigned(() =>
+        {
+            var r = Signed(HttpMethod.Get, ObjectUri(Connection.Folder + path), null);
+            r.Headers.CacheControl = new CacheControlHeaderValue { NoCache = true };
+            r.Headers.AcceptEncoding.Add(new StringWithQualityHeaderValue("identity"));
+            return r;
+        }, Limits.Transfer(sizeHint), ct);
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            var failure = await FailureOf(response, "reading " + Connection.Folder + path, ct);
+            if (failure.Detail == "NoSuchBucket") throw failure;
+            return null;
+        }
+        if (!response.IsSuccessStatusCode) throw await FailureOf(response, "reading " + Connection.Folder + path, ct);
+        var data = await response.Content.ReadAsByteArrayAsync(ct);
+        var type = response.Content.Headers.ContentType?.MediaType;
+        if (RemoteContent.LooksLikeHtmlPage(path, type, data)) throw new StorageException(StorageError.NotAFile, "reading " + Connection.Folder + path + ": the answer is an HTML page", (int)response.StatusCode, "html");
+        return new StorageFile(data, new StorageVersion(response.Headers.ETag?.ToString(), response.Content.Headers.LastModified, data.Length), type);
+    }
+
+    public override async Task<StorageVersion?> Stat(string path, CancellationToken ct = default)
+    {
+        using var response = await SendSigned(() =>
+        {
+            var r = Signed(HttpMethod.Head, ObjectUri(Connection.Folder + path), null);
+            r.Headers.CacheControl = new CacheControlHeaderValue { NoCache = true };
+            return r;
+        }, Limits.Small, ct);
+        if (response.StatusCode == HttpStatusCode.NotFound) return null;
+        if (!response.IsSuccessStatusCode) throw await FailureOf(response, "looking at " + Connection.Folder + path, ct);
+        return new StorageVersion(response.Headers.ETag?.ToString(), response.Content.Headers.LastModified, response.Content.Headers.ContentLength ?? 0);
+    }
+
+    public override async Task<StorageWriteResult> PutIf(string path, byte[] data, string contentType, StorageCondition condition, CancellationToken ct = default)
+    {
+        KeyValuePair<string, string>[] extra = condition.Kind switch
+        {
+            StorageConditionKind.IfMatch => [new("If-Match", condition.ETag ?? "")],
+            StorageConditionKind.IfNoneMatch => [new("If-None-Match", "*")],
+            _ => [],
+        };
+        using var response = await SendSigned(() => Signed(HttpMethod.Put, ObjectUri(Connection.Folder + path), data, extra, contentType), Limits.Transfer(data.Length), ct);
+        if (response.IsSuccessStatusCode)
+            return new StorageWriteResult(StorageWrite.Written, new StorageVersion(response.Headers.ETag?.ToString(), response.Content.Headers.LastModified, data.Length));
+        // 412: changed or there already; 409 ConditionalRequestConflict: being written by another at the same time.
+        if (condition.Kind != StorageConditionKind.None && response.StatusCode is HttpStatusCode.PreconditionFailed or HttpStatusCode.Conflict)
+            return new StorageWriteResult(StorageWrite.Changed, null);
+        var failure = await FailureOf(response, "writing " + Connection.Folder + path, ct);
+        if (condition.Kind != StorageConditionKind.None && (response.StatusCode == HttpStatusCode.NotImplemented || failure.Detail is "NotImplemented"))
+            return new StorageWriteResult(StorageWrite.ConditionNotSupported, null);
+        throw failure;
+    }
+
+    public override async Task<bool> MakeFolder(string folder, CancellationToken ct = default)
+    {
+        var marker = StorageConnection.NormalizeFolder(folder);
+        var r = await PutIf(marker, [], "application/x-directory", StorageCondition.IfNoneMatch, ct);
+        if (r.Outcome == StorageWrite.Written) return true;
+        if (r.Outcome == StorageWrite.Changed) return false;
+        if (await Stat(marker, ct) != null) return false;
+        await Put(marker, [], "application/x-directory", ct);
+        return true;
+    }
+
+    /// <summary>A server-side copy of one object (CopyObject); its 200 may still carry an error in the body.</summary>
+    async Task Copy(string from, string to, CancellationToken ct)
+    {
+        var source = "/" + Uri.EscapeDataString(Connection.Bucket) + "/" + EncodePath(Connection.Folder + from);
+        using var response = await SendSigned(() => Signed(HttpMethod.Put, ObjectUri(Connection.Folder + to), null, [new("x-amz-copy-source", source)]), Limits.Transfer(0), ct);
+        if (!response.IsSuccessStatusCode) throw await FailureOf(response, "copying " + Connection.Folder + from, ct);
+        var body = await response.Content.ReadAsStringAsync(ct);
+        if (body.Contains("<Error>", StringComparison.Ordinal)) throw new StorageException(StorageError.Unexpected, "copying " + Connection.Folder + from + ": " + body, 200);
+    }
+
+    /// <summary>Copied, the copy checked (there, the same size), and only then the source deleted.</summary>
+    async Task MoveChecked(string from, string to, long size, CancellationToken ct)
+    {
+        await Copy(from, to, ct);
+        var copy = await Stat(to, ct);
+        if (copy == null || copy.Size != size)
+            throw new StorageException(StorageError.Unexpected, $"the copy of {Connection.Folder + from} is not there whole ({copy?.Size.ToString(CultureInfo.InvariantCulture) ?? "missing"} of {size} bytes); the original is kept");
+        await Delete(from, ct);
+    }
+
+    public override async Task<bool> Rename(string from, string to, CancellationToken ct = default)
+    {
+        if (from == to) return true;
+        var source = await Stat(from, ct) ?? throw new StorageException(StorageError.NotFound, "renaming " + Connection.Folder + from + ": not there", 404);
+        // Keys tell cases apart: a name that differs only in case is another object, asked for like any other.
+        if (await Stat(to, ct) != null) return false;
+        await MoveChecked(from, to, source.Size, ct);
+        return true;
+    }
+
+    public override async Task<bool> RenameFolder(string from, string to, int maxObjects = 200, CancellationToken ct = default)
+    {
+        var f = StorageConnection.NormalizeFolder(from);
+        var t = StorageConnection.NormalizeFolder(to);
+        if ((await ListPageCore(t, null, 1, true, Limits.List, ct)).Entries.Count > 0 || await Stat(t, ct) != null) return false;
+        var all = new List<StorageEntry>();
+        string? token = null;
+        do
+        {
+            var page = await ListPageCore(f, token, 1000, true, Limits.List, ct);
+            all.AddRange(page.Entries);
+            token = page.Next;
+            if (all.Count > maxObjects) throw new StorageException(StorageError.TooMany, $"moving {Connection.Folder + f}: more than {maxObjects} objects; nothing moved");
+        } while (token != null);
+        var done = new List<string>();
+        try
+        {
+            if (await Stat(f, ct) is { } marker) { await MoveChecked(f, t, marker.Size, ct); done.Add(f); }
+            foreach (var e in all)
+            {
+                var name = e.IsFolder ? e.Name + "/" : e.Name;
+                // A deep listing has no common prefixes: a folder entry is a marker object.
+                await MoveChecked(f + name, t + name, e.Size, ct);
+                done.Add(f + name);
+            }
+        }
+        catch (StorageException e) when (done.Count > 0)
+        {
+            throw new StorageException(e.Kind, $"moving {Connection.Folder + f} stopped after {done.Count} of {all.Count} objects: {e.Message}", e.Status, "partial", e, e.RetryAfter) { Done = done };
+        }
+        return true;
+    }
 }
 
 /// <summary>AWS Signature Version 4 for S3 (protocol test vector storage.sigv4).</summary>

@@ -15,7 +15,7 @@ namespace Typedown.MobileProtocolTests;
 [DoNotParallelize]
 public sealed class FaultProxyTests
 {
-    static string? Host()
+    internal static string? Host()
     {
         if (Environment.GetEnvironmentVariable("TYPELEAF_STORAGE_E2E") != "1") return null;
         var dir = AppContext.BaseDirectory;

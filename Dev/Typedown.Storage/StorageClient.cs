@@ -92,8 +92,13 @@ public sealed record StorageLocation(string ConnectionId, string Bucket, string 
         ? new StorageLocation(id, (string?)o["bucket"] ?? "", (string?)o["folder"] ?? "") : null;
 }
 
-/// <summary>An entry of a folder: a file with its size and time, or a folder.</summary>
-public sealed record StorageEntry(string Name, long Size, DateTimeOffset? Modified, bool IsFolder);
+/// <summary>An entry of a folder: a file with its size, time and version tag (the server's ETag, as it gave it; null
+/// when it gives none), or a folder.</summary>
+public sealed record StorageEntry(string Name, long Size, DateTimeOffset? Modified, bool IsFolder, string? ETag = null)
+{
+    /// <summary>The file's version as the listing told it.</summary>
+    public StorageVersion Version => new(ETag, Modified, Size);
+}
 
 public enum StorageError
 {
@@ -122,6 +127,23 @@ public enum StorageError
     /// out): <see cref="StorageException.Sent"/> of <see cref="StorageException.Total"/> bytes had gone. Not "can't connect"
     /// (2026-12-05, Transfer.Classify).</summary>
     Interrupted,
+    /// <summary>423: the file is locked by another program on the server; asked again later (docs/remote-tree-design.md §4).</summary>
+    Locked,
+    /// <summary>507, S3 QuotaExceeded: the server's space is used up. Not retried by itself.</summary>
+    NoSpace,
+    /// <summary>413, S3 EntityTooLarge: the file is larger than the server takes. Not retried by itself.</summary>
+    TooLarge,
+    /// <summary>The server sent the request elsewhere (3xx) and it was not followed: another host, or a write.
+    /// <see cref="StorageException.Detail"/> is the host it named (never with a user name or secret).</summary>
+    Redirected,
+    /// <summary>A read answered with something that is not the file (a Wi-Fi login page, an HTML error page).</summary>
+    NotAFile,
+    /// <summary>S3 RequestTimeTooSkewed after the clock was corrected once: this computer's time is far off.</summary>
+    ClockSkew,
+    /// <summary>A rename's or new folder's target is there already: nothing was replaced.</summary>
+    Exists,
+    /// <summary>More objects than an operation takes on at once (an S3 folder rename over its cap).</summary>
+    TooMany,
 }
 
 public sealed class StorageException(StorageError kind, string message, int status = 0, string? detail = null, Exception? inner = null,
@@ -143,6 +165,9 @@ public sealed class StorageException(StorageError kind, string message, int stat
     /// <summary><see cref="StorageError.Interrupted"/>: the bytes of the body handed to the connection, and all of them.</summary>
     public long Sent { get; init; }
     public long Total { get; init; }
+    /// <summary>An operation over several files that stopped part way (an S3 folder moved object by object): the paths
+    /// done before it failed. Null when nothing of the kind.</summary>
+    public IReadOnlyList<string>? Done { get; init; }
 
     /// <summary>The host and port of an address, as said to the reader and logged.</summary>
     public static string ServerOf(string? url) =>
@@ -218,6 +243,136 @@ public abstract class StorageClient
 
     /// <summary>The folder made only if it is not there (WebDAV: one PROPFIND when it is); true if one was made.</summary>
     public virtual Task<bool> EnsureFolder(string folder, CancellationToken ct = default) => CreateFolder(folder, ct);
+
+    // ----------------------------------------------------------------------------------------------------------------
+    // Remote documents (docs/remote-tree-design.md): versions, conditional writes, a page of a folder, renames that never
+    // replace. The defaults serve clients that only keep an inbox (the tests' in-memory ones); WebDAV and S3 override all.
+
+    /// <summary>A file's bytes and the version they are (the answer's ETag, Last-Modified and length), or null when it is
+    /// not there. Asked past caches (Cache-Control: no-cache) and unencoded (Accept-Encoding: identity: a compressed
+    /// answer's ETag is not the file's). <paramref name="sizeHint"/>: the size the listing gave, for the time limit.
+    /// An HTML page where a file was asked for (a Wi-Fi login page) is <see cref="StorageError.NotAFile"/>.</summary>
+    public virtual async Task<StorageFile?> GetFile(string path, long sizeHint = 0, CancellationToken ct = default) =>
+        await Get(path, ct) is { } data ? new StorageFile(data, new StorageVersion(null, null, data.Length), null) : null;
+
+    /// <summary>One file's version without its bytes (WebDAV PROPFIND depth 0, S3 HEAD); null when it is not there.</summary>
+    public virtual Task<StorageVersion?> Stat(string path, CancellationToken ct = default) =>
+        throw new NotSupportedException("no single-file query on this storage");
+
+    /// <summary>
+    /// Writes a file whole on a condition: <see cref="StorageCondition.IfMatch"/> only over the version given (412 when
+    /// the file changed since - <see cref="StorageWrite.Changed"/>), <see cref="StorageCondition.IfNoneMatch"/> only when
+    /// nothing of the name is there. Nothing is written plainly in place of a condition the server refuses:
+    /// <see cref="StorageWrite.ConditionNotSupported"/> says so and the caller decides. WebDAV's missing folders are made.
+    /// </summary>
+    public virtual async Task<StorageWriteResult> PutIf(string path, byte[] data, string contentType, StorageCondition condition, CancellationToken ct = default)
+    {
+        if (condition.Kind == StorageConditionKind.None) { await Put(path, data, contentType, ct); return new StorageWriteResult(StorageWrite.Written, new StorageVersion(null, null, data.Length)); }
+        if (condition.Kind == StorageConditionKind.IfNoneMatch)
+            return await PutNew(path, data, contentType, ct) ? new StorageWriteResult(StorageWrite.Written, new StorageVersion(null, null, data.Length)) : new StorageWriteResult(StorageWrite.Changed, null);
+        throw new NotSupportedException("no conditional write on this storage");
+    }
+
+    /// <summary>A page of a folder's entries: at most <paramref name="max"/> (S3 pages of up to 1000; WebDAV answers a
+    /// folder whole in one request, so its page is all of it) and the token for the next page, null at the end.
+    /// <paramref name="deep"/>: everything under the folder at any depth, as paths relative to it (S3 only: one prefix
+    /// listing; WebDAV is walked level by level by the caller - Jianguoyun refuses Depth: infinity).</summary>
+    public virtual async Task<StorageListPage> ListPage(string folder, string? next, int max = 1000, bool deep = false, CancellationToken ct = default)
+    {
+        if (deep) throw new NotSupportedException("no deep listing on this storage");
+        return new StorageListPage(await List(folder, ct), null);
+    }
+
+    /// <summary>A new folder the user asked for, one level (its parent is there): WebDAV MKCOL, S3 an empty "name/" object
+    /// (how a bucket shows an empty folder). False when one of the name is there already (nothing changed).</summary>
+    public virtual Task<bool> MakeFolder(string folder, CancellationToken ct = default) => CreateFolder(folder, ct);
+
+    /// <summary>
+    /// Renames or moves a file without ever replacing one at the target: false when something is there already (WebDAV
+    /// MOVE with Overwrite: F; S3 asks first, copies, checks the copy's size and only then deletes the source). A change
+    /// of case only goes through a temporary name (servers and this PC's disk that do not tell cases apart).
+    /// </summary>
+    public virtual async Task<bool> Rename(string from, string to, CancellationToken ct = default)
+    {
+        await Move(from, to, ct);
+        return true;
+    }
+
+    /// <summary>Renames or moves a folder and all in it, never onto one that is there (false then). S3 moves object by
+    /// object, at most <paramref name="maxObjects"/> (<see cref="StorageError.TooMany"/> beyond, nothing done); one failing
+    /// part way throws with <see cref="StorageException.Done"/> naming the objects already moved.</summary>
+    public virtual Task<bool> RenameFolder(string from, string to, int maxObjects = 200, CancellationToken ct = default) =>
+        throw new NotSupportedException("no folder rename on this storage");
+
+    /// <summary>The time limits of docs/remote-tree-design.md §4 (the HttpClient's own limit is set long for the remote
+    /// files' client, so these govern): a listing 20 s, a transfer 30 s and a second per 50 kB, anything else 20 s.</summary>
+    public static class Limits
+    {
+        public static readonly TimeSpan List = TimeSpan.FromSeconds(20);
+        public static readonly TimeSpan Small = TimeSpan.FromSeconds(20);
+        public static TimeSpan Transfer(long bytes) => TimeSpan.FromSeconds(30 + Math.Max(0, bytes) / (50 * 1024));
+    }
+
+    /// <summary>
+    /// What a location's server does with versions (docs/remote-tree-design.md §4.1), tried once on a temporary file in
+    /// <paramref name="folder"/> and removed again: written only if new (If-None-Match: *) and again (412 expected), with
+    /// a wrong If-Match (412 expected), with the right one (2xx expected), read back and compared, its version asked both
+    /// ways. Seven or eight requests. The answer: <see cref="VersionMode.Reliable"/>, <see cref="VersionMode.CompareBeforeWrite"/>
+    /// or <see cref="VersionMode.ReadOnly"/> (only advised: what was written did not read back the same).
+    /// </summary>
+    public async Task<StorageProbeResult> ProbeVersions(string folder, CancellationToken ct = default)
+    {
+        var f = StorageConnection.NormalizeFolder(folder);
+        var name = f + ".remote-probe-" + Guid.NewGuid().ToString("N")[..10] + ".tmp";
+        byte[] Body(string what) => System.Text.Encoding.UTF8.GetBytes("version probe " + what + " " + DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
+        var notes = new List<string>();
+        var r = new StorageProbeResult();
+        try
+        {
+            var a = Body("a");
+            var first = await PutIf(name, a, "text/plain", StorageCondition.IfNoneMatch, ct);
+            byte[]? current = a;
+            if (first.Outcome == StorageWrite.ConditionNotSupported)
+            {
+                notes.Add("If-None-Match refused");
+                r = r with { IgnoresIfNoneMatch = true };
+                await Put(name, a, "text/plain", ct);
+            }
+            else if (first.Outcome == StorageWrite.Changed) throw new StorageException(StorageError.Unexpected, "a new file's name was taken: " + name);
+            r = r with { PutGivesETag = first.Version?.ETag != null };
+            var again = await PutIf(name, Body("a2"), "text/plain", StorageCondition.IfNoneMatch, ct);
+            if (again.Outcome != StorageWrite.Changed) { notes.Add("If-None-Match ignored"); r = r with { IgnoresIfNoneMatch = true }; }
+            if (again.Outcome == StorageWrite.Written) current = null; // replaced: read back from the server below
+            var stat = await Stat(name, ct);
+            r = r with { HasETag = stat?.ETag != null || first.Version?.ETag != null, HasModified = stat?.Modified != null, WeakETag = stat?.ETag?.StartsWith("W/", StringComparison.Ordinal) == true };
+            var wrong = await PutIf(name, Body("b"), "text/plain", StorageCondition.IfMatch("\"probe-not-this-version\""), ct);
+            if (wrong.Outcome == StorageWrite.Written) { notes.Add("If-Match ignored"); r = r with { IgnoresIfMatch = true }; stat = await Stat(name, ct); current = null; }
+            if (r.HasETag && stat?.ETag is { } etag)
+            {
+                var c = Body("c");
+                var right = await PutIf(name, c, "text/plain", StorageCondition.IfMatch(etag), ct);
+                if (right.Outcome == StorageWrite.Written) { current = c; r = r with { IfMatchWorks = !r.IgnoresIfMatch }; }
+                else notes.Add("If-Match with the file's own ETag refused (" + right.Outcome + ")");
+            }
+            var back = await GetFile(name, 0, ct);
+            var afterStat = await Stat(name, ct);
+            r = r with
+            {
+                ReadsBack = back != null && (current == null || back.Data.AsSpan().SequenceEqual(current)),
+                ETagsAgree = back?.Version.ETag == null || afterStat?.ETag == null || back.Version.ETag == afterStat.ETag,
+            };
+            if (!r.ETagsAgree) notes.Add($"ETag of GET {back?.Version.ETag} and of the query {afterStat?.ETag} differ");
+            if (!r.ReadsBack) notes.Add("what was written did not read back the same");
+        }
+        finally
+        {
+            try { await Delete(name, CancellationToken.None); } catch (StorageException) { }
+        }
+        var mode = !r.ReadsBack ? VersionMode.ReadOnly
+            : r.HasETag && r.IfMatchWorks && !r.IgnoresIfMatch && r.ETagsAgree && !r.WeakETag ? VersionMode.Reliable
+            : VersionMode.CompareBeforeWrite;
+        return r with { Mode = mode, Notes = string.Join("; ", notes) };
+    }
 
     /// <summary>
     /// The connection tried as it will be used, in a folder of its own under the chosen one (2026-12-04: a self-check
@@ -315,6 +470,67 @@ public abstract class StorageClient
     /// <summary>A request sent, network failures told as <see cref="StorageException"/>s. A server that said 503 or 429 is
     /// not asked again before the time it gave (or a minute): until then every request fails at once as
     /// <see cref="StorageError.Busy"/>, without going out.</summary>
+    protected async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct, TimeSpan? limit)
+    {
+        if (limit is not { } l) return await SendAsync(request, ct);
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        cts.CancelAfter(l);
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        HttpResponseMessage response;
+        try { response = await SendAsync(request, cts.Token); }
+        catch (OperationCanceledException e) when (!ct.IsCancellationRequested)
+        {
+            var server = request.RequestUri is { } at ? $"{at.Host}:{at.Port}" : "";
+            // An upload whose time ran out while its body went: cut off, not "no answer" (Transfer.Classify).
+            if (request.Content is CountedContent body && body.Sent > 0)
+                throw new StorageException(StorageError.Interrupted, $"the upload to {server} ran out of its {(int)l.TotalSeconds} s after {body.Sent} of {body.Length} bytes", 0, "timeout", e)
+                { Server = server, Sent = body.Sent, Total = body.Length, Waited = clock.Elapsed };
+            throw StorageException.NoAnswer(server, clock.Elapsed, e);
+        }
+        return await Redirected(request, response, ct, l);
+    }
+
+    /// <summary>Whether a 3xx may be followed once by this client (WebDAV: the same host, a read, http to https or 307/308;
+    /// S3's signature names the host and path, so never).</summary>
+    protected virtual bool FollowsRedirects => false;
+
+    static readonly HashSet<string> reads = new(StringComparer.OrdinalIgnoreCase) { "GET", "HEAD", "PROPFIND", "OPTIONS" };
+
+    /// <summary>
+    /// A redirect the remote files' client sees (it does not follow them itself: docs/remote-tree-design.md §4.1): a read
+    /// sent once more to the same host when it only moved from http to https or said 307/308, the credentials never to
+    /// another host; anything else <see cref="StorageError.Redirected"/> naming where it pointed. Clients that let
+    /// HttpClient follow redirects never get here with one.
+    /// </summary>
+    async Task<HttpResponseMessage> Redirected(HttpRequestMessage request, HttpResponseMessage response, CancellationToken ct, TimeSpan limit)
+    {
+        var status = (int)response.StatusCode;
+        if (status is not (301 or 302 or 303 or 307 or 308) || response.Headers.Location is not { } location || request.RequestUri is not { } from) return response;
+        var to = location.IsAbsoluteUri ? location : new Uri(from, location);
+        var sameHost = string.Equals(to.Host, from.Host, StringComparison.OrdinalIgnoreCase);
+        var upgrade = from.Scheme == "http" && to.Scheme == "https" && to.PathAndQuery == from.PathAndQuery;
+        var path = Uri.UnescapeDataString(from.AbsolutePath);
+        if (FollowsRedirects && sameHost && reads.Contains(request.Method.Method) && (upgrade || status is 307 or 308))
+        {
+            response.Dispose();
+            using var again = await StorageHttp.CopyOf(request);
+            again.RequestUri = to;
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            cts.CancelAfter(limit);
+            var second = await SendAsync(again, cts.Token);
+            if ((int)second.StatusCode is 301 or 302 or 303 or 307 or 308)
+            {
+                var further = second.Headers.Location is { } l2 ? (l2.IsAbsoluteUri ? l2 : new Uri(to, l2)) : to;
+                var code = (int)second.StatusCode;
+                second.Dispose();
+                throw new StorageException(StorageError.Redirected, $"{request.Method} {path}: redirected again ({code}) to {further.Scheme}://{further.Authority}", code, further.Scheme + "://" + further.Authority);
+            }
+            return second;
+        }
+        response.Dispose();
+        throw new StorageException(StorageError.Redirected, $"{request.Method} {path}: {status} to {to.Scheme}://{to.Authority}{Uri.UnescapeDataString(to.AbsolutePath)}", status, to.Scheme + "://" + to.Authority);
+    }
+
     protected async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
     {
         var server = ServerOf(request.RequestUri);
@@ -341,6 +557,8 @@ public abstract class StorageClient
             var wait = RetryAfterOf(response, now);
             var status = (int)response.StatusCode;
             backOff[server] = (now + wait, status);
+            // From now on this server gets at most a request a second (docs/remote-tree-design.md §0).
+            StorageRequestBudget.For(Connection).Strict = true;
             response.Dispose();
             throw new StorageException(StorageError.Busy, $"{request.Method} {Uri.UnescapeDataString(request.RequestUri?.AbsolutePath ?? "")}: {status}, asked to wait {(int)wait.TotalSeconds} s",
                 status, null, null, wait) { Server = request.RequestUri?.Host };
@@ -436,8 +654,15 @@ public abstract class StorageClient
             403 => StorageError.Forbidden,
             404 or 409 or 410 => StorageError.NotFound,
             301 or 307 or 400 when code is "PermanentRedirect" or "AuthorizationHeaderMalformed" or "IllegalLocationConstraintException" => StorageError.WrongRegion,
+            423 => StorageError.Locked,
+            507 => StorageError.NoSpace,
+            413 => StorageError.TooLarge,
+            301 or 302 or 303 or 307 or 308 => StorageError.Redirected,
             _ => StorageError.Unexpected,
         };
+        if (code is "QuotaExceeded" or "XMinioStorageFull" or "StorageFull" or "InsufficientStorage") kind = StorageError.NoSpace;
+        if (code is "EntityTooLarge") kind = StorageError.TooLarge;
+        if (code is "RequestTimeTooSkewed") kind = StorageError.ClockSkew;
         // S3 says "403" for a wrong secret too: the code tells them apart.
         if (code is "SignatureDoesNotMatch" or "InvalidAccessKeyId" or "InvalidToken" or "ExpiredToken") kind = StorageError.Unauthorized;
         if (code is "NoSuchBucket") kind = StorageError.NotFound;
@@ -525,6 +750,18 @@ public static class StorageHttp
         };
         return new HttpClient(handler) { Timeout = timeout };
     }
+
+    /// <summary>
+    /// The client for remote documents (docs/remote-tree-design.md §4): no redirects followed by HttpClient (the storage
+    /// client decides: same host, reads only, credentials never elsewhere), no decompression (a compressed answer's ETag is
+    /// not the file's), and a long overall limit - each request has its own (<see cref="StorageClient.Limits"/>), so a
+    /// large file is not cut off at a fixed time.
+    /// </summary>
+    public static HttpClient CreateForFiles() => Create(TimeSpan.FromMinutes(30), null, h =>
+    {
+        h.AllowAutoRedirect = false;
+        h.AutomaticDecompression = DecompressionMethods.None;
+    });
 
     static readonly HashSet<string> idempotent = new(StringComparer.OrdinalIgnoreCase) { "GET", "HEAD", "PROPFIND", "MKCOL", "DELETE", "PUT", "OPTIONS" };
 
