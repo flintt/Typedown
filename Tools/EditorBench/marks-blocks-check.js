@@ -31,12 +31,16 @@ const { openEditor } = require('./harness');
     // what the page shows at its point (a formula's hidden code is not).
     const boxOf = text => page.evaluate(text => {
         const shown = e => { const r = e.getBoundingClientRect(); const at = r.height && document.elementFromPoint(r.left + Math.min(8, r.width / 2), r.top + r.height / 2); return !!at && (e === at || e.contains(at)); };
-        const all = text.startsWith('sel:') ? [...document.querySelectorAll(text.slice(4))] : [...document.querySelectorAll('#ag-editor-id *')].filter(e => !e.closest('.katex-mathml') && e.textContent.includes(text) && shown(e));
+        const find = test => text.startsWith('sel:') ? [...document.querySelectorAll(text.slice(4))] : [...document.querySelectorAll('#ag-editor-id *')].filter(e => !e.closest('.katex-mathml') && e.textContent.includes(text) && test(e));
+        // Brought into the window first (the page is longer than it once a formula is open).
+        const first = find(e => e.getBoundingClientRect().height > 0).filter((e, _, all) => !all.some(o => o !== e && e.contains(o)))[0];
+        if (first) { const r = first.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) first.scrollIntoView({ block: 'center' }); }
+        const all = find(shown);
         const e = all.filter(e => !all.some(o => o !== e && e.contains(o)))[0];
         if (!e) return null;
         const r = (e.closest('td, th') || e).getBoundingClientRect();
         const t = e.getBoundingClientRect();
-        return { x: t.left + Math.min(8, t.width / 2), y: t.top + t.height / 2, top: r.top, bottom: r.bottom };
+        return { x: t.left + Math.min(text.startsWith('sel:') ? 20 : 8, t.width / 2), y: t.top + t.height / 2, top: r.top, bottom: r.bottom };
     }, text);
     const clickIn = async text => {
         const b = await boxOf(text);
@@ -96,15 +100,17 @@ const { openEditor } = require('./harness');
         // Every kind of block: marked with the caret in it, the ribbon beside it, taken off again from the same place.
         // A formula, an HTML block: their rendering clicked (Muya's caret stayed in the block before, and Ctrl+F2 toggled
         // that one's mark).
-        for (const [text, start] of [['let beta', '```js'], ['sel:#ag-editor-id [data-role=MULTIPLEMATH] .ag-container-preview', '$$'], ['sel:#ag-editor-id [data-role=HTML] .ag-html-preview', '<div>html block</div>'], ['item two', '- item two'], ['nested item', '  - nested item'], ['item three', '- item three'], ['quoted line two', '> quoted line one'], ['Heading two', '## Heading two'], ['Intro paragraph', 'Intro paragraph.']]) {
+        // (A formula clicked opens its code, its picture floating over what follows: clicked again, it is the code.)
+        for (const [text, start, again] of [['let beta', '```js'], ['sel:#ag-editor-id [data-role=MULTIPLEMATH] .ag-container-preview .katex-html', '$$', 'sel:#ag-editor-id [data-role=MULTIPLEMATH] .ag-code-content'], ['sel:#ag-editor-id [data-role=HTML] .ag-html-preview > div', '<div>html block</div>'], ['item two', '- item two'], ['nested item', '  - nested item'], ['item three', '- item three'], ['quoted line two', '> quoted line one'], ['Heading two', '## Heading two'], ['Intro paragraph', 'Intro paragraph.']]) {
             await clickIn(text);
             await command('toggle');
             await pause(250);
             m = await marks();
-            check(m.length === 1 && m[0].line === lineOf(start), `${text}: marked at its block's line`, { m, want: lineOf(start) });
+            const where = await page.evaluate(() => { const n = getSelection().anchorNode; const p = []; for (let x = n && (n.nodeType === 1 ? n : n.parentElement); x && x.id !== 'ag-editor-id'; x = x.parentElement) p.push(x.tagName + '.' + String(x.className || '').split(' ')[1]); return p.join('<'); });
+            check(m.length === 1 && m[0].line === lineOf(start), `${text}: marked at its block's line`, { m, want: lineOf(start), selection: where });
             const shown = (await ribbons()).length;
             check(shown === 1, `${text}: one ribbon drawn`, await ribbons());
-            await clickIn(text);
+            await clickIn(again || text);
             await command('toggle');
             await pause(250);
             m = await marks();
@@ -164,6 +170,9 @@ const { openEditor } = require('./harness');
         check(m.length === starts.length && drawn.length === m.length, 'kinds: every kept mark found and drawn, one ribbon each', { m, drawn: drawn.length });
         for (let round = 0; round < starts.length + 2; round++) {
             const before = await marks();
+            // The first ribbon brought into the window.
+            await page.evaluate(() => { const x = document.querySelector('.td-marks .td-mark'); if (!x) return; const r = x.getBoundingClientRect(); if (r.top < 40 || r.bottom > innerHeight - 40) scrollBy(0, r.top - innerHeight / 2); });
+            await pause(300);
             const shown = await page.evaluate(() => [...document.querySelectorAll('.td-marks .td-mark')].map(x => { const r = x.getBoundingClientRect(); return { y: r.top + r.height / 2 }; }));
             if (!shown.length) break;
             // The first ribbon's block: the text beside it (the leftmost text at its height).
