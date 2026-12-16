@@ -188,6 +188,12 @@ namespace Typedown.Utilities
             }
             effect = Effect(files);
             Log.Debug($"FileDropTarget: drop {files.Count} file(s): {string.Join(", ", files)}");
+            if (DroppedOnRemoteFolder(point, files))
+            {
+                // Uploaded there as copies (the side bar's remote folder under the pointer), not opened.
+                effect = DROPEFFECT_COPY;
+                return 0;
+            }
             _ = window.DispatcherQueue.RunAsync(async () =>
             {
                 // async void on the UI thread: nothing above it would catch.
@@ -207,6 +213,31 @@ namespace Typedown.Utilities
             });
             return 0;
         }
+
+        // The side bar's remote folder under the pointer takes the files (FolderPage.TryRemoteDrop); on the UI thread, as
+        // OLE calls a drop target on the thread that registered it.
+        private bool DroppedOnRemoteFolder(POINTL point, List<string> files)
+        {
+            try
+            {
+                if (window.RootGrid?.XamlRoot is not { } root) return false;
+                var origin = new POINT();
+                ClientToScreen(window.Handle, ref origin);
+                var scale = root.RasterizationScale;
+                var at = new global::Windows.Foundation.Point((point.x - origin.x) / scale, (point.y - origin.y) / scale);
+                return Core.Controls.SidePanelControls.Pages.FolderPage.TryRemoteDrop(window.RootGrid, at, files);
+            }
+            catch (Exception ex)
+            {
+                Log.Debug($"FileDropTarget: looking for a remote folder under the drop: {ex.Message}");
+                return false;
+            }
+        }
+
+        private struct POINT { public int x, y; }
+
+        [DllImport("user32.dll", ExactSpelling = true)]
+        private static extern bool ClientToScreen(IntPtr hWnd, ref POINT point);
 
         private int EnterInner(System.Runtime.InteropServices.ComTypes.IDataObject dataObject, uint keyState, POINTL point, ref uint effect)
         {

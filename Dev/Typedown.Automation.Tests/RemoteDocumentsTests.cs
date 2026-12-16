@@ -401,6 +401,21 @@ namespace Typedown.Automation.Tests
         }
 
         [Fact]
+        public async Task ADownloadedCopyOpensWhenTheServerCannotBeReached()
+        {
+            // E2E job 1176 (RT18): started again without the server, a document opened before waited on its server and
+            // did not open.
+            var (docs, server, _, _) = Make();
+            server.Write("2026/a.md", "# a\n");
+            var copy = await docs.OpenAsync(A, null, CancellationToken.None);
+            server.Fail = StorageException.NoAnswer("nas:443", TimeSpan.FromSeconds(20));
+            Assert.Equal(copy, await docs.OpenAsync(A, null, CancellationToken.None));
+            Assert.Equal("# a\n", File.ReadAllText(copy));
+            // Never downloaded: there is nothing to open, and it says why.
+            await Assert.ThrowsAsync<StorageException>(() => docs.OpenAsync(new RemoteIdentity("loc", "other.md"), null, CancellationToken.None));
+        }
+
+        [Fact]
         public void AnAdoptedCopysFolderIsThereToBeSavedInto()
         {
             // Save as remote writes the copy at once (E2E job 1175: "Could not find a part of the path").

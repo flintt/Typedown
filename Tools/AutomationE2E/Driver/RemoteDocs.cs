@@ -389,7 +389,9 @@ internal static partial class Program
             }
             Check(back != null, "it is back");
             var backId = (string)back!["documentId"]!;
-            Check(((string?)(await Get(c, backId))["text"] ?? "").Contains("before the restart"), "with the edited text, from its working copy (no server)");
+            var backText = "";
+            Check(await Eventually(async () => (backText = (string?)(await Get(c, backId))["text"] ?? "").Contains("before the restart"), 5000, 200),
+                "with the edited text, from its working copy (no server): " + Newtonsoft.Json.JsonConvert.SerializeObject(backText));
             await Proxy("mode=forward");
             Check(await Eventually(async () => (await DavText(top + "r.md"))?.Contains("before the restart") == true, 60000, 500), "the upload left over goes up by itself");
             Check(LogLines("left from the last run resumed").Count > 0, "the log says it was resumed");

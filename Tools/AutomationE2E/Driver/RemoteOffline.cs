@@ -126,6 +126,7 @@ internal static partial class Program
             await TypeInto(c, id, " at the exit");
             await SaveByKeys(c, windowId);
             await Task.Delay(300);
+            var typed = (string?)(await Get(c, id))["text"];
             using var host = Process.GetProcessById(hostPid);
             var clock = Stopwatch.StartNew();
             foreach (var w in ((JArray)(await c.Call("window.list"))["windows"]!).Select(w => (string)w["windowId"]!).ToList())
@@ -138,7 +139,8 @@ internal static partial class Program
             Check(host.WaitForExit(15000), "the app exits");
             notes.Add($"window gone after {gone} ms, process after {clock.ElapsedMilliseconds} ms");
             Check(clock.Elapsed < TimeSpan.FromSeconds(12), "within the 5 s wait (and closing): " + clock.Elapsed);
-            Check((await DavText(top + "q.md"))?.Contains("at the exit") == true, "the server has the text saved at the exit");
+            var onServer = await DavText(top + "q.md");
+            Check(onServer?.Contains("at the exit") == true, "the server has the text saved at the exit: " + Newtonsoft.Json.JsonConvert.SerializeObject(onServer) + "; the editor had " + Newtonsoft.Json.JsonConvert.SerializeObject(typed));
         }
         finally
         {

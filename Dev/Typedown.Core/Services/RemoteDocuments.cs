@@ -297,7 +297,21 @@ namespace Typedown.Core.Services
             var version = listed;
             if (doc?.Base != null && File.Exists(copy))
             {
-                version ??= await session.Run(use, (c, t) => c.Stat(id.Path, t), ct);
+                // Without the server (known since its last request, or found now) the copy downloaded before opens; the
+                // checks when it is shown find a newer one later.
+                if (version == null && session.Unreachable != null)
+                {
+                    Trace?.Invoke($"remote documents: {id.LocationId}/{id.Path}: the server is not reached; opened from here");
+                    Touch(doc);
+                    return copy;
+                }
+                try { version ??= await session.Run(use, (c, t) => c.Stat(id.Path, t), ct); }
+                catch (StorageException e) when (e.Kind is StorageError.Unreachable or StorageError.Busy or StorageError.Interrupted)
+                {
+                    Trace?.Invoke($"remote documents: {id.LocationId}/{id.Path}: the server is not reached ({e.Kind}); opened from here");
+                    Touch(doc);
+                    return copy;
+                }
                 if (version == null) throw new StorageException(StorageError.NotFound, "the file is not on the server", 404);
                 if (version.SameAs(doc.Base))
                 {

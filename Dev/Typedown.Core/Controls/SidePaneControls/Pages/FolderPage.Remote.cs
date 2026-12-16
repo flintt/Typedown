@@ -62,6 +62,10 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         private void ReplaceRoot(ExplorerItem root)
         {
             var old = WorkFolderExplorerItem;
+            // A search open on the folder left behind (or on this PC, a remote one now shown) is not this tree's: the tree
+            // is shown (E2E job 1176: the last location's results stayed over the new one).
+            if ((old?.IsRemote == true || root.IsRemote) && old?.FullPath != root.FullPath && ViewModel?.UIViewModel is { FolderSearchOpen: true } ui)
+                ui.FolderSearchOpen = false;
             WorkFolderExplorerItem = root;
             old?.Dispose();
             treeList = null;
@@ -297,6 +301,25 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 ContentDialogResult.Secondary => RemoteCollision.KeepBoth,
                 _ => RemoteCollision.Skip,
             };
+        }
+
+        /// <summary>
+        /// Files from Explorer dropped at a point of the window (in its root's coordinates): uploaded when that is a
+        /// remote folder's row of the side bar (or a remote file's, into the folder it is in). The window's own drop
+        /// target has Explorer's drops (XAML never sees them unpackaged), so it asks here first; false when not there.
+        /// </summary>
+        public static bool TryRemoteDrop(UIElement windowRoot, global::Windows.Foundation.Point at, IReadOnlyList<string> files)
+        {
+            var hit = Microsoft.UI.Xaml.Media.VisualTreeHelper.FindElementsInHostCoordinates(at, windowRoot).ToList();
+            if (hit.OfType<FolderPage>().FirstOrDefault() is not { } page) return false;
+            var item = hit.OfType<FrameworkElement>().Select(e => e.DataContext as ExplorerItem).FirstOrDefault(i => i != null);
+            // A notice row (Loading…, a failure, the placeholder) is no place to drop on.
+            if (item is not { IsRemote: true, IsNotice: false }) return false;
+            var folder = item.Type == ExplorerItem.ExplorerItemType.Folder ? item : page.RemoteParentRow(item);
+            if (folder == null) return false;
+            Log.Debug($"remote tree: {files.Count} file(s) dropped from this PC on {folder.Remote.Location.Id}/{folder.RemotePath}");
+            _ = page.RemoteDropFiles(folder, files);
+            return true;
         }
 
         /// <summary>Files of this PC dropped on a remote folder (from Explorer): each uploaded as a copy (never a move),
