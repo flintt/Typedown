@@ -270,7 +270,7 @@ internal static partial class Program
     private static async Task SEL03(List<string> notes)
     {
         var lines = new List<string> { "# SEL03 a long drag", "" };
-        for (var i = 1; i <= 90; i++)
+        for (var i = 1; i <= 220; i++)
         {
             if (i % 10 == 0) { lines.Add($"## Section {i / 10}"); lines.Add(""); }
             // Done items among open ones (struck through, ticked), as a to-do list has them: Hide Done Items folds them.
@@ -343,6 +343,22 @@ internal static partial class Program
                 var last = JObject.Parse((string?)await Eval(sample) ?? "{}");
                 last["at"] = "back in the text";
                 samples.Add(last);
+                // The wheel turned with the button still held (down five notches, then up three), the mouse moved a
+                // little after each: the selection follows, from Q3 still.
+                var wheel = new List<JObject>();
+                foreach (var notch in new[] { -120, -120, -120, -120, -120, 120, 120, 120 })
+                {
+                    Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0800, mouseData = unchecked((uint)notch) } } });
+                    await Task.Delay(250);
+                    MoveTo(back.X + 3, back.Y); await Task.Delay(60); MoveTo(back.X, back.Y); await Task.Delay(150);
+                    var w = JObject.Parse((string?)await Eval(sample) ?? "{}");
+                    w["at"] = notch < 0 ? "wheel down" : "wheel up";
+                    wheel.Add(w);
+                }
+                notes.Add($"{label}, the wheel while held: {string.Join(" ", wheel.Select(x => x.ToString(Newtonsoft.Json.Formatting.None)))}");
+                var wheelLost = wheel.FirstOrDefault(x => !((string?)x["anchor"] ?? "").Contains("Q3:") || (int)x["length"]! < 50);
+                if (wheelLost != null) failures.Add($"{label}: the wheel turned with the button held lost the selection ({wheelLost.ToString(Newtonsoft.Json.Formatting.None)})");
+                if (wheel.Count >= 5 && (int)wheel[4]["y"]! <= (int)last["y"]!) failures.Add($"{label}: the wheel with the button held did not scroll ({last["y"]} to {wheel[4]["y"]})");
                 var heard = (string?)await Eval("JSON.stringify(window.__dragRec.events)") ?? "[]";
                 Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
                 pressed = false;
@@ -355,9 +371,13 @@ internal static partial class Program
                 for (var i = 0; i < held.Count; i++)
                 {
                     if (!((string?)held[i]["anchor"] ?? "").Contains("Q3:")) { failures.Add($"{label}: {held[i]["at"]} the selection no longer starts in Q3 ({held[i].ToString(Newtonsoft.Json.Formatting.None)})"); break; }
-                    if (i > 0 && ((int)held[i]["y"]! <= (int)held[i - 1]["y"]! || (int)held[i]["length"]! <= (int)held[i - 1]["length"]!))
-                    { failures.Add($"{label}: {held[i]["at"]} the page stopped scrolling or the selection stopped growing ({held[i - 1].ToString(Newtonsoft.Json.Formatting.None)} then {held[i].ToString(Newtonsoft.Json.Formatting.None)})"); break; }
+                    // (Source mode scrolls only once the pointer is out of the editor, as CodeMirror does: at its edge the
+                    // selection may stand still - it must never shrink or go.)
+                    if (i > 0 && ((int)held[i]["y"]! < (int)held[i - 1]["y"]! || (int)held[i]["length"]! < (int)held[i - 1]["length"]!))
+                    { failures.Add($"{label}: {held[i]["at"]} the page went back or the selection shrank ({held[i - 1].ToString(Newtonsoft.Json.Formatting.None)} then {held[i].ToString(Newtonsoft.Json.Formatting.None)})"); break; }
                 }
+                var below = held.Where(x => (string?)x["at"] == "below the editor").ToList();
+                if (below.Count > 1 && (int)below[^1]["y"]! - (int)held[0]["y"]! < 1500) failures.Add($"{label}: held below the editor the page did not scroll on ({held[0]["y"]} to {below[^1]["y"]})");
                 if (!((string?)last["anchor"] ?? "").Contains("Q3:") || (int)last["length"]! < 50) failures.Add($"{label}: back in the text the selection is gone ({last.ToString(Newtonsoft.Json.Formatting.None)})");
                 notes.Add("shot: " + Screenshot($"SEL03-{mode}-{(pane == "" ? "none" : pane)}{(hideDone ? "-hidedone" : "")}"));
             }
