@@ -147,7 +147,9 @@ const { openEditor } = require('./harness');
         check(!(await page.evaluate(() => window.__count.DragSelectLog)), 'no drag above was told as lost', await page.evaluate(() => window.__last.DragSelectLog));
         {
             await mode(false, false);
-            await load(md, '/tmp/drag.md');
+            // (Loaded as the review part was, by a later load than its own: the harness's load counts from 2.)
+            await page.evaluate(text => { delete window.__last.FileLoaded; window.__deliver('LoadFile', { text, loadId: 100, basePath: '/tmp', path: 'C:\\d.md' }); }, md);
+            await page.waitForFunction(() => window.__last.FileLoaded?.loadId === 100, { timeout: 60000 });
             await pause(500);
             const a = await boxOf('P1:'), b = await boxOf('P3:');
             await page.mouse.move(a.x, a.y);
