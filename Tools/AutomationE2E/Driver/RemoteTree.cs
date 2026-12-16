@@ -144,6 +144,8 @@ internal static partial class Program
                 ((SelectionItemPattern)item.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
                 if (connectionBox.TryGetCurrentPattern(ExpandCollapsePattern.Pattern, out var ec)) ((ExpandCollapsePattern)ec).Collapse();
             }
+            // The connection list's popup closes with an animation: a click at once can land on it.
+            await Task.Delay(700);
             async Task Enter(string folder)
             {
                 AutomationElement? row = null;
@@ -152,8 +154,16 @@ internal static partial class Program
                     var state = await c.Call("test.remote.tree", new { windowId });
                     throw new CaseFailed($"the dialog lists the folder '{folder}': {state["dialog"]?.ToString(Newtonsoft.Json.Formatting.None)}");
                 }
-                notes.Add($"row {folder}: {row!.Current.BoundingRectangle}, offscreen {row.Current.IsOffscreen}");
+                var before = (string?)(await c.Call("test.remote.tree", new { windowId }))["dialog"]?["folder"];
                 await Click(window, row!);
+                // Entered when the dialog's folder changes; a click the closing connection list took is said and made again.
+                async Task<bool> Moved() => await Eventually(async () => (string?)(await c.Call("test.remote.tree", new { windowId }))["dialog"]?["folder"] != before, 3000, 150);
+                if (!await Moved())
+                {
+                    notes.Add($"the click on the row {folder} ({row!.Current.BoundingRectangle}) did not enter it: clicked again");
+                    await Click(window, row!);
+                    Check(await Moved(), $"a click on the row {folder} enters it");
+                }
             }
             await Enter("rt01-" + run);
             await Enter("2026");
