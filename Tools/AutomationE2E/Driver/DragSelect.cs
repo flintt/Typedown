@@ -418,6 +418,80 @@ internal static partial class Program
         Check(failures.Count == 0, string.Join("; ", failures));
     }
 
+    /// <summary>
+    /// SEL05 (the user's 70): a selection made by a real drag (P2 to P5), then a press inside it and a drag down to P7 -
+    /// a new selection from the press, as anywhere else. The browser took the press for the start of a drag of the
+    /// selected text, which the editor drops nowhere: nothing was selected, nothing moved, the old selection stayed - as
+    /// if the button had been let go. The document is unchanged after it.
+    /// </summary>
+    private static async Task SEL05(List<string> notes)
+    {
+        var text = DragSelectFixture();
+        var path = Fixture("sel05.md", text);
+        using var c = await Session("e2e SEL05");
+        var id = await Open(c, path);
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<JToken?> Eval(string script) => (await c.Call("test.editor.eval", new { windowId, script }))["result"];
+        int screenW = GetSystemMetrics(0), screenH = GetSystemMetrics(1);
+        void MoveTo(int x, int y) => Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dx = x * 65535 / (screenW - 1), dy = y * 65535 / (screenH - 1), dwFlags = 0x0001 | 0x8000 } } });
+        void Down() => Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } });
+        void Up() => Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+        SetProcessDpiAwarenessContext(new IntPtr(-4));
+        var pressed = false;
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "visual", bounds = new { x = 40, y = 40, width = 1300, height = 900 }, sidePane = new { open = true, page = "outline" } });
+            await Task.Delay(1200);
+            await ClickEditorText(c, windowId, window, "Paragraph P1:");
+            async Task<(int X, int Y)> Point(string label, int dx)
+            {
+                var p = JObject.Parse((string?)await Eval("JSON.stringify((() => { const e = [...document.querySelectorAll('#ag-editor-id .ag-paragraph-content')].find(x => x.textContent.includes(" + Newtonsoft.Json.JsonConvert.ToString(label) + ")); const r = e.getBoundingClientRect(); return { x: Math.round(r.left + " + dx + "), y: Math.round(r.top + 11) } })())") ?? "{}");
+                var s = await c.Call("test.editor.screenPoint", new { windowId, x = (int)p["x"]!, y = (int)p["y"]! });
+                return ((int)s["x"]!, (int)s["y"]!);
+            }
+            const string state = "JSON.stringify((() => { const s = getSelection(); const b = n => { const e = n && (n.nodeType === 1 ? n : n.parentElement); const p = e && e.closest('#ag-editor-id p, #ag-editor-id li'); return p ? p.textContent.trim().slice(0, 16) : null }; return { length: s.toString().length, anchor: b(s.anchorNode), focus: b(s.focusNode) } })())";
+            async Task Drag((int X, int Y) from, (int X, int Y) to)
+            {
+                await Activate(window);
+                foreach (var dx in new[] { -6, -3, 0 }) { MoveTo(from.X + dx, from.Y); await Task.Delay(40); }
+                await Task.Delay(100);
+                Down();
+                pressed = true;
+                for (var k = 1; k <= 16; k++) { MoveTo(from.X + (to.X - from.X) * k / 16, from.Y + (to.Y - from.Y) * k / 16); await Task.Delay(40); }
+                await Task.Delay(300);
+            }
+            await Drag(await Point("Paragraph P2:", 4), await Point("Paragraph P5:", 200));
+            Up(); pressed = false;
+            await Task.Delay(400);
+            var first = JObject.Parse((string?)await Eval(state) ?? "{}");
+            notes.Add($"the first selection: {first.ToString(Newtonsoft.Json.Formatting.None)}");
+            Check((int)first["length"]! > 100 && ((string?)first["anchor"] ?? "").Contains("P2:"), $"a real drag selected P2 to P5 ({first})");
+            await Eval(DragRecorderScript);
+            await Eval("(() => { window.__dragRec.held = true; return true })()");
+            await Drag(await Point("Paragraph P3:", 120), await Point("Paragraph P7:", 60));
+            var during = JObject.Parse((string?)await Eval(state) ?? "{}");
+            var heard = (string?)await Eval("JSON.stringify(window.__dragRec.events)") ?? "[]";
+            Up(); pressed = false;
+            await Eval("(() => { window.__dragRec.held = false; return true })()");
+            await Task.Delay(600);
+            var after = JObject.Parse((string?)await Eval(state) ?? "{}");
+            notes.Add($"a press inside it and a drag to P7: during {during.ToString(Newtonsoft.Json.Formatting.None)}, after {after.ToString(Newtonsoft.Json.Formatting.None)}; heard {heard}");
+            notes.Add("shot: " + Screenshot("SEL05-after"));
+            var dragged = JArray.Parse(heard).Any(e => (string?)e["type"] is "dragstart" or "pointercancel");
+            Check(!dragged, $"the press inside the selection did not start a drag of the text (heard {heard})");
+            Check(((string?)during["anchor"] ?? "").Contains("P3:") && ((string?)during["focus"] ?? "").Contains("P7:") && (int)during["length"]! > 50, $"a new selection from P3 to P7 while the button is held ({during})");
+            Check(((string?)after["anchor"] ?? "").Contains("P3:") && ((string?)after["focus"] ?? "").Contains("P7:"), $"and after the release ({after})");
+            Check(((string?)(await Get(c, id))["text"] ?? "").Replace("\r", "") == text, "the document is unchanged");
+        }
+        finally
+        {
+            if (pressed) Up();
+            try { await c.Call("window.setView", new { windowId, mode = "visual", sidePane = new { open = false } }); } catch { }
+            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+        }
+    }
+
     // A click at a line's start in either editor: the visual one's paragraph, source mode's line.
     private static async Task ClickEditorTextOrLine(Client c, string windowId, IntPtr window, string text)
     {
