@@ -262,8 +262,8 @@ internal static partial class Program
     /// SEL03 (the user's 70, 2026-12-16 again: "拖动到滚动时候就会丢" - the drag is lost once it makes the page scroll): a
     /// long document, a real press in the third paragraph, the mouse taken to the editor's bottom edge and held there
     /// (the page scrolls under it, the selection growing), then further down out of the editor and held, then back up
-    /// into the text - with the outline shown (its mark follows the headings scrolled past), with no side pane, and in
-    /// source mode. At each sample while held the page has scrolled further and the selection is longer, its start still
+    /// into the text - with the outline shown (its mark follows the headings scrolled past), with no side pane, with Hide
+    /// Done Items on (the user has it on; done items are among the paragraphs), and in source mode. At each sample while held the page has scrolled further and the selection is longer, its start still
     /// in the paragraph pressed; back in the text its end is under the pointer; the page hears no button-up, lost
     /// capture or blur before the release.
     /// </summary>
@@ -273,6 +273,8 @@ internal static partial class Program
         for (var i = 1; i <= 90; i++)
         {
             if (i % 10 == 0) { lines.Add($"## Section {i / 10}"); lines.Add(""); }
+            // Done items among open ones (struck through, ticked), as a to-do list has them: Hide Done Items folds them.
+            if (i % 6 == 0) { lines.AddRange(new[] { $"- ~~done item {i} one~~", $"- ~~done item {i} two~~", $"- [x] ticked item {i}", $"- open item {i}", "" }); }
             lines.Add($"Long paragraph Q{i}: with **bold** and *italic* words, more words to fill the line and wrap it once in the window.");
             lines.Add("");
         }
@@ -295,8 +297,9 @@ internal static partial class Program
         })())";
         try
         {
-            foreach (var (label, mode, pane) in new[] { ("visual, outline shown", "visual", "outline"), ("visual, no side pane", "visual", ""), ("source mode, outline shown", "source", "outline") })
+            foreach (var (label, mode, pane, hideDone) in new[] { ("visual, outline shown", "visual", "outline", false), ("visual, no side pane", "visual", "", false), ("visual, outline shown, Hide Done Items on", "visual", "outline", true), ("source mode, outline shown", "source", "outline", false) })
             {
+                await c.Call("test.settings.set", new { windowId, name = "HideDone", value = hideDone });
                 await c.Call("window.setView", new { windowId, mode, bounds = new { x = 40, y = 40, width = 1300, height = 800 }, sidePane = pane == "" ? (object)new { open = false } : new { open = true, page = pane } });
                 await Task.Delay(1200);
                 await Eval("(() => { scrollTo(0, 0); const s = document.querySelector('.CodeMirror-scroll'); if (s) s.scrollTop = 0; return true })()");
@@ -356,12 +359,13 @@ internal static partial class Program
                     { failures.Add($"{label}: {held[i]["at"]} the page stopped scrolling or the selection stopped growing ({held[i - 1].ToString(Newtonsoft.Json.Formatting.None)} then {held[i].ToString(Newtonsoft.Json.Formatting.None)})"); break; }
                 }
                 if (!((string?)last["anchor"] ?? "").Contains("Q3:") || (int)last["length"]! < 50) failures.Add($"{label}: back in the text the selection is gone ({last.ToString(Newtonsoft.Json.Formatting.None)})");
-                notes.Add("shot: " + Screenshot($"SEL03-{mode}-{(pane == "" ? "none" : pane)}"));
+                notes.Add("shot: " + Screenshot($"SEL03-{mode}-{(pane == "" ? "none" : pane)}{(hideDone ? "-hidedone" : "")}"));
             }
         }
         finally
         {
             if (pressed) Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+            try { await c.Call("test.settings.set", new { windowId, name = "HideDone", value = false }); } catch { }
             try { await c.Call("window.setView", new { windowId, mode = "visual", sidePane = new { open = false } }); } catch { }
             try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
         }
