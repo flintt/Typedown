@@ -23,6 +23,7 @@ import { markStartup, sendStartupMarks } from "services/startupMarks";
 import { markedForExport, markRendered } from "services/reviewExport";
 import { connectMarksHost, loadMarks, marksCommand, StoredMark, syncMarks } from "services/marks";
 import { installDragWatch } from "services/dragWatch";
+import { installSelectionPress } from "services/selectionPress";
 import { command as reviewCommand, revisionsForExport, connectReviewHost, installReviewActions, noteChangeMoved, noteChangeSource, presentNow as presentReviewOriginal, refresh as refreshReview, registerOriginalPresenter, reportNow as reportReview, ReviewPayload, reviewLabels, setReview } from "services/reviewSession";
 import { showOriginal } from "services/reviewOriginal";
 
@@ -722,6 +723,7 @@ const Editor: React.FC = () => {
     }), []);
     useEffect(() => transport.addListener<{ command: string, source?: string | null }>('ReviewCommand', ({ command, source }) => reviewCommand(command, source)), []);
     useEffect(() => installDragWatch(), []);
+    useEffect(() => installSelectionPress(), []);
     useEffect(() => {
         installReviewActions()
         connectReviewHost({
