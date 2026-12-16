@@ -151,7 +151,8 @@ namespace Typedown.Automation.Tests
             Assert.Equal(2, estimate.Files);
             var whole = new List<FolderSearchHit>();
             var last = await search.WholeContentAsync("n/", "needle", whole.Add, _ => { }, CancellationToken.None);
-            Assert.Equal(new[] { "a.md", "c/c.md" }, whole.Select(h => h.RelativePath).OrderBy(x => x, StringComparer.Ordinal));
+            // a.md was shown by the first pass: not again (E2E job 1185's picture had it twice); both counted as found.
+            Assert.Equal(new[] { "c/c.md" }, whole.Select(h => h.RelativePath));
             Assert.Equal(2, last.Downloaded);
             Assert.Equal(2, last.Found);
             // Kept: next time nothing to download.

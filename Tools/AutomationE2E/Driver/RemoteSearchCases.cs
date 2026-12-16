@@ -98,6 +98,8 @@ internal static partial class Program
             Check(await Eventually(() => Task.FromResult(FindIn(window, "SearchContent:sub/there.md") != null), 30000, 300), "the whole folder searched: the other found");
             await Eventually(() => Task.FromResult(SearchStatusText(window).Contains("downloaded")), 15000);
             notes.Add("whole: " + SearchStatusText(window));
+            var hereRows = Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.AutomationIdProperty, "SearchContent:here.md")).Count;
+            Check(hereRows == 1, "the copy found first is listed once: " + hereRows);
             var gets = await ProxyCount("GET");
             Check(gets == 2, "the two not here downloaded: " + gets);
             notes.Add("shot: " + SideBarShot("RT22-content"));

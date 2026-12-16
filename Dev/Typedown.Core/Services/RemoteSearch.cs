@@ -125,6 +125,10 @@ namespace Typedown.Core.Services
 
         /// <summary>The working copies already here under <paramref name="root"/> searched for the text (no request): how
         /// many were read.</summary>
+        // The content hits the first pass (the copies here) reported, by query: the whole folder's pass counts them and
+        // does not show them again.
+        private readonly HashSet<(string Query, string Path)> shownContent = new();
+
         public int ContentInCache(string root, string query, Action<FolderSearchHit> report)
         {
             var read = 0;
@@ -134,7 +138,11 @@ namespace Typedown.Core.Services
                 read++;
                 string text;
                 try { text = File.ReadAllText(copy); } catch { continue; }
-                if (Snippet(text, query) is { } snippet) report(ContentHit(root, path, snippet));
+                if (Snippet(text, query) is { } snippet)
+                {
+                    lock (shownContent) shownContent.Add((query, path));
+                    report(ContentHit(root, path, snippet));
+                }
             }
             return read;
         }
@@ -194,7 +202,9 @@ namespace Typedown.Core.Services
             {
                 if (Snippet(text, query) is not { } snippet) return;
                 lock (reported) { if (!reported.Add(path)) return; found++; }
-                report(ContentHit(root, path, snippet));
+                bool shown;
+                lock (shownContent) shown = shownContent.Contains((query, path));
+                if (!shown) report(ContentHit(root, path, snippet));
             }
             // The ones here first: no request.
             foreach (var f in all.Except(todo))
