@@ -384,7 +384,9 @@ internal static partial class Program
                 notes.Add($"{label}, the wheel while held: {string.Join(" ", wheel.Select(x => x.ToString(Newtonsoft.Json.Formatting.None)))}");
                 var wheelLost = wheel.FirstOrDefault(x => !((string?)x["anchor"] ?? "").Contains("Q3:") || (int)x["length"]! < 50);
                 if (wheelLost != null) failures.Add($"{label}: the wheel turned with the button held lost the selection ({wheelLost.ToString(Newtonsoft.Json.Formatting.None)})");
-                if (wheel.Count >= 5 && (int)wheel[4]["y"]! <= (int)last["y"]!) failures.Add($"{label}: the wheel with the button held did not scroll ({last["y"]} to {wheel[4]["y"]})");
+                var bottom = (int?)await Eval("(() => { const s = document.querySelector('.CodeMirror-scroll'); return Math.round(s ? s.scrollHeight - s.clientHeight : document.documentElement.scrollHeight - innerHeight) })()") ?? 0;
+                // (Not where the drag had already reached the document's end - a test VM scrolls faster, job 1168.)
+                if (wheel.Count >= 5 && (int)last["y"]! < bottom - 600 && (int)wheel[4]["y"]! <= (int)last["y"]!) failures.Add($"{label}: the wheel with the button held did not scroll ({last["y"]} to {wheel[4]["y"]})");
                 var heard = (string?)await Eval("JSON.stringify(window.__dragRec.events)") ?? "[]";
                 Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
                 pressed = false;
