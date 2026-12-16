@@ -106,7 +106,8 @@ namespace Typedown.Core.Controls
                 last = await search.WholeContentAsync(remoteFolder, remoteQuery, hit => DispatcherQueue.TryEnqueueSafe(() => { if (!cts.IsCancellationRequested) Show(hit); }),
                     p => DispatcherQueue.TryEnqueueSafe(() =>
                     {
-                        if (!cts.IsCancellationRequested && !p.Done)
+                        // A progress queued before the end is not shown over the summary.
+                        if (!cts.IsCancellationRequested && !p.Done && last == null)
                             Status = string.Format(S("RemoteSearch.Downloading", "Downloaded {0} of {1} · {2} found"), p.Downloaded, p.ToDownload, p.Found);
                     }), cts.Token);
                 Status = Summary(new RemoteSearchProgress(last.FoldersDone, last.FoldersKnown, last.Items), last);

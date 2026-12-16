@@ -96,8 +96,12 @@ internal static partial class Program
             Check(await ProxyCount("GET") == 0, "nothing downloaded for it");
             await Click(window, await WaitFor(window, "SearchRemoteWhole", 5000));
             Check(await Eventually(() => Task.FromResult(FindIn(window, "SearchContent:sub/there.md") != null), 30000, 300), "the whole folder searched: the other found");
-            await Eventually(() => Task.FromResult(SearchStatusText(window).Contains("downloaded")), 15000);
+            // The whole pass's summary ("… names found … · content: 2 of 2 files downloaded, 2 found"), not its progress.
+            static bool Summed(string t) => t.Contains("names found") && System.Text.RegularExpressions.Regex.IsMatch(t, @"\d+ of \d+ files downloaded");
+            await Eventually(() => Task.FromResult(Summed(SearchStatusText(window))), 15000);
+            await Task.Delay(500);
             notes.Add("whole: " + SearchStatusText(window));
+            Check(Summed(SearchStatusText(window)), "it ends on the summary: " + SearchStatusText(window));
             var hereRows = Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.AutomationIdProperty, "SearchContent:here.md")).Count;
             Check(hereRows == 1, "the copy found first is listed once: " + hereRows);
             var gets = await ProxyCount("GET");
