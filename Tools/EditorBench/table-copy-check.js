@@ -68,9 +68,10 @@ const PART = {
       return post(raw);
     };
   });
-  const lastTarget = () => page.evaluate(() => window.__targets[window.__targets.length - 1] ?? window.__typedownContextMenuTarget ?? null);
+  // The harness keeps each kind of message the page sends, put together again (window.__last).
+  const lastTarget = () => page.evaluate(() => window.__last.ContextMenuTarget ?? null);
   const rightClickAt = async (x, y) => {
-    await page.evaluate(() => { window.__targets.length = 0; });
+    await page.evaluate(() => { delete window.__last.ContextMenuTarget; });
     await page.mouse.click(x, y, { button: 'right' });
     await pause(200);
     return lastTarget();

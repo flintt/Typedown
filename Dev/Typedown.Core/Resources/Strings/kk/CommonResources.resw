@@ -1506,4 +1506,10 @@
     <value>Осы құжаттағы белгілерді тазалау</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>Кестені былайша көшіру</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>Таңдалған ұяшықтарды былайша көшіру</value>
+  </data>
 </root>

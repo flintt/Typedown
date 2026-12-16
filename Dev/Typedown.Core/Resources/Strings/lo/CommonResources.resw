@@ -1506,4 +1506,10 @@
     <value>ລຶບເຄື່ອງໝາຍໃນເອກະສານນີ້</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>ສຳເນົາຕາຕະລາງເປັນ</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>ສຳເນົາຫ້ອງທີ່ເລືອກເປັນ</value>
+  </data>
 </root>

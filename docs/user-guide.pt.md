@@ -87,6 +87,8 @@ Durante a edição, o menu do botão direito tem também **Copiar como Markdown*
 
 **Copiar diagramas, fórmulas e tabelas**: passe o rato sobre um diagrama, um bloco matemático ou uma tabela e aparece um botão de copiar no canto superior direito. Um diagrama é copiado como imagem: uma imagem no Word, e de novo o seu Markdown quando colado aqui. Uma fórmula colada no Word é uma equação que pode continuar a editar; uma tabela colada no Word ou noutro editor de texto formatado é uma tabela. Clique com o botão direito numa tabela para ter também **Copiar tabela** (não no Modo de código-fonte).
 
+**Copiar uma tabela como texto**: clique com o botão direito numa tabela e escolha **Copiar tabela como** > **Texto sem formatação**, **CSV** ou **TSV**, no editor visual, no modo de leitura e no modo de código-fonte. O texto sem formatação alinha as colunas com espaços e põe uma linha sob o cabeçalho, para e-mails, conversas e comentários de código; CSV e TSV são para folhas de cálculo e programas (uma folha de cálculo cola TSV como células). Ligações, código e negrito nas células dão o seu texto, `\|` passa a `|`, e um `<br>` é uma quebra de linha no texto sem formatação e no CSV e um espaço no TSV. Selecione primeiro algumas células (arrastando por cima delas, ou selecionando de uma célula para outra) e o menu passa a **Copiar células selecionadas como**, que copia só essas.
+
 **A barra de estado** (no fundo da janela; Ver → Barra de estado mostra-a e esconde-a):
 
 - **Botão de modo**: o ícone mostra o modo atual (visual, código-fonte, leitura); um clique lista os modos. O olho ao lado entra no Modo de leitura com um clique, e a etiqueta «Modo de leitura» leva-o de volta ao modo de onde veio (o Modo de código-fonte, se era onde estava)

@@ -42,6 +42,11 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public bool ContextMenuInTable { get; set; }
         /// <summary>
+        /// The cells selected in that table at the right-click (cells dragged across, or a text selection from one cell to
+        /// another), 0 for none: the menu's "Copy selected cells as" instead of "Copy table as". In source mode too.
+        /// </summary>
+        public int ContextMenuTableCells { get; set; }
+        /// <summary>
         /// What else the last right-click was on (the same report): a link's address (null: none), a code block, a display
         /// formula or a diagram ("math", "diagram", null) - the menu's items for that object (the 2026-11-11 menu report).
         /// </summary>
@@ -112,6 +117,8 @@ namespace Typedown.Core.ViewModels
         public Command<string> PasteCommand { get; } = new();
         public Command<string> CopyCommand { get; } = new();
         public Command<Unit> CopyTableCommand { get; } = new();
+        /// <summary>Copy table as (or Copy selected cells as): "text", "csv" or "tsv" (the page's services/tableCopy).</summary>
+        public Command<string> CopyTableAsCommand { get; } = new();
         /// <summary>The selection, as Markdown, added at the end of the scratchpad, which is shown (the user's 33).</summary>
         public Command<Unit> PutInScratchpadCommand { get; } = new();
         /// <summary>View > Scratchpad: its window shown or hidden - only with it on (Settings > General; its key is still registered).</summary>
@@ -197,6 +204,7 @@ namespace Typedown.Core.ViewModels
             EventCenter.GetObservable<EditorEventArgs>("ContextMenuTarget").Subscribe(x =>
             {
                 ContextMenuInTable = x.Args?["table"]?.Value<bool>() ?? false;
+                ContextMenuTableCells = ContextMenuInTable && x.Args?["tableCells"]?.Type == JTokenType.Integer ? x.Args["tableCells"].Value<int>() : 0;
                 ContextMenuLink = x.Args?["link"]?.Type == JTokenType.String ? x.Args["link"].ToString() : null;
                 ContextMenuInCode = x.Args?["code"]?.Value<bool>() ?? false;
                 ContextMenuBlock = x.Args?["block"]?.Type == JTokenType.String ? x.Args["block"].ToString() : null;
@@ -206,7 +214,7 @@ namespace Typedown.Core.ViewModels
                 var review = x.Args?["review"] as JObject;
                 ContextMenuOnRevision = review?["revision"]?.Type == JTokenType.String;
                 ContextMenuOnGhost = review?["ghost"]?.Value<bool>() ?? false;
-                Log.Debug($"context menu: right-click {(ContextMenuInTable ? "in" : "not in")} a table{(ContextMenuLink != null ? ", on a link" : "")}{(ContextMenuInCode ? ", in code" : "")}{(ContextMenuBlock != null ? ", on a " + ContextMenuBlock : "")}");
+                Log.Debug($"context menu: right-click {(ContextMenuInTable ? "in" : "not in")} a table{(ContextMenuTableCells > 0 ? $" ({ContextMenuTableCells} cells selected)" : "")}{(ContextMenuLink != null ? ", on a link" : "")}{(ContextMenuInCode ? ", in code" : "")}{(ContextMenuBlock != null ? ", on a " + ContextMenuBlock : "")}");
             });
             EventCenter.GetObservable<EditorEventArgs>("SectionMoved").Subscribe(x => SectionMoved?.Invoke(x.Args?["ok"]?.Value<bool>() ?? false, x.Args?["reason"]?.ToString(), x.Args));
             EventCenter.GetObservable<EditorEventArgs>("CodeMirrorSelectionChange").Subscribe(x => OnCodeMirrorSelectionChange(x.Args));
@@ -287,6 +295,7 @@ namespace Typedown.Core.ViewModels
             CutCommand.OnExecute.Subscribe(x => Cut(x));
             CopyCommand.OnExecute.Subscribe(x => Copy(x));
             CopyTableCommand.OnExecute.Subscribe(_ => CopyTable());
+            CopyTableAsCommand.OnExecute.Subscribe(format => { if (format is "text" or "csv" or "tsv") MarkdownEditor?.PostMessage("CopyTableAs", new { format }); });
             PutInScratchpadCommand.OnExecute.Subscribe(_ => PutInScratchpad());
             ToggleScratchpadCommand.OnExecute.Subscribe(_ => { if (Settings.ScratchpadEnabled) Scratchpad.Toggle(); });
             ContextMenuActionCommand.OnExecute.Subscribe(action => MarkdownEditor?.PostMessage("ContextMenuAction", new { action }));

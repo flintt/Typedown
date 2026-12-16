@@ -87,6 +87,8 @@ While editing, the right-click menu also has **Copy as Markdown** (Ctrl+Shift+C)
 
 **Copying diagrams, formulas and tables**: hover over a diagram, a math block or a table and a copy button appears at its top right. A diagram is copied as a picture: a picture in Word, and its Markdown again when pasted back here. A formula pasted into Word is an equation you can go on editing; a table pasted into Word or another rich text editor is a table. Right-click a table for **Copy Table** too (not in Source Code Mode).
 
+**Copying a table as text**: right-click a table and choose **Copy Table As** > **Plain Text**, **CSV** or **TSV** - in the visual editor, Reading Mode and Source Code Mode. Plain text lines the columns up with spaces under a rule below the header, for mail, chat and code comments; CSV and TSV are for spreadsheets and programs (a spreadsheet pastes TSV as cells). Links, code and bold in the cells give their text, `\|` becomes `|`, and a `<br>` is a line break in plain text and CSV and a space in TSV. Select some cells first (drag across them, or select from one cell to another) and the menu becomes **Copy Selected Cells As**, which copies only those.
+
 **The status bar** (at the bottom of the window; View → Status Bar turns it on and off):
 
 - **Mode button**: its icon shows the current mode (visual, source code, reading); a click lists the modes. The eye next to it goes into Reading Mode in one click, and the "Reading Mode" label takes you back to the mode you came from (Source Code Mode if that is where you were)

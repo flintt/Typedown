@@ -280,6 +280,12 @@ namespace Typedown.Core.Controls
 
         /// <summary>The line under the object's items: there when one of them is (flags only: x:Bind calls no function with a null argument).</summary>
         public static Visibility ObjectGroupVisibility(bool inTable, bool onLink, bool inCode, bool onMath, bool onDiagram, bool onRevision, bool sourceCode) =>
-            !sourceCode && (inTable || onLink || inCode || onMath || onDiagram || onRevision) ? Visibility.Visible : Visibility.Collapsed;
+            inTable || (!sourceCode && (onLink || inCode || onMath || onDiagram || onRevision)) ? Visibility.Visible : Visibility.Collapsed;
+
+        /// <summary>Copy table as: right-clicked in a table, in every mode (source mode reports a Markdown table under the click).</summary>
+        public static Visibility CopyTableAsVisibility(bool inTable) => inTable ? Visibility.Visible : Visibility.Collapsed;
+
+        /// <summary>"Copy table as", or "Copy selected cells as" when the right-click came with cells selected in the table.</summary>
+        public static string CopyTableAsText(int selectedCells) => Locale.GetString(selectedCells > 0 ? "CopyCellsAsMenu" : "CopyTableAsMenu");
     }
 }

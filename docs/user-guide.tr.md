@@ -87,6 +87,8 @@ Düzenlerken sağ tıklama menüsünde ham Markdown'u kopyalayan **Markdown olar
 
 **Diyagramları, formülleri ve tabloları kopyalama**: bir diyagramın, formül bloğunun ya da tablonun üzerine geldiğinizde sağ üstünde bir kopyalama düğmesi belirir. Diyagram resim olarak kopyalanır: Word'de bir resimdir, buraya geri yapıştırıldığında yine Markdown'u olur. Word'e yapıştırılan bir formül, düzenlemeye devam edebileceğiniz bir denklemdir; Word'e ya da başka bir zengin metin düzenleyicisine yapıştırılan tablo bir tablodur. Bir tabloya sağ tıklayarak **Tabloyu kopyala** da seçilebilir (Kaynak kodu modunda değil).
 
+**Tabloyu metin olarak kopyalama**: bir tabloya sağ tıklayıp **Tabloyu farklı kopyala** > **Düz metin**, **CSV** veya **TSV** seçin; görsel düzenleyicide, okuma modunda ve kaynak kod modunda çalışır. Düz metin sütunları boşluklarla hizalar ve başlık satırının altına bir çizgi çeker; e-posta, sohbet ve kod yorumları içindir. CSV ve TSV elektronik tablolar ve programlar içindir (elektronik tablo TSV'yi hücre hücre yapıştırır). Hücrelerdeki bağlantılar, kod ve kalın yazı metinlerine dönüşür, `\|` `|` olur; `<br>` düz metinde ve CSV'de satır sonu, TSV'de boşluktur. Önce birkaç hücre seçerseniz (üzerlerinden sürükleyerek ya da bir hücreden diğerine seçerek) menü **Seçili hücreleri farklı kopyala** olur ve yalnızca onları kopyalar.
+
 **Durum çubuğu** (pencerenin altında; Görünüm → Durum çubuğu açıp kapatır):
 
 - **Mod düğmesi**: simgesi geçerli modu gösterir (görsel, kaynak kodu, okuma); tıklayınca modları listeler. Yanındaki göz tek tıklamayla Okuma moduna geçirir, "Okuma modu" etiketi ise sizi geldiğiniz moda geri götürür (oradaysanız Kaynak kodu moduna)

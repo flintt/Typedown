@@ -1506,4 +1506,10 @@
     <value>ഈ പ്രമാണത്തിലെ അടയാളങ്ങൾ മായ്ക്കുക</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>പട്ടിക ഇങ്ങനെ പകർത്തുക</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്ത സെല്ലുകൾ ഇങ്ങനെ പകർത്തുക</value>
+  </data>
 </root>

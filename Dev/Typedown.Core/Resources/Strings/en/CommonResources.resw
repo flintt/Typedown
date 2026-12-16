@@ -1463,6 +1463,14 @@
     <value>Copy As</value>
     <comment>编辑区右键菜单的子菜单名：复制为（纯文本 / Markdown / HTML）</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>Copy Table As</value>
+    <comment>表格右键菜单的子菜单名：把表格复制为纯文本 / CSV / TSV</comment>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>Copy Selected Cells As</value>
+    <comment>表格里选了几个单元格时同一子菜单的名字：把选中的单元格复制为纯文本 / CSV / TSV</comment>
+  </data>
   <data name="PlainTextFormat" xml:space="preserve">
     <value>Plain Text</value>
     <comment>“复制为”子菜单里的一项：纯文本</comment>

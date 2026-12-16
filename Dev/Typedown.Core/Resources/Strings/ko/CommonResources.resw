@@ -1506,4 +1506,10 @@
     <value>이 문서의 책갈피 모두 지우기</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>표를 다음 형식으로 복사</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>선택한 셀을 다음 형식으로 복사</value>
+  </data>
 </root>

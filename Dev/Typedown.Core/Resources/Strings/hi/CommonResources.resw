@@ -1506,4 +1506,10 @@
     <value>इस दस्तावेज़ के सभी चिह्न साफ़ करें</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>तालिका को इस रूप में कॉपी करें</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>चुने गए सेल को इस रूप में कॉपी करें</value>
+  </data>
 </root>

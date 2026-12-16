@@ -1506,4 +1506,10 @@
     <value>ଏହି ଡକ୍ୟୁମେଣ୍ଟର ଚିହ୍ନ ସଫା କରନ୍ତୁ</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>ସାରଣୀକୁ ଏହି ଭାବେ କପି କରନ୍ତୁ</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>ଚୟନିତ ସେଲ୍‌ଗୁଡ଼ିକୁ ଏହି ଭାବେ କପି କରନ୍ତୁ</value>
+  </data>
 </root>

@@ -1506,4 +1506,10 @@
     <value>Išvalyti šio dokumento žymes</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>Kopijuoti lentelę kaip</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>Kopijuoti pasirinktus langelius kaip</value>
+  </data>
 </root>

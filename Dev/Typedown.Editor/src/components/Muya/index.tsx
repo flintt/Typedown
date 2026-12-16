@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { TABLE_FORMATS, putTableText, visualTableTarget, visualTableText } from 'services/tableCopy';
+import type { TableFormat } from 'services/tableText';
 import { keyBinding, matchesKey } from "./lib/utils/keyBinding";
 import { anchorKey, PREVIEW_FROM_CHARS, ScrollAnchor, scrollForAnchor, startsAlike } from "services/loadPreview";
 
@@ -1078,6 +1080,15 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         (editor as any)?.contentState.copyTableAtMenu()
     }), [editor]);
 
+    // The menu's Copy table as: the table (or the cells) right-clicked, as plain text, CSV or TSV (services/tableCopy).
+    useEffect(() => transport.addListener<{ format: TableFormat }>('CopyTableAs', ({ format }) => {
+        const contentState = (editor as any)?.contentState
+        if (!contentState || !TABLE_FORMATS.includes(format)) return
+        const kept = contentState.contextMenuObject?.table ?? visualTableTarget(contentState, contentState.contextMenuTarget ?? null)
+        const text = kept && visualTableText(contentState, kept, format)
+        if (text != null) putTableText(text, format)
+    }), [editor]);
+
     // The menu's items for the object right-clicked (ContextMenuTarget below): done on that element, as its own button or
     // Ctrl+click does it.
     useEffect(() => transport.addListener<{ action: string }>('ContextMenuAction', ({ action }) => {
@@ -1160,6 +1171,9 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
                     pre: (target?.closest?.('#ag-editor-id pre[data-role]') as HTMLElement | null)?.id || null,
                     figure: (target?.closest?.('#ag-editor-id figure[data-role]') as HTMLElement | null)?.id || null,
                     review: reviewAtTarget(target)?.revision || null,
+                    // Copy table as / Copy selected cells as (services/tableCopy): the table and the cells, taken now -
+                    // the right-click moves the caret and with it the text selection.
+                    table: target?.closest?.('#ag-editor-id figure[data-role="TABLE"]') ? visualTableTarget(contentState, target) : null,
                 }
             }
             // The object under the pointer, for the menu's own items (the 2026-11-11 menu report): a link's address, a code
@@ -1169,6 +1183,8 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             const role = figure?.dataset?.role || ''
             const found = {
                 table: !!target?.closest?.('#ag-editor-id figure[data-role="TABLE"]'),
+                // Cells selected in that table (a range Copy table as copies instead of the whole table); 0: none.
+                tableCells: (contentState?.contextMenuObject?.table?.cells as number | undefined) ?? 0,
                 link: link ? link.getAttribute('href') : null,
                 code: !figure && !!target?.closest?.('#ag-editor-id pre[data-role="fencecode"], #ag-editor-id pre[data-role="indentcode"]'),
                 block: role === 'MULTIPLEMATH' ? 'math' : /^(MERMAID|FLOWCHART|SEQUENCE|PLANTUML|VEGA-LITE)$/.test(role) ? 'diagram' : null,

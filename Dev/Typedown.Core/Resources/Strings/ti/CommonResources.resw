@@ -1505,4 +1505,10 @@
     <value>ኣብዚ ሰነድ ዘለዉ ምልክታት ኣጽሪ</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>ሰሌዳ ከም … ቅዳሕ</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>ዝተመርጹ ክፍልታት ከም … ቅዳሕ</value>
+  </data>
 </root>

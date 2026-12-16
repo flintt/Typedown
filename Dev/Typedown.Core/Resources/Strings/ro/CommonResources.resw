@@ -1506,4 +1506,10 @@
     <value>Șterge marcajele din acest document</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>Copiere tabel ca</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>Copiere celule selectate ca</value>
+  </data>
 </root>

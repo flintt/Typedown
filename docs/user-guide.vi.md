@@ -87,6 +87,8 @@ Khi đang soạn, menu chuột phải còn có **Sao chép dưới dạng Markdo
 
 **Sao chép sơ đồ, công thức và bảng**: rê chuột lên một sơ đồ, một khối công thức hoặc một bảng, nút sao chép sẽ hiện ở góc trên bên phải. Sơ đồ được sao chép thành hình ảnh: là hình ảnh trong Word, và lại là Markdown của nó khi dán trở lại đây. Công thức dán vào Word là một phương trình bạn có thể tiếp tục chỉnh sửa; bảng dán vào Word hoặc trình soạn thảo văn bản định dạng khác là một bảng. Bấm chuột phải vào bảng cũng có **Sao chép bảng** (trừ ở Chế độ mã nguồn).
 
+**Sao chép bảng dưới dạng văn bản**: nhấp chuột phải vào bảng và chọn **Sao chép bảng dưới dạng** > **Văn bản thuần**, **CSV** hoặc **TSV**, trong trình soạn thảo trực quan, chế độ đọc và chế độ mã nguồn. Văn bản thuần căn các cột bằng dấu cách và kẻ một đường dưới hàng tiêu đề, hợp cho thư, trò chuyện và chú thích trong mã; CSV và TSV dành cho bảng tính và chương trình (bảng tính dán TSV thành từng ô). Liên kết, mã và chữ đậm trong ô chỉ còn chữ, `\|` thành `|`, còn `<br>` là xuống dòng trong văn bản thuần và CSV, là dấu cách trong TSV. Chọn trước vài ô (kéo qua chúng, hoặc chọn từ ô này sang ô khác) thì mục menu thành **Sao chép các ô đã chọn dưới dạng** và chỉ sao chép những ô đó.
+
 **Thanh trạng thái** (ở đáy cửa sổ; Xem → Thanh trạng thái để bật/tắt):
 
 - **Nút chế độ**: biểu tượng của nó cho biết chế độ hiện tại (trực quan, mã nguồn, đọc); bấm vào để xem danh sách chế độ. Con mắt bên cạnh đưa bạn vào Chế độ đọc chỉ với một cú bấm, và nhãn "Chế độ đọc" đưa bạn trở lại chế độ trước đó (Chế độ mã nguồn nếu trước đó bạn ở đó)

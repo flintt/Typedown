@@ -104,6 +104,15 @@
                          link's, a code block's, a formula's or a diagram's. Not in source mode, which has none of them. -->
                     <!-- Copy table at the top, one click as it was (the user, 2026-11-11); the rows and columns in the submenu. -->
                     <MenuFlyoutItem x:Name="CopyTableItem" Icon="Copy" Text="{u:LocaleString Key=CopyTable}" Command="{x:Bind Editor.CopyTableCommand}" Visibility="{x:Bind local:EditorContainer.TableMenuVisibility(Editor.ContextMenuInTable, Settings.SourceCode), Mode=OneWay}"/>
+                    <!-- The table, or the cells selected in it, as text for other programs (the user's no. 69): plain text lined up
+                         with spaces, CSV, TSV (the page's services/tableText). In source mode too, right-clicked in a Markdown
+                         table. "Copy selected cells as" when cells are selected (dragged across, or a selection from one cell
+                         to another). -->
+                    <MenuFlyoutSubItem x:Name="CopyTableAsSubItem" AutomationProperties.AutomationId="CopyTableAsSubItem" Text="{x:Bind local:EditorContainer.CopyTableAsText(Editor.ContextMenuTableCells), Mode=OneWay}" Visibility="{x:Bind local:EditorContainer.CopyTableAsVisibility(Editor.ContextMenuInTable), Mode=OneWay}">
+                        <MenuFlyoutItem x:Name="CopyTableAsTextItem" AutomationProperties.AutomationId="CopyTableAsTextItem" Text="{u:LocaleString Key=PlainTextFormat}" Command="{x:Bind Editor.CopyTableAsCommand}" CommandParameter="text"/>
+                        <MenuFlyoutItem x:Name="CopyTableAsCsvItem" AutomationProperties.AutomationId="CopyTableAsCsvItem" Text="CSV" Command="{x:Bind Editor.CopyTableAsCommand}" CommandParameter="csv"/>
+                        <MenuFlyoutItem x:Name="CopyTableAsTsvItem" AutomationProperties.AutomationId="CopyTableAsTsvItem" Text="TSV" Command="{x:Bind Editor.CopyTableAsCommand}" CommandParameter="tsv"/>
+                    </MenuFlyoutSubItem>
                     <MenuFlyoutSubItem x:Name="TableSubItem" Text="{u:LocaleString Key=Table}" Visibility="{x:Bind local:EditorContainer.TableEditVisibility(Editor.ContextMenuInTable, Settings.SourceCode, Settings.ReadOnly), Mode=OneWay}">
                         <MenuFlyoutItem x:Name="TableRowAboveItem" Text="{u:LocaleString Key=InsertRowAbove}" Command="{x:Bind Editor.EditTableCommand}" CommandParameter="insert-previous-row" Visibility="{x:Bind Settings.ReadOnly, Mode=OneWay, Converter={StaticResource BoolToVisibilityReverseConverter}}"/>
                         <MenuFlyoutItem x:Name="TableRowBelowItem" Text="{u:LocaleString Key=InsertRowBelow}" Command="{x:Bind Editor.EditTableCommand}" CommandParameter="insert-next-row" Visibility="{x:Bind Settings.ReadOnly, Mode=OneWay, Converter={StaticResource BoolToVisibilityReverseConverter}}"/>

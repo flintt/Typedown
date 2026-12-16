@@ -1506,4 +1506,10 @@
     <value>پاک کردن نشانه‌های این سند</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>کپی جدول به‌صورت</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>کپی خانه‌های انتخاب‌شده به‌صورت</value>
+  </data>
 </root>

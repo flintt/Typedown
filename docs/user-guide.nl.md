@@ -87,6 +87,8 @@ Tijdens het bewerken bevat het rechtermuisknopmenu ook **Kopiëren als Markdown*
 
 **Diagrammen, formules en tabellen kopiëren**: houd de muis boven een diagram, een formuleblok of een tabel, en rechtsboven verschijnt een kopieerknop. Een diagram wordt als afbeelding gekopieerd: in Word een afbeelding, en als je het hier terugplakt weer de Markdown ervan. Een formule die je in Word plakt, is een vergelijking die je verder kunt bewerken; een tabel die je in Word of een andere RTF-editor plakt, is een tabel. Klik met de rechtermuisknop op een tabel voor ook **Tabel kopiëren** (niet in de broncodemodus).
 
+**Een tabel als tekst kopiëren**: klik met de rechtermuisknop in een tabel en kies **Tabel kopiëren als** > **Platte tekst**, **CSV** of **TSV**, in de visuele editor, de leesmodus en de broncodemodus. Platte tekst zet de kolommen met spaties onder elkaar en trekt een lijn onder de koprij, voor e-mail, chat en codecommentaar; CSV en TSV zijn voor spreadsheets en programma's (een spreadsheet plakt TSV als cellen). Koppelingen, code en vet in de cellen geven hun tekst, `\|` wordt `|`, en een `<br>` is een regeleinde in platte tekst en CSV en een spatie in TSV. Selecteer eerst een paar cellen (sleep eroverheen, of selecteer van de ene cel naar de andere) en het menu wordt **Geselecteerde cellen kopiëren als**, dat alleen die kopieert.
+
 **De statusbalk** (onderaan het venster; Beeld → Statusbalk zet hem aan en uit):
 
 - **Modusknop**: het pictogram toont de huidige modus (visueel, broncode, lezen); een klik toont de modi. Het oog ernaast gaat met één klik naar de Leesmodus, en het label "Leesmodus" brengt je terug naar de modus waar je vandaan kwam (de broncodemodus als je daar was)

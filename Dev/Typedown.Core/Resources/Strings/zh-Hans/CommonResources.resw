@@ -1522,4 +1522,10 @@
     <value>清除本文档的所有标记</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>复制表格为</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>复制所选单元格为</value>
+  </data>
 </root>

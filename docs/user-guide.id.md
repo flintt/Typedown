@@ -87,6 +87,8 @@ Saat menyunting, menu klik kanan juga berisi **Salin sebagai Markdown** (Ctrl+Sh
 
 **Menyalin diagram, rumus, dan tabel**: arahkan penunjuk ke diagram, blok matematika, atau tabel, dan tombol salin muncul di kanan atasnya. Diagram disalin sebagai gambar: menjadi gambar di Word, dan kembali menjadi Markdown-nya saat ditempel lagi di sini. Rumus yang ditempel ke Word menjadi persamaan yang masih bisa disunting; tabel yang ditempel ke Word atau editor teks kaya lain menjadi tabel. Klik kanan tabel untuk **Salin Tabel** juga (tidak tersedia di Mode Kode Sumber).
 
+**Menyalin tabel sebagai teks**: klik kanan sebuah tabel lalu pilih **Salin tabel sebagai** > **Teks biasa**, **CSV**, atau **TSV**, di editor visual, mode baca, dan mode kode sumber. Teks biasa merapikan kolom dengan spasi dan memberi garis di bawah baris judul, untuk email, obrolan, dan komentar kode; CSV dan TSV untuk spreadsheet dan program (spreadsheet menempelkan TSV sebagai sel). Tautan, kode, dan huruf tebal di sel menjadi teksnya, `\|` menjadi `|`, dan `<br>` menjadi baris baru di teks biasa dan CSV serta spasi di TSV. Pilih beberapa sel dulu (seret di atasnya, atau pilih dari satu sel ke sel lain) dan menunya menjadi **Salin sel terpilih sebagai**, yang hanya menyalin sel-sel itu.
+
 **Bilah status** (di bagian bawah jendela; Tampilan → Bilah Status menampilkan dan menyembunyikannya):
 
 - **Tombol mode**: ikonnya menunjukkan mode saat ini (visual, kode sumber, baca); klik untuk melihat daftar mode. Ikon mata di sebelahnya masuk ke Mode baca dengan satu klik, dan label "Mode baca" membawa Anda kembali ke mode sebelumnya (Mode Kode Sumber jika Anda berada di sana)

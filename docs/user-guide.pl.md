@@ -87,6 +87,8 @@ Podczas edycji menu kontekstowe ma też **Kopiuj jako Markdown** (Ctrl+Shift+C),
 
 **Kopiowanie diagramów, wzorów i tabel**: gdy najedziesz kursorem na diagram, blok matematyczny lub tabelę, w prawym górnym rogu pojawi się przycisk kopiowania. Diagram jest kopiowany jako obraz: w Wordzie to obraz, a po wklejeniu z powrotem tutaj znów jest Markdownem. Wzór wklejony do Worda jest równaniem, które można dalej edytować; tabela wklejona do Worda lub innego edytora tekstu sformatowanego jest tabelą. Kliknij tabelę prawym przyciskiem, aby skorzystać także z **Kopiuj tabelę** (nie w trybie kodu źródłowego).
 
+**Kopiowanie tabeli jako tekstu**: kliknij tabelę prawym przyciskiem myszy i wybierz **Kopiuj tabelę jako** > **Zwykły tekst**, **CSV** lub **TSV** – w edytorze wizualnym, trybie czytania i trybie kodu źródłowego. Zwykły tekst wyrównuje kolumny spacjami i rysuje linię pod wierszem nagłówka, do e-maili, czatów i komentarzy w kodzie; CSV i TSV są dla arkuszy kalkulacyjnych i programów (arkusz wkleja TSV jako komórki). Linki, kod i pogrubienie w komórkach dają swój tekst, `\|` staje się `|`, a `<br>` jest podziałem wiersza w zwykłym tekście i CSV oraz spacją w TSV. Zaznacz najpierw kilka komórek (przeciągając po nich lub zaznaczając od jednej komórki do drugiej), a pozycja zmieni się na **Kopiuj zaznaczone komórki jako** i skopiuje tylko je.
+
 **Pasek stanu** (na dole okna; Widok → Pasek stanu go włącza i wyłącza):
 
 - **Przycisk trybu**: jego ikona pokazuje bieżący tryb (wizualny, kod źródłowy, czytanie); kliknięcie wyświetla listę trybów. Oko obok jednym kliknięciem przełącza do trybu czytania, a etykieta „Tryb czytania” wraca do trybu, z którego przyszedłeś (do trybu kodu źródłowego, jeśli w nim byłeś)

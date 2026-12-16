@@ -1448,4 +1448,10 @@
     <value>Limpar as marcas deste documento</value>
     <comment>编辑/标记/清除本文档的所有标记</comment>
   </data>
+  <data name="CopyTableAsMenu" xml:space="preserve">
+    <value>Copiar tabela como</value>
+  </data>
+  <data name="CopyCellsAsMenu" xml:space="preserve">
+    <value>Copiar células selecionadas como</value>
+  </data>
 </root>

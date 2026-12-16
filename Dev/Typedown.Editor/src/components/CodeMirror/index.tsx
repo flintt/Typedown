@@ -14,6 +14,8 @@ import { wordCount as countWords } from 'components/Muya/lib/utils';
 import { FIND_EDIT_REFRESH_MS, findResultsOpen, noteFindChange, setFindProvider } from 'services/findResults';
 import { FENCE, isTableRow, lineMarksLength, previewOf } from 'services/findPreview';
 import { MarkdownBlocksView } from './markdownBlocks';
+import { TABLE_FORMATS, TableCopyTarget, putTableText, sourceTableTarget, sourceTableText } from 'services/tableCopy';
+import type { TableFormat } from 'services/tableText';
 import { foldDataUris } from 'services/dataUriFold';
 import { keyBinding } from 'components/Muya/lib/utils/keyBinding';
 import { registerReviewView, reviewActive, reviewHoldsText } from 'services/reviewSession';
@@ -819,6 +821,44 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             view.clear()
         }
     }, [editor, props.options?.plainTextShown, props.options?.plainTextProse])
+
+    // A right-click in source mode, told the host as the button goes down (as the visual editor tells it, Muya's
+    // ContextMenuTarget): whether it is in a Markdown table, and the cells a selection from one of its cells to another
+    // spans - the menu's "Copy table as" / "Copy selected cells as" (services/tableCopy). Kept for the item: the click
+    // moves the caret. Not in a plain text file, which has no tables.
+    const sourceTableRef = useRef<TableCopyTarget | null>(null)
+    useEffect(() => {
+        if (!editor) return
+        const wrapper = editor.getWrapperElement()
+        const onDown = (e: MouseEvent) => {
+            if (e.button !== 2 || !(e.target instanceof Element) || !wrapper.contains(e.target)) return
+            let found: TableCopyTarget | null = null
+            try {
+                if (!props.options?.plainTextShown) {
+                    const at = editor.coordsChar({ left: e.clientX, top: e.clientY }, 'window')
+                    const selection = editor.listSelections()?.[0]
+                    found = sourceTableTarget(editor.getValue().split('\n'), at, selection)
+                }
+            } catch (err) {
+                console.log('context menu: the table under the click', err)
+            }
+            sourceTableRef.current = found
+            transport.postMessage('ContextMenuTarget', { table: !!found, tableCells: found?.cells ?? 0, link: null, code: false, block: null, review: null })
+        }
+        document.addEventListener('mousedown', onDown, true)
+        // What the visual editor last told of a right-click does not hold here (a menu opened by the keyboard asks nothing).
+        sourceTableRef.current = null
+        transport.postMessage('ContextMenuTarget', { table: false, tableCells: 0, link: null, code: false, block: null, review: null })
+        return () => document.removeEventListener('mousedown', onDown, true)
+    }, [editor, props.options?.plainTextShown])
+
+    useEffect(() => transport.addListener<{ format: TableFormat }>('CopyTableAs', ({ format }) => {
+        if (!editor || !TABLE_FORMATS.includes(format)) return
+        const lines = editor.getValue().split('\n')
+        const kept = sourceTableRef.current ?? sourceTableTarget(lines, editor.getCursor(), editor.listSelections()?.[0])
+        const text = kept && sourceTableText(lines, kept, format)
+        if (text != null) putTableText(text, format)
+    }), [editor]);
 
     // A press in the space around the editor (the prose view's margins either side of its column, the padding above):
     // the editor never heard it, and the browser made a selection of its own over the lines - painted in another
