@@ -306,14 +306,28 @@ internal static partial class Program
         })())";
         try
         {
-            foreach (var (label, mode, pane, hideDone) in new[] { ("visual, outline shown", "visual", "outline", false), ("visual, no side pane", "visual", "", false), ("visual, outline shown, Hide Done Items on", "visual", "outline", true), ("source mode, outline shown", "source", "outline", false) })
+            // (elsewhere: the outline's tab clicked last, the keyboard there, as the user's log had it, and the press in the
+            // text the first click in it.)
+            foreach (var (label, mode, pane, hideDone, elsewhere) in new[] { ("visual, outline shown", "visual", "outline", false, false), ("visual, outline shown, its tab clicked last", "visual", "outline", false, true), ("visual, no side pane", "visual", "", false, false), ("visual, outline shown, Hide Done Items on", "visual", "outline", true, false), ("source mode, outline shown", "source", "outline", false, false), ("source mode, outline shown, its tab clicked last", "source", "outline", false, true) })
             {
                 await c.Call("test.settings.set", new { windowId, name = "HideDone", value = hideDone });
                 await c.Call("window.setView", new { windowId, mode, bounds = new { x = 40, y = 40, width = 1300, height = 800 }, sidePane = pane == "" ? (object)new { open = false } : new { open = true, page = pane } });
                 await Task.Delay(1200);
                 await Eval("(() => { scrollTo(0, 0); const s = document.querySelector('.CodeMirror-scroll'); if (s) s.scrollTop = 0; return true })()");
-                await ClickEditorTextOrLine(c, windowId, window, "Long paragraph Q3:");
-                await Task.Delay(300);
+                if (elsewhere)
+                {
+                    var tab = Deep.All(System.Windows.Automation.AutomationElement.FromHandle(window), new System.Windows.Automation.PropertyCondition(System.Windows.Automation.AutomationElement.AutomationIdProperty, "Toc"))
+                        .Cast<System.Windows.Automation.AutomationElement>().FirstOrDefault(e => e.Current.BoundingRectangle.Width > 0);
+                    if (tab == null) { failures.Add($"{label}: no outline tab to click"); continue; }
+                    await Click(window, tab);
+                    await Task.Delay(800);
+                    notes.Add($"{label}: the keyboard before the press: {(string?)await Eval("String(document.hasFocus())")}");
+                }
+                else
+                {
+                    await ClickEditorTextOrLine(c, windowId, window, "Long paragraph Q3:");
+                    await Task.Delay(300);
+                }
                 var at = JObject.Parse((string?)await Eval("JSON.stringify((() => { const cm = document.querySelector('.CodeMirror'); const e = cm ? [...document.querySelectorAll('.CodeMirror-line')].find(l => l.textContent.includes('Q3:')) : [...document.querySelectorAll('#ag-editor-id .ag-paragraph-content')].find(p => p.textContent.includes('Q3:')); const r = e.getBoundingClientRect(); const box = (cm || document.documentElement).getBoundingClientRect(); return { x: Math.round(r.left + 40), y: Math.round(r.top + 10), bottom: Math.round(Math.min(innerHeight, box.bottom)) } })())") ?? "{}");
                 var o = await c.Call("test.editor.screenPoint", new { windowId, x = 100, y = 100 });
                 var f = await c.Call("test.editor.screenPoint", new { windowId, x = 300, y = 300 });
@@ -388,7 +402,7 @@ internal static partial class Program
                 var below = held.Where(x => (string?)x["at"] == "below the editor").ToList();
                 if (below.Count > 1 && (int)below[^1]["y"]! - (int)held[0]["y"]! < 1500) failures.Add($"{label}: held below the editor the page did not scroll on ({held[0]["y"]} to {below[^1]["y"]})");
                 if (!((string?)last["anchor"] ?? "").Contains("Q3:") || (int)last["length"]! < 50) failures.Add($"{label}: back in the text the selection is gone ({last.ToString(Newtonsoft.Json.Formatting.None)})");
-                notes.Add("shot: " + Screenshot($"{name}-{mode}-{(pane == "" ? "none" : pane)}{(hideDone ? "-hidedone" : "")}"));
+                notes.Add("shot: " + Screenshot($"{name}-{mode}-{(pane == "" ? "none" : pane)}{(hideDone ? "-hidedone" : "")}{(elsewhere ? "-elsewhere" : "")}"));
             }
         }
         finally
