@@ -37,8 +37,22 @@ test('the block a line is in starts at its first line', () => {
     expect(blockStart(doc, 7)).toBe(6)
     expect(blockStart(doc, 10)).toBe(9)
     expect(blockStart(doc, 11)).toBe(9)
-    expect(blockStart(doc, 15)).toBe(13)
+    expect(blockStart(doc, 15)).toBe(15)
+    expect(blockStart(doc, 14)).toBe(13)
+    expect(blockStart(doc, 13)).toBe(13)
     expect(blockStart(['# H', 'text right after'], 1)).toBe(1)
+    // A table's rows are blocks of their own (the user's 68: a row marked was marked at the table's top), in a quotation
+    // too, and after a paragraph with no blank line between; a setext heading's underline is not a table.
+    const table = ['Text above', '| a | b |', '|:--|--:|', '| 1 | 2 |', '| 3 | 4 |', '', '> | q | r |', '> | - | - |', '> | 5 | 6 |', '', 'Title', '---']
+    expect(blockStart(table, 0)).toBe(0)
+    expect(blockStart(table, 1)).toBe(1)
+    expect(blockStart(table, 2)).toBe(1)
+    expect(blockStart(table, 3)).toBe(3)
+    expect(blockStart(table, 4)).toBe(4)
+    expect(blockStart(table, 8)).toBe(8)
+    expect(blockStart(table, 7)).toBe(6)
+    expect(blockStart(table, 11)).toBe(10)
+    expect(markText('|  1 |2   |')).toBe('| 1 | 2 |')
     expect(blockStart(['---', 'title: x', '---', '', 'body'], 1)).toBe(0)
     expect(blockStart(['', ''], 0)).toBe(null)
     // A fence in a quotation in a list item, never closed there, ends with its container: the blocks after it are their
@@ -101,24 +115,25 @@ test('toggle, next and previous round the document, clear takes them all', () =>
     marksCommand('toggle')
     caret = 7
     marksCommand('toggle')
+    // A table's row: that row, not the table's first line.
     caret = 15
     marksCommand('toggle')
-    expect(drawn[drawn.length - 1]).toEqual([2, 6, 13])
+    expect(drawn[drawn.length - 1]).toEqual([2, 6, 15])
     caret = 0
     marksCommand('next'); marksCommand('next'); marksCommand('next'); marksCommand('next')
-    expect(gone).toEqual([2, 6, 13, 2])
+    expect(gone).toEqual([2, 6, 15, 2])
     marksCommand('previous')
-    expect(gone[gone.length - 1]).toBe(13)
+    expect(gone[gone.length - 1]).toBe(15)
     // Toggled again on its block: off.
     caret = 7
     marksCommand('toggle')
-    expect(drawn[drawn.length - 1]).toEqual([2, 13])
+    expect(drawn[drawn.length - 1]).toEqual([2, 15])
     // Typing above moves them; the report tells the host.
     text = 'added\n' + text
     syncMarks(text)
     flushMarksReport()
     const last = posted.filter(p => p.name === 'MarksChanged').pop()
-    expect(last.args.marks).toEqual([{ line: 3, text: 'First paragraph' }, { line: 14, text: '| a | b |' }])
+    expect(last.args.marks).toEqual([{ line: 3, text: 'First paragraph' }, { line: 16, text: '| 1 | 2 |' }])
     expect(last.args.path).toBe('C:\\a.md')
     marksCommand('clear')
     expect(drawn[drawn.length - 1]).toEqual([])

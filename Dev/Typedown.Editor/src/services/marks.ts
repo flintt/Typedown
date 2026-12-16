@@ -49,6 +49,8 @@ export const leadLength = (line: string) => LEAD.exec(line)?.[0].length ?? 0
  */
 export function markText(line: string): string {
     const text = line.slice(leadLength(line)).replace(/[ \t]+#+[ \t]*$/, '').trim()
+    // A table's row by its cells, whatever the padding between the pipes (the visual editor may line the columns up).
+    if (text.startsWith('|')) return text.replace(/[ \t]*\|[ \t]*/g, ' | ').trim()
     return text || line.trim()
 }
 
@@ -63,6 +65,8 @@ const isBlank = (line: string) => !/\S/.test(line) || /^[ \t]*(?:>[ \t]*)+$/.tes
 // A fence, after the quotation marks and list markers it may come after ("6. > ```text" opens one in a quotation in a
 // list item: not seen as one, its closing "   > ```" was taken for an opening, a user's document, 2026-12-04).
 const FENCE = /^(?:[ \t]*(?:>|(?:[*+-]|\d{1,9}[.)])(?=[ \t])))*[ \t]*(`{3,}|~{3,})/
+// A table's delimiter row ("| --- | :-: |"), in a quotation or a list item too.
+const DELIMITER = /^[ \t]*(?:>[ \t]?)*[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$/
 // A line that begins a block of its own: a heading, a list item, a fence, a formula's $$, a thematic break.
 const STARTER = /^[ \t]*(?:>[ \t]?)*[ \t]*(?:#{1,6}(?:[ \t]|$)|(?:[*+-]|\d{1,9}[.)])(?:[ \t]|$)|`{3,}|~{3,}|\$\$)/
 // A line that is a block by itself: what follows it begins another.
@@ -111,7 +115,17 @@ export function blockStart(lines: string[], line: number): number | null {
         while (up >= 0 && isBlank(lines[up])) up--
         return up >= 0 ? blockStart(lines, up) : null
     }
+    const asked = at
     while (at > 0 && !STARTER.test(lines[at]) && !isBlank(lines[at - 1]) && !SINGLE.test(lines[at - 1]) && !FENCE.test(lines[at - 1]) && !/^[ \t]*\$\$[ \t]*$/.test(lines[at - 1])) at--
+    // A table: each row is a block of its own (the delimiter row is the header's). The whole table was one block, its first
+    // line - a row marked anywhere was marked at the table's top (the user's 68, 2026-12-16).
+    for (let k = at + 1; k <= Math.min(asked + 1, lines.length - 1); k++) {
+        if (isBlank(lines[k])) break
+        if (DELIMITER.test(lines[k]) && lines[k].includes('|') && lines[k - 1].includes('|')) {
+            if (asked >= k - 1) return asked === k ? k - 1 : asked
+            break
+        }
+    }
     return at
 }
 

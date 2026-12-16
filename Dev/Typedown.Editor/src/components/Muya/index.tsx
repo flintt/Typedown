@@ -1786,10 +1786,21 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             const end = text.indexOf('\n', at)
             return leafPointOf(map, at + leadLength(text.slice(at, end < 0 ? text.length : end)))
         }
+        // A click on an HTML block's rendering puts the page's selection in what it shows, which is no leaf (a formula's or
+        // a diagram's opens its code; this one does not): Muya's caret stayed in the block edited before, and Ctrl+F2 there
+        // marked or took off that block's mark - the mark beside the HTML block would not go (the user's 68, 2026-12-16).
+        // The block clicked is the one meant: its leaf (the code it is drawn from).
+        const previewCaret = () => {
+            const node = window.getSelection()?.anchorNode
+            const element = node && (node.nodeType === 1 ? node as Element : node.parentElement)
+            if (!element || !muya.container?.contains(element) || !element.closest('.ag-container-preview, .ag-html-preview')) return null
+            const leaf = element.closest('figure, .ag-container-block')?.querySelector('.ag-code-content[id], code [id]')
+            return leaf ? { key: leaf.id, offset: 0 } : null
+        }
         let pending = 0
         const unregister = registerMarksView({
             caretLine(text) {
-                const caret = muya.reviewCaret()
+                const caret = previewCaret() ?? muya.reviewCaret()
                 const offset = caret ? markdownOffsetOf(mapOf(text), caret.key, caret.offset) : null
                 return offset === null ? null : lineOf(text, offset)
             },
