@@ -237,7 +237,7 @@ namespace Typedown.Core.ViewModels
             EventCenter.GetObservable<EditorEventArgs>("ScrollSettled").Subscribe(x => Log.Debug($"settle: {x.Args}"));
             // View > Hide Done Items: its folds changing and a scroll to keep the caret's line (services/hideDone.ts).
             // A drag to select that ended without the button going up, as the page saw it (services/dragWatch.ts, the user's 70).
-            EventCenter.GetObservable<EditorEventArgs>("DragSelectLog").Subscribe(x => Log.Debug($"drag select: {x.Args?["what"]} after {x.Args?["ms"]} ms, the selection {x.Args?["longest"]} characters at most, {x.Args?["now"]} now{((bool?)x.Args?["review"] == true ? ", review mode" : "")}"));
+            EventCenter.GetObservable<EditorEventArgs>("DragSelectLog").Subscribe(x => Log.Debug($"drag select: {x.Args?["what"]} after {x.Args?["ms"]} ms, the selection {x.Args?["longest"]} characters at most, {x.Args?["now"]} now{((bool?)x.Args?["review"] == true ? ", review mode" : "")}{(x.Args?["before"]?.Type == Newtonsoft.Json.Linq.JTokenType.String ? $", after {x.Args["before"]}" : "")}"));
             EventCenter.GetObservable<EditorEventArgs>("HideDoneLog").Subscribe(x => Log.Debug($"hide done: {x.Args?["what"]}"));
             // Review mode's original view drawn (services/reviewOriginal): its mode, size, the tables it has, those whose
             // delimiter row was mended and those drawn as tables, how long - no text.
