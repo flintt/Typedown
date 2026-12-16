@@ -40,7 +40,7 @@ namespace Typedown.Core.Controls
                 box.Items.Add(item);
             }
             var where = new TextBlock { FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
-            var list = new ListView { Height = 180, SelectionMode = ListViewSelectionMode.None, IsItemClickEnabled = true };
+            var list = new ListView { Height = 180, SelectionMode = ListViewSelectionMode.None };
             AutomationProperties.SetAutomationId(list, "RemoteSaveFolders");
             var name = new TextBox { Header = S("RemoteDoc.FileName", "File name"), Text = suggestedName ?? "Untitled.md" };
             AutomationProperties.SetAutomationId(name, "RemoteSaveName");
@@ -77,17 +77,18 @@ namespace Typedown.Core.Controls
             }
             ListViewItem Row(string n)
             {
-                // The content carries the name: a click hands ItemClick the content, not the row.
-                var row = new ListViewItem { Content = new TextBlock { Text = n == ".." ? S("FolderPane.Up", "Up one level") : n, Tag = n }, Tag = n };
+                var row = new ListViewItem { Content = n == ".." ? S("FolderPane.Up", "Up one level") : n, Tag = n };
                 AutomationProperties.SetAutomationId(row, "RemoteSaveFolder-" + n);
+                // The row's own tap and Enter (the list's ItemClick missed a first click: see RemoteFolderDialog).
+                row.Tapped += (_, _) => Enter(n);
+                row.KeyDown += (_, e) => { if (e.Key == global::Windows.System.VirtualKey.Enter) { e.Handled = true; Enter(n); } };
                 return row;
             }
-            list.ItemClick += (_, e) =>
+            void Enter(string n)
             {
-                if ((e.ClickedItem as FrameworkElement)?.Tag is not string n) return;
                 folder = n == ".." ? RemotePaths.ParentOf(folder) ?? "" : folder + n + "/";
                 _ = ListAsync();
-            };
+            }
             box.SelectionChanged += (_, _) =>
             {
                 if (box.SelectedItem is ComboBoxItem { Tag: string id }) { session = RemoteLocations.Session(id); folder = ""; _ = ListAsync(); }

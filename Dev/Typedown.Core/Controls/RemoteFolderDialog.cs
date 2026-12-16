@@ -71,7 +71,7 @@ namespace Typedown.Core.Controls
             AutomationProperties.SetAutomationId(bucketBox, "RemoteFolderBucket");
             var whereText = new TextBlock { TextWrapping = TextWrapping.Wrap, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
             AutomationProperties.SetAutomationId(whereText, "RemoteFolderPath");
-            var folderList = new ListView { Height = 200, SelectionMode = ListViewSelectionMode.None, IsItemClickEnabled = true, BorderThickness = new Thickness(1) };
+            var folderList = new ListView { Height = 200, SelectionMode = ListViewSelectionMode.None, BorderThickness = new Thickness(1) };
             if (Application.Current.Resources.TryGetValue("CardStrokeColorDefaultBrush", out var stroke) && stroke is Microsoft.UI.Xaml.Media.Brush sb) folderList.BorderBrush = sb;
             AutomationProperties.SetAutomationId(folderList, "RemoteFolderList");
             var nameBox = new TextBox { Header = S("RemoteTree.Dialog.Name", "Name in the side bar") };
@@ -193,8 +193,6 @@ namespace Typedown.Core.Controls
                 {
                     Content = new StackPanel
                     {
-                        // The content carries the name too: a click hands ItemClick the content, whose Parent is not the
-                        // row (E2E job 1175: no folder ever opened in the dialog).
                         Orientation = Orientation.Horizontal, Spacing = 8, Tag = name,
                         Children = { new FontIcon { Glyph = name == ".." ? "" : "", FontSize = 14 }, new TextBlock { Text = name == ".." ? S("FolderPane.Up", "Up one level") : name } },
                     },
@@ -202,16 +200,19 @@ namespace Typedown.Core.Controls
                 };
                 AutomationProperties.SetAutomationId(row, "RemoteFolderRow-" + name);
                 AutomationProperties.SetName(row, name);
+                // The row's own tap and Enter: the list's ItemClick missed the first click after the connection was chosen
+                // in its box (E2E jobs 1175-1179: every first click on a folder did nothing).
+                row.Tapped += (_, _) => Enter(name);
+                row.KeyDown += (_, e) => { if (e.Key == global::Windows.System.VirtualKey.Enter) { e.Handled = true; Enter(name); } };
                 return row;
             }
 
-            folderList.ItemClick += (_, e) =>
+            void Enter(string name)
             {
-                var name = (e.ClickedItem as FrameworkElement)?.Tag as string;
-                if (name == null || probing != null) return;
+                if (probing != null) return;
                 folder = name == ".." ? RemotePaths.ParentOf(folder) ?? "" : folder + name + "/";
                 _ = ListAsync();
-            };
+            }
 
             async Task BucketsAsync()
             {

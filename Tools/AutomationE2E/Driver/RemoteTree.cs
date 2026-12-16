@@ -156,14 +156,9 @@ internal static partial class Program
                 }
                 var before = (string?)(await c.Call("test.remote.tree", new { windowId }))["dialog"]?["folder"];
                 await Click(window, row!);
-                // Entered when the dialog's folder changes; a click the closing connection list took is said and made again.
-                async Task<bool> Moved() => await Eventually(async () => (string?)(await c.Call("test.remote.tree", new { windowId }))["dialog"]?["folder"] != before, 3000, 150);
-                if (!await Moved())
-                {
-                    notes.Add($"the click on the row {folder} ({row!.Current.BoundingRectangle}) did not enter it: clicked again");
-                    await Click(window, row!);
-                    Check(await Moved(), $"a click on the row {folder} enters it");
-                }
+                // One click enters it (the list's ItemClick once missed every first click: jobs 1175-1179).
+                Check(await Eventually(async () => (string?)(await c.Call("test.remote.tree", new { windowId }))["dialog"]?["folder"] != before, 3000, 150),
+                    $"one click on the row {folder} enters it");
             }
             await Enter("rt01-" + run);
             await Enter("2026");
