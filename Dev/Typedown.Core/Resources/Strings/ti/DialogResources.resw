@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>ስም ፋይል</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>እቲ ኣብ {0} ዘሎ ፋይል ተቐይሩ ኣሎ፣ ኣብዚ ዝገበርካዮ ለውጥታት ድማ ገና ኣይተሰቕለን። ዝኾነ ስሪት ኣይጠፍእን፦ ዘየቐመጥካዮ ኣብ {1} ከም ቅዳሕ ይዕቀብ፣ ዳግማይ ምስ ጸዓንካ ድማ Ctrl+Z ናትካ ይመልሶ።</value>
+  </data>
 </root>

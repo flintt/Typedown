@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>ଫାଇଲ୍ ନାମ</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>{0} ରେ ଥିବା ଫାଇଲଟି ବଦଳିଛି, ଏବଂ ଏଠାରେ ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ଏପର୍ଯ୍ୟନ୍ତ ଅପଲୋଡ୍ ହୋଇନାହିଁ। କୌଣସି ସଂସ୍କରଣ ହଜିବ ନାହିଁ: ଯାହା ଆପଣ ରଖିବେ ନାହିଁ ତାହା {1}ରେ ଏକ ନକଲ ଭାବେ ସଞ୍ଚୟ ହେବ, ଏବଂ ପୁଣି ଲୋଡ୍ କଲା ପରେ Ctrl+Z ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ଫେରାଇ ଆଣିବ।</value>
+  </data>
 </root>

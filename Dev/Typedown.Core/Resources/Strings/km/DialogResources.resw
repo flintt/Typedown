@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>ឈ្មោះឯកសារ</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>ឯកសារនៅលើ {0} ត្រូវបានផ្លាស់ប្ដូរ ហើយការផ្លាស់ប្ដូររបស់អ្នកនៅទីនេះមិនទាន់បានផ្ទុកឡើងនៅឡើយទេ។ គ្មានកំណែណាបាត់ទេ៖ កំណែដែលអ្នកមិនរក្សា នឹងត្រូវរក្សាទុកជាច្បាប់ចម្លងនៅក្នុង {1} ហើយក្រោយផ្ទុកឡើងវិញ Ctrl+Z នឹងនាំរបស់អ្នកមកវិញ។</value>
+  </data>
 </root>

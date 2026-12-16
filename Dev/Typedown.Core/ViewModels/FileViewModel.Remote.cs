@@ -355,7 +355,8 @@ namespace Typedown.Core.ViewModels
             {
                 var dialog = AppContentDialog.Create(
                     string.Format(Locale.GetString("RemoteDoc.ConflictTitle") ?? "The file on {0} has been changed", name),
-                    ConflictContent(),
+                    // Its own words: the local dialog's say "changed on disk" (seen in RT06's picture).
+                    string.Format(Locale.GetDialogString("RemoteDoc.ConflictBody") ?? "The file has been changed on {0}, and your changes here are not uploaded yet. Neither is lost: the version you don't keep is saved as a copy in {1}, and after Reload, Ctrl+Z brings yours back.", name, AutoBackup.KeptFolder),
                     Locale.GetDialogString("Cancel") ?? "Cancel",
                     Locale.GetDialogString("KeepMine") ?? "Keep mine",
                     Locale.GetDialogString("Reload") ?? "Reload");

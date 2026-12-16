@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Dateiname</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>Die Datei wurde auf {0} geändert, und Ihre Änderungen hier sind noch nicht hochgeladen. Keine Fassung geht verloren: Die nicht behaltene wird als Kopie in {1} gespeichert, und nach dem Neuladen holt Strg+Z Ihre zurück.</value>
+  </data>
 </root>

@@ -530,4 +530,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>文件名</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>{0} 上的文件已被修改，而你这里的更改还没上传。两份都不会丢：没保留的那份会存为副本，放在 {1}；重新加载后按 Ctrl+Z 可找回你的更改。</value>
+  </data>
 </root>

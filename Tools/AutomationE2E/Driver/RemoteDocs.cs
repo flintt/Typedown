@@ -185,6 +185,11 @@ internal static partial class Program
             notes.Add("conflict: " + doc["status"] + " | tab " + doc["tabTitle"]);
             Check((string?)doc["tabMark"] == "!", "the tab is marked !");
             notes.Add("shot, the conflict dialog: " + SideBarShot("RT06-1-conflict"));
+            // The dialog in the server's words, not the local file's ("changed on disk").
+            var textCondition = new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text);
+            var texts = AutomationElement.RootElement.FindAll(TreeScope.Children, new PropertyCondition(AutomationElement.ProcessIdProperty, hostPid)).Cast<AutomationElement>()
+                .SelectMany(top => Deep.All(top, textCondition)).Select(e => { try { return e.Current.Name; } catch { return ""; } }).ToList();
+            Check(texts.Any(t => t.Contains("not uploaded yet")) && !texts.Any(t => t.Contains("changed on disk")), "the dialog speaks of the server: " + string.Join(" | ", texts.Where(t => t.Contains("Neither is lost"))));
             await ClickDialogButtonNamed(c, windowId, window, "Keep mine", DialogButton.Primary);
             await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "synced", "kept mine: up", 30000);
             var text = (string)(await Get(c, id))["text"]!;

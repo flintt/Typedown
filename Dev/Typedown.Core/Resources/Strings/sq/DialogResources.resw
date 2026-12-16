@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Emri i skedarit</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>Skedari në {0} ka ndryshuar dhe ndryshimet tuaja këtu ende nuk janë ngarkuar. Asnjë version nuk humbet: ai që nuk e mbani ruhet si kopje në {1}, dhe pas ringarkimit Ctrl+Z ju kthen tuajin.</value>
+  </data>
 </root>

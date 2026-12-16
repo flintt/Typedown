@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Dosya adı</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>{0} üzerindeki dosya değiştirildi ve buradaki değişiklikleriniz henüz karşıya yüklenmedi. Hiçbiri kaybolmaz: tutmadığınız sürüm {1} içine kopya olarak kaydedilir; yeniden yükledikten sonra Ctrl+Z sizinkini geri getirir.</value>
+  </data>
 </root>

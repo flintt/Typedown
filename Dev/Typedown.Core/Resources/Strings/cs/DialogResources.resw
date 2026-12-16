@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Název souboru</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>Soubor na {0} se změnil a vaše změny zde ještě nejsou nahrané. Žádná verze se neztratí: ta, kterou neponecháte, se uloží jako kopie do {1}, a po opětovném načtení vrátí Ctrl+Z tu vaši.</value>
+  </data>
 </root>

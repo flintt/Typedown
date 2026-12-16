@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Nom del fitxer</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>El fitxer ha canviat a {0} i els teus canvis d'aquí encara no s'han pujat. Cap versió es perd: la que no conservis es desa com a còpia a {1} i, després de tornar a carregar, Ctrl+Z recupera la teva.</value>
+  </data>
 </root>

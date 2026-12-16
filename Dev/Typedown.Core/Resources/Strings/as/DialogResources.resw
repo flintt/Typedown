@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>ফাইলৰ নাম</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>{0}-ত ফাইলটো সলনি হৈছে, আৰু ইয়াত কৰা আপোনাৰ পৰিৱৰ্তন এতিয়াও আপলোড হোৱা নাই। কোনো সংস্কৰণ নেহেৰায়: যিটো নাৰাখে সেইটো {1}-ত প্ৰতিলিপি হিচাপে ছেভ হ'ব, আৰু পুনৰ লোড কৰাৰ পিছত Ctrl+Z-এ আপোনাৰ পৰিৱৰ্তন ঘূৰাই আনিব।</value>
+  </data>
 </root>

@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Pangalan ng file</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>Nabago ang file sa {0}, at hindi pa naa-upload ang mga pagbabago mo rito. Walang mawawala: ang bersyong hindi mo papanatilihin ay ise-save bilang kopya sa {1}, at pagkatapos mag-Reload, ibabalik ng Ctrl+Z ang sa iyo.</value>
+  </data>
 </root>

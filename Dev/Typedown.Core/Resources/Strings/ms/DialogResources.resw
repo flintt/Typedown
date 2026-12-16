@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Nama fail</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>Fail pada {0} telah berubah, dan perubahan anda di sini belum dimuat naik. Tiada versi yang hilang: versi yang tidak anda kekalkan disimpan sebagai salinan dalam {1}, dan selepas Muat semula, Ctrl+Z mengembalikan milik anda.</value>
+  </data>
 </root>

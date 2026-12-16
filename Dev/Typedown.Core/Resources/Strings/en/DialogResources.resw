@@ -525,6 +525,10 @@
     <value>The file on {0} has been changed</value>
     <comment>{0} 上的文件已被修改</comment>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>The file has been changed on {0}, and your changes here are not uploaded yet. Neither is lost: the version you don't keep is saved as a copy in {1}, and after Reload, Ctrl+Z brings yours back.</value>
+    <comment>{0} 上的文件已被修改，而这里的修改还没上传。两边都不会丢：不保留的那份另存在 {1}，选“重新载入”后按 Ctrl+Z 可找回你的。{0} 是连接名，{1} 是本地文件夹路径</comment>
+  </data>
   <data name="RemoteDoc.KeptMine" xml:space="preserve">
     <value>Kept the text in the editor over the version on the server.</value>
     <comment>保留了编辑器里的内容，覆盖服务器上的版本。</comment>

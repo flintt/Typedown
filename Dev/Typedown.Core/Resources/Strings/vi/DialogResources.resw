@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Tên tệp</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>Tệp trên {0} đã bị thay đổi, và các thay đổi của bạn ở đây chưa được tải lên. Không bản nào bị mất: bản bạn không giữ được lưu thành bản sao trong {1}, và sau khi tải lại, Ctrl+Z sẽ đưa bản của bạn trở lại.</value>
+  </data>
 </root>

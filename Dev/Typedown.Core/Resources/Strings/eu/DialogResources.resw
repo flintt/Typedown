@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Fitxategi-izena</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>Fitxategia {0}(e)n aldatu da, eta hemengo zure aldaketak ez dira oraindik igo. Ez da bertsiorik galtzen: gordetzen ez duzuna kopia gisa gordetzen da {1} karpetan, eta berriro kargatu ondoren Ctrl+Z-k zurea itzultzen du.</value>
+  </data>
 </root>

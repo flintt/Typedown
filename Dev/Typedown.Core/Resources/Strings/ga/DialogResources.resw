@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Ainm comhaid</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>Athraíodh an comhad ar {0}, agus níl d'athruithe anseo uaslódáilte fós. Ní chailltear leagan ar bith: sábháiltear an leagan nach gcoinníonn tú mar chóip in {1}, agus tar éis Athlódáil, tugann Ctrl+Z do cheann féin ar ais.</value>
+  </data>
 </root>

@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Jina la faili</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>Faili kwenye {0} imebadilishwa, na mabadiliko yako hapa bado hayajapakiwa. Hakuna toleo linalopotea: lile usilolihifadhi linahifadhiwa kama nakala katika {1}, na baada ya Kupakia upya, Ctrl+Z inarudisha yako.</value>
+  </data>
 </root>

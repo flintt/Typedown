@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Fájlnév</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>A(z) {0} helyen lévő fájl megváltozott, az Ön itteni módosításai pedig még nincsenek feltöltve. Egyik változat sem vész el: amelyiket nem tartja meg, másolatként a(z) {1} mappába kerül, újratöltés után pedig a Ctrl+Z visszahozza az Önét.</value>
+  </data>
 </root>

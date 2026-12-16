@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Failo vardas</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>Failas {0} pakeistas, o jūsų čia atlikti pakeitimai dar neįkelti į serverį. Nė viena versija neprarandama: ta, kurios nepaliksite, įrašoma kaip kopija į {1}, o įkėlus iš naujo Ctrl+Z grąžina jūsiškę.</value>
+  </data>
 </root>

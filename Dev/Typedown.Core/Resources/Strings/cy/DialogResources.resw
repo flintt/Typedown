@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>Enw ffeil</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>Mae'r ffeil wedi newid ar {0}, ac nid yw eich newidiadau yma wedi'u llwytho i fyny eto. Ni chollir yr un fersiwn: caiff yr un nad ydych yn ei chadw ei chadw fel copi yn {1}, ac ar ôl Ail-lwytho, mae Ctrl+Z yn dod â'ch un chi yn ôl.</value>
+  </data>
 </root>

@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>የፋይል ስም</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>ፋይሉ በ{0} ላይ ተቀይሯል፣ እና እዚህ ያደረጓቸው ለውጦች ገና አልተሰቀሉም። ምንም ስሪት አይጠፋም፦ ያላቆዩት በ{1} ውስጥ እንደ ቅጂ ይቀመጣል፣ እና እንደገና ከጫኑ በኋላ Ctrl+Z የእርስዎን ይመልሳል።</value>
+  </data>
 </root>

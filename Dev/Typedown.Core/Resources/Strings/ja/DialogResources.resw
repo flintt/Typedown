@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>ファイル名</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>{0} 上のファイルが変更されましたが、ここでの変更はまだアップロードされていません。どちらも失われません。残さなかった方は {1} にコピーとして保存され、再読み込みした後は Ctrl+Z で自分の変更を戻せます。</value>
+  </data>
 </root>

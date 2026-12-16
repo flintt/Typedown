@@ -525,4 +525,7 @@
   <data name="RemoteDoc.FileName" xml:space="preserve">
     <value>ფაილის სახელი</value>
   </data>
+  <data name="RemoteDoc.ConflictBody" xml:space="preserve">
+    <value>ფაილი {0}-ზე შეიცვალა, თქვენი აქაური ცვლილებები კი ჯერ არ ატვირთულა. არცერთი ვერსია არ იკარგება: რომელსაც არ დატოვებთ, შეინახება ასლად {1}-ში, ხოლო ხელახლა ჩატვირთვის შემდეგ Ctrl+Z თქვენსას დააბრუნებს.</value>
+  </data>
 </root>
