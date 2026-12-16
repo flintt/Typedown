@@ -1406,6 +1406,105 @@ namespace Typedown.Services.Automation
                         ["paneOpen"] = app.SettingsViewModel.SidePaneOpen,
                         // The rows outlined as a menu's (one at most, while a menu is open).
                         ["outlined"] = page == null ? null : new Newtonsoft.Json.Linq.JArray(page.OutlinedRows()),
+                        // A remote root (docs/remote-tree-design.md): its app name, and the note under it.
+                        ["remoteRoot"] = app.FileViewModel.RemoteRoot,
+                        ["remoteNote"] = page?.RemoteNote,
+                    };
+                })));
+            // A saved connection for the RT cases' set-up (what they test is done with the mouse): its id.
+            methods.Add(new MethodDescriptor("test.remote.connection", null, "test.remote.connection/1", async (c, ct) =>
+            {
+                var p = c.Params;
+                var connection = new Typedown.Storage.StorageConnection
+                {
+                    Kind = p.OptionalString("kind") == "s3" ? Typedown.Storage.StorageKind.S3 : Typedown.Storage.StorageKind.WebDav,
+                    Url = p.RequiredString("url"), User = p.OptionalString("user") ?? "", Secret = p.OptionalString("secret") ?? "",
+                    Region = p.OptionalString("region") ?? "", PathStyle = p.OptionalBoolean("pathStyle", false),
+                };
+                var id = await Core.Services.StorageConnectionStore.SaveAsync(null, p.OptionalString("name") ?? "", connection);
+                return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["id"] = id };
+            }));
+            // A remote folder on a saved connection, the version probe run when asked (RT cases' set-up).
+            methods.Add(new MethodDescriptor("test.remote.add", null, "test.remote.add/1", async (c, ct) =>
+            {
+                var p = c.Params;
+                var location = new Typedown.Storage.StorageLocation(p.RequiredString("connection"), p.OptionalString("bucket") ?? "", p.OptionalString("folder") ?? "");
+                Typedown.Storage.StorageProbeResult? probe = null;
+                if (p.OptionalBoolean("probe", false))
+                {
+                    var saved = await Core.Services.StorageConnectionStore.GetAsync(location.ConnectionId);
+                    probe = await Typedown.Storage.StorageClient.Create(Core.Services.RemoteLocations.Http, location.On(saved.Connection)).ProbeVersions("", ct);
+                }
+                var id = Core.Services.RemoteLocations.Shared.Add(p.OptionalString("name") ?? "remote", location, probe, probe != null ? DateTimeOffset.UtcNow : null);
+                return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["id"] = id, ["mode"] = probe?.Mode.ToString() };
+            }));
+            // The side bar rooted at a remote path ("" back to the local folder).
+            methods.Add(new MethodDescriptor("test.remote.root", null, "test.remote.root/1", (c, ct) =>
+                Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
+                {
+                    var path = c.Params.OptionalString("path");
+                    if (string.IsNullOrEmpty(path)) app.FileViewModel.CloseRemoteFolder();
+                    else app.FileViewModel.OpenRemoteFolder(path);
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["root"] = app.FileViewModel.RemoteRoot };
+                })));
+            // A remote folder's "Show 1,000 more" acted on ({folder}: its path under the location; "" the root).
+            methods.Add(new MethodDescriptor("test.remote.showMore", null, "test.remote.showMore/1", (c, ct) =>
+                Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
+                {
+                    var folder = c.Params.OptionalString("folder") ?? "";
+                    Core.Models.ExplorerItem? Find(Core.Models.ExplorerItem? item) =>
+                        item == null ? null : item.IsRemote && item.RemotePath == folder ? item : item.Children.Select(Find).FirstOrDefault(x => x != null);
+                    var found = Find(FindInWindow<Core.Controls.SidePanelControls.Pages.FolderPage>(app)?.WorkFolderExplorerItem);
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["done"] = found?.ShowMoreForTests() == true };
+                })));
+            // Every remote folder taken off the list, the servers' back-offs and budgets forgotten (a case's clean-up).
+            methods.Add(new MethodDescriptor("test.remote.reset", null, "test.remote.reset/1", (c, ct) =>
+            {
+                foreach (var l in Core.Services.RemoteLocations.Shared.All) Core.Services.RemoteLocations.Shared.Remove(l.Id);
+                Typedown.Storage.StorageClient.ClearBackOff();
+                Typedown.Storage.StorageRequestBudget.Clear();
+                return System.Threading.Tasks.Task.FromResult((Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject());
+            }));
+            // The remote tree as it is (RT cases): every row shown under the root, depth first - its name, app path, kind,
+            // whether it is open, a notice (and its icon) or a warning; the location's session: the requests it sent, the
+            // problem stopping them, whether its server was unreachable; and the add dialog's last word and folder.
+            methods.Add(new MethodDescriptor("test.remote.tree", null, "test.remote.tree/1", (c, ct) =>
+                Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
+                {
+                    var page = FindInWindow<Core.Controls.SidePanelControls.Pages.FolderPage>(app);
+                    var root = page?.WorkFolderExplorerItem;
+                    var rows = new Newtonsoft.Json.Linq.JArray();
+                    void Add(Core.Models.ExplorerItem item, int depth)
+                    {
+                        foreach (var child in item.Children.ToList())
+                        {
+                            rows.Add(new Newtonsoft.Json.Linq.JObject
+                            {
+                                ["name"] = child.Name, ["path"] = child.FullPath, ["depth"] = depth,
+                                ["folder"] = child.Type == Core.Models.ExplorerItem.ExplorerItemType.Folder,
+                                ["expanded"] = child.IsExpanded, ["notice"] = child.IsNotice, ["action"] = child.NoticeAction != null,
+                                ["glyph"] = child.NoticeGlyph, ["warning"] = child.Warning, ["error"] = child.RemoteError?.GetType().Name,
+                            });
+                            if (child.IsExpanded) Add(child, depth + 1);
+                        }
+                    }
+                    if (root != null) Add(root, 0);
+                    var session = root?.Remote;
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject
+                    {
+                        ["root"] = root?.FullPath, ["rootName"] = root?.Name, ["remote"] = root?.IsRemote == true, ["note"] = page?.RemoteNote,
+                        ["rows"] = rows,
+                        ["requests"] = session?.Requests, ["problem"] = session?.Problem.ToString(), ["unreachable"] = session?.Unreachable?.Kind.ToString(),
+                        ["locations"] = new Newtonsoft.Json.Linq.JArray(Core.Services.RemoteLocations.Shared.All.Select(l => (Newtonsoft.Json.Linq.JToken)new Newtonsoft.Json.Linq.JObject
+                        {
+                            ["id"] = l.Id, ["name"] = l.Name, ["connection"] = l.Location.ConnectionId, ["bucket"] = l.Location.Bucket, ["folder"] = l.Location.Folder,
+                            ["mode"] = l.Mode.ToString(), ["notes"] = l.Probe?.Notes,
+                        })),
+                        ["dialog"] = new Newtonsoft.Json.Linq.JObject
+                        {
+                            ["open"] = Core.Controls.RemoteFolderDialog.OpenDialog != null, ["result"] = Core.Controls.RemoteFolderDialog.LastResult,
+                            ["folder"] = Core.Controls.RemoteFolderDialog.ShownFolder, ["folders"] = new Newtonsoft.Json.Linq.JArray(Core.Controls.RemoteFolderDialog.ShownFolders),
+                        },
                     };
                 })));
             // The folder pane's root menu (its name's dropdown) as it would open now: each entry's automation id, text and path.

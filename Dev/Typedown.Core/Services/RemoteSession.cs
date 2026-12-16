@@ -1,0 +1,231 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Typedown.Core.Utilities;
+using Typedown.Storage;
+
+namespace Typedown.Core.Services
+{
+    /// <summary>What stops a location's requests until the user does something (docs/remote-tree-design.md §4).</summary>
+    public enum RemoteProblem
+    {
+        None,
+        /// <summary>The connection is not in Settings > Cloud storage any more.</summary>
+        ConnectionMissing,
+        /// <summary>Its password or secret key cannot be read here (another Windows user, the secrets' file lost): no
+        /// request is sent; "re-enter the password".</summary>
+        CredentialsMissing,
+        /// <summary>The server said 401: nothing more is sent on this connection until it is changed (a NAS blocks an
+        /// address after a few wrong passwords).</summary>
+        AuthFailed,
+    }
+
+    /// <summary>A folder as last listed: its entries as the tree shows them (filtered), the token for more (S3), when.</summary>
+    public sealed record RemoteListing(IReadOnlyList<StorageEntry> Entries, string Next, DateTimeOffset ListedAt, int Hidden = 0);
+
+    /// <summary>The connection's password or key cannot be read here: nothing was sent.</summary>
+    public sealed class RemoteCredentialsMissingException(string connection) : Exception("the secret of " + connection + " is not here")
+    {
+        public string Connection { get; } = connection;
+    }
+
+    /// <summary>The location's connection is gone from the saved ones.</summary>
+    public sealed class RemoteConnectionMissingException(string id) : Exception("no saved connection " + id);
+
+    /// <summary>
+    /// One remote location as the app uses it (docs/remote-tree-design.md §2, §4): its client (made when first needed,
+    /// again after the connection changed), the request budget of its server, the folders listed and when (the tree
+    /// shows the last listing when the server cannot be reached, and lists a folder again only when its listing is over
+    /// two minutes old unless asked), and what stops its requests (no secret, a wrong password). Plain .NET: the tree,
+    /// the dialogs and the tests use the same.
+    /// </summary>
+    public sealed class RemoteSession
+    {
+        /// <summary>A listing older than this is asked again when its folder is opened or the window comes back.</summary>
+        public static readonly TimeSpan FreshFor = TimeSpan.FromMinutes(2);
+
+        /// <summary>A page of the tree: S3 asks for this many; a WebDAV folder (one answer) is shown this many at a time.</summary>
+        public const int PageSize = 1000;
+
+        private readonly Func<CancellationToken, Task<(StorageClient Client, string Name)>> connect;
+        private readonly TimeProvider time;
+        private readonly object gate = new();
+        private readonly Dictionary<string, RemoteListing> listings = new(StringComparer.Ordinal);
+        private Task<(StorageClient Client, string Name)> client;
+
+        public RemoteSession(RemoteLocationEntry location, Func<CancellationToken, Task<(StorageClient Client, string Name)>> connect, TimeProvider time = null)
+        {
+            Location = location;
+            this.connect = connect;
+            this.time = time ?? TimeProvider.System;
+        }
+
+        public RemoteLocationEntry Location { get; set; }
+
+        /// <summary>The connection's name as last known (for "cannot reach X").</summary>
+        public string ConnectionName { get; private set; } = "";
+
+        public RemoteProblem Problem { get; private set; }
+
+        /// <summary>The last failure to reach the server (no answer, busy), and since when; null after a success.</summary>
+        public StorageException Unreachable { get; private set; }
+        public DateTimeOffset? UnreachableSince { get; private set; }
+
+        /// <summary>When the server last answered a listing (the offline note: "showing the list of 12:03").</summary>
+        public DateTimeOffset? LastListed { get; private set; }
+
+        /// <summary>Its state changed (a problem, reached again): the tree's notes are made again.</summary>
+        public event Action Changed;
+
+        /// <summary>The requests asked for, by use (the tests; the log).</summary>
+        public int Requests;
+
+        /// <summary>Made again on next use (the connection was edited: a new password ends <see cref="RemoteProblem.AuthFailed"/>).</summary>
+        public void Reset()
+        {
+            lock (gate) client = null;
+            Problem = RemoteProblem.None;
+            Changed?.Invoke();
+        }
+
+        /// <summary>The client, made once (the secret read off the caller's thread by <c>connect</c>).</summary>
+        public async Task<StorageClient> ClientAsync(CancellationToken ct)
+        {
+            if (Problem == RemoteProblem.AuthFailed) throw new StorageException(StorageError.Unauthorized, "the password was refused; not asked again until the connection is changed", 401);
+            Task<(StorageClient Client, string Name)> made;
+            lock (gate) made = client ??= Started(() => connect(CancellationToken.None));
+            try
+            {
+                var (c, name) = await made.WaitAsync(ct);
+                ConnectionName = name;
+                return c;
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+            catch (Exception ex)
+            {
+                // Made again next time (the secret may be there by then).
+                lock (gate) if (client == made) client = null;
+                if (ex is RemoteCredentialsMissingException m) { ConnectionName = m.Connection; SetProblem(RemoteProblem.CredentialsMissing); }
+                else if (ex is RemoteConnectionMissingException) SetProblem(RemoteProblem.ConnectionMissing);
+                throw;
+            }
+        }
+
+        // A connect that throws before its first await fails as its task does.
+        private static Task<T> Started<T>(Func<Task<T>> start)
+        {
+            try { return start(); }
+            catch (Exception ex) { return Task.FromException<T>(ex); }
+        }
+
+        private void SetProblem(RemoteProblem problem)
+        {
+            if (Problem == problem) return;
+            Problem = problem;
+            Changed?.Invoke();
+        }
+
+        /// <summary>A request made through the session: its budget's turn first, the outcome noted (401 stops the
+        /// connection; no answer or busy marks it unreachable; anything that answered marks it reachable).</summary>
+        public async Task<T> Run<T>(RequestUse use, Func<StorageClient, CancellationToken, Task<T>> request, CancellationToken ct)
+        {
+            var c = await ClientAsync(ct);
+            await StorageRequestBudget.For(c.Connection).Turn(use, ct, use == RequestUse.Interactive ? null : () => c.BackOffLeft());
+            Interlocked.Increment(ref Requests);
+            try
+            {
+                var result = await request(c, ct);
+                Reached();
+                return result;
+            }
+            catch (StorageException e) when (e.Kind == StorageError.Unauthorized)
+            {
+                SetProblem(RemoteProblem.AuthFailed);
+                throw;
+            }
+            catch (StorageException e) when (e.Kind is StorageError.Unreachable or StorageError.Busy or StorageError.Interrupted)
+            {
+                if (Unreachable == null) UnreachableSince = time.GetUtcNow();
+                Unreachable = e;
+                Changed?.Invoke();
+                throw;
+            }
+            catch (StorageException) { Reached(); throw; }
+        }
+
+        private void Reached()
+        {
+            if (Unreachable == null) return;
+            Unreachable = null;
+            UnreachableSince = null;
+            Changed?.Invoke();
+        }
+
+        /// <summary>The folder's listing as last known, or null.</summary>
+        public RemoteListing Cached(string folder)
+        {
+            lock (gate) return listings.TryGetValue(Norm(folder), out var l) ? l : null;
+        }
+
+        /// <summary>Whether the folder is to be listed again: never listed, or longer ago than <see cref="FreshFor"/>.</summary>
+        public bool IsStale(string folder) => Cached(folder) is not { } l || time.GetUtcNow() - l.ListedAt > FreshFor;
+
+        private static string Norm(string folder) => StorageConnection.NormalizeFolder(folder);
+
+        /// <summary>
+        /// The folder listed (its first page), kept as its last listing. A server that cannot be reached throws as it
+        /// failed; the last listing stays (<see cref="Cached"/>) for the tree to go on showing.
+        /// </summary>
+        public async Task<RemoteListing> List(string folder, RequestUse use, CancellationToken ct)
+        {
+            var f = Norm(folder);
+            var page = await Run(use, (c, t) => c.ListPage(f, null, PageSize, false, t), ct);
+            var listing = Filtered(page.Entries, page.Next);
+            lock (gate) listings[f] = listing;
+            LastListed = listing.ListedAt;
+            return listing;
+        }
+
+        /// <summary>The next page of an S3 folder (its continuation token), added to its listing.</summary>
+        public async Task<RemoteListing> More(string folder, CancellationToken ct)
+        {
+            var f = Norm(folder);
+            var known = Cached(f);
+            if (known?.Next == null) return known;
+            var page = await Run(RequestUse.Interactive, (c, t) => c.ListPage(f, known.Next, PageSize, false, t), ct);
+            var more = Filtered(page.Entries, page.Next);
+            var merged = known with { Entries = known.Entries.Concat(more.Entries).ToList(), Next = more.Next, Hidden = known.Hidden + more.Hidden };
+            lock (gate) listings[f] = merged;
+            return merged;
+        }
+
+        /// <summary>A listing as the tree has it: the hidden ones left out (as the local tree: names starting with ".",
+        /// a save's temporary files, files that are not documents), folders kept.</summary>
+        public RemoteListing Filtered(IReadOnlyList<StorageEntry> entries, string next)
+        {
+            var shown = entries.Where(Visible).ToList();
+            return new RemoteListing(shown, next, time.GetUtcNow(), entries.Count - shown.Count);
+        }
+
+        public static bool Visible(StorageEntry e)
+        {
+            if (string.IsNullOrEmpty(e.Name) || e.Name.StartsWith('.')) return false;
+            if (e.IsFolder) return true;
+            if (e.Name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) && e.Name.Contains("~RF", StringComparison.Ordinal)) return false;
+            return FileTypeHelper.IsEditableTextFile(e.Name);
+        }
+
+        /// <summary>Names in the listing that differ only in case (S3, a Linux server): shown both, with a warning.</summary>
+        public static ISet<string> CaseTwins(IEnumerable<StorageEntry> entries) =>
+            entries.GroupBy(e => e.Name, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() > 1).SelectMany(g => g.Select(e => e.Name)).ToHashSet(StringComparer.Ordinal);
+
+        /// <summary>The app made a change itself (a new file, a rename): the folder's listing updated without asking.</summary>
+        public void Edit(string folder, Func<IReadOnlyList<StorageEntry>, IReadOnlyList<StorageEntry>> change)
+        {
+            lock (gate)
+                if (listings.TryGetValue(Norm(folder), out var l)) listings[Norm(folder)] = l with { Entries = change(l.Entries) };
+        }
+    }
+}

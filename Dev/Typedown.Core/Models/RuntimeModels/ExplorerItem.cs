@@ -9,8 +9,10 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using Typedown.Core.Services;
 using Typedown.Core.Utilities;
 using Typedown.Core.ViewModels;
+using Typedown.Storage;
 using Windows.System;
 
 namespace Typedown.Core.Models
@@ -111,11 +113,23 @@ namespace Typedown.Core.Models
 
         private void UpdateName()
         {
-            Name = Notice ?? Path.GetFileName(FullPath);
+            Name = Notice ?? DisplayName ?? (IsRemote ? RemotePaths.NameOf(RemotePath) : Path.GetFileName(FullPath));
         }
 
         private void OnIsExpandedChanged()
         {
+            if (IsRemote)
+            {
+                // A remote folder lists its own level when opened, and nothing below it (no watching, no prefetch).
+                if (IsExpanded) expandedFolder.GetOrCreateValue(ViewModel).Add(FullPath);
+                else
+                {
+                    foreach (var item in Children) item.IsExpanded = false;
+                    expandedFolder.GetOrCreateValue(ViewModel).Remove(FullPath);
+                }
+                UpdateRemoteChildren();
+                return;
+            }
             if (IsExpanded)
             {
                 IsWatching = true;
@@ -142,6 +156,11 @@ namespace Typedown.Core.Models
                 // A file has nothing to enumerate; saying so here keeps tens of thousands of entries out of the
                 // asynchronous path below.
                 ClearChildren();
+                return;
+            }
+            if (IsRemote)
+            {
+                UpdateRemoteChildren();
                 return;
             }
             var updateVersion = ++childrenUpdateVersion;
@@ -262,7 +281,8 @@ namespace Typedown.Core.Models
             foreach (var item in Children)
                 if (!retained.Contains(item)) item.Dispose();
             Children.Clear();
-            foreach (var item in children.OrderBy(x => x, Comparer))
+            // A row that only says something (more to show, could not list) comes after the entries.
+            foreach (var item in children.OrderBy(x => x.IsNotice).ThenBy(x => x, Comparer))
                 Children.Add(item);
         }
 
@@ -404,6 +424,7 @@ namespace Typedown.Core.Models
         /// <summary>The folder read again (after the folder pane's own delete: not left to its watcher alone).</summary>
         public void Refresh()
         {
+            if (IsRemote) { if (Type == ExplorerItemType.Folder && IsExpanded) UpdateRemoteChildren(force: true); return; }
             if (Type == ExplorerItemType.Folder && IsWatching) UpdateChildren();
         }
 
@@ -471,6 +492,7 @@ namespace Typedown.Core.Models
             if (disposed) return;
             disposed = true;
             childrenUpdateVersion++;
+            remoteListing?.Cancel();
             StopWatchFolder();
             ClearChildren();
         }

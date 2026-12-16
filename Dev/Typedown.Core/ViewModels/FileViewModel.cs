@@ -54,6 +54,29 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public string FolderTreeRoot { get; set; }
 
+        /// <summary>
+        /// The remote folder the side bar shows (a <see cref="Utilities.RemotePaths"/> name: a location and a folder under
+        /// it), chosen in the side bar's root menu; null while it shows a local folder. Like an opened folder, a choice the
+        /// tabs do not take away (docs/remote-tree-design.md §1).
+        /// </summary>
+        public string RemoteRoot { get; private set; }
+
+        /// <summary>The side bar rooted at a remote folder (its root menu, Set as root, Settings > Cloud storage).</summary>
+        public void OpenRemoteFolder(string remotePath)
+        {
+            if (!Utilities.RemotePaths.IsRemote(remotePath)) return;
+            WorkFolderIsExplicit = true;
+            RemoteRoot = remotePath;
+            AppViewModel.UIViewModel.ShowSidePane(0);
+        }
+
+        /// <summary>The remote root given up (its location removed): the tree goes back to the local folder it had.</summary>
+        public void CloseRemoteFolder()
+        {
+            RemoteRoot = null;
+            WorkFolderIsExplicit = !string.IsNullOrEmpty(WorkFolder);
+        }
+
         /// <summary>Raised after a document was loaded from disk (not on tab switches); <c>preview</c> = single-click open.</summary>
         public event Action<string, bool> FileOpened;
 
@@ -583,6 +606,8 @@ namespace Typedown.Core.ViewModels
                 // tree first stayed with the document (not yet the reader's folder), then moved only when something else
                 // asked again - the root changed twice in 2 ms, or not at all with the folder pane already open.
                 if (explicitRoot) WorkFolderIsExplicit = true;
+                // A local folder opened: the tree leaves the remote one (the same folder as before shows again, too).
+                if (explicitRoot) RemoteRoot = null;
                 WorkFolder = folderPath;
                 _ = AccessHistory.RecordFolderHistory(folderPath);
                 return true;

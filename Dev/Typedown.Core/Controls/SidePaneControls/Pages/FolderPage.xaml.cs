@@ -49,6 +49,20 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 return;
             WorkFolderExplorerItem = new ExplorerItem(FileViewModel) { IsExpanded = true };
             disposables.Add(FileViewModel.WhenPropertyChanged(nameof(FileViewModel.WorkFolder)).Subscribe(_ => UpdateWorkFolder()));
+            disposables.Add(FileViewModel.WhenPropertyChanged(nameof(FileViewModel.RemoteRoot)).Subscribe(_ => UpdateWorkFolder()));
+            // A remote level listed or failed, a location's state changed: the note under the root made again.
+            ExplorerItem.RemoteListed += OnRemoteListed;
+            disposables.Add(System.Reactive.Disposables.Disposable.Create(() => ExplorerItem.RemoteListed -= OnRemoteListed));
+            RemoteTreeActions.FixConnection ??= (item, session) => _ = FixConnectionAsync(item, session);
+            var locations = Typedown.Core.Services.RemoteLocations.Shared;
+            locations.Changed += OnRemoteLocationsChanged;
+            disposables.Add(System.Reactive.Disposables.Disposable.Create(() => locations.Changed -= OnRemoteLocationsChanged));
+            // The window back in front: the open remote levels listed over two minutes ago are listed again (no timer).
+            if (this.GetService<IWindowService>() is { } windows)
+                disposables.Add(windows.WindowIsActivedChanged.Subscribe(handle =>
+                {
+                    if (handle != 0 && handle == windows.GetWindow(this)) DispatcherQueue?.TryEnqueueSafe(() => WorkFolderExplorerItem?.RefreshRemote(staleOnly: true));
+                }));
             disposables.Add(FileViewModel.WhenPropertyChanged(nameof(FileViewModel.FilePath)).Subscribe(_ =>
             {
                 UpdateWorkFolder();
@@ -99,6 +113,14 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         private void UpdateWorkFolder()
         {
+            if (WorkFolderExplorerItem == null || FileViewModel == null) return;
+            // A remote folder chosen in the root menu: the tree shows it, whatever the tabs do (docs/remote-tree-design.md §1).
+            if (!string.IsNullOrEmpty(FileViewModel.RemoteRoot))
+            {
+                ShowRemoteRoot(FileViewModel.RemoteRoot);
+                return;
+            }
+            if (WorkFolderExplorerItem.IsRemote) ReplaceRoot(new ExplorerItem(FileViewModel) { IsExpanded = true });
             var explicitFolder = FileViewModel.WorkFolderIsExplicit ? FileViewModel.WorkFolder : null;
             var filePath = FileViewModel.FilePath;
             string workFolder;
@@ -173,7 +195,9 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         // ---- the root: up, the folders above, favourite and recent folders, Open folder ----
 
         /// <summary>The folder has one above it (the up arrow is enabled).</summary>
-        public static bool HasParent(string path) => RecentPaths.Ancestors(path).Count > 0;
+        public static bool HasParent(string path) => RemotePaths.IsRemote(path)
+            ? RemotePaths.ParentOf(RemotePaths.RelativeOf(path)) != null
+            : RecentPaths.Ancestors(path).Count > 0;
 
         /// <summary>
         /// The tree rooted at <paramref name="folder"/>, chosen as Open folder chooses one (and remembered as a recent
@@ -194,6 +218,12 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         private async void OnFolderUpClick(object sender, RoutedEventArgs e)
         {
+            if (WorkFolderExplorerItem is { IsRemote: true } remote)
+            {
+                // Up within the location only, as far as its own folder.
+                if (RemotePaths.ParentOf(remote.RemotePath) is { } up) SetRemoteRoot(RemotePaths.Make(remote.Remote.Location.Id, up));
+                return;
+            }
             var parent = RecentPaths.Ancestors(WorkFolderExplorerItem?.FullPath).FirstOrDefault();
             if (parent != null) await SetRootAsync(parent);
         }
@@ -201,7 +231,9 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         private async void OnSetAsRootClick(object sender, RoutedEventArgs e)
         {
             var item = GetExplorerItemFromMenuFlyoutItem(sender);
-            if (item?.Type == ExplorerItem.ExplorerItemType.Folder) await SetRootAsync(item.FullPath);
+            if (item?.Type != ExplorerItem.ExplorerItemType.Folder) return;
+            if (item.IsRemote) SetRemoteRoot(item.FullPath);
+            else await SetRootAsync(item.FullPath);
         }
 
         private void OnFolderRootMenuOpening(object sender, object e)
@@ -239,7 +271,23 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     items.Add(Entry(text(path), idPrefix + i, path, glyph, () => _ = SetRootAsync(path)));
                 }
             }
-            var ancestors = RecentPaths.Ancestors(root);
+            if (WorkFolderExplorerItem is { IsRemote: true } remoteRoot)
+            {
+                // Up and the folders above within the location (never above its own folder).
+                var id = remoteRoot.Remote.Location.Id;
+                var above = RemotePaths.Ancestors(remoteRoot.RemotePath);
+                if (above.Count > 0)
+                {
+                    items.Add(Entry(Locale.GetString("FolderPane.Up"), "FolderNav-Up", RemotePaths.Shown(remoteRoot.Remote.Location.Name, above[0]), "\uE74A", () => SetRemoteRoot(RemotePaths.Make(id, above[0]))));
+                    for (var i = 0; i < above.Count && i < 10; i++)
+                    {
+                        var folder = above[i];
+                        items.Add(Entry(folder.Length == 0 ? remoteRoot.Remote.Location.Name : RemotePaths.NameOf(folder), "FolderNav-Ancestor-" + i,
+                            RemotePaths.Shown(remoteRoot.Remote.Location.Name, folder), "\uE8B7", () => SetRemoteRoot(RemotePaths.Make(id, folder))));
+                    }
+                }
+            }
+            var ancestors = WorkFolderExplorerItem?.IsRemote == true ? new List<string>() : RecentPaths.Ancestors(root);
             if (ancestors.Count > 0)
             {
                 items.Add(Entry(Locale.GetString("FolderPane.Up"), "FolderNav-Up", ancestors[0], "\uE74A", () => _ = SetRootAsync(ancestors[0])));
@@ -248,6 +296,26 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             }
             Section(FavoriteFolders(), "FolderNav-Favorite-", "\uE734", RecentPaths.Label);
             Section(this.GetService<Typedown.Core.Services.AccessHistory>()?.FolderRecentlyOpened ?? new List<string>(), "FolderNav-Recent-", "\uE81C", RecentPaths.Label);
+            // The remote folders, each a root to switch to, and a way to add one (docs/remote-tree-design.md §1).
+            if (items.Count > 0) items.Add(new MenuFlyoutSeparator());
+            var remotes = Typedown.Core.Services.RemoteLocations.Shared.All;
+            for (var i = 0; i < remotes.Count; i++)
+            {
+                var location = remotes[i];
+                var here = WorkFolderExplorerItem is { IsRemote: true } r && r.Remote.Location.Id == location.Id && r.RemotePath.Length == 0;
+                var entry = Entry(location.Name, "FolderNav-Remote-" + i, Typedown.Core.Services.RemoteLocations.Describe(location), "\uE753",
+                    () => SetRemoteRoot(RemotePaths.Make(location.Id, "")));
+                if (here) entry.IsEnabled = false;
+                // Its own menu (a right-click): taken off the list - the files on the server are not touched.
+                var remove = new MenuFlyoutItem { Text = Locale.GetString("RemoteTree.RemoveFromList") ?? "Remove from list" };
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(remove, "FolderNav-RemoteRemove-" + i);
+                remove.Click += (_, _) => RemoveRemoteLocation(location);
+                var context = new MenuFlyout();
+                context.Items.Add(remove);
+                entry.ContextFlyout = context;
+                items.Add(entry);
+            }
+            items.Add(Entry((Locale.GetString("RemoteTree.Add") ?? "Add remote folder") + "…", "FolderNav-AddRemote", null, "\uE753", () => _ = AddRemoteFolderAsync()));
             if (items.Count > 0) items.Add(new MenuFlyoutSeparator());
             items.Add(Entry(Locale.GetString("OpenFolder") + "…", "FolderNav-OpenFolder", null, "\uE838", () => FileViewModel?.OpenFolderCommand.Execute(null)));
             return items;
@@ -397,6 +465,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         private static bool IsInsideFolder(string filePath, string folder)
         {
+            if (RemotePaths.IsRemote(filePath) || RemotePaths.IsRemote(folder)) return RemotePaths.IsInside(filePath, folder);
             try
             {
                 var full = Path.GetFullPath(filePath);
@@ -415,6 +484,8 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         {
             if (exception != null) return exception.Message;
             if (string.IsNullOrEmpty(path)) return Locale.GetString("FolderPane.NoFolderOpen");
+            // A remote level says its own state in its rows (loading, could not list); the note under the root says the rest.
+            if (RemotePaths.IsRemote(path)) return childCount == 0 ? Locale.GetString("FolderPane.NoMarkdownFiles") : "";
             if (!Directory.Exists(path)) return Locale.GetString("FolderPane.NotFound");
             return childCount == 0 ? Locale.GetString("FolderPane.NoMarkdownFiles") : "";
         }
@@ -623,6 +694,23 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 return;
             }
             if (!item.IsMarked) ClearMarks();
+            foreach (var old in remoteItems) flyout.Items.Remove(old);
+            remoteItems.Clear();
+            if (item.IsRemote || item.IsNotice)
+            {
+                // A remote row: what works on it so far - a folder made the root, listed again; the address copied.
+                foreach (var old in editionFolderItems) flyout.Items.Remove(old);
+                editionFolderItems.Clear();
+                foreach (var entry in flyout.Items)
+                    entry.Visibility = item.IsRemote && Microsoft.UI.Xaml.Automation.AutomationProperties.GetAutomationId(entry) == "FolderSetAsRoot" && item.Type == ExplorerItem.ExplorerItemType.Folder
+                        ? Visibility.Visible : Visibility.Collapsed;
+                if (!item.IsRemote) { flyout.Hide(); return; }
+                if (item.Type == ExplorerItem.ExplorerItemType.Folder)
+                    AddRemoteItem(flyout, item, Locale.GetString("RemoteTree.Refresh") ?? "Refresh", "TreeRemoteRefreshItem", () => item.RefreshRemote());
+                AddRemoteItem(flyout, item, Locale.GetString("RemoteTree.CopyAddress") ?? "Copy remote address", "TreeRemoteCopyAddressItem", () => CopyRemoteAddress(item));
+                return;
+            }
+            foreach (var entry in flyout.Items) if (entry.Tag is not ("Folder" or "File")) entry.Visibility = Visibility.Visible;
             var kind = item.Type == ExplorerItem.ExplorerItemType.Folder ? "Folder" : "File";
             foreach (var entry in flyout.Items)
                 if (entry.Tag is "Folder" or "File")
@@ -655,6 +743,16 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         }
 
         private readonly List<MenuFlyoutItemBase> editionFolderItems = new();
+        private readonly List<MenuFlyoutItemBase> remoteItems = new();
+
+        private void AddRemoteItem(MenuFlyout flyout, ExplorerItem item, string text, string id, Action click)
+        {
+            var entry = new MenuFlyoutItem { Text = text, DataContext = item };
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(entry, id);
+            entry.Click += (_, _) => click();
+            flyout.Items.Add(entry);
+            remoteItems.Add(entry);
+        }
         private readonly List<MenuFlyoutItemBase> hiddenForSelection = new();
 
         // ---- several files chosen: Ctrl and a click adds or takes out one, Shift and a click takes the rows from the last
@@ -1015,6 +1113,9 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         internal static string GlyphOf(ExplorerItem.ExplorerItemType type) =>
             type == ExplorerItem.ExplorerItemType.Folder ? "\uF12B" : "\uE8A5";
 
+        // A notice row's own icon (loading, a warning, more), else the kind's.
+        internal static string GlyphOf(ExplorerItem.ExplorerItemType type, string noticeGlyph) => noticeGlyph ?? GlyphOf(type);
+
         internal static void OnTreeViewItemLoaded(object sender, RoutedEventArgs e)
         {
             if (sender is not muxc.TreeViewItem item || !item.IsLoaded || VisualTreeHelper.GetChild(item, 0) is not UIElement grid || item.GetAncestor<FolderPage>() is not FolderPage page)
@@ -1085,9 +1186,15 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     }
                     ClearMarks();
                 }
+                // A row that says something and does something (retry, show more, enter the password).
+                if (kind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonReleased && (sender as muxc.TreeViewItem)?.DataContext is ExplorerItem { IsNotice: true, NoticeAction: { } act })
+                {
+                    act();
+                    return;
+                }
                 if (kind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonReleased &&
                     (sender as muxc.TreeViewItem).DataContext is ExplorerItem item &&
-                    item.Type == ExplorerItem.ExplorerItemType.File && !item.IsNotice &&
+                    item.Type == ExplorerItem.ExplorerItemType.File && !item.IsNotice && !item.IsRemote &&
                     item.FullPath != ViewModel.FileViewModel.FilePath)
                 {
                     pendingSingleClickOpen?.Cancel();
@@ -1115,7 +1222,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         {
             try
             {
-                if ((sender as muxc.TreeViewItem)?.DataContext is ExplorerItem item && item.Type == ExplorerItem.ExplorerItemType.File && ViewModel?.FileViewModel != null)
+                if ((sender as muxc.TreeViewItem)?.DataContext is ExplorerItem item && item.Type == ExplorerItem.ExplorerItemType.File && !item.IsRemote && !item.IsNotice && ViewModel?.FileViewModel != null)
                 {
                     e.Handled = true;
                     pendingSingleClickOpen?.Cancel();
@@ -1152,6 +1259,8 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     return;
                 var item = page.GetExplorerItemFromTreeViewItem(sender);
                 if (item == null) return;
+                // Remote rows are not dragged yet (docs/remote-tree-design.md §3.6: copying between locations comes later).
+                if (item.IsRemote || item.IsNotice) { args.Cancel = true; return; }
                 // A drag is not a click: the open a press and release would make (after the double-click time) is called
                 // off, and the release the drag's start brings does not make one. It opened the dragged file a moment into
                 // the drag, which rebuilt the tree under it - the drag died before it reached a folder, and the side bar
@@ -1194,6 +1303,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 if (sender is not muxc.TreeViewItem treeViewItem || treeViewItem.GetAncestor<FolderPage>() is not FolderPage page)
                     return;
                 var target = page.GetExplorerItemFromTreeViewItem(sender);
+                if (target?.IsRemote == true) { e.AcceptedOperation = DataPackageOperation.None; return; }
                 if (e.DataView.Contains(StandardDataFormats.StorageItems) &&
                     target.Type == ExplorerItem.ExplorerItemType.Folder)
                 {
@@ -1220,6 +1330,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             try
             {
                 var target = page.GetExplorerItemFromTreeViewItem(sender);
+                if (target?.IsRemote == true) return;
                 if (e.DataView.Contains(StandardDataFormats.StorageItems) &&
                     target?.Type == ExplorerItem.ExplorerItemType.Folder)
                 {
@@ -1255,7 +1366,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         {
             if (sender is not MenuFlyout flyout) return;
             var root = WorkFolderExplorerItem;
-            if (!Directory.Exists(root?.FullPath)) { flyout.Hide(); return; }
+            if (root?.IsRemote == true || !Directory.Exists(root?.FullPath)) { flyout.Hide(); return; }
             // Each entry acts on the folder shown, from the folder's name too (its button is not in the tree).
             foreach (var item in flyout.Items) item.DataContext = root;
             var favorite = flyout.Items.OfType<MenuFlyoutItem>().FirstOrDefault(x => "Favorite".Equals(x.Tag));

@@ -13,6 +13,10 @@
     mc:Ignorable="d"
     d:DesignHeight="300"
     d:DesignWidth="400">
+    <!-- F5 lists a remote tree's open levels again (a local tree has its watchers). -->
+    <Page.KeyboardAccelerators>
+        <KeyboardAccelerator Key="F5" Invoked="OnRefreshAccelerator"/>
+    </Page.KeyboardAccelerators>
     <Page.Resources>
         <Thickness x:Key="TreeViewItemPresenterPadding">0</Thickness>
 
@@ -75,10 +79,15 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <FontIcon FontSize="14" Glyph="{x:Bind local:FolderPage.GlyphOf(Type), Mode=OneWay}" VerticalAlignment="Center"/>
+                    <FontIcon FontSize="14" Glyph="{x:Bind local:FolderPage.GlyphOf(Type, NoticeGlyph), Mode=OneWay}" VerticalAlignment="Center"/>
                     <TextBlock x:Name="NameTextBlock" Grid.Column="1" Text="{Binding Name, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,0,1"/>
                     <ContentPresenter Grid.Column="1" x:Name="TextBoxContainer" VerticalAlignment="Center"/>
+                    <!-- A remote row's warning (names that differ only in case): a mark, the words when hovered. -->
+                    <FontIcon Grid.Column="2" FontSize="12" Glyph="&#xE7BA;" VerticalAlignment="Center" Margin="0,0,6,0"
+                              Visibility="{x:Bind local:FolderPage.IsVisible(Warning), Mode=OneWay}"
+                              ToolTipService.ToolTip="{x:Bind Warning, Mode=OneWay}" AutomationProperties.Name="{x:Bind Warning, Mode=OneWay}"/>
                 </Grid>
             </muxc:TreeViewItem>
         </DataTemplate>
@@ -111,6 +120,7 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Button x:Name="FolderUpButton" AutomationProperties.AutomationId="FolderUpButton" Width="32" Height="28" Style="{ThemeResource EllipsisIconButtonStyle}"
                     Click="OnFolderUpClick" ToolTipService.ToolTip="{u:LocaleString Key=FolderPane.Up}" AutomationProperties.Name="{u:LocaleString Key=FolderPane.Up}"
@@ -119,28 +129,42 @@
             </Button>
             <Button x:Name="FolderRootButton" Grid.Column="1" AutomationProperties.AutomationId="FolderRootButton" ContextFlyout="{StaticResource TreeViewContextFlyout}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                     Padding="6,4" Background="Transparent" BorderThickness="0"
-                    ToolTipService.ToolTip="{x:Bind WorkFolderExplorerItem.FullPath, Mode=OneWay}">
+                    ToolTipService.ToolTip="{x:Bind local:FolderPage.RootTip(WorkFolderExplorerItem.FullPath), Mode=OneWay}">
                 <Button.Flyout>
                     <MenuFlyout x:Name="FolderRootMenu" Placement="BottomEdgeAlignedLeft" Opening="OnFolderRootMenuOpening"/>
                 </Button.Flyout>
                 <Grid ColumnSpacing="6">
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                    <!-- A cloud for a remote folder, as the root menu has it (local and remote told apart at a glance). -->
+                    <FontIcon x:Name="FolderRootGlyph" FontSize="12" VerticalAlignment="Center" Glyph="{x:Bind local:FolderPage.RootGlyph(WorkFolderExplorerItem.FullPath), Mode=OneWay}"/>
+                    <TextBlock Grid.Column="1" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
                                Text="{x:Bind WorkFolderExplorerItem.Name, Mode=OneWay}"/>
-                    <FontIcon Grid.Column="1" FontSize="10" Glyph="&#xe70d;" VerticalAlignment="Center"/>
+                    <FontIcon Grid.Column="2" FontSize="10" Glyph="&#xe70d;" VerticalAlignment="Center"/>
                 </Grid>
             </Button>
             <!-- Jump the tree to the folder of the current document when it lives somewhere else. -->
-            <Button Grid.Column="2" Width="32" Height="28" Style="{ThemeResource EllipsisIconButtonStyle}" Click="OnRevealCurrentFileClick"
+            <!-- A remote tree's levels listed again (also F5); a local one has its watchers. -->
+            <Button x:Name="RemoteRefreshButton" Grid.Column="2" Width="32" Height="28" Style="{ThemeResource EllipsisIconButtonStyle}" Click="OnRemoteRefreshClick"
+                    AutomationProperties.AutomationId="FolderRemoteRefresh" AutomationProperties.Name="{u:LocaleString Key=RemoteTree.Refresh}"
+                    ToolTipService.ToolTip="{u:LocaleString Key=RemoteTree.Refresh}" Visibility="{x:Bind RemoteRefreshVisibility, Mode=OneWay}">
+                <FontIcon FontSize="12" Glyph="&#xe72c;"/>
+            </Button>
+            <Button Grid.Column="3" Width="32" Height="28" Style="{ThemeResource EllipsisIconButtonStyle}" Click="OnRevealCurrentFileClick"
                     AutomationProperties.AutomationId="FolderRevealButton"
                     ToolTipService.ToolTip="{u:LocaleString Key=FolderPane.RevealCurrentFile}"
                     Visibility="{x:Bind local:FolderPage.RevealVisibility(FileViewModel.FilePath, WorkFolderExplorerItem.FullPath), Mode=OneWay}">
                 <FontIcon FontSize="12" Glyph="&#xe8b7;"/>
             </Button>
         </Grid>
+        <!-- A remote tree whose server cannot be reached: since when the list is shown, and a retry (a click). -->
+        <HyperlinkButton x:Name="RemoteNoteButton" Margin="8,0,8,4" Padding="4,2" AutomationProperties.AutomationId="FolderRemoteNote"
+                         Visibility="{x:Bind RemoteNoteVisibility, Mode=OneWay}" Click="OnRemoteNoteClick">
+            <TextBlock Text="{x:Bind RemoteNote, Mode=OneWay}" TextWrapping="Wrap" FontSize="12"/>
+        </HyperlinkButton>
         <!-- Favourites, above the tree and folded away with a click on their title: a folder clicked becomes the root, a
              file clicked opens as the tree's single click does (a double click keeps it). Shown when there are any. -->
         <StackPanel x:Name="FavoritesGroup" Margin="4,0,4,4" Visibility="{x:Bind FavoritesVisibility, Mode=OneWay}">

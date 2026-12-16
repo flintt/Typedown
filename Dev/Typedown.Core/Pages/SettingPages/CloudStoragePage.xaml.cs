@@ -132,6 +132,30 @@ namespace Typedown.Core.Pages.SettingPages
                     AutomationProperties.SetAutomationId(needs, "CloudStorageNeedsSecret-" + entry.Id);
                     text.Children.Add(needs);
                 }
+                // The side bar's remote folders on this connection (docs/remote-tree-design.md §1): opened there, or taken
+                // off the list (the files on the server are not touched).
+                foreach (var location in RemoteLocations.Shared.OnConnection(entry.Id))
+                {
+                    var line = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 4, 0, 0) };
+                    line.Children.Add(new FontIcon { Glyph = "\uE753", FontSize = 12, VerticalAlignment = VerticalAlignment.Center });
+                    var label = new TextBlock { Text = location.Name, VerticalAlignment = VerticalAlignment.Center, FontSize = 12 };
+                    AutomationProperties.SetAutomationId(label, "CloudStorageLocation-" + location.Id);
+                    line.Children.Add(label);
+                    var open = new HyperlinkButton { Content = Locale.GetString("RemoteTree.OpenInSideBar") ?? "Open in the side bar", Padding = new Thickness(4, 0, 4, 0), FontSize = 12 };
+                    AutomationProperties.SetAutomationId(open, "CloudStorageOpenLocation-" + location.Id);
+                    open.Click += (_, _) =>
+                    {
+                        if (ViewModel is not { } app) return;
+                        app.NavigateCommand.Execute("Main");
+                        app.FileViewModel.OpenRemoteFolder(RemotePaths.Make(location.Id, ""));
+                    };
+                    line.Children.Add(open);
+                    var drop = new HyperlinkButton { Content = Locale.GetString("RemoteTree.RemoveFromList") ?? "Remove from list", Padding = new Thickness(4, 0, 4, 0), FontSize = 12 };
+                    AutomationProperties.SetAutomationId(drop, "CloudStorageRemoveLocation-" + location.Id);
+                    drop.Click += (_, _) => { RemoteLocations.Shared.Remove(location.Id); Fill(); };
+                    line.Children.Add(drop);
+                    text.Children.Add(line);
+                }
                 Grid.SetColumn(text, 1);
                 grid.Children.Add(text);
                 var edit = new Button { Content = P("cloudEdit"), VerticalAlignment = VerticalAlignment.Center };
@@ -164,10 +188,18 @@ namespace Typedown.Core.Pages.SettingPages
 
         private async Task RemoveAsync(StorageConnectionStore.Entry entry)
         {
-            var dialog = AppContentDialog.Create(P("remove"), string.Format(P("cloudRemoveAsk"), entry.Shown), P("cancel"), P("remove"));
+            // What uses it is named (docs/remote-tree-design.md §1): its remote folders are taken off the side bar with it.
+            var ask = string.Format(P("cloudRemoveAsk"), entry.Shown);
+            var used = RemoteLocations.Shared.OnConnection(entry.Id);
+            if (used.Count > 0) ask += "\n\n" + string.Format(Locale.GetString("RemoteTree.ConnectionUsedBy") ?? "The side bar's remote folders on it are taken off the list too: {0}.", string.Join(", ", used.Select(l => l.Name)));
+            var dialog = AppContentDialog.Create(P("remove"), ask, P("cancel"), P("remove"));
             dialog.DefaultButton = ContentDialogButton.Close;
             if (await dialog.ShowAsync(XamlRoot) != ContentDialogResult.Primary) return;
-            try { await StorageConnectionStore.RemoveAsync(entry.Id); }
+            try
+            {
+                await StorageConnectionStore.RemoveAsync(entry.Id);
+                foreach (var location in used) RemoteLocations.Shared.Remove(location.Id);
+            }
             catch (Exception ex) { Log.WriteLocal("CloudStorage", "removing a connection: " + ex.Message); }
         }
     }

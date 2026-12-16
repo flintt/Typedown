@@ -281,6 +281,10 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | PR51 | own storage: a phone that finished pairing after Phone reading stopped watching - Send to phone from the status bar looks once, finds it and sends (no "No phone added yet"), the stand-in phone receives it |
 | PR54 | a phone removed in Phone reading's dialog and paired again at once by the QR code the same dialog shows (staging relay and own storage WsgiDAV, the stand-in with the same device id): the dialog says it is added by its name, the notice too, it is listed within seconds; it stays (reopened; own storage: its record is not removed again) and a document sent reaches it |
 | PR55 | Start over on the relay (staging): the inbox left behind has its phones removed - the old phone is answered 401 there, the new inbox is a fresh one on the same relay, the log says so |
+| RT01 | Add remote folder with the real mouse (root menu, dialog: connection, two folders entered, the name proposed, Add): rooted there, its level listed as the local tree lists (no hidden names, no pictures), a folder opened lists its level only (one request), kept and offered in the root menu and Settings |
+| RT02 | a remote tree is not polled; the refresh button lists the root again (added and removed files shown), F5 lists the open folders too and not the closed ones, Jianguoyun's limits never met |
+| RT03 | large remote folders: 1,205 WebDAV documents shown 1,000 and Show more; Loading only after a second, a folder closed while listed is called off; S3 pages of 1,000, a marker's empty folder and a prefix's folder |
+| RT04 | remote failures said where they are: a level that cannot be listed (retry), a server that does not answer (the last list and since when), busy, a refused password (requests stop, the editor, listed again); the window answers, no watchdog record |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |
@@ -582,6 +586,12 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | `test.recent.menu` | `windowId` | The entries of a window's File > Open recent menu as it builds them: kind (file, folder), text, path and whether the entry is greyed out (its file or folder is not there, looked at afresh). | TestHostHooks.cs |
 | `test.recent.clear` | `what?`, `windowId` | The recent lists emptied as their menu entries and the settings button do: what = files, folders or all. | TestHostHooks.cs |
 | `test.folder.state` | `windowId` | The folder pane: the root its tree shows (null when the pane is not loaded), the window's work folder and whether it was chosen (Open folder, a recent folder, the pane's navigation) rather than following the document. | TestHostHooks.cs |
+| `test.remote.connection` | `kind?`, `url`, `user?`, `secret?`, `region?`, `pathStyle?`, `name?` | A saved connection for the RT cases' set-up (what they test is done with the mouse): its id. | TestHostHooks.cs |
+| `test.remote.add` | `connection`, `bucket?`, `folder?`, `probe?`, `name?` | A remote folder on a saved connection, the version probe run when asked (RT cases' set-up). | TestHostHooks.cs |
+| `test.remote.root` | `windowId`, `path?` | The side bar rooted at a remote path ("" back to the local folder). | TestHostHooks.cs |
+| `test.remote.showMore` | `windowId`, `folder?` | A remote folder's "Show 1,000 more" acted on ({folder}: its path under the location; "" the root). | TestHostHooks.cs |
+| `test.remote.reset` | - | Every remote folder taken off the list, the servers' back-offs and budgets forgotten (a case's clean-up). | TestHostHooks.cs |
+| `test.remote.tree` | `windowId` | The remote tree as it is (RT cases): every row shown under the root, depth first - its name, app path, kind, whether it is open, a notice (and its icon) or a warning; the location's session: the requests it sent, the problem stopping them, whether its server was unreachable; and the add dialog's last word and folder. | TestHostHooks.cs |
 | `test.folder.menu` | `windowId` | The folder pane's root menu (its name's dropdown) as it would open now: each entry's automation id, text and path. | TestHostHooks.cs |
 | `test.favorites.state` | `windowId` | The favourites: what favorites.json holds (path, folder) and what the window's folder pane shows in its group (path, whether dimmed as missing; null when the pane is not shown). | TestHostHooks.cs |
 | `test.favorites.clear` | - | Every favourite taken out (a case starting from none). | TestHostHooks.cs |
