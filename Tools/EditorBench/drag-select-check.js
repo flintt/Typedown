@@ -60,6 +60,22 @@ const { openEditor } = require('./harness');
     }
     try {
         await page.setViewport({ width: 1200, height: 1500 });
+        // The log line for a drag that loses its selection (services/dragWatch.ts): "collapsed" when something sets the
+        // selection back while the button is held - and none for any drag after this one.
+        {
+            await mode(false, false);
+            await load(md, '/tmp/drag.md');
+            await pause(500);
+            const a = await boxOf('P1:'), b = await boxOf('P3:');
+            await page.mouse.move(a.x, a.y);
+            await page.mouse.down();
+            for (let k = 1; k <= 8; k++) { await page.mouse.move(a.x + 40, a.y + (b.y - a.y) * k / 8); await pause(30); }
+            await page.evaluate(() => getSelection().collapseToStart());
+            await pause(100);
+            await page.mouse.up();
+            const told = await page.evaluate(() => window.__last.DragSelectLog);
+            check(told && told.what === 'collapsed' && told.longest > 50 && told.now === 0, 'a selection set back during a drag: told to the host as "collapsed"', told);
+        }
         for (const source of [false, true]) {
             await mode(source, false);
             await load(md, '/tmp/drag.md');
@@ -142,25 +158,7 @@ const { openEditor } = require('./harness');
             check(seen.every(s => s.focus && s.focus === s.under), 'review mode: its end under the pointer at every step', seen);
             check(seen.every((s, i) => !i || s.length > seen[i - 1].length), 'review mode: it grew at every step', seen.map(s => s.length));
         }
-        // The log line for a drag that loses its selection (services/dragWatch.ts): none for all the drags above; one,
-        // "collapsed", when something sets the selection back while the button is held.
-        check(!(await page.evaluate(() => window.__count.DragSelectLog)), 'no drag above was told as lost', await page.evaluate(() => window.__last.DragSelectLog));
-        {
-            await mode(false, false);
-            // (Loaded as the review part was, by a later load than its own: the harness's load counts from 2.)
-            await page.evaluate(text => { delete window.__last.FileLoaded; window.__deliver('LoadFile', { text, loadId: 100, basePath: '/tmp', path: 'C:\\d.md' }); }, md);
-            await page.waitForFunction(() => window.__last.FileLoaded?.loadId === 100, { timeout: 60000 });
-            await pause(500);
-            const a = await boxOf('P1:'), b = await boxOf('P3:');
-            await page.mouse.move(a.x, a.y);
-            await page.mouse.down();
-            for (let k = 1; k <= 8; k++) { await page.mouse.move(a.x + 40, a.y + (b.y - a.y) * k / 8); await pause(30); }
-            await page.evaluate(() => getSelection().collapseToStart());
-            await pause(100);
-            await page.mouse.up();
-            const told = await page.evaluate(() => window.__last.DragSelectLog);
-            check(told && told.what === 'collapsed' && told.longest > 50 && told.now === 0, 'a selection set back during a drag: told to the host as "collapsed"', told);
-        }
+        check((await page.evaluate(() => window.__count.DragSelectLog)) === 1, 'no drag after it was told as lost', await page.evaluate(() => window.__last.DragSelectLog));
         check(errors.length === 0, 'no page errors', errors);
     } catch (e) {
         console.log('FAIL ' + (e && e.stack || e));
