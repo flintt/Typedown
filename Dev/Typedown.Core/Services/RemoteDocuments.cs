@@ -344,6 +344,8 @@ namespace Typedown.Core.Services
         public string Adopt(RemoteIdentity id, string connectionId)
         {
             var copy = WorkingCopyFor(id, connectionId);
+            // Written straight away by the caller (Save as remote): its folder made here.
+            Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
             lock (gate) if (!docs.ContainsKey(id)) docs[id] = new Doc { Id = id, WorkingCopy = copy, LastOpened = time.GetUtcNow() };
             Save();
             return copy;

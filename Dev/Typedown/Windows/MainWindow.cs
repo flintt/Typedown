@@ -779,9 +779,11 @@ namespace Typedown.Windows
                     // is written out, and the process ends with WinUI still up.
                     // Uploads of remote documents going or due get at most 5 s more (docs/remote-tree-design.md §3.4), the
                     // window already gone; what is not up by then goes up at the next start.
-                    static async void ExitNow()
+                    // Waited for here, not awaited: the process ended with its last window before the await came back (E2E
+                    // job 1175: gone after 324 ms, the upload left to the next start). No window is left to be held.
+                    static void ExitNow()
                     {
-                        try { await Core.Services.RemoteLocations.FlushUploadsAsync(TimeSpan.FromSeconds(5)); }
+                        try { System.Threading.Tasks.Task.Run(() => Core.Services.RemoteLocations.FlushUploadsAsync(TimeSpan.FromSeconds(5))).Wait(TimeSpan.FromSeconds(6)); } // ui-wait-ok: the last window is closed
                         catch (Exception ex) { Log.Debug($"remote documents: quitting: {ex.Message}"); }
                         Log.Flush();
                         Environment.Exit(0);

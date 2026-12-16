@@ -77,6 +77,8 @@ internal static partial class Program
             ? new { kind = "s3", name, url = MinioEndpoint, user = MinioAccessKey, secret = MinioSecret, region = "us-east-1", pathStyle = true }
             : (object)new { kind = "webdav", name, url = $"http://{StorageHost}:{davPort}/dav/", user = DavUser, secret = DavPass, region = "", pathStyle = false }))["id"]!;
         var location = (string)(await c.Call("test.remote.add", new { connection, bucket = s3 ? MinioBucket : "", folder, name, probe }))["id"]!;
+        // The side bar on its files (an earlier case may have left the search showing).
+        await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } });
         await c.Call("test.remote.root", new { windowId, path = $"remote:{location}/" });
         return (connection, location);
     }

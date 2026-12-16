@@ -168,6 +168,11 @@ def handler_for(target, keep_host=False):
             if mode == "ignoreifnonematch":
                 dropped += ("if-none-match",)
             headers = {k: v for k, v in self.headers.items() if k.lower() not in dropped}
+            # A MOVE's or COPY's Destination names this proxy: the server is given its own address (WsgiDAV answers 502 to
+            # a destination on another server).
+            for k in [k for k in headers if k.lower() == "destination"]:
+                d = urllib.parse.urlparse(headers[k])
+                headers[k] = d._replace(netloc="%s:%s" % (host, port)).geturl()
             if mode == "touchetag" and "If-Match" in headers:
                 m = re.match(r'^(W/)?"(.*)-g(\d+)"$', headers["If-Match"].strip())
                 if m and int(m.group(3)) != state["gen"]:
@@ -195,10 +200,18 @@ def handler_for(target, keep_host=False):
             if self.command in ("GET", "PROPFIND") and r.status < 400:
                 with lock:
                     cache[key] = (r.status, out, body)
-            self.reply(r.status, body, out)
+            if self.command == "HEAD":
+                # No body, and the Content-Length is the object's (S3 sizes come from it).
+                self.send_response(r.status)
+                for k, v in out.items():
+                    self.send_header(k, v)
+                self.send_header("Content-Length", r.getheader("Content-Length") or "0")
+                self.end_headers()
+            else:
+                self.reply(r.status, body, out)
             c.close()
 
-        do_GET = do_PUT = do_DELETE = do_PROPFIND = do_MKCOL = do_MOVE = do_HEAD = do_POST = do_OPTIONS = forward
+        do_GET = do_PUT = do_DELETE = do_PROPFIND = do_MKCOL = do_MOVE = do_COPY = do_HEAD = do_POST = do_OPTIONS = forward
 
         def log_message(self, fmt, *args):
             pass

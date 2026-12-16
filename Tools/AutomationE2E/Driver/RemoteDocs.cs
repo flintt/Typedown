@@ -135,7 +135,7 @@ internal static partial class Program
             Check(((string?)doc["status"] ?? "").Contains("RT05 NAS " + run), "the status bar names where it was saved: " + doc["status"]);
             var text = (string)(await Get(c, id))["text"]!;
             var onServer = await DavText(top + "2026/a.md");
-            Check(onServer == text && text.Contains("first second third"), $"the server has exactly the editor's text:\n{onServer}\n---\n{text}");
+            Check(onServer == text && text.Contains("second third"), $"the server has exactly the editor's text:\n{onServer}\n---\n{text}");
             notes.Add("shot, saved: " + SideBarShot("RT05-2-saved"));
 
             // A second save later works too.

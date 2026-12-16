@@ -1488,7 +1488,8 @@ namespace Typedown.Services.Automation
             // Every remote folder taken off the list, the servers' back-offs and budgets forgotten (a case's clean-up).
             methods.Add(new MethodDescriptor("test.remote.reset", null, "test.remote.reset/1", (c, ct) =>
             {
-                foreach (var l in Core.Services.RemoteLocations.Shared.All) Core.Services.RemoteLocations.Shared.Remove(l.Id);
+                // Their documents forgotten too: an upload left waiting by one case is not the next case's notice (E2E job 1175).
+                foreach (var l in Core.Services.RemoteLocations.Shared.All) { Core.Services.RemoteLocations.Documents.Forget(l.Id, ""); Core.Services.RemoteLocations.Shared.Remove(l.Id); }
                 Typedown.Storage.StorageClient.ClearBackOff();
                 Typedown.Storage.StorageRequestBudget.Clear();
                 return System.Threading.Tasks.Task.FromResult((Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject());

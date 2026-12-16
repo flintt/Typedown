@@ -30,6 +30,8 @@ internal static partial class Program
             kind = "s3", name, url = $"http://{StorageHost}:{port}", user = MinioAccessKey, secret = MinioSecret, region = "us-east-1", pathStyle = true,
         }))["id"]!;
         var added = await c.Call("test.remote.add", new { connection, bucket = MinioBucket, folder = prefix, name, probe = true });
+        // The side bar on its files (an earlier case may have left the search showing).
+        await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } });
         await c.Call("test.remote.root", new { windowId, path = $"remote:{(string)added["id"]!}/" });
         return (connection, (string)added["id"]!, (string?)added["mode"] ?? "");
     }
@@ -60,7 +62,7 @@ internal static partial class Program
             await TypeInto(c, id, " one");
             await SaveByKeys(c, windowId);
             await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "synced" && ((string?)d["status"] ?? "").Contains("RT11 S3"), "saved to the bucket", 30000);
-            Check(await MinioText(prefix + "s.md") == (string)(await Get(c, id))["text"]!, "the bucket has the editor's text");
+            { var inBucket = await MinioText(prefix + "s.md"); var inEditor = (string)(await Get(c, id))["text"]!; Check(inBucket == inEditor, "the bucket has the editor's text: " + Newtonsoft.Json.JsonConvert.SerializeObject(inBucket) + " vs " + Newtonsoft.Json.JsonConvert.SerializeObject(inEditor)); }
             await TypeInto(c, id, " two");
             await SaveByKeys(c, windowId);
             Check(await Eventually(async () => await MinioText(prefix + "s.md") == (string)(await Get(c, id))["text"]!, 20000, 300), "and again");
@@ -114,7 +116,7 @@ internal static partial class Program
             await TypeInto(c, id, " one");
             await SaveByKeys(c, windowId);
             await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "synced", "saved", 30000);
-            Check(await MinioText(prefix + "x.md") == (string)(await Get(c, id))["text"]!, "the bucket has the editor's text");
+            { var inBucket = await MinioText(prefix + "x.md"); var inEditor = (string)(await Get(c, id))["text"]!; Check(inBucket == inEditor, "the bucket has the editor's text: " + Newtonsoft.Json.JsonConvert.SerializeObject(inBucket) + " vs " + Newtonsoft.Json.JsonConvert.SerializeObject(inEditor)); }
 
             await MinioPut(prefix + "x.md", "# RT12\n\ntheirs\n");
             await TypeInto(c, id, " mine");

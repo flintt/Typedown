@@ -83,6 +83,8 @@ namespace Typedown.Core.Services
                         e["m"] is System.Text.Json.Nodes.JsonValue mv && mv.TryGetValue<long>(out var mod) ? DateTimeOffset.FromUnixTimeMilliseconds(mod) : null,
                         e["d"] is System.Text.Json.Nodes.JsonValue dv && dv.TryGetValue<bool>(out var dir) && dir, (string)e["e"])).Where(e => e.Name.Length > 0).ToList();
                     listings[folder] = new RemoteListing(entries, null, at);
+                    // Shown as it was, but asked again once this run (the server may be gone since, however recent it is).
+                    fromLastRun.Add(folder);
                     if (LastListed == null || at > LastListed) LastListed = at;
                 }
             }
@@ -236,7 +238,14 @@ namespace Typedown.Core.Services
         }
 
         /// <summary>Whether the folder is to be listed again: never listed, or longer ago than <see cref="FreshFor"/>.</summary>
-        public bool IsStale(string folder) => Cached(folder) is not { } l || time.GetUtcNow() - l.ListedAt > FreshFor;
+        public bool IsStale(string folder)
+        {
+            lock (gate) if (fromLastRun.Contains(Norm(folder))) return true;
+            return Cached(folder) is not { } l || time.GetUtcNow() - l.ListedAt > FreshFor;
+        }
+
+        // The folders whose listing came from the last run's file and has not been asked again.
+        private readonly HashSet<string> fromLastRun = new(StringComparer.Ordinal);
 
         private static string Norm(string folder) => StorageConnection.NormalizeFolder(folder);
 
@@ -249,7 +258,7 @@ namespace Typedown.Core.Services
             var f = Norm(folder);
             var page = await Run(use, (c, t) => c.ListPage(f, null, PageSize, false, t), ct);
             var listing = Filtered(page.Entries, page.Next);
-            lock (gate) listings[f] = listing;
+            lock (gate) { listings[f] = listing; fromLastRun.Remove(f); }
             LastListed = listing.ListedAt;
             _ = Task.Run(SaveListings);
             return listing;

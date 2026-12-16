@@ -170,7 +170,7 @@ namespace Typedown.Core.Controls
         {
             var missing = await PathProbe.MissingAsync(items.Select(x => x.Path));
             foreach (var item in items) item.Missing = missing.Contains(item.Path);
-            var files = items.Where(x => !x.Folder && !x.Missing).ToList();
+            var files = items.Where(x => !x.Folder && !x.Missing && !RemotePaths.IsRemote(x.Path)).ToList();
             var times = Task.Run(() => files.Select(x =>
             {
                 try { return (DateTime?)File.GetLastWriteTime(x.Path); }

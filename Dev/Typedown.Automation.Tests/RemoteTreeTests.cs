@@ -244,6 +244,34 @@ namespace Typedown.Automation.Tests
         }
 
         [Fact]
+        public async Task ALastRunsListingIsListedAgainHoweverRecent()
+        {
+            // E2E job 1175 (RT18): restarted 4 s after a listing, the tree took it as fresh, asked nothing and never said
+            // the server was gone.
+            StorageRequestBudget.Clear();
+            var server = new Server();
+            server.Paths.Add("a.md");
+            var file = Path.Combine(Path.GetTempPath(), "rt-listings-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                var clock = new Clock();
+                var location = new RemoteLocationEntry("loc1", "NAS", new StorageLocation("c1", "", ""));
+                var first = new RemoteSession(location, _ => Task.FromResult(((StorageClient)server, "NAS")), clock, file);
+                await first.List("", RequestUse.Interactive, CancellationToken.None);
+                Assert.False(first.IsStale(""));
+                for (var i = 0; i < 100 && !File.Exists(file); i++) await Task.Delay(20);
+                await Task.Delay(100);
+                clock.Now += TimeSpan.FromSeconds(4);
+                var again = new RemoteSession(location, _ => Task.FromResult(((StorageClient)server, "NAS")), clock, file);
+                Assert.NotNull(again.Cached(""));
+                Assert.True(again.IsStale(""));
+                await again.List("", RequestUse.Interactive, CancellationToken.None);
+                Assert.False(again.IsStale(""));
+            }
+            finally { try { File.Delete(file); } catch { } }
+        }
+
+        [Fact]
         public async Task ACancelledListingLeavesNothingBehind()
         {
             var gate = new TaskCompletionSource();

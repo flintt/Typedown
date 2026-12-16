@@ -77,6 +77,7 @@ internal static partial class Program
         {
             await DavFile(top + "f.md", "# RT19\n");
             await c.Call("test.window.navigate", new { windowId, route = "Main" });
+            await c.Call("test.notices.clear", new { windowId });
             var (_, location) = await RemoteSetup(c, windowId, "RT19 " + run, top);
             var remote = $"remote:{location}/f.md";
             var id = await OpenRemoteByTree(c, windowId, window, remote, "f.md");
@@ -88,8 +89,10 @@ internal static partial class Program
             await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "retrying", "the first try failed, waiting", 20000);
             await c.Call("document.close", new { documentId = id });
             await Proxy("mode=full");
-            Check(await Eventually(() => Task.FromResult(FindIn(window, "RemoteTroubleNotice") != null || LogLines("RemoteTroubleNotice").Count > 0 || FindAnywhereInHost(window, "RemoteTroubleOpen") != null), 40000, 300),
+            // This document's notice (by its key in the log), not one an earlier case left.
+            Check(await Eventually(() => Task.FromResult(LogLines($"notices: remote:remote:{location}/f.md|NeedsAction").Count > 0), 40000, 300),
                 "the notifications say it was not uploaded");
+            Check(FindAnywhereInHost(window, "RemoteTroubleOpen") != null, "with Open");
             notes.Add("shot, the notice: " + SideBarShot("RT19-notice"));
             await Proxy("mode=forward");
             await Click(window, await WaitForAnywhere(window, "RemoteTroubleOpen", 5000));

@@ -77,13 +77,14 @@ namespace Typedown.Core.Controls
             }
             ListViewItem Row(string n)
             {
-                var row = new ListViewItem { Content = n == ".." ? S("FolderPane.Up", "Up one level") : n, Tag = n };
+                // The content carries the name: a click hands ItemClick the content, not the row.
+                var row = new ListViewItem { Content = new TextBlock { Text = n == ".." ? S("FolderPane.Up", "Up one level") : n, Tag = n }, Tag = n };
                 AutomationProperties.SetAutomationId(row, "RemoteSaveFolder-" + n);
                 return row;
             }
             list.ItemClick += (_, e) =>
             {
-                if ((e.ClickedItem as ListViewItem)?.Tag is not string n) return;
+                if ((e.ClickedItem as FrameworkElement)?.Tag is not string n) return;
                 folder = n == ".." ? RemotePaths.ParentOf(folder) ?? "" : folder + n + "/";
                 _ = ListAsync();
             };

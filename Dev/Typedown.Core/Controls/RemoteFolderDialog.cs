@@ -193,7 +193,9 @@ namespace Typedown.Core.Controls
                 {
                     Content = new StackPanel
                     {
-                        Orientation = Orientation.Horizontal, Spacing = 8,
+                        // The content carries the name too: a click hands ItemClick the content, whose Parent is not the
+                        // row (E2E job 1175: no folder ever opened in the dialog).
+                        Orientation = Orientation.Horizontal, Spacing = 8, Tag = name,
                         Children = { new FontIcon { Glyph = name == ".." ? "" : "", FontSize = 14 }, new TextBlock { Text = name == ".." ? S("FolderPane.Up", "Up one level") : name } },
                     },
                     Tag = name,
@@ -205,8 +207,7 @@ namespace Typedown.Core.Controls
 
             folderList.ItemClick += (_, e) =>
             {
-                var name = (e.ClickedItem as FrameworkElement)?.Tag as string ?? ((e.ClickedItem as ListViewItem)?.Tag as string);
-                if (name == null && e.ClickedItem is StackPanel sp) name = (sp.Parent as ListViewItem)?.Tag as string;
+                var name = (e.ClickedItem as FrameworkElement)?.Tag as string;
                 if (name == null || probing != null) return;
                 folder = name == ".." ? RemotePaths.ParentOf(folder) ?? "" : folder + name + "/";
                 _ = ListAsync();

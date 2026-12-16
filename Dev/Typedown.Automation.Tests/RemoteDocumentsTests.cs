@@ -401,6 +401,16 @@ namespace Typedown.Automation.Tests
         }
 
         [Fact]
+        public void AnAdoptedCopysFolderIsThereToBeSavedInto()
+        {
+            // Save as remote writes the copy at once (E2E job 1175: "Could not find a part of the path").
+            var (docs, _, _, _) = Make();
+            var copy = docs.Adopt(new RemoteIdentity("loc", "new/deeper/saved.md"), "conn");
+            Assert.True(Directory.Exists(Path.GetDirectoryName(copy)));
+            File.WriteAllText(copy, "# saved\n");
+        }
+
+        [Fact]
         public async Task CleanUpKeepsWhatIsWaitingAndWhatIsOpen()
         {
             var (docs, server, clock, _) = Make();
