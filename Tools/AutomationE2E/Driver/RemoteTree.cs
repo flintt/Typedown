@@ -106,13 +106,17 @@ internal static partial class Program
         var id = await Open(c, Fixture($"rt01-{run}.md", "# RT01\n"));
         var windowId = await WindowIdOf(c, id);
         var window = await WindowOf(windowId, c);
-        var top = $"e2e/rt01-{run}/";
+        var box = $"e2e/rt01-box-{run}/";
+        var top = box + $"rt01-{run}/";
         var name = "RT01 NAS " + run;
         try
         {
             foreach (var f in new[] { "2026/产品方案.md", "2026/会议记录.md", "2026/草稿/x.md", "图片/a.png", ".hidden.md", "readme.md", "中文 空格.md", "笔记.txt" })
                 await DavFile(top + f, "# " + f + "\n");
-            var connection = (string)(await c.Call("test.remote.connection", new { kind = "webdav", name, url = DavProxyUrl, user = DavUser, secret = DavPass }))["id"]!;
+            // The connection's address is a folder of this run's (the shared e2e folder has more entries than the dialog's list
+            // shows at once, and the list makes rows only near what is shown).
+            await DavFile(box + "keep.md", "x");
+            var connection = (string)(await c.Call("test.remote.connection", new { kind = "webdav", name, url = DavProxyUrl + box, user = DavUser, secret = DavPass }))["id"]!;
             await c.Call("test.window.navigate", new { windowId, route = "Main" });
             await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } });
             await Task.Delay(800);
@@ -124,8 +128,8 @@ internal static partial class Program
             await ClickInPopup(window, add!);
 
             // The dialog: the connection, then e2e and the run's folder, entered by clicking.
-            var box = await WaitForAnywhere(window, "RemoteFolderConnection", 10000);
-            await Click(window, box);
+            var connectionBox = await WaitForAnywhere(window, "RemoteFolderConnection", 10000);
+            await Click(window, connectionBox);
             AutomationElement? item = null;
             Check(await Eventually(() => Task.FromResult((item = FindAnywhereInHost(window, "RemoteFolderConnection-" + connection)) != null), 5000), "the connection is offered");
             // Clicked when the open list shows it; chosen through the list's own selection when it lies off its view.
@@ -136,7 +140,7 @@ internal static partial class Program
             {
                 notes.Add("the connection's entry is off the list's view: chosen through its selection");
                 ((SelectionItemPattern)item.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
-                if (box.TryGetCurrentPattern(ExpandCollapsePattern.Pattern, out var ec)) ((ExpandCollapsePattern)ec).Collapse();
+                if (connectionBox.TryGetCurrentPattern(ExpandCollapsePattern.Pattern, out var ec)) ((ExpandCollapsePattern)ec).Collapse();
             }
             async Task Enter(string folder)
             {
@@ -144,9 +148,10 @@ internal static partial class Program
                 Check(await Eventually(() => Task.FromResult((row = FindAnywhereInHost(window, "RemoteFolderRow-" + folder)) != null), 20000), $"the dialog lists the folder '{folder}'");
                 await Click(window, row!);
             }
-            await Enter("e2e");
             await Enter("rt01-" + run);
-            var tree = await TreeWhen(c, windowId, t => (string?)t["dialog"]?["folder"] == top && (string?)t["dialog"]?["result"] == "listed", "the dialog shows the run's folder");
+            await Enter("2026");
+            await Enter("..");
+            var tree = await TreeWhen(c, windowId, t => (string?)t["dialog"]?["folder"] == $"rt01-{run}/" && (string?)t["dialog"]?["result"] == "listed", "the dialog shows the run's folder (in, in again, up)");
             var folders = ((JArray)tree["dialog"]!["folders"]!).Select(x => (string)x!).ToList();
             notes.Add("the dialog lists: " + string.Join(", ", folders));
             Check(folders.SequenceEqual(new[] { "2026", "图片" }), "its folders, not .hidden ones: " + string.Join(", ", folders));
@@ -199,7 +204,7 @@ internal static partial class Program
         finally
         {
             try { await CloseMenus(); } catch { }
-            await RemoteCleanup(c, windowId, top, notes);
+            await RemoteCleanup(c, windowId, box, notes);
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }
@@ -250,6 +255,9 @@ internal static partial class Program
             await Click(window, TreeRow(window, "sub") ?? throw new CaseFailed("no row sub"));
             await TreeWhen(c, windowId, t => RowNames(t, 1).SequenceEqual(new[] { "b.md" }), "sub opened");
             await DavFile(top + "sub/d.md", "d");
+            // A click on a file opens it: done first, and the count started after it (a click on the open file asks nothing).
+            await Click(window, TreeRow(window, "c.md") ?? throw new CaseFailed("no row c.md"));
+            await RemoteDocWhen(c, windowId, d => ((string?)d["remote"] ?? "").EndsWith("/c.md"), "c.md opened", 15000);
             await Proxy("mode=jianguoyun");
             await Click(window, TreeRow(window, "c.md") ?? throw new CaseFailed("no row c.md"));
             await Task.Delay(800);

@@ -669,6 +669,11 @@ public abstract class StorageClient
         return new StorageException(kind, $"{what}: {(int)status}{(code != null ? " " + code : "")}{(string.IsNullOrEmpty(message) ? "" : " - " + message)}", (int)status, code);
     }
 
+    /// <summary>A content type as given, parameters too ("text/markdown; charset=utf-8": the constructor refused them, and
+    /// every upload of a remote document failed, E2E job 1174); application/octet-stream for one that does not parse.</summary>
+    public static System.Net.Http.Headers.MediaTypeHeaderValue MediaType(string contentType) =>
+        System.Net.Http.Headers.MediaTypeHeaderValue.TryParse(contentType, out var parsed) ? parsed : new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
+
     /// <summary>Each segment URI-encoded (RFC 3986 unreserved characters kept), the slashes between them kept.</summary>
     public static string EncodePath(string path) => string.Join("/", path.Split('/').Select(Uri.EscapeDataString));
 

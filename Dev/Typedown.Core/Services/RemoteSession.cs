@@ -193,6 +193,8 @@ namespace Typedown.Core.Services
         {
             var c = await ClientAsync(ct);
             await StorageRequestBudget.For(c.Connection).Turn(use, ct, use == RequestUse.Interactive ? null : () => c.BackOffLeft());
+            // A password refused while this one waited for its turn: not sent either (E2E job 1174: two 401s).
+            if (Problem == RemoteProblem.AuthFailed) throw new StorageException(StorageError.Unauthorized, "the password was refused; not asked again until the connection is changed", 401);
             Interlocked.Increment(ref Requests);
             try
             {

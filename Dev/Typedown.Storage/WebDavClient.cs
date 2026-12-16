@@ -122,7 +122,7 @@ public sealed class WebDavClient : StorageClient
     async Task<HttpStatusCode> PutOnce(string path, byte[] data, string contentType, bool onlyNew, CancellationToken ct)
     {
         var content = new CountedContent(data);
-        content.Headers.ContentType = new MediaTypeHeaderValue(contentType);
+        content.Headers.ContentType = StorageClient.MediaType(contentType);
         using var request = Request(HttpMethod.Put, path, content);
         if (onlyNew) request.Headers.TryAddWithoutValidation("If-None-Match", "*");
         using var response = await SendAsync(request, ct);
@@ -288,7 +288,7 @@ public sealed class WebDavClient : StorageClient
     async Task<(HttpStatusCode, StorageVersion)> PutConditional(string path, byte[] data, string contentType, StorageCondition condition, CancellationToken ct)
     {
         var content = new CountedContent(data);
-        content.Headers.ContentType = new MediaTypeHeaderValue(contentType);
+        content.Headers.ContentType = StorageClient.MediaType(contentType);
         using var request = Request(HttpMethod.Put, path, content);
         if (condition.Kind == StorageConditionKind.IfNoneMatch) request.Headers.TryAddWithoutValidation("If-None-Match", "*");
         if (condition.Kind == StorageConditionKind.IfMatch) request.Headers.TryAddWithoutValidation("If-Match", condition.ETag);

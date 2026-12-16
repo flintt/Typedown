@@ -139,7 +139,8 @@ public sealed class RemoteStorageTests
             return res;
         });
         var dav = StorageClient.Create(Client(fake), Dav());
-        var w = await dav.PutIf("a.md", "x"u8.ToArray(), "text/markdown", StorageCondition.IfMatch("\"old\""));
+        var w = await dav.PutIf("a.md", "x"u8.ToArray(), "text/markdown; charset=utf-8", StorageCondition.IfMatch("\"old\""));
+        Assert.AreEqual("utf-8", fake.Seen[0].Content!.Headers.ContentType!.CharSet, "a content type with its parameters");
         Assert.AreEqual(StorageWrite.Written, w.Outcome);
         Assert.AreEqual("\"new\"", w.Version!.ETag);
         Assert.AreEqual("\"old\"", fake.Seen[0].Headers.GetValues("If-Match").Single());

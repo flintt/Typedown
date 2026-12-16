@@ -39,7 +39,7 @@ public sealed class S3Client(HttpClient http, StorageConnection connection) : St
         if (body != null)
         {
             request.Content = new CountedContent(body);
-            request.Content.Headers.ContentType = new MediaTypeHeaderValue(contentType);
+            request.Content.Headers.ContentType = StorageClient.MediaType(contentType);
         }
         var hash = body == null ? EmptyHash : Convert.ToHexStringLower(SHA256.HashData(body));
         var amzDate = (UtcNow() + ClockSkew(Connection.Url)).ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture);
