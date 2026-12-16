@@ -147,7 +147,12 @@ internal static partial class Program
             async Task Enter(string folder)
             {
                 AutomationElement? row = null;
-                Check(await Eventually(() => Task.FromResult((row = FindAnywhereInHost(window, "RemoteFolderRow-" + folder)) != null), 20000), $"the dialog lists the folder '{folder}'");
+                if (!await Eventually(() => Task.FromResult((row = FindAnywhereInHost(window, "RemoteFolderRow-" + folder)) != null), 20000))
+                {
+                    var state = await c.Call("test.remote.tree", new { windowId });
+                    throw new CaseFailed($"the dialog lists the folder '{folder}': {state["dialog"]?.ToString(Newtonsoft.Json.Formatting.None)}");
+                }
+                notes.Add($"row {folder}: {row!.Current.BoundingRectangle}, offscreen {row.Current.IsOffscreen}");
                 await Click(window, row!);
             }
             await Enter("rt01-" + run);

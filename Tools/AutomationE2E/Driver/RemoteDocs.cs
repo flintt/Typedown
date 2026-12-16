@@ -366,7 +366,7 @@ internal static partial class Program
             var remote = $"remote:{location}/r.md";
             var id = await OpenRemoteByTree(c, windowId, window, remote, "r.md");
             await Proxy("mode=silent");
-            await TypeInto(c, id, " before the restart");
+            await TypeInto(c, id, " before-the-restart"); // no spaces: a burst of typed spaces is sometimes lost (E2E job 1177)
             await SaveByKeys(c, windowId);
             await RemoteDocWhen(c, windowId, d => ((JArray)d["pending"]!).Any(p => (string?)p == remote), "waiting to upload", 10000);
             c.Dispose();
@@ -390,10 +390,10 @@ internal static partial class Program
             Check(back != null, "it is back");
             var backId = (string)back!["documentId"]!;
             var backText = "";
-            Check(await Eventually(async () => (backText = (string?)(await Get(c, backId))["text"] ?? "").Contains("before the restart"), 5000, 200),
+            Check(await Eventually(async () => (backText = (string?)(await Get(c, backId))["text"] ?? "").Contains("before-the-restart"), 5000, 200),
                 "with the edited text, from its working copy (no server): " + Newtonsoft.Json.JsonConvert.SerializeObject(backText));
             await Proxy("mode=forward");
-            Check(await Eventually(async () => (await DavText(top + "r.md"))?.Contains("before the restart") == true, 60000, 500), "the upload left over goes up by itself");
+            Check(await Eventually(async () => (await DavText(top + "r.md"))?.Contains("before-the-restart") == true, 60000, 500), "the upload left over goes up by itself");
             Check(LogLines("left from the last run resumed").Count > 0, "the log says it was resumed");
         }
         finally

@@ -16,8 +16,10 @@ internal static partial class Program
 {
     private static async Task SearchFor(IntPtr window, string text)
     {
-        var button = await WaitFor(window, "SearchButton", 5000);
-        await Click(window, button);
+        // Open already (a second search in the same case): its box is used; else the side bar's search button opens it.
+        var open = FindIn(window, "SearchTextBox");
+        if (open == null || open.Current.IsOffscreen || open.Current.BoundingRectangle.IsEmpty)
+            await Click(window, await WaitFor(window, "SearchButton", 5000));
         var box = await WaitFor(window, "SearchTextBox", 5000);
         await Eventually(() => { var r = box.Current.BoundingRectangle; return Task.FromResult(!r.IsEmpty && r.Width > 0); }, 5000);
         await Click(window, box);

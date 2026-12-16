@@ -123,7 +123,7 @@ internal static partial class Program
             var (_, location) = await RemoteSetup(c, windowId, "RT20 " + run, top);
             var id = await OpenRemoteByTree(c, windowId, window, $"remote:{location}/q.md", "q.md");
             await Proxy("mode=slow&delay=2");
-            await TypeInto(c, id, " at the exit");
+            await TypeInto(c, id, " at-the-exit"); // no spaces: a burst of typed spaces is sometimes lost (E2E job 1177)
             await SaveByKeys(c, windowId);
             await Task.Delay(300);
             var typed = (string?)(await Get(c, id))["text"];
@@ -140,7 +140,7 @@ internal static partial class Program
             notes.Add($"window gone after {gone} ms, process after {clock.ElapsedMilliseconds} ms");
             Check(clock.Elapsed < TimeSpan.FromSeconds(12), "within the 5 s wait (and closing): " + clock.Elapsed);
             var onServer = await DavText(top + "q.md");
-            Check(onServer?.Contains("at the exit") == true, "the server has the text saved at the exit: " + Newtonsoft.Json.JsonConvert.SerializeObject(onServer) + "; the editor had " + Newtonsoft.Json.JsonConvert.SerializeObject(typed));
+            Check(onServer?.Contains("at-the-exit") == true, "the server has the text saved at the exit: " + Newtonsoft.Json.JsonConvert.SerializeObject(onServer) + "; the editor had " + Newtonsoft.Json.JsonConvert.SerializeObject(typed));
         }
         finally
         {
