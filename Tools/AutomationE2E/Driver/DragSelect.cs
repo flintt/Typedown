@@ -14,7 +14,8 @@ using Newtonsoft.Json.Linq;
 /// shown, with the outline shown, and in source mode. At every step the selection still starts in the first paragraph,
 /// its far end is in the block under the pointer and it has grown; the page never heard the button go up (no mouseup,
 /// pointerup, pointercancel, lost capture or blur before the real release). What the host logged while the button was
-/// down is in the notes.
+/// down is in the notes. Then out of the text and back with the button held: over the file tree, below the editor (it
+/// scrolls), over the tabs, each held a moment - back in the text each time the selection follows the pointer again.
 /// </summary>
 internal static partial class Program
 {
@@ -162,6 +163,62 @@ internal static partial class Program
                 Chord("Ctrl+Z");
                 await Task.Delay(300);
             }
+
+            // Out of the text and back, the button held: left over the file tree, down past the editor's bottom (it
+            // scrolls), up over the tabs - each held there a second and a half - and back into the text each time.
+            await c.Call("window.setView", new { windowId, mode = "visual", sidePane = new { open = true, page = "files" } });
+            await Task.Delay(1200);
+            await Eval("(() => { scrollTo(0, 0); return true })()");
+            await ClickEditorText(c, windowId, window, "Paragraph P1:");
+            Chord("End");
+            TypeText("y");
+            await Task.Delay(150);
+            var view = JObject.Parse((string?)await Eval("JSON.stringify((() => { const e = [...document.querySelectorAll('#ag-editor-id p')].find(p => p.textContent.includes('Paragraph P3:')); const r = e.getBoundingClientRect(); const ed = document.getElementById('ag-editor-id').getBoundingClientRect(); return { x: Math.round(r.left + 80), y: Math.round(r.top + 10), left: Math.round(ed.left), mid: Math.round(innerHeight / 2), bottom: innerHeight, width: innerWidth } })())") ?? "{}");
+            async Task<(int X, int Y)> Screen(int x, int y) { var s = await c.Call("test.editor.screenPoint", new { windowId, x, y }); return ((int)s["x"]!, (int)s["y"]!); }
+            var press = await Screen((int)view["x"]!, (int)view["y"]!);
+            int midX = (int)view["x"]! + 120, midY = (int)view["mid"]!;
+            var mid = await Screen(midX, midY);
+            var stops = new (string Name, (int X, int Y) At, bool Back)[]
+            {
+                ("over the file tree", await Screen((int)view["left"]! - 150, (int)view["y"]! + 60), false),
+                ("back in the text", mid, true),
+                ("below the editor", await Screen(midX, (int)view["bottom"]! + 12), false),
+                ("back in the text", mid, true),
+                ("over the tabs", await Screen(midX, -20), false),
+                ("back in the text", mid, true),
+            };
+            await Eval(DragRecorderScript);
+            var edgeLog = LogLength();
+            await Activate(window);
+            foreach (var dx in new[] { -6, -3, 0 }) { MoveTo(press.X + dx, press.Y); await Task.Delay(40); }
+            await Task.Delay(100);
+            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } });
+            pressed = true;
+            await Eval("(() => { window.__dragRec.held = true; return true })()");
+            var from = press;
+            var edgeSamples = new List<JObject>();
+            foreach (var (name, to, back) in stops)
+            {
+                for (var k = 1; k <= 12; k++) { MoveTo(from.X + (to.X - from.X) * k / 12, from.Y + (to.Y - from.Y) * k / 12); await Task.Delay(30); }
+                from = to;
+                for (var k = 0; k < 15; k++) { MoveTo(to.X + (k % 2), to.Y); await Task.Delay(100); }
+                var sample = JObject.Parse((string?)await Eval(DragSelectionScript(midX, midY)) ?? "{}");
+                sample["at"] = name;
+                edgeSamples.Add(sample);
+                if (back && ((string?)sample["focus"] != (string?)sample["under"] || !((string?)sample["anchor"] ?? "").Contains("P3:")))
+                    failures.Add($"out and back: {name} after the previous stop the selection does not follow the pointer ({sample.ToString(Newtonsoft.Json.Formatting.None)})");
+            }
+            var edgeHeard = (string?)await Eval("JSON.stringify(window.__dragRec.events)") ?? "[]";
+            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+            pressed = false;
+            await Eval("(() => { window.__dragRec.held = false; return true })()");
+            await Task.Delay(400);
+            notes.Add($"out and back: samples {string.Join(" ", edgeSamples.Select(s => s.ToString(Newtonsoft.Json.Formatting.None)))}");
+            notes.Add($"out and back: the page heard while held: {edgeHeard}");
+            notes.Add($"out and back: the host's log while held: {string.Join(" || ", LogSince(edgeLog).Take(60))}");
+            var edgeLost = JArray.Parse(edgeHeard).Where(e => (string?)e["type"] is "mouseup" or "pointerup" or "pointercancel" or "lostpointercapture" or "blur" or "move-without-button" or "dragstart" or "visibilitychange").ToList();
+            if (edgeLost.Count > 0) failures.Add($"out and back: the page heard the drag end while the button was held: {string.Join(", ", edgeLost.Select(e => $"{e["type"]} at {e["t"]} ms"))}");
+            Chord("Ctrl+Z");
         }
         finally
         {
