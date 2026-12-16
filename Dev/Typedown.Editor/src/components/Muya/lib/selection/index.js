@@ -522,7 +522,10 @@ class Selection {
     return node.closest('span.ag-paragraph')
   }
 
-  getCursorRange () {
+  // fix: a selection with one end outside the editor's text put right on the page too (the anchor's place for both ends). A
+  // reader of the caret only (review mode's, the marks') asks with fix false: put right during a drag to select, the
+  // reader's selection collapsed under the mouse whenever its end passed between a table's cells (the user's 70).
+  getCursorRange ({ fix = true } = {}) {
     let { anchorNode, anchorOffset, focusNode, focusOffset } = this.doc.getSelection()
     const isAnchorValid = this.isValidCursorNode(anchorNode)
     const isFocusValid = this.isValidCursorNode(focusNode)
@@ -605,7 +608,7 @@ class Selection {
     const focus = { key: focusParagraph.id, offset: fOffset }
     const result = new Cursor({ anchor, focus })
 
-    if (needFix) {
+    if (needFix && fix) {
       this.setCursorRange(result)
     }
 

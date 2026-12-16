@@ -976,7 +976,9 @@ class Muya {
     try {
       const sel = document.getSelection()
       if (sel && sel.rangeCount && this.container.contains(sel.anchorNode)) {
-        const { start } = selection.getCursorRange() || {}
+        // Read, never written: called at every selection change in review mode, it put a drag's selection right while its
+        // end was between a table's cells - the selection collapsed under the mouse, as if the button had been let go.
+        const { start } = selection.getCursorRange({ fix: false }) || {}
         if (start && start.key) return { key: start.key, offset: start.offset }
       }
     } catch (err) {
