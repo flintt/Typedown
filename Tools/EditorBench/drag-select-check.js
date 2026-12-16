@@ -158,6 +158,35 @@ const { openEditor } = require('./harness');
             check(seen.every(s => s.focus && s.focus === s.under), 'review mode: its end under the pointer at every step', seen);
             check(seen.every((s, i) => !i || s.length > seen[i - 1].length), 'review mode: it grew at every step', seen.map(s => s.length));
         }
+        // A press inside the selection there is and a drag from it (the user's 70: "拖动老是丢失，好像左键松开了"): a new
+        // selection from the press, not a drag of the selected text - which the editor never drops anywhere, so nothing
+        // was selected and nothing moved, as if the button had been let go.
+        {
+            await mode(false, false);
+            await page.evaluate(text => { delete window.__last.FileLoaded; window.__deliver('LoadFile', { text, loadId: 200, basePath: '/tmp', path: 'C:\\\\in.md' }); }, md);
+            await page.waitForFunction(() => window.__last.FileLoaded?.loadId === 200, { timeout: 60000 });
+            await pause(500);
+            const a = await boxOf('P2:'), b = await boxOf('P5:');
+            await page.mouse.click(a.x, a.y);
+            await page.mouse.move(a.x, a.y);
+            await page.mouse.down();
+            for (let k = 1; k <= 8; k++) { await page.mouse.move(a.x + 60, a.y + (b.y - a.y) * k / 8); await pause(30); }
+            await page.mouse.up();
+            await pause(300);
+            const first = await state(a.x, a.y);
+            const p3 = await boxOf('P3:'), p7 = await boxOf('P7:');
+            await page.evaluate(() => { window.__ds = 0; document.addEventListener('dragstart', () => window.__ds++, true); });
+            const from = { x: p3.x + 80, y: p3.y };
+            await page.mouse.move(from.x, from.y);
+            await page.mouse.down();
+            for (let k = 1; k <= 12; k++) { await page.mouse.move(from.x + 10, from.y + (p7.y - from.y) * k / 12); await pause(40); }
+            const during = await state(from.x + 10, p7.y);
+            await page.mouse.up();
+            await pause(300);
+            const dragged = await page.evaluate(() => window.__ds);
+            check(first.length > 100, 'a selection made first (P2 to P5)', first);
+            check(dragged === 0 && during.length > 50 && (during.anchor || '').includes('P3:') && (during.focus || '').includes('P7:'), 'a press inside it and a drag: a new selection from P3 to P7, no drag of the text', { dragged, during });
+        }
         check((await page.evaluate(() => window.__count.DragSelectLog)) === 1, 'no drag after it was told as lost', await page.evaluate(() => window.__last.DragSelectLog));
         check(errors.length === 0, 'no page errors', errors);
     } catch (e) {
