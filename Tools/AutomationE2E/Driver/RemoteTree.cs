@@ -144,8 +144,18 @@ internal static partial class Program
                 ((SelectionItemPattern)item.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
                 if (connectionBox.TryGetCurrentPattern(ExpandCollapsePattern.Pattern, out var ec)) ((ExpandCollapsePattern)ec).Collapse();
             }
-            // The connection list's popup closes with an animation: a click at once can land on it.
-            await Task.Delay(700);
+            // The list closed before the rows are clicked: with one saved connection the dialog has chosen it already, and
+            // the driver's click on its entry in the open list does not always land (jobs 1180-1182: the box was still
+            // Expanded, so the first click on a row only closed it - WinUI's light dismiss, not the dialog). Said when so.
+            await Task.Delay(400);
+            if (connectionBox.TryGetCurrentPattern(ExpandCollapsePattern.Pattern, out var listPattern) && ((ExpandCollapsePattern)listPattern).Current.ExpandCollapseState == ExpandCollapseState.Expanded)
+            {
+                notes.Add("DRIVER: the click on the connection's entry left the list open; closed through UI Automation");
+                ((ExpandCollapsePattern)listPattern).Collapse();
+                await Task.Delay(400);
+            }
+            var chosenState = (await c.Call("test.remote.tree", new { windowId }))["dialog"];
+            Check((string?)chosenState?["result"] == "listed", "the connection chosen and its folder listed: " + chosenState?.ToString(Newtonsoft.Json.Formatting.None));
             async Task Enter(string folder)
             {
                 AutomationElement? row = null;
@@ -155,21 +165,8 @@ internal static partial class Program
                     throw new CaseFailed($"the dialog lists the folder '{folder}': {state["dialog"]?.ToString(Newtonsoft.Json.Formatting.None)}");
                 }
                 var before = (string?)(await c.Call("test.remote.tree", new { windowId }))["dialog"]?["folder"];
-                var r = row!.Current.BoundingRectangle;
-                var under = WindowFromPoint(new POINT { X = (int)(r.X + r.Width / 2), Y = (int)(r.Y + r.Height / 2) });
-                var kind = new System.Text.StringBuilder(256);
-                GetClassName(under, kind, 256);
-                string hitName;
-                try
-                {
-                    var hit = AutomationElement.FromPoint(new System.Windows.Point(r.X + r.Width / 2, r.Y + r.Height / 2));
-                    hitName = $"{hit.Current.ControlType.ProgrammaticName} '{hit.Current.AutomationId}' '{hit.Current.Name}'";
-                }
-                catch (Exception ex) { hitName = ex.Message; }
-                var boxState = connectionBox.TryGetCurrentPattern(ExpandCollapsePattern.Pattern, out var ecp) ? ((ExpandCollapsePattern)ecp).Current.ExpandCollapseState.ToString() : "?";
-                notes.Add($"under the row {folder}: {kind} {(under == window ? "(the window)" : under.ToString("x"))}, the foreground {(GetForegroundWindow() == window ? "is" : "is not")} the window; UI Automation there: {hitName}; the connection box {boxState}");
                 await Click(window, row!);
-                // One click enters it (the list's ItemClick once missed every first click: jobs 1175-1179).
+                // One click enters it.
                 Check(await Eventually(async () => (string?)(await c.Call("test.remote.tree", new { windowId }))["dialog"]?["folder"] != before, 3000, 150),
                     $"one click on the row {folder} enters it");
             }

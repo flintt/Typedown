@@ -79,7 +79,7 @@ namespace Typedown.Core.Controls
             {
                 var row = new ListViewItem { Content = n == ".." ? S("FolderPane.Up", "Up one level") : n, Tag = n };
                 AutomationProperties.SetAutomationId(row, "RemoteSaveFolder-" + n);
-                // The row's own tap and Enter (the list's ItemClick missed a first click: see RemoteFolderDialog).
+                // Entered on its own tap or Enter.
                 row.Tapped += (_, _) => Enter(n);
                 row.KeyDown += (_, e) => { if (e.Key == global::Windows.System.VirtualKey.Enter) { e.Handled = true; Enter(n); } };
                 return row;
