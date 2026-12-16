@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>തിരഞ്ഞെടുത്ത സെല്ലുകൾ ഇങ്ങനെ പകർത്തുക</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>റിമോട്ട് ഫോൾഡർ ചേർക്കുക</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0}-നുള്ള പാസ്‌വേഡ് തെറ്റാണ് അല്ലെങ്കിൽ മാറ്റിയിരിക്കുന്നു · കണക്ഷൻ എഡിറ്റ് ചെയ്യുക…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} തിരക്കിലാണ്; {1} സെക്കൻഡിനുള്ളിൽ വീണ്ടും ശ്രമിക്കുന്നു</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>ഇവിടെയുള്ള മറ്റൊരു പേര് വലിയക്ഷരം/ചെറിയക്ഷരം കൊണ്ട് മാത്രം വ്യത്യസ്തമാണ്</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>ഈ ഫോൾഡറിന്റെ കണക്ഷൻ നീക്കം ചെയ്‌തു</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>സൈഡ് ബാറിൽ ഇത് ഉപയോഗിക്കുന്ന റിമോട്ട് ഫോൾഡറുകളും പട്ടികയിൽ നിന്ന് നീക്കും: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>റിമോട്ട് വിലാസം പകർത്തുക</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>ചേർക്കുക</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>ബക്കറ്റ്</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0} പരിശോധിക്കുന്നു…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>കണക്ഷൻ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>സൈഡ് ബാറിലെ പേര്</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>{0}-ന്റെ പാസ്‌വേഡ് ഇവിടെ വായിക്കാനാകില്ല: ക്രമീകരണങ്ങൾ &gt; ക്ലൗഡ് സംഭരണം എന്നതിൽ കണക്ഷൻ എഡിറ്റ് ചെയ്‌ത് വീണ്ടും നൽകുക.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>പുതിയ കണക്ഷൻ</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>ഇതുവരെ സംഭരണ കണക്ഷനൊന്നും സംരക്ഷിച്ചിട്ടില്ല.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>ഇവിടെ ഫോൾഡറുകളൊന്നുമില്ല. ചേർക്കുക ഈ ഫോൾഡർ എടുക്കും.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} ഈ ഫോൾഡർ വായിക്കാൻ അനുവദിക്കുന്നു, പക്ഷേ എഴുതാൻ അനുവദിക്കുന്നില്ല. എന്തായാലും വായിക്കാൻ മാത്രമായി ചേർക്കണോ?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>ഒരു ടെസ്റ്റ് ഫയൽ സംരക്ഷിച്ചുവെന്ന് {0} പറഞ്ഞു, പക്ഷേ തിരികെ വായിച്ചപ്പോൾ അത് ഒന്നായിരുന്നില്ല. ഈ ഫോൾഡർ വായിക്കാൻ മാത്രമായി ഉപയോഗിക്കാൻ വീണ്ടും ചേർക്കുക അമർത്തുക.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>നിർത്തൂ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>നിർത്തി.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>റിമോട്ട് ഫോൾഡർ ചേർക്കുക</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>ഈ ഫോൾഡർ {0}-ൽ ഇല്ല · വീണ്ടും ശ്രമിക്കുക</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>ഈ ഫോൾഡറിന്റെ ഉള്ളടക്കം കാണിക്കാനായില്ല · വീണ്ടും ശ്രമിക്കുക</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>ലോഡ് ചെയ്യുന്നു…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0}-നുള്ള പാസ്‌വേഡ് വീണ്ടും നൽകണം · നൽകുക…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>ഈ ഫോൾഡറിന്റെ ഉള്ളടക്കം കാണിക്കാൻ അനുമതിയില്ല · വീണ്ടും ശ്രമിക്കുക</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0}-ൽ എത്താനാകുന്നില്ല; {1}-ലെ പട്ടിക കാണിക്കുന്നു · വീണ്ടും ശ്രമിക്കുക</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0}-ൽ എത്താനാകുന്നില്ല · വീണ്ടും ശ്രമിക്കുക</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>സൈഡ് ബാറിൽ തുറക്കുക</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>പുതുക്കുക</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0} പട്ടികയിൽ നിന്ന് നീക്കണോ? സെർവറിലെ ഫയലുകളെ ഇത് ബാധിക്കില്ല.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>പട്ടികയിൽ നിന്ന് നീക്കുക</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>{0} എണ്ണം കൂടി കാണിക്കുക</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>{0} എണ്ണം കൂടി കാണിക്കുക (ആകെ {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>നിർത്തൂ</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>റിമോട്ട് ഫോൾഡറിന്റെ മുഴുവൻ ഉള്ളടക്കത്തിലും തിരയുക…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{1} ഫോൾഡറുകളിൽ {0} എണ്ണം നോക്കി</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{1} ഫോൾഡറുകളിൽ {0} പേരുകൾ കണ്ടെത്തി</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>ആദ്യത്തെ {0} ഫോൾഡറുകളിലോ {1} ഇനങ്ങളിലോ മാത്രമേ നോക്കിയുള്ളൂ</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} കാത്തിരിക്കാൻ ആവശ്യപ്പെട്ടു: നിർത്തി</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>ഉള്ളടക്കം: ഡൗൺലോഡ് ചെയ്ത {0} ഫയലുകളിൽ മാത്രമേ തിരഞ്ഞുള്ളൂ</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>ഉള്ളടക്കം: {1} ഫയലുകളിൽ {0} എണ്ണം ഡൗൺലോഡ് ചെയ്തു, {2} കണ്ടെത്തി</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>ഏകദേശം {0} ഫയലുകൾ ({1} MB), {3}-ലേക്ക് ഏകദേശം {2} അഭ്യർത്ഥനകൾ.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>സൗജന്യ Jianguoyun അക്കൗണ്ട് 30 മിനിറ്റിൽ ഏകദേശം 600 അഭ്യർത്ഥനകൾ അനുവദിക്കുന്നു.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>തിരയുക</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{1}-ൽ {0} ഡൗൺലോഡ് ചെയ്തു · {2} കണ്ടെത്തി</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>നിർത്തി; കണ്ടെത്തിയവ നിലനിൽക്കും.</value>
+  </data>
 </root>

@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>Cafodd {0} ei adfer o gadw na orffennodd.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>Ni chafodd {0} ffeil a gadwyd ar y PC hwn eu huwchlwytho pan gaewyd yr ap ddiwethaf; yn eu huwchlwytho nawr.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Mae'r ffeil hon yn {0} MB. Ei llwytho i lawr a'i hagor?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Yn llwytho i lawr o {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Methu agor {0} o {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Wedi'i chadw yn {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Ar {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Yn uwchlwytho i {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Wedi newid ar {0}: chi sy'n penderfynu · Datrys…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Wedi'i chadw ar y PC hwn, heb ei huwchlwytho: {0} · Ceisio eto</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Wedi'i chadw ar y PC hwn, yn aros i uwchlwytho ({0}; ceisio eto am {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Wedi'i chadw ar y PC hwn, yn aros i uwchlwytho</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>Does gan {0} mo'r ffeil hon bellach (wedi'i hailenwi, ei symud neu ei dileu?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>Mae {0} yn llawn</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>mae'r ffeil yn rhy fawr i {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>mae rhaglen arall wedi cloi'r ffeil ar {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>atebodd {0} ei bod wedi cadw'r ffeil, ond dydy hi ddim yr un fath wrth ei darllen yn ôl</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Mae'r ffeil ar {0} wedi newid</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Cadwyd y testun yn y golygydd yn lle'r fersiwn ar y gweinydd.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Llwythwyd y fersiwn ar y gweinydd yn lle eich newidiadau; mae Ctrl+Z yn dod â nhw'n ôl.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Llwythwyd fersiwn mwy newydd o'r gweinydd; mae Ctrl+Z yn dod â'r un cynt yn ôl.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Mae un o'r enw {0} ar {1} yn barod; ni chafodd dim ei amnewid.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Dileu {0} o {1}? Dydy e ddim yn mynd i'r Bin Ailgylchu.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Mae ffeil o'r enw hwn yno</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>Mae gan {1} ffeil o'r enw {0} yn barod.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Hepgor</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Amnewid</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Cadw'r ddwy</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Llwytho copi i lawr</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Cadw fel pell</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Cadw fel Pell…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Ychwanegwch ffolder pell yn newislen ffolderi'r bar ochr yn gyntaf.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Ffolder pell</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Enw ffeil</value>
+  </data>
 </root>

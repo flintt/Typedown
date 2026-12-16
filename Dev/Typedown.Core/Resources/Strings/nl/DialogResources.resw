@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} is hersteld uit een opslag die niet is voltooid.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} bestand(en) die op deze pc waren opgeslagen, zijn bij het laatste afsluiten van de app niet geüpload; ze worden nu geüpload.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Dit bestand is {0} MB. Downloaden en openen?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Downloaden van {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} kan niet worden geopend vanaf {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Opgeslagen op {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Op {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Uploaden naar {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Gewijzigd op {0}: jij beslist · Oplossen…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Opgeslagen op deze pc, niet geüpload: {0} · Opnieuw proberen</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Opgeslagen op deze pc, wacht op uploaden ({0}; nieuwe poging om {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Opgeslagen op deze pc, wacht op uploaden</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} heeft dit bestand niet meer (hernoemd, verplaatst of verwijderd?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} is vol</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>het bestand is te groot voor {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>het bestand is op {0} vergrendeld door een ander programma</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} antwoordde dat het bestand is opgeslagen, maar het leest niet hetzelfde terug</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Het bestand op {0} is gewijzigd</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>De tekst in de editor is behouden in plaats van de versie op de server.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>De versie op de server is geladen in plaats van je wijzigingen; met Ctrl+Z krijg je ze terug.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Er is een nieuwere versie van de server geladen; met Ctrl+Z krijg je de vorige terug.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Er is al een item met de naam {0} op {1}; er is niets vervangen.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{0} van {1} verwijderen? Het gaat niet naar de Prullenbak.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Er staat al een bestand met deze naam</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} heeft al een bestand met de naam {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Overslaan</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Vervangen</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Beide behouden</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Een kopie downloaden</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Opslaan als extern</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Opslaan als extern…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Voeg eerst een externe map toe via het mapmenu van de zijbalk.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Externe map</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Bestandsnaam</value>
+  </data>
 </root>

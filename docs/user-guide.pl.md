@@ -11,7 +11,8 @@ Ten podręcznik dotyczy wersji 1.4. Nazwy menu i ustawień podajemy tak, jak wyg
 - [5. Przesyłanie obrazów](#5-przesyłanie-obrazów)
 - [6. Motywy](#6-motywy)
 - [7. Eksport, drukowanie i udostępnianie](#7-eksport-drukowanie-i-udostępnianie)
-- [8. Najczęstsze pytania](#8-najczęstsze-pytania)
+- [8. Foldery zdalne (WebDAV / S3)](#8-foldery-zdalne-webdav--s3)
+- [9. Najczęstsze pytania](#9-najczęstsze-pytania)
 
 ---
 
@@ -34,7 +35,7 @@ Ten podręcznik dotyczy wersji 1.4. Nazwy menu i ustawień podajemy tak, jak wyg
 
 **Aplikacja domyślna**: instalator pozwala wybrać, czy pliki `.md` mają się domyślnie otwierać w tej aplikacji; tak czy inaczej pojawia się ona w menu „Otwórz za pomocą” i w Aplikacjach domyślnych systemu Windows. Odinstalowanie usuwa ją z tych miejsc.
 
-Menu **Pomoc**: **Podręcznik użytkownika** (ten podręcznik), **Skróty klawiaturowe** (strona skrótów w ustawieniach), opinie (zob. rozdział 8) oraz **Informacje**.
+Menu **Pomoc**: **Podręcznik użytkownika** (ten podręcznik), **Skróty klawiaturowe** (strona skrótów w ustawieniach), opinie (zob. rozdział 9) oraz **Informacje**.
 
 **Strona startowa**: pusta karta pokazuje stronę startową: nowy dokument, otwieranie pliku lub folderu, ulubione oraz ostatnio otwierane pliki i foldery. Wystarczy zacząć pisać, aby pisać w pustym dokumencie. Plik → Start (Ctrl+Shift+H) lub ⌂ po lewej stronie paska kart przywraca ją bez zamykania czegokolwiek. Można ją wyłączyć w Ustawienia → Ogólne → Uruchamianie.
 
@@ -470,7 +471,43 @@ Instalacja aplikacji na telefon, działanie wysyłania i odbierania, limity i ro
 
 ---
 
-## 8. Najczęstsze pytania
+## 8. Foldery zdalne (WebDAV / S3)
+
+Przeglądaj, otwieraj i zapisuj pliki Markdown na serwerze NAS, w Jianguoyun, Nextcloud lub magazynie zgodnym z S3 (R2, OSS, COS, MinIO i innych) bezpośrednio na pasku bocznym.
+
+### 8.1 Dodawanie folderu zdalnego
+
+1. Najpierw zapisz połączenie w **Ustawienia → Magazyn w chmurze** (albo wybierz **Nowe połączenie…** w następnym kroku).
+2. Kliknij strzałkę obok nazwy folderu u góry paska bocznego i wybierz **Dodaj folder zdalny…**.
+3. Wybierz połączenie (a dla S3 także zasobnik), przejdź kliknięciami do wybranego folderu, sprawdź nazwę, którą pokaże pasek boczny, i wybierz **Dodaj**. Przy dodawaniu sprawdzane jest, czy serwer potrafi zapobiec temu, by dwa urządzenia nadpisały sobie nawzajem zmiany.
+
+Od tej chwili folder jest w tym menu razem z ostatnio używanymi folderami: jedno kliknięcie przełącza na niego pasek boczny; po kliknięciu prawym przyciskiem możesz wybrać **Usuń z listy** (pliki na serwerze pozostają nietknięte). Także **Ustawienia → Magazyn w chmurze** pokazuje foldery zdalne pod każdym połączeniem.
+
+### 8.2 Przeglądanie
+
+- Folder jest wczytywany, gdy go otworzysz, po jednym poziomie naraz; „Wczytywanie…” pojawia się tylko wtedy, gdy trwa to dłużej niż sekundę, a zamknięcie folderu przerywa wczytywanie.
+- Nic nie odświeża się samo według harmonogramu: przycisk odświeżania u góry paska bocznego albo F5 wczytuje otwarte poziomy ponownie; gdy okno wraca na pierwszy plan, poziomy niewczytywane od ponad 2 minut są wczytywane ponownie.
+- Poziom z ponad 1000 elementów pokazuje najpierw 1000; **Pokaż jeszcze …** na końcu pokazuje resztę.
+- Gdy serwer jest nieosiągalny, zostaje ostatnia lista z informacją, kiedy powstała; kliknij ten wiersz, aby spróbować ponownie. Po ponownym uruchomieniu bez sieci nadal widzisz ostatnią listę i możesz otwierać pobrane pliki.
+
+### 8.3 Otwieranie i zapisywanie
+
+- Kliknij lub kliknij dwukrotnie, aby otworzyć, tak jak pliki lokalne. Plik jest pobierany do kopii roboczej na tym komputerze; obrazy, do których dokument odwołuje się ścieżką względną, są pobierane razem z nim.
+- Zapis zawsze trafia najpierw na ten komputer, a przesyłanie odbywa się w tle: **Ctrl+S** przesyła od razu; przy włączonym autozapisie przesyłanie następuje 3 sekundy po tym, jak przestaniesz pisać, i nie częściej niż co 30 sekund dla tego samego dokumentu. Podczas przesyłania piszesz dalej; nic nie czeka na sieć.
+- ☁ na karcie oznacza dokument zdalny, ↑ przesyłanie oczekujące lub trwające, ! coś, co wymaga Twojej uwagi. Pasek stanu pokazuje „Zapisano w X · godzina”, „Zapisano na tym komputerze, czeka na przesłanie (powód)” itp.; kliknij go, aby spróbować ponownie.
+- Gdy serwer jest nieosiągalny, tekst zostaje na tym komputerze i zostanie przesłany później sam; zamykanie aplikacji czeka najwyżej 5 sekund dłużej, a to, co zostało, zostanie przesłane przy następnym uruchomieniu.
+- Gdy ktoś inny (lub inne urządzenie) zmienił plik na serwerze, pojawi się pytanie: **Zachowaj moją** czy **Wczytaj ponownie**; wersja, której nie zachowasz, trafia do folderu Kept, a po Wczytaj ponownie Ctrl+Z przywraca Twoje zmiany. Jeśli niczego nie zmieniłeś, nowsza wersja z serwera zostanie wczytana sama.
+- **Plik → Zapisz zdalnie jako…** zapisuje bieżący dokument w folderze zdalnym.
+
+### 8.4 Pliki i wyszukiwanie
+
+- Kliknij folder zdalny prawym przyciskiem, aby wybrać Nowy plik, Nowy folder, Zmień nazwę i Usuń (usuwane na serwerze, nie do Kosza; kopia na tym komputerze jest najpierw zachowywana w Kept). Plik ma też **Pobierz kopię…** i **Kopiuj adres zdalny** (bez hasła).
+- Przeciągnięcie pliku zdalnego na inny folder w tej samej lokalizacji przenosi go; przeciągnięcie plików z Eksploratora plików na folder zdalny przesyła ich kopie, a przy nazwie, która już istnieje, pojawia się pytanie (Zamień, Zachowaj oba lub Pomiń).
+- Wyszukiwanie na pasku bocznym działa także w folderach zdalnych: nazwy plików są szukane również w jeszcze nieotwartych folderach (najwyżej 200 folderów, i możesz je zatrzymać); zawartość jest przeszukiwana tylko w już pobranych plikach, dopóki nie wybierzesz **Przeszukaj zawartość całego folderu zdalnego…**, co pobiera resztę, by ją przeszukać, a gdy plików jest dużo, najpierw podaje, ile mniej więcej to jest.
+
+---
+
+## 9. Najczęstsze pytania
 
 **Obrazy się nie wyświetlają**
 

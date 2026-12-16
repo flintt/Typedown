@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>تمت استعادة {0} من عملية حفظ لم تكتمل.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>لم يتم رفع {0} من الملفات المحفوظة على هذا الكمبيوتر عند آخر إغلاق للتطبيق؛ يجري رفعها الآن.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>حجم هذا الملف {0} ميغابايت. هل تريد تنزيله وفتحه؟</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>جارٍ التنزيل من {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>تعذّر فتح {0} من {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>تم الحفظ في {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>على {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>جارٍ الرفع إلى {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>تم التغيير على {0}: القرار لك · حلّ…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>محفوظ على هذا الكمبيوتر، لم يُرفع: {0} · إعادة المحاولة</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>محفوظ على هذا الكمبيوتر، بانتظار الرفع ({0}؛ إعادة المحاولة في {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>محفوظ على هذا الكمبيوتر، بانتظار الرفع</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>لم يعد هذا الملف موجودًا على {0} (أُعيدت تسميته أو نُقل أو حُذف؟)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} ممتلئ</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>الملف كبير جدًا بالنسبة إلى {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>الملف مقفل بواسطة برنامج آخر على {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>أفاد {0} بأنه حفظ الملف، لكن قراءته مجددًا لا تطابق</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>تم تغيير الملف على {0}</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>تم الاحتفاظ بالنص الموجود في المحرر بدلًا من النسخة الموجودة على الخادم.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>تم تحميل النسخة الموجودة على الخادم بدلًا من تغييراتك؛ يعيدها Ctrl+Z.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>تم تحميل نسخة أحدث من الخادم؛ يعيد Ctrl+Z النسخة السابقة.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>يوجد بالفعل عنصر باسم {0} على {1}؛ لم يُستبدل شيء.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>هل تريد حذف {0} من {1}؟ لن يُنقل إلى سلة المحذوفات.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>يوجد ملف بهذا الاسم</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>يحتوي {1} بالفعل على ملف باسم {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>تخطٍّ</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>استبدال</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>الاحتفاظ بكليهما</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>تنزيل نسخة</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>حفظ كملف بعيد</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>حفظ كملف بعيد…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>أضف أولًا مجلدًا بعيدًا من قائمة المجلدات في الشريط الجانبي.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>المجلد البعيد</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>اسم الملف</value>
+  </data>
 </root>

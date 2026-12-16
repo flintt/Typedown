@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} var endurheimt úr vistun sem lauk ekki.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} skrá(r) sem vistaðar voru á þessari tölvu voru ekki sendar upp þegar forritinu var síðast lokað; þær eru sendar upp núna.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Þessi skrá er {0} MB. Sækja hana og opna?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Sæki frá {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Ekki tókst að opna {0} frá {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Vistað á {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Á {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Hleð upp á {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Breytt á {0}: þú ákveður · Leysa…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Vistað á þessari tölvu, ekki hlaðið upp: {0} · Reyna aftur</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Vistað á þessari tölvu, bíður upphleðslu ({0}; reynt aftur kl. {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Vistað á þessari tölvu, bíður upphleðslu</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} er ekki lengur með þessa skrá (endurnefnd, færð eða eytt?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} er fullt</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>skráin er of stór fyrir {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>annað forrit á {0} hefur læst skránni</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} svaraði að skráin hefði verið vistuð, en hún les ekki eins til baka</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Skránni á {0} hefur verið breytt</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Textanum í ritlinum var haldið í stað útgáfunnar á þjóninum.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Útgáfan á þjóninum var hlaðin í stað breytinga þinna; Ctrl+Z sækir þær aftur.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Nýrri útgáfa á þjóninum var hlaðin; Ctrl+Z sækir fyrri útgáfuna aftur.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Það er þegar til atriði sem heitir {0} á {1}; engu var skipt út.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Eyða {0} af {1}? Það fer ekki í Ruslafötuna.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Skrá með þessu heiti er þegar til</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} er þegar með skrá sem heitir {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Sleppa</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Skipta út</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Halda báðum</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Sækja afrit</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Vista sem fjarskrá</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Vista sem fjarskrá…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Bættu fyrst við fjarmöppu í möppuvalmynd hliðarstikunnar.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Fjarmappa</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Skráarheiti</value>
+  </data>
 </root>

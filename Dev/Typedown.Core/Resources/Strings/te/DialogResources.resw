@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>పూర్తి కాని సేవ్ నుండి {0} పునరుద్ధరించబడింది.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>చివరిసారి యాప్ మూసినప్పుడు ఈ PCలో సేవ్ చేసిన {0} ఫైల్(లు) అప్‌లోడ్ కాలేదు; ఇప్పుడు అప్‌లోడ్ చేస్తోంది.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>ఈ ఫైల్ {0} MB. డౌన్‌లోడ్ చేసి తెరవాలా?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>{0} నుండి డౌన్‌లోడ్ చేస్తోంది…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0}ని {1} నుండి తెరవలేకపోయింది: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>{0}లో సేవ్ చేయబడింది · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>{0}లో</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>{0}కి అప్‌లోడ్ చేస్తోంది…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0}లో మారింది: మీరే నిర్ణయించండి · పరిష్కరించు…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>ఈ PCలో సేవ్ చేయబడింది, అప్‌లోడ్ కాలేదు: {0} · మళ్లీ ప్రయత్నించు</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>ఈ PCలో సేవ్ చేయబడింది, అప్‌లోడ్ కోసం వేచి ఉంది ({0}; {1}కి మళ్లీ ప్రయత్నం)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>ఈ PCలో సేవ్ చేయబడింది, అప్‌లోడ్ కోసం వేచి ఉంది</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0}లో ఈ ఫైల్ ఇక లేదు (పేరు మార్చబడిందా, తరలించబడిందా లేదా తొలగించబడిందా?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} నిండిపోయింది</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ఫైల్ {0}కి చాలా పెద్దది</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>{0}లో ఫైల్‌ను మరో ప్రోగ్రామ్ లాక్ చేసింది</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>ఫైల్‌ను సేవ్ చేశానని {0} సమాధానమిచ్చింది, కానీ తిరిగి చదివితే అదే రావడం లేదు</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0}లోని ఫైల్ మార్చబడింది</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>సర్వర్‌లోని వెర్షన్‌కు బదులు ఎడిటర్‌లోని పాఠ్యాన్ని ఉంచింది.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>మీ మార్పులకు బదులు సర్వర్‌లోని వెర్షన్ లోడ్ చేయబడింది; Ctrl+Z వాటిని తిరిగి తెస్తుంది.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>సర్వర్‌లోని కొత్త వెర్షన్ లోడ్ చేయబడింది; Ctrl+Z మునుపటిదాన్ని తిరిగి తెస్తుంది.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1}లో {0} పేరుతో ఒకటి ఇప్పటికే ఉంది; ఏదీ భర్తీ చేయలేదు.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{0}ని {1} నుండి తొలగించాలా? ఇది రీసైకిల్ బిన్‌కు వెళ్లదు.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>ఈ పేరుతో ఫైల్ ఇప్పటికే ఉంది</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1}లో ఇప్పటికే {0} పేరుతో ఫైల్ ఉంది.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>దాటవేయి</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>భర్తీ చేయి</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>రెండింటినీ ఉంచు</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>కాపీని డౌన్‌లోడ్ చేయి</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>రిమోట్‌గా సేవ్ చేయి</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>రిమోట్‌గా సేవ్ చేయి…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>ముందుగా సైడ్ బార్ ఫోల్డర్ మెనూలో రిమోట్ ఫోల్డర్‌ను జోడించండి.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>రిమోట్ ఫోల్డర్</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>ఫైల్ పేరు</value>
+  </data>
 </root>

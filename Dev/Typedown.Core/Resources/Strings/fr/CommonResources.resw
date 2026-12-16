@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Copier les cellules sélectionnées en</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Ajouter un dossier distant</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Le mot de passe de {0} est incorrect ou a changé · Modifier la connexion…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} est occupé ; nouvel essai dans {1} s</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Un autre nom ici ne diffère que par la casse</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>La connexion de ce dossier a été supprimée</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Ses dossiers distants de la barre latérale sont aussi retirés de la liste : {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Copier l'adresse distante</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Compartiment</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Vérification de {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Connexion</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Nom dans la barre latérale</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Le mot de passe de {0} ne peut pas être lu ici : modifiez la connexion dans Paramètres &gt; Stockage cloud et saisissez-le à nouveau.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Nouvelle connexion</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Aucune connexion de stockage n'est encore enregistrée.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Aucun dossier ici. Ajouter prend ce dossier.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} permet de lire ce dossier mais pas d'y écrire. L'ajouter quand même, en lecture seule ?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} a indiqué qu'un fichier de test était enregistré, mais il ne se relit pas à l'identique. Cliquez de nouveau sur Ajouter pour utiliser ce dossier en lecture seule.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Arrêté.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Ajouter un dossier distant</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Ce dossier n'est pas sur {0} · Réessayer</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Impossible de lister ce dossier · Réessayer</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Chargement…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Le mot de passe de {0} doit être saisi à nouveau · Saisir…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Pas d'autorisation pour lister ce dossier · Réessayer</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>Impossible de joindre {0} ; liste de {1} affichée · Réessayer</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>Impossible de joindre {0} · Réessayer</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Ouvrir dans la barre latérale</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Retirer {0} de la liste ? Les fichiers sur le serveur ne sont pas touchés.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Retirer de la liste</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Afficher {0} de plus</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Afficher {0} de plus ({1} au total)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Rechercher dans le contenu de tout le dossier distant…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{0} dossiers parcourus sur {1}</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{0} noms trouvés dans {1} dossiers</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>seuls les {0} premiers dossiers ou {1} éléments ont été parcourus</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} a demandé d'attendre : arrêté</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>contenu : seuls les {0} fichiers téléchargés ont été parcourus</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>contenu : {0} fichiers sur {1} téléchargés, {2} trouvés</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Environ {0} fichiers ({1} Mo), environ {2} requêtes vers {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Un compte Jianguoyun gratuit permet environ 600 requêtes par tranche de 30 minutes.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{0} sur {1} téléchargés · {2} trouvés</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Arrêté ; les résultats trouvés restent.</value>
+  </data>
 </root>

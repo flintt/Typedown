@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Copïo'r celloedd a ddewiswyd fel</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Ychwanegu ffolder pell</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Mae'r cyfrinair ar gyfer {0} yn anghywir neu wedi'i newid · Golygu'r cysylltiad…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>Mae {0} yn brysur; yn rhoi cynnig arall ymhen {1} e</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Mae enw arall yma sy'n wahanol o ran priflythrennau yn unig</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Cafodd cysylltiad y ffolder hwn ei dynnu</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Bydd ei ffolderi pell yn y bar ochr yn cael eu tynnu o'r rhestr hefyd: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Copïo'r cyfeiriad pell</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Ychwanegu</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Bwced</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Yn gwirio {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Cysylltiad</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Enw yn y bar ochr</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Does dim modd darllen cyfrinair {0} yma: golygwch y cysylltiad yn Gosodiadau &gt; Storfa cwmwl a'i roi eto.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Cysylltiad newydd</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Does dim cysylltiad storio wedi'i gadw eto.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Dim ffolderi yma. Mae Ychwanegu yn cymryd y ffolder hwn.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>Mae {0} yn gadael i'r ffolder hwn gael ei ddarllen ond nid ei ysgrifennu. Ei ychwanegu beth bynnag, darllen yn unig?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>Dywedodd {0} fod ffeil brawf wedi'i chadw, ond doedd hi ddim yr un fath wrth ei darllen yn ôl. Dewiswch Ychwanegu eto i ddefnyddio'r ffolder hwn fel darllen yn unig.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Stopio</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Wedi stopio.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Ychwanegu ffolder pell</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Dydy'r ffolder hwn ddim ar {0} · Ceisio eto</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Methu rhestru'r ffolder hwn · Ceisio eto</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Wrthi'n llwytho…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Mae angen rhoi'r cyfrinair ar gyfer {0} eto · Rhoi…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Dim caniatâd i restru'r ffolder hwn · Ceisio eto</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>Methu cyrraedd {0}; yn dangos y rhestr o {1} · Ceisio eto</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>Methu cyrraedd {0} · Ceisio eto</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Agor yn y bar ochr</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Adnewyddu</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Tynnu {0} o'r rhestr? Fydd y ffeiliau ar y gweinydd ddim yn cael eu cyffwrdd.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Tynnu o'r rhestr</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Dangos {0} arall</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Dangos {0} arall ({1} i gyd)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Stopio</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Chwilio cynnwys y ffolder pell cyfan…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Wedi edrych mewn {0} o {1} ffolder</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>Daethpwyd o hyd i {0} enw mewn {1} ffolder</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>dim ond yn y {0} ffolder neu {1} eitem gyntaf yr edrychwyd</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>gofynnodd {0} am aros: wedi stopio</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>cynnwys: dim ond y {0} ffeil a lwythwyd i lawr a chwiliwyd</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>cynnwys: {0} o {1} ffeil wedi'u llwytho i lawr, {2} wedi'u canfod</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Tua {0} ffeil ({1} MB), tua {2} cais i {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Mae cyfrif Jianguoyun am ddim yn caniatáu tua 600 cais mewn 30 munud.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Chwilio</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Wedi llwytho {0} o {1} i lawr · {2} wedi'u canfod</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Wedi stopio; mae'r hyn a ganfuwyd yn aros.</value>
+  </data>
 </root>

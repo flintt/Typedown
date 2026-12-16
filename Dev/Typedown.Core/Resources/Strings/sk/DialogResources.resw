@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>Súbor {0} bol obnovený z ukladania, ktoré sa nedokončilo.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>Súbory uložené v tomto počítači, ktoré sa pri poslednom zatvorení aplikácie neodovzdali ({0}), sa odovzdávajú teraz.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Tento súbor má {0} MB. Stiahnuť a otvoriť?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Sťahuje sa z {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} sa nepodarilo otvoriť z {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Uložené do {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Na {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Odovzdáva sa do {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Zmenené na {0}: rozhodnite · Vyriešiť…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Uložené v tomto počítači, neodovzdané: {0} · Skúsiť znova</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Uložené v tomto počítači, čaká na odovzdanie ({0}; ďalší pokus o {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Uložené v tomto počítači, čaká na odovzdanie</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} už tento súbor nemá (premenovaný, presunutý alebo odstránený?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} je plné</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>súbor je pre {0} príliš veľký</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>súbor je na {0} uzamknutý iným programom</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} odpovedalo, že súbor uložilo, ale pri spätnom čítaní sa nezhoduje</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Súbor na {0} bol zmenený</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Text v editore bol ponechaný namiesto verzie na serveri.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Načítala sa verzia zo servera namiesto vašich zmien; Ctrl+Z ich vráti.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Načítala sa novšia verzia zo servera; Ctrl+Z vráti predchádzajúcu.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Na {1} už existuje položka s názvom {0}; nič sa nenahradilo.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Odstrániť {0} z {1}? Nepresunie sa do Koša.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Súbor s týmto názvom už existuje</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} už obsahuje súbor s názvom {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Preskočiť</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Nahradiť</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Ponechať oba</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Stiahnuť kópiu</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Uložiť ako vzdialený</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Uložiť ako vzdialený…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Najprv pridajte vzdialený priečinok v ponuke priečinkov na bočnom paneli.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Vzdialený priečinok</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Názov súboru</value>
+  </data>
 </root>

@@ -11,7 +11,8 @@ Bu kılavuz 1.4 sürümünü anlatır. Menü ve ayar adları Türkçe arayüzde 
 - [5. Resim yükleme](#5-resim-yükleme)
 - [6. Temalar](#6-temalar)
 - [7. Dışa aktarma, yazdırma ve paylaşma](#7-dışa-aktarma-yazdırma-ve-paylaşma)
-- [8. Sık sorulan sorular](#8-sık-sorulan-sorular)
+- [8. Uzak klasörler (WebDAV / S3)](#8-uzak-klasörler-webdav--s3)
+- [9. Sık sorulan sorular](#9-sık-sorulan-sorular)
 
 ---
 
@@ -34,7 +35,7 @@ Bu kılavuz 1.4 sürümünü anlatır. Menü ve ayar adları Türkçe arayüzde 
 
 **Varsayılan uygulama**: yükleyici, `.md` dosyalarının varsayılan olarak bu uygulamayla açılıp açılmayacağını seçmenize izin verir; her iki durumda da uygulama "Birlikte aç" listesinde ve Windows'un Varsayılan uygulamalar ayarında yer alır. Kaldırıldığında oradan da silinir.
 
-**Yardım** menüsü: **Kullanım kılavuzu** (bu kılavuz), **Kısayollar** (ayarların kısayollar sayfası), geri bildirim (bkz. bölüm 8) ve **Hakkında**.
+**Yardım** menüsü: **Kullanım kılavuzu** (bu kılavuz), **Kısayollar** (ayarların kısayollar sayfası), geri bildirim (bkz. bölüm 9) ve **Hakkında**.
 
 **Giriş sayfası**: boş bir sekme giriş sayfasını gösterir: yeni belge, dosya ya da klasör açma, sık kullanılanlarınız ve son açtığınız dosya ve klasörler. Boş belgede yazmak için doğrudan yazmaya başlayın. Dosya → Giriş (Ctrl+Shift+H) ya da sekme çubuğunun solundaki ⌂ hiçbir şeyi kapatmadan onu geri getirir. Ayarlar → Genel → Başlangıç altında kapatılabilir.
 
@@ -470,7 +471,43 @@ Telefon uygulamasının yüklenmesi, gönderme ve almanın nasıl işlediği, s�
 
 ---
 
-## 8. Sık sorulan sorular
+## 8. Uzak klasörler (WebDAV / S3)
+
+NAS, Jianguoyun, Nextcloud veya S3 uyumlu depolamadaki (R2, OSS, COS, MinIO ve diğerleri) Markdown dosyalarına doğrudan kenar çubuğunda göz atın, onları açın ve kaydedin.
+
+### 8.1 Uzak klasör ekleme
+
+1. Önce **Ayarlar → Bulut depolama** altında bir bağlantı kaydedin (ya da sonraki adımda **Yeni bağlantı…** seçeneğini seçin).
+2. Kenar çubuğunun üstündeki klasör adının yanındaki oka tıklayın ve **Uzak klasör ekle…** seçeneğini seçin.
+3. Bağlantıyı (S3 için ayrıca bucket'ı) seçin, tıklayarak istediğiniz klasöre girin, kenar çubuğunun göstereceği adı kontrol edin ve **Ekle** seçeneğini seçin. Ekleme sırasında sunucunun iki cihazın birbirinin değişikliklerinin üzerine yazmasını engelleyip engelleyemediği kontrol edilir.
+
+Bundan sonra klasör o menüde son klasörlerle birlikte durur: tek tıklama kenar çubuğunu ona getirir; **Listeden kaldır** için sağ tıklayın (sunucudaki dosyalara dokunulmaz). **Ayarlar → Bulut depolama** da uzak klasörleri her bağlantının altında listeler.
+
+### 8.2 Göz atma
+
+- Bir klasör, onu açtığınızda ve her seferinde bir düzey olarak listelenir; "Yükleniyor…" yalnızca bu bir saniyeden uzun sürerse görünür ve klasörü kapatmak işlemi durdurur.
+- Hiçbir şey bir zamanlayıcıyla yenilenmez: kenar çubuğunun üstündeki yenile düğmesi ya da F5 açık düzeyleri yeniden listeler; pencere yeniden öne geldiğinde 2 dakikadan uzun süredir listelenmemiş düzeyler yeniden listelenir.
+- 1.000'den fazla öğe içeren bir düzey önce 1.000 öğe gösterir; sondaki **… tane daha göster** kalanları gösterir.
+- Sunucuya ulaşılamadığında son liste, ne zaman alındığı belirtilerek ekranda kalır; yeniden denemek için o satıra tıklayın. Ağ olmadan yeniden başlattıktan sonra da son listeyi görürsünüz ve indirdiğiniz dosyaları açabilirsiniz.
+
+### 8.3 Açma ve kaydetme
+
+- Yerel dosyalarda olduğu gibi açmak için tıklayın ya da çift tıklayın. Dosya bu bilgisayardaki bir çalışma kopyasına indirilir; belgenin göreli yolla andığı resimler de onunla birlikte gelir.
+- Kaydetme her zaman önce bu bilgisayara yapılır ve arka planda karşıya yüklenir: **Ctrl+S** hemen yükler; otomatik kaydetme açıksa yükleme, yazmayı bıraktıktan 3 saniye sonra ve aynı belge için en fazla 30 saniyede bir yapılır. Yükleme sürerken düzenlemeye devam edersiniz; hiçbir şey ağı beklemez.
+- Sekmedeki ☁ uzak bir belgeyi, ↑ bekleyen ya da süren bir yüklemeyi, ! ilgilenmeniz gereken bir şeyi gösterir. Durum çubuğu "X konumuna kaydedildi · saat", "Bu bilgisayara kaydedildi, yüklenmeyi bekliyor (neden)" gibi bilgiler verir; yeniden denemek için ona tıklayın.
+- Sunucuya ulaşılamadığında metin bu bilgisayarda kalır ve daha sonra kendiliğinden yüklenir; çıkarken en fazla 5 saniye daha beklenir, kalanlar bir sonraki başlatmada yüklenir.
+- Dosyayı sunucuda başka biri (ya da başka bir cihaz) değiştirdiyse size sorulur: **Benimkini koru** veya **Yeniden yükle**; tutmadığınız sürüm Kept klasörüne gider ve Yeniden yükle'den sonra Ctrl+Z değişikliklerinizi geri getirir. Siz hiçbir şey değiştirmediyseniz sunucudaki daha yeni sürüm kendiliğinden yüklenir.
+- **Dosya → Uzak olarak kaydet…** geçerli belgeyi bir uzak klasöre kaydeder.
+
+### 8.4 Dosyalar ve arama
+
+- Yeni dosya, Yeni klasör, Yeniden adlandır ve Sil için bir uzak klasöre sağ tıklayın (sunucuda silinir, Geri Dönüşüm Kutusu'na gitmez; bu bilgisayardaki kopya önce Kept içinde saklanır). Bir dosyada ayrıca **Bir kopya indir…** ve **Uzak adresi kopyala** (içinde parola yoktur) bulunur.
+- Bir uzak dosyayı aynı konumdaki başka bir klasöre sürüklemek onu taşır; Dosya Gezgini'nden bir uzak klasöre dosya sürüklemek kopyalarını yükler ve orada zaten bulunan bir ad için sorar (Değiştir, İkisini de tut veya Atla).
+- Kenar çubuğundaki arama uzak klasörlerde de çalışır: dosya adları henüz açılmamış klasörlerde aranır (en fazla 200 klasör ve aramayı durdurabilirsiniz); içerik yalnızca önceden indirilmiş dosyalarda aranır, ta ki **Uzak klasörün tüm içeriğinde ara…** seçeneğini seçene kadar; bu seçenek kalanları aramak için indirir ve çok sayıda dosya varsa önce bunun kabaca ne kadar olduğunu söyler.
+
+---
+
+## 9. Sık sorulan sorular
 
 **Resimler görünmüyor**
 

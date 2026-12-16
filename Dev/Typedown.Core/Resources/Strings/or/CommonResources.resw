@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>ଚୟନିତ ସେଲ୍‌ଗୁଡ଼ିକୁ ଏହି ଭାବେ କପି କରନ୍ତୁ</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>ରିମୋଟ୍ ଫୋଲ୍ଡର୍ ଯୋଡ଼ନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0} ପାଇଁ ପାସୱାର୍ଡ ଭୁଲ ଅଛି କିମ୍ବା ବଦଳାଯାଇଛି · ସଂଯୋଗ ସମ୍ପାଦନ କରନ୍ତୁ…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} ବ୍ୟସ୍ତ ଅଛି; {1} ସେକେଣ୍ଡ ପରେ ପୁଣି ଚେଷ୍ଟା କରାଯିବ</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>ଏଠାରେ ଆଉ ଏକ ନାମ କେବଳ ବଡ଼/ଛୋଟ ଅକ୍ଷରରେ ଭିନ୍ନ</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>ଏହି ଫୋଲ୍ଡରର ସଂଯୋଗ ହଟାଯାଇଛି</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>ସାଇଡ୍ ବାର୍‌ରେ ଥିବା ଏହାର ରିମୋଟ୍ ଫୋଲ୍ଡରଗୁଡ଼ିକ ମଧ୍ୟ ତାଲିକାରୁ ହଟାଯିବ: {0}।</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>ରିମୋଟ୍ ଠିକଣା କପି କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>ଯୋଡ଼ନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>ବକେଟ୍</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0} ଯାଞ୍ଚ କରାଯାଉଛି…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>ସଂଯୋଗ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>ସାଇଡ୍ ବାର୍‌ରେ ନାମ</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>{0} ର ପାସୱାର୍ଡ ଏଠାରେ ପଢ଼ାଯାଇପାରିବ ନାହିଁ: ସେଟିଂସ &gt; କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍‌ରେ ସଂଯୋଗଟି ସମ୍ପାଦନ କରି ପାସୱାର୍ଡ ପୁଣି ପ୍ରବେଶ କରନ୍ତୁ।</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>ନୂଆ ସଂଯୋଗ</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଷ୍ଟୋରେଜ୍ ସଂଯୋଗ ସଞ୍ଚୟ ହୋଇନାହିଁ।</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>ଏଠାରେ କୌଣସି ଫୋଲ୍ଡର୍ ନାହିଁ। ଯୋଡ଼ନ୍ତୁ ଦବାଇଲେ ଏହି ଫୋଲ୍ଡର୍ ନିଆଯିବ।</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} ଏହି ଫୋଲ୍ଡରକୁ ପଢ଼ିବାକୁ ଦିଏ କିନ୍ତୁ ଲେଖିବାକୁ ଦିଏ ନାହିଁ। ତଥାପି କେବଳ-ପଢ଼ିବା ଭାବେ ଯୋଡ଼ିବେ?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} କହିଲା ଏକ ପରୀକ୍ଷା ଫାଇଲ୍ ସଞ୍ଚୟ ହୋଇଛି, କିନ୍ତୁ ପୁଣି ପଢ଼ିଲେ ସମାନ ମିଳିଲା ନାହିଁ। ଏହି ଫୋଲ୍ଡରକୁ କେବଳ-ପଢ଼ିବା ଭାବେ ବ୍ୟବହାର କରିବାକୁ ପୁଣି ଯୋଡ଼ନ୍ତୁ ଦବାନ୍ତୁ।</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>ଅଟକି ଯାଆନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>ଅଟକି ଗଲା।</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>ରିମୋଟ୍ ଫୋଲ୍ଡର୍ ଯୋଡ଼ନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>ଏହି ଫୋଲ୍ଡର୍ {0} ରେ ନାହିଁ · ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>ଏହି ଫୋଲ୍ଡରର ତାଲିକା ଆଣିହେଲା ନାହିଁ · ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>ଲୋଡ୍ ହେଉଛି…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0} ପାଇଁ ପାସୱାର୍ଡ ପୁଣି ପ୍ରବେଶ କରିବାକୁ ପଡ଼ିବ · ପ୍ରବେଶ କରନ୍ତୁ…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>ଏହି ଫୋଲ୍ଡରର ତାଲିକା ଦେଖିବାକୁ ଅନୁମତି ନାହିଁ · ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0} ସହ ସଂଯୋଗ ହୋଇପାରୁନାହିଁ; {1} ର ତାଲିକା ଦେଖାଯାଉଛି · ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0} ସହ ସଂଯୋଗ ହୋଇପାରୁନାହିଁ · ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>ସାଇଡ୍ ବାର୍‌ରେ ଖୋଲନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>ରିଫ୍ରେଶ୍ କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0} କୁ ତାଲିକାରୁ ହଟାଇବେ? ସର୍ଭର୍‌ରେ ଥିବା ଫାଇଲଗୁଡ଼ିକରେ କିଛି ପରିବର୍ତ୍ତନ ହେବ ନାହିଁ।</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>ତାଲିକାରୁ ହଟାନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>ଆଉ {0} ଟି ଦେଖାନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>ଆଉ {0} ଟି ଦେଖାନ୍ତୁ (ମୋଟ {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>ଅଟକି ଯାଆନ୍ତୁ</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>ସମଗ୍ର ରିମୋଟ୍ ଫୋଲ୍ଡରର ବିଷୟବସ୍ତୁ ସନ୍ଧାନ କରନ୍ତୁ…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{1} ଟି ମଧ୍ୟରୁ {0} ଟି ଫୋଲ୍ଡର୍ ଦେଖାଗଲା</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{1} ଟି ଫୋଲ୍ଡରରେ {0} ଟି ନାମ ମିଳିଲା</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>କେବଳ ପ୍ରଥମ {0} ଟି ଫୋଲ୍ଡର୍ କିମ୍ବା {1} ଟି ଆଇଟମ୍ ଦେଖାଗଲା</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} ଅପେକ୍ଷା କରିବାକୁ କହିଲା: ଅଟକି ଗଲା</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>ବିଷୟବସ୍ତୁ: କେବଳ ଡାଉନଲୋଡ୍ ହୋଇଥିବା {0} ଟି ଫାଇଲ୍ ସନ୍ଧାନ କରାଗଲା</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>ବିଷୟବସ୍ତୁ: {1} ଟି ମଧ୍ୟରୁ {0} ଟି ଫାଇଲ୍ ଡାଉନଲୋଡ୍ ହେଲା, {2} ଟି ମିଳିଲା</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>ପ୍ରାୟ {0} ଟି ଫାଇଲ୍ ({1} MB), {3} କୁ ପ୍ରାୟ {2} ଟି ଅନୁରୋଧ।</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>ଏକ ମାଗଣା Jianguoyun ଆକାଉଣ୍ଟ 30 ମିନିଟରେ ପ୍ରାୟ 600 ଅନୁରୋଧ କରିବାକୁ ଦିଏ।</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>ସନ୍ଧାନ କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{1} ମଧ୍ୟରୁ {0} ଡାଉନଲୋଡ୍ ହେଲା · {2} ଟି ମିଳିଲା</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>ଅଟକି ଗଲା; ଯାହା ମିଳିଛି ତାହା ରହିବ।</value>
+  </data>
 </root>

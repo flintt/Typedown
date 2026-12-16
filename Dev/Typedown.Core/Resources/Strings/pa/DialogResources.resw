@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>ਅਧੂਰੇ ਰਹਿ ਗਏ ਸੰਭਾਲਣ ਤੋਂ {0} ਮੁੜ-ਬਹਾਲ ਕੀਤੀ ਗਈ।</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>ਪਿਛਲੀ ਵਾਰ ਐਪ ਬੰਦ ਹੋਣ ਵੇਲੇ ਇਸ PC 'ਤੇ ਸੰਭਾਲੀਆਂ {0} ਫਾਈਲਾਂ ਅੱਪਲੋਡ ਨਹੀਂ ਹੋਈਆਂ ਸਨ; ਹੁਣ ਅੱਪਲੋਡ ਕੀਤੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ।</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>ਇਹ ਫਾਈਲ {0} MB ਦੀ ਹੈ। ਡਾਊਨਲੋਡ ਕਰਕੇ ਖੋਲ੍ਹੀਏ?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>{0} ਤੋਂ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} ਨੂੰ {1} ਤੋਂ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>{0} ਵਿੱਚ ਸੰਭਾਲਿਆ · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>{0} 'ਤੇ</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>{0} 'ਤੇ ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0} 'ਤੇ ਬਦਲਿਆ ਗਿਆ: ਤੁਸੀਂ ਫ਼ੈਸਲਾ ਕਰੋ · ਹੱਲ ਕਰੋ…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>ਇਸ PC 'ਤੇ ਸੰਭਾਲਿਆ, ਅੱਪਲੋਡ ਨਹੀਂ ਹੋਇਆ: {0} · ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>ਇਸ PC 'ਤੇ ਸੰਭਾਲਿਆ, ਅੱਪਲੋਡ ਦੀ ਉਡੀਕ ਵਿੱਚ ({0}; {1} ਵਜੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>ਇਸ PC 'ਤੇ ਸੰਭਾਲਿਆ, ਅੱਪਲੋਡ ਦੀ ਉਡੀਕ ਵਿੱਚ</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} 'ਤੇ ਹੁਣ ਇਹ ਫਾਈਲ ਨਹੀਂ ਹੈ (ਨਾਂ ਬਦਲਿਆ, ਹਿਲਾਇਆ ਜਾਂ ਹਟਾਇਆ?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} ਭਰ ਗਿਆ ਹੈ</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ਫਾਈਲ {0} ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>ਫਾਈਲ {0} 'ਤੇ ਕਿਸੇ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਨੇ ਲਾਕ ਕੀਤੀ ਹੋਈ ਹੈ</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} ਨੇ ਜਵਾਬ ਦਿੱਤਾ ਕਿ ਫਾਈਲ ਸੰਭਾਲੀ ਗਈ, ਪਰ ਮੁੜ ਪੜ੍ਹਨ 'ਤੇ ਉਹ ਇੱਕੋ ਜਿਹੀ ਨਹੀਂ</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0} 'ਤੇ ਫਾਈਲ ਬਦਲ ਦਿੱਤੀ ਗਈ ਹੈ</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>ਸਰਵਰ ਵਾਲੇ ਸੰਸਕਰਣ ਦੀ ਥਾਂ ਸੰਪਾਦਕ ਵਾਲਾ ਟੈਕਸਟ ਰੱਖਿਆ ਗਿਆ।</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਦੀ ਥਾਂ ਸਰਵਰ ਵਾਲਾ ਸੰਸਕਰਣ ਲੋਡ ਕੀਤਾ ਗਿਆ; Ctrl+Z ਉਹਨਾਂ ਨੂੰ ਵਾਪਸ ਲਿਆਉਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>ਸਰਵਰ ਤੋਂ ਨਵਾਂ ਸੰਸਕਰਣ ਲੋਡ ਕੀਤਾ ਗਿਆ; Ctrl+Z ਪਿਛਲਾ ਵਾਪਸ ਲਿਆਉਂਦਾ ਹੈ।</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1} 'ਤੇ {0} ਨਾਂ ਵਾਲੀ ਇੱਕ ਆਈਟਮ ਪਹਿਲਾਂ ਹੀ ਹੈ; ਕੁਝ ਵੀ ਬਦਲਿਆ ਨਹੀਂ ਗਿਆ।</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{0} ਨੂੰ {1} ਤੋਂ ਹਟਾਈਏ? ਇਹ ਰੀਸਾਈਕਲ ਬਿਨ ਵਿੱਚ ਨਹੀਂ ਜਾਂਦਾ।</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>ਇਸ ਨਾਂ ਦੀ ਫਾਈਲ ਉੱਥੇ ਹੈ</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} ਵਿੱਚ {0} ਨਾਂ ਦੀ ਫਾਈਲ ਪਹਿਲਾਂ ਹੀ ਹੈ।</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>ਛੱਡੋ</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>ਬਦਲੋ</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>ਦੋਵੇਂ ਰੱਖੋ</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>ਇੱਕ ਕਾਪੀ ਡਾਊਨਲੋਡ ਕਰੋ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>ਰਿਮੋਟ ਵਜੋਂ ਸੰਭਾਲੋ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>ਰਿਮੋਟ ਵਜੋਂ ਸੰਭਾਲੋ…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>ਪਹਿਲਾਂ ਸਾਈਡ ਬਾਰ ਦੇ ਫੋਲਡਰ ਮੀਨੂ ਵਿੱਚ ਇੱਕ ਰਿਮੋਟ ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰੋ।</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>ਰਿਮੋਟ ਫੋਲਡਰ</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>ਫਾਈਲ ਦਾ ਨਾਂ</value>
+  </data>
 </root>

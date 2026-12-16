@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} ካብ ዘይተዛዘመ ምዕቃብ ተመሊሱ።</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>ኣብዚ ኮምፒተር ዝተዓቀቡ {0} ፋይላት እቲ ኣፕ ኣብ መወዳእታ ክዕጾ ከሎ ኣይተሰቕሉን፤ ሕጂ ይሰቐሉ ኣለዉ።</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>እዚ ፋይል {0} MB እዩ። ኣውሪድካ ይኽፈት ድዩ?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>ካብ {0} ይወርድ ኣሎ…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} ካብ {1} ክኽፈት ኣይከኣለን፦ {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>ኣብ {0} ተዓቂቡ · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>ኣብ {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>ናብ {0} ይስቀል ኣሎ…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>ኣብ {0} ተቐይሩ፦ ንስኹም ወስኑ · ፍታሕ…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>ኣብዚ ኮምፒተር ተዓቂቡ፣ ኣይተሰቕለን፦ {0} · እንደገና ፈትን</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>ኣብዚ ኮምፒተር ተዓቂቡ፣ ንምስቃል ይጽበ ኣሎ ({0}፤ ኣብ {1} እንደገና ይፍተን)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>ኣብዚ ኮምፒተር ተዓቂቡ፣ ንምስቃል ይጽበ ኣሎ</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>ኣብ {0} እዚ ፋይል ደጊም የለን (ስሙ ተቐይሩ፣ ተሰጊሩ ወይ ተደምሲሱ?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} መሊኡ ኣሎ</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>እቲ ፋይል ን{0} ኣዝዩ ዓቢ እዩ</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>እቲ ፋይል ኣብ {0} ብካልእ ፕሮግራም ተዓጽዩ ኣሎ</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} ነቲ ፋይል ከም ዝዓቀቦ መሊሱ፣ ግን ተመሊሱ ክንበብ ከሎ ሓደ ዓይነት ኣይኮነን</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>እቲ ኣብ {0} ዘሎ ፋይል ተቐይሩ ኣሎ</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>ኣብ ክንዲ እቲ ኣብ ሰርቨር ዘሎ ስሪት፣ እቲ ኣብ መዐራረዪ ዘሎ ጽሑፍ ተዓቂቡ።</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>ኣብ ክንዲ ለውጥታትኩም እቲ ኣብ ሰርቨር ዘሎ ስሪት ተጻዒኑ፤ Ctrl+Z ይመልሶም።</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>ካብ ሰርቨር ሓድሽ ስሪት ተጻዒኑ፤ Ctrl+Z ነቲ ቅድሚኡ ዝነበረ ይመልሶ።</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>ኣብ {1} {0} ዝስሙ ሓደ ድሮ ኣሎ፤ ዋላ ሓደ ኣይተተክአን።</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{0} ካብ {1} ይደምሰስ ድዩ? ናብ መጕሓፊ (Recycle Bin) ኣይኣቱን።</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>ብዚ ስም ፋይል ድሮ ኣሎ</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} {0} ዝስሙ ፋይል ድሮ ኣለዎ።</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>ሕለፍ</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>ተክእ</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>ክልቲኡ ሓዝ</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>ቅዳሕ ኣውርድ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>ከም ርሑቕ ዓቅብ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>ከም ርሑቕ ዓቅብ…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>መጀመርታ ኣብ ናይ ፎልደር ምናሌ ናይ ጎናዊ መስመር ርሑቕ ፎልደር ወስኹ።</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>ርሑቕ ፎልደር</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>ስም ፋይል</value>
+  </data>
 </root>

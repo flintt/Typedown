@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>Aischuireadh {0} ó shábháil nár críochnaíodh.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>Níor uaslódáladh {0} comhad a sábháladh ar an ríomhaire seo nuair a dúnadh an aip an uair dheireanach; á n-uaslódáil anois.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Tá an comhad seo {0} MB. Íoslódáil agus oscail é?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Á íoslódáil ó {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Níorbh fhéidir {0} a oscailt ó {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Sábháilte i {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Ar {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Á uaslódáil chuig {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Athraithe ar {0}: tusa a chinneann · Réitigh…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Sábháilte ar an ríomhaire seo, gan uaslódáil: {0} · Triail arís</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Sábháilte ar an ríomhaire seo, ag fanacht le huaslódáil ({0}; triail arís ag {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Sábháilte ar an ríomhaire seo, ag fanacht le huaslódáil</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>Níl an comhad seo ag {0} a thuilleadh (athainmnithe, bogtha nó scriosta?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>Tá {0} lán</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>tá an comhad rómhór do {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>tá an comhad faoi ghlas ag ríomhchlár eile ar {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>d'fhreagair {0} gur shábháil sé an comhad, ach ní léann sé ar ais mar an gcéanna</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Athraíodh an comhad ar {0}</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Coinníodh an téacs san eagarthóir thar an leagan ar an bhfreastalaí.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Lódáladh an leagan ar an bhfreastalaí thar d'athruithe; tugann Ctrl+Z ar ais iad.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Lódáladh leagan níos nuaí ón bhfreastalaí; tugann Ctrl+Z an ceann roimhe ar ais.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Tá ceann darb ainm {0} ar {1} cheana; níor athchuireadh aon rud.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Scrios {0} ó {1}? Ní théann sé chuig an mBosca Athchúrsála.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Tá comhad leis an ainm seo ann</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>Tá comhad darb ainm {0} ag {1} cheana.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Scipeáil</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Cuir in ionad</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Coinnigh an dá cheann</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Íoslódáil cóip</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Sábháil mar chianda</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Sábháil mar Chianda…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Cuir fillteán cianda leis i roghchlár fillteáin an bharra taoibh ar dtús.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Fillteán cianda</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Ainm comhaid</value>
+  </data>
 </root>

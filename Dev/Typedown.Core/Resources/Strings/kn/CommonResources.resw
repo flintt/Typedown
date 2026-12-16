@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>ಆಯ್ಕೆಮಾಡಿದ ಕೋಶಗಳನ್ನು ಇದರಂತೆ ನಕಲಿಸಿ</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>ರಿಮೋಟ್ ಫೋಲ್ಡರ್ ಸೇರಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0} ನ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ ಅಥವಾ ಬದಲಾಗಿದೆ · ಸಂಪರ್ಕ ಸಂಪಾದಿಸಿ…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} ಕಾರ್ಯನಿರತವಾಗಿದೆ; {1} ಸೆ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತದೆ</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>ಇಲ್ಲಿರುವ ಇನ್ನೊಂದು ಹೆಸರು ದೊಡ್ಡಕ್ಷರ/ಸಣ್ಣಕ್ಷರದಲ್ಲಿ ಮಾತ್ರ ಭಿನ್ನವಾಗಿದೆ</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>ಈ ಫೋಲ್ಡರ್‌ನ ಸಂಪರ್ಕವನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>ಪಕ್ಕದ ಪಟ್ಟಿಯಲ್ಲಿರುವ ಅದರ ರಿಮೋಟ್ ಫೋಲ್ಡರ್‌ಗಳನ್ನೂ ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>ರಿಮೋಟ್ ವಿಳಾಸ ನಕಲಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>ಸೇರಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>ಬಕೆಟ್</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0} ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>ಸಂಪರ್ಕ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>ಪಕ್ಕದ ಪಟ್ಟಿಯಲ್ಲಿನ ಹೆಸರು</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>{0} ನ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಇಲ್ಲಿ ಓದಲಾಗುವುದಿಲ್ಲ: ಸೆಟ್ಟಿಂಗ್‌ಗಳು &gt; ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಸಂಪರ್ಕವನ್ನು ಸಂಪಾದಿಸಿ ಮತ್ತು ಅದನ್ನು ಮತ್ತೆ ನಮೂದಿಸಿ.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>ಹೊಸ ಸಂಪರ್ಕ</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>ಇನ್ನೂ ಯಾವುದೇ ಸಂಗ್ರಹಣೆ ಸಂಪರ್ಕ ಉಳಿಸಿಲ್ಲ.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>ಇಲ್ಲಿ ಫೋಲ್ಡರ್‌ಗಳಿಲ್ಲ. ಸೇರಿಸಿ ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ಓದಲು ಬಿಡುತ್ತದೆ, ಆದರೆ ಬರೆಯಲು ಬಿಡುವುದಿಲ್ಲ. ಹಾಗಿದ್ದರೂ ಓದಲು-ಮಾತ್ರವಾಗಿ ಸೇರಿಸುವುದೇ?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>ಪರೀಕ್ಷಾ ಫೈಲ್ ಉಳಿಸಲಾಗಿದೆ ಎಂದು {0} ಹೇಳಿತು, ಆದರೆ ಮತ್ತೆ ಓದಿದಾಗ ಒಂದೇ ಆಗಿಲ್ಲ. ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ಓದಲು-ಮಾತ್ರವಾಗಿ ಬಳಸಲು ಮತ್ತೆ ಸೇರಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>ನಿಲ್ಲಿಸು</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>ನಿಲ್ಲಿಸಲಾಗಿದೆ.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>ರಿಮೋಟ್ ಫೋಲ್ಡರ್ ಸೇರಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>ಈ ಫೋಲ್ಡರ್ {0} ನಲ್ಲಿ ಇಲ್ಲ · ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ಪಟ್ಟಿ ಮಾಡಲು ಆಗಲಿಲ್ಲ · ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>ಲೋಡ್ ಆಗುತ್ತಿದೆ…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0} ನ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಮತ್ತೆ ನಮೂದಿಸಬೇಕು · ನಮೂದಿಸಿ…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ಪಟ್ಟಿ ಮಾಡಲು ಅನುಮತಿ ಇಲ್ಲ · ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0} ತಲುಪಲಾಗುತ್ತಿಲ್ಲ; {1} ರ ಪಟ್ಟಿ ತೋರಿಸಲಾಗುತ್ತಿದೆ · ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0} ತಲುಪಲಾಗುತ್ತಿಲ್ಲ · ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>ಪಕ್ಕದ ಪಟ್ಟಿಯಲ್ಲಿ ತೆರೆಯಿರಿ</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>ರಿಫ್ರೆಶ್ ಮಾಡಿ</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0} ಅನ್ನು ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕುವುದೇ? ಸರ್ವರ್‌ನಲ್ಲಿರುವ ಫೈಲ್‌ಗಳನ್ನು ಮುಟ್ಟುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕಿ</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>ಇನ್ನೂ {0} ತೋರಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>ಇನ್ನೂ {0} ತೋರಿಸಿ (ಒಟ್ಟು {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>ನಿಲ್ಲಿಸು</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>ಸಂಪೂರ್ಣ ರಿಮೋಟ್ ಫೋಲ್ಡರ್‌ನ ವಿಷಯದಲ್ಲಿ ಹುಡುಕಿ…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{1} ರಲ್ಲಿ {0} ಫೋಲ್ಡರ್‌ಗಳನ್ನು ನೋಡಲಾಗಿದೆ</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{1} ಫೋಲ್ಡರ್‌ಗಳಲ್ಲಿ {0} ಹೆಸರುಗಳು ಸಿಕ್ಕಿವೆ</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>ಮೊದಲ {0} ಫೋಲ್ಡರ್‌ಗಳು ಅಥವಾ {1} ಐಟಂಗಳನ್ನು ಮಾತ್ರ ನೋಡಲಾಗಿದೆ</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} ಕಾಯಲು ಕೇಳಿತು: ನಿಲ್ಲಿಸಲಾಗಿದೆ</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>ವಿಷಯ: ಡೌನ್‌ಲೋಡ್ ಆದ {0} ಫೈಲ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಹುಡುಕಲಾಗಿದೆ</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>ವಿಷಯ: {1} ರಲ್ಲಿ {0} ಫೈಲ್‌ಗಳು ಡೌನ್‌ಲೋಡ್ ಆಗಿವೆ, {2} ಸಿಕ್ಕಿವೆ</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>ಸುಮಾರು {0} ಫೈಲ್‌ಗಳು ({1} MB), {3} ಗೆ ಸುಮಾರು {2} ವಿನಂತಿಗಳು.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>ಉಚಿತ Jianguoyun ಖಾತೆ 30 ನಿಮಿಷಗಳಲ್ಲಿ ಸುಮಾರು 600 ವಿನಂತಿಗಳನ್ನು ಅನುಮತಿಸುತ್ತದೆ.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>ಹುಡುಕಿ</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{1} ರಲ್ಲಿ {0} ಡೌನ್‌ಲೋಡ್ ಆಗಿವೆ · {2} ಸಿಕ್ಕಿವೆ</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>ನಿಲ್ಲಿಸಲಾಗಿದೆ; ಸಿಕ್ಕಿದ್ದು ಉಳಿಯುತ್ತದೆ.</value>
+  </data>
 </root>

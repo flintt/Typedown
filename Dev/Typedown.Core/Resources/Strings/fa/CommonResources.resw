@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>کپی خانه‌های انتخاب‌شده به‌صورت</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>افزودن پوشهٔ راه دور</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>گذرواژهٔ {0} نادرست است یا تغییر کرده است · ویرایش اتصال…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} مشغول است؛ تلاش دوباره تا {1} ثانیهٔ دیگر</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>نام دیگری در اینجا فقط در بزرگی و کوچکی حروف تفاوت دارد</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>اتصال این پوشه حذف شده است</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>پوشه‌های راه دور آن در نوار کناری نیز از فهرست حذف می‌شوند: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>کپی نشانی راه دور</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>افزودن</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>باکت</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>در حال بررسی {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>اتصال</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>نام در نوار کناری</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>گذرواژهٔ {0} در اینجا خوانده نمی‌شود: اتصال را در تنظیمات &gt; فضای ذخیره‌سازی ابری ویرایش کنید و آن را دوباره وارد کنید.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>اتصال جدید</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>هنوز هیچ اتصال ذخیره‌سازی ذخیره نشده است.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>اینجا پوشه‌ای نیست. «افزودن» همین پوشه را برمی‌دارد.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} اجازهٔ خواندن این پوشه را می‌دهد اما اجازهٔ نوشتن نمی‌دهد. با این حال، فقط‌خواندنی اضافه شود؟</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} اعلام کرد که یک فایل آزمایشی ذخیره شد، اما هنگام خواندن دوباره یکسان نبود. برای استفادهٔ فقط‌خواندنی از این پوشه، دوباره «افزودن» را بزنید.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>توقف</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>متوقف شد.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>افزودن پوشهٔ راه دور</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>این پوشه در {0} نیست · تلاش دوباره</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>فهرست این پوشه دریافت نشد · تلاش دوباره</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>در حال بارگیری…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>گذرواژهٔ {0} باید دوباره وارد شود · وارد کردن…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>اجازهٔ فهرست کردن این پوشه وجود ندارد · تلاش دوباره</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>دسترسی به {0} ممکن نیست؛ فهرست مربوط به {1} نمایش داده می‌شود · تلاش دوباره</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>دسترسی به {0} ممکن نیست · تلاش دوباره</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>باز کردن در نوار کناری</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>تازه‌سازی</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0} از فهرست حذف شود؟ فایل‌های روی سرور دست نمی‌خورند.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>حذف از فهرست</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>نمایش {0} مورد دیگر</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>نمایش {0} مورد دیگر (در مجموع {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>توقف</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>جستجو در محتوای کل پوشهٔ راه دور…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{0} از {1} پوشه بررسی شد</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{0} نام در {1} پوشه پیدا شد</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>فقط {0} پوشه یا {1} مورد اول بررسی شد</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} درخواست انتظار کرد: متوقف شد</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>محتوا: فقط در {0} فایل بارگیری‌شده جستجو شد</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>محتوا: {0} از {1} فایل بارگیری شد، {2} مورد پیدا شد</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>حدود {0} فایل ({1} MB)، حدود {2} درخواست به {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>حساب رایگان Jianguoyun حدود 600 درخواست در 30 دقیقه را مجاز می‌داند.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>جستجو</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{0} از {1} بارگیری شد · {2} مورد پیدا شد</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>متوقف شد؛ نتایج پیداشده می‌مانند.</value>
+  </data>
 </root>

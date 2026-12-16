@@ -11,7 +11,8 @@ This guide covers version 1.4. Menu and setting names are given as they appear i
 - [5. Picture upload](#5-picture-upload)
 - [6. Themes](#6-themes)
 - [7. Export, print and share](#7-export-print-and-share)
-- [8. FAQ](#8-faq)
+- [8. Remote folders (WebDAV / S3)](#8-remote-folders-webdav--s3)
+- [9. FAQ](#9-faq)
 
 ---
 
@@ -34,7 +35,7 @@ This guide covers version 1.4. Menu and setting names are given as they appear i
 
 **Default app**: the installer lets you choose whether to open `.md` files with this app by default; either way it is listed under "Open with" and in Windows' Default apps. Uninstalling removes it from there.
 
-The **Help** menu: **User guide** (this guide), **Shortcuts** (the shortcuts page of the settings), feedback (see section 8) and **About**.
+The **Help** menu: **User guide** (this guide), **Shortcuts** (the shortcuts page of the settings), feedback (see section 9) and **About**.
 
 **Home page**: a blank tab shows the home page: a new document, open a file or a folder, your favourites, and the files and folders you opened recently. Just start typing to write in the blank document. File → Home (Ctrl+Shift+H) or the ⌂ at the left of the tab bar brings it back without closing anything. It can be turned off under Settings → General → Startup.
 
@@ -470,7 +471,43 @@ Installing the phone app, how sending and receiving work, limits and troubleshoo
 
 ---
 
-## 8. FAQ
+## 8. Remote folders (WebDAV / S3)
+
+Browse, open and save the Markdown files on a NAS, Jianguoyun, Nextcloud or S3-compatible storage (R2, OSS, COS, MinIO and others) right in the side bar.
+
+### 8.1 Adding a remote folder
+
+1. Save a connection in **Settings → Cloud storage** first (or choose **New connection…** in the next step).
+2. Click the arrow beside the folder name at the top of the side bar and choose **Add remote folder…**.
+3. Choose the connection (and for S3 the bucket), click your way into the folder you want, check the name the side bar will show, and choose **Add**. Adding it checks whether the server can stop two devices from overwriting each other's changes.
+
+From then on it is in that menu with the recent folders: one click puts the side bar on it; right-click it to **Remove from list** (the files on the server are not touched). **Settings → Cloud storage** also lists the remote folders under each connection.
+
+### 8.2 Browsing
+
+- A folder is listed when you open it, one level at a time; "Loading…" shows only when that takes more than a second, and closing the folder stops it.
+- Nothing refreshes on a timer: the refresh button at the top of the side bar, or F5, lists the open levels again; when the window comes back to the front, levels not listed for over 2 minutes are listed again.
+- A level of more than 1,000 items shows 1,000 first; **Show … more** at the end shows the rest.
+- When the server cannot be reached, the last list stays and says when it was made; click that line to try again. After a restart without a network you still see the last list and can open the files you downloaded.
+
+### 8.3 Opening and saving
+
+- Click or double-click to open, as with local files. The file is downloaded into a working copy on this PC; pictures the document names by a relative path come with it.
+- A save always goes to this PC first and is uploaded in the background: **Ctrl+S** uploads at once; with auto-save on, the upload follows 3 seconds after you stop typing, and at most every 30 seconds for the same document. You keep editing while it uploads; nothing waits for the network.
+- ☁ on a tab marks a remote document, ↑ an upload waiting or going, ! something that needs you. The status bar says "Saved to X · time", "Saved on this PC, waiting to upload (why)" and so on; click it to try again.
+- When the server cannot be reached the text stays on this PC and is uploaded later by itself; quitting waits at most 5 seconds more, and whatever is left goes up at the next start.
+- When someone else (or another device) changed the file on the server, you are asked: **Keep mine** or **Reload**; the version you did not keep goes to the Kept folder, and after Reload, Ctrl+Z brings your changes back. When you changed nothing, a newer version on the server is loaded by itself.
+- **File → Save as Remote…** saves the current document into a remote folder.
+
+### 8.4 Files and search
+
+- Right-click a remote folder for New file, New folder, Rename and Delete (deleted on the server, not to the Recycle Bin; the copy on this PC is kept in Kept first). A file also has **Download a copy…** and **Copy remote address** (no password in it).
+- Dragging a remote file onto another folder of the same location moves it; dragging files from Explorer onto a remote folder uploads copies, asking about a name that is there (Replace, Keep both or Skip).
+- The side bar's search works in remote folders too: file names are looked for in the folders not opened yet (at most 200 folders, and you can stop it); content is searched only in the files downloaded already, until you choose **Search the whole remote folder's content…**, which downloads the rest to search them and tells you first roughly how much that is when there are many.
+
+---
+
+## 9. FAQ
 
 **Pictures do not show**
 

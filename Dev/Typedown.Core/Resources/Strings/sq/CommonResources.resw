@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Kopjo qelizat e zgjedhura si</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Shto kartelë të largët</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Fjalëkalimi për {0} është i gabuar ose është ndryshuar · Redakto lidhjen…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} është i zënë; riprovohet pas {1} s</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Një emër tjetër këtu ndryshon vetëm nga shkronjat e mëdha/të vogla</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Lidhja e kësaj kartele është hequr</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Kartelat e largëta në shiritin anësor që e përdorin hiqen gjithashtu nga lista: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Kopjo adresën e largët</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Shto</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Kova (bucket)</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Po kontrollohet {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Lidhja</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Emri në shiritin anësor</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Fjalëkalimi i {0} nuk mund të lexohet këtu: redakto lidhjen te Cilësimet &gt; Ruajtje në re dhe fute përsëri.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Lidhje e re</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Ende nuk është ruajtur asnjë lidhje ruajtjeje.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Nuk ka kartela këtu. Shto merr këtë kartelë.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} lejon që kjo kartelë të lexohet, por jo të shkruhet. Të shtohet gjithsesi, vetëm për lexim?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} tha se një skedar prove u ruajt, por kur u lexua përsëri nuk ishte i njëjtë. Kliko sërish Shto për ta përdorur këtë kartelë vetëm për lexim.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Ndalo</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>U ndal.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Shto kartelë të largët</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Kjo kartelë nuk ndodhet në {0} · Riprovo</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Kjo kartelë nuk u listua dot · Riprovo</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Po ngarkohet…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Fjalëkalimi për {0} duhet futur përsëri · Fut…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>S'ka leje për të listuar këtë kartelë · Riprovo</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0} nuk mund të arrihet; po shfaqet lista nga {1} · Riprovo</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0} nuk mund të arrihet · Riprovo</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Hape në shiritin anësor</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Rifresko</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Të hiqet {0} nga lista? Skedarët në server nuk preken.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Hiq nga lista</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Shfaq edhe {0}</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Shfaq edhe {0} ({1} gjithsej)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Ndalo</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Kërko në gjithë përmbajtjen e kartelës së largët…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>U pa në {0} nga {1} kartela</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>U gjetën {0} emra në {1} kartela</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>u pa vetëm në {0} kartelat e para ose në {1} elementet e para</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} kërkoi të pritet: u ndal</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>përmbajtja: u kërkua vetëm në {0} skedarët e shkarkuar</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>përmbajtja: u shkarkuan {0} nga {1} skedarë, u gjetën {2}</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Rreth {0} skedarë ({1} MB), rreth {2} kërkesa te {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Një llogari falas Jianguoyun lejon rreth 600 kërkesa në 30 minuta.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Kërko</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>U shkarkuan {0} nga {1} · u gjetën {2}</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>U ndal; ç'u gjet mbetet.</value>
+  </data>
 </root>

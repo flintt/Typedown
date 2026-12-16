@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} è stato ripristinato da un salvataggio non completato.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} file salvati su questo PC non erano stati caricati alla chiusura dell'app; ora vengono caricati.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Questo file è di {0} MB. Scaricarlo e aprirlo?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Download da {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Impossibile aprire {0} da {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Salvato su {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Su {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Caricamento su {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Modificato su {0}: decidi tu · Risolvi…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Salvato su questo PC, non caricato: {0} · Riprova</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Salvato su questo PC, in attesa di caricamento ({0}; nuovo tentativo alle {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Salvato su questo PC, in attesa di caricamento</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} non ha più questo file (rinominato, spostato o eliminato?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} è pieno</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>il file è troppo grande per {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>il file è bloccato da un altro programma su {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} ha risposto di aver salvato il file, ma rileggendolo non è uguale</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Il file su {0} è stato modificato</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>È stato mantenuto il testo dell'editor al posto della versione sul server.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>È stata caricata la versione sul server al posto delle tue modifiche; Ctrl+Z le ripristina.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>È stata caricata una versione più recente dal server; Ctrl+Z ripristina quella precedente.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Su {1} esiste già un elemento chiamato {0}; non è stato sostituito nulla.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Eliminare {0} da {1}? Non va nel Cestino.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>C'è già un file con questo nome</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} contiene già un file chiamato {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Salta</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Sostituisci</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Mantieni entrambi</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Scarica una copia</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Salva in remoto</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Salva in remoto…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Aggiungi prima una cartella remota dal menu cartelle della barra laterale.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Cartella remota</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Nome file</value>
+  </data>
 </root>

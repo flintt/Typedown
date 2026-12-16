@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>ସମ୍ପୂର୍ଣ୍ଣ ହୋଇନଥିବା ଏକ ସଞ୍ଚୟରୁ {0} ପୁନଃସ୍ଥାପିତ ହେଲା।</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>ଗତଥର ଆପ୍ ବନ୍ଦ ହେବା ବେଳେ ଏହି PC ରେ ସଞ୍ଚିତ {0} ଟି ଫାଇଲ୍ ଅପଲୋଡ୍ ହୋଇନଥିଲା; ବର୍ତ୍ତମାନ ଅପଲୋଡ୍ କରାଯାଉଛି।</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>ଏହି ଫାଇଲ୍ {0} MB। ଡାଉନଲୋଡ୍ କରି ଖୋଲିବେ?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>{0} ରୁ ଡାଉନଲୋଡ୍ ହେଉଛି…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{1} ରୁ {0} ଖୋଲାଯାଇପାରିଲା ନାହିଁ: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>{0} ରେ ସଞ୍ଚୟ ହେଲା · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>{0} ରେ</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>{0} କୁ ଅପଲୋଡ୍ ହେଉଛି…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0} ରେ ବଦଳିଛି: ଆପଣ ସ୍ଥିର କରନ୍ତୁ · ସମାଧାନ କରନ୍ତୁ…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>ଏହି PC ରେ ସଞ୍ଚିତ, ଅପଲୋଡ୍ ହୋଇନାହିଁ: {0} · ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>ଏହି PC ରେ ସଞ୍ଚିତ, ଅପଲୋଡ୍ ପାଇଁ ଅପେକ୍ଷାରେ ({0}; {1} ରେ ପୁଣି ଚେଷ୍ଟା)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>ଏହି PC ରେ ସଞ୍ଚିତ, ଅପଲୋଡ୍ ପାଇଁ ଅପେକ୍ଷାରେ</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} ରେ ଏହି ଫାଇଲ୍ ଆଉ ନାହିଁ (ନାମ ବଦଳିଛି, ଘୁଞ୍ଚିଛି କିମ୍ବା ବିଲୋପ ହୋଇଛି?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} ପୂର୍ଣ୍ଣ ହୋଇଯାଇଛି</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ଫାଇଲ୍ {0} ପାଇଁ ବହୁତ ବଡ଼</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>{0} ରେ ଫାଇଲ୍‌ଟି ଅନ୍ୟ ଏକ ପ୍ରୋଗ୍ରାମ୍ ଦ୍ୱାରା ଲକ୍ ହୋଇଛି</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} ଉତ୍ତର ଦେଲା ଯେ ଫାଇଲ୍ ସଞ୍ଚୟ ହୋଇଛି, କିନ୍ତୁ ପୁଣି ପଢ଼ିଲେ ସମାନ ମିଳୁନାହିଁ</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0} ରେ ଥିବା ଫାଇଲ୍ ବଦଳିଛି</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>ସର୍ଭର୍‌ର ସଂସ୍କରଣ ବଦଳରେ ଏଡିଟର୍‌ର ଲେଖା ରଖାଗଲା।</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ବଦଳରେ ସର୍ଭର୍‌ର ସଂସ୍କରଣ ଲୋଡ୍ ହେଲା; Ctrl+Z ସେଗୁଡ଼ିକୁ ଫେରାଇ ଆଣେ।</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>ସର୍ଭର୍‌ରୁ ଏକ ନୂଆ ସଂସ୍କରଣ ଲୋଡ୍ ହେଲା; Ctrl+Z ପୂର୍ବଟିକୁ ଫେରାଇ ଆଣେ।</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1} ରେ {0} ନାମରେ ଗୋଟିଏ ପୂର୍ବରୁ ଅଛି; କିଛି ବଦଳାଯାଇନାହିଁ।</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{1} ରୁ {0} ବିଲୋପ କରିବେ? ଏହା ରିସାଇକଲ୍ ବିନ୍‌କୁ ଯିବ ନାହିଁ।</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>ଏହି ନାମରେ ଏକ ଫାଇଲ୍ ପୂର୍ବରୁ ଅଛି</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} ରେ {0} ନାମର ଫାଇଲ୍ ପୂର୍ବରୁ ଅଛି।</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>ଛାଡ଼ି ଦିଅନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>ବଦଳାନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>ଉଭୟ ରଖନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>ଏକ କପି ଡାଉନଲୋଡ୍ କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>ରିମୋଟ୍ ଭାବରେ ସଞ୍ଚୟ କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>ରିମୋଟ୍ ଭାବରେ ସଞ୍ଚୟ କରନ୍ତୁ…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>ପ୍ରଥମେ ସାଇଡ୍ ବାର୍‌ର ଫୋଲ୍ଡର୍ ମେନୁରେ ଏକ ରିମୋଟ୍ ଫୋଲ୍ଡର୍ ଯୋଡ଼ନ୍ତୁ।</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>ରିମୋଟ୍ ଫୋଲ୍ଡର୍</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>ଫାଇଲ୍ ନାମ</value>
+  </data>
 </root>

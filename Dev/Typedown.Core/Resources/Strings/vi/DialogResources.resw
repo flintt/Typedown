@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>Đã khôi phục {0} từ một lần lưu chưa hoàn tất.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} tệp đã lưu trên máy tính này chưa được tải lên khi ứng dụng đóng lần trước; đang tải lên ngay bây giờ.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Tệp này có dung lượng {0} MB. Tải xuống và mở?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Đang tải xuống từ {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Không thể mở {0} từ {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Đã lưu vào {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Trên {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Đang tải lên {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Đã thay đổi trên {0}: bạn quyết định · Xử lý…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Đã lưu trên máy tính này, chưa tải lên: {0} · Thử lại</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Đã lưu trên máy tính này, đang chờ tải lên ({0}; thử lại lúc {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Đã lưu trên máy tính này, đang chờ tải lên</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} không còn tệp này (đã đổi tên, di chuyển hoặc xóa?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} đã đầy</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>tệp quá lớn đối với {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>tệp đang bị một chương trình khác khóa trên {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} báo đã lưu tệp, nhưng đọc lại thì không giống</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Tệp trên {0} đã bị thay đổi</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Đã giữ văn bản trong trình soạn thảo, ghi đè phiên bản trên máy chủ.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Đã tải phiên bản trên máy chủ, ghi đè thay đổi của bạn; nhấn Ctrl+Z để khôi phục.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Đã tải phiên bản mới hơn từ máy chủ; nhấn Ctrl+Z để quay lại phiên bản trước.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Đã có một mục tên {0} trên {1}; không có gì bị thay thế.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Xóa {0} khỏi {1}? Mục này sẽ không vào Thùng rác.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Đã có tệp trùng tên</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} đã có tệp tên {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Bỏ qua</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Thay thế</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Giữ cả hai</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Tải xuống bản sao</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Lưu vào thư mục từ xa</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Lưu vào thư mục từ xa…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Hãy thêm thư mục từ xa trong menu thư mục của thanh bên trước.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Thư mục từ xa</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Tên tệp</value>
+  </data>
 </root>

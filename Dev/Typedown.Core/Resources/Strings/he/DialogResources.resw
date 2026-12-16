@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} שוחזר משמירה שלא הסתיימה.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} קבצים שנשמרו במחשב זה לא הועלו כשהאפליקציה נסגרה בפעם הקודמת; הם מועלים עכשיו.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>גודל הקובץ {0} MB. להוריד ולפתוח אותו?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>מוריד מ-{0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>לא ניתן לפתוח את {0} מ-{1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>נשמר ב-{0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>ב-{0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>מעלה אל {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>השתנה ב-{0}: ההחלטה שלכם · פתרון…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>נשמר במחשב זה, לא הועלה: {0} · נסה שוב</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>נשמר במחשב זה, ממתין להעלאה ({0}; ניסיון חוזר ב-{1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>נשמר במחשב זה, ממתין להעלאה</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>הקובץ כבר לא נמצא ב-{0} (שונה שמו, הועבר או נמחק?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} מלא</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>הקובץ גדול מדי עבור {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>הקובץ נעול על ידי תוכנה אחרת ב-{0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} השיב שהקובץ נשמר, אך הוא לא נקרא בחזרה זהה</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>הקובץ ב-{0} השתנה</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>הטקסט שבעורך נשמר במקום הגרסה שבשרת.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>הגרסה שבשרת נטענה במקום השינויים שלכם; Ctrl+Z מחזיר אותם.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>נטענה גרסה חדשה יותר מהשרת; Ctrl+Z מחזיר את הקודמת.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>כבר קיים פריט בשם {0} ב-{1}; שום דבר לא הוחלף.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>למחוק את {0} מ-{1}? הוא לא יעבור לסל המיחזור.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>קובץ בשם זה כבר קיים</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>ב-{1} כבר יש קובץ בשם {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>דלג</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>החלף</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>שמור את שניהם</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>הורדת עותק</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>שמירה כמרוחק</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>שמירה כמרוחק…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>הוסיפו קודם תיקייה מרוחקת מתפריט התיקיות בסרגל הצד.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>תיקייה מרוחקת</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>שם קובץ</value>
+  </data>
 </root>

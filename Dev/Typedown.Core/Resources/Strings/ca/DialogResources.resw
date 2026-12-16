@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>S'ha restaurat {0} a partir d'un desament que no va acabar.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} fitxers desats en aquest ordinador no es van pujar quan es va tancar l'aplicació; ara es pugen.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Aquest fitxer fa {0} MB. Voleu baixar-lo i obrir-lo?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>S'està baixant de {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>No s'ha pogut obrir {0} des de {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Desat a {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>A {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>S'està pujant a {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Ha canviat a {0}: decidiu vós · Resol…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Desat en aquest ordinador, no s'ha pujat: {0} · Torna-ho a provar</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Desat en aquest ordinador, pendent de pujar ({0}; es tornarà a provar a les {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Desat en aquest ordinador, pendent de pujar</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} ja no té aquest fitxer (s'ha canviat de nom, s'ha mogut o s'ha suprimit?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} és ple</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>el fitxer és massa gran per a {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>el fitxer està bloquejat per un altre programa a {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} ha respost que ha desat el fitxer, però no es llegeix igual</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>El fitxer de {0} ha canviat</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>S'ha conservat el text de l'editor en lloc de la versió del servidor.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>S'ha carregat la versió del servidor en lloc dels vostres canvis; Ctrl+Z els recupera.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>S'ha carregat una versió més nova del servidor; Ctrl+Z recupera l'anterior.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Ja n'hi ha un que es diu {0} a {1}; no s'ha substituït res.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Voleu suprimir {0} de {1}? No va a la Paperera de reciclatge.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Ja hi ha un fitxer amb aquest nom</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} ja té un fitxer que es diu {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Omet</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Substitueix</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Conserva'ls tots dos</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Baixa una còpia</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Desa com a remot</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Desa com a remot…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Primer afegiu una carpeta remota des del menú de carpetes de la barra lateral.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Carpeta remota</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Nom del fitxer</value>
+  </data>
 </root>

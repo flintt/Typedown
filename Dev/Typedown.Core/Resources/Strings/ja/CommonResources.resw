@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>選択したセルを形式を選んでコピー</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>リモート フォルダーを追加</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0} のパスワードが間違っているか変更されました · 接続を編集…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} はビジー状態です。{1} 秒後に再試行します</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>ここに大文字と小文字だけが異なる別の名前があります</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>このフォルダーの接続は削除されました</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>サイドバーにあるその接続のリモート フォルダーも一覧から削除されます: {0}。</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>リモート アドレスをコピー</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>バケット</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0} を確認しています…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>サイドバーでの名前</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>{0} のパスワードをここで読み取れません。[設定] &gt; [クラウド ストレージ] で接続を編集し、もう一度入力してください。</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>新しい接続</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>保存されたストレージ接続はまだありません。</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>ここにはフォルダーがありません。[追加] でこのフォルダーを使います。</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} ではこのフォルダーの読み取りはできますが、書き込みはできません。読み取り専用で追加しますか?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} はテスト ファイルを保存したと応答しましたが、読み戻した内容が一致しません。もう一度 [追加] を押すと、このフォルダーを読み取り専用で使います。</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>停止しました。</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>リモート フォルダーを追加</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>このフォルダーは {0} にありません · 再試行</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>このフォルダーの一覧を取得できませんでした · 再試行</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>読み込んでいます…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0} のパスワードをもう一度入力する必要があります · 入力…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>このフォルダーの一覧を取得する権限がありません · 再試行</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0} に接続できません。{1} の一覧を表示しています · 再試行</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0} に接続できません · 再試行</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>サイドバーで開く</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>最新の情報に更新</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0} を一覧から削除しますか? サーバー上のファイルには影響しません。</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>一覧から削除</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>さらに {0} 件表示</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>さらに {0} 件表示 (全 {1} 件)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>リモート フォルダー全体の内容を検索…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{1} 個中 {0} 個のフォルダーを確認しました</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{1} 個のフォルダーで {0} 件の名前が見つかりました</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>最初の {0} 個のフォルダーまたは {1} 項目だけを確認しました</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} から待つよう求められました: 停止しました</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>内容: ダウンロード済みの {0} 個のファイルだけを検索しました</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>内容: {1} 個中 {0} 個のファイルをダウンロード、{2} 件見つかりました</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>約 {0} 個のファイル ({1} MB)、{3} へのリクエストは約 {2} 回です。</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Jianguoyun の無料アカウントでは 30 分あたり約 600 回のリクエストができます。</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{1} 個中 {0} 個をダウンロード · {2} 件見つかりました</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>停止しました。見つかった結果はそのまま残ります。</value>
+  </data>
 </root>

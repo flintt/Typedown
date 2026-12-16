@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>પૂર્ણ ન થયેલા સેવમાંથી {0} પુનઃસ્થાપિત કરવામાં આવ્યું.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>ઍપ છેલ્લે બંધ થઈ ત્યારે આ PC પર સાચવેલી {0} ફાઇલ અપલોડ થઈ ન હતી; હવે અપલોડ થઈ રહી છે.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>આ ફાઇલ {0} MB ની છે. ડાઉનલોડ કરીને ખોલવી છે?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>{0} પરથી ડાઉનલોડ થઈ રહ્યું છે…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} ને {1} પરથી ખોલી શકાઈ નથી: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>{0} પર સાચવ્યું · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>{0} પર</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>{0} પર અપલોડ થઈ રહ્યું છે…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0} પર બદલાયું: તમે નક્કી કરો · ઉકેલો…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>આ PC પર સાચવ્યું, અપલોડ થયું નથી: {0} · ફરી પ્રયાસ કરો</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>આ PC પર સાચવ્યું, અપલોડની રાહ જોઈ રહ્યું છે ({0}; {1} વાગ્યે ફરી પ્રયાસ)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>આ PC પર સાચવ્યું, અપલોડની રાહ જોઈ રહ્યું છે</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} પર હવે આ ફાઇલ નથી (નામ બદલાયું, ખસેડાઈ કે કાઢી નંખાઈ?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} ભરાઈ ગયું છે</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ફાઇલ {0} માટે ખૂબ મોટી છે</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>{0} પર બીજા પ્રોગ્રામે ફાઇલ લૉક કરી છે</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} એ જવાબ આપ્યો કે ફાઇલ સાચવાઈ ગઈ, પણ પાછી વાંચતાં તે સરખી નથી</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0} પરની ફાઇલ બદલાઈ ગઈ છે</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>સર્વર પરના સંસ્કરણને બદલે એડિટરમાંનું લખાણ રાખ્યું.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>તમારા ફેરફારોને બદલે સર્વર પરનું સંસ્કરણ લોડ કર્યું; Ctrl+Z તેમને પાછા લાવે છે.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>સર્વર પરથી નવું સંસ્કરણ લોડ કર્યું; Ctrl+Z પહેલાંનું પાછું લાવે છે.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1} પર {0} નામની આઇટમ પહેલેથી છે; કંઈ બદલાયું નથી.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{1} પરથી {0} કાઢી નાંખવું છે? તે રિસાયકલ બિનમાં જતું નથી.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>આ નામની ફાઇલ પહેલેથી છે</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} માં {0} નામની ફાઇલ પહેલેથી છે.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>છોડો</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>બદલો</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>બંને રાખો</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>નકલ ડાઉનલોડ કરો</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>રિમોટ તરીકે સાચવો</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>રિમોટ તરીકે સાચવો…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>પહેલાં બાજુ પટ્ટીના ફોલ્ડર મેનૂમાં રિમોટ ફોલ્ડર ઉમેરો.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>રિમોટ ફોલ્ડર</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>ફાઇલનું નામ</value>
+  </data>
 </root>

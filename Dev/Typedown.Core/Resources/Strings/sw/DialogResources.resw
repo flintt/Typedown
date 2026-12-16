@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} imerejeshwa kutoka kwa uhifadhi ambao haukukamilika.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>Faili {0} zilizohifadhiwa kwenye Kompyuta hii hazikupakiwa programu ilipofungwa mara ya mwisho; zinapakiwa sasa.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Faili hii ina MB {0}. Ipakue na uifungue?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Inapakua kutoka {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} haikuweza kufunguliwa kutoka {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Imehifadhiwa kwenye {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Kwenye {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Inapakia kwenye {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Imebadilishwa kwenye {0}: wewe uamue · Tatua…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Imehifadhiwa kwenye Kompyuta hii, haijapakiwa: {0} · Jaribu tena</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Imehifadhiwa kwenye Kompyuta hii, inasubiri kupakiwa ({0}; itajaribu tena saa {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Imehifadhiwa kwenye Kompyuta hii, inasubiri kupakiwa</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} haina faili hii tena (imebadilishwa jina, imehamishwa au imefutwa?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} imejaa</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>faili ni kubwa mno kwa {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>faili imefungwa na programu nyingine kwenye {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} ilijibu kuwa imehifadhi faili, lakini ikisomwa tena haiko sawa</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Faili kwenye {0} imebadilishwa</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Maandishi yaliyo kwenye kihariri yamebaki badala ya toleo lililo kwenye seva.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Toleo lililo kwenye seva limepakiwa badala ya mabadiliko yako; Ctrl+Z inayarudisha.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Toleo jipya zaidi kutoka kwenye seva limepakiwa; Ctrl+Z inarudisha lile la awali.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Tayari kuna kipengee kinachoitwa {0} kwenye {1}; hakuna kilichobadilishwa.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Futa {0} kutoka {1}? Haitaenda kwenye Pipa la Kuchakata Tena.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Faili yenye jina hili ipo tayari</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} tayari ina faili inayoitwa {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Ruka</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Badilisha</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Weka zote mbili</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Pakua nakala</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Hifadhi kama ya mbali</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Hifadhi kama ya Mbali…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Kwanza ongeza folda ya mbali kwenye menyu ya folda ya upau wa kando.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Folda ya mbali</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Jina la faili</value>
+  </data>
 </root>

@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Afrita valda reiti sem</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Bæta við fjarmöppu</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Lykilorðið fyrir {0} er rangt eða því var breytt · Breyta tengingu…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} er upptekið; reynt aftur eftir {1} s</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Annað heiti hér er aðeins frábrugðið í há- og lágstöfum</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Tenging þessarar möppu var fjarlægð</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Fjarmöppur hennar í hliðarstikunni eru líka fjarlægðar af listanum: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Afrita fjarvistfang</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Bæta við</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Fata (bucket)</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Athuga {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Tenging</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Heiti í hliðarstiku</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Ekki er hægt að lesa lykilorð {0} hér: breyttu tengingunni í Stillingar &gt; Skýjageymsla og sláðu það inn aftur.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Ný tenging</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Engin geymslutenging hefur verið vistuð enn.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Engar möppur hér. Bæta við velur þessa möppu.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} leyfir lestur á þessari möppu en ekki ritun. Bæta henni samt við, til lesturs eingöngu?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} sagði að prófunarskrá hefði verið vistuð, en hún las ekki eins til baka. Veldu Bæta við aftur til að nota þessa möppu til lesturs eingöngu.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Stöðva</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Stöðvað.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Bæta við fjarmöppu</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Þessi mappa er ekki á {0} · Reyna aftur</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Ekki tókst að birta innihald möppunnar · Reyna aftur</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Hleður…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Slá þarf lykilorðið fyrir {0} inn aftur · Slá inn…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Engin heimild til að birta innihald möppunnar · Reyna aftur</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>Næ ekki sambandi við {0}; listinn frá {1} er sýndur · Reyna aftur</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>Næ ekki sambandi við {0} · Reyna aftur</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Opna í hliðarstiku</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Endurnýja</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Fjarlægja {0} af listanum? Skrárnar á þjóninum eru ósnertar.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Fjarlægja af lista</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Sýna {0} í viðbót</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Sýna {0} í viðbót ({1} alls)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Stöðva</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Leita í öllu innihaldi fjarmöppunnar…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Leitað í {0} af {1} möppum</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{0} heiti fundust í {1} möppum</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>aðeins var leitað í fyrstu {0} möppunum eða {1} atriðum</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} bað um bið: stöðvað</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>innihald: aðeins var leitað í þeim {0} skrám sem voru sóttar</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>innihald: {0} af {1} skrám sóttar, {2} fundust</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Um {0} skrár ({1} MB), um {2} beiðnir til {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Ókeypis Jianguoyun-aðgangur leyfir um 600 beiðnir á 30 mínútum.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Leita</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Sótt {0} af {1} · {2} fundust</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Stöðvað; það sem fannst helst.</value>
+  </data>
 </root>

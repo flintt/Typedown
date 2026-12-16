@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>Файл {0} відновлено з незавершеного збереження.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>Файли, збережені на цьому комп’ютері ({0}), не було вивантажено під час останнього закриття застосунку; вивантажуємо їх зараз.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Розмір файлу — {0} МБ. Завантажити й відкрити його?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Завантаження з {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Не вдалося відкрити {0} з {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Збережено на {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>На {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Вивантаження на {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Змінено на {0}: вирішувати вам · Розв’язати…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Збережено на цьому комп’ютері, не вивантажено: {0} · Повторити</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Збережено на цьому комп’ютері, чекає на вивантаження ({0}; повтор о {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Збережено на цьому комп’ютері, чекає на вивантаження</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>На {0} більше немає цього файлу (перейменовано, переміщено чи видалено?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0}: немає вільного місця</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>файл завеликий для {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>файл заблоковано іншою програмою на {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} відповів, що зберіг файл, але прочитаний він не збігається</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Файл на {0} змінено</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Текст із редактора збережено замість версії на сервері.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Замість ваших змін завантажено версію з сервера; Ctrl+Z поверне їх.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Завантажено новішу версію з сервера; Ctrl+Z поверне попередню.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>На {1} уже є елемент з назвою {0}; нічого не замінено.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Видалити {0} з {1}? Він не потрапить до кошика.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Файл із такою назвою вже є</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>У {1} уже є файл з назвою {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Пропустити</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Замінити</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Залишити обидва</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Завантажити копію</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Зберегти як віддалений</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Зберегти як віддалений…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Спершу додайте віддалену теку в меню тек на бічній панелі.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Віддалена тека</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Ім’я файлу</value>
+  </data>
 </root>

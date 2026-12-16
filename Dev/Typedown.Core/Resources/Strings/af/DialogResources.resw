@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} is herstel uit 'n stoorproses wat nie voltooi is nie.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} lêer(s) wat op hierdie rekenaar gestoor is, is nie opgelaai toe die toep laas gesluit het nie; hulle word nou opgelaai.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Hierdie lêer is {0} MB. Laai dit af en maak dit oop?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Laai tans af van {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} kon nie van {1} oopgemaak word nie: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Gestoor na {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Op {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Laai tans op na {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Verander op {0}: jy besluit · Los op…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Op hierdie rekenaar gestoor, nie opgelaai nie: {0} · Probeer weer</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Op hierdie rekenaar gestoor, wag om op te laai ({0}; probeer weer om {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Op hierdie rekenaar gestoor, wag om op te laai</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} het nie meer hierdie lêer nie (hernoem, geskuif of geskrap?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} is vol</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>die lêer is te groot vir {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>die lêer is deur 'n ander program op {0} gesluit</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} het geantwoord dat dit die lêer gestoor het, maar dit lees nie dieselfde terug nie</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Die lêer op {0} is verander</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Het die teks in die redigeerder bo die weergawe op die bediener behou.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Het die weergawe op die bediener bo jou veranderinge gelaai; Ctrl+Z bring hulle terug.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>'n Nuwer weergawe op die bediener is gelaai; Ctrl+Z bring die vorige een terug.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Daar is reeds een genaamd {0} op {1}; niks is vervang nie.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Skrap {0} van {1}? Dit gaan nie na die Herwinningsblik nie.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>'n Lêer met hierdie naam is daar</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} het reeds 'n lêer genaamd {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Slaan oor</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Vervang</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Hou albei</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Laai 'n kopie af</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Stoor as afgeleë</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Stoor as afgeleë…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Voeg eers 'n afgeleë vouer by in die sybalk se vouerkieslys.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Afgeleë vouer</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Lêernaam</value>
+  </data>
 </root>

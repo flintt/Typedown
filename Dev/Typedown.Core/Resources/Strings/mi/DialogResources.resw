@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>I whakahokia mai a {0} i tētahi tiaki kāore i oti.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} kōnae i tiakina ki tēnei PC kāore i tukuake i te katinga whakamutunga o te taupānga; e tukuake ana ināianei.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>{0} MB te rahi o tēnei kōnae. Tikiake ka whakatuwhera?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>E tikiake ana i {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Kāore i taea te whakatuwhera i {0} mai i {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Kua tiakina ki {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Kei {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>E tukuake ana ki {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>I hurihia i {0}: māu e whakatau · Whakatau…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Kua tiakina ki tēnei PC, kāore i tukuake: {0} · Whakamātau anō</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Kua tiakina ki tēnei PC, e tatari ana kia tukuake ({0}; ka ngana anō ā te {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Kua tiakina ki tēnei PC, e tatari ana kia tukuake</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>Kua kore tēnei kōnae i {0} (kua whakaingoa anō, kua nekehia, kua mukua rānei?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>Kua kī a {0}</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>he nui rawa te kōnae mō {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>kua rakaina te kōnae e tētahi atu hōtaka i {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>i whakahoki a {0} kua tiakina te kōnae, engari kāore i ōrite i te pānuitanga anō</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Kua hurihia te kōnae i {0}</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>I puritia te kuputuhi i te ētita, i runga ake i te putanga i te tūmau.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>I utaina te putanga i te tūmau, i runga ake i ō huringa; mā Ctrl+Z e whakahoki mai.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>I utaina tētahi putanga hou ake i te tūmau; mā Ctrl+Z te mea o mua e whakahoki mai.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Kua kē he mea ko {0} te ingoa i {1}; kāore he mea i whakakapia.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Mukua a {0} i {1}? Kāore e haere ki te Ipu Para.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Kei reira kē tētahi kōnae he pēnei te ingoa</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>Kei a {1} kē tētahi kōnae ko {0} te ingoa.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Pekehia</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Whakakapi</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Puritia e rua</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Tikiake he tārua</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Tiaki hei mamao</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Tiaki hei Mamao…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Tāpirihia tētahi kōpaki mamao i te tahua kōpaki o te pae taha i te tuatahi.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Kōpaki mamao</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Ingoa kōnae</value>
+  </data>
 </root>

@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>தேர்ந்தெடுத்த கலங்களை இவ்வாறு நகலெடு</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>தொலைநிலைக் கோப்புறையைச் சேர்</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0} இன் கடவுச்சொல் தவறு அல்லது மாற்றப்பட்டது · இணைப்பைத் திருத்து…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} பிஸியாக உள்ளது; {1} வினாடிகளில் மீண்டும் முயலும்</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>இங்குள்ள மற்றொரு பெயர் எழுத்தின் பெரிய/சிறிய வடிவத்தில் மட்டுமே வேறுபடுகிறது</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>இந்தக் கோப்புறையின் இணைப்பு அகற்றப்பட்டது</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>பக்கப் பட்டியில் இதைப் பயன்படுத்தும் தொலைநிலைக் கோப்புறைகளும் பட்டியலிலிருந்து நீக்கப்படும்: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>தொலைநிலை முகவரியை நகலெடு</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>சேர்</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>பக்கெட்</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0} சரிபார்க்கப்படுகிறது…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>இணைப்பு</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>பக்கப் பட்டியில் பெயர்</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>{0} இன் கடவுச்சொல்லை இங்கே படிக்க முடியவில்லை: அமைப்புகள் &gt; கிளவுட் சேமிப்பகம் என்பதில் இணைப்பைத் திருத்தி அதை மீண்டும் உள்ளிடவும்.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>புதிய இணைப்பு</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>இன்னும் சேமிப்பக இணைப்பு எதுவும் சேமிக்கப்படவில்லை.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>இங்கே கோப்புறைகள் இல்லை. சேர் இந்தக் கோப்புறையை எடுக்கும்.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} இந்தக் கோப்புறையைப் படிக்க அனுமதிக்கிறது, ஆனால் எழுத அனுமதிக்கவில்லை. இருந்தாலும் படிக்க மட்டும் எனச் சேர்க்கவா?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>சோதனைக் கோப்பு சேமிக்கப்பட்டதாக {0} கூறியது, ஆனால் திரும்பப் படித்தபோது அது ஒன்றாக இல்லை. இந்தக் கோப்புறையைப் படிக்க மட்டும் எனப் பயன்படுத்த மீண்டும் சேர் என்பதை அழுத்தவும்.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>நிறுத்து</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>நிறுத்தப்பட்டது.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>தொலைநிலைக் கோப்புறையைச் சேர்</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>இந்தக் கோப்புறை {0} இல் இல்லை · மீண்டும் முயல்</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>இந்தக் கோப்புறையைப் பட்டியலிட முடியவில்லை · மீண்டும் முயல்</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>ஏற்றுகிறது…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0} இன் கடவுச்சொல்லை மீண்டும் உள்ளிட வேண்டும் · உள்ளிடு…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>இந்தக் கோப்புறையைப் பட்டியலிட அனுமதி இல்லை · மீண்டும் முயல்</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0} ஐ அணுக முடியவில்லை; {1} இன் பட்டியல் காட்டப்படுகிறது · மீண்டும் முயல்</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0} ஐ அணுக முடியவில்லை · மீண்டும் முயல்</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>பக்கப் பட்டியில் திற</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>புதுப்பி</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0} ஐப் பட்டியலிலிருந்து நீக்கவா? சேவையகத்தில் உள்ள கோப்புகள் தொடப்படாது.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>பட்டியலிலிருந்து நீக்கு</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>மேலும் {0} காட்டு</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>மேலும் {0} காட்டு (மொத்தம் {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>நிறுத்து</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>முழுத் தொலைநிலைக் கோப்புறையின் உள்ளடக்கத்திலும் தேடு…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{1} கோப்புறைகளில் {0} பார்க்கப்பட்டன</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{1} கோப்புறைகளில் {0} பெயர்கள் கிடைத்தன</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>முதல் {0} கோப்புறைகள் அல்லது {1} உருப்படிகளில் மட்டுமே பார்க்கப்பட்டது</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} காத்திருக்கக் கேட்டது: நிறுத்தப்பட்டது</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>உள்ளடக்கம்: பதிவிறக்கிய {0} கோப்புகளில் மட்டுமே தேடப்பட்டது</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>உள்ளடக்கம்: {1} கோப்புகளில் {0} பதிவிறக்கப்பட்டன, {2} கிடைத்தன</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>சுமார் {0} கோப்புகள் ({1} MB), {3} க்குச் சுமார் {2} கோரிக்கைகள்.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>இலவச Jianguoyun கணக்கு 30 நிமிடங்களில் சுமார் 600 கோரிக்கைகளை அனுமதிக்கிறது.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>தேடு</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{1} இல் {0} பதிவிறக்கப்பட்டன · {2} கிடைத்தன</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>நிறுத்தப்பட்டது; கிடைத்தவை அப்படியே இருக்கும்.</value>
+  </data>
 </root>

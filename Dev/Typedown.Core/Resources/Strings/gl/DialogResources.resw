@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>Restaurouse {0} a partir dun gardado que non rematou.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} ficheiro(s) gardado(s) neste PC non se subiron ao pechar a aplicación; estanse subindo agora.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Este ficheiro ten {0} MB. Descargalo e abrilo?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Descargando de {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Non se puido abrir {0} desde {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Gardado en {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>En {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Subindo a {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Cambiado en {0}: decides ti · Resolver…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Gardado neste PC, sen subir: {0} · Tentar de novo</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Gardado neste PC, pendente de subir ({0}; volverase tentar ás {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Gardado neste PC, pendente de subir</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} xa non ten este ficheiro (cambiouse o nome, moveuse ou borrouse?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} está cheo</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>o ficheiro é demasiado grande para {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>outro programa ten o ficheiro bloqueado en {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} respondeu que gardou o ficheiro, pero ao lelo non é igual</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>O ficheiro de {0} cambiou</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Mantívose o texto do editor en vez da versión do servidor.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Cargouse a versión do servidor en vez dos teus cambios; Ctrl+Z recupéraos.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Cargouse unha versión máis recente do servidor; Ctrl+Z recupera a anterior.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Xa hai un elemento chamado {0} en {1}; non se substituíu nada.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Borrar {0} de {1}? Non vai á Papeleira de recuperación.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Xa hai un ficheiro con este nome</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} xa ten un ficheiro chamado {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Omitir</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Substituír</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Conservar ambos</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Descargar unha copia</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Gardar como remoto</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Gardar como remoto…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Primeiro engade un cartafol remoto no menú de cartafoles da barra lateral.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Cartafol remoto</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Nome do ficheiro</value>
+  </data>
 </root>

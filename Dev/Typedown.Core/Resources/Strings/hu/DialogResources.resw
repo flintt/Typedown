@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>A(z) {0} helyreállítva egy be nem fejeződött mentésből.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} fájl, amely a gépen el lett mentve, nem lett feltöltve az alkalmazás legutóbbi bezárásakor; most feltöltjük.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>A fájl mérete {0} MB. Letölti és megnyitja?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Letöltés innen: {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>A(z) {0} nem nyitható meg innen: {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Mentve ide: {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Itt: {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Feltöltés ide: {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Módosult itt: {0}; Önön a döntés · Feloldás…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Mentve a gépen, nincs feltöltve: {0} · Újra</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Mentve a gépen, feltöltésre vár ({0}; újrapróbálás: {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Mentve a gépen, feltöltésre vár</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>A(z) {0} tárhelyen már nincs meg ez a fájl (átnevezték, áthelyezték vagy törölték?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>A(z) {0} megtelt</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>a fájl túl nagy a(z) {0} számára</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>a fájlt egy másik program zárolja itt: {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>A(z) {0} azt válaszolta, hogy mentette a fájlt, de visszaolvasva nem egyezik</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>A fájl módosult itt: {0}</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>A szerkesztőben lévő szöveg megmaradt, felülírva a kiszolgálón lévő verziót.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>A kiszolgálón lévő verzió betöltve a módosításai helyett; a Ctrl+Z visszahozza őket.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Újabb verzió töltődött be a kiszolgálóról; a Ctrl+Z visszahozza az előzőt.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Már van {0} nevű elem itt: {1}; semmi sem lett lecserélve.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Törli a(z) {0} elemet innen: {1}? Nem kerül a Lomtárba.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Már van ilyen nevű fájl</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>Itt már van {0} nevű fájl: {1}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Kihagyás</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Csere</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Mindkettő megtartása</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Másolat letöltése</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Mentés távoliként</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Mentés távoliként…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Először adjon hozzá egy távoli mappát az oldalsáv mappamenüjében.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Távoli mappa</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Fájlnév</value>
+  </data>
 </root>

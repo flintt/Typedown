@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} återställdes från en sparning som inte slutfördes.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} fil(er) som sparats på den här datorn laddades inte upp när appen stängdes senast; de laddas upp nu.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Filen är {0} MB. Vill du ladda ned och öppna den?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Laddar ned från {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} kunde inte öppnas från {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Sparad på {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>På {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Laddar upp till {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Ändrad på {0}: du bestämmer · Lös…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Sparad på den här datorn, inte uppladdad: {0} · Försök igen</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Sparad på den här datorn, väntar på uppladdning ({0}; försöker igen {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Sparad på den här datorn, väntar på uppladdning</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} har inte längre den här filen (bytt namn, flyttad eller borttagen?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} är full</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>filen är för stor för {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>filen är låst av ett annat program på {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} svarade att filen sparades, men den läses inte tillbaka likadant</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Filen på {0} har ändrats</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Texten i redigeraren behölls i stället för versionen på servern.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Versionen på servern lästes in i stället för dina ändringar; Ctrl+Z tar tillbaka dem.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>En nyare version på servern lästes in; Ctrl+Z tar tillbaka den föregående.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Det finns redan ett objekt med namnet {0} på {1}; inget ersattes.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Ta bort {0} från {1}? Det hamnar inte i papperskorgen.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>En fil med det här namnet finns redan</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} har redan en fil med namnet {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Hoppa över</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Ersätt</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Behåll båda</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Ladda ned en kopia</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Spara som fjärrfil</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Spara som fjärrfil…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Lägg först till en fjärrmapp i sidofältets mappmeny.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Fjärrmapp</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Filnamn</value>
+  </data>
 </root>

@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} blev gendannet fra en gemning, der ikke blev fuldført.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} fil(er) gemt på denne pc blev ikke uploadet, da appen sidst blev lukket; de uploades nu.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Filen er på {0} MB. Vil du downloade og åbne den?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Downloader fra {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} kunne ikke åbnes fra {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Gemt på {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>På {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Uploader til {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Ændret på {0}: du bestemmer · Løs…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Gemt på denne pc, ikke uploadet: {0} · Prøv igen</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Gemt på denne pc, venter på upload ({0}; prøver igen kl. {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Gemt på denne pc, venter på upload</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} har ikke længere denne fil (omdøbt, flyttet eller slettet?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} er fuld</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>filen er for stor til {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>filen er låst af et andet program på {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} svarede, at filen blev gemt, men den kan ikke læses tilbage uændret</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Filen på {0} er blevet ændret</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Teksten i editoren blev beholdt frem for versionen på serveren.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Versionen på serveren blev indlæst i stedet for dine ændringer; Ctrl+Z henter dem tilbage.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>En nyere version fra serveren blev indlæst; Ctrl+Z henter den forrige tilbage.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Der findes allerede et element med navnet {0} på {1}; intet blev erstattet.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Vil du slette {0} fra {1}? Det kommer ikke i Papirkurven.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Der findes en fil med dette navn</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} har allerede en fil med navnet {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Spring over</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Erstat</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Behold begge</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Download en kopi</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Gem som fjern</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Gem som fjern…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Tilføj først en fjernmappe i sidebjælkens mappemenu.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Fjernmappe</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Filnavn</value>
+  </data>
 </root>

@@ -11,7 +11,8 @@ Questa guida riguarda la versione 1.4. I nomi dei menu e delle impostazioni sono
 - [5. Caricamento delle immagini](#5-caricamento-delle-immagini)
 - [6. Temi](#6-temi)
 - [7. Esportazione, stampa e condivisione](#7-esportazione-stampa-e-condivisione)
-- [8. Domande frequenti](#8-domande-frequenti)
+- [8. Cartelle remote (WebDAV / S3)](#8-cartelle-remote-webdav--s3)
+- [9. Domande frequenti](#9-domande-frequenti)
 
 ---
 
@@ -34,7 +35,7 @@ Questa guida riguarda la versione 1.4. I nomi dei menu e delle impostazioni sono
 
 **App predefinita**: il programma di installazione ti lascia scegliere se aprire i file `.md` con questa app per impostazione predefinita; in ogni caso l'app compare in "Apri con" e tra le App predefinite di Windows. La disinstallazione la rimuove da lì.
 
-Il menu **Guida**: **Guida per l'utente** (questa guida), **Scorciatoie** (la pagina delle scorciatoie nelle impostazioni), il feedback (vedi la sezione 8) e **Informazioni**.
+Il menu **Guida**: **Guida per l'utente** (questa guida), **Scorciatoie** (la pagina delle scorciatoie nelle impostazioni), il feedback (vedi la sezione 9) e **Informazioni**.
 
 **Pagina Home**: una scheda vuota mostra la pagina Home: un nuovo documento, apri un file o una cartella, i tuoi preferiti e i file e le cartelle aperti di recente. Basta iniziare a digitare per scrivere nel documento vuoto. File → Home (Ctrl+Shift+H) o il ⌂ a sinistra della barra delle schede la riporta senza chiudere nulla. Si può disattivare in Impostazioni → Generale → Avvio.
 
@@ -470,7 +471,43 @@ Installare l'app del telefono, come funzionano invio e ricezione, limiti e risol
 
 ---
 
-## 8. Domande frequenti
+## 8. Cartelle remote (WebDAV / S3)
+
+Sfoglia, apri e salva i file Markdown su un NAS, Jianguoyun, Nextcloud o un'archiviazione compatibile con S3 (R2, OSS, COS, MinIO e altri) direttamente dalla barra laterale.
+
+### 8.1 Aggiungere una cartella remota
+
+1. Salva prima una connessione in **Impostazioni → Archiviazione cloud** (oppure scegli **Nuova connessione…** nel passaggio successivo).
+2. Fai clic sulla freccia accanto al nome della cartella in cima alla barra laterale e scegli **Aggiungi cartella remota…**.
+3. Scegli la connessione (e per S3 il bucket), entra con i clic fino alla cartella che vuoi, controlla il nome che mostrerà la barra laterale e scegli **Aggiungi**. All'aggiunta viene verificato se il server può impedire che due dispositivi sovrascrivano l'uno le modifiche dell'altro.
+
+Da quel momento si trova in quel menu insieme alle cartelle recenti: un clic porta lì la barra laterale; con il tasto destro scegli **Rimuovi dall'elenco** (i file sul server non vengono toccati). Anche **Impostazioni → Archiviazione cloud** elenca le cartelle remote sotto ogni connessione.
+
+### 8.2 Sfogliare
+
+- Una cartella viene elencata quando la apri, un livello alla volta; "Caricamento…" compare solo se ci vuole più di un secondo, e chiudere la cartella interrompe l'operazione.
+- Niente si aggiorna a tempo: il pulsante Aggiorna in cima alla barra laterale, o F5, elenca di nuovo i livelli aperti; quando la finestra torna in primo piano, i livelli non elencati da oltre 2 minuti vengono elencati di nuovo.
+- Un livello con più di 1.000 elementi ne mostra prima 1.000; **Mostra altri …** in fondo mostra il resto.
+- Quando il server non è raggiungibile, l'ultimo elenco resta e indica quando è stato creato; fai clic su quella riga per riprovare. Dopo un riavvio senza rete vedi ancora l'ultimo elenco e puoi aprire i file già scaricati.
+
+### 8.3 Aprire e salvare
+
+- Fai clic o doppio clic per aprire, come per i file locali. Il file viene scaricato in una copia di lavoro su questo PC; le immagini che il documento indica con un percorso relativo arrivano insieme.
+- Un salvataggio va sempre prima su questo PC e viene caricato in background: **Ctrl+S** carica subito; con il salvataggio automatico attivo, il caricamento parte 3 secondi dopo che smetti di scrivere, e al massimo ogni 30 secondi per lo stesso documento. Mentre carica continui a scrivere; niente aspetta la rete.
+- ☁ su una scheda indica un documento remoto, ↑ un caricamento in attesa o in corso, ! qualcosa che richiede il tuo intervento. La barra di stato dice "Salvato su X · ora", "Salvato su questo PC, in attesa di caricamento (motivo)" e così via; fai clic per riprovare.
+- Quando il server non è raggiungibile il testo resta su questo PC e viene caricato più tardi da solo; all'uscita si attendono al massimo altri 5 secondi, e ciò che resta viene caricato all'avvio successivo.
+- Quando qualcun altro (o un altro dispositivo) ha modificato il file sul server, ti viene chiesto: **Mantieni la mia** o **Ricarica**; la versione che non hai tenuto va nella cartella Kept e, dopo Ricarica, Ctrl+Z riporta indietro le tue modifiche. Se non hai cambiato nulla, una versione più recente sul server viene caricata da sola.
+- **File → Salva in remoto…** salva il documento corrente in una cartella remota.
+
+### 8.4 File e ricerca
+
+- Fai clic con il tasto destro su una cartella remota per Nuovo file, Nuova cartella, Rinomina ed Elimina (eliminato sul server, non nel Cestino; la copia su questo PC viene prima conservata in Kept). Un file ha anche **Scarica una copia…** e **Copia indirizzo remoto** (senza password).
+- Trascinare un file remoto su un'altra cartella dello stesso percorso lo sposta; trascinare file da Esplora file su una cartella remota ne carica delle copie, chiedendo cosa fare con un nome già presente (Sostituisci, Mantieni entrambi o Salta).
+- La ricerca della barra laterale funziona anche nelle cartelle remote: i nomi dei file vengono cercati anche nelle cartelle non ancora aperte (al massimo 200 cartelle, e puoi interromperla); il contenuto viene cercato solo nei file già scaricati, finché non scegli **Cerca nel contenuto dell'intera cartella remota…**, che scarica il resto per cercarvi e, quando sono molti, ti dice prima più o meno quanto è.
+
+---
+
+## 9. Domande frequenti
 
 **Le immagini non si vedono**
 

@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Αντιγραφή επιλεγμένων κελιών ως</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Προσθήκη απομακρυσμένου φακέλου</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Ο κωδικός πρόσβασης για {0} είναι λάθος ή άλλαξε · Επεξεργασία σύνδεσης…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>Το {0} είναι απασχολημένο, νέα προσπάθεια σε {1} δευτ.</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Ένα άλλο όνομα εδώ διαφέρει μόνο στα πεζά/κεφαλαία</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Η σύνδεση αυτού του φακέλου καταργήθηκε</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Οι απομακρυσμένοι φάκελοί της στην πλευρική γραμμή αφαιρούνται επίσης από τη λίστα: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Αντιγραφή απομακρυσμένης διεύθυνσης</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Προσθήκη</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Κάδος</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Έλεγχος {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Όνομα στην πλευρική γραμμή</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Ο κωδικός πρόσβασης του {0} δεν μπορεί να διαβαστεί εδώ: επεξεργαστείτε τη σύνδεση στις Ρυθμίσεις &gt; Αποθήκευση στο cloud και εισαγάγετέ τον ξανά.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Νέα σύνδεση</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Δεν έχει αποθηκευτεί ακόμη σύνδεση αποθήκευσης.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Δεν υπάρχουν φάκελοι εδώ. Η Προσθήκη παίρνει αυτόν τον φάκελο.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>Το {0} επιτρέπει την ανάγνωση αυτού του φακέλου αλλά όχι την εγγραφή. Να προστεθεί παρ' όλα αυτά, μόνο για ανάγνωση;</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>Το {0} απάντησε ότι αποθηκεύτηκε ένα δοκιμαστικό αρχείο, αλλά δεν διαβάζεται ίδιο. Πατήστε ξανά Προσθήκη για να χρησιμοποιήσετε αυτόν τον φάκελο μόνο για ανάγνωση.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Διακοπή</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Διακόπηκε.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Προσθήκη απομακρυσμένου φακέλου</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Αυτός ο φάκελος δεν υπάρχει στο {0} · Επανάληψη</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εμφάνιση του περιεχομένου του φακέλου · Επανάληψη</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Φόρτωση…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Ο κωδικός πρόσβασης για {0} πρέπει να εισαχθεί ξανά · Εισαγωγή…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Δεν υπάρχει δικαίωμα εμφάνισης του περιεχομένου του φακέλου · Επανάληψη</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>Δεν είναι δυνατή η σύνδεση με {0}, εμφανίζεται η λίστα από {1} · Επανάληψη</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>Δεν είναι δυνατή η σύνδεση με {0} · Επανάληψη</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Άνοιγμα στην πλευρική γραμμή</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Ανανέωση</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Αφαίρεση του {0} από τη λίστα; Τα αρχεία στον διακομιστή δεν αλλάζουν.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Αφαίρεση από τη λίστα</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Εμφάνιση {0} ακόμη</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Εμφάνιση {0} ακόμη ({1} συνολικά)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Διακοπή</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Αναζήτηση στο περιεχόμενο ολόκληρου του απομακρυσμένου φακέλου…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Ελέγχθηκαν {0} από {1} φακέλους</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>Βρέθηκαν {0} ονόματα σε {1} φακέλους</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>ελέγχθηκαν μόνο οι πρώτοι {0} φάκελοι ή {1} στοιχεία</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>το {0} ζήτησε αναμονή: διακόπηκε</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>περιεχόμενο: αναζητήθηκαν μόνο τα {0} αρχεία που έχουν ληφθεί</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>περιεχόμενο: λήφθηκαν {0} από {1} αρχεία, βρέθηκαν {2}</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Περίπου {0} αρχεία ({1} MB), περίπου {2} αιτήματα προς {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Ένας δωρεάν λογαριασμός Jianguoyun επιτρέπει περίπου 600 αιτήματα σε 30 λεπτά.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Αναζήτηση</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Λήφθηκαν {0} από {1} · βρέθηκαν {2}</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Διακόπηκε. Ό,τι βρέθηκε παραμένει.</value>
+  </data>
 </root>

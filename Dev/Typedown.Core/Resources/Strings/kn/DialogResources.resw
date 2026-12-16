@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>ಪೂರ್ಣಗೊಳ್ಳದ ಉಳಿಸುವಿಕೆಯಿಂದ {0} ಅನ್ನು ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>ಕಳೆದ ಬಾರಿ ಆ್ಯಪ್ ಮುಚ್ಚಿದಾಗ ಈ ಪಿಸಿಯಲ್ಲಿ ಉಳಿಸಿದ {0} ಫೈಲ್(ಗಳು) ಅಪ್‌ಲೋಡ್ ಆಗಿರಲಿಲ್ಲ; ಈಗ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>ಈ ಫೈಲ್ {0} MB ಇದೆ. ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ತೆರೆಯುವುದೇ?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>{0} ನಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} ಅನ್ನು {1} ನಿಂದ ತೆರೆಯಲು ಆಗಲಿಲ್ಲ: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>{0} ಗೆ ಉಳಿಸಲಾಗಿದೆ · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>{0} ನಲ್ಲಿ</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>{0} ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0} ನಲ್ಲಿ ಬದಲಾಗಿದೆ: ನೀವು ನಿರ್ಧರಿಸಿ · ಪರಿಹರಿಸಿ…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>ಈ ಪಿಸಿಯಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ, ಅಪ್‌ಲೋಡ್ ಆಗಿಲ್ಲ: {0} · ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>ಈ ಪಿಸಿಯಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ, ಅಪ್‌ಲೋಡ್‌ಗೆ ಕಾಯುತ್ತಿದೆ ({0}; {1} ಕ್ಕೆ ಮತ್ತೆ ಪ್ರಯತ್ನ)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>ಈ ಪಿಸಿಯಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ, ಅಪ್‌ಲೋಡ್‌ಗೆ ಕಾಯುತ್ತಿದೆ</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} ನಲ್ಲಿ ಈ ಫೈಲ್ ಇನ್ನು ಇಲ್ಲ (ಮರುಹೆಸರಿಸಲಾಗಿದೆಯೇ, ಸರಿಸಲಾಗಿದೆಯೇ ಅಥವಾ ಅಳಿಸಲಾಗಿದೆಯೇ?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} ತುಂಬಿದೆ</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ಫೈಲ್ {0} ಗೆ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>{0} ನಲ್ಲಿ ಫೈಲ್ ಅನ್ನು ಇನ್ನೊಂದು ಪ್ರೋಗ್ರಾಂ ಲಾಕ್ ಮಾಡಿದೆ</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>ಫೈಲ್ ಉಳಿಸಲಾಗಿದೆ ಎಂದು {0} ಉತ್ತರಿಸಿತು, ಆದರೆ ಮತ್ತೆ ಓದಿದಾಗ ಒಂದೇ ಆಗಿಲ್ಲ</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0} ನಲ್ಲಿನ ಫೈಲ್ ಬದಲಾಗಿದೆ</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>ಸರ್ವರ್‌ನಲ್ಲಿನ ಆವೃತ್ತಿಯ ಬದಲು ಸಂಪಾದಕದಲ್ಲಿನ ಪಠ್ಯವನ್ನು ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಬದಲಾವಣೆಗಳ ಬದಲು ಸರ್ವರ್‌ನಲ್ಲಿನ ಆವೃತ್ತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಿದೆ; Ctrl+Z ಅವುಗಳನ್ನು ಮರಳಿ ತರುತ್ತದೆ.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>ಸರ್ವರ್‌ನಲ್ಲಿನ ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಿದೆ; Ctrl+Z ಹಿಂದಿನದನ್ನು ಮರಳಿ ತರುತ್ತದೆ.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1} ನಲ್ಲಿ {0} ಹೆಸರಿನದು ಈಗಾಗಲೇ ಇದೆ; ಏನನ್ನೂ ಬದಲಿಸಲಿಲ್ಲ.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{0} ಅನ್ನು {1} ನಿಂದ ಅಳಿಸುವುದೇ? ಅದು ಮರುಬಳಕೆ ಬುಟ್ಟಿಗೆ ಹೋಗುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>ಈ ಹೆಸರಿನ ಫೈಲ್ ಈಗಾಗಲೇ ಇದೆ</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} ನಲ್ಲಿ ಈಗಾಗಲೇ {0} ಹೆಸರಿನ ಫೈಲ್ ಇದೆ.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>ಬಿಟ್ಟುಬಿಡಿ</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>ಬದಲಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>ಎರಡನ್ನೂ ಇರಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>ನಕಲನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>ರಿಮೋಟ್ ಆಗಿ ಉಳಿಸಿ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>ರಿಮೋಟ್ ಆಗಿ ಉಳಿಸಿ…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>ಮೊದಲು ಪಕ್ಕದ ಪಟ್ಟಿಯ ಫೋಲ್ಡರ್ ಮೆನುವಿನಲ್ಲಿ ರಿಮೋಟ್ ಫೋಲ್ಡರ್ ಸೇರಿಸಿ.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>ರಿಮೋಟ್ ಫೋಲ್ಡರ್</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>ಫೈಲ್ ಹೆಸರು</value>
+  </data>
 </root>

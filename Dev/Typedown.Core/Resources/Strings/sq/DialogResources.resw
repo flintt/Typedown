@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} u rikthye nga një ruajtje që nuk përfundoi.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} skedar(ë) të ruajtur në këtë PC nuk u ngarkuan kur aplikacioni u mbyll herën e fundit; po ngarkohen tani.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Ky skedar është {0} MB. Të shkarkohet dhe të hapet?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Po shkarkohet nga {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} nuk u hap dot nga {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>U ruajt në {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Në {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Po ngarkohet në {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Ndryshuar në {0}: vendos ti · Zgjidh…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>U ruajt në këtë PC, nuk u ngarkua: {0} · Riprovo</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>U ruajt në këtë PC, në pritje të ngarkimit ({0}; riprovohet në {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>U ruajt në këtë PC, në pritje të ngarkimit</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} nuk e ka më këtë skedar (riemërtuar, zhvendosur apo fshirë?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} është plot</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>skedari është shumë i madh për {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>skedari është i kyçur nga një program tjetër në {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} u përgjigj se e ruajti skedarin, por kur lexohet përsëri nuk është i njëjtë</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Skedari në {0} është ndryshuar</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>U mbajt teksti në redaktues në vend të versionit në server.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>U ngarkua versioni në server mbi ndryshimet e tua; Ctrl+Z i rikthen.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>U ngarkua një version më i ri nga serveri; Ctrl+Z rikthen atë të mëparshmin.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Ka tashmë një element me emrin {0} në {1}; nuk u zëvendësua asgjë.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Të fshihet {0} nga {1}? Nuk shkon në Koshin e riciklimit.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Aty ka një skedar me këtë emër</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} ka tashmë një skedar me emrin {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Kapërce</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Zëvendëso</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Mbaji të dyja</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Shkarko një kopje</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Ruaj në distancë</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Ruaj në distancë…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Shto fillimisht një kartelë të largët te menyja e kartelave e shiritit anësor.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Kartelë e largët</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Emri i skedarit</value>
+  </data>
 </root>

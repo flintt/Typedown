@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Պատճենել ընտրված վանդակները որպես</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Ավելացնել հեռակա թղթապանակ</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0}-ի գաղտնաբառը սխալ է կամ փոխվել է · Խմբագրել կապը…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0}-ը զբաղված է. նոր փորձ {1} վ հետո</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Այստեղ կա մեկ այլ անուն, որը տարբերվում է միայն մեծատառ/փոքրատառով</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Այս թղթապանակի կապը հեռացվել է</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Կողային վահանակում նրա հեռակա թղթապանակները նույնպես կհեռացվեն ցանկից. {0}։</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Պատճենել հեռակա հասցեն</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Ավելացնել</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Բաքեթ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0}-ի ստուգում…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Կապ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Անունը կողային վահանակում</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>{0}-ի գաղտնաբառը այստեղ հնարավոր չէ կարդալ. խմբագրեք կապը Կարգավորումներ &gt; Ամպային պահոց բաժնում և նորից մուտքագրեք այն։</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Նոր կապ</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Պահոցի կապ դեռ պահված չէ։</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Այստեղ թղթապանակներ չկան։ «Ավելացնել»-ը վերցնում է այս թղթապանակը։</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0}-ը թույլ է տալիս կարդալ այս թղթապանակը, բայց ոչ գրել։ Այնուամենայնիվ ավելացնե՞լ՝ միայն կարդալու համար։</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0}-ը պատասխանեց, որ փորձնական ֆայլը պահվել է, բայց այն նույնը չի կարդացվում։ Կրկին սեղմեք «Ավելացնել»՝ այս թղթապանակը միայն կարդալու համար օգտագործելու համար։</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Դադարեցնել</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Դադարեցված է։</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Ավելացնել հեռակա թղթապանակ</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Այս թղթապանակը {0}-ում չէ · Կրկնել</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Չհաջողվեց ցուցակագրել այս թղթապանակը · Կրկնել</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Բեռնվում է…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0}-ի գաղտնաբառը պետք է նորից մուտքագրել · Մուտքագրել…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Այս թղթապանակը ցուցակագրելու թույլտվություն չկա · Կրկնել</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0}-ին հնարավոր չէ հասնել. ցուցադրվում է {1}-ի ցանկը · Կրկնել</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0}-ին հնարավոր չէ հասնել · Կրկնել</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Բացել կողային վահանակում</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Թարմացնել</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Հեռացնե՞լ {0}-ը ցանկից։ Սերվերի ֆայլերին չի դիպչվում։</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Հեռացնել ցանկից</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Ցույց տալ ևս {0}</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Ցույց տալ ևս {0} (ընդամենը {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Դադարեցնել</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Որոնել ամբողջ հեռակա թղթապանակի բովանդակության մեջ…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Դիտվել է {1} թղթապանակից {0}-ը</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{1} թղթապանակում գտնվել է {0} անուն</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>դիտվել են միայն առաջին {0} թղթապանակները կամ {1} տարրերը</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0}-ը խնդրեց սպասել. դադարեցված է</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>բովանդակություն. որոնվել են միայն ներբեռնված {0} ֆայլերը</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>բովանդակություն. ներբեռնվել է {1} ֆայլից {0}-ը, գտնվել է {2}</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Մոտ {0} ֆայլ ({1} ՄԲ), մոտ {2} հարցում {3}-ին։</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Jianguoyun-ի անվճար հաշիվը թույլ է տալիս մոտ 600 հարցում 30 րոպեում։</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Որոնել</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Ներբեռնվել է {1}-ից {0}-ը · գտնվել է {2}</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Դադարեցված է. գտնվածը մնում է։</value>
+  </data>
 </root>

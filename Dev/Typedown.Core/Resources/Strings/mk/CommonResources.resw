@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Копирај ги избраните ќелии како</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Додај оддалечена папка</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Лозинката за {0} е погрешна или е променета · Уреди врска…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} е зафатен; нов обид за {1} с</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Тука има друго име што се разликува само по големи и мали букви</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Врската на оваа папка е отстранета</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Од листата се отстрануваат и нејзините оддалечени папки во страничната лента: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Копирај оддалечена адреса</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Додај</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Корпа</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Се проверува {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Врска</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Име во страничната лента</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Лозинката на {0} не може да се прочита тука: уредете ја врската во Подесувања &gt; Складиште во облак и внесете ја повторно.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Нова врска</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Сè уште нема зачувана врска со складиште.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Тука нема папки. „Додај“ ја зема оваа папка.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} дозволува читање од оваа папка, но не и запишување. Сепак да се додаде, само за читање?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} јави дека пробната датотека е зачувана, но не се чита иста. Кликнете „Додај“ повторно за да ја користите оваа папка само за читање.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Запри</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Запрено.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Додај оддалечена папка</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Оваа папка ја нема на {0} · Обиди се повторно</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Содржината на оваа папка не може да се прикаже · Обиди се повторно</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Се вчитува…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Лозинката за {0} треба повторно да се внесе · Внеси…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Нема дозвола за приказ на содржината на оваа папка · Обиди се повторно</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0} не е достапен; се прикажува листата од {1} · Обиди се повторно</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0} не е достапен · Обиди се повторно</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Отвори во страничната лента</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Освежи</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Да се отстрани {0} од листата? Датотеките на серверот остануваат недопрени.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Отстрани од листата</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Прикажи уште {0}</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Прикажи уште {0} (вкупно {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Запри</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Пребарај ја содржината на целата оддалечена папка…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Прегледани {0} од {1} папки</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>Пронајдени {0} имиња во {1} папки</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>прегледани се само првите {0} папки или {1} ставки</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} побара да се почека: запрено</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>содржина: пребарани се само {0} преземени датотеки</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>содржина: преземени {0} од {1} датотеки, пронајдени {2}</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Околу {0} датотеки ({1} MB), околу {2} барања до {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Бесплатна сметка на Jianguoyun дозволува околу 600 барања за 30 минути.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Пребарај</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Преземени {0} од {1} · пронајдени {2}</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Запрено; пронајденото останува.</value>
+  </data>
 </root>

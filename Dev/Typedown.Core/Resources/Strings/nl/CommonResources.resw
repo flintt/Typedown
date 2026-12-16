@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Geselecteerde cellen kopiëren als</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Externe map toevoegen</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Het wachtwoord voor {0} is onjuist of gewijzigd · Verbinding bewerken…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} is bezet; nieuwe poging over {1} s</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Een andere naam hier verschilt alleen in hoofdletters</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>De verbinding van deze map is verwijderd</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>De externe mappen ervan in de zijbalk worden ook uit de lijst verwijderd: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Extern adres kopiëren</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Toevoegen</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0} controleren…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Verbinding</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Naam in de zijbalk</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Het wachtwoord van {0} kan hier niet worden gelezen: bewerk de verbinding in Instellingen &gt; Cloudopslag en voer het opnieuw in.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Nieuwe verbinding</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Er is nog geen opslagverbinding opgeslagen.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Hier staan geen mappen. Toevoegen neemt deze map.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} staat lezen van deze map toe, maar geen schrijven. Toch toevoegen, alleen-lezen?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} meldde dat een testbestand is opgeslagen, maar het leest niet hetzelfde terug. Klik opnieuw op Toevoegen om deze map alleen-lezen te gebruiken.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Gestopt.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Externe map toevoegen</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Deze map staat niet op {0} · Opnieuw proberen</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Kan de inhoud van deze map niet ophalen · Opnieuw proberen</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Laden…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Het wachtwoord voor {0} moet opnieuw worden ingevoerd · Invoeren…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Geen toestemming om de inhoud van deze map op te halen · Opnieuw proberen</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>Kan {0} niet bereiken; de lijst van {1} wordt getoond · Opnieuw proberen</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>Kan {0} niet bereiken · Opnieuw proberen</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Openen in de zijbalk</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Vernieuwen</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0} uit de lijst verwijderen? De bestanden op de server blijven ongemoeid.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Uit lijst verwijderen</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Nog {0} weergeven</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Nog {0} weergeven ({1} in totaal)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>De inhoud van de hele externe map doorzoeken…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{0} van {1} mappen bekeken</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{0} namen gevonden in {1} mappen</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>alleen de eerste {0} mappen of {1} items zijn bekeken</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} vroeg om te wachten: gestopt</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>inhoud: alleen de {0} gedownloade bestanden zijn doorzocht</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>inhoud: {0} van {1} bestanden gedownload, {2} gevonden</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Ongeveer {0} bestanden ({1} MB), ongeveer {2} aanvragen naar {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Een gratis Jianguoyun-account staat ongeveer 600 aanvragen per 30 minuten toe.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Zoeken</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{0} van {1} gedownload · {2} gevonden</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Gestopt; wat is gevonden, blijft staan.</value>
+  </data>
 </root>

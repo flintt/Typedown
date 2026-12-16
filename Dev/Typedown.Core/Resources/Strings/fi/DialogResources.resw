@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} palautettiin keskeneräisestä tallennuksesta.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} tähän tietokoneeseen tallennettua tiedostoa jäi lähettämättä, kun sovellus viimeksi suljettiin; ne lähetetään nyt.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Tämä tiedosto on {0} Mt. Ladataanko ja avataanko se?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Ladataan kohteesta {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Kohdetta {0} ei voitu avata kohteesta {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Tallennettu kohteeseen {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Kohteessa {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Lähetetään kohteeseen {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Muutettu kohteessa {0}: sinä päätät · Ratkaise…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Tallennettu tähän tietokoneeseen, ei lähetetty: {0} · Yritä uudelleen</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Tallennettu tähän tietokoneeseen, odottaa lähetystä ({0}; uusi yritys klo {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Tallennettu tähän tietokoneeseen, odottaa lähetystä</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>Kohteessa {0} ei enää ole tätä tiedostoa (nimetty uudelleen, siirretty tai poistettu?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} on täynnä</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>tiedosto on liian suuri kohteelle {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>toinen ohjelma on lukinnut tiedoston kohteessa {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} vastasi tallentaneensa tiedoston, mutta luettuna se ei ole sama</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Kohteessa {0} olevaa tiedostoa on muutettu</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Editorin teksti säilytettiin palvelimen version sijaan.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Palvelimen versio ladattiin muutostesi tilalle; Ctrl+Z palauttaa ne.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Palvelimelta ladattiin uudempi versio; Ctrl+Z palauttaa edellisen.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Kohteessa {1} on jo {0}; mitään ei korvattu.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Poistetaanko {0} kohteesta {1}? Se ei siirry Roskakoriin.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Samanniminen tiedosto on jo olemassa</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>Kohteessa {1} on jo tiedosto nimeltä {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Ohita</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Korvaa</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Säilytä molemmat</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Lataa kopio</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Tallenna etäkohteeseen</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Tallenna etäkohteeseen…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Lisää ensin etäkansio sivupalkin kansiovalikosta.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Etäkansio</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Tiedostonimi</value>
+  </data>
 </root>

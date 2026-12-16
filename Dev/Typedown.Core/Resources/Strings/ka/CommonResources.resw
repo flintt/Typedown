@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>არჩეული უჯრების დაკოპირება როგორც</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>დისტანციური საქაღალდის დამატება</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0}-ის პაროლი არასწორია ან შეიცვალა · კავშირის რედაქტირება…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} დაკავებულია; ხელახლა ცდა {1} წმ-ში</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>აქ სხვა სახელი მხოლოდ ასოების რეგისტრით განსხვავდება</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>ამ საქაღალდის კავშირი წაიშალა</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>მისი დისტანციური საქაღალდეებიც გვერდით პანელში სიიდან ამოიშლება: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>დისტანციური მისამართის კოპირება</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>დამატება</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>ბაკეტი</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>მოწმდება {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>კავშირი</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>სახელი გვერდით პანელში</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>{0}-ის პაროლის წაკითხვა აქ შეუძლებელია: დაარედაქტირეთ კავშირი აქ: პარამეტრები &gt; ღრუბლოვანი საცავი, და ხელახლა შეიყვანეთ.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>ახალი კავშირი</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>საცავთან კავშირი ჯერ არ არის შენახული.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>აქ საქაღალდეები არ არის. „დამატება“ ამ საქაღალდეს აიღებს.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} ამ საქაღალდის წაკითხვის უფლებას იძლევა, მაგრამ ჩაწერისას არა. მაინც დაემატოს მხოლოდ წასაკითხად?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0}-მა უპასუხა, რომ სატესტო ფაილი შეინახა, მაგრამ უკან წაკითხვისას იგივე არ აღმოჩნდა. ამ საქაღალდის მხოლოდ წასაკითხად გამოსაყენებლად ხელახლა დააჭირეთ „დამატებას“.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>შეჩერება</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>შეჩერებულია.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>დისტანციური საქაღალდის დამატება</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>ეს საქაღალდე {0}-ზე არ არის · ხელახლა ცდა</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>ამ საქაღალდის სიის მიღება ვერ მოხერხდა · ხელახლა ცდა</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>იტვირთება…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0}-ის პაროლი ხელახლა უნდა შეიყვანოთ · შეყვანა…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>ამ საქაღალდის სიის ნახვის ნებართვა არ არის · ხელახლა ცდა</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0}-თან დაკავშირება ვერ ხერხდება; ნაჩვენებია სია {1}-დან · ხელახლა ცდა</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0}-თან დაკავშირება ვერ ხერხდება · ხელახლა ცდა</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>გვერდით პანელში გახსნა</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>განახლება</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>ამოიშალოს {0} სიიდან? სერვერზე ფაილები ხელუხლებელი დარჩება.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>სიიდან ამოშლა</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>კიდევ {0}-ის ჩვენება</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>კიდევ {0}-ის ჩვენება (სულ {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>შეჩერება</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>მთელი დისტანციური საქაღალდის შიგთავსში ძიება…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>დათვალიერებულია {0} საქაღალდე {1}-დან</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>ნაპოვნია {0} სახელი {1} საქაღალდეში</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>დათვალიერდა მხოლოდ პირველი {0} საქაღალდე ან {1} ელემენტი</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0}-მა ლოდინი მოითხოვა: შეჩერდა</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>შიგთავსი: მოიძებნა მხოლოდ {0} ჩამოტვირთულ ფაილში</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>შიგთავსი: ჩამოტვირთულია {0} ფაილი {1}-დან, ნაპოვნია {2}</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>დაახლოებით {0} ფაილი ({1} MB), დაახლოებით {2} მოთხოვნა {3}-ზე.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Jianguoyun-ის უფასო ანგარიში 30 წუთში დაახლოებით 600 მოთხოვნას უშვებს.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>ძიება</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>ჩამოტვირთულია {0} / {1} · ნაპოვნია {2}</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>შეჩერდა; ნაპოვნი შედეგები რჩება.</value>
+  </data>
 </root>

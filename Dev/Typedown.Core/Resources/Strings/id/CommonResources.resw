@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Salin sel terpilih sebagai</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Tambahkan folder jarak jauh</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Kata sandi untuk {0} salah atau telah diubah · Edit koneksi…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} sedang sibuk; mencoba lagi dalam {1} dtk</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Nama lain di sini hanya berbeda huruf besar/kecil</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Koneksi folder ini telah dihapus</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Folder jarak jauhnya di bilah samping juga dihapus dari daftar: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Salin alamat jarak jauh</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Tambahkan</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Memeriksa {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Koneksi</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Nama di bilah samping</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Kata sandi {0} tidak dapat dibaca di sini: edit koneksi di Pengaturan &gt; Penyimpanan awan dan masukkan lagi.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Koneksi baru</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Belum ada koneksi penyimpanan yang disimpan.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Tidak ada folder di sini. Tambahkan akan memakai folder ini.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} mengizinkan folder ini dibaca tetapi tidak ditulis. Tetap tambahkan sebagai hanya-baca?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} menyatakan file uji telah disimpan, tetapi saat dibaca kembali isinya berbeda. Klik Tambahkan lagi untuk memakai folder ini sebagai hanya-baca.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Hentikan</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Dihentikan.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Tambahkan folder jarak jauh</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Folder ini tidak ada di {0} · Coba lagi</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Tidak dapat menampilkan isi folder ini · Coba lagi</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Memuat…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Kata sandi untuk {0} perlu dimasukkan lagi · Masukkan…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Tidak ada izin untuk menampilkan isi folder ini · Coba lagi</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>Tidak dapat menjangkau {0}; menampilkan daftar dari {1} · Coba lagi</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>Tidak dapat menjangkau {0} · Coba lagi</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Buka di bilah samping</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Segarkan</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Hapus {0} dari daftar? File di server tidak diubah.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Hapus dari daftar</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Tampilkan {0} lagi</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Tampilkan {0} lagi (total {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Hentikan</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Cari di seluruh isi folder jarak jauh…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Telah memeriksa {0} dari {1} folder</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{0} nama ditemukan di {1} folder</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>hanya {0} folder atau {1} item pertama yang diperiksa</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} meminta untuk menunggu: dihentikan</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>isi: hanya {0} file yang sudah diunduh yang dicari</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>isi: {0} dari {1} file diunduh, {2} ditemukan</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Sekitar {0} file ({1} MB), sekitar {2} permintaan ke {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Akun Jianguoyun gratis mengizinkan sekitar 600 permintaan dalam 30 menit.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Cari</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{0} dari {1} diunduh · {2} ditemukan</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Dihentikan; hasil yang ditemukan tetap ada.</value>
+  </data>
 </root>

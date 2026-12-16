@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Kopisha amaseli akhethiwe njenge</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Engeza ifolda ekude</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Iphasiwedi ye-{0} ayilungile noma ishintshiwe · Hlela ukuxhumana…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>I-{0} imatasa; izozama futhi emizuzwaneni engu-{1}</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Elinye igama lapha lihluke ngosayizi wezinhlamvu kuphela</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Ukuxhumana kwale folda kususiwe</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Amafolda akhona akude kubha eseceleni nawo asuswa ohlwini: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Kopisha ikheli elikude</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Engeza</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Ibhakede (bucket)</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Ihlola i-{0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Ukuxhumana</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Igama kubha eseceleni</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Iphasiwedi ye-{0} ayikwazi ukufundwa lapha: hlela ukuxhumana ku-Izilungiselelo &gt; Isitoreji samafu bese uyifaka futhi.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Ukuxhumana okusha</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Akukabi khona ukuxhumana kwesitoreji okulondoloziwe.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Awekho amafolda lapha. Engeza ithatha le folda.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>I-{0} ivumela ukuthi le folda ifundwe kodwa ingabhalwa. Yengeze noma kunjalo, ifundeka kuphela?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>I-{0} ithe ifayela lokuhlola lilondoloziwe, kodwa alifundeki lifane. Chofoza u-Engeza futhi ukuze usebenzise le folda ifundeka kuphela.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Misa</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Kumisiwe.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Engeza ifolda ekude</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Le folda ayikho ku-{0} · Zama futhi</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Ayikwazanga ukubala okuqukethwe yile folda · Zama futhi</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Iyalayisha…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Iphasiwedi ye-{0} kumele iphinde ifakwe · Faka…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Ayikho imvume yokubala okuqukethwe yile folda · Zama futhi</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>Ayikwazi ukufinyelela ku-{0}; ibonisa uhlu lwango-{1} · Zama futhi</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>Ayikwazi ukufinyelela ku-{0} · Zama futhi</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Vula kubha eseceleni</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Vuselela</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Susa i-{0} ohlwini? Amafayela akuseva awathintwa.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Susa ohlwini</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Bonisa ezinye ezingu-{0}</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Bonisa ezinye ezingu-{0} (zingu-{1} sezizonke)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Misa</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Sesha okuqukethwe yonke ifolda ekude…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Kubhekwe amafolda angu-{0} kwangu-{1}</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>Kutholwe amagama angu-{0} emafoldeni angu-{1}</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>kubhekwe kuphela amafolda okuqala angu-{0} noma izinto ezingu-{1}</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>I-{0} icele ukulinda: kumisiwe</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>okuqukethwe: kusetshwe kuphela amafayela angu-{0} alandiwe</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>okuqukethwe: kulandwe amafayela angu-{0} kwangu-{1}, kutholwe angu-{2}</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Cishe amafayela angu-{0} ({1} MB), cishe izicelo ezingu-{2} ku-{3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>I-akhawunti yamahhala ye-Jianguoyun ivumela cishe izicelo ezingu-600 emizuzwini engu-30.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Sesha</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Kulandwe angu-{0} kwangu-{1} · kutholwe angu-{2}</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Kumisiwe; okutholiwe kuyahlala.</value>
+  </data>
 </root>

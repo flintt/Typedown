@@ -11,7 +11,8 @@ Hướng dẫn này dành cho phiên bản 1.4. Tên menu và tên cài đặt �
 - [5. Tải lên hình ảnh](#5-tải-lên-hình-ảnh)
 - [6. Chủ đề](#6-chủ-đề)
 - [7. Xuất, in và chia sẻ](#7-xuất-in-và-chia-sẻ)
-- [8. Câu hỏi thường gặp](#8-câu-hỏi-thường-gặp)
+- [8. Thư mục từ xa (WebDAV / S3)](#8-thư-mục-từ-xa-webdav--s3)
+- [9. Câu hỏi thường gặp](#9-câu-hỏi-thường-gặp)
 
 ---
 
@@ -34,7 +35,7 @@ Hướng dẫn này dành cho phiên bản 1.4. Tên menu và tên cài đặt �
 
 **Ứng dụng mặc định**: trình cài đặt cho bạn chọn có dùng ứng dụng này để mở tệp `.md` theo mặc định hay không; dù chọn thế nào, ứng dụng vẫn có trong danh sách "Mở bằng" và trong Ứng dụng mặc định của Windows. Gỡ cài đặt sẽ xóa nó khỏi các danh sách đó.
 
-Menu **Trợ giúp**: **Hướng dẫn sử dụng** (chính hướng dẫn này), **Phím tắt** (trang phím tắt trong cài đặt), phản hồi (xem mục 8) và **Giới thiệu**.
+Menu **Trợ giúp**: **Hướng dẫn sử dụng** (chính hướng dẫn này), **Phím tắt** (trang phím tắt trong cài đặt), phản hồi (xem mục 9) và **Giới thiệu**.
 
 **Trang chủ**: một thẻ trống sẽ hiện trang chủ: tạo tài liệu mới, mở tệp hoặc thư mục, các mục yêu thích, và các tệp, thư mục mở gần đây. Chỉ cần bắt đầu gõ là viết vào tài liệu trống. Tệp → Trang chủ (Ctrl+Shift+H) hoặc nút ⌂ ở bên trái thanh thẻ đưa trang chủ trở lại mà không đóng gì cả. Có thể tắt trang này trong Cài đặt → Chung → Khởi động.
 
@@ -470,7 +471,43 @@ Cài ứng dụng điện thoại, cách gửi và nhận, giới hạn và kh�
 
 ---
 
-## 8. Câu hỏi thường gặp
+## 8. Thư mục từ xa (WebDAV / S3)
+
+Duyệt, mở và lưu các tệp Markdown trên NAS, Jianguoyun, Nextcloud hoặc kho lưu trữ tương thích S3 (R2, OSS, COS, MinIO và các dịch vụ khác) ngay trong thanh bên.
+
+### 8.1 Thêm thư mục từ xa
+
+1. Trước tiên, hãy lưu một kết nối trong **Cài đặt → Lưu trữ đám mây** (hoặc chọn **Kết nối mới…** ở bước tiếp theo).
+2. Nhấp vào mũi tên bên cạnh tên thư mục ở đầu thanh bên và chọn **Thêm thư mục từ xa…**.
+3. Chọn kết nối (với S3 thì chọn cả bucket), nhấp lần lượt vào đến thư mục bạn muốn, kiểm tra tên mà thanh bên sẽ hiển thị, rồi chọn **Thêm**. Khi thêm, ứng dụng kiểm tra xem máy chủ có thể ngăn hai thiết bị ghi đè lên thay đổi của nhau hay không.
+
+Từ đó trở đi, thư mục nằm trong menu này cùng với các thư mục gần đây: một cú nhấp sẽ chuyển thanh bên sang thư mục đó; nhấp chuột phải vào nó để **Xóa khỏi danh sách** (các tệp trên máy chủ không bị động đến). **Cài đặt → Lưu trữ đám mây** cũng liệt kê các thư mục từ xa dưới mỗi kết nối.
+
+### 8.2 Duyệt
+
+- Thư mục được liệt kê khi bạn mở nó, mỗi lần một cấp; "Đang tải…" chỉ hiện khi việc đó mất hơn một giây, và đóng thư mục sẽ dừng việc liệt kê.
+- Không có gì tự làm mới theo giờ: nút làm mới ở đầu thanh bên, hoặc F5, sẽ liệt kê lại các cấp đang mở; khi cửa sổ trở lại phía trước, các cấp chưa được liệt kê quá 2 phút sẽ được liệt kê lại.
+- Một cấp có hơn 1.000 mục sẽ hiện 1.000 mục trước; **Hiện thêm …** ở cuối sẽ hiện phần còn lại.
+- Khi không kết nối được máy chủ, danh sách cuối cùng vẫn được giữ và cho biết nó được tạo lúc nào; nhấp vào dòng đó để thử lại. Sau khi khởi động lại mà không có mạng, bạn vẫn thấy danh sách cuối cùng và có thể mở các tệp đã tải xuống.
+
+### 8.3 Mở và lưu
+
+- Nhấp hoặc nhấp đúp để mở, giống như với tệp cục bộ. Tệp được tải xuống thành một bản sao làm việc trên máy tính này; các hình ảnh mà tài liệu tham chiếu bằng đường dẫn tương đối cũng được tải theo.
+- Khi lưu, tệp luôn được lưu vào máy tính này trước rồi được tải lên ở chế độ nền: **Ctrl+S** tải lên ngay; khi bật tự động lưu, việc tải lên diễn ra 3 giây sau khi bạn ngừng gõ, và nhiều nhất 30 giây một lần cho cùng một tài liệu. Bạn vẫn tiếp tục chỉnh sửa trong khi tải lên; không có gì phải chờ mạng.
+- ☁ trên một tab đánh dấu tài liệu từ xa, ↑ là đang chờ hoặc đang tải lên, ! là có việc cần bạn xử lý. Thanh trạng thái hiện "Đã lưu vào X · thời gian", "Đã lưu trên máy tính này, đang chờ tải lên (lý do)" và những thông báo tương tự; nhấp vào đó để thử lại.
+- Khi không kết nối được máy chủ, văn bản vẫn ở trên máy tính này và sau đó sẽ tự được tải lên; khi thoát, ứng dụng chờ thêm tối đa 5 giây, phần còn lại sẽ được tải lên ở lần khởi động tiếp theo.
+- Khi người khác (hoặc thiết bị khác) đã thay đổi tệp trên máy chủ, bạn sẽ được hỏi: **Giữ bản của tôi** hay **Tải lại**; phiên bản bạn không giữ sẽ vào thư mục Kept, và sau khi Tải lại, Ctrl+Z sẽ đưa thay đổi của bạn trở lại. Khi bạn không thay đổi gì, phiên bản mới hơn trên máy chủ sẽ tự được tải.
+- **Tệp → Lưu vào thư mục từ xa…** lưu tài liệu hiện tại vào một thư mục từ xa.
+
+### 8.4 Tệp và tìm kiếm
+
+- Nhấp chuột phải vào thư mục từ xa để có Tệp mới, Thư mục mới, Đổi tên và Xóa (xóa trên máy chủ, không vào Thùng rác; bản sao trên máy tính này được giữ trong Kept trước). Tệp còn có **Tải xuống bản sao…** và **Sao chép địa chỉ từ xa** (không chứa mật khẩu).
+- Kéo một tệp từ xa thả vào thư mục khác trong cùng vị trí sẽ di chuyển tệp đó; kéo tệp từ Explorer thả vào thư mục từ xa sẽ tải lên bản sao, và hỏi khi gặp tên đã có (Thay thế, Giữ cả hai hoặc Bỏ qua).
+- Tìm kiếm trên thanh bên cũng hoạt động trong thư mục từ xa: tên tệp được tìm cả trong những thư mục chưa mở (tối đa 200 thư mục, và bạn có thể dừng); nội dung chỉ được tìm trong các tệp đã tải xuống, cho đến khi bạn chọn **Tìm kiếm nội dung toàn bộ thư mục từ xa…**, lệnh này tải phần còn lại xuống để tìm và, khi có nhiều tệp, cho bạn biết trước khoảng bao nhiêu.
+
+---
+
+## 9. Câu hỏi thường gặp
 
 **Hình ảnh không hiện**
 

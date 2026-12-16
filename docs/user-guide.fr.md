@@ -11,7 +11,8 @@ Ce guide porte sur la version 1.4. Les noms des menus et des paramètres sont do
 - [5. Mise en ligne des images](#5-mise-en-ligne-des-images)
 - [6. Thèmes](#6-thèmes)
 - [7. Exporter, imprimer et partager](#7-exporter-imprimer-et-partager)
-- [8. FAQ](#8-faq)
+- [8. Dossiers distants (WebDAV / S3)](#8-dossiers-distants-webdav--s3)
+- [9. FAQ](#9-faq)
 
 ---
 
@@ -34,7 +35,7 @@ Ce guide porte sur la version 1.4. Les noms des menus et des paramètres sont do
 
 **Application par défaut** : le programme d’installation vous laisse choisir si les fichiers `.md` s’ouvrent par défaut avec cette application ; dans tous les cas, elle figure dans « Ouvrir avec » et dans les Applications par défaut de Windows. La désinstallation l’en retire.
 
-Le menu **Aide** : **Guide de l'utilisateur** (ce guide), **Raccourcis** (la page des raccourcis dans les paramètres), les commentaires (voir la section 8) et **À propos**.
+Le menu **Aide** : **Guide de l'utilisateur** (ce guide), **Raccourcis** (la page des raccourcis dans les paramètres), les commentaires (voir la section 9) et **À propos**.
 
 **Page d’accueil** : un onglet vide affiche la page d’accueil : un nouveau document, ouvrir un fichier ou un dossier, vos favoris, et les fichiers et dossiers ouverts récemment. Il suffit de commencer à taper pour écrire dans le document vide. Fichier → Accueil (Ctrl+Shift+H) ou le ⌂ à gauche de la barre d’onglets la fait revenir sans rien fermer. Elle peut être désactivée dans Paramètres → Général → Démarrage.
 
@@ -470,7 +471,43 @@ Installer l’application du téléphone, fonctionnement de l’envoi et de la r
 
 ---
 
-## 8. FAQ
+## 8. Dossiers distants (WebDAV / S3)
+
+Parcourez, ouvrez et enregistrez les fichiers Markdown d’un NAS, de Jianguoyun, de Nextcloud ou d’un stockage compatible S3 (R2, OSS, COS, MinIO et d’autres) directement dans la barre latérale.
+
+### 8.1 Ajouter un dossier distant
+
+1. Enregistrez d’abord une connexion dans **Paramètres → Stockage cloud** (ou choisissez **Nouvelle connexion…** à l’étape suivante).
+2. Cliquez sur la flèche à côté du nom du dossier en haut de la barre latérale et choisissez **Ajouter un dossier distant…**.
+3. Choisissez la connexion (et, pour S3, le bucket), cliquez jusqu’au dossier voulu, vérifiez le nom que la barre latérale affichera, puis choisissez **Ajouter**. L’ajout vérifie si le serveur peut empêcher deux appareils d’écraser mutuellement leurs modifications.
+
+Le dossier figure ensuite dans ce menu avec les dossiers récents : un clic y place la barre latérale ; un clic droit permet de le **Retirer de la liste** (les fichiers sur le serveur ne sont pas touchés). **Paramètres → Stockage cloud** liste aussi les dossiers distants sous chaque connexion.
+
+### 8.2 Parcourir
+
+- Un dossier est listé quand vous l’ouvrez, un niveau à la fois ; « Chargement… » ne s’affiche que si cela prend plus d’une seconde, et fermer le dossier arrête le listage.
+- Rien ne s’actualise à intervalles réguliers : le bouton d’actualisation en haut de la barre latérale, ou F5, liste de nouveau les niveaux ouverts ; quand la fenêtre revient au premier plan, les niveaux qui n’ont pas été listés depuis plus de 2 minutes le sont de nouveau.
+- Un niveau de plus de 1 000 éléments en affiche d’abord 1 000 ; **Afficher … de plus**, à la fin, affiche le reste.
+- Quand le serveur est injoignable, la dernière liste reste affichée et indique quand elle a été faite ; cliquez sur cette ligne pour réessayer. Après un redémarrage sans réseau, vous voyez toujours la dernière liste et pouvez ouvrir les fichiers déjà téléchargés.
+
+### 8.3 Ouvrir et enregistrer
+
+- Cliquez ou double-cliquez pour ouvrir, comme pour les fichiers locaux. Le fichier est téléchargé dans une copie de travail sur ce PC ; les images que le document désigne par un chemin relatif sont téléchargées avec lui.
+- Un enregistrement va toujours d’abord sur ce PC, puis est envoyé en arrière-plan : **Ctrl+S** l’envoie aussitôt ; avec l’enregistrement automatique, l’envoi a lieu 3 secondes après que vous avez cessé de taper, et au plus toutes les 30 secondes pour un même document. Vous continuez à modifier pendant l’envoi ; rien n’attend le réseau.
+- ☁ sur un onglet signale un document distant, ↑ un envoi en attente ou en cours, ! quelque chose qui demande votre intervention. La barre d’état indique « Enregistré sur X · heure », « Enregistré sur ce PC, en attente d’envoi (raison) », etc. ; cliquez dessus pour réessayer.
+- Quand le serveur est injoignable, le texte reste sur ce PC et est envoyé plus tard de lui-même ; quitter l’application attend au plus 5 secondes de plus, et ce qui reste est envoyé au démarrage suivant.
+- Quand quelqu’un d’autre (ou un autre appareil) a modifié le fichier sur le serveur, la question vous est posée : **Garder la mienne** ou **Recharger** ; la version non conservée va dans le dossier Kept, et après Recharger, Ctrl+Z fait revenir vos modifications. Si vous n’avez rien modifié, une version plus récente sur le serveur est chargée d’elle-même.
+- **Fichier → Enregistrer à distance sous…** enregistre le document actuel dans un dossier distant.
+
+### 8.4 Fichiers et recherche
+
+- Un clic droit sur un dossier distant propose Nouveau fichier, Nouveau dossier, Renommer et Supprimer (supprimé sur le serveur, pas dans la Corbeille ; la copie sur ce PC est d’abord conservée dans Kept). Un fichier propose aussi **Télécharger une copie…** et **Copier l'adresse distante** (sans mot de passe).
+- Faire glisser un fichier distant sur un autre dossier du même emplacement le déplace ; faire glisser des fichiers depuis l’Explorateur sur un dossier distant en envoie des copies, en demandant quoi faire d’un nom déjà présent (Remplacer, Conserver les deux ou Ignorer).
+- La recherche de la barre latérale fonctionne aussi dans les dossiers distants : les noms de fichiers sont cherchés dans les dossiers pas encore ouverts (200 dossiers au plus, et vous pouvez l’arrêter) ; le contenu n’est cherché que dans les fichiers déjà téléchargés, jusqu’à ce que vous choisissiez **Rechercher dans le contenu de tout le dossier distant…**, qui télécharge le reste pour y chercher et, s’il y en a beaucoup, vous indique d’abord à peu près combien.
+
+---
+
+## 9. FAQ
 
 **Les images ne s’affichent pas**
 

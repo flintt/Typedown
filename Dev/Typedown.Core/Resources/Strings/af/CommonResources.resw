@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Kopieer gekose selle as</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Voeg afgeleë vouer by</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Die wagwoord vir {0} is verkeerd of is verander · Wysig verbinding…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} is besig; probeer weer oor {1} s</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Nog 'n naam hier verskil net in hoofletters</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Die verbinding van hierdie vouer is verwyder</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Sy afgeleë vouers in die sybalk word ook van die lys verwyder: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Kopieer afgeleë adres</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Voeg by</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Emmer (bucket)</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Gaan {0} na…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Verbinding</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Naam in die sybalk</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Die wagwoord van {0} kan nie hier gelees word nie: wysig die verbinding in Instellings &gt; Wolkberging en voer dit weer in.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Nuwe verbinding</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Nog geen bergingsverbinding is gestoor nie.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Geen vouers hier nie. Voeg by neem hierdie vouer.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} laat toe dat hierdie vouer gelees word, maar nie geskryf nie. Voeg dit tog by, net-lees?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} het gesê 'n toetslêer is gestoor, maar dit lees nie dieselfde terug nie. Kies weer Voeg by om hierdie vouer net-lees te gebruik.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Gestop.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Voeg afgeleë vouer by</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Hierdie vouer is nie op {0} nie · Probeer weer</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Kon nie hierdie vouer lys nie · Probeer weer</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Laai tans…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Die wagwoord vir {0} moet weer ingevoer word · Voer in…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Geen toestemming om hierdie vouer te lys nie · Probeer weer</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>Kan {0} nie bereik nie; wys die lys van {1} · Probeer weer</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>Kan {0} nie bereik nie · Probeer weer</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Maak oop in die sybalk</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Verfris</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Verwyder {0} van die lys? Die lêers op die bediener word nie aangeraak nie.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Verwyder van lys</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Wys nog {0}</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Wys nog {0} ({1} altesaam)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Deursoek die hele afgeleë vouer se inhoud…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{0} van {1} vouers deursoek</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{0} name gevind in {1} vouers</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>slegs die eerste {0} vouers of {1} items is deursoek</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} het gevra om te wag: gestop</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>inhoud: slegs die {0} afgelaaide lêers is deursoek</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>inhoud: {0} van {1} lêers afgelaai, {2} gevind</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Omtrent {0} lêers ({1} MB), omtrent {2} versoeke aan {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>'n Gratis Jianguoyun-rekening laat omtrent 600 versoeke in 30 minute toe.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Soek</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{0} van {1} afgelaai · {2} gevind</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Gestop; wat gevind is, bly.</value>
+  </data>
 </root>

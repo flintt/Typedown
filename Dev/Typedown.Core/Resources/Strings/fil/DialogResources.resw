@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>Naibalik ang {0} mula sa isang pag-save na hindi natapos.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} file na naka-save sa PC na ito ang hindi na-upload nang huling isara ang app; ina-upload na ngayon.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>{0} MB ang file na ito. I-download at buksan?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Nagda-download mula sa {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Hindi mabuksan ang {0} mula sa {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Na-save sa {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Nasa {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Nag-a-upload sa {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Binago sa {0}: ikaw ang magpapasya · Ayusin…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Na-save sa PC na ito, hindi na-upload: {0} · Subukan ulit</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Na-save sa PC na ito, naghihintay i-upload ({0}; susubukan ulit nang {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Na-save sa PC na ito, naghihintay i-upload</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>Wala na sa {0} ang file na ito (pinalitan ng pangalan, inilipat o tinanggal?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>Puno na ang {0}</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>masyadong malaki ang file para sa {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>naka-lock ang file ng ibang program sa {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>Sinabi ng {0} na na-save ang file, pero hindi pareho nang basahin ulit</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Binago ang file sa {0}</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Pinanatili ang text sa editor kapalit ng bersyon sa server.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Na-load ang bersyon sa server kapalit ng iyong mga pagbabago; ibinabalik ng Ctrl+Z ang mga ito.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Na-load ang mas bagong bersyon mula sa server; ibinabalik ng Ctrl+Z ang nauna.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>May item nang may pangalang {0} sa {1}; walang napalitan.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Tanggalin ang {0} sa {1}? Hindi ito mapupunta sa Recycle Bin.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>May file na may ganitong pangalan</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>May file nang may pangalang {0} ang {1}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Laktawan</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Palitan</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Panatilihin ang dalawa</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Mag-download ng kopya</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>I-save bilang remote</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>I-save bilang Remote…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Magdagdag muna ng remote folder sa folder menu ng side bar.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Remote folder</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Pangalan ng file</value>
+  </data>
 </root>

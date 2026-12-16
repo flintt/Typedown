@@ -11,7 +11,8 @@ Panduan ini membahas versi 1.4. Nama menu dan pengaturan ditulis sebagaimana tam
 - [5. Unggah gambar](#5-unggah-gambar)
 - [6. Tema](#6-tema)
 - [7. Ekspor, cetak, dan bagikan](#7-ekspor-cetak-dan-bagikan)
-- [8. Tanya jawab](#8-tanya-jawab)
+- [8. Folder jarak jauh (WebDAV / S3)](#8-folder-jarak-jauh-webdav--s3)
+- [9. Tanya jawab](#9-tanya-jawab)
 
 ---
 
@@ -34,7 +35,7 @@ Panduan ini membahas versi 1.4. Nama menu dan pengaturan ditulis sebagaimana tam
 
 **Aplikasi default**: penginstal memungkinkan Anda memilih apakah file `.md` dibuka dengan aplikasi ini secara default; apa pun pilihannya, aplikasi tercantum di "Buka dengan" dan di Aplikasi default Windows. Menghapus instalasi akan menghapusnya dari sana.
 
-Menu **Bantuan**: **Panduan pengguna** (panduan ini), **Pintasan** (halaman pintasan di pengaturan), umpan balik (lihat bagian 8), dan **Tentang**.
+Menu **Bantuan**: **Panduan pengguna** (panduan ini), **Pintasan** (halaman pintasan di pengaturan), umpan balik (lihat bagian 9), dan **Tentang**.
 
 **Beranda**: tab kosong menampilkan beranda: dokumen baru, buka file atau folder, favorit Anda, serta file dan folder yang baru-baru ini dibuka. Langsung saja mengetik untuk menulis di dokumen kosong. File → Beranda (Ctrl+Shift+H) atau ⌂ di kiri bilah tab menampilkannya kembali tanpa menutup apa pun. Beranda dapat dimatikan di Pengaturan → Umum → Startup.
 
@@ -470,7 +471,43 @@ Memasang aplikasi ponsel, cara kerja pengiriman dan penerimaan, batas, dan pemec
 
 ---
 
-## 8. Tanya jawab
+## 8. Folder jarak jauh (WebDAV / S3)
+
+Jelajahi, buka, dan simpan file Markdown di NAS, Jianguoyun, Nextcloud, atau penyimpanan yang kompatibel dengan S3 (R2, OSS, COS, MinIO, dan lainnya) langsung di bilah samping.
+
+### 8.1 Menambahkan folder jarak jauh
+
+1. Simpan dulu sebuah koneksi di **Pengaturan → Penyimpanan awan** (atau pilih **Koneksi baru…** pada langkah berikutnya).
+2. Klik panah di samping nama folder di bagian atas bilah samping, lalu pilih **Tambahkan folder jarak jauh…**.
+3. Pilih koneksinya (dan untuk S3, bucket-nya), klik untuk masuk ke folder yang Anda inginkan, periksa nama yang akan ditampilkan bilah samping, lalu pilih **Tambahkan**. Saat ditambahkan, aplikasi memeriksa apakah server dapat mencegah dua perangkat saling menimpa perubahan.
+
+Sejak itu folder tersebut ada di menu itu bersama folder terbaru: satu klik mengarahkan bilah samping ke sana; klik kanan untuk **Hapus dari daftar** (file di server tidak disentuh). **Pengaturan → Penyimpanan awan** juga mencantumkan folder jarak jauh di bawah setiap koneksi.
+
+### 8.2 Menjelajah
+
+- Isi folder diambil saat Anda membukanya, satu tingkat setiap kali; "Memuat…" hanya muncul jika itu memakan waktu lebih dari satu detik, dan menutup folder menghentikannya.
+- Tidak ada yang diperbarui berdasarkan pengatur waktu: tombol segarkan di bagian atas bilah samping, atau F5, mengambil ulang isi tingkat yang terbuka; saat jendela kembali ke depan, tingkat yang belum diambil lebih dari 2 menit diambil ulang.
+- Tingkat dengan lebih dari 1.000 item menampilkan 1.000 lebih dulu; **Tampilkan … lagi** di bagian akhir menampilkan sisanya.
+- Jika server tidak dapat dijangkau, daftar terakhir tetap ditampilkan beserta waktu pembuatannya; klik baris itu untuk mencoba lagi. Setelah memulai ulang tanpa jaringan, Anda tetap melihat daftar terakhir dan dapat membuka file yang sudah Anda unduh.
+
+### 8.3 Membuka dan menyimpan
+
+- Klik atau klik dua kali untuk membuka, seperti file lokal. File diunduh ke salinan kerja di PC ini; gambar yang dirujuk dokumen dengan jalur relatif ikut diunduh.
+- Penyimpanan selalu masuk ke PC ini lebih dulu dan diunggah di latar belakang: **Ctrl+S** langsung mengunggah; jika simpan otomatis aktif, unggahan menyusul 3 detik setelah Anda berhenti mengetik, dan paling sering setiap 30 detik untuk dokumen yang sama. Anda tetap bisa menyunting selama unggahan berjalan; tidak ada yang menunggu jaringan.
+- ☁ pada tab menandai dokumen jarak jauh, ↑ unggahan yang menunggu atau sedang berjalan, ! sesuatu yang perlu Anda tangani. Bilah status menampilkan "Disimpan ke X · waktu", "Disimpan di PC ini, menunggu diunggah (alasan)", dan seterusnya; klik untuk mencoba lagi.
+- Jika server tidak dapat dijangkau, teks tetap ada di PC ini dan diunggah sendiri nanti; saat keluar, aplikasi menunggu paling lama 5 detik lagi, dan sisanya diunggah saat aplikasi dimulai berikutnya.
+- Jika orang lain (atau perangkat lain) mengubah file di server, Anda ditanya: **Pertahankan milik saya** atau **Muat ulang**; versi yang tidak Anda pertahankan masuk ke folder Kept, dan setelah Muat ulang, Ctrl+Z mengembalikan perubahan Anda. Jika Anda tidak mengubah apa pun, versi yang lebih baru di server dimuat dengan sendirinya.
+- **File → Simpan sebagai Jarak Jauh…** menyimpan dokumen saat ini ke folder jarak jauh.
+
+### 8.4 File dan pencarian
+
+- Klik kanan folder jarak jauh untuk File baru, Folder baru, Ganti nama, dan Hapus (dihapus di server, tidak ke Keranjang Sampah; salinan di PC ini disimpan dulu di Kept). File juga memiliki **Unduh salinan…** dan **Salin alamat jarak jauh** (tanpa kata sandi di dalamnya).
+- Menyeret file jarak jauh ke folder lain di lokasi yang sama akan memindahkannya; menyeret file dari File Explorer ke folder jarak jauh mengunggah salinannya, dengan bertanya jika namanya sudah ada (Ganti, Simpan keduanya, atau Lewati).
+- Pencarian di bilah samping juga bekerja di folder jarak jauh: nama file dicari di folder yang belum dibuka (paling banyak 200 folder, dan Anda dapat menghentikannya); isi hanya dicari di file yang sudah diunduh, sampai Anda memilih **Cari di seluruh isi folder jarak jauh…**, yang mengunduh sisanya untuk mencarinya dan lebih dulu memberi tahu kira-kira seberapa banyak jika jumlahnya besar.
+
+---
+
+## 9. Tanya jawab
 
 **Gambar tidak tampil**
 

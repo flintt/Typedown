@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} ត្រូវបានស្ដារពីការរក្សាទុកដែលមិនបានបញ្ចប់។</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>ឯកសារ {0} ដែលបានរក្សាទុកនៅលើ PC នេះ មិនត្រូវបានផ្ទុកឡើងនៅពេលកម្មវិធីបិទលើកចុងក្រោយទេ កំពុងផ្ទុកឡើងឥឡូវនេះ។</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>ឯកសារនេះមានទំហំ {0} MB។ ទាញយក ហើយបើកវាឬ?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>កំពុងទាញយកពី {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>មិនអាចបើក {0} ពី {1} បានទេ៖ {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>បានរក្សាទុកទៅ {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>នៅលើ {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>កំពុងផ្ទុកឡើងទៅ {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>បានផ្លាស់ប្ដូរនៅលើ {0}៖ អ្នកសម្រេចចិត្ត · ដោះស្រាយ…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>បានរក្សាទុកនៅលើ PC នេះ មិនបានផ្ទុកឡើងទេ៖ {0} · ព្យាយាមម្ដងទៀត</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>បានរក្សាទុកនៅលើ PC នេះ កំពុងរង់ចាំផ្ទុកឡើង ({0}; ព្យាយាមម្ដងទៀតនៅម៉ោង {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>បានរក្សាទុកនៅលើ PC នេះ កំពុងរង់ចាំផ្ទុកឡើង</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} លែងមានឯកសារនេះហើយ (ប្ដូរឈ្មោះ ផ្លាស់ទី ឬលុប?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} ពេញហើយ</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ឯកសារធំពេកសម្រាប់ {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>ឯកសារត្រូវបានចាក់សោដោយកម្មវិធីផ្សេងនៅលើ {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} បានឆ្លើយថាបានរក្សាទុកឯកសារ ប៉ុន្តែពេលអានមកវិញមិនដូចគ្នាទេ</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>ឯកសារនៅលើ {0} ត្រូវបានផ្លាស់ប្ដូរ</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>បានរក្សាអត្ថបទក្នុងកម្មវិធីកែសម្រួល ជំនួសកំណែនៅលើម៉ាស៊ីនមេ។</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>បានផ្ទុកកំណែនៅលើម៉ាស៊ីនមេ ជំនួសការផ្លាស់ប្ដូររបស់អ្នក ចុច Ctrl+Z ដើម្បីយកវាមកវិញ។</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>បានផ្ទុកកំណែថ្មីជាងនៅលើម៉ាស៊ីនមេ ចុច Ctrl+Z ដើម្បីយកកំណែមុនមកវិញ។</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>មានធាតុឈ្មោះ {0} នៅលើ {1} រួចហើយ គ្មានអ្វីត្រូវបានជំនួសទេ។</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>លុប {0} ពី {1}? វាមិនចូលទៅធុងសំរាមទេ។</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>មានឯកសារឈ្មោះនេះនៅទីនោះរួចហើយ</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} មានឯកសារឈ្មោះ {0} រួចហើយ។</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>រំលង</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>ជំនួស</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>រក្សាទុកទាំងពីរ</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>ទាញយកច្បាប់ចម្លង</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>រក្សាទុកជាពីចម្ងាយ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>រក្សាទុកជាពីចម្ងាយ…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>សូមបន្ថែមថតពីចម្ងាយក្នុងម៉ឺនុយថតនៃរបារចំហៀងជាមុនសិន។</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>ថតពីចម្ងាយ</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>ឈ្មោះឯកសារ</value>
+  </data>
 </root>

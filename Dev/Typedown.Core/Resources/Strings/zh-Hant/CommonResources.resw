@@ -1526,4 +1526,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>複製所選儲存格為</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>新增遠端資料夾</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0} 的密碼不對或已變更 · 編輯連線…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} 忙碌中，{1} 秒後重試</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>這裡有名稱只差大小寫的另一項</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>這個遠端資料夾的連線已被移除</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>側邊欄中使用它的遠端資料夾也會從清單中移除：{0}。</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>複製遠端位址</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>儲存貯體</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>正在檢查 {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>連線</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>側邊欄中顯示的名稱</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>這台電腦上讀不到 {0} 的密碼：請在「設定 &gt; 雲端儲存空間」中編輯這個連線，重新輸入。</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>新增連線</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>還沒有儲存的儲存空間連線。</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>這裡沒有資料夾。按「新增」就使用這個資料夾。</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} 允許讀取這個資料夾，但不允許寫入。仍要新增（唯讀）嗎？</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} 回報測試檔案已儲存，讀回卻不一致。再按「新增」即以唯讀方式使用這個資料夾。</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>已停止。</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>新增遠端資料夾</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>此資料夾不在 {0} 上 · 重試</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>無法列出此資料夾 · 重試</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>正在載入…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>需要重新輸入 {0} 的密碼 · 輸入…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>沒有權限列出此資料夾 · 重試</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>無法連線到 {0}，顯示的是 {1} 的清單 · 重試</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>無法連線到 {0} · 重試</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>在側邊欄中開啟</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>要將 {0} 從清單中移除嗎？伺服器上的檔案不受影響。</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>從清單中移除</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>再顯示 {0} 項</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>再顯示 {0} 項（共 {1} 項）</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>搜尋整個遠端資料夾的內容…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>已查看 {0}/{1} 個資料夾</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>在 {1} 個資料夾中找到 {0} 個名稱</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>只查看了前 {0} 個資料夾或 {1} 個項目</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} 要求稍後再試：已停止</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>內容：只搜尋了已下載的 {0} 個檔案</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>內容：已下載 {0}/{1} 個檔案，找到 {2} 處</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>約 {0} 個檔案（{1} MB），需向 {3} 發出約 {2} 次要求。</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>堅果雲免費帳戶 30 分鐘約可發出 600 次要求。</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>已下載 {0}/{1} · 找到 {2} 處</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>已停止，找到的結果會保留。</value>
+  </data>
 </root>

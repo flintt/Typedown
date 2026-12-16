@@ -11,7 +11,8 @@ Esta guía corresponde a la versión 1.4. Los nombres de menús y opciones apare
 - [5. Subida de imágenes](#5-subida-de-imágenes)
 - [6. Temas](#6-temas)
 - [7. Exportar, imprimir y compartir](#7-exportar-imprimir-y-compartir)
-- [8. Preguntas frecuentes](#8-preguntas-frecuentes)
+- [8. Carpetas remotas (WebDAV / S3)](#8-carpetas-remotas-webdav--s3)
+- [9. Preguntas frecuentes](#9-preguntas-frecuentes)
 
 ---
 
@@ -34,7 +35,7 @@ Esta guía corresponde a la versión 1.4. Los nombres de menús y opciones apare
 
 **Aplicación predeterminada**: el instalador te deja elegir si los archivos `.md` se abren con esta aplicación de forma predeterminada; en cualquier caso aparece en «Abrir con» y en Aplicaciones predeterminadas de Windows. Al desinstalarla, desaparece de ahí.
 
-El menú **Ayuda**: **Guía del usuario** (esta guía), **Métodos abreviados** (la página de métodos abreviados de la configuración), los comentarios (consulta la sección 8) y **Acerca de**.
+El menú **Ayuda**: **Guía del usuario** (esta guía), **Métodos abreviados** (la página de métodos abreviados de la configuración), los comentarios (consulta la sección 9) y **Acerca de**.
 
 **Página de inicio**: una pestaña en blanco muestra la página de inicio: un documento nuevo, abrir un archivo o una carpeta, tus favoritos y los archivos y carpetas que abriste recientemente. Basta con empezar a escribir para hacerlo en el documento en blanco. Archivo → Inicio (Ctrl+Shift+H) o el ⌂ de la izquierda de la barra de pestañas la vuelve a mostrar sin cerrar nada. Se puede desactivar en Configuración → General → Al iniciar.
 
@@ -470,7 +471,43 @@ Cómo instalar la aplicación del teléfono, cómo funcionan el envío y la rece
 
 ---
 
-## 8. Preguntas frecuentes
+## 8. Carpetas remotas (WebDAV / S3)
+
+Explora, abre y guarda los archivos Markdown de un NAS, Jianguoyun, Nextcloud o un almacenamiento compatible con S3 (R2, OSS, COS, MinIO y otros) directamente en la barra lateral.
+
+### 8.1 Agregar una carpeta remota
+
+1. Primero guarda una conexión en **Configuración → Almacenamiento en la nube** (o elige **Nueva conexión…** en el paso siguiente).
+2. Haz clic en la flecha junto al nombre de la carpeta, en la parte superior de la barra lateral, y elige **Agregar carpeta remota…**.
+3. Elige la conexión (y, en S3, el bucket), entra con clics hasta la carpeta que quieres, revisa el nombre que mostrará la barra lateral y elige **Agregar**. Al agregarla se comprueba si el servidor puede impedir que dos dispositivos sobrescriban los cambios del otro.
+
+A partir de entonces aparece en ese menú junto a las carpetas recientes: un clic lleva la barra lateral a ella; con clic derecho, **Quitar de la lista** (los archivos del servidor no se tocan). **Configuración → Almacenamiento en la nube** también muestra las carpetas remotas de cada conexión.
+
+### 8.2 Explorar
+
+- Una carpeta se lista al abrirla, un nivel cada vez; «Cargando…» solo aparece si tarda más de un segundo, y al cerrar la carpeta se detiene.
+- Nada se actualiza por temporizador: el botón de actualizar de la parte superior de la barra lateral, o F5, vuelve a listar los niveles abiertos; cuando la ventana vuelve al primer plano, se vuelven a listar los niveles que llevan más de 2 minutos sin listarse.
+- Un nivel de más de 1000 elementos muestra primero 1000; **Mostrar … más**, al final, muestra el resto.
+- Cuando no se puede conectar con el servidor, se conserva la última lista, que indica cuándo se obtuvo; haz clic en esa línea para reintentarlo. Tras reiniciar sin red, sigues viendo la última lista y puedes abrir los archivos que ya descargaste.
+
+### 8.3 Abrir y guardar
+
+- Haz clic o doble clic para abrir, como con los archivos locales. El archivo se descarga en una copia de trabajo en este PC; las imágenes que el documento cita con una ruta relativa se descargan con él.
+- Guardar siempre guarda primero en este PC y sube el archivo en segundo plano: **Ctrl+S** lo sube al instante; con el guardado automático activado, la subida llega 3 segundos después de que dejes de escribir, y como mucho cada 30 segundos para el mismo documento. Sigues editando mientras se sube; nada espera a la red.
+- ☁ en una pestaña indica un documento remoto; ↑, una subida pendiente o en curso; !, algo que requiere tu atención. La barra de estado indica «Guardado en X · hora», «Guardado en este equipo, pendiente de subir (motivo)», etc.; haz clic en ella para reintentarlo.
+- Cuando no se puede conectar con el servidor, el texto se queda en este PC y se sube más tarde por sí solo; al salir se espera como mucho 5 segundos más, y lo que quede se sube en el siguiente inicio.
+- Cuando otra persona (u otro dispositivo) ha cambiado el archivo en el servidor, se te pregunta: **Conservar la mía** o **Recargar**; la versión que no conserves va a la carpeta Kept, y tras recargar, Ctrl+Z recupera tus cambios. Si no cambiaste nada, la versión más reciente del servidor se carga sola.
+- **Archivo → Guardar como remoto…** guarda el documento actual en una carpeta remota.
+
+### 8.4 Archivos y búsqueda
+
+- Haz clic derecho en una carpeta remota para Nuevo archivo, Nueva carpeta, Cambiar nombre y Eliminar (se elimina en el servidor, no va a la Papelera de reciclaje; antes se guarda en Kept la copia de este PC). Un archivo tiene además **Descargar una copia…** y **Copiar dirección remota** (no incluye la contraseña).
+- Arrastrar un archivo remoto a otra carpeta de la misma ubicación lo mueve; arrastrar archivos desde el Explorador de archivos a una carpeta remota sube copias y, si ya hay uno con ese nombre, pregunta qué hacer (Reemplazar, Conservar ambos u Omitir).
+- La búsqueda de la barra lateral también funciona en carpetas remotas: los nombres de archivo se buscan también en las carpetas que aún no has abierto (como mucho 200 carpetas, y puedes detenerla); el contenido solo se busca en los archivos ya descargados, hasta que eliges **Buscar en el contenido de toda la carpeta remota…**, que descarga el resto para buscar en ellos y, si son muchos, te dice antes aproximadamente cuánto supone.
+
+---
+
+## 9. Preguntas frecuentes
 
 **Las imágenes no se muestran**
 

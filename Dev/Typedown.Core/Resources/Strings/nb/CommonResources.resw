@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Kopier valgte celler som</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Legg til ekstern mappe</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Passordet for {0} er feil eller endret · Rediger tilkoblingen…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} er opptatt; prøver igjen om {1} s</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Et annet navn her skiller seg bare med store/små bokstaver</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Tilkoblingen til denne mappen er fjernet</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>De eksterne mappene i sidepanelet som bruker den, fjernes også fra listen: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Kopier ekstern adresse</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Legg til</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Bøtte</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Kontrollerer {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Tilkobling</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Navn i sidepanelet</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Passordet til {0} kan ikke leses her: rediger tilkoblingen under Innstillinger &gt; Skylagring, og skriv det inn på nytt.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Ny tilkobling</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Ingen lagringstilkobling er lagret ennå.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Ingen mapper her. Legg til bruker denne mappen.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} lar denne mappen leses, men ikke skrives. Vil du legge den til likevel, skrivebeskyttet?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} sa at en testfil ble lagret, men den ble ikke lest tilbake lik. Velg Legg til igjen for å bruke mappen skrivebeskyttet.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Stoppet.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Legg til ekstern mappe</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Denne mappen finnes ikke på {0} · Prøv igjen</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Kunne ikke vise innholdet i mappen · Prøv igjen</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Laster inn…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Passordet for {0} må skrives inn på nytt · Skriv inn…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Ingen tillatelse til å vise innholdet i mappen · Prøv igjen</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>Får ikke kontakt med {0}; viser listen fra {1} · Prøv igjen</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>Får ikke kontakt med {0} · Prøv igjen</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Åpne i sidepanelet</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Oppdater</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Vil du fjerne {0} fra listen? Filene på serveren berøres ikke.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Fjern fra listen</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Vis {0} til</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Vis {0} til ({1} totalt)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Søk i innholdet i hele den eksterne mappen…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Sett i {0} av {1} mapper</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{0} navn funnet i {1} mapper</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>bare de første {0} mappene eller {1} elementene ble gjennomsøkt</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} ba om å vente: stoppet</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>innhold: bare de {0} nedlastede filene ble søkt i</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>innhold: {0} av {1} filer lastet ned, {2} funnet</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Omtrent {0} filer ({1} MB), omtrent {2} forespørsler til {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>En gratis Jianguoyun-konto tillater omtrent 600 forespørsler på 30 minutter.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Søk</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Lastet ned {0} av {1} · {2} funnet</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Stoppet; det som ble funnet, blir værende.</value>
+  </data>
 </root>

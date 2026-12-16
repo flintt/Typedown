@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>ໄດ້ກູ້ຄືນ {0} ຈາກການບັນທຶກທີ່ບໍ່ສຳເລັດ.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>ມີ {0} ໄຟລ໌ທີ່ບັນທຶກໄວ້ໃນ PC ນີ້ ຍັງບໍ່ໄດ້ອັບໂຫຼດເມື່ອປິດແອັບຄັ້ງກ່ອນ; ກຳລັງອັບໂຫຼດຕອນນີ້.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>ໄຟລ໌ນີ້ມີຂະໜາດ {0} MB. ດາວໂຫຼດ ແລະ ເປີດບໍ?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>ກຳລັງດາວໂຫຼດຈາກ {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>ເປີດ {0} ຈາກ {1} ບໍ່ໄດ້: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>ບັນທຶກໄປ {0} ແລ້ວ · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>ຢູ່ໃນ {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>ກຳລັງອັບໂຫຼດໄປ {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>ມີການປ່ຽນແປງໃນ {0}: ທ່ານເປັນຜູ້ຕັດສິນ · ແກ້ໄຂ…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>ບັນທຶກໄວ້ໃນ PC ນີ້ແລ້ວ, ຍັງບໍ່ໄດ້ອັບໂຫຼດ: {0} · ລອງໃໝ່</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>ບັນທຶກໄວ້ໃນ PC ນີ້ແລ້ວ, ລໍຖ້າອັບໂຫຼດ ({0}; ຈະລອງໃໝ່ເວລາ {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>ບັນທຶກໄວ້ໃນ PC ນີ້ແລ້ວ, ລໍຖ້າອັບໂຫຼດ</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} ບໍ່ມີໄຟລ໌ນີ້ອີກແລ້ວ (ຖືກປ່ຽນຊື່, ຍ້າຍ ຫຼື ລຶບ?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} ເຕັມແລ້ວ</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ໄຟລ໌ໃຫຍ່ເກີນໄປສຳລັບ {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>ໄຟລ໌ຖືກລັອກໂດຍໂປຣແກຣມອື່ນໃນ {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} ຕອບວ່າບັນທຶກໄຟລ໌ແລ້ວ ແຕ່ອ່ານກັບມາບໍ່ຄືເດີມ</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>ໄຟລ໌ໃນ {0} ຖືກປ່ຽນແປງແລ້ວ</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>ເກັບຂໍ້ຄວາມໃນຕົວແກ້ໄຂໄວ້ ແທນເວີຊັນໃນເຊີບເວີ.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>ໂຫຼດເວີຊັນໃນເຊີບເວີແທນການປ່ຽນແປງຂອງທ່ານແລ້ວ; Ctrl+Z ຈະເອົາກັບຄືນມາ.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>ໂຫຼດເວີຊັນໃໝ່ກວ່າຈາກເຊີບເວີແລ້ວ; Ctrl+Z ຈະເອົາເວີຊັນກ່ອນໜ້າກັບຄືນມາ.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>ມີລາຍການຊື່ {0} ຢູ່ໃນ {1} ແລ້ວ; ບໍ່ມີຫຍັງຖືກແທນທີ່.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>ລຶບ {0} ຈາກ {1} ບໍ? ມັນຈະບໍ່ໄປທີ່ຖັງຂີ້ເຫຍື້ອ.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>ມີໄຟລ໌ຊື່ນີ້ຢູ່ແລ້ວ</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} ມີໄຟລ໌ຊື່ {0} ຢູ່ແລ້ວ.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>ຂ້າມ</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>ປ່ຽນແທນ</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>ເກັບໄວ້ທັງສອງ</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>ດາວໂຫຼດສຳເນົາ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>ບັນທຶກເປັນໄຟລ໌ທາງໄກ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>ບັນທຶກເປັນໄຟລ໌ທາງໄກ…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>ກະລຸນາເພີ່ມໂຟນເດີທາງໄກໃນເມນູໂຟນເດີຂອງແຖບດ້ານຂ້າງກ່ອນ.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>ໂຟນເດີທາງໄກ</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>ຊື່ໄຟລ໌</value>
+  </data>
 </root>

@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>Το {0} επαναφέρθηκε από μια αποθήκευση που δεν ολοκληρώθηκε.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} αρχεία που αποθηκεύτηκαν σε αυτόν τον υπολογιστή δεν μεταφορτώθηκαν όταν έκλεισε τελευταία φορά η εφαρμογή. Μεταφορτώνονται τώρα.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Αυτό το αρχείο είναι {0} MB. Λήψη και άνοιγμα;</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Λήψη από {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατό το άνοιγμα του {0} από {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Αποθηκεύτηκε στο {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Στο {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Μεταφόρτωση στο {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Άλλαξε στο {0}: εσείς αποφασίζετε · Επίλυση…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Αποθηκεύτηκε σε αυτόν τον υπολογιστή, δεν μεταφορτώθηκε: {0} · Επανάληψη</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Αποθηκεύτηκε σε αυτόν τον υπολογιστή, αναμένει μεταφόρτωση ({0}, νέα προσπάθεια στις {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Αποθηκεύτηκε σε αυτόν τον υπολογιστή, αναμένει μεταφόρτωση</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>Το {0} δεν έχει πλέον αυτό το αρχείο (μετονομάστηκε, μετακινήθηκε ή διαγράφηκε;)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>Το {0} είναι πλήρες</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>το αρχείο είναι πολύ μεγάλο για το {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>το αρχείο είναι κλειδωμένο από άλλο πρόγραμμα στο {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>το {0} απάντησε ότι αποθήκευσε το αρχείο, αλλά δεν διαβάζεται ίδιο</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Το αρχείο στο {0} άλλαξε</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Διατηρήθηκε το κείμενο του επεξεργαστή αντί για την έκδοση του διακομιστή.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Φορτώθηκε η έκδοση του διακομιστή αντί για τις αλλαγές σας. Το Ctrl+Z τις επαναφέρει.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Φορτώθηκε νεότερη έκδοση από τον διακομιστή. Το Ctrl+Z επαναφέρει την προηγούμενη.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Υπάρχει ήδη στοιχείο με όνομα {0} στο {1}. Δεν αντικαταστάθηκε τίποτα.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Διαγραφή του {0} από το {1}; Δεν θα μεταφερθεί στον Κάδο Ανακύκλωσης.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Υπάρχει ήδη αρχείο με αυτό το όνομα</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>Το {1} έχει ήδη αρχείο με όνομα {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Παράλειψη</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Αντικατάσταση</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Διατήρηση και των δύο</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Λήψη αντιγράφου</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Αποθήκευση ως απομακρυσμένο</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Αποθήκευση ως απομακρυσμένο…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Προσθέστε πρώτα έναν απομακρυσμένο φάκελο από το μενού φακέλων της πλευρικής γραμμής.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Απομακρυσμένος φάκελος</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Όνομα αρχείου</value>
+  </data>
 </root>

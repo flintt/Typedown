@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} atkurtas iš nebaigto įrašymo.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>Failų, įrašytų šiame PC, bet neįkeltų paskutinį kartą uždarant programą: {0}; jie įkeliami dabar.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Šis failas yra {0} MB. Atsisiųsti ir atidaryti?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Atsisiunčiama iš {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Nepavyko atidaryti {0} iš {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Įrašyta į {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Vieta: {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Įkeliama į {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Pakeista {0}: spręskite patys · Spręsti…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Įrašyta šiame PC, neįkelta: {0} · Bandyti dar kartą</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Įrašyta šiame PC, laukia įkėlimo ({0}; vėl bus bandoma {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Įrašyta šiame PC, laukia įkėlimo</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} nebeturi šio failo (pervardytas, perkeltas ar ištrintas?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} pilna</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>failas per didelis {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>failą {0} užrakino kita programa</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} atsakė, kad failą įrašė, bet nuskaitytas jis nesutampa</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Failas {0} buvo pakeistas</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Redaktoriaus tekstas paliktas vietoj versijos serveryje.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Įkelta serverio versija vietoj jūsų pakeitimų; Ctrl+Z juos grąžina.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Įkelta naujesnė serverio versija; Ctrl+Z grąžina ankstesnę.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1} jau yra elementas pavadinimu {0}; niekas nepakeista.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Naikinti {0} iš {1}? Jis nepateks į Šiukšlinę.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Failas tokiu pavadinimu jau yra</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} jau yra failas pavadinimu {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Praleisti</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Pakeisti</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Palikti abu</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Atsisiųsti kopiją</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Įrašyti kaip nuotolinį</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Įrašyti kaip nuotolinį…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Pirmiausia pridėkite nuotolinį aplanką šoninės juostos aplankų meniu.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Nuotolinis aplankas</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Failo vardas</value>
+  </data>
 </root>

@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>선택한 셀을 다음 형식으로 복사</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>원격 폴더 추가</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0}의 암호가 틀렸거나 변경되었습니다 · 연결 편집…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0}이(가) 사용 중입니다. {1}초 후 다시 시도합니다</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>여기에 대/소문자만 다른 이름이 있습니다</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>이 폴더의 연결이 제거되었습니다</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>사이드바에 있는 이 연결의 원격 폴더도 목록에서 제거됩니다: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>원격 주소 복사</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>버킷</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0} 확인 중…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>사이드바에 표시할 이름</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>여기서는 {0}의 암호를 읽을 수 없습니다. 설정 &gt; 클라우드 저장소에서 연결을 편집하고 암호를 다시 입력하세요.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>새 연결</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>저장된 저장소 연결이 아직 없습니다.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>여기에 폴더가 없습니다. 추가를 누르면 이 폴더를 사용합니다.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0}에서 이 폴더를 읽을 수는 있지만 쓸 수는 없습니다. 그래도 읽기 전용으로 추가할까요?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0}이(가) 테스트 파일을 저장했다고 응답했지만 다시 읽은 내용이 다릅니다. 추가를 다시 누르면 이 폴더를 읽기 전용으로 사용합니다.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>중지</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>중지되었습니다.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>원격 폴더 추가</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>이 폴더가 {0}에 없습니다 · 다시 시도</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>이 폴더의 목록을 가져올 수 없습니다 · 다시 시도</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>불러오는 중…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0}의 암호를 다시 입력해야 합니다 · 입력…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>이 폴더의 목록을 볼 권한이 없습니다 · 다시 시도</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0}에 연결할 수 없습니다. {1}의 목록을 표시합니다 · 다시 시도</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0}에 연결할 수 없습니다 · 다시 시도</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>사이드바에서 열기</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>새로 고침</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0}을(를) 목록에서 제거할까요? 서버의 파일은 그대로 유지됩니다.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>목록에서 제거</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>{0}개 더 보기</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>{0}개 더 보기(총 {1}개)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>중지</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>원격 폴더 전체 내용 검색…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>폴더 {1}개 중 {0}개 확인함</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>폴더 {1}개에서 이름 {0}개 찾음</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>처음 폴더 {0}개 또는 항목 {1}개만 확인함</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0}에서 대기를 요청함: 중지됨</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>내용: 다운로드한 파일 {0}개만 검색함</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>내용: 파일 {1}개 중 {0}개 다운로드, {2}개 찾음</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>파일 약 {0}개({1} MB), {3}에 약 {2}회 요청.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Jianguoyun 무료 계정은 30분에 약 600회 요청을 허용합니다.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>검색</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{1}개 중 {0}개 다운로드 · {2}개 찾음</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>중지되었습니다. 찾은 결과는 유지됩니다.</value>
+  </data>
 </root>

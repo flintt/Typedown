@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Kopēt atlasītās šūnas kā</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Pievienot attālo mapi</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0} parole ir nepareiza vai mainīta · Rediģēt savienojumu…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} ir aizņemts; atkārtots mēģinājums pēc {1} s</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Cits nosaukums šeit atšķiras tikai ar burtu reģistru</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Šīs mapes savienojums tika noņemts</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Arī tā attālās mapes sānjoslā tiek noņemtas no saraksta: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Kopēt attālo adresi</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Pievienot</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Spainis</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Notiek {0} pārbaude…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Savienojums</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Nosaukums sānjoslā</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>{0} paroli šeit nevar nolasīt: rediģējiet savienojumu sadaļā Iestatījumi &gt; Mākoņkrātuve un ievadiet to vēlreiz.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Jauns savienojums</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Vēl nav saglabāts neviens krātuves savienojums.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Šeit nav mapju. Pievienot izmanto šo mapi.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} ļauj šo mapi lasīt, bet ne rakstīt. Tomēr pievienot tikai lasīšanai?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} atbildēja, ka testa fails ir saglabāts, taču nolasītais neatbilst. Vēlreiz noklikšķiniet uz Pievienot, lai izmantotu šo mapi tikai lasīšanai.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Apturēt</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Apturēts.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Pievienot attālo mapi</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Šīs mapes nav serverī {0} · Mēģināt vēlreiz</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Neizdevās iegūt šīs mapes sarakstu · Mēģināt vēlreiz</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Notiek ielāde…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0} parole jāievada vēlreiz · Ievadīt…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Nav atļaujas iegūt šīs mapes sarakstu · Mēģināt vēlreiz</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>Nevar sasniegt {0}; tiek rādīts saraksts no {1} · Mēģināt vēlreiz</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>Nevar sasniegt {0} · Mēģināt vēlreiz</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Atvērt sānjoslā</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Atsvaidzināt</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Vai noņemt {0} no saraksta? Faili serverī netiek skarti.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Noņemt no saraksta</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Rādīt vēl {0}</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Rādīt vēl {0} (kopā {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Apturēt</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Meklēt visas attālās mapes saturā…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Pārskatītas {0} no {1} mapēm</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{1} mapēs atrasti {0} nosaukumi</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>pārskatītas tikai pirmās {0} mapes vai {1} vienumi</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} lūdza gaidīt: apturēts</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>saturs: pārmeklēti tikai {0} lejupielādētie faili</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>saturs: lejupielādēti {0} no {1} failiem, atrasti {2}</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Aptuveni {0} faili ({1} MB), aptuveni {2} pieprasījumi uz {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Bezmaksas Jianguoyun konts atļauj aptuveni 600 pieprasījumus 30 minūtēs.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Meklēt</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Lejupielādēti {0} no {1} · atrasti {2}</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Apturēts; atrastais paliek.</value>
+  </data>
 </root>

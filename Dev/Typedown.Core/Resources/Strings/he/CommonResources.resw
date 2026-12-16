@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>העתקת התאים שנבחרו בתור</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>הוספת תיקייה מרוחקת</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>הסיסמה של {0} שגויה או שהשתנתה · עריכת החיבור…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} עסוק; ניסיון חוזר בעוד {1} שנ'</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>יש כאן שם אחר שנבדל רק באותיות רישיות/קטנות</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>החיבור של תיקייה זו הוסר</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>גם התיקיות המרוחקות שלו בסרגל הצד יוסרו מהרשימה: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>העתקת הכתובת המרוחקת</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>הוספה</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>דלי</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>בודק את {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>חיבור</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>שם בסרגל הצד</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>לא ניתן לקרוא כאן את הסיסמה של {0}: ערכו את החיבור בהגדרות &gt; אחסון בענן והזינו אותה שוב.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>חיבור חדש</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>עדיין לא נשמר חיבור אחסון.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>אין כאן תיקיות. הוספה לוקחת את התיקייה הזו.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} מאפשר לקרוא תיקייה זו אך לא לכתוב בה. להוסיף בכל זאת, לקריאה בלבד?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} השיב שקובץ בדיקה נשמר, אך הוא לא נקרא בחזרה זהה. לחצו שוב על הוספה כדי להשתמש בתיקייה זו לקריאה בלבד.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>עצור</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>נעצר.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>הוספת תיקייה מרוחקת</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>תיקייה זו לא נמצאת ב-{0} · נסה שוב</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>לא ניתן להציג את תוכן התיקייה · נסה שוב</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>טוען…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>יש להזין שוב את הסיסמה של {0} · הזנה…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>אין הרשאה להציג את תוכן התיקייה · נסה שוב</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>אין חיבור אל {0}; מוצגת הרשימה מ-{1} · נסה שוב</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>אין חיבור אל {0} · נסה שוב</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>פתיחה בסרגל הצד</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>רענון</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>להסיר את {0} מהרשימה? הקבצים בשרת לא ייפגעו.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>הסר מהרשימה</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>הצג {0} נוספים</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>הצג {0} נוספים ({1} בסך הכול)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>עצור</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>חיפוש בתוכן של כל התיקייה המרוחקת…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>נבדקו {0} מתוך {1} תיקיות</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>נמצאו {0} שמות ב-{1} תיקיות</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>נבדקו רק {0} התיקיות או {1} הפריטים הראשונים</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} ביקש להמתין: נעצר</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>תוכן: נבדקו רק {0} הקבצים שהורדו</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>תוכן: הורדו {0} מתוך {1} קבצים, נמצאו {2}</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>כ-{0} קבצים ({1} MB), כ-{2} בקשות אל {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>חשבון Jianguoyun חינמי מאפשר כ-600 בקשות ב-30 דקות.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>חיפוש</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>הורדו {0} מתוך {1} · נמצאו {2}</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>נעצר; מה שנמצא נשאר.</value>
+  </data>
 </root>

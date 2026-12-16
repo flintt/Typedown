@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>คัดลอกเซลล์ที่เลือกเป็น</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>เพิ่มโฟลเดอร์ระยะไกล</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>รหัสผ่านของ {0} ไม่ถูกต้องหรือถูกเปลี่ยนแล้ว · แก้ไขการเชื่อมต่อ…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} ไม่ว่าง จะลองอีกครั้งใน {1} วินาที</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>มีอีกชื่อหนึ่งที่นี่ที่ต่างกันแค่ตัวพิมพ์เล็ก/ใหญ่</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>การเชื่อมต่อของโฟลเดอร์นี้ถูกนำออกแล้ว</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>โฟลเดอร์ระยะไกลของการเชื่อมต่อนี้ในแถบด้านข้างจะถูกนำออกจากรายการด้วย: {0}</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>คัดลอกที่อยู่ระยะไกล</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>เพิ่ม</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>บักเก็ต</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>กำลังตรวจสอบ {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>การเชื่อมต่อ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>ชื่อในแถบด้านข้าง</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>อ่านรหัสผ่านของ {0} ที่นี่ไม่ได้: แก้ไขการเชื่อมต่อใน การตั้งค่า &gt; ที่เก็บข้อมูลบนคลาวด์ แล้วป้อนรหัสผ่านอีกครั้ง</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>การเชื่อมต่อใหม่</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>ยังไม่มีการเชื่อมต่อที่เก็บข้อมูลที่บันทึกไว้</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>ไม่มีโฟลเดอร์ที่นี่ กด เพิ่ม เพื่อใช้โฟลเดอร์นี้</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} อนุญาตให้อ่านโฟลเดอร์นี้แต่เขียนไม่ได้ ยังจะเพิ่มแบบอ่านอย่างเดียวหรือไม่</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} ตอบว่าบันทึกไฟล์ทดสอบแล้ว แต่อ่านกลับมาไม่ตรงกัน กด เพิ่ม อีกครั้งเพื่อใช้โฟลเดอร์นี้แบบอ่านอย่างเดียว</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>หยุด</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>หยุดแล้ว</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>เพิ่มโฟลเดอร์ระยะไกล</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>ไม่มีโฟลเดอร์นี้บน {0} · ลองอีกครั้ง</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>แสดงรายการในโฟลเดอร์นี้ไม่ได้ · ลองอีกครั้ง</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>กำลังโหลด…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>ต้องป้อนรหัสผ่านของ {0} อีกครั้ง · ป้อน…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>ไม่มีสิทธิ์แสดงรายการในโฟลเดอร์นี้ · ลองอีกครั้ง</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>ติดต่อ {0} ไม่ได้ กำลังแสดงรายการจาก {1} · ลองอีกครั้ง</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>ติดต่อ {0} ไม่ได้ · ลองอีกครั้ง</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>เปิดในแถบด้านข้าง</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>รีเฟรช</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>นำ {0} ออกจากรายการหรือไม่ ไฟล์บนเซิร์ฟเวอร์จะไม่ได้รับผลกระทบ</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>นำออกจากรายการ</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>แสดงอีก {0} รายการ</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>แสดงอีก {0} รายการ (ทั้งหมด {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>หยุด</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>ค้นหาเนื้อหาทั้งหมดในโฟลเดอร์ระยะไกล…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>ค้นแล้ว {0} จาก {1} โฟลเดอร์</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>พบ {0} ชื่อใน {1} โฟลเดอร์</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>ค้นเฉพาะ {0} โฟลเดอร์หรือ {1} รายการแรกเท่านั้น</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} ขอให้รอ: หยุดแล้ว</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>เนื้อหา: ค้นเฉพาะ {0} ไฟล์ที่ดาวน์โหลดแล้ว</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>เนื้อหา: ดาวน์โหลดแล้ว {0} จาก {1} ไฟล์ พบ {2} รายการ</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>ประมาณ {0} ไฟล์ ({1} MB) ส่งคำขอไปยัง {3} ประมาณ {2} ครั้ง</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>บัญชี Jianguoyun แบบฟรีส่งคำขอได้ประมาณ 600 ครั้งใน 30 นาที</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>ค้นหา</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>ดาวน์โหลดแล้ว {0} จาก {1} · พบ {2} รายการ</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>หยุดแล้ว ผลที่พบยังอยู่</value>
+  </data>
 </root>

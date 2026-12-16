@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} کو ایک نامکمل محفوظ کاری سے بحال کیا گیا۔</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>اس PC پر محفوظ {0} فائل(یں) ایپ کے پچھلی بار بند ہونے پر اپ لوڈ نہیں ہوئیں؛ اب اپ لوڈ کی جا رہی ہیں۔</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>یہ فائل {0} MB کی ہے۔ ڈاؤن لوڈ کر کے کھولیں؟</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>{0} سے ڈاؤن لوڈ ہو رہا ہے…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} کو {1} سے کھولا نہیں جا سکا: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>{0} میں محفوظ ہو گیا · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>{0} پر</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>{0} پر اپ لوڈ ہو رہا ہے…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0} پر تبدیل ہوا: فیصلہ آپ کریں · حل کریں…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>اس PC پر محفوظ، اپ لوڈ نہیں ہوا: {0} · دوبارہ کوشش کریں</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>اس PC پر محفوظ، اپ لوڈ کا منتظر ({0}؛ {1} پر دوبارہ کوشش)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>اس PC پر محفوظ، اپ لوڈ کا منتظر</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} پر اب یہ فائل نہیں ہے (نام بدلا، منتقل یا حذف کی گئی؟)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} بھر گیا ہے</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>فائل {0} کے لیے بہت بڑی ہے</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>فائل {0} پر کسی دوسرے پروگرام نے لاک کی ہوئی ہے</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} نے جواب دیا کہ فائل محفوظ ہو گئی، لیکن واپس پڑھنے پر وہ ویسی نہیں نکلی</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0} پر فائل تبدیل ہو گئی ہے</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>سرور کے ورژن کی جگہ ایڈیٹر کا متن رکھا گیا۔</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>آپ کی تبدیلیوں کی جگہ سرور کا ورژن لوڈ کیا گیا؛ Ctrl+Z سے وہ واپس آ جاتی ہیں۔</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>سرور سے نیا ورژن لوڈ کیا گیا؛ Ctrl+Z سے پچھلا واپس آ جاتا ہے۔</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1} پر {0} نام کی ایک چیز پہلے سے موجود ہے؛ کچھ بھی تبدیل نہیں کیا گیا۔</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{0} کو {1} سے حذف کریں؟ یہ ری سائیکل بن میں نہیں جائے گا۔</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>اس نام کی فائل پہلے سے موجود ہے</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} میں {0} نام کی فائل پہلے سے موجود ہے۔</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>چھوڑیں</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>بدلیں</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>دونوں رکھیں</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>ایک کاپی ڈاؤن لوڈ کریں</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>ریموٹ کے طور پر محفوظ کریں</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>ریموٹ کے طور پر محفوظ کریں…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>پہلے سائیڈ بار کے فولڈر مینو میں ایک ریموٹ فولڈر شامل کریں۔</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>ریموٹ فولڈر</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>فائل کا نام</value>
+  </data>
 </root>

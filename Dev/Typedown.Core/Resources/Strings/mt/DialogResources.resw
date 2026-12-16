@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} ġie rrestawrat minn salvataġġ li ma tlestiex.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} fajl(s) issejvjati fuq dan il-PC ma ttellgħux meta l-app ingħalqet l-aħħar darba; qed jittellgħu issa.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Dan il-fajl huwa {0} MB. Tniżżlu u tiftħu?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Qed iniżżel minn {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} ma setax jinfetaħ minn {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Issejvjat fuq {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Fuq {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Qed itella' fuq {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Inbidel fuq {0}: tiddeċiedi int · Solvi…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Issejvjat fuq dan il-PC, ma ttellax: {0} · Erġa' pprova</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Issejvjat fuq dan il-PC, qed jistenna li jittella' ({0}; nerġgħu nippruvaw fil-{1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Issejvjat fuq dan il-PC, qed jistenna li jittella'</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} m'għadux għandu dan il-fajl (ingħata isem ieħor, ġie mċaqlaq jew imħassar?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} mimli</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>il-fajl huwa kbir wisq għal {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>il-fajl huwa msakkar minn programm ieħor fuq {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} wieġeb li ssejvja l-fajl, iżda ma jinqarax lura l-istess</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Il-fajl fuq {0} inbidel</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Inżamm it-test fl-editur minflok il-verżjoni fuq is-server.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Ġiet mgħobbija l-verżjoni fuq is-server minflok il-bidliet tiegħek; Ctrl+Z iġibhom lura.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Ġiet mgħobbija verżjoni aktar ġdida mis-server; Ctrl+Z iġib lura dik ta' qabel.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Diġà hemm wieħed jismu {0} fuq {1}; ma nbidel xejn.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Tħassar {0} minn {1}? Ma jmurx fir-Recycle Bin.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Diġà hemm fajl b'dan l-isem</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} diġà għandu fajl jismu {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Aqbeż</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Ibdel</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Żomm it-tnejn</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Niżżel kopja</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Issejvja bħala remot</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Issejvja bħala Remot…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>L-ewwel żid fowlder remot mill-menu tal-fowlders fil-bar tal-ġenb.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Fowlder remot</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Isem il-fajl</value>
+  </data>
 </root>

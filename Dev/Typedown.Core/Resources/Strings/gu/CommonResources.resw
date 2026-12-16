@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>પસંદ કરેલા કોષોને આ રીતે કૉપિ કરો</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>રિમોટ ફોલ્ડર ઉમેરો</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0} માટેનો પાસવર્ડ ખોટો છે અથવા બદલાઈ ગયો છે · જોડાણ સંપાદિત કરો…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} વ્યસ્ત છે; {1} સેકન્ડમાં ફરી પ્રયાસ કરશે</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>અહીં બીજું એક નામ છે જે ફક્ત નાના/મોટા અક્ષરોમાં જ અલગ છે</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>આ ફોલ્ડરનું જોડાણ દૂર કરવામાં આવ્યું છે</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>બાજુ પટ્ટીમાં તેના રિમોટ ફોલ્ડર પણ સૂચિમાંથી દૂર થશે: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>રિમોટ સરનામું કૉપિ કરો</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>ઉમેરો</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>બકેટ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0} તપાસી રહ્યા છીએ…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>જોડાણ</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>બાજુ પટ્ટીમાં નામ</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>{0} નો પાસવર્ડ અહીં વાંચી શકાતો નથી: સેટિંગ્સ &gt; ક્લાઉડ સ્ટોરેજમાં જોડાણ સંપાદિત કરો અને તે ફરી દાખલ કરો.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>નવું જોડાણ</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>હજી કોઈ સ્ટોરેજ જોડાણ સાચવ્યું નથી.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>અહીં કોઈ ફોલ્ડર નથી. ઉમેરો આ ફોલ્ડર લેશે.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} આ ફોલ્ડર વાંચવા દે છે પણ તેમાં લખવા દેતું નથી. તેમ છતાં ફક્ત-વાંચન તરીકે ઉમેરવું છે?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} એ કહ્યું કે ટેસ્ટ ફાઇલ સાચવાઈ ગઈ, પણ પાછી વાંચતાં તે સરખી ન હતી. આ ફોલ્ડરનો ફક્ત-વાંચન તરીકે ઉપયોગ કરવા ફરી ઉમેરો ક્લિક કરો.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>અટકાવો</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>અટકાવ્યું.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>રિમોટ ફોલ્ડર ઉમેરો</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>આ ફોલ્ડર {0} પર નથી · ફરી પ્રયાસ કરો</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>આ ફોલ્ડરની સૂચિ બનાવી શકાઈ નથી · ફરી પ્રયાસ કરો</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>લોડ થઈ રહ્યું છે…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0} માટેનો પાસવર્ડ ફરી દાખલ કરવો પડશે · દાખલ કરો…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>આ ફોલ્ડરની સૂચિ જોવાની પરવાનગી નથી · ફરી પ્રયાસ કરો</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0} સુધી પહોંચી શકાતું નથી; {1} ની સૂચિ બતાવી રહ્યા છીએ · ફરી પ્રયાસ કરો</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0} સુધી પહોંચી શકાતું નથી · ફરી પ્રયાસ કરો</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>બાજુ પટ્ટીમાં ખોલો</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>રિફ્રેશ કરો</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0} ને સૂચિમાંથી દૂર કરવું છે? સર્વર પરની ફાઇલોને કંઈ થશે નહીં.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>સૂચિમાંથી દૂર કરો</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>વધુ {0} બતાવો</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>વધુ {0} બતાવો (કુલ {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>અટકાવો</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>આખા રિમોટ ફોલ્ડરની સામગ્રીમાં શોધો…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{1} માંથી {0} ફોલ્ડર જોયા</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{1} ફોલ્ડરમાં {0} નામ મળ્યાં</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>ફક્ત પ્રથમ {0} ફોલ્ડર અથવા {1} આઇટમ જ જોઈ</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} એ રાહ જોવા કહ્યું: અટકાવ્યું</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>સામગ્રી: ફક્ત ડાઉનલોડ કરેલી {0} ફાઇલમાં જ શોધ્યું</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>સામગ્રી: {1} માંથી {0} ફાઇલ ડાઉનલોડ થઈ, {2} મળ્યાં</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>આશરે {0} ફાઇલ ({1} MB), {3} ને આશરે {2} વિનંતી.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>મફત Jianguoyun એકાઉન્ટ 30 મિનિટમાં આશરે 600 વિનંતીની મંજૂરી આપે છે.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>શોધો</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{1} માંથી {0} ડાઉનલોડ થઈ · {2} મળ્યાં</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>અટકાવ્યું; જે મળ્યું તે રહે છે.</value>
+  </data>
 </root>

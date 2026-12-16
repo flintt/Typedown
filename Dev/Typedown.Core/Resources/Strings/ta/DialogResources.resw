@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>முடிவடையாத சேமிப்பிலிருந்து {0} மீட்டமைக்கப்பட்டது.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>கடைசியாகப் பயன்பாட்டை மூடியபோது இந்த PC யில் சேமிக்கப்பட்ட {0} கோப்பு(கள்) பதிவேற்றப்படவில்லை; இப்போது பதிவேற்றப்படுகின்றன.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>இந்தக் கோப்பு {0} MB. பதிவிறக்கித் திறக்கவா?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>{0} இலிருந்து பதிவிறக்குகிறது…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} ஐ {1} இலிருந்து திறக்க முடியவில்லை: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>{0} இல் சேமிக்கப்பட்டது · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>{0} இல்</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>{0} க்குப் பதிவேற்றுகிறது…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0} இல் மாற்றப்பட்டது: நீங்களே முடிவு செய்யுங்கள் · தீர்…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>இந்த PC யில் சேமிக்கப்பட்டது, பதிவேற்றப்படவில்லை: {0} · மீண்டும் முயல்</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>இந்த PC யில் சேமிக்கப்பட்டது, பதிவேற்றக் காத்திருக்கிறது ({0}; {1} மணிக்கு மீண்டும் முயலும்)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>இந்த PC யில் சேமிக்கப்பட்டது, பதிவேற்றக் காத்திருக்கிறது</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} இல் இந்தக் கோப்பு இனி இல்லை (மறுபெயரிடப்பட்டதா, நகர்த்தப்பட்டதா அல்லது நீக்கப்பட்டதா?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} நிரம்பியுள்ளது</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>கோப்பு {0} க்கு மிகப் பெரியது</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>{0} இல் கோப்பு வேறொரு நிரலால் பூட்டப்பட்டுள்ளது</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>கோப்பைச் சேமித்ததாக {0} பதிலளித்தது, ஆனால் திரும்பப் படிக்கும்போது அது ஒன்றாக இல்லை</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0} இல் உள்ள கோப்பு மாற்றப்பட்டுள்ளது</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>சேவையகத்தில் உள்ள பதிப்புக்குப் பதிலாகத் திருத்தியில் உள்ள உரை வைக்கப்பட்டது.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>உங்கள் மாற்றங்களுக்குப் பதிலாகச் சேவையகத்தில் உள்ள பதிப்பு ஏற்றப்பட்டது; Ctrl+Z அவற்றைத் திரும்பக் கொண்டுவரும்.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>சேவையகத்தில் உள்ள புதிய பதிப்பு ஏற்றப்பட்டது; Ctrl+Z முந்தையதைத் திரும்பக் கொண்டுவரும்.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1} இல் {0} என்ற பெயரில் ஏற்கெனவே ஒன்று உள்ளது; எதுவும் மாற்றப்படவில்லை.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{1} இலிருந்து {0} ஐ நீக்கவா? இது மறுசுழற்சி தொட்டிக்குச் செல்லாது.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>இந்தப் பெயரில் ஒரு கோப்பு அங்கே உள்ளது</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} இல் {0} என்ற பெயரில் ஏற்கெனவே ஒரு கோப்பு உள்ளது.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>தவிர்</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>மாற்று</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>இரண்டையும் வை</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>நகலைப் பதிவிறக்கு</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>தொலைநிலையாகச் சேமி</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>தொலைநிலையாகச் சேமி…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>முதலில் பக்கப் பட்டியின் கோப்புறை மெனுவில் ஒரு தொலைநிலைக் கோப்புறையைச் சேர்க்கவும்.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>தொலைநிலைக் கோப்புறை</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>கோப்புப் பெயர்</value>
+  </data>
 </root>

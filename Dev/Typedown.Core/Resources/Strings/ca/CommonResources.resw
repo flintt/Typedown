@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Copia les cel·les seleccionades com a</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Afegeix una carpeta remota</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>La contrasenya de {0} és incorrecta o ha canviat · Edita la connexió…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} està ocupat; es tornarà a provar d'aquí a {1} s</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Aquí hi ha un altre nom que només difereix en majúscules i minúscules</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>S'ha suprimit la connexió d'aquesta carpeta</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Les seves carpetes remotes de la barra lateral també es treuen de la llista: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Copia l'adreça remota</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Afegeix</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Contenidor (bucket)</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>S'està comprovant {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Connexió</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Nom a la barra lateral</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>La contrasenya de {0} no es pot llegir aquí: editeu la connexió a Configuració &gt; Emmagatzematge al núvol i torneu-la a introduir.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Connexió nova</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Encara no hi ha cap connexió d'emmagatzematge desada.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Aquí no hi ha carpetes. Afegeix agafa aquesta carpeta.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} permet llegir aquesta carpeta però no escriure-hi. Voleu afegir-la igualment, només de lectura?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} ha dit que s'ha desat un fitxer de prova, però no s'ha llegit igual. Torneu a fer clic a Afegeix per usar aquesta carpeta només de lectura.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Atura</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Aturat.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Afegeix una carpeta remota</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Aquesta carpeta no és a {0} · Torna-ho a provar</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>No s'ha pogut llistar aquesta carpeta · Torna-ho a provar</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>S'està carregant…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Cal tornar a introduir la contrasenya de {0} · Introdueix…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>No teniu permís per llistar aquesta carpeta · Torna-ho a provar</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>No es pot connectar amb {0}; es mostra la llista de {1} · Torna-ho a provar</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>No es pot connectar amb {0} · Torna-ho a provar</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Obre a la barra lateral</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Actualitza</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Voleu treure {0} de la llista? Els fitxers del servidor no es toquen.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Treu de la llista</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Mostra'n {0} més</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Mostra'n {0} més ({1} en total)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Atura</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Cerca en el contingut de tota la carpeta remota…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>S'ha mirat a {0} de {1} carpetes</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{0} noms trobats en {1} carpetes</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>només s'ha mirat a les primeres {0} carpetes o {1} elements</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} ha demanat que s'esperi: aturat</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>contingut: només s'han cercat els {0} fitxers baixats</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>contingut: {0} de {1} fitxers baixats, {2} trobats</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Uns {0} fitxers ({1} MB), unes {2} sol·licituds a {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Un compte gratuït de Jianguoyun permet unes 600 sol·licituds cada 30 minuts.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Cerca</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Baixats {0} de {1} · {2} trobats</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Aturat; el que s'ha trobat es manté.</value>
+  </data>
 </root>

@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Копировать выбранные ячейки как</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Добавить удалённую папку</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Пароль для {0} неверен или был изменён · Изменить подключение…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} занят; повтор через {1} с</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Здесь есть другое имя, отличающееся только регистром букв</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Подключение этой папки было удалено</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Его удалённые папки на боковой панели тоже будут убраны из списка: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Копировать удалённый адрес</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Бакет</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Проверка {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Подключение</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Имя на боковой панели</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Пароль для {0} здесь не читается: измените подключение в разделе «Параметры &gt; Облачное хранилище» и введите его снова.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Новое подключение</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Подключений к хранилищу пока нет.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Здесь нет папок. «Добавить» возьмёт эту папку.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} позволяет читать эту папку, но не записывать в неё. Всё равно добавить только для чтения?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} ответил, что тестовый файл сохранён, но при чтении он не совпадает. Нажмите «Добавить» ещё раз, чтобы использовать эту папку только для чтения.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Остановлено.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Добавить удалённую папку</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Этой папки нет на {0} · Повторить</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Не удалось получить список этой папки · Повторить</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Нужно снова ввести пароль для {0} · Ввести…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Нет разрешения на просмотр этой папки · Повторить</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>Нет связи с {0}; показан список от {1} · Повторить</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>Нет связи с {0} · Повторить</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Открыть на боковой панели</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Убрать {0} из списка? Файлы на сервере не затрагиваются.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Убрать из списка</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Показать ещё {0}</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Показать ещё {0} (всего {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Искать по содержимому всей удалённой папки…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Просмотрено папок: {0} из {1}</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>Найдено имён: {0} в папках: {1}</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>просмотрены только первые {0} папок или {1} элементов</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} попросил подождать: остановлено</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>содержимое: поиск только по скачанным файлам ({0})</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>содержимое: скачано файлов {0} из {1}, найдено {2}</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Около {0} файлов ({1} МБ), около {2} запросов к {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Бесплатная учётная запись Jianguoyun допускает около 600 запросов за 30 минут.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Найти</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Скачано {0} из {1} · найдено {2}</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Остановлено; найденное остаётся.</value>
+  </data>
 </root>

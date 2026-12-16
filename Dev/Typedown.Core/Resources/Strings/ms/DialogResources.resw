@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} dipulihkan daripada simpanan yang tidak selesai.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} fail yang disimpan pada PC ini tidak dimuat naik semasa apl kali terakhir ditutup; ia sedang dimuat naik sekarang.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Fail ini bersaiz {0} MB. Muat turun dan buka?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Memuat turun dari {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} tidak dapat dibuka dari {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Disimpan ke {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Pada {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Memuat naik ke {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Diubah pada {0}: anda yang tentukan · Selesaikan…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Disimpan pada PC ini, tidak dimuat naik: {0} · Cuba semula</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Disimpan pada PC ini, menunggu untuk dimuat naik ({0}; cuba semula pada {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Disimpan pada PC ini, menunggu untuk dimuat naik</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} tidak lagi mempunyai fail ini (dinamakan semula, dialihkan atau dipadam?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} penuh</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>fail terlalu besar untuk {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>fail dikunci oleh program lain pada {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} menjawab bahawa fail telah disimpan, tetapi apabila dibaca semula ia tidak sama</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Fail pada {0} telah diubah</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Teks dalam editor dikekalkan, menggantikan versi pada pelayan.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Versi pada pelayan dimuatkan, menggantikan perubahan anda; Ctrl+Z mengembalikannya.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Versi lebih baharu pada pelayan telah dimuatkan; Ctrl+Z mengembalikan versi sebelumnya.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Sudah ada satu bernama {0} pada {1}; tiada apa yang diganti.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Padam {0} dari {1}? Ia tidak masuk ke Tong Kitar Semula.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Fail dengan nama ini sudah ada</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} sudah mempunyai fail bernama {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Langkau</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Ganti</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Simpan kedua-duanya</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Muat turun salinan</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Simpan sebagai jauh</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Simpan sebagai Jauh…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Tambah folder jauh dalam menu folder bar sisi dahulu.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Folder jauh</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Nama fail</value>
+  </data>
 </root>

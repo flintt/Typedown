@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Kopírovať vybrané bunky ako</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Pridať vzdialený priečinok</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Heslo pre {0} je nesprávne alebo bolo zmenené · Upraviť pripojenie…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} je zaneprázdnené; nový pokus o {1} s</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Iný názov tu sa líši len veľkosťou písmen</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Pripojenie tohto priečinka bolo odstránené</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Jeho vzdialené priečinky na bočnom paneli sa tiež odstránia zo zoznamu: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Kopírovať vzdialenú adresu</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Pridať</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Kontajner (bucket)</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>Kontroluje sa {0}…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Pripojenie</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Názov na bočnom paneli</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Heslo pre {0} sa tu nedá prečítať: upravte pripojenie v Nastaveniach &gt; Cloudové úložisko a zadajte ho znova.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Nové pripojenie</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Zatiaľ nie je uložené žiadne pripojenie k úložisku.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Nie sú tu žiadne priečinky. Tlačidlo Pridať použije tento priečinok.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} umožňuje tento priečinok čítať, ale nie doň zapisovať. Napriek tomu ho pridať len na čítanie?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} oznámilo, že testovací súbor bol uložený, ale pri spätnom čítaní sa nezhoduje. Kliknite znova na Pridať a priečinok sa použije len na čítanie.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Zastaviť</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Zastavené.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Pridať vzdialený priečinok</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Tento priečinok na {0} nie je · Skúsiť znova</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Obsah tohto priečinka sa nepodarilo načítať · Skúsiť znova</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Načítava sa…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Heslo pre {0} treba zadať znova · Zadať…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Chýba povolenie na výpis tohto priečinka · Skúsiť znova</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0} nie je dostupné; zobrazuje sa zoznam z {1} · Skúsiť znova</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0} nie je dostupné · Skúsiť znova</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Otvoriť na bočnom paneli</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Obnoviť</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>Odstrániť {0} zo zoznamu? Súbory na serveri zostanú nedotknuté.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Odstrániť zo zoznamu</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>Zobraziť ďalšie ({0})</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>Zobraziť ďalšie ({0}, spolu {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Zastaviť</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Prehľadať obsah celého vzdialeného priečinka…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Prehľadané {0} z {1} priečinkov</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>Nájdené názvy: {0} v {1} priečinkoch</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>prehľadaných len prvých {0} priečinkov alebo {1} položiek</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} požiadalo o počkanie: zastavené</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>obsah: prehľadané len stiahnuté súbory ({0})</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>obsah: stiahnuté {0} z {1} súborov, nájdené {2}</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Približne {0} súborov ({1} MB), približne {2} požiadaviek na {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Bezplatný účet Jianguoyun povoľuje približne 600 požiadaviek za 30 minút.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Hľadať</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Stiahnuté {0} z {1} · nájdené {2}</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Zastavené; nájdené výsledky zostávajú.</value>
+  </data>
 </root>

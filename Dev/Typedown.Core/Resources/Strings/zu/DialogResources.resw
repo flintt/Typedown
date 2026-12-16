@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>I-{0} ibuyiswe kusukela ekulondolozeni okungaqedwanga.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>Amafayela angu-{0} alondolozwe kule PC awazange alayishwe lapho uhlelo luvalwa okokugcina; ayalayishwa manje.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Leli fayela lingu-{0} MB. Lilande futhi lilivule?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Ilanda ku-{0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>I-{0} ayikwazanga ukuvulwa ku-{1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Kulondolozwe ku-{0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Ku-{0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Ilayisha ku-{0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Kushintshiwe ku-{0}: wena uyanquma · Xazulula…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Kulondolozwe kule PC, akulayishwanga: {0} · Zama futhi</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Kulondolozwe kule PC, kulinde ukulayishwa ({0}; izozama futhi ngo-{1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Kulondolozwe kule PC, kulinde ukulayishwa</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>I-{0} ayisenalo leli fayela (liqanjwe kabusha, lihanjisiwe noma lisusiwe?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>I-{0} igcwele</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ifayela likhulu kakhulu ku-{0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>ifayela likhiywe olunye uhlelo ku-{0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>I-{0} iphendule ukuthi ilondoloze ifayela, kodwa alifundeki lifane</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Ifayela ku-{0} lishintshiwe</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Kugcinwe umbhalo osesihleli esikhundleni senguqulo esekuseva.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Kulayishwe inguqulo esekuseva esikhundleni sezinguquko zakho; u-Ctrl+Z uyazibuyisa.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Kulayishwe inguqulo entsha esekuseva; u-Ctrl+Z ubuyisa edlule.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Sekuvele kukhona okubizwa nge-{0} ku-{1}; akukho okubuyiselwe.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Susa i-{0} ku-{1}? Ayiyi kuMgqomo Wokulahla.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Lapha kukhona ifayela elinaleli gama</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>I-{1} isivele inefayela elibizwa nge-{0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Yeqa</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Buyisela</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Gcina kokubili</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Landa ikhophi</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Londoloza njengekude</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Londoloza njengekude…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Engeza kuqala ifolda ekude kumenyu yamafolda yebha eseceleni.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Ifolda ekude</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Igama lefayela</value>
+  </data>
 </root>

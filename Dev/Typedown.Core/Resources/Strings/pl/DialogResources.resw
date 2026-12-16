@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>Plik {0} został przywrócony z zapisu, który się nie zakończył.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>Pliki zapisane na tym komputerze ({0}) nie zostały przesłane przy ostatnim zamknięciu aplikacji; są przesyłane teraz.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Ten plik ma {0} MB. Pobrać go i otworzyć?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Pobieranie z {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Nie można otworzyć {0} z {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Zapisano w {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>W {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Przesyłanie do {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Zmieniono w {0}: zdecyduj · Rozwiąż…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Zapisano na tym komputerze, nie przesłano: {0} · Ponów</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Zapisano na tym komputerze, czeka na przesłanie ({0}; ponowna próba o {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Zapisano na tym komputerze, czeka na przesłanie</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>W {0} nie ma już tego pliku (zmieniono nazwę, przeniesiono lub usunięto?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} jest pełny</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>plik jest za duży dla {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>plik jest zablokowany przez inny program w {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} odpowiedział, że zapisał plik, ale odczytany nie jest taki sam</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Plik w {0} został zmieniony</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Zachowano tekst z edytora zamiast wersji z serwera.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Wczytano wersję z serwera zamiast twoich zmian; Ctrl+Z je przywraca.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Wczytano nowszą wersję z serwera; Ctrl+Z przywraca poprzednią.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>W {1} jest już element o nazwie {0}; nic nie zostało zastąpione.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Usunąć {0} z {1}? Element nie trafi do Kosza.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Plik o tej nazwie już istnieje</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>W {1} jest już plik o nazwie {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Pomiń</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Zamień</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Zachowaj oba</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Pobierz kopię</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Zapisz zdalnie</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Zapisz zdalnie jako…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Najpierw dodaj folder zdalny w menu folderów na pasku bocznym.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Folder zdalny</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Nazwa pliku</value>
+  </data>
 </root>

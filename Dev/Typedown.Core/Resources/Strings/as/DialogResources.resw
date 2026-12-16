@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>সম্পূৰ্ণ নোহোৱা এটা সংৰক্ষণৰ পৰা {0} পুনৰুদ্ধাৰ কৰা হ'ল।</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>শেষবাৰ এপ বন্ধ হওঁতে এই PCত সংৰক্ষিত {0}টা ফাইল আপলোড হোৱা নাছিল; এতিয়া আপলোড কৰা হৈছে।</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>এই ফাইলটো {0} MB। ডাউনলোড কৰি খুলিবনে?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>{0}ৰ পৰা ডাউনলোড হৈ আছে…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} {1}ৰ পৰা খুলিব পৰা নগ'ল: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>{0}ত সংৰক্ষিত · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>{0}ত</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>{0}লৈ আপলোড হৈ আছে…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0}ত সলনি হৈছে: আপুনি সিদ্ধান্ত লওক · সমাধান কৰক…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>এই PCত সংৰক্ষিত, আপলোড হোৱা নাই: {0} · আকৌ চেষ্টা কৰক</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>এই PCত সংৰক্ষিত, আপলোডৰ বাবে অপেক্ষাৰত ({0}; {1}ত আকৌ চেষ্টা)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>এই PCত সংৰক্ষিত, আপলোডৰ বাবে অপেক্ষাৰত</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0}ত এই ফাইলটো আৰু নাই (নাম সলনি, স্থানান্তৰ বা মচা হৈছে নেকি?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} ভৰি পৰিছে</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ফাইলটো {0}ৰ বাবে অতি ডাঙৰ</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>{0}ত ফাইলটো আন এটা প্ৰ'গ্ৰামে লক কৰি ৰাখিছে</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0}এ ফাইলটো সংৰক্ষণ কৰা বুলি উত্তৰ দিলে, কিন্তু পুনৰ পঢ়োঁতে একে নাপায়</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0}ৰ ফাইলটো সলনি হৈছে</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>ছাৰ্ভাৰৰ সংস্কৰণৰ সলনি সম্পাদকৰ পাঠ ৰখা হ'ল।</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>আপোনাৰ পৰিৱৰ্তনৰ সলনি ছাৰ্ভাৰৰ সংস্কৰণ ল'ড কৰা হ'ল; Ctrl+Z এ সেইবোৰ ঘূৰাই আনে।</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>ছাৰ্ভাৰৰ এটা নতুন সংস্কৰণ ল'ড কৰা হ'ল; Ctrl+Z এ আগৰটো ঘূৰাই আনে।</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1}ত {0} নামৰ এটা আগৰে পৰা আছে; একো প্ৰতিস্থাপন কৰা হোৱা নাই।</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{1}ৰ পৰা {0} মচিবনে? ই ৰিচাইকেল বিনলৈ নাযায়।</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>এই নামৰ ফাইল এটা আছে</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1}ত {0} নামৰ ফাইল এটা আগৰে পৰা আছে।</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>এৰি যাওক</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>প্ৰতিস্থাপন কৰক</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>দুয়োটা ৰাখক</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>এটা কপি ডাউনলোড কৰক</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>ৰিম'ট হিচাপে সংৰক্ষণ কৰক</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>ৰিম'ট হিচাপে সংৰক্ষণ কৰক…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>প্ৰথমে কাষৰ বাৰৰ ফ'ল্ডাৰ মেনুত এটা ৰিম'ট ফ'ল্ডাৰ যোগ কৰক।</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>ৰিম'ট ফ'ল্ডাৰ</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>ফাইলৰ নাম</value>
+  </data>
 </root>

@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} wurde aus einem nicht abgeschlossenen Speichervorgang wiederhergestellt.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} Datei(en), die auf diesem PC gespeichert waren, wurden beim letzten Schließen der App nicht hochgeladen; sie werden jetzt hochgeladen.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Diese Datei ist {0} MB groß. Herunterladen und öffnen?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Wird von {0} heruntergeladen…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} konnte nicht von {1} geöffnet werden: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Gespeichert in {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Auf {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Wird in {0} hochgeladen…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Auf {0} geändert: Sie entscheiden · Klären…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Auf diesem PC gespeichert, nicht hochgeladen: {0} · Wiederholen</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Auf diesem PC gespeichert, wartet auf Upload ({0}; neuer Versuch um {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Auf diesem PC gespeichert, wartet auf Upload</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} hat diese Datei nicht mehr (umbenannt, verschoben oder gelöscht?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} ist voll</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>die Datei ist zu groß für {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>die Datei ist auf {0} von einem anderen Programm gesperrt</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} meldete die Datei als gespeichert, sie lässt sich aber nicht gleich zurücklesen</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Die Datei auf {0} wurde geändert</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Der Text im Editor wurde statt der Version auf dem Server behalten.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Die Version auf dem Server wurde statt Ihrer Änderungen geladen; Ctrl+Z holt sie zurück.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Eine neuere Version vom Server wurde geladen; Ctrl+Z holt die vorherige zurück.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Auf {1} gibt es bereits ein Element namens {0}; nichts wurde ersetzt.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{0} von {1} löschen? Es kommt nicht in den Papierkorb.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Eine Datei dieses Namens ist schon vorhanden</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} enthält bereits eine Datei namens {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Überspringen</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Ersetzen</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Beide behalten</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Kopie herunterladen</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Remote speichern</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Remote speichern unter…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Fügen Sie zuerst im Ordnermenü der Seitenleiste einen Remoteordner hinzu.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Remoteordner</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Dateiname</value>
+  </data>
 </root>

@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} ካልተጠናቀቀ ማስቀመጥ ተመልሷል።</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>መተግበሪያው ባለፈው ሲዘጋ በዚህ ፒሲ ላይ የተቀመጡ {0} ፋይል(ሎች) አልተሰቀሉም፤ አሁን እየተሰቀሉ ነው።</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>ይህ ፋይል {0} MB ነው። ይውረድና ይከፈት?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>ከ{0} በማውረድ ላይ…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0}ን ከ{1} መክፈት አልተቻለም፦ {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>ወደ {0} ተቀምጧል · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>በ{0} ላይ</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>ወደ {0} በመስቀል ላይ…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>በ{0} ላይ ተቀይሯል፦ እርስዎ ይወስኑ · ፍታ…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>በዚህ ፒሲ ላይ ተቀምጧል፣ አልተሰቀለም፦ {0} · እንደገና ሞክር</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>በዚህ ፒሲ ላይ ተቀምጧል፣ ለመሰቀል በመጠባበቅ ላይ ({0}፤ በ{1} እንደገና ይሞከራል)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>በዚህ ፒሲ ላይ ተቀምጧል፣ ለመሰቀል በመጠባበቅ ላይ</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} ይህ ፋይል ከእንግዲህ የለውም (ስሙ ተቀይሯል፣ ተንቀሳቅሷል ወይም ተሰርዟል?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} ሞልቷል</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ፋይሉ ለ{0} በጣም ትልቅ ነው</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>ፋይሉ በ{0} ላይ በሌላ ፕሮግራም ተቆልፏል</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} ፋይሉን እንዳስቀመጠ መለሰ፣ ግን መልሶ ሲነበብ አንድ አይደለም</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>በ{0} ላይ ያለው ፋይል ተቀይሯል</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>በአገልጋዩ ላይ ካለው ስሪት ይልቅ በአርታዒው ያለው ጽሑፍ ተጠብቋል።</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>ከለውጦችዎ ይልቅ በአገልጋዩ ላይ ያለው ስሪት ተጭኗል፤ Ctrl+Z መልሶ ያመጣቸዋል።</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>በአገልጋዩ ላይ ያለ አዲስ ስሪት ተጭኗል፤ Ctrl+Z የቀደመውን መልሶ ያመጣል።</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>በ{1} ላይ {0} የሚባል አስቀድሞ አለ፤ ምንም አልተተካም።</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{0} ከ{1} ይሰረዝ? ወደ ሪሳይክል ቢን አይሄድም።</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>በዚህ ስም ፋይል እዚያ አለ</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} {0} የሚባል ፋይል አስቀድሞ አለው።</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>ዝለል</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>ተካ</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>ሁለቱንም አቆይ</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>ቅጂ አውርድ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>እንደ ርቀት አስቀምጥ</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>እንደ ርቀት አስቀምጥ…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>መጀመሪያ በጎን ባሩ የፎልደር ምናሌ ውስጥ የርቀት ፎልደር ያክሉ።</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>የርቀት ፎልደር</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>የፋይል ስም</value>
+  </data>
 </root>

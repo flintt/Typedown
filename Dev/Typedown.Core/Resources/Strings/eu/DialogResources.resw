@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} amaitu ez zen gordetze batetik leheneratu da.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>Ordenagailu honetan gordetako {0} fitxategi ez ziren igo aplikazioa azkenekoz itxi zenean; orain igotzen ari dira.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Fitxategi honek {0} MB ditu. Deskargatu eta ireki?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>{0}(e)tik deskargatzen…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Ezin izan da {0} ireki {1}(e)tik: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>{0}(e)n gordeta · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>{0}(e)n</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>{0}(e)ra igotzen…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0}(e)n aldatu da: zuk erabaki · Konpondu…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Ordenagailu honetan gordeta, igo gabe: {0} · Saiatu berriro</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Ordenagailu honetan gordeta, igotzeko zain ({0}; berriro {1}(e)tan)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Ordenagailu honetan gordeta, igotzeko zain</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0}(e)k ez du fitxategi hau jada (izena aldatu, lekuz aldatu edo ezabatu da?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} beteta dago</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>fitxategia handiegia da {0}(r)entzat</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>beste programa batek blokeatuta dauka fitxategia {0}(e)n</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0}(e)k fitxategia gorde zuela erantzun zuen, baina ez da berdin irakurtzen</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0}(e)ko fitxategia aldatu egin da</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Editoreko testua gorde da, zerbitzariko bertsioaren gainetik.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Zerbitzariko bertsioa kargatu da zure aldaketen gainetik; Ctrl+Z sakatuta itzultzen dira.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Zerbitzariko bertsio berriago bat kargatu da; Ctrl+Z sakatuta aurrekoa itzultzen da.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Badago {0} izeneko bat {1}(e)n; ez da ezer ordeztu.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{0} ezabatu {1}(e)tik? Ez doa Birziklapen-ontzira.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Izen hau duen fitxategi bat badago</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1}(e)k badu {0} izeneko fitxategi bat.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Saltatu</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Ordeztu</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Gorde biak</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Deskargatu kopia bat</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Gorde urruneko gisa</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Gorde urruneko gisa…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Gehitu lehenik urruneko karpeta bat alboko barrako karpeta-menuan.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Urruneko karpeta</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Fitxategi-izena</value>
+  </data>
 </root>

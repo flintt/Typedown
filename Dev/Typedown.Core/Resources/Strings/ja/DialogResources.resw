@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} を、完了しなかった保存から復元しました。</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>前回アプリを閉じたときにこの PC に保存されたままアップロードされていないファイルが {0} 件あります。今からアップロードします。</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>このファイルは {0} MB です。ダウンロードして開きますか?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>{0} からダウンロードしています…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{1} から {0} を開けませんでした: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>{0} に保存しました · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>{0} 上</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>{0} にアップロードしています…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0} で変更されています。どうするか選んでください · 解決…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>この PC に保存済み、アップロードされていません: {0} · 再試行</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>この PC に保存済み、アップロード待ち ({0}、{1} に再試行)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>この PC に保存済み、アップロード待ち</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} にこのファイルがありません (名前の変更、移動、削除のいずれか?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} がいっぱいです</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ファイルが大きすぎて {0} に保存できません</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>{0} 上のファイルが別のプログラムによってロックされています</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} はファイルを保存したと応答しましたが、読み戻した内容が一致しません</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0} 上のファイルが変更されました</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>サーバー上のバージョンではなく、エディターの内容を残しました。</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>変更の代わりにサーバー上のバージョンを読み込みました。Ctrl+Z で元に戻せます。</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>サーバー上の新しいバージョンを読み込みました。Ctrl+Z で前の内容に戻せます。</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1} には既に {0} という名前の項目があります。何も置き換えていません。</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{1} から {0} を削除しますか? ごみ箱には移動しません。</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>同じ名前のファイルがあります</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} には既に {0} という名前のファイルがあります。</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>置き換える</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>両方を保持</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>コピーをダウンロード</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>リモートに保存</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>リモートに名前を付けて保存…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>先にサイドバーのフォルダー メニューでリモート フォルダーを追加してください。</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>リモート フォルダー</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>ファイル名</value>
+  </data>
 </root>

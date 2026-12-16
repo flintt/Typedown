@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>निवडलेले सेल या रूपात कॉपी करा</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>रिमोट फोल्डर जोडा</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0} चा पासवर्ड चुकीचा आहे किंवा बदलला आहे · कनेक्शन संपादित करा…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} व्यस्त आहे; {1} सेकंदांनी पुन्हा प्रयत्न</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>येथील दुसरे एक नाव फक्त अक्षरांच्या लहान-मोठेपणात वेगळे आहे</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>या फोल्डरचे कनेक्शन काढले गेले</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>साइड बारमधील त्याचे रिमोट फोल्डरही सूचीतून काढले जातील: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>रिमोट पत्ता कॉपी करा</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>जोडा</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>बकेट</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0} तपासत आहे…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>कनेक्शन</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>साइड बारमधील नाव</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>{0} चा पासवर्ड येथे वाचता येत नाही: सेटिंग्ज &gt; क्लाउड स्टोरेज मध्ये कनेक्शन संपादित करा आणि तो पुन्हा टाका.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>नवीन कनेक्शन</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>अजून कोणतेही स्टोरेज कनेक्शन जतन केलेले नाही.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>येथे फोल्डर नाहीत. जोडा हे फोल्डर घेते.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} हे फोल्डर वाचू देते पण लिहू देत नाही. तरीही फक्त-वाचनीय म्हणून जोडायचे?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} ने चाचणी फाइल जतन झाल्याचे सांगितले, पण परत वाचल्यावर ती सारखी नाही. हे फोल्डर फक्त-वाचनीय वापरण्यासाठी पुन्हा जोडा क्लिक करा.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>थांबवा</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>थांबवले.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>रिमोट फोल्डर जोडा</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>हे फोल्डर {0} वर नाही · पुन्हा प्रयत्न करा</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>हे फोल्डर सूचीबद्ध करता आले नाही · पुन्हा प्रयत्न करा</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>लोड होत आहे…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0} चा पासवर्ड पुन्हा टाकावा लागेल · टाका…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>हे फोल्डर सूचीबद्ध करण्याची परवानगी नाही · पुन्हा प्रयत्न करा</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0} पर्यंत पोहोचता येत नाही; {1} ची सूची दाखवत आहे · पुन्हा प्रयत्न करा</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0} पर्यंत पोहोचता येत नाही · पुन्हा प्रयत्न करा</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>साइड बारमध्ये उघडा</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>रिफ्रेश करा</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0} सूचीतून काढायचे? सर्व्हरवरील फाइल्सना हात लावला जात नाही.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>सूचीतून काढा</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>आणखी {0} दाखवा</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>आणखी {0} दाखवा (एकूण {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>थांबवा</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>संपूर्ण रिमोट फोल्डरच्या मजकुरात शोधा…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{1} पैकी {0} फोल्डर पाहिले</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{1} फोल्डरमध्ये {0} नावे सापडली</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>फक्त पहिले {0} फोल्डर किंवा {1} आयटम पाहिले</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} ने थांबायला सांगितले: थांबवले</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>मजकूर: फक्त डाउनलोड केलेल्या {0} फाइल्समध्ये शोधले</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>मजकूर: {1} पैकी {0} फाइल्स डाउनलोड केल्या, {2} सापडले</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>सुमारे {0} फाइल्स ({1} MB), {3} कडे सुमारे {2} विनंत्या.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Jianguoyun चे मोफत खाते 30 मिनिटांत सुमारे 600 विनंत्यांना परवानगी देते.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>शोधा</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{1} पैकी {0} डाउनलोड केल्या · {2} सापडले</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>थांबवले; जे सापडले ते राहते.</value>
+  </data>
 </root>

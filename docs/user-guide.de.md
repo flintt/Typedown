@@ -11,7 +11,8 @@ Dieses Handbuch beschreibt Version 1.4. Menü- und Einstellungsnamen werden so a
 - [5. Bilder hochladen](#5-bilder-hochladen)
 - [6. Designs](#6-designs)
 - [7. Exportieren, drucken und teilen](#7-exportieren-drucken-und-teilen)
-- [8. Häufige Fragen](#8-häufige-fragen)
+- [8. Remoteordner (WebDAV / S3)](#8-remoteordner-webdav--s3)
+- [9. Häufige Fragen](#9-häufige-fragen)
 
 ---
 
@@ -34,7 +35,7 @@ Dieses Handbuch beschreibt Version 1.4. Menü- und Einstellungsnamen werden so a
 
 **Standard-App**: Im Installationsprogramm können Sie wählen, ob `.md`-Dateien standardmäßig mit dieser App geöffnet werden; so oder so erscheint sie unter „Öffnen mit“ und in den Standard-Apps von Windows. Bei der Deinstallation wird sie dort wieder entfernt.
 
-Das Menü **Hilfe**: **Benutzerhandbuch** (dieses Handbuch), **Tastenkombinationen** (die Seite mit den Tastenkombinationen in den Einstellungen), Feedback (siehe Abschnitt 8) und **Über**.
+Das Menü **Hilfe**: **Benutzerhandbuch** (dieses Handbuch), **Tastenkombinationen** (die Seite mit den Tastenkombinationen in den Einstellungen), Feedback (siehe Abschnitt 9) und **Über**.
 
 **Startseite**: Ein leerer Tab zeigt die Startseite: neues Dokument, Datei oder Ordner öffnen, Ihre Favoriten sowie die zuletzt geöffneten Dateien und Ordner. Fangen Sie einfach an zu tippen, um im leeren Dokument zu schreiben. Datei → Start (Ctrl+Shift+H) oder das ⌂ links in der Tableiste holt sie zurück, ohne etwas zu schließen. Abschalten lässt sie sich unter Einstellungen → Allgemein → Start.
 
@@ -470,7 +471,43 @@ Handy-App installieren, Senden und Empfangen im Einzelnen, Kontingente und Fehle
 
 ---
 
-## 8. Häufige Fragen
+## 8. Remoteordner (WebDAV / S3)
+
+Markdown-Dateien auf einem NAS, bei Jianguoyun, in Nextcloud oder in S3-kompatiblem Speicher (R2, OSS, COS, MinIO und andere) direkt in der Seitenleiste durchblättern, öffnen und speichern.
+
+### 8.1 Einen Remoteordner hinzufügen
+
+1. Speichern Sie zuerst eine Verbindung unter **Einstellungen → Cloudspeicher** (oder wählen Sie im nächsten Schritt **Neue Verbindung…**).
+2. Klicken Sie oben in der Seitenleiste auf den Pfeil neben dem Ordnernamen und wählen Sie **Remoteordner hinzufügen…**.
+3. Wählen Sie die Verbindung (bei S3 auch den Bucket), klicken Sie sich bis zum gewünschten Ordner durch, prüfen Sie den Namen, den die Seitenleiste anzeigen wird, und wählen Sie **Hinzufügen**. Beim Hinzufügen wird geprüft, ob der Server verhindern kann, dass zwei Geräte gegenseitig ihre Änderungen überschreiben.
+
+Danach steht er in diesem Menü bei den zuletzt verwendeten Ordnern: Ein Klick stellt die Seitenleiste auf ihn um; mit einem Rechtsklick wählen Sie **Aus der Liste entfernen** (die Dateien auf dem Server bleiben unberührt). Auch **Einstellungen → Cloudspeicher** listet unter jeder Verbindung ihre Remoteordner auf.
+
+### 8.2 Durchblättern
+
+- Ein Ordner wird aufgelistet, wenn Sie ihn öffnen, jeweils eine Ebene; „Wird geladen…“ erscheint nur, wenn das länger als eine Sekunde dauert, und das Schließen des Ordners bricht es ab.
+- Nichts wird nach Zeitplan aktualisiert: Die Schaltfläche „Aktualisieren“ oben in der Seitenleiste oder F5 listet die geöffneten Ebenen neu auf; kommt das Fenster wieder in den Vordergrund, werden Ebenen, die seit über 2 Minuten nicht aufgelistet wurden, erneut aufgelistet.
+- Eine Ebene mit mehr als 1.000 Einträgen zeigt zuerst 1.000; **… weitere anzeigen** am Ende zeigt den Rest.
+- Ist der Server nicht erreichbar, bleibt die letzte Liste stehen und zeigt an, wann sie erstellt wurde; klicken Sie auf diese Zeile, um es erneut zu versuchen. Nach einem Neustart ohne Netzwerk sehen Sie weiterhin die letzte Liste und können die heruntergeladenen Dateien öffnen.
+
+### 8.3 Öffnen und speichern
+
+- Zum Öffnen klicken oder doppelklicken Sie wie bei lokalen Dateien. Die Datei wird in eine Arbeitskopie auf diesem PC heruntergeladen; Bilder, die das Dokument über einen relativen Pfad einbindet, kommen mit.
+- Gespeichert wird immer zuerst auf diesem PC, hochgeladen im Hintergrund: **Ctrl+S** lädt sofort hoch; bei eingeschaltetem automatischem Speichern folgt der Upload 3 Sekunden, nachdem Sie aufgehört haben zu tippen, und für dasselbe Dokument höchstens alle 30 Sekunden. Während des Uploads schreiben Sie weiter; nichts wartet auf das Netzwerk.
+- ☁ auf einem Tab kennzeichnet ein Remotedokument, ↑ einen wartenden oder laufenden Upload, ! etwas, das Ihr Eingreifen braucht. Die Statusleiste zeigt „Gespeichert in X · Uhrzeit“, „Auf diesem PC gespeichert, wartet auf Upload (Grund)“ usw.; klicken Sie darauf, um es erneut zu versuchen.
+- Ist der Server nicht erreichbar, bleibt der Text auf diesem PC und wird später von selbst hochgeladen; beim Beenden wird höchstens 5 Sekunden länger gewartet, und was dann noch übrig ist, wird beim nächsten Start hochgeladen.
+- Hat jemand anderes (oder ein anderes Gerät) die Datei auf dem Server geändert, werden Sie gefragt: **Meine behalten** oder **Neu laden**; die Fassung, die Sie nicht behalten, kommt in den Ordner Kept, und nach Neu laden holt Ctrl+Z Ihre Änderungen zurück. Haben Sie nichts geändert, wird eine neuere Fassung vom Server von selbst geladen.
+- **Datei → Remote speichern unter…** speichert das aktuelle Dokument in einen Remoteordner.
+
+### 8.4 Dateien und Suche
+
+- Ein Rechtsklick auf einen Remoteordner bietet Neue Datei, Neuer Ordner, Umbenennen und Löschen (gelöscht wird auf dem Server, nicht in den Papierkorb; die Kopie auf diesem PC wird vorher in Kept aufbewahrt). Eine Datei hat außerdem **Kopie herunterladen…** und **Remoteadresse kopieren** (ohne Passwort darin).
+- Eine Remotedatei, die Sie auf einen anderen Ordner desselben Speicherorts ziehen, wird verschoben; Dateien, die Sie aus dem Explorer auf einen Remoteordner ziehen, werden als Kopien hochgeladen, mit Rückfrage bei einem schon vorhandenen Namen (Ersetzen, Beide behalten oder Überspringen).
+- Die Suche der Seitenleiste funktioniert auch in Remoteordnern: Dateinamen werden auch in noch nicht geöffneten Ordnern gesucht (höchstens 200 Ordner, und Sie können sie abbrechen); Inhalte werden nur in bereits heruntergeladenen Dateien durchsucht, bis Sie **Den Inhalt des ganzen Remoteordners durchsuchen…** wählen – das lädt den Rest zum Durchsuchen herunter und sagt Ihnen bei vielen Dateien vorher ungefähr, wie viel das ist.
+
+---
+
+## 9. Häufige Fragen
 
 **Bilder werden nicht angezeigt**
 

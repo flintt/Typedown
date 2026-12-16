@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} аяқталмаған сақтаудан қалпына келтірілді.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>Қолданба соңғы рет жабылғанда осы компьютерде сақталған {0} файл кері жүктелмеген еді; қазір кері жүктелуде.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Бұл файлдың өлшемі {0} МБ. Жүктеп алып, ашу керек пе?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>{0} ішінен жүктеп алынуда…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} файлын {1} ішінен ашу мүмкін болмады: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>{0} ішіне сақталды · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>{0} ішінде</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>{0} ішіне кері жүктелуде…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0} ішінде өзгертілді: шешімді сіз қабылдайсыз · Шешу…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Осы компьютерде сақталды, кері жүктелмеді: {0} · Қайталау</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Осы компьютерде сақталды, кері жүктеуді күтуде ({0}; {1} кезінде қайталанады)</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Осы компьютерде сақталды, кері жүктеуді күтуде</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} ішінде бұл файл енді жоқ (атауы өзгертілді, жылжытылды немесе жойылды ма?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} толы</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>файл {0} үшін тым үлкен</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>файлды {0} ішіндегі басқа бағдарлама құлыптаған</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} файлды сақтадым деп жауап берді, бірақ қайта оқығанда сәйкес келмейді</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0} ішіндегі файл өзгертілді</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Сервердегі нұсқаның орнына өңдегіштегі мәтін қалдырылды.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Өзгертулеріңіздің орнына сервердегі нұсқа жүктелді; Ctrl+Z оларды қайтарады.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Сервердегі жаңарақ нұсқа жүктелді; Ctrl+Z алдыңғысын қайтарады.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1} ішінде {0} атты элемент бар; ештеңе ауыстырылмады.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>{0} элементін {1} ішінен өшіру керек пе? Ол Себетке түспейді.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Осы атаумен файл бар</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} ішінде {0} атты файл бар.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Өткізіп жіберу</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Ауыстыру</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Екеуін де сақтау</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Көшірмесін жүктеп алу</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Қашықтағыға сақтау</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Қашықтағыға сақтау…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Алдымен бүйірлік жолақтың қалта мәзірінде қашықтағы қалта қосыңыз.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Қашықтағы қалта</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Файл атауы</value>
+  </data>
 </root>

@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} a fost restaurat dintr-o salvare care nu s-a terminat.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} fișier(e) salvat(e) pe acest PC nu au fost încărcate la ultima închidere a aplicației; se încarcă acum.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Acest fișier are {0} MB. Îl descarci și îl deschizi?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Se descarcă de pe {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} nu a putut fi deschis de pe {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Salvat pe {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Pe {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Se încarcă pe {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Modificat pe {0}: tu decizi · Rezolvă…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Salvat pe acest PC, neîncărcat: {0} · Reîncearcă</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Salvat pe acest PC, așteaptă încărcarea ({0}; se reîncearcă la {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Salvat pe acest PC, așteaptă încărcarea</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} nu mai are acest fișier (redenumit, mutat sau șters?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} este plin</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>fișierul este prea mare pentru {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>fișierul este blocat de alt program pe {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} a răspuns că a salvat fișierul, dar la recitire nu este identic</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Fișierul de pe {0} a fost modificat</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>S-a păstrat textul din editor în locul versiunii de pe server.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>S-a încărcat versiunea de pe server peste modificările tale; Ctrl+Z le aduce înapoi.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>S-a încărcat o versiune mai nouă de pe server; Ctrl+Z o aduce înapoi pe cea dinainte.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Există deja un element numit {0} pe {1}; nu s-a înlocuit nimic.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Ștergi {0} de pe {1}? Nu ajunge în Coșul de reciclare.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Există deja un fișier cu acest nume</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} are deja un fișier numit {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Omite</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Înlocuiește</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Păstrează-le pe amândouă</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Descarcă o copie</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Salvare la distanță</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Salvare la distanță…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Adaugă mai întâi un folder la distanță din meniul de foldere al barei laterale.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Folder la distanță</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Nume fișier</value>
+  </data>
 </root>

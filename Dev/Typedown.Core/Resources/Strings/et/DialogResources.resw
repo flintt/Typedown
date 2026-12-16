@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} taastati salvestusest, mis jäi lõpetamata.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} faili, mis on selles arvutis salvestatud, jäi rakenduse viimasel sulgemisel üles laadimata; laadin need nüüd üles.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>See fail on {0} MB. Kas laadida alla ja avada?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Allalaadimine asukohast {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Faili {0} ei saanud asukohast {1} avada: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Salvestatud asukohta {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Asukohas {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Üleslaadimine asukohta {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Muudetud asukohas {0}: otsustage ise · Lahenda…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Salvestatud selles arvutis, üles laadimata: {0} · Proovi uuesti</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Salvestatud selles arvutis, ootab üleslaadimist ({0}; uus katse kell {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Salvestatud selles arvutis, ootab üleslaadimist</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>Asukohas {0} pole seda faili enam (ümber nimetatud, teisaldatud või kustutatud?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} on täis</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>fail on asukoha {0} jaoks liiga suur</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>faili on lukustanud teine programm asukohas {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} vastas, et fail salvestati, kuid tagasi lugedes pole see sama</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Fail asukohas {0} on muutunud</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Redaktoris olev tekst jäeti alles serveris oleva versiooni asemel.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Laaditi serveris olev versioon teie muudatuste asemel; Ctrl+Z toob need tagasi.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Laaditi serverist uuem versioon; Ctrl+Z toob eelmise tagasi.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Asukohas {1} on juba üksus nimega {0}; midagi ei asendatud.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Kas kustutada {0} asukohast {1}? See ei lähe prügikasti.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Sellenimeline fail on juba olemas</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>Asukohas {1} on juba fail nimega {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Jäta vahele</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Asenda</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Säilita mõlemad</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Laadi alla koopia</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Salvesta kaugasukohta</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Salvesta kaugasukohta…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Lisage esmalt kaugkaust külgriba kaustamenüüs.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Kaugkaust</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Failinimi</value>
+  </data>
 </root>

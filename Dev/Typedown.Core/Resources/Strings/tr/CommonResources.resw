@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Seçili hücreleri farklı kopyala</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Uzak klasör ekle</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>{0} parolası yanlış veya değiştirildi · Bağlantıyı düzenle…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} meşgul; {1} sn sonra yeniden denenecek</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Burada yalnızca büyük/küçük harf bakımından farklı başka bir ad var</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Bu klasörün bağlantısı kaldırıldı</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Kenar çubuğunda bu bağlantıyı kullanan uzak klasörler de listeden kaldırılır: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Uzak adresi kopyala</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0} denetleniyor…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Bağlantı</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Kenar çubuğundaki ad</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>{0} parolası burada okunamıyor: bağlantıyı Ayarlar &gt; Bulut depolama bölümünde düzenleyip parolayı yeniden girin.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Yeni bağlantı</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Henüz kaydedilmiş depolama bağlantısı yok.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Burada klasör yok. Ekle bu klasörü kullanır.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} bu klasörün okunmasına izin veriyor ama yazılmasına izin vermiyor. Yine de salt okunur olarak eklensin mi?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} bir test dosyasının kaydedildiğini bildirdi, ancak dosya geri okunduğunda aynı değildi. Bu klasörü salt okunur kullanmak için yeniden Ekle'ye tıklayın.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Durduruldu.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Uzak klasör ekle</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Bu klasör {0} üzerinde yok · Yeniden dene</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Bu klasör listelenemedi · Yeniden dene</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Yükleniyor…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>{0} parolasının yeniden girilmesi gerekiyor · Gir…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Bu klasörü listeleme izni yok · Yeniden dene</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0} ile bağlantı kurulamıyor; {1} tarihli liste gösteriliyor · Yeniden dene</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0} ile bağlantı kurulamıyor · Yeniden dene</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>Kenar çubuğunda aç</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0} listeden kaldırılsın mı? Sunucudaki dosyalara dokunulmaz.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Listeden kaldır</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>{0} tane daha göster</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>{0} tane daha göster (toplam {1})</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Uzak klasörün tüm içeriğinde ara…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{1} klasörün {0} tanesine bakıldı</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{1} klasörde {0} ad bulundu</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>yalnızca ilk {0} klasöre veya {1} öğeye bakıldı</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} beklemeyi istedi: durduruldu</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>içerik: yalnızca indirilen {0} dosyada arandı</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>içerik: {1} dosyanın {0} tanesi indirildi, {2} bulundu</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Yaklaşık {0} dosya ({1} MB), {3} hizmetine yaklaşık {2} istek.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Ücretsiz bir Jianguoyun hesabı 30 dakikada yaklaşık 600 isteğe izin verir.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{1} dosyanın {0} tanesi indirildi · {2} bulundu</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Durduruldu; bulunanlar kalır.</value>
+  </data>
 </root>

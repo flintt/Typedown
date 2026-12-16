@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} a été restauré à partir d'un enregistrement qui ne s'est pas terminé.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} fichier(s) enregistré(s) sur ce PC n'avaient pas été envoyés à la dernière fermeture de l'application ; envoi en cours.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Ce fichier fait {0} Mo. Le télécharger et l'ouvrir ?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Téléchargement depuis {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>Impossible d'ouvrir {0} depuis {1} : {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Enregistré sur {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Sur {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Envoi vers {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Modifié sur {0} : à vous de décider · Résoudre…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Enregistré sur ce PC, non envoyé : {0} · Réessayer</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Enregistré sur ce PC, en attente d'envoi ({0} ; nouvel essai à {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Enregistré sur ce PC, en attente d'envoi</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} n'a plus ce fichier (renommé, déplacé ou supprimé ?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} est plein</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>le fichier est trop volumineux pour {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>le fichier est verrouillé par un autre programme sur {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} a répondu avoir enregistré le fichier, mais il ne se relit pas à l'identique</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Le fichier sur {0} a été modifié</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Le texte de l'éditeur a été conservé à la place de la version du serveur.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>La version du serveur a été chargée à la place de vos modifications ; Ctrl+Z les rétablit.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Une version plus récente a été chargée depuis le serveur ; Ctrl+Z rétablit la précédente.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Il existe déjà un élément nommé {0} sur {1} ; rien n'a été remplacé.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Supprimer {0} de {1} ? L'élément ne va pas dans la Corbeille.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Un fichier de ce nom existe déjà</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} contient déjà un fichier nommé {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Ignorer</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Remplacer</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Conserver les deux</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Télécharger une copie</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Enregistrer à distance</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Enregistrer à distance sous…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Ajoutez d'abord un dossier distant depuis le menu des dossiers de la barre latérale.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Dossier distant</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Nom du fichier</value>
+  </data>
 </root>

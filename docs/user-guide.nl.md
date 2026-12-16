@@ -11,7 +11,8 @@ Deze handleiding gaat over versie 1.4. Menu's en instellingen worden genoemd zoa
 - [5. Afbeeldingen uploaden](#5-afbeeldingen-uploaden)
 - [6. Thema's](#6-themas)
 - [7. Exporteren, afdrukken en delen](#7-exporteren-afdrukken-en-delen)
-- [8. Veelgestelde vragen](#8-veelgestelde-vragen)
+- [8. Externe mappen (WebDAV / S3)](#8-externe-mappen-webdav--s3)
+- [9. Veelgestelde vragen](#9-veelgestelde-vragen)
 
 ---
 
@@ -34,7 +35,7 @@ Deze handleiding gaat over versie 1.4. Menu's en instellingen worden genoemd zoa
 
 **Standaard-app**: in het installatieprogramma kies je of `.md`-bestanden standaard met deze app worden geopend; hoe dan ook staat hij onder "Openen met" en in Standaard-apps van Windows. Bij het verwijderen van de app verdwijnt hij daar weer.
 
-Het menu **Help**: **Gebruikershandleiding** (deze handleiding), **Sneltoetsen** (de pagina met sneltoetsen in de instellingen), feedback (zie hoofdstuk 8) en **Over**.
+Het menu **Help**: **Gebruikershandleiding** (deze handleiding), **Sneltoetsen** (de pagina met sneltoetsen in de instellingen), feedback (zie hoofdstuk 9) en **Over**.
 
 **Startpagina**: een leeg tabblad toont de startpagina: een nieuw document, een bestand of map openen, je favorieten, en de bestanden en mappen die je onlangs hebt geopend. Begin gewoon te typen om in het lege document te schrijven. Bestand → Start (Ctrl+Shift+H) of de ⌂ links in de tabbalk brengt haar terug zonder iets te sluiten. Je kunt haar uitzetten onder Instellingen → Algemeen → Opstarten.
 
@@ -470,7 +471,43 @@ De telefoonapp installeren, hoe versturen en ontvangen werkt, limieten en proble
 
 ---
 
-## 8. Veelgestelde vragen
+## 8. Externe mappen (WebDAV / S3)
+
+Blader door, open en sla de Markdown-bestanden op een NAS, Jianguoyun, Nextcloud of S3-compatibele opslag (R2, OSS, COS, MinIO en andere) op, rechtstreeks in de zijbalk.
+
+### 8.1 Een externe map toevoegen
+
+1. Sla eerst een verbinding op in **Instellingen → Cloudopslag** (of kies **Nieuwe verbinding…** in de volgende stap).
+2. Klik op de pijl naast de mapnaam bovenaan de zijbalk en kies **Externe map toevoegen…**.
+3. Kies de verbinding (en bij S3 de bucket), klik door naar de map die je wilt, controleer de naam die de zijbalk zal tonen en kies **Toevoegen**. Bij het toevoegen wordt gecontroleerd of de server kan voorkomen dat twee apparaten elkaars wijzigingen overschrijven.
+
+Vanaf dan staat de map in dat menu bij de recente mappen: één klik zet de zijbalk erop; klik er met de rechtermuisknop op voor **Uit lijst verwijderen** (de bestanden op de server blijven onaangeroerd). **Instellingen → Cloudopslag** toont de externe mappen ook onder elke verbinding.
+
+### 8.2 Bladeren
+
+- Een map wordt opgehaald wanneer je hem opent, één niveau tegelijk; ‘Laden…’ verschijnt alleen als dat langer dan een seconde duurt, en de map sluiten stopt het.
+- Niets wordt op een timer vernieuwd: de vernieuwknop bovenaan de zijbalk, of F5, haalt de geopende niveaus opnieuw op; komt het venster weer op de voorgrond, dan worden niveaus die langer dan 2 minuten niet zijn opgehaald opnieuw opgehaald.
+- Een niveau met meer dan 1.000 items toont eerst 1.000; **Nog … weergeven** aan het eind toont de rest.
+- Is de server niet bereikbaar, dan blijft de laatste lijst staan, met wanneer die is gemaakt; klik op die regel om het opnieuw te proberen. Na een herstart zonder netwerk zie je nog steeds de laatste lijst en kun je de bestanden openen die je hebt gedownload.
+
+### 8.3 Openen en opslaan
+
+- Klik of dubbelklik om te openen, net als bij lokale bestanden. Het bestand wordt gedownload naar een werkkopie op deze pc; afbeeldingen waar het document met een relatief pad naar verwijst, komen mee.
+- Opslaan gaat altijd eerst naar deze pc en wordt op de achtergrond geüpload: **Ctrl+S** uploadt meteen; met automatisch opslaan aan volgt de upload 3 seconden nadat je stopt met typen, en hoogstens elke 30 seconden voor hetzelfde document. Je blijft bewerken terwijl er geüpload wordt; niets wacht op het netwerk.
+- ☁ op een tabblad markeert een extern document, ↑ een upload die wacht of bezig is, ! iets waar jij naar moet kijken. De statusbalk meldt ‘Opgeslagen in X · tijd’, ‘Opgeslagen op deze pc, wacht op upload (reden)’ enzovoort; klik erop om het opnieuw te proberen.
+- Is de server niet bereikbaar, dan blijft de tekst op deze pc en wordt hij later vanzelf geüpload; afsluiten wacht hoogstens 5 seconden extra, en wat overblijft gaat bij de volgende start omhoog.
+- Heeft iemand anders (of een ander apparaat) het bestand op de server gewijzigd, dan krijg je de vraag: **Mijn versie behouden** of **Opnieuw laden**; de versie die je niet hebt behouden gaat naar de map Kept, en na Opnieuw laden haalt Ctrl+Z je wijzigingen terug. Heb je niets gewijzigd, dan wordt een nieuwere versie op de server vanzelf geladen.
+- **Bestand → Opslaan als extern…** slaat het huidige document op in een externe map.
+
+### 8.4 Bestanden en zoeken
+
+- Klik met de rechtermuisknop op een externe map voor Nieuw bestand, Nieuwe map, Naam wijzigen en Verwijderen (verwijderd op de server, niet naar de Prullenbak; de kopie op deze pc wordt eerst in Kept bewaard). Een bestand heeft ook **Een kopie downloaden…** en **Extern adres kopiëren** (zonder wachtwoord erin).
+- Een extern bestand naar een andere map op dezelfde locatie slepen verplaatst het; bestanden vanuit Verkenner naar een externe map slepen uploadt kopieën, met een vraag bij een naam die er al is (Vervangen, Beide behouden of Overslaan).
+- Het zoeken in de zijbalk werkt ook in externe mappen: bestandsnamen worden gezocht in de mappen die nog niet zijn geopend (hoogstens 200 mappen, en je kunt het stoppen); inhoud wordt alleen doorzocht in de bestanden die al zijn gedownload, totdat je **De inhoud van de hele externe map doorzoeken…** kiest, dat de rest downloadt om die te doorzoeken en je eerst ongeveer zegt hoeveel dat is als het er veel zijn.
+
+---
+
+## 9. Veelgestelde vragen
 
 **Afbeeldingen worden niet getoond**
 

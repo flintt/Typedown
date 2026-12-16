@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>กู้คืน {0} จากการบันทึกที่ไม่เสร็จสมบูรณ์แล้ว</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>มี {0} ไฟล์ที่บันทึกไว้ในพีซีเครื่องนี้แต่ยังไม่ได้อัปโหลดเมื่อปิดแอปครั้งล่าสุด กำลังอัปโหลดตอนนี้</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>ไฟล์นี้มีขนาด {0} MB ดาวน์โหลดและเปิดหรือไม่</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>กำลังดาวน์โหลดจาก {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>เปิด {0} จาก {1} ไม่ได้: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>บันทึกไปยัง {0} แล้ว · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>บน {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>กำลังอัปโหลดไปยัง {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>มีการเปลี่ยนแปลงบน {0}: คุณเป็นผู้ตัดสินใจ · จัดการ…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>บันทึกในพีซีเครื่องนี้แล้ว ยังไม่ได้อัปโหลด: {0} · ลองอีกครั้ง</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>บันทึกในพีซีเครื่องนี้แล้ว รออัปโหลด ({0}; จะลองอีกครั้งเวลา {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>บันทึกในพีซีเครื่องนี้แล้ว รออัปโหลด</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>ไม่มีไฟล์นี้บน {0} แล้ว (ถูกเปลี่ยนชื่อ ย้าย หรือลบ?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} เต็มแล้ว</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>ไฟล์ใหญ่เกินไปสำหรับ {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>ไฟล์ถูกล็อกโดยโปรแกรมอื่นบน {0}</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} ตอบว่าบันทึกไฟล์แล้ว แต่อ่านกลับมาไม่ตรงกัน</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>ไฟล์บน {0} มีการเปลี่ยนแปลง</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>เก็บข้อความในตัวแก้ไขไว้แทนเวอร์ชันบนเซิร์ฟเวอร์แล้ว</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>โหลดเวอร์ชันบนเซิร์ฟเวอร์แทนการเปลี่ยนแปลงของคุณแล้ว กด Ctrl+Z เพื่อนำกลับมา</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>โหลดเวอร์ชันที่ใหม่กว่าจากเซิร์ฟเวอร์แล้ว กด Ctrl+Z เพื่อนำเวอร์ชันก่อนหน้ากลับมา</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>มีรายการชื่อ {0} อยู่บน {1} แล้ว ไม่ได้แทนที่สิ่งใด</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>ลบ {0} จาก {1} หรือไม่ รายการจะไม่ไปที่ถังรีไซเคิล</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>มีไฟล์ชื่อนี้อยู่แล้ว</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} มีไฟล์ชื่อ {0} อยู่แล้ว</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>ข้าม</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>แทนที่</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>เก็บไว้ทั้งสอง</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>ดาวน์โหลดสำเนา</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>บันทึกเป็นไฟล์ระยะไกล</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>บันทึกเป็นไฟล์ระยะไกล…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>เพิ่มโฟลเดอร์ระยะไกลในเมนูโฟลเดอร์ของแถบด้านข้างก่อน</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>โฟลเดอร์ระยะไกล</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>ชื่อไฟล์</value>
+  </data>
 </root>

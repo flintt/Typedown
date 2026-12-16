@@ -1512,4 +1512,145 @@
   <data name="CopyCellsAsMenu" xml:space="preserve">
     <value>Ausgewählte Zellen kopieren als</value>
   </data>
+  <data name="RemoteTree.Add" xml:space="preserve">
+    <value>Remoteordner hinzufügen</value>
+  </data>
+  <data name="RemoteTree.AuthFailed" xml:space="preserve">
+    <value>Das Kennwort für {0} ist falsch oder wurde geändert · Verbindung bearbeiten…</value>
+  </data>
+  <data name="RemoteTree.Busy" xml:space="preserve">
+    <value>{0} ist ausgelastet; neuer Versuch in {1} s</value>
+  </data>
+  <data name="RemoteTree.CaseTwin" xml:space="preserve">
+    <value>Ein anderer Name hier unterscheidet sich nur in der Groß-/Kleinschreibung</value>
+  </data>
+  <data name="RemoteTree.ConnectionMissing" xml:space="preserve">
+    <value>Die Verbindung dieses Ordners wurde entfernt</value>
+  </data>
+  <data name="RemoteTree.ConnectionUsedBy" xml:space="preserve">
+    <value>Ihre Remoteordner in der Seitenleiste werden ebenfalls aus der Liste entfernt: {0}.</value>
+  </data>
+  <data name="RemoteTree.CopyAddress" xml:space="preserve">
+    <value>Remoteadresse kopieren</value>
+  </data>
+  <data name="RemoteTree.Dialog.Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="RemoteTree.Dialog.Bucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="RemoteTree.Dialog.Checking" xml:space="preserve">
+    <value>{0} wird geprüft…</value>
+  </data>
+  <data name="RemoteTree.Dialog.Connection" xml:space="preserve">
+    <value>Verbindung</value>
+  </data>
+  <data name="RemoteTree.Dialog.Name" xml:space="preserve">
+    <value>Name in der Seitenleiste</value>
+  </data>
+  <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
+    <value>Das Kennwort von {0} kann hier nicht gelesen werden: Bearbeiten Sie die Verbindung unter Einstellungen &gt; Cloudspeicher und geben Sie es erneut ein.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
+    <value>Neue Verbindung</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
+    <value>Noch keine Speicherverbindung gespeichert.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
+    <value>Hier gibt es keine Ordner. „Hinzufügen“ übernimmt diesen Ordner.</value>
+  </data>
+  <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
+    <value>{0} erlaubt, diesen Ordner zu lesen, aber nicht zu schreiben. Trotzdem schreibgeschützt hinzufügen?</value>
+  </data>
+  <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
+    <value>{0} meldete eine Testdatei als gespeichert, sie ließ sich aber nicht gleich zurücklesen. Klicken Sie erneut auf „Hinzufügen“, um diesen Ordner schreibgeschützt zu verwenden.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="RemoteTree.Dialog.Stopped" xml:space="preserve">
+    <value>Abgebrochen.</value>
+  </data>
+  <data name="RemoteTree.Dialog.Title" xml:space="preserve">
+    <value>Remoteordner hinzufügen</value>
+  </data>
+  <data name="RemoteTree.FolderMissing" xml:space="preserve">
+    <value>Dieser Ordner ist nicht auf {0} · Wiederholen</value>
+  </data>
+  <data name="RemoteTree.ListFailed" xml:space="preserve">
+    <value>Dieser Ordner konnte nicht aufgelistet werden · Wiederholen</value>
+  </data>
+  <data name="RemoteTree.Loading" xml:space="preserve">
+    <value>Wird geladen…</value>
+  </data>
+  <data name="RemoteTree.NeedsSecret" xml:space="preserve">
+    <value>Das Kennwort für {0} muss erneut eingegeben werden · Eingeben…</value>
+  </data>
+  <data name="RemoteTree.NoPermission" xml:space="preserve">
+    <value>Keine Berechtigung, diesen Ordner aufzulisten · Wiederholen</value>
+  </data>
+  <data name="RemoteTree.Offline" xml:space="preserve">
+    <value>{0} ist nicht erreichbar; Liste von {1} wird angezeigt · Wiederholen</value>
+  </data>
+  <data name="RemoteTree.OfflineNoList" xml:space="preserve">
+    <value>{0} ist nicht erreichbar · Wiederholen</value>
+  </data>
+  <data name="RemoteTree.OpenInSideBar" xml:space="preserve">
+    <value>In der Seitenleiste öffnen</value>
+  </data>
+  <data name="RemoteTree.Refresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="RemoteTree.RemoveAsk" xml:space="preserve">
+    <value>{0} aus der Liste entfernen? Die Dateien auf dem Server bleiben unberührt.</value>
+  </data>
+  <data name="RemoteTree.RemoveFromList" xml:space="preserve">
+    <value>Aus der Liste entfernen</value>
+  </data>
+  <data name="RemoteTree.ShowMore" xml:space="preserve">
+    <value>{0} weitere anzeigen</value>
+  </data>
+  <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
+    <value>{0} weitere anzeigen ({1} insgesamt)</value>
+  </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Den Inhalt des ganzen Remoteordners durchsuchen…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>{0} von {1} Ordnern durchsucht</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{0} Namen in {1} Ordnern gefunden</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>nur die ersten {0} Ordner oder {1} Elemente wurden durchsucht</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} bat zu warten: gestoppt</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>Inhalt: nur die {0} heruntergeladenen Dateien wurden durchsucht</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>Inhalt: {0} von {1} Dateien heruntergeladen, {2} gefunden</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>Etwa {0} Dateien ({1} MB), etwa {2} Anfragen an {3}.</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>Ein kostenloses Jianguoyun-Konto erlaubt etwa 600 Anfragen in 30 Minuten.</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>{0} von {1} heruntergeladen · {2} gefunden</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Gestoppt; das Gefundene bleibt.</value>
+  </data>
 </root>

@@ -426,4 +426,103 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} je bil obnovljen iz shranjevanja, ki se ni dokončalo.</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>Število datotek, shranjenih v tem računalniku, ki ob zadnjem zaprtju aplikacije niso bile naložene: {0}; nalaganje poteka zdaj.</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>Ta datoteka ima {0} MB. Jo prenesem in odprem?</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Prenašanje iz {0}…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} ni bilo mogoče odpreti iz {1}: {2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Shranjeno v {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>Na {0}</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Nalaganje v {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Spremenjeno na {0}: odločite sami · Razreši…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Shranjeno v tem računalniku, ni naloženo: {0} · Poskusi znova</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Shranjeno v tem računalniku, čaka na nalaganje ({0}; ponoven poskus ob {1})</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Shranjeno v tem računalniku, čaka na nalaganje</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} te datoteke nima več (preimenovana, premaknjena ali izbrisana?)</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} je poln</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>datoteka je prevelika za {0}</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>datoteko na {0} je zaklenil drug program</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} je odgovoril, da je datoteko shranil, vendar se ne prebere enako</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>Datoteka na {0} je bila spremenjena</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Besedilo v urejevalniku je ohranjeno namesto različice na strežniku.</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Naložena je različica s strežnika namesto vaših sprememb; s Ctrl+Z jih vrnete.</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>Naložena je novejša različica s strežnika; s Ctrl+Z vrnete prejšnjo.</value>
+  </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>Element z imenom {0} na {1} že obstaja; nič ni bilo zamenjano.</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Izbrišem {0} iz {1}? Ne gre v Koš.</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>Datoteka s tem imenom že obstaja</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} že ima datoteko z imenom {0}.</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Preskoči</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Zamenjaj</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Obdrži obe</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Prenesi kopijo</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Shrani kot oddaljeno</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Shrani kot oddaljeno…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Najprej dodajte oddaljeno mapo v meniju map v stranski vrstici.</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Oddaljena mapa</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>Ime datoteke</value>
+  </data>
 </root>
