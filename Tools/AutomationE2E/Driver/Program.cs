@@ -226,6 +226,9 @@ internal static partial class Program
             await Case("RT15 delete in the remote tree: asked first (Cancel deletes nothing), then gone from the server and the tree, an open document's cached copy kept; a folder deleted with what is in it", RT15);
             await Case("RT16 drags: a remote file onto a folder of its location moves there; a file of this PC onto a remote folder uploads a copy, and again asks (Keep both)", RT16);
             await Case("RT17 File > Save as Remote: a local document saved into a remote folder through the dialog; the tab is that remote document from then on", RT17);
+            await Case("RT21 search on a remote folder: a name four levels down in folders never opened and a folder by its name found, each folder listed once (no Depth: infinity); a result opens the remote document", RT21);
+            await Case("RT22 remote content search: the downloaded copies only at first (said so, nothing downloaded); the whole folder when asked (the rest downloaded and found); again, nothing downloaded twice", RT22);
+            await Case("RT23 remote search stopped: Stop ends the walk and nothing is asked after it; a busy server (503) stops it and it is said; the window answers", RT23);
             await Case("IN01 several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step", IN01);
             await Case("VI01 Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves", VI01);
             await Case("VI02 Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page", VI02);

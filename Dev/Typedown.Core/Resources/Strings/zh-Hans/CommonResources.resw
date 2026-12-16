@@ -1630,4 +1630,43 @@
   <data name="RemoteTree.ShowMoreOf" xml:space="preserve">
     <value>再显示 {0} 项（共 {1} 项）</value>
   </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>搜索整个远程文件夹的内容…</value>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>已查 {0}/{1} 个文件夹</value>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>在 {1} 个文件夹里找到 {0} 个名字</value>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>只查了前 {0} 个文件夹或 {1} 项</value>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} 要求稍后再试：已停下</value>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>内容：只搜了已下载的 {0} 个文件</value>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>内容：已下载 {0}/{1} 个文件，找到 {2} 处</value>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>约 {0} 个文件（{1} MB），要向 {3} 发约 {2} 次请求。</value>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>坚果云免费账户 30 分钟约 600 次请求。</value>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>已下载 {0}/{1} · 找到 {2} 处</value>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>已停止，找到的结果保留。</value>
+  </data>
 </root>

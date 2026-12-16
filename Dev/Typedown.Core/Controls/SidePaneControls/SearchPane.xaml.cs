@@ -100,6 +100,21 @@ namespace Typedown.Core.Controls
                 Status = "";
                 return;
             }
+            RemoteStopVisibility = RemoteWholeVisibility = Visibility.Collapsed;
+            // The side bar on a remote folder: searched there (RemoteSearch), never on this PC's folders.
+            if (ViewModel?.FileViewModel?.RemoteRoot is { } remoteRoot && RemotePaths.TryParse(remoteRoot, out var locationId, out var remoteFolder)
+                && Services.RemoteLocations.Session(locationId) is { } session)
+            {
+                var rc = searchCts = new CancellationTokenSource();
+                try
+                {
+                    await Task.Delay(300, rc.Token);
+                    await SearchRemoteAsync(session, remoteFolder, query, rc);
+                }
+                catch (OperationCanceledException) { }
+                catch (Exception ex) { Status = ex.Message; }
+                return;
+            }
             var (roots, shownFrom) = SearchRoots;
             if (roots == null)
             {

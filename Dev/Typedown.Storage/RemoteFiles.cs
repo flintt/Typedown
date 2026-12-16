@@ -162,7 +162,7 @@ public sealed class StorageRequestBudget
     /// <summary>Every request at most one per <see cref="StrictInterval"/>.</summary>
     public bool Strict { get; set; }
     public TimeSpan StrictInterval { get; init; } = TimeSpan.FromSeconds(1);
-    public TimeSpan BulkInterval { get; init; } = TimeSpan.FromMilliseconds(500);
+    public TimeSpan BulkInterval { get; set; } = TimeSpan.FromMilliseconds(500);
     public TimeSpan BackgroundInterval { get; init; } = TimeSpan.FromSeconds(5);
     /// <summary>The requests let through, by use (the tests, the log).</summary>
     public readonly ConcurrentDictionary<RequestUse, int> Count = new();

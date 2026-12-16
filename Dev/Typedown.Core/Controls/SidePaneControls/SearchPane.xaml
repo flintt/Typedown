@@ -62,7 +62,17 @@
                 <FontIcon FontSize="10" Glyph="&#xe8bb;"/>
             </Button>
         </Grid>
-        <TextBlock Grid.Row="1" x:Name="SearchStatus" Margin="12,8,12,4" Opacity="0.7" FontSize="12" TextWrapping="Wrap" Text="{x:Bind Status, Mode=OneWay}"/>
+        <StackPanel Grid.Row="1">
+            <TextBlock x:Name="SearchStatus" AutomationProperties.AutomationId="SearchStatus" Margin="12,8,12,4" Opacity="0.7" FontSize="12" TextWrapping="Wrap" Text="{x:Bind Status, Mode=OneWay}"/>
+            <!-- A remote folder's search (docs/remote-tree-design.md §2.1): stopped at any time; its content searched on the
+                 server only when asked (it downloads). -->
+            <StackPanel Orientation="Horizontal" Margin="8,0,8,4" Spacing="4">
+                <HyperlinkButton x:Name="RemoteStopButton" AutomationProperties.AutomationId="SearchRemoteStop" Padding="4,2" FontSize="12"
+                                 Content="{u:LocaleString Key=RemoteSearch.Stop}" Visibility="{x:Bind RemoteStopVisibility, Mode=OneWay}" Click="OnRemoteStopClick"/>
+                <HyperlinkButton x:Name="RemoteWholeButton" AutomationProperties.AutomationId="SearchRemoteWhole" Padding="4,2" FontSize="12"
+                                 Content="{u:LocaleString Key=RemoteSearch.Whole}" Visibility="{x:Bind RemoteWholeVisibility, Mode=OneWay}" Click="OnRemoteWholeClick"/>
+            </StackPanel>
+        </StackPanel>
         <!-- Two groups, names above contents, each a header with its count that folds the group (Enter/Space, a chevron).
              The lists inside do not scroll themselves: the pane does. -->
         <ScrollViewer Grid.Row="2" x:Name="ResultList" Padding="4,0" Visibility="{x:Bind HasQuery, Mode=OneWay}">

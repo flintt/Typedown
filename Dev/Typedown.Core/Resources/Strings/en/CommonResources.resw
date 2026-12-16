@@ -1761,4 +1761,56 @@
     <value>Show {0} more ({1} in all)</value>
     <comment>再显示 {0} 项（共 {1} 项）</comment>
   </data>
+  <data name="RemoteSearch.Stop" xml:space="preserve">
+    <value>Stop</value>
+    <comment>停止</comment>
+  </data>
+  <data name="RemoteSearch.Whole" xml:space="preserve">
+    <value>Search the whole remote folder's content…</value>
+    <comment>搜索整个远程文件夹的内容…</comment>
+  </data>
+  <data name="RemoteSearch.Walking" xml:space="preserve">
+    <value>Looked in {0} of {1} folders</value>
+    <comment>已查 {0}/{1} 个文件夹</comment>
+  </data>
+  <data name="RemoteSearch.Names" xml:space="preserve">
+    <value>{0} names found in {1} folders</value>
+    <comment>在 {1} 个文件夹里找到 {0} 个名字</comment>
+  </data>
+  <data name="RemoteSearch.AtCap" xml:space="preserve">
+    <value>only the first {0} folders or {1} items were looked in</value>
+    <comment>只查了前 {0} 个文件夹或 {1} 项</comment>
+  </data>
+  <data name="RemoteSearch.Busy" xml:space="preserve">
+    <value>{0} asked to wait: stopped</value>
+    <comment>{0} 要求稍后再试：已停下</comment>
+  </data>
+  <data name="RemoteSearch.CachedOnly" xml:space="preserve">
+    <value>content: only the {0} files downloaded were searched</value>
+    <comment>内容：只搜了已下载的 {0} 个文件</comment>
+  </data>
+  <data name="RemoteSearch.WholeDone" xml:space="preserve">
+    <value>content: {0} of {1} files downloaded, {2} found</value>
+    <comment>内容：已下载 {0}/{1} 个文件，找到 {2} 处</comment>
+  </data>
+  <data name="RemoteSearch.Estimate" xml:space="preserve">
+    <value>About {0} files ({1} MB), about {2} requests to {3}.</value>
+    <comment>约 {0} 个文件（{1} MB），要向 {3} 发约 {2} 次请求。</comment>
+  </data>
+  <data name="RemoteSearch.JianguoyunNote" xml:space="preserve">
+    <value>A free Jianguoyun account allows about 600 requests in 30 minutes.</value>
+    <comment>坚果云免费账户 30 分钟约 600 次请求。</comment>
+  </data>
+  <data name="RemoteSearch.Go" xml:space="preserve">
+    <value>Search</value>
+    <comment>搜索</comment>
+  </data>
+  <data name="RemoteSearch.Downloading" xml:space="preserve">
+    <value>Downloaded {0} of {1} · {2} found</value>
+    <comment>已下载 {0}/{1} · 找到 {2} 处</comment>
+  </data>
+  <data name="RemoteSearch.Stopped" xml:space="preserve">
+    <value>Stopped; what was found stays.</value>
+    <comment>已停止，找到的结果保留。</comment>
+  </data>
 </root>

@@ -231,6 +231,18 @@ namespace Typedown.Core.Services
             lock (gate) return docs.Values.FirstOrDefault(d => string.Equals(d.WorkingCopy, workingCopy, StringComparison.OrdinalIgnoreCase))?.Id;
         }
 
+        /// <summary>The documents known under a folder of a location: their remote paths and working copies.</summary>
+        public IReadOnlyList<(string Path, string Copy)> KnownUnder(string locationId, string folder)
+        {
+            lock (gate) return docs.Values.Where(d => d.Id.LocationId == locationId && d.Id.Path.StartsWith(folder ?? "", StringComparison.Ordinal)).Select(d => (d.Id.Path, d.WorkingCopy)).ToList();
+        }
+
+        /// <summary>Whether the working copy here is the listed version (or newer: edited here, waiting to go up).</summary>
+        public bool IsCurrent(RemoteIdentity id, StorageVersion listed)
+        {
+            lock (gate) return docs.TryGetValue(id, out var d) && File.Exists(d.WorkingCopy) && (d.Pending || d.Base != null && d.Base.SameAs(listed));
+        }
+
         public string WorkingCopyOf(RemoteIdentity id)
         {
             lock (gate) return docs.TryGetValue(id, out var d) ? d.WorkingCopy : null;
@@ -270,7 +282,7 @@ namespace Typedown.Core.Services
         /// it has an upload waiting (the upload's condition finds any change on the server). The download is written whole
         /// beside the copy and moved over it. Cancellable; the network on the thread pool.
         /// </summary>
-        public async Task<string> OpenAsync(RemoteIdentity id, StorageVersion listed, CancellationToken ct)
+        public async Task<string> OpenAsync(RemoteIdentity id, StorageVersion listed, CancellationToken ct, RequestUse use = RequestUse.Interactive)
         {
             var session = sessionOf(id.LocationId) ?? throw new RemoteConnectionMissingException(id.LocationId);
             Doc doc;
@@ -285,7 +297,7 @@ namespace Typedown.Core.Services
             var version = listed;
             if (doc?.Base != null && File.Exists(copy))
             {
-                version ??= await session.Run(RequestUse.Interactive, (c, t) => c.Stat(id.Path, t), ct);
+                version ??= await session.Run(use, (c, t) => c.Stat(id.Path, t), ct);
                 if (version == null) throw new StorageException(StorageError.NotFound, "the file is not on the server", 404);
                 if (version.SameAs(doc.Base))
                 {
@@ -294,7 +306,7 @@ namespace Typedown.Core.Services
                     return copy;
                 }
             }
-            var file = await session.Run(RequestUse.Interactive, (c, t) => c.GetFile(id.Path, version?.Size ?? 0, t), ct)
+            var file = await session.Run(use, (c, t) => c.GetFile(id.Path, version?.Size ?? 0, t), ct)
                 ?? throw new StorageException(StorageError.NotFound, "the file is not on the server", 404);
             ct.ThrowIfCancellationRequested();
             await WriteWhole(copy, file.Data);

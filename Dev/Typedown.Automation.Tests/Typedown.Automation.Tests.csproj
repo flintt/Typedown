@@ -41,6 +41,7 @@
     <Compile Include="..\Typedown.Core\Services\RemoteSession.cs" Link="Core\RemoteSession.cs" />
     <Compile Include="..\Typedown.Core\Services\RemoteDocuments.cs" Link="Core\RemoteDocuments.cs" />
     <Compile Include="..\Typedown.Core\Services\RemoteFileOps.cs" Link="Core\RemoteFileOps.cs" />
+    <Compile Include="..\Typedown.Core\Services\RemoteSearch.cs" Link="Core\RemoteSearch.cs" />
     <!-- The editor page's messages as the host reads them (A1: a timestamp in a string stays the string). -->
     <Compile Include="..\Typedown.Core\Services\EditorMessages.cs" Link="Core\EditorMessages.cs" />
     <Compile Include="..\Typedown.Core\Models\EventArgs\EditorEventArgs.cs" Link="Core\EditorEventArgs.cs" />

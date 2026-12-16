@@ -533,7 +533,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         {
             try
             {
-                var item = await RevealPath(path);
+                var item = RemotePaths.IsRemote(path) ? await RevealRemotePath(path) : await RevealPath(path);
                 Log.Debug($"FolderPage.RevealFolder: '{path}' {(item == null ? "not under the root" : "shown")}");
                 if (item == null) return;
                 item.IsExpanded = true;

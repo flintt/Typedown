@@ -152,7 +152,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             for (var i = 0; i < parts.Length && item != null; i++)
             {
                 item.IsExpanded = true;
-                at += parts[i] + (i < parts.Length - 1 ? "/" : "");
+                at += parts[i] + (i < parts.Length - 1 || rel.EndsWith('/') ? "/" : "");
                 var want = RemotePaths.Make(item.Remote.Location.Id, at);
                 ExplorerItem found = null;
                 for (var wait = 0; wait < 100 && (found = item.Children.FirstOrDefault(c => c.FullPath == want)) == null; wait++) await Task.Delay(100);
