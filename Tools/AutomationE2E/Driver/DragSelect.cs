@@ -316,6 +316,9 @@ internal static partial class Program
                 await Eval("(() => { scrollTo(0, 0); const s = document.querySelector('.CodeMirror-scroll'); if (s) s.scrollTop = 0; return true })()");
                 if (elsewhere)
                 {
+                    // The last drag's selection taken away first (a press inside a selection drags the text instead).
+                    await ClickEditorTextOrLine(c, windowId, window, "Long paragraph Q1:");
+                    await Task.Delay(300);
                     var tab = Deep.All(System.Windows.Automation.AutomationElement.FromHandle(window), new System.Windows.Automation.PropertyCondition(System.Windows.Automation.AutomationElement.AutomationIdProperty, "Toc"))
                         .Cast<System.Windows.Automation.AutomationElement>().FirstOrDefault(e => e.Current.BoundingRectangle.Width > 0);
                     if (tab == null) { failures.Add($"{label}: no outline tab to click"); continue; }
