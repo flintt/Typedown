@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>ಕಳುಹಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ ಮತ್ತು ಮುಚ್ಚಿ</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} “{1}” ಅನ್ನು ಫೋನ್‌ಗೆ ಕಳುಹಿಸಿದೆ. ಪಡೆಯಲು ಫೋನ್‌ನಲ್ಲಿ ಕೆಳಗೆ ಎಳೆಯಿರಿ.</value>
+  </data>
 </root>

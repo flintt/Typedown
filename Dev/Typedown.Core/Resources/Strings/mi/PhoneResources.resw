@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Whakamutua te tuku, ka katia</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>Kua tukua e {0} te “{1}” ki te waea. Tōia whakararo i te waea kia riro mai.</value>
+  </data>
 </root>

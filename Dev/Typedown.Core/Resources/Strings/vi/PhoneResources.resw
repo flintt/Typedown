@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Dừng gửi và đóng</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} đã gửi “{1}” đến điện thoại. Kéo xuống trên điện thoại để nhận.</value>
+  </data>
 </root>

@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Διακοπή αποστολής και κλείσιμο</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>Το {0} έστειλε το «{1}» στο τηλέφωνο. Σύρετε προς τα κάτω στο τηλέφωνο για να το λάβετε.</value>
+  </data>
 </root>

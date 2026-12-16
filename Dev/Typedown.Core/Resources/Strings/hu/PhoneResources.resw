@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Küldés leállítása és bezárás</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} elküldte a telefonra: „{1}”. Húzza le a képernyőt a telefonon a fogadáshoz.</value>
+  </data>
 </root>

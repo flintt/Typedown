@@ -113,7 +113,8 @@ namespace Typedown.Mcp
             "pendingNormalization 'none' or 'knownFormatting' means nothing to do; 'unknown' means the person's first edit in the " +
             "visual editor may reformat the document (reasons say how - 'formatting-changed' is layout only, such as list markers " +
             "or spacing, no words lost); a write is refused then unless you pass allowFormattingChanges: true, which is fine when " +
-            "only formatting may change. When the person is watching, pass scrollToChange so they see where the text changed.";
+            "only formatting may change. When the person is watching, pass scrollToChange so they see where the text changed. " +
+            "typedown_send_to_phone sends a document to the person's own paired phones (typedown_list_phones); use it only when they ask, and do not retry a send that was refused.";
 
         // ---- tools -------------------------------------------------------------------------------------------
 
@@ -282,6 +283,27 @@ namespace Typedown.Mcp
                 }, "windowId"),
                 ["annotations"] = new JObject { ["readOnlyHint"] = false, ["destructiveHint"] = false, ["idempotentHint"] = true, ["openWorldHint"] = false },
             },
+            new JObject
+            {
+                ["name"] = "typedown_list_phones",
+                ["title"] = "List the paired phones",
+                ["description"] = $"The phones paired with this PC for Send to phone (the person's own phones, in {Brand.Name}'s phone app): id, name, when last seen. Also whether Send to phone is on (enabled), set up (setUp), how documents go (transport: relay, webdav or s3) and whether a document can go to some of the phones only (canChoose).",
+                ["inputSchema"] = Schema(new JObject { ["refresh"] = Prop("boolean", "Ask the relay or the storage for the list now (default true); false: the list as this PC last knew it, no network request.") }),
+                ["annotations"] = new JObject { ["readOnlyHint"] = true, ["openWorldHint"] = false },
+            },
+            new JObject
+            {
+                ["name"] = "typedown_send_to_phone",
+                ["title"] = "Send a document to the phone",
+                ["description"] = $"Sends a document to the person's paired phones, as File > Export > Send to phone does: rendered for reading, its pictures included, end-to-end encrypted, through the relay or their own storage; the phones fetch it when they next look. Give documentId (an open document: its text now, unsaved changes included) or path (a Markdown or text file; it is not opened). Only the person's own paired phones receive it; it is refused when Send to phone is off or not set up. Can take up to a few minutes for a long document with pictures. Use it when the person asks for a document on their phone.",
+                ["inputSchema"] = Schema(new JObject
+                {
+                    ["documentId"] = Prop("string", "From typedown_list_documents."),
+                    ["path"] = Prop("string", "Absolute path of a .md or .txt file, instead of documentId."),
+                    ["phones"] = new JObject { ["type"] = "array", ["items"] = new JObject { ["type"] = "string" }, ["description"] = "Only these phones, by name or phoneId (typedown_list_phones). Leave out to send to every phone." },
+                }),
+                ["annotations"] = new JObject { ["readOnlyHint"] = false, ["destructiveHint"] = false, ["idempotentHint"] = false, ["openWorldHint"] = true },
+            },
         };
 
         private async Task<JObject> CallToolAsync(JObject? p, CancellationToken ct)
@@ -311,6 +333,8 @@ namespace Typedown.Mcp
                     "typedown_close_document" => await typedown.CallAsync("document.close", Pick(args, "documentId", "baseRevision"), ct).ConfigureAwait(false),
                     "typedown_get_view" => await typedown.CallAsync("window.getView", Pick(args, "windowId"), ct).ConfigureAwait(false),
                     "typedown_set_view" => await typedown.CallAsync("window.setView", Pick(args, "windowId", "mode", "sidePane", "statusBar", "focusMode", "typewriter", "bounds"), ct).ConfigureAwait(false),
+                    "typedown_list_phones" => await typedown.CallAsync("phone.list", Pick(args, "refresh"), ct).ConfigureAwait(false),
+                    "typedown_send_to_phone" => await typedown.CallAsync("phone.send", Pick(args, "documentId", "path", "phones"), ct).ConfigureAwait(false),
                     _ => throw new RpcError(-32602, $"Unknown tool: {name}"),
                 };
                 return Success(result);
@@ -322,7 +346,7 @@ namespace Typedown.Mcp
             catch (NotConnectedException e)
             {
                 var error = new JObject { ["code"] = 0, ["message"] = e.Message, ["data"] = new JObject { ["kind"] = "not_connected" } };
-                return Failure(error, name.Contains("replace") || name.Contains("edit") || name.Contains("save")
+                return Failure(error, name.Contains("replace") || name.Contains("edit") || name.Contains("save") || name.Contains("send")
                     ? $"{Brand.Name} could not be reached. If a write was under way it may or may not have been applied: once {Brand.Name} is back, read the document before doing anything else. If {Brand.Name} is running, the person has to turn on Settings > General > Allow local automation."
                     : $"{Brand.Name} is not running, or its automation switch is off (Settings > General > Allow local automation). Ask the person.");
             }
@@ -610,8 +634,24 @@ namespace Typedown.Mcp
                 $"Not saved: another program changed this file since {Brand.Name} read it, and saving would write over that version. Any edit stays in the document, unsaved. Do not retry; tell the person - {Brand.Name} asks them in its window which version to keep (neither is lost).",
             "save_failed" => "Saving failed; the edit stays in the document, unsaved. Tell the person.",
             "scope_required" => $"This {Brand.Name} does not allow that operation for automation clients.",
+            "method_not_found" => $"This {Brand.Name} does not have that operation (it is an older version). Tell the person.",
             "busy" => $"{Brand.Name} is busy with this document. Wait a moment, read the document again, then retry.",
             "invalid_params" => "Fix the arguments as the message says.",
+            "send_to_phone_off" => $"Send to phone is turned off in {Brand.Name} (Settings > Export > Send to phone). Nothing was sent. Only the person can turn it on: tell them, do not retry.",
+            "phone_setup_required" => $"Send to phone has not been set up on this PC yet. Nothing was sent. The person sets it up once in {Brand.Name} (File > Export > Phone reading…): tell them, do not retry.",
+            "no_phones" => $"No phone is paired with this PC. Nothing was sent. The person adds one in {Brand.Name} (File > Export > Phone reading…) with the phone app.",
+            "phone_not_found" => "No paired phone has that name (or several do). Nothing was sent. error.data.phones lists them: call again with a name or phoneId from there, or leave phones out to send to every phone.",
+            "phone_send_failed" => (string?)data?["reason"] switch
+            {
+                "offline" => "The relay or the storage could not be reached. Nothing was sent. Try again later; tell the person if it keeps failing.",
+                "rateLimited" => $"The relay asks to wait{(data?["retryAfterSeconds"] != null ? $" {data["retryAfterSeconds"]} seconds" : " a while")}. Nothing was sent. Try again after that.",
+                "perDay" => "Today's uploads to the relay are used up. Nothing was sent. Try again tomorrow, or tell the person.",
+                "space" => "The relay's space for this person is full until the phones fetch what waits or it expires. Nothing was sent. Tell the person.",
+                "document" => "This document could not be sent (error.data.said says why: too large, not rendered, the file gone). Do not retry it as it is.",
+                "choiceUnavailable" => "The phones chosen cannot be chosen here. Nothing was sent. Leave phones out to send to every phone, or tell the person.",
+                "busy" => "Another send kept Send to phone busy. Try again in a minute.",
+                _ => $"Nothing was sent, and only the person can fix it in {Brand.Name} (error.data.said says what). Tell them; do not retry.",
+            },
             _ => "Read the document again before trying anything else.",
         };
 

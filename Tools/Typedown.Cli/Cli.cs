@@ -20,7 +20,7 @@ namespace Typedown.Cli
     /// </summary>
     public sealed class Cli
     {
-        public const int Ok = 0, Usage = 2, NotRunning = 3, Incompatible = 4, NotFound = 5, Conflict = 6, NotReady = 7, SaveFailed = 8, Other = 9;
+        public const int Ok = 0, Usage = 2, NotRunning = 3, Incompatible = 4, NotFound = 5, Conflict = 6, NotReady = 7, SaveFailed = 8, Other = 9, NotSent = 10;
 
         public static readonly string Help = $@"{Brand.CliName} - control a running {Brand.Name} through its local automation API
 
@@ -46,6 +46,10 @@ usage: {Brand.CliName} [--json] [--endpoint NAME] [--client-id UUID] [--as NAME]
   view <windowId> [--mode visual|source|reading] [--side-pane closed|files|outline] [--status-bar on|off]
           [--focus on|off] [--typewriter on|off] [--bounds X,Y,W,H | --size WxH]
                                           how the window shows its document; no option only reads it
+  phones [--known]                        the phones paired for Send to phone (--known: as last known, no network)
+  send-to-phone (<documentId> | --path P) [--phones NAME,NAME]
+                                          send a document (an open one, or a .md/.txt file) to the paired phones,
+                                          or to those named (by name or phone id, comma-separated)
   mcp [--endpoint NAME]                   run as an MCP server on stdin/stdout, for AI agents
 
 --as NAME (or the environment variable {AuthorVariable}; --as wins) says who the edits are by: review mode, its
@@ -57,7 +61,8 @@ no control characters.
 into view when it is off screen (the cursor stays).
 Document text uses \n line endings; text with \r is refused unless --lf converts it on the way in.
 Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5 window/document not found,
-6 revision, match-count or unsaved-changes conflict, 7 editor not ready, 8 save failed, 9 other.
+6 revision, match-count or unsaved-changes conflict, 7 editor not ready, 8 save failed, 9 other,
+10 not sent to the phone (Send to phone off or not set up, no phone, or the send failed: data.reason says why).
 ";
 
         private readonly TextReader stdin;
@@ -131,7 +136,7 @@ Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5
             }
         }
 
-        private static readonly HashSet<string> Flags = new() { "json", "latest", "text", "headings", "reveal", "reveal-change", "save", "stdin", "lf", "allow-unknown-normalization", "help" };
+        private static readonly HashSet<string> Flags = new() { "json", "known", "latest", "text", "headings", "reveal", "reveal-change", "save", "stdin", "lf", "allow-unknown-normalization", "help" };
 
         private static (string command, Args args) Parse(string[] argv)
         {
@@ -323,6 +328,22 @@ Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5
                     a.CheckAllUsed(1);
                     return p.Count == 1 ? ("window.getView", p, new[] { Scopes.AppRead }) : ("window.setView", p, new[] { Scopes.WindowView });
                 }
+                case "phones":
+                    p = new JObject { ["refresh"] = !a.Flag("known") };
+                    a.CheckAllUsed(0);
+                    return ("phone.list", p, new[] { Scopes.PhoneRead });
+                case "send-to-phone":
+                {
+                    p = new JObject();
+                    var path = a.Value("path");
+                    if (path != null && a.Positional.Count > 0) throw new UsageException("give a documentId or --path, not both");
+                    if (path != null) p["path"] = Path.GetFullPath(path);
+                    else p["documentId"] = a.Positional0("documentId (or --path)");
+                    if (a.Value("phones") is string phones)
+                        p["phones"] = new JArray(phones.Split(',').Select(n => n.Trim()).Where(n => n.Length > 0));
+                    a.CheckAllUsed(path != null ? 0 : 1);
+                    return ("phone.send", p, new[] { Scopes.PhoneSend });
+                }
                 case "close":
                     p = new JObject { ["documentId"] = a.Positional0("documentId") };
                     if (a.OptionalLong("base-revision") is long cr) p["baseRevision"] = cr;
@@ -443,6 +464,8 @@ Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5
             "editor_not_ready" or "content_sync_timeout" or "presentation_timeout" => NotReady,
             "save_failed" or "persistence_failed" => SaveFailed,
             "invalid_params" => Usage,
+            "phone_not_found" => NotFound,
+            "send_to_phone_off" or "phone_setup_required" or "no_phones" or "phone_send_failed" => NotSent,
             _ => Other,
         };
 
@@ -489,6 +512,15 @@ Exit codes: 0 ok, 2 usage, 3 not running or not reachable, 4 version or scope, 5
                         + $"  focus {((bool)result["focusMode"]! ? "on" : "off")}  typewriter {((bool)result["typewriter"]! ? "on" : "off")}");
                     var b = result["bounds"]!;
                     sb.AppendLine($"bounds {b["x"]},{b["y"]},{b["width"]},{b["height"]}{((bool)result["maximized"]! ? "  maximized" : "")}");
+                    break;
+                case "phones":
+                    sb.AppendLine($"Send to phone {((bool)result["enabled"]! ? "on" : "off")}, {((bool)result["setUp"]! ? "through " + result["transport"] : "not set up")}{((bool)result["fresh"]! ? "" : " (as last known)")}");
+                    foreach (var ph in result["phones"]!)
+                        sb.AppendLine($"{ph["phoneId"]}  {ph["name"]}{((string?)ph["lastSeen"] is string seen ? "  last seen " + seen : "")}");
+                    break;
+                case "send-to-phone":
+                    sb.AppendLine($"sent \"{result["title"]}\" ({result["bytes"]} bytes) to {string.Join(", ", result["to"]!.Select(t => (string?)t["name"]))}");
+                    if (result["notReached"] is JArray { Count: > 0 } missed) sb.AppendLine("not in the inbox any more: " + string.Join(", ", missed.Select(t => (string?)t["name"])));
                     break;
                 default:
                     foreach (var property in ((JObject)result).Properties().Where(p => p.Value.Type != JTokenType.Object))

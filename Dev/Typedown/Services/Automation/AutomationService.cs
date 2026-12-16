@@ -52,6 +52,11 @@ namespace Typedown.Services.Automation
                     var methods = DocumentMethods.AddTo(new MethodTable(buildType), host, info.InstanceId, OnWrite);
                     SettingsMethods.AddTo(methods, settingsHost, catalog);
                     ViewMethods.AddTo(methods, host);
+#if !NO_SEND_TO_PHONE
+                    // Send to phone (phone.list, phone.send): its own switch and set-up still decide; each send is logged
+                    // and shown in the window with the program's name (PhoneReading.Automation).
+                    PhoneMethods.AddTo(methods, new Typedown.Mobile.PhoneReading.AutomationHost(host));
+#endif
                     TestHostHooks.AddMethods(methods);
                     return new AutomationSession(info, methods);
                 },

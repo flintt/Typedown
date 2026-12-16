@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Hou op stuur en maak toe</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} het “{1}” na die foon gestuur. Trek op die foon af om dit te kry.</value>
+  </data>
 </root>

@@ -15,6 +15,7 @@ namespace Typedown.Automation.Tests
         private readonly string endpoint = "td-cli-" + Guid.NewGuid().ToString("N");
         private readonly FakeHost host = new();
         private readonly FakeViewHost view = new();
+        private readonly FakePhoneHost phones = new();
         private AutomationServer server = null!;
         private FakeDocument doc = null!;
 
@@ -22,7 +23,7 @@ namespace Typedown.Automation.Tests
         {
             var info = new ServerInfo { Version = "1.2.30", Platform = "test" };
             server = new AutomationServer(() => new PlainPipeListener(endpoint),
-                () => new AutomationSession(info, ViewMethods.AddTo(DocumentMethods.AddTo(new MethodTable(BuildTypes.Application), host, info.InstanceId), view)), info.MaxMessageBytes);
+                () => new AutomationSession(info, PhoneMethods.AddTo(ViewMethods.AddTo(DocumentMethods.AddTo(new MethodTable(BuildTypes.Application), host, info.InstanceId), view), phones)), info.MaxMessageBytes);
             doc = host.Add("# Title\n\nold text\n", "/tmp/a.md");
             server.Start();
             return Task.CompletedTask;
@@ -41,6 +42,32 @@ namespace Typedown.Automation.Tests
             string? Variable(string name) => environment != null && environment.TryGetValue(name, out var v) ? v : null;
             var exit = await new Cli.Cli(new StringReader(stdin), output, error, environment: Variable).RunAsync(all.ToArray()).WaitAsync(TimeSpan.FromSeconds(20));
             return (exit, output.ToString(), error.ToString());
+        }
+
+        [Fact]
+        public async Task Phones_and_send_to_phone()
+        {
+            var (exit, stdout, _) = await Run("", "--json", "phones");
+            Assert.Equal(0, exit);
+            Assert.Equal(2, JObject.Parse(stdout)["phones"]!.Count());
+            Assert.True(phones.Refreshes.Last());
+            (exit, _, _) = await Run("", "phones", "--known");
+            Assert.False(phones.Refreshes.Last());
+            (exit, stdout, _) = await Run("", "--json", "send-to-phone", doc.DocumentId, "--phones", "Kitchen tablet, Pixel 8");
+            Assert.Equal(0, exit);
+            Assert.True((bool)JObject.Parse(stdout)["allPhones"]!);
+            (exit, stdout, _) = await Run("", "--json", "send-to-phone", "--path", "/tmp/notes.md", "--phones", "Pixel 8");
+            Assert.Equal(0, exit);
+            Assert.Equal(new[] { FakePhoneHost.Alpha }, phones.Sent.Last().To);
+            Assert.EndsWith("notes.md", phones.Sent.Last().Path);
+            (exit, _, _) = await Run("", "send-to-phone", doc.DocumentId, "--path", "/tmp/notes.md");
+            Assert.Equal(Cli.Cli.Usage, exit);
+            (exit, _, _) = await Run("", "send-to-phone", doc.DocumentId, "--phones", "Nokia");
+            Assert.Equal(Cli.Cli.NotFound, exit);
+            phones.State.Enabled = false;
+            (exit, stdout, _) = await Run("", "--json", "send-to-phone", doc.DocumentId);
+            Assert.Equal(Cli.Cli.NotSent, exit);
+            Assert.Equal("send_to_phone_off", (string)JObject.Parse(stdout)["error"]!["data"]!["kind"]!);
         }
 
         [Fact]

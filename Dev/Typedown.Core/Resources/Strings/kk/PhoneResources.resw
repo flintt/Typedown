@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Жіберуді тоқтатып, жабу</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} «{1}» құжатын телефонға жіберді. Алу үшін телефонда төмен қарай тартыңыз.</value>
+  </data>
 </root>

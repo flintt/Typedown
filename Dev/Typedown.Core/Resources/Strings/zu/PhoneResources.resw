@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Yeka ukuthumela bese uvala</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>I-{0} ithumele “{1}” efonini. Donsela phansi efonini ukuze ukuthole.</value>
+  </data>
 </root>

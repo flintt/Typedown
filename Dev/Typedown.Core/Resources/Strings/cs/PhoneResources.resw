@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Zastavit odesílání a zavřít</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} odeslal „{1}“ do telefonu. V telefonu ho načtete potažením dolů.</value>
+  </data>
 </root>

@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Peata saatmine ja sulge</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} saatis „{1}” telefoni. Selle saamiseks tõmmake telefonis alla.</value>
+  </data>
 </root>

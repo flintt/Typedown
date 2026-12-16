@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Senden beenden und schließen</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} hat „{1}“ an das Handy gesendet. Ziehen Sie auf dem Handy nach unten, um es abzurufen.</value>
+  </data>
 </root>

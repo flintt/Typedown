@@ -147,6 +147,10 @@
   <data name="sent" xml:space="preserve">
     <value>Sent “{0}” ({1} KB). Pull down on the phone to get it.</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} sent “{1}” to the phone. Pull down on the phone to get it.</value>
+    <comment>本机自动化（MCP、typedownctl）发送到手机后的提示：{0} 是程序自报的名字，{1} 是文档标题</comment>
+  </data>
   <data name="skipped" xml:space="preserve">
     <value>{0} local pictures were left out (missing or too large).</value>
   </data>

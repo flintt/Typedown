@@ -29,6 +29,16 @@ namespace Typedown.Automation
         normalization_unclassified = -32025,
         /// <summary>The document has changes that are not saved: document.close refuses rather than discard them.</summary>
         unsaved_changes = -32026,
+        /// <summary>phone.send: Settings > Export > Send to phone is off; only the person turns it on.</summary>
+        send_to_phone_off = -32027,
+        /// <summary>phone.send: Send to phone is not set up on this PC (the relay not agreed to, or no inbox yet).</summary>
+        phone_setup_required = -32028,
+        /// <summary>phone.send: no phone is paired with this PC.</summary>
+        no_phones = -32029,
+        /// <summary>phone.send: a phone named in <c>phones</c> is not paired here, or the name fits several.</summary>
+        phone_not_found = -32033,
+        /// <summary>phone.send: the document was not sent; <c>data.reason</c> says why (spec 3.5).</summary>
+        phone_send_failed = -32034,
         message_too_large = -32030,
         busy = -32031,
         request_cancelled = -32032,

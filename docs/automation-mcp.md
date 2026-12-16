@@ -47,6 +47,8 @@ claude mcp add typedown -- typedownctl mcp
 | `typedown_close_document` | 关闭一个已保存的文档；有未保存更改时拒绝，什么都不丢 |
 | `typedown_get_view` | 窗口的模式、侧栏、状态栏、专注/打字机模式和屏幕位置大小 |
 | `typedown_set_view` | 改变上面几项；模式等是你自己的设置，工具说明要求 AI 只在你要求时改、用完改回去 |
+| `typedown_list_phones` | “发送到手机”配对的手机：名字、最后在线时间；以及开关是否打开、是否设置好、经中转还是自己的存储 |
+| `typedown_send_to_phone` | 把一篇文档（`documentId`，或 Markdown / 文本文件的 `path`）发到你的手机，可用 `phones` 按名字只发给几部；开关关着、没设置好时拒绝，窗口提示是哪个 AI 发的。见 [automation.md](automation.md) 的“发送到手机” |
 
 写入可以带 `save`（顺便保存）、`reveal`（把文档切到前台）、`scrollToChange`（切到前台，并把改动处滚进视野，光标不动；你看着它改稿时用）和 `allowFormattingChanges`（接受可视编辑器首次编辑时可能改写格式的正文）。
 

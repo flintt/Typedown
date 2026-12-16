@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Acha kutuma na ufunge</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} imetuma “{1}” kwenye simu. Vuta chini kwenye simu ili kuipata.</value>
+  </data>
 </root>

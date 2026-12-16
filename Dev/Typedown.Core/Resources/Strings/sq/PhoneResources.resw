@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Ndalo dërgimin dhe mbyll</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} dërgoi «{1}» në telefon. Tërhiq poshtë në telefon për ta marrë.</value>
+  </data>
 </root>

@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>መላክ አቁምና ዝጋ</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} “{1}”ን ወደ ስልኩ ልኳል። ለመቀበል በስልኩ ላይ ወደ ታች ይጎትቱ።</value>
+  </data>
 </root>

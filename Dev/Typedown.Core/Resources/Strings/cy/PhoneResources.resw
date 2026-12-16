@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Stopio anfon a chau</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>Mae {0} wedi anfon “{1}” i'r ffôn. Tynnwch i lawr ar y ffôn i'w gael.</value>
+  </data>
 </root>

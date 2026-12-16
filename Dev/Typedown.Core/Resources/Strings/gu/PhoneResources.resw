@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>મોકલવાનું રોકો અને બંધ કરો</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} એ “{1}” ફોન પર મોકલ્યું. તેને મેળવવા માટે ફોન પર નીચે ખેંચો.</value>
+  </data>
 </root>

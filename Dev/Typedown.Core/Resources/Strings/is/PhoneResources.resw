@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Stöðva sendingu og loka</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} sendi „{1}“ í símann. Dragðu niður í símanum til að sækja það.</value>
+  </data>
 </root>

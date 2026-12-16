@@ -15,6 +15,7 @@ namespace Typedown.Automation.Tests
         private readonly string endpoint = "td-mcp-" + Guid.NewGuid().ToString("N");
         private readonly FakeHost host = new();
         private readonly FakeViewHost view = new();
+        private readonly FakePhoneHost phones = new();
         private AutomationServer server = null!;
         private FakeDocument doc = null!;
         private McpServer mcp = null!;
@@ -24,7 +25,7 @@ namespace Typedown.Automation.Tests
         {
             var info = new ServerInfo { Version = "1.2.30", Platform = "test" };
             server = new AutomationServer(() => new PlainPipeListener(endpoint),
-                () => new AutomationSession(info, ViewMethods.AddTo(DocumentMethods.AddTo(new MethodTable(BuildTypes.Application), host, info.InstanceId), view)), info.MaxMessageBytes);
+                () => new AutomationSession(info, PhoneMethods.AddTo(ViewMethods.AddTo(DocumentMethods.AddTo(new MethodTable(BuildTypes.Application), host, info.InstanceId), view), phones)), info.MaxMessageBytes);
             doc = host.Add("# Title\n\nold text\n", "/tmp/a.md");
             server.Start();
             mcp = New(endpoint);
@@ -55,7 +56,7 @@ namespace Typedown.Automation.Tests
 
             var tools = (JArray)(await Send("tools/list"))["result"]!["tools"]!;
             Assert.Equal(new[] { "typedown_list_documents", "typedown_read_document", "typedown_replace_text", "typedown_edit_text", "typedown_replace_document", "typedown_save_document",
-                "typedown_close_document", "typedown_get_view", "typedown_set_view" },
+                "typedown_close_document", "typedown_get_view", "typedown_set_view", "typedown_list_phones", "typedown_send_to_phone" },
                 tools.Select(t => (string)t["name"]!));
             foreach (var t in tools)
             {
@@ -66,6 +67,29 @@ namespace Typedown.Automation.Tests
             Assert.Empty((JObject)(await Send("ping"))["result"]!);
             Assert.Equal(-32601, (int)(await Send("resources/list"))["error"]!["code"]!);
             Assert.Null(await mcp.HandleAsync(new JObject { ["jsonrpc"] = "2.0", ["method"] = "notifications/initialized" }, CancellationToken.None));
+        }
+
+        [Fact]
+        public async Task Phones_listed_and_a_document_sent_to_one_by_name()
+        {
+            var list = await Tool("typedown_list_phones", new JObject());
+            Assert.False((bool)list["isError"]!);
+            Assert.Equal("Pixel 8", (string)list["structuredContent"]!["phones"]![0]!["name"]!);
+            var sent = await Tool("typedown_send_to_phone", new JObject { ["documentId"] = doc.DocumentId, ["phones"] = new JArray("Pixel 8") });
+            Assert.False((bool)sent["isError"]!, (string?)sent["content"]![0]!["text"]);
+            Assert.Equal(new[] { FakePhoneHost.Alpha }, phones.Sent.Single().To);
+            Assert.Equal(doc.DocumentId, phones.Sent.Single().DocumentId);
+
+            phones.State.Enabled = false;
+            var off = await Tool("typedown_send_to_phone", new JObject { ["documentId"] = doc.DocumentId });
+            Assert.True((bool)off["isError"]!);
+            Assert.Equal("send_to_phone_off", (string)off["structuredContent"]!["error"]!["data"]!["kind"]!);
+            Assert.Contains("Only the person can turn it on", (string)off["structuredContent"]!["next"]!);
+            phones.State.Enabled = true;
+            phones.Fail = PhoneMethods.Failed("perDay", "Today's uploads are used up.", null);
+            var perDay = await Tool("typedown_send_to_phone", new JObject { ["documentId"] = doc.DocumentId });
+            Assert.Contains("tomorrow", (string)perDay["structuredContent"]!["next"]!);
+            Assert.Single(phones.Sent);
         }
 
         [Fact]

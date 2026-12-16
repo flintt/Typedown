@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>ምልኣኽ ኣቋርጽ እሞ ዕጸው</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} “{1}” ናብ ተሌፎን ልኢኹ። ንምቕባሉ ኣብ ተሌፎን ናብ ታሕቲ ስሓቦ።</value>
+  </data>
 </root>

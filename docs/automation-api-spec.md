@@ -88,6 +88,8 @@ MVP 定义最小 scope 名称：`app.read`、`document.read`、`document.write`�
 | `settings.read` | 独立设置线的 `settings.describe/get` |
 | `settings.write` | 独立设置线的 `settings.set/update` |
 | `window.view` | `window.setView`：切换模式、侧栏、状态栏、专注/打字机模式，移动或调整窗口大小（v1 新增，2026-09-30） |
+| `phone.read` | `phone.list`：“发送到手机”配对的手机（名字、最后在线时间）和这项功能的状态（v1 新增，2026-12-16） |
+| `phone.send` | `phone.send`：把一篇文档发送到用户自己配对的手机；文档离开本机，所以和 `document.read` 分开（v1 新增，2026-12-16） |
 
 `client.id` 是客户端生成并持久保存的 UUID，用于连接提示、日志关联、限流和未来登记流程。它与 `client.name` 一样可以被同一用户的其他进程冒充，不能单独作为授权依据。真正的插件身份需要 Typedown 安装登记产生的 `installationId`，并由不可伪造的凭据证明；以后可以在 initialize 中增加可选 credential，而不改变现有字段。
 
@@ -358,6 +360,21 @@ MVP 为每个方法定义服务端超时，并在连接断开时取消尚未开�
 2. 不丢失打开、关闭和保存状态等生命周期事件。
 3. 仍无法恢复时发送带最后连续序号的 `events.resyncRequired`，清空可重建事件；客户端重新订阅并取得新的原子快照。
 
+### 3.4a 发送到手机（v1 新增，2026-12-16）
+
+| 方法 | 类型 | 行为 |
+| --- | --- | --- |
+| `phone.list` | 查询 | 配对的手机和“发送到手机”的状态（`phone.read`） |
+| `phone.send` | 命令 | 把一篇文档发送到配对的手机（`phone.send`） |
+
+`phone.list { refresh? }` 返回 `{ enabled, setUp, transport, canChoose, chooseNote?, fresh, phones: [{ phoneId, name, lastSeen, added }] }`。`enabled` 是“设置 > 导出 > 发送到手机”；`setUp` 表示发送不需要先问用户（同意过中转，或选了自己的存储）；`transport` 是 `relay`、`webdav`、`s3` 或 `null`；`canChoose` 表示能只发给其中几部（中转和每部手机的 App 都支持）。`refresh` 默认 `true`：向中转或存储重新列一次手机（一次网络请求，20 秒为限，失败时返回本机记得的列表、`fresh: false`）；开关关着或还没设置时不发任何网络请求。`lastSeen` 只有中转知道，自有存储上是 `null`。
+
+`phone.send { documentId | path, phones? }` 和“文件 > 导出 > 发送到手机”走同一条路：文档在屏幕外渲染（用户正在看的标签不切换），图片打包、按中转的单篇上限缩小，端到端加密后交给中转或用户自己的存储，手机下次刷新时取走。`documentId` 发送打开的文档的当前正文（未保存的修改也算，`unsaved` 说明）；`path` 是 Markdown 或文本文件的绝对路径，不打开它（已在某个标签里打开时取编辑器里的正文）。`phones` 按 `phoneId` 或名字（不分大小写）选手机，省略时发给全部；列出了全部手机等于省略。成功返回 `{ status: "sent", title, bytes, transport, unsaved, allPhones, to, notReached, picturesMadeSmaller, picturesLeftOut, documentId? , path? }`：`sent` 表示文档已在收件箱里等手机来取，不表示手机已经收到；`notReached` 是选中但已不在收件箱里的手机（其余照发）。同一时间只发一篇：界面正在发送时，调用等它结束（最多 3 分钟，之后 `phone_send_failed`、`reason: busy`）。
+
+不弹任何对话框；需要用户做的事以错误返回，什么都不上传：开关关着是 `send_to_phone_off`，还没同意中转或没设置是 `phone_setup_required`，没有手机是 `no_phones`，`phones` 里有不认识或重名的手机是 `phone_not_found`（`data.phones` 列出全部手机）。发送失败是 `phone_send_failed`，`data.reason` 说明类别、`data.said` 是界面上对用户说的原话：`document`（这篇文档自己的问题：缩到最小仍超过上限、渲染失败、文件不在）、`offline`（中转或存储连不上）、`rateLimited`（中转要求等待，`data.retryAfterSeconds`）、`perDay`（当天的上传额度用完）、`space`（收件箱空间满）、`setup`（只有用户能在界面里解决：收件箱丢失、存储连接被删除、中转拒绝这个版本）、`choiceUnavailable`（这里不能只发给几部，或选中的手机都已不在）、`busy`。路径不是绝对路径、不是 Markdown 或文本文件、文件不存在是 `invalid_params`（`reason`：`notAbsolute`、`notADocument`、`notFound`）。
+
+安全：只发给本机已配对的、用户自己的手机，程序不能配对新手机、改开关或同意中转。每次发送在窗口里提示“{程序名} 把“{标题}”发送到了手机”（进通知历史），并在日志里记下程序名（不记标题和正文）。文档离开本机，所以单独一个 scope；但和其他 scope 一样，现在由“允许本机自动化”这个总开关授予（1.3），没有逐项的设置。
+
 ### 3.5 CLI 契约
 
 `typedownctl` 是协议参考客户端，也是脚本的稳定入口。所有命令支持 `--json`，成功时 stdout 只输出一个 JSON 结果，失败时 stderr 可输出面向人的说明，stdout 仍可选择输出结构化错误。稳定退出码至少包括：
@@ -373,6 +390,7 @@ MVP 为每个方法定义服务端超时，并在连接断开时取消尚未开�
 | 7 | 编辑器未就绪或同步超时 |
 | 8 | 保存或设置持久化失败 |
 | 9 | 其他服务端错误 |
+| 10 | 没有发送到手机：开关关着、还没设置、没有手机或发送失败（`phone_not_found` 是 5） |
 
 CLI 退出码只表示错误大类；程序需要精确原因时读取 JSON-RPC `error.code` 与 `error.data.kind`。
 
@@ -405,9 +423,14 @@ JSON-RPC 的 `error.code` 必须是整数。除 `-32602` 等标准错误外，v1
 | `-32024` | `editor_inconsistent` | 候选操作失败后，宿主使用权威旧正文执行的恢复加载也未确认；文档进入隔离状态 |
 | `-32025` | `normalization_unclassified` | 默认安全策略下无法证明候选只有已知格式变化；正文和 revision 未提交，调用方可审查后显式选择 `allowUnknown` |
 | `-32026` | `unsaved_changes` | `document.close` 的文档有未保存的更改；什么都没关闭，`data.revision` 是当前 revision（v1 新增，2026-10-01） |
+| `-32027` | `send_to_phone_off` | `phone.send`：“设置 > 导出 > 发送到手机”关着，只有用户能打开（v1 新增，2026-12-16） |
+| `-32028` | `phone_setup_required` | `phone.send`：本机还没设置发送到手机（没同意过中转，也没选自己的存储） |
+| `-32029` | `no_phones` | `phone.send`：本机没有配对的手机 |
 | `-32030` | `message_too_large` | 请求超过协商上限 |
 | `-32031` | `busy` | 文档操作队列已达到限制 |
 | `-32032` | `request_cancelled` | 操作在提交前被取消 |
+| `-32033` | `phone_not_found` | `phone.send` 的 `phones` 里有不认识或重名的手机；`data.phones` 列出全部 |
+| `-32034` | `phone_send_failed` | 文档没有发出；`data.reason` 说明类别，`data.said` 是界面的原话（3.4a） |
 
 错误的 `data` 可以包含当前 `revision`、状态是否已应用、各呈现目标、实际匹配数、允许范围、规范化元数据或可重试标志，但不能包含正文、凭据或内部异常堆栈。`normalization_unclassified` 必须返回 hash、原因和分类器版本，供程序决定是否以 `allowUnknown` 重新发起一次基于当前 revision 的新操作。`presentation_timeout` 必须说明状态是否已经应用；客户端应重新读取 revision 和 hash，MVP 不提供按旧 `operationId` 查询结果的缓存接口。
 

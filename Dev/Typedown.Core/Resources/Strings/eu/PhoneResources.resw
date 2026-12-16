@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Gelditu bidalketa eta itxi</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0}(e)k “{1}” bidali du telefonora. Telefonoan, pasatu hatza behera jasotzeko.</value>
+  </data>
 </root>

@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>送信を停止して閉じる</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} が「{1}」をスマートフォンに送信しました。スマートフォンで下に引いて更新すると表示されます。</value>
+  </data>
 </root>

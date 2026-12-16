@@ -18,9 +18,13 @@ namespace Typedown.Automation
         public const string SettingsWrite = "settings.write";
         /// <summary>Changing how a window shows its document: mode, side pane, status bar, size and position.</summary>
         public const string WindowView = "window.view";
+        /// <summary>The phones paired with this PC for Send to phone: their names and when they were last seen (phone.list).</summary>
+        public const string PhoneRead = "phone.read";
+        /// <summary>A document sent to the paired phones through Send to phone (phone.send): it leaves the PC.</summary>
+        public const string PhoneSend = "phone.send";
 
         /// <summary>Every scope name the protocol defines; ones a build does not serve are denied as <c>notAvailable</c>.</summary>
-        public static readonly IReadOnlyList<string> Defined = new[] { AppRead, DocumentRead, DocumentWrite, DocumentSave, WindowFocus, SettingsRead, SettingsWrite, WindowView };
+        public static readonly IReadOnlyList<string> Defined = new[] { AppRead, DocumentRead, DocumentWrite, DocumentSave, WindowFocus, SettingsRead, SettingsWrite, WindowView, PhoneRead, PhoneSend };
     }
 
     public static class BuildTypes

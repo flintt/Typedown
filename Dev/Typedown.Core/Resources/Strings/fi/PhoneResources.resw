@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Pysäytä lähetys ja sulje</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} lähetti ”{1}” puhelimeen. Hae se vetämällä puhelimessa alas.</value>
+  </data>
 </root>

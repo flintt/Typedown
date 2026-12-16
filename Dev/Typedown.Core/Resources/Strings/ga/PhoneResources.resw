@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Stop an seoladh agus dún</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>Sheol {0} “{1}” chuig an bhfón. Tarraing anuas ar an bhfón chun é a fháil.</value>
+  </data>
 </root>

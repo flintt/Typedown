@@ -50,7 +50,9 @@
         "window.focus",
         "settings.read",
         "settings.write",
-        "window.view"
+        "window.view",
+        "phone.read",
+        "phone.send"
       ]
     },
     "lineEnding": {
@@ -1026,9 +1028,14 @@
         "editor_inconsistent": -32024,
         "normalization_unclassified": -32025,
         "unsaved_changes": -32026,
+        "send_to_phone_off": -32027,
+        "phone_setup_required": -32028,
+        "no_phones": -32029,
         "message_too_large": -32030,
         "busy": -32031,
         "request_cancelled": -32032,
+        "phone_not_found": -32033,
+        "phone_send_failed": -32034,
         "parse_error": -32700,
         "invalid_request": -32600,
         "internal_error": -32603
@@ -1061,17 +1068,22 @@
                 "match_count_mismatch",
                 "message_too_large",
                 "method_not_found",
+                "no_phones",
                 "normalization_unclassified",
                 "not_initialized",
                 "parse_error",
                 "path_required",
                 "persistence_failed",
+                "phone_not_found",
+                "phone_send_failed",
+                "phone_setup_required",
                 "presentation_timeout",
                 "read_only",
                 "request_cancelled",
                 "revision_conflict",
                 "save_failed",
                 "scope_required",
+                "send_to_phone_off",
                 "setting_invalid",
                 "setting_not_exposed",
                 "unsaved_changes",
@@ -1642,6 +1654,106 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "kind": {
+                    "const": "send_to_phone_off"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "const": -32027
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "kind": {
+                    "const": "phone_setup_required"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "const": -32028
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "kind": {
+                    "const": "no_phones"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "const": -32029
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "kind": {
+                    "const": "phone_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "const": -32033
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "kind": {
+                    "const": "phone_send_failed"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "const": -32034
+              }
+            }
+          }
         }
       ]
     },
@@ -2044,6 +2156,211 @@
               }
             }
           }
+        }
+      }
+    },
+    "phone.list.params": {
+      "type": "object",
+      "properties": {
+        "refresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask the relay or the storage for the list now (a network request; not while Send to phone is off or not set up). false: the list as this PC last knew it."
+        }
+      }
+    },
+    "phone.list.result": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "setUp",
+        "transport",
+        "canChoose",
+        "fresh",
+        "phones"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Settings > Export > Send to phone is on."
+        },
+        "setUp": {
+          "type": "boolean",
+          "description": "A send would go without asking the person anything first (the relay agreed to, or their own storage chosen)."
+        },
+        "transport": {
+          "enum": [
+            "relay",
+            "webdav",
+            "s3",
+            null
+          ]
+        },
+        "canChoose": {
+          "type": "boolean",
+          "description": "A document can go to some of the phones only."
+        },
+        "chooseNote": {
+          "type": "string",
+          "description": "Why not, in the person's words (only when canChoose is false)."
+        },
+        "fresh": {
+          "type": "boolean",
+          "description": "The list was just read from the relay or the storage."
+        },
+        "phones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "phoneId",
+              "name",
+              "lastSeen",
+              "added"
+            ],
+            "properties": {
+              "phoneId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The phone's device id in the inbox."
+              },
+              "name": {
+                "type": "string",
+                "description": "The name the person sees in Phone reading: the one given on this PC, else the phone's own, else \"Phone XXXX\"."
+              },
+              "lastSeen": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "When the relay last heard from it (ISO 8601); null on the person's own storage or when not asked now."
+              },
+              "added": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "When it was added (ISO 8601), where known."
+              }
+            }
+          }
+        }
+      }
+    },
+    "phone.send.params": {
+      "type": "object",
+      "description": "Exactly one of documentId and path.",
+      "properties": {
+        "documentId": {
+          "$ref": "#/$defs/documentId"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "An absolute path of a Markdown or text file; it is not opened. An open document's editor text is sent."
+        },
+        "phones": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Only these phones, by phoneId or name (case-insensitive). Left out: every phone."
+        }
+      }
+    },
+    "phone.send.result": {
+      "type": "object",
+      "required": [
+        "status",
+        "title",
+        "bytes",
+        "transport",
+        "unsaved",
+        "allPhones",
+        "to",
+        "notReached",
+        "picturesMadeSmaller",
+        "picturesLeftOut"
+      ],
+      "properties": {
+        "status": {
+          "const": "sent",
+          "description": "The document is in the inbox (the relay's or the person's storage) until the phones fetch it."
+        },
+        "documentId": {
+          "$ref": "#/$defs/documentId"
+        },
+        "path": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The sealed package's size."
+        },
+        "transport": {
+          "enum": [
+            "relay",
+            "webdav",
+            "s3"
+          ]
+        },
+        "unsaved": {
+          "type": "boolean",
+          "description": "The text sent had changes not saved to its file."
+        },
+        "allPhones": {
+          "type": "boolean"
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "phoneId",
+              "name"
+            ],
+            "properties": {
+              "phoneId": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notReached": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "phoneId",
+              "name"
+            ],
+            "properties": {
+              "phoneId": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Chosen phones that were no longer in the inbox."
+        },
+        "picturesMadeSmaller": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "picturesLeftOut": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }

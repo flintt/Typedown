@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>పంపడం ఆపి మూసివేయండి</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} “{1}”ని ఫోన్‌కు పంపింది. దాన్ని పొందడానికి ఫోన్‌లో కిందికి లాగండి.</value>
+  </data>
 </root>

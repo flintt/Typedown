@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Stabdyti siuntimą ir uždaryti</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} išsiuntė „{1}“ į telefoną. Telefone patraukite žemyn, kad gautumėte.</value>
+  </data>
 </root>

@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Sluta skicka och stäng</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} skickade ”{1}” till telefonen. Dra nedåt på telefonen för att hämta det.</value>
+  </data>
 </root>

@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Interrompi invio e chiudi</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} ha inviato «{1}» al telefono. Trascina verso il basso sul telefono per riceverlo.</value>
+  </data>
 </root>

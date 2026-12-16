@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Göndermeyi durdur ve kapat</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0}, “{1}” belgesini telefona gönderdi. Almak için telefonda aşağı çekin.</value>
+  </data>
 </root>

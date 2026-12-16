@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>停止发送并关闭</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} 把“{1}”发送到了手机。在手机上下拉刷新即可看到这篇文档。</value>
+  </data>
 </root>

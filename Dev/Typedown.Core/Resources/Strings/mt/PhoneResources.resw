@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Waqqaf il-bgħit u agħlaq</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} bagħat “{1}” lill-mowbajl. Iġbed 'l isfel fuq il-mowbajl biex tirċevih.</value>
+  </data>
 </root>

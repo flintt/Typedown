@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>ਭੇਜਣਾ ਰੋਕੋ ਅਤੇ ਬੰਦ ਕਰੋ</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} ਨੇ “{1}” ਫ਼ੋਨ 'ਤੇ ਭੇਜਿਆ। ਇਸ ਨੂੰ ਲੈਣ ਲਈ ਫ਼ੋਨ 'ਤੇ ਹੇਠਾਂ ਖਿੱਚੋ।</value>
+  </data>
 </root>

@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>გაგზავნის შეწყვეტა და დახურვა</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0}-მა „{1}“ ტელეფონზე გაგზავნა. მისაღებად ტელეფონზე ჩამოსწიეთ ქვემოთ.</value>
+  </data>
 </root>

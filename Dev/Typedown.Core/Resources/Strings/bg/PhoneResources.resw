@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Спиране на изпращането и затваряне</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} изпрати „{1}“ на телефона. Плъзнете надолу на телефона, за да го получите.</value>
+  </data>
 </root>

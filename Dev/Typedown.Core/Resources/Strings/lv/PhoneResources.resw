@@ -771,4 +771,7 @@
   <data name="batchStopAndClose" xml:space="preserve">
     <value>Apturēt sūtīšanu un aizvērt</value>
   </data>
+  <data name="automationSent" xml:space="preserve">
+    <value>{0} nosūtīja “{1}” uz tālruni. Tālrunī pavelciet uz leju, lai to saņemtu.</value>
+  </data>
 </root>
