@@ -132,7 +132,8 @@ namespace Typedown.Core.Utilities
             var missing = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var now = DateTime.UtcNow;
             var asked = new List<(string Path, Task<bool> Answer)>();
-            foreach (var path in (paths ?? Enumerable.Empty<string>()).Where(p => !string.IsNullOrEmpty(p)).Distinct(StringComparer.OrdinalIgnoreCase))
+            // A remote file or folder is on its server, not looked for on this PC (docs/remote-tree-design.md).
+            foreach (var path in (paths ?? Enumerable.Empty<string>()).Where(p => !string.IsNullOrEmpty(p) && !RemotePaths.IsRemote(p)).Distinct(StringComparer.OrdinalIgnoreCase))
             {
                 if (cache.TryGetValue(path, out var known) && now - known.At < CacheFor)
                 {

@@ -55,11 +55,71 @@ namespace Typedown.Core.Services
         private readonly Dictionary<string, RemoteListing> listings = new(StringComparer.Ordinal);
         private Task<(StorageClient Client, string Name)> client;
 
-        public RemoteSession(RemoteLocationEntry location, Func<CancellationToken, Task<(StorageClient Client, string Name)>> connect, TimeProvider time = null)
+        public RemoteSession(RemoteLocationEntry location, Func<CancellationToken, Task<(StorageClient Client, string Name)>> connect, TimeProvider time = null, string listingsFile = null)
         {
             Location = location;
             this.connect = connect;
             this.time = time ?? TimeProvider.System;
+            this.listingsFile = listingsFile;
+            LoadListings();
+        }
+
+        // The last listings kept on disk (docs/remote-tree-design.md §2 "离线"): a start without the server shows the tree
+        // as it was, said as the list of that time. At most this many folders and entries are kept.
+        private readonly string listingsFile;
+        public const int KeptFolders = 200, KeptEntries = 5000;
+
+        private void LoadListings()
+        {
+            if (listingsFile == null || !System.IO.File.Exists(listingsFile)) return;
+            try
+            {
+                if (System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(listingsFile)) is not System.Text.Json.Nodes.JsonObject o || o["folders"] is not System.Text.Json.Nodes.JsonObject folders) return;
+                foreach (var (folder, node) in folders)
+                {
+                    if (node is not System.Text.Json.Nodes.JsonObject f || f["entries"] is not System.Text.Json.Nodes.JsonArray a) continue;
+                    var at = f["at"] is System.Text.Json.Nodes.JsonValue v && v.TryGetValue<long>(out var ms) ? DateTimeOffset.FromUnixTimeMilliseconds(ms) : DateTimeOffset.MinValue;
+                    var entries = a.OfType<System.Text.Json.Nodes.JsonObject>().Select(e => new StorageEntry((string)e["n"] ?? "", e["s"] is System.Text.Json.Nodes.JsonValue sv && sv.TryGetValue<long>(out var size) ? size : 0,
+                        e["m"] is System.Text.Json.Nodes.JsonValue mv && mv.TryGetValue<long>(out var mod) ? DateTimeOffset.FromUnixTimeMilliseconds(mod) : null,
+                        e["d"] is System.Text.Json.Nodes.JsonValue dv && dv.TryGetValue<bool>(out var dir) && dir, (string)e["e"])).Where(e => e.Name.Length > 0).ToList();
+                    listings[folder] = new RemoteListing(entries, null, at);
+                    if (LastListed == null || at > LastListed) LastListed = at;
+                }
+            }
+            catch (Exception) { }
+        }
+
+        private void SaveListings()
+        {
+            if (listingsFile == null) return;
+            System.Text.Json.Nodes.JsonObject folders;
+            lock (gate)
+            {
+                folders = new System.Text.Json.Nodes.JsonObject();
+                var kept = 0;
+                foreach (var (folder, l) in listings.OrderByDescending(x => x.Value.ListedAt).Take(KeptFolders))
+                {
+                    if (kept >= KeptEntries) break;
+                    var entries = l.Entries.Take(KeptEntries - kept).ToList();
+                    kept += entries.Count;
+                    folders[folder] = new System.Text.Json.Nodes.JsonObject
+                    {
+                        ["at"] = l.ListedAt.ToUnixTimeMilliseconds(),
+                        ["entries"] = new System.Text.Json.Nodes.JsonArray(entries.Select(e => (System.Text.Json.Nodes.JsonNode)new System.Text.Json.Nodes.JsonObject
+                        {
+                            ["n"] = e.Name, ["s"] = e.Size, ["m"] = e.Modified?.ToUnixTimeMilliseconds(), ["d"] = e.IsFolder, ["e"] = e.ETag,
+                        }).ToArray()),
+                    };
+                }
+            }
+            try
+            {
+                System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(listingsFile)!);
+                var temp = listingsFile + ".tmp";
+                System.IO.File.WriteAllText(temp, new System.Text.Json.Nodes.JsonObject { ["v"] = 1, ["folders"] = folders }.ToJsonString());
+                System.IO.File.Move(temp, listingsFile, overwrite: true);
+            }
+            catch (Exception) { }
         }
 
         public RemoteLocationEntry Location { get; set; }
@@ -189,6 +249,7 @@ namespace Typedown.Core.Services
             var listing = Filtered(page.Entries, page.Next);
             lock (gate) listings[f] = listing;
             LastListed = listing.ListedAt;
+            _ = Task.Run(SaveListings);
             return listing;
         }
 

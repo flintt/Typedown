@@ -280,6 +280,13 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 for (var i = 0; i < list.Count; i++)
                 {
                     var path = list[i];
+                    // A remote folder among the recent ones: its location's name and path, a cloud, opened as remote.
+                    if (RemotePaths.TryParse(path, out var loc, out var rel))
+                    {
+                        if (Typedown.Core.Services.RemoteLocations.Shared.Get(loc) is not { } where) continue;
+                        items.Add(Entry(RemotePaths.Shown(where.Name, rel), idPrefix + i, RemotePaths.Shown(where.Name, rel, " / "), "\uE753", () => SetRemoteRoot(path)));
+                        continue;
+                    }
                     items.Add(Entry(text(path), idPrefix + i, path, glyph, () => _ = SetRootAsync(path)));
                 }
             }

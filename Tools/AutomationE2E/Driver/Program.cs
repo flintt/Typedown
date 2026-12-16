@@ -226,6 +226,9 @@ internal static partial class Program
             await Case("RT15 delete in the remote tree: asked first (Cancel deletes nothing), then gone from the server and the tree, an open document's cached copy kept; a folder deleted with what is in it", RT15);
             await Case("RT16 drags: a remote file onto a folder of its location moves there; a file of this PC onto a remote folder uploads a copy, and again asks (Keep both)", RT16);
             await Case("RT17 File > Save as Remote: a local document saved into a remote folder through the dialog; the tab is that remote document from then on", RT17);
+            await Case("RT18 offline after a restart: the side bar on its remote folder again, the last list shown and said as of when; a cached document opens; the server back, the note lists again", RT18);
+            await Case("RT19 a remote document's tab closed while its upload goes on and the server refuses it: the notifications say so with Open, which brings it back with its text", RT19);
+            await Case("RT20 quitting with an upload going on: the window goes at once, the process waits at most 5 s, the server has the text", RT20);
             await Case("RT21 search on a remote folder: a name four levels down in folders never opened and a folder by its name found, each folder listed once (no Depth: infinity); a result opens the remote document", RT21);
             await Case("RT22 remote content search: the downloaded copies only at first (said so, nothing downloaded); the whole folder when asked (the rest downloaded and found); again, nothing downloaded twice", RT22);
             await Case("RT23 remote search stopped: Stop ends the walk and nothing is asked after it; a busy server (503) stops it and it is said; the window answers", RT23);

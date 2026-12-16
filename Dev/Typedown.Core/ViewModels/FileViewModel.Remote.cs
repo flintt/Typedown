@@ -73,6 +73,7 @@ namespace Typedown.Core.ViewModels
             if (remoteResumed) return;
             remoteResumed = true;
             var left = RemoteDocs.Resume();
+            _ = CleanUpLaterAsync();
             if (left > 0)
                 AppViewModel?.UIViewModel?.ShowNotice(new Notice
                 {
@@ -81,6 +82,20 @@ namespace Typedown.Core.ViewModels
                     Text = string.Format(Locale.GetString("RemoteDoc.Resumed") ?? "{0} file(s) saved here were not uploaded at the last exit; uploading them now.", left),
                     InHistory = true,
                 }, popUp: false);
+        }
+
+        /// <summary>Working copies synced and unopened for 30 days (or the oldest past 500 MB) cleared, two minutes after
+        /// the start (the last session's tabs restored by then), never one a tab has or one waiting to go up.</summary>
+        private async Task CleanUpLaterAsync()
+        {
+            try
+            {
+                await Task.Delay(TimeSpan.FromMinutes(2));
+                var tabs = TabsViewModel?.Tabs?.Select(t => t.FilePath).Where(p => p != null).ToList() ?? new();
+                var removed = await Task.Run(() => RemoteDocs.CleanUp(p => tabs.Contains(p, StringComparer.OrdinalIgnoreCase) || TryGetOpenedWindow(p, out _)));
+                if (removed > 0) Log.Debug($"remote documents: {removed} old working copies cleared");
+            }
+            catch (Exception ex) { Log.Debug($"remote documents: clean-up: {ex.Message}"); }
         }
 
         /// <summary>
@@ -227,9 +242,42 @@ namespace Typedown.Core.ViewModels
             if (copy == null) return;
             foreach (var tab in TabsViewModel?.Tabs?.Where(t => string.Equals(t.FilePath, copy, StringComparison.OrdinalIgnoreCase)) ?? Enumerable.Empty<Models.DocumentTab>())
                 tab.RemoteMark = status.Mark;
-            if (!string.Equals(FilePath, copy, StringComparison.OrdinalIgnoreCase)) return;
+            if (!string.Equals(FilePath, copy, StringComparison.OrdinalIgnoreCase))
+            {
+                NoticeRemoteTrouble(id, status);
+                return;
+            }
             ShowRemoteStatusOfCurrent();
             if (status.State == RemoteDocState.Conflict) _ = ResolveRemoteConflictAsync(id);
+        }
+
+        // The troubles said once in the whole app (every window hears every change): the first window takes it.
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> remoteNoticed = new();
+
+        /// <summary>
+        /// A document not shown here (another tab, or one closed while its upload went on) that will not go up by itself -
+        /// a conflict, a refusal - said in the notifications with a way to open it (docs §3.3: closed tabs' uploads go on).
+        /// </summary>
+        private void NoticeRemoteTrouble(RemoteIdentity id, RemoteDocStatus status)
+        {
+            var key = id.AppPath + "|" + status.State;
+            if (status.State is not (RemoteDocState.Conflict or RemoteDocState.NeedsAction)) { remoteNoticed.TryRemove(id.AppPath + "|" + RemoteDocState.Conflict, out _); remoteNoticed.TryRemove(id.AppPath + "|" + RemoteDocState.NeedsAction, out _); return; }
+            if (!remoteNoticed.TryAdd(key, 0)) return;
+            var session = RemoteLocations.Session(id.LocationId);
+            var name = session?.ConnectionName is { Length: > 0 } n ? n : session?.Location.Name ?? "?";
+            var ui = AppViewModel?.UIViewModel;
+            if (ui == null) return;
+            ui.ShowNotice(new Notice
+            {
+                Key = "remote:" + key,
+                AutomationId = "RemoteTroubleNotice",
+                Text = status.State == RemoteDocState.Conflict
+                    ? string.Format(Locale.GetString("RemoteDoc.ConflictTitle") ?? "The file on {0} has been changed", name) + ": " + RemotePaths.NameOf(id.Path)
+                    : string.Format(Locale.GetString("RemoteDoc.NotUploaded") ?? "Saved on this PC, not uploaded: {0} · Retry", Why(status.Error, name)) + " (" + RemotePaths.NameOf(id.Path) + ")",
+                Where = RemotePaths.NameOf(id.Path),
+                Actions = new[] { new NoticeAction { Text = Locale.GetString("Open"), AutomationId = "RemoteTroubleOpen", Run = () => _ = OpenFile(id.AppPath) } },
+                InHistory = true,
+            });
         }
 
         /// <summary>The status bar's remote words for the document shown (none for a local one).</summary>

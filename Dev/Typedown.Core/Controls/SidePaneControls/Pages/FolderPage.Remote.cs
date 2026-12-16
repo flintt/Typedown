@@ -106,7 +106,8 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 if (e.Kind == StorageError.Busy)
                     note = string.Format(Locale.GetString("RemoteTree.Busy") ?? "{0} is busy; try again in {1} s", name, Math.Max(1, (int)Math.Ceiling((e.RetryAfter ?? TimeSpan.FromSeconds(60)).TotalSeconds)));
                 else if (root.Remote.LastListed is { } at)
-                    note = string.Format(Locale.GetString("RemoteTree.Offline") ?? "Cannot reach {0}; showing the list of {1} · Retry", name, at.ToLocalTime().ToString("t", Locale.Culture));
+                    note = string.Format(Locale.GetString("RemoteTree.Offline") ?? "Cannot reach {0}; showing the list of {1} · Retry", name,
+                        at.ToLocalTime().ToString(at.ToLocalTime().Date == DateTime.Today ? "t" : "g", Locale.Culture));
                 else
                     note = string.Format(Locale.GetString("RemoteTree.OfflineNoList") ?? "Cannot reach {0} · Retry", name);
             }

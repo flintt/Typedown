@@ -127,7 +127,9 @@ namespace Typedown.Core.Services
         public static RemoteSession Session(string locationId)
         {
             if (string.IsNullOrEmpty(locationId) || Shared.Get(locationId) is not { } entry) return null;
-            return sessions.GetOrAdd(locationId, _ => new RemoteSession(entry, _ => Connect(locationId)));
+            // Its last listings kept beside its working copies (a start without the server shows them, said as old).
+            return sessions.GetOrAdd(locationId, _ => new RemoteSession(entry, _ => Connect(locationId), null,
+                Path.Combine(Config.LocalAppDataFolder, "RemoteCache", "listings", locationId + ".json")));
         }
 
         /// <summary>The session of a remote path's location (<see cref="RemotePaths"/>).</summary>

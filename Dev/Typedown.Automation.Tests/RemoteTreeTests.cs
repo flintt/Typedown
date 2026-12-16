@@ -214,6 +214,36 @@ namespace Typedown.Automation.Tests
         }
 
         [Fact]
+        public async Task TheLastListingsAreKeptForAStartWithoutTheServer()
+        {
+            StorageRequestBudget.Clear();
+            var server = new Server();
+            server.Paths.AddRange(new[] { "a.md", "sub/b.md" });
+            var file = Path.Combine(Path.GetTempPath(), "rt-listings-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                var clock = new Clock();
+                var location = new RemoteLocationEntry("loc1", "NAS", new StorageLocation("c1", "", ""));
+                var first = new RemoteSession(location, _ => Task.FromResult(((StorageClient)server, "NAS")), clock, file);
+                await first.List("", RequestUse.Interactive, CancellationToken.None);
+                await first.List("sub/", RequestUse.Interactive, CancellationToken.None);
+                for (var i = 0; i < 100 && !File.Exists(file); i++) await Task.Delay(20);
+                await Task.Delay(100);
+                // The next start, the server gone.
+                server.Fail = StorageException.NoAnswer("nas:443", TimeSpan.FromSeconds(20));
+                clock.Now += TimeSpan.FromHours(5);
+                var again = new RemoteSession(location, _ => Task.FromResult(((StorageClient)server, "NAS")), clock, file);
+                Assert.Equal(new[] { "a.md", "sub" }, again.Cached("").Entries.Select(e => e.Name).OrderBy(x => x, StringComparer.Ordinal));
+                Assert.Equal("b.md", again.Cached("sub/").Entries.Single().Name);
+                Assert.True(again.IsStale(""), "listed again when it can be");
+                Assert.Equal(clock.Now - TimeSpan.FromHours(5), again.LastListed);
+                await Assert.ThrowsAsync<StorageException>(() => again.List("", RequestUse.Interactive, CancellationToken.None));
+                Assert.NotNull(again.Cached(""));
+            }
+            finally { try { File.Delete(file); } catch { } }
+        }
+
+        [Fact]
         public async Task ACancelledListingLeavesNothingBehind()
         {
             var gate = new TaskCompletionSource();

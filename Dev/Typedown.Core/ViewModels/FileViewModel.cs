@@ -67,6 +67,8 @@ namespace Typedown.Core.ViewModels
             if (!Utilities.RemotePaths.IsRemote(remotePath)) return;
             WorkFolderIsExplicit = true;
             RemoteRoot = remotePath;
+            // Among the recent folders: offered again in the root menu, and opened again at the next start (OpenLast).
+            _ = AccessHistory.RecordFolderHistory(remotePath);
             AppViewModel.UIViewModel.ShowSidePane(0);
         }
 
@@ -2010,6 +2012,15 @@ namespace Typedown.Core.ViewModels
                             await AccessHistory.EnsureInitialized();
                             if (AccessHistory.FolderRecentlyOpened.FirstOrDefault() is string lastFolder && Directory.Exists(lastFolder))
                                 await LoadFolder(lastFolder);
+                            // The last one a remote folder still on the list: the side bar on it again (its last listing shown
+                            // at once, listed again when it is reachable).
+                            else if (AccessHistory.FolderRecentlyOpened.FirstOrDefault() is string lastRemote && RemotePaths.TryParse(lastRemote, out var lastLocation, out _)
+                                && RemoteLocations.Shared.Get(lastLocation) != null)
+                            {
+                                Log.Debug("startup: the side bar on the last remote folder again");
+                                WorkFolderIsExplicit = true;
+                                RemoteRoot = lastRemote;
+                            }
                             break;
                         case Enums.FolderStartupAction.OpenFolder:
                             if (Directory.Exists(SettingsViewModel.StartupOpenFolder))
