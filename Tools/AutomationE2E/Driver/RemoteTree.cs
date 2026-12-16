@@ -159,7 +159,15 @@ internal static partial class Program
                 var under = WindowFromPoint(new POINT { X = (int)(r.X + r.Width / 2), Y = (int)(r.Y + r.Height / 2) });
                 var kind = new System.Text.StringBuilder(256);
                 GetClassName(under, kind, 256);
-                notes.Add($"under the row {folder}: {kind} {(under == window ? "(the window)" : under.ToString("x"))}, the foreground {(GetForegroundWindow() == window ? "is" : "is not")} the window");
+                string hitName;
+                try
+                {
+                    var hit = AutomationElement.FromPoint(new System.Windows.Point(r.X + r.Width / 2, r.Y + r.Height / 2));
+                    hitName = $"{hit.Current.ControlType.ProgrammaticName} '{hit.Current.AutomationId}' '{hit.Current.Name}'";
+                }
+                catch (Exception ex) { hitName = ex.Message; }
+                var boxState = connectionBox.TryGetCurrentPattern(ExpandCollapsePattern.Pattern, out var ecp) ? ((ExpandCollapsePattern)ecp).Current.ExpandCollapseState.ToString() : "?";
+                notes.Add($"under the row {folder}: {kind} {(under == window ? "(the window)" : under.ToString("x"))}, the foreground {(GetForegroundWindow() == window ? "is" : "is not")} the window; UI Automation there: {hitName}; the connection box {boxState}");
                 await Click(window, row!);
                 // One click enters it (the list's ItemClick once missed every first click: jobs 1175-1179).
                 Check(await Eventually(async () => (string?)(await c.Call("test.remote.tree", new { windowId }))["dialog"]?["folder"] != before, 3000, 150),
