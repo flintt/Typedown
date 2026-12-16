@@ -219,6 +219,8 @@ internal static partial class Program
             await Case("RT08 auto-save of a remote document: uploaded 3 s after the typing, the next one no sooner than 30 s after it, Ctrl+S at once", RT08);
             await Case("RT09 the server does not answer: Ctrl+S saves here at once, the window answers, the status bar says it waits and the tab shows !; the server back, a click on the status bar sends it", RT09);
             await Case("RT10 saved here without a server and the app ended: started again without the server the edited text is back from the working copy; the server back, the upload left over goes up by itself", RT10);
+            await Case("RT11 an S3 document (MinIO, reliable): opened from the side bar, saved twice, the bucket has the editor's text; another client's change is a conflict, Keep mine; a prefix-only folder's document saves too", RT11);
+            await Case("RT12 S3 without ETags (proxy): compare before writing; a change by another client still a conflict (Reload); a full bucket said and waits, retried by the reader", RT12);
             await Case("IN01 several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step", IN01);
             await Case("VI01 Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves", VI01);
             await Case("VI02 Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page", VI02);
