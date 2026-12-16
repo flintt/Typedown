@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -364,6 +364,101 @@ internal static partial class Program
         {
             try { await c.Call("test.settings.set", new { windowId, name = "HideDone", value = false }); } catch { }
             foreach (var d in new[] { id, other }) try { await c.Call("document.close", new { documentId = d, discard = true }); } catch { }
+        }
+    }
+    /// <summary>
+    /// MK04 (the user's 68, 2026-12-16: "在一些情况下标记去不掉；标记表格的时候行数不对，只能标记到表格的顶部"): real clicks and
+    /// Ctrl+F2. A table's row marks that row (not the table's first line), its ribbon beside it, two rows each their own;
+    /// Ctrl+F2 in a marked row takes that row's mark off. An HTML block's rendering clicked after a paragraph: Ctrl+F2 marks
+    /// the HTML block (the caret had stayed in the paragraph, and the paragraph's mark came and went instead), and again
+    /// takes it off. Closed and opened again, the row's mark is on its row; source mode marks the caret's row line.
+    /// </summary>
+    private static async Task MK04(List<string> notes)
+    {
+        var lines = new List<string> { "# MK04", "", "Intro paragraph.", "", "| Name | Value |", "| --- | --- |" };
+        for (var i = 1; i <= 6; i++) lines.Add($"| r{i} | value {i} |");
+        lines.AddRange(new[] { "", "Paragraph before the HTML.", "", "<div>html block here</div>", "", "Closing words." });
+        var original = string.Join("\n", lines) + "\n";
+        var path = Fixture("mk04.md", original);
+        int Line(string s) => lines.IndexOf(s);
+        using var c = await Session("e2e MK04");
+        var id = await Open(c, path);
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<JToken?> Eval(string script) => (await c.Call("test.editor.eval", new { windowId, script }))["result"];
+        async Task<int[]> MarkLines() => (JArray.Parse((string?)await Eval("JSON.stringify((window.__typedownMarks || { marks: [] }).marks)") ?? "[]")).Select(m => (int)m["line"]!).ToArray();
+        // The ribbons beside a row (its cell with this text), counted.
+        async Task<int> RibbonsBeside(string cell) => (int?)await Eval("(() => { const td = [...document.querySelectorAll('#ag-editor-id td, #ag-editor-id th')].find(t => t.textContent.trim() === " + Newtonsoft.Json.JsonConvert.ToString(cell) + "); if (!td) return -1; const q = td.getBoundingClientRect(); return [...document.querySelectorAll('.td-marks .td-mark')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > q.top && r.top < q.bottom }).length })()") ?? -1;
+        async Task<int[]> Toggled(int[] before)
+        {
+            Chord("Ctrl+F2");
+            int[] now = before;
+            await Eventually(async () => !(now = await MarkLines()).SequenceEqual(before), 3000);
+            await Task.Delay(300);
+            return now;
+        }
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "visual", bounds = new { x = 40, y = 40, width = 1300, height = 850 } });
+            await Task.Delay(1000);
+
+            // A table's row: that row.
+            await ClickEditorText(c, windowId, window, "value 4");
+            var m = await Toggled(Array.Empty<int>());
+            notes.Add("r4: " + string.Join(",", m));
+            Check(m.SequenceEqual(new[] { Line("| r4 | value 4 |") }), $"Ctrl+F2 in row r4 marks that row's line {Line("| r4 | value 4 |")}, not the table's top {Line("| Name | Value |")} (marks: {string.Join(",", m)})");
+            Check(await RibbonsBeside("value 4") == 1 && await RibbonsBeside("Value") == 0, $"the ribbon beside row r4, none at the header ({await RibbonsBeside("value 4")}, {await RibbonsBeside("Value")})");
+            await ClickEditorText(c, windowId, window, "value 2");
+            m = await Toggled(m);
+            Check(m.SequenceEqual(new[] { Line("| r2 | value 2 |"), Line("| r4 | value 4 |") }), $"row r2 marked too, each its own ({string.Join(",", m)})");
+            Check(await RibbonsBeside("value 2") == 1, "a ribbon beside row r2");
+            notes.Add("shot, two rows: " + Screenshot("MK04-1-rows"));
+            await ClickEditorText(c, windowId, window, "value 4");
+            m = await Toggled(m);
+            Check(m.SequenceEqual(new[] { Line("| r2 | value 2 |") }), $"Ctrl+F2 in row r4 again takes its mark off, r2's kept ({string.Join(",", m)})");
+            Check(await RibbonsBeside("value 4") == 0, "r4's ribbon gone");
+
+            // An HTML block's rendering clicked after the paragraph before it.
+            await ClickEditorText(c, windowId, window, "Paragraph before the HTML");
+            var at = await Eval("(() => { const e = document.querySelector('#ag-editor-id [data-role=HTML] .ag-html-preview'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.left + 30), y: Math.round(r.top + Math.min(10, r.height / 2)) } })()");
+            Check(at is JObject, "the HTML block is drawn");
+            var screen = await c.Call("test.editor.screenPoint", new { windowId, x = (int)at!["x"]!, y = (int)at["y"]! });
+            SetProcessDpiAwarenessContext(new IntPtr(-4));
+            await Click(window, (int)screen["x"]!, (int)screen["y"]!);
+            await Task.Delay(500);
+            m = await Toggled(m);
+            notes.Add("html: " + string.Join(",", m));
+            Check(m.SequenceEqual(new[] { Line("| r2 | value 2 |"), Line("<div>html block here</div>") }), $"Ctrl+F2 after a click on the HTML block marks the HTML block, not the paragraph the caret was in ({string.Join(",", m)})");
+            await Click(window, (int)screen["x"]!, (int)screen["y"]!);
+            await Task.Delay(500);
+            m = await Toggled(m);
+            Check(m.SequenceEqual(new[] { Line("| r2 | value 2 |") }), $"Ctrl+F2 there again takes the HTML block's mark off ({string.Join(",", m)})");
+
+            // Closed and opened again: r2's mark on r2.
+            await c.Call("document.close", new { documentId = id, discard = true });
+            await Task.Delay(800);
+            id = await Open(c, path);
+            windowId = await WindowIdOf(c, id);
+            window = await WindowOf(windowId, c);
+            await Eventually(async () => (m = await MarkLines()).Length == 1, 6000);
+            await Task.Delay(500);
+            Check(m.SequenceEqual(new[] { Line("| r2 | value 2 |") }) && await RibbonsBeside("value 2") == 1, $"opened again: the mark on row r2, beside it ({string.Join(",", m)})");
+
+            // Source mode: the caret's row line.
+            await c.Call("window.setView", new { windowId, mode = "source" });
+            await Task.Delay(1200);
+            await Eval("(() => { const e = document.querySelector('.CodeMirror').CodeMirror; e.setCursor({ line: " + Line("| r5 | value 5 |") + ", ch: 5 }); return true })()");
+            await Activate(window);
+            await c.Call("test.editor.focus", new { windowId });
+            await Task.Delay(300);
+            m = await Toggled(m);
+            Check(m.SequenceEqual(new[] { Line("| r2 | value 2 |"), Line("| r5 | value 5 |") }), $"source mode: Ctrl+F2 on row r5's line marks that line ({string.Join(",", m)})");
+            Check(File.ReadAllText(path).Replace("\r", "") == original, "the file on disk is unchanged");
+        }
+        finally
+        {
+            try { await c.Call("window.setView", new { windowId, mode = "visual" }); } catch { }
+            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
         }
     }
 }
