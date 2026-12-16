@@ -582,6 +582,64 @@ namespace Typedown.Core.Services
         private void Gone(Doc doc) =>
             SetStatus(doc, new RemoteDocStatus(RemoteDocState.NeedsAction, doc.Status.SavedAt, new StorageException(StorageError.NotFound, "the file is not on the server any more", 404)));
 
+        // ---------------------------------------------------------------------------------------- renames, deletes
+
+        /// <summary>A working copy moved because its remote file was renamed or moved (old path, new path): the window
+        /// gives its tab the new one.</summary>
+        public event Action<string, string> WorkingCopyMoved;
+
+        /// <summary>
+        /// A file (or a folder: everything under it) renamed or moved on the server by this app: the documents known there
+        /// take their new identities, their working copies moved to match (a tab open on one follows:
+        /// <see cref="WorkingCopyMoved"/>).
+        /// </summary>
+        public void Renamed(string locationId, string from, string to, string connectionId)
+        {
+            var moved = new List<(string Old, string New)>();
+            lock (gate)
+            {
+                var folder = RemotePaths.IsFolder(from);
+                foreach (var doc in docs.Values.Where(d => d.Id.LocationId == locationId && (folder ? d.Id.Path.StartsWith(from, StringComparison.Ordinal) : d.Id.Path == from)).ToList())
+                {
+                    var newId = new RemoteIdentity(locationId, folder ? to + doc.Id.Path.Substring(from.Length) : to);
+                    docs.Remove(doc.Id);
+                    var oldCopy = doc.WorkingCopy;
+                    var newCopy = WorkingCopyFor(newId, connectionId);
+                    try
+                    {
+                        if (File.Exists(oldCopy))
+                        {
+                            Directory.CreateDirectory(Path.GetDirectoryName(newCopy)!);
+                            File.Move(oldCopy, newCopy, overwrite: true);
+                        }
+                    }
+                    catch (Exception ex) { Trace?.Invoke($"remote documents: moving the working copy of {doc.Id.Path}: {ex.Message}"); newCopy = oldCopy; }
+                    doc.Id = newId;
+                    doc.WorkingCopy = newCopy;
+                    docs[newId] = doc;
+                    moved.Add((oldCopy, newCopy));
+                }
+            }
+            Save();
+            foreach (var (o, n) in moved) WorkingCopyMoved?.Invoke(o, n);
+        }
+
+        /// <summary>A file (or a folder and all in it) deleted on the server by this app: forgotten here (its working copy
+        /// stays where it is; the caller has kept a copy of it). An upload waiting for it is dropped.</summary>
+        public void Forget(string locationId, string path)
+        {
+            lock (gate)
+            {
+                var folder = RemotePaths.IsFolder(path);
+                foreach (var doc in docs.Values.Where(d => d.Id.LocationId == locationId && (folder ? d.Id.Path.StartsWith(path, StringComparison.Ordinal) : d.Id.Path == path)).ToList())
+                {
+                    doc.Pending = false;
+                    docs.Remove(doc.Id);
+                }
+            }
+            Save();
+        }
+
         // ------------------------------------------------------------------------------------------------- pictures
 
         public const int MaxPictures = 50;
@@ -750,7 +808,8 @@ namespace Typedown.Core.Services
         {
             Doc doc;
             lock (gate) if (!docs.TryGetValue(id, out doc)) return (RemoteCheck.Failed, null);
-            if (doc.Status.State is RemoteDocState.Uploading or RemoteDocState.Conflict) return (RemoteCheck.Unchanged, null);
+            // Going up, a conflict being decided, or never on the server yet (Save as remote: its first upload is coming).
+            if (doc.Status.State is RemoteDocState.Uploading or RemoteDocState.Conflict || doc.Base == null) return (RemoteCheck.Unchanged, null);
             var session = sessionOf(id.LocationId);
             if (session == null) return (RemoteCheck.Failed, null);
             try

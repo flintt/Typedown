@@ -35,6 +35,7 @@
     <MenuFlyoutSeparator/>
     <MenuFlyoutItem x:Name="SaveItem" Text="{u:LocaleString Key=Save}" Command="{x:Bind File.SaveCommand}"/>
     <MenuFlyoutItem x:Name="SaveAsItem" Text="{u:LocaleString Key=SaveAs}" Command="{x:Bind File.SaveAsCommand}"/>
+    <MenuFlyoutItem x:Name="SaveAsRemoteItem" AutomationProperties.AutomationId="SaveAsRemoteItem" Text="{u:LocaleString Key=RemoteDoc.SaveAsRemoteMenu}" Command="{x:Bind File.SaveAsRemoteCommand}"/>
     <MenuFlyoutSeparator/>
     <MenuFlyoutItem Text="{u:LocaleString Key=Import}" Command="{x:Bind File.ImportCommand}"/>
     <MenuFlyoutSubItem x:Name="ExportSubMenu" Text="{u:LocaleString Key=Export}" Loaded="OnExportSubMenuLoaded">

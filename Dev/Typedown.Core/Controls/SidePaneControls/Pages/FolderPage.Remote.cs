@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -156,6 +159,172 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 item = found;
             }
             return item;
+        }
+
+        public static double BusyOpacity(bool busy) => busy ? 0.45 : 1.0;
+
+        // ---- operations on remote rows (docs/remote-tree-design.md §3.6) ----
+
+        private static string NameOfLocation(RemoteSession session) => session.ConnectionName is { Length: > 0 } n ? n : session.Location.Name;
+
+        /// <summary>An operation on a remote row: the row dimmed while it runs (off the window's thread), its folder listed
+        /// again after it, a failure said in the settings page's words.</summary>
+        private async Task RemoteOp(ExplorerItem row, string what, Func<CancellationTokenSource, Task> op, params ExplorerItem[] relist)
+        {
+            if (row == null) return;
+            row.IsBusy = true;
+            using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(5));
+            try { await op(cts); }
+            catch (RemoteExistsException ex)
+            {
+                await AppContentDialog.Create(Locale.GetString("Error"), string.Format(Locale.GetString("RemoteTree.Exists") ?? "There is already one named {0} on {1}; nothing was replaced.", RemotePaths.NameOf(ex.Path), NameOfLocation(row.Remote)), Locale.GetString("Ok")).ShowAsync(XamlRoot);
+            }
+            catch (Exception ex)
+            {
+                Log.Debug($"remote tree: {what} {row.RemotePath}: {ex.GetType().Name}: {ex.Message}");
+                var why = ex is StorageException se ? Typedown.Core.Pages.SettingPages.CloudStorageEditor.Explain(se, NameOfLocation(row.Remote)) : Typedown.Core.Pages.SettingPages.CloudStorageEditor.ExplainOther(ex);
+                await AppContentDialog.Create(Locale.GetString("Error"), why, Locale.GetString("Ok")).ShowAsync(XamlRoot);
+            }
+            finally
+            {
+                row.IsBusy = false;
+                foreach (var folder in relist.Where(f => f != null).Distinct()) folder.RefreshRemote();
+            }
+        }
+
+        /// <summary>The row of the folder a remote row is in (the root for its top level), or null when not shown.</summary>
+        private ExplorerItem RemoteParentRow(ExplorerItem item)
+        {
+            var parent = RemotePaths.ParentOf(item.RemotePath);
+            if (parent == null || WorkFolderExplorerItem is not { IsRemote: true } root) return null;
+            ExplorerItem Find(ExplorerItem at) => at.RemotePath == parent ? at : at.Children.Where(c => c.IsRemote && c.Type == ExplorerItem.ExplorerItemType.Folder).Select(Find).FirstOrDefault(x => x != null);
+            return Find(root);
+        }
+
+        private Task RemoteNewFile(ExplorerItem folder) => RemoteOp(folder, "new file", async cts =>
+        {
+            var made = await RemoteLocations.Ops.NewFileAsync(folder.Remote.Location.Id, folder.RemotePath, "Untitled.md", Array.Empty<byte>(), cts.Token);
+            Log.Debug($"remote tree: new file {made}");
+            folder.IsExpanded = true;
+        }, folder);
+
+        private Task RemoteNewFolder(ExplorerItem folder) => RemoteOp(folder, "new folder", async cts =>
+        {
+            var made = await RemoteLocations.Ops.NewFolderAsync(folder.Remote.Location.Id, folder.RemotePath, "New Folder", cts.Token);
+            Log.Debug($"remote tree: new folder {made}");
+            folder.IsExpanded = true;
+        }, folder);
+
+        /// <summary>A remote row renamed to <paramref name="name"/> (never over one there; an open document follows).</summary>
+        private Task RemoteRename(ExplorerItem item, string name)
+        {
+            if (string.IsNullOrWhiteSpace(name) || name.Contains('/') || name.Contains('\\')) return Task.CompletedTask;
+            var folder = item.Type == ExplorerItem.ExplorerItemType.Folder;
+            var to = RemotePaths.Join(RemotePaths.ParentOf(item.RemotePath) ?? "", name.Trim(), folder);
+            return RemoteOp(item, "rename", async cts => await RemoteLocations.Ops.MoveAsync(item.Remote.Location.Id, item.RemotePath, to, cts.Token), RemoteParentRow(item) ?? WorkFolderExplorerItem);
+        }
+
+        /// <summary>A remote row moved into a folder of the same location (a drop).</summary>
+        private Task RemoteMoveInto(ExplorerItem item, ExplorerItem folder)
+        {
+            var name = RemotePaths.NameOf(item.RemotePath);
+            var to = RemotePaths.Join(folder.RemotePath, name, item.Type == ExplorerItem.ExplorerItemType.Folder);
+            if (to == item.RemotePath) return Task.CompletedTask;
+            return RemoteOp(item, "move", async cts => await RemoteLocations.Ops.MoveAsync(item.Remote.Location.Id, item.RemotePath, to, cts.Token), RemoteParentRow(item) ?? WorkFolderExplorerItem, folder);
+        }
+
+        /// <summary>A remote file or folder deleted on the server, asked first ("not to the Recycle Bin"); the cached copy
+        /// of a document kept first.</summary>
+        private async Task RemoteDelete(ExplorerItem item)
+        {
+            var name = NameOfLocation(item.Remote);
+            var ask = AppContentDialog.Create(Locale.GetString("Delete"),
+                string.Format(Locale.GetString("RemoteTree.DeleteAsk") ?? "Delete {0} from {1}? It does not go to the Recycle Bin.", RemotePaths.NameOf(item.RemotePath), name),
+                Locale.GetString("Cancel") ?? "Cancel", Locale.GetString("Delete"));
+            ask.DefaultButton = ContentDialogButton.Close;
+            if (await ask.ShowAsync(XamlRoot) != ContentDialogResult.Primary) return;
+            // What is cached here of it goes to the kept copies first (docs §3.6).
+            if (item.Type == ExplorerItem.ExplorerItemType.File && RemoteLocations.Documents.WorkingCopyOf(new RemoteIdentity(item.Remote.Location.Id, item.RemotePath)) is { } copy && File.Exists(copy))
+            {
+                try
+                {
+                    var text = await File.ReadAllTextAsync(copy);
+                    var kept = await FileViewModel.AutoBackup.KeepCopy(copy, text, "deleted on the server");
+                    Log.Debug($"remote tree: the cached copy of {item.RemotePath} kept as {Path.GetFileName(kept)}");
+                }
+                catch (Exception ex) { Log.Debug($"remote tree: keeping the cached copy: {ex.Message}"); }
+            }
+            await RemoteOp(item, "delete", async cts => await RemoteLocations.Ops.DeleteAsync(item.Remote.Location.Id, item.RemotePath, cts.Token), RemoteParentRow(item) ?? WorkFolderExplorerItem);
+        }
+
+        /// <summary>Download a copy…: a remote file written to a folder of this PC the reader picks (the remote document
+        /// stays as it is).</summary>
+        private async Task RemoteDownloadCopy(ExplorerItem item)
+        {
+            var folder = await ViewModel.MainWindow.PickMarkdownFolderAsync();
+            if (string.IsNullOrEmpty(folder)) return;
+            await RemoteOp(item, "download a copy", async cts =>
+            {
+                var collision = RemoteCollision.Ask;
+                while (true)
+                {
+                    try
+                    {
+                        var path = await RemoteLocations.Ops.DownloadAsync(item.Remote.Location.Id, item.RemotePath, folder, collision, cts.Token);
+                        Log.Debug($"remote tree: {item.RemotePath} downloaded to {path}");
+                        return;
+                    }
+                    catch (RemoteExistsException) when (collision == RemoteCollision.Ask)
+                    {
+                        collision = await AskCollision(RemotePaths.NameOf(item.RemotePath), folder);
+                        if (collision == RemoteCollision.Skip) return;
+                    }
+                }
+            });
+        }
+
+        /// <summary>One of the name is there: Replace, Keep both or Skip (the default).</summary>
+        private async Task<RemoteCollision> AskCollision(string name, string where)
+        {
+            var dialog = AppContentDialog.Create(Locale.GetString("RemoteTree.CollisionTitle") ?? "A file of this name is there",
+                string.Format(Locale.GetString("RemoteTree.CollisionAsk") ?? "{1} has a file named {0} already.", name, where),
+                Locale.GetString("RemoteTree.Skip") ?? "Skip", Locale.GetString("RemoteTree.Replace") ?? "Replace", Locale.GetString("RemoteTree.KeepBoth") ?? "Keep both");
+            dialog.DefaultButton = ContentDialogButton.Close;
+            return await dialog.ShowAsync(XamlRoot) switch
+            {
+                ContentDialogResult.Primary => RemoteCollision.Replace,
+                ContentDialogResult.Secondary => RemoteCollision.KeepBoth,
+                _ => RemoteCollision.Skip,
+            };
+        }
+
+        /// <summary>Files of this PC dropped on a remote folder (from Explorer): each uploaded as a copy (never a move),
+        /// one of the name there asked about; its pictures go with a document. Folders are not taken (yet).</summary>
+        private async Task RemoteDropFiles(ExplorerItem folder, IReadOnlyList<string> files)
+        {
+            var where = RemotePaths.Shown(folder.Remote.Location.Name, folder.RemotePath, " / ");
+            await RemoteOp(folder, "upload", async cts =>
+            {
+                foreach (var file in files.Where(File.Exists))
+                {
+                    var collision = RemoteCollision.Ask;
+                    while (true)
+                    {
+                        try
+                        {
+                            var made = await RemoteLocations.Ops.UploadAsync(file, folder.Remote.Location.Id, folder.RemotePath, collision, cts.Token);
+                            Log.Debug($"remote tree: {Path.GetFileName(file)} uploaded as {made ?? "(skipped)"}");
+                            break;
+                        }
+                        catch (RemoteExistsException) when (collision == RemoteCollision.Ask)
+                        {
+                            collision = await AskCollision(Path.GetFileName(file), where);
+                            if (collision == RemoteCollision.Skip) break;
+                        }
+                    }
+                }
+                folder.IsExpanded = true;
+            }, folder);
         }
 
         private void CopyRemoteAddress(ExplorerItem item)

@@ -537,4 +537,56 @@
     <value>A newer version on the server was loaded; Ctrl+Z brings back the one before.</value>
     <comment>已载入服务器上的新版本；按 Ctrl+Z 可回到之前的内容。</comment>
   </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>There is already one named {0} on {1}; nothing was replaced.</value>
+    <comment>{1} 上已经有名为 {0} 的项目，没有替换。</comment>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>Delete {0} from {1}? It does not go to the Recycle Bin.</value>
+    <comment>从 {1} 删除 {0}？删除后不进回收站。</comment>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>A file of this name is there</value>
+    <comment>已有同名文件</comment>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} has a file named {0} already.</value>
+    <comment>{1} 里已经有名为 {0} 的文件。</comment>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>Skip</value>
+    <comment>跳过</comment>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>Replace</value>
+    <comment>替换</comment>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>Keep both</value>
+    <comment>保留两者</comment>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>Download a copy</value>
+    <comment>下载副本</comment>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>Save as remote</value>
+    <comment>另存为远程</comment>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>Save as Remote…</value>
+    <comment>另存为远程…</comment>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>Add a remote folder in the side bar's folder menu first.</value>
+    <comment>请先在侧栏的文件夹菜单里添加远程文件夹。</comment>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>Remote folder</value>
+    <comment>远程文件夹</comment>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>File name</value>
+    <comment>文件名</comment>
+  </data>
 </root>

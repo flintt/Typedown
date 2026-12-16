@@ -48,6 +48,10 @@ namespace Typedown.Core.ViewModels
             void OnStatus(RemoteIdentity id, RemoteDocStatus status) => dispatcherQueue.TryEnqueueSafe(() => ShowRemoteStatus(id, status));
             docs.StatusChanged += OnStatus;
             disposables.Add(System.Reactive.Disposables.Disposable.Create(() => docs.StatusChanged -= OnStatus));
+            // Renamed or moved on the server by the side bar: the tabs on its working copy follow it.
+            void OnMoved(string from, string to) => dispatcherQueue.TryEnqueueSafe(() => FollowWorkingCopy(from, to));
+            docs.WorkingCopyMoved += OnMoved;
+            disposables.Add(System.Reactive.Disposables.Disposable.Create(() => docs.WorkingCopyMoved -= OnMoved));
             remoteCheckTimer = dispatcherQueue.CreateTimer();
             remoteCheckTimer.Interval = TimeSpan.FromSeconds(60);
             remoteCheckTimer.Tick += (_, _) => _ = CheckRemoteAsync("every minute");
@@ -156,6 +160,54 @@ namespace Typedown.Core.ViewModels
             if (came == 0 || FilePath != copy || !EditorViewModel.Saved) return;
             Log.Debug($"remote open: {came} picture(s) came after it was shown; drawn again");
             ApplyDiskText(EditorViewModel.Markdown, keepHistory: true);
+        }
+
+        private void FollowWorkingCopy(string from, string to)
+        {
+            foreach (var tab in TabsViewModel?.Tabs?.Where(t => string.Equals(t.FilePath, from, StringComparison.OrdinalIgnoreCase)).ToList() ?? new())
+                tab.FilePath = to;
+            if (string.Equals(FilePath, from, StringComparison.OrdinalIgnoreCase))
+            {
+                Log.Debug($"remote: the document shown was renamed on the server; it follows ({Path.GetFileName(to)})");
+                FilePath = to;
+            }
+        }
+
+        /// <summary>
+        /// Save as remote… (docs §3.5): a remote folder, a folder in it and a name picked; the document written as that
+        /// file's working copy (as Save as writes any file: its relative pictures copied along) and uploaded only if
+        /// nothing of the name is there - the tab is that remote document from then on. Not over one that is there.
+        /// </summary>
+        public async Task<bool> SaveAsRemote()
+        {
+            WireRemote();
+            var target = await RemoteSaveAsDialog.PickAsync(AppViewModel.XamlRoot, FileName ?? "Untitled.md");
+            var id = Services.RemoteIdentity.Of(target);
+            var session = id == null ? null : RemoteLocations.Session(id.LocationId);
+            if (session == null) return false;
+            var name = session.ConnectionName is { Length: > 0 } n ? n : session.Location.Name;
+            try
+            {
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+                if (await session.Run(RequestUse.Interactive, (c, t) => c.Stat(id.Path, t), cts.Token) != null)
+                {
+                    await AppContentDialog.Create(Locale.GetString("Error"), string.Format(Locale.GetString("RemoteTree.Exists") ?? "There is already one named {0} on {1}; nothing was replaced.", RemotePaths.NameOf(id.Path), name), Locale.GetDialogString("Ok")).ShowAsync(AppViewModel.XamlRoot);
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Debug($"save as remote: {ex.GetType().Name}: {ex.Message}");
+                await AppContentDialog.Create(Locale.GetString("Error"), ex is StorageException se ? Pages.SettingPages.CloudStorageEditor.Explain(se, name) : Pages.SettingPages.CloudStorageEditor.ExplainOther(ex), Locale.GetDialogString("Ok")).ShowAsync(AppViewModel.XamlRoot);
+                return false;
+            }
+            var copy = RemoteDocs.Adopt(id, session.Location.Location.ConnectionId);
+            var saved = await SaveAsTo(copy);
+            if (saved == null) return false;
+            Log.Debug($"save as remote: {id.LocationId}/{id.Path}");
+            RemoteDocs.NoteSaved(copy, byHand: true);
+            ShowRemoteStatusOfCurrent();
+            return true;
         }
 
         /// <summary>A save of a working copy done: its upload asked for (by hand: at once; automatic: throttled).</summary>

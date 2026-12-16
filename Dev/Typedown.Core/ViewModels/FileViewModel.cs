@@ -102,6 +102,9 @@ namespace Typedown.Core.ViewModels
         public Command<Unit> ClearAllHistoryCommand { get; } = new();
         public Command<Unit> SaveCommand { get; } = new();
         public Command<Unit> SaveAsCommand { get; } = new();
+
+        /// <summary>File > Save as remote…: the document becomes a file in one of the side bar's remote folders.</summary>
+        public Command<Unit> SaveAsRemoteCommand { get; } = new();
         public Command<Unit> ImportCommand { get; } = new();
         public Command<ExportConfig> ExportCommand { get; } = new();
 
@@ -157,6 +160,7 @@ namespace Typedown.Core.ViewModels
             OpenFileCommand.OnExecute.Subscribe(async x => await OpenFile(x));
             OpenFolderCommand.OnExecute.Subscribe(async x => await OpenFolder(x));
             SaveAsCommand.OnExecute.Subscribe(async _ => await SaveAs());
+            SaveAsRemoteCommand.OnExecute.Subscribe(async _ => await SaveAsRemote());
             SaveCommand.OnExecute.Subscribe(async _ => await Save());
             ExitCommand.OnExecute.Subscribe(_ => Exit());
             // "Clear recent files" cleared the folders too, which it does not say: each list has its own entry now.

@@ -155,6 +155,10 @@ namespace Typedown.Core.Services
             catch (StorageException) { Reached(); throw; }
         }
 
+        /// <summary>A request with no answer to keep (a delete), made as <see cref="Run{T}"/> makes one.</summary>
+        public Task Run(RequestUse use, Func<StorageClient, CancellationToken, Task> request, CancellationToken ct) =>
+            Run<bool>(use, async (c, t) => { await request(c, t); return true; }, ct);
+
         private void Reached()
         {
             if (Unreachable == null) return;

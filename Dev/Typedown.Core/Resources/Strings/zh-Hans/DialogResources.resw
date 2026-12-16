@@ -491,4 +491,43 @@
   <data name="RemoteDoc.Updated" xml:space="preserve">
     <value>已载入服务器上的新版本；按 Ctrl+Z 可回到之前的内容。</value>
   </data>
+  <data name="RemoteTree.Exists" xml:space="preserve">
+    <value>{1} 上已经有名为 {0} 的项目，没有替换。</value>
+  </data>
+  <data name="RemoteTree.DeleteAsk" xml:space="preserve">
+    <value>从 {1} 删除 {0}？删除后不进回收站。</value>
+  </data>
+  <data name="RemoteTree.CollisionTitle" xml:space="preserve">
+    <value>已有同名文件</value>
+  </data>
+  <data name="RemoteTree.CollisionAsk" xml:space="preserve">
+    <value>{1} 里已经有名为 {0} 的文件。</value>
+  </data>
+  <data name="RemoteTree.Skip" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="RemoteTree.Replace" xml:space="preserve">
+    <value>替换</value>
+  </data>
+  <data name="RemoteTree.KeepBoth" xml:space="preserve">
+    <value>保留两者</value>
+  </data>
+  <data name="RemoteTree.DownloadCopy" xml:space="preserve">
+    <value>下载副本</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemote" xml:space="preserve">
+    <value>另存为远程</value>
+  </data>
+  <data name="RemoteDoc.SaveAsRemoteMenu" xml:space="preserve">
+    <value>另存为远程…</value>
+  </data>
+  <data name="RemoteDoc.NoLocations" xml:space="preserve">
+    <value>请先在侧栏的文件夹菜单里添加远程文件夹。</value>
+  </data>
+  <data name="RemoteDoc.Location" xml:space="preserve">
+    <value>远程文件夹</value>
+  </data>
+  <data name="RemoteDoc.FileName" xml:space="preserve">
+    <value>文件名</value>
+  </data>
 </root>

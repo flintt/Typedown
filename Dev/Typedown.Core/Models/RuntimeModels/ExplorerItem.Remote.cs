@@ -38,6 +38,9 @@ namespace Typedown.Core.Models
         /// <summary>A notice row's icon (a warning, more), else the file's.</summary>
         public string NoticeGlyph { get; set; }
 
+        /// <summary>An operation on this row is going (rename, delete, upload): the row is dimmed until it ends.</summary>
+        public bool IsBusy { get; set; }
+
         /// <summary>Said beside the name: "Names differ only in case".</summary>
         public string Warning { get; set; }
 

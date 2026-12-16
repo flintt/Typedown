@@ -99,6 +99,18 @@ namespace Typedown.Core.Services
             return RemotePaths.Shown(Shared.Get(id)?.Name ?? "?", rel, " / ");
         }
 
+        private static RemoteFileOps ops;
+
+        /// <summary>The side bar's file operations on remote files (one for every window).</summary>
+        public static RemoteFileOps Ops
+        {
+            get
+            {
+                var docs = Documents;
+                lock (gate) return ops ??= new RemoteFileOps(Session, docs);
+            }
+        }
+
         /// <summary>The app quitting: the uploads going or due waited for at most <paramref name="limit"/> (docs §3.4); what
         /// is not up by then is kept and goes up at the next start.</summary>
         public static async Task FlushUploadsAsync(TimeSpan limit)
