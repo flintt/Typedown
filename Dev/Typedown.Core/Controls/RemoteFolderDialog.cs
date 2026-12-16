@@ -202,7 +202,8 @@ namespace Typedown.Core.Controls
                 AutomationProperties.SetName(row, name);
                 // The row's own tap and Enter: the list's ItemClick missed the first click after the connection was chosen
                 // in its box (E2E jobs 1175-1179: every first click on a folder did nothing).
-                row.Tapped += (_, _) => Enter(name);
+                row.AddHandler(UIElement.PointerPressedEvent, new Microsoft.UI.Xaml.Input.PointerEventHandler((_, _) => Log.Debug($"remote folder dialog: pressed on {name}")), true);
+                row.Tapped += (_, _) => { Log.Debug($"remote folder dialog: tapped {name}"); Enter(name); };
                 row.KeyDown += (_, e) => { if (e.Key == global::Windows.System.VirtualKey.Enter) { e.Handled = true; Enter(name); } };
                 return row;
             }

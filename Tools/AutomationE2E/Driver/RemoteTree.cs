@@ -155,6 +155,11 @@ internal static partial class Program
                     throw new CaseFailed($"the dialog lists the folder '{folder}': {state["dialog"]?.ToString(Newtonsoft.Json.Formatting.None)}");
                 }
                 var before = (string?)(await c.Call("test.remote.tree", new { windowId }))["dialog"]?["folder"];
+                var r = row!.Current.BoundingRectangle;
+                var under = WindowFromPoint(new POINT { X = (int)(r.X + r.Width / 2), Y = (int)(r.Y + r.Height / 2) });
+                var kind = new System.Text.StringBuilder(256);
+                GetClassName(under, kind, 256);
+                notes.Add($"under the row {folder}: {kind} {(under == window ? "(the window)" : under.ToString("x"))}, the foreground {(GetForegroundWindow() == window ? "is" : "is not")} the window");
                 await Click(window, row!);
                 // One click enters it (the list's ItemClick once missed every first click: jobs 1175-1179).
                 Check(await Eventually(async () => (string?)(await c.Call("test.remote.tree", new { windowId }))["dialog"]?["folder"] != before, 3000, 150),
