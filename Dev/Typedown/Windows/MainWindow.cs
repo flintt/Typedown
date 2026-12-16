@@ -777,8 +777,12 @@ namespace Typedown.Windows
                     // is saved by now (the session, the settings flushed in ForceClose); the window's services go first
                     // (Release above, queued before this), ProcessExit handlers still run (the writing statistics), the log
                     // is written out, and the process ends with WinUI still up.
-                    static void ExitNow()
+                    // Uploads of remote documents going or due get at most 5 s more (docs/remote-tree-design.md §3.4), the
+                    // window already gone; what is not up by then goes up at the next start.
+                    static async void ExitNow()
                     {
+                        try { await Core.Services.RemoteLocations.FlushUploadsAsync(TimeSpan.FromSeconds(5)); }
+                        catch (Exception ex) { Log.Debug($"remote documents: quitting: {ex.Message}"); }
                         Log.Flush();
                         Environment.Exit(0);
                     }

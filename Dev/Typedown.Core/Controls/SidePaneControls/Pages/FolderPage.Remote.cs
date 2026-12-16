@@ -137,6 +137,27 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             root.RefreshRemote();
         }
 
+        /// <summary>The rows from the remote root down to a remote file opened; its row, or null when it is not under it.</summary>
+        private async Task<ExplorerItem> RevealRemotePath(string path)
+        {
+            for (var attempt = 0; attempt < 20 && WorkFolderExplorerItem?.FullPath is { } r && !IsInsideFolder(path, r); attempt++) await Task.Delay(100);
+            var item = WorkFolderExplorerItem;
+            if (item is not { IsRemote: true } || !IsInsideFolder(path, item.FullPath)) return null;
+            var rel = RemotePaths.RelativeOf(path);
+            var parts = rel.Substring(item.RemotePath.Length).Split('/', StringSplitOptions.RemoveEmptyEntries);
+            var at = item.RemotePath;
+            for (var i = 0; i < parts.Length && item != null; i++)
+            {
+                item.IsExpanded = true;
+                at += parts[i] + (i < parts.Length - 1 ? "/" : "");
+                var want = RemotePaths.Make(item.Remote.Location.Id, at);
+                ExplorerItem found = null;
+                for (var wait = 0; wait < 100 && (found = item.Children.FirstOrDefault(c => c.FullPath == want)) == null; wait++) await Task.Delay(100);
+                item = found;
+            }
+            return item;
+        }
+
         private void CopyRemoteAddress(ExplorerItem item)
         {
             var address = RemoteLocations.AddressOf(item.FullPath);

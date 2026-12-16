@@ -91,12 +91,20 @@ namespace Typedown.Core.Models
 
         public string Title => string.IsNullOrEmpty(FilePath) ? Locale.GetString("Untitled") : Path.GetFileName(FilePath);
 
-        public string DisplayTitle => IsDirty ? $"{Title} •" : Title;
+        public string DisplayTitle => (IsRemote ? "☁ " : "") + (IsDirty ? $"{Title} •" : Title) + (RemoteMark != null ? " " + RemoteMark : "");
+
+        /// <summary>A remote document's mark (docs/remote-tree-design.md §3.2): ↑ waiting or going up, ! a conflict or a
+        /// failure; null when there is nothing to see. Set by its window as the upload's state changes.</summary>
+        public string RemoteMark { get; set; }
+
+        /// <summary>Its file is a remote document's working copy.</summary>
+        public bool IsRemote => Services.RemoteLocations.IsWorkingCopy(FilePath);
 
         /// <summary>The widest the tab's title is drawn: with the unsaved mark (and bold, as the tab shown is) - the width a tab keeps.</summary>
-        public string WidestTitle => $"{Title} •";
+        public string WidestTitle => (IsRemote ? "☁ " : "") + $"{Title} • !";
 
-        public string ToolTip => string.IsNullOrEmpty(FilePath) ? Title : FilePath;
+        // A remote document's is where it is on the server ("My NAS / 2026 / a.md"), never the working copy's path.
+        public string ToolTip => string.IsNullOrEmpty(FilePath) ? Title : Services.RemoteLocations.ShownOf(FilePath) ?? FilePath;
 
         public event PropertyChangedEventHandler PropertyChanged;
     }

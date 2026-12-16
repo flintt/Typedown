@@ -285,6 +285,12 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | RT02 | a remote tree is not polled; the refresh button lists the root again (added and removed files shown), F5 lists the open folders too and not the closed ones, Jianguoyun's limits never met |
 | RT03 | large remote folders: 1,205 WebDAV documents shown 1,000 and Show more; Loading only after a second, a folder closed while listed is called off; S3 pages of 1,000, a marker's empty folder and a prefix's folder |
 | RT04 | remote failures said where they are: a level that cannot be listed (retry), a server that does not answer (the last list and since when), busy, a refused password (requests stop, the editor, listed again); the window answers, no watchdog record |
+| RT05 | a remote document opened from the side bar, edited and saved with Ctrl+S twice (the second while the first goes up): ☁ and ↑ in the tab, uploading then Saved to … in the status bar, the server has exactly the editor's text; its picture beside it; known by its remote path (tab tip, recent files) |
+| RT06 | changed on the server meanwhile: Ctrl+S asks (the conflict dialog); Keep mine puts mine on the server and keeps theirs as a copy; Reload puts theirs in the editor, keeps mine as a copy, Ctrl+Z brings it back |
+| RT07 | changed on the server, nothing changed here: shown again, the editor has the newer text by itself and nothing is written to the server |
+| RT08 | auto-save of a remote document: uploaded 3 s after the typing, the next one no sooner than 30 s after it, Ctrl+S at once |
+| RT09 | the server does not answer: Ctrl+S saves here at once, the window answers, the status bar says it waits and the tab shows !; the server back, a click on the status bar sends it |
+| RT10 | saved here without a server and the app ended: started again without the server the edited text is back from the working copy; the server back, the upload left over goes up by itself |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |
@@ -589,6 +595,8 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | `test.remote.connection` | `kind?`, `url`, `user?`, `secret?`, `region?`, `pathStyle?`, `name?` | A saved connection for the RT cases' set-up (what they test is done with the mouse): its id. | TestHostHooks.cs |
 | `test.remote.add` | `connection`, `bucket?`, `folder?`, `probe?`, `name?` | A remote folder on a saved connection, the version probe run when asked (RT cases' set-up). | TestHostHooks.cs |
 | `test.remote.root` | `windowId`, `path?` | The side bar rooted at a remote path ("" back to the local folder). | TestHostHooks.cs |
+| `test.remote.doc` | `windowId` | A window's remote document as it is (RT05+): the file the editor has, the path the side bar and the recent files know it by, the status bar's remote words and state, the active tab's title, tip and mark, its upload's state; and the uploads waiting in the whole app. | TestHostHooks.cs |
+| `test.remote.open` | `windowId`, `path` | A remote path opened as the side bar opens one ({windowId, path}): its working copy, downloaded or not. | TestHostHooks.cs |
 | `test.remote.showMore` | `windowId`, `folder?` | A remote folder's "Show 1,000 more" acted on ({folder}: its path under the location; "" the root). | TestHostHooks.cs |
 | `test.remote.reset` | - | Every remote folder taken off the list, the servers' back-offs and budgets forgotten (a case's clean-up). | TestHostHooks.cs |
 | `test.remote.tree` | `windowId` | The remote tree as it is (RT cases): every row shown under the root, depth first - its name, app path, kind, whether it is open, a notice (and its icon) or a warning; the location's session: the requests it sent, the problem stopping them, whether its server was unreachable; and the add dialog's last word and folder. | TestHostHooks.cs |

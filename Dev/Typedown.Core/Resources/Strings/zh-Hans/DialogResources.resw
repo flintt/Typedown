@@ -431,4 +431,64 @@
   <data name="FileNotice.SaveRecovered" xml:space="preserve">
     <value>{0} 上次保存没有完成，已从保存留下的文件恢复。</value>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>上次关闭时有 {0} 个文件已保存在本机、还没有上传，现在接着上传。</value>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>这个文件有 {0} MB。下载并打开吗？</value>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>正在从 {0} 下载…</value>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>无法从 {1} 打开 {0}：{2}</value>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>已保存到 {0} · {1}</value>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>在 {0} 上</value>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>正在上传到 {0}…</value>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>{0} 上的文件已被修改，需要你决定 · 处理…</value>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>已保存在本机，没有上传：{0} · 重试</value>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>已保存在本机，待上传（{0}；{1} 重试）</value>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>已保存在本机，待上传</value>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} 上找不到此文件（可能被改名、移动或删除）</value>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} 空间已满</value>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>文件太大，{0} 不接受</value>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>{0} 上的文件被其他程序锁定</value>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} 回答已保存，读回却不一致</value>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>{0} 上的文件已被修改</value>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>保留了编辑器里的内容，覆盖服务器上的版本。</value>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>已载入服务器上的版本，覆盖你的修改；按 Ctrl+Z 可恢复。</value>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>已载入服务器上的新版本；按 Ctrl+Z 可回到之前的内容。</value>
+  </data>
 </root>

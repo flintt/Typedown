@@ -457,4 +457,84 @@
     <value>Closed without saving; the unsaved changes were discarded.</value>
     <comment>通知中心的一行/关闭时选了不保存：未保存的修改被丢弃</comment>
   </data>
+  <data name="RemoteDoc.Resumed" xml:space="preserve">
+    <value>{0} file(s) saved on this PC were not uploaded when the app last closed; uploading them now.</value>
+    <comment>上次关闭时有 {0} 个文件已保存在本机、还没有上传，现在接着上传。</comment>
+  </data>
+  <data name="RemoteDoc.Large" xml:space="preserve">
+    <value>This file is {0} MB. Download and open it?</value>
+    <comment>这个文件有 {0} MB。下载并打开吗？</comment>
+  </data>
+  <data name="RemoteDoc.Downloading" xml:space="preserve">
+    <value>Downloading from {0}…</value>
+    <comment>正在从 {0} 下载…</comment>
+  </data>
+  <data name="RemoteDoc.OpenFailed" xml:space="preserve">
+    <value>{0} could not be opened from {1}: {2}</value>
+    <comment>无法从 {1} 打开 {0}：{2}</comment>
+  </data>
+  <data name="RemoteDoc.SavedTo" xml:space="preserve">
+    <value>Saved to {0} · {1}</value>
+    <comment>已保存到 {0} · {1}</comment>
+  </data>
+  <data name="RemoteDoc.On" xml:space="preserve">
+    <value>On {0}</value>
+    <comment>在 {0} 上</comment>
+  </data>
+  <data name="RemoteDoc.Uploading" xml:space="preserve">
+    <value>Uploading to {0}…</value>
+    <comment>正在上传到 {0}…</comment>
+  </data>
+  <data name="RemoteDoc.Conflict" xml:space="preserve">
+    <value>Changed on {0}: you decide · Resolve…</value>
+    <comment>{0} 上的文件已被修改，需要你决定 · 处理…</comment>
+  </data>
+  <data name="RemoteDoc.NotUploaded" xml:space="preserve">
+    <value>Saved on this PC, not uploaded: {0} · Retry</value>
+    <comment>已保存在本机，没有上传：{0} · 重试</comment>
+  </data>
+  <data name="RemoteDoc.PendingBecause" xml:space="preserve">
+    <value>Saved on this PC, waiting to upload ({0}; trying again at {1})</value>
+    <comment>已保存在本机，待上传（{0}；{1} 重试）</comment>
+  </data>
+  <data name="RemoteDoc.Pending" xml:space="preserve">
+    <value>Saved on this PC, waiting to upload</value>
+    <comment>已保存在本机，待上传</comment>
+  </data>
+  <data name="RemoteDoc.Gone" xml:space="preserve">
+    <value>{0} no longer has this file (renamed, moved or deleted?)</value>
+    <comment>{0} 上找不到此文件（可能被改名、移动或删除）</comment>
+  </data>
+  <data name="RemoteDoc.Full" xml:space="preserve">
+    <value>{0} is full</value>
+    <comment>{0} 空间已满</comment>
+  </data>
+  <data name="RemoteDoc.TooLarge" xml:space="preserve">
+    <value>the file is too large for {0}</value>
+    <comment>文件太大，{0} 不接受</comment>
+  </data>
+  <data name="RemoteDoc.Locked" xml:space="preserve">
+    <value>the file is locked by another program on {0}</value>
+    <comment>{0} 上的文件被其他程序锁定</comment>
+  </data>
+  <data name="RemoteDoc.Lie" xml:space="preserve">
+    <value>{0} answered that it saved the file, but it does not read back the same</value>
+    <comment>{0} 回答已保存，读回却不一致</comment>
+  </data>
+  <data name="RemoteDoc.ConflictTitle" xml:space="preserve">
+    <value>The file on {0} has been changed</value>
+    <comment>{0} 上的文件已被修改</comment>
+  </data>
+  <data name="RemoteDoc.KeptMine" xml:space="preserve">
+    <value>Kept the text in the editor over the version on the server.</value>
+    <comment>保留了编辑器里的内容，覆盖服务器上的版本。</comment>
+  </data>
+  <data name="RemoteDoc.Reloaded" xml:space="preserve">
+    <value>Loaded the version on the server over your changes; Ctrl+Z brings them back.</value>
+    <comment>已载入服务器上的版本，覆盖你的修改；按 Ctrl+Z 可恢复。</comment>
+  </data>
+  <data name="RemoteDoc.Updated" xml:space="preserve">
+    <value>A newer version on the server was loaded; Ctrl+Z brings back the one before.</value>
+    <comment>已载入服务器上的新版本；按 Ctrl+Z 可回到之前的内容。</comment>
+  </data>
 </root>

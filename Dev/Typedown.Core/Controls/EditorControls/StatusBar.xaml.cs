@@ -172,6 +172,16 @@ namespace Typedown.Core.Controls
 
         private string SaveStateGlyph(bool saved, string heldBack) => saved ? "\uE73E" : heldBack != null ? "\uE7BA" : "\uE91F";
 
+        // A remote document saved here: its upload's state in words ("Saved to My NAS · 12:05", "waiting to upload", a
+        // conflict) rather than "Saved" - saved here is not saved there (docs/remote-tree-design.md §3.2). Unsaved edits say
+        // so as for any document.
+        private string SaveStateText(bool saved, string heldBack, string remote) =>
+            saved && !string.IsNullOrEmpty(remote) ? remote : SaveStateText(saved, heldBack);
+
+        private string SaveStateGlyph(bool saved, string heldBack, string remoteState) => saved && remoteState != null
+            ? remoteState switch { "synced" => "\uE753", "conflict" or "action" or "retrying" => "\uE7BA", "downloading" => "\uE896", _ => "\uE898" }
+            : SaveStateGlyph(saved, heldBack);
+
         private string SaveStateTip(bool saved, string heldBack)
         {
             if (saved) return Locale.GetString("SaveState.Saved");
@@ -183,6 +193,8 @@ namespace Typedown.Core.Controls
 
         private void OnSaveStateClick(object sender, RoutedEventArgs e)
         {
+            // A remote document saved here: a conflict asked about, a failed upload tried again.
+            if (Editor is { Saved: true, RemoteState: "conflict" or "action" or "retrying" }) { ViewModel?.FileViewModel?.OnRemoteStatusClick(); return; }
             ViewModel?.FileViewModel?.SaveCommand.Execute(System.Reactive.Unit.Default);
         }
 
@@ -239,8 +251,10 @@ namespace Typedown.Core.Controls
         {
             if (SaveTimeText == null || Editor == null) return;
             SaveTimeText.Text = lastSaved is { } when ? "\u00B7 " + RecentTime.Format(when, DateTime.Now, Locale.Culture) : "";
-            SaveTimeText.Visibility = lastSaved != null ? Visibility.Visible : Visibility.Collapsed;
-            var tip = SaveStateTip(Editor.Saved, Editor.AutoSaveHeldBack);
+            // A remote document's words carry their own time (the upload's, not the working copy's).
+            var remote = Editor.Saved && !string.IsNullOrEmpty(Editor.RemoteStatus);
+            SaveTimeText.Visibility = lastSaved != null && !remote ? Visibility.Visible : Visibility.Collapsed;
+            var tip = remote ? Editor.RemoteStatus : SaveStateTip(Editor.Saved, Editor.AutoSaveHeldBack);
             if (lastSaved is { } saved) tip += "\n" + string.Format(Locale.GetString("SaveState.LastSaved"), saved.ToString("F", Locale.Culture));
             ToolTipService.SetToolTip(SaveStateButton, tip);
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(SaveStateButton, tip);
@@ -441,7 +455,7 @@ namespace Typedown.Core.Controls
             // Saved (by hand, automatically, another tab shown saved) or another file: its time on disk read again.
             if (e.PropertyName is nameof(EditorViewModel.Saved) or nameof(FileViewModel.FilePath))
                 UpdateLastSaved();
-            if (e.PropertyName is nameof(EditorViewModel.Saved) or nameof(EditorViewModel.AutoSaveHeldBack))
+            if (e.PropertyName is nameof(EditorViewModel.Saved) or nameof(EditorViewModel.AutoSaveHeldBack) or nameof(EditorViewModel.RemoteStatus))
                 ShowLastSaved();
             if (e.PropertyName is nameof(SettingsViewModel.ShortcutZoomIn) or nameof(SettingsViewModel.ShortcutZoomOut) or nameof(SettingsViewModel.ShortcutResetZoom))
                 UpdateZoomTips();

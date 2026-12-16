@@ -156,7 +156,7 @@
             <Button Grid.Column="3" Width="32" Height="28" Style="{ThemeResource EllipsisIconButtonStyle}" Click="OnRevealCurrentFileClick"
                     AutomationProperties.AutomationId="FolderRevealButton"
                     ToolTipService.ToolTip="{u:LocaleString Key=FolderPane.RevealCurrentFile}"
-                    Visibility="{x:Bind local:FolderPage.RevealVisibility(FileViewModel.FilePath, WorkFolderExplorerItem.FullPath), Mode=OneWay}">
+                    Visibility="{x:Bind local:FolderPage.RevealVisibility(FileViewModel.ShownPath, WorkFolderExplorerItem.FullPath), Mode=OneWay}">
                 <FontIcon FontSize="12" Glyph="&#xe8b7;"/>
             </Button>
         </Grid>

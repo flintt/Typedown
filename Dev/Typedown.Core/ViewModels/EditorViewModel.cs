@@ -93,6 +93,13 @@ namespace Typedown.Core.ViewModels
         /// file turned out unchanged.
         /// </summary>
         public string AutoSaveHeldBack { get; set; }
+
+        /// <summary>A remote document's state in words for the status bar ("Saved to My NAS · 12:05", "Saved on this PC,
+        /// waiting to upload", "Changed on My NAS: decide…"); null for a local document (docs/remote-tree-design.md §3.2).</summary>
+        public string RemoteStatus { get; set; }
+
+        /// <summary>What the remote words stand for: synced, pending, uploading, conflict, action (the icon, the click).</summary>
+        public string RemoteState { get; set; }
         public ulong FileHash { get; set; } = Common.SimpleHash(Common.DefaultMarkdwn);
         public ulong CurrentHash { get; set; } = Common.SimpleHash(Common.DefaultMarkdwn);
 

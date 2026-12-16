@@ -11,6 +11,8 @@
     <PackageReference Include="xunit" Version="2.9.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
     <PackageReference Include="UTF.Unknown" Version="2.8.0" />
+    <!-- RemoteDocumentsTests: the upload throttle's and back-off's times on a fake clock. -->
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="9.0.0" />
   </ItemGroup>
   <ItemGroup>
     <!-- Plain .NET files of the Windows core, tested here because that project only builds on Windows. -->
@@ -37,6 +39,7 @@
     <Compile Include="..\Typedown.Core\Utilities\RemotePaths.cs" Link="Core\RemotePaths.cs" />
     <Compile Include="..\Typedown.Core\Services\RemoteLocationStore.cs" Link="Core\RemoteLocationStore.cs" />
     <Compile Include="..\Typedown.Core\Services\RemoteSession.cs" Link="Core\RemoteSession.cs" />
+    <Compile Include="..\Typedown.Core\Services\RemoteDocuments.cs" Link="Core\RemoteDocuments.cs" />
     <!-- The editor page's messages as the host reads them (A1: a timestamp in a string stays the string). -->
     <Compile Include="..\Typedown.Core\Services\EditorMessages.cs" Link="Core\EditorMessages.cs" />
     <Compile Include="..\Typedown.Core\Models\EventArgs\EditorEventArgs.cs" Link="Core\EditorEventArgs.cs" />

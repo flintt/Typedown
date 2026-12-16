@@ -51,9 +51,13 @@ namespace Typedown.Core.Services
         /// Explorer with the entry selected; for one that is gone, the folder it was in, if that is there. Null when done
         /// (or there is nowhere to go, logged); else why not, to be said (<see cref="Report"/>).
         /// </summary>
+        /// <summary>A remote file or folder, or a remote document's working copy: no place on this PC to show (the side bar
+        /// shows where it is on the server; docs/remote-tree-design.md §5).</summary>
+        public static bool IsRemote(FileEntry entry) => entry?.HasPath == true && (RemotePaths.IsRemote(entry.Path) || RemoteLocations.IsWorkingCopy(entry.Path));
+
         public static string ShowLocation(FileEntry entry)
         {
-            if (!CanShowLocation(entry)) return null;
+            if (!CanShowLocation(entry) || IsRemote(entry)) return null;
             try
             {
                 if (File.Exists(entry.Path) || Directory.Exists(entry.Path))
@@ -85,6 +89,8 @@ namespace Typedown.Core.Services
             if (!CanShowLocation(entry) || clipboard == null) return null;
             try
             {
+                // A remote one: its address on the server, without user name or password - never the working copy's path.
+                if (IsRemote(entry)) { clipboard.SetText(RemoteLocations.AddressOf(RemoteLocations.RemotePathOf(entry.Path) ?? entry.Path) ?? ""); return null; }
                 clipboard.SetText(entry.Path);
                 return null;
             }

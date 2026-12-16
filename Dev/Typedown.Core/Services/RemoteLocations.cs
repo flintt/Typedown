@@ -55,6 +55,62 @@ namespace Typedown.Core.Services
             foreach (var session in sessions.Values) session.Reset();
         }
 
+        private static RemoteDocuments documents;
+
+        /// <summary>The remote documents' working copies and uploads (one for every window): RemoteCache beside the
+        /// settings, the uploads left from the last run resumed when it is first used.</summary>
+        public static RemoteDocuments Documents
+        {
+            get
+            {
+                lock (gate)
+                {
+                    if (documents != null) return documents;
+                    documents = new RemoteDocuments(Path.Combine(Config.LocalAppDataFolder, "RemoteCache"), Session) { Trace = Log.Debug };
+                }
+                _ = Shared;
+                return documents;
+            }
+        }
+
+        /// <summary>Whether a path is a remote document's working copy (without making the documents' store).</summary>
+        public static bool IsWorkingCopy(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return false;
+            RemoteDocuments made;
+            lock (gate) made = documents;
+            if (made == null)
+            {
+                // Not made yet: a path under RemoteCache is one (made now to know it).
+                var cache = Path.Combine(Config.LocalAppDataFolder, "RemoteCache") + Path.DirectorySeparatorChar;
+                if (!path.StartsWith(cache, StringComparison.OrdinalIgnoreCase)) return false;
+                made = Documents;
+            }
+            return made.IdentityOf(path) != null;
+        }
+
+        /// <summary>The app's remote path of a working copy, or null.</summary>
+        public static string RemotePathOf(string workingCopy) => IsWorkingCopy(workingCopy) ? Documents.IdentityOf(workingCopy)?.AppPath : null;
+
+        /// <summary>A working copy as the reader is shown it: "My NAS / 2026 / a.md"; null for any other path.</summary>
+        public static string ShownOf(string workingCopy)
+        {
+            if (RemotePathOf(workingCopy) is not { } remote || !RemotePaths.TryParse(remote, out var id, out var rel)) return null;
+            return RemotePaths.Shown(Shared.Get(id)?.Name ?? "?", rel, " / ");
+        }
+
+        /// <summary>The app quitting: the uploads going or due waited for at most <paramref name="limit"/> (docs §3.4); what
+        /// is not up by then is kept and goes up at the next start.</summary>
+        public static async Task FlushUploadsAsync(TimeSpan limit)
+        {
+            RemoteDocuments made;
+            lock (gate) made = documents;
+            if (made == null || made.PendingUploads().Count == 0) return;
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var done = await made.FlushAsync(limit).ConfigureAwait(false);
+            Log.Debug($"remote documents: quitting, {(done ? "every upload done" : made.PendingUploads().Count + " left for the next start")} after {clock.ElapsedMilliseconds} ms");
+        }
+
         /// <summary>The location's session, or null when it is not in the list.</summary>
         public static RemoteSession Session(string locationId)
         {

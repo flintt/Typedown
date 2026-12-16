@@ -452,6 +452,8 @@ namespace Typedown.Core.ViewModels
             filePath ??= await AppViewModel.MainWindow.PickMarkdownFileAsync();
             if (filePath == null)
                 return false;
+            // A remote file (the side bar, a recent file, a favourite): through its working copy (FileViewModel.Remote).
+            if (RemotePaths.IsRemote(filePath)) return await OpenRemoteFile(filePath, preview);
             return await LoadFile(filePath, true, true, preview);
         }
 
@@ -549,7 +551,8 @@ namespace Typedown.Core.ViewModels
                     // The backup asked about before anything of the window is the file's: the question is a wait (a dialog
                     // that can stay up for minutes), and with the path and hashes the file's already and the text still the
                     // document before's, the save timer wrote that text into this file and deleted its backup (A5).
-                    _ = AccessHistory.RecordFileHistory(path);
+                    // A remote document is recorded by its remote path, never its working copy's.
+                    _ = AccessHistory.RecordFileHistory(ShownPathOf(path));
                     var backup = await CheckBackup(path, fileHash);
                     // Another tab shown while the backup was asked about (an automation's switch): nothing of the file goes into
                     // the editor - it belongs to that tab now. Its own tab was put away without the file's text: given the
@@ -1083,6 +1086,8 @@ namespace Typedown.Core.ViewModels
                 // tab's document for it, when that tab had been given this path's file again meanwhile.
                 if (result && !Gone())
                     CommitWritten(path, hash, path, null);
+                // A remote document's working copy written: its upload asked for, in the background (by hand: at once).
+                if (result) NoteRemoteSaved(path, byHand: alert);
                 // The file rewritten as UTF-8 with the reader's consent: what its undecodable bytes were is gone for good.
                 if (result && asUtf8)
                     NoteFileDecision("savedAsUtf8", path, "FileNotice.SavedAsUtf8", "Saved as UTF-8; the characters shown as � are gone from the file.");
@@ -1990,6 +1995,9 @@ namespace Typedown.Core.ViewModels
         {
             try
             {
+                // Remote documents: their state followed in this window; uploads left at the last exit resumed (once).
+                WireRemote();
+                ResumeRemoteUploads();
                 if (string.IsNullOrEmpty(WorkFolder))
                 {
                     switch (SettingsViewModel.FolderStartupAction)
@@ -2052,6 +2060,7 @@ namespace Typedown.Core.ViewModels
         private void OnFilePathChanged()
         {
             StartWatchFile();
+            OnRemoteDocumentShown();
         }
 
         private void IgnoreOwnFileWrite()
@@ -2063,6 +2072,10 @@ namespace Typedown.Core.ViewModels
         {
             StopWatchFile();
             if (!SettingsViewModel.AutoReload || string.IsNullOrEmpty(FilePath))
+                return;
+            // A remote document's working copy is written by this app only: its server's version is looked at instead
+            // (FileViewModel.Remote, docs/remote-tree-design.md §5).
+            if (RemoteLocations.IsWorkingCopy(FilePath))
                 return;
             var dir = Path.GetDirectoryName(FilePath);
             var name = Path.GetFileName(FilePath);

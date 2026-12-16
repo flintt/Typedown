@@ -167,8 +167,9 @@
                 Click="OnSaveStateClick"
                 AutomationProperties.AutomationId="StatusBarSaveState">
                 <StackPanel Orientation="Horizontal" Spacing="6">
-                    <FontIcon Glyph="{x:Bind SaveStateGlyph(Editor.Saved, Editor.AutoSaveHeldBack), Mode=OneWay}" FontSize="12"/>
-                    <TextBlock FontSize="12" Text="{x:Bind SaveStateText(Editor.Saved, Editor.AutoSaveHeldBack), Mode=OneWay}"/>
+                    <FontIcon Glyph="{x:Bind SaveStateGlyph(Editor.Saved, Editor.AutoSaveHeldBack, Editor.RemoteState), Mode=OneWay}" FontSize="12"/>
+                    <TextBlock x:Name="SaveStateTextBlock" FontSize="12" Text="{x:Bind SaveStateText(Editor.Saved, Editor.AutoSaveHeldBack, Editor.RemoteStatus), Mode=OneWay}"
+                               AutomationProperties.AutomationId="StatusBarSaveStateText"/>
                     <TextBlock x:Name="SaveTimeText" FontSize="12" Visibility="Collapsed" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                 </StackPanel>
             </Button>

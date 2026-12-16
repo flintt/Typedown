@@ -122,7 +122,8 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             }
             if (WorkFolderExplorerItem.IsRemote) ReplaceRoot(new ExplorerItem(FileViewModel) { IsExpanded = true });
             var explicitFolder = FileViewModel.WorkFolderIsExplicit ? FileViewModel.WorkFolder : null;
-            var filePath = FileViewModel.FilePath;
+            // A remote document's working copy is never followed into its cache folder (docs/remote-tree-design.md §1).
+            var filePath = Typedown.Core.Services.RemoteLocations.IsWorkingCopy(FileViewModel.FilePath) ? null : FileViewModel.FilePath;
             string workFolder;
             if (!string.IsNullOrEmpty(explicitFolder))
                 workFolder = explicitFolder;
@@ -162,9 +163,20 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         {
             try
             {
-                var path = FileViewModel?.FilePath;
+                var path = FileViewModel?.ShownPath;
                 if (string.IsNullOrEmpty(path)) return;
                 var root = WorkFolderExplorerItem?.FullPath;
+                if (RemotePaths.IsRemote(path))
+                {
+                    // A remote document: its location's folder it is in, unless the tree shows a folder it is under already.
+                    if (!keepRoot || !IsInsideFolder(path, root)) SetRemoteRoot(RemotePaths.Make(RemotePaths.LocationOf(path), RemotePaths.ParentOf(RemotePaths.RelativeOf(path))));
+                    var row = await RevealRemotePath(path);
+                    Log.Debug($"FolderPage.RevealCurrentFile: remote '{path}' {(row == null ? "not found" : "shown")}");
+                    if (row == null) return;
+                    UpdateSelectedItem(WorkFolderExplorerItem);
+                    await ShowRow(row, "RevealCurrentFile");
+                    return;
+                }
                 if (!keepRoot || string.IsNullOrEmpty(root) || !IsInsideFolder(path, root))
                 {
                     var folder = Path.GetDirectoryName(path);
@@ -348,7 +360,8 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 UpdateFavoritesExpanded();
                 var items = FavoriteItems.ToList();
                 var missing = await PathProbe.MissingAsync(items.Select(x => x.Path));
-                foreach (var item in items) item.Missing = missing.Contains(item.Path);
+                // A remote favourite is on its server: not looked for on this PC.
+                foreach (var item in items) item.Missing = missing.Contains(item.Path) && !RemotePaths.IsRemote(item.Path);
             }
             catch (Exception ex)
             {
@@ -499,10 +512,11 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         {
             try
             {
-                var path = FileViewModel?.FilePath;
+                var path = FileViewModel?.ShownPath;
                 var root = WorkFolderExplorerItem?.FullPath;
                 if (string.IsNullOrEmpty(path) || string.IsNullOrEmpty(root) || !IsInsideFolder(path, root)) return;
-                await RevealPath(path);
+                if (RemotePaths.IsRemote(path)) await RevealRemotePath(path);
+                else await RevealPath(path);
                 UpdateSelectedItem(WorkFolderExplorerItem);
             }
             catch (Exception ex)
@@ -655,7 +669,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 return;
             // Files only: a folder's row was never bound to this, and a folder clicked stays as the tree selected it.
             if (item.Type == ExplorerItem.ExplorerItemType.File)
-                item.IsSelected = FileViewModel.FilePath == item.FullPath;
+                item.IsSelected = FileViewModel.ShownPath == item.FullPath;
             foreach (var next in item.Children)
                 UpdateSelectedItem(next);
         }
@@ -702,8 +716,11 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 foreach (var old in editionFolderItems) flyout.Items.Remove(old);
                 editionFolderItems.Clear();
                 foreach (var entry in flyout.Items)
-                    entry.Visibility = item.IsRemote && Microsoft.UI.Xaml.Automation.AutomationProperties.GetAutomationId(entry) == "FolderSetAsRoot" && item.Type == ExplorerItem.ExplorerItemType.Folder
+                {
+                    var id = Microsoft.UI.Xaml.Automation.AutomationProperties.GetAutomationId(entry);
+                    entry.Visibility = item.IsRemote && (item.Type == ExplorerItem.ExplorerItemType.Folder ? id == "FolderSetAsRoot" : id == "TreeOpenItem")
                         ? Visibility.Visible : Visibility.Collapsed;
+                }
                 if (!item.IsRemote) { flyout.Hide(); return; }
                 if (item.Type == ExplorerItem.ExplorerItemType.Folder)
                     AddRemoteItem(flyout, item, Locale.GetString("RemoteTree.Refresh") ?? "Refresh", "TreeRemoteRefreshItem", () => item.RefreshRemote());
@@ -1194,8 +1211,8 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 }
                 if (kind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonReleased &&
                     (sender as muxc.TreeViewItem).DataContext is ExplorerItem item &&
-                    item.Type == ExplorerItem.ExplorerItemType.File && !item.IsNotice && !item.IsRemote &&
-                    item.FullPath != ViewModel.FileViewModel.FilePath)
+                    item.Type == ExplorerItem.ExplorerItemType.File && !item.IsNotice &&
+                    item.FullPath != ViewModel.FileViewModel.ShownPath)
                 {
                     pendingSingleClickOpen?.Cancel();
                     var cts = pendingSingleClickOpen = new System.Threading.CancellationTokenSource();
@@ -1208,7 +1225,8 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                         return;
                     }
                     if (cts.IsCancellationRequested || ViewModel?.FileViewModel == null) return; // page may have unloaded meanwhile
-                    await ViewModel.FileViewModel.OpenFile(item.FullPath, preview: true);
+                    if (item.IsRemote) await ViewModel.FileViewModel.OpenRemoteFile(item.FullPath, preview: true, item.RemoteEntry?.Version);
+                    else await ViewModel.FileViewModel.OpenFile(item.FullPath, preview: true);
                 }
                 UpdateSelectedItem(WorkFolderExplorerItem);
             }
@@ -1222,11 +1240,12 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         {
             try
             {
-                if ((sender as muxc.TreeViewItem)?.DataContext is ExplorerItem item && item.Type == ExplorerItem.ExplorerItemType.File && !item.IsRemote && !item.IsNotice && ViewModel?.FileViewModel != null)
+                if ((sender as muxc.TreeViewItem)?.DataContext is ExplorerItem item && item.Type == ExplorerItem.ExplorerItemType.File && !item.IsNotice && ViewModel?.FileViewModel != null)
                 {
                     e.Handled = true;
                     pendingSingleClickOpen?.Cancel();
-                    await ViewModel.FileViewModel.OpenFile(item.FullPath, preview: false);
+                    if (item.IsRemote) await ViewModel.FileViewModel.OpenRemoteFile(item.FullPath, preview: false, item.RemoteEntry?.Version);
+                    else await ViewModel.FileViewModel.OpenFile(item.FullPath, preview: false);
                     UpdateSelectedItem(WorkFolderExplorerItem);
                 }
             }

@@ -542,7 +542,8 @@ namespace Typedown.Core.Controls
         {
             var flyout = (MenuFlyout)sender;
             menuTab = (flyout.Target as FrameworkElement)?.DataContext as DocumentTab;
-            menuEntry = new Services.FileEntry(menuTab?.FilePath, false);
+            // A remote document by its remote path (its favourite, its copied address), never its working copy's.
+            menuEntry = new Services.FileEntry(menuTab?.FilePath == null ? null : ViewModels.FileViewModel.ShownPathOf(menuTab.FilePath), false);
             var tabs = Tabs?.Tabs;
             var index = tabs?.IndexOf(menuTab) ?? -1;
             var (favoriteText, canFavorite) = Services.FileEntryActions.FavoriteItem(menuEntry);
@@ -554,7 +555,8 @@ namespace Typedown.Core.Controls
                     case "Close": item.IsEnabled = index >= 0; break;
                     case "CloseOthers": item.IsEnabled = index >= 0 && tabs.Count > 1; break;
                     case "CloseToTheRight": item.IsEnabled = index >= 0 && index < tabs.Count - 1; break;
-                    case "File": item.IsEnabled = onDisk; break;
+                    // A remote document has no place in Explorer (its address is copied, its place shown in the side bar).
+                    case "File": item.IsEnabled = onDisk && !(Services.FileEntryActions.IsRemote(menuEntry) && Microsoft.UI.Xaml.Automation.AutomationProperties.GetAutomationId(item) == "TabOpenLocationItem"); break;
                     case "Favorite":
                         item.Text = favoriteText;
                         item.IsEnabled = canFavorite && onDisk;

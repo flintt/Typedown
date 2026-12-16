@@ -1447,6 +1447,34 @@ namespace Typedown.Services.Automation
                     else app.FileViewModel.OpenRemoteFolder(path);
                     return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["root"] = app.FileViewModel.RemoteRoot };
                 })));
+            // A window's remote document as it is (RT05+): the file the editor has, the path the side bar and the recent files
+            // know it by, the status bar's remote words and state, the active tab's title, tip and mark, its upload's state;
+            // and the uploads waiting in the whole app.
+            methods.Add(new MethodDescriptor("test.remote.doc", null, "test.remote.doc/1", (c, ct) =>
+                Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
+                {
+                    var file = app.FileViewModel;
+                    var tab = app.TabsViewModel?.ActiveTab;
+                    var id = file.RemoteIdentity;
+                    var status = id == null ? null : Core.Services.RemoteLocations.Documents.StatusOf(id);
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject
+                    {
+                        ["filePath"] = file.FilePath, ["shownPath"] = file.ShownPath, ["remote"] = id?.AppPath,
+                        ["status"] = app.EditorViewModel.RemoteStatus, ["state"] = app.EditorViewModel.RemoteState, ["saved"] = app.EditorViewModel.Saved,
+                        ["tabTitle"] = tab?.DisplayTitle, ["tabTip"] = tab?.ToolTip, ["tabMark"] = tab?.RemoteMark,
+                        ["uploadState"] = status?.State.ToString(), ["error"] = status?.Error?.Message, ["retryAt"] = status?.RetryAt?.ToString("O"),
+                        ["pending"] = new Newtonsoft.Json.Linq.JArray(Core.Services.RemoteLocations.Documents.PendingUploads().Select(p => p.AppPath)),
+                        ["recent"] = new Newtonsoft.Json.Linq.JArray(app.FileViewModel.AccessHistory.FileRecentlyOpened.Take(5)),
+                        ["kept"] = app.FileViewModel.AutoBackup?.KeptFolder,
+                    };
+                })));
+            // A remote path opened as the side bar opens one ({windowId, path}): its working copy, downloaded or not.
+            methods.Add(new MethodDescriptor("test.remote.open", null, "test.remote.open/1", (c, ct) =>
+                Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
+                {
+                    _ = app.FileViewModel.OpenFile(c.Params.RequiredString("path"));
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject();
+                })));
             // A remote folder's "Show 1,000 more" acted on ({folder}: its path under the location; "" the root).
             methods.Add(new MethodDescriptor("test.remote.showMore", null, "test.remote.showMore/1", (c, ct) =>
                 Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
