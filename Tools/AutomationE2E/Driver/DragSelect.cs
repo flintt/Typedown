@@ -116,7 +116,12 @@ internal static partial class Program
             TypeText("y");
             await Task.Delay(150);
             var view = JObject.Parse((string?)await Eval("JSON.stringify((() => { const e = [...document.querySelectorAll('#ag-editor-id p')].find(p => p.textContent.includes('Paragraph P3:')); const r = e.getBoundingClientRect(); const ed = document.getElementById('ag-editor-id').getBoundingClientRect(); return { x: Math.round(r.left + 80), y: Math.round(r.top + 10), left: Math.round(ed.left), mid: Math.round(innerHeight / 2), bottom: innerHeight, width: innerWidth } })())") ?? "{}");
-            async Task<(int X, int Y)> Screen(int x, int y) { var s = await c.Call("test.editor.screenPoint", new { windowId, x, y }); return ((int)s["x"]!, (int)s["y"]!); }
+            // Points outside the page too (over the file tree, below and above it): from two points in it, by its scale
+            // (test.editor.screenPoint takes the page's points only).
+            var o = await c.Call("test.editor.screenPoint", new { windowId, x = 100, y = 100 });
+            var f = await c.Call("test.editor.screenPoint", new { windowId, x = 300, y = 300 });
+            double scale = ((int)f["x"]! - (int)o["x"]!) / 200.0;
+            Task<(int X, int Y)> Screen(int x, int y) => Task.FromResult(((int)Math.Round((int)o["x"]! + (x - 100) * scale), (int)Math.Round((int)o["y"]! + (y - 100) * scale)));
             var press = await Screen((int)view["x"]!, (int)view["y"]!);
             int midX = (int)view["x"]! + 120, midY = (int)view["mid"]!;
             var mid = await Screen(midX, midY);
