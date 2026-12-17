@@ -369,7 +369,21 @@ namespace Typedown.Core.Models
                 if (e?.Name == null || IsSaveTemporary(e.Name)) return;
                 var attr = await GetFileAttributes(e.FullPath);
                 if (attr?.HasFlag(FileAttributes.Directory) == true) Log.Debug($"folder pane: folder '{e.Name}' came into '{watcher.Path}' (shown: {fileSystemWatcher == watcher}, rows waiting: {pendingEvents != null})");
-                if (attr.HasValue) Apply(() => OnFileCreated(e, attr.Value));
+                if (!attr.HasValue) return;
+                if (!attr.Value.HasFlag(FileAttributes.Directory)) { Apply(() => OnFileCreated(e, attr.Value)); return; }
+                // A folder that came in, followed to its row (FT03: the watcher saw it and no row came, 2026-12-17).
+                var queued = dispatcherQueue?.TryEnqueueSafe(() =>
+                {
+                    try
+                    {
+                        if (disposed || fileSystemWatcher != watcher) { Log.Debug($"folder pane: '{e.Name}' not shown: the item {(disposed ? "was disposed" : "has another watcher")}"); return; }
+                        if (pendingEvents != null) { pendingEvents.Add(() => OnFileCreated(e, attr.Value)); Log.Debug($"folder pane: '{e.Name}' waits for the rows"); return; }
+                        OnFileCreated(e, attr.Value);
+                        Log.Debug($"folder pane: '{e.Name}' {(Children.Any(x => x.Name == e.Name) ? "shown" : "not shown")} ({Children.Count} rows, there {IsThere(e.FullPath)})");
+                    }
+                    catch (Exception ex) { Log.Debug($"folder pane: '{e.Name}' failed: {ex.GetType().Name}: {ex.Message}"); throw; }
+                });
+                if (queued != true) Log.Debug($"folder pane: '{e.Name}' not queued (a queue: {dispatcherQueue != null})");
             };
             watcher.Renamed += async (s, e) =>
             {
