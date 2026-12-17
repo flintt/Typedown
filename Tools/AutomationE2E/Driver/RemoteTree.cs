@@ -723,7 +723,8 @@ internal static partial class Program
             await DialogWhen(d => (bool?)d["editorOpen"] == true, "Edit connection… opens the connection's editor");
             notes.Add("shot, the editor from the message: " + Shot("edit-connection"));
             await Proxy("mode=forward");
-            Chord("Esc");
+            // Its Cancel (the dialog's close button), as a hand closes it.
+            await c.Call("test.dialog.press", new { windowId, button = "close" });
             await DialogWhen(d => (bool?)d["editorOpen"] == false && (bool?)d["open"] == true && (string?)d["result"] == "listed", "the editor closed, back in the dialog, listed again");
 
             // 5. A server that says it saved the test file and did not: Add read-only, with Edit connection… beside it.

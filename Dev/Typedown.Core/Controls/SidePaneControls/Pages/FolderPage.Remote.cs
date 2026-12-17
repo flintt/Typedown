@@ -153,10 +153,10 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         private void OnRemoteRefreshClick(object sender, RoutedEventArgs e) => RefreshRemoteTree();
 
-        private void OnRefreshAccelerator(Microsoft.UI.Xaml.Input.KeyboardAccelerator sender, Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs args)
+        private void OnPageKeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
         {
-            if (WorkFolderExplorerItem?.IsRemote != true) return;
-            args.Handled = true;
+            if (e.Key != global::Windows.System.VirtualKey.F5 || WorkFolderExplorerItem?.IsRemote != true) return;
+            e.Handled = true;
             RefreshRemoteTree();
         }
 
