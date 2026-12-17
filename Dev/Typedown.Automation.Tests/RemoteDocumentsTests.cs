@@ -353,6 +353,26 @@ namespace Typedown.Automation.Tests
             Assert.Equal(RemoteCheck.Gone, (await docs2.CheckAsync(b, false, CancellationToken.None)).Result);
         }
 
+        // Reloading off (Settings): a newer version is said, not loaded - the working copy and its base stay, so the next
+        // check says it again and a save of the old text is a conflict; asked to load it, it is loaded as before.
+        [Fact]
+        public async Task ANewerVersionIsOnlySaidWhenReloadingIsOff()
+        {
+            var (docs, server, _, _) = Make();
+            server.Write("2026/a.md", "# one");
+            var copy = await docs.OpenAsync(A, null, CancellationToken.None);
+            server.Write("2026/a.md", "# two");
+            var said = await docs.CheckAsync(A, false, CancellationToken.None, load: false);
+            Assert.Equal(RemoteCheck.NewerOnServer, said.Result);
+            Assert.Equal("# one", File.ReadAllText(copy));
+            Assert.Equal(RemoteCheck.NewerOnServer, (await docs.CheckAsync(A, false, CancellationToken.None, load: false)).Result);
+            Assert.Equal(RemoteDocState.Synced, docs.StatusOf(A).State);
+            var loaded = await docs.CheckAsync(A, false, CancellationToken.None);
+            Assert.Equal(RemoteCheck.ChangedRemotely, loaded.Result);
+            Assert.Equal("# two", File.ReadAllText(copy));
+            Assert.Equal(RemoteCheck.Unchanged, (await docs.CheckAsync(A, false, CancellationToken.None, load: false)).Result);
+        }
+
         [Fact]
         public void RelativePicturesAreFoundUnderTheLocationOnly()
         {

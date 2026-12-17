@@ -395,6 +395,10 @@ namespace Typedown.Core.ViewModels
         private static string Decode(byte[] data) =>
             TextFileFormat.Normalize(new UTF8Encoding(false).GetString(data).TrimStart('﻿'));
 
+        // The newer versions said with reloading off (document and content): each said once, not every minute.
+        private static readonly System.Collections.Generic.HashSet<string> remoteNewerSaid = new();
+        private static bool FirstSaid(string key) { lock (remoteNewerSaid) return remoteNewerSaid.Add(key); }
+
         // The version check running, so two triggers at once ask once.
         private int remoteChecking;
 
@@ -403,7 +407,8 @@ namespace Typedown.Core.ViewModels
         /// newer one loaded when nothing here waits (the old text one Ctrl+Z away), a conflict asked about when something
         /// does, its disappearance said.
         /// </summary>
-        private async Task CheckRemoteAsync(string why)
+        /// <param name="load">Load a newer version (Reload, or reloading on in Settings); else it is only said, with Reload.</param>
+        private async Task CheckRemoteAsync(string why, bool? load = null)
         {
             var id = RemoteIdentity;
             if (id == null || Interlocked.Exchange(ref remoteChecking, 1) == 1) return;
@@ -411,13 +416,33 @@ namespace Typedown.Core.ViewModels
             try
             {
                 using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(60));
-                var (result, theirs) = await RemoteDocs.CheckAsync(id, !EditorViewModel.Saved, cts.Token);
+                var (result, theirs) = await RemoteDocs.CheckAsync(id, !EditorViewModel.Saved, cts.Token, load ?? SettingsViewModel.AutoReload);
                 if (result != RemoteCheck.Unchanged) Log.Debug($"remote check ({why}): {id.Path}: {result}");
                 if (FilePath != path) return;
+                if (result != RemoteCheck.NewerOnServer) AppViewModel?.UIViewModel?.HideNotice("remote:newer:" + id.AppPath);
                 if (result == RemoteCheck.ChangedRemotely && theirs != null)
                 {
                     ApplyDiskText(Decode(theirs), keepHistory: true);
                     NoteFileDecision("remoteUpdated", path, "RemoteDoc.Updated", "A newer version on the server was loaded; Ctrl+Z brings the one before back.");
+                }
+                else if (result == RemoteCheck.NewerOnServer && theirs != null && FirstSaid(id.AppPath + "|" + Common.SimpleHash(Decode(theirs))))
+                {
+                    // Reloading is off (as for a file on this PC, nothing is loaded by itself): said, with Reload.
+                    var session = RemoteLocations.Session(id.LocationId);
+                    var name = session?.ConnectionName is { Length: > 0 } n ? n : session?.Location.Name ?? "?";
+                    AppViewModel?.UIViewModel?.ShowNotice(new Notice
+                    {
+                        Key = "remote:newer:" + id.AppPath,
+                        AutomationId = "RemoteNewerNotice",
+                        Text = string.Format(Locale.GetDialogString("RemoteDoc.NewerOnServer") ?? "A newer version of this file is on {0}.", name),
+                        Where = RemotePaths.NameOf(id.Path),
+                        Actions = new[] { new NoticeAction { Text = Locale.GetDialogString("Reload") ?? "Reload", AutomationId = "RemoteNewerReload", Run = () =>
+                        {
+                            if (RemoteIdentity?.AppPath == id.AppPath) _ = CheckRemoteAsync("reload", load: true);
+                            else _ = OpenFile(id.AppPath);
+                        } } },
+                        InHistory = true,
+                    });
                 }
                 else if (result == RemoteCheck.Gone)
                 {

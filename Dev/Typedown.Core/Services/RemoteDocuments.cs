@@ -48,7 +48,8 @@ namespace Typedown.Core.Services
     }
 
     /// <summary>What a version check of an open remote document found.</summary>
-    public enum RemoteCheck { Unchanged, ChangedRemotely, Conflict, Gone, Failed }
+    /// <summary>What a version check found. NewerOnServer: a newer version that was not loaded (reloading is off).</summary>
+    public enum RemoteCheck { Unchanged, ChangedRemotely, Conflict, Gone, Failed, NewerOnServer }
 
     /// <summary>
     /// Remote documents (docs/remote-tree-design.md §3): each opened into a working copy under RemoteCache (the editor's
@@ -832,7 +833,9 @@ namespace Typedown.Core.Services
         /// already the working copy's, for the window to load); changed while this has an upload waiting (a conflict); gone.
         /// A change of tag alone (content the same) moves the base quietly.
         /// </summary>
-        public async Task<(RemoteCheck Result, byte[] Theirs)> CheckAsync(RemoteIdentity id, bool editorHasUnsaved, CancellationToken ct)
+        /// <param name="load">False when reloading is off (Settings > Automatic reload): a newer version with nothing waiting
+        /// here is only said (NewerOnServer), the working copy and its base left as they are.</param>
+        public async Task<(RemoteCheck Result, byte[] Theirs)> CheckAsync(RemoteIdentity id, bool editorHasUnsaved, CancellationToken ct, bool load = true)
         {
             Doc doc;
             lock (gate) if (!docs.TryGetValue(id, out doc)) return (RemoteCheck.Failed, null);
@@ -862,6 +865,7 @@ namespace Typedown.Core.Services
                     Conflict(doc, file);
                     return (RemoteCheck.Conflict, file.Data);
                 }
+                if (!load) return (RemoteCheck.NewerOnServer, file.Data);
                 await WriteWhole(doc.WorkingCopy, file.Data);
                 lock (gate) { doc.Base = file.Version.ETag != null ? file.Version : version; doc.BaseHash = Hash(file.Data); }
                 Save();
