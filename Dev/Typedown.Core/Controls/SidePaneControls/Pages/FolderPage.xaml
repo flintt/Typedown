@@ -9,15 +9,14 @@
     xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
     xmlns:u="using:Typedown.Core.Utilities"
     xmlns:cc="using:Typedown.Core.Controls"
-    KeyDown="OnPageKeyDown"
     Loaded="OnLoaded"
     Unloaded="OnUnloaded"
     mc:Ignorable="d"
     d:DesignHeight="300"
     d:DesignWidth="400">
-    <!-- F5 in the side bar lists a remote tree's open levels again (a local tree has its watchers): a key handled here,
-         not a KeyboardAccelerator - WinUI showed an accelerator's key as the tooltip of every folder and file of the tree
-         (the user's list, 71; E2E RT24), and hiding it (KeyboardAcceleratorPlacementMode) left F5 doing nothing (job 1207). -->
+    <!-- F5 lists a remote tree's open levels again (a local tree has its watchers): a key the window's content hands on
+         (FolderPage.OnRootKeyDown), not a KeyboardAccelerator - WinUI showed an accelerator's key as the tooltip of every
+         folder and file of the tree (the user's list, 71; E2E RT24). -->
     <Page.Resources>
         <Thickness x:Key="TreeViewItemPresenterPadding">0</Thickness>
 

@@ -153,9 +153,13 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         private void OnRemoteRefreshClick(object sender, RoutedEventArgs e) => RefreshRemoteTree();
 
-        private void OnPageKeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
+        // F5 anywhere in the window's own content (not the editor's page, which keeps its keys), as the accelerator was:
+        // the side bar on a remote folder lists it again. Heard even when something under the pointer or the keyboard
+        // marked it handled (a tree row, a button).
+        private void OnRootKeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
         {
-            if (e.Key != global::Windows.System.VirtualKey.F5 || WorkFolderExplorerItem?.IsRemote != true) return;
+            if (e.Key != global::Windows.System.VirtualKey.F5 || WorkFolderExplorerItem?.IsRemote != true || !IsLoaded) return;
+            Log.Debug("remote tree: F5");
             e.Handled = true;
             RefreshRemoteTree();
         }

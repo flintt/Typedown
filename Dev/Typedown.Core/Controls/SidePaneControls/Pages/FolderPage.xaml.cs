@@ -48,6 +48,12 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             if (WorkFolderExplorerItem != null || FileViewModel == null)
                 return;
             WorkFolderExplorerItem = new ExplorerItem(FileViewModel) { IsExpanded = true };
+            if (XamlRoot?.Content is UIElement content)
+            {
+                var onKey = new Microsoft.UI.Xaml.Input.KeyEventHandler(OnRootKeyDown);
+                content.AddHandler(KeyDownEvent, onKey, true);
+                disposables.Add(System.Reactive.Disposables.Disposable.Create(() => content.RemoveHandler(KeyDownEvent, onKey)));
+            }
             disposables.Add(FileViewModel.WhenPropertyChanged(nameof(FileViewModel.WorkFolder)).Subscribe(_ => UpdateWorkFolder()));
             disposables.Add(FileViewModel.WhenPropertyChanged(nameof(FileViewModel.RemoteRoot)).Subscribe(_ => UpdateWorkFolder()));
             // A remote level listed or failed, a location's state changed: the note under the root made again.
