@@ -165,9 +165,27 @@ export const parseSrcAndTitle = (text = '') => {
   return { src, title }
 }
 
+// CommonMark 6.2 judges a run of * or _ as a whole: whether it can open or close goes by the characters before and after
+// the whole run, not those next to the part of it one format takes. "**" of "***ab***" was judged by the "*" beside it -
+// a punctuation mark - and refused when a letter came before or after the run: "Some***ab*** x", "***ab***text" and
+// "text***ab***" were shown as their marks (todo 20, 2026-11-11). The run is followed into the text before the marks
+// (`pending`, the text not yet taken into a token: a "*" left there by a format that did not match is part of the run).
+const runBounds = (src, from, to, char, before = '') => {
+  let start = from
+  let lead = before.length
+  while (start > 0 && src[start - 1] === char) start--
+  // (Only where the run starts at the beginning of src does it go on into what came before.)
+  if (start === 0) { while (lead > 0 && before[lead - 1] === char) lead-- } else lead = -1
+  let end = to
+  while (end < src.length && src[end] === char) end++
+  // (Text before that is all marks - the export's lexer keeps only the last character: that character, as before.)
+  const precededChar = start > 0 ? src[start - 1] : lead > 0 ? before[lead - 1] : before ? before.charAt(0) : '\n'
+  const followedChar = end < src.length ? src[end] : '\n'
+  return { precededChar, followedChar }
+}
+
 const canOpenEmphasis = (src, marker, pending) => {
-  const precededChar = pending.charAt(pending.length - 1) || '\n'
-  const followedChar = src[marker.length]
+  const { precededChar, followedChar } = runBounds(src, 0, marker.length, marker.charAt(0), pending)
   // not followed by Unicode whitespace,
   if (UNICODE_WHITESPACE_REG.test(followedChar)) {
     return false
@@ -185,8 +203,9 @@ const canOpenEmphasis = (src, marker, pending) => {
 }
 
 const canCloseEmphasis = (src, offset, marker) => {
-  const precededChar = src[offset - marker.length - 1]
-  const followedChar = src[offset] || '\n'
+  // (The closing run goes back no further than the text: not into the opening marks.)
+  const { precededChar: before, followedChar } = runBounds(src, offset - marker.length, offset, marker.charAt(0))
+  const precededChar = before === '\n' ? src[offset - marker.length - 1] : before
   // not preceded by Unicode whitespace,
   if (UNICODE_WHITESPACE_REG.test(precededChar)) {
     return false
