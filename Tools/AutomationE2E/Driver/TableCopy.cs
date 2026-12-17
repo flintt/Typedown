@@ -140,4 +140,94 @@ internal static partial class Program
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }
+    /// <summary>
+    /// CT02 (the user's 69 follow-up, 2026-12-17: "选择表格区域有高亮，但是单击右键后选择区域就消失，不知道复制的内容是否是选中区域的"):
+    /// cells selected by a real drag across them (Ann's Note to Bob's Score, Muya's cell selection, highlighted), then a
+    /// real right-click on one of them: the four cells stay highlighted while the menu is open, the submenu reads "Copy
+    /// Selected Cells As" and copies those four; still highlighted after; a second right-click on them the same. A
+    /// right-click on a cell outside them: the whole table.
+    /// </summary>
+    private static async Task CT02(List<string> notes)
+    {
+        using var c = await Session("e2e CT02");
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var id = await Open(c, Fixture($"ct02-{run}.md", Ct01Doc));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        await c.Call("window.setView", new { windowId, mode = "visual", bounds = new { x = 40, y = 40, width = 1200, height = 800 } });
+        await Task.Delay(1500);
+        int screenW = GetSystemMetrics(0), screenH = GetSystemMetrics(1);
+        void MoveTo(int x, int y) => Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dx = x * 65535 / (screenW - 1), dy = y * 65535 / (screenH - 1), dwFlags = 0x0001 | 0x8000 } } });
+        SetProcessDpiAwarenessContext(new IntPtr(-4));
+        const string highlighted = "[...document.querySelectorAll('#ag-editor-id .ag-cell-selected')].map(c => c.textContent.trim()).join('|')";
+        async Task<string> Highlighted() => (string?)(await c.Call("test.editor.eval", new { windowId, script = highlighted }))["result"] ?? "";
+        async Task<(int X, int Y)> CellPoint(int row, int column)
+        {
+            var p = (await c.Call("test.editor.eval", new { windowId, script = $"(() => {{ const r = document.querySelectorAll('#ag-editor-id figure[data-role=TABLE] tbody tr')[{row}].children[{column}].getBoundingClientRect(); return {{ x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }} }})()" }))["result"]!;
+            var s = await c.Call("test.editor.screenPoint", new { windowId, x = (int)p["x"]!, y = (int)p["y"]! });
+            return ((int)s["x"]!, (int)s["y"]!);
+        }
+        var pressed = false;
+        try
+        {
+            await ClickEditorText(c, windowId, window, "Before the table.");
+            await Task.Delay(300);
+            var from = await CellPoint(0, 1);
+            var to = await CellPoint(1, 2);
+            await Activate(window);
+            foreach (var dx in new[] { -6, -3, 0 }) { MoveTo(from.X + dx, from.Y); await Task.Delay(40); }
+            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } });
+            pressed = true;
+            for (var k = 1; k <= 12; k++) { MoveTo(from.X + (to.X - from.X) * k / 12, from.Y + (to.Y - from.Y) * k / 12); await Task.Delay(40); }
+            await Task.Delay(200);
+            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+            pressed = false;
+            await Task.Delay(500);
+            var before = await Highlighted();
+            notes.Add($"highlighted after the drag: {before}");
+            Check(before.Split('|').Length == 4, $"a real drag across the cells highlights four ({before})");
+
+            async Task<string?> CopyCells(string where, string selector, string format, string expectedMenu, bool keepHighlight)
+            {
+                var menu = await ContextMenuAt(c, windowId, window, selector, "CopyTableAsSubItem");
+                var during = await Highlighted();
+                notes.Add($"{where}: highlighted while the menu is open: {during}; shot: {Screenshot("CT02-" + where.Replace(' ', '-').Replace(",", ""))}");
+                if (keepHighlight) Check(during == before, $"{where}: the cells still highlighted while the menu is open (\"{during}\", before \"{before}\")");
+                if (!menu.TryGetValue("CopyTableAsSubItem", out var sub))
+                {
+                    Send(Key(0x1B, false), Key(0x1B, true));
+                    throw new CaseFailed($"{where}: no Copy Table As in the menu (it had {string.Join(", ", menu.Keys)})");
+                }
+                Check(sub.Current.Name == expectedMenu, $"{where}: the submenu reads \"{expectedMenu}\" (it reads \"{sub.Current.Name}\")");
+                SetClipboardText("CT02 before " + run);
+                await ClickInPopup(window, sub);
+                await Task.Delay(400);
+                var item = FindAnywhereInHost(window, "CopyTableAs" + format + "Item");
+                if (item == null && !await Eventually(() => Task.FromResult((item = FindAnywhereInHost(window, "CopyTableAs" + format + "Item")) != null), 3000, 100))
+                    throw new CaseFailed($"{where}: the submenu has no {format}");
+                await ClickInPopup(window, item!);
+                string? text = null;
+                await Eventually(() => Task.FromResult((text = RawClipboardText()) is { } t && !t.StartsWith("CT02 before")), 5000, 100);
+                notes.Add($"{where}, {format}: {JsonConvert.SerializeObject(text)}");
+                return text;
+            }
+            // (The selectors are the cells' own: Bob's Score, then Ann's Note.)
+            var got = await CopyCells("right-click on a selected cell", "#ag-editor-id figure[data-role=TABLE] tbody tr:nth-of-type(2) td:nth-child(3)", "Csv", "Copy Selected Cells As", true);
+            Check(SameText(got, Ct01Part["Csv"]), $"the four selected cells as CSV: {JsonConvert.SerializeObject(got)}");
+            await Task.Delay(300);
+            var after = await Highlighted();
+            Check(after == before, $"the cells still highlighted after copying (\"{after}\")");
+            got = await CopyCells("right-click on them again", "#ag-editor-id figure[data-role=TABLE] tbody tr:nth-of-type(1) td:nth-child(2)", "Tsv", "Copy Selected Cells As", true);
+            Check(SameText(got, Ct01Part["Tsv"]), $"again: the four selected cells as TSV: {JsonConvert.SerializeObject(got)}");
+            got = await CopyCells("right-click on a cell outside them", "#ag-editor-id figure[data-role=TABLE] tbody tr:nth-of-type(3) td:nth-child(1)", "Tsv", "Copy Table As", false);
+            Check(SameText(got, Ct01Whole["Tsv"]), $"outside them: the whole table as TSV: {JsonConvert.SerializeObject(got)}");
+            Check((string)(await Get(c, id))["text"]! == Ct01Doc, "the document is unchanged");
+        }
+        finally
+        {
+            if (pressed) Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+            try { Send(Key(0x1B, false), Key(0x1B, true)); } catch { }
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
 }

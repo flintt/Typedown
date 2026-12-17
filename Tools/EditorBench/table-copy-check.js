@@ -151,9 +151,24 @@ const PART = {
         await pause(400);
         const selected = await page.evaluate(() => document.querySelectorAll('#ag-editor-id .ag-cell-selected').length);
         check(selected === 4, 'visual: four cells selected by dragging', selected);
+        const highlighted = () => page.evaluate(() => [...document.querySelectorAll('#ag-editor-id .ag-cell-selected')].map(c => c.textContent.trim()).join('|'));
+        const before = await highlighted();
         const dragTarget = await rightClickAt(to.x + 10, to.y);
         check(dragTarget && dragTarget.table === true && dragTarget.tableCells === 4, 'visual: right-click on the dragged cells - 4 cells selected', JSON.stringify(dragTarget));
+        // The user's 69 follow-up (2026-12-17: "选择表格区域有高亮，但是单击右键后选择区域就消失"): the cells stay
+        // highlighted while the menu is open - and after its item ran - so what is copied is what is seen.
+        await pause(300);
+        check((await highlighted()) === before, 'visual: the dragged cells still highlighted after the right-click', JSON.stringify({ before, after: await highlighted() }));
         await allFormats('visual, cells dragged across', PART);
+        check((await highlighted()) === before, 'visual: the dragged cells still highlighted after copying', await highlighted());
+        // A second right-click on them (the menu closed and opened again): the same cells.
+        const again = await rightClickAt(from.x + 20, from.y);
+        check(again && again.tableCells === 4 && (await highlighted()) === before, 'visual: a second right-click on the cells - still the 4 cells, still highlighted', JSON.stringify({ again, now: await highlighted() }));
+        await allFormats('visual, cells dragged across, right-clicked again', PART);
+        // A right-click on a cell outside them: the whole table, the highlight gone (as a left click there).
+        const elsewhere = await centre(cellOf(1, 1).replace('tr:nth-of-type(1)', 'tbody tr:nth-of-type(3)'));
+        const out = await rightClickAt(elsewhere.x, elsewhere.y);
+        check(out && out.table === true && out.tableCells === 0, 'visual: a right-click on a cell outside the selected ones - the whole table', JSON.stringify(out));
         await page.mouse.click(10, 10);
         await pause(300);
       }
