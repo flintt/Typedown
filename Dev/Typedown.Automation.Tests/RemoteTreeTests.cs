@@ -141,6 +141,23 @@ namespace Typedown.Automation.Tests
             Assert.Equal(new[] { "A.md", "a.md" }, RemoteSession.CaseTwins(new[] { new StorageEntry("A.md", 1, null, false), new StorageEntry("a.md", 1, null, false), new StorageEntry("b.md", 1, null, false) }).OrderBy(x => x, StringComparer.Ordinal));
         }
 
+        // Quick open (Ctrl+P) on a remote root: the files of the levels already listed, under the folder asked for, nearer
+        // ones first - and no request for it, however many folders were never opened.
+        [Fact]
+        public async Task QuickOpenTakesTheFilesAlreadyListedAndAsksNothing()
+        {
+            var (session, server, _) = Session();
+            server.Paths.AddRange(new[] { "a.md", "2026/b.md", "2026/deep/c.md", "2026/never/d.md", "other/e.md", "photo.png" });
+            await session.List("", RequestUse.Interactive, CancellationToken.None);
+            await session.List("2026/", RequestUse.Interactive, CancellationToken.None);
+            await session.List("2026/deep/", RequestUse.Interactive, CancellationToken.None);
+            var asked = server.Requests;
+            Assert.Equal(new[] { "a.md", "2026/b.md", "2026/deep/c.md" }, session.KnownFiles(""));
+            Assert.Equal(new[] { "2026/b.md", "2026/deep/c.md" }, session.KnownFiles("2026/"));
+            Assert.Equal(new[] { "a.md", "2026/b.md" }, session.KnownFiles("", max: 2));
+            Assert.Equal(asked, server.Requests);
+        }
+
         [Fact]
         public async Task ALargeFolderComesAPageAtATime()
         {

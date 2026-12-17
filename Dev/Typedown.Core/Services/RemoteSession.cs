@@ -237,6 +237,32 @@ namespace Typedown.Core.Services
             lock (gate) return listings.TryGetValue(Norm(folder), out var l) ? l : null;
         }
 
+        /// <summary>
+        /// The files under a folder that the listings already known have (the levels opened in the tree, this run or kept
+        /// from the last): paths under the location, nearer ones first, at most <paramref name="max"/>. Nothing is asked of
+        /// the server (quick open, Ctrl+P: the request budget is the tree's and the search's).
+        /// </summary>
+        public List<string> KnownFiles(string under, int max = 5000)
+        {
+            var found = new List<string>();
+            var pending = new Queue<string>();
+            pending.Enqueue(Norm(under));
+            lock (gate)
+            {
+                while (pending.Count > 0 && found.Count < max)
+                {
+                    var folder = pending.Dequeue();
+                    if (!listings.TryGetValue(folder, out var l)) continue;
+                    foreach (var e in l.Entries.OrderBy(e => e.Name, StringComparer.OrdinalIgnoreCase))
+                    {
+                        if (e.IsFolder) pending.Enqueue(Norm(folder + e.Name + "/"));
+                        else if (found.Count < max) found.Add(folder + e.Name);
+                    }
+                }
+            }
+            return found;
+        }
+
         /// <summary>Whether the folder is to be listed again: never listed, or longer ago than <see cref="FreshFor"/>.</summary>
         public bool IsStale(string folder)
         {

@@ -73,8 +73,18 @@ namespace Typedown.Core.Controls
             var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             QuickOpenCandidate Make(string p) => Candidate(p, root, recentSet.Contains(RecentPaths.Normalize(p)), favorite.Contains(RecentPaths.Normalize(p)));
             // The favourites and the files opened lately first, at once; the folder's when it has been walked (off the UI thread).
-            Add(favorites.Concat(recent).Where(p => known.Add(RecentPaths.Normalize(p)) && File.Exists(p)).Select(Make));
+            // A remote one is kept as its remote path (opened from its working copy, or downloaded).
+            Add(favorites.Concat(recent).Where(p => known.Add(RecentPaths.Normalize(p)) && (RemotePaths.IsRemote(p) || File.Exists(p))).Select(Make));
             Refresh();
+            // The side bar on a remote folder (docs/remote-tree-design.md §8): its files from the levels already listed -
+            // nothing asked of the server for this.
+            if (RemotePaths.TryParse(file?.RemoteRoot, out var locationId, out var under) && Services.RemoteLocations.Session(locationId) is { } session)
+            {
+                Add(session.KnownFiles(under).Select(rel => RemotePaths.Make(locationId, rel)).Where(p => known.Add(RecentPaths.Normalize(p)))
+                    .Select(p => RemoteCandidate(p, under, recentSet.Contains(RecentPaths.Normalize(p)), favorite.Contains(RecentPaths.Normalize(p)))));
+                Refresh();
+                return;
+            }
             List<string> folder;
             try { folder = await Task.Run(() => QuickOpen.Files(root, listing.Token)); }
             catch (OperationCanceledException) { return; }
@@ -91,6 +101,14 @@ namespace Typedown.Core.Controls
             var inRoot = !string.IsNullOrEmpty(root) && path.StartsWith(root.TrimEnd('\\', '/') + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
             var where = inRoot ? Path.GetRelativePath(root, path) : path;
             return new QuickOpenCandidate(path, Path.GetFileName(path), where, recent, favorite);
+        }
+
+        // A remote file: shown under its name as where it is under the side bar's folder ("2026 / a.md").
+        private static QuickOpenCandidate RemoteCandidate(string appPath, string under, bool recent, bool favorite)
+        {
+            RemotePaths.TryParse(appPath, out _, out var rel);
+            var inside = rel.StartsWith(under, StringComparison.Ordinal) ? rel[under.Length..] : rel;
+            return new QuickOpenCandidate(appPath, RemotePaths.NameOf(rel), inside.Replace("/", " / "), recent, favorite);
         }
 
         private void Refresh()
