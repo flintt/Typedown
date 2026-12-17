@@ -64,7 +64,14 @@ namespace Typedown.Core.Models
         public ExplorerItem(FileViewModel viewModel)
         {
             ViewModel = viewModel;
+            queue = DispatcherQueue.GetForCurrentThread();
         }
+
+        // The window's thread the item was made on, where its watcher's changes are applied. Taken when the item is made,
+        // not when its watcher is: a listing started where no queue is (the root set again while the side bar was
+        // switching, FT03, E2E job 1219: "not queued (a queue: False)") made a watcher whose changes went nowhere, and
+        // a folder moved in never got its row.
+        private DispatcherQueue queue;
 
         /// <summary>True for a row that only carries a message, such as "this folder has too many items".</summary>
         public bool IsNotice => Notice != null;
@@ -312,7 +319,7 @@ namespace Typedown.Core.Models
 
         private ExplorerItem CreateChild(string name, ExplorerItemType? type = null)
         {
-            return new(ViewModel) { knownType = type, FullPath = Path.Combine(FullPath, name), Comparer = Comparer, IsWatching = IsExpanded };
+            return new(ViewModel) { queue = queue, knownType = type, FullPath = Path.Combine(FullPath, name), Comparer = Comparer, IsWatching = IsExpanded };
         }
 
         private bool ContainsChildren(string name)
@@ -357,7 +364,8 @@ namespace Typedown.Core.Models
             var watcher = new FileSystemWatcher { NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.Attributes };
             fileSystemWatcher = watcher;
             pendingEvents = new();
-            var dispatcherQueue = DispatcherQueue.GetForCurrentThread();
+            var dispatcherQueue = queue ??= DispatcherQueue.GetForCurrentThread();
+            if (dispatcherQueue == null) Log.Debug($"folder pane: watching '{FullPath}' with no window's thread to show its changes on");
             void Apply(Action apply) => dispatcherQueue?.TryEnqueueSafe(() =>
             {
                 if (disposed || fileSystemWatcher != watcher) return;
