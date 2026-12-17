@@ -287,7 +287,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | RT02 | a remote tree is not polled; the refresh button lists the root again (added and removed files shown), F5 lists the open folders too and not the closed ones, Jianguoyun's limits never met |
 | RT03 | large remote folders: 1,205 WebDAV documents shown 1,000 and Show more; Loading only after a second, a folder closed while listed is called off; S3 pages of 1,000, a marker's empty folder and a prefix's folder |
 | RT04 | remote failures said where they are: a level that cannot be listed (retry), a server that does not answer (the last list and since when), busy, a refused password (requests stop, the editor, listed again); the window answers, no watchdog record |
-| RT05 | a remote document opened from the side bar, edited and saved with Ctrl+S twice (the second while the first goes up): ☁ and ↑ in the tab, uploading then Saved to … in the status bar, the server has exactly the editor's text; its picture beside it; known by its remote path (tab tip, recent files) |
+| RT05 | a remote document opened from the side bar, edited and saved with Ctrl+S twice (the second while the first goes up): the remote badge and ↑ in the tab, uploading then Saved to … in the status bar, the server has exactly the editor's text; its picture beside it; known by its remote path (tab tip, recent files) |
 | RT06 | changed on the server meanwhile: Ctrl+S asks (the conflict dialog); Keep mine puts mine on the server and keeps theirs as a copy; Reload puts theirs in the editor, keeps mine as a copy, Ctrl+Z brings it back |
 | RT07 | changed on the server, nothing changed here: shown again, the editor has the newer text by itself and nothing is written to the server |
 | RT08 | auto-save of a remote document: uploaded 3 s after the typing, the next one no sooner than 30 s after it, Ctrl+S at once |
@@ -307,7 +307,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | RT22 | remote content search: the downloaded copies only at first (said so, nothing downloaded); the whole folder when asked (the rest downloaded and found); again, nothing downloaded twice |
 | RT23 | remote search stopped: Stop ends the walk and nothing is asked after it; a busy server (503) stops it and it is said; the window answers |
 | RT24 | the pointer resting on a remote folder or file shows no F5 tooltip (the user's list, 71); F5 still lists the root again |
-| RT25 | how remote folders and documents are marked: the root button, a remote tab beside a local one and the root menu, each treatment in the light and the dark theme, pictured (the user's list, 73) |
+| RT25 | how remote folders and documents are marked: the accent badge on the root button and a remote tab (its title without ☁) beside a local one, the root menu, in the light and the dark theme, pictured (the user's list, 73) |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |
@@ -621,7 +621,6 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | `test.folder.state` | `windowId` | The folder pane: the root its tree shows (null when the pane is not loaded), the window's work folder and whether it was chosen (Open folder, a recent folder, the pane's navigation) rather than following the document. | TestHostHooks.cs |
 | `test.remote.connection` | `kind?`, `url`, `user?`, `secret?`, `region?`, `pathStyle?`, `name?` | A saved connection for the RT cases' set-up (what they test is done with the mouse): its id. | TestHostHooks.cs |
 | `test.remote.add` | `connection`, `bucket?`, `folder?`, `probe?`, `name?` | A remote folder on a saved connection, the version probe run when asked (RT cases' set-up). | TestHostHooks.cs |
-| `test.remote.look` | `windowId`, `style?` | How remote folders and documents are marked ({windowId, style}: cloud, accentCloud, networkDrive, badge), switched to put the treatments side by side (the user's list, 73); the window's tabs and root button drawn again. | TestHostHooks.cs |
 | `test.remote.root` | `windowId`, `path?` | The side bar rooted at a remote path ("" back to the local folder). | TestHostHooks.cs |
 | `test.remote.doc` | `windowId` | A window's remote document as it is (RT05+): the file the editor has, the path the side bar and the recent files know it by, the status bar's remote words and state, the active tab's title, tip and mark, its upload's state; and the uploads waiting in the whole app. | TestHostHooks.cs |
 | `test.remote.open` | `windowId`, `path` | A remote path opened as the side bar opens one ({windowId, path}): its working copy, downloaded or not. | TestHostHooks.cs |

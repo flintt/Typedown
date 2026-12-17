@@ -137,7 +137,7 @@ namespace Typedown.Core.Pages.SettingPages
                 foreach (var location in RemoteLocations.Shared.OnConnection(entry.Id))
                 {
                     var line = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 4, 0, 0) };
-                    line.Children.Add(new FontIcon { Glyph = Typedown.Core.Utilities.RemoteLook.Glyph, FontSize = 12, VerticalAlignment = VerticalAlignment.Center });
+                    line.Children.Add(new FontIcon { Glyph = "\uE753", FontSize = 12, VerticalAlignment = VerticalAlignment.Center });
                     var label = new TextBlock { Text = location.Name, VerticalAlignment = VerticalAlignment.Center, FontSize = 12 };
                     AutomationProperties.SetAutomationId(label, "CloudStorageLocation-" + location.Id);
                     line.Children.Add(label);

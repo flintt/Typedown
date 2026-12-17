@@ -1438,21 +1438,6 @@ namespace Typedown.Services.Automation
                 var id = Core.Services.RemoteLocations.Shared.Add(p.OptionalString("name") ?? "remote", location, probe, probe != null ? DateTimeOffset.UtcNow : null);
                 return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["id"] = id, ["mode"] = probe?.Mode.ToString() };
             }));
-            // How remote folders and documents are marked ({windowId, style}: cloud, accentCloud, networkDrive, badge), switched
-            // to put the treatments side by side (the user's list, 73); the window's tabs and root button drawn again.
-            methods.Add(new MethodDescriptor("test.remote.look", null, "test.remote.look/1", (c, ct) =>
-                Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
-                {
-                    Core.Utilities.RemoteLook.Style = c.Params.OptionalEnum("style", "cloud", "cloud", "accentCloud", "networkDrive", "badge") switch
-                    {
-                        "accentCloud" => Core.Utilities.RemoteLookStyle.AccentCloud,
-                        "networkDrive" => Core.Utilities.RemoteLookStyle.NetworkDrive,
-                        "badge" => Core.Utilities.RemoteLookStyle.Badge,
-                        _ => Core.Utilities.RemoteLookStyle.Cloud,
-                    };
-                    foreach (var tab in app.TabsViewModel?.Tabs ?? new System.Collections.ObjectModel.ObservableCollection<Core.Models.DocumentTab>()) tab.RemoteLookChanged();
-                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["style"] = Core.Utilities.RemoteLook.Style.ToString() };
-                })));
             // The side bar rooted at a remote path ("" back to the local folder).
             methods.Add(new MethodDescriptor("test.remote.root", null, "test.remote.root/1", (c, ct) =>
                 Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
@@ -1476,7 +1461,7 @@ namespace Typedown.Services.Automation
                     {
                         ["filePath"] = file.FilePath, ["shownPath"] = file.ShownPath, ["remote"] = id?.AppPath,
                         ["status"] = app.EditorViewModel.RemoteStatus, ["state"] = app.EditorViewModel.RemoteState, ["saved"] = app.EditorViewModel.Saved,
-                        ["tabTitle"] = tab?.DisplayTitle, ["tabTip"] = tab?.ToolTip, ["tabMark"] = tab?.RemoteMark,
+                        ["tabTitle"] = tab?.DisplayTitle, ["tabRemote"] = tab?.IsRemote, ["tabTip"] = tab?.ToolTip, ["tabMark"] = tab?.RemoteMark,
                         ["uploadState"] = status?.State.ToString(), ["error"] = status?.Error?.Message, ["retryAt"] = status?.RetryAt?.ToString("O"),
                         ["pending"] = new Newtonsoft.Json.Linq.JArray(Core.Services.RemoteLocations.Documents.PendingUploads().Select(p => p.AppPath)),
                         ["recent"] = new Newtonsoft.Json.Linq.JArray(app.FileViewModel.AccessHistory.FileRecentlyOpened.Take(5)),

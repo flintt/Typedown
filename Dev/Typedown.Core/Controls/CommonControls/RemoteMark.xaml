@@ -2,14 +2,11 @@
     x:Class="Typedown.Core.Controls.RemoteMark"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Loaded="OnLoaded"
-    Unloaded="OnUnloaded"
     IsTabStop="False">
-    <!-- What marks a remote folder or document (the root button, the tab): see RemoteLook. -->
-    <Grid x:Name="Root" VerticalAlignment="Center">
-        <Border x:Name="Badge" Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="4" Width="20" Height="16" Visibility="Collapsed"/>
-        <FontIcon x:Name="Plain" FontSize="12" Glyph="&#xE753;"/>
-        <FontIcon x:Name="Accent" FontSize="13" Glyph="&#xE753;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Visibility="Collapsed"/>
-        <FontIcon x:Name="OnBadge" FontSize="12" Glyph="&#xE753;" Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" Visibility="Collapsed"/>
+    <!-- What marks a remote folder or document (the root button, the tab): a white cloud on a small badge in the accent
+         colour - the outline cloud alone was hard to see (the user's list, 73: chosen from four, E2E RT25). -->
+    <Grid VerticalAlignment="Center">
+        <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="4" Width="20" Height="16"/>
+        <FontIcon FontSize="12" Glyph="&#xE753;" Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
     </Grid>
 </UserControl>

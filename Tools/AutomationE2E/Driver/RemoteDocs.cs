@@ -110,7 +110,7 @@ internal static partial class Program
             var copy = (string)doc["filePath"]!;
             Check(copy.Contains("RemoteCache") && copy.EndsWith("a.md"), "the editor has the working copy: " + copy);
             Check((string?)doc["shownPath"] == remote, "it is known by its remote path");
-            Check(((string?)doc["tabTitle"] ?? "").StartsWith("☁ a.md"), "the tab says it is remote: " + doc["tabTitle"]);
+            Check(((string?)doc["tabTitle"] ?? "").StartsWith("a.md") && (bool?)doc["tabRemote"] == true, "the tab is marked remote (its badge): " + doc["tabTitle"]);
             Check((string?)doc["tabTip"] == $"RT05 NAS {run} / 2026 / a.md", "the tab's tip is where it is on the server: " + doc["tabTip"]);
             Check(((JArray)doc["recent"]!).Any(r => (string?)r == remote) && !((JArray)doc["recent"]!).Any(r => ((string?)r ?? "").Contains("RemoteCache")), "the recent files have its remote path, not the copy's");
             Check(File.Exists(Path.Combine(Path.GetDirectoryName(copy)!, "img", "p.png")), "its picture came beside it");

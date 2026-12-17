@@ -580,10 +580,10 @@ internal static partial class Program
     }
 
     /// <summary>
-    /// RT25: how remote folders and documents are marked (the user's list, 73: the cloud is hard to see) - the side bar
-    /// on a remote folder, a remote document's tab beside a local one, the root's menu open; each treatment
-    /// (test.remote.look) in the light and the dark theme, a picture of each with where the root button, the tab and
-    /// the menu's entry are.
+    /// RT25: how remote folders and documents are marked (the user's list, 73: the cloud was hard to see; the badge
+    /// chosen) - the side bar on a remote folder, a remote document's tab beside a local one, the root's menu open; in the
+    /// light and the dark theme, a picture of each with where the root button, the tab and the menu's entry are. The
+    /// tab's title has no ☁ of its own (its badge marks it); the local tab has no badge.
     /// </summary>
     private static async Task RT25(List<string> notes)
     {
@@ -608,10 +608,8 @@ internal static partial class Program
             {
                 await c.Call("test.settings.set", new { windowId, name = "AppTheme", value = theme });
                 await Task.Delay(1200);
-                foreach (var style in new[] { "cloud", "accentCloud", "networkDrive", "badge" })
+                foreach (var style in new[] { "badge" })
                 {
-                    await c.Call("test.remote.look", new { windowId, style });
-                    await Task.Delay(500);
                     await Activate(window);
                     await MoveMouse((10, 10), 4);
                     await Task.Delay(400);
@@ -623,6 +621,7 @@ internal static partial class Program
                     var menu = Screenshot($"RT25-{themeName}-{style}-menu");
                     var tab = FindNamed(window, "产品方案.md", ControlType.TabItem) ?? Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TabItem))
                         .Cast<AutomationElement>().FirstOrDefault(t => t.Current.Name.Contains("产品方案"));
+                    Check(tab != null && !tab.Current.Name.Contains("☁"), "the remote tab is there, its title without ☁: " + tab?.Current.Name);
                     notes.Add($"shots {themeName} {style}: {plain} | {menu}; window {Rect(AutomationElement.FromHandle(window))}; root {Rect(FindIn(window, "FolderRootButton"))}; tab {Rect(tab)}; entry {Rect(entry)}");
                     Chord("Esc");
                     await Task.Delay(400);
@@ -631,7 +630,6 @@ internal static partial class Program
         }
         finally
         {
-            try { await c.Call("test.remote.look", new { windowId, style = "cloud" }); } catch { }
             if (themeBefore != null) try { await c.Call("test.settings.set", new { windowId, name = "AppTheme", value = themeBefore }); } catch { }
             foreach (var d in (JArray)(await c.Call("document.list", new { windowId }))["documents"]!)
                 if ((string?)d["documentId"] != id) try { await c.Call("document.close", new { documentId = (string)d["documentId"]! }); } catch { }

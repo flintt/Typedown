@@ -65,9 +65,9 @@
                      moved with it (the user, 2026-11-11). An unseen copy at that width holds the place. -->
                 <muxc:TabViewItem CornerRadius="8,8,0,0" AutomationProperties.Name="{x:Bind DisplayTitle, Mode=OneWay}" ToolTipService.ToolTip="{x:Bind ToolTip, Mode=OneWay}" IsClosable="True" ContextFlyout="{StaticResource TabContextFlyout}" AllowFocusOnInteraction="False">
                     <muxc:TabViewItem.Header>
-                        <!-- A remote document's mark before the title (RemoteMark), unless the title starts with it. -->
+                        <!-- A remote document's mark before the title (RemoteMark; it was a ☁ in the title). -->
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <local:RemoteMark InTitle="True" Visibility="{x:Bind IsRemote, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw"/>
+                            <local:RemoteMark Visibility="{x:Bind IsRemote, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw"/>
                             <Grid>
                                 <TextBlock Text="{x:Bind WidestTitle, Mode=OneWay}" FontWeight="SemiBold" Opacity="0" AutomationProperties.AccessibilityView="Raw"/>
                                 <TextBlock Text="{x:Bind DisplayTitle, Mode=OneWay}"/>

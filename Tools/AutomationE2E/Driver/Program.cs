@@ -213,7 +213,7 @@ internal static partial class Program
             await Case("RT02 a remote tree is not polled; the refresh button lists the root again (added and removed files shown), F5 lists the open folders too and not the closed ones, Jianguoyun's limits never met", RT02);
             await Case("RT03 large remote folders: 1,205 WebDAV documents shown 1,000 and Show more; Loading only after a second, a folder closed while listed is called off; S3 pages of 1,000, a marker's empty folder and a prefix's folder", RT03);
             await Case("RT04 remote failures said where they are: a level that cannot be listed (retry), a server that does not answer (the last list and since when), busy, a refused password (requests stop, the editor, listed again); the window answers, no watchdog record", RT04);
-            await Case("RT05 a remote document opened from the side bar, edited and saved with Ctrl+S twice (the second while the first goes up): ☁ and ↑ in the tab, uploading then Saved to … in the status bar, the server has exactly the editor's text; its picture beside it; known by its remote path (tab tip, recent files)", RT05);
+            await Case("RT05 a remote document opened from the side bar, edited and saved with Ctrl+S twice (the second while the first goes up): the remote badge and ↑ in the tab, uploading then Saved to … in the status bar, the server has exactly the editor's text; its picture beside it; known by its remote path (tab tip, recent files)", RT05);
             await Case("RT06 changed on the server meanwhile: Ctrl+S asks (the conflict dialog); Keep mine puts mine on the server and keeps theirs as a copy; Reload puts theirs in the editor, keeps mine as a copy, Ctrl+Z brings it back", RT06);
             await Case("RT07 changed on the server, nothing changed here: shown again, the editor has the newer text by itself and nothing is written to the server", RT07);
             await Case("RT08 auto-save of a remote document: uploaded 3 s after the typing, the next one no sooner than 30 s after it, Ctrl+S at once", RT08);
@@ -233,7 +233,7 @@ internal static partial class Program
             await Case("RT22 remote content search: the downloaded copies only at first (said so, nothing downloaded); the whole folder when asked (the rest downloaded and found); again, nothing downloaded twice", RT22);
             await Case("RT23 remote search stopped: Stop ends the walk and nothing is asked after it; a busy server (503) stops it and it is said; the window answers", RT23);
             await Case("RT24 the pointer resting on a remote folder or file shows no F5 tooltip (the user's list, 71); F5 still lists the root again", RT24);
-            await Case("RT25 how remote folders and documents are marked: the root button, a remote tab beside a local one and the root menu, each treatment in the light and the dark theme, pictured (the user's list, 73)", RT25);
+            await Case("RT25 how remote folders and documents are marked: the accent badge on the root button and a remote tab (its title without ☁) beside a local one, the root menu, in the light and the dark theme, pictured (the user's list, 73)", RT25);
             await Case("IN01 several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step", IN01);
             await Case("VI01 Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves", VI01);
             await Case("VI02 Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page", VI02);
