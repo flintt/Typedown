@@ -114,6 +114,64 @@ const { openEditor } = require('./harness');
         const reading = await page.evaluate(() => { const b = [...document.querySelectorAll('#ag-editor-id li')].find(l => l.textContent.includes('beta item')); const q = b.getBoundingClientRect(); return { inView: q.top >= 0 && q.bottom <= innerHeight, y: Math.round(scrollY) }; });
         check(reading.inView && reading.y > 0, 'reading mode: next twice scrolls the list item into view', reading);
 
+        // Reading mode, nothing selected (todo 54: "阅读模式里不能用 Ctrl+F2 加标记（没有选区时）"): toggle on the mark just
+        // gone to takes it off, again puts it back; with no mark gone to, toggle marks the block at the window's top.
+        {
+            const texts = async () => (await marks()).map(x => x.text).join('|');
+            const before = await texts();
+            await page.evaluate(() => getSelection().removeAllRanges());
+            await command('toggle');
+            await pause(300);
+            check(!(await texts()).includes('beta item'), 'reading mode, no selection: toggle on the mark gone to takes it off', await texts());
+            await command('toggle');
+            await pause(300);
+            check((await texts()) === before, 'reading mode: toggle again puts it back', await texts());
+            await page.evaluate(() => { const p = [...document.querySelectorAll('#ag-editor-id p')].find(x => x.textContent.includes('Filler 100 with')); scrollTo(0, scrollY + p.getBoundingClientRect().top - 2); getSelection().removeAllRanges(); });
+            await pause(400);
+            await command('toggle');
+            await pause(300);
+            check((await texts()).includes('Filler 100 with words to fill a line.'), 'reading mode, no selection, the window scrolled: toggle marks the block at its top', await texts());
+            await command('toggle');
+            await pause(300);
+            check((await texts()) === before, 'reading mode: toggle again there takes it off', await texts());
+        }
+        // A ribbon clicked (todo 54: "标记旁的书签图标不能点"): its mark taken off, as Notepad++'s bookmark margin does; the
+        // text untouched.
+        {
+            await mode(false, false);
+            await pause(400);
+            await page.evaluate(() => scrollTo(0, 0));
+            await pause(300);
+            const before = (await marks()).length;
+            const at = await page.evaluate(() => { const x = document.querySelector('.td-marks .td-mark'); if (!x) return null; const r = x.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+            check(!!at, 'a ribbon to click', at);
+            if (at) {
+                const hit = await page.evaluate(({ x, y }) => { const e = document.elementFromPoint(x, y); return e ? e.className : null; }, at);
+                await page.mouse.click(at.x, at.y);
+                await pause(400);
+                const after = await marks();
+                check(after.length === before - 1 && !after.some(x => x.text === 'Marks'), 'a click on the heading\'s ribbon takes its mark off', { hit, after });
+                check((await ribbons()).length === after.length, 'and its ribbon', await ribbons());
+                const told = await page.evaluate(() => window.__last.MarksChanged);
+                check(told && told.marks.length === after.length, 'told to the host', told);
+            }
+        }
+
+        // Source mode: a marked line's number clicked (its ribbon is there) takes that mark off.
+        {
+            await mode(true, false);
+            await pause(400);
+            const before = await marks();
+            const at = await page.evaluate(() => { const e = document.querySelector('.CodeMirror').CodeMirror; for (let i = 0; i < e.lineCount(); i++) if ((e.lineInfo(i).wrapClass || '').includes('cm-td-mark')) { e.scrollIntoView({ line: i, ch: 0 }); const g = e.lineInfo(i).gutterMarkers; const n = [...document.querySelectorAll('.CodeMirror-linenumber')].find(x => x.textContent.trim() === String(i + 1)); if (!n) return null; const r = n.getBoundingClientRect(); return { line: i, x: r.left + r.width / 2, y: r.top + r.height / 2 }; } return null; });
+            check(!!at, 'source mode: a marked line\'s number on screen', at);
+            if (at) {
+                await page.mouse.click(at.x, at.y);
+                await pause(400);
+                const after = await marks();
+                check(after.length === before.length - 1 && !after.some(m => m.line === at.line), 'source mode: a click on a marked line\'s number takes its mark off', { before, after });
+            }
+        }
+
         // Clear.
         await mode(false, false);
         await command('clear');

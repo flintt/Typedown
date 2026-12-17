@@ -461,4 +461,97 @@ internal static partial class Program
             try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
         }
     }
+    /// <summary>
+    /// MK05 (todo 54's follow-ups): an untitled document (never saved) marked by Ctrl+F2 in two places, another tab shown
+    /// and this one again - its marks are still there, with their ribbons (they were gone: kept by the file's path, and it
+    /// has none). Reading mode with nothing selected: Ctrl+F2 marks the block at the window's top (it did nothing, or took
+    /// the caret the editor last had, out of sight); again takes it off. A ribbon clicked with the real mouse takes its
+    /// mark off.
+    /// </summary>
+    private static async Task MK05(List<string> notes)
+    {
+        var lines = new List<string> { "# MK05 untitled", "" };
+        for (var i = 1; i <= 60; i++) { lines.Add($"Untitled paragraph {i} with some words to fill the line."); lines.Add(""); }
+        var text = string.Join("\n", lines) + "\n";
+        using var c = await Session("e2e MK05");
+        var other = await Open(c, Fixture("mk05-other.md", "# Other\n\nSomething else.\n"));
+        var id = (string)(await c.Call("document.create", new { text, reveal = "document" }))["documentId"]!;
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<JObject> Eval(string script) => JObject.Parse((string?)(await c.Call("test.editor.eval", new { windowId, script }))["result"] ?? "{}");
+        async Task<string[]> MarkTexts() => ((JArray?)(await Eval(MarksShownScript))["marks"] ?? new JArray()).Select(m => (string)m["text"]!).ToArray();
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "visual", bounds = new { x = 40, y = 40, width = 1300, height = 850 } });
+            await Task.Delay(1200);
+            await ClickEditorText(c, windowId, window, "Untitled paragraph 2 ");
+            Chord("Ctrl+F2");
+            string[] texts = Array.Empty<string>();
+            await Eventually(async () => (texts = await MarkTexts()).Length == 1, 3000);
+            await ClickEditorText(c, windowId, window, "Untitled paragraph 5 ");
+            Chord("Ctrl+F2");
+            await Eventually(async () => (texts = await MarkTexts()).Length == 2, 3000);
+            var marked = texts;
+            notes.Add("marked: " + string.Join(" | ", marked));
+            Check(marked.Length == 2, $"Ctrl+F2 twice in the untitled document: two marks ({string.Join(" | ", marked)})");
+            await Task.Delay(800);
+
+            // Away and back.
+            await c.Call("document.focus", new { documentId = other });
+            await Task.Delay(1200);
+            await c.Call("document.focus", new { documentId = id });
+            await Task.Delay(1500);
+            var shown = await Eval(MarksShownScript);
+            await Eventually(async () => ((JArray)(shown = await Eval(MarksShownScript))["ribbons"]!).Count >= 2, 3000);
+            texts = await MarkTexts();
+            notes.Add("back on the untitled tab: " + shown.ToString(Newtonsoft.Json.Formatting.None));
+            notes.Add("shot: " + Screenshot("MK05-1-back"));
+            Check(texts.SequenceEqual(marked), $"back on the untitled tab, its marks are still there ({string.Join(" | ", texts)})");
+            Check(((JArray)shown["ribbons"]!).Count == 2, $"with their two ribbons ({((JArray)shown["ribbons"]!).Count})");
+
+            // Reading mode, nothing selected, the window scrolled down: Ctrl+F2 marks the block at its top.
+            await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = true });
+            await Task.Delay(1200);
+            await Eval("JSON.stringify((() => { const p = [...document.querySelectorAll('#ag-editor-id p')].find(x => x.textContent.includes('Untitled paragraph 30 ')); scrollTo(0, scrollY + p.getBoundingClientRect().top - 2); getSelection().removeAllRanges(); return {} })())");
+            await Task.Delay(500);
+            await Activate(window);
+            await c.Call("test.editor.focus", new { windowId });
+            await Eval("JSON.stringify((() => { getSelection().removeAllRanges(); return {} })())");
+            await Task.Delay(300);
+            Chord("Ctrl+F2");
+            await Eventually(async () => (texts = await MarkTexts()).Length == 3, 3000);
+            notes.Add("reading mode, Ctrl+F2 with nothing selected: " + string.Join(" | ", texts));
+            Check(texts.Any(t => t.Contains("Untitled paragraph 30 ")), $"reading mode, nothing selected: Ctrl+F2 marks the block at the window's top ({string.Join(" | ", texts)})");
+            Chord("Ctrl+F2");
+            await Eventually(async () => (texts = await MarkTexts()).Length == 2, 3000);
+            Check(texts.SequenceEqual(marked), $"reading mode: Ctrl+F2 again takes it off ({string.Join(" | ", texts)})");
+            await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false });
+            await Task.Delay(1000);
+
+            // A ribbon clicked with the real mouse.
+            await Eval("JSON.stringify((() => { scrollTo(0, 0); return {} })())");
+            await Task.Delay(600);
+            var at = await Eval("JSON.stringify((() => { const x = document.querySelector('.td-marks .td-mark'); if (!x) return {}; const r = x.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) } })())");
+            if (at["x"] == null) throw new CaseFailed("no ribbon on screen to click");
+            var screen = await c.Call("test.editor.screenPoint", new { windowId, x = (int)at["x"]!, y = (int)at["y"]! });
+            SetProcessDpiAwarenessContext(new IntPtr(-4));
+            await Activate(window);
+            SetCursorPos((int)screen["x"]! - 2, (int)screen["y"]!);
+            await Task.Delay(80);
+            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dx = 1, dy = 0, dwFlags = 0x0001 } } });
+            await Task.Delay(120);
+            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } });
+            await Task.Delay(60);
+            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+            await Eventually(async () => (texts = await MarkTexts()).Length == 1, 3000);
+            notes.Add("after a click on the first ribbon: " + string.Join(" | ", texts));
+            Check(texts.Length == 1 && texts[0] == marked[1], $"a real click on the first ribbon takes that mark off ({string.Join(" | ", texts)})");
+            Check(((string?)(await Get(c, id))["text"] ?? "").Replace("\r", "") == text, "the document's text is unchanged");
+        }
+        finally
+        {
+            try { await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false }); } catch { }
+            foreach (var d in new[] { id, other }) try { await c.Call("document.close", new { documentId = d, discard = true }); } catch { }
+        }
+    }
 }
