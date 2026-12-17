@@ -1549,22 +1549,22 @@
     <value>സൈഡ് ബാറിലെ പേര്</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>{0}-ന്റെ പാസ്‌വേഡ് ഇവിടെ വായിക്കാനാകില്ല: ക്രമീകരണങ്ങൾ &gt; ക്ലൗഡ് സംഭരണം എന്നതിൽ കണക്ഷൻ എഡിറ്റ് ചെയ്‌ത് വീണ്ടും നൽകുക.</value>
+    <value>ഈ പിസിയിൽ {0}-ന്റെ പാസ്‌വേഡ് വായിക്കാനാകുന്നില്ല. കണക്ഷൻ എഡിറ്റ് ചെയ്ത് വീണ്ടും നൽകുക.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>പുതിയ കണക്ഷൻ</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>ഇതുവരെ സംഭരണ കണക്ഷനൊന്നും സംരക്ഷിച്ചിട്ടില്ല.</value>
+    <value>റിമോട്ട് ഫോൾഡർ ചേർക്കാൻ, ആദ്യം നിങ്ങളുടെ WebDAV അല്ലെങ്കിൽ S3 സ്റ്റോറേജിലേക്ക് കണക്റ്റ് ചെയ്യുക.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>ഇവിടെ ഫോൾഡറുകളൊന്നുമില്ല. ചേർക്കുക ഈ ഫോൾഡർ എടുക്കും.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} ഈ ഫോൾഡർ വായിക്കാൻ അനുവദിക്കുന്നു, പക്ഷേ എഴുതാൻ അനുവദിക്കുന്നില്ല. എന്തായാലും വായിക്കാൻ മാത്രമായി ചേർക്കണോ?</value>
+    <value>{0} ഈ ഫോൾഡർ വായിക്കാൻ അനുവദിക്കുന്നു, പക്ഷേ എഴുതാൻ അനുവദിക്കുന്നില്ല. ഇത് വായിക്കാൻ മാത്രമായി ചേർക്കാം.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>ഒരു ടെസ്റ്റ് ഫയൽ സംരക്ഷിച്ചുവെന്ന് {0} പറഞ്ഞു, പക്ഷേ തിരികെ വായിച്ചപ്പോൾ അത് ഒന്നായിരുന്നില്ല. ഈ ഫോൾഡർ വായിക്കാൻ മാത്രമായി ഉപയോഗിക്കാൻ വീണ്ടും ചേർക്കുക അമർത്തുക.</value>
+    <value>ഒരു ടെസ്റ്റ് ഫയൽ സേവ് ചെയ്തുവെന്ന് {0} പറഞ്ഞു, പക്ഷേ തിരികെ വായിച്ചപ്പോൾ അത് ഒരുപോലെയായിരുന്നില്ല. ഈ ഫോൾഡർ വായിക്കാൻ മാത്രമായി ചേർക്കാം.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>നിർത്തൂ</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>നിർത്തി; കണ്ടെത്തിയവ നിലനിൽക്കും.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>കണക്ഷൻ എഡിറ്റ് ചെയ്യുക</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>വീണ്ടും ശ്രമിക്കുക</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>വായിക്കാൻ മാത്രമായി ചേർക്കുക</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>തുറക്കാൻ ഒരു ഫോൾഡറിൽ ക്ലിക്ക് ചെയ്യുക. “ചേർക്കുക” മുകളിൽ കാണിച്ച ഫോൾഡർ ഉപയോഗിക്കുന്നു.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>സൈഡ് ബാറിലേക്ക് ഫോൾഡർ ചേർക്കുക</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} {1} സെക്കൻഡിനുള്ളിൽ മറുപടി നൽകിയില്ല · വീണ്ടും ശ്രമിക്കുക</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} {1} സെക്കൻഡിനുള്ളിൽ മറുപടി നൽകിയില്ല; {2}-ലെ പട്ടിക കാണിക്കുന്നു · വീണ്ടും ശ്രമിക്കുക</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} പാതിവഴിയിൽ മറുപടി നിർത്തി · വീണ്ടും ശ്രമിക്കുക</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} പാതിവഴിയിൽ മറുപടി നിർത്തി; {1}-ലെ പട്ടിക കാണിക്കുന്നു · വീണ്ടും ശ്രമിക്കുക</value>
   </data>
 </root>

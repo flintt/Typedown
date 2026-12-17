@@ -1549,22 +1549,22 @@
     <value>Jina kwenye upau wa kando</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Nenosiri la {0} haliwezi kusomwa hapa: hariri muunganisho katika Mipangilio &gt; Hifadhi ya wingu na uliingize tena.</value>
+    <value>Nenosiri la {0} haliwezi kusomwa kwenye kompyuta hii. Hariri muunganisho na ulichape tena.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Muunganisho mpya</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Bado hakuna muunganisho wa hifadhi uliohifadhiwa.</value>
+    <value>Ili kuongeza folda ya mbali, kwanza unganisha kwenye hifadhi yako ya WebDAV au S3.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Hakuna folda hapa. Ongeza itachukua folda hii.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} inaruhusu folda hii isomwe lakini isiandikwe. Iongeze hata hivyo, kwa kusoma tu?</value>
+    <value>{0} inaruhusu folda hii isomwe lakini isiandikwe. Unaweza kuiongeza kwa kusoma tu.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} ilisema faili ya majaribio imehifadhiwa, lakini ilipusomwa tena haikuwa sawa. Bofya Ongeza tena ili kutumia folda hii kwa kusoma tu.</value>
+    <value>{0} ilisema faili ya majaribio imehifadhiwa, lakini iliposomwa tena haikuwa sawa. Unaweza kuongeza folda hii kwa kusoma tu.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Komesha</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Imekomeshwa; vilivyopatikana vinabaki.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Hariri muunganisho</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Jaribu tena</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Ongeza kwa kusoma tu</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Bofya folda ili kuifungua. “Ongeza” hutumia folda inayoonyeshwa hapo juu.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Ongeza folda kwenye upau wa kando</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} haikujibu ndani ya sekunde {1} · Jaribu tena</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} haikujibu ndani ya sekunde {1}; inaonyesha orodha ya {2} · Jaribu tena</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} iliacha kujibu katikati · Jaribu tena</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} iliacha kujibu katikati; inaonyesha orodha ya {1} · Jaribu tena</value>
   </data>
 </root>

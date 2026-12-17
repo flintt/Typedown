@@ -477,9 +477,12 @@ Explora, abre y guarda los archivos Markdown de un NAS, Jianguoyun, Nextcloud o 
 
 ### 8.1 Agregar una carpeta remota
 
-1. Primero guarda una conexión en **Configuración → Almacenamiento en la nube** (o elige **Nueva conexión…** en el paso siguiente).
-2. Haz clic en la flecha junto al nombre de la carpeta, en la parte superior de la barra lateral, y elige **Agregar carpeta remota…**.
-3. Elige la conexión (y, en S3, el bucket), entra con clics hasta la carpeta que quieres, revisa el nombre que mostrará la barra lateral y elige **Agregar**. Al agregarla se comprueba si el servidor puede impedir que dos dispositivos sobrescriban los cambios del otro.
+1. Haz clic en la flecha junto al nombre de la carpeta, en la parte superior de la barra lateral, y elige **Agregar carpeta remota…**.
+2. ¿Aún no has guardado ninguna conexión? El cuadro de diálogo solo tiene **Nueva conexión…**: escribe la dirección del servidor, el nombre de usuario y la contraseña, elige **Probar conexión** y después **Guardar**; vuelves al cuadro de diálogo con esa conexión elegida.
+3. Elige la conexión (y, en S3, el bucket) y haz clic en una carpeta para entrar en ella; **Agregar** usa la carpeta que se muestra encima de la lista. Revisa el nombre que mostrará la barra lateral y elige **Agregar**. Al agregarla se comprueba si el servidor puede impedir que dos dispositivos sobrescriban los cambios del otro.
+4. La carpeta se abre en la barra lateral.
+
+Cuando algo lo impide, el mensaje trae el botón que lo resuelve: **Editar conexión…** (una contraseña o una dirección incorrectas) o **Reintentar** (el servidor no respondió). Una carpeta que se puede leer pero no escribir también se puede agregar: el botón pasa a ser **Agregar como solo lectura**. En **Configuración → Almacenamiento en la nube**, cada conexión tiene además **Agregar una carpeta a la barra lateral…**.
 
 A partir de entonces aparece en ese menú junto a las carpetas recientes: un clic lleva la barra lateral a ella; con clic derecho, **Quitar de la lista** (los archivos del servidor no se tocan). **Configuración → Almacenamiento en la nube** también muestra las carpetas remotas de cada conexión.
 
@@ -494,16 +497,17 @@ A partir de entonces aparece en ese menú junto a las carpetas recientes: un cli
 
 - Haz clic o doble clic para abrir, como con los archivos locales. El archivo se descarga en una copia de trabajo en este PC; las imágenes que el documento cita con una ruta relativa se descargan con él.
 - Guardar siempre guarda primero en este PC y sube el archivo en segundo plano: **Ctrl+S** lo sube al instante; con el guardado automático activado, la subida llega 3 segundos después de que dejes de escribir, y como mucho cada 30 segundos para el mismo documento. Sigues editando mientras se sube; nada espera a la red.
-- ☁ en una pestaña indica un documento remoto; ↑, una subida pendiente o en curso; !, algo que requiere tu atención. La barra de estado indica «Guardado en X · hora», «Guardado en este equipo, pendiente de subir (motivo)», etc.; haz clic en ella para reintentarlo.
+- Una pequeña insignia de nube delante del nombre de una pestaña indica un documento remoto (el botón de carpeta de la barra lateral también la lleva); ↑, una subida pendiente o en curso; !, algo que requiere tu atención. La barra de estado indica «Guardado en X · hora», «Guardado en este equipo, pendiente de subir (motivo)», etc.; haz clic en ella para reintentarlo.
 - Cuando no se puede conectar con el servidor, el texto se queda en este PC y se sube más tarde por sí solo; al salir se espera como mucho 5 segundos más, y lo que quede se sube en el siguiente inicio.
-- Cuando otra persona (u otro dispositivo) ha cambiado el archivo en el servidor, se te pregunta: **Conservar la mía** o **Recargar**; la versión que no conserves va a la carpeta Kept, y tras recargar, Ctrl+Z recupera tus cambios. Si no cambiaste nada, la versión más reciente del servidor se carga sola.
-- **Archivo → Guardar como remoto…** guarda el documento actual en una carpeta remota.
+- Cuando otra persona (u otro dispositivo) ha cambiado el archivo en el servidor, se te pregunta: **Conservar la mía** o **Recargar**; la versión que no conserves va a la carpeta Kept, y tras recargar, Ctrl+Z recupera tus cambios. Si no cambiaste nada, la versión más reciente del servidor se carga sola; con **Recargar automáticamente ante cambios externos** desactivado en Configuración, un aviso indica que la hay y ofrece **Recargar**.
+- **Archivo → Guardar como remoto…** guarda el documento actual en una carpeta remota (si aún no hay ninguna, primero ofrece **Agregar carpeta remota…**).
 
 ### 8.4 Archivos y búsqueda
 
 - Haz clic derecho en una carpeta remota para Nuevo archivo, Nueva carpeta, Cambiar nombre y Eliminar (se elimina en el servidor, no va a la Papelera de reciclaje; antes se guarda en Kept la copia de este PC). Un archivo tiene además **Descargar una copia…** y **Copiar dirección remota** (no incluye la contraseña).
 - Arrastrar un archivo remoto a otra carpeta de la misma ubicación lo mueve; arrastrar archivos desde el Explorador de archivos a una carpeta remota sube copias y, si ya hay uno con ese nombre, pregunta qué hacer (Reemplazar, Conservar ambos u Omitir).
 - La búsqueda de la barra lateral también funciona en carpetas remotas: los nombres de archivo se buscan también en las carpetas que aún no has abierto (como mucho 200 carpetas, y puedes detenerla); el contenido solo se busca en los archivos ya descargados, hasta que eliges **Buscar en el contenido de toda la carpeta remota…**, que descarga el resto para buscar en ellos y, si son muchos, te dice antes aproximadamente cuánto supone.
+- **Apertura rápida** (Ctrl+P) en una carpeta remota ofrece sus archivos de las carpetas ya abiertas, sin volver a consultar al servidor.
 
 ---
 

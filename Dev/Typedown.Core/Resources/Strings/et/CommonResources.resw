@@ -1549,22 +1549,22 @@
     <value>Nimi külgribal</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>{0} parooli ei saa siin lugeda: muutke ühendust jaotises Sätted &gt; Pilvesalvestus ja sisestage see uuesti.</value>
+    <value>{0} parooli ei saa selles arvutis lugeda. Muutke ühendust ja sisestage see uuesti.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Uus ühendus</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Salvestatud salvestusühendusi veel pole.</value>
+    <value>Kaugkausta lisamiseks looge esmalt ühendus oma WebDAV- või S3-salvestusega.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Siin pole kaustu. Lisa võtab selle kausta.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} lubab seda kausta lugeda, kuid mitte kirjutada. Kas lisada ikkagi, kirjutuskaitstuna?</value>
+    <value>{0} lubab seda kausta lugeda, kuid mitte kirjutada. Saate selle lisada kirjutuskaitstuna.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} vastas, et testfail salvestati, kuid tagasi lugedes polnud see sama. Klõpsake uuesti Lisa, et kasutada seda kausta kirjutuskaitstuna.</value>
+    <value>{0} teatas, et testfail salvestati, kuid tagasi lugedes polnud see sama. Saate selle kausta lisada kirjutuskaitstuna.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Stopp</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Peatatud; leitu jääb alles.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Muuda ühendust</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Proovi uuesti</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Lisa kirjutuskaitstuna</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Klõpsake kausta, et see avada. „Lisa“ kasutab ülal näidatud kausta.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Lisa kaust külgribale</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} ei vastanud {1} s jooksul · Proovi uuesti</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} ei vastanud {1} s jooksul; kuvatakse loend seisuga {2} · Proovi uuesti</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} lõpetas vastamise poole pealt · Proovi uuesti</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} lõpetas vastamise poole pealt; kuvatakse loend seisuga {1} · Proovi uuesti</value>
   </data>
 </root>

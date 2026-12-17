@@ -1549,22 +1549,22 @@
     <value>Nom dans la barre latérale</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Le mot de passe de {0} ne peut pas être lu ici : modifiez la connexion dans Paramètres &gt; Stockage cloud et saisissez-le à nouveau.</value>
+    <value>Le mot de passe de {0} ne peut pas être lu sur ce PC. Modifiez la connexion et saisissez-le à nouveau.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Nouvelle connexion</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Aucune connexion de stockage n'est encore enregistrée.</value>
+    <value>Pour ajouter un dossier distant, connectez-vous d'abord à votre stockage WebDAV ou S3.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Aucun dossier ici. Ajouter prend ce dossier.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} permet de lire ce dossier mais pas d'y écrire. L'ajouter quand même, en lecture seule ?</value>
+    <value>{0} permet de lire ce dossier mais pas d'y écrire. Vous pouvez l'ajouter en lecture seule.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} a indiqué qu'un fichier de test était enregistré, mais il ne se relit pas à l'identique. Cliquez de nouveau sur Ajouter pour utiliser ce dossier en lecture seule.</value>
+    <value>{0} a indiqué qu'un fichier de test était enregistré, mais sa relecture ne correspondait pas. Vous pouvez ajouter ce dossier en lecture seule.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Arrêter</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Arrêté ; les résultats trouvés restent.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Modifier la connexion</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Ajouter en lecture seule</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Cliquez sur un dossier pour l'ouvrir. « Ajouter » utilise le dossier affiché ci-dessus.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Ajouter un dossier à la barre latérale</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} n'a pas répondu en {1} s · Réessayer</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} n'a pas répondu en {1} s ; liste de {2} affichée · Réessayer</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} a cessé de répondre en cours de route · Réessayer</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} a cessé de répondre en cours de route ; liste de {1} affichée · Réessayer</value>
   </data>
 </root>

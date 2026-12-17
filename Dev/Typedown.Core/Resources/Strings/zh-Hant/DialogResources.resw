@@ -522,7 +522,7 @@
     <value>另存到遠端…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>請先在側邊欄的資料夾選單中新增遠端資料夾。</value>
+    <value>還沒有新增遠端資料夾。</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>遠端資料夾</value>
@@ -532,5 +532,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0} 上的檔案已被修改，而你這裡的變更還沒上傳。兩份都不會遺失：沒保留的那份會存為副本，放在 {1}；重新載入後按 Ctrl+Z 可找回你的變更。</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>{0} 上有這個檔案的新版本。</value>
   </data>
 </root>

@@ -1549,22 +1549,22 @@
     <value>Název na postranním panelu</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Heslo pro {0} zde nelze přečíst: upravte připojení v Nastavení &gt; Cloudové úložiště a zadejte ho znovu.</value>
+    <value>Heslo k {0} nelze na tomto počítači přečíst. Upravte připojení a zadejte ho znovu.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Nové připojení</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Zatím není uloženo žádné připojení k úložišti.</value>
+    <value>Chcete-li přidat vzdálenou složku, nejprve se připojte ke svému úložišti WebDAV nebo S3.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Nejsou tu žádné složky. Tlačítko Přidat použije tuto složku.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} umožňuje tuto složku číst, ale ne do ní zapisovat. Přesto ji přidat jen pro čtení?</value>
+    <value>{0} umožňuje tuto složku číst, ale ne do ní zapisovat. Můžete ji přidat jen pro čtení.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} oznámilo, že testovací soubor byl uložen, ale při zpětném čtení se neshoduje. Klikněte znovu na Přidat a složka se použije jen pro čtení.</value>
+    <value>{0} ohlásilo, že testovací soubor byl uložen, ale při zpětném čtení nebyl stejný. Tuto složku můžete přidat jen pro čtení.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Zastavit</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Zastaveno; nalezené výsledky zůstávají.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Upravit připojení</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Zkusit znovu</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Přidat jen pro čtení</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Kliknutím na složku ji otevřete. „Přidat“ použije složku zobrazenou nahoře.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Přidat složku na postranní panel</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} neodpovědělo do {1} s · Zkusit znovu</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} neodpovědělo do {1} s; zobrazuje se seznam z {2} · Zkusit znovu</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} přestalo uprostřed odpovídat · Zkusit znovu</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} přestalo uprostřed odpovídat; zobrazuje se seznam z {1} · Zkusit znovu</value>
   </data>
 </root>

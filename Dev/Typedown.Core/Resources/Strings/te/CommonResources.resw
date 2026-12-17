@@ -1549,22 +1549,22 @@
     <value>సైడ్ బార్‌లో పేరు</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>{0} పాస్‌వర్డ్‌ను ఇక్కడ చదవలేము: సెట్టింగ్‌లు &gt; క్లౌడ్ నిల్వలో కనెక్షన్‌ను సవరించి, దాన్ని మళ్లీ నమోదు చేయండి.</value>
+    <value>ఈ PCలో {0} పాస్‌వర్డ్‌ను చదవలేకపోతోంది. కనెక్షన్‌ను సవరించి మళ్లీ నమోదు చేయండి.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>కొత్త కనెక్షన్</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>ఇంకా నిల్వ కనెక్షన్ ఏదీ సేవ్ చేయలేదు.</value>
+    <value>రిమోట్ ఫోల్డర్‌ను జోడించడానికి, ముందుగా మీ WebDAV లేదా S3 నిల్వకు కనెక్ట్ అవ్వండి.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>ఇక్కడ ఫోల్డర్‌లు లేవు. జోడించు ఈ ఫోల్డర్‌ను తీసుకుంటుంది.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} ఈ ఫోల్డర్‌ను చదవనిస్తుంది కానీ రాయనివ్వదు. అయినా చదవడానికి-మాత్రమే గా జోడించాలా?</value>
+    <value>{0} ఈ ఫోల్డర్‌ను చదవనిస్తుంది కానీ రాయనివ్వదు. మీరు దీన్ని చదవడానికి-మాత్రమే గా జోడించవచ్చు.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>పరీక్ష ఫైల్ సేవ్ అయిందని {0} చెప్పింది, కానీ తిరిగి చదివితే అదే రాలేదు. ఈ ఫోల్డర్‌ను చదవడానికి-మాత్రమే గా ఉపయోగించడానికి మళ్లీ జోడించు క్లిక్ చేయండి.</value>
+    <value>పరీక్ష ఫైల్ సేవ్ అయిందని {0} చెప్పింది, కానీ తిరిగి చదివినప్పుడు అది ఒకేలా లేదు. మీరు ఈ ఫోల్డర్‌ను చదవడానికి-మాత్రమే గా జోడించవచ్చు.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>ఆపు</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>ఆపబడింది; కనుగొన్నవి అలాగే ఉంటాయి.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>కనెక్షన్‌ను సవరించు</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>మళ్లీ ప్రయత్నించు</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>చదవడానికి-మాత్రమే గా జోడించు</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>ఫోల్డర్‌ను తెరవడానికి దానిపై క్లిక్ చేయండి. “జోడించు” పైన చూపిన ఫోల్డర్‌ను ఉపయోగిస్తుంది.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>సైడ్ బార్‌కు ఫోల్డర్‌ను జోడించు</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} {1} సెకన్లలో స్పందించలేదు · మళ్లీ ప్రయత్నించు</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} {1} సెకన్లలో స్పందించలేదు; {2} నాటి జాబితా చూపిస్తోంది · మళ్లీ ప్రయత్నించు</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} మధ్యలోనే స్పందించడం ఆపేసింది · మళ్లీ ప్రయత్నించు</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} మధ్యలోనే స్పందించడం ఆపేసింది; {1} నాటి జాబితా చూపిస్తోంది · మళ్లీ ప్రయత్నించు</value>
   </data>
 </root>

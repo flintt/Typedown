@@ -517,7 +517,7 @@
     <value>தொலைநிலையாகச் சேமி…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>முதலில் பக்கப் பட்டியின் கோப்புறை மெனுவில் ஒரு தொலைநிலைக் கோப்புறையைச் சேர்க்கவும்.</value>
+    <value>இதுவரை தொலைநிலைக் கோப்புறை எதுவும் சேர்க்கப்படவில்லை.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>தொலைநிலைக் கோப்புறை</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0} இல் உள்ள கோப்பு மாற்றப்பட்டுள்ளது, இங்குள்ள உங்கள் மாற்றங்கள் இன்னும் பதிவேற்றப்படவில்லை. எந்தப் பதிப்பும் இழக்கப்படாது: நீங்கள் வைத்திருக்காதது {1} இல் நகலாகச் சேமிக்கப்படும்; மீண்டும் ஏற்றிய பிறகு Ctrl+Z உங்கள் மாற்றங்களைத் திரும்பக் கொண்டுவரும்.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>இந்தக் கோப்பின் புதிய பதிப்பு {0} இல் உள்ளது.</value>
   </data>
 </root>

@@ -1549,22 +1549,22 @@
     <value>ସାଇଡ୍ ବାର୍‌ରେ ନାମ</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>{0} ର ପାସୱାର୍ଡ ଏଠାରେ ପଢ଼ାଯାଇପାରିବ ନାହିଁ: ସେଟିଂସ &gt; କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍‌ରେ ସଂଯୋଗଟି ସମ୍ପାଦନ କରି ପାସୱାର୍ଡ ପୁଣି ପ୍ରବେଶ କରନ୍ତୁ।</value>
+    <value>ଏହି PC ରେ {0} ର ପାସୱାର୍ଡ ପଢ଼ାଯାଇପାରୁନାହିଁ। ସଂଯୋଗ ସମ୍ପାଦନ କରି ପୁଣି ଦିଅନ୍ତୁ।</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>ନୂଆ ସଂଯୋଗ</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଷ୍ଟୋରେଜ୍ ସଂଯୋଗ ସଞ୍ଚୟ ହୋଇନାହିଁ।</value>
+    <value>ରିମୋଟ୍ ଫୋଲ୍ଡର୍ ଯୋଡ଼ିବା ପାଇଁ, ପ୍ରଥମେ ଆପଣଙ୍କ WebDAV କିମ୍ବା S3 ଷ୍ଟୋରେଜ୍ ସହ ସଂଯୋଗ କରନ୍ତୁ।</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>ଏଠାରେ କୌଣସି ଫୋଲ୍ଡର୍ ନାହିଁ। ଯୋଡ଼ନ୍ତୁ ଦବାଇଲେ ଏହି ଫୋଲ୍ଡର୍ ନିଆଯିବ।</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} ଏହି ଫୋଲ୍ଡରକୁ ପଢ଼ିବାକୁ ଦିଏ କିନ୍ତୁ ଲେଖିବାକୁ ଦିଏ ନାହିଁ। ତଥାପି କେବଳ-ପଢ଼ିବା ଭାବେ ଯୋଡ଼ିବେ?</value>
+    <value>{0} ଏହି ଫୋଲ୍ଡରକୁ ପଢ଼ିବାକୁ ଦିଏ କିନ୍ତୁ ଲେଖିବାକୁ ଦିଏ ନାହିଁ। ଆପଣ ଏହାକୁ କେବଳ-ପଢ଼ିବା ଭାବେ ଯୋଡ଼ିପାରିବେ।</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} କହିଲା ଏକ ପରୀକ୍ଷା ଫାଇଲ୍ ସଞ୍ଚୟ ହୋଇଛି, କିନ୍ତୁ ପୁଣି ପଢ଼ିଲେ ସମାନ ମିଳିଲା ନାହିଁ। ଏହି ଫୋଲ୍ଡରକୁ କେବଳ-ପଢ଼ିବା ଭାବେ ବ୍ୟବହାର କରିବାକୁ ପୁଣି ଯୋଡ଼ନ୍ତୁ ଦବାନ୍ତୁ।</value>
+    <value>{0} କହିଲା ଏକ ପରୀକ୍ଷା ଫାଇଲ ସେଭ୍ ହୋଇଛି, କିନ୍ତୁ ପୁଣି ପଢ଼ିଲେ ତାହା ସମାନ ନଥିଲା। ଆପଣ ଏହି ଫୋଲ୍ଡରକୁ କେବଳ-ପଢ଼ିବା ଭାବେ ଯୋଡ଼ିପାରିବେ।</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>ଅଟକି ଯାଆନ୍ତୁ</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>ଅଟକି ଗଲା; ଯାହା ମିଳିଛି ତାହା ରହିବ।</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>ସଂଯୋଗ ସମ୍ପାଦନ କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>କେବଳ-ପଢ଼ିବା ଭାବେ ଯୋଡ଼ନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>ଖୋଲିବା ପାଇଁ ଏକ ଫୋଲ୍ଡରରେ କ୍ଲିକ୍ କରନ୍ତୁ। “ଯୋଡ଼ନ୍ତୁ” ଉପରେ ଦେଖାଯାଇଥିବା ଫୋଲ୍ଡର ବ୍ୟବହାର କରେ।</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>ସାଇଡ୍ ବାର୍‌ରେ ଏକ ଫୋଲ୍ଡର୍ ଯୋଡ଼ନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} {1} ସେକେଣ୍ଡ ମଧ୍ୟରେ ଉତ୍ତର ଦେଲା ନାହିଁ · ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} {1} ସେକେଣ୍ଡ ମଧ୍ୟରେ ଉତ୍ତର ଦେଲା ନାହିଁ; {2} ର ତାଲିକା ଦେଖାଯାଉଛି · ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} ଅଧାବାଟରେ ଉତ୍ତର ଦେବା ବନ୍ଦ କଲା · ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} ଅଧାବାଟରେ ଉତ୍ତର ଦେବା ବନ୍ଦ କଲା; {1} ର ତାଲିକା ଦେଖାଯାଉଛି · ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</value>
   </data>
 </root>

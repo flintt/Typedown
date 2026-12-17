@@ -517,7 +517,7 @@
     <value>リモートに名前を付けて保存…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>先にサイドバーのフォルダー メニューでリモート フォルダーを追加してください。</value>
+    <value>リモート フォルダーはまだ追加されていません。</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>リモート フォルダー</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0} 上のファイルが変更されましたが、ここでの変更はまだアップロードされていません。どちらも失われません。残さなかった方は {1} にコピーとして保存され、再読み込みした後は Ctrl+Z で自分の変更を戻せます。</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>このファイルの新しいバージョンが {0} にあります。</value>
   </data>
 </root>

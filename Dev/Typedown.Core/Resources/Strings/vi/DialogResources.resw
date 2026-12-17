@@ -517,7 +517,7 @@
     <value>Lưu vào thư mục từ xa…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Hãy thêm thư mục từ xa trong menu thư mục của thanh bên trước.</value>
+    <value>Chưa thêm thư mục từ xa nào.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Thư mục từ xa</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Tệp trên {0} đã bị thay đổi, và các thay đổi của bạn ở đây chưa được tải lên. Không bản nào bị mất: bản bạn không giữ được lưu thành bản sao trong {1}, và sau khi tải lại, Ctrl+Z sẽ đưa bản của bạn trở lại.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Có phiên bản mới hơn của tệp này trên {0}.</value>
   </data>
 </root>

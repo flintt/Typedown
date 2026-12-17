@@ -517,7 +517,7 @@
     <value>Stoor as afgeleë…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Voeg eers 'n afgeleë vouer by in die sybalk se vouerkieslys.</value>
+    <value>Nog geen afgeleë vouer is bygevoeg nie.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Afgeleë vouer</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Die lêer is op {0} verander, en jou veranderinge hier is nog nie opgelaai nie. Geen weergawe gaan verlore nie: die een wat jy nie hou nie, word as 'n kopie in {1} gestoor, en ná Herlaai bring Ctrl+Z joune terug.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>'n Nuwer weergawe van hierdie lêer is op {0}.</value>
   </data>
 </root>

@@ -1549,22 +1549,22 @@
     <value>ឈ្មោះក្នុងរបារចំហៀង</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>មិនអាចអានពាក្យសម្ងាត់របស់ {0} នៅទីនេះបានទេ៖ សូមកែការតភ្ជាប់នៅក្នុង ការកំណត់ &gt; ទំហំផ្ទុកលើពពក ហើយបញ្ចូលវាម្ដងទៀត។</value>
+    <value>មិនអាចអានពាក្យសម្ងាត់របស់ {0} នៅលើកុំព្យូទ័រនេះបានទេ។ សូមកែការតភ្ជាប់ ហើយបញ្ចូលវាម្ដងទៀត។</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>ការតភ្ជាប់ថ្មី</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>មិនទាន់មានការតភ្ជាប់ទំហំផ្ទុកដែលបានរក្សាទុកនៅឡើយទេ។</value>
+    <value>ដើម្បីបន្ថែមថតពីចម្ងាយ សូមភ្ជាប់ទៅកន្លែងផ្ទុក WebDAV ឬ S3 របស់អ្នកជាមុនសិន។</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>គ្មានថតនៅទីនេះទេ។ បន្ថែម នឹងយកថតនេះ។</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} អនុញ្ញាតឱ្យអានថតនេះ ប៉ុន្តែមិនឱ្យសរសេរទេ។ នៅតែបន្ថែមវា ជាបែបអានតែប៉ុណ្ណោះ?</value>
+    <value>{0} អនុញ្ញាតឱ្យអានថតនេះ ប៉ុន្តែមិនឱ្យសរសេរទេ។ អ្នកអាចបន្ថែមវាជាបែបអានតែប៉ុណ្ណោះ។</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} បាននិយាយថាឯកសារសាកល្បងត្រូវបានរក្សាទុក ប៉ុន្តែពេលអានមកវិញមិនដូចគ្នាទេ។ ចុច បន្ថែម ម្ដងទៀត ដើម្បីប្រើថតនេះជាបែបអានតែប៉ុណ្ណោះ។</value>
+    <value>{0} បាននិយាយថាឯកសារសាកល្បងត្រូវបានរក្សាទុក ប៉ុន្តែពេលអានមកវិញមិនដូចគ្នាទេ។ អ្នកអាចបន្ថែមថតនេះជាបែបអានតែប៉ុណ្ណោះ។</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>ឈប់</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>បានឈប់ អ្វីដែលបានរកឃើញនៅដដែល។</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>កែការតភ្ជាប់</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>ព្យាយាមម្ដងទៀត</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>បន្ថែមជាបែបអានតែប៉ុណ្ណោះ</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>ចុចលើថតដើម្បីបើកវា។ «បន្ថែម» ប្រើថតដែលបង្ហាញខាងលើ។</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>បន្ថែមថតទៅរបារចំហៀង</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} មិនបានឆ្លើយតបក្នុងរយៈពេល {1} វិនាទី · ព្យាយាមម្ដងទៀត</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} មិនបានឆ្លើយតបក្នុងរយៈពេល {1} វិនាទី កំពុងបង្ហាញបញ្ជីពី {2} · ព្យាយាមម្ដងទៀត</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} បានឈប់ឆ្លើយតបពាក់កណ្ដាលទី · ព្យាយាមម្ដងទៀត</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} បានឈប់ឆ្លើយតបពាក់កណ្ដាលទី កំពុងបង្ហាញបញ្ជីពី {1} · ព្យាយាមម្ដងទៀត</value>
   </data>
 </root>

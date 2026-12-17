@@ -517,7 +517,7 @@
     <value>Sábháil mar Chianda…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Cuir fillteán cianda leis i roghchlár fillteáin an bharra taoibh ar dtús.</value>
+    <value>Níor cuireadh aon fhillteán cianda leis fós.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Fillteán cianda</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Athraíodh an comhad ar {0}, agus níl d'athruithe anseo uaslódáilte fós. Ní chailltear leagan ar bith: sábháiltear an leagan nach gcoinníonn tú mar chóip in {1}, agus tar éis Athlódáil, tugann Ctrl+Z do cheann féin ar ais.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Tá leagan níos nuaí den chomhad seo ar {0}.</value>
   </data>
 </root>

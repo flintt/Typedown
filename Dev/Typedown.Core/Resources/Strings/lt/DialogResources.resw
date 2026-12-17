@@ -517,7 +517,7 @@
     <value>Įrašyti kaip nuotolinį…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Pirmiausia pridėkite nuotolinį aplanką šoninės juostos aplankų meniu.</value>
+    <value>Dar nepridėtas joks nuotolinis aplankas.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Nuotolinis aplankas</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Failas {0} pakeistas, o jūsų čia atlikti pakeitimai dar neįkelti į serverį. Nė viena versija neprarandama: ta, kurios nepaliksite, įrašoma kaip kopija į {1}, o įkėlus iš naujo Ctrl+Z grąžina jūsiškę.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>{0} yra naujesnė šio failo versija.</value>
   </data>
 </root>

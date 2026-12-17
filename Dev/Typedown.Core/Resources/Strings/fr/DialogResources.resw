@@ -517,7 +517,7 @@
     <value>Enregistrer à distance sous…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Ajoutez d'abord un dossier distant depuis le menu des dossiers de la barre latérale.</value>
+    <value>Aucun dossier distant n'a encore été ajouté.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Dossier distant</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Le fichier a été modifié sur {0}, et vos modifications ici ne sont pas encore envoyées. Aucune version n'est perdue : celle que vous ne gardez pas est enregistrée en copie dans {1}, et après le rechargement, Ctrl+Z rétablit la vôtre.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Une version plus récente de ce fichier se trouve sur {0}.</value>
   </data>
 </root>

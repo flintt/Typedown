@@ -517,7 +517,7 @@
     <value>Salvesta kaugasukohta…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Lisage esmalt kaugkaust külgriba kaustamenüüs.</value>
+    <value>Ühtegi kaugkausta pole veel lisatud.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Kaugkaust</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Fail on asukohas {0} muutunud ja sinu siinsed muudatused pole veel üles laaditud. Kumbki versioon ei kao: see, mida sa ei jäta, salvestatakse koopiana kausta {1} ja pärast uuesti laadimist toob Ctrl+Z sinu oma tagasi.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Asukohas {0} on selle faili uuem versioon.</value>
   </data>
 </root>

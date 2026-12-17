@@ -517,7 +517,7 @@
     <value>Tallenna etäkohteeseen…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Lisää ensin etäkansio sivupalkin kansiovalikosta.</value>
+    <value>Etäkansiota ei ole vielä lisätty.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Etäkansio</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Tiedosto on muuttunut kohteessa {0}, eikä täällä tekemiäsi muutoksia ole vielä ladattu palvelimelle. Kumpikaan ei katoa: versio, jota et säilytä, tallennetaan kopiona kansioon {1}, ja uudelleenlatauksen jälkeen Ctrl+Z palauttaa omasi.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Tästä tiedostosta on uudempi versio kohteessa {0}.</value>
   </data>
 </root>

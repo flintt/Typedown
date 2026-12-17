@@ -234,6 +234,7 @@ internal static partial class Program
             await Case("RT23 remote search stopped: Stop ends the walk and nothing is asked after it; a busy server (503) stops it and it is said; the window answers", RT23);
             await Case("RT24 the pointer resting on a remote folder or file shows no F5 tooltip (the user's list, 71); F5 still lists the root again", RT24);
             await Case("RT25 how remote folders and documents are marked: the accent badge on the root button and a remote tab (its title without ☁) beside a local one, the root menu, in the light and the dark theme, pictured (the user's list, 73)", RT25);
+            await Case("RT26 adding network storage as a new user (the user's list, 72): no connection - only New connection…; the editor tested and saved comes back with it chosen; a folder clicked into, Add, the side bar on it; a refused password offers Edit connection…; a server that cannot be written to turns Add into Add read-only; every step pictured", RT26);
             await Case("IN01 several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step", IN01);
             await Case("VI01 Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves", VI01);
             await Case("VI02 Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page", VI02);

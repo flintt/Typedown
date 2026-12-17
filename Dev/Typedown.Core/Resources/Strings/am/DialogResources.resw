@@ -517,7 +517,7 @@
     <value>እንደ ርቀት አስቀምጥ…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>መጀመሪያ በጎን ባሩ የፎልደር ምናሌ ውስጥ የርቀት ፎልደር ያክሉ።</value>
+    <value>እስካሁን ምንም የርቀት ፎልደር አልታከለም።</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>የርቀት ፎልደር</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>ፋይሉ በ{0} ላይ ተቀይሯል፣ እና እዚህ ያደረጓቸው ለውጦች ገና አልተሰቀሉም። ምንም ስሪት አይጠፋም፦ ያላቆዩት በ{1} ውስጥ እንደ ቅጂ ይቀመጣል፣ እና እንደገና ከጫኑ በኋላ Ctrl+Z የእርስዎን ይመልሳል።</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>የዚህ ፋይል አዲስ ስሪት በ{0} ላይ አለ።</value>
   </data>
 </root>

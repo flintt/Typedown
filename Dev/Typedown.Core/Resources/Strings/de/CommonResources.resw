@@ -1549,22 +1549,22 @@
     <value>Name in der Seitenleiste</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Das Kennwort von {0} kann hier nicht gelesen werden: Bearbeiten Sie die Verbindung unter Einstellungen &gt; Cloudspeicher und geben Sie es erneut ein.</value>
+    <value>Das Kennwort von {0} kann auf diesem PC nicht gelesen werden. Bearbeiten Sie die Verbindung und geben Sie es erneut ein.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Neue Verbindung</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Noch keine Speicherverbindung gespeichert.</value>
+    <value>Um einen Remoteordner hinzuzufügen, verbinden Sie sich zuerst mit Ihrem WebDAV- oder S3-Speicher.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Hier gibt es keine Ordner. „Hinzufügen“ übernimmt diesen Ordner.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} erlaubt, diesen Ordner zu lesen, aber nicht zu schreiben. Trotzdem schreibgeschützt hinzufügen?</value>
+    <value>{0} erlaubt, diesen Ordner zu lesen, aber nicht zu schreiben. Sie können ihn schreibgeschützt hinzufügen.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} meldete eine Testdatei als gespeichert, sie ließ sich aber nicht gleich zurücklesen. Klicken Sie erneut auf „Hinzufügen“, um diesen Ordner schreibgeschützt zu verwenden.</value>
+    <value>{0} meldete, eine Testdatei sei gespeichert worden, doch beim Zurücklesen war sie nicht gleich. Sie können diesen Ordner schreibgeschützt hinzufügen.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Stopp</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Gestoppt; das Gefundene bleibt.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Verbindung bearbeiten</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Schreibgeschützt hinzufügen</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Klicken Sie auf einen Ordner, um ihn zu öffnen. „Hinzufügen“ verwendet den oben angezeigten Ordner.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Ordner zur Seitenleiste hinzufügen</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} hat nicht innerhalb von {1} s geantwortet · Wiederholen</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} hat nicht innerhalb von {1} s geantwortet; Liste von {2} wird angezeigt · Wiederholen</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} hat mitten in der Antwort abgebrochen · Wiederholen</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} hat mitten in der Antwort abgebrochen; Liste von {1} wird angezeigt · Wiederholen</value>
   </data>
 </root>

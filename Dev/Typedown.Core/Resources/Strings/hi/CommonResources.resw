@@ -1549,22 +1549,22 @@
     <value>साइड बार में नाम</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>{0} का पासवर्ड यहाँ पढ़ा नहीं जा सकता: सेटिंग्स &gt; क्लाउड स्टोरेज में कनेक्शन संपादित करें और पासवर्ड फिर से डालें।</value>
+    <value>इस पीसी पर {0} का पासवर्ड पढ़ा नहीं जा सकता। कनेक्शन संपादित करें और इसे फिर से दर्ज करें।</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>नया कनेक्शन</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>अभी तक कोई स्टोरेज कनेक्शन सहेजा नहीं गया है।</value>
+    <value>रिमोट फ़ोल्डर जोड़ने के लिए, पहले अपने WebDAV या S3 स्टोरेज से कनेक्ट करें।</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>यहाँ कोई फ़ोल्डर नहीं है। "जोड़ें" यही फ़ोल्डर लेता है।</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} इस फ़ोल्डर को पढ़ने देता है, पर इसमें लिखने नहीं देता। फिर भी केवल-पढ़ने के लिए जोड़ें?</value>
+    <value>{0} इस फ़ोल्डर को पढ़ने देता है, पर इसमें लिखने नहीं देता। आप इसे केवल-पढ़ने के लिए जोड़ सकते हैं।</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} ने कहा कि एक परीक्षण फ़ाइल सहेजी गई, लेकिन वापस पढ़ने पर वह वैसी नहीं निकली। इस फ़ोल्डर को केवल-पढ़ने के लिए उपयोग करने हेतु फिर से "जोड़ें" दबाएँ।</value>
+    <value>{0} ने बताया कि एक परीक्षण फ़ाइल सहेजी गई, पर वापस पढ़ने पर वह वैसी नहीं निकली। आप इस फ़ोल्डर को केवल-पढ़ने के लिए जोड़ सकते हैं।</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>रोकें</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>रोक दिया गया; जो मिला वह बना रहेगा।</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>कनेक्शन संपादित करें</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>फिर से कोशिश करें</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>केवल-पढ़ने के लिए जोड़ें</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>किसी फ़ोल्डर को खोलने के लिए उस पर क्लिक करें। “जोड़ें” ऊपर दिखाए गए फ़ोल्डर का उपयोग करता है।</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>साइड बार में फ़ोल्डर जोड़ें</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} ने {1} सेकंड में जवाब नहीं दिया · फिर से कोशिश करें</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} ने {1} सेकंड में जवाब नहीं दिया; {2} की सूची दिखाई जा रही है · फिर से कोशिश करें</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} ने बीच में ही जवाब देना बंद कर दिया · फिर से कोशिश करें</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} ने बीच में ही जवाब देना बंद कर दिया; {1} की सूची दिखाई जा रही है · फिर से कोशिश करें</value>
   </data>
 </root>

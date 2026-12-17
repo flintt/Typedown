@@ -1549,22 +1549,22 @@
     <value>ຊື່ໃນແຖບດ້ານຂ້າງ</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>ອ່ານລະຫັດຜ່ານຂອງ {0} ຢູ່ນີ້ບໍ່ໄດ້: ແກ້ໄຂການເຊື່ອມຕໍ່ໃນ ການຕັ້ງຄ່າ &gt; ບ່ອນເກັບຂໍ້ມູນຄລາວ ແລະ ປ້ອນໃໝ່.</value>
+    <value>ອ່ານລະຫັດຜ່ານຂອງ {0} ໃນ PC ນີ້ບໍ່ໄດ້. ແກ້ໄຂການເຊື່ອມຕໍ່ ແລ້ວປ້ອນໃໝ່.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>ການເຊື່ອມຕໍ່ໃໝ່</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>ຍັງບໍ່ມີການເຊື່ອມຕໍ່ບ່ອນເກັບຂໍ້ມູນທີ່ບັນທຶກໄວ້.</value>
+    <value>ເພື່ອເພີ່ມໂຟນເດີທາງໄກ, ໃຫ້ເຊື່ອມຕໍ່ກັບບ່ອນເກັບຂໍ້ມູນ WebDAV ຫຼື S3 ຂອງທ່ານກ່ອນ.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>ບໍ່ມີໂຟນເດີຢູ່ນີ້. ກົດ ເພີ່ມ ເພື່ອໃຊ້ໂຟນເດີນີ້.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} ອະນຸຍາດໃຫ້ອ່ານໂຟນເດີນີ້ ແຕ່ບໍ່ໃຫ້ຂຽນ. ຍັງຈະເພີ່ມແບບອ່ານຢ່າງດຽວບໍ?</value>
+    <value>{0} ອະນຸຍາດໃຫ້ອ່ານໂຟນເດີນີ້ ແຕ່ບໍ່ໃຫ້ຂຽນ. ທ່ານສາມາດເພີ່ມແບບອ່ານຢ່າງດຽວໄດ້.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} ຕອບວ່າບັນທຶກໄຟລ໌ທົດສອບແລ້ວ ແຕ່ອ່ານກັບມາບໍ່ຄືເດີມ. ກົດ ເພີ່ມ ອີກຄັ້ງເພື່ອໃຊ້ໂຟນເດີນີ້ແບບອ່ານຢ່າງດຽວ.</value>
+    <value>{0} ບອກວ່າໄຟລ໌ທົດສອບຖືກບັນທຶກແລ້ວ, ແຕ່ອ່ານກັບຄືນມາບໍ່ຄືກັນ. ທ່ານສາມາດເພີ່ມໂຟນເດີນີ້ແບບອ່ານຢ່າງດຽວໄດ້.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>ຢຸດ</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>ຢຸດແລ້ວ; ສິ່ງທີ່ພົບຍັງຢູ່.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>ແກ້ໄຂການເຊື່ອມຕໍ່</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>ລອງໃໝ່</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>ເພີ່ມແບບອ່ານຢ່າງດຽວ</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>ຄລິກໂຟນເດີເພື່ອເປີດ. “ເພີ່ມ” ຈະໃຊ້ໂຟນເດີທີ່ສະແດງຢູ່ຂ້າງເທິງ.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>ເພີ່ມໂຟນເດີໃສ່ແຖບດ້ານຂ້າງ</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} ບໍ່ຕອບພາຍໃນ {1} ວິນາທີ · ລອງໃໝ່</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} ບໍ່ຕອບພາຍໃນ {1} ວິນາທີ; ກຳລັງສະແດງລາຍການຈາກ {2} · ລອງໃໝ່</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} ຢຸດຕອບກາງຄັນ · ລອງໃໝ່</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} ຢຸດຕອບກາງຄັນ; ກຳລັງສະແດງລາຍການຈາກ {1} · ລອງໃໝ່</value>
   </data>
 </root>

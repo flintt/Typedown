@@ -517,7 +517,7 @@
     <value>Сохранить как удалённый…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Сначала добавьте удалённую папку в меню папок на боковой панели.</value>
+    <value>Удалённые папки ещё не добавлены.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Удалённая папка</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Файл на {0} изменился, а ваши изменения здесь ещё не отправлены на сервер. Ничего не потеряется: версия, которую вы не оставите, сохранится копией в {1}, а после перезагрузки Ctrl+Z вернёт ваши изменения.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>На {0} есть более новая версия этого файла.</value>
   </data>
 </root>

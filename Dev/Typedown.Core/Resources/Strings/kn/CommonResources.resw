@@ -1549,22 +1549,22 @@
     <value>ಪಕ್ಕದ ಪಟ್ಟಿಯಲ್ಲಿನ ಹೆಸರು</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>{0} ನ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಇಲ್ಲಿ ಓದಲಾಗುವುದಿಲ್ಲ: ಸೆಟ್ಟಿಂಗ್‌ಗಳು &gt; ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಸಂಪರ್ಕವನ್ನು ಸಂಪಾದಿಸಿ ಮತ್ತು ಅದನ್ನು ಮತ್ತೆ ನಮೂದಿಸಿ.</value>
+    <value>ಈ ಪಿಸಿಯಲ್ಲಿ {0} ನ ಪಾಸ್‌ವರ್ಡ್ ಓದಲು ಆಗುತ್ತಿಲ್ಲ. ಸಂಪರ್ಕವನ್ನು ಸಂಪಾದಿಸಿ ಮತ್ತೆ ನಮೂದಿಸಿ.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>ಹೊಸ ಸಂಪರ್ಕ</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>ಇನ್ನೂ ಯಾವುದೇ ಸಂಗ್ರಹಣೆ ಸಂಪರ್ಕ ಉಳಿಸಿಲ್ಲ.</value>
+    <value>ರಿಮೋಟ್ ಫೋಲ್ಡರ್ ಸೇರಿಸಲು, ಮೊದಲು ನಿಮ್ಮ WebDAV ಅಥವಾ S3 ಸಂಗ್ರಹಣೆಗೆ ಸಂಪರ್ಕಿಸಿ.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>ಇಲ್ಲಿ ಫೋಲ್ಡರ್‌ಗಳಿಲ್ಲ. ಸೇರಿಸಿ ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ಓದಲು ಬಿಡುತ್ತದೆ, ಆದರೆ ಬರೆಯಲು ಬಿಡುವುದಿಲ್ಲ. ಹಾಗಿದ್ದರೂ ಓದಲು-ಮಾತ್ರವಾಗಿ ಸೇರಿಸುವುದೇ?</value>
+    <value>{0} ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ಓದಲು ಬಿಡುತ್ತದೆ, ಆದರೆ ಬರೆಯಲು ಬಿಡುವುದಿಲ್ಲ. ನೀವು ಇದನ್ನು ಓದಲು-ಮಾತ್ರವಾಗಿ ಸೇರಿಸಬಹುದು.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>ಪರೀಕ್ಷಾ ಫೈಲ್ ಉಳಿಸಲಾಗಿದೆ ಎಂದು {0} ಹೇಳಿತು, ಆದರೆ ಮತ್ತೆ ಓದಿದಾಗ ಒಂದೇ ಆಗಿಲ್ಲ. ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ಓದಲು-ಮಾತ್ರವಾಗಿ ಬಳಸಲು ಮತ್ತೆ ಸೇರಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ.</value>
+    <value>ಪರೀಕ್ಷಾ ಫೈಲ್ ಉಳಿಸಲಾಗಿದೆ ಎಂದು {0} ಹೇಳಿತು, ಆದರೆ ಮತ್ತೆ ಓದಿದಾಗ ಅದು ಒಂದೇ ಆಗಿರಲಿಲ್ಲ. ನೀವು ಈ ಫೋಲ್ಡರ್ ಅನ್ನು ಓದಲು-ಮಾತ್ರವಾಗಿ ಸೇರಿಸಬಹುದು.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>ನಿಲ್ಲಿಸು</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>ನಿಲ್ಲಿಸಲಾಗಿದೆ; ಸಿಕ್ಕಿದ್ದು ಉಳಿಯುತ್ತದೆ.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>ಸಂಪರ್ಕ ಸಂಪಾದಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>ಓದಲು-ಮಾತ್ರವಾಗಿ ಸೇರಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>ಫೋಲ್ಡರ್ ತೆರೆಯಲು ಅದರ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ. “ಸೇರಿಸಿ” ಮೇಲೆ ತೋರಿಸಿದ ಫೋಲ್ಡರ್ ಅನ್ನು ಬಳಸುತ್ತದೆ.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>ಪಕ್ಕದ ಪಟ್ಟಿಗೆ ಫೋಲ್ಡರ್ ಸೇರಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} {1} ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಉತ್ತರಿಸಲಿಲ್ಲ · ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} {1} ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಉತ್ತರಿಸಲಿಲ್ಲ; {2} ರ ಪಟ್ಟಿ ತೋರಿಸಲಾಗುತ್ತಿದೆ · ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} ಅರ್ಧದಲ್ಲೇ ಉತ್ತರಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿತು · ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} ಅರ್ಧದಲ್ಲೇ ಉತ್ತರಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿತು; {1} ರ ಪಟ್ಟಿ ತೋರಿಸಲಾಗುತ್ತಿದೆ · ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</value>
   </data>
 </root>

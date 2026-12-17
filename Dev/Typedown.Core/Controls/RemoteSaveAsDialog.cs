@@ -27,8 +27,14 @@ namespace Typedown.Core.Controls
             var locations = RemoteLocations.Shared.All;
             if (locations.Count == 0)
             {
-                await AppContentDialog.Create(S("RemoteDoc.SaveAsRemote", "Save as remote"), S("RemoteDoc.NoLocations", "Add a remote folder in the side bar's folder menu first."), S("Ok", "OK")).ShowAsync(root);
-                return null;
+                // The way to one right here (the user's list, 72: a message with no next step): added, then picked from.
+                var none = AppContentDialog.Create(S("RemoteDoc.SaveAsRemote", "Save as remote"), S("RemoteDoc.NoLocations", "No remote folder has been added yet."),
+                    S("Cancel", "Cancel"), (S("RemoteTree.Add", "Add remote folder")) + "…");
+                none.DefaultButton = ContentDialogButton.Primary;
+                AutomationProperties.SetAutomationId(none, "RemoteSaveNoLocations");
+                if (await none.ShowAsync(root) != ContentDialogResult.Primary || await RemoteFolderDialog.AddAsync(root) == null) return null;
+                locations = RemoteLocations.Shared.All;
+                if (locations.Count == 0) return null;
             }
             var panel = new StackPanel { Spacing = 8, MinWidth = 380 };
             var box = new ComboBox { Header = S("RemoteDoc.Location", "Remote folder"), HorizontalAlignment = HorizontalAlignment.Stretch };

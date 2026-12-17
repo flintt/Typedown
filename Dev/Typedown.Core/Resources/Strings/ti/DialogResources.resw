@@ -517,7 +517,7 @@
     <value>ከም ርሑቕ ዓቅብ…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>መጀመርታ ኣብ ናይ ፎልደር ምናሌ ናይ ጎናዊ መስመር ርሑቕ ፎልደር ወስኹ።</value>
+    <value>ክሳብ ሕጂ ዝኾነ ርሑቕ ፎልደር ኣይተወሰኸን።</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>ርሑቕ ፎልደር</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>እቲ ኣብ {0} ዘሎ ፋይል ተቐይሩ ኣሎ፣ ኣብዚ ዝገበርካዮ ለውጥታት ድማ ገና ኣይተሰቕለን። ዝኾነ ስሪት ኣይጠፍእን፦ ዘየቐመጥካዮ ኣብ {1} ከም ቅዳሕ ይዕቀብ፣ ዳግማይ ምስ ጸዓንካ ድማ Ctrl+Z ናትካ ይመልሶ።</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>ሓድሽ ስሪት ናይዚ ፋይል ኣብ {0} ኣሎ።</value>
   </data>
 </root>

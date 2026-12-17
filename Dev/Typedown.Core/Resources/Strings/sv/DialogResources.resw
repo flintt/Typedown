@@ -517,7 +517,7 @@
     <value>Spara som fjärrfil…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Lägg först till en fjärrmapp i sidofältets mappmeny.</value>
+    <value>Ingen fjärrmapp har lagts till ännu.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Fjärrmapp</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Filen har ändrats på {0} och dina ändringar här har inte laddats upp än. Ingen version går förlorad: den du inte behåller sparas som en kopia i {1}, och efter omläsning tar Ctrl+Z tillbaka din.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Det finns en nyare version av den här filen på {0}.</value>
   </data>
 </root>

@@ -517,7 +517,7 @@
     <value>Ruaj në distancë…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Shto fillimisht një kartelë të largët te menyja e kartelave e shiritit anësor.</value>
+    <value>Ende nuk është shtuar asnjë kartelë e largët.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Kartelë e largët</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Skedari në {0} ka ndryshuar dhe ndryshimet tuaja këtu ende nuk janë ngarkuar. Asnjë version nuk humbet: ai që nuk e mbani ruhet si kopje në {1}, dhe pas ringarkimit Ctrl+Z ju kthen tuajin.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Në {0} ka një version më të ri të këtij skedari.</value>
   </data>
 </root>

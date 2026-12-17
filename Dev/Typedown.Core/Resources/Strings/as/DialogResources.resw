@@ -517,7 +517,7 @@
     <value>ৰিম'ট হিচাপে সংৰক্ষণ কৰক…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>প্ৰথমে কাষৰ বাৰৰ ফ'ল্ডাৰ মেনুত এটা ৰিম'ট ফ'ল্ডাৰ যোগ কৰক।</value>
+    <value>এতিয়ালৈকে কোনো ৰিম'ট ফ'ল্ডাৰ যোগ কৰা হোৱা নাই।</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>ৰিম'ট ফ'ল্ডাৰ</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0}-ত ফাইলটো সলনি হৈছে, আৰু ইয়াত কৰা আপোনাৰ পৰিৱৰ্তন এতিয়াও আপলোড হোৱা নাই। কোনো সংস্কৰণ নেহেৰায়: যিটো নাৰাখে সেইটো {1}-ত প্ৰতিলিপি হিচাপে ছেভ হ'ব, আৰু পুনৰ লোড কৰাৰ পিছত Ctrl+Z-এ আপোনাৰ পৰিৱৰ্তন ঘূৰাই আনিব।</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>এই ফাইলৰ এটা নতুন সংস্কৰণ {0}ত আছে।</value>
   </data>
 </root>

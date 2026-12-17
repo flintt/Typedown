@@ -1549,22 +1549,22 @@
     <value>Heiti í hliðarstiku</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Ekki er hægt að lesa lykilorð {0} hér: breyttu tengingunni í Stillingar &gt; Skýjageymsla og sláðu það inn aftur.</value>
+    <value>Ekki er hægt að lesa lykilorð {0} á þessari tölvu. Breyttu tengingunni og sláðu það inn aftur.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Ný tenging</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Engin geymslutenging hefur verið vistuð enn.</value>
+    <value>Til að bæta við fjarmöppu skaltu fyrst tengjast WebDAV- eða S3-geymslunni þinni.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Engar möppur hér. Bæta við velur þessa möppu.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} leyfir lestur á þessari möppu en ekki ritun. Bæta henni samt við, til lesturs eingöngu?</value>
+    <value>{0} leyfir lestur á þessari möppu en ekki ritun. Þú getur bætt henni við til lesturs eingöngu.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} sagði að prófunarskrá hefði verið vistuð, en hún las ekki eins til baka. Veldu Bæta við aftur til að nota þessa möppu til lesturs eingöngu.</value>
+    <value>{0} sagði að prófunarskrá hefði verið vistuð, en hún las ekki eins til baka. Þú getur bætt þessari möppu við til lesturs eingöngu.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Stöðva</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Stöðvað; það sem fannst helst.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Breyta tengingu</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Reyna aftur</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Bæta við, til lesturs eingöngu</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Smelltu á möppu til að opna hana. „Bæta við“ notar möppuna sem sýnd er að ofan.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Bæta möppu við hliðarstiku</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} svaraði ekki innan {1} sek. · Reyna aftur</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} svaraði ekki innan {1} sek.; listinn frá {2} er sýndur · Reyna aftur</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} hætti að svara í miðju svari · Reyna aftur</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} hætti að svara í miðju svari; listinn frá {1} er sýndur · Reyna aftur</value>
   </data>
 </root>

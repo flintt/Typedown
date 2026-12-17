@@ -1549,22 +1549,22 @@
     <value>Имя на боковой панели</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Пароль для {0} здесь не читается: измените подключение в разделе «Параметры &gt; Облачное хранилище» и введите его снова.</value>
+    <value>Пароль {0} не удаётся прочитать на этом компьютере. Измените подключение и введите его снова.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Новое подключение</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Подключений к хранилищу пока нет.</value>
+    <value>Чтобы добавить удалённую папку, сначала подключитесь к своему хранилищу WebDAV или S3.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Здесь нет папок. «Добавить» возьмёт эту папку.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} позволяет читать эту папку, но не записывать в неё. Всё равно добавить только для чтения?</value>
+    <value>{0} позволяет читать эту папку, но не записывать в неё. Её можно добавить только для чтения.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} ответил, что тестовый файл сохранён, но при чтении он не совпадает. Нажмите «Добавить» ещё раз, чтобы использовать эту папку только для чтения.</value>
+    <value>{0} сообщил, что тестовый файл сохранён, но при обратном чтении он не совпал. Эту папку можно добавить только для чтения.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Остановить</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Остановлено; найденное остаётся.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Изменить подключение</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Попробовать снова</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Добавить только для чтения</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Щёлкните папку, чтобы открыть её. «Добавить» использует папку, показанную выше.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Добавить папку на боковую панель</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} не ответил за {1} с · Повторить</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} не ответил за {1} с; показан список от {2} · Повторить</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} перестал отвечать на полпути · Повторить</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} перестал отвечать на полпути; показан список от {1} · Повторить</value>
   </data>
 </root>

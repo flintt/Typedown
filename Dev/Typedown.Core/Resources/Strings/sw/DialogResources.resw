@@ -517,7 +517,7 @@
     <value>Hifadhi kama ya Mbali…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Kwanza ongeza folda ya mbali kwenye menyu ya folda ya upau wa kando.</value>
+    <value>Bado hakuna folda ya mbali iliyoongezwa.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Folda ya mbali</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Faili kwenye {0} imebadilishwa, na mabadiliko yako hapa bado hayajapakiwa. Hakuna toleo linalopotea: lile usilolihifadhi linahifadhiwa kama nakala katika {1}, na baada ya Kupakia upya, Ctrl+Z inarudisha yako.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Kuna toleo jipya zaidi la faili hii kwenye {0}.</value>
   </data>
 </root>

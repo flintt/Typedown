@@ -1563,22 +1563,22 @@
     <value>側邊欄中顯示的名稱</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>這台電腦上讀不到 {0} 的密碼：請在「設定 &gt; 雲端儲存空間」中編輯這個連線，重新輸入。</value>
+    <value>這台電腦上讀不到 {0} 的密碼。請編輯連線，重新輸入密碼。</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>新增連線</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>還沒有儲存的儲存空間連線。</value>
+    <value>要新增遠端資料夾，請先連線到你的 WebDAV 或 S3 儲存空間。</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>這裡沒有資料夾。按「新增」就使用這個資料夾。</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} 允許讀取這個資料夾，但不允許寫入。仍要新增（唯讀）嗎？</value>
+    <value>{0} 允許讀取這個資料夾，但不允許寫入。可以以唯讀方式新增。</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} 回報測試檔案已儲存，讀回卻不一致。再按「新增」即以唯讀方式使用這個資料夾。</value>
+    <value>{0} 回報測試檔案已儲存，讀回卻不一致。可以以唯讀方式新增這個資料夾。</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>停止</value>
@@ -1666,5 +1666,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>已停止，找到的結果會保留。</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>編輯連線</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>以唯讀方式新增</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>點資料夾進入；「新增」使用上方顯示的資料夾。</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>新增資料夾到側邊欄</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} 在 {1} 秒內沒有回應 · 重試</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} 在 {1} 秒內沒有回應，顯示的是 {2} 的清單 · 重試</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} 回應到一半中斷了 · 重試</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} 回應到一半中斷了，顯示的是 {1} 的清單 · 重試</value>
   </data>
 </root>

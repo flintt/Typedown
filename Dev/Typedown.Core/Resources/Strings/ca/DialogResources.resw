@@ -517,7 +517,7 @@
     <value>Desa com a remot…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Primer afegiu una carpeta remota des del menú de carpetes de la barra lateral.</value>
+    <value>Encara no s'ha afegit cap carpeta remota.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Carpeta remota</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>El fitxer ha canviat a {0} i els teus canvis d'aquí encara no s'han pujat. Cap versió es perd: la que no conservis es desa com a còpia a {1} i, després de tornar a carregar, Ctrl+Z recupera la teva.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Hi ha una versió més nova d'aquest fitxer a {0}.</value>
   </data>
 </root>

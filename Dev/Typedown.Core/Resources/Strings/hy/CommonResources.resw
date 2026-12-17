@@ -1549,22 +1549,22 @@
     <value>Անունը կողային վահանակում</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>{0}-ի գաղտնաբառը այստեղ հնարավոր չէ կարդալ. խմբագրեք կապը Կարգավորումներ &gt; Ամպային պահոց բաժնում և նորից մուտքագրեք այն։</value>
+    <value>{0}-ի գաղտնաբառը հնարավոր չէ կարդալ այս համակարգչում։ Խմբագրեք կապը և նորից մուտքագրեք այն։</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Նոր կապ</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Պահոցի կապ դեռ պահված չէ։</value>
+    <value>Հեռակա թղթապանակ ավելացնելու համար նախ միացեք ձեր WebDAV կամ S3 պահոցին։</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Այստեղ թղթապանակներ չկան։ «Ավելացնել»-ը վերցնում է այս թղթապանակը։</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0}-ը թույլ է տալիս կարդալ այս թղթապանակը, բայց ոչ գրել։ Այնուամենայնիվ ավելացնե՞լ՝ միայն կարդալու համար։</value>
+    <value>{0}-ը թույլ է տալիս կարդալ այս թղթապանակը, բայց ոչ գրել։ Կարող եք այն ավելացնել միայն կարդալու համար։</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0}-ը պատասխանեց, որ փորձնական ֆայլը պահվել է, բայց այն նույնը չի կարդացվում։ Կրկին սեղմեք «Ավելացնել»՝ այս թղթապանակը միայն կարդալու համար օգտագործելու համար։</value>
+    <value>{0}-ը հայտնեց, որ փորձնական ֆայլը պահպանվել է, բայց հետ կարդալիս նույնը չէր։ Կարող եք այս թղթապանակն ավելացնել միայն կարդալու համար։</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Դադարեցնել</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Դադարեցված է. գտնվածը մնում է։</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Խմբագրել կապը</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Կրկին փորձել</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Ավելացնել՝ միայն կարդալու համար</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Սեղմեք թղթապանակի վրա՝ այն բացելու համար։ «Ավելացնել»-ն օգտագործում է վերևում ցուցադրված թղթապանակը։</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Ավելացնել թղթապանակ կողային վահանակում</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0}-ը {1} վ-ի ընթացքում չպատասխանեց · Կրկնել</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0}-ը {1} վ-ի ընթացքում չպատասխանեց. ցուցադրվում է {2}-ի ցանկը · Կրկնել</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0}-ը կիսատ դադարեց պատասխանել · Կրկնել</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0}-ը կիսատ դադարեց պատասխանել. ցուցադրվում է {1}-ի ցանկը · Կրկնել</value>
   </data>
 </root>

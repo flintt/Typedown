@@ -1549,22 +1549,22 @@
     <value>Emri në shiritin anësor</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Fjalëkalimi i {0} nuk mund të lexohet këtu: redakto lidhjen te Cilësimet &gt; Ruajtje në re dhe fute përsëri.</value>
+    <value>Fjalëkalimi i {0} nuk mund të lexohet në këtë kompjuter. Redakto lidhjen dhe fute sërish.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Lidhje e re</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Ende nuk është ruajtur asnjë lidhje ruajtjeje.</value>
+    <value>Për të shtuar një kartelë të largët, lidhu fillimisht me hapësirën tënde WebDAV ose S3.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Nuk ka kartela këtu. Shto merr këtë kartelë.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} lejon që kjo kartelë të lexohet, por jo të shkruhet. Të shtohet gjithsesi, vetëm për lexim?</value>
+    <value>{0} lejon që kjo kartelë të lexohet, por jo të shkruhet. Mund ta shtosh vetëm për lexim.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} tha se një skedar prove u ruajt, por kur u lexua përsëri nuk ishte i njëjtë. Kliko sërish Shto për ta përdorur këtë kartelë vetëm për lexim.</value>
+    <value>{0} tha se një skedar prove u ruajt, por kur u lexua përsëri nuk ishte i njëjtë. Mund ta shtosh këtë kartelë vetëm për lexim.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Ndalo</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>U ndal; ç'u gjet mbetet.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Redakto lidhjen</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Provo sërish</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Shto vetëm për lexim</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Kliko një kartelë për ta hapur. “Shto” përdor kartelën e shfaqur më sipër.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Shto një kartelë në shiritin anësor</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} nuk u përgjigj brenda {1} s · Riprovo</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} nuk u përgjigj brenda {1} s; po shfaqet lista nga {2} · Riprovo</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} ndaloi së përgjigjuri në mes · Riprovo</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} ndaloi së përgjigjuri në mes; po shfaqet lista nga {1} · Riprovo</value>
   </data>
 </root>

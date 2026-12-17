@@ -517,7 +517,7 @@
     <value>ರಿಮೋಟ್ ಆಗಿ ಉಳಿಸಿ…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>ಮೊದಲು ಪಕ್ಕದ ಪಟ್ಟಿಯ ಫೋಲ್ಡರ್ ಮೆನುವಿನಲ್ಲಿ ರಿಮೋಟ್ ಫೋಲ್ಡರ್ ಸೇರಿಸಿ.</value>
+    <value>ಇನ್ನೂ ಯಾವುದೇ ರಿಮೋಟ್ ಫೋಲ್ಡರ್ ಸೇರಿಸಿಲ್ಲ.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>ರಿಮೋಟ್ ಫೋಲ್ಡರ್</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0} ನಲ್ಲಿನ ಫೈಲ್ ಬದಲಾಗಿದೆ, ಮತ್ತು ಇಲ್ಲಿನ ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಇನ್ನೂ ಅಪ್‌ಲೋಡ್ ಆಗಿಲ್ಲ. ಯಾವ ಆವೃತ್ತಿಯೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ: ನೀವು ಇರಿಸದದ್ದು {1} ನಲ್ಲಿ ಪ್ರತಿಯಾಗಿ ಉಳಿಯುತ್ತದೆ, ಮತ್ತೆ ಲೋಡ್ ಮಾಡಿದ ನಂತರ Ctrl+Z ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಮರಳಿ ತರುತ್ತದೆ.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>ಈ ಫೈಲ್‌ನ ಹೊಸ ಆವೃತ್ತಿ {0} ನಲ್ಲಿ ಇದೆ.</value>
   </data>
 </root>

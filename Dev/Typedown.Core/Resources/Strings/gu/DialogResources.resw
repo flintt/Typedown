@@ -517,7 +517,7 @@
     <value>રિમોટ તરીકે સાચવો…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>પહેલાં બાજુ પટ્ટીના ફોલ્ડર મેનૂમાં રિમોટ ફોલ્ડર ઉમેરો.</value>
+    <value>હજી સુધી કોઈ રિમોટ ફોલ્ડર ઉમેરાયું નથી.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>રિમોટ ફોલ્ડર</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0} પરની ફાઇલ બદલાઈ ગઈ છે, અને અહીંના તમારા ફેરફારો હજી અપલોડ થયા નથી. કોઈ પણ આવૃત્તિ ખોવાશે નહીં: જે તમે નહીં રાખો તે {1}માં નકલ તરીકે સચવાશે, અને ફરી લોડ કર્યા પછી Ctrl+Z તમારા ફેરફારો પાછા લાવશે.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>આ ફાઇલનું નવું સંસ્કરણ {0} પર છે.</value>
   </data>
 </root>

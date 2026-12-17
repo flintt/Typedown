@@ -517,7 +517,7 @@
     <value>Պահել որպես հեռակա…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Նախ ավելացրեք հեռակա թղթապանակ կողային վահանակի թղթապանակների ցանկից։</value>
+    <value>Դեռ ոչ մի հեռակա թղթապանակ չի ավելացվել։</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Հեռակա թղթապանակ</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Ֆայլը փոխվել է {0}-ում, իսկ ձեր այստեղի փոփոխությունները դեռ վերբեռնված չեն։ Ոչ մի տարբերակ չի կորչում. այն, որը չեք պահում, պահվում է որպես պատճեն {1}-ում, իսկ վերաբեռնելուց հետո Ctrl+Z-ը վերադարձնում է ձերը։</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>{0}-ում կա այս ֆայլի ավելի նոր տարբերակ։</value>
   </data>
 </root>

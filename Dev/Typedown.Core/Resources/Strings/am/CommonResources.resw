@@ -1548,22 +1548,22 @@
     <value>በጎን ባሩ ላይ ያለው ስም</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>የ{0} የይለፍ ቃል እዚህ ሊነበብ አይችልም፦ በቅንብሮች &gt; የደመና ማከማቻ ውስጥ ግንኙነቱን አርትዕና እንደገና አስገባው።</value>
+    <value>የ{0} የይለፍ ቃል በዚህ ኮምፒውተር ላይ ሊነበብ አይችልም። ግንኙነቱን አርትዕ አድርገው እንደገና ያስገቡት።</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>አዲስ ግንኙነት</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>እስካሁን የተቀመጠ የማከማቻ ግንኙነት የለም።</value>
+    <value>የርቀት ፎልደር ለማከል መጀመሪያ ከWebDAV ወይም S3 ማከማቻዎ ጋር ይገናኙ።</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>እዚህ ፎልደሮች የሉም። አክል ይህን ፎልደር ይወስዳል።</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} ይህ ፎልደር እንዲነበብ ይፈቅዳል ግን እንዲጻፍበት አይፈቅድም። ቢሆንም ለንባብ ብቻ ይታከል?</value>
+    <value>{0} ይህ ፎልደር እንዲነበብ ይፈቅዳል ግን እንዲጻፍበት አይፈቅድም። ለንባብ ብቻ ማከል ይችላሉ።</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} የሙከራ ፋይል መቀመጡን ገልጿል፣ ግን መልሶ ሲነበብ አንድ አልሆነም። ይህን ፎልደር ለንባብ ብቻ ለመጠቀም እንደገና አክልን ይጫኑ።</value>
+    <value>{0} የሙከራ ፋይል ተቀምጧል አለ፣ ነገር ግን መልሶ ሲነበብ አንድ አልነበረም። ይህን ፎልደር ለንባብ ብቻ ማከል ይችላሉ።</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>አቁም</value>
@@ -1651,5 +1651,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>ቆሟል፤ የተገኘው ይቀራል።</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>ግንኙነቱን አርትዕ</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>እንደገና ሞክር</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>ለንባብ ብቻ አክል</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>ለመክፈት ፎልደር ጠቅ ያድርጉ። «አክል» ከላይ የሚታየውን ፎልደር ይጠቀማል።</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>ፎልደር ወደ ጎን ባሩ አክል</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} በ{1} ሰከንድ ውስጥ አልመለሰም · እንደገና ሞክር</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} በ{1} ሰከንድ ውስጥ አልመለሰም፤ የ{2} ዝርዝር እየታየ ነው · እንደገና ሞክር</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} በመሃል መመለስ አቆመ · እንደገና ሞክር</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} በመሃል መመለስ አቆመ፤ የ{1} ዝርዝር እየታየ ነው · እንደገና ሞክር</value>
   </data>
 </root>

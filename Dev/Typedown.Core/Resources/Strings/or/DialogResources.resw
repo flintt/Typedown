@@ -517,7 +517,7 @@
     <value>ରିମୋଟ୍ ଭାବରେ ସଞ୍ଚୟ କରନ୍ତୁ…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>ପ୍ରଥମେ ସାଇଡ୍ ବାର୍‌ର ଫୋଲ୍ଡର୍ ମେନୁରେ ଏକ ରିମୋଟ୍ ଫୋଲ୍ଡର୍ ଯୋଡ଼ନ୍ତୁ।</value>
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ରିମୋଟ୍ ଫୋଲ୍ଡର୍ ଯୋଡ଼ାଯାଇନାହିଁ।</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>ରିମୋଟ୍ ଫୋଲ୍ଡର୍</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0} ରେ ଥିବା ଫାଇଲଟି ବଦଳିଛି, ଏବଂ ଏଠାରେ ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ଏପର୍ଯ୍ୟନ୍ତ ଅପଲୋଡ୍ ହୋଇନାହିଁ। କୌଣସି ସଂସ୍କରଣ ହଜିବ ନାହିଁ: ଯାହା ଆପଣ ରଖିବେ ନାହିଁ ତାହା {1}ରେ ଏକ ନକଲ ଭାବେ ସଞ୍ଚୟ ହେବ, ଏବଂ ପୁଣି ଲୋଡ୍ କଲା ପରେ Ctrl+Z ଆପଣଙ୍କ ପରିବର୍ତ୍ତନ ଫେରାଇ ଆଣିବ।</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>{0} ରେ ଏହି ଫାଇଲର ଏକ ନୂଆ ସଂସ୍କରଣ ଅଛି।</value>
   </data>
 </root>

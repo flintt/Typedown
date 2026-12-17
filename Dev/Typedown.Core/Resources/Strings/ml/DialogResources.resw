@@ -517,7 +517,7 @@
     <value>റിമോട്ടായി സംരക്ഷിക്കുക…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>ആദ്യം സൈഡ് ബാറിലെ ഫോൾഡർ മെനുവിൽ ഒരു റിമോട്ട് ഫോൾഡർ ചേർക്കുക.</value>
+    <value>ഇതുവരെ റിമോട്ട് ഫോൾഡറൊന്നും ചേർത്തിട്ടില്ല.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>റിമോട്ട് ഫോൾഡർ</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0}-ലെ ഫയൽ മാറിയിട്ടുണ്ട്, ഇവിടെയുള്ള നിങ്ങളുടെ മാറ്റങ്ങൾ ഇതുവരെ അപ്‌ലോഡ് ചെയ്തിട്ടില്ല. ഒരു പതിപ്പും നഷ്ടമാകില്ല: നിങ്ങൾ നിലനിർത്താത്തത് {1}-ൽ പകർപ്പായി സംരക്ഷിക്കും, വീണ്ടും ലോഡ് ചെയ്ത ശേഷം Ctrl+Z നിങ്ങളുടെ മാറ്റങ്ങൾ തിരികെ കൊണ്ടുവരും.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>ഈ ഫയലിന്റെ പുതിയ പതിപ്പ് {0}-ൽ ഉണ്ട്.</value>
   </data>
 </root>

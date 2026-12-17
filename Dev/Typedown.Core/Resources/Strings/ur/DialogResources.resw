@@ -517,7 +517,7 @@
     <value>ریموٹ کے طور پر محفوظ کریں…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>پہلے سائیڈ بار کے فولڈر مینو میں ایک ریموٹ فولڈر شامل کریں۔</value>
+    <value>ابھی تک کوئی ریموٹ فولڈر شامل نہیں کیا گیا۔</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>ریموٹ فولڈر</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0} پر فائل بدل گئی ہے، اور یہاں کی آپ کی تبدیلیاں ابھی اپ لوڈ نہیں ہوئیں۔ کوئی ورژن ضائع نہیں ہوگا: جو آپ نہیں رکھیں گے وہ {1} میں کاپی کے طور پر محفوظ ہوگا، اور دوبارہ لوڈ کرنے کے بعد Ctrl+Z آپ کی تبدیلیاں واپس لے آئے گا۔</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>{0} پر اس فائل کا نیا ورژن موجود ہے۔</value>
   </data>
 </root>

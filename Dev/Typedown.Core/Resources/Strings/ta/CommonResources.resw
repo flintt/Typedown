@@ -1549,22 +1549,22 @@
     <value>பக்கப் பட்டியில் பெயர்</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>{0} இன் கடவுச்சொல்லை இங்கே படிக்க முடியவில்லை: அமைப்புகள் &gt; கிளவுட் சேமிப்பகம் என்பதில் இணைப்பைத் திருத்தி அதை மீண்டும் உள்ளிடவும்.</value>
+    <value>இந்த கணினியில் {0} இன் கடவுச்சொல்லைப் படிக்க முடியவில்லை. இணைப்பைத் திருத்தி மீண்டும் உள்ளிடவும்.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>புதிய இணைப்பு</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>இன்னும் சேமிப்பக இணைப்பு எதுவும் சேமிக்கப்படவில்லை.</value>
+    <value>தொலைநிலைக் கோப்புறையைச் சேர்க்க, முதலில் உங்கள் WebDAV அல்லது S3 சேமிப்பகத்துடன் இணைக்கவும்.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>இங்கே கோப்புறைகள் இல்லை. சேர் இந்தக் கோப்புறையை எடுக்கும்.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} இந்தக் கோப்புறையைப் படிக்க அனுமதிக்கிறது, ஆனால் எழுத அனுமதிக்கவில்லை. இருந்தாலும் படிக்க மட்டும் எனச் சேர்க்கவா?</value>
+    <value>{0} இந்தக் கோப்புறையைப் படிக்க அனுமதிக்கிறது, ஆனால் எழுத அனுமதிக்கவில்லை. இதைப் படிக்க மட்டும் எனச் சேர்க்கலாம்.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>சோதனைக் கோப்பு சேமிக்கப்பட்டதாக {0} கூறியது, ஆனால் திரும்பப் படித்தபோது அது ஒன்றாக இல்லை. இந்தக் கோப்புறையைப் படிக்க மட்டும் எனப் பயன்படுத்த மீண்டும் சேர் என்பதை அழுத்தவும்.</value>
+    <value>சோதனைக் கோப்பு சேமிக்கப்பட்டதாக {0} கூறியது, ஆனால் மீண்டும் படித்தபோது அது ஒன்றாக இல்லை. இந்தக் கோப்புறையைப் படிக்க மட்டும் எனச் சேர்க்கலாம்.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>நிறுத்து</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>நிறுத்தப்பட்டது; கிடைத்தவை அப்படியே இருக்கும்.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>இணைப்பைத் திருத்து</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>மீண்டும் முயல்</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>படிக்க மட்டும் எனச் சேர்</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>கோப்புறையைத் திறக்க அதைக் கிளிக் செய்யவும். “சேர்” மேலே காட்டப்படும் கோப்புறையைப் பயன்படுத்தும்.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>பக்கப் பட்டியில் கோப்புறையைச் சேர்</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} {1} வினாடிகளுக்குள் பதிலளிக்கவில்லை · மீண்டும் முயல்</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} {1} வினாடிகளுக்குள் பதிலளிக்கவில்லை; {2} இன் பட்டியல் காட்டப்படுகிறது · மீண்டும் முயல்</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} பாதியில் பதிலளிப்பதை நிறுத்தியது · மீண்டும் முயல்</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} பாதியில் பதிலளிப்பதை நிறுத்தியது; {1} இன் பட்டியல் காட்டப்படுகிறது · மீண்டும் முயல்</value>
   </data>
 </root>

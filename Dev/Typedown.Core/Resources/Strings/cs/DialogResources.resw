@@ -517,7 +517,7 @@
     <value>Uložit jako vzdálený…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Nejprve přidejte vzdálenou složku v nabídce složek na postranním panelu.</value>
+    <value>Zatím nebyla přidána žádná vzdálená složka.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Vzdálená složka</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Soubor na {0} se změnil a vaše změny zde ještě nejsou nahrané. Žádná verze se neztratí: ta, kterou neponecháte, se uloží jako kopie do {1}, a po opětovném načtení vrátí Ctrl+Z tu vaši.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Na {0} je novější verze tohoto souboru.</value>
   </data>
 </root>

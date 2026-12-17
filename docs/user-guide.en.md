@@ -477,9 +477,12 @@ Browse, open and save the Markdown files on a NAS, Jianguoyun, Nextcloud or S3-c
 
 ### 8.1 Adding a remote folder
 
-1. Save a connection in **Settings → Cloud storage** first (or choose **New connection…** in the next step).
-2. Click the arrow beside the folder name at the top of the side bar and choose **Add remote folder…**.
-3. Choose the connection (and for S3 the bucket), click your way into the folder you want, check the name the side bar will show, and choose **Add**. Adding it checks whether the server can stop two devices from overwriting each other's changes.
+1. Click the arrow beside the folder name at the top of the side bar and choose **Add remote folder…**.
+2. No connection saved yet? The dialog has only **New connection…**: enter the server's address, user name and password, **Test connection**, then **Save**; you come back to the dialog with it chosen.
+3. Choose the connection (and for S3 the bucket) and click a folder to go into it; **Add** uses the folder shown above the list. Check the name the side bar will show and choose **Add**. Adding it checks whether the server can stop two devices from overwriting each other's changes.
+4. The folder opens in the side bar.
+
+When something is in the way, the message has the button that deals with it: **Edit connection…** (a wrong password, a wrong address) or **Try again** (the server did not answer). A folder that can be read but not written can still be added: the button becomes **Add read-only**. In **Settings → Cloud storage**, each connection also has **Add a folder to the side bar…**.
 
 From then on it is in that menu with the recent folders: one click puts the side bar on it; right-click it to **Remove from list** (the files on the server are not touched). **Settings → Cloud storage** also lists the remote folders under each connection.
 
@@ -494,16 +497,17 @@ From then on it is in that menu with the recent folders: one click puts the side
 
 - Click or double-click to open, as with local files. The file is downloaded into a working copy on this PC; pictures the document names by a relative path come with it.
 - A save always goes to this PC first and is uploaded in the background: **Ctrl+S** uploads at once; with auto-save on, the upload follows 3 seconds after you stop typing, and at most every 30 seconds for the same document. You keep editing while it uploads; nothing waits for the network.
-- ☁ on a tab marks a remote document, ↑ an upload waiting or going, ! something that needs you. The status bar says "Saved to X · time", "Saved on this PC, waiting to upload (why)" and so on; click it to try again.
+- A small cloud badge before a tab's name marks a remote document (the side bar's folder button has it too); ↑ marks an upload waiting or going, ! something that needs you. The status bar says "Saved to X · time", "Saved on this PC, waiting to upload (why)" and so on; click it to try again.
 - When the server cannot be reached the text stays on this PC and is uploaded later by itself; quitting waits at most 5 seconds more, and whatever is left goes up at the next start.
-- When someone else (or another device) changed the file on the server, you are asked: **Keep mine** or **Reload**; the version you did not keep goes to the Kept folder, and after Reload, Ctrl+Z brings your changes back. When you changed nothing, a newer version on the server is loaded by itself.
-- **File → Save as Remote…** saves the current document into a remote folder.
+- When someone else (or another device) changed the file on the server, you are asked: **Keep mine** or **Reload**; the version you did not keep goes to the Kept folder, and after Reload, Ctrl+Z brings your changes back. When you changed nothing, a newer version on the server is loaded by itself; with **Auto reload on external change** off in Settings, a notice says there is one and has **Reload**.
+- **File → Save as Remote…** saves the current document into a remote folder (with none yet, it offers **Add remote folder…** first).
 
 ### 8.4 Files and search
 
 - Right-click a remote folder for New file, New folder, Rename and Delete (deleted on the server, not to the Recycle Bin; the copy on this PC is kept in Kept first). A file also has **Download a copy…** and **Copy remote address** (no password in it).
 - Dragging a remote file onto another folder of the same location moves it; dragging files from Explorer onto a remote folder uploads copies, asking about a name that is there (Replace, Keep both or Skip).
 - The side bar's search works in remote folders too: file names are looked for in the folders not opened yet (at most 200 folders, and you can stop it); content is searched only in the files downloaded already, until you choose **Search the whole remote folder's content…**, which downloads the rest to search them and tells you first roughly how much that is when there are many.
+- **Quick Open** (Ctrl+P) on a remote folder offers its files from the folders already opened, without asking the server again.
 
 ---
 

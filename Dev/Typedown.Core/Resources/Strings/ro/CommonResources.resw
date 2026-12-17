@@ -1549,22 +1549,22 @@
     <value>Nume în bara laterală</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Parola pentru {0} nu poate fi citită aici: editează conexiunea în Setări &gt; Stocare în cloud și introdu-o din nou.</value>
+    <value>Parola pentru {0} nu poate fi citită pe acest PC. Editați conexiunea și introduceți-o din nou.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Conexiune nouă</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Nu este salvată încă nicio conexiune de stocare.</value>
+    <value>Pentru a adăuga un folder la distanță, conectați-vă mai întâi la spațiul de stocare WebDAV sau S3.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Nu există foldere aici. Adaugă folosește acest folder.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} permite citirea acestui folder, dar nu și scrierea. Îl adaugi oricum, doar pentru citire?</value>
+    <value>{0} permite citirea acestui folder, dar nu și scrierea. Îl puteți adăuga doar pentru citire.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} a răspuns că un fișier de test a fost salvat, dar la recitire nu era identic. Apasă din nou Adaugă pentru a folosi acest folder doar pentru citire.</value>
+    <value>{0} a raportat că un fișier de test a fost salvat, dar la recitire nu era identic. Puteți adăuga acest folder doar pentru citire.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Oprește</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Oprit; ce s-a găsit rămâne.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Editează conexiunea</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Încearcă din nou</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Adaugă doar pentru citire</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Faceți clic pe un folder pentru a-l deschide. „Adaugă” folosește folderul afișat mai sus.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Adaugă un folder în bara laterală</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} nu a răspuns în {1} s · Reîncearcă</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} nu a răspuns în {1} s; se afișează lista din {2} · Reîncearcă</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} a încetat să răspundă la jumătatea drumului · Reîncearcă</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} a încetat să răspundă la jumătatea drumului; se afișează lista din {1} · Reîncearcă</value>
   </data>
 </root>

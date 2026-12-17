@@ -517,7 +517,7 @@
     <value>రిమోట్‌గా సేవ్ చేయి…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>ముందుగా సైడ్ బార్ ఫోల్డర్ మెనూలో రిమోట్ ఫోల్డర్‌ను జోడించండి.</value>
+    <value>ఇంకా ఏ రిమోట్ ఫోల్డర్ జోడించబడలేదు.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>రిమోట్ ఫోల్డర్</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0}లోని ఫైల్ మారింది, ఇక్కడ మీరు చేసిన మార్పులు ఇంకా అప్‌లోడ్ కాలేదు. ఏ వెర్షనూ పోదు: మీరు ఉంచనిది {1}లో కాపీగా సేవ్ అవుతుంది, మళ్లీ లోడ్ చేశాక Ctrl+Z మీ మార్పులను తిరిగి తెస్తుంది.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>ఈ ఫైల్ యొక్క కొత్త వెర్షన్ {0}లో ఉంది.</value>
   </data>
 </root>

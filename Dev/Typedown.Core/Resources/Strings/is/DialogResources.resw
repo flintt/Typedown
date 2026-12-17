@@ -517,7 +517,7 @@
     <value>Vista sem fjarskrá…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Bættu fyrst við fjarmöppu í möppuvalmynd hliðarstikunnar.</value>
+    <value>Engri fjarmöppu hefur verið bætt við enn.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Fjarmappa</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Skránni hefur verið breytt á {0} og breytingarnar þínar hér hafa ekki enn verið sendar upp. Engin útgáfa tapast: sú sem þú heldur ekki er vistuð sem afrit í {1}, og eftir endurhleðslu sækir Ctrl+Z þína aftur.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Nýrri útgáfa af þessari skrá er á {0}.</value>
   </data>
 </root>

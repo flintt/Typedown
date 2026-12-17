@@ -517,7 +517,7 @@
     <value>ਰਿਮੋਟ ਵਜੋਂ ਸੰਭਾਲੋ…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>ਪਹਿਲਾਂ ਸਾਈਡ ਬਾਰ ਦੇ ਫੋਲਡਰ ਮੀਨੂ ਵਿੱਚ ਇੱਕ ਰਿਮੋਟ ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰੋ।</value>
+    <value>ਹਾਲੇ ਤੱਕ ਕੋਈ ਰਿਮੋਟ ਫੋਲਡਰ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>ਰਿਮੋਟ ਫੋਲਡਰ</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0} 'ਤੇ ਫ਼ਾਈਲ ਬਦਲ ਗਈ ਹੈ, ਅਤੇ ਇੱਥੇ ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਅਜੇ ਅੱਪਲੋਡ ਨਹੀਂ ਹੋਈਆਂ। ਕੋਈ ਵੀ ਸੰਸਕਰਣ ਨਹੀਂ ਗੁਆਚੇਗਾ: ਜੋ ਤੁਸੀਂ ਨਹੀਂ ਰੱਖੋਗੇ ਉਹ {1} ਵਿੱਚ ਕਾਪੀ ਵਜੋਂ ਸੰਭਾਲਿਆ ਜਾਵੇਗਾ, ਅਤੇ ਮੁੜ ਲੋਡ ਕਰਨ ਤੋਂ ਬਾਅਦ Ctrl+Z ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਵਾਪਸ ਲਿਆਵੇਗਾ।</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>{0} 'ਤੇ ਇਸ ਫ਼ਾਈਲ ਦਾ ਨਵਾਂ ਸੰਸਕਰਣ ਹੈ।</value>
   </data>
 </root>

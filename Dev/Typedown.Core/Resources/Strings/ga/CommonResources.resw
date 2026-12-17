@@ -1549,22 +1549,22 @@
     <value>Ainm sa bharra taoibh</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Ní féidir pasfhocal {0} a léamh anseo: cuir an nasc in eagar i Socruithe &gt; Stóras scamaill agus cuir isteach arís é.</value>
+    <value>Ní féidir pasfhocal {0} a léamh ar an ríomhaire seo. Cuir an nasc in eagar agus cuir isteach arís é.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Nasc nua</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Níl aon nasc stórais sábháilte fós.</value>
+    <value>Chun fillteán cianda a chur leis, ceangail le do stóras WebDAV nó S3 ar dtús.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Níl aon fhillteán anseo. Tógann Cuir leis an fillteán seo.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>Ligeann {0} an fillteán seo a léamh ach ní a scríobh. Cuir leis mar sin féin, inléite amháin?</value>
+    <value>Ligeann {0} an fillteán seo a léamh ach ní a scríobh. Is féidir leat é a chur leis mar inléite amháin.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>Dúirt {0} gur sábháladh comhad tástála, ach ní léann sé ar ais mar an gcéanna. Brúigh Cuir leis arís chun an fillteán seo a úsáid mar inléite amháin.</value>
+    <value>Dúirt {0} gur sábháladh comhad tástála, ach níorbh ionann é nuair a léadh ar ais é. Is féidir leat an fillteán seo a chur leis mar inléite amháin.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Stop</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Stoptha; fanann an méid a aimsíodh.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Cuir an nasc in eagar</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Triail arís</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Cuir leis, inléite amháin</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Cliceáil ar fhillteán chun é a oscailt. Úsáideann “Cuir leis” an fillteán a thaispeántar thuas.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Cuir fillteán leis an mbarra taoibh</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>Níor fhreagair {0} laistigh de {1} s · Triail arís</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>Níor fhreagair {0} laistigh de {1} s; an liosta ó {2} á thaispeáint · Triail arís</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>Stop {0} ag freagairt i lár an bhealaigh · Triail arís</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>Stop {0} ag freagairt i lár an bhealaigh; an liosta ó {1} á thaispeáint · Triail arís</value>
   </data>
 </root>

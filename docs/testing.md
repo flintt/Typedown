@@ -308,6 +308,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | RT23 | remote search stopped: Stop ends the walk and nothing is asked after it; a busy server (503) stops it and it is said; the window answers |
 | RT24 | the pointer resting on a remote folder or file shows no F5 tooltip (the user's list, 71); F5 still lists the root again |
 | RT25 | how remote folders and documents are marked: the accent badge on the root button and a remote tab (its title without ☁) beside a local one, the root menu, in the light and the dark theme, pictured (the user's list, 73) |
+| RT26 | adding network storage as a new user (the user's list, 72): no connection - only New connection…; the editor tested and saved comes back with it chosen; a folder clicked into, Add, the side bar on it; a refused password offers Edit connection…; a server that cannot be written to turns Add into Add read-only; every step pictured |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |
@@ -625,7 +626,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | `test.remote.doc` | `windowId` | A window's remote document as it is (RT05+): the file the editor has, the path the side bar and the recent files know it by, the status bar's remote words and state, the active tab's title, tip and mark, its upload's state; and the uploads waiting in the whole app. | TestHostHooks.cs |
 | `test.remote.open` | `windowId`, `path` | A remote path opened as the side bar opens one ({windowId, path}): its working copy, downloaded or not. | TestHostHooks.cs |
 | `test.remote.showMore` | `windowId`, `folder?` | A remote folder's "Show 1,000 more" acted on ({folder}: its path under the location; "" the root). | TestHostHooks.cs |
-| `test.remote.reset` | - | Every remote folder taken off the list, the servers' back-offs and budgets forgotten (a case's clean-up). | TestHostHooks.cs |
+| `test.remote.reset` | `connections?` | Every remote folder taken off the list, the servers' back-offs and budgets forgotten (a case's clean-up); {connections: true}: every saved storage connection removed too (a new user's start, RT26). | TestHostHooks.cs |
 | `test.remote.tree` | `windowId` | The remote tree as it is (RT cases): every row shown under the root, depth first - its name, app path, kind, whether it is open, a notice (and its icon) or a warning; the location's session: the requests it sent, the problem stopping them, whether its server was unreachable; and the add dialog's last word and folder. | TestHostHooks.cs |
 | `test.folder.menu` | `windowId` | The folder pane's root menu (its name's dropdown) as it would open now: each entry's automation id, text and path. | TestHostHooks.cs |
 | `test.favorites.state` | `windowId` | The favourites: what favorites.json holds (path, folder) and what the window's folder pane shows in its group (path, whether dimmed as missing; null when the pane is not shown). | TestHostHooks.cs |

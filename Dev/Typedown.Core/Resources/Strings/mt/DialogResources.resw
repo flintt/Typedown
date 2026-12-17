@@ -517,7 +517,7 @@
     <value>Issejvja bħala Remot…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>L-ewwel żid fowlder remot mill-menu tal-fowlders fil-bar tal-ġenb.</value>
+    <value>Għadu ma ġie miżjud l-ebda fowlder remot.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Fowlder remot</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Il-fajl inbidel fuq {0}, u l-bidliet tiegħek hawn għadhom ma ntbagħtux lis-server. L-ebda verżjoni ma tintilef: dik li ma żżommx tiġi salvata bħala kopja f'{1}, u wara li terġa' ttella', Ctrl+Z iġib lura tiegħek.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Hemm verżjoni aktar ġdida ta' dan il-fajl fuq {0}.</value>
   </data>
 </root>

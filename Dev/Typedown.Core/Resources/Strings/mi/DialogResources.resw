@@ -517,7 +517,7 @@
     <value>Tiaki hei Mamao…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Tāpirihia tētahi kōpaki mamao i te tahua kōpaki o te pae taha i te tuatahi.</value>
+    <value>Kāore anō kia tāpirihia he kōpaki mamao.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Kōpaki mamao</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Kua hurihia te kōnae i {0}, ā, kāore anō ō panonitanga i konei kia tukuake. Kāore he putanga e ngaro: ko te mea kāore koe e pupuri ka tiakina hei kape ki {1}, ā, i muri i te Uta anō, ka whakahokia mai e Ctrl+Z ōu.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>He putanga hou ake o tēnei kōnae kei {0}.</value>
   </data>
 </root>

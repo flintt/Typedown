@@ -517,7 +517,7 @@
     <value>Opslaan als extern…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Voeg eerst een externe map toe via het mapmenu van de zijbalk.</value>
+    <value>Er is nog geen externe map toegevoegd.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Externe map</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Het bestand is op {0} gewijzigd en je wijzigingen hier zijn nog niet geüpload. Geen van beide gaat verloren: de versie die je niet houdt, wordt als kopie opgeslagen in {1}, en na Opnieuw laden haalt Ctrl+Z de jouwe terug.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Er staat een nieuwere versie van dit bestand op {0}.</value>
   </data>
 </root>

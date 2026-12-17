@@ -1549,22 +1549,22 @@
     <value>Név az oldalsávon</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>A(z) {0} jelszava itt nem olvasható: szerkessze a kapcsolatot a Beállítások &gt; Felhőtárhely alatt, és adja meg újra.</value>
+    <value>A(z) {0} jelszava nem olvasható ezen a gépen. Szerkessze a kapcsolatot, és adja meg újra.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Új kapcsolat</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Még nincs mentett tárhelykapcsolat.</value>
+    <value>Távoli mappa hozzáadásához először csatlakozzon a WebDAV- vagy S3-tárhelyéhez.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Itt nincsenek mappák. A Hozzáadás ezt a mappát veszi fel.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>A(z) {0} engedi olvasni ezt a mappát, de írni nem. Hozzáadja mégis, csak olvashatóként?</value>
+    <value>A(z) {0} engedi olvasni ezt a mappát, de írni nem. Hozzáadhatja csak olvashatóként.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>A(z) {0} szerint egy tesztfájl el lett mentve, de visszaolvasva nem egyezik. Kattintson újra a Hozzáadás gombra, hogy a mappát csak olvashatóként használja.</value>
+    <value>A(z) {0} szerint egy tesztfájl mentése sikerült, de visszaolvasva nem egyezett. Ezt a mappát csak olvashatóként adhatja hozzá.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Leállítás</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Leállítva; a találatok megmaradnak.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Kapcsolat szerkesztése</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Újrapróbálás</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Hozzáadás csak olvashatóként</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Mappa megnyitásához kattintson rá. A „Hozzáadás” a fent látható mappát használja.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Mappa hozzáadása az oldalsávhoz</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>A(z) {0} nem válaszolt {1} mp-en belül · Újra</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>A(z) {0} nem válaszolt {1} mp-en belül; a mentett lista látható ({2}) · Újra</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>A(z) {0} félúton abbahagyta a válaszolást · Újra</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>A(z) {0} félúton abbahagyta a válaszolást; a mentett lista látható ({1}) · Újra</value>
   </data>
 </root>

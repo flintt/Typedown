@@ -517,7 +517,7 @@
     <value>Salvare la distanță…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Adaugă mai întâi un folder la distanță din meniul de foldere al barei laterale.</value>
+    <value>Încă nu a fost adăugat niciun folder la distanță.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Folder la distanță</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Fișierul de pe {0} a fost modificat, iar modificările dvs. de aici nu sunt încă încărcate. Nicio versiune nu se pierde: cea pe care nu o păstrați este salvată ca o copie în {1}, iar după reîncărcare, Ctrl+Z o aduce înapoi pe a dvs.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Pe {0} există o versiune mai nouă a acestui fișier.</value>
   </data>
 </root>

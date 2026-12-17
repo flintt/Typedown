@@ -517,7 +517,7 @@
     <value>Gem som fjern…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Tilføj først en fjernmappe i sidebjælkens mappemenu.</value>
+    <value>Der er endnu ikke tilføjet nogen fjernmappe.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Fjernmappe</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Filen er ændret på {0}, og dine ændringer her er endnu ikke uploadet. Ingen version går tabt: den, du ikke beholder, gemmes som en kopi i {1}, og efter genindlæsning bringer Ctrl+Z din tilbage.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Der er en nyere version af denne fil på {0}.</value>
   </data>
 </root>

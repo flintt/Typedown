@@ -68,6 +68,18 @@ namespace Typedown.Core.Pages.SettingPages
             Fill();
         }
 
+        private static string AddFolderText => (Locale.GetString("RemoteTree.AddFolderFrom") ?? "Add a folder to the side bar") + "…";
+
+        /// <summary>A folder of the connection added to the side bar (the add dialog with it chosen), then shown there.</summary>
+        private async Task AddFolderAsync(string connectionId)
+        {
+            var added = await RemoteFolderDialog.AddAsync(XamlRoot, connectionId);
+            if (added == null || ViewModel is not { } app) { Fill(); return; }
+            justSaved = null;
+            app.NavigateCommand.Execute("Main");
+            app.FileViewModel.OpenRemoteFolder(RemotePaths.Make(added, ""));
+        }
+
         private static Border Card(UIElement child)
         {
             var card = new Border { Padding = new Thickness(16, 12, 16, 12), CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(1), Child = child };
@@ -101,6 +113,12 @@ namespace Typedown.Core.Pages.SettingPages
                     Message = string.Format(P(js.Added ? "cloudAdded" : "cloudSavedOne"), savedEntry.Shown),
                 };
                 AutomationProperties.SetAutomationId(info, "CloudStorageSaved");
+                // Saved: the next step offered at once - a folder of it in the side bar (the user's list, 72).
+                var next = new Button { Content = AddFolderText };
+                AutomationProperties.SetAutomationId(next, "CloudStorageSavedAddFolder");
+                var savedId = savedEntry.Id;
+                next.Click += async (_, _) => await AddFolderAsync(savedId);
+                info.ActionButton = next;
                 info.Closed += (_, _) => justSaved = null;
                 Root.Children.Add(info);
             }
@@ -156,6 +174,10 @@ namespace Typedown.Core.Pages.SettingPages
                     line.Children.Add(drop);
                     text.Children.Add(line);
                 }
+                var addFolder = new HyperlinkButton { Content = AddFolderText, Padding = new Thickness(0), Margin = new Thickness(0, 4, 0, 0), FontSize = 12 };
+                AutomationProperties.SetAutomationId(addFolder, "CloudStorageAddFolder-" + entry.Id);
+                addFolder.Click += async (_, _) => await AddFolderAsync(entry.Id);
+                text.Children.Add(addFolder);
                 Grid.SetColumn(text, 1);
                 grid.Children.Add(text);
                 var edit = new Button { Content = P("cloudEdit"), VerticalAlignment = VerticalAlignment.Center };

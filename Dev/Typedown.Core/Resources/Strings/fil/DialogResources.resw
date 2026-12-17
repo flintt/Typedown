@@ -517,7 +517,7 @@
     <value>I-save bilang Remote…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Magdagdag muna ng remote folder sa folder menu ng side bar.</value>
+    <value>Wala pang naidagdag na remote folder.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Remote folder</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Nabago ang file sa {0}, at hindi pa naa-upload ang mga pagbabago mo rito. Walang mawawala: ang bersyong hindi mo papanatilihin ay ise-save bilang kopya sa {1}, at pagkatapos mag-Reload, ibabalik ng Ctrl+Z ang sa iyo.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>May mas bagong bersyon ng file na ito sa {0}.</value>
   </data>
 </root>

@@ -477,9 +477,12 @@ Parcourez, ouvrez et enregistrez les fichiers Markdown d’un NAS, de Jianguoyun
 
 ### 8.1 Ajouter un dossier distant
 
-1. Enregistrez d’abord une connexion dans **Paramètres → Stockage cloud** (ou choisissez **Nouvelle connexion…** à l’étape suivante).
-2. Cliquez sur la flèche à côté du nom du dossier en haut de la barre latérale et choisissez **Ajouter un dossier distant…**.
-3. Choisissez la connexion (et, pour S3, le bucket), cliquez jusqu’au dossier voulu, vérifiez le nom que la barre latérale affichera, puis choisissez **Ajouter**. L’ajout vérifie si le serveur peut empêcher deux appareils d’écraser mutuellement leurs modifications.
+1. Cliquez sur la flèche à côté du nom du dossier en haut de la barre latérale et choisissez **Ajouter un dossier distant…**.
+2. Aucune connexion enregistrée ? La boîte de dialogue ne propose que **Nouvelle connexion…** : saisissez l’adresse du serveur, le nom d’utilisateur et le mot de passe, choisissez **Tester la connexion**, puis **Enregistrer** ; vous revenez à la boîte de dialogue avec cette connexion choisie.
+3. Choisissez la connexion (et, pour S3, le bucket) et cliquez sur un dossier pour y entrer ; **Ajouter** utilise le dossier affiché au-dessus de la liste. Vérifiez le nom que la barre latérale affichera, puis choisissez **Ajouter**. L’ajout vérifie si le serveur peut empêcher deux appareils d’écraser mutuellement leurs modifications.
+4. Le dossier s’ouvre dans la barre latérale.
+
+Quand quelque chose bloque, le message propose le bouton qui permet d’y remédier : **Modifier la connexion…** (un mot de passe erroné, une adresse erronée) ou **Réessayer** (le serveur n’a pas répondu). Un dossier lisible mais pas modifiable peut tout de même être ajouté : le bouton devient **Ajouter en lecture seule**. Dans **Paramètres → Stockage cloud**, chaque connexion propose aussi **Ajouter un dossier à la barre latérale…**.
 
 Le dossier figure ensuite dans ce menu avec les dossiers récents : un clic y place la barre latérale ; un clic droit permet de le **Retirer de la liste** (les fichiers sur le serveur ne sont pas touchés). **Paramètres → Stockage cloud** liste aussi les dossiers distants sous chaque connexion.
 
@@ -494,16 +497,17 @@ Le dossier figure ensuite dans ce menu avec les dossiers récents : un clic y pl
 
 - Cliquez ou double-cliquez pour ouvrir, comme pour les fichiers locaux. Le fichier est téléchargé dans une copie de travail sur ce PC ; les images que le document désigne par un chemin relatif sont téléchargées avec lui.
 - Un enregistrement va toujours d’abord sur ce PC, puis est envoyé en arrière-plan : **Ctrl+S** l’envoie aussitôt ; avec l’enregistrement automatique, l’envoi a lieu 3 secondes après que vous avez cessé de taper, et au plus toutes les 30 secondes pour un même document. Vous continuez à modifier pendant l’envoi ; rien n’attend le réseau.
-- ☁ sur un onglet signale un document distant, ↑ un envoi en attente ou en cours, ! quelque chose qui demande votre intervention. La barre d’état indique « Enregistré sur X · heure », « Enregistré sur ce PC, en attente d’envoi (raison) », etc. ; cliquez dessus pour réessayer.
+- Un petit badge en forme de nuage devant le nom d’un onglet signale un document distant (le bouton de dossier de la barre latérale l’affiche aussi) ; ↑ signale un envoi en attente ou en cours, ! quelque chose qui demande votre intervention. La barre d’état indique « Enregistré sur X · heure », « Enregistré sur ce PC, en attente d’envoi (raison) », etc. ; cliquez dessus pour réessayer.
 - Quand le serveur est injoignable, le texte reste sur ce PC et est envoyé plus tard de lui-même ; quitter l’application attend au plus 5 secondes de plus, et ce qui reste est envoyé au démarrage suivant.
-- Quand quelqu’un d’autre (ou un autre appareil) a modifié le fichier sur le serveur, la question vous est posée : **Garder la mienne** ou **Recharger** ; la version non conservée va dans le dossier Kept, et après Recharger, Ctrl+Z fait revenir vos modifications. Si vous n’avez rien modifié, une version plus récente sur le serveur est chargée d’elle-même.
-- **Fichier → Enregistrer à distance sous…** enregistre le document actuel dans un dossier distant.
+- Quand quelqu’un d’autre (ou un autre appareil) a modifié le fichier sur le serveur, la question vous est posée : **Garder la mienne** ou **Recharger** ; la version non conservée va dans le dossier Kept, et après Recharger, Ctrl+Z fait revenir vos modifications. Si vous n’avez rien modifié, une version plus récente sur le serveur est chargée d’elle-même ; si **Recharger automatiquement en cas de modification externe** est désactivé dans les Paramètres, une notification l’indique et propose **Recharger**.
+- **Fichier → Enregistrer à distance sous…** enregistre le document actuel dans un dossier distant (s’il n’y en a encore aucun, il propose d’abord **Ajouter un dossier distant…**).
 
 ### 8.4 Fichiers et recherche
 
 - Un clic droit sur un dossier distant propose Nouveau fichier, Nouveau dossier, Renommer et Supprimer (supprimé sur le serveur, pas dans la Corbeille ; la copie sur ce PC est d’abord conservée dans Kept). Un fichier propose aussi **Télécharger une copie…** et **Copier l'adresse distante** (sans mot de passe).
 - Faire glisser un fichier distant sur un autre dossier du même emplacement le déplace ; faire glisser des fichiers depuis l’Explorateur sur un dossier distant en envoie des copies, en demandant quoi faire d’un nom déjà présent (Remplacer, Conserver les deux ou Ignorer).
 - La recherche de la barre latérale fonctionne aussi dans les dossiers distants : les noms de fichiers sont cherchés dans les dossiers pas encore ouverts (200 dossiers au plus, et vous pouvez l’arrêter) ; le contenu n’est cherché que dans les fichiers déjà téléchargés, jusqu’à ce que vous choisissiez **Rechercher dans le contenu de tout le dossier distant…**, qui télécharge le reste pour y chercher et, s’il y en a beaucoup, vous indique d’abord à peu près combien.
+- **Ouverture rapide** (Ctrl+P) dans un dossier distant propose ses fichiers des dossiers déjà ouverts, sans interroger à nouveau le serveur.
 
 ---
 

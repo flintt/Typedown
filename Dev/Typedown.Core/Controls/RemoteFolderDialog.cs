@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Typedown.Core.Pages.SettingPages;
 using Typedown.Core.Services;
 using Typedown.Core.Utilities;
@@ -37,22 +38,24 @@ namespace Typedown.Core.Controls
         /// <returns>The id of the location added, or null.</returns>
         public static async Task<string> AddAsync(XamlRoot root, string connectionId = null)
         {
-            // "New connection…" leaves this dialog for the connection's editor (one dialog at a time) and comes back to
-            // it with the new connection chosen.
+            // "New connection…" and "Edit connection…" leave this dialog for the connection's editor (one dialog at a
+            // time) and come back to it with that connection chosen.
             while (true)
             {
-                var (added, wantsNew) = await ShowOnceAsync(root, connectionId);
-                if (!wantsNew) return added;
-                var made = await CloudStorageEditor.EditAsync(root, null);
+                var (added, edit) = await ShowOnceAsync(root, connectionId);
+                if (edit == null) return added;
+                var made = await CloudStorageEditor.EditAsync(root, edit.Length == 0 ? null : edit);
                 if (made != null) connectionId = made;
+                else if (edit.Length > 0) connectionId = edit;
             }
         }
 
-        private static async Task<(string Added, bool WantsNew)> ShowOnceAsync(XamlRoot root, string chosenId)
+        /// <returns>The location added; the connection to edit ("" a new one) when the reader asked for its editor, else null.</returns>
+        private static async Task<(string Added, string Edit)> ShowOnceAsync(XamlRoot root, string chosenId)
         {
             var connections = StorageConnectionStore.All().OrderBy(e => e.Shown, StringComparer.CurrentCultureIgnoreCase).ToList();
             var panel = new StackPanel { Spacing = 8, MinWidth = 380 };
-            var wantsNew = false;
+            string edit = null;
             AppContentDialog dialog = null;
 
             var connectionBox = new ComboBox { Header = S("RemoteTree.Dialog.Connection", "Connection"), HorizontalAlignment = HorizontalAlignment.Stretch };
@@ -64,13 +67,18 @@ namespace Typedown.Core.Controls
                 AutomationProperties.SetName(item, c.Shown);
                 connectionBox.Items.Add(item);
             }
-            var newConnection = new HyperlinkButton { Content = S("RemoteTree.Dialog.NewConnection", "New connection") + "…", Padding = new Thickness(0) };
+            // With no connection yet it is the one thing to do: a button of its own (the user's list, 72).
+            ButtonBase newConnection = connections.Count == 0
+                ? new Button { Content = S("RemoteTree.Dialog.NewConnection", "New connection") + "…" }
+                : new HyperlinkButton { Content = S("RemoteTree.Dialog.NewConnection", "New connection") + "…", Padding = new Thickness(0) };
+            if (connections.Count == 0 && Application.Current.Resources.TryGetValue("AccentButtonStyle", out var accentStyle) && accentStyle is Style accent) newConnection.Style = accent;
             AutomationProperties.SetAutomationId(newConnection, "RemoteFolderNewConnection");
-            newConnection.Click += (_, _) => { wantsNew = true; dialog?.Hide(); };
+            newConnection.Click += (_, _) => { edit = ""; dialog?.Hide(); };
             var bucketBox = new ComboBox { Header = S("RemoteTree.Dialog.Bucket", "Bucket"), IsEditable = true, HorizontalAlignment = HorizontalAlignment.Stretch, Visibility = Visibility.Collapsed };
             AutomationProperties.SetAutomationId(bucketBox, "RemoteFolderBucket");
             var whereText = new TextBlock { TextWrapping = TextWrapping.Wrap, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
             AutomationProperties.SetAutomationId(whereText, "RemoteFolderPath");
+            var hint = new TextBlock { Text = S("RemoteTree.Dialog.PickHint", "Click a folder to open it. Add uses the folder shown above."), TextWrapping = TextWrapping.Wrap, Opacity = 0.8, FontSize = 12 };
             var folderList = new ListView { Height = 200, SelectionMode = ListViewSelectionMode.None, BorderThickness = new Thickness(1) };
             if (Application.Current.Resources.TryGetValue("CardStrokeColorDefaultBrush", out var stroke) && stroke is Microsoft.UI.Xaml.Media.Brush sb) folderList.BorderBrush = sb;
             AutomationProperties.SetAutomationId(folderList, "RemoteFolderList");
@@ -82,24 +90,43 @@ namespace Typedown.Core.Controls
             AutomationProperties.SetAutomationId(status, "RemoteFolderStatus");
             var stop = new Button { Content = S("RemoteTree.Dialog.Stop", "Stop"), Visibility = Visibility.Collapsed };
             AutomationProperties.SetAutomationId(stop, "RemoteFolderStop");
+            // What to do about what the status says (edit the connection, try again): every message that needs a step has it.
+            var action = new Button { Visibility = Visibility.Collapsed, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(8, 0, 0, 0) };
+            AutomationProperties.SetAutomationId(action, "RemoteFolderAction");
+            Action onAction = null;
+            action.Click += (_, _) => onAction?.Invoke();
             var statusRow = new Grid();
             statusRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             statusRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             statusRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             Grid.SetColumn(status, 1);
-            Grid.SetColumn(stop, 2);
+            var statusButtons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
+            statusButtons.Children.Add(stop);
+            statusButtons.Children.Add(action);
+            Grid.SetColumn(statusButtons, 2);
             statusRow.Children.Add(ring);
             statusRow.Children.Add(status);
-            statusRow.Children.Add(stop);
+            statusRow.Children.Add(statusButtons);
 
-            if (connections.Count == 0) panel.Children.Add(new TextBlock { Text = S("RemoteTree.Dialog.NoConnections", "No storage connection is saved yet."), TextWrapping = TextWrapping.Wrap, Opacity = 0.8 });
-            panel.Children.Add(connectionBox);
-            panel.Children.Add(newConnection);
-            panel.Children.Add(bucketBox);
-            panel.Children.Add(whereText);
-            panel.Children.Add(folderList);
-            panel.Children.Add(nameBox);
-            panel.Children.Add(statusRow);
+            if (connections.Count == 0)
+            {
+                // Nothing to pick yet: what to do first and the button that does it, nothing else.
+                var none = new TextBlock { Text = S("RemoteTree.Dialog.NoConnections", "To add a remote folder, first connect to your WebDAV or S3 storage."), TextWrapping = TextWrapping.Wrap };
+                AutomationProperties.SetAutomationId(none, "RemoteFolderNoConnections");
+                panel.Children.Add(none);
+                panel.Children.Add(newConnection);
+            }
+            else
+            {
+                panel.Children.Add(connectionBox);
+                panel.Children.Add(newConnection);
+                panel.Children.Add(bucketBox);
+                panel.Children.Add(whereText);
+                panel.Children.Add(hint);
+                panel.Children.Add(folderList);
+                panel.Children.Add(nameBox);
+                panel.Children.Add(statusRow);
+            }
 
             StorageConnectionStore.Entry chosen = null;
             var bucket = "";
@@ -110,14 +137,40 @@ namespace Typedown.Core.Controls
             CancellationTokenSource probing = null;
             string added = null;
 
+            void Offer(string text, Action run)
+            {
+                onAction = run;
+                action.Content = text;
+                action.Visibility = run == null ? Visibility.Collapsed : Visibility.Visible;
+            }
+            void EditConnection() { if (chosen == null) return; edit = chosen.Id; dialog?.Hide(); }
+            var editText = S("RemoteTree.Dialog.EditConnection", "Edit connection") + "…";
+            // A failure's step: the connection's editor for what only it can fix, else try again.
+            void OfferFor(Exception ex, Action again)
+            {
+                var fix = ex is RemoteCredentialsMissingException || ex is StorageException
+                {
+                    Kind: StorageError.Unauthorized or StorageError.BadAddress or StorageError.Tls or StorageError.InsecureAddress or StorageError.WrongRegion
+                } || ex is StorageException { Kind: StorageError.NotFound, Detail: "base" };
+                if (fix) Offer(editText, EditConnection);
+                else Offer(S("RemoteTree.Dialog.TryAgain", "Try again"), again);
+            }
             void Say(string text, bool ok, string kind)
             {
+                Offer(null, null);
                 LastResult = kind;
                 status.Text = text ?? "";
                 if (ok) status.ClearValue(TextBlock.ForegroundProperty);
                 else if (Application.Current.Resources.TryGetValue("SystemFillColorCriticalBrush", out var brush) && brush is Microsoft.UI.Xaml.Media.Brush b) status.Foreground = b;
             }
             void Busy(bool on) { ring.IsActive = on; ring.Visibility = on ? Visibility.Visible : Visibility.Collapsed; }
+            var acceptReadOnly = false;
+            // Read-only offered for the folder shown: another folder chosen is tried afresh.
+            void NotReadOnly()
+            {
+                acceptReadOnly = false;
+                if (dialog != null) dialog.PrimaryButtonText = S("RemoteTree.Dialog.Add", "Add");
+            }
             StorageLocation Location() => chosen == null ? null : new StorageLocation(chosen.Id, bucket, folder);
             bool Ready() => chosen != null && (chosen.Connection.Kind == StorageKind.WebDav || bucket.Length > 0);
             void UpdateName()
@@ -157,6 +210,7 @@ namespace Typedown.Core.Controls
             async Task ListAsync()
             {
                 listing?.Cancel();
+                NotReadOnly();
                 folderList.Items.Clear();
                 ShownFolders = Array.Empty<string>();
                 ShowWhere();
@@ -182,6 +236,7 @@ namespace Typedown.Core.Controls
                     Log.Debug($"remote folder dialog: listing {folder}: {ex.GetType().Name}: {ex.Message}");
                     if (folder.Length > 0) folderList.Items.Add(Row(".."));
                     Say(Explain(ex), false, ex is StorageException se ? se.Kind.ToString() : ex is RemoteCredentialsMissingException ? "CredentialsMissing" : ex is OperationCanceledException ? "Unreachable" : "error");
+                    OfferFor(ex, () => _ = ListAsync());
                 }
                 catch (Exception) { }
                 finally { if (cts == listing) { Busy(false); listing = null; } cts.Dispose(); }
@@ -259,8 +314,16 @@ namespace Typedown.Core.Controls
                 S("Cancel", "Cancel"), S("RemoteTree.Dialog.Add", "Add"));
             dialog.DefaultButton = ContentDialogButton.Primary;
             dialog.IsPrimaryButtonEnabled = false;
+            // No connection yet: no Add to look for, only New connection….
+            if (connections.Count == 0) dialog.PrimaryButtonText = "";
             dialog.Loaded += (_, _) => { if (dialog.PrimaryButton is { } add) AutomationProperties.SetAutomationId(add, "RemoteFolderAdd"); };
-            var acceptReadOnly = false;
+            // Readable but not writable as it is: Add becomes "Add read-only", the connection's editor offered beside it.
+            void OfferReadOnly()
+            {
+                acceptReadOnly = true;
+                dialog.PrimaryButtonText = S("RemoteTree.Dialog.AddReadOnly", "Add read-only");
+                Offer(editText, EditConnection);
+            }
             dialog.PrimaryButtonClick += async (_, e) =>
             {
                 e.Cancel = true;
@@ -293,15 +356,15 @@ namespace Typedown.Core.Controls
                     {
                         // Readable, not writable: kept as read-only if the reader wants it.
                         Log.Debug($"remote folder dialog: no write permission ({se.Message})");
-                        Say(string.Format(S("RemoteTree.Dialog.NoWrite", "{0} lets this folder be read but not written. Add it anyway (read-only)?"), chosen.Shown), false, "NoWrite");
-                        acceptReadOnly = true;
+                        Say(string.Format(S("RemoteTree.Dialog.NoWrite", "{0} lets this folder be read but not written. You can add it read-only."), chosen.Shown), false, "NoWrite");
+                        OfferReadOnly();
                         return;
                     }
                     Log.Debug($"remote folder dialog: probe {probe.Mode} ({probe.Notes})");
                     if (probe.Mode == VersionMode.ReadOnly)
                     {
-                        Say(string.Format(S("RemoteTree.Dialog.ReadOnly", "{0} said a test file was saved, but it did not read back the same. Use this folder read-only? Add again to keep it so."), chosen.Shown), false, "ReadOnly");
-                        acceptReadOnly = true;
+                        Say(string.Format(S("RemoteTree.Dialog.ReadOnly", "{0} said a test file was saved, but it did not read back the same. You can add this folder read-only."), chosen.Shown), false, "ReadOnly");
+                        OfferReadOnly();
                         return;
                     }
                     added = RemoteLocations.Shared.Add(name, location, probe, DateTimeOffset.UtcNow);
@@ -314,6 +377,8 @@ namespace Typedown.Core.Controls
                     Log.Debug($"remote folder dialog: adding: {ex.GetType().Name}: {ex.Message}");
                     Say(cts.IsCancellationRequested && ex is OperationCanceledException ? S("RemoteTree.Dialog.Stopped", "Stopped.") : Explain(ex), false,
                         ex is StorageException se ? se.Kind.ToString() : ex is OperationCanceledException ? "stopped" : "error");
+                    // Add is the way to try again; the connection's editor offered when only it can fix it.
+                    if (ex is RemoteCredentialsMissingException or StorageException) OfferFor(ex, null);
                 }
                 finally
                 {
@@ -338,7 +403,7 @@ namespace Typedown.Core.Controls
                 probing?.Cancel();
                 ShownFolders = Array.Empty<string>();
             }
-            return (added, wantsNew && added == null);
+            return (added, added == null ? edit : null);
         }
     }
 }

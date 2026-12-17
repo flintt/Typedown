@@ -121,11 +121,22 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 var name = root.Remote.ConnectionName is { Length: > 0 } n ? n : root.Remote.Location.Name;
                 if (e.Kind == StorageError.Busy)
                     note = string.Format(Locale.GetString("RemoteTree.Busy") ?? "{0} is busy; try again in {1} s", name, Math.Max(1, (int)Math.Ceiling((e.RetryAfter ?? TimeSpan.FromSeconds(60)).TotalSeconds)));
-                else if (root.Remote.LastListed is { } at)
-                    note = string.Format(Locale.GetString("RemoteTree.Offline") ?? "Cannot reach {0}; showing the list of {1} · Retry", name,
-                        at.ToLocalTime().ToString(at.ToLocalTime().Date == DateTime.Today ? "t" : "g", Locale.Culture));
                 else
-                    note = string.Format(Locale.GetString("RemoteTree.OfflineNoList") ?? "Cannot reach {0} · Retry", name);
+                {
+                    // What happened said as it was (§8): no answer within the time allowed, an answer cut off part way, or
+                    // the server not reached at all.
+                    var since = root.Remote.LastListed is { } at ? at.ToLocalTime().ToString(at.ToLocalTime().Date == DateTime.Today ? "t" : "g", Locale.Culture) : null;
+                    var seconds = Math.Max(1, (int)Math.Round((e.Waited ?? TimeSpan.Zero).TotalSeconds));
+                    note = (e.Kind, e.Detail, since) switch
+                    {
+                        (StorageError.Unreachable, "timeout", null) => string.Format(Locale.GetString("RemoteTree.NoAnswer") ?? "{0} did not answer within {1} s · Retry", name, seconds),
+                        (StorageError.Unreachable, "timeout", _) => string.Format(Locale.GetString("RemoteTree.NoAnswerList") ?? "{0} did not answer within {1} s; showing the list from {2} · Retry", name, seconds, since),
+                        (StorageError.Interrupted, _, null) => string.Format(Locale.GetString("RemoteTree.CutOff") ?? "{0} stopped answering part way · Retry", name),
+                        (StorageError.Interrupted, _, _) => string.Format(Locale.GetString("RemoteTree.CutOffList") ?? "{0} stopped answering part way; showing the list from {1} · Retry", name, since),
+                        (_, _, null) => string.Format(Locale.GetString("RemoteTree.OfflineNoList") ?? "Cannot reach {0} · Retry", name),
+                        _ => string.Format(Locale.GetString("RemoteTree.Offline") ?? "Cannot reach {0}; showing the list of {1} · Retry", name, since),
+                    };
+                }
             }
             RemoteNote = note;
             RemoteNoteVisibility = note.Length > 0 ? Visibility.Visible : Visibility.Collapsed;

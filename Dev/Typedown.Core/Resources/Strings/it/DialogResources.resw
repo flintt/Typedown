@@ -517,7 +517,7 @@
     <value>Salva in remoto…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Aggiungi prima una cartella remota dal menu cartelle della barra laterale.</value>
+    <value>Non è ancora stata aggiunta nessuna cartella remota.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Cartella remota</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Il file è stato modificato su {0} e le tue modifiche qui non sono ancora state caricate. Nessuna versione va persa: quella che non tieni viene salvata come copia in {1} e, dopo il ricaricamento, Ctrl+Z ripristina la tua.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Su {0} c'è una versione più recente di questo file.</value>
   </data>
 </root>

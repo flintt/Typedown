@@ -517,7 +517,7 @@
     <value>Zapisz zdalnie jako…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Najpierw dodaj folder zdalny w menu folderów na pasku bocznym.</value>
+    <value>Nie dodano jeszcze żadnego folderu zdalnego.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Folder zdalny</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Plik w {0} został zmieniony, a Twoje zmiany tutaj nie zostały jeszcze przesłane. Żadna wersja nie przepadnie: ta, której nie zachowasz, zostanie zapisana jako kopia w {1}, a po ponownym wczytaniu Ctrl+Z przywróci Twoją.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Na {0} jest nowsza wersja tego pliku.</value>
   </data>
 </root>

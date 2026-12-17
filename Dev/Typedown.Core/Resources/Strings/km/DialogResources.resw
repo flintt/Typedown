@@ -517,7 +517,7 @@
     <value>រក្សាទុកជាពីចម្ងាយ…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>សូមបន្ថែមថតពីចម្ងាយក្នុងម៉ឺនុយថតនៃរបារចំហៀងជាមុនសិន។</value>
+    <value>មិនទាន់មានថតពីចម្ងាយត្រូវបានបន្ថែមនៅឡើយទេ។</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>ថតពីចម្ងាយ</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>ឯកសារនៅលើ {0} ត្រូវបានផ្លាស់ប្ដូរ ហើយការផ្លាស់ប្ដូររបស់អ្នកនៅទីនេះមិនទាន់បានផ្ទុកឡើងនៅឡើយទេ។ គ្មានកំណែណាបាត់ទេ៖ កំណែដែលអ្នកមិនរក្សា នឹងត្រូវរក្សាទុកជាច្បាប់ចម្លងនៅក្នុង {1} ហើយក្រោយផ្ទុកឡើងវិញ Ctrl+Z នឹងនាំរបស់អ្នកមកវិញ។</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>មានកំណែថ្មីជាងនៃឯកសារនេះនៅលើ {0}។</value>
   </data>
 </root>

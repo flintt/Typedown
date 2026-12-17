@@ -477,9 +477,12 @@ Markdown-Dateien auf einem NAS, bei Jianguoyun, in Nextcloud oder in S3-kompatib
 
 ### 8.1 Einen Remoteordner hinzufügen
 
-1. Speichern Sie zuerst eine Verbindung unter **Einstellungen → Cloudspeicher** (oder wählen Sie im nächsten Schritt **Neue Verbindung…**).
-2. Klicken Sie oben in der Seitenleiste auf den Pfeil neben dem Ordnernamen und wählen Sie **Remoteordner hinzufügen…**.
-3. Wählen Sie die Verbindung (bei S3 auch den Bucket), klicken Sie sich bis zum gewünschten Ordner durch, prüfen Sie den Namen, den die Seitenleiste anzeigen wird, und wählen Sie **Hinzufügen**. Beim Hinzufügen wird geprüft, ob der Server verhindern kann, dass zwei Geräte gegenseitig ihre Änderungen überschreiben.
+1. Klicken Sie oben in der Seitenleiste auf den Pfeil neben dem Ordnernamen und wählen Sie **Remoteordner hinzufügen…**.
+2. Noch keine Verbindung gespeichert? Dann bietet der Dialog nur **Neue Verbindung…**: Geben Sie die Adresse des Servers, den Benutzernamen und das Passwort ein, wählen Sie **Verbindung testen** und dann **Speichern**; Sie kehren zum Dialog zurück, in dem diese Verbindung ausgewählt ist.
+3. Wählen Sie die Verbindung (bei S3 auch den Bucket) und klicken Sie auf einen Ordner, um ihn zu öffnen; **Hinzufügen** verwendet den Ordner, der über der Liste angezeigt wird. Prüfen Sie den Namen, den die Seitenleiste anzeigen wird, und wählen Sie **Hinzufügen**. Beim Hinzufügen wird geprüft, ob der Server verhindern kann, dass zwei Geräte gegenseitig ihre Änderungen überschreiben.
+4. Der Ordner öffnet sich in der Seitenleiste.
+
+Steht etwas im Weg, enthält die Meldung die Schaltfläche, die es behebt: **Verbindung bearbeiten…** (ein falsches Passwort, eine falsche Adresse) oder **Erneut versuchen** (der Server hat nicht geantwortet). Ein Ordner, der gelesen, aber nicht beschrieben werden kann, lässt sich trotzdem hinzufügen: Die Schaltfläche heißt dann **Schreibgeschützt hinzufügen**. Unter **Einstellungen → Cloudspeicher** hat außerdem jede Verbindung **Ordner zur Seitenleiste hinzufügen…**.
 
 Danach steht er in diesem Menü bei den zuletzt verwendeten Ordnern: Ein Klick stellt die Seitenleiste auf ihn um; mit einem Rechtsklick wählen Sie **Aus der Liste entfernen** (die Dateien auf dem Server bleiben unberührt). Auch **Einstellungen → Cloudspeicher** listet unter jeder Verbindung ihre Remoteordner auf.
 
@@ -494,16 +497,17 @@ Danach steht er in diesem Menü bei den zuletzt verwendeten Ordnern: Ein Klick s
 
 - Zum Öffnen klicken oder doppelklicken Sie wie bei lokalen Dateien. Die Datei wird in eine Arbeitskopie auf diesem PC heruntergeladen; Bilder, die das Dokument über einen relativen Pfad einbindet, kommen mit.
 - Gespeichert wird immer zuerst auf diesem PC, hochgeladen im Hintergrund: **Ctrl+S** lädt sofort hoch; bei eingeschaltetem automatischem Speichern folgt der Upload 3 Sekunden, nachdem Sie aufgehört haben zu tippen, und für dasselbe Dokument höchstens alle 30 Sekunden. Während des Uploads schreiben Sie weiter; nichts wartet auf das Netzwerk.
-- ☁ auf einem Tab kennzeichnet ein Remotedokument, ↑ einen wartenden oder laufenden Upload, ! etwas, das Ihr Eingreifen braucht. Die Statusleiste zeigt „Gespeichert in X · Uhrzeit“, „Auf diesem PC gespeichert, wartet auf Upload (Grund)“ usw.; klicken Sie darauf, um es erneut zu versuchen.
+- Ein kleines Wolkensymbol vor dem Namen eines Tabs kennzeichnet ein Remotedokument (auch die Ordnerschaltfläche der Seitenleiste trägt es); ↑ kennzeichnet einen wartenden oder laufenden Upload, ! etwas, das Ihr Eingreifen braucht. Die Statusleiste zeigt „Gespeichert in X · Uhrzeit“, „Auf diesem PC gespeichert, wartet auf Upload (Grund)“ usw.; klicken Sie darauf, um es erneut zu versuchen.
 - Ist der Server nicht erreichbar, bleibt der Text auf diesem PC und wird später von selbst hochgeladen; beim Beenden wird höchstens 5 Sekunden länger gewartet, und was dann noch übrig ist, wird beim nächsten Start hochgeladen.
-- Hat jemand anderes (oder ein anderes Gerät) die Datei auf dem Server geändert, werden Sie gefragt: **Meine behalten** oder **Neu laden**; die Fassung, die Sie nicht behalten, kommt in den Ordner Kept, und nach Neu laden holt Ctrl+Z Ihre Änderungen zurück. Haben Sie nichts geändert, wird eine neuere Fassung vom Server von selbst geladen.
-- **Datei → Remote speichern unter…** speichert das aktuelle Dokument in einen Remoteordner.
+- Hat jemand anderes (oder ein anderes Gerät) die Datei auf dem Server geändert, werden Sie gefragt: **Meine behalten** oder **Neu laden**; die Fassung, die Sie nicht behalten, kommt in den Ordner Kept, und nach Neu laden holt Ctrl+Z Ihre Änderungen zurück. Haben Sie nichts geändert, wird eine neuere Fassung vom Server von selbst geladen; ist **Bei externer Änderung automatisch neu laden** in den Einstellungen ausgeschaltet, weist ein Hinweis darauf hin und bietet **Neu laden** an.
+- **Datei → Remote speichern unter…** speichert das aktuelle Dokument in einen Remoteordner (gibt es noch keinen, wird zuerst **Remoteordner hinzufügen…** angeboten).
 
 ### 8.4 Dateien und Suche
 
 - Ein Rechtsklick auf einen Remoteordner bietet Neue Datei, Neuer Ordner, Umbenennen und Löschen (gelöscht wird auf dem Server, nicht in den Papierkorb; die Kopie auf diesem PC wird vorher in Kept aufbewahrt). Eine Datei hat außerdem **Kopie herunterladen…** und **Remoteadresse kopieren** (ohne Passwort darin).
 - Eine Remotedatei, die Sie auf einen anderen Ordner desselben Speicherorts ziehen, wird verschoben; Dateien, die Sie aus dem Explorer auf einen Remoteordner ziehen, werden als Kopien hochgeladen, mit Rückfrage bei einem schon vorhandenen Namen (Ersetzen, Beide behalten oder Überspringen).
 - Die Suche der Seitenleiste funktioniert auch in Remoteordnern: Dateinamen werden auch in noch nicht geöffneten Ordnern gesucht (höchstens 200 Ordner, und Sie können sie abbrechen); Inhalte werden nur in bereits heruntergeladenen Dateien durchsucht, bis Sie **Den Inhalt des ganzen Remoteordners durchsuchen…** wählen – das lädt den Rest zum Durchsuchen herunter und sagt Ihnen bei vielen Dateien vorher ungefähr, wie viel das ist.
+- **Schnell öffnen** (Ctrl+P) bietet in einem Remoteordner dessen Dateien aus den bereits geöffneten Ordnern an, ohne den Server erneut zu fragen.
 
 ---
 

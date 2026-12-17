@@ -637,4 +637,113 @@ internal static partial class Program
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }
+
+    /// <summary>
+    /// RT26: adding network storage as a new user (the user's list, 72: a message with no next step). No connection saved:
+    /// the root menu's Add remote folder… says what to do first and offers only New connection…; the connection's editor
+    /// (Test connection, Save) comes back to the dialog with it chosen; a folder clicked into, Add, and the side bar is on
+    /// it. Then the steps a message offers: a refused password - Edit connection… opens the connection's editor; a server
+    /// that answers a test write untruthfully - Add becomes Add read-only and adds it read-only. Every step pictured.
+    /// </summary>
+    private static async Task RT26(List<string> notes)
+    {
+        using var c = await Session("e2e RT26");
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var id = await Open(c, Fixture($"rt26-{run}.md", "# RT26\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        var box = $"e2e/rt26-box-{run}/";
+        var name = "RT26 NAS " + run;
+        var shot = 0;
+        string Shot(string what) => Screenshot($"RT26-{++shot}-{what}");
+        async Task<JObject> Dialog() => (JObject)(await c.Call("test.remote.tree", new { windowId }))["dialog"]!;
+        async Task<JObject> DialogWhen(Func<JObject, bool> condition, string what, int ms = 20000)
+        {
+            JObject d = new();
+            if (!await Eventually(async () => condition(d = await Dialog()), ms, 200)) throw new CaseFailed($"{what}: {d.ToString(Newtonsoft.Json.Formatting.None)}");
+            return d;
+        }
+        async Task OpenAdd()
+        {
+            await Click(window, await WaitFor(window, "FolderRootButton", 10000));
+            AutomationElement? add = null;
+            Check(await Eventually(() => Task.FromResult((add = FindAnywhereInHost(window, "FolderNav-AddRemote")) != null), 5000), "the root's menu offers Add remote folder");
+            await ClickInPopup(window, add!);
+            await DialogWhen(d => (bool?)d["open"] == true, "the dialog opens");
+            await Task.Delay(600);
+        }
+        try
+        {
+            await DavFile(box + "笔记/2026/a.md", "# a\n");
+            await c.Call("test.remote.reset", new { connections = true });
+            await c.Call("test.window.navigate", new { windowId, route = "Main" });
+            await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } });
+            await Task.Delay(800);
+
+            // 1. No connection yet: what to do first, and the button that does it - nothing else to pick, no Add.
+            await OpenAdd();
+            Check(FindAnywhereInHost(window, "RemoteFolderNoConnections") != null, "it says a connection comes first");
+            Check(FindAnywhereInHost(window, "RemoteFolderConnection") == null, "no empty connection list");
+            var add0 = FindAnywhereInHost(window, "RemoteFolderAdd");
+            Check(add0 == null || add0.Current.IsOffscreen, "no Add to look for");
+            notes.Add("shot, no connection yet: " + Shot("no-connection"));
+
+            // 2. New connection…: the editor; filled, tested, saved.
+            await Click(window, await WaitForAnywhere(window, "RemoteFolderNewConnection", 5000));
+            await DialogWhen(d => (bool?)d["editorOpen"] == true, "New connection… opens the connection's editor");
+            await Task.Delay(500);
+            await FillConnection(c, windowId, window, name, DavProxyUrl + box, DavUser, DavPass);
+            await Click(window, await WaitForAnywhere(window, "PhoneStorageTest", 5000));
+            await DialogWhen(d => (string?)d["editorResult"] == "connected", "Test connection connects");
+            notes.Add("shot, the connection tested: " + Shot("connection-tested"));
+            await Click(window, await WaitForAnywhere(window, "CloudStorageSave", 5000));
+
+            // 3. Back in the dialog with it chosen and its top listed; a folder clicked into; Add.
+            var d3 = await DialogWhen(d => (bool?)d["open"] == true && (string?)d["result"] == "listed", "back in the dialog, the new connection chosen and listed", 30000);
+            Check(((JArray)d3["folders"]!).Any(f => (string?)f == "笔记"), "its folders listed: " + d3["folders"]);
+            notes.Add("shot, the connection chosen: " + Shot("chosen"));
+            AutomationElement? row = null;
+            Check(await Eventually(() => Task.FromResult((row = FindAnywhereInHost(window, "RemoteFolderRow-笔记")) != null), 10000), "the folder's row");
+            await Click(window, row!);
+            await DialogWhen(d => (string?)d["folder"] == "笔记/" && (string?)d["result"] == "listed", "one click goes into the folder");
+            notes.Add("shot, the folder picked: " + Shot("folder"));
+            await Click(window, await WaitForAnywhere(window, "RemoteFolderAdd", 5000));
+            var tree = await TreeWhen(c, windowId, t => (bool?)t["dialog"]?["open"] == false && (bool?)t["remote"] == true && RowNames(t).Contains("2026"), "Add closes the dialog and the side bar is on the folder", 30000);
+            notes.Add("shot, the side bar on it: " + Shot("added"));
+            var connection = (string)((JArray)tree["locations"]!).First()["connection"]!;
+
+            // 4. A refused password: the message offers Edit connection…, which opens the connection's editor.
+            await Proxy("mode=auth&reset=1");
+            await OpenAdd();
+            var d4 = await DialogWhen(d => (string?)d["result"] == "Unauthorized", "the refused password said");
+            var action = await WaitForAnywhere(window, "RemoteFolderAction", 5000);
+            notes.Add($"refused: the button says '{action.Current.Name}'");
+            notes.Add("shot, a refused password: " + Shot("refused"));
+            await Click(window, action);
+            await DialogWhen(d => (bool?)d["editorOpen"] == true, "Edit connection… opens the connection's editor");
+            notes.Add("shot, the editor from the message: " + Shot("edit-connection"));
+            await Proxy("mode=forward");
+            Chord("Esc");
+            await DialogWhen(d => (bool?)d["editorOpen"] == false && (bool?)d["open"] == true && (string?)d["result"] == "listed", "the editor closed, back in the dialog, listed again");
+
+            // 5. A server that says it saved the test file and did not: Add read-only, with Edit connection… beside it.
+            await Proxy("mode=lie200");
+            await Click(window, await WaitForAnywhere(window, "RemoteFolderAdd", 5000));
+            await DialogWhen(d => (string?)d["result"] is "ReadOnly" or "NoWrite", "the folder cannot be written as it is: said", 30000);
+            var addButton = await WaitForAnywhere(window, "RemoteFolderAdd", 5000);
+            notes.Add($"read-only: Add says '{addButton.Current.Name}', beside it '{FindAnywhereInHost(window, "RemoteFolderAction")?.Current.Name}'");
+            Check(FindAnywhereInHost(window, "RemoteFolderAction") is { } a5 && !a5.Current.IsOffscreen, "a step offered beside it");
+            notes.Add("shot, read-only: " + Shot("read-only"));
+            await Proxy("mode=forward");
+            await Click(window, addButton);
+            tree = await TreeWhen(c, windowId, t => (bool?)t["dialog"]?["open"] == false && ((JArray)t["locations"]!).Any(l => (string?)l["mode"] == "ReadOnly"), "added read-only", 30000);
+            notes.Add("locations: " + tree["locations"]!.ToString(Newtonsoft.Json.Formatting.None));
+        }
+        finally
+        {
+            try { if (FindAnywhereInHost(window, "RemoteFolderAdd") != null) Chord("Esc"); } catch { }
+            await RemoteCleanup(c, windowId, box, notes);
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
 }

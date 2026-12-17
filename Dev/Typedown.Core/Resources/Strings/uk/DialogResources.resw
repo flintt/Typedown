@@ -517,7 +517,7 @@
     <value>Зберегти як віддалений…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Спершу додайте віддалену теку в меню тек на бічній панелі.</value>
+    <value>Віддалених тек ще не додано.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Віддалена тека</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Файл на {0} змінився, а ваші зміни тут ще не вивантажено. Нічого не загубиться: версію, яку ви не залишите, буде збережено копією в {1}, а після перезавантаження Ctrl+Z поверне ваші зміни.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>На {0} є новіша версія цього файлу.</value>
   </data>
 </root>

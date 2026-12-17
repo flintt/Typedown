@@ -1549,22 +1549,22 @@
     <value>Όνομα στην πλευρική γραμμή</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Ο κωδικός πρόσβασης του {0} δεν μπορεί να διαβαστεί εδώ: επεξεργαστείτε τη σύνδεση στις Ρυθμίσεις &gt; Αποθήκευση στο cloud και εισαγάγετέ τον ξανά.</value>
+    <value>Ο κωδικός πρόσβασης του {0} δεν μπορεί να διαβαστεί σε αυτόν τον υπολογιστή. Επεξεργαστείτε τη σύνδεση και πληκτρολογήστε τον ξανά.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Νέα σύνδεση</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Δεν έχει αποθηκευτεί ακόμη σύνδεση αποθήκευσης.</value>
+    <value>Για να προσθέσετε απομακρυσμένο φάκελο, συνδεθείτε πρώτα στον χώρο αποθήκευσης WebDAV ή S3.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Δεν υπάρχουν φάκελοι εδώ. Η Προσθήκη παίρνει αυτόν τον φάκελο.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>Το {0} επιτρέπει την ανάγνωση αυτού του φακέλου αλλά όχι την εγγραφή. Να προστεθεί παρ' όλα αυτά, μόνο για ανάγνωση;</value>
+    <value>Το {0} επιτρέπει την ανάγνωση αυτού του φακέλου αλλά όχι την εγγραφή. Μπορείτε να τον προσθέσετε μόνο για ανάγνωση.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>Το {0} απάντησε ότι αποθηκεύτηκε ένα δοκιμαστικό αρχείο, αλλά δεν διαβάζεται ίδιο. Πατήστε ξανά Προσθήκη για να χρησιμοποιήσετε αυτόν τον φάκελο μόνο για ανάγνωση.</value>
+    <value>Το {0} ανέφερε ότι ένα δοκιμαστικό αρχείο αποθηκεύτηκε, αλλά δεν διαβάστηκε πίσω ίδιο. Μπορείτε να προσθέσετε αυτόν τον φάκελο μόνο για ανάγνωση.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Διακοπή</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Διακόπηκε. Ό,τι βρέθηκε παραμένει.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Επεξεργασία σύνδεσης</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Δοκιμή ξανά</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Προσθήκη μόνο για ανάγνωση</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Κάντε κλικ σε έναν φάκελο για να τον ανοίξετε. Η «Προσθήκη» χρησιμοποιεί τον φάκελο που εμφανίζεται παραπάνω.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Προσθήκη φακέλου στην πλευρική γραμμή</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>Το {0} δεν απάντησε μέσα σε {1} δευτ. · Επανάληψη</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>Το {0} δεν απάντησε μέσα σε {1} δευτ., εμφανίζεται η λίστα από {2} · Επανάληψη</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>Το {0} σταμάτησε να απαντά στη μέση · Επανάληψη</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>Το {0} σταμάτησε να απαντά στη μέση, εμφανίζεται η λίστα από {1} · Επανάληψη</value>
   </data>
 </root>

@@ -1549,22 +1549,22 @@
     <value>ਸਾਈਡ ਬਾਰ ਵਿੱਚ ਨਾਂ</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>{0} ਦਾ ਪਾਸਵਰਡ ਇੱਥੇ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ: ਸੈਟਿੰਗਾਂ &gt; ਕਲਾਊਡ ਸਟੋਰੇਜ ਵਿੱਚ ਕਨੈਕਸ਼ਨ ਸੋਧੋ ਅਤੇ ਇਸਨੂੰ ਦੁਬਾਰਾ ਦਾਖਲ ਕਰੋ।</value>
+    <value>ਇਸ ਪੀਸੀ 'ਤੇ {0} ਦਾ ਪਾਸਵਰਡ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਕਨੈਕਸ਼ਨ ਸੋਧੋ ਅਤੇ ਇਸਨੂੰ ਦੁਬਾਰਾ ਦਾਖਲ ਕਰੋ।</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>ਨਵਾਂ ਕਨੈਕਸ਼ਨ</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>ਹਾਲੇ ਕੋਈ ਸਟੋਰੇਜ ਕਨੈਕਸ਼ਨ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ।</value>
+    <value>ਰਿਮੋਟ ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰਨ ਲਈ, ਪਹਿਲਾਂ ਆਪਣੀ WebDAV ਜਾਂ S3 ਸਟੋਰੇਜ ਨਾਲ ਕਨੈਕਟ ਕਰੋ।</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>ਇੱਥੇ ਕੋਈ ਫੋਲਡਰ ਨਹੀਂ। ਸ਼ਾਮਲ ਕਰੋ ਇਹ ਫੋਲਡਰ ਲਵੇਗਾ।</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} ਇਸ ਫੋਲਡਰ ਨੂੰ ਪੜ੍ਹਨ ਦਿੰਦਾ ਹੈ ਪਰ ਲਿਖਣ ਨਹੀਂ ਦਿੰਦਾ। ਫਿਰ ਵੀ ਸਿਰਫ਼-ਪੜ੍ਹਨ ਲਈ ਸ਼ਾਮਲ ਕਰੀਏ?</value>
+    <value>{0} ਇਸ ਫੋਲਡਰ ਨੂੰ ਪੜ੍ਹਨ ਦਿੰਦਾ ਹੈ ਪਰ ਲਿਖਣ ਨਹੀਂ ਦਿੰਦਾ। ਤੁਸੀਂ ਇਸਨੂੰ ਸਿਰਫ਼-ਪੜ੍ਹਨ ਲਈ ਸ਼ਾਮਲ ਕਰ ਸਕਦੇ ਹੋ।</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} ਨੇ ਕਿਹਾ ਕਿ ਇੱਕ ਟੈਸਟ ਫਾਈਲ ਸੰਭਾਲੀ ਗਈ, ਪਰ ਮੁੜ ਪੜ੍ਹਨ 'ਤੇ ਉਹ ਇੱਕੋ ਜਿਹੀ ਨਹੀਂ ਸੀ। ਇਸ ਫੋਲਡਰ ਨੂੰ ਸਿਰਫ਼-ਪੜ੍ਹਨ ਲਈ ਵਰਤਣ ਲਈ ਦੁਬਾਰਾ ਸ਼ਾਮਲ ਕਰੋ ਦਬਾਓ।</value>
+    <value>{0} ਨੇ ਕਿਹਾ ਕਿ ਇੱਕ ਟੈਸਟ ਫ਼ਾਈਲ ਸੇਵ ਹੋ ਗਈ, ਪਰ ਵਾਪਸ ਪੜ੍ਹਨ 'ਤੇ ਉਹ ਉਹੀ ਨਹੀਂ ਸੀ। ਤੁਸੀਂ ਇਸ ਫੋਲਡਰ ਨੂੰ ਸਿਰਫ਼-ਪੜ੍ਹਨ ਲਈ ਸ਼ਾਮਲ ਕਰ ਸਕਦੇ ਹੋ।</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>ਰੋਕੋ</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>ਰੋਕ ਦਿੱਤਾ; ਜੋ ਮਿਲਿਆ ਉਹ ਰਹਿੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>ਕਨੈਕਸ਼ਨ ਸੋਧੋ</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>ਸਿਰਫ਼-ਪੜ੍ਹਨ ਲਈ ਸ਼ਾਮਲ ਕਰੋ</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>ਫੋਲਡਰ ਖੋਲ੍ਹਣ ਲਈ ਉਸ 'ਤੇ ਕਲਿੱਕ ਕਰੋ। “ਸ਼ਾਮਲ ਕਰੋ” ਉੱਪਰ ਦਿਖਾਏ ਫੋਲਡਰ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ।</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>ਸਾਈਡ ਬਾਰ ਵਿੱਚ ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰੋ</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} ਨੇ {1} ਸਕਿੰਟਾਂ ਵਿੱਚ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ · ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} ਨੇ {1} ਸਕਿੰਟਾਂ ਵਿੱਚ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ; {2} ਦੀ ਸੂਚੀ ਦਿਖਾਈ ਜਾ ਰਹੀ ਹੈ · ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} ਨੇ ਅੱਧ ਵਿਚਾਲੇ ਜਵਾਬ ਦੇਣਾ ਬੰਦ ਕਰ ਦਿੱਤਾ · ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} ਨੇ ਅੱਧ ਵਿਚਾਲੇ ਜਵਾਬ ਦੇਣਾ ਬੰਦ ਕਰ ਦਿੱਤਾ; {1} ਦੀ ਸੂਚੀ ਦਿਖਾਈ ਜਾ ਰਹੀ ਹੈ · ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</value>
   </data>
 </root>

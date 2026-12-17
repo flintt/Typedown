@@ -1549,22 +1549,22 @@
     <value>サイドバーでの名前</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>{0} のパスワードをここで読み取れません。[設定] &gt; [クラウド ストレージ] で接続を編集し、もう一度入力してください。</value>
+    <value>この PC では {0} のパスワードを読み取れません。接続を編集して、もう一度入力してください。</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>新しい接続</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>保存されたストレージ接続はまだありません。</value>
+    <value>リモート フォルダーを追加するには、まず WebDAV または S3 ストレージに接続してください。</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>ここにはフォルダーがありません。[追加] でこのフォルダーを使います。</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} ではこのフォルダーの読み取りはできますが、書き込みはできません。読み取り専用で追加しますか?</value>
+    <value>{0} ではこのフォルダーの読み取りはできますが、書き込みはできません。読み取り専用で追加できます。</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} はテスト ファイルを保存したと応答しましたが、読み戻した内容が一致しません。もう一度 [追加] を押すと、このフォルダーを読み取り専用で使います。</value>
+    <value>{0} はテスト ファイルを保存したと応答しましたが、読み戻した内容が一致しませんでした。このフォルダーは読み取り専用で追加できます。</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>停止</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>停止しました。見つかった結果はそのまま残ります。</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>接続を編集</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>読み取り専用で追加</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>フォルダーをクリックすると開きます。「追加」は上に表示されているフォルダーを使います。</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>サイドバーにフォルダーを追加</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} から {1} 秒以内に応答がありません · 再試行</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} から {1} 秒以内に応答がありません。{2} の一覧を表示しています · 再試行</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} の応答が途中で途切れました · 再試行</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} の応答が途中で途切れました。{1} の一覧を表示しています · 再試行</value>
   </data>
 </root>

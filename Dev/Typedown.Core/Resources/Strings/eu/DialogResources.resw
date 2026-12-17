@@ -517,7 +517,7 @@
     <value>Gorde urruneko gisa…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Gehitu lehenik urruneko karpeta bat alboko barrako karpeta-menuan.</value>
+    <value>Ez da urruneko karpetarik gehitu oraindik.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Urruneko karpeta</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Fitxategia {0}(e)n aldatu da, eta hemengo zure aldaketak ez dira oraindik igo. Ez da bertsiorik galtzen: gordetzen ez duzuna kopia gisa gordetzen da {1} karpetan, eta berriro kargatu ondoren Ctrl+Z-k zurea itzultzen du.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Fitxategi honen bertsio berriago bat dago {0}(e)n.</value>
   </data>
 </root>

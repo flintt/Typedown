@@ -517,7 +517,7 @@
     <value>Simpan sebagai Jauh…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Tambah folder jauh dalam menu folder bar sisi dahulu.</value>
+    <value>Belum ada folder jauh yang ditambah.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Folder jauh</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Fail pada {0} telah berubah, dan perubahan anda di sini belum dimuat naik. Tiada versi yang hilang: versi yang tidak anda kekalkan disimpan sebagai salinan dalam {1}, dan selepas Muat semula, Ctrl+Z mengembalikan milik anda.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Terdapat versi lebih baharu fail ini di {0}.</value>
   </data>
 </root>

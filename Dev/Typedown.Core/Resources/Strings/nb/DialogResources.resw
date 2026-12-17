@@ -517,7 +517,7 @@
     <value>Lagre som ekstern…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Legg først til en ekstern mappe i mappemenyen i sidepanelet.</value>
+    <value>Ingen ekstern mappe er lagt til ennå.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Ekstern mappe</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Filen er endret på {0}, og endringene dine her er ikke lastet opp ennå. Ingen versjon går tapt: den du ikke beholder, lagres som en kopi i {1}, og etter ny innlasting henter Ctrl+Z tilbake din.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Det finnes en nyere versjon av denne filen på {0}.</value>
   </data>
 </root>

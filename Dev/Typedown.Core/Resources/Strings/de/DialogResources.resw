@@ -517,7 +517,7 @@
     <value>Remote speichern unter…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Fügen Sie zuerst im Ordnermenü der Seitenleiste einen Remoteordner hinzu.</value>
+    <value>Es wurde noch kein Remoteordner hinzugefügt.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Remoteordner</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Die Datei wurde auf {0} geändert, und Ihre Änderungen hier sind noch nicht hochgeladen. Keine Fassung geht verloren: Die nicht behaltene wird als Kopie in {1} gespeichert, und nach dem Neuladen holt Strg+Z Ihre zurück.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Auf {0} gibt es eine neuere Version dieser Datei.</value>
   </data>
 </root>

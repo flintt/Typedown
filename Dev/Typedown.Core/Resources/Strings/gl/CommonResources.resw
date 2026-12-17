@@ -1549,22 +1549,22 @@
     <value>Nome na barra lateral</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>O contrasinal de {0} non se pode ler aquí: edita a conexión en Configuración &gt; Almacenamento na nube e escríbeo de novo.</value>
+    <value>O contrasinal de {0} non se pode ler neste ordenador. Edita a conexión e volve introducilo.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Nova conexión</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Aínda non hai ningunha conexión de almacenamento gardada.</value>
+    <value>Para engadir un cartafol remoto, conéctate primeiro ao teu almacenamento WebDAV ou S3.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Aquí non hai cartafoles. Engadir usa este cartafol.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} permite ler este cartafol, pero non escribir nel. Engadilo igualmente, só de lectura?</value>
+    <value>{0} permite ler este cartafol, pero non escribir nel. Podes engadilo só de lectura.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} indicou que se gardou un ficheiro de proba, pero ao lelo non era igual. Preme Engadir de novo para usar este cartafol só de lectura.</value>
+    <value>{0} dixo que se gardou un ficheiro de proba, pero ao lelo de novo non era igual. Podes engadir este cartafol só de lectura.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Parar</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Parado; o atopado consérvase.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Editar a conexión</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Tentar de novo</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Engadir só de lectura</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Preme nun cartafol para abrilo. «Engadir» usa o cartafol que se mostra arriba.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Engadir un cartafol á barra lateral</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} non respondeu en {1} s · Tentar de novo</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} non respondeu en {1} s; móstrase a lista de {2} · Tentar de novo</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} deixou de responder a medias · Tentar de novo</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} deixou de responder a medias; móstrase a lista de {1} · Tentar de novo</value>
   </data>
 </root>

@@ -1549,22 +1549,22 @@
     <value>სახელი გვერდით პანელში</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>{0}-ის პაროლის წაკითხვა აქ შეუძლებელია: დაარედაქტირეთ კავშირი აქ: პარამეტრები &gt; ღრუბლოვანი საცავი, და ხელახლა შეიყვანეთ.</value>
+    <value>{0}-ის პაროლის წაკითხვა ამ კომპიუტერზე ვერ ხერხდება. დაარედაქტირეთ კავშირი და ხელახლა შეიყვანეთ.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>ახალი კავშირი</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>საცავთან კავშირი ჯერ არ არის შენახული.</value>
+    <value>დისტანციური საქაღალდის დასამატებლად ჯერ დაუკავშირდით თქვენს WebDAV ან S3 საცავს.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>აქ საქაღალდეები არ არის. „დამატება“ ამ საქაღალდეს აიღებს.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} ამ საქაღალდის წაკითხვის უფლებას იძლევა, მაგრამ ჩაწერისას არა. მაინც დაემატოს მხოლოდ წასაკითხად?</value>
+    <value>{0} ამ საქაღალდის წაკითხვის უფლებას იძლევა, მაგრამ ჩაწერისას არა. შეგიძლიათ დაამატოთ მხოლოდ წასაკითხად.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0}-მა უპასუხა, რომ სატესტო ფაილი შეინახა, მაგრამ უკან წაკითხვისას იგივე არ აღმოჩნდა. ამ საქაღალდის მხოლოდ წასაკითხად გამოსაყენებლად ხელახლა დააჭირეთ „დამატებას“.</value>
+    <value>{0}-მა თქვა, რომ სატესტო ფაილი შეინახა, მაგრამ უკან წაკითხვისას იგივე არ იყო. შეგიძლიათ ეს საქაღალდე მხოლოდ წასაკითხად დაამატოთ.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>შეჩერება</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>შეჩერდა; ნაპოვნი შედეგები რჩება.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>კავშირის რედაქტირება</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>ხელახლა ცდა</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>დამატება მხოლოდ წასაკითხად</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>საქაღალდის გასახსნელად დააწკაპუნეთ მასზე. „დამატება“ იყენებს ზემოთ ნაჩვენებ საქაღალდეს.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>საქაღალდის დამატება გვერდით პანელში</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0}-მა {1} წმ-ში არ უპასუხა · ხელახლა ცდა</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0}-მა {1} წმ-ში არ უპასუხა; ნაჩვენებია სია {2}-დან · ხელახლა ცდა</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0}-მა პასუხი შუა გზაზე შეწყვიტა · ხელახლა ცდა</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0}-მა პასუხი შუა გზაზე შეწყვიტა; ნაჩვენებია სია {1}-დან · ხელახლა ცდა</value>
   </data>
 </root>

@@ -517,7 +517,7 @@
     <value>Londoloza njengekude…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Engeza kuqala ifolda ekude kumenyu yamafolda yebha eseceleni.</value>
+    <value>Ayikho ifolda ekude esengeziwe okwamanje.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Ifolda ekude</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Ifayela ku-{0} lishintshiwe, futhi izinguquko zakho lapha azikathunyelwa kuseva. Ayikho inguqulo elahlekayo: leyo ongayigcini igcinwa njengekhophi ku-{1}, futhi ngemva kokulayisha kabusha, i-Ctrl+Z ibuyisa okwakho.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Kukhona inguqulo entsha yaleli fayela ku-{0}.</value>
   </data>
 </root>

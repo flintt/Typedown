@@ -517,7 +517,7 @@
     <value>Uložiť ako vzdialený…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Najprv pridajte vzdialený priečinok v ponuke priečinkov na bočnom paneli.</value>
+    <value>Zatiaľ nebol pridaný žiadny vzdialený priečinok.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Vzdialený priečinok</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Súbor na {0} sa zmenil a vaše zmeny tu ešte nie sú nahrané. Žiadna verzia sa nestratí: tá, ktorú neponecháte, sa uloží ako kópia do {1} a po opätovnom načítaní vráti Ctrl+Z tú vašu.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Na {0} je novšia verzia tohto súboru.</value>
   </data>
 </root>

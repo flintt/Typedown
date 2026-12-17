@@ -517,7 +517,7 @@
     <value>Қашықтағыға сақтау…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Алдымен бүйірлік жолақтың қалта мәзірінде қашықтағы қалта қосыңыз.</value>
+    <value>Әзірге ешбір қашықтағы қалта қосылмаған.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Қашықтағы қалта</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0} ішіндегі файл өзгерді, ал сіздің мұндағы өзгерістеріңіз әлі жүктеп салынбаған. Ешбір нұсқа жоғалмайды: сіз қалдырмаған нұсқа {1} ішінде көшірме ретінде сақталады, ал қайта жүктегеннен кейін Ctrl+Z сіздікін қайтарады.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>{0} ішінде бұл файлдың жаңарақ нұсқасы бар.</value>
   </data>
 </root>

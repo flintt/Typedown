@@ -517,7 +517,7 @@
     <value>Guardar como remoto…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Adicione primeiro uma pasta remota no menu de pastas da barra lateral.</value>
+    <value>Ainda não foi adicionada nenhuma pasta remota.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Pasta remota</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>O ficheiro foi alterado em {0} e as alterações que fez aqui ainda não foram enviadas. Nenhuma versão se perde: a que não mantiver é guardada como cópia em {1} e, depois de recarregar, Ctrl+Z repõe a sua.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Existe uma versão mais recente deste ficheiro em {0}.</value>
   </data>
 </root>

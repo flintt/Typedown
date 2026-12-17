@@ -1674,7 +1674,7 @@
     <comment>侧栏里显示的名字</comment>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>The password of {0} cannot be read here: edit the connection in Settings &gt; Cloud storage and enter it again.</value>
+    <value>The password of {0} cannot be read on this PC. Edit the connection and enter it again.</value>
     <comment>这台电脑上读不到 {0} 的密码：请在 设置 &gt; 云端存储 里编辑这个连接，重新输入。</comment>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
@@ -1682,7 +1682,7 @@
     <comment>新建连接</comment>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>No storage connection is saved yet.</value>
+    <value>To add a remote folder, first connect to your WebDAV or S3 storage.</value>
     <comment>还没有保存的存储连接。</comment>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
@@ -1690,11 +1690,11 @@
     <comment>这里没有文件夹。点“添加”就用这个文件夹。</comment>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} lets this folder be read but not written. Add it anyway, read-only?</value>
+    <value>{0} lets this folder be read but not written. You can add it read-only.</value>
     <comment>{0} 允许读这个文件夹，但不允许写入。仍然添加（只读）？</comment>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} said a test file was saved, but it did not read back the same. Add again to use this folder read-only.</value>
+    <value>{0} said a test file was saved, but it did not read back the same. You can add this folder read-only.</value>
     <comment>{0} 回答测试文件已保存，读回却不一致。再点“添加”就以只读方式使用这个文件夹。</comment>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
@@ -1812,5 +1812,32 @@
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Stopped; what was found stays.</value>
     <comment>已停止，找到的结果保留。</comment>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Edit connection</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Add read-only</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Click a folder to open it. Add uses the folder shown above.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Add a folder to the side bar</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} did not answer within {1} s · Retry</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} did not answer within {1} s; showing the list from {2} · Retry</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} stopped answering part way · Retry</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} stopped answering part way; showing the list from {1} · Retry</value>
   </data>
 </root>

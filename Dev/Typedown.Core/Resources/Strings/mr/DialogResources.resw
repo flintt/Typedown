@@ -517,7 +517,7 @@
     <value>रिमोट म्हणून जतन करा…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>आधी साइड बारच्या फोल्डर मेनूमध्ये रिमोट फोल्डर जोडा.</value>
+    <value>अद्याप कोणतेही रिमोट फोल्डर जोडलेले नाही.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>रिमोट फोल्डर</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0} वरील फाइल बदलली आहे, आणि इथले तुमचे बदल अजून अपलोड झालेले नाहीत. कोणतीही आवृत्ती हरवणार नाही: जी तुम्ही ठेवणार नाही ती {1} मध्ये प्रत म्हणून जतन होईल, आणि पुन्हा लोड केल्यानंतर Ctrl+Z तुमचे बदल परत आणेल.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>{0} वर या फाइलची नवीन आवृत्ती आहे.</value>
   </data>
 </root>

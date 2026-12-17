@@ -1549,22 +1549,22 @@
     <value>ชื่อในแถบด้านข้าง</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>อ่านรหัสผ่านของ {0} ที่นี่ไม่ได้: แก้ไขการเชื่อมต่อใน การตั้งค่า &gt; ที่เก็บข้อมูลบนคลาวด์ แล้วป้อนรหัสผ่านอีกครั้ง</value>
+    <value>อ่านรหัสผ่านของ {0} บนพีซีเครื่องนี้ไม่ได้ แก้ไขการเชื่อมต่อแล้วป้อนรหัสผ่านอีกครั้ง</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>การเชื่อมต่อใหม่</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>ยังไม่มีการเชื่อมต่อที่เก็บข้อมูลที่บันทึกไว้</value>
+    <value>หากต้องการเพิ่มโฟลเดอร์ระยะไกล ให้เชื่อมต่อกับที่เก็บข้อมูล WebDAV หรือ S3 ของคุณก่อน</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>ไม่มีโฟลเดอร์ที่นี่ กด เพิ่ม เพื่อใช้โฟลเดอร์นี้</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} อนุญาตให้อ่านโฟลเดอร์นี้แต่เขียนไม่ได้ ยังจะเพิ่มแบบอ่านอย่างเดียวหรือไม่</value>
+    <value>{0} อนุญาตให้อ่านโฟลเดอร์นี้แต่เขียนไม่ได้ คุณเพิ่มแบบอ่านอย่างเดียวได้</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} ตอบว่าบันทึกไฟล์ทดสอบแล้ว แต่อ่านกลับมาไม่ตรงกัน กด เพิ่ม อีกครั้งเพื่อใช้โฟลเดอร์นี้แบบอ่านอย่างเดียว</value>
+    <value>{0} แจ้งว่าบันทึกไฟล์ทดสอบแล้ว แต่อ่านกลับมาไม่ตรงกัน คุณเพิ่มโฟลเดอร์นี้แบบอ่านอย่างเดียวได้</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>หยุด</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>หยุดแล้ว ผลที่พบยังอยู่</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>แก้ไขการเชื่อมต่อ</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>ลองอีกครั้ง</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>เพิ่มแบบอ่านอย่างเดียว</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>คลิกโฟลเดอร์เพื่อเปิด “เพิ่ม” จะใช้โฟลเดอร์ที่แสดงอยู่ด้านบน</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>เพิ่มโฟลเดอร์ลงในแถบด้านข้าง</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} ไม่ตอบภายใน {1} วินาที · ลองอีกครั้ง</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} ไม่ตอบภายใน {1} วินาที กำลังแสดงรายการจาก {2} · ลองอีกครั้ง</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} หยุดตอบกลางคัน · ลองอีกครั้ง</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} หยุดตอบกลางคัน กำลังแสดงรายการจาก {1} · ลองอีกครั้ง</value>
   </data>
 </root>

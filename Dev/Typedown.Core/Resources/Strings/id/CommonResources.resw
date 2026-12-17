@@ -1549,22 +1549,22 @@
     <value>Nama di bilah samping</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Kata sandi {0} tidak dapat dibaca di sini: edit koneksi di Pengaturan &gt; Penyimpanan awan dan masukkan lagi.</value>
+    <value>Kata sandi {0} tidak dapat dibaca di PC ini. Edit koneksi dan masukkan lagi.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Koneksi baru</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Belum ada koneksi penyimpanan yang disimpan.</value>
+    <value>Untuk menambahkan folder jarak jauh, sambungkan dulu ke penyimpanan WebDAV atau S3 Anda.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Tidak ada folder di sini. Tambahkan akan memakai folder ini.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} mengizinkan folder ini dibaca tetapi tidak ditulis. Tetap tambahkan sebagai hanya-baca?</value>
+    <value>{0} mengizinkan folder ini dibaca tetapi tidak ditulis. Anda dapat menambahkannya sebagai hanya-baca.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} menyatakan file uji telah disimpan, tetapi saat dibaca kembali isinya berbeda. Klik Tambahkan lagi untuk memakai folder ini sebagai hanya-baca.</value>
+    <value>{0} menyatakan file uji telah disimpan, tetapi saat dibaca kembali isinya tidak sama. Anda dapat menambahkan folder ini sebagai hanya-baca.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Hentikan</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Dihentikan; hasil yang ditemukan tetap ada.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Edit koneksi</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Coba lagi</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Tambahkan sebagai hanya-baca</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Klik folder untuk membukanya. “Tambahkan” memakai folder yang ditampilkan di atas.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Tambahkan folder ke bilah samping</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} tidak menjawab dalam {1} dtk · Coba lagi</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} tidak menjawab dalam {1} dtk; menampilkan daftar dari {2} · Coba lagi</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} berhenti menjawab di tengah jalan · Coba lagi</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} berhenti menjawab di tengah jalan; menampilkan daftar dari {1} · Coba lagi</value>
   </data>
 </root>

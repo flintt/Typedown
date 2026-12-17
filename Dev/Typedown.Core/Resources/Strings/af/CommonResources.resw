@@ -1549,22 +1549,22 @@
     <value>Naam in die sybalk</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Die wagwoord van {0} kan nie hier gelees word nie: wysig die verbinding in Instellings &gt; Wolkberging en voer dit weer in.</value>
+    <value>Die wagwoord van {0} kan nie op hierdie rekenaar gelees word nie. Wysig die verbinding en voer dit weer in.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Nuwe verbinding</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Nog geen bergingsverbinding is gestoor nie.</value>
+    <value>Om 'n afgeleë vouer by te voeg, koppel eers aan jou WebDAV- of S3-berging.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Geen vouers hier nie. Voeg by neem hierdie vouer.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} laat toe dat hierdie vouer gelees word, maar nie geskryf nie. Voeg dit tog by, net-lees?</value>
+    <value>{0} laat toe dat hierdie vouer gelees word, maar nie geskryf nie. Jy kan dit net-lees byvoeg.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} het gesê 'n toetslêer is gestoor, maar dit lees nie dieselfde terug nie. Kies weer Voeg by om hierdie vouer net-lees te gebruik.</value>
+    <value>{0} het gesê 'n toetslêer is gestoor, maar dit het nie dieselfde teruggelees nie. Jy kan hierdie vouer net-lees byvoeg.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Stop</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Gestop; wat gevind is, bly.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Wysig verbinding</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Probeer weer</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Voeg by, net-lees</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Klik op 'n vouer om dit oop te maak. “Voeg by” gebruik die vouer hierbo.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Voeg 'n vouer by die sybalk</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} het nie binne {1} s geantwoord nie · Probeer weer</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} het nie binne {1} s geantwoord nie; wys die lys van {2} · Probeer weer</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} het halfpad opgehou antwoord · Probeer weer</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} het halfpad opgehou antwoord; wys die lys van {1} · Probeer weer</value>
   </data>
 </root>

@@ -517,7 +517,7 @@
     <value>Shrani kot oddaljeno…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Najprej dodajte oddaljeno mapo v meniju map v stranski vrstici.</value>
+    <value>Dodana še ni nobena oddaljena mapa.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Oddaljena mapa</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Datoteka na {0} se je spremenila, vaše spremembe tukaj pa še niso naložene na strežnik. Nobena različica se ne izgubi: tista, ki je ne obdržite, se shrani kot kopija v {1}, po ponovnem nalaganju pa Ctrl+Z vrne vašo.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Na {0} je novejša različica te datoteke.</value>
   </data>
 </root>

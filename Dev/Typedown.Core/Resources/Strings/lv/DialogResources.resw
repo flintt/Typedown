@@ -517,7 +517,7 @@
     <value>Saglabāt kā attālu…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Vispirms pievienojiet attālo mapi sānjoslas mapju izvēlnē.</value>
+    <value>Vēl nav pievienota neviena attālā mape.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Attālā mape</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Fails serverī {0} ir mainīts, un jūsu izmaiņas šeit vēl nav augšupielādētas. Neviena versija nepazūd: tā, kuru nepaturat, tiek saglabāta kā kopija mapē {1}, un pēc atkārtotas ielādes Ctrl+Z atjauno jūsējo.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Vietnē {0} ir jaunāka šī faila versija.</value>
   </data>
 </root>

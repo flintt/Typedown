@@ -517,7 +517,7 @@
     <value>Gardar como remoto…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Primeiro engade un cartafol remoto no menú de cartafoles da barra lateral.</value>
+    <value>Aínda non se engadiu ningún cartafol remoto.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Cartafol remoto</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>O ficheiro cambiou en {0} e os teus cambios de aquí aínda non se subiron. Ningunha versión se perde: a que non manteñas gárdase como copia en {1} e, despois de recargar, Ctrl+Z recupera a túa.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Hai unha versión máis recente deste ficheiro en {0}.</value>
   </data>
 </root>

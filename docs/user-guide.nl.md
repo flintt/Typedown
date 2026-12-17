@@ -477,9 +477,12 @@ Blader door, open en sla de Markdown-bestanden op een NAS, Jianguoyun, Nextcloud
 
 ### 8.1 Een externe map toevoegen
 
-1. Sla eerst een verbinding op in **Instellingen → Cloudopslag** (of kies **Nieuwe verbinding…** in de volgende stap).
-2. Klik op de pijl naast de mapnaam bovenaan de zijbalk en kies **Externe map toevoegen…**.
-3. Kies de verbinding (en bij S3 de bucket), klik door naar de map die je wilt, controleer de naam die de zijbalk zal tonen en kies **Toevoegen**. Bij het toevoegen wordt gecontroleerd of de server kan voorkomen dat twee apparaten elkaars wijzigingen overschrijven.
+1. Klik op de pijl naast de mapnaam bovenaan de zijbalk en kies **Externe map toevoegen…**.
+2. Nog geen verbinding opgeslagen? Dan heeft het dialoogvenster alleen **Nieuwe verbinding…**: vul het adres van de server, de gebruikersnaam en het wachtwoord in, kies **Verbinding testen** en daarna **Opslaan**; je komt terug in het dialoogvenster met die verbinding gekozen.
+3. Kies de verbinding (en bij S3 de bucket) en klik op een map om erin te gaan; **Toevoegen** gebruikt de map die boven de lijst staat. Controleer de naam die de zijbalk zal tonen en kies **Toevoegen**. Bij het toevoegen wordt gecontroleerd of de server kan voorkomen dat twee apparaten elkaars wijzigingen overschrijven.
+4. De map wordt geopend in de zijbalk.
+
+Zit er iets in de weg, dan heeft de melding de knop die het oplost: **Verbinding bewerken…** (een verkeerd wachtwoord, een verkeerd adres) of **Opnieuw proberen** (de server gaf geen antwoord). Een map die je wel kunt lezen maar niet beschrijven, kun je toch toevoegen: de knop wordt dan **Alleen-lezen toevoegen**. In **Instellingen → Cloudopslag** heeft elke verbinding ook **Map aan de zijbalk toevoegen…**.
 
 Vanaf dan staat de map in dat menu bij de recente mappen: één klik zet de zijbalk erop; klik er met de rechtermuisknop op voor **Uit lijst verwijderen** (de bestanden op de server blijven onaangeroerd). **Instellingen → Cloudopslag** toont de externe mappen ook onder elke verbinding.
 
@@ -494,16 +497,17 @@ Vanaf dan staat de map in dat menu bij de recente mappen: één klik zet de zijb
 
 - Klik of dubbelklik om te openen, net als bij lokale bestanden. Het bestand wordt gedownload naar een werkkopie op deze pc; afbeeldingen waar het document met een relatief pad naar verwijst, komen mee.
 - Opslaan gaat altijd eerst naar deze pc en wordt op de achtergrond geüpload: **Ctrl+S** uploadt meteen; met automatisch opslaan aan volgt de upload 3 seconden nadat je stopt met typen, en hoogstens elke 30 seconden voor hetzelfde document. Je blijft bewerken terwijl er geüpload wordt; niets wacht op het netwerk.
-- ☁ op een tabblad markeert een extern document, ↑ een upload die wacht of bezig is, ! iets waar jij naar moet kijken. De statusbalk meldt ‘Opgeslagen in X · tijd’, ‘Opgeslagen op deze pc, wacht op upload (reden)’ enzovoort; klik erop om het opnieuw te proberen.
+- Een kleine wolkbadge vóór de naam van een tabblad markeert een extern document (de mapknop van de zijbalk heeft hem ook); ↑ markeert een upload die wacht of bezig is, ! iets waar jij naar moet kijken. De statusbalk meldt ‘Opgeslagen in X · tijd’, ‘Opgeslagen op deze pc, wacht op upload (reden)’ enzovoort; klik erop om het opnieuw te proberen.
 - Is de server niet bereikbaar, dan blijft de tekst op deze pc en wordt hij later vanzelf geüpload; afsluiten wacht hoogstens 5 seconden extra, en wat overblijft gaat bij de volgende start omhoog.
-- Heeft iemand anders (of een ander apparaat) het bestand op de server gewijzigd, dan krijg je de vraag: **Mijn versie behouden** of **Opnieuw laden**; de versie die je niet hebt behouden gaat naar de map Kept, en na Opnieuw laden haalt Ctrl+Z je wijzigingen terug. Heb je niets gewijzigd, dan wordt een nieuwere versie op de server vanzelf geladen.
-- **Bestand → Opslaan als extern…** slaat het huidige document op in een externe map.
+- Heeft iemand anders (of een ander apparaat) het bestand op de server gewijzigd, dan krijg je de vraag: **Mijn versie behouden** of **Opnieuw laden**; de versie die je niet hebt behouden gaat naar de map Kept, en na Opnieuw laden haalt Ctrl+Z je wijzigingen terug. Heb je niets gewijzigd, dan wordt een nieuwere versie op de server vanzelf geladen; staat **Automatisch opnieuw laden bij externe wijziging** uit in Instellingen, dan zegt een melding dat die er is, met de knop **Opnieuw laden**.
+- **Bestand → Opslaan als extern…** slaat het huidige document op in een externe map (is er nog geen, dan biedt het eerst **Externe map toevoegen…** aan).
 
 ### 8.4 Bestanden en zoeken
 
 - Klik met de rechtermuisknop op een externe map voor Nieuw bestand, Nieuwe map, Naam wijzigen en Verwijderen (verwijderd op de server, niet naar de Prullenbak; de kopie op deze pc wordt eerst in Kept bewaard). Een bestand heeft ook **Een kopie downloaden…** en **Extern adres kopiëren** (zonder wachtwoord erin).
 - Een extern bestand naar een andere map op dezelfde locatie slepen verplaatst het; bestanden vanuit Verkenner naar een externe map slepen uploadt kopieën, met een vraag bij een naam die er al is (Vervangen, Beide behouden of Overslaan).
 - Het zoeken in de zijbalk werkt ook in externe mappen: bestandsnamen worden gezocht in de mappen die nog niet zijn geopend (hoogstens 200 mappen, en je kunt het stoppen); inhoud wordt alleen doorzocht in de bestanden die al zijn gedownload, totdat je **De inhoud van de hele externe map doorzoeken…** kiest, dat de rest downloadt om die te doorzoeken en je eerst ongeveer zegt hoeveel dat is als het er veel zijn.
+- **Snel openen** (Ctrl+P) in een externe map biedt de bestanden uit de mappen die al zijn geopend, zonder de server opnieuw te vragen.
 
 ---
 

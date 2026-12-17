@@ -1549,22 +1549,22 @@
     <value>الاسم في الشريط الجانبي</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>تتعذر قراءة كلمة مرور {0} هنا: حرّر الاتصال من الإعدادات &gt; التخزين السحابي وأدخلها مرة أخرى.</value>
+    <value>تتعذّر قراءة كلمة مرور {0} على هذا الكمبيوتر. حرّر الاتصال وأدخلها مرة أخرى.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>اتصال جديد</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>لم يتم حفظ أي اتصال تخزين بعد.</value>
+    <value>لإضافة مجلد بعيد، اتصل أولًا بتخزين WebDAV أو S3 الخاص بك.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>لا توجد مجلدات هنا. "إضافة" تستخدم هذا المجلد.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>يسمح {0} بقراءة هذا المجلد دون الكتابة فيه. هل تريد إضافته على أي حال للقراءة فقط؟</value>
+    <value>يسمح {0} بقراءة هذا المجلد دون الكتابة فيه. يمكنك إضافته للقراءة فقط.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>أفاد {0} بأن ملف اختبار قد حُفظ، لكن قراءته مجددًا لم تطابق. انقر "إضافة" مرة أخرى لاستخدام هذا المجلد للقراءة فقط.</value>
+    <value>أفاد {0} بأن ملف اختبار قد حُفظ، لكن قراءته لم تُرجع المحتوى نفسه. يمكنك إضافة هذا المجلد للقراءة فقط.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>إيقاف</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>تم الإيقاف؛ تبقى النتائج التي عُثر عليها.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>تحرير الاتصال</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>إضافة للقراءة فقط</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>انقر مجلدًا لفتحه. تستخدم «إضافة» المجلد المعروض أعلاه.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>إضافة مجلد إلى الشريط الجانبي</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>لم يردّ {0} خلال {1} ث · إعادة المحاولة</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>لم يردّ {0} خلال {1} ث؛ تُعرض القائمة من {2} · إعادة المحاولة</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>توقّف {0} عن الرد في منتصف الطريق · إعادة المحاولة</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>توقّف {0} عن الرد في منتصف الطريق؛ تُعرض القائمة من {1} · إعادة المحاولة</value>
   </data>
 </root>

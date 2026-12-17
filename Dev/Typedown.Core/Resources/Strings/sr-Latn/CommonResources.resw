@@ -1549,22 +1549,22 @@
     <value>Naziv na bočnoj traci</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Lozinka za {0} ne može da se pročita ovde: uredite vezu u Podešavanja &gt; Skladište u oblaku i ponovo je unesite.</value>
+    <value>Lozinka za {0} ne može da se pročita na ovom računaru. Uredite vezu i ponovo je unesite.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Nova veza</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Još nije sačuvana nijedna veza sa skladištem.</value>
+    <value>Da biste dodali udaljenu fasciklu, najpre se povežite sa svojim WebDAV ili S3 skladištem.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Ovde nema fascikli. Dodaj uzima ovu fasciklu.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} dozvoljava čitanje ove fascikle, ali ne i upisivanje. Ipak je dodati, samo za čitanje?</value>
+    <value>{0} dozvoljava čitanje ove fascikle, ali ne i upisivanje. Možete je dodati samo za čitanje.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} je rekao da je probna datoteka sačuvana, ali se ne čita isto. Ponovo kliknite na Dodaj da biste koristili ovu fasciklu samo za čitanje.</value>
+    <value>{0} je javio da je probna datoteka sačuvana, ali ponovno čitanje nije dalo isto. Ovu fasciklu možete dodati samo za čitanje.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Zaustavi</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Zaustavljeno; ono što je pronađeno ostaje.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Uredi vezu</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Pokušaj ponovo</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Dodaj samo za čitanje</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Kliknite na fasciklu da biste je otvorili. „Dodaj“ koristi fasciklu prikazanu iznad.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Dodaj fasciklu na bočnu traku</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} nije odgovorio u roku od {1} s · Pokušaj ponovo</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} nije odgovorio u roku od {1} s; prikazuje se lista od {2} · Pokušaj ponovo</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} je prestao da odgovara usred odgovora · Pokušaj ponovo</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} je prestao da odgovara usred odgovora; prikazuje se lista od {1} · Pokušaj ponovo</value>
   </data>
 </root>

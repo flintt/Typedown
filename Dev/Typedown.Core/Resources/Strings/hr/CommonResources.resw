@@ -1549,22 +1549,22 @@
     <value>Naziv na bočnoj traci</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Lozinka za {0} ne može se ovdje pročitati: uredite vezu u Postavke &gt; Pohrana u oblaku i ponovno je unesite.</value>
+    <value>Lozinka za {0} ne može se pročitati na ovom računalu. Uredite vezu i ponovno je unesite.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Nova veza</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Još nije spremljena nijedna veza s pohranom.</value>
+    <value>Da biste dodali udaljenu mapu, najprije se povežite sa svojom WebDAV ili S3 pohranom.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Ovdje nema mapa. Dodaj uzima ovu mapu.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} dopušta čitanje ove mape, ali ne i pisanje. Ipak je dodati, samo za čitanje?</value>
+    <value>{0} dopušta čitanje ove mape, ali ne i pisanje. Možete je dodati samo za čitanje.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} je javio da je probna datoteka spremljena, ali se ne čita jednako. Ponovno odaberite Dodaj da biste ovu mapu koristili samo za čitanje.</value>
+    <value>{0} je javio da je testna datoteka spremljena, ali ponovno čitanje nije dalo isto. Ovu mapu možete dodati samo za čitanje.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Zaustavi</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Zaustavljeno; pronađeno ostaje.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Uredi vezu</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Pokušaj ponovno</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Dodaj samo za čitanje</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Kliknite mapu da biste je otvorili. „Dodaj” koristi mapu prikazanu iznad.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Dodaj mapu na bočnu traku</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} nije odgovorio unutar {1} s · Pokušaj ponovno</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} nije odgovorio unutar {1} s; prikazuje se popis od {2} · Pokušaj ponovno</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} je prestao odgovarati usred odgovora · Pokušaj ponovno</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} je prestao odgovarati usred odgovora; prikazuje se popis od {1} · Pokušaj ponovno</value>
   </data>
 </root>

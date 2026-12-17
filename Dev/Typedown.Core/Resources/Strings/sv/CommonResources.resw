@@ -1549,22 +1549,22 @@
     <value>Namn i sidofältet</value>
   </data>
   <data name="RemoteTree.Dialog.NeedsSecret" xml:space="preserve">
-    <value>Lösenordet för {0} kan inte läsas här: redigera anslutningen under Inställningar &gt; Molnlagring och ange det igen.</value>
+    <value>Lösenordet för {0} kan inte läsas på den här datorn. Redigera anslutningen och ange det igen.</value>
   </data>
   <data name="RemoteTree.Dialog.NewConnection" xml:space="preserve">
     <value>Ny anslutning</value>
   </data>
   <data name="RemoteTree.Dialog.NoConnections" xml:space="preserve">
-    <value>Ingen lagringsanslutning har sparats ännu.</value>
+    <value>Om du vill lägga till en fjärrmapp ansluter du först till din WebDAV- eller S3-lagring.</value>
   </data>
   <data name="RemoteTree.Dialog.NoSubfolders" xml:space="preserve">
     <value>Här finns inga mappar. Lägg till tar den här mappen.</value>
   </data>
   <data name="RemoteTree.Dialog.NoWrite" xml:space="preserve">
-    <value>{0} låter den här mappen läsas men inte skrivas. Lägga till den ändå, skrivskyddad?</value>
+    <value>{0} låter den här mappen läsas men inte skrivas. Du kan lägga till den skrivskyddad.</value>
   </data>
   <data name="RemoteTree.Dialog.ReadOnly" xml:space="preserve">
-    <value>{0} svarade att en testfil sparades, men den läses inte tillbaka likadant. Klicka på Lägg till igen för att använda mappen skrivskyddad.</value>
+    <value>{0} sa att en testfil sparades, men den lästes inte tillbaka likadan. Du kan lägga till den här mappen skrivskyddad.</value>
   </data>
   <data name="RemoteTree.Dialog.Stop" xml:space="preserve">
     <value>Stoppa</value>
@@ -1652,5 +1652,32 @@
   </data>
   <data name="RemoteSearch.Stopped" xml:space="preserve">
     <value>Stoppad; det som hittats finns kvar.</value>
+  </data>
+  <data name="RemoteTree.Dialog.EditConnection" xml:space="preserve">
+    <value>Redigera anslutning</value>
+  </data>
+  <data name="RemoteTree.Dialog.TryAgain" xml:space="preserve">
+    <value>Försök igen</value>
+  </data>
+  <data name="RemoteTree.Dialog.AddReadOnly" xml:space="preserve">
+    <value>Lägg till skrivskyddad</value>
+  </data>
+  <data name="RemoteTree.Dialog.PickHint" xml:space="preserve">
+    <value>Klicka på en mapp för att öppna den. ”Lägg till” använder mappen som visas ovan.</value>
+  </data>
+  <data name="RemoteTree.AddFolderFrom" xml:space="preserve">
+    <value>Lägg till en mapp i sidofältet</value>
+  </data>
+  <data name="RemoteTree.NoAnswer" xml:space="preserve">
+    <value>{0} svarade inte inom {1} s · Försök igen</value>
+  </data>
+  <data name="RemoteTree.NoAnswerList" xml:space="preserve">
+    <value>{0} svarade inte inom {1} s; visar listan från {2} · Försök igen</value>
+  </data>
+  <data name="RemoteTree.CutOff" xml:space="preserve">
+    <value>{0} slutade svara halvvägs · Försök igen</value>
+  </data>
+  <data name="RemoteTree.CutOffList" xml:space="preserve">
+    <value>{0} slutade svara halvvägs; visar listan från {1} · Försök igen</value>
   </data>
 </root>

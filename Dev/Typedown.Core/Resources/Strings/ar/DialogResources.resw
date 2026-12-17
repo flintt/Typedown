@@ -517,7 +517,7 @@
     <value>حفظ كملف بعيد…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>أضف أولًا مجلدًا بعيدًا من قائمة المجلدات في الشريط الجانبي.</value>
+    <value>لم تتم إضافة أي مجلد بعيد بعد.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>المجلد البعيد</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>تغيّر الملف على {0}، وتغييراتك هنا لم تُرفع بعد. لن تضيع أي نسخة: النسخة التي لا تحتفظ بها تُحفظ نسخةً في {1}، وبعد إعادة التحميل يعيد Ctrl+Z تغييراتك.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>توجد نسخة أحدث من هذا الملف على {0}.</value>
   </data>
 </root>

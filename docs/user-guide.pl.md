@@ -477,9 +477,12 @@ Przeglądaj, otwieraj i zapisuj pliki Markdown na serwerze NAS, w Jianguoyun, Ne
 
 ### 8.1 Dodawanie folderu zdalnego
 
-1. Najpierw zapisz połączenie w **Ustawienia → Magazyn w chmurze** (albo wybierz **Nowe połączenie…** w następnym kroku).
-2. Kliknij strzałkę obok nazwy folderu u góry paska bocznego i wybierz **Dodaj folder zdalny…**.
-3. Wybierz połączenie (a dla S3 także zasobnik), przejdź kliknięciami do wybranego folderu, sprawdź nazwę, którą pokaże pasek boczny, i wybierz **Dodaj**. Przy dodawaniu sprawdzane jest, czy serwer potrafi zapobiec temu, by dwa urządzenia nadpisały sobie nawzajem zmiany.
+1. Kliknij strzałkę obok nazwy folderu u góry paska bocznego i wybierz **Dodaj folder zdalny…**.
+2. Nie masz jeszcze zapisanego połączenia? Okno dialogowe ma wtedy tylko **Nowe połączenie…**: wpisz adres serwera, nazwę użytkownika i hasło, wybierz **Testuj połączenie**, a potem **Zapisz**; wrócisz do okna dialogowego z tym połączeniem już wybranym.
+3. Wybierz połączenie (a dla S3 także zasobnik) i kliknij folder, aby do niego wejść; **Dodaj** używa folderu pokazanego nad listą. Sprawdź nazwę, którą pokaże pasek boczny, i wybierz **Dodaj**. Przy dodawaniu sprawdzane jest, czy serwer potrafi zapobiec temu, by dwa urządzenia nadpisały sobie nawzajem zmiany.
+4. Folder otworzy się na pasku bocznym.
+
+Gdy coś stoi na przeszkodzie, komunikat zawiera przycisk, który to załatwia: **Edytuj połączenie…** (błędne hasło, błędny adres) lub **Spróbuj ponownie** (serwer nie odpowiedział). Folder, który można czytać, ale nie można w nim zapisywać, i tak da się dodać: przycisk zmienia się wtedy na **Dodaj tylko do odczytu**. W **Ustawienia → Magazyn w chmurze** każde połączenie ma też **Dodaj folder do paska bocznego…**.
 
 Od tej chwili folder jest w tym menu razem z ostatnio używanymi folderami: jedno kliknięcie przełącza na niego pasek boczny; po kliknięciu prawym przyciskiem możesz wybrać **Usuń z listy** (pliki na serwerze pozostają nietknięte). Także **Ustawienia → Magazyn w chmurze** pokazuje foldery zdalne pod każdym połączeniem.
 
@@ -494,16 +497,17 @@ Od tej chwili folder jest w tym menu razem z ostatnio używanymi folderami: jedn
 
 - Kliknij lub kliknij dwukrotnie, aby otworzyć, tak jak pliki lokalne. Plik jest pobierany do kopii roboczej na tym komputerze; obrazy, do których dokument odwołuje się ścieżką względną, są pobierane razem z nim.
 - Zapis zawsze trafia najpierw na ten komputer, a przesyłanie odbywa się w tle: **Ctrl+S** przesyła od razu; przy włączonym autozapisie przesyłanie następuje 3 sekundy po tym, jak przestaniesz pisać, i nie częściej niż co 30 sekund dla tego samego dokumentu. Podczas przesyłania piszesz dalej; nic nie czeka na sieć.
-- ☁ na karcie oznacza dokument zdalny, ↑ przesyłanie oczekujące lub trwające, ! coś, co wymaga Twojej uwagi. Pasek stanu pokazuje „Zapisano w X · godzina”, „Zapisano na tym komputerze, czeka na przesłanie (powód)” itp.; kliknij go, aby spróbować ponownie.
+- Mała plakietka z chmurą przed nazwą karty oznacza dokument zdalny (ma ją też przycisk folderu na pasku bocznym); ↑ oznacza przesyłanie oczekujące lub trwające, ! coś, co wymaga Twojej uwagi. Pasek stanu pokazuje „Zapisano w X · godzina”, „Zapisano na tym komputerze, czeka na przesłanie (powód)” itp.; kliknij go, aby spróbować ponownie.
 - Gdy serwer jest nieosiągalny, tekst zostaje na tym komputerze i zostanie przesłany później sam; zamykanie aplikacji czeka najwyżej 5 sekund dłużej, a to, co zostało, zostanie przesłane przy następnym uruchomieniu.
-- Gdy ktoś inny (lub inne urządzenie) zmienił plik na serwerze, pojawi się pytanie: **Zachowaj moją** czy **Wczytaj ponownie**; wersja, której nie zachowasz, trafia do folderu Kept, a po Wczytaj ponownie Ctrl+Z przywraca Twoje zmiany. Jeśli niczego nie zmieniłeś, nowsza wersja z serwera zostanie wczytana sama.
-- **Plik → Zapisz zdalnie jako…** zapisuje bieżący dokument w folderze zdalnym.
+- Gdy ktoś inny (lub inne urządzenie) zmienił plik na serwerze, pojawi się pytanie: **Zachowaj moją** czy **Wczytaj ponownie**; wersja, której nie zachowasz, trafia do folderu Kept, a po Wczytaj ponownie Ctrl+Z przywraca Twoje zmiany. Jeśli niczego nie zmieniłeś, nowsza wersja z serwera zostanie wczytana sama; gdy w Ustawieniach wyłączone jest **Automatycznie wczytuj ponownie po zmianie zewnętrznej**, powiadomienie informuje o nowszej wersji i ma przycisk **Wczytaj ponownie**.
+- **Plik → Zapisz zdalnie jako…** zapisuje bieżący dokument w folderze zdalnym (gdy nie ma jeszcze żadnego, najpierw proponuje **Dodaj folder zdalny…**).
 
 ### 8.4 Pliki i wyszukiwanie
 
 - Kliknij folder zdalny prawym przyciskiem, aby wybrać Nowy plik, Nowy folder, Zmień nazwę i Usuń (usuwane na serwerze, nie do Kosza; kopia na tym komputerze jest najpierw zachowywana w Kept). Plik ma też **Pobierz kopię…** i **Kopiuj adres zdalny** (bez hasła).
 - Przeciągnięcie pliku zdalnego na inny folder w tej samej lokalizacji przenosi go; przeciągnięcie plików z Eksploratora plików na folder zdalny przesyła ich kopie, a przy nazwie, która już istnieje, pojawia się pytanie (Zamień, Zachowaj oba lub Pomiń).
 - Wyszukiwanie na pasku bocznym działa także w folderach zdalnych: nazwy plików są szukane również w jeszcze nieotwartych folderach (najwyżej 200 folderów, i możesz je zatrzymać); zawartość jest przeszukiwana tylko w już pobranych plikach, dopóki nie wybierzesz **Przeszukaj zawartość całego folderu zdalnego…**, co pobiera resztę, by ją przeszukać, a gdy plików jest dużo, najpierw podaje, ile mniej więcej to jest.
+- **Szybkie otwieranie** (Ctrl+P) w folderze zdalnym podsuwa jego pliki z już otwartych folderów, bez ponownego pytania serwera.
 
 ---
 

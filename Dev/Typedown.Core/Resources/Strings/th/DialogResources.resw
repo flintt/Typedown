@@ -517,7 +517,7 @@
     <value>บันทึกเป็นไฟล์ระยะไกล…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>เพิ่มโฟลเดอร์ระยะไกลในเมนูโฟลเดอร์ของแถบด้านข้างก่อน</value>
+    <value>ยังไม่ได้เพิ่มโฟลเดอร์ระยะไกล</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>โฟลเดอร์ระยะไกล</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>ไฟล์บน {0} ถูกเปลี่ยน และการเปลี่ยนแปลงของคุณที่นี่ยังไม่ได้อัปโหลด ไม่มีฉบับใดหายไป: ฉบับที่คุณไม่เก็บจะถูกบันทึกเป็นสำเนาไว้ใน {1} และหลังโหลดใหม่ Ctrl+Z จะนำของคุณกลับมา</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>มีไฟล์นี้เวอร์ชันใหม่กว่าอยู่บน {0}</value>
   </data>
 </root>

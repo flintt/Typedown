@@ -517,7 +517,7 @@
     <value>שמירה כמרוחק…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>הוסיפו קודם תיקייה מרוחקת מתפריט התיקיות בסרגל הצד.</value>
+    <value>עדיין לא נוספה תיקייה מרוחקת.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>תיקייה מרוחקת</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>הקובץ השתנה ב-{0}, והשינויים שלך כאן עדיין לא הועלו. אף גרסה לא הולכת לאיבוד: הגרסה שלא תשמור נשמרת כעותק ב-{1}, ואחרי טעינה מחדש Ctrl+Z מחזיר את שלך.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>יש ב-{0} גרסה חדשה יותר של קובץ זה.</value>
   </data>
 </root>

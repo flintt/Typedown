@@ -1485,14 +1485,17 @@ namespace Typedown.Services.Automation
                     var found = Find(FindInWindow<Core.Controls.SidePanelControls.Pages.FolderPage>(app)?.WorkFolderExplorerItem);
                     return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["done"] = found?.ShowMoreForTests() == true };
                 })));
-            // Every remote folder taken off the list, the servers' back-offs and budgets forgotten (a case's clean-up).
-            methods.Add(new MethodDescriptor("test.remote.reset", null, "test.remote.reset/1", (c, ct) =>
+            // Every remote folder taken off the list, the servers' back-offs and budgets forgotten (a case's clean-up);
+            // {connections: true}: every saved storage connection removed too (a new user's start, RT26).
+            methods.Add(new MethodDescriptor("test.remote.reset", null, "test.remote.reset/1", async (c, ct) =>
             {
+                if (c.Params.OptionalBoolean("connections", false))
+                    foreach (var e in Core.Services.StorageConnectionStore.All()) await Core.Services.StorageConnectionStore.RemoveAsync(e.Id);
                 // Their documents forgotten too: an upload left waiting by one case is not the next case's notice (E2E job 1175).
                 foreach (var l in Core.Services.RemoteLocations.Shared.All) { Core.Services.RemoteLocations.Documents.Forget(l.Id, ""); Core.Services.RemoteLocations.Shared.Remove(l.Id); }
                 Typedown.Storage.StorageClient.ClearBackOff();
                 Typedown.Storage.StorageRequestBudget.Clear();
-                return System.Threading.Tasks.Task.FromResult((Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject());
+                return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject();
             }));
             // The remote tree as it is (RT cases): every row shown under the root, depth first - its name, app path, kind,
             // whether it is open, a notice (and its icon) or a warning; the location's session: the requests it sent, the
@@ -1533,6 +1536,8 @@ namespace Typedown.Services.Automation
                         {
                             ["open"] = Core.Controls.RemoteFolderDialog.OpenDialog != null, ["result"] = Core.Controls.RemoteFolderDialog.LastResult,
                             ["folder"] = Core.Controls.RemoteFolderDialog.ShownFolder, ["folders"] = new Newtonsoft.Json.Linq.JArray(Core.Controls.RemoteFolderDialog.ShownFolders),
+                            // The connection's editor (opened from the dialog's New connection… or Edit connection…): open, what it said last.
+                            ["editorOpen"] = Core.Pages.SettingPages.CloudStorageEditor.OpenDialog != null, ["editorResult"] = Core.Pages.SettingPages.CloudStorageEditor.LastResult,
                         },
                     };
                 })));

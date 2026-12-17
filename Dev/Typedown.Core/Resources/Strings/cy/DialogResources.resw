@@ -517,7 +517,7 @@
     <value>Cadw fel Pell…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>Ychwanegwch ffolder pell yn newislen ffolderi'r bar ochr yn gyntaf.</value>
+    <value>Does dim ffolder pell wedi'i ychwanegu eto.</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>Ffolder pell</value>
@@ -527,5 +527,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>Mae'r ffeil wedi newid ar {0}, ac nid yw eich newidiadau yma wedi'u llwytho i fyny eto. Ni chollir yr un fersiwn: caiff yr un nad ydych yn ei chadw ei chadw fel copi yn {1}, ac ar ôl Ail-lwytho, mae Ctrl+Z yn dod â'ch un chi yn ôl.</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>Mae fersiwn mwy newydd o'r ffeil hon ar {0}.</value>
   </data>
 </root>

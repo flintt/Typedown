@@ -522,7 +522,7 @@
     <value>另存为远程…</value>
   </data>
   <data name="RemoteDoc.NoLocations" xml:space="preserve">
-    <value>请先在侧栏的文件夹菜单里添加远程文件夹。</value>
+    <value>还没有添加远程文件夹。</value>
   </data>
   <data name="RemoteDoc.Location" xml:space="preserve">
     <value>远程文件夹</value>
@@ -532,5 +532,8 @@
   </data>
   <data name="RemoteDoc.ConflictBody" xml:space="preserve">
     <value>{0} 上的文件已被修改，而你这里的更改还没上传。两份都不会丢：没保留的那份会存为副本，放在 {1}；重新加载后按 Ctrl+Z 可找回你的更改。</value>
+  </data>
+  <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
+    <value>{0} 上有这个文件的新版本。</value>
   </data>
 </root>

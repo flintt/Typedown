@@ -477,9 +477,12 @@ Navegue, abra e guarde os ficheiros Markdown de um NAS, do Jianguoyun, do Nextcl
 
 ### 8.1 Adicionar uma pasta remota
 
-1. Guarde primeiro uma ligação em **Definições → Armazenamento na nuvem** (ou escolha **Nova ligação…** no passo seguinte).
-2. Clique na seta ao lado do nome da pasta, no topo da barra lateral, e escolha **Adicionar pasta remota…**.
-3. Escolha a ligação (e, no S3, o bucket), entre com cliques até à pasta pretendida, confirme o nome que a barra lateral vai mostrar e escolha **Adicionar**. Ao adicioná-la, verifica-se se o servidor consegue impedir que dois dispositivos sobrescrevam as alterações um do outro.
+1. Clique na seta ao lado do nome da pasta, no topo da barra lateral, e escolha **Adicionar pasta remota…**.
+2. Ainda não guardou nenhuma ligação? A caixa de diálogo só tem **Nova ligação…**: introduza o endereço do servidor, o nome de utilizador e a palavra-passe, escolha **Testar ligação** e depois **Guardar**; regressa à caixa de diálogo com essa ligação escolhida.
+3. Escolha a ligação (e, no S3, o bucket) e clique numa pasta para entrar nela; **Adicionar** usa a pasta mostrada acima da lista. Confirme o nome que a barra lateral vai mostrar e escolha **Adicionar**. Ao adicioná-la, verifica-se se o servidor consegue impedir que dois dispositivos sobrescrevam as alterações um do outro.
+4. A pasta abre-se na barra lateral.
+
+Quando algo o impede, a mensagem tem o botão que resolve o problema: **Editar ligação…** (uma palavra-passe errada, um endereço errado) ou **Tentar novamente** (o servidor não respondeu). Uma pasta que pode ser lida mas não escrita pode ser adicionada na mesma: o botão passa a **Adicionar só de leitura**. Em **Definições → Armazenamento na nuvem**, cada ligação tem também **Adicionar uma pasta à barra lateral…**.
 
 A partir daí, fica nesse menu com as pastas recentes: um clique põe a barra lateral nela; clique com o botão direito para **Remover da lista** (os ficheiros no servidor não são alterados). **Definições → Armazenamento na nuvem** também lista as pastas remotas de cada ligação.
 
@@ -494,16 +497,17 @@ A partir daí, fica nesse menu com as pastas recentes: um clique põe a barra la
 
 - Clique ou faça duplo clique para abrir, como com os ficheiros locais. O ficheiro é transferido para uma cópia de trabalho neste PC; as imagens que o documento indica por um caminho relativo vêm com ele.
 - Guardar grava sempre primeiro neste PC e carrega o ficheiro em segundo plano: **Ctrl+S** carrega-o de imediato; com a gravação automática ativada, o carregamento acontece 3 segundos depois de parar de escrever, e no máximo a cada 30 segundos para o mesmo documento. Continua a editar enquanto carrega; nada fica à espera da rede.
-- ☁ num separador assinala um documento remoto, ↑ um carregamento à espera ou em curso, ! algo que precisa de si. A barra de estado indica «Guardado em X · hora», «Guardado neste PC, à espera de carregamento (motivo)» e assim por diante; clique nela para tentar novamente.
+- Um pequeno emblema de nuvem antes do nome de um separador assinala um documento remoto (o botão de pasta da barra lateral também o tem); ↑ assinala um carregamento à espera ou em curso, ! algo que precisa de si. A barra de estado indica «Guardado em X · hora», «Guardado neste PC, à espera de carregamento (motivo)» e assim por diante; clique nela para tentar novamente.
 - Quando não é possível aceder ao servidor, o texto fica neste PC e é carregado mais tarde automaticamente; ao sair, espera-se no máximo mais 5 segundos, e o que faltar é carregado no próximo arranque.
-- Quando outra pessoa (ou outro dispositivo) alterou o ficheiro no servidor, é-lhe perguntado: **Manter a minha** ou **Recarregar**; a versão que não manteve vai para a pasta Kept e, depois de recarregar, Ctrl+Z repõe as suas alterações. Se não alterou nada, a versão mais recente no servidor é carregada automaticamente.
-- **Ficheiro → Guardar como remoto…** guarda o documento atual numa pasta remota.
+- Quando outra pessoa (ou outro dispositivo) alterou o ficheiro no servidor, é-lhe perguntado: **Manter a minha** ou **Recarregar**; a versão que não manteve vai para a pasta Kept e, depois de recarregar, Ctrl+Z repõe as suas alterações. Se não alterou nada, a versão mais recente no servidor é carregada automaticamente; com **Recarregar automaticamente em alterações externas** desativado nas Definições, um aviso indica que existe uma e oferece **Recarregar**.
+- **Ficheiro → Guardar como remoto…** guarda o documento atual numa pasta remota (se ainda não houver nenhuma, propõe primeiro **Adicionar pasta remota…**).
 
 ### 8.4 Ficheiros e pesquisa
 
 - Clique com o botão direito numa pasta remota para Novo ficheiro, Nova pasta, Renomear e Eliminar (é eliminado no servidor e não vai para a Reciclagem; antes, a cópia neste PC é guardada em Kept). Um ficheiro tem também **Transferir uma cópia…** e **Copiar endereço remoto** (sem a palavra-passe).
 - Arrastar um ficheiro remoto para outra pasta da mesma localização move-o; arrastar ficheiros do Explorador de Ficheiros para uma pasta remota carrega cópias e, se já existir um com o mesmo nome, pergunta o que fazer (Substituir, Manter ambos ou Ignorar).
 - A pesquisa da barra lateral também funciona em pastas remotas: os nomes de ficheiro são procurados também nas pastas ainda não abertas (no máximo 200 pastas, e pode pará-la); o conteúdo só é pesquisado nos ficheiros já transferidos, até escolher **Pesquisar o conteúdo de toda a pasta remota…**, que transfere os restantes para os pesquisar e, quando são muitos, indica-lhe antes quanto é, aproximadamente.
+- A **Abertura rápida** (Ctrl+P) numa pasta remota apresenta os ficheiros das pastas já abertas, sem voltar a consultar o servidor.
 
 ---
 
