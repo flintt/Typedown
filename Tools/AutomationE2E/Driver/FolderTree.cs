@@ -372,7 +372,8 @@ internal static partial class Program
     /// other file in the current tab (the drop refused, the release that ended the drag was taken for a click on the row
     /// under the pointer). Let go over a file, over the tree's empty space below its rows, and over a folder (it moves
     /// there): after the double-click time the tab shown is still the same, no tab has either file, the files are as they
-    /// were. Then a click on a file still opens it in the current tab (a second click on another file replaces it), and a
+    /// were; and so while it is held there, before it is let go (the user, later: it opens with the button still down).
+    /// Then a click on a file still opens it in the current tab (a second click on another file replaces it), and a
     /// double click opens one in a tab of its own.
     /// </summary>
     private static async Task FT07(List<string> notes)
@@ -410,10 +411,21 @@ internal static partial class Program
             async Task DragAndCheck(string what, (int X, int Y) to, string shot, bool moves)
             {
                 var before = Files();
-                await Drag(window, CenterOf(RowOf(N("b"))!), to, 40, async () => { await Task.Delay(700); notes.Add($"shot, {what}: " + Screenshot(shot)); });
+                // Held there longer than the double-click time and a second before it is let go: the user saw the file
+                // under the pointer open while the button was still down. What it was then is checked once the button is
+                // up (a failure while held would leave it down).
+                string? heldActive = null; var heldTabs = 0; var heldOpened = false;
+                await Drag(window, CenterOf(RowOf(N("b"))!), to, 40, async () =>
+                {
+                    await Task.Delay(2500);
+                    heldActive = await Active(); heldTabs = (await Docs()).Count; heldOpened = await HasTab("c") || await HasTab("b");
+                    notes.Add($"shot, {what}, held: " + Screenshot(shot));
+                });
+                notes.Add($"held {what}: active {heldActive}; tabs {heldTabs}; b or c open {heldOpened}; the log: {string.Join(" | ", LogLines("side bar:").TakeLast(3))}; opens: {string.Join(" | ", LogLines("open in the current tab").TakeLast(3))}");
+                Check(!heldOpened && heldActive?.EndsWith(N("a")) == true && heldTabs == tabs, $"held {what} (the button down): nothing opened (shown: {heldActive}, tabs {heldTabs})");
                 await Task.Delay(1500);
                 var after = Files();
-                notes.Add($"let go {what}: active {await Active()}; tabs {(await Docs()).Count}; files {Show(after)}; the log: {string.Join(" | ", LogLines("side bar:").TakeLast(3))}");
+                notes.Add($"let go {what}: active {await Active()}; tabs {(await Docs()).Count}; files {Show(after)}; the log: {string.Join(" | ", LogLines("side bar:").TakeLast(3))}; opens: {string.Join(" | ", LogLines("open in the current tab").TakeLast(3))}");
                 Check(!await HasTab("c") && !await HasTab("b"), $"let go {what}: no tab opened b or c");
                 Check((await Active())?.EndsWith(N("a")) == true, $"let go {what}: the tab shown is still a.md (shown: {await Active()})");
                 Check((await Docs()).Count == tabs, $"let go {what}: no tab added");

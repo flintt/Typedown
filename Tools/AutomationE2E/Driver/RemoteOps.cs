@@ -225,11 +225,19 @@ internal static partial class Program
             async Task CheckNothingOpened(string what)
             {
                 await Task.Delay(1500);
-                notes.Add($"let go {what}: active {await ActiveDocument(c, windowId)} (the local one {local}); tabs {(await Docs()).Count}; the log: {string.Join(" | ", LogLines("side bar:").TakeLast(3))}");
+                notes.Add($"let go {what}: active {await ActiveDocument(c, windowId)} (the local one {local}); tabs {(await Docs()).Count}; the log: {string.Join(" | ", LogLines("side bar:").TakeLast(3))}; opens: {string.Join(" | ", LogLines("open in the current tab").TakeLast(3))}");
                 Check(!await HasTab("b.md") && !await HasTab("c.md"), $"let go {what}: no tab opened b.md or c.md");
                 Check(await ActiveDocument(c, windowId) == local && (await Docs()).Count == tabs, $"let go {what}: the tab shown is the same, none added");
             }
-            await Drag(window, CenterOf(await RowWhen(window, "b.md")), CenterOf(await RowWhen(window, "c.md")), 40, async () => { await Task.Delay(700); notes.Add("shot, over c.md: " + Screenshot("RT27-1-over-file")); });
+            // Held over c.md longer than the double-click time before it is let go; checked once the button is up.
+            var heldOpened = false; string? heldActive = null;
+            await Drag(window, CenterOf(await RowWhen(window, "b.md")), CenterOf(await RowWhen(window, "c.md")), 40, async () =>
+            {
+                await Task.Delay(2500);
+                heldOpened = await HasTab("b.md") || await HasTab("c.md"); heldActive = await ActiveDocument(c, windowId);
+                notes.Add("shot, over c.md, held: " + Screenshot("RT27-1-over-file"));
+            });
+            Check(!heldOpened && heldActive == local, $"held over c.md (the button down): nothing opened (shown {heldActive})");
             await CheckNothingOpened("over c.md");
             Check(await DavText(top + "b.md") == "# b\n" && await DavText(top + "c.md") == "# c\n", "the server is as it was");
             await Drag(window, CenterOf(await RowWhen(window, "b.md")), CenterOf(await RowWhen(window, "target")), 40, async () => { await Task.Delay(700); });
