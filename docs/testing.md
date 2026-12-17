@@ -306,6 +306,8 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | RT21 | search on a remote folder: a name four levels down in folders never opened and a folder by its name found, each folder listed once (no Depth: infinity); a result opens the remote document |
 | RT22 | remote content search: the downloaded copies only at first (said so, nothing downloaded); the whole folder when asked (the rest downloaded and found); again, nothing downloaded twice |
 | RT23 | remote search stopped: Stop ends the walk and nothing is asked after it; a busy server (503) stops it and it is said; the window answers |
+| RT24 | the pointer resting on a remote folder or file shows no F5 tooltip (the user's list, 71); F5 still lists the root again |
+| RT25 | how remote folders and documents are marked: the root button, a remote tab beside a local one and the root menu, each treatment in the light and the dark theme, pictured (the user's list, 73) |
 | IN01 | several image files dropped at once: each in a paragraph of its own, in the drop's order, one undo step |
 | VI01 | Vim keys in source mode: real keys edit (dd, A, Esc), Ctrl+V reaches Vim as block visual, u undoes, :w saves |
 | VI02 | Vim keys in reading mode: G, gg, ]] and Ctrl+D move the page |
@@ -340,6 +342,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | FT03 | the same after a big folder was expanded and the root changed, a folder moved in, one renamed from a temporary name and one whose attributes changed |
 | FT04 | a file opened in Repo/docs (the tree following it there) and the root set at once two levels up: Repo expanded shows docs as a folder |
 | FT05 | a file of the tree dragged onto a folder of the tree with the real mouse moves into it, and the drag opens nothing |
+| FT06 | the pointer resting on a folder or a file of a local tree shows no F5 tooltip (the user's list, 71) |
 | FQ01 | the side pane's folder search typed with real keys: file and folder names in the first group, contents below, each counted; five names and a show-all row; a file matching both listed once with its marker; big, hidden, dot-folder and node_modules entries left out; each group folds and opens; a folder result opens it in the tree with the root kept, a content result opens the file |
 | FQ02 | a folder opened in the side pane and a document opened from beside it: the search finds names in the folder and the file next to the document, led by its folder's name |
 | FR01 | the find bar's results list ("Search in document"): with the Outline in the side pane, Ctrl+F and a word typed with real keys, the bar says 1 of 6; "Show all results" lists the count and six entries, each its place and the line around its match; entry 3 clicked with the mouse selects exactly the third match in the editor and the bar says 3 of 6; closing the list shows the Outline again; with the side pane closed the list opens it and closing the list closes it again; closing the find bar closes the list too |

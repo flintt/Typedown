@@ -144,6 +144,12 @@ internal static partial class Program
             var wrong = rows.Where(r => (r.Name.StartsWith("dir-") || expected.Contains(r.Name)) && r.Leaf).Select(r => r.Name).ToList();
             notes.Add($"{what}: {rows.Count} rows, shown as files: {string.Join(", ", wrong)}");
             var missing = expected.Where(n => !rows.Any(r => r.Name == n)).ToList();
+            if (missing.Count > 0)
+            {
+                // The side bar's items behind the rows: missing there too (the watcher), or only from the rows (the tree view).
+                var items = (JArray)(await c.Call("test.remote.tree", new { windowId }))["rows"]!;
+                notes.Add($"{what}: the folder pane's items {string.Join(", ", items.Select(r => $"{r["depth"]}:{r["name"]}"))}; the log: {string.Join(" | ", LogLines("folder pane:").TakeLast(6))}");
+            }
             Check(missing.Count == 0, $"{what}: listed ({string.Join(", ", missing)} missing; rows {string.Join(", ", rows.Select(r => r.Name))})");
             Check(wrong.Count == 0, $"{what}: every folder row expands; shown as a file: {string.Join(", ", wrong)}");
         }
@@ -358,6 +364,84 @@ internal static partial class Program
         {
             foreach (var d in await Docs())
                 if (((string?)d["path"] ?? "").Contains($"ft05-{run}")) try { await c.Call("document.close", new { documentId = (string)d["documentId"]! }); } catch { }
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
+    /// <summary>The tooltips the test host shows now (in its windows or popups of its own): their texts.</summary>
+    private static List<string> ToolTipsShown(IntPtr window)
+    {
+        var condition = new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.ToolTip);
+        var found = Deep.All(AutomationElement.FromHandle(window), condition).Cast<AutomationElement>().ToList();
+        foreach (AutomationElement top in AutomationElement.RootElement.FindAll(TreeScope.Children, new PropertyCondition(AutomationElement.ProcessIdProperty, hostPid)))
+            found.AddRange(Deep.All(top, condition).Cast<AutomationElement>());
+        var texts = new List<string>();
+        foreach (var tip in found)
+        {
+            try
+            {
+                if (tip.Current.IsOffscreen) continue;
+                var words = string.Join(" ", new[] { tip.Current.Name }.Concat(Deep.All(tip, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))
+                    .Cast<AutomationElement>().Select(t => t.Current.Name)).Where(w => !string.IsNullOrEmpty(w)).Distinct());
+                texts.Add(words);
+            }
+            catch (ElementNotAvailableException) { }
+        }
+        return texts;
+    }
+
+    /// <summary>
+    /// The pointer rested on each of the rows named (as a hand does, then still for two seconds): the tooltips shown on
+    /// each, one line per row; a failure when one of them says F5 (the user's list, 71: the refresh key's tooltip came up
+    /// on every folder and file of the side bar).
+    /// </summary>
+    private static async Task NoKeyTipOnRows(IntPtr window, List<string> notes, string what, params AutomationElement[] rows)
+    {
+        foreach (var row in rows)
+        {
+            var name = row.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))?.Current.Name ?? row.Current.Name;
+            var (x, y) = CenterOf(row);
+            await MoveMouse((x - 40, y + 3), 6);
+            await MoveMouse((x, y), 6);
+            var seen = new List<string>();
+            for (var i = 0; i < 10; i++)
+            {
+                await Task.Delay(250);
+                foreach (var t in ToolTipsShown(window)) if (!seen.Contains(t)) seen.Add(t);
+            }
+            notes.Add($"{what}, pointer on '{name}': tooltips [{string.Join(" | ", seen)}]");
+            Check(!seen.Any(t => t.Contains("F5")), $"{what}: no F5 tooltip on '{name}' (shown: {string.Join(" | ", seen)})");
+        }
+    }
+
+    /// <summary>
+    /// FT06: the user's list, 71 - the pointer resting on a folder or a file of the side bar's tree brought up a tooltip
+    /// saying F5 (the refresh key of the folder pane, shown by WinUI on whatever under the pane had no tooltip of its own).
+    /// A folder and a file of a local tree, and the pane's empty space below them; F5 still lists nothing wrong.
+    /// </summary>
+    private static async Task FT06(List<string> notes)
+    {
+        using var c = await Session("e2e FT06");
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var top = Path.Combine(fixtures, $"ft06-{run}");
+        Directory.CreateDirectory(Path.Combine(top, "a folder"));
+        File.WriteAllText(Path.Combine(top, "a folder", "in.md"), "# in\n");
+        File.WriteAllText(Path.Combine(top, "a file.md"), "# a file\n");
+        var id = await Open(c, Fixture($"ft06-{run}.md", "# FT06\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        try
+        {
+            Check((bool)(await c.Call("test.folder.open", new { windowId, path = top }))["opened"]!, "the folder opens in the tree");
+            await CloseFolderSearch(window);
+            await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } });
+            await Activate(window);
+            AutomationElement? folder = null, file = null;
+            Check(await Eventually(() => Task.FromResult((folder = TreeRow(window, "a folder")) != null && (file = TreeRow(window, "a file.md")) != null), 10000), "the folder's and the file's rows are in the tree");
+            await NoKeyTipOnRows(window, notes, "a local tree", folder!, file!);
+            notes.Add("shot, pointer on the file: " + Screenshot("FT06-1-hover"));
+        }
+        finally
+        {
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }

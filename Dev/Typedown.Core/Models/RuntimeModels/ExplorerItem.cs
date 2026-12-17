@@ -368,6 +368,7 @@ namespace Typedown.Core.Models
             {
                 if (e?.Name == null || IsSaveTemporary(e.Name)) return;
                 var attr = await GetFileAttributes(e.FullPath);
+                if (attr?.HasFlag(FileAttributes.Directory) == true) Log.Debug($"folder pane: folder '{e.Name}' came into '{watcher.Path}' (shown: {fileSystemWatcher == watcher}, rows waiting: {pendingEvents != null})");
                 if (attr.HasValue) Apply(() => OnFileCreated(e, attr.Value));
             };
             watcher.Renamed += async (s, e) =>

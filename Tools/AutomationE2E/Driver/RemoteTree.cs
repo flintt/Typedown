@@ -544,4 +544,99 @@ internal static partial class Program
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }
+
+    /// <summary>
+    /// RT24: the user's list, 71, on a remote root - the pointer resting on a remote folder or file brought up the refresh
+    /// key's tooltip (F5); none now, and F5 still lists the root again.
+    /// </summary>
+    private static async Task RT24(List<string> notes)
+    {
+        using var c = await Session("e2e RT24");
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var id = await Open(c, Fixture($"rt24-{run}.md", "# RT24\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        var top = $"e2e/rt24-{run}/";
+        try
+        {
+            await DavFile(top + "folder/a.md", "a");
+            await DavFile(top + "b.md", "b");
+            await c.Call("test.window.navigate", new { windowId, route = "Main" });
+            await RemoteSetup(c, windowId, "RT24 " + run, top);
+            await TreeWhen(c, windowId, t => RowNames(t).SequenceEqual(new[] { "folder", "b.md" }), "the root listed");
+            await Activate(window);
+            await NoKeyTipOnRows(window, notes, "a remote tree", await RowWhen(window, "folder"), await RowWhen(window, "b.md"));
+            await DavFile(top + "c.md", "c");
+            await Click(window, await RowWhen(window, "folder"));
+            await TreeWhen(c, windowId, t => (bool?)RowOf(t, "folder")?["expanded"] == true, "folder opened");
+            Chord("F5");
+            await TreeWhen(c, windowId, t => RowNames(t).Contains("c.md"), "F5 still lists the root again");
+        }
+        finally
+        {
+            await RemoteCleanup(c, windowId, top, notes);
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
+
+    /// <summary>
+    /// RT25: how remote folders and documents are marked (the user's list, 73: the cloud is hard to see) - the side bar
+    /// on a remote folder, a remote document's tab beside a local one, the root's menu open; each treatment
+    /// (test.remote.look) in the light and the dark theme, a picture of each with where the root button, the tab and
+    /// the menu's entry are.
+    /// </summary>
+    private static async Task RT25(List<string> notes)
+    {
+        using var c = await Session("e2e RT25");
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var id = await Open(c, Fixture($"本地笔记-{run}.md", "# 本地笔记\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        var top = $"e2e/rt25-{run}/";
+        var themeBefore = (int?)(await c.Call("test.settings.get", new { windowId, name = "AppTheme" }))["value"];
+        string Rect(AutomationElement? e) { if (e == null) return "none"; var r = e.Current.BoundingRectangle; return $"{(int)r.Left},{(int)r.Top},{(int)r.Width},{(int)r.Height}"; }
+        try
+        {
+            await DavFile(top + "2026/会议记录.md", "# 会议记录\n");
+            await DavFile(top + "产品方案.md", "# 产品方案\n\n远程文档\n");
+            await c.Call("test.window.navigate", new { windowId, route = "Main" });
+            var (_, location) = await RemoteSetup(c, windowId, "我的 NAS", top);
+            await TreeWhen(c, windowId, t => RowNames(t).SequenceEqual(new[] { "2026", "产品方案.md" }), "the root listed");
+            await Activate(window);
+            await OpenRemoteByTree(c, windowId, window, $"remote:{location}/产品方案.md", "产品方案.md");
+            foreach (var (theme, themeName) in new[] { (1, "light"), (2, "dark") })
+            {
+                await c.Call("test.settings.set", new { windowId, name = "AppTheme", value = theme });
+                await Task.Delay(1200);
+                foreach (var style in new[] { "cloud", "accentCloud", "networkDrive", "badge" })
+                {
+                    await c.Call("test.remote.look", new { windowId, style });
+                    await Task.Delay(500);
+                    await Activate(window);
+                    await MoveMouse((10, 10), 4);
+                    await Task.Delay(400);
+                    var plain = Screenshot($"RT25-{themeName}-{style}");
+                    await Click(window, await WaitFor(window, "FolderRootButton", 5000));
+                    AutomationElement? entry = null;
+                    Check(await Eventually(() => Task.FromResult((entry = FindAnywhereInHost(window, "FolderNav-Remote-0")) != null), 5000), "the root menu lists the remote folder");
+                    await Task.Delay(600);
+                    var menu = Screenshot($"RT25-{themeName}-{style}-menu");
+                    var tab = FindNamed(window, "产品方案.md", ControlType.TabItem) ?? Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TabItem))
+                        .Cast<AutomationElement>().FirstOrDefault(t => t.Current.Name.Contains("产品方案"));
+                    notes.Add($"shots {themeName} {style}: {plain} | {menu}; window {Rect(AutomationElement.FromHandle(window))}; root {Rect(FindIn(window, "FolderRootButton"))}; tab {Rect(tab)}; entry {Rect(entry)}");
+                    Chord("Esc");
+                    await Task.Delay(400);
+                }
+            }
+        }
+        finally
+        {
+            try { await c.Call("test.remote.look", new { windowId, style = "cloud" }); } catch { }
+            if (themeBefore != null) try { await c.Call("test.settings.set", new { windowId, name = "AppTheme", value = themeBefore }); } catch { }
+            foreach (var d in (JArray)(await c.Call("document.list", new { windowId }))["documents"]!)
+                if ((string?)d["documentId"] != id) try { await c.Call("document.close", new { documentId = (string)d["documentId"]! }); } catch { }
+            await RemoteCleanup(c, windowId, top, notes);
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
 }
