@@ -458,9 +458,19 @@ namespace Typedown.Core.ViewModels
             filePath ??= await AppViewModel.MainWindow.PickMarkdownFileAsync();
             if (filePath == null)
                 return false;
+            if (preview) LogPreviewOpen(filePath);
             // A remote file (the side bar, a recent file, a favourite): through its working copy (FileViewModel.Remote).
             if (RemotePaths.IsRemote(filePath)) return await OpenRemoteFile(filePath, preview);
             return await LoadFile(filePath, true, true, preview);
+        }
+
+        // A single-click open (into the current tab) and what asked for it: a file opened that nobody clicked (a drag in the
+        // side bar, the user's list 74) is told by its caller.
+        internal static void LogPreviewOpen(string path)
+        {
+            var frames = new System.Diagnostics.StackTrace(2, false).GetFrames().Select(f => f.GetMethod()).Where(m => m != null)
+                .Select(m => $"{m.DeclaringType?.Name}.{m.Name}").Where(n => !n.StartsWith("AsyncMethodBuilderCore") && !n.StartsWith("AsyncTaskMethodBuilder")).Take(6);
+            Log.Debug($"open in the current tab: {Path.GetFileName(path)}, from {string.Join(" < ", frames)}");
         }
 
         public async Task<bool> OpenFolder(string folderPath = null)

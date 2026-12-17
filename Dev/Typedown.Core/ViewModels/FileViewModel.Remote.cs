@@ -105,6 +105,7 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public async Task<bool> OpenRemoteFile(string remotePath, bool preview = false, StorageVersion listed = null)
         {
+            if (preview) LogPreviewOpen(remotePath);
             WireRemote();
             var id = Services.RemoteIdentity.Of(remotePath);
             if (id == null) return false;

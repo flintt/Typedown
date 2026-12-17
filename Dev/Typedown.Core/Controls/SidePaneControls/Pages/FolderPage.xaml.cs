@@ -1241,6 +1241,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     item.FullPath != ViewModel.FileViewModel.ShownPath)
                 {
                     pendingSingleClickOpen?.Cancel();
+                    Log.Debug($"side bar: a click on '{item.Name}': opens it in the current tab after the double-click time");
                     var cts = pendingSingleClickOpen = new System.Threading.CancellationTokenSource();
                     try
                     {
