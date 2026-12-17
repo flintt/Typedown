@@ -198,6 +198,57 @@ internal static partial class Program
     }
 
     /// <summary>
+    /// RT27: the user's list, 74, on a remote tree - a remote file dragged with the mouse and let go over another remote
+    /// file opens neither (the drag's release was taken for a click: on the row under the pointer, or on the dragged row,
+    /// as a remote row's drag was never noted); the server is as it was. Let go over a folder: moved there, nothing opens.
+    /// A click on a file afterwards opens it.
+    /// </summary>
+    private static async Task RT27(List<string> notes)
+    {
+        using var c = await Session("e2e RT27");
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var local = await Open(c, Fixture($"rt27-{run}.md", "# RT27\n"));
+        var windowId = await WindowIdOf(c, local);
+        var window = await WindowOf(windowId, c);
+        var top = $"e2e/rt27-{run}/";
+        async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
+        async Task<bool> HasTab(string name) => (await Docs()).Any(d => ((string?)d["path"] ?? "").EndsWith(name));
+        try
+        {
+            await DavFile(top + "b.md", "# b\n");
+            await DavFile(top + "c.md", "# c\n");
+            await DavFile(top + "target/t.md", "t");
+            await c.Call("test.window.navigate", new { windowId, route = "Main" });
+            await RemoteSetup(c, windowId, "RT27 " + run, top);
+            await TreeWhen(c, windowId, t => RowNames(t).Contains("b.md") && RowNames(t).Contains("c.md") && RowNames(t).Contains("target"), "listed");
+            var tabs = (await Docs()).Count;
+            async Task CheckNothingOpened(string what)
+            {
+                await Task.Delay(1500);
+                notes.Add($"let go {what}: active {await ActiveDocument(c, windowId)} (the local one {local}); tabs {(await Docs()).Count}; the log: {string.Join(" | ", LogLines("side bar:").TakeLast(3))}");
+                Check(!await HasTab("b.md") && !await HasTab("c.md"), $"let go {what}: no tab opened b.md or c.md");
+                Check(await ActiveDocument(c, windowId) == local && (await Docs()).Count == tabs, $"let go {what}: the tab shown is the same, none added");
+            }
+            await Drag(window, CenterOf(await RowWhen(window, "b.md")), CenterOf(await RowWhen(window, "c.md")), 40, async () => { await Task.Delay(700); notes.Add("shot, over c.md: " + Screenshot("RT27-1-over-file")); });
+            await CheckNothingOpened("over c.md");
+            Check(await DavText(top + "b.md") == "# b\n" && await DavText(top + "c.md") == "# c\n", "the server is as it was");
+            await Drag(window, CenterOf(await RowWhen(window, "b.md")), CenterOf(await RowWhen(window, "target")), 40, async () => { await Task.Delay(700); });
+            Check(await Eventually(async () => await DavText(top + "target/b.md") == "# b\n" && !await DavExists(top + "b.md"), 15000, 300), "let go over the folder, b.md moves into it on the server");
+            await CheckNothingOpened("over the folder");
+            await Task.Delay(800);
+            await Click(window, await RowWhen(window, "c.md"));
+            Check(await Eventually(() => HasTab("c.md"), 15000, 300), "a click on c.md afterwards opens it");
+        }
+        finally
+        {
+            await RemoteCleanup(c, windowId, top, notes);
+            foreach (var d in await Docs())
+                if ((string?)d["documentId"] != local && (((string?)d["path"] ?? "").EndsWith("b.md") || ((string?)d["path"] ?? "").EndsWith("c.md"))) try { await c.Call("document.close", new { documentId = (string)d["documentId"]! }); } catch { }
+            try { await c.Call("document.close", new { documentId = local }); } catch { }
+        }
+    }
+
+    /// <summary>
     /// RT17: File > Save as Remote…: a local document saved into a remote folder (the dialog: the location, a folder
     /// entered, the name): the server has its text, the tab is that remote document from then on (its next save goes
     /// there); a name that is there is refused.

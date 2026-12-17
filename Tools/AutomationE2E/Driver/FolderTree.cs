@@ -367,6 +367,86 @@ internal static partial class Program
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }
+    /// <summary>
+    /// FT07: the user's list, 74 - a file of the tree dragged with the real mouse and let go over another file opened that
+    /// other file in the current tab (the drop refused, the release that ended the drag was taken for a click on the row
+    /// under the pointer). Let go over a file, over the tree's empty space below its rows, and over a folder (it moves
+    /// there): after the double-click time the tab shown is still the same, no tab has either file, the files are as they
+    /// were. Then a click on a file still opens it in the current tab (a second click on another file replaces it), and a
+    /// double click opens one in a tab of its own.
+    /// </summary>
+    private static async Task FT07(List<string> notes)
+    {
+        using var c = await Session("e2e FT07");
+        var run = Guid.NewGuid().ToString("N").Substring(0, 8);
+        var top = Path.Combine(fixtures, $"ft07-{run}");
+        var inside = Path.Combine(top, $"inside-{run}");
+        Directory.CreateDirectory(inside);
+        string N(string x) => $"ft07-{run}-{x}.md";
+        foreach (var x in new[] { "b", "c", "d", "e" }) File.WriteAllText(Path.Combine(top, N(x)), $"# FT07 {x}\n");
+        var a = Path.Combine(top, N("a"));
+        File.WriteAllText(a, "# FT07 a\n\nthe document shown\n");
+        var id = await Open(c, a);
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
+        async Task<string?> Active() => (string?)(await Docs()).FirstOrDefault(d => (bool?)d["active"] == true)?["path"];
+        async Task<bool> HasTab(string x) => (await Docs()).Any(d => ((string?)d["path"] ?? "").EndsWith(N(x)));
+        Dictionary<string, string?> Files() => Directory.GetFiles(top, "*", SearchOption.AllDirectories).ToDictionary(f => Path.GetRelativePath(top, f), f => (string?)File.ReadAllText(f));
+        string Show(Dictionary<string, string?> files) => string.Join(", ", files.Keys.OrderBy(k => k));
+        try
+        {
+            Check((bool)(await c.Call("test.folder.open", new { windowId, path = top }))["opened"]!, "the folder opens in the tree");
+            await CloseFolderSearch(window);
+            await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } });
+            AutomationElement? RowOf(string part) => Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TreeItem))
+                .Cast<AutomationElement>().FirstOrDefault(e => (e.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))?.Current.Name ?? e.Current.Name).Contains(part));
+            Check(await Eventually(() => Task.FromResult(RowOf(N("e")) != null && RowOf($"inside-{run}") != null), 10000), "the files' and the folder's rows are in the tree");
+            Check((await Active())?.EndsWith(N("a")) == true, "a.md is shown");
+            var tabs = (await Docs()).Count;
+
+            // Each drag slow, as a hand drags (the open a click would make comes after the double-click time), held over
+            // where it is let go; then longer than the double-click time.
+            async Task DragAndCheck(string what, (int X, int Y) to, string shot, bool moves)
+            {
+                var before = Files();
+                await Drag(window, CenterOf(RowOf(N("b"))!), to, 40, async () => { await Task.Delay(700); notes.Add($"shot, {what}: " + Screenshot(shot)); });
+                await Task.Delay(1500);
+                var after = Files();
+                notes.Add($"let go {what}: active {await Active()}; tabs {(await Docs()).Count}; files {Show(after)}; the log: {string.Join(" | ", LogLines("side bar:").TakeLast(3))}");
+                Check(!await HasTab("c") && !await HasTab("b"), $"let go {what}: no tab opened b or c");
+                Check((await Active())?.EndsWith(N("a")) == true, $"let go {what}: the tab shown is still a.md (shown: {await Active()})");
+                Check((await Docs()).Count == tabs, $"let go {what}: no tab added");
+                if (!moves)
+                    Check(before.Count == after.Count && before.All(kv => after.TryGetValue(kv.Key, out var t) && t == kv.Value), $"let go {what}: the files are as they were ({Show(after)})");
+            }
+            await DragAndCheck("over c.md", CenterOf(RowOf(N("c"))!), "FT07-1-over-file", false);
+            var last = RowOf(N("e"))!.Current.BoundingRectangle;
+            await DragAndCheck("below the rows", ((int)(last.Left + last.Width / 2), (int)(last.Bottom + last.Height * 2.5)), "FT07-2-below-rows", false);
+            await DragAndCheck("over the folder", CenterOf(RowOf($"inside-{run}")!), "FT07-3-over-folder", true);
+            Check(await Eventually(() => Task.FromResult(File.Exists(Path.Combine(inside, N("b"))) && !File.Exists(Path.Combine(top, N("b")))), 8000), "let go over the folder, b.md moves into it");
+
+            // A click still opens in the current tab: c, then d in c's place; a double click opens e in a tab of its own.
+            await Task.Delay(800);
+            await Click(window, RowOf(N("c"))!);
+            Check(await Eventually(async () => (await Active())?.EndsWith(N("c")) == true, 5000), "a click on c.md opens it");
+            var withC = (await Docs()).Count;
+            await Task.Delay(800);
+            await Click(window, RowOf(N("d"))!);
+            Check(await Eventually(async () => (await Active())?.EndsWith(N("d")) == true, 5000), "a click on d.md opens it");
+            Check(!await HasTab("c") && (await Docs()).Count == withC, "in the current tab: c.md's tab is d.md's now");
+            await Task.Delay(800);
+            await Click(window, RowOf(N("e"))!, Mouse.Left, 2);
+            Check(await Eventually(async () => (await Active())?.EndsWith(N("e")) == true, 5000), "a double click on e.md opens it");
+            Check(await HasTab("d") && (await Docs()).Count == withC + 1, "in a tab of its own: d.md's tab stays");
+        }
+        finally
+        {
+            foreach (var d in await Docs())
+                if (((string?)d["path"] ?? "").Contains($"ft07-{run}")) try { await c.Call("document.close", new { documentId = (string)d["documentId"]! }); } catch { }
+        }
+    }
+
     /// <summary>The tooltips the test host shows now (in its windows or popups of its own): their texts.</summary>
     private static List<string> ToolTipsShown(IntPtr window)
     {
