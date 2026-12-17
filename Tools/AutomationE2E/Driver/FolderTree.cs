@@ -372,7 +372,8 @@ internal static partial class Program
     /// other file in the current tab (the drop refused, the release that ended the drag was taken for a click on the row
     /// under the pointer). Let go over a file, over the tree's empty space below its rows, and over a folder (it moves
     /// there): after the double-click time the tab shown is still the same, no tab has either file, the files are as they
-    /// were; and so while it is held there, before it is let go (the user, later: it opens with the button still down).
+    /// were; a folder's row dragged over a file and over another folder (it moves there) the same (the user: "when
+    /// working with a folder"); and so while it is held there, before it is let go (the user, later: it opens with the button still down).
     /// Then a click on a file still opens it in the current tab (a second click on another file replaces it), and a
     /// double click opens one in a tab of its own.
     /// </summary>
@@ -383,6 +384,12 @@ internal static partial class Program
         var top = Path.Combine(fixtures, $"ft07-{run}");
         var inside = Path.Combine(top, $"inside-{run}");
         Directory.CreateDirectory(inside);
+        // A folder dragged too (the user: "when working with a folder"), onto a file and onto another folder.
+        var fold = Path.Combine(top, $"fold-{run}");
+        Directory.CreateDirectory(fold);
+        File.WriteAllText(Path.Combine(fold, $"ft07-{run}-f.md"), "# FT07 f\n");
+        var other = Path.Combine(top, $"other-{run}");
+        Directory.CreateDirectory(other);
         string N(string x) => $"ft07-{run}-{x}.md";
         foreach (var x in new[] { "b", "c", "d", "e" }) File.WriteAllText(Path.Combine(top, N(x)), $"# FT07 {x}\n");
         var a = Path.Combine(top, N("a"));
@@ -393,6 +400,8 @@ internal static partial class Program
         async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
         async Task<string?> Active() => (string?)(await Docs()).FirstOrDefault(d => (bool?)d["active"] == true)?["path"];
         async Task<bool> HasTab(string x) => (await Docs()).Any(d => ((string?)d["path"] ?? "").EndsWith(N(x)));
+        // A tab with any of the case's files but a.md.
+        async Task<bool> AnyOpened() => (await Docs()).Any(d => ((string?)d["path"] ?? "").Contains($"ft07-{run}") && !((string?)d["path"] ?? "").EndsWith(N("a")));
         Dictionary<string, string?> Files() => Directory.GetFiles(top, "*", SearchOption.AllDirectories).ToDictionary(f => Path.GetRelativePath(top, f), f => (string?)File.ReadAllText(f));
         string Show(Dictionary<string, string?> files) => string.Join(", ", files.Keys.OrderBy(k => k));
         try
@@ -408,35 +417,39 @@ internal static partial class Program
 
             // Each drag slow, as a hand drags (the open a click would make comes after the double-click time), held over
             // where it is let go; then longer than the double-click time.
-            async Task DragAndCheck(string what, (int X, int Y) to, string shot, bool moves)
+            async Task DragAndCheck(string row, string what, Func<(int X, int Y)> to, string shot, bool moves)
             {
                 var before = Files();
                 // Held there longer than the double-click time and a second before it is let go: the user saw the file
                 // under the pointer open while the button was still down. What it was then is checked once the button is
                 // up (a failure while held would leave it down).
                 string? heldActive = null; var heldTabs = 0; var heldOpened = false;
-                await Drag(window, CenterOf(RowOf(N("b"))!), to, 40, async () =>
+                await DragFromRow(window, CenterOf(RowOf(row)!), to, 40, async () =>
                 {
                     await Task.Delay(2500);
-                    heldActive = await Active(); heldTabs = (await Docs()).Count; heldOpened = await HasTab("c") || await HasTab("b");
+                    heldActive = await Active(); heldTabs = (await Docs()).Count; heldOpened = await AnyOpened();
                     notes.Add($"shot, {what}, held: " + Screenshot(shot));
                 });
-                notes.Add($"held {what}: active {heldActive}; tabs {heldTabs}; b or c open {heldOpened}; the log: {string.Join(" | ", LogLines("side bar:").TakeLast(3))}; opens: {string.Join(" | ", LogLines("open in the current tab").TakeLast(3))}");
+                notes.Add($"held {what}: active {heldActive}; tabs {heldTabs}; a file opened {heldOpened}; the log: {string.Join(" | ", LogLines("side bar:").TakeLast(3))}; opens: {string.Join(" | ", LogLines("open in the current tab").TakeLast(3))}");
                 Check(!heldOpened && heldActive?.EndsWith(N("a")) == true && heldTabs == tabs, $"held {what} (the button down): nothing opened (shown: {heldActive}, tabs {heldTabs})");
                 await Task.Delay(1500);
                 var after = Files();
                 notes.Add($"let go {what}: active {await Active()}; tabs {(await Docs()).Count}; files {Show(after)}; the log: {string.Join(" | ", LogLines("side bar:").TakeLast(3))}; opens: {string.Join(" | ", LogLines("open in the current tab").TakeLast(3))}");
-                Check(!await HasTab("c") && !await HasTab("b"), $"let go {what}: no tab opened b or c");
+                Check(!await AnyOpened(), $"let go {what}: no tab opened any of the files");
                 Check((await Active())?.EndsWith(N("a")) == true, $"let go {what}: the tab shown is still a.md (shown: {await Active()})");
                 Check((await Docs()).Count == tabs, $"let go {what}: no tab added");
                 if (!moves)
                     Check(before.Count == after.Count && before.All(kv => after.TryGetValue(kv.Key, out var t) && t == kv.Value), $"let go {what}: the files are as they were ({Show(after)})");
             }
-            await DragAndCheck("over c.md", CenterOf(RowOf(N("c"))!), "FT07-1-over-file", false);
-            var last = RowOf(N("e"))!.Current.BoundingRectangle;
-            await DragAndCheck("below the rows", ((int)(last.Left + last.Width / 2), (int)(last.Bottom + last.Height * 2.5)), "FT07-2-below-rows", false);
-            await DragAndCheck("over the folder", CenterOf(RowOf($"inside-{run}")!), "FT07-3-over-folder", true);
+            await DragAndCheck(N("b"), "b.md over c.md", () => CenterOf(RowOf(N("c"))!), "FT07-1-over-file", false);
+            (int, int) Below() { var last = RowOf(N("e"))!.Current.BoundingRectangle; return ((int)(last.Left + last.Width / 2), (int)(last.Bottom + last.Height * 2.5)); }
+            await DragAndCheck(N("b"), "b.md below the rows", Below, "FT07-2-below-rows", false);
+            // A folder's row: its press opens or closes it (the rows below move), so where it goes is found after the press.
+            await DragAndCheck($"fold-{run}", "a folder over c.md", () => CenterOf(RowOf(N("c"))!), "FT07-3-folder-over-file", false);
+            await DragAndCheck(N("b"), "b.md over a folder", () => CenterOf(RowOf($"inside-{run}")!), "FT07-4-over-folder", true);
             Check(await Eventually(() => Task.FromResult(File.Exists(Path.Combine(inside, N("b"))) && !File.Exists(Path.Combine(top, N("b")))), 8000), "let go over the folder, b.md moves into it");
+            await DragAndCheck($"fold-{run}", "a folder over another folder", () => CenterOf(RowOf($"other-{run}")!), "FT07-5-folder-over-folder", true);
+            Check(await Eventually(() => Task.FromResult(Directory.Exists(Path.Combine(other, $"fold-{run}")) && !Directory.Exists(fold)), 8000), "let go over the other folder, the folder moves into it");
 
             // A click still opens in the current tab: c, then d in c's place; a double click opens e in a tab of its own.
             await Task.Delay(800);
@@ -456,6 +469,38 @@ internal static partial class Program
         {
             foreach (var d in await Docs())
                 if (((string?)d["path"] ?? "").Contains($"ft07-{run}")) try { await c.Call("document.close", new { documentId = (string)d["documentId"]! }); } catch { }
+        }
+    }
+
+    /// <summary>Drag sent as Drag does, but where it goes is asked for after the press: a folder's row opens or closes on
+    /// its press, and the rows under it move.</summary>
+    private static async Task DragFromRow(IntPtr window, (int X, int Y) from, Func<(int X, int Y)> to, int steps, Func<Task> whileHeld)
+    {
+        await Activate(window);
+        int screenW = GetSystemMetrics(0), screenH = GetSystemMetrics(1);
+        void MoveTo(int x, int y) => Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dx = x * 65535 / (screenW - 1), dy = y * 65535 / (screenH - 1), dwFlags = 0x0001 | 0x8000 } } });
+        foreach (var dx in new[] { 6, 3, 0 })
+        {
+            MoveTo(from.X + dx, from.Y);
+            await Task.Delay(40);
+        }
+        await Task.Delay(100);
+        Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } });
+        try
+        {
+            await Task.Delay(400);
+            var (tx, ty) = to();
+            for (var i = 1; i <= steps; i++)
+            {
+                MoveTo(from.X + (tx - from.X) * i / steps, from.Y + (ty - from.Y) * i / steps);
+                await Task.Delay(25);
+            }
+            await Task.Delay(100);
+            await whileHeld();
+        }
+        finally
+        {
+            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
         }
     }
 
