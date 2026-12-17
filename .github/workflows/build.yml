@@ -178,6 +178,7 @@ jobs:
           node triple-click-format-check.js
           node stacked-format-check.js
           node caret-format-check.js
+          node stacked-flanking-check.js
           node duplicate-check.js
           node scroll-past-end-check.js
           node theme-text-colour-check.js
