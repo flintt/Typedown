@@ -400,6 +400,10 @@ internal static partial class Program
         {
             var name = row.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text))?.Current.Name ?? row.Current.Name;
             var (x, y) = CenterOf(row);
+            // From the editor's side of the window into the side bar, as a hand comes to the tree.
+            var w = AutomationElement.FromHandle(window).Current.BoundingRectangle;
+            await MoveMouse(((int)(w.Right - 150), (int)(w.Top + w.Height / 2)), 6);
+            await Task.Delay(400);
             await MoveMouse((x - 40, y + 3), 6);
             await MoveMouse((x, y), 6);
             var seen = new List<string>();
