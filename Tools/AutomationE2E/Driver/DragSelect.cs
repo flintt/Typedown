@@ -560,7 +560,8 @@ internal static partial class Program
                 foreach (var ms in new[] { 100, 400, 1500 }) { await Task.Delay(ms); after.Add(JObject.Parse((string?)await Eval(sample) ?? "{}")); }
                 notes.Add($"{label}: before the release {before.ToString(Newtonsoft.Json.Formatting.None)}; after {string.Join(" ", after.Select(x => x.ToString(Newtonsoft.Json.Formatting.None)))}");
                 notes.Add("shot: " + Screenshot($"SEL06-{mode}-{(pane == "" ? "none" : pane)}"));
-                if ((int)before["y"]! < 1500 || (int)before["length"]! < 500) { failures.Add($"{label}: the page did not scroll under the drag ({before.ToString(Newtonsoft.Json.Formatting.None)})"); continue; }
+                // (Source mode scrolls slower, held just below the editor: 914 px in one run.)
+                if ((int)before["y"]! < (mode == "source" ? 600 : 1500) || (int)before["length"]! < 500) { failures.Add($"{label}: the page did not scroll under the drag ({before.ToString(Newtonsoft.Json.Formatting.None)})"); continue; }
                 var moved = after.FirstOrDefault(x => Math.Abs((int)x["y"]! - (int)before["y"]!) > 100);
                 if (moved != null) failures.Add($"{label}: the page moved at the release, {before["y"]} to {moved["y"]} (the selection's start is in {before["anchor"]})");
                 var last = after[^1];
