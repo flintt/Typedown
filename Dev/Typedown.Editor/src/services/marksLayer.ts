@@ -3,13 +3,21 @@
 // Elements of their own beside the editor, not in Muya's blocks (which it draws again at will), placed again whenever
 // the page's blocks move - as review mode's tags are (services/reviewGhosts.ts, tagLayer).
 
-export function marksLayer(root: HTMLElement, elementOf: (key: string) => HTMLElement | null) {
+export function marksLayer(root: HTMLElement, elementOf: (key: string) => HTMLElement | null, clicked?: (key: string) => void) {
     const host = root.parentElement ?? root
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative'
     const layer = document.createElement('div')
     layer.className = 'td-marks'
     layer.setAttribute('aria-hidden', 'true')
     host.append(layer)
+    // A ribbon clicked: its mark taken off (the ribbons alone take the pointer; the layer lets it through elsewhere).
+    layer.addEventListener('mousedown', e => {
+        const key = (e.target as Element | null)?.closest?.('.td-mark')?.getAttribute('data-mark-key')
+        if (!key || e.button !== 0) return
+        e.preventDefault()
+        e.stopPropagation()
+        clicked?.(key)
+    })
     let keys: string[] = []
     let frame = 0
     // Where the text starts, measured when the marks are drawn and when the page's width changes (not at every key).

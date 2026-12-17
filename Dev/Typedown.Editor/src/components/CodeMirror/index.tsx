@@ -19,7 +19,7 @@ import type { TableFormat } from 'services/tableText';
 import { foldDataUris } from 'services/dataUriFold';
 import { keyBinding } from 'components/Muya/lib/utils/keyBinding';
 import { registerReviewView, reviewActive, reviewHoldsText } from 'services/reviewSession';
-import { leadLength, registerMarksView } from 'services/marks';
+import { leadLength, registerMarksView, removeMarkAt } from 'services/marks';
 import type { Revision } from 'services/review';
 require('codemirror/mode/markdown/markdown');
 require('codemirror/addon/scroll/scrollpastend');
@@ -447,7 +447,13 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             },
             readOnly: () => marksReadOnlyRef.current,
         })
+        // A marked line's number clicked (its ribbon is there): the mark taken off, as in the visual editor's margin.
+        const gutterClick = (_: any, line: number) => {
+            if (marked.some(handle => handle.lineNo?.() === line)) removeMarkAt(() => line)
+        }
+        editor.on('gutterClick', gutterClick)
         return () => {
+            editor.off('gutterClick', gutterClick)
             unregister()
             editor.operation(() => { for (const handle of marked) { editor.removeLineClass(handle, 'wrap', 'cm-td-mark'); editor.removeLineClass(handle, 'gutter', 'cm-td-mark-gutter') } })
         }

@@ -428,12 +428,12 @@ namespace Typedown.Core.ViewModels
         }
 
         /// <summary>
-        /// The marks kept for the document being loaded (none for an untitled one): the page puts them on its text, and
+        /// The marks kept for the document being loaded (an untitled one's for this run, by its tab): the page puts them on its text, and
         /// reports them back as they came out (MarksChanged).
         /// </summary>
         private List<DocumentMarks.Mark> MarksForLoad()
         {
-            var marks = DocumentMarks.Get(FileViewModel.FilePath);
+            var marks = string.IsNullOrEmpty(FileViewModel.FilePath) ? DocumentMarks.GetUntitled(ActiveDocumentId) : DocumentMarks.Get(FileViewModel.FilePath);
             Marks = marks;
             MarkCount = marks?.Count ?? 0;
             return marks;
@@ -458,6 +458,9 @@ namespace Typedown.Core.ViewModels
                 MarkCount = marks.Count;
             }
             if (!string.IsNullOrEmpty(path)) DocumentMarks.Set(path, marks);
+            else if (id != null && id.Type == JTokenType.Integer && loadDocuments.TryGetValue(id.Value<int>(), out var documentId)
+                && (current || string.IsNullOrEmpty(arg?["path"]?.ToString())))
+                DocumentMarks.SetUntitled(documentId, marks);
             Log.Debug($"marks: {marks.Count} for {System.IO.Path.GetFileName(path) ?? "untitled"}{(current ? "" : $" (load {id}, left)")}");
         }
 
@@ -518,8 +521,17 @@ namespace Typedown.Core.ViewModels
             LongLoadDelay = pageEmpty ? 150 : 600;
             LongLoadPending = (text?.Length ?? 0) >= LongDocumentChars;
             if (LongLoadPending) OpeningLoads++;
-            return ++LoadId;
+            var id = ++LoadId;
+            // Which tab's document each load is, for an untitled one's marks (OnMarksChanged): a report can come late, after
+            // the next tab is shown.
+            loadDocuments[id] = ActiveDocumentId;
+            loadDocuments.Remove(id - 32);
+            return id;
         }
+
+        private readonly Dictionary<int, string> loadDocuments = new();
+
+        private string ActiveDocumentId => ServiceProvider.GetService<TabsViewModel>()?.ActiveTab?.DocumentId;
 
         /// <summary>
         /// A very long document shown is being left (a tab switched or closed): the page is covered with its own colour at

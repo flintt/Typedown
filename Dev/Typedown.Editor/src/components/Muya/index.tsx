@@ -88,7 +88,7 @@ import { markStartup } from 'services/startupMarks'
 import { actOnRevision, registerReviewView, reviewActive, reviewAtTarget, reviewHoldsText, reviewLabels, reviewReadingChanged } from 'services/reviewSession'
 import { ghostsOf, leafMarks, leafPointOf, LeafMap, mapLeaves, markdownOffsetOf } from 'services/reviewMap'
 import { ghostLayer, tagLayer } from 'services/reviewGhosts'
-import { leadLength, lineOf, lineOffset, registerMarksView } from 'services/marks'
+import { leadLength, lineOf, lineOffset, registerMarksView, removeMarkAt } from 'services/marks'
 import { marksLayer } from 'services/marksLayer'
 import { wordingOf } from 'services/review'
 import { trySearch } from 'services/common'
@@ -1789,8 +1789,12 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             }
             return null
         }
-        const layer = muya.container ? marksLayer(muya.container, elementOf) : null
         const mapOf = (text: string) => mapLeaves(text, muya.reviewLeaves())
+        // A ribbon clicked: the mark of the block it is beside taken off (its key is the leaf the mark was drawn at).
+        const layer = muya.container ? marksLayer(muya.container, elementOf, key => removeMarkAt(text => {
+            const offset = markdownOffsetOf(mapOf(text), key, 0)
+            return offset === null ? null : lineOf(text, offset)
+        })) : null
         const pointOf = (map: LeafMap, text: string, line: number) => {
             const at = lineOffset(text, line)
             const end = text.indexOf('\n', at)

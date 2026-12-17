@@ -92,6 +92,31 @@ namespace Typedown.Core.Services
             QueueFlush();
         }
 
+        // An untitled document's marks, by its tab's document id, for this run of the app only: the page reports them as
+        // they change and is given them again when the tab is shown again (todo 54: "未保存的新文档切换标签页后标记丢失" -
+        // with no path to keep them by, they were gone after a switch to another tab and back). Saved, they go by its path
+        // (EditorViewModel.MarksFollow).
+        private static readonly Dictionary<string, List<Mark>> untitled = new();
+
+        /// <summary>An untitled document's marks (none: an empty list); null without a document id.</summary>
+        public static List<Mark> GetUntitled(string documentId)
+        {
+            if (string.IsNullOrEmpty(documentId)) return null;
+            lock (sync) return untitled.TryGetValue(documentId, out var list) ? list.Select(m => new Mark { Line = m.Line, Text = m.Text }).ToList() : new();
+        }
+
+        /// <summary>An untitled document's marks as they are now (none: forgotten).</summary>
+        public static void SetUntitled(string documentId, IEnumerable<Mark> marks)
+        {
+            if (string.IsNullOrEmpty(documentId)) return;
+            var list = (marks ?? Enumerable.Empty<Mark>()).Where(m => m != null && m.Line >= 0 && m.Text != null).Select(m => new Mark { Line = m.Line, Text = m.Text }).ToList();
+            lock (sync)
+            {
+                if (list.Count == 0) untitled.Remove(documentId);
+                else untitled[documentId] = list;
+            }
+        }
+
         /// <summary>
         /// A document or folder renamed or moved (<paramref name="keepOld"/> false), or a document saved under another name
         /// with the old file still there (true: both have the marks). A folder takes the marks of the documents in it.

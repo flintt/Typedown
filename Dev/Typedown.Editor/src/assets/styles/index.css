@@ -2232,6 +2232,7 @@ tr.ag-review-ghost td { text-decoration: line-through var(--reviewDel) 1.5px; }
   pointer-events: none;
   z-index: 5;
 }
+.td-marks .td-mark { pointer-events: auto; cursor: pointer; }
 .td-mark,
 .cm-td-mark-gutter::before,
 .plain-prose .cm-td-mark::before {

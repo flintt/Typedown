@@ -279,7 +279,14 @@ export function marksCommand(command: string) {
     const lines = text.split('\n')
     const reading = view.readOnly()
     if (command === 'toggle') {
-        const caret = view.caretLine(text) ?? host.caretLine?.() ?? null
+        // Reading mode has no caret of its own (todo 54: "阅读模式里不能用 Ctrl+F2 加标记（没有选区时）" - it took the caret
+        // the editor last had, somewhere out of sight, or nothing): what was clicked or selected; else the mark gone to
+        // last; else the block at the window's top - each only while it is in the window (the page scrolled away from
+        // the mark gone to, Ctrl+F2 took that mark off, out of sight).
+        const seen = (line: number | null) => line !== null && (view!.inView?.(text, line) ?? true) ? line : null
+        const caret = reading
+            ? seen(view.caretLine(text)) ?? seen(readingAt) ?? view.topLine?.(text) ?? null
+            : view.caretLine(text) ?? host.caretLine?.() ?? null
         const start = caret === null ? null : blockStart(lines, caret)
         if (start === null) return
         // A mark anywhere in the block (an edit may have left it on a later line of its paragraph) is the block's.
@@ -311,6 +318,21 @@ export function marksCommand(command: string) {
         report(true)
         redraw()
     }
+}
+
+/** A mark's ribbon clicked (todo 54: "标记旁的书签图标不能点"): that mark taken off, as Notepad++'s bookmark margin does. */
+export function removeMarkAt(lineIn: (text: string) => number | null) {
+    if (host) { host.flush(); syncMarks(host.text()) }
+    const line = lineIn(text)
+    if (line === null) return
+    const lines = text.split('\n')
+    const start = blockStart(lines, line) ?? line
+    const gone = marks.filter(m => m.line === line || m.line === start || blockStart(lines, m.line) === start)
+    if (!gone.length) return
+    marks = marks.filter(m => !gone.includes(m))
+    if (readingAt !== null && gone.some(m => m.line === readingAt)) readingAt = null
+    report(true)
+    redraw()
 }
 
 /** The offset in `text` where a line starts. */
