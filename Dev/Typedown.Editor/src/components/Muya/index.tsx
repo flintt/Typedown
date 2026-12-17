@@ -356,8 +356,16 @@ const GIVE_WAY = ['wheel', 'keydown', 'pointerdown', 'touchstart']
 // When the mouse last went down on the page: a caret put by a click is where the reader looked, kept clear of the
 // window's edges only when moved by the keys (the user, 2026-11-24: a heading the outline put near the top, clicked, and
 // the page went 84 px up to keep the caret 100 px from it - a jump).
+// A drag to select counts as such until a moment after the button goes up: the selection Muya reports at the release of
+// a long drag (the page scrolled under it at the window's edge) has its caret at the selection's start, far above the
+// window, and the rule below took the page all the way back up there (the user's 70b, 2026-12-17: "长距离拖动（带有滚动）
+// 松开拖动后会跳到最开始，应该保持最后的位置不动"). The page stays where the drag left it.
 let lastPointerDown = 0
-document.addEventListener('mousedown', () => { lastPointerDown = performance.now() }, true)
+let lastPointerUp = 0
+let pointerHeld = false
+document.addEventListener('mousedown', () => { lastPointerDown = performance.now(); pointerHeld = true }, true)
+window.addEventListener('mouseup', () => { lastPointerUp = performance.now(); pointerHeld = false }, true)
+const putByPointer = () => pointerHeld || performance.now() - Math.max(lastPointerDown, lastPointerUp) < 500
 
 const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
     const { onMarkdownChange, onCursorChange, onStateChange, onOutlineCurrent } = props
@@ -1600,10 +1608,12 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         if (selection?.fromLoad || props.options?.readOnly || !moved) return
         const { y } = selection.cursorCoords
         // Typewriter mode centres the caret line.
+        // (Not after a drag to select, which would take the page back to the selection's start.)
+        const dragged = putByPointer() && !window.getSelection()?.isCollapsed
         if (props.options?.typewriter) {
-            relativeScroll(y - window.innerHeight / 2 + 136);
-        } else if (performance.now() - lastPointerDown < 500) {
-            // Put by a click: where it is.
+            if (!dragged) relativeScroll(y - window.innerHeight / 2 + 136);
+        } else if (putByPointer()) {
+            // Put by a click, or a drag to select: where it is.
         } else if (window.innerHeight - y < 100) {
             relativeScroll(y - window.innerHeight + 100);
         } else if (y < 100 && window.scrollY > 0) {
