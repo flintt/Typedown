@@ -2,7 +2,8 @@
  * The context menu's "Copy table as" (and "Copy selected cells as"): plain text, CSV or TSV (services/tableText), from
  * the visual editor and reading mode (Muya's table blocks) and from source mode (the Markdown lines). What is copied is
  * decided as the right button goes down, before the click moves the caret:
- *  - cells selected in the table (a drag across cells): those cells;
+ *  - cells selected in the table (a drag across cells), right-clicked on one of them: those cells (they stay selected
+ *    and highlighted while the menu is open, Muya's isInSelectedCells);
  *  - a text selection from one cell of the table to another: the rectangle the two cells span;
  *  - otherwise (nothing selected, or a selection within one cell): the whole table.
  * The clipboard gets the text only.
@@ -86,10 +87,14 @@ export function visualTableTarget(contentState: any, target: Element | null): Ta
     const cells = visualCells(table)
     let range: CellRange | null = null
     const selected = contentState.selectedTableCells
-    if (selected && selected.tableId === table?.key && selected.cells?.length) {
+    // (Right-clicked on a cell outside them: the click takes them away, as a left click there; the whole table.)
+    const onThem = !target?.closest?.('th, td') || !contentState.isInSelectedCells || contentState.isInSelectedCells(target)
+    if (selected && selected.tableId === table?.key && selected.cells?.length && onThem) {
         const a = find(cells, selected.cells[0].key, 'key')
         const b = find(cells, selected.cells[selected.cells.length - 1].key, 'key')
         if (a && b) range = { r1: Math.min(a.row, b.row), c1: Math.min(a.column, b.column), r2: Math.max(a.row, b.row), c2: Math.max(a.column, b.column) }
+    } else if (selected && selected.cells?.length) {
+        // Cells are selected but not right-clicked: no text selection goes with them (the caret Muya keeps is an old one).
     } else {
         const { start, end } = contentState.cursor ?? {}
         if (start && end && start.key !== end.key) range = rangeOf(find(cells, start.key, 'contentKey'), find(cells, end.key, 'contentKey'))

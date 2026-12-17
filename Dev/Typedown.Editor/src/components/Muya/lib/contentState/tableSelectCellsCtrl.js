@@ -33,6 +33,16 @@ const tableSelectCellsCtrl = ContentState => {
     this.cellSelectEventIds.push(mouseMoveId, mouseUpId)
   }
 
+  // Whether `target` is in one of the cells selected as cells (a drag across cells). A right-click there keeps them -
+  // their highlight and the range the menu's "Copy selected cells as" copies (the user's 69 follow-up, 2026-12-17:
+  // "选择表格区域有高亮，但是单击右键后选择区域就消失，不知道复制的内容是否是选中区域的").
+  ContentState.prototype.isInSelectedCells = function (target) {
+    const { selectedTableCells } = this
+    const cell = target && target.closest && target.closest('th, td')
+    if (!selectedTableCells || !cell || !selectedTableCells.cells) return false
+    return selectedTableCells.cells.some(c => c.key === cell.id)
+  }
+
   ContentState.prototype.detachCellSelectEvents = function () {
     const { eventCenter } = this.muya
     for (const id of this.cellSelectEventIds) {

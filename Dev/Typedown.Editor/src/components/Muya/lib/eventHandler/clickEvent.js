@@ -70,6 +70,8 @@ class ClickEvent {
       if (keyboard) {
         keyboard.hideAllFloatTools()
       }
+      // On cells selected as cells: they stay selected (no caret taken from the press, see clickBinding).
+      if (contentState.isInSelectedCells(event.target)) return
 
       const { start, end } = selection.getCursorRange()
 
@@ -117,6 +119,8 @@ class ClickEvent {
       // footnote back link still work because they only navigate or copy.
       const readOnly = !!this.muya.options.readOnly
       // handler table click
+      // A right-click on cells selected as cells keeps them (contentState.isInSelectedCells).
+      if (event.type === 'contextmenu' && contentState.isInSelectedCells(target)) return
       const toolItem = getToolItem(target)
       contentState.selectedImage = null
       contentState.selectedTableCells = null
@@ -406,6 +410,11 @@ class ClickEvent {
       if (summary && event.detail < 2 && !summary.closest('figure').classList.contains('ag-details-editing')) event.preventDefault()
     })
     eventCenter.attachDOMEvent(container, 'contextmenu', clickHandler)
+    // The right button pressed on cells selected as cells puts no caret there: a caret in a cell made the cells'
+    // selection go (and their highlight with it) as the menu opened.
+    eventCenter.attachDOMEvent(container, 'mousedown', event => {
+      if (event.button === 2 && contentState.isInSelectedCells(event.target)) event.preventDefault()
+    })
   }
 }
 
