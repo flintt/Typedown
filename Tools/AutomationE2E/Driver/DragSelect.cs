@@ -494,6 +494,89 @@ internal static partial class Program
         }
     }
 
+    /// <summary>
+    /// SEL06 (the user's 70b, 2026-12-17: "长距离拖动（带有滚动）松开拖动后会跳到最开始，应该保持最后的位置不动"): a long
+    /// document with headings, the outline shown; a real press near the top, the mouse taken to the editor's bottom edge
+    /// and held there (the page scrolls under it), then released right there. The page stays where the drag left it
+    /// (the selection's far end in view) and does not go back up to the selection's start; the selection is kept. In
+    /// the visual editor (outline shown, no side pane) and in source mode (held just below the editor, where
+    /// CodeMirror scrolls).
+    /// </summary>
+    private static async Task SEL06(List<string> notes)
+    {
+        var lines = new List<string> { "# SEL06 a long drag let go", "" };
+        for (var i = 1; i <= 400; i++)
+        {
+            if (i % 10 == 0) { lines.Add($"## Section {i / 10}"); lines.Add(""); }
+            lines.Add($"Long paragraph Q{i}: with **bold** and *italic* words, more words to fill the line and wrap it once in the window.");
+            lines.Add("");
+        }
+        var path = Fixture("sel06.md", string.Join("\n", lines) + "\n");
+        using var c = await Session("e2e SEL06");
+        var id = await Open(c, path);
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<JToken?> Eval(string script) => (await c.Call("test.editor.eval", new { windowId, script }))["result"];
+        int screenW = GetSystemMetrics(0), screenH = GetSystemMetrics(1);
+        void MoveTo(int x, int y) => Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dx = x * 65535 / (screenW - 1), dy = y * 65535 / (screenH - 1), dwFlags = 0x0001 | 0x8000 } } });
+        SetProcessDpiAwarenessContext(new IntPtr(-4));
+        var failures = new List<string>();
+        var pressed = false;
+        const string sample = @"JSON.stringify((() => {
+            const cm = document.querySelector('.CodeMirror');
+            if (cm) { const e = cm.CodeMirror; const sc = cm.querySelector('.CodeMirror-scroll'); const h = e.getCursor('head'); const hy = e.charCoords(h, 'window').top; return { length: e.getSelection().length, anchor: e.getLine(e.getCursor('anchor').line).slice(0, 22), focus: e.getLine(h.line).slice(0, 22), y: Math.round(Math.max(sc.scrollTop, scrollY)), focusShown: hy >= -5 && hy <= innerHeight } }
+            const s = getSelection(); const b = n => { const e = n && (n.nodeType === 1 ? n : n.parentElement); const p = e && e.closest('#ag-editor-id p, #ag-editor-id h2'); return p ? p.textContent.trim().slice(0, 22) : null };
+            let fy = null; try { const r = document.createRange(); r.setStart(s.focusNode, s.focusOffset); r.collapse(true); const rs = r.getClientRects(); fy = rs.length ? rs[0].top : (s.focusNode.nodeType === 1 ? s.focusNode : s.focusNode.parentElement).getBoundingClientRect().top } catch { }
+            return { length: s.toString().length, anchor: b(s.anchorNode), focus: b(s.focusNode), y: Math.round(scrollY), focusShown: fy !== null && fy >= -5 && fy <= innerHeight };
+        })())";
+        try
+        {
+            foreach (var (label, mode, pane) in new[] { ("visual, outline shown", "visual", "outline"), ("visual, no side pane", "visual", ""), ("source mode, outline shown", "source", "outline") })
+            {
+                await c.Call("window.setView", new { windowId, mode, bounds = new { x = 40, y = 40, width = 1300, height = 800 }, sidePane = pane == "" ? (object)new { open = false } : new { open = true, page = pane } });
+                await Task.Delay(1200);
+                await Eval("(() => { scrollTo(0, 0); const s = document.querySelector('.CodeMirror-scroll'); if (s) s.scrollTop = 0; return true })()");
+                await ClickEditorTextOrLine(c, windowId, window, "Long paragraph Q1:");
+                await Task.Delay(300);
+                var at = JObject.Parse((string?)await Eval("JSON.stringify((() => { const cm = document.querySelector('.CodeMirror'); const e = cm ? [...document.querySelectorAll('.CodeMirror-line')].find(l => l.textContent.includes('Q3:')) : [...document.querySelectorAll('#ag-editor-id .ag-paragraph-content')].find(p => p.textContent.includes('Q3:')); const r = e.getBoundingClientRect(); const box = (cm || document.documentElement).getBoundingClientRect(); return { x: Math.round(r.left + 40), y: Math.round(r.top + 10), bottom: Math.round(Math.min(innerHeight, box.bottom)) } })())") ?? "{}");
+                var o = await c.Call("test.editor.screenPoint", new { windowId, x = 100, y = 100 });
+                var f = await c.Call("test.editor.screenPoint", new { windowId, x = 300, y = 300 });
+                double scale = ((int)f["x"]! - (int)o["x"]!) / 200.0;
+                (int X, int Y) Screen(int x, int y) => ((int)Math.Round((int)o["x"]! + (x - 100) * scale), (int)Math.Round((int)o["y"]! + (y - 100) * scale));
+                var press = Screen((int)at["x"]!, (int)at["y"]!);
+                // (Source mode: CodeMirror scrolls only once the pointer is out of it - just below the editor there.)
+                var edge = Screen((int)at["x"]! + 120, (int)at["bottom"]! + (mode == "source" ? 12 : -4));
+                await Activate(window);
+                foreach (var dx in new[] { -6, -3, 0 }) { MoveTo(press.X + dx, press.Y); await Task.Delay(40); }
+                await Task.Delay(100);
+                Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } });
+                pressed = true;
+                for (var k = 1; k <= 12; k++) { MoveTo(press.X + (edge.X - press.X) * k / 12, press.Y + (edge.Y - press.Y) * k / 12); await Task.Delay(30); }
+                for (var k = 0; k < 30; k++) { MoveTo(edge.X + (k % 2), edge.Y); await Task.Delay(100); }
+                var before = JObject.Parse((string?)await Eval(sample) ?? "{}");
+                Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+                pressed = false;
+                var after = new List<JObject>();
+                foreach (var ms in new[] { 100, 400, 1500 }) { await Task.Delay(ms); after.Add(JObject.Parse((string?)await Eval(sample) ?? "{}")); }
+                notes.Add($"{label}: before the release {before.ToString(Newtonsoft.Json.Formatting.None)}; after {string.Join(" ", after.Select(x => x.ToString(Newtonsoft.Json.Formatting.None)))}");
+                notes.Add("shot: " + Screenshot($"SEL06-{mode}-{(pane == "" ? "none" : pane)}"));
+                if ((int)before["y"]! < 1500 || (int)before["length"]! < 500) { failures.Add($"{label}: the page did not scroll under the drag ({before.ToString(Newtonsoft.Json.Formatting.None)})"); continue; }
+                var moved = after.FirstOrDefault(x => Math.Abs((int)x["y"]! - (int)before["y"]!) > 100);
+                if (moved != null) failures.Add($"{label}: the page moved at the release, {before["y"]} to {moved["y"]} (the selection's start is in {before["anchor"]})");
+                var last = after[^1];
+                if ((int)last["length"]! < (int)before["length"]! || !((string?)last["anchor"] ?? "").Contains("Q3:")) failures.Add($"{label}: the selection not kept ({last.ToString(Newtonsoft.Json.Formatting.None)})");
+                if (last["focusShown"]?.Type == JTokenType.Boolean && !(bool)last["focusShown"]!) failures.Add($"{label}: the selection's end out of view after the release ({last.ToString(Newtonsoft.Json.Formatting.None)})");
+            }
+        }
+        finally
+        {
+            if (pressed) Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+            try { await c.Call("window.setView", new { windowId, mode = "visual", sidePane = new { open = false } }); } catch { }
+            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+        }
+        Check(failures.Count == 0, string.Join("; ", failures));
+    }
+
     // A click at a line's start in either editor: the visual one's paragraph, source mode's line.
     private static async Task ClickEditorTextOrLine(Client c, string windowId, IntPtr window, string text)
     {

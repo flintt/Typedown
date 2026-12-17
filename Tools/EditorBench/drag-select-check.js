@@ -126,6 +126,40 @@ const { openEditor } = require('./harness');
             check(seen.slice(0, 3).every((s, i) => !i || (source ? s.length >= seen[i - 1].length : s.length > seen[i - 1].length)), `${name}, a long drag: held at the bottom edge, it grew as the page scrolled`, seen.map(s => s.length));
             check(source ? lastOne.head === lastOne.under : lastOne.focus === lastOne.under, `${name}, a long drag: back up in the text, its end under the pointer`, lastOne);
         }
+        // A long drag let go where it ended, at the window's bottom edge after the page scrolled under it (the user's 70b,
+        // 2026-12-17: "长距离拖动（带有滚动）松开拖动后会跳到最开始，应该保持最后的位置不动"): the page stays where it is at
+        // the release - the selection's far end in view - and does not go back to the selection's start.
+        for (const source of [false, true]) {
+            {
+                await mode(source, false);
+                const long = ['# Long drag', ''];
+                for (let i = 1; i <= 160; i++) long.push(`Long paragraph R${i}: with **bold** and *italic* words, a \`code\` span and more text to wrap the line once or twice in the window.`, '');
+                await load(long.join('\n') + '\n', '/tmp/long2.md');
+                await pause(800);
+                await page.evaluate(() => { scrollTo(0, 0); const s = document.querySelector('.CodeMirror-scroll'); if (s) s.scrollTop = 0; });
+                await pause(300);
+                const scrolled = () => page.evaluate(() => { const s = document.querySelector('.CodeMirror-scroll'); return Math.round(Math.max(window.scrollY, s && s.offsetParent ? s.scrollTop : 0)); });
+                const start = await boxOf('R2:');
+                await page.mouse.move(start.x, start.y);
+                await page.mouse.down();
+                const vh = await page.evaluate(() => innerHeight);
+                for (let k = 1; k <= 10; k++) { await page.mouse.move(start.x + 100, start.y + (vh - 5 - start.y) * k / 10); await pause(30); }
+                for (let k = 0; k < 40; k++) { await page.mouse.move(start.x + 100 + (k % 2), vh - 5); await pause(100); }
+                const before = await scrolled();
+                const sel = await (source ? cmState(start.x + 100, vh - 5) : state(start.x + 100, vh - 5));
+                await page.mouse.up();
+                const after = [];
+                for (const t of [50, 300, 1000]) { await pause(t); after.push(await scrolled()); }
+                const name = `${source ? 'source mode' : 'visual editor'}, a long drag let go at the bottom edge`;
+                // (CodeMirror does not scroll under a held synthetic pointer in headless Chrome: source mode's release is
+                // checked by E2E SEL06 with a real mouse; here only that nothing moves the page at the release.)
+                if (!source) check(before > 1500 && sel.length > 1000, `${name}: the page scrolled under the drag first`, { before, sel });
+                check(after.every(a => Math.abs(a - before) <= 60), `${name}: the page stays where the drag ended (no jump back to the start)`,
+                    { before, after, writers: await page.evaluate(() => window.__typedownScrolls ? window.__typedownScrolls(3000) : null) });
+                const kept = await (source ? cmState(start.x + 100, vh - 5) : state(start.x + 100, vh - 5));
+                check(kept.length >= sel.length, `${name}: the selection kept`, { sel, kept });
+            }
+        }
         // Review mode on, revisions in every paragraph: held still over one (its buttons come after half a second) and moved
         // on, the selection still follows.
         {
