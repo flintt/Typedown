@@ -211,13 +211,14 @@ internal static partial class Program
                 notes.Add($"{where}, {format}: {JsonConvert.SerializeObject(text)}");
                 return text;
             }
-            // (The selectors are the cells' own: Bob's Score, then Ann's Note.)
+            // (The selectors are the cells' own: Bob's Score, then Bob's Note - not Ann's link, whose menu is longer and put
+            // its submenu off the screen.)
             var got = await CopyCells("right-click on a selected cell", "#ag-editor-id figure[data-role=TABLE] tbody tr:nth-of-type(2) td:nth-child(3)", "Csv", "Copy Selected Cells As", true);
             Check(SameText(got, Ct01Part["Csv"]), $"the four selected cells as CSV: {JsonConvert.SerializeObject(got)}");
             await Task.Delay(300);
             var after = await Highlighted();
             Check(after == before, $"the cells still highlighted after copying (\"{after}\")");
-            got = await CopyCells("right-click on them again", "#ag-editor-id figure[data-role=TABLE] tbody tr:nth-of-type(1) td:nth-child(2)", "Tsv", "Copy Selected Cells As", true);
+            got = await CopyCells("right-click on them again", "#ag-editor-id figure[data-role=TABLE] tbody tr:nth-of-type(2) td:nth-child(2)", "Tsv", "Copy Selected Cells As", true);
             Check(SameText(got, Ct01Part["Tsv"]), $"again: the four selected cells as TSV: {JsonConvert.SerializeObject(got)}");
             got = await CopyCells("right-click on a cell outside them", "#ag-editor-id figure[data-role=TABLE] tbody tr:nth-of-type(3) td:nth-child(1)", "Tsv", "Copy Table As", false);
             Check(SameText(got, Ct01Whole["Tsv"]), $"outside them: the whole table as TSV: {JsonConvert.SerializeObject(got)}");
