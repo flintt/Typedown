@@ -8,6 +8,7 @@
     xmlns:models="using:Typedown.Core.Models" 
     xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
     xmlns:u="using:Typedown.Core.Utilities"
+    xmlns:cc="using:Typedown.Core.Controls"
     Loaded="OnLoaded"
     Unloaded="OnUnloaded"
     mc:Ignorable="d"
@@ -140,7 +141,10 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <!-- A cloud for a remote folder, as the root menu has it (local and remote told apart at a glance). -->
-                    <FontIcon x:Name="FolderRootGlyph" FontSize="12" VerticalAlignment="Center" Glyph="{x:Bind local:FolderPage.RootGlyph(WorkFolderExplorerItem.FullPath), Mode=OneWay}"/>
+                    <FontIcon x:Name="FolderRootGlyph" FontSize="12" VerticalAlignment="Center" Glyph="{x:Bind local:FolderPage.RootGlyph(WorkFolderExplorerItem.FullPath), Mode=OneWay}"
+                              Visibility="{x:Bind local:FolderPage.LocalRootVisibility(WorkFolderExplorerItem.FullPath), Mode=OneWay}"/>
+                    <cc:RemoteMark x:Name="FolderRootRemoteMark" AutomationProperties.AutomationId="FolderRootRemoteMark"
+                                   Visibility="{x:Bind local:FolderPage.RemoteRootVisibility(WorkFolderExplorerItem.FullPath), Mode=OneWay}"/>
                     <TextBlock Grid.Column="1" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
                                Text="{x:Bind WorkFolderExplorerItem.Name, Mode=OneWay}"/>
                     <FontIcon Grid.Column="2" FontSize="10" Glyph="&#xe70d;" VerticalAlignment="Center"/>

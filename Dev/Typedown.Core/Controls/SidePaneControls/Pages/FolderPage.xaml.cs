@@ -262,7 +262,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             var root = WorkFolderExplorerItem?.FullPath;
             MenuFlyoutItem Entry(string text, string id, string path, string glyph, Action click)
             {
-                var item = new MenuFlyoutItem { Text = text, Icon = new FontIcon { Glyph = glyph } };
+                var item = new MenuFlyoutItem { Text = text, Icon = glyph == null ? RemoteMenuIcon() : new FontIcon { Glyph = glyph } };
                 Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(item, id);
                 if (path != null)
                 {
@@ -284,7 +284,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     if (RemotePaths.TryParse(path, out var loc, out var rel))
                     {
                         if (Typedown.Core.Services.RemoteLocations.Shared.Get(loc) is not { } where) continue;
-                        items.Add(Entry(RemotePaths.Shown(where.Name, rel), idPrefix + i, RemotePaths.Shown(where.Name, rel, " / "), "\uE753", () => SetRemoteRoot(path)));
+                        items.Add(Entry(RemotePaths.Shown(where.Name, rel), idPrefix + i, RemotePaths.Shown(where.Name, rel, " / "), null, () => SetRemoteRoot(path)));
                         continue;
                     }
                     items.Add(Entry(text(path), idPrefix + i, path, glyph, () => _ = SetRootAsync(path)));
@@ -322,7 +322,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             {
                 var location = remotes[i];
                 var here = WorkFolderExplorerItem is { IsRemote: true } r && r.Remote.Location.Id == location.Id && r.RemotePath.Length == 0;
-                var entry = Entry(location.Name, "FolderNav-Remote-" + i, Typedown.Core.Services.RemoteLocations.Describe(location), "\uE753",
+                var entry = Entry(location.Name, "FolderNav-Remote-" + i, Typedown.Core.Services.RemoteLocations.Describe(location), null,
                     () => SetRemoteRoot(RemotePaths.Make(location.Id, "")));
                 if (here) entry.IsEnabled = false;
                 // Its own menu (a right-click): taken off the list - the files on the server are not touched.
@@ -334,7 +334,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 entry.ContextFlyout = context;
                 items.Add(entry);
             }
-            items.Add(Entry((Locale.GetString("RemoteTree.Add") ?? "Add remote folder") + "…", "FolderNav-AddRemote", null, "\uE753", () => _ = AddRemoteFolderAsync()));
+            items.Add(Entry((Locale.GetString("RemoteTree.Add") ?? "Add remote folder") + "…", "FolderNav-AddRemote", null, null, () => _ = AddRemoteFolderAsync()));
             if (items.Count > 0) items.Add(new MenuFlyoutSeparator());
             items.Add(Entry(Locale.GetString("OpenFolder") + "…", "FolderNav-OpenFolder", null, "\uE838", () => FileViewModel?.OpenFolderCommand.Execute(null)));
             return items;

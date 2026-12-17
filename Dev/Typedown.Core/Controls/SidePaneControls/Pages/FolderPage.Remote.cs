@@ -32,6 +32,19 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         /// <summary>The root's icon: a folder, or a cloud for a remote one.</summary>
         public static string RootGlyph(string path) => RemotePaths.IsRemote(path) ? "" : "";
+        /// <summary>A remote folder's icon in the root menu, as <see cref="RemoteLook"/> marks it (in the accent's colour
+        /// for those that use it: the text's shade of it for the theme shown).</summary>
+        private FontIcon RemoteMenuIcon()
+        {
+            var icon = new FontIcon { Glyph = RemoteLook.Glyph };
+            if (RemoteLook.Style is RemoteLookStyle.AccentCloud or RemoteLookStyle.Badge
+                && Application.Current.Resources.TryGetValue(ActualTheme == ElementTheme.Dark ? "SystemAccentColorLight3" : "SystemAccentColorDark2", out var color) && color is Windows.UI.Color c)
+                icon.Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(c);
+            return icon;
+        }
+
+        public static Visibility LocalRootVisibility(string path) => RemotePaths.IsRemote(path) ? Visibility.Collapsed : Visibility.Visible;
+        public static Visibility RemoteRootVisibility(string path) => RemotePaths.IsRemote(path) ? Visibility.Visible : Visibility.Collapsed;
 
         /// <summary>What the root's button says when hovered: the path, or where a remote folder is (no credentials).</summary>
         public static string RootTip(string path)
