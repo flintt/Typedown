@@ -64,14 +64,14 @@ namespace Typedown.Core.Models
         public ExplorerItem(FileViewModel viewModel)
         {
             ViewModel = viewModel;
-            queue = DispatcherQueue.GetForCurrentThread();
+            queue = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
         }
 
-        // The window's thread the item was made on, where its watcher's changes are applied. Taken when the item is made,
-        // not when its watcher is: a listing started where no queue is (the root set again while the side bar was
-        // switching, FT03, E2E job 1219: "not queued (a queue: False)") made a watcher whose changes went nowhere, and
-        // a folder moved in never got its row.
-        private DispatcherQueue queue;
+        // The window's thread the item was made on, where its watcher's changes are applied: WinUI's queue, which every
+        // window's thread has. The system's (Windows.System.DispatcherQueue.GetForCurrentThread), used before, is null on
+        // a window's thread that never made one: that watcher's changes went nowhere, and a folder moved in never got its
+        // row (FT03, E2E jobs 1219 and 1224: "not queued (a queue: False)", "watching ... with no window's thread").
+        private Microsoft.UI.Dispatching.DispatcherQueue queue;
 
         /// <summary>True for a row that only carries a message, such as "this folder has too many items".</summary>
         public bool IsNotice => Notice != null;
@@ -364,7 +364,7 @@ namespace Typedown.Core.Models
             var watcher = new FileSystemWatcher { NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.Attributes };
             fileSystemWatcher = watcher;
             pendingEvents = new();
-            var dispatcherQueue = queue ??= DispatcherQueue.GetForCurrentThread();
+            var dispatcherQueue = queue ??= Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
             if (dispatcherQueue == null) Log.Debug($"folder pane: watching '{FullPath}' with no window's thread to show its changes on");
             void Apply(Action apply) => dispatcherQueue?.TryEnqueueSafe(() =>
             {
