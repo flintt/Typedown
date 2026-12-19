@@ -860,10 +860,43 @@ class Muya {
   }
 
   replace(value, opt) {
-    this.contentState.replace(value, opt)
-    this.contentState.render(false)
+    const { contentState } = this
+    const single = !opt || opt.isSingle !== false
+    if (!single) {
+      contentState.replace(value, opt)
+      contentState.render(false)
+      this.dispatchChange()
+      return contentState.searchMatches
+    }
+    // Replace one: only the blocks whose text or marks changed are drawn again - the one replaced in, and those of the
+    // match chosen before and after - not the whole document (100k characters: about half a second for one replace, the
+    // performance review's P4; find-code-check.js).
+    const marks = () => {
+      const { matches, index } = contentState.searchMatches
+      const byKey = new Map()
+      matches.forEach((m, i) => byKey.set(m.key, (byKey.get(m.key) || '') + `${m.start}-${m.end}${i === index ? '*' : ''},`))
+      return byKey
+    }
+    const { matches, index } = contentState.searchMatches
+    const replaced = matches[index]
+    const before = marks()
+    const was = contentState.searchKeys()
+    contentState.replace(value, opt)
+    const after = marks()
+    const changed = new Set(was.urgent)
+    if (replaced) changed.add(replaced.key)
+    for (const [key, sig] of before) if (after.get(key) !== sig) changed.add(key)
+    for (const [key, sig] of after) if (before.get(key) !== sig) changed.add(key)
+    // A reference definition may be what changed (the labels links and pictures anywhere are drawn with): then the whole
+    // document is drawn again, as before.
+    const { stateRender } = contentState
+    const labelsOf = () => JSON.stringify([...stateRender.labels])
+    const labels = labelsOf()
+    stateRender.collectLabels(contentState.blocks)
+    if (labelsOf() !== labels) contentState.render(false)
+    else contentState.renderSearch({ keys: new Set(), urgent: [...changed] }, false, null, true, true)
     this.dispatchChange()
-    return this.contentState.searchMatches
+    return contentState.searchMatches
   }
 
   find(action/* pre or next */) {

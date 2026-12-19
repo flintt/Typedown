@@ -10,6 +10,7 @@ import { snakeToCamel, sanitize, escapeHTML, getLongUniqueId, getImageInfo } fro
 import { h, trustedHtmlToVNode } from '../snabbdom'
 import { reviewBlockMarks, reviewStrips, withReviewLights } from '../review'
 import { foldDataUrisInHtml } from 'services/dataUriFold'
+import { codeMarks } from '../codeMarks'
 
 // todo@jocs any better solutions?
 const MARKER_HASK = {
@@ -269,16 +270,14 @@ export default function renderLeafBlock (parent, block, activeBlocks, matches, u
     // transform alias to original language
     const transformedLang = transformAliasToOrigin([lang])[0]
     // A raw HTML block's source while the caret is not in it: hidden, so not highlighted (renderContainerBlock).
-    if (!this.plainHtmlSource && transformedLang && /\S/.test(code) && loadedLanguages.has(transformedLang)) {
-      const wrapper = document.createElement('div')
-      wrapper.classList.add(`language-${transformedLang}`)
-      wrapper.innerHTML = code
-      prism.highlightElement(wrapper, false, function () {
-        const highlightedCode = this.innerHTML
-        selector += `.language-${transformedLang}`
-        // A picture's base64 in a code line (an <img src="data:..."> in a raw HTML block) as a short label.
-        children = trustedHtmlToVNode(foldDataUrisInHtml(highlightedCode))
-      })
+    const grammar = transformedLang && prism.languages[transformedLang]
+    if (!this.plainHtmlSource && grammar && /\S/.test(text) && loadedLanguages.has(transformedLang)) {
+      // Prism's markup of the text, the search's marks and the line end put in after it in one pass (codeMarks). Put
+      // back by Prism's keep-markup plugin they cost a walk of the whole block from its top each: 1000 matches in one
+      // code block took 11 s to draw, 3000 did not finish in two minutes (the review's P27, find-code-check.js).
+      selector += `.language-${transformedLang}`
+      // A picture's base64 in a code line (an <img src="data:..."> in a raw HTML block) as a short label.
+      children = trustedHtmlToVNode(foldDataUrisInHtml(codeMarks(prism.highlight(text, grammar, transformedLang), text, searchLights)))
     } else {
       children = trustedHtmlToVNode(foldDataUrisInHtml(code))
     }

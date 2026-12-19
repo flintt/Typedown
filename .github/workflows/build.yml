@@ -221,6 +221,7 @@ jobs:
           node data-uri-html-check.js
           node paste-lines-check.js
           node selection-message-check.js
+          node find-code-check.js
           node review-matrix.js --quick
           node blank-jump-check.js
           node jt04-drift-check.js
