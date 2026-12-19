@@ -1186,18 +1186,23 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         private void OnTreeViewItemPointerPressed(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
         {
             // The row a left press went down on: only its own release can be a click (see pressedPath).
-            if (e.GetCurrentPoint(sender as UIElement).Properties.IsLeftButtonPressed)
-                pressedPath = ((sender as FrameworkElement)?.DataContext as ExplorerItem)?.FullPath;
-            if ((e.OriginalSource as FrameworkElement).Name != "ExpandCollapseChevron" && (e.OriginalSource as FrameworkElement).GetAncestor<TextBox>() == null)
+            var left = e.GetCurrentPoint(sender as UIElement).Properties.IsLeftButtonPressed;
+            if (left)
             {
-                if ((sender as Grid)?.DataContext is ExplorerItem item && item.Type == ExplorerItem.ExplorerItemType.Folder)
-                {
-                    e.Handled = true;
-                    if (e.GetCurrentPoint(sender as UIElement).Properties.IsLeftButtonPressed)
-                        item.IsExpanded = !item.IsExpanded;
-                }
+                pressedPath = ((sender as FrameworkElement)?.DataContext as ExplorerItem)?.FullPath;
+                pressedFolder = null;
             }
+            // A folder's row: its click (the press and the release on it, no drag between) opens or closes it, on the
+            // release. The press is left to the row, so the row can be dragged (into another folder: a move). It was taken
+            // here to open or close the folder at once, and a folder could not be dragged at all (the user's list, 74).
+            // Its arrow opens and closes it itself; a name being edited is the text box's.
+            if (left && (e.OriginalSource as FrameworkElement)?.Name != "ExpandCollapseChevron" && (e.OriginalSource as FrameworkElement).GetAncestor<TextBox>() == null
+                && (sender as Grid)?.DataContext is ExplorerItem item && item.Type == ExplorerItem.ExplorerItemType.Folder && !item.IsNotice)
+                pressedFolder = (item, item.IsExpanded);
         }
+
+        // The folder a left press went down on (not on its arrow) and whether it was open then: its click opens or closes it.
+        private (ExplorerItem Item, bool WasExpanded)? pressedFolder;
 
         // Single click = open in the current tab, double click = open in a new tab. The single-click action is
         // deferred by the system double-click interval so a double click can cancel it (otherwise the first click
@@ -1206,7 +1211,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         // The row a left press went down on, until a drag starts from it: a left release is a click only on that row. A
         // drag's releases are not clicks - the one its start brings (on the dragged row), and the one that ends it on the
         // row under the pointer - and a press on one row let go on another is no click either: a folder's row starts no
-        // drag (its press opens or closes it, and is taken), and the button pressed on a folder and let go over a file
+        // drag (its press opened or closed it, and was taken), and the button pressed on a folder and let go over a file
         // opened that file in the current tab (the user's list, 74; E2E FT07). A later click has a press of its own,
         // whether or not the drag's end was heard.
         private string pressedPath;
@@ -1219,11 +1224,21 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 if (kind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonReleased)
                 {
                     var pressed = pressedPath;
+                    var folder = pressedFolder;
                     pressedPath = null;
+                    pressedFolder = null;
                     if (pressed == null || ((sender as FrameworkElement)?.DataContext as ExplorerItem)?.FullPath != pressed)
                     {
                         // Not a click (a drag's release, or a press that began elsewhere): nothing opens; the tree's
                         // selection goes back to the file shown.
+                        UpdateSelectedItem(WorkFolderExplorerItem);
+                        return;
+                    }
+                    if (folder is { } f && (sender as FrameworkElement)?.DataContext == f.Item)
+                    {
+                        // A click on a folder: open if it was closed when pressed, closed if open - set once the tree has
+                        // had the release (whatever it does with it, the folder ends the other way from how it was).
+                        _ = DispatcherQueue.TryEnqueue(() => f.Item.IsExpanded = !f.WasExpanded);
                         UpdateSelectedItem(WorkFolderExplorerItem);
                         return;
                     }
@@ -1315,14 +1330,20 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 var item = page.GetExplorerItemFromTreeViewItem(sender);
                 if (item == null) return;
                 if (item.IsNotice) { args.Cancel = true; return; }
-                // A drag is not a click (pressedPath): none of its releases opens anything.
+                // A drag is not a click (pressedPath): none of its releases opens anything, nor opens or closes a folder.
                 page.pressedPath = null;
+                page.pressedFolder = null;
                 // A remote row carries its remote path: dropped on a folder of its location it moves there (§3.6).
                 if (item.IsRemote)
                 {
                     page.pendingSingleClickOpen?.Cancel();
                     args.Data.SetData(RemoteDragFormat, item.FullPath);
                     args.Data.RequestedOperation = DataPackageOperation.Move;
+                    // What is dragged, for the folders it goes over (not into itself or a folder inside it).
+                    page.remoteDragged = item;
+                    global::Windows.Foundation.TypedEventHandler<UIElement, DropCompletedEventArgs> remoteEnded = null;
+                    remoteEnded = (_, _) => { treeViewItem.DropCompleted -= remoteEnded; if (page.remoteDragged == item) page.remoteDragged = null; };
+                    treeViewItem.DropCompleted += remoteEnded;
                     Log.Debug($"side bar: a drag of the remote {item.Name} starts");
                     return;
                 }
@@ -1360,6 +1381,25 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         private ExplorerItem lastRefusedOver, lastTakenOver;
 
+        // The remote row a drag carries, while it goes (its data is only read on the drop).
+        private ExplorerItem remoteDragged;
+
+        /// <summary>A folder of this PC dropped on <paramref name="folder"/> would go into itself: it is that folder or one
+        /// above it.</summary>
+        internal static bool IntoItself(string dragged, string folder)
+        {
+            if (string.IsNullOrEmpty(dragged) || string.IsNullOrEmpty(folder)) return false;
+            var d = dragged.TrimEnd('\\', '/');
+            var f = folder.TrimEnd('\\', '/');
+            return string.Equals(d, f, StringComparison.OrdinalIgnoreCase) || f.StartsWith(d + "\\", StringComparison.OrdinalIgnoreCase) || f.StartsWith(d + "/", StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>The same for a remote row dropped on a remote folder (a folder's path ends in "/").</summary>
+        private static bool IntoItself(ExplorerItem dragged, ExplorerItem folder) =>
+            dragged != null && folder != null && (dragged == folder ||
+                dragged.Type == ExplorerItem.ExplorerItemType.Folder && dragged.Remote?.Location.Id == folder.Remote?.Location.Id
+                && (folder.RemotePath ?? "").StartsWith(dragged.RemotePath ?? "\0", StringComparison.Ordinal));
+
         internal static void OnItemDragOver(object sender, DragEventArgs e)
         {
             try
@@ -1369,10 +1409,18 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 var target = page.GetExplorerItemFromTreeViewItem(sender);
                 if (target?.IsRemote == true)
                 {
-                    // A remote folder takes a remote row of its location (a move) and files from this PC (a copy).
+                    // A remote folder takes a remote row of its location (a move) and files from this PC (a copy); a
+                    // folder dragged is not taken by itself or a folder inside it.
                     e.AcceptedOperation = target.Type != ExplorerItem.ExplorerItemType.Folder ? DataPackageOperation.None
-                        : e.DataView.Contains(RemoteDragFormat) ? DataPackageOperation.Move
+                        : e.DataView.Contains(RemoteDragFormat) ? (IntoItself(page.remoteDragged, target) ? DataPackageOperation.None : DataPackageOperation.Move)
                         : e.DataView.Contains(StandardDataFormats.StorageItems) ? DataPackageOperation.Copy : DataPackageOperation.None;
+                    return;
+                }
+                if (target?.Type == ExplorerItem.ExplorerItemType.Folder && EditionHooks.SideBarDrag is { } dragged && dragged.Any(x => IntoItself(x, target.FullPath)))
+                {
+                    // A folder of the tree dragged over itself or a folder inside it: not taken.
+                    e.AcceptedOperation = DataPackageOperation.None;
+                    if (page.lastRefusedOver != target) { page.lastRefusedOver = target; Log.Debug($"side bar: a drag over folder '{target.Name}' not taken: it is the folder dragged or inside it"); }
                     return;
                 }
                 if (e.DataView.Contains(StandardDataFormats.StorageItems) &&
@@ -1409,7 +1457,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     {
                         var path = await e.DataView.GetDataAsync(RemoteDragFormat) as string;
                         var source = path == null ? null : page.WorkFolderExplorerItem?.Find(path);
-                        if (source is { IsRemote: true } && source.Remote.Location.Id == target.Remote.Location.Id && source != target)
+                        if (source is { IsRemote: true } && source.Remote.Location.Id == target.Remote.Location.Id && !IntoItself(source, target))
                         {
                             e.AcceptedOperation = DataPackageOperation.Move;
                             Log.Debug($"side bar: remote {source.Name} dropped on remote folder '{target.Name}': moved there");
@@ -1434,10 +1482,14 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     // say its end, and the drop areas' layer stayed over the editing area until the mouse was seen up (DS13).
                     EditionHooks.SetSideBarDrag(null, null);
                     var items = await e.DataView.GetStorageItemsAsync();
+                    // Never a folder into itself or a folder inside it (the drag over it was not taken; a drop from
+                    // elsewhere is checked here too).
+                    var into = items.Where(x => !IntoItself(x.Path, target.FullPath)).ToList();
+                    if (into.Count == 0) { Log.Debug($"side bar: dropped on folder '{target.Name}': it is the folder dragged or inside it, nothing moved"); return; }
                     e.AcceptedOperation = DataPackageOperation.Move;
-                    Log.Debug($"side bar: {items.Count} item(s) dropped on folder '{target.Name}': moved there");
+                    Log.Debug($"side bar: {into.Count} item(s) dropped on folder '{target.Name}': moved there");
                     var collection = new StringCollection();
-                    items.ToList().ForEach(x => collection.Add(x.Path));
+                    into.ForEach(x => collection.Add(x.Path));
                     page.FileOperation.Move(collection, target.FullPath);
                     // Each one moved (gone from where it was, there under its name): said, as a rename.
                     foreach (var moved in collection)
