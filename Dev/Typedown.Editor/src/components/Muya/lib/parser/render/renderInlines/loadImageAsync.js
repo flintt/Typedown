@@ -4,6 +4,9 @@ import { CLASS_OR_ID } from '../../../config'
 import { hostedImageSource } from 'services/localPaths'
 import { screenZoomStyle, screenPixelRatio } from 'services/imageZoom'
 
+// A picture that failed is tried again when drawn again, but not sooner than this after it failed.
+const RETRY_FAILED_AFTER_MS = 1000
+
 export default function loadImageAsync (imageInfo, attrs, className, imageClass) {
   const { src } = imageInfo
   let id
@@ -13,17 +16,30 @@ export default function loadImageAsync (imageInfo, attrs, className, imageClass)
   let domsrc
 
   let reload = false
+  let retry = false
   if (this.loadImageMap.has(src)) {
     const imageInfo = this.loadImageMap.get(src)
     if (imageInfo.dispMsec !== imageInfo.touchMsec) {
       // We have a cached image, but force it to load.
       reload = true
+    } else if (imageInfo.isSuccess === false && !imageInfo.retrying && Date.now() - (imageInfo.failedAt || 0) >= RETRY_FAILED_AFTER_MS) {
+      // A picture that failed is tried again when drawn again (the document opened again, its paragraph edited): its
+      // file may have come since - a picture saved beside the document after it was shown, a share back. The failure was
+      // kept for good, and the picture drawn failed until the page itself was loaded again (image-retry-check.js). Drawn
+      // failed meanwhile; not again before RETRY_FAILED_AFTER_MS (typing in its paragraph draws it at every key).
+      reload = true
+      retry = true
     }
   } else {
     reload = true
   }
   if (reload) {
     id = getUniqueId()
+    if (retry) {
+      const failedAt = this.loadImageMap.get(src).failedAt
+      this.loadImageMap.set(src, { id, isSuccess: false, failedAt, retrying: true })
+      isSuccess = false
+    }
     // The picture itself is the test of whether an address is one, also when it has no picture extension: a HEAD
     // request asked first refused shields.io badges ("image/svg+xml;charset=utf-8"), servers that answer HEAD with
     // 403 (signed storage links), BMPs and pictures sent as application/octet-stream - all drawn fine by the browser
@@ -86,6 +102,8 @@ export default function loadImageAsync (imageInfo, attrs, className, imageClass)
                 imageContainer.appendChild(img)
               }
               imageText.classList.remove('ag-image-loading')
+              // Drawn failed while it was tried again (a retry, above).
+              imageText.classList.remove(CLASS_OR_ID.AG_IMAGE_FAIL)
               imageText.classList.add('ag-image-success')
             } else {
               insertAfter(img, imageText)
@@ -112,7 +130,8 @@ export default function loadImageAsync (imageInfo, attrs, className, imageClass)
         }
         this.loadImageMap.set(src, {
           id,
-          isSuccess: false
+          isSuccess: false,
+          failedAt: Date.now()
         })
       })
   } else {

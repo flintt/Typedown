@@ -1589,6 +1589,19 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         }
     }), [editor]);
 
+    // Pictures drawn failed are tried again when a document is loaded (the same text is not drawn again) and when the
+    // window gets the focus back - the file may have been saved there meanwhile (image-retry-check.js; IM01 after JT03:
+    // the showcase opened without its pictures first, then with them).
+    useEffect(() => {
+        if (!editor) return
+        const retry = () => { try { (editor as any).retryFailedImages?.() } catch (err) { console.log(err) } }
+        let timer = 0
+        const soon = () => { clearTimeout(timer); timer = window.setTimeout(retry, 1200) }
+        const off = transport.addListener('LoadFile', soon)
+        window.addEventListener('focus', retry)
+        return () => { clearTimeout(timer); off?.(); window.removeEventListener('focus', retry) }
+    }, [editor]);
+
     useEffect(() => editor?.on('selectionChange', (selection: any) => {
         const menuState = createApplicationMenuState(selection)
         const selectionText = window.getSelection()?.toString();
