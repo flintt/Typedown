@@ -390,6 +390,11 @@ internal static partial class Program
         File.WriteAllText(Path.Combine(fold, $"ft07-{run}-f.md"), "# FT07 f\n");
         var other = Path.Combine(top, $"other-{run}");
         Directory.CreateDirectory(other);
+        // A second folder for the move: the first is open after its drag (its press opened it), and a press that closes an
+        // open folder started no drag (FT07, 2026-12-19) - not this case's matter.
+        var fold2 = Path.Combine(top, $"fold2-{run}");
+        Directory.CreateDirectory(fold2);
+        File.WriteAllText(Path.Combine(fold2, $"ft07-{run}-g.md"), "# FT07 g\n");
         string N(string x) => $"ft07-{run}-{x}.md";
         foreach (var x in new[] { "b", "c", "d", "e" }) File.WriteAllText(Path.Combine(top, N(x)), $"# FT07 {x}\n");
         var a = Path.Combine(top, N("a"));
@@ -450,8 +455,8 @@ internal static partial class Program
             Check(await Eventually(() => Task.FromResult(File.Exists(Path.Combine(inside, N("b"))) && !File.Exists(Path.Combine(top, N("b")))), 8000), "let go over the folder, b.md moves into it");
             // The tree is made again after a move (the folder's watcher): a drag started while it is, dies (FT05's notes).
             await Task.Delay(2500);
-            await DragAndCheck($"fold-{run}", "a folder over another folder", () => CenterOf(RowOf($"other-{run}")!), "FT07-5-folder-over-folder", true);
-            Check(await Eventually(() => Task.FromResult(Directory.Exists(Path.Combine(other, $"fold-{run}")) && !Directory.Exists(fold)), 8000), "let go over the other folder, the folder moves into it");
+            await DragAndCheck($"fold2-{run}", "a folder over another folder", () => CenterOf(RowOf($"other-{run}")!), "FT07-5-folder-over-folder", true);
+            Check(await Eventually(() => Task.FromResult(Directory.Exists(Path.Combine(other, $"fold2-{run}")) && !Directory.Exists(fold2)), 8000), "let go over the other folder, the folder moves into it");
 
             // A click still opens in the current tab: c, then d in c's place; a double click opens e in a tab of its own.
             await Task.Delay(800);
