@@ -1163,7 +1163,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         {
             if (sender is not muxc.TreeViewItem item || !item.IsLoaded || VisualTreeHelper.GetChild(item, 0) is not UIElement grid || item.GetAncestor<FolderPage>() is not FolderPage page)
                 return;
-            var treeViewItemPointerPressedEventHandler = new PointerEventHandler(OnTreeViewItemPointerPressed);
+            var treeViewItemPointerPressedEventHandler = new PointerEventHandler(page.OnTreeViewItemPointerPressed);
             var treeViewItemPointerReleasedEventHandler = new PointerEventHandler(page.OnTreeViewItemPointerReleased);
             grid.AddHandler(PointerPressedEvent, treeViewItemPointerPressedEventHandler, true);
             item.AddHandler(PointerReleasedEvent, treeViewItemPointerReleasedEventHandler, true);
@@ -1183,8 +1183,11 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             }
         }
 
-        private static void OnTreeViewItemPointerPressed(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+        private void OnTreeViewItemPointerPressed(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
         {
+            // The row a left press went down on: only its own release can be a click (see pressedPath).
+            if (e.GetCurrentPoint(sender as UIElement).Properties.IsLeftButtonPressed)
+                pressedPath = ((sender as FrameworkElement)?.DataContext as ExplorerItem)?.FullPath;
             if ((e.OriginalSource as FrameworkElement).Name != "ExpandCollapseChevron" && (e.OriginalSource as FrameworkElement).GetAncestor<TextBox>() == null)
             {
                 if ((sender as Grid)?.DataContext is ExplorerItem item && item.Type == ExplorerItem.ExplorerItemType.Folder)
@@ -1200,24 +1203,30 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         // deferred by the system double-click interval so a double click can cancel it (otherwise the first click
         // has already replaced the current document and the double click has nothing left to do).
         private System.Threading.CancellationTokenSource pendingSingleClickOpen;
-        // A row is being dragged (from its DragStarting to its DropCompleted): a release then is not a click.
-        private bool dragging;
+        // The row a left press went down on, until a drag starts from it: a left release is a click only on that row. A
+        // drag's releases are not clicks - the one its start brings (on the dragged row), and the one that ends it on the
+        // row under the pointer. A flag swallowing one release after the drag's start missed the second: a folder's row
+        // (its press handled, to open or close it) brings none at the start, the drag's end cleared the flag, and let go
+        // over a file (a drop refused) that file opened in the current tab (the user's list, 74; E2E FT07). A
+        // later click has a press of its own, whether or not the drag's end was heard.
+        private string pressedPath;
 
         private async void OnTreeViewItemPointerReleased(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
         {
             try
             {
                 var kind = e.GetCurrentPoint(sender as UIElement).Properties.PointerUpdateKind;
-                if (dragging)
-                {
-                    // The one release a drag's start brings; a later one is a click again, whether or not the drag's end
-                    // was heard.
-                    pendingSingleClickOpen?.Cancel();
-                    dragging = false;
-                    return;
-                }
                 if (kind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonReleased)
                 {
+                    var pressed = pressedPath;
+                    pressedPath = null;
+                    if (pressed == null || ((sender as FrameworkElement)?.DataContext as ExplorerItem)?.FullPath != pressed)
+                    {
+                        // Not a click (a drag's release, or a press that began elsewhere): nothing opens; the tree's
+                        // selection goes back to the file shown.
+                        UpdateSelectedItem(WorkFolderExplorerItem);
+                        return;
+                    }
                     // Ctrl or Shift and a click on a file chooses it with others (nothing opens); a plain click ends the choice.
                     var several = e.KeyModifiers.HasFlag(global::Windows.System.VirtualKeyModifiers.Control) || e.KeyModifiers.HasFlag(global::Windows.System.VirtualKeyModifiers.Shift);
                     if (several && (sender as muxc.TreeViewItem)?.DataContext is ExplorerItem clicked && clicked.Type == ExplorerItem.ExplorerItemType.File && !clicked.IsNotice)
@@ -1306,6 +1315,8 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 var item = page.GetExplorerItemFromTreeViewItem(sender);
                 if (item == null) return;
                 if (item.IsNotice) { args.Cancel = true; return; }
+                // A drag is not a click (pressedPath): none of its releases opens anything.
+                page.pressedPath = null;
                 // A remote row carries its remote path: dropped on a folder of its location it moves there (§3.6).
                 if (item.IsRemote)
                 {
@@ -1316,18 +1327,17 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     return;
                 }
                 // A drag is not a click: the open a press and release would make (after the double-click time) is called
-                // off, and the release the drag's start brings does not make one. It opened the dragged file a moment into
-                // the drag, which rebuilt the tree under it - the drag died before it reached a folder, and the side bar
-                // flickered.
+                // off, and the release the drag's start brings does not make one (pressedPath). It opened the dragged file a
+                // moment into the drag, which rebuilt the tree under it - the drag died before it reached a folder, and the
+                // side bar flickered.
                 page.pendingSingleClickOpen?.Cancel();
-                page.dragging = true;
                 // One of several chosen files dragged: all of them go. What the drag carries is noted for the window's own
                 // drop areas (EditionHooks.SideBarDrag) until the drag ends, however it ends.
                 var all = item.IsMarked ? page.MarkedFiles() : Array.Empty<string>();
                 EditionHooks.SetSideBarDrag(all.Count >= 2 ? all : new[] { item.FullPath }, treeViewItem);
                 Log.Debug($"side bar: a drag of {Math.Max(1, all.Count)} item(s) starts");
                 global::Windows.Foundation.TypedEventHandler<UIElement, DropCompletedEventArgs> ended = null;
-                ended = (_, _) => { treeViewItem.DropCompleted -= ended; page.dragging = false; EditionHooks.SetSideBarDrag(null, null); };
+                ended = (_, _) => { treeViewItem.DropCompleted -= ended; EditionHooks.SetSideBarDrag(null, null); };
                 treeViewItem.DropCompleted += ended;
                 // The drag's data is put in once the files are found (an await): the drag is held for it (a deferral) - set
                 // after the handler had returned, the drag went without it and a folder of the tree refused it (no move).
@@ -1395,7 +1405,6 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 {
                     if (target.Type != ExplorerItem.ExplorerItemType.Folder) return;
                     EditionHooks.SetSideBarDrag(null, null);
-                    page.dragging = false;
                     if (e.DataView.Contains(RemoteDragFormat))
                     {
                         var path = await e.DataView.GetDataAsync(RemoteDragFormat) as string;
@@ -1424,7 +1433,6 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     // The drag ends here: said now - the row it came from may go with the move (the tree made again) and never
                     // say its end, and the drop areas' layer stayed over the editing area until the mouse was seen up (DS13).
                     EditionHooks.SetSideBarDrag(null, null);
-                    page.dragging = false;
                     var items = await e.DataView.GetStorageItemsAsync();
                     e.AcceptedOperation = DataPackageOperation.Move;
                     Log.Debug($"side bar: {items.Count} item(s) dropped on folder '{target.Name}': moved there");
