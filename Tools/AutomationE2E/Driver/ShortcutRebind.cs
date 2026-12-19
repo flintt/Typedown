@@ -201,7 +201,10 @@ internal static partial class Program
                 try { row = await WaitFor(window, "Shortcut.ShortcutNewFile", 2500); break; } catch (CaseFailed) { }
             }
             Invoke(row ?? throw new CaseFailed("no row Shortcut.ShortcutNewFile"));
-            await Task.Delay(600);
+            // The picker on screen before the key is pressed (it came up 2.8 s after the click once, job 1279, and the key
+            // went to nothing).
+            await WaitFor(window, "RestoreDefaultButton", 10000);
+            await Task.Delay(400);
             Chord("Ctrl+Alt+F11");
             await Task.Delay(400);
             await PressDialogButton(c, windowId, DialogButton.Primary);
