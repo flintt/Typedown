@@ -244,7 +244,10 @@ internal static partial class Program
             Check(await Eventually(async () => await DavText(top + "target/b.md") == "# b\n" && !await DavExists(top + "b.md"), 15000, 300), "let go over the folder, b.md moves into it on the server");
             await CheckNothingOpened("over the folder");
             await Task.Delay(800);
-            await Click(window, await RowWhen(window, "c.md"));
+            // Listed again after the move (the tree's own rows, then the row on screen).
+            await TreeWhen(c, windowId, t => RowNames(t).Contains("c.md"), "c.md listed after the move", 20000);
+            notes.Add("shot, after the move: " + Screenshot("RT27-2-after-move"));
+            await Click(window, await RowWhen(window, "c.md", 20000));
             Check(await Eventually(() => HasTab("c.md"), 15000, 300), "a click on c.md afterwards opens it");
         }
         finally
