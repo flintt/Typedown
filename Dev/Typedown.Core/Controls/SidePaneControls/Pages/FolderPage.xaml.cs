@@ -1205,10 +1205,10 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         private System.Threading.CancellationTokenSource pendingSingleClickOpen;
         // The row a left press went down on, until a drag starts from it: a left release is a click only on that row. A
         // drag's releases are not clicks - the one its start brings (on the dragged row), and the one that ends it on the
-        // row under the pointer. A flag swallowing one release after the drag's start missed the second: a folder's row
-        // (its press handled, to open or close it) brings none at the start, the drag's end cleared the flag, and let go
-        // over a file (a drop refused) that file opened in the current tab (the user's list, 74; E2E FT07). A
-        // later click has a press of its own, whether or not the drag's end was heard.
+        // row under the pointer - and a press on one row let go on another is no click either: a folder's row starts no
+        // drag (its press opens or closes it, and is taken), and the button pressed on a folder and let go over a file
+        // opened that file in the current tab (the user's list, 74; E2E FT07). A later click has a press of its own,
+        // whether or not the drag's end was heard.
         private string pressedPath;
 
         private async void OnTreeViewItemPointerReleased(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
