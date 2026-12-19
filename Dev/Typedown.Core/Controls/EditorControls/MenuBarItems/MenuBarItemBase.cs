@@ -76,6 +76,16 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
             if (settings != null) settings.PropertyChanged += OnSettingChanged;
         }
 
+        /// <summary>The menu is in its window's tree now: its ancestors reach the window's content.</summary>
+        private bool InWindowNow()
+        {
+            var top = XamlRoot?.Content as DependencyObject;
+            if (top == null) return false;
+            for (DependencyObject node = this; node != null; node = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetParent(node))
+                if (node == top) return true;
+            return false;
+        }
+
         private void OnSettingChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             // Every setting (Restore defaults) or a shortcut's; several at once registered again once.
@@ -86,7 +96,17 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
             DispatcherQueue.TryEnqueueSafe(() =>
             {
                 reregisterQueued = false;
-                if (!IsLoaded || ViewModel == null) return;
+                if (ViewModel == null) return;
+                if (!IsLoaded || !InWindowNow())
+                {
+                    // A menu bar no longer in its window (its page left for the settings and made anew on the way back,
+                    // and this one never told it was unloaded): its keys are dropped, not registered again - registered
+                    // with the new menu bar's, Last used tab's key ran twice and went nowhere (KB01).
+                    WatchShortcutSettings(null);
+                    disposables.Clear();
+                    Log.Debug($"menu shortcuts: {GetType().Name} not in its window any more ({changed} changed): its keys dropped");
+                    return;
+                }
                 try
                 {
                     disposables.Clear();
