@@ -35,7 +35,7 @@ internal static partial class Program
         var window = await WindowOf(windowId, c);
         // The checkerboard's own state: its picture, and the source text Muya keeps beside it (shown with the caret in
         // the paragraph; marked ag-image-fail when the picture is taken as failed to load).
-        const string probe = "(() => { const box = [...document.querySelectorAll('#ag-editor-id .ag-inline-image')].find(e => /checker\\.jpg/.test(e.outerHTML) && !/checker as a link/.test(e.outerHTML)); if (!box) return 'no picture box'; const img = box.querySelector('img'); const text = box.previousElementSibling && box.previousElementSibling.classList.contains('ag-image-marked-text') ? box.previousElementSibling : document.querySelector('#ag-editor-id .ag-image-marked-text[data-raw*=checker]'); const mark = [...document.querySelectorAll('#ag-editor-id .ag-image-marked-text')].find(e => /checker\\.jpg/.test(e.textContent) && !/checker as a link/.test(e.textContent)); return 'img ' + (img ? (img.complete && img.naturalWidth > 0 ? 'drawn' : 'not drawn') : 'none') + ' | its text ' + (mark ? (mark.classList.contains('ag-image-fail') ? 'MARKED FAILED' : 'ok') + ' ' + JSON.stringify(mark.textContent.slice(0, 40)) : 'none') + ' | box classes ' + box.className })()";
+        const string probe = "(() => { const box = [...document.querySelectorAll('#ag-editor-id .ag-inline-image')].find(e => /checker\\.jpg/.test(e.outerHTML) && !/checker as a link/.test(e.outerHTML)); if (!box) return 'no picture box (boxes: ' + [...document.querySelectorAll('#ag-editor-id .ag-inline-image')].map(e => e.className.replace('ag-inline-image', '').trim() || 'plain').join(', ') + ')'; const img = box.querySelector('img'); const text = box.previousElementSibling && box.previousElementSibling.classList.contains('ag-image-marked-text') ? box.previousElementSibling : document.querySelector('#ag-editor-id .ag-image-marked-text[data-raw*=checker]'); const mark = [...document.querySelectorAll('#ag-editor-id .ag-image-marked-text')].find(e => /checker\\.jpg/.test(e.textContent) && !/checker as a link/.test(e.textContent)); return 'img ' + (img ? (img.complete && img.naturalWidth > 0 ? 'drawn' : 'not drawn') : 'none') + ' | its text ' + (mark ? (mark.classList.contains('ag-image-fail') ? 'MARKED FAILED' : 'ok') + ' ' + JSON.stringify(mark.textContent.slice(0, 40)) : 'none') + ' | box classes ' + box.className })()";
         async Task<string> State(string step)
         {
             var s = (string?)(await c.Call("test.editor.eval", new { windowId, script = probe }))["result"] ?? "";
@@ -45,7 +45,14 @@ internal static partial class Program
         async Task ClickPicture()
         {
             var at = (await c.Call("test.editor.eval", new { windowId, script = "(() => { const img = [...document.querySelectorAll('#ag-editor-id img')].find(i => /checker\\.jpg$/.test(new URL(i.src).searchParams.get('src') || new URL(i.src).pathname)); if (!img) return null; img.scrollIntoView({ block: 'center' }); const r = img.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) } })()" }))["result"];
-            if (at == null || at.Type != JTokenType.Object) throw new CaseFailed("no picture on the page to click");
+            // A picture being loaded is not on the page yet (its box is drawn loading): given a few seconds, as a reader waits
+            // for it (after JT03 the page is busy with the long document it kept; a picture loaded again is not there at once).
+            for (var wait = 0; wait < 30 && (at == null || at.Type != JTokenType.Object); wait++)
+            {
+                await Task.Delay(200);
+                at = (await c.Call("test.editor.eval", new { windowId, script = "(() => { const img = [...document.querySelectorAll('#ag-editor-id img')].find(i => /checker\\.jpg$/.test(new URL(i.src).searchParams.get('src') || new URL(i.src).pathname)); if (!img) return null; img.scrollIntoView({ block: 'center' }); const r = img.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) } })()" }))["result"];
+            }
+            if (at == null || at.Type != JTokenType.Object) throw new CaseFailed($"no picture on the page to click ({await State("no picture")})");
             await Task.Delay(500);
             at = (await c.Call("test.editor.eval", new { windowId, script = "(() => { const img = [...document.querySelectorAll('#ag-editor-id img')].find(i => /checker\\.jpg$/.test(new URL(i.src).searchParams.get('src') || new URL(i.src).pathname)); const r = img.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) } })()" }))["result"]!;
             var screen = await c.Call("test.editor.screenPoint", new { windowId, x = (int)at["x"]!, y = (int)at["y"]! });
