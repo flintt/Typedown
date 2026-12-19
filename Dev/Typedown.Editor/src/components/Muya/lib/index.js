@@ -1100,34 +1100,35 @@ class Muya {
   }
 
   /**
-   * The blocks with a picture drawn failed drawn again: its file may have come since (a document opened again with the
-   * same text is not drawn again, nor is it when the window gets the focus back). Drawing it again tries it again
-   * (loadImageAsync), at most once a second. The number of blocks drawn.
+   * Pictures that failed tried again in the background (a document loaded with the same text is not drawn again, nor
+   * is anything when the window gets the focus back): only when one loads now - its file has come since - are the blocks
+   * with a picture drawn failed drawn again, which draws it. Nothing on the page changes otherwise (a long document being
+   * read and drawn: JT03). At most once a second for each address (StateRender.retryFailedImages).
    */
   retryFailedImages() {
     const { contentState } = this
-    // The document's own element (#ag-editor-id), whose children are the top-level blocks.
-    const root = contentState.stateRender.container
-    if (!root) return 0
-    const failed = root.querySelectorAll('.ag-image-fail')
-    if (!failed.length) return 0
-    const tops = new Set()
-    for (const element of failed) {
-      let top = element
-      while (top && top.parentElement !== root) top = top.parentElement
-      const block = top && top.id ? contentState.getBlock(top.id) : null
-      if (block) tops.add(block)
-    }
-    if (!tops.size) return 0
-    let caretTop = null
-    try {
-      caretTop = contentState.cursor && contentState.findOutMostBlock(contentState.getBlock(contentState.cursor.start.key))
-    } catch (err) {
-      caretTop = null
-    }
-    contentState.stateRender.redrawNow([...tops])
-    if (caretTop && tops.has(caretTop) && root.contains(document.activeElement)) contentState.setCursor()
-    return tops.size
+    const { stateRender } = contentState
+    return stateRender.retryFailedImages(() => {
+      // The document's own element (#ag-editor-id), whose children are the top-level blocks.
+      const root = stateRender.container
+      if (!root) return
+      const tops = new Set()
+      for (const element of root.querySelectorAll('.ag-image-fail')) {
+        let top = element
+        while (top && top.parentElement !== root) top = top.parentElement
+        const block = top && top.id ? contentState.getBlock(top.id) : null
+        if (block) tops.add(block)
+      }
+      if (!tops.size) return
+      let caretTop = null
+      try {
+        caretTop = contentState.cursor && contentState.findOutMostBlock(contentState.getBlock(contentState.cursor.start.key))
+      } catch (err) {
+        caretTop = null
+      }
+      stateRender.redrawNow([...tops])
+      if (caretTop && tops.has(caretTop) && root.contains(document.activeElement)) contentState.setCursor()
+    })
   }
 
   invalidateImageCache() {

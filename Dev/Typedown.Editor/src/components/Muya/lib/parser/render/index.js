@@ -1,6 +1,6 @@
 import loadRenderer from '../../renderers'
 import { CLASS_OR_ID } from '../../config'
-import { conflict, mixins, camelToSnake } from '../../utils'
+import { conflict, mixins, camelToSnake, loadImage } from '../../utils'
 import { patch, toVNode, toHTML, h } from './snabbdom'
 import { beginRules } from '../rules'
 import renderInlines from './renderInlines'
@@ -1297,6 +1297,28 @@ class StateRender {
     this.progressive = null
     this.clearRoom(state)
     this.holdAnchoring(false)
+  }
+
+  /**
+   * Each picture that failed (loadImageAsync), not tried again in the last second, loaded again off the page; `loaded`
+   * called once one of them loads now, its failure forgotten so that drawing it again draws it. The number tried.
+   */
+  retryFailedImages(loaded) {
+    let tried = 0
+    const now = Date.now()
+    for (const [src, info] of this.loadImageMap) {
+      if (info.isSuccess !== false || info.retrying || now - (info.failedAt || 0) < 1000) continue
+      info.retrying = true
+      tried++
+      loadImage(src).then(() => {
+        if (this.loadImageMap.get(src) === info) this.loadImageMap.delete(src)
+        loaded()
+      }, () => {
+        info.retrying = false
+        info.failedAt = Date.now()
+      })
+    }
+    return tried
   }
 
   invalidateImageCache() {
