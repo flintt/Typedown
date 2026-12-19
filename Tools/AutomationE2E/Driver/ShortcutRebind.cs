@@ -54,6 +54,9 @@ internal static partial class Program
                 catch (CaseFailed) { }
             }
             Invoke(row ?? throw new CaseFailed($"no row Shortcut.{setting} found by searching {string.Join(" or ", searches)}"));
+            // Its dialog open before anything is looked for in it or pressed (it came up late now and then, and the
+            // warning found was the closed picker's: F4 went to nothing, jobs 1255, 1265, 1281).
+            await WaitForDialog(c, windowId);
             try { return await WaitFor(window, "WarningText", 3000); }
             catch (CaseFailed) { return null; }
         }
@@ -202,9 +205,8 @@ internal static partial class Program
             }
             Invoke(row ?? throw new CaseFailed("no row Shortcut.ShortcutNewFile"));
             // The picker on screen before the key is pressed (it came up 2.8 s after the click once, job 1279, and the key
-            // went to nothing).
-            await WaitFor(window, "RestoreDefaultButton", 10000);
-            await Task.Delay(400);
+            // went to nothing; a picker closed before is still found by UI Automation, so its dialog is asked for).
+            await WaitForDialog(c, windowId);
             Chord("Ctrl+Alt+F11");
             await Task.Delay(400);
             await PressDialogButton(c, windowId, DialogButton.Primary);
@@ -252,5 +254,19 @@ internal static partial class Program
             try { if (await Section() != "") await c.Call("test.window.navigate", new { windowId, route = "Settings/General" }); } catch { }
             try { await c.Call("document.close", new { documentId = a, discard = true }); } catch { }
         }
+    }
+
+    /// <summary>A dialog open in the window (test.dialog.press "none": the app's own open dialog, nothing pressed), waited
+    /// for up to ten seconds; then a moment for it to take the keyboard.</summary>
+    private static async Task WaitForDialog(Client c, string windowId, int ms = 10000)
+    {
+        string? error = null;
+        if (!await Eventually(async () =>
+        {
+            try { await c.Call("test.dialog.press", new { windowId, button = "none" }); return true; }
+            catch (Exception e) { error = e.Message.Split('\n')[0]; return false; }
+        }, ms, 100))
+            throw new CaseFailed($"no dialog opened: {error}");
+        await Task.Delay(400);
     }
 }
