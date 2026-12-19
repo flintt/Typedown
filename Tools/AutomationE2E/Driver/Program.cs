@@ -370,6 +370,7 @@ internal static partial class Program
             await Case("UN02 undo steps by the kind of edit, within the pause: a long paragraph typed fast is several steps; after typing, one Ctrl+Z takes back alone Ctrl+B, a paste, a letter after Home, Backspaces, an automation write", UN02);
             await Case("KB01 shortcuts given other keys: Last used tab and Zoom in answer theirs and Alt+0 nothing; indent's picker warns, takes F4 alone, the page indents on it; Restore default gives Tab back", KB01);
             await Case("KB02 a shortcut changed in Settings applies to a window open already: File > New's new key opens a tab there and the old one nothing; put back, the old key again", KB02);
+            await Case("ML01 the File menu clicked with the app in front and with Notepad in front: how long until the menu is on screen (the user, 2026-12-04: a beat late when not in front) - a measurement", ML01);
             await Case("ED01 in the visual editor Ctrl+Shift+Right selects by words and Ctrl+Shift+Down to the end of the paragraph, Ctrl+Left/Right move without selecting, Ctrl+F opens the find bar, and the wheel scrolls the page", ED01);
             await Case("ED02 Shift+Enter and Alt+Enter in a table cell put a line break in that cell", ED02);
             await Case("ED03 a real click at the end of the text shown of ~~<u>x</u>~~, **<u>x</u>** and <u>**x**</u>, a real Enter: the line stays whole (its closing tag and marks with it) and the new line is empty, a letter typed goes there; Ctrl+Z gives the one line back", ED03);
