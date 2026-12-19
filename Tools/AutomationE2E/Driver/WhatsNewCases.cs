@@ -46,7 +46,7 @@ internal static partial class Program
             return await Session(name);
         }
         async Task<JObject> Notices(Client c, string w) => (JObject)await c.Call("test.notices.state", new { windowId = w });
-        async Task<bool> CardShown(Client c, string w) => ((JArray)(await Notices(c, w))["cards"]!).Any(k => (string?)k == "whatsNew");
+        async Task<bool> CardShown(Client c, string w) => ((JArray)(await Notices(c, w))["cards"]!).Any(k => (string?)k == "card:whatsNew");
         async Task<string> Seen(Client c, string w) => (string?)(await c.Call("test.settings.get", new { windowId = w, name = "WhatsNewSeen" }))["value"] ?? "";
         async Task<JToken?> WhatsNewDocument(Client c, string w) =>
             ((JArray)(await c.Call("document.list", new { windowId = w }))["documents"]!)
@@ -67,7 +67,7 @@ internal static partial class Program
                 notes.Add("the card says: " + text.Current.Name);
                 Check(text.Current.Name.Contains(release), $"the card names this release ({release}): {text.Current.Name}");
                 Check(await Seen(c, windowId) == current, "shown, this version counts as seen: " + await Seen(c, windowId));
-                var entry = ((JArray)(await Notices(c, windowId))["entries"]!).FirstOrDefault(e => (string?)e["key"] == "whatsNew");
+                var entry = ((JArray)(await Notices(c, windowId))["entries"]!).FirstOrDefault(e => (string?)e["key"] == "card:whatsNew");
                 Check(entry != null && ((JArray)entry["actions"]!).Any(a => (string?)a == "NoticeWhatsNewShow"), "its line is in the notices list, with See what's new: " + entry?.ToString(Newtonsoft.Json.Formatting.None));
                 Check(await WhatsNewDocument(c, windowId) == null, "the document is not opened by itself");
                 await Task.Delay(500);
