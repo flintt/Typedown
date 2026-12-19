@@ -41,8 +41,10 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
                 if (!IsLoaded) return;
                 try
                 {
+                    disposables.Clear();
                     OnRegisterShortcut();
                     WatchCommands(Items);
+                    WatchShortcutSettings(Settings);
                 }
                 catch (Exception ex)
                 {
@@ -51,7 +53,57 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
             });
         }
 
+        /// <summary>
+        /// The menu's shortcuts registered (each from its setting, as it is now) and its entries made ready. Called as the
+        /// menu loads, and again whenever a shortcut changes (<see cref="ReregisteringShortcuts"/> then): what is not a
+        /// shortcut is done only the first time.
+        /// </summary>
         protected abstract void OnRegisterShortcut();
+
+        /// <summary>A shortcut was changed (here, in another window, Restore defaults): only the shortcuts are registered again.</summary>
+        protected bool ReregisteringShortcuts { get; private set; }
+
+        private SettingsViewModel watchedSettings;
+        private bool reregisterQueued;
+
+        // The shortcuts were registered once, as the menu loaded: one changed in Settings applied to this window only once
+        // its menu bar was made again (leaving the settings page), and never to the other windows open (OL08, SK04).
+        private void WatchShortcutSettings(SettingsViewModel settings)
+        {
+            if (watchedSettings == settings) return;
+            if (watchedSettings != null) watchedSettings.PropertyChanged -= OnSettingChanged;
+            watchedSettings = settings;
+            if (settings != null) settings.PropertyChanged += OnSettingChanged;
+        }
+
+        private void OnSettingChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            // Every setting (Restore defaults) or a shortcut's; several at once registered again once.
+            if (e.PropertyName != null && !e.PropertyName.StartsWith("Shortcut", StringComparison.Ordinal)) return;
+            if (reregisterQueued) return;
+            reregisterQueued = true;
+            var changed = e.PropertyName ?? "all";
+            DispatcherQueue.TryEnqueueSafe(() =>
+            {
+                reregisterQueued = false;
+                if (!IsLoaded || ViewModel == null) return;
+                try
+                {
+                    disposables.Clear();
+                    ReregisteringShortcuts = true;
+                    OnRegisterShortcut();
+                    Log.Debug($"menu shortcuts: {GetType().Name} registered again ({changed} changed)");
+                }
+                catch (Exception ex)
+                {
+                    Log.WriteLocal("MenuShortcutRegister", $"{GetType().Name} (again)\n{ex}");
+                }
+                finally
+                {
+                    ReregisteringShortcuts = false;
+                }
+            });
+        }
 
         private void SetLanguage()
         {
@@ -216,6 +268,7 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
         private void OnUnloaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
             Locale.LanguageApplied -= OnLanguageApplied;
+            WatchShortcutSettings(null);
             disposables.Clear();
         }
     }

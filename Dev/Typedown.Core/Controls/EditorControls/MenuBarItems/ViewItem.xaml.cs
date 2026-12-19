@@ -132,15 +132,19 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
 
         protected override void OnRegisterShortcut()
         {
-            BuildThemeMenu();
-            AddEditionItems();
-            ThemeFiles.Changed -= OnThemesChanged;
-            ThemeFiles.Changed += OnThemesChanged;
-            // Focus and typewriter mode both follow the caret, so they mean nothing in reading mode (which has
-            // no caret) or in source mode (which is a plain text editor): grey them out instead of letting them
-            // look enabled while doing nothing. The settings themselves are kept for when the mode is left.
-            UpdateModeAvailability();
-            Subscribe(Settings);
+            // A shortcut changed: only the shortcuts again (the theme submenu, once shown, keeps drawing what it had).
+            if (!ReregisteringShortcuts)
+            {
+                BuildThemeMenu();
+                AddEditionItems();
+                ThemeFiles.Changed -= OnThemesChanged;
+                ThemeFiles.Changed += OnThemesChanged;
+                // Focus and typewriter mode both follow the caret, so they mean nothing in reading mode (which has
+                // no caret) or in source mode (which is a plain text editor): grey them out instead of letting them
+                // look enabled while doing nothing. The settings themselves are kept for when the mode is left.
+                UpdateModeAvailability();
+                Subscribe(Settings);
+            }
             RegisterWindowShortcut(Settings.ShortcutSidePane, SidePaneItem);
             RegisterWindowShortcut(Settings.ShortcutSidePaneFiles, () => ViewModel?.UIViewModel?.ToggleSidePane(0));
             RegisterWindowShortcut(Settings.ShortcutSidePaneOutline, () => ViewModel?.UIViewModel?.ToggleSidePane(1));
