@@ -186,6 +186,10 @@ namespace Typedown.Core.Controls
 
         private void Navigate(string args)
         {
+            // Who asked for it: the settings left by themselves now and then are traced back to their cause.
+            var frames = new System.Diagnostics.StackTrace(1, false).GetFrames().Select(f => f.GetMethod()).Where(m => m != null)
+                .Select(m => $"{m.DeclaringType?.Name}.{m.Name}").Where(n => !n.StartsWith("AsyncMethodBuilderCore") && !n.StartsWith("AsyncTaskMethodBuilder")).Take(8);
+            Utilities.Log.Debug($"navigate: {args}, from {string.Join(" < ", frames)}");
             var path = args?.TrimStart('/').Split('/');
             if (path == null || !path.Any())
                 return;
