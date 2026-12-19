@@ -448,6 +448,8 @@ internal static partial class Program
             await DragAndCheck($"fold-{run}", "a folder over c.md", () => CenterOf(RowOf(N("c"))!), "FT07-3-folder-over-file", false);
             await DragAndCheck(N("b"), "b.md over a folder", () => CenterOf(RowOf($"inside-{run}")!), "FT07-4-over-folder", true);
             Check(await Eventually(() => Task.FromResult(File.Exists(Path.Combine(inside, N("b"))) && !File.Exists(Path.Combine(top, N("b")))), 8000), "let go over the folder, b.md moves into it");
+            // The tree is made again after a move (the folder's watcher): a drag started while it is, dies (FT05's notes).
+            await Task.Delay(2500);
             await DragAndCheck($"fold-{run}", "a folder over another folder", () => CenterOf(RowOf($"other-{run}")!), "FT07-5-folder-over-folder", true);
             Check(await Eventually(() => Task.FromResult(Directory.Exists(Path.Combine(other, $"fold-{run}")) && !Directory.Exists(fold)), 8000), "let go over the other folder, the folder moves into it");
 
