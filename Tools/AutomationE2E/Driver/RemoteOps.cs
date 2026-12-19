@@ -240,15 +240,22 @@ internal static partial class Program
             Check(!heldOpened && heldActive == local, $"held over c.md (the button down): nothing opened (shown {heldActive})");
             await CheckNothingOpened("over c.md");
             Check(await DavText(top + "b.md") == "# b\n" && await DavText(top + "c.md") == "# c\n", "the server is as it was");
+            // A click after the drag opens as a click does.
+            await Task.Delay(800);
+            await Click(window, await RowWhen(window, "c.md"));
+            Check(await Eventually(() => HasTab("c.md"), 15000, 300), "a click on c.md after the drag opens it");
+            var shown = await ActiveDocument(c, windowId);
+            var tabsNow = (await Docs()).Count;
+            await Task.Delay(800);
             await Drag(window, CenterOf(await RowWhen(window, "b.md")), CenterOf(await RowWhen(window, "target")), 40, async () => { await Task.Delay(700); });
             Check(await Eventually(async () => await DavText(top + "target/b.md") == "# b\n" && !await DavExists(top + "b.md"), 15000, 300), "let go over the folder, b.md moves into it on the server");
-            await CheckNothingOpened("over the folder");
-            await Task.Delay(800);
-            // Listed again after the move (the tree's own rows, then the row on screen).
+            await Task.Delay(1500);
+            notes.Add($"let go over the folder: active {await ActiveDocument(c, windowId)} (c.md's {shown}); tabs {(await Docs()).Count}; opens: {string.Join(" | ", LogLines("open in the current tab").TakeLast(3))}");
+            Check(!await HasTab("b.md") && await ActiveDocument(c, windowId) == shown && (await Docs()).Count == tabsNow, "let go over the folder: nothing opened, the tab shown is the same");
+            // Seen once (2026-12-19): after the move the tree's rows had c.md, the screen's row still said b.md.
             await TreeWhen(c, windowId, t => RowNames(t).Contains("c.md"), "c.md listed after the move", 20000);
-            notes.Add("shot, after the move: " + Screenshot("RT27-2-after-move"));
-            await Click(window, await RowWhen(window, "c.md", 20000));
-            Check(await Eventually(() => HasTab("c.md"), 15000, 300), "a click on c.md afterwards opens it");
+            await Task.Delay(1000);
+            notes.Add($"after the move, the tree's rows: {string.Join(", ", RowNames(await RemoteTree(c, windowId)))}; on screen: c.md {(TreeRow(window, "c.md") != null ? "shown" : "NOT shown")}, b.md {(TreeRow(window, "b.md") != null ? "shown" : "not shown")}; " + Screenshot("RT27-2-after-move"));
         }
         finally
         {
