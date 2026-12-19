@@ -145,4 +145,109 @@ internal static partial class Program
             try { await c.Call("test.window.navigate", new { windowId, route = "Settings/Shortcut" }); await Task.Delay(800); await LeaveSettings(); } catch { }
         }
     }
+
+    /// <summary>
+    /// KB02: a shortcut changed in Settings applies to the windows open already. The menu bar registered its shortcuts
+    /// once, as it loaded: another window kept the old key until its menu bar was made again (OL08 had to open its window
+    /// after setting the key). File > New given Ctrl+Alt+F11 with the picker in one window; in a second window opened
+    /// before, Ctrl+Alt+F11 opens a new tab and Ctrl+N no longer does; back to the default, Ctrl+N again (Restore default
+    /// reaches the open windows too).
+    /// </summary>
+    private static async Task KB02(List<string> notes)
+    {
+        using var c = await Session("e2e KB02");
+        var a = await Open(c, Fixture("kb02-a.md", "# KB02 A\n"));
+        var windowId = await WindowIdOf(c, a);
+        var window = await WindowOf(windowId, c);
+        // The other window, open before the key is changed.
+        var opened = await c.Call("test.window.open", new { path = Fixture("kb02-b.md", "# KB02 B\n") });
+        var otherId = (string)opened["windowId"]!;
+        var other = await WindowOf(otherId, c);
+        await Task.Delay(1500);
+        async Task<JArray> Docs(string w) => (JArray)(await c.Call("document.list", new { windowId = w }))["documents"]!;
+        async Task<string> Section() => (string?)(await c.Call("test.settings.layout", new { windowId }))["section"] ?? "";
+        var before = (await c.Call("test.settings.get", new { windowId, name = "ShortcutNewFile" }))["value"];
+        // A key pressed in the other window: how many tabs it has after.
+        async Task<int> PressIn(string chord, int count)
+        {
+            await Activate(other);
+            await c.Call("test.editor.focus", new { windowId = otherId });
+            await Task.Delay(400);
+            Chord(chord);
+            var now = count;
+            await Eventually(async () => (now = (await Docs(otherId)).Count) != count, 3000);
+            return now;
+        }
+        async Task CloseNew()
+        {
+            foreach (var d in await Docs(otherId))
+                if (string.IsNullOrEmpty((string?)d["path"])) try { await c.Call("document.close", new { documentId = (string)d["documentId"]!, discard = true }); } catch { }
+            await Task.Delay(500);
+        }
+        try
+        {
+            var tabs = (await Docs(otherId)).Count;
+            // File > New's key changed with its picker in the first window, as a reader does it.
+            await Activate(window);
+            await c.Call("test.window.navigate", new { windowId, route = "Settings/Shortcut" });
+            Check(await Eventually(async () => await Section() == "Shortcut", 4000), "the shortcuts page shown");
+            var box = await WaitFor(window, "ShortcutSearchBox");
+            var edit = box.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Edit)) ?? box;
+            AutomationElement? row = null;
+            foreach (var search in new[] { "新建", "New" })
+            {
+                ((ValuePattern)edit.GetCurrentPattern(ValuePattern.Pattern)).SetValue(search);
+                await Task.Delay(600);
+                try { row = await WaitFor(window, "Shortcut.ShortcutNewFile", 2500); break; } catch (CaseFailed) { }
+            }
+            Invoke(row ?? throw new CaseFailed("no row Shortcut.ShortcutNewFile"));
+            await Task.Delay(600);
+            Chord("Ctrl+Alt+F11");
+            await Task.Delay(400);
+            await PressDialogButton(c, windowId, DialogButton.Primary);
+            var set = (await c.Call("test.settings.get", new { windowId, name = "ShortcutNewFile" }))["value"]!;
+            Check((int?)set["Key"] == 122 && (int?)set["Modifiers"] == 3, $"Ctrl+Alt+F11 saved for File > New ({set.ToString(Newtonsoft.Json.Formatting.None)})");
+            await Task.Delay(1000);
+
+            // The other window, open all along: the new key opens a new tab there, the old one does nothing.
+            var afterNew = await PressIn("Ctrl+Alt+F11", tabs);
+            notes.Add($"the other window: {tabs} tab(s), after Ctrl+Alt+F11 {afterNew}; the log: {string.Join(" | ", LogLines("menu shortcuts:").TakeLast(3))}");
+            Check(afterNew == tabs + 1, $"in the window open before, Ctrl+Alt+F11 (File > New's new key) opens a new tab ({tabs} -> {afterNew})");
+            await CloseNew();
+            tabs = (await Docs(otherId)).Count;
+            var afterOld = await PressIn("Ctrl+N", tabs);
+            Check(afterOld == tabs, $"in the window open before, Ctrl+N (the old key) does nothing ({tabs} -> {afterOld})");
+            // Its menu says the new key (the text the menu shows beside File > New).
+            try
+            {
+                var entry = await MenuEntry(other, "MenuBarFileItem", "NewFileItem");
+                notes.Add($"the other window's File > New: '{entry.Current.Name}', key '{entry.Current.AcceleratorKey}'");
+                Send(Key(0x1B, false), Key(0x1B, true));
+                await Task.Delay(300);
+                Send(Key(0x1B, false), Key(0x1B, true));
+            }
+            catch (CaseFailed e) { notes.Add("the menu not read: " + e.Message); }
+
+            // Back to the default: Ctrl+N again in the other window, the new key no longer.
+            await c.Call("test.settings.set", new { windowId, name = "ShortcutNewFile", value = before });
+            await Task.Delay(1000);
+            await CloseNew();
+            tabs = (await Docs(otherId)).Count;
+            var backN = await PressIn("Ctrl+N", tabs);
+            Check(backN == tabs + 1, $"the key put back: Ctrl+N opens a new tab in the other window again ({tabs} -> {backN})");
+            await CloseNew();
+            tabs = (await Docs(otherId)).Count;
+            var backF11 = await PressIn("Ctrl+Alt+F11", tabs);
+            Check(backF11 == tabs, $"and Ctrl+Alt+F11 no longer ({tabs} -> {backF11})");
+        }
+        finally
+        {
+            try { await c.Call("test.settings.set", new { windowId, name = "ShortcutNewFile", value = before }); } catch { }
+            try { await CloseNew(); } catch { }
+            PostMessage(other, 0x0010, IntPtr.Zero, IntPtr.Zero); // WM_CLOSE: the other window
+            await Task.Delay(1500);
+            try { if (await Section() != "") await c.Call("test.window.navigate", new { windowId, route = "Settings/General" }); } catch { }
+            try { await c.Call("document.close", new { documentId = a, discard = true }); } catch { }
+        }
+    }
 }

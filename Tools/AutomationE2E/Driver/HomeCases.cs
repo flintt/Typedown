@@ -66,6 +66,21 @@ internal static partial class Program
             ?? Deep.First(tree, new PropertyCondition(AutomationElement.NameProperty, name));
     }
 
+    /// <summary>The texts the folder pane's file tree draws on its rows (each row's text block, as on screen), the rows with
+    /// no text (a closed folder's placeholder) left out.</summary>
+    private static List<string> ScreenRowTexts(IntPtr window)
+    {
+        var scope = FindIn(window, "TreeView") ?? AutomationElement.FromHandle(window);
+        var texts = new List<string>();
+        foreach (AutomationElement row in Deep.All(scope, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TreeItem)))
+        {
+            var text = (row.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.AutomationIdProperty, "NameTextBlock"))
+                ?? row.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text)))?.Current.Name ?? row.Current.Name;
+            if (!string.IsNullOrEmpty(text)) texts.Add(text);
+        }
+        return texts;
+    }
+
     /// <summary>The folder pane's state (test.folder.state): the root it shows and the window's work folder.</summary>
     private static async Task<JToken> FolderState(Client c, string windowId) => await c.Call("test.folder.state", new { windowId });
 

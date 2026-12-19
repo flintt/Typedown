@@ -447,8 +447,41 @@ internal static partial class Program
             await DragAndCheck($"fold-{run}", "a folder over c.md", () => CenterOf(RowOf(N("c"))!), "FT07-3-folder-over-file", false);
             await DragAndCheck(N("b"), "b.md over a folder", () => CenterOf(RowOf($"inside-{run}")!), "FT07-4-over-folder", true);
             Check(await Eventually(() => Task.FromResult(File.Exists(Path.Combine(inside, N("b"))) && !File.Exists(Path.Combine(top, N("b")))), 8000), "let go over the folder, b.md moves into it");
-            // A folder's row starts no drag (its press opens or closes it, and is taken): the move of a folder by a drag is
-            // not checked here - only that what the button is let go over does not open.
+
+            // A folder's click opens or closes it, as it always did; a double click leaves it as it was (opened and closed).
+            ExpandCollapseState? StateOf(string part) => RowOf(part) is { } r && r.TryGetCurrentPattern(ExpandCollapsePattern.Pattern, out var p) ? ((ExpandCollapsePattern)p).Current.ExpandCollapseState : null;
+            bool IsOpen(ExpandCollapseState? s) => s == ExpandCollapseState.Expanded || s == ExpandCollapseState.PartiallyExpanded;
+            var folderRow = $"fold-{run}";
+            await Task.Delay(800);
+            var was = IsOpen(StateOf(folderRow));
+            await Click(window, RowOf(folderRow)!);
+            Check(await Eventually(() => Task.FromResult(IsOpen(StateOf(folderRow)) != was), 3000), $"a click on a folder {(was ? "closes" : "opens")} it");
+            await Task.Delay(800);
+            await Click(window, RowOf(folderRow)!);
+            Check(await Eventually(() => Task.FromResult(IsOpen(StateOf(folderRow)) == was), 3000), $"a second click {(was ? "opens" : "closes")} it again");
+            await Task.Delay(800);
+            await Click(window, RowOf(folderRow)!, Mouse.Left, 2);
+            await Task.Delay(1200);
+            notes.Add($"folder: open at first {was}; after a double click {IsOpen(StateOf(folderRow))}");
+            Check(IsOpen(StateOf(folderRow)) == was, "a double click on a folder leaves it as it was (opened and closed again)");
+            Check(!await AnyOpened() && (await Active())?.EndsWith(N("a")) == true, "the folder's clicks open no file");
+
+            // A folder dragged onto another folder moves into it (the user's list, 74: folders could not be dragged at all).
+            await Task.Delay(800);
+            await DragAndCheck(folderRow, "a folder over a folder", () => CenterOf(RowOf($"inside-{run}")!), "FT07-5-folder-over-folder", true);
+            var foldMoved = Path.Combine(inside, $"fold-{run}");
+            Check(await Eventually(() => Task.FromResult(Directory.Exists(foldMoved) && !Directory.Exists(fold) && File.Exists(Path.Combine(foldMoved, $"ft07-{run}-f.md"))), 8000), "let go over the folder, the folder moves into it with its file");
+            // Not into itself, nor into a folder inside it: the drop is refused, nothing moves.
+            await Task.Delay(800);
+            if (!IsOpen(StateOf($"inside-{run}")) && RowOf($"inside-{run}")!.TryGetCurrentPattern(ExpandCollapsePattern.Pattern, out var ip)) ((ExpandCollapsePattern)ip).Expand();
+            Check(await Eventually(() => Task.FromResult(RowOf(folderRow) != null), 8000), "the folder moved shows inside the other");
+            var insideOpen = IsOpen(StateOf($"inside-{run}"));
+            await DragAndCheck($"inside-{run}", "a folder over a folder inside it", () => CenterOf(RowOf(folderRow)!), "FT07-6-folder-into-its-own", false);
+            Check(Directory.Exists(foldMoved) && Directory.Exists(inside) && !Directory.Exists(Path.Combine(foldMoved, $"inside-{run}")), "a folder let go over a folder inside it: nothing moved");
+            await Task.Delay(800);
+            (int, int) Aside() { var r = RowOf($"inside-{run}")!.Current.BoundingRectangle; return ((int)(r.Left + r.Width / 2 + 60), (int)(r.Top + r.Height / 2)); }
+            await DragAndCheck($"inside-{run}", "a folder over itself", Aside, "FT07-7-folder-over-itself", false);
+            Check(IsOpen(StateOf($"inside-{run}")) == insideOpen, "a folder dragged and let go over itself is not opened or closed (a drag is no click)");
 
             // A click still opens in the current tab: c, then d in c's place; a double click opens e in a tab of its own.
             await Task.Delay(800);

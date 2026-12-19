@@ -201,7 +201,9 @@ internal static partial class Program
     /// RT27: the user's list, 74, on a remote tree - a remote file dragged with the mouse and let go over another remote
     /// file opens neither (the drag's release was taken for a click: on the row under the pointer, or on the dragged row,
     /// as a remote row's drag was never noted); the server is as it was. Let go over a folder: moved there, nothing opens.
-    /// A click on a file afterwards opens it.
+    /// A click on a file afterwards opens it. After the move the rows on screen say what the tree's rows say (the row
+    /// left showed the moved file's name, b.md, where the tree had c.md: jobs 1244, 1245). A remote folder dragged onto
+    /// another moves into it on the server (folders could not be dragged at all), and the screen follows again.
     /// </summary>
     private static async Task RT27(List<string> notes)
     {
@@ -213,14 +215,28 @@ internal static partial class Program
         var top = $"e2e/rt27-{run}/";
         async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
         async Task<bool> HasTab(string name) => (await Docs()).Any(d => ((string?)d["path"] ?? "").EndsWith(name));
+        // The rows on screen (their texts, top to bottom) are the tree's rows (by name, every level shown).
+        async Task ScreenAsTree(string what, string shot)
+        {
+            List<string> data = new(), screen = new();
+            var same = await Eventually(async () =>
+            {
+                data = ((JArray)(await RemoteTree(c, windowId))["rows"]!).Select(r => (string?)r["name"] ?? "").Where(n => n.Length > 0).OrderBy(n => n, StringComparer.Ordinal).ToList();
+                screen = ScreenRowTexts(window).OrderBy(n => n, StringComparer.Ordinal).ToList();
+                return data.SequenceEqual(screen);
+            }, 8000, 300);
+            notes.Add($"{what}: the tree's rows {string.Join(", ", data)}; on screen {string.Join(", ", screen)}; " + Screenshot(shot));
+            Check(same, $"{what}: the rows on screen say what the tree's rows say (tree: {string.Join(", ", data)}; screen: {string.Join(", ", screen)})");
+        }
         try
         {
             await DavFile(top + "b.md", "# b\n");
             await DavFile(top + "c.md", "# c\n");
             await DavFile(top + "target/t.md", "t");
+            await DavFile(top + "sub/s.md", "s");
             await c.Call("test.window.navigate", new { windowId, route = "Main" });
             await RemoteSetup(c, windowId, "RT27 " + run, top);
-            await TreeWhen(c, windowId, t => RowNames(t).Contains("b.md") && RowNames(t).Contains("c.md") && RowNames(t).Contains("target"), "listed");
+            await TreeWhen(c, windowId, t => RowNames(t).Contains("b.md") && RowNames(t).Contains("c.md") && RowNames(t).Contains("target") && RowNames(t).Contains("sub"), "listed");
             var tabs = (await Docs()).Count;
             async Task CheckNothingOpened(string what)
             {
@@ -252,10 +268,19 @@ internal static partial class Program
             await Task.Delay(1500);
             notes.Add($"let go over the folder: active {await ActiveDocument(c, windowId)} (c.md's {shown}); tabs {(await Docs()).Count}; opens: {string.Join(" | ", LogLines("open in the current tab").TakeLast(3))}");
             Check(!await HasTab("b.md") && await ActiveDocument(c, windowId) == shown && (await Docs()).Count == tabsNow, "let go over the folder: nothing opened, the tab shown is the same");
-            // Seen once (2026-12-19): after the move the tree's rows had c.md, the screen's row still said b.md.
-            await TreeWhen(c, windowId, t => RowNames(t).Contains("c.md"), "c.md listed after the move", 20000);
-            await Task.Delay(1000);
-            notes.Add($"after the move, the tree's rows: {string.Join(", ", RowNames(await RemoteTree(c, windowId)))}; on screen: c.md {(TreeRow(window, "c.md") != null ? "shown" : "NOT shown")}, b.md {(TreeRow(window, "b.md") != null ? "shown" : "not shown")}; " + Screenshot("RT27-2-after-move"));
+            // After the move the tree's rows had c.md, the screen's row still said b.md (jobs 1244, 1245): what is on
+            // screen is what the tree's rows say.
+            await TreeWhen(c, windowId, t => RowNames(t).Contains("c.md") && !RowNames(t).Contains("b.md"), "c.md listed after the move, b.md not at the top", 20000);
+            await ScreenAsTree("after the file's move", "RT27-2-after-move");
+
+            // A remote folder dragged onto another folder: moved into it on the server, nothing opens.
+            await Task.Delay(800);
+            await Drag(window, CenterOf(await RowWhen(window, "sub")), CenterOf(await RowWhen(window, "target")), 40, async () => { await Task.Delay(700); });
+            Check(await Eventually(async () => await DavText(top + "target/sub/s.md") == "s" && !await DavExists(top + "sub/s.md"), 15000, 300), "a remote folder let go over another folder moves into it on the server");
+            await Task.Delay(1500);
+            Check(!await HasTab("s.md") && await ActiveDocument(c, windowId) == shown && (await Docs()).Count == tabsNow, "the folder's move opened nothing");
+            await TreeWhen(c, windowId, t => !RowNames(t).Contains("sub"), "sub not at the top after its move", 20000);
+            await ScreenAsTree("after the folder's move", "RT27-3-after-folder-move");
         }
         finally
         {
