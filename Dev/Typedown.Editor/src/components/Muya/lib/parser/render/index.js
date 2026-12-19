@@ -1300,7 +1300,8 @@ class StateRender {
   }
 
   /**
-   * Each picture that failed (loadImageAsync), not tried again in the last second, loaded again off the page; `loaded`
+   * Each picture that failed (loadImageAsync) and is drawn failed on the page, not tried again in the last second, loaded
+   * again off the page; `loaded`
    * called once one of them loads now, its failure forgotten so that drawing it again draws it. The number tried.
    */
   retryFailedImages(loaded) {
@@ -1308,6 +1309,8 @@ class StateRender {
     const now = Date.now()
     for (const [src, info] of this.loadImageMap) {
       if (info.isSuccess !== false || info.retrying || now - (info.failedAt || 0) < 1000) continue
+      // Only one drawn on the page now (a failure kept from another document waits for that one: forgetFailedImages).
+      if (!info.id || !document.getElementById(info.id)) continue
       info.retrying = true
       tried++
       loadImage(src).then(() => {
@@ -1319,6 +1322,17 @@ class StateRender {
       })
     }
     return tried
+  }
+
+  /**
+   * The pictures that failed to load forgotten: a document put in draws them again from their files, which may have
+   * come since (IM01 after JT03: the showcase opened without its pictures folder, then another document with them). Kept
+   * while the same document is drawn, so that a missing picture is not asked for at every drawing of its block.
+   */
+  forgetFailedImages() {
+    for (const [src, info] of [...this.loadImageMap]) {
+      if (info.isSuccess === false && !info.retrying) this.loadImageMap.delete(src)
+    }
   }
 
   invalidateImageCache() {

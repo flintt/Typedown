@@ -1,11 +1,12 @@
-// A picture that failed to load when first drawn - its file not there yet - is tried again once the document or its
-// paragraph is drawn again, in the same page (todo: "图片第一次显示时文件还不在…"; IM01 after JT03). The page kept the
-// failure for the address for good: opening the document again, editing beside the picture, even after the file had
-// come, drew it failed until the page itself was loaded again.
+// A picture that failed to load when first drawn - its file not there yet - is tried again when a document is loaded or
+// the window gets the focus, in the same page (todo: "图片第一次显示时文件还不在…"; IM01 after JT03). The page kept the
+// failure for the address for good: opening the document again, another document with the same picture, even after the
+// file had come, drew it failed until the page itself was loaded again.
 //  - a picture missing, then there: the document loaded again (the same text: not drawn again) draws it, not failed;
 //  - missing in one document, then there: another document with it draws it (IM01 after JT03, the showcase opened
 //    without its pictures folder first);
-//  - a picture missing, then there: typing in its paragraph draws it, not failed (no load of the document);
+//  - a picture missing: typing beside it does not ask for it at every key; then there: the window getting the focus
+//    draws it, not failed (no load of the document);
 //  - a picture still missing is not asked for again and again while nothing is drawn (at most twice in 3 s idle), and
 //    stays marked failed;
 //  - a picture that loaded is not asked for again when its paragraph is drawn again.
@@ -71,11 +72,10 @@ const THERE = 'https://pics.example.com/there.png';
     const other = await waitFor(LATE3, 'drawn', 4000);
     check(other === 'drawn', 'there now: drawn in the other document', other);
 
-    console.log('missing, then there: typing in its paragraph');
+    console.log('missing: typing beside it; then there: the window gets the focus');
     await load(`# Pictures\n\nSee ![late two](${LATE2}) here.\n\nAfter the picture.\n`);
     check(await waitFor(LATE2, 'failed', 3000) === 'failed', 'missing: marked failed', await state(LATE2));
-    present.add(LATE2);
-    await sleep(1200);
+    await sleep(2000);
     const at = await page.evaluate(() => {
       const p = [...document.querySelectorAll('#ag-editor-id p.ag-paragraph')].find(e => e.textContent.includes('here.'));
       const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
@@ -89,11 +89,16 @@ const THERE = 'https://pics.example.com/there.png';
     });
     await page.mouse.click(at.x, at.y);
     await sleep(300);
-    await page.keyboard.type('x');
-    await sleep(300);
-    await page.mouse.click(at.x - 200, at.y + 60);
-    const typed = await waitFor(LATE2, 'drawn', 4000);
-    check(typed === 'drawn', 'there now: drawn after typing beside it', typed);
+    const askedBefore = asked[LATE2] || 0;
+    for (const ch of 'xyzxyz') { await page.keyboard.type(ch); await sleep(250); }
+    await sleep(500);
+    check((asked[LATE2] || 0) - askedBefore <= 1, 'typing six letters beside it: the missing picture not asked for at every key', (asked[LATE2] || 0) - askedBefore);
+    check(await state(LATE2) === 'failed', 'still marked failed', await state(LATE2));
+    present.add(LATE2);
+    await sleep(1200);
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    const focused = await waitFor(LATE2, 'drawn', 4000);
+    check(focused === 'drawn', 'there now: drawn when the window gets the focus', focused);
 
     console.log('still missing; loaded');
     await load(`# Pictures\n\n![never](${NEVER})\n\n![there](${THERE})\n\nAfter the picture.\n`);

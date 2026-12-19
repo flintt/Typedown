@@ -310,6 +310,8 @@ class Muya {
         console.log(err)
       }
     }
+    // A failed picture of the document before is tried again with this one (StateRender.forgetFailedImages).
+    this.contentState.stateRender.forgetFailedImages()
     this.contentState.importMarkdown(newMarkdown)
     this.contentState.importCursor(cursor && isValid)
     // Where to start drawing: what the caller picks, the caret's block in mind (both have to be on the page at once).
@@ -1100,10 +1102,10 @@ class Muya {
   }
 
   /**
-   * Pictures that failed tried again in the background (a document loaded with the same text is not drawn again, nor
-   * is anything when the window gets the focus back): only when one loads now - its file has come since - are the blocks
-   * with a picture drawn failed drawn again, which draws it. Nothing on the page changes otherwise (a long document being
-   * read and drawn: JT03). At most once a second for each address (StateRender.retryFailedImages).
+   * The pictures drawn failed on the page tried again in the background (a document loaded with the same text is not
+   * drawn again, nor is anything when the window gets the focus back): only when one loads now - its file has come
+   * since - are the blocks with a picture drawn failed drawn again, which draws it. Nothing on the page changes otherwise
+   * (a long document being read and drawn: JT03). At most once a second for each address (StateRender.retryFailedImages).
    */
   retryFailedImages() {
     const { contentState } = this
