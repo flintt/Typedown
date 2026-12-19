@@ -10,7 +10,7 @@ using Newtonsoft.Json.Linq;
 /// TB02: typing and moving the caret in a 400-row table (the performance review's P1). Every caret move told the host the
 /// whole table (some 800,000 characters a message); the host's UI thread spent about 106 ms parsing each one, so arrow keys
 /// held down left the window behind. Real keys: a click in a cell of row 200, End, typing - the text goes into that cell;
-/// 20 arrow keys sent at once - the window answers (a call on its UI thread) soon after; Shift+Left five times - the status
+/// 20 arrow keys - the host's process spends under 40 ms of CPU a key; Shift+Left five times - the status
 /// bar counts five selected; typing replaces them; the Paragraph menu's Table is checked (the host's menuState).
 /// </summary>
 internal static partial class Program
@@ -38,22 +38,23 @@ internal static partial class Program
         Check(typed, "typing after a click in row 200's third cell goes into that cell");
         Check(text.Replace("row200col2 typed", "row200col2") == text0, "nothing else in the document changed");
 
-        // The window's UI thread after 20 arrow keys: a call answered on it (the status bar's texts), timed from the last key.
+        // What a caret move costs the host: its process's CPU time over 20 arrow keys a tenth of a second apart (the page's
+        // work is in WebView2's own processes). Before the fix about 127 ms a key in this table (the review).
         var status = async () => ((JArray)(await c.Call("test.window.statusTexts", new { windowId }))["texts"]!).Select(t => (string)t!).ToList();
+        TimeSpan Cpu() { using var p = Process.GetProcessById(hostPid); return p.TotalProcessorTime; }
         await status();
-        for (var i = 0; i < 20; i++) Chord(i % 2 == 0 ? "Left" : "Right");
-        var sw = Stopwatch.StartNew();
-        await Task.Delay(50);
-        await status();
-        var answered = sw.ElapsedMilliseconds;
-        // A second round: the first may include the page's own work on the keys.
-        for (var i = 0; i < 20; i++) Chord(i % 2 == 0 ? "Left" : "Right");
-        sw.Restart();
-        await Task.Delay(50);
-        await status();
-        var answered2 = sw.ElapsedMilliseconds;
-        notes.Add($"20 arrow keys, then a call on the window's UI thread: answered after {answered} ms, again {answered2} ms");
-        Check(Math.Min(answered, answered2) < 800, $"the window answers within 0.8 s of 20 arrow keys ({answered}, {answered2} ms)");
+        await Task.Delay(1000);
+        var costs = new List<double>();
+        for (var round = 0; round < 2; round++)
+        {
+            var before = Cpu();
+            for (var i = 0; i < 20; i++) { Chord(i % 2 == 0 ? "Left" : "Right"); await Task.Delay(100); }
+            await Task.Delay(1000);
+            await status();
+            costs.Add((Cpu() - before).TotalMilliseconds / 20);
+        }
+        notes.Add($"the host's CPU a caret move (20 arrow keys, two rounds, 1 s after included): {string.Join(", ", costs.Select(x => x.ToString("F1")))} ms");
+        Check(costs.Min() < 40, $"a caret move costs the host under 40 ms of CPU ({string.Join(", ", costs.Select(x => x.ToString("F1")))} ms)");
 
         // The caret is where the keys left it (back at the end of the cell): Shift+Left five times selects "typed".
         Chord("End");
