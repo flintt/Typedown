@@ -38,6 +38,7 @@
     <Compile Include="..\Typedown.Core\Services\WhatsNewVersion.cs" Link="Core\WhatsNewVersion.cs" />
     <!-- The side bar's remote folders (docs/remote-tree-design.md): names, the list of locations, a location's session. -->
     <Compile Include="..\Typedown.Core\Utilities\RemotePaths.cs" Link="Core\RemotePaths.cs" />
+    <Compile Include="..\Typedown.Core\Utilities\CollectionSync.cs" Link="Core\CollectionSync.cs" />
     <Compile Include="..\Typedown.Core\Services\RemoteLocationStore.cs" Link="Core\RemoteLocationStore.cs" />
     <Compile Include="..\Typedown.Core\Services\RemoteSession.cs" Link="Core\RemoteSession.cs" />
     <Compile Include="..\Typedown.Core\Services\RemoteDocuments.cs" Link="Core\RemoteDocuments.cs" />

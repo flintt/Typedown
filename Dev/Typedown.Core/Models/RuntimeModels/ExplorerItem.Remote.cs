@@ -96,19 +96,7 @@ namespace Typedown.Core.Models
         private void SyncChildren(List<ExplorerItem> rows)
         {
             var wanted = rows.OrderBy(x => x.IsNotice).ThenBy(x => x, Comparer).ToList();
-            for (var i = 0; i < wanted.Count; i++)
-            {
-                var at = Children.IndexOf(wanted[i]);
-                if (at == i) continue;
-                if (at < 0) Children.Insert(i, wanted[i]);
-                else Children.Move(at, i);
-            }
-            while (Children.Count > wanted.Count)
-            {
-                var gone = Children[Children.Count - 1];
-                Children.RemoveAt(Children.Count - 1);
-                gone.Dispose();
-            }
+            CollectionSync.Apply(Children, wanted, gone => gone.Dispose());
         }
 
         // A level that failed is not asked again by itself for a while (the user's retry is): a guard against any loop.

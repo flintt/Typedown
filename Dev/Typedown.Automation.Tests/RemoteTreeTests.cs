@@ -43,6 +43,46 @@ namespace Typedown.Automation.Tests
             Assert.Equal("NAS", RemotePaths.Shown("NAS", ""));
         }
 
+        /// <summary>
+        /// A remote level's rows made what a listing says (ExplorerItem.SyncChildren): the tree on screen (WinUI's TreeView)
+        /// does not follow a Move of its items' collection - after a remote b.md was moved into a folder, the rows were
+        /// target, c.md and the screen said target, b.md (E2E RT27, jobs 1244, 1245). So rows are only put in and taken
+        /// out, the level never empty on the way, the rows kept the same objects.
+        /// </summary>
+        [Fact]
+        public void ARemoteLevelsRowsAreNeverMovedOnlyPutInAndTakenOut()
+        {
+            void Case(string[] before, string[] after)
+            {
+                var rows = before.ToDictionary(x => x, x => new object[] { x });
+                object[] Row(string x) => rows.TryGetValue(x, out var r) ? r : rows[x] = new object[] { x };
+                var items = new System.Collections.ObjectModel.ObservableCollection<object[]>(before.Select(Row));
+                var actions = new List<System.Collections.Specialized.NotifyCollectionChangedAction>();
+                var emptied = false;
+                items.CollectionChanged += (_, e) => { actions.Add(e.Action); if (items.Count == 0) emptied = true; };
+                var gone = new List<string>();
+                var wanted = after.Select(Row).ToList();
+                CollectionSync.Apply(items, wanted, x => gone.Add((string)x[0]));
+                var what = $"{string.Join(",", before)} -> {string.Join(",", after)}";
+                Assert.True(items.SequenceEqual(wanted), $"{what}: the rows are {string.Join(",", items.Select(x => x[0]))}");
+                Assert.DoesNotContain(System.Collections.Specialized.NotifyCollectionChangedAction.Move, actions);
+                Assert.DoesNotContain(System.Collections.Specialized.NotifyCollectionChangedAction.Reset, actions);
+                if (after.Length > 0) Assert.False(emptied, $"{what}: the level was empty on the way");
+                Assert.Equal(before.Except(after).OrderBy(x => x), gone.OrderBy(x => x));
+            }
+            // RT27: b.md moved into target.
+            Case(new[] { "target/", "b.md", "c.md" }, new[] { "target/", "c.md" });
+            // A rename (a new row in the old one's place), a row added before the others, a placeholder's level listed.
+            Case(new[] { "a.md", "b.md", "c.md" }, new[] { "a.md", "bb.md", "c.md" });
+            Case(new[] { "b.md", "c.md" }, new[] { "a.md", "b.md", "c.md" });
+            Case(new[] { "" }, new[] { "a/", "b.md" });
+            // Another order (sorted by time), and everything else.
+            Case(new[] { "a.md", "b.md", "c.md", "d.md" }, new[] { "d.md", "b.md", "a.md", "c.md" });
+            Case(new[] { "a.md", "b.md", "c.md" }, new[] { "x.md", "c.md", "a.md", "y.md" });
+            Case(new[] { "a.md" }, new[] { "a.md" });
+            Case(new[] { "a.md", "b.md" }, Array.Empty<string>());
+        }
+
         [Fact]
         public void LocationsAreKeptAndTheSamePlaceIsOneEntry()
         {
