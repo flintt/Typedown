@@ -53,6 +53,7 @@ internal static partial class Program
             var file = await WaitFor(window, "MenuBarFileItem");
             var (x, y) = CenterOf(file);
 
+            var drawnTimes = new List<(bool Behind, double Ms)>();
             // One click on the File menu; how long until its menu is on screen (and the app in front); then a click on Open
             // Recent, how long until its submenu is (the app in front by then either way).
             async Task<(double Menu, double Front, double Sub)> Measure(bool behind)
@@ -80,14 +81,24 @@ internal static partial class Program
                 await Task.Delay(150);
                 var clock = Stopwatch.StartNew();
                 Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } }, new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
-                double menu = -1, front = -1, sub = -1;
+                double menu = -1, front = -1, sub = -1, drawn = -1;
+                var popup = IntPtr.Zero;
                 while (clock.ElapsedMilliseconds < 3000 && menu < 0)
                 {
                     if (front < 0 && GetForegroundWindow() == window) front = clock.Elapsed.TotalMilliseconds;
-                    if (VisiblePopups().Except(before).Any()) menu = clock.Elapsed.TotalMilliseconds;
+                    popup = VisiblePopups().Except(before).FirstOrDefault();
+                    if (popup != IntPtr.Zero) menu = clock.Elapsed.TotalMilliseconds;
+                    else await Task.Delay(2);
+                }
+                // Drawn: the menu's first rows on screen have their text (more than a few colours), not an empty box.
+                while (popup != IntPtr.Zero && clock.ElapsedMilliseconds < 3000 && drawn < 0)
+                {
+                    if (front < 0 && GetForegroundWindow() == window) front = clock.Elapsed.TotalMilliseconds;
+                    if (Colours(popup) >= 6) drawn = clock.Elapsed.TotalMilliseconds;
                     else await Task.Delay(2);
                 }
                 if (front < 0 && GetForegroundWindow() == window) front = clock.Elapsed.TotalMilliseconds;
+                drawnTimes.Add((behind, drawn));
                 await Task.Delay(400);
                 var recent = FindAnywhereInHost(window, "OpenRecentSubMenu");
                 if (recent != null)
@@ -108,6 +119,20 @@ internal static partial class Program
                 return (menu, front, sub);
             }
 
+            static int Colours(IntPtr popup)
+            {
+                try
+                {
+                    GetWindowRect(popup, out var r);
+                    int w = Math.Max(1, r.Right - r.Left - 16), h = Math.Min(60, Math.Max(1, r.Bottom - r.Top - 8));
+                    using var shot = new System.Drawing.Bitmap(w, h);
+                    using (var g = System.Drawing.Graphics.FromImage(shot)) g.CopyFromScreen(r.Left + 8, r.Top + 4, 0, 0, new System.Drawing.Size(w, h));
+                    var seen = new HashSet<int>();
+                    for (var yy = 0; yy < h; yy += 2) for (var xx = 0; xx < w; xx += 2) { seen.Add(shot.GetPixel(xx, yy).ToArgb()); if (seen.Count >= 6) return seen.Count; }
+                    return seen.Count;
+                }
+                catch { return 0; }
+            }
             static double Median(List<double> v) { var s = v.Where(x => x >= 0).OrderBy(x => x).ToList(); return s.Count == 0 ? -1 : s[s.Count / 2]; }
             var missed = 0;
             // Alternated, so whatever the machine does meanwhile falls on both.
@@ -134,6 +159,7 @@ internal static partial class Program
             await Task.Delay(800);
             try { await Rounds("the scratchpad on", 4); }
             finally { try { await c.Call("test.settings.set", new { windowId, name = "ScratchpadEnabled", value = false }); } catch { } }
+            notes.Add($"the menu drawn (its rows' text on screen): in front median {Median(drawnTimes.Where(d => !d.Behind).Select(d => d.Ms).ToList()):0} ms, behind {Median(drawnTimes.Where(d => d.Behind).Select(d => d.Ms).ToList()):0} ms; each: {string.Join(", ", drawnTimes.Select(d => $"{(d.Behind ? "b" : "f")}{d.Ms:0}"))}");
             Check(missed == 0, $"every click opened the menu ({missed} not)");
         }
         finally
