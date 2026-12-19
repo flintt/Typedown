@@ -1592,7 +1592,16 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
     useEffect(() => editor?.on('selectionChange', (selection: any) => {
         const menuState = createApplicationMenuState(selection)
         const selectionText = window.getSelection()?.toString();
-        transport.postMessage('SelectionChange', { selection, menuState, selectionText });
+        // Only what the host reads (EditorViewModel.OnSelectionChange, ImageItem): the ends' keys and offsets and the
+        // picture chosen. The selection itself holds the blocks, children and all - a 400-row table's every cell for each
+        // arrow key (some 800,000 characters; the host's UI thread spent 106 ms a key parsing them, the review's P1), a
+        // line with a picture written into it as base64 its megabytes (selection-message-check.js).
+        const end = (e: any) => e ? { key: e.key, offset: e.offset } : e
+        // The picture's src once (its attrs hold it again; the menu reads src, alt and title).
+        const image = selection?.selectedImage
+        const selectedImage = image && { key: image.key, token: { type: image.token?.type, src: image.token?.src, alt: image.token?.alt, title: image.token?.title } }
+        const told = { start: end(selection?.start), end: end(selection?.end), selectedImage }
+        transport.postMessage('SelectionChange', { selection: told, menuState, selectionText });
         // Only a caret the reader moved is worth following. A load reports a selection too, through two
         // timers, which on a long document fire a good while after the page has been put where the
         // document was left — and following that "movement" took the page to wherever the caret had been
