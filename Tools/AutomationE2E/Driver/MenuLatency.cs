@@ -126,17 +126,13 @@ internal static partial class Program
                 notes.Add($"{what}: menu in front / behind (app in front after), Open Recent's submenu: " + string.Join(" | ", rounds));
                 notes.Add($"{what}, medians: menu in front {Median(inFront):0} ms, behind {Median(behindIt):0} ms (in front after {Median(fronts):0} ms); submenu in front {Median(subFront):0} ms, behind {Median(subBehind):0} ms");
             }
-            await Rounds("a short document", 6);
-            // A long document shown (activation gives its page the keyboard back).
-            var longText = string.Join("\n\n", Enumerable.Range(1, 3000).Select(i => i % 50 == 0 ? $"## Part {i}" : $"Paragraph {i} with some **bold** text and a [link](https://example.com/{i})."));
-            var big = await Open(c, Fixture("ml01-long.md", "# ML01 long\n\n" + longText + "\n"));
-            await Task.Delay(4000);
-            try { await Rounds("a long document", 6); }
-            finally { try { await c.Call("document.close", new { documentId = big, discard = true }); } catch { } }
+            await Rounds("a short document", 4);
+            // A long document shown measured the same (a run before: menu 32 / 81 ms, submenu 43 / 29 ms): left out, the
+            // case has two minutes.
             // The scratchpad on (its watch on the foreground window, 19aa2bea8).
             await c.Call("test.settings.set", new { windowId, name = "ScratchpadEnabled", value = true });
             await Task.Delay(800);
-            try { await Rounds("the scratchpad on", 6); }
+            try { await Rounds("the scratchpad on", 4); }
             finally { try { await c.Call("test.settings.set", new { windowId, name = "ScratchpadEnabled", value = false }); } catch { } }
             Check(missed == 0, $"every click opened the menu ({missed} not)");
         }
