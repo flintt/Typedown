@@ -53,8 +53,9 @@ internal static partial class Program
             var file = await WaitFor(window, "MenuBarFileItem");
             var (x, y) = CenterOf(file);
 
-            // One click on the File menu; how long until its menu is on screen (and the app in front).
-            async Task<(double Menu, double Front)> Measure(bool behind)
+            // One click on the File menu; how long until its menu is on screen (and the app in front); then a click on Open
+            // Recent, how long until its submenu is (the app in front by then either way).
+            async Task<(double Menu, double Front, double Sub)> Measure(bool behind)
             {
                 await Activate(window);
                 await c.Call("test.editor.focus", new { windowId });
@@ -79,7 +80,7 @@ internal static partial class Program
                 await Task.Delay(150);
                 var clock = Stopwatch.StartNew();
                 Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } }, new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
-                double menu = -1, front = -1;
+                double menu = -1, front = -1, sub = -1;
                 while (clock.ElapsedMilliseconds < 3000 && menu < 0)
                 {
                     if (front < 0 && GetForegroundWindow() == window) front = clock.Elapsed.TotalMilliseconds;
@@ -87,30 +88,57 @@ internal static partial class Program
                     else await Task.Delay(2);
                 }
                 if (front < 0 && GetForegroundWindow() == window) front = clock.Elapsed.TotalMilliseconds;
-                await Task.Delay(300);
-                Send(Key(0x1B, false), Key(0x1B, true));
                 await Task.Delay(400);
-                if (VisiblePopups().Except(before).Any()) { Send(Key(0x1B, false), Key(0x1B, true)); await Task.Delay(300); }
-                return (menu, front);
+                var recent = FindAnywhereInHost(window, "OpenRecentSubMenu");
+                if (recent != null)
+                {
+                    var (rx, ry) = CenterOf(recent);
+                    var open = VisiblePopups();
+                    SetCursorPos(rx, ry);
+                    var subClock = Stopwatch.StartNew();
+                    Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } }, new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+                    while (subClock.ElapsedMilliseconds < 3000 && sub < 0)
+                    {
+                        if (VisiblePopups().Except(open).Any()) sub = subClock.Elapsed.TotalMilliseconds;
+                        else await Task.Delay(2);
+                    }
+                }
+                await Task.Delay(300);
+                for (var k = 0; k < 3 && VisiblePopups().Except(before).Any(); k++) { Send(Key(0x1B, false), Key(0x1B, true)); await Task.Delay(300); }
+                return (menu, front, sub);
             }
 
-            var rounds = new List<string>();
-            var inFront = new List<double>();
-            var behindIt = new List<double>();
-            // Alternated, so whatever the machine does meanwhile falls on both.
-            for (var i = 0; i < 8; i++)
-            {
-                var a = await Measure(false);
-                var b = await Measure(true);
-                inFront.Add(a.Menu);
-                behindIt.Add(b.Menu);
-                rounds.Add($"{i + 1}: in front {a.Menu:0} ms; behind {b.Menu:0} ms (in front after {b.Front:0} ms)");
-            }
-            notes.Add("rounds: " + string.Join(" | ", rounds));
             static double Median(List<double> v) { var s = v.Where(x => x >= 0).OrderBy(x => x).ToList(); return s.Count == 0 ? -1 : s[s.Count / 2]; }
-            notes.Add($"median: in front {Median(inFront):0} ms, behind {Median(behindIt):0} ms; menus not seen: in front {inFront.Count(x => x < 0)}, behind {behindIt.Count(x => x < 0)}");
-            notes.Add("the log around the last: " + string.Join(" | ", LogLines("window").TakeLast(6)));
-            Check(inFront.All(x => x >= 0) && behindIt.All(x => x >= 0), "every click opened the menu");
+            var missed = 0;
+            // Alternated, so whatever the machine does meanwhile falls on both.
+            async Task Rounds(string what, int n)
+            {
+                var rounds = new List<string>();
+                var inFront = new List<double>(); var behindIt = new List<double>(); var subFront = new List<double>(); var subBehind = new List<double>(); var fronts = new List<double>();
+                for (var i = 0; i < n; i++)
+                {
+                    var a = await Measure(false);
+                    var b = await Measure(true);
+                    inFront.Add(a.Menu); behindIt.Add(b.Menu); subFront.Add(a.Sub); subBehind.Add(b.Sub); fronts.Add(b.Front);
+                    missed += new[] { a.Menu, b.Menu }.Count(x => x < 0);
+                    rounds.Add($"{a.Menu:0}/{b.Menu:0} ({b.Front:0}), sub {a.Sub:0}/{b.Sub:0}");
+                }
+                notes.Add($"{what}: menu in front / behind (app in front after), Open Recent's submenu: " + string.Join(" | ", rounds));
+                notes.Add($"{what}, medians: menu in front {Median(inFront):0} ms, behind {Median(behindIt):0} ms (in front after {Median(fronts):0} ms); submenu in front {Median(subFront):0} ms, behind {Median(subBehind):0} ms");
+            }
+            await Rounds("a short document", 6);
+            // A long document shown (activation gives its page the keyboard back).
+            var longText = string.Join("\n\n", Enumerable.Range(1, 3000).Select(i => i % 50 == 0 ? $"## Part {i}" : $"Paragraph {i} with some **bold** text and a [link](https://example.com/{i})."));
+            var big = await Open(c, Fixture("ml01-long.md", "# ML01 long\n\n" + longText + "\n"));
+            await Task.Delay(4000);
+            try { await Rounds("a long document", 6); }
+            finally { try { await c.Call("document.close", new { documentId = big, discard = true }); } catch { } }
+            // The scratchpad on (its watch on the foreground window, 19aa2bea8).
+            await c.Call("test.settings.set", new { windowId, name = "ScratchpadEnabled", value = true });
+            await Task.Delay(800);
+            try { await Rounds("the scratchpad on", 6); }
+            finally { try { await c.Call("test.settings.set", new { windowId, name = "ScratchpadEnabled", value = false }); } catch { } }
+            Check(missed == 0, $"every click opened the menu ({missed} not)");
         }
         finally
         {
