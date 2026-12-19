@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} ຢຸດຕອບກາງຄັນ; ກຳລັງສະແດງລາຍການຈາກ {1} · ລອງໃໝ່</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>ມີຫຍັງໃໝ່</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} ໄດ້ຖືກອັບເດດເປັນ {1} ແລ້ວ.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>ເບິ່ງສິ່ງໃໝ່</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>ບໍ່, ຂອບໃຈ</value>
+  </data>
 </root>

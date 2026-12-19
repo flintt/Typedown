@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} pārtrauca atbildēt pusceļā; tiek rādīts saraksts no {1} · Mēģināt vēlreiz</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Kas jauns</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} ir atjaunināts uz {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Skatīt jaunumus</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Nē, paldies</value>
+  </data>
 </root>

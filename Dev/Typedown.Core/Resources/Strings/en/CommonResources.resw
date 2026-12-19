@@ -1840,4 +1840,20 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} stopped answering part way; showing the list from {1} · Retry</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>What's new</value>
+    <comment>帮助菜单、关于页/最近更新（本版本的新功能文档）</comment>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} has been updated to {1}.</value>
+    <comment>升级后首次打开的卡片/{0} 已更新到 {1}（{0} 是应用名，{1} 是版本号）</comment>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>See what's new</value>
+    <comment>升级后首次打开的卡片/看看新功能</comment>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>No thanks</value>
+    <comment>升级后首次打开的卡片/不用了</comment>
+  </data>
 </root>

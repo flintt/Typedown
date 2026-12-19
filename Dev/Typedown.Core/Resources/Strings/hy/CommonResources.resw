@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0}-ը կիսատ դադարեց պատասխանել. ցուցադրվում է {1}-ի ցանկը · Կրկնել</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Ինչն է նոր</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0}-ը թարմացվել է {1} տարբերակի։</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Տեսնել նորությունները</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Ոչ, շնորհակալություն</value>
+  </data>
 </root>

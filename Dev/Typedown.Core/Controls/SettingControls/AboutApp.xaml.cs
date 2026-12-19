@@ -172,9 +172,27 @@ namespace Typedown.Core.Controls
         /// </summary>
         public static System.Func<UIElement> EditionSection { get; set; }
 
+        private void WhatsNewButton_Click(object sender, RoutedEventArgs e)
+        {
+            var app = this.GetService<ViewModels.AppViewModel>();
+            if (app == null) return;
+            // Back to the document area first: the document opens in a tab there.
+            app.NavigateCommand.Execute("Main");
+            _ = Services.WhatsNew.OpenAsync(app);
+        }
+
+        private void ShowWhatsNewCheck_Changed(object sender, RoutedEventArgs e)
+        {
+            var settings = this.GetService<ViewModels.SettingsViewModel>();
+            if (settings != null && settings.ShowWhatsNew != (ShowWhatsNewCheck.IsChecked == true))
+                settings.ShowWhatsNew = ShowWhatsNewCheck.IsChecked == true;
+        }
+
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             ShowUpdatePanel();
+            var settings = this.GetService<ViewModels.SettingsViewModel>();
+            if (settings != null) ShowWhatsNewCheck.IsChecked = settings.ShowWhatsNew;
             try
             {
                 EditionSectionPresenter.Content = EditionSection?.Invoke();

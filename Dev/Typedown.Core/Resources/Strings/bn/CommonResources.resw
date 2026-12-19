@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} মাঝপথে সাড়া দেওয়া বন্ধ করেছে; {1}-এর তালিকা দেখানো হচ্ছে · আবার চেষ্টা করুন</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>নতুন কী আছে</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} {1}-এ আপডেট হয়েছে।</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>নতুন কী আছে দেখুন</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>না, ধন্যবাদ</value>
+  </data>
 </root>

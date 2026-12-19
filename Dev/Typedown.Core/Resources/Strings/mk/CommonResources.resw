@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} престана да одговара на половина пат; се прикажува листата од {1} · Обиди се повторно</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Што е ново</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} е ажуриран на {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Видете што е ново</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Не, благодарам</value>
+  </data>
 </root>

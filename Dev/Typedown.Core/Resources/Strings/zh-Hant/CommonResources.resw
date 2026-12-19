@@ -1694,4 +1694,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} 回應到一半中斷了，顯示的是 {1} 的清單 · 重試</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>最近更新</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} 已更新到 {1}。</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>看看新功能</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>不用了</value>
+  </data>
 </root>

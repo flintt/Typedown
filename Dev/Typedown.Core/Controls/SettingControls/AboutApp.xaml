@@ -37,6 +37,12 @@
             <CheckBox x:Name="AutoUpdateCheck" AutomationProperties.AutomationId="AutoUpdateCheck" Content="{u:LocaleString Key=About.AutoCheckUpdates}" Checked="AutoUpdateCheck_Changed" Unchecked="AutoUpdateCheck_Changed"/>
         </StackPanel>
 
+        <!-- What's new (Services.WhatsNew): the release's document, and whether the first start after an update offers it. -->
+        <StackPanel Margin="0,4,0,0" Spacing="6">
+            <Button x:Name="WhatsNewButton" AutomationProperties.AutomationId="WhatsNewButton" MinWidth="100" Content="{u:LocaleString Key=WhatsNew}" Click="WhatsNewButton_Click"/>
+            <CheckBox x:Name="ShowWhatsNewCheck" AutomationProperties.AutomationId="ShowWhatsNewCheck" Content="{u:LocaleString Key=About.ShowWhatsNew}" Checked="ShowWhatsNewCheck_Changed" Unchecked="ShowWhatsNewCheck_Changed"/>
+        </StackPanel>
+
         <StackPanel Margin="-12,8,0,0">
             <!-- A fork: the original app's store page and credits site are not ours. The link is the edition's own
                  (Typedown.Automation.Brand): where this build is developed, or what it is built on. -->

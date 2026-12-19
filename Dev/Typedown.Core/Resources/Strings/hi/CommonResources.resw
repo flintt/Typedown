@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} ने बीच में ही जवाब देना बंद कर दिया; {1} की सूची दिखाई जा रही है · फिर से कोशिश करें</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>नया क्या है</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} को {1} पर अपडेट किया गया है।</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>नया क्या है देखें</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>नहीं, धन्यवाद</value>
+  </data>
 </root>

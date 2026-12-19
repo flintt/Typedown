@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} הפסיק לענות באמצע; מוצגת הרשימה מ-{1} · נסה שוב</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>מה חדש</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} עודכן לגרסה {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>הצגת החידושים</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>לא, תודה</value>
+  </data>
 </root>

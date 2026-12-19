@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} の応答が途中で途切れました。{1} の一覧を表示しています · 再試行</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>新機能</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} は {1} に更新されました。</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>新機能を見る</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>今はいい</value>
+  </data>
 </root>

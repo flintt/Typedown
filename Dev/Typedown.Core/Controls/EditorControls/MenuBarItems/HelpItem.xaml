@@ -9,6 +9,7 @@
     xmlns:u="using:Typedown.Core.Utilities"
     mc:Ignorable="d">
     <MenuFlyoutItem x:Name="UserGuideItem" Text="{u:LocaleString Key=UserGuide}" Click="OnUserGuideClick"/>
+    <MenuFlyoutItem x:Name="WhatsNewItem" Text="{u:LocaleString Key=WhatsNew}" Click="OnWhatsNewClick"/>
     <MenuFlyoutItem x:Name="ShortcutsItem" Text="{u:LocaleString Key=ShortcutKey}" Click="OnShortcutsClick"/>
     <MenuFlyoutSeparator/>
     <MenuFlyoutItem x:Name="FeedbackItem" Text="{u:LocaleString Key=About.SendFeedback}" Click="OnFeedbackClick"/>

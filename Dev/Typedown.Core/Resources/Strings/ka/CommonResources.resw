@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0}-მა პასუხი შუა გზაზე შეწყვიტა; ნაჩვენებია სია {1}-დან · ხელახლა ცდა</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>რა არის ახალი</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} განახლდა {1} ვერსიამდე.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>ნახეთ სიახლეები</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>არა, გმადლობთ</value>
+  </data>
 </root>

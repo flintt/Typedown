@@ -189,6 +189,10 @@
 		<Content Include="..\..\docs\user-guide.md;..\..\docs\user-guide.??.md;..\..\docs\user-guide.zh-Hant.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Guide\%(Filename)%(Extension)" />
 		<!-- An edition's supplement to the guide, where the edition has one (none in Typedown). -->
 		<Content Include="..\..\docs\user-guide.edition*.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Guide\%(Filename)%(Extension)" />
+		<!-- What's new in this release, for the card after an update and Help > What's new (Services.WhatsNew): Simplified
+		     Chinese and English, an edition's own in their place where it has them, and the pictures they show. -->
+		<Content Include="..\..\docs\whats-new.md;..\..\docs\whats-new.en.md;..\..\docs\whats-new.edition*.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\WhatsNew\%(Filename)%(Extension)" />
+		<Content Include="..\..\docs\whats-new\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\WhatsNew\whats-new\%(RecursiveDir)%(Filename)%(Extension)" />
 		<Content Include="..\..\docs\custom-theme.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Themes\custom-theme.md" />
 		<!-- Standalone theme designer. Typedown embeds a snapshot of the installed themes when opening it. -->
 		<Content Include="..\..\Tools\Themes\theme-designer.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Resources\Themes\theme-designer.html" />

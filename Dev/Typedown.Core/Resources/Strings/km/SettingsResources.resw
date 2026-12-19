@@ -1155,4 +1155,7 @@
   <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
     <value>WebDAV</value>
   </data>
+  <data name="About.ShowWhatsNew" xml:space="preserve">
+    <value>បន្ទាប់ពីធ្វើបច្ចុប្បន្នភាព ផ្ដល់ជូនការបង្ហាញអ្វីដែលថ្មី</value>
+  </data>
 </root>

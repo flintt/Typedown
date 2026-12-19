@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0}의 응답이 도중에 끊겼습니다. {1}의 목록을 표시합니다 · 다시 시도</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>새로운 기능</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0}이(가) {1}(으)로 업데이트되었습니다.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>새로운 기능 보기</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>괜찮습니다</value>
+  </data>
 </root>

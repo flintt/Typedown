@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} przestał odpowiadać w połowie; wyświetlana jest lista z {1} · Ponów</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Co nowego</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} zaktualizowano do wersji {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Zobacz, co nowego</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Nie, dziękuję</value>
+  </data>
 </root>

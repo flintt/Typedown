@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} ha deixat de respondre a mig camí; es mostra la llista de {1} · Torna-ho a provar</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Novetats</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} s'ha actualitzat a la {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Mostra les novetats</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>No, gràcies</value>
+  </data>
 </root>

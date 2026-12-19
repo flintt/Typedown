@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} lakkasi vastaamasta kesken; näytetään luettelo ajalta {1} · Yritä uudelleen</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Uutta</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} on päivitetty versioon {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Katso, mitä uutta</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Ei kiitos</value>
+  </data>
 </root>

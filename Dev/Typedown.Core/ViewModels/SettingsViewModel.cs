@@ -35,7 +35,7 @@ namespace Typedown.Core.ViewModels
         // Whether the page shows the source editor: the reader's choice (SourceCodeSetting), or a plain text file shown,
         // which is never in the visual editor - the host's menus, paste and selection follow this.
         [PropertyChanged.DoNotNotify]
-        public bool SourceCode { get => PlainTextShown || GetSettingValue(false); set => SourceCodeSetting = value; }
+        public bool SourceCode { get => !ReadingHeld && (PlainTextShown || GetSettingValue(false)); set => SourceCodeSetting = value; }
 
         /// <summary>
         /// The reader's mode, visual or source, as stored: what the mode switches show and set (the View menu, the status
@@ -209,9 +209,11 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public bool ReadOnly
         {
-            get => GetSettingValue(false);
+            get => ReadingHeld || GetSettingValue(false);
             set
             {
+                // The reader leaving reading mode on a document shown read (ReadingHeld): theirs to edit after all.
+                if (!value && ReadingHeld) ReadingHeld = false;
                 // Leaving reading mode goes back to the mode it was entered from: source mode, which reading turned off,
                 // is turned on again. Held for this run only.
                 // The reader's own mode (SourceCodeSetting): a plain text file shown reads as source mode whatever it is.
@@ -225,6 +227,28 @@ namespace Typedown.Core.ViewModels
         }
 
         private bool sourceCodeBeforeReading;
+
+        private bool readingHeld;
+
+        /// <summary>
+        /// The document shown is one the app ships to be read ("What's new", Services.WhatsNew): the window is in reading
+        /// mode while it is shown, whatever the reader's mode, and back in theirs when another document is. Not a setting:
+        /// this window's, never stored. Turning reading mode off (or source mode on) lets it go.
+        /// </summary>
+        [PropertyChanged.DoNotNotify]
+        public bool ReadingHeld
+        {
+            get => readingHeld;
+            set
+            {
+                if (readingHeld == value) return;
+                var reading = ReadOnly;
+                var modes = (SourceCodeSetting, SourceCode, PlainTextProse);
+                readingHeld = value;
+                if (ReadOnly != reading) Notify(nameof(ReadOnly), ReadOnly);
+                NotifyModes(modes);
+            }
+        }
         /// <summary>Outline: expand collapsed sections automatically to reveal the current heading (upstream #35).</summary>
         public bool TocAutoExpand { get => GetSettingValue(true); set => SetSettingValue(value); }
         /// <summary>Reopen documents at the last caret position (upstream #50).</summary>
@@ -373,6 +397,16 @@ namespace Typedown.Core.ViewModels
         public bool CheckForUpdatesAutomatically { get => GetSettingValue(false); set => SetSettingValue(value); }
         /// <summary>When the daily check last had an answer (round-trip time), so a day passes before the next.</summary>
         public string LastUpdateCheck { get => GetSettingValue(""); set => SetSettingValue(value); }
+        /// <summary>
+        /// Settings > About: the first start after an update offers the "What's new" document in a card (Services.WhatsNew).
+        /// On unless turned off.
+        /// </summary>
+        public bool ShowWhatsNew { get => GetSettingValue(true); set => SetSettingValue(value); }
+        /// <summary>The version the reader was last told of (all four numbers; Services.WhatsNewVersion), "" before any.</summary>
+        public string WhatsNewSeen { get => GetSettingValue(""); set => SetSettingValue(value); }
+
+        /// <summary>The settings file had values when the app started: it was used before (a first start has none).</summary>
+        public bool SettingsHadValuesAtStart => settingsStore.LoadedNames.Count > 0;
         /// <summary>
         /// Settings > General > Release memory when minimized: a minimized window's web view gets the low memory target
         /// (WebView2's MemoryUsageTargetLevel), and gives back the caches it holds - up to a gigabyte with a long document

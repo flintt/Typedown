@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} lõpetas vastamise poole pealt; kuvatakse loend seisuga {1} · Proovi uuesti</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Mis on uut</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} on uuendatud versioonile {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Vaata, mis on uut</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Ei, aitäh</value>
+  </data>
 </root>

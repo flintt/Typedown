@@ -35,6 +35,7 @@
     <Compile Include="..\Typedown.Core\Utilities\FindResults.cs" Link="Core\FindResults.cs" />
     <Compile Include="..\Typedown.Core\Utilities\TextFileFormat.cs" Link="Core\TextFileFormat.cs" />
     <Compile Include="..\Typedown.Core\Utilities\GuidePages.cs" Link="Core\GuidePages.cs" />
+    <Compile Include="..\Typedown.Core\Services\WhatsNewVersion.cs" Link="Core\WhatsNewVersion.cs" />
     <!-- The side bar's remote folders (docs/remote-tree-design.md): names, the list of locations, a location's session. -->
     <Compile Include="..\Typedown.Core\Utilities\RemotePaths.cs" Link="Core\RemotePaths.cs" />
     <Compile Include="..\Typedown.Core\Services\RemoteLocationStore.cs" Link="Core\RemoteLocationStore.cs" />

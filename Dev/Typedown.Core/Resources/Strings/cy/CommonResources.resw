@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>Peidiodd {0} ag ateb hanner ffordd; yn dangos y rhestr o {1} · Ceisio eto</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Beth sy'n newydd</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>Mae {0} wedi'i ddiweddaru i {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Gweld beth sy'n newydd</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Dim diolch</value>
+  </data>
 </root>

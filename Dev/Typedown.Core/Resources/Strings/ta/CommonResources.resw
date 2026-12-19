@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} பாதியில் பதிலளிப்பதை நிறுத்தியது; {1} இன் பட்டியல் காட்டப்படுகிறது · மீண்டும் முயல்</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>புதியவை</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} {1}-க்கு புதுப்பிக்கப்பட்டது.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>புதியவற்றைப் பார்</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>வேண்டாம், நன்றி</value>
+  </data>
 </root>

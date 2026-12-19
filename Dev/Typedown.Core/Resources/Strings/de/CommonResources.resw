@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} hat mitten in der Antwort abgebrochen; Liste von {1} wird angezeigt · Wiederholen</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Neuigkeiten</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} wurde auf {1} aktualisiert.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Neuigkeiten ansehen</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Nein danke</value>
+  </data>
 </root>

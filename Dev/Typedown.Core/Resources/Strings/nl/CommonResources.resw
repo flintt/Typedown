@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} stopte halverwege met antwoorden; de lijst van {1} wordt getoond · Opnieuw proberen</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Wat is er nieuw</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} is bijgewerkt naar {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Bekijk wat er nieuw is</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Nee, bedankt</value>
+  </data>
 </root>

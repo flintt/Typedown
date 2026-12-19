@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} berhenti menjawab di tengah jalan; menampilkan daftar dari {1} · Coba lagi</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Yang baru</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} telah diperbarui ke {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Lihat yang baru</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Tidak, terima kasih</value>
+  </data>
 </root>

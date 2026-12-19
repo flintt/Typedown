@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>Stop {0} ag freagairt i lár an bhealaigh; an liosta ó {1} á thaispeáint · Triail arís</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Cad atá nua</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>Nuashonraíodh {0} go {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Féach cad atá nua</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Ní raibh maith agat</value>
+  </data>
 </root>

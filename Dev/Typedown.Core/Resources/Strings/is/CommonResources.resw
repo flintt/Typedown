@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} hætti að svara í miðju svari; listinn frá {1} er sýndur · Reyna aftur</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Hvað er nýtt</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} hefur verið uppfært í {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Sjá hvað er nýtt</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Nei takk</value>
+  </data>
 </root>

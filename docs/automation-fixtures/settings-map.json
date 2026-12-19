@@ -902,7 +902,8 @@
         "FileExportDatabaseInitialized",
         "ImageUploadDatabaseInitialized",
         "ImageUploadConnectionsMoved",
-        "LastUpdateCheck"
+        "LastUpdateCheck",
+        "WhatsNewSeen"
       ]
     },
     {
@@ -936,6 +937,7 @@
         "ReleaseMemoryWhenMinimized",
         "GlobalNewFromClipboard",
         "CheckForUpdatesAutomatically",
+        "ShowWhatsNew",
         "MermaidRenderer",
         "AutoSave",
         "AutoReload",

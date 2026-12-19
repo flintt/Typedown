@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} ngừng trả lời giữa chừng; đang hiển thị danh sách từ {1} · Thử lại</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Có gì mới</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} đã được cập nhật lên {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Xem có gì mới</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Không, cảm ơn</value>
+  </data>
 </root>

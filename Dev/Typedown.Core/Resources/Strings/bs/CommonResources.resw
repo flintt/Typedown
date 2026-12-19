@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} je prestao odgovarati usred odgovora; prikazuje se lista od {1} · Pokušaj ponovo</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Šta je novo</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} je ažuriran na {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Pogledajte šta je novo</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Ne, hvala</value>
+  </data>
 </root>

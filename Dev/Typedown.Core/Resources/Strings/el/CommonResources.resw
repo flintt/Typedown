@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>Το {0} σταμάτησε να απαντά στη μέση, εμφανίζεται η λίστα από {1} · Επανάληψη</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Τι νέο υπάρχει</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>Το {0} ενημερώθηκε στην έκδοση {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Δείτε τι νέο υπάρχει</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Όχι, ευχαριστώ</value>
+  </data>
 </root>

@@ -137,6 +137,8 @@ namespace Typedown
             Core.Services.Scratchpad.Show = ScratchpadWindow.ShowIt;
             // The daily look for a newer release, where Settings > About has it on and the edition has a feed.
             _ = Core.Services.UpdateCheck.CheckAutomaticallyAsync(window.AppViewModel);
+            // The first start after an update offers what is new in it (a card; Settings > About can turn it off).
+            _ = Core.Services.WhatsNew.CheckAtStartAsync(window.AppViewModel);
         }
 
         private static async void ListenPipe(DispatcherQueue dispatcher)

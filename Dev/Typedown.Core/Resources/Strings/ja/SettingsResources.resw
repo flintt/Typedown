@@ -1155,4 +1155,7 @@
   <data name="ImageUpload.Methods.WebDav" xml:space="preserve">
     <value>WebDAV</value>
   </data>
+  <data name="About.ShowWhatsNew" xml:space="preserve">
+    <value>更新後の初回起動時に新機能の紹介を表示する</value>
+  </data>
 </root>

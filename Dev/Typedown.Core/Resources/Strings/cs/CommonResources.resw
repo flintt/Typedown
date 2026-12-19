@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} přestalo uprostřed odpovídat; zobrazuje se seznam z {1} · Zkusit znovu</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Co je nového</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} byl aktualizován na verzi {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Zobrazit novinky</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Ne, děkuji</value>
+  </data>
 </root>

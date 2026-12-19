@@ -6,7 +6,7 @@ using Typedown.Core.Utilities;
 namespace Typedown.Core.Controls.EditorControls.MenuBarItems
 {
     /// <summary>
-    /// Help: the user guide (Chinese or English, as the interface), the shortcut keys, the ways to give feedback and the
+    /// Help: the user guide (Chinese or English, as the interface), what is new in this release, the shortcut keys, the ways to give feedback and the
     /// About page of the settings. An edition with ways of its own (AboutApp.FeedbackItems: rate in the Store, report by
     /// mail) has them here in place of Send feedback, each an item; without, Send feedback opens the edition's issues.
     /// </summary>
@@ -48,6 +48,11 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
             {
                 Log.Debug($"help: the user guide could not be opened: {ex.Message}");
             }
+        }
+
+        private async void OnWhatsNewClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        {
+            await Services.WhatsNew.OpenAsync(ViewModel);
         }
 
         private void OnShortcutsClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)

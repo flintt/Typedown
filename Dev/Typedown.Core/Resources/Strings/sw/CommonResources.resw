@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} iliacha kujibu katikati; inaonyesha orodha ya {1} · Jaribu tena</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Mapya</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} imesasishwa hadi {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Tazama mapya</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Hapana, asante</value>
+  </data>
 </root>

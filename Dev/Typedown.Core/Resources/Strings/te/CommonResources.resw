@@ -1680,4 +1680,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} మధ్యలోనే స్పందించడం ఆపేసింది; {1} నాటి జాబితా చూపిస్తోంది · మళ్లీ ప్రయత్నించు</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>కొత్తవి ఏమిటి</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>{0} {1}కి అప్‌డేట్ చేయబడింది.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>కొత్తవి చూడండి</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>వద్దు, ధన్యవాదాలు</value>
+  </data>
 </root>

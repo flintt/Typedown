@@ -1622,4 +1622,16 @@
   <data name="RemoteTree.CutOffList" xml:space="preserve">
     <value>{0} deixou de responder a meio; a mostrar a lista de {1} · Tentar novamente</value>
   </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Novidades</value>
+  </data>
+  <data name="WhatsNewCard.Updated" xml:space="preserve">
+    <value>O {0} foi atualizado para a versão {1}.</value>
+  </data>
+  <data name="WhatsNewCard.Show" xml:space="preserve">
+    <value>Ver as novidades</value>
+  </data>
+  <data name="WhatsNewCard.Dismiss" xml:space="preserve">
+    <value>Não, obrigado</value>
+  </data>
 </root>
