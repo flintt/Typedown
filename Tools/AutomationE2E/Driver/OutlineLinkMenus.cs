@@ -8,8 +8,8 @@ using Newtonsoft.Json.Linq;
 /// <summary>
 /// XM04: the menus of the outline and of a link, by real right-clicks. A heading's row in the outline: Copy link to
 /// heading copies "[Beta](#beta)", the anchor a click on that link goes by; Collapse all folds the outline to its top
-/// headings, Expand all opens it again. A link in the text: Edit link chooses its address, and what is typed then
-/// replaces the address, the link's text kept.
+/// headings, Expand all opens it again. A link in the text: hovering it, the tooltip gives its address on a second
+/// line; Edit link chooses its address, and what is typed then replaces the address, the link's text kept.
 /// </summary>
 internal static partial class Program
 {
@@ -52,6 +52,32 @@ internal static partial class Program
             await Click(window, Row("Alpha")!, Mouse.Right);
             await MenuEntry("TocExpandAllItem", "Expand all");
             Check(await Eventually(() => Task.FromResult(Row("Gamma") != null), 3000, 150), "Expand all opens it again");
+
+            // Hovering the link (the caret elsewhere, its address hidden): the tooltip says where it goes, on a line under
+            // "Ctrl+click to open the link" (the user, 2026-12-21: with the address shown only at the link's edges).
+            await Activate(window);
+            var linkAt = (await c.Call("test.editor.eval", new { windowId, script = "(() => { const r = document.querySelector('#ag-editor-id a[href]').getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) } })()" }))["result"]!;
+            var linkScreen = await c.Call("test.editor.screenPoint", new { windowId, x = (int)linkAt["x"]!, y = (int)linkAt["y"]! });
+            SetProcessDpiAwarenessContext(new IntPtr(-4));
+            await MoveMouse(((int)linkScreen["x"]! - 6, (int)linkScreen["y"]!));
+            await MoveMouse(((int)linkScreen["x"]!, (int)linkScreen["y"]!), 3);
+            string? tip = null;
+            string? TipText()
+            {
+                var roots = new List<AutomationElement> { AutomationElement.FromHandle(window) };
+                foreach (AutomationElement top in AutomationElement.RootElement.FindAll(TreeScope.Children, new PropertyCondition(AutomationElement.ProcessIdProperty, hostPid)))
+                    if (top.Current.NativeWindowHandle != window.ToInt32()) roots.Add(top);
+                foreach (var root in roots)
+                    foreach (AutomationElement t in Deep.All(root, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text)))
+                        if (t.Current.Name is { } name && name.Contains("https://example.com/old")) return name;
+                return null;
+            }
+            var tipped = await Eventually(() => Task.FromResult((tip = TipText()) != null), 5000, 200);
+            notes.Add("link's tooltip: " + (tip ?? "(none)").Replace("\n", " | ").Replace("\r", ""));
+            Check(tipped && tip!.Replace("\r", "").Split('\n').Length == 2 && tip.Replace("\r", "").Split('\n')[1] == "https://example.com/old",
+                "hovering the link: its tooltip has its address on a second line");
+            await MoveMouse(((int)linkScreen["x"]!, (int)linkScreen["y"]! + 200));
+            await Task.Delay(300);
 
             // Edit link: the address chosen, typed over.
             // Right-clicked as the other menu cases do it (ContextMenuAt: the keyboard back in the editor first).
