@@ -19,6 +19,9 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
 
         private readonly CompositeDisposable disposables = new();
 
+        // This menu's name in the log: its kind and the instance (a window's menu bar is made again when its main page is).
+        private string Who => $"{GetType().Name}#{System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this) % 100000}";
+
         public MenuBarItemBase()
         {
             Unloaded += OnUnloaded;
@@ -45,6 +48,7 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
                     OnRegisterShortcut();
                     WatchCommands(Items);
                     WatchShortcutSettings(Settings);
+                    Log.Debug($"menu shortcuts: {Who} registered as it loaded ({disposables.Count} keys, in its window {InWindowNow()})");
                 }
                 catch (Exception ex)
                 {
@@ -104,7 +108,7 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
                     // with the new menu bar's, Last used tab's key ran twice and went nowhere (KB01).
                     WatchShortcutSettings(null);
                     disposables.Clear();
-                    Log.Debug($"menu shortcuts: {GetType().Name} not in its window any more ({changed} changed): its keys dropped");
+                    Log.Debug($"menu shortcuts: {Who} not in its window any more ({changed} changed, loaded {IsLoaded}): its keys dropped");
                     return;
                 }
                 try
@@ -112,7 +116,7 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
                     disposables.Clear();
                     ReregisteringShortcuts = true;
                     OnRegisterShortcut();
-                    Log.Debug($"menu shortcuts: {GetType().Name} registered again ({changed} changed)");
+                    Log.Debug($"menu shortcuts: {Who} registered again ({changed} changed, {disposables.Count} keys)");
                 }
                 catch (Exception ex)
                 {
@@ -223,8 +227,11 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
                     return;
                 }
                 if (VimWants(e)) return;
-                if (handler(item))
+                var taken = handler(item);
+                if (taken)
                     e.Handled = true;
+                // Which menu (and which instance of it) answered a key, or why it did not.
+                Log.Debug($"menu shortcut: {key} at {Who}.{item.Name}: {(taken ? "run" : "not taken")} (loaded {IsLoaded}, in its window {InWindowNow()})");
             }));
         }
 
@@ -289,6 +296,7 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
         {
             Locale.LanguageApplied -= OnLanguageApplied;
             WatchShortcutSettings(null);
+            Log.Debug($"menu shortcuts: {Who} unloaded, {disposables.Count} keys dropped");
             disposables.Clear();
         }
     }

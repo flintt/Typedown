@@ -204,6 +204,7 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         private async Task SwitchToLastUsed()
         {
+            Log.Debug($"tabs: last used asked: shown {System.IO.Path.GetFileName(ActiveTab?.FilePath ?? "")}, the one before {System.IO.Path.GetFileName(previousTab?.FilePath ?? "")}{(previousTab != null && Tabs.Contains(previousTab) ? "" : " (none)")}");
             if (previousTab != null && previousTab != ActiveTab && Tabs.Contains(previousTab))
                 await SwitchTo(previousTab);
             else
