@@ -6,5 +6,5 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
     <!-- An edition's category (EditionHooks.SettingsCategory): what it builds, made each time the page is opened. -->
-    <ContentPresenter x:Name="CategoryPresenter"/>
+    <ContentPresenter x:Name="CategoryPresenter" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"/>
 </Page>
