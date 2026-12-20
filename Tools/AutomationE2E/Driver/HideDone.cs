@@ -131,6 +131,12 @@ internal static partial class Program
             // Settings > General, the language's list opened with a click and the language clicked in it.
             await c.Call("test.window.navigate", new { windowId, route = "Settings/General" });
             var box = await WaitFor(window, "LanguageComboBox", 8000);
+            // Scrolled to, as a reader scrolls to it: General is taller than the window, and the list is near its end
+            // (run 1307 clicked below the window).
+            if (box.TryGetCurrentPattern(System.Windows.Automation.ScrollItemPattern.Pattern, out var scroll))
+                try { ((System.Windows.Automation.ScrollItemPattern)scroll).ScrollIntoView(); } catch (InvalidOperationException) { }
+            await Task.Delay(600);
+            notes.Add($"the language list at {box.Current.BoundingRectangle}");
             await Click(window, box);
             await Task.Delay(600);
             System.Windows.Automation.AutomationElement? item = null;
