@@ -67,9 +67,14 @@ internal static partial class Program
             await Activate(window);
             // Last used tab and zoom in on other keys: Ctrl+Alt+F9 and Ctrl+Alt+F10.
             await c.Call("test.window.navigate", new { windowId, route = "Settings/Shortcut" });
+            // The settings shown before they are left: asked at once, the page had no section yet, LeaveSettings took it
+            // for the document and stayed, and the keys below were pressed on the settings page, where the menu bar's
+            // shortcuts are not (Ctrl+Alt+F9 taken by nothing, the settings left only by the finally).
+            Check(await Eventually(async () => await Section() == "Shortcut", 4000), "the shortcuts page shown first");
             await Set("ShortcutLastUsedTab", new { Modifiers = 3, Key = 120 });
             await Set("ShortcutZoomIn", new { Modifiers = 3, Key = 121 });
             await LeaveSettings();
+            Check(await Section() == "" && await Eventually(() => Task.FromResult(FindIn(window, "MenuBarFileItem") != null), 4000), "the settings left: the menu bar is back");
             await c.Call("document.focus", new { documentId = a });
             Check(await WaitActive(d => d == a) == a, "A shown");
             await c.Call("document.focus", new { documentId = b });
