@@ -28,8 +28,13 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
             Loaded += OnLoaded;
         }
 
+        // Between its Loaded and its Unloaded, as the events said (IsLoaded and the tree can lag behind them while a page
+        // goes): a menu told it is unloaded registers nothing again.
+        private bool loaded;
+
         private void OnLoaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
+            loaded = true;
             // The menu's items are shown in a popup of their own, outside the window's tree: they carry the interface's
             // language tag themselves, set now (a menu made after a language change) and on every later application -
             // a menu made while the interface was English drew Chinese in the English fallback font after switching
@@ -41,7 +46,7 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
             // takes the process down without a report.
             _ = DispatcherQueue.RunIdleAsync(() =>
             {
-                if (!IsLoaded) return;
+                if (!IsLoaded || !loaded) return;
                 try
                 {
                     disposables.Clear();
@@ -101,7 +106,7 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
             {
                 reregisterQueued = false;
                 if (ViewModel == null) return;
-                if (!IsLoaded || !InWindowNow())
+                if (!loaded || !IsLoaded || !InWindowNow())
                 {
                     // A menu bar no longer in its window (its page left for the settings and made anew on the way back,
                     // and this one never told it was unloaded): its keys are dropped, not registered again - registered
@@ -294,6 +299,7 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
 
         private void OnUnloaded(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
+            loaded = false;
             Locale.LanguageApplied -= OnLanguageApplied;
             WatchShortcutSettings(null);
             Log.Debug($"menu shortcuts: {Who} unloaded, {disposables.Count} keys dropped");
