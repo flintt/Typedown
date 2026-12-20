@@ -53,5 +53,5 @@
             </Setter>
         </Style>
     </UserControl.Resources>
-    <TextBlock x:Name="ContentTextBlock"/>
+    <TextBlock x:Name="ContentTextBlock" TextWrapping="Wrap"/>
 </UserControl>

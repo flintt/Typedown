@@ -18,8 +18,10 @@ class Tooltip {
       const { eventCenter } = this.muya
       const eventId = eventCenter.attachDOMEvent(toolTipTarget, 'mouseleave', this.mouseLeave.bind(this))
       const tooltip = toolTipTarget.getAttribute('data-tooltip')
+      // A second line, as it is (a link's address - linkTools.js); the first is the host's text for the key.
+      const detail = toolTipTarget.getAttribute('data-tooltip-detail') || undefined
       const boundingClientRect = toolTipTarget.getBoundingClientRect()
-      transport.postMessage('OpenToolTip', { open: true, tooltip, boundingClientRect })
+      transport.postMessage('OpenToolTip', { open: true, tooltip, detail, boundingClientRect })
       // Watching for the target taken out of the page while the pointer is on it; cleared when the pointer leaves too -
       // it was cleared only when the target went, one more 300 ms timer at every hover (the audit's P06).
       const timer = setInterval(() => {

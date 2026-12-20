@@ -3,8 +3,15 @@ import { isLengthEven, snakeToCamel } from '../../../utils'
 import { sanitizeHyperlink } from '../../../utils/url'
 
 // 'link': /^(\[)((?:\[[^\]]*\]|[^\[\]]|\](?=[^\[]*\]))*?)(\\*)\]\((.*?)(\\*)\)/, // can nest
+// Its source shows as bold's markers do (getClassName's edgesOnly), with "[" as the opening marker and everything from "]"
+// to ")" - the address and title - as the closing one: the caret before or right after "[", right before "]", anywhere
+// in "](url "title")" or right after ")" shows it; anywhere else in the link's text it stays hidden (a click in the
+// middle of a link's text showed its address and the line jumped - the user, 2026-12-21, 76's other cases). A selection
+// shows it when it takes in a character of either; reading mode never.
 export default function link(h, cursor, block, token, outerClass) {
-  const className = this.getClassName(outerClass, block, token, cursor)
+  const closeFrom = token.range.start + 1 + token.anchor.length + token.backlash.first.length
+  const className = this.getClassName(outerClass, block, token, cursor, { open: 1, close: token.range.end - closeFrom })
+  const childClass = this.innerClass(className, outerClass)
   const linkClassName = className === CLASS_OR_ID.AG_HIDE ? className : CLASS_OR_ID.AG_LINK_IN_BRACKET
   const { start, end } = token.range
   const firstMiddleBracket = this.highlight(h, block, start, start + 3, token)
@@ -64,7 +71,7 @@ export default function link(h, cursor, block, token, outerClass) {
           }
         }, [
           ...token.children.reduce((acc, to) => {
-            const chunk = this[snakeToCamel(to.type)](h, cursor, block, to, className)
+            const chunk = this[snakeToCamel(to.type)](h, cursor, block, to, childClass)
             return Array.isArray(chunk) ? [...acc, ...chunk] : [...acc, chunk]
           }, []),
           ...this.backlashInToken(h, token.backlash.first, className, firstBacklashStart, token)
@@ -83,7 +90,7 @@ export default function link(h, cursor, block, token, outerClass) {
     return [
       ...firstBracket,
       ...token.children.reduce((acc, to) => {
-        const chunk = this[snakeToCamel(to.type)](h, cursor, block, to, className)
+        const chunk = this[snakeToCamel(to.type)](h, cursor, block, to, childClass)
         return Array.isArray(chunk) ? [...acc, ...chunk] : [...acc, chunk]
       }, []),
       ...this.backlashInToken(h, token.backlash.first, className, firstBacklashStart, token),

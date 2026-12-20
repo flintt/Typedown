@@ -7,7 +7,13 @@ export default function htmlTag (h, cursor, block, token, outerClass) {
   // Even an empty inline element (an anchor target like <a id="x"></a>) hides its source in reading mode,
   // like every other marker. It used to be forced always-visible when it had no children, so the raw HTML
   // of an anchor showed in the reader (a Store review).
-  const className = this.getClassName(outerClass, block, token, cursor)
+  // A tag with a closing tag (<u>…</u>, <mark>, <kbd>, <sub>, <sup>, <a>) shows them as bold shows its markers
+  // (getClassName's edgesOnly): with the caret at one of them, not anywhere in its text - a click in the middle of an
+  // underlined word showed <u></u> and the line jumped (the user, 2026-12-21, 76's other cases). <br>, void tags and
+  // ruby as before.
+  const paired = closeTag && tag.toLowerCase() !== 'ruby' && tag.toLowerCase() !== 'img'
+  const className = this.getClassName(outerClass, block, token, cursor, paired ? { open: openTag.length, close: closeTag.length } : false)
+  const childClass = this.innerClass(className, outerClass)
   const tagClassName = className === CLASS_OR_ID.AG_HIDE ? className : CLASS_OR_ID.AG_HTML_TAG
   const { start, end } = token.range
   const openContent = this.highlight(h, block, start, start + openTag.length, token)
@@ -17,7 +23,7 @@ export default function htmlTag (h, cursor, block, token, outerClass) {
 
   const anchor = Array.isArray(children) && tag !== 'ruby' // important
     ? children.reduce((acc, to) => {
-      const chunk = this[snakeToCamel(to.type)](h, cursor, block, to, className)
+      const chunk = this[snakeToCamel(to.type)](h, cursor, block, to, childClass)
       return Array.isArray(chunk) ? [...acc, ...chunk] : [...acc, chunk]
     }, [])
     : ''

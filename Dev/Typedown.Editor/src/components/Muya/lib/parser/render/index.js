@@ -186,35 +186,45 @@ class StateRender {
   // letter - not anywhere in its text. A click in the middle of a bold word showed the ** on either side, the text
   // moved under the pointer, and its width changed with every click in and out (the user's list, 2026-11-11, 9).
   // A selection still shows them wherever it touches the token: what it takes in is seen.
+  // edgesOnly `true` takes token.marker on both sides; `{ open, close }` gives the lengths of an opening and a closing
+  // marker that differ (since 2026-12-21, the user's 76 "other cases"): a link's "[" and "](url "title")", a reference
+  // link's "[" and "][label]", an HTML tag's "<u>" and "</u>" - a click in the middle of a link's text showed its
+  // address and the line jumped by 268 px.
   getClassName(outerClass, block, token, cursor, edgesOnly = false) {
-    const shown = edgesOnly && token.marker ? this.checkAtEdges(block, token, cursor) : this.checkConflicted(block, token, cursor)
+    const edges = edgesOnly === true ? (token.marker ? { open: token.marker.length, close: token.marker.length } : null) : edgesOnly || null
+    const shown = edges ? this.checkAtEdges(block, token, cursor, edges) : this.checkConflicted(block, token, cursor)
     return outerClass || (shown ? CLASS_OR_ID.AG_GRAY : CLASS_OR_ID.AG_HIDE)
   }
 
-  checkAtEdges(block, token, cursor) {
+  // The class a token's inner tokens are drawn with: its own when its markers show (all shown with it, as before); when
+  // they are hidden, the one it was given (an outer token's), else none - each inner token by its own rule. A link's
+  // markers hidden with the caret in its text, a bold word in that text still shows its ** with the caret at them.
+  innerClass(className, outerClass) {
+    return className === CLASS_OR_ID.AG_HIDE ? outerClass : className
+  }
+
+  checkAtEdges(block, token, cursor, edges = { open: token.marker.length, close: token.marker.length }) {
     const { start, end } = cursor
     if (!start || !end) return this.checkConflicted(block, token, cursor)
-    if (start.key !== end.key || start.offset !== end.offset) return this.selectionTakesMarker(block, token, cursor)
+    if (start.key !== end.key || start.offset !== end.offset) return this.selectionTakesMarker(block, token, cursor, edges)
     if (this.muya.options.readOnly || start.key !== block.key) return false
     const { start: tokenStart, end: tokenEnd } = token.range
-    const length = token.marker.length
     const at = start.offset
-    return conflict([tokenStart, tokenStart + length], [at, at]) || conflict([tokenEnd - length, tokenEnd], [at, at])
+    return conflict([tokenStart, tokenStart + edges.open], [at, at]) || conflict([tokenEnd - edges.close, tokenEnd], [at, at])
   }
 
   // A selection shows a bold, italic, struck or highlighted token's markers (a code span's, a superscript's, a
-  // subscript's) only when it takes in a marker's characters
+  // subscript's; a link's, an HTML tag's) only when it takes in a marker's characters
   // (the user, 2026-11-21): part of a long struck paragraph selected showed its ~~ far away and moved the line; a word
   // double-clicked too. Within one block, the selected span against the markers; a selection going on into another
   // block, by its end in this one only - one end inside a marker's characters - so a selection over several lines (a
   // triple click, Ctrl+A) moves none of them.
-  selectionTakesMarker(block, token, cursor) {
+  selectionTakesMarker(block, token, cursor, edges = { open: token.marker.length, close: token.marker.length }) {
     if (this.muya.options.readOnly) return false
     const { start, end } = cursor
     const { start: tokenStart, end: tokenEnd } = token.range
-    const length = token.marker.length
-    const opening = [tokenStart, tokenStart + length]
-    const closing = [tokenEnd - length, tokenEnd]
+    const opening = [tokenStart, tokenStart + edges.open]
+    const closing = [tokenEnd - edges.close, tokenEnd]
     const overlaps = ([a, b], [from, to]) => from < b && to > a
     const insideMarker = at => (at > opening[0] && at < opening[1]) || (at > closing[0] && at < closing[1])
     if (start.key === block.key && end.key === block.key) {

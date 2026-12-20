@@ -158,6 +158,10 @@ namespace Typedown.Core.ViewModels
                 openedToolTip = ServiceProvider.GetService<ToolTip>();
                 var name = args["tooltip"].ToString();
                 var text = Locale.GetString(name) ?? name;
+                // A link's tooltip says where it goes too (its address, shortened by the page if long): the address is
+                // hidden while the caret is in the link's text (the user, 2026-12-21).
+                var detail = args["detail"]?.ToString();
+                if (!string.IsNullOrEmpty(detail)) text += "\n" + detail;
                 openedToolTip.Open(text);
             }
         }

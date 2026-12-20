@@ -2,8 +2,12 @@ import { CLASS_OR_ID } from '../../../config'
 import { snakeToCamel } from '../../../utils'
 import { sanitizeHyperlink } from '../../../utils/url'
 
+// Its source shows as a link's does (link.js): "[" the opening marker, "][label]", "][]" or "]" the closing one - the
+// caret in the middle of its text shows nothing (the user, 2026-12-21, 76's other cases).
 export default function referenceLink (h, cursor, block, token, outerClass) {
-  const className = this.getClassName(outerClass, block, token, cursor)
+  const closeFrom = token.range.start + 1 + token.anchor.length + token.backlash.first.length
+  const className = this.getClassName(outerClass, block, token, cursor, { open: 1, close: token.range.end - closeFrom })
+  const childClass = this.innerClass(className, outerClass)
   const labelClass = className === CLASS_OR_ID.AG_GRAY
     ? CLASS_OR_ID.AG_REFERENCE_LABEL
     : className
@@ -21,7 +25,7 @@ export default function referenceLink (h, cursor, block, token, outerClass) {
   const backlashStart = start + MARKER.length + anchor.length
   const content = [
     ...children.reduce((acc, to) => {
-      const chunk = this[snakeToCamel(to.type)](h, cursor, block, to, className)
+      const chunk = this[snakeToCamel(to.type)](h, cursor, block, to, childClass)
       return Array.isArray(chunk) ? [...acc, ...chunk] : [...acc, chunk]
     }, []),
     ...this.backlashInToken(h, backlash.first, className, backlashStart, token)

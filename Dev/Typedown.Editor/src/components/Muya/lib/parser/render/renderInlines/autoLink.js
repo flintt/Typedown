@@ -1,9 +1,10 @@
 import { CLASS_OR_ID } from '../../../config'
 import { sanitizeHyperlink } from '../../../utils/url'
 
-// render auto_link to vdom
+// render auto_link to vdom. Its < and > show as bold's markers do (getClassName's edgesOnly): with the caret at one of
+// them, not anywhere in the address (the user, 2026-12-21, 76's other cases).
 export default function autoLink (h, cursor, block, token, outerClass) {
-  const className = this.getClassName(outerClass, block, token, cursor)
+  const className = this.getClassName(outerClass, block, token, cursor, true)
   const { isLink, marker, href, email } = token
   const { start, end } = token.range
 
