@@ -62,7 +62,7 @@ internal static partial class Program
             // Round 1: a file shown, two untitled ones unsaved among the tabs.
             await c.Call("document.focus", new { documentId = idA });
             await Task.Delay(800);
-            c = await CloseAllAndStart(c, windowId, notes, "round 1");
+            c = await CloseAllAndStart(c, windowId, notes, "SR03 round 1");
             var (path1, text1) = await ActiveDocument(c);
             var after1 = await Tabs();
             notes.Add($"round 1, after the start: shown {(path1 != null ? Path.GetFileName(path1) : "untitled: " + text1?.Split('\n')[0])}; tabs {string.Join(" | ", after1)}");
@@ -81,7 +81,7 @@ internal static partial class Program
             await Task.Delay(800);
             var askedBefore = LogLines("the editor page asked for the document again").Count;
             var backBefore = LogLines("back on the untitled document the session was closed on").Count;
-            c = await CloseAllAndStart(c, windowId, notes, "round 2");
+            c = await CloseAllAndStart(c, windowId, notes, "SR03 round 2");
             var (path2, text2) = await ActiveDocument(c);
             notes.Add($"round 2, after the start: shown {(path2 != null ? Path.GetFileName(path2) : "untitled: " + text2?.Split('\n')[0])}; tabs {string.Join(" | ", await Tabs())}");
             Check(path2 == null && (text2 ?? "").Contains("SR03 untitled 2"), $"closed on untitled 2, the start shows it with its text ({path2 ?? text2?.Split('\n')[0]})");
@@ -141,7 +141,11 @@ internal static partial class Program
 
     // Every window closed as a person closes it (the one given last, so its session is the one written), the process
     // let end, and started again: a client of the new process.
-    private static async Task<Client> CloseAllAndStart(Client c, string last, List<string> notes, string label)
+    // Started with a file (SR04, a double-click in Explorer): milliseconds from the start until the editor showed the text
+    // it was given to wait for, -1 when it never did.
+    private static long startShownMs = -1;
+
+    private static async Task<Client> CloseAllAndStart(Client c, string last, List<string> notes, string label, string? open = null, string? shownText = null)
     {
         await c.Call("test.settings.flush", new { windowId = last });
         foreach (var w in (JArray)(await c.Call("window.list"))["windows"]!)
@@ -167,11 +171,29 @@ internal static partial class Program
             }
         }
         File.Delete(Path.Combine(testRoot, "automation-endpoint.txt"));
-        var started = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(hostExe, $"--automation-test-root \"{testRoot}\"") { UseShellExecute = true })!;
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var started = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(hostExe, $"--automation-test-root \"{testRoot}\"" + (open != null ? $" \"{open}\"" : "")) { UseShellExecute = true })!;
         hostPid = started.Id;
         endpoint = await ReadEndpointFile(Path.Combine(testRoot, "automation-endpoint.txt")) ?? throw new CaseFailed("the started host never published its endpoint");
         var fresh = await Connect();
-        await Initialize(fresh, "e2e SR03 " + label);
+        await Initialize(fresh, "e2e " + label);
+        startShownMs = -1;
+        if (shownText != null)
+        {
+            // Polled at once: what the reader waits for is the opened document's text on screen.
+            while (startShownMs < 0 && clock.ElapsedMilliseconds < 30000)
+            {
+                try
+                {
+                    var ws = (JArray)(await fresh.Call("window.list"))["windows"]!;
+                    if (ws.Count > 0 && (bool?)(await fresh.Call("test.editor.eval", new { windowId = (string)ws[0]["windowId"]!, script = $"(document.querySelector('#ag-editor-id')?.textContent || '').includes({Newtonsoft.Json.JsonConvert.SerializeObject(shownText)})" }))["result"] == true)
+                        startShownMs = clock.ElapsedMilliseconds;
+                }
+                catch (Exception) { }
+                if (startShownMs < 0) await Task.Delay(100);
+            }
+            notes.Add($"{label}: \"{shownText}\" on screen {startShownMs} ms after the start");
+        }
         // Up: a window with its active document, the session's tabs and the untitled ones back.
         await Eventually(async () =>
         {
