@@ -36,9 +36,26 @@ namespace Typedown.Core.Controls
             return new Size(width, height + rowHeight);
         }
 
+        // Row by row: each child as high as its row, so one shorter than the rest (a dot between links) sits where its
+        // VerticalAlignment puts it, not at the row's top.
         protected override Size ArrangeOverride(Size finalSize)
         {
-            double x = 0, y = 0, rowHeight = 0;
+            double y = 0;
+            var row = new System.Collections.Generic.List<UIElement>();
+            double x = 0, rowHeight = 0;
+            void Place()
+            {
+                double left = 0;
+                foreach (var child in row)
+                {
+                    child.Arrange(new Rect(left, y, child.DesiredSize.Width, rowHeight));
+                    left += child.DesiredSize.Width + HorizontalSpacing;
+                }
+                if (row.Count > 0) y += rowHeight + VerticalSpacing;
+                row.Clear();
+                x = 0;
+                rowHeight = 0;
+            }
             foreach (var child in Children)
             {
                 var size = child.DesiredSize;
@@ -47,16 +64,12 @@ namespace Typedown.Core.Controls
                     child.Arrange(new Rect(0, 0, 0, 0));
                     continue;
                 }
-                if (x > 0 && x + size.Width > finalSize.Width)
-                {
-                    y += rowHeight + VerticalSpacing;
-                    x = 0;
-                    rowHeight = 0;
-                }
-                child.Arrange(new Rect(x, y, size.Width, size.Height));
+                if (x > 0 && x + size.Width > finalSize.Width) Place();
+                row.Add(child);
                 x += size.Width + HorizontalSpacing;
                 rowHeight = Math.Max(rowHeight, size.Height);
             }
+            Place();
             return finalSize;
         }
     }

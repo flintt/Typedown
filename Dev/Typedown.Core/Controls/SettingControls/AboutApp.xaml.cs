@@ -189,7 +189,7 @@ namespace Typedown.Core.Controls
             }
             for (var i = 0; i < links.Count; i++)
             {
-                if (i > 0) LinkRow.Children.Add(new TextBlock { Text = "·", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 0, 2), Opacity = 0.6 });
+                if (i > 0) LinkRow.Children.Add(new TextBlock { Text = "·", VerticalAlignment = VerticalAlignment.Center, Opacity = 0.6 });
                 if (links[i] is HyperlinkButton link) link.Padding = new Thickness(link == BasedOnLink ? 12 : 6, 5, 6, 6);
                 LinkRow.Children.Add(links[i]);
             }
