@@ -1,6 +1,8 @@
 using System;
 using System.Diagnostics;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Typedown.Core.Services;
@@ -96,5 +98,37 @@ public class SessionMemoryTests
         Assert.AreEqual(1, recovered.Count);
         Assert.AreEqual(cut, recovered[0].Path);
         Assert.AreEqual(0, SessionMemory.TakeRecovered().Count, "handed over once");
+    }
+
+    // The user's 79 (2026-12-20): a document opened with a double-click when the start restores the session. The session's
+    // tabs keep their order to its left, the opened one rightmost; the session had it: in its old place, once.
+    private static List<string> Arranged(string[] tabs, string[] order, string opened)
+        => SessionMemory.ArrangeBehindOpened(tabs, order, opened).Select(i => tabs[i]).ToList();
+
+    [TestMethod]
+    public void AnOpenedDocumentNotInTheSessionGoesRightmost()
+    {
+        // As the tabs stand after the restore: the placeholders before the opened one, the untitled ones recovered after it.
+        var tabs = new[] { @"C:\a.md", @"C:\b.md", @"C:\d.md", "untitled:u1" };
+        CollectionAssert.AreEqual(new[] { @"C:\a.md", "untitled:u1", @"C:\b.md", @"C:\d.md" },
+            Arranged(tabs, new[] { @"C:\a.md", "untitled:u1", @"C:\b.md" }, @"C:\d.md"));
+    }
+
+    [TestMethod]
+    public void AnOpenedDocumentTheSessionHadKeepsItsPlace()
+    {
+        var tabs = new[] { @"C:\a.md", @"C:\b.md", @"C:\c.md", "untitled:u1" };
+        CollectionAssert.AreEqual(new[] { @"C:\a.md", @"C:\b.md", "untitled:u1", @"C:\c.md" },
+            Arranged(tabs, new[] { @"C:\a.md", @"C:\B.md", "untitled:u1", @"C:\c.md" }, @"C:\b.md"), "paths compared as Windows does, without case");
+    }
+
+    [TestMethod]
+    public void AnOldSessionWithoutOrderGoesByItsFiles()
+    {
+        // Sessions written before Order: the files' order, untitled ones after them, the opened one still last.
+        var tabs = new[] { @"C:\b.md", @"C:\a.md", @"C:\d.md", "untitled:u1" };
+        CollectionAssert.AreEqual(new[] { @"C:\a.md", @"C:\b.md", "untitled:u1", @"C:\d.md" },
+            Arranged(tabs, new[] { @"C:\a.md", @"C:\b.md" }, @"C:\d.md"));
+        CollectionAssert.AreEqual(tabs.ToList(), Arranged(tabs, null, null), "no session order, nothing opened: as they are");
     }
 }

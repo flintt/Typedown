@@ -115,6 +115,27 @@ namespace Typedown.Core.Services
         /// <summary>The key a tab has in <see cref="Session.Order"/>: its path, or "untitled:" and its document id.</summary>
         public static string OrderKey(string path, string documentId) => string.IsNullOrEmpty(path) ? "untitled:" + documentId : path;
 
+        /// <summary>
+        /// The tabs' order when the last session comes back behind a document opened at the start (a file on the command
+        /// line, a double-click in Explorer): the session's tabs in their old order (<paramref name="order"/>, keys as
+        /// <see cref="OrderKey"/>), tabs it did not have after them as they are, and the opened one - when the session did
+        /// not have it - at the right end; when it did, in its old place. Returns the tabs' present indices in the order wanted.
+        /// </summary>
+        public static List<int> ArrangeBehindOpened(IReadOnlyList<string> tabs, IReadOnlyList<string> order, string opened)
+        {
+            var place = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            if (order != null)
+                for (var i = 0; i < order.Count; i++)
+                    if (order[i] != null) place.TryAdd(order[i], i);
+            var openedNew = opened != null && !place.ContainsKey(opened);
+            return tabs.Select((key, i) => (
+                    Index: i,
+                    Last: openedNew && string.Equals(key, opened, StringComparison.OrdinalIgnoreCase) ? 1 : 0,
+                    Place: key != null && place.TryGetValue(key, out var p) ? p : int.MaxValue))
+                .OrderBy(x => x.Last).ThenBy(x => x.Place).ThenBy(x => x.Index)
+                .Select(x => x.Index).ToList();
+        }
+
         public static void Save(IEnumerable<string> files, int activeIndex, string activeDocumentId = null, List<string> order = null)
         {
             try

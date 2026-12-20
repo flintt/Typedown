@@ -1653,11 +1653,31 @@ namespace Typedown.Core.ViewModels
         public bool StartsWithSession => string.IsNullOrEmpty(CommandLine.GetOpenFilePath(AppViewModel.CommandLineArgs))
             && (SettingsViewModel.KeepUnsavedOnClose || SettingsViewModel.FileStartupAction == Enums.FileStartupAction.RestoreSession);
 
+        /// <summary>
+        /// A start with a file asked for (a double-click in Explorer, the command line) that brings the last session back
+        /// behind it: the start's setting restores the session (or unsaved changes are kept on close), and this is the only
+        /// window - a file handed to a running app (a second window, a tab in the running one) is not a start.
+        /// </summary>
+        private bool RestoresSessionBehindFile => TabsViewModel != null
+            && (SettingsViewModel.KeepUnsavedOnClose || SettingsViewModel.FileStartupAction == Enums.FileStartupAction.RestoreSession)
+            && !AppViewModel.GetInstances().Any(x => x != AppViewModel && x.MainWindow != IntPtr.Zero);
+
+        /// <summary>
+        /// The last session is being brought back behind the document the start opened: until its tabs are in, the window's
+        /// close writes no session - it would have been only the opened document, and the others lost.
+        /// </summary>
+        public bool SessionRestorePending { get; private set; }
+
         public async Task LoadStartUpMarkdown()
         {
             var path = CommandLine.GetOpenFilePath(AppViewModel.CommandLineArgs);
             if (!string.IsNullOrEmpty(path))
             {
+                // The session was not read with a file asked for, and the window's close then wrote the opened one alone
+                // over it: every tab open before was gone (the user's 79, 2026-12-20). The opened file is shown first, as
+                // without a session; the session's tabs come in to its left once the page has it.
+                var behind = RestoresSessionBehindFile;
+                if (behind) SessionRestorePending = true;
                 try
                 {
                     await LoadFile(path, true, false);
@@ -1665,6 +1685,13 @@ namespace Typedown.Core.ViewModels
                 catch (Exception)
                 {
                     await NewFileFun(false);
+                }
+                if (behind)
+                {
+                    StartupTiming.Reached("opened file read, the session to come behind it");
+                    Home?.ShowIfWanted();
+                    sessionLoading = RestoreSessionBehindOpenedAsync();
+                    return;
                 }
             }
             SessionMemory.Session session = null;
@@ -1695,6 +1722,79 @@ namespace Typedown.Core.ViewModels
             Home?.ShowIfWanted();
             await RecoverUntitledBackupsAsync();
             RestoreSessionTabs(session);
+        }
+
+        /// <summary>
+        /// The last session brought back behind the document the start opened (<see cref="LoadStartUpMarkdown"/>), once the
+        /// page has shown it: the session's tabs, not read, to its left in their old order and read after; the untitled
+        /// documents kept from their backups among them; the opened one rightmost, or in its old place when the session had
+        /// it (not twice), and still the one shown.
+        /// </summary>
+        private async Task RestoreSessionBehindOpenedAsync()
+        {
+            try
+            {
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                // The page's first document first: nothing of the session is in its way (the reading, the tabs, a question).
+                while ((EditorViewModel.LoadId == 0 || EditorViewModel.ConfirmedLoadId < EditorViewModel.LoadId) && clock.ElapsedMilliseconds < 15000)
+                    await Task.Delay(50);
+                var shownAfter = clock.ElapsedMilliseconds;
+                // Off the window's thread: the session's files are looked for (up to SessionMemory.LookBudget), the shown one
+                // stays live meanwhile.
+                var session = await Task.Run(() => SessionMemory.Load());
+                foreach (var recovered in SessionMemory.TakeRecovered())
+                    await NoteSaveRecovered(recovered);
+                var tabs = TabsViewModel;
+                var opened = tabs.ActiveTab;
+                var openedPath = FilePath;
+                if (session != null)
+                {
+                    var openedIndex = session.Files.FindIndex(f => SamePath(f, openedPath));
+                    for (var i = 0; i < session.Files.Count; i++)
+                    {
+                        var file = session.Files[i];
+                        if (i == openedIndex || TryGetOpenedWindow(file, out _) || tabs.FindByPath(file) != null) continue;
+                        var placeholder = new DocumentTab { FilePath = file, Pending = true };
+                        if (openedIndex < 0 || i < openedIndex) tabs.Tabs.Insert(Math.Max(0, tabs.Tabs.IndexOf(opened)), placeholder);
+                        else tabs.Tabs.Add(placeholder);
+                    }
+                }
+                // Untitled documents kept on close come back from their backups (asked about, when not kept on close).
+                await RecoverUntitledBackupsAsync();
+                if (session != null)
+                {
+                    string Key(DocumentTab t) => SessionMemory.OrderKey(t == tabs.ActiveTab ? FilePath : t.FilePath, t.DocumentId);
+                    var keys = tabs.Tabs.Select(Key).Select(k => k.StartsWith("untitled:") ? k : FullPathOr(k)).ToList();
+                    var order = (session.Order is { Count: > 0 } ? session.Order : session.Files).Select(k => k.StartsWith("untitled:") ? k : FullPathOr(k)).ToList();
+                    var wanted = SessionMemory.ArrangeBehindOpened(keys, order, string.IsNullOrEmpty(openedPath) ? null : FullPathOr(openedPath))
+                        .Select(i => tabs.Tabs[i]).ToList();
+                    for (var i = 0; i < wanted.Count; i++)
+                    {
+                        var now = tabs.Tabs.IndexOf(wanted[i]);
+                        if (now != i) tabs.Tabs.Move(now, i);
+                    }
+                }
+                SessionRestorePending = false;
+                var pending = tabs.Tabs.Count(t => t.Pending);
+                Log.Debug($"RestoreSession: behind the opened {Path.GetFileName(openedPath) ?? "document"} ({shownAfter} ms after it was shown): {tabs.Tabs.Count} tab(s), at {tabs.Tabs.IndexOf(opened)}, {pending} to read");
+                if (pending > 0) await ReadPendingTabsAsync();
+            }
+            catch (Exception ex)
+            {
+                Log.Debug($"RestoreSession: behind the opened document: {ex.Message}");
+            }
+            finally
+            {
+                SessionRestorePending = false;
+            }
+        }
+
+        private static bool SamePath(string a, string b) => !string.IsNullOrEmpty(a) && !string.IsNullOrEmpty(b)
+            && string.Equals(FullPathOr(a), FullPathOr(b), StringComparison.OrdinalIgnoreCase);
+
+        private static string FullPathOr(string path)
+        {
+            try { return Path.GetFullPath(path); } catch { return path; }
         }
 
         private static bool untitledRecoveryDone;

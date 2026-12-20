@@ -470,6 +470,13 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public void SaveSession(DocumentTab shown = null)
         {
+            // Closed while the last session was still coming back behind the document the start opened: written now it
+            // would be that document alone, the others lost; the session before stays.
+            if (FileViewModel.SessionRestorePending)
+            {
+                Log.Debug("session: not written, the last one is still being brought back behind the opened document");
+                return;
+            }
             var files = Tabs.Select(t => t == ActiveTab ? FileViewModel.FilePath : t.FilePath).ToList();
             var shownTab = shown != null && Tabs.Contains(shown) ? shown : ActiveTab;
             var activeIndex = Tabs.IndexOf(shownTab);
