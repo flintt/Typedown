@@ -181,7 +181,7 @@ class StateRender {
     }
   }
 
-  // edgesOnly (bold, italic, strikethrough, highlight): with the caret alone in the token (no selection), its markers
+  // edgesOnly (bold, italic, strikethrough, highlight; inline code, superscript and subscript since 2026-12-20): with the caret alone in the token (no selection), its markers
   // show only when the caret is at one of them - at the token's edge or between its marker and its first or last
   // letter - not anywhere in its text. A click in the middle of a bold word showed the ** on either side, the text
   // moved under the pointer, and its width changed with every click in and out (the user's list, 2026-11-11, 9).
@@ -202,7 +202,8 @@ class StateRender {
     return conflict([tokenStart, tokenStart + length], [at, at]) || conflict([tokenEnd - length, tokenEnd], [at, at])
   }
 
-  // A selection shows a bold, italic, struck or highlighted token's markers only when it takes in a marker's characters
+  // A selection shows a bold, italic, struck or highlighted token's markers (a code span's, a superscript's, a
+  // subscript's) only when it takes in a marker's characters
   // (the user, 2026-11-21): part of a long struck paragraph selected showed its ~~ far away and moved the line; a word
   // double-clicked too. Within one block, the selected span against the markers; a selection going on into another
   // block, by its end in this one only - one end inside a marker's characters - so a selection over several lines (a
