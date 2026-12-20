@@ -135,9 +135,15 @@ namespace Typedown.Controls
                 .Merge(uiSettings.GetColorValuesObservable())
                 .Subscribe(_ => OnThemeChanged()));
             // The editor holds a few strings of its own (the placeholders in footnotes, code fences and images),
-            // fetched once when it starts. A language change is the one thing that leaves them behind.
+            // fetched once when it starts. A language change is the one thing that leaves them behind. The line of a run of
+            // done items folded away ("{0} hidden · Show") is a setting given with the document's: given again, in the new
+            // language - it stayed in the one the window started in (the user, 2026-12-20, 77).
             disposables.Add(AppViewModel.SettingsViewModel.WhenPropertyChanged(nameof(SettingsViewModel.Language))
-                .Subscribe(_ => _ = DispatcherQueue.RunIdleAsync(() => PostMessage("LanguageChanged", null))));
+                .Subscribe(_ => _ = DispatcherQueue.RunIdleAsync(() =>
+                {
+                    PostMessage("LanguageChanged", null);
+                    PostMessage("SettingsChanged", new Dictionary<string, object> { { "hideDoneLabel", Locale.GetString("HideDoneRun") } });
+                })));
         }
 
         private static readonly HashSet<ulong> reported = new();
