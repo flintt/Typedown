@@ -1158,4 +1158,7 @@
   <data name="About.ShowWhatsNew" xml:space="preserve">
     <value>Μετά από ενημέρωση, προσφορά προβολής των νέων δυνατοτήτων</value>
   </data>
+  <data name="About.CopyVersion" xml:space="preserve">
+    <value>Αντιγραφή έκδοσης</value>
+  </data>
 </root>

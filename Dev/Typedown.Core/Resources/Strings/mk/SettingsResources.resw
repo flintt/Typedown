@@ -1158,4 +1158,7 @@
   <data name="About.ShowWhatsNew" xml:space="preserve">
     <value>По ажурирање, понуди приказ на новостите</value>
   </data>
+  <data name="About.CopyVersion" xml:space="preserve">
+    <value>Копирај ја верзијата</value>
+  </data>
 </root>

@@ -1158,4 +1158,7 @@
   <data name="About.ShowWhatsNew" xml:space="preserve">
     <value>Sau khi cập nhật, đề nghị hiển thị những gì mới</value>
   </data>
+  <data name="About.CopyVersion" xml:space="preserve">
+    <value>Sao chép phiên bản</value>
+  </data>
 </root>

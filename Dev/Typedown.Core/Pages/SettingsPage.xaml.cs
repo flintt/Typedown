@@ -29,24 +29,49 @@ namespace Typedown.Core.Pages
         public SettingsPage()
         {
             InitializeComponent();
+            AddEditionCategories();
             ContentFrame.Navigated += OnNavigated;
         }
+
+        // The editions' own categories (EditionHooks.AddSettingsCategory), before About, in the order they were added.
+        private void AddEditionCategories()
+        {
+            var about = NavigationView.MenuItems.OfType<muxc.NavigationViewItem>().FirstOrDefault(x => x.Tag as string == "About");
+            var at = about != null ? NavigationView.MenuItems.IndexOf(about) : NavigationView.MenuItems.Count;
+            foreach (var category in EditionHooks.SettingsCategories)
+            {
+                try
+                {
+                    var item = new muxc.NavigationViewItem { Content = category.Title?.Invoke() ?? category.Name, Tag = category.Name };
+                    if (!string.IsNullOrEmpty(category.Glyph)) item.Icon = new FontIcon { Glyph = category.Glyph };
+                    Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(item, "SettingsNav" + category.Name);
+                    NavigationView.MenuItems.Insert(at++, item);
+                }
+                catch (Exception ex)
+                {
+                    Log.WriteLocal("SettingsCategory", ex.ToString());
+                }
+            }
+        }
+
+        // An edition's category is told its name (the page is the same for each); the app's own sections take no parameter.
+        private static object ParameterFor(string name, Type pageType) => pageType == typeof(EditionSettingsPage) ? name : null;
 
         private void OnNavigationViewSelectionChanged(muxc.NavigationView sender, muxc.NavigationViewSelectionChangedEventArgs args)
         {
             var pageName = (sender.SelectedItem as muxc.NavigationViewItem).Tag as string;
             var pageType = Route.GetSettingsPageType(pageName);
-            if (pageType != ContentFrame.SourcePageType)
+            if (pageName != ShownSection)
             {
                 var transition = Settings.AnimationEnable ? args.RecommendedNavigationTransitionInfo : new SuppressNavigationTransitionInfo();
                 BreadcrumbBarItems.Clear();
-                ContentFrame.Navigate(Route.GetSettingsPageType(pageName), null, transition);
+                ContentFrame.Navigate(pageType, ParameterFor(pageName, pageType), transition);
                 ContentFrame.BackStack.Clear();
             }
         }
 
-        /// <summary>The section shown now, by its route name (null when it has none).</summary>
-        public string ShownSection => Route.GetSettingsPageName(ContentFrame.SourcePageType);
+        /// <summary>The section shown now, by its route name (null when it has none); an edition's category by its own name.</summary>
+        public string ShownSection => ContentFrame.Content is EditionSettingsPage edition ? edition.Category : Route.GetSettingsPageName(ContentFrame.SourcePageType);
 
         /// <summary>What scrolls the section shown (the test host reads where it is).</summary>
         public ScrollViewer Scroller => SettingsScroller;
@@ -184,8 +209,9 @@ namespace Typedown.Core.Pages
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
-            var pageType = Route.GetSettingsPageType(e.Parameter as string) ?? typeof(GeneralPage);
-            ContentFrame.Navigate(pageType);
+            var name = (e.Parameter as string)?.Split('?')[0];
+            var pageType = Route.GetSettingsPageType(name) ?? typeof(GeneralPage);
+            ContentFrame.Navigate(pageType, ParameterFor(name, pageType));
         }
 
         private void OnSizeChanged(object sender, SizeChangedEventArgs e)
@@ -219,7 +245,9 @@ namespace Typedown.Core.Pages
             // which a focus not of the keyboard no longer does (OnBringIntoViewRequested) - the section opened where the last
             // one was scrolled to (hp job 229: General shown at Editor's bottom).
             SettingsScroller.ChangeView(null, 0, null, true);
-            var item = NavigationView.MenuItems.OfType<muxc.NavigationViewItem>().Where(x => Route.GetSettingsPageType(x.Tag as string) == ContentFrame.SourcePageType).FirstOrDefault();
+            if (e.Content is EditionSettingsPage edition) edition.Show(e.Parameter as string);
+            var shown = ShownSection;
+            var item = NavigationView.MenuItems.OfType<muxc.NavigationViewItem>().Where(x => x.Tag as string == shown).FirstOrDefault();
             if (item != null) NavigationView.SelectedItem = item;
             switch (e.NavigationMode)
             {
@@ -240,7 +268,11 @@ namespace Typedown.Core.Pages
             {
                 var type = Route.GetSettingsPageType(path[1]);
                 var query = args.Contains("?") ? args.Substring(args.IndexOf("?") + 1) : "";
-                if (type != Frame.SourcePageType)
+                if (type == typeof(EditionSettingsPage))
+                {
+                    if (path[1] != ShownSection) ContentFrame.Navigate(type, path[1], GetTransition());
+                }
+                else if (type != Frame.SourcePageType)
                     ContentFrame.Navigate(type, query, GetTransition());
             }
         }
@@ -332,7 +364,7 @@ namespace Typedown.Core.Pages
         {
             Page = page;
             PageType = Page.GetType();
-            Title = title ?? Locale.GetTypeString(PageType);
+            Title = title ?? (page as EditionSettingsPage)?.Title ?? Locale.GetTypeString(PageType);
         }
     }
 }

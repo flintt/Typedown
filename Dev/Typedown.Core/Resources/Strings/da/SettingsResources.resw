@@ -1158,4 +1158,7 @@
   <data name="About.ShowWhatsNew" xml:space="preserve">
     <value>Tilbyd at vise nyhederne efter en opdatering</value>
   </data>
+  <data name="About.CopyVersion" xml:space="preserve">
+    <value>Kopiér version</value>
+  </data>
 </root>

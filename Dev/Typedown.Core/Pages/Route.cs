@@ -26,10 +26,14 @@ namespace Typedown.Core.Pages
             "Shortcut" => typeof(ShortcutPage),
             "UploadConfig" => typeof(UploadConfigPage),
             "View" => typeof(ViewPage),
-            _ => null
+            // An edition's own category (EditionHooks.AddSettingsCategory): one page that shows what the edition builds.
+            _ => Utilities.EditionHooks.FindSettingsCategory(name) != null ? typeof(EditionSettingsPage) : null
         };
 
-        /// <summary>The name a settings section is reached by (the reverse of <see cref="GetSettingsPageType"/>), or null.</summary>
+        /// <summary>
+        /// The name a settings section is reached by (the reverse of <see cref="GetSettingsPageType"/>), or null; an edition's
+        /// category is named by its page (<see cref="EditionSettingsPage.Category"/>), not by its type.
+        /// </summary>
         public static string GetSettingsPageName(Type type) =>
             new[] { "About", "CloudStorage", "Editor", "ExportConfig", "Export", "General", "Image", "ImageUpload", "Shortcut", "UploadConfig", "View" }
                 .FirstOrDefault(name => GetSettingsPageType(name) == type);

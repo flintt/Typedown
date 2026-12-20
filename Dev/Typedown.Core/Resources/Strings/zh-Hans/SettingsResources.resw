@@ -1195,4 +1195,7 @@
   <data name="About.ShowWhatsNew" xml:space="preserve">
     <value>更新后首次打开时介绍新功能</value>
   </data>
+  <data name="About.CopyVersion" xml:space="preserve">
+    <value>复制版本号</value>
+  </data>
 </root>

@@ -89,6 +89,31 @@ namespace Typedown.Core.Utilities
             public ShortcutKey Default { get; init; }
         }
 
+        private static readonly List<SettingsCategory> settingsCategories = new();
+
+        /// <summary>The editions' categories in the settings, in the order they were added (listed before About).</summary>
+        public static IReadOnlyList<SettingsCategory> SettingsCategories { get { lock (settingsCategories) return settingsCategories.ToList(); } }
+
+        /// <summary>
+        /// A category of an edition's own in the settings' pane, before About, reached as "Settings/" + its name like the
+        /// app's own; one of that name already there is replaced.
+        /// </summary>
+        public static void AddSettingsCategory(SettingsCategory category)
+        {
+            lock (settingsCategories)
+            {
+                settingsCategories.RemoveAll(c => c.Name == category.Name);
+                settingsCategories.Add(category);
+            }
+        }
+
+        /// <summary>The edition's category of that name, or null.</summary>
+        public static SettingsCategory FindSettingsCategory(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return null;
+            lock (settingsCategories) return settingsCategories.FirstOrDefault(c => c.Name == name);
+        }
+
         private static readonly List<EditionShortcut> shortcuts = new();
 
         /// <summary>The editions' shortcuts (Settings > Shortcuts lists them after the app's own).</summary>
@@ -813,6 +838,19 @@ namespace Typedown.Core.Utilities
 
         /// <summary>A card's buttons in the notices list (open the release page, say).</summary>
         public IReadOnlyList<Services.NoticeAction> HistoryActions { get; init; }
+    }
+
+    /// <summary>An edition's category in the settings (<see cref="EditionHooks.AddSettingsCategory"/>).</summary>
+    public sealed class SettingsCategory
+    {
+        /// <summary>Its route ("Settings/" + Name), the pane item's tag and automation id ("SettingsNav" + Name).</summary>
+        public string Name { get; init; }
+        /// <summary>Its name in the pane and the page's title, in the interface's language (read each time the settings are built).</summary>
+        public Func<string> Title { get; init; }
+        /// <summary>The pane item's icon, a Segoe Fluent Icons glyph.</summary>
+        public string Glyph { get; init; }
+        /// <summary>What the page shows, made each time it is opened.</summary>
+        public Func<Microsoft.UI.Xaml.UIElement> Build { get; init; }
     }
 
     /// <summary>An edition's panel beside the document (<see cref="EditionHooks.ShowSidePanel"/>).</summary>

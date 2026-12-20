@@ -67,7 +67,7 @@
                     <FontIcon Glyph="&#xe753;"/>
                 </muxc:NavigationViewItem.Icon>
             </muxc:NavigationViewItem>
-            <muxc:NavigationViewItem Content="{u:LocaleString Key=About.Title}" Tag="About">
+            <muxc:NavigationViewItem Content="{u:LocaleString Key=About.Title}" Tag="About" AutomationProperties.AutomationId="SettingsNavAbout">
                 <muxc:NavigationViewItem.Icon>
                     <FontIcon Glyph="&#xe946;"/>
                 </muxc:NavigationViewItem.Icon>

@@ -167,10 +167,51 @@ namespace Typedown.Core.Controls
         }
 
         /// <summary>
-        /// A section of its own that an edition adds below the rest (set from Edition.Initialize); called each time the
-        /// page is shown. Typedown leaves it null and the page is as it always was.
+        /// Links an edition adds to the line of links (its terms, its policy, its site; set from Edition.Initialize), made
+        /// each time the page is shown. Typedown leaves it null. What an edition sells is a settings category of its own
+        /// (EditionHooks.AddSettingsCategory), not a section of this page.
         /// </summary>
-        public static System.Func<UIElement> EditionSection { get; set; }
+        public static System.Func<System.Collections.Generic.IEnumerable<UIElement>> EditionLinks { get; set; }
+
+        // The links in their line, a dot between each two; the edition's after the app's own.
+        private void FillLinks()
+        {
+            LinkRow.Children.Clear();
+            var links = new System.Collections.Generic.List<UIElement> { BasedOnLink, OpenSourceButton };
+            try
+            {
+                var more = EditionLinks?.Invoke();
+                if (more != null) links.AddRange(System.Linq.Enumerable.Where(more, x => x != null));
+            }
+            catch (System.Exception ex)
+            {
+                Utilities.Log.WriteLocal("AboutEditionLinks", ex.ToString());
+            }
+            for (var i = 0; i < links.Count; i++)
+            {
+                if (i > 0) LinkRow.Children.Add(new TextBlock { Text = "·", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 0, 2), Opacity = 0.6 });
+                if (links[i] is HyperlinkButton link) link.Padding = new Thickness(link == BasedOnLink ? 12 : 6, 5, 6, 6);
+                LinkRow.Children.Add(links[i]);
+            }
+        }
+
+        private async void CopyVersionButton_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var package = new Windows.ApplicationModel.DataTransfer.DataPackage();
+                package.SetText($"{Config.AppName} {GetAppVersion()}");
+                Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(package);
+                // Copied: a tick for a moment where the copy sign was.
+                CopyVersionIcon.Glyph = "\uE73E";
+                await System.Threading.Tasks.Task.Delay(1500);
+                CopyVersionIcon.Glyph = "\uE8C8";
+            }
+            catch (System.Exception ex)
+            {
+                Utilities.Log.WriteLocal("AboutCopyVersion", ex.ToString());
+            }
+        }
 
         private void WhatsNewButton_Click(object sender, RoutedEventArgs e)
         {
@@ -193,19 +234,11 @@ namespace Typedown.Core.Controls
             ShowUpdatePanel();
             var settings = this.GetService<ViewModels.SettingsViewModel>();
             if (settings != null) ShowWhatsNewCheck.IsChecked = settings.ShowWhatsNew;
-            try
-            {
-                EditionSectionPresenter.Content = EditionSection?.Invoke();
-            }
-            catch (System.Exception ex)
-            {
-                Utilities.Log.WriteLocal("AboutEditionSection", ex.ToString());
-            }
+            FillLinks();
         }
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
-            EditionSectionPresenter.Content = null;
             Bindings?.StopTracking();
         }
     }

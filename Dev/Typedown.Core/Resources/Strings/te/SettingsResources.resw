@@ -1158,4 +1158,7 @@
   <data name="About.ShowWhatsNew" xml:space="preserve">
     <value>అప్‌డేట్ తర్వాత కొత్తవి చూపించమని సూచించు</value>
   </data>
+  <data name="About.CopyVersion" xml:space="preserve">
+    <value>సంస్కరణను కాపీ చేయండి</value>
+  </data>
 </root>

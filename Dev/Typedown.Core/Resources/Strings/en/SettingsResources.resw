@@ -1230,4 +1230,8 @@
     <value>After an update, offer to show what's new</value>
     <comment>关于/更新后首次打开时介绍新功能</comment>
   </data>
+  <data name="About.CopyVersion" xml:space="preserve">
+    <value>Copy version</value>
+    <comment>关于：复制应用名和版本号</comment>
+  </data>
 </root>

@@ -13,55 +13,66 @@
     d:DesignHeight="300"
     d:DesignWidth="400">
 
-    <StackPanel Spacing="8">
+    <!-- One screen: who it is (name, version, a word), what to do (what's new, feedback, the logs), the updates where
+         the edition has a feed, and the links (what it is built on, the licences, the edition's terms and policy). What an
+         edition sells has a category of its own (EditionHooks.AddSettingsCategory), not a section here. -->
+    <StackPanel Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
 
-        <TextBlock FontWeight="Bold" Text="{u:LocaleString Key=About.AboutApp}"/>
-
-        <StackPanel Margin="2,0,0,0">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Margin="0,0,4,0" Text="{x:Bind app:Config.AppName}"/>
-                <TextBlock Text="{x:Bind local:AboutApp.GetAppVersion()}"/>
+        <Grid ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Image Width="48" Height="48" VerticalAlignment="Top" Margin="0,2,0,0">
+                <Image.Source>
+                    <BitmapImage UriSource="ms-appx:///Typedown.Core/Images/logo.ico" DecodePixelWidth="96"/>
+                </Image.Source>
+            </Image>
+            <StackPanel Grid.Column="1" Spacing="2">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBlock x:Name="AppNameText" AutomationProperties.AutomationId="AboutAppName" Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind app:Config.AppName}"/>
+                    <TextBlock x:Name="VersionText" AutomationProperties.AutomationId="AboutVersion" VerticalAlignment="Bottom" Margin="0,0,0,3" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind local:AboutApp.GetAppVersion()}"/>
+                    <!-- The name and version as one line, for a report. -->
+                    <Button x:Name="CopyVersionButton" AutomationProperties.AutomationId="CopyVersionButton" VerticalAlignment="Bottom" Margin="0,0,0,1" Padding="6,2,8,3" FontSize="12" Click="CopyVersionButton_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon x:Name="CopyVersionIcon" FontSize="12" Glyph="&#xE8C8;"/>
+                            <TextBlock Text="{u:LocaleString Key=About.CopyVersion}"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{u:LocaleString Key=About.Introduction}"/>
             </StackPanel>
-            <TextBlock Text="{u:LocaleString Key=About.Introduction}"/>
-        </StackPanel>
+        </Grid>
 
-        <!-- Check for updates (Services.UpdateCheck): only where the edition has a release feed and the Store does not
-             update the app. -->
-        <StackPanel x:Name="UpdatePanel" Margin="0,4,0,0" Spacing="6" Visibility="Collapsed">
-            <StackPanel Orientation="Horizontal" Spacing="12">
-                <Button x:Name="CheckForUpdatesButton" AutomationProperties.AutomationId="CheckForUpdatesButton" MinWidth="100" Content="{u:LocaleString Key=About.CheckForUpdates}" Click="CheckForUpdatesButton_Click"/>
-                <ProgressRing x:Name="UpdateProgress" Width="16" Height="16" IsActive="False" Visibility="Collapsed"/>
-                <TextBlock x:Name="UpdateStatus" AutomationProperties.AutomationId="UpdateStatus" VerticalAlignment="Center" TextWrapping="Wrap"/>
-                <HyperlinkButton x:Name="UpdatePageLink" AutomationProperties.AutomationId="UpdatePageLink" Content="{u:LocaleString Key=About.OpenReleasePage}" Visibility="Collapsed" Click="UpdatePageLink_Click"/>
+        <StackPanel Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <!-- What's new (Services.WhatsNew): the release's document. -->
+                <Button x:Name="WhatsNewButton" AutomationProperties.AutomationId="WhatsNewButton" MinWidth="100" Content="{u:LocaleString Key=WhatsNew}" Click="WhatsNewButton_Click"/>
+                <Button MinWidth="100" Name="FeedBackButton" AutomationProperties.AutomationId="FeedBackButton" Content="{u:LocaleString Key=About.SendFeedback}" Click="FeedBackButton_Click"/>
+                <!-- The local logs (debug.log and the error reports), to attach to a report. -->
+                <Button MinWidth="100" Name="OpenLogFolderButton" AutomationProperties.AutomationId="OpenLogFolderButton" Content="{u:LocaleString Key=About.OpenLogFolder}" Click="OpenLogFolderButton_Click"/>
             </StackPanel>
-            <CheckBox x:Name="AutoUpdateCheck" AutomationProperties.AutomationId="AutoUpdateCheck" Content="{u:LocaleString Key=About.AutoCheckUpdates}" Checked="AutoUpdateCheck_Changed" Unchecked="AutoUpdateCheck_Changed"/>
-        </StackPanel>
-
-        <!-- What's new (Services.WhatsNew): the release's document, and whether the first start after an update offers it. -->
-        <StackPanel Margin="0,4,0,0" Spacing="6">
-            <Button x:Name="WhatsNewButton" AutomationProperties.AutomationId="WhatsNewButton" MinWidth="100" Content="{u:LocaleString Key=WhatsNew}" Click="WhatsNewButton_Click"/>
+            <!-- Whether the first start after an update offers what's new. -->
             <CheckBox x:Name="ShowWhatsNewCheck" AutomationProperties.AutomationId="ShowWhatsNewCheck" Content="{u:LocaleString Key=About.ShowWhatsNew}" Checked="ShowWhatsNewCheck_Changed" Unchecked="ShowWhatsNewCheck_Changed"/>
         </StackPanel>
 
-        <StackPanel Margin="-12,8,0,0">
-            <!-- A fork: the original app's store page and credits site are not ours. The link is the edition's own
-                 (Typedown.Automation.Brand): where this build is developed, or what it is built on. -->
-            <HyperlinkButton Content="{x:Bind local:AboutApp.LinkText}" NavigateUri="{x:Bind local:AboutApp.LinkUrl}" />
-        </StackPanel>
+        <!-- Check for updates (Services.UpdateCheck), on one line: only where the edition has a release feed and the Store
+             does not update the app. -->
+        <local:WrapPanel x:Name="UpdatePanel" HorizontalSpacing="12" VerticalSpacing="6" Visibility="Collapsed">
+            <Button x:Name="CheckForUpdatesButton" AutomationProperties.AutomationId="CheckForUpdatesButton" MinWidth="100" Content="{u:LocaleString Key=About.CheckForUpdates}" Click="CheckForUpdatesButton_Click"/>
+            <CheckBox x:Name="AutoUpdateCheck" AutomationProperties.AutomationId="AutoUpdateCheck" Content="{u:LocaleString Key=About.AutoCheckUpdates}" Checked="AutoUpdateCheck_Changed" Unchecked="AutoUpdateCheck_Changed"/>
+            <ProgressRing x:Name="UpdateProgress" Width="16" Height="16" Margin="0,8,0,0" IsActive="False" Visibility="Collapsed"/>
+            <TextBlock x:Name="UpdateStatus" AutomationProperties.AutomationId="UpdateStatus" Margin="0,6,0,0" TextWrapping="Wrap" MaxWidth="480"/>
+            <HyperlinkButton x:Name="UpdatePageLink" AutomationProperties.AutomationId="UpdatePageLink" Content="{u:LocaleString Key=About.OpenReleasePage}" Visibility="Collapsed" Click="UpdatePageLink_Click"/>
+        </local:WrapPanel>
 
-        <StackPanel Margin="0,8,0,0" Spacing="8" Orientation="Horizontal">
-            <Button MinWidth="100" Name="FeedBackButton" Content="{u:LocaleString Key=About.SendFeedback}" Click="FeedBackButton_Click"/>
-            <!-- The local logs (debug.log and the error reports), to attach to a report. -->
-            <Button MinWidth="100" Name="OpenLogFolderButton" Content="{u:LocaleString Key=About.OpenLogFolder}" Click="OpenLogFolderButton_Click"/>
-        </StackPanel>
-
-        <!-- The open-source software it includes and their licences (ThirdPartyNotices.txt, next to the program). -->
-        <StackPanel Margin="-12,0,0,0">
-            <HyperlinkButton Name="OpenSourceButton" Content="{u:LocaleString Key=OpenSourceSoftware}" Click="OpenSourceButton_Click"/>
-        </StackPanel>
-
-        <!-- What an edition adds to the page (AboutApp.EditionSection); empty unless an edition sets it. -->
-        <ContentPresenter x:Name="EditionSectionPresenter" Margin="0,16,0,0"/>
+        <!-- The links, one line (wrapping when narrow): the edition's own link (Typedown.Automation.Brand: where this build
+             is developed, or what it is built on), the open-source software it includes and their licences
+             (ThirdPartyNotices.txt, next to the program), then the edition's (AboutApp.EditionLinks). -->
+        <local:WrapPanel x:Name="LinkRow" Margin="-12,0,0,0" VerticalSpacing="0">
+            <HyperlinkButton x:Name="BasedOnLink" AutomationProperties.AutomationId="AboutBasedOn" Content="{x:Bind local:AboutApp.LinkText}" NavigateUri="{x:Bind local:AboutApp.LinkUrl}"/>
+            <HyperlinkButton Name="OpenSourceButton" AutomationProperties.AutomationId="OpenSourceButton" Content="{u:LocaleString Key=OpenSourceSoftware}" Click="OpenSourceButton_Click"/>
+        </local:WrapPanel>
 
     </StackPanel>
 </UserControl>

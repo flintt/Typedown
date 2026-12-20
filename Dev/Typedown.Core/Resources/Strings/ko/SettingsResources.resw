@@ -1158,4 +1158,7 @@
   <data name="About.ShowWhatsNew" xml:space="preserve">
     <value>업데이트 후 처음 열 때 새로운 기능 소개 표시</value>
   </data>
+  <data name="About.CopyVersion" xml:space="preserve">
+    <value>버전 복사</value>
+  </data>
 </root>

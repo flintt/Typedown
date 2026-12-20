@@ -1158,4 +1158,7 @@
   <data name="About.ShowWhatsNew" xml:space="preserve">
     <value>განახლების შემდეგ შესთავაზე სიახლეების ჩვენება</value>
   </data>
+  <data name="About.CopyVersion" xml:space="preserve">
+    <value>ვერსიის კოპირება</value>
+  </data>
 </root>
