@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 
@@ -91,6 +92,86 @@ internal static partial class Program
         }
         finally
         {
+            try { await c.Call("test.settings.set", new { windowId, name = "HideDone", value = false }); } catch { }
+            try { await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false }); } catch { }
+            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+        }
+    }
+
+    /// <summary>
+    /// HD02 (the user's 77, 2026-12-20): the line of a folded run ("2 hidden · Show") follows the interface language. Hide
+    /// Done Items on, a run folded in reading mode and in the visual editor; the language changed in Settings > General by
+    /// its list, picked with the mouse; back to the document, the line is in the new language in both - it stayed in the
+    /// language the window started in.
+    /// </summary>
+    private static async Task HD02(List<string> notes)
+    {
+        const string original = "# HD02\n\n- one\n- ~~two~~\n- ~~three~~\n- four\n";
+        using var c = await Session("e2e HD02");
+        var id = await Open(c, Fixture("hd02.md", original));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        var language = (string)(await c.Call("test.settings.get", new { windowId, name = "Language" }))["value"]!;
+        async Task<string?> Line() => (string?)(await c.Call("test.editor.eval", new { windowId, script =
+            "(() => { const li = [...document.querySelectorAll('#ag-editor-id li')].find(l => l.dataset.hiddenRun); return li ? li.dataset.hiddenRun : null })()" }))["result"];
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "visual", bounds = new { x = 40, y = 40, width = 1300, height = 850 } });
+            await Task.Delay(800);
+            await c.Call("test.settings.set", new { windowId, name = "HideDone", value = true });
+            await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = true });
+            string? before = null;
+            await Eventually(async () => (before = await Line()) != null, 5000, 200);
+            notes.Add($"language {language}; the line before: \"{before}\"");
+            Check(before != null && before.Contains('2'), "reading mode: the two struck items fold into one line");
+            // To the other of English and Chinese, whichever the line is not in now.
+            var chinese = before!.Contains("已隐藏");
+            var (target, targetName, expected) = chinese ? ("en", "English", "2 hidden · Show") : ("zh-Hans", "中文 (简体)", "已隐藏 2 项 · 显示");
+
+            // Settings > General, the language's list opened with a click and the language clicked in it.
+            await c.Call("test.window.navigate", new { windowId, route = "Settings/General" });
+            var box = await WaitFor(window, "LanguageComboBox", 8000);
+            await Click(window, box);
+            await Task.Delay(600);
+            System.Windows.Automation.AutomationElement? item = null;
+            var offered = new List<string>();
+            for (var i = 0; i < 15 && item == null; i++)
+            {
+                var items = System.Windows.Automation.AutomationElement.RootElement.FindAll(System.Windows.Automation.TreeScope.Children,
+                        new System.Windows.Automation.PropertyCondition(System.Windows.Automation.AutomationElement.ProcessIdProperty, hostPid))
+                    .Cast<System.Windows.Automation.AutomationElement>()
+                    .SelectMany(w => Deep.All(w, new System.Windows.Automation.PropertyCondition(System.Windows.Automation.AutomationElement.ControlTypeProperty, System.Windows.Automation.ControlType.ListItem)))
+                    .ToList();
+                offered = items.Select(Deep.Name).ToList();
+                item = items.FirstOrDefault(e => Deep.Name(e) is var n && (n == target || n == targetName));
+                if (item == null) await Task.Delay(200);
+            }
+            notes.Add("the list offers: " + string.Join(", ", offered.Take(6)));
+            Check(item != null, $"the language list offers {targetName}");
+            await ClickInPopup(window, item!);
+            await Eventually(async () => (string?)(await c.Call("test.settings.get", new { windowId, name = "Language" }))["value"] == target, 5000, 200);
+            Check((string?)(await c.Call("test.settings.get", new { windowId, name = "Language" }))["value"] == target, $"the click sets the language to {target}");
+            await Task.Delay(1500);
+
+            // Back to the document.
+            await c.Call("test.window.navigate", new { windowId, route = "Main" });
+            string? after = null;
+            await Eventually(async () => (after = await Line()) == expected, 6000, 200);
+            notes.Add($"reading mode, the line after: \"{after}\"");
+            notes.Add("shot, reading mode after the change: " + Screenshot("HD02-1-reading"));
+            Check(after == expected, $"reading mode: the folded run's line is in the new language (\"{expected}\"), not \"{after}\"");
+
+            await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false });
+            await c.Call("document.focus", new { documentId = id });
+            await Eventually(async () => (after = await Line()) == expected, 6000, 200);
+            notes.Add($"visual editor, the line: \"{after}\"");
+            Check(after == expected, $"the visual editor: the line is in the new language too, not \"{after}\"");
+            Check((string)(await Get(c, id))["text"]! == original, "the text is unchanged");
+        }
+        finally
+        {
+            try { await c.Call("test.settings.set", new { windowId, name = "Language", value = language }); await Task.Delay(1500); } catch { }
+            try { await c.Call("test.window.navigate", new { windowId, route = "Main" }); } catch { }
             try { await c.Call("test.settings.set", new { windowId, name = "HideDone", value = false }); } catch { }
             try { await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false }); } catch { }
             try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
