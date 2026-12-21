@@ -25,6 +25,7 @@ internal static partial class Program
                 var window = await WindowOf(windowId, c);
                 await c.Call("document.focus", new { documentId = id });
                 await Task.Delay(1200);
+                var seen = new HashSet<string>();
                 // The picker: the window in front, a common dialog (#32770) of the app's - owned by the main window, UI
                 // Automation shows it under that window, not among the desktop's (job 1332 looked there and missed it).
                 AutomationElement? Picker()
@@ -38,7 +39,7 @@ internal static partial class Program
                     // Any process: the picker of a packaged app may be shown by another (job 1333 found none in the app's).
                     return kind.ToString() == "#32770" ? AutomationElement.FromHandle(front) : null;
                 }
-                var seen = new HashSet<string>();
+                seen.Clear();
                 Chord("Ctrl+S");
                 AutomationElement? picker = null;
                 await Eventually(() => Task.FromResult((picker = Picker()) != null), 8000);
