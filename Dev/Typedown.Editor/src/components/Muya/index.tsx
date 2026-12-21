@@ -84,6 +84,7 @@ import { FIND_EDIT_REFRESH_MS, findResultsOpen, noteFindChange, setFindProvider 
 import { previewOf } from 'services/findPreview'
 import { applyHideDone, isDoneBlock, setHideDone, setHideDoneLoad } from 'services/hideDone'
 import { visualCaretTop } from 'services/caretTop'
+import { firstLine } from 'services/firstLine'
 import { markStartup } from 'services/startupMarks'
 import { actOnRevision, registerReviewView, reviewActive, reviewAtTarget, reviewHoldsText, reviewLabels, reviewReadingChanged } from 'services/reviewSession'
 import { ghostsOf, leafMarks, leafPointOf, LeafMap, mapLeaves, markdownOffsetOf } from 'services/reviewMap'
@@ -154,7 +155,11 @@ function linesOnScreen(): { id: string, top: number }[] {
     const root = document.getElementById('ag-editor-id')
     if (!root) return []
     const lines: { id: string, top: number }[] = []
-    for (const line of root.querySelectorAll('.ag-paragraph-content[id]')) {
+    // From the first line reaching into the window (found by halving: firstLine says why), not from the document's top.
+    const all = root.querySelectorAll('.ag-paragraph-content[id]')
+    const first = firstLine(all, box => box.bottom > 0)
+    for (let i = Math.max(0, first); first >= 0 && i < all.length; i++) {
+        const line = all[i]
         const box = line.getBoundingClientRect()
         if (box.top > window.innerHeight) break
         if (box.height > 0 && box.bottom > 0) lines.push({ id: line.id, top: box.top })
@@ -2288,7 +2293,10 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             markLongDocument(props.markdown)
             lastEditRef.current = null
             ;(window as any).__typedownLastApply = 'in place'
-            importedRef.current = { source: props.markdown, normalized: editor.getMarkdown() }
+            // The document as written out, which setMarkdownInPlace has just done (not done a second time).
+            const inPlace = (editor as any).inPlaceMarkdown
+            ;(editor as any).inPlaceMarkdown = null
+            importedRef.current = { source: props.markdown, normalized: typeof inPlace === 'string' ? inPlace : editor.getMarkdown() }
             if (props.revealCaretRef) props.revealCaretRef.current = false
             // The caret where the history put it is where the editor has it now: the keys' release (Ctrl, Z) reports the
             // selection again, and a caret taken for one just moved within 100 px of the window's edge took the page

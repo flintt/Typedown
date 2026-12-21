@@ -10,27 +10,11 @@ import ClickEvent from './eventHandler/clickEvent'
 import { CLASS_OR_ID, MUYA_DEFAULT_OPTION } from './config'
 import { wordCount } from './utils'
 import ExportMarkdown from './utils/exportMarkdown'
+import { blockSignature, unchangedEnds } from './utils/blockCompare'
 import ExportHtml from '../../../services/exportHtml'
 import ToolTip from './ui/tooltip'
 import selection from './selection'
 import '../../../assets/styles/index.css'
-
-// A top-level block's content without its identity (keys and links to its neighbours, and the parent a blank-line
-// count was read in), for comparing two parses.
-const blockSignature = block => JSON.stringify(block, (name, value) =>
-  name === 'key' || name === 'parent' || name === 'preSibling' || name === 'nextSibling' || name === 'blankLinesParent' ? undefined : value)
-
-// How many top-level blocks at the start (head) and at the end (tail) two block lists share.
-function unchangedEnds(oldBlocks, newBlocks) {
-  const oldSignatures = oldBlocks.map(blockSignature)
-  const newSignatures = newBlocks.map(blockSignature)
-  let head = 0
-  while (head < oldBlocks.length && head < newBlocks.length && oldSignatures[head] === newSignatures[head]) head++
-  let tail = 0
-  while (tail < oldBlocks.length - head && tail < newBlocks.length - head &&
-    oldSignatures[oldBlocks.length - 1 - tail] === newSignatures[newBlocks.length - 1 - tail]) tail++
-  return { head, tail }
-}
 
 class Muya {
   static plugins = []
@@ -673,11 +657,15 @@ class Muya {
       return new ExportMarkdown(blocks, listIndentation, isGitlabCompatibilityEnabled, { alignTableColumns: this.options.tableAlignColumns !== false, tableColumnWidths: !!this.options.tableColumnWidths }).generate()
     }
     link(assembled)
-    if (assembled.length !== newBlocks.length || exportOf(assembled) !== exportOf(newBlocks)) {
+    const exported = exportOf(newBlocks)
+    if (assembled.length !== newBlocks.length || exportOf(assembled) !== exported) {
       link(oldBlocks)
       stateRender.collectLabels(oldBlocks)
       return false
     }
+    // What getMarkdown gives now, for the caller (taken once, right after this): the whole document written out again
+    // was 30-40 ms of an undo in 300,000 characters (undo-render-check.js).
+    this.inPlaceMarkdown = exported
 
     contentState.blocks = assembled
     contentState.blockCache = null

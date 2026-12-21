@@ -1,4 +1,5 @@
 import transport from 'services/transport'
+import { firstLine } from 'services/firstLine'
 
 // Hide Done Items, in reading mode and the visual editor (the user's 18, 2026-11-20; docs/todo.md 2026-11-20 用户清单): on, a
 // list item or paragraph struck through whole and a ticked task are folded away - each run of them one line, "N hidden ·
@@ -241,12 +242,10 @@ function lineToKeep(editor: HTMLElement): Element | null {
         const r = caretLine.getBoundingClientRect()
         if (r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) return caretLine
     }
-    for (const line of editor.querySelectorAll('.ag-paragraph-content')) {
-        const r = line.getBoundingClientRect()
-        if (r.height > 0 && r.top >= 0) return line
-        if (r.top > window.innerHeight) break
-    }
-    return null
+    // Found by halving, not by asking every line from the document's top for its box (firstLine says why).
+    const lines = editor.querySelectorAll('.ag-paragraph-content')
+    const first = firstLine(lines, box => box.top >= 0)
+    return first >= 0 ? lines[first] : null
 }
 
 // Only the blocks whose marks change are touched: taking every mark off and putting them back styled and laid out the
