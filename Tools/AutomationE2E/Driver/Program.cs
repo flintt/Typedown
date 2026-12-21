@@ -4570,6 +4570,22 @@ internal static partial class Program
         var titledBackup = Directory.GetFiles(backup, "*_r04-t.md").FirstOrDefault();
         Check(titledBackup != null && Disk(titledBackup) == "# T\n\nedited, not saved\n", "the background titled document has its backup");
 
+        // The active document's backup is not written again while its text stays the same (the review's P2: it was
+        // rewritten every five seconds), and is when the text changes.
+        using (var c = await Session("e2e R04 backup again"))
+        {
+            var written = File.GetLastWriteTimeUtc(Untitled(u2));
+            await Task.Delay(1500);
+            await c.Call("test.backup.run");
+            Check(File.GetLastWriteTimeUtc(Untitled(u2)) == written, $"an unchanged active document's backup is not written again ({written:O} -> {File.GetLastWriteTimeUtc(Untitled(u2)):O})");
+            await c.Call("document.replace", new { documentId = u2, baseRevision = await Revision(c, u2), text = "# U2\n\nsecond untitled, more\n" });
+            await c.Call("test.backup.run");
+            Check(Disk(Untitled(u2)) == "# U2\n\nsecond untitled, more\n", $"an edit to the active document goes into its backup ({JsonConvert.SerializeObject(Disk(Untitled(u2)))})");
+            await c.Call("document.replace", new { documentId = u2, baseRevision = await Revision(c, u2), text = "# U2\n\nsecond untitled\n" });
+            await c.Call("test.backup.run");
+            Check(Disk(Untitled(u2)) == "# U2\n\nsecond untitled\n", "and the edit back too");
+        }
+
         notes.Add("backups checked");
         // Killed, not closed: nothing gets to save or clean up.
         using (var dying = Process.GetProcessById(hostPid))

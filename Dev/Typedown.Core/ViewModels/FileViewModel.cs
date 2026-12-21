@@ -124,6 +124,11 @@ namespace Typedown.Core.ViewModels
         private readonly SemaphoreSlim saveLock = new(1, 1);
         private bool saveTimerRunning;
 
+        // The active document's backup this window last wrote: its file and the text's hash. The next tick with the same
+        // text skips the write (P2: a 300,000-character unsaved document was rewritten every five seconds, about 220 MB an
+        // hour), as background tabs already did by their BackupHash.
+        private (string File, ulong Hash) lastActiveBackup;
+
         private readonly DispatcherTimer fileReloadTimer = new();
 
         private FileSystemWatcher fileWatcher;
@@ -304,7 +309,15 @@ namespace Typedown.Core.ViewModels
             {
                 var backedHash = EditorViewModel.CurrentHash;
                 var op = DocumentOperation.Of(TabsViewModel, active);
+                // Unchanged since the last write, and that file still there (a save or a discard deletes it): nothing to do.
+                var file = AutoBackup.GetBackupFilePath(FilePath, active?.DocumentId);
+                if (lastActiveBackup.File == file && lastActiveBackup.Hash == backedHash && File.Exists(file))
+                {
+                    if (active != null) active.BackupHash = backedHash;
+                    return true;
+                }
                 var ok = await AutoBackup.Backup(FilePath, EditorViewModel.Markdown, active?.DocumentId);
+                lastActiveBackup = ok ? (file, backedHash) : default;
                 // Keep the active tab's BackupHash in step with what is on disk, so the invariant still holds when
                 // this tab later becomes a background one (see BackupDirtyBackgroundTabsAsync) - in the document backed
                 // up, not one the tab was given meanwhile.
@@ -312,6 +325,7 @@ namespace Typedown.Core.ViewModels
                 return ok;
             }
             AutoBackup.DeleteBackup(FilePath, active?.DocumentId);
+            lastActiveBackup = default;
             if (active != null) active.BackupHash = 0;
             return true;
         }
