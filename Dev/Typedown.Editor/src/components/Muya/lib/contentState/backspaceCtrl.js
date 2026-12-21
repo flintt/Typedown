@@ -619,14 +619,17 @@ const backspaceCtrl = ContentState => {
       // A thematic break before: Backspace takes it away and the caret stays. The paragraph was joined to the break's
       // text, so the break became the text `---` at the paragraph's start.
       event.preventDefault()
+      const scope = this.editScope(block, preBlock)
       this.removeThematicBreak(this.getParent(preBlock))
       this.cursor = {
         start: { key: start.key, offset: 0 },
         end: { key: start.key, offset: 0 }
       }
-      this.render()
+      this.scopedRender(scope)
     } else if (left === 0 && preBlock) {
       event.preventDefault()
+      // Only the blocks around the two joined are drawn again, not the whole document (scopedRender).
+      const scope = this.editScope(block, preBlock)
       const { text } = block
       const key = preBlock.key
       const offset = preBlock.text.length
@@ -643,14 +646,13 @@ const backspaceCtrl = ContentState => {
         start: { key, offset },
         end: { key, offset }
       }
-      let needRenderAll = false
-
+      // The joined line may now be a heading, a list item (taken into a list next to it), a quote: checkInlineUpdate. It
+      // drew the whole document for that; the blocks next to the joined one are drawn as well (scopedRender).
       if (this.isCollapse() && preBlock.type === 'span' && preBlock.functionType === 'paragraphContent') {
         this.checkInlineUpdate(preBlock)
-        needRenderAll = true
       }
 
-      needRenderAll ? this.render() : this.partialRender()
+      this.scopedRender(scope)
     }
   }
 }

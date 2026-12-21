@@ -435,6 +435,73 @@ class ContentState {
   }
 
   /**
+   * Taken before an edit that joins two blocks or takes one away (Delete at the end of a block, Backspace at the start
+   * of one): the top-level blocks as they are, those of `blocks` (the blocks the edit works on) and of the caret as
+   * last drawn, and the link labels. scopedRender draws again only what is around them.
+   */
+  editScope(...blocks) {
+    const tops = new Set()
+    const add = block => {
+      const top = block && this.findOutMostBlock(block)
+      if (top) tops.add(top)
+    }
+    blocks.forEach(add)
+    const { start, end } = this.cursor || {}
+    for (const point of [start, end]) add(point && this.getBlock(point.key))
+    return { blocks: this.blocks.slice(), tops, labels: JSON.stringify([...this.stateRender.labels]) }
+  }
+
+  /**
+   * After an edit taken with editScope: the top-level blocks from the one before the first it touched to the one after
+   * the last are drawn again (their elements replaced, as typing does), not the whole document. Delete at the end of a
+   * paragraph and Backspace at the start of one drew the whole document: 556 ms on 100,000 characters (docs/todo.md
+   * P4). The neighbours are drawn too: a paragraph that became a list item by the join can be taken into the list
+   * before it (checkInlineUpdate). The whole document is drawn as before when something outside that range changed
+   * (blocks taken away or added elsewhere), when a link reference definition changed (links anywhere are drawn with it),
+   * or while a long document is still being drawn a part at a time.
+   */
+  scopedRender(scope, isRenderCursor = true) {
+    const { blocks } = this
+    const old = scope.blocks
+    const render = this.stateRender
+    let lo = Infinity
+    let hi = -1
+    for (const top of scope.tops) {
+      const i = old.indexOf(top)
+      if (i < 0) continue
+      lo = Math.min(lo, i)
+      hi = Math.max(hi, i)
+    }
+    const startBlock = lo > 0 ? old[lo - 1] : null
+    const endBlock = hi >= 0 && hi + 1 < old.length ? old[hi + 1] : null
+    const startIndex = startBlock ? blocks.indexOf(startBlock) : 0
+    const endIndex = endBlock ? blocks.indexOf(endBlock) : blocks.length - 1
+    const oldStart = startBlock ? lo - 1 : 0
+    const oldEnd = endBlock ? hi + 1 : old.length - 1
+    const outsideSame = startIndex === oldStart && blocks.length - endIndex === old.length - oldEnd
+    if (hi < 0 || startIndex < 0 || endIndex < startIndex || !outsideSame || render.progressive || !render.container) {
+      return this.render(isRenderCursor)
+    }
+    render.collectLabels(blocks)
+    if (JSON.stringify([...render.labels]) !== scope.labels) return this.render(isRenderCursor)
+    this.revealCaret()
+    const { matches, index } = this.searchMatches
+    matches.forEach((m, i) => {
+      m.active = i === index
+    })
+    const activeBlocks = this.getActiveBlocks()
+    this.setNextRenderRange()
+    render.partialRender(blocks.slice(startIndex, endIndex + 1), activeBlocks, matches,
+      startBlock ? startBlock.key : null, endBlock ? endBlock.key : null)
+    if (isRenderCursor) {
+      this.setCursor()
+    } else {
+      this.muya.blur()
+    }
+    this.postRender()
+  }
+
+  /**
    * A block in MarkText present a paragraph(block syntax in GFM) or a line in paragraph.
    * a `span` block must in a `p block` or `pre block` and `p block`'s children must be `span` blocks.
    */

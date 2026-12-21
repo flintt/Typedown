@@ -74,13 +74,14 @@ const deleteCtrl = ContentState => {
       }
       // A thematic break after: Delete takes it away (its text `---` was joined to this block's end).
       if (nextBlock && nextBlock.functionType === 'thematicBreakLine') {
+        const scope = this.editScope(startBlock, nextBlock)
         this.removeThematicBreak(this.getParent(nextBlock))
         const offset = start.offset
         this.cursor = {
           start: { key, offset },
           end: { key, offset }
         }
-        return this.render()
+        return this.scopedRender(scope)
       }
       if (nextBlock && /h\d|span/.test(nextBlock.type)) {
         // if cursor at the end of code block-language input, do nothing!
@@ -88,6 +89,8 @@ const deleteCtrl = ContentState => {
           return
         }
 
+        // Only the blocks around the two joined are drawn again, not the whole document (scopedRender).
+        const scope = this.editScope(startBlock, nextBlock)
         startBlock.text += nextBlock.text
 
         const toBeRemoved = [nextBlock]
@@ -108,7 +111,7 @@ const deleteCtrl = ContentState => {
           start: { key, offset },
           end: { key, offset }
         }
-        this.render()
+        this.scopedRender(scope)
       }
     }
   }
