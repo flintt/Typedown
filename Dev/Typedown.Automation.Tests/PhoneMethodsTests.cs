@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -75,6 +75,23 @@ namespace Typedown.Automation.Tests
             Assert.True(host.Refreshes.Last());
             await h.CallAsync("phone.list", new JObject { ["refresh"] = false });
             Assert.False(host.Refreshes.Last());
+        }
+
+        [Fact]
+        public async Task The_note_is_given_with_a_choice_too_naming_the_phones_that_take_everything()
+        {
+            var (h, host, _) = Start();
+            await using var _ = h;
+            await h.InitializeAsync(Scopes.PhoneRead);
+            var plain = (await h.CallAsync("phone.list", new JObject()))["result"]!;
+            Assert.Null(plain["chooseNote"]);
+            // Own storage with an older phone among them: a choice still, and the note says which phone takes every document.
+            host.State.CanChoose = true;
+            host.State.ChooseNote = "Kitchen tablet cannot be left out yet";
+            var got = await h.CallAsync("phone.list", new JObject());
+            Valid("phone.list.result", got["result"]);
+            Assert.True((bool)got["result"]!["canChoose"]!);
+            Assert.Equal("Kitchen tablet cannot be left out yet", (string)got["result"]!["chooseNote"]!);
         }
 
         [Fact]

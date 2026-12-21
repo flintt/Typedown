@@ -361,9 +361,6 @@ internal static partial class Program
 
             // Beta's record says nothing of "to" (a phone before 0.9.19): it takes every document - ticked and greyed, named
             // under the list - and Alpha can still be chosen (before 2026-12-21 one such phone greyed them all).
-            var listed = await c.Call("phone.list", new { refresh = false });
-            notes.Add("phone.list with an older phone: canChoose " + listed["canChoose"] + ", chooseNote " + listed["chooseNote"]);
-            Check((bool?)listed["canChoose"] == true && ((string?)listed["chooseNote"] ?? "").Contains("PR49 Beta"), "phone.list: a choice, and the note names the older phone");
             await Set("phone.pick");
             var why = "";
             await Eventually(() => Task.FromResult((why = FindIn(window, "PhonePickWhy")?.Current.Name ?? "").Contains("PR49 Beta")), 20000, 300);
