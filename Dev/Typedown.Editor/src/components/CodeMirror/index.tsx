@@ -160,15 +160,28 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
         }
     }, [editor])
 
-    // The marks of the matches drawn again: the one chosen as the current match, the others as the rest.
-    const remark = useCallback(() => {
-        matchsRef.current.forEach((item, i) => {
-            item.marker.clear()
+    // The marks of the matches drawn again: the one chosen as the current match, the others as the rest. Given the match
+    // that was current, only it and the new one (P6: with 6,000 matches "next" redrew all of them, 770 ms); all of them
+    // otherwise. In one operation either way, so CodeMirror lays the lines out once.
+    const remark = useCallback((previous?: number) => {
+        const matchs = matchsRef.current
+        const redraw = (i: number) => {
+            const item = matchs[i]
+            if (!item) return
+            item.marker?.clear()
             item.marker = editor.markText(
                 editor.posFromIndex(item.index),
                 editor.posFromIndex(item.index + item.match.length),
                 { className: i == matchIndexRef.current ? 'ag-highlight' : 'ag-selection' }
             )
+        }
+        editor.operation(() => {
+            if (previous != null && previous >= 0 && previous < matchs.length) {
+                redraw(previous)
+                if (previous !== matchIndexRef.current) redraw(matchIndexRef.current)
+            } else {
+                matchs.forEach((_, i) => redraw(i))
+            }
         })
     }, [editor])
 
@@ -180,7 +193,7 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
 
     const search = useCallback(({ value, opt }) => {
         const lastMatch = matchsRef.current[matchIndexRef.current];
-        matchsRef.current.forEach(({ marker }) => marker.clear())
+        editor.operation(() => matchsRef.current.forEach(({ marker }) => marker?.clear()))
         if ((value == null || value.length == 0)) {
             if (lastMatch?.index >= 0) {
                 const head = editor.posFromIndex(lastMatch.index);
@@ -213,7 +226,7 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             matchIndexRef.current++
         );
         setMatchSelection(matchs[matchIndexRef.current])
-        matchsRef.current = matchs.map(({ index, match, subMatches }, i) => ({
+        matchsRef.current = editor.operation(() => matchs.map(({ index, match, subMatches }, i) => ({
             marker: editor.markText(
                 editor.posFromIndex(index),
                 editor.posFromIndex(index + match.length),
@@ -222,12 +235,13 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             index,
             match,
             subMatches
-        }))
+        })))
         noteFindChange()
     }, [editor, setMatchSelection, scrollToElementIfInvisible])
     searchAgainRef.current = search
 
     const find = useCallback(({ action }) => {
+        const previous = matchIndexRef.current
         if (action == 'next') {
             matchIndexRef.current++;
         } else {
@@ -240,7 +254,7 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             matchIndexRef.current = 0;
         }
         setMatchSelection(matchsRef.current[matchIndexRef.current])
-        remark()
+        remark(previous)
         noteFindChange()
     }, [setMatchSelection, remark])
 
@@ -684,9 +698,10 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
                 let k = token ? matchsRef.current.indexOf(token as any) : -1
                 if (k < 0) k = i
                 if (!(k >= 0 && k < matchsRef.current.length)) return
+                const previous = matchIndexRef.current
                 matchIndexRef.current = k
                 setMatchSelection(matchsRef.current[k])
-                remark()
+                remark(previous)
                 scrollToElementIfInvisible('.ag-highlight')
                 setTimeout(() => scrollToElementIfInvisible('.ag-highlight'), 0)
                 noteFindChange()
@@ -716,17 +731,17 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             let index = found.findIndex(({ index, match }) => index === was && match === chosen?.match)
             if (index < 0) index = found.findIndex(({ index }) => index >= caret)
             if (index < 0) index = 0
-            matchsRef.current.forEach(({ marker }) => marker.clear())
+            editor.operation(() => matchsRef.current.forEach(({ marker }) => marker?.clear()))
             matchIndexRef.current = index
             matchsRef.current = found.map(({ index, match, subMatches }) => ({ marker: null, index, match, subMatches }))
             remarkNew()
             noteFindChange()
         }
         // Marks for matches that have none yet (remark clears each first).
-        const remarkNew = () => matchsRef.current.forEach((item, i) => {
+        const remarkNew = () => editor.operation(() => matchsRef.current.forEach((item, i) => {
             item.marker = editor.markText(editor.posFromIndex(item.index), editor.posFromIndex(item.index + item.match.length),
                 { className: i == matchIndexRef.current ? 'ag-highlight' : 'ag-selection' })
-        })
+        }))
         const onChanges = () => {
             if (!findResultsOpen() || !lastSearchRef.current) return
             clearTimeout(timer)
