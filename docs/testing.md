@@ -325,6 +325,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | XM02 | File > Open Recent, an entry's menu, Remove from list with a real right-click and click, twice in a row: each time the entry right-clicked is gone and the others stay; Delete takes out the entry highlighted with the mouse or the keys |
 | XM03 | Open Recent's entry menu has the menus' background in the app's light, dark and black themes, the system's, and dark with a custom theme |
 | SA02 | Save As onto a file open in another tab is refused with a dialog: that file keeps its text, the document saved keeps its path, the file is open once |
+| SA03 | a document not saved yet is offered under its first level-one heading in the save picker (characters Windows refuses taken out); with none, "untitled"; the picker cancelled, nothing written |
 | TD01 | a tab dragged past the last with a real mouse and let go looks as the other tab not shown does, and as it did before the drag; the tab shown dragged to the start still looks as the tab shown, the others as they did; dragged again at once it moves; a new tab after goes beside the others with the + after it |
 | TD02 | a tab dragged out of the strip and let go over the document, the status bar or the title bar opens no dialog and keeps the tabs |
 | TD03 | tabs put in close together (eight files opened one after another, as a session is put back) have their looks set fewer times than tabs put in, not twice for each; no tab's states logged while they are as set |

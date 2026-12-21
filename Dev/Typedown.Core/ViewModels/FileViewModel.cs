@@ -1156,7 +1156,9 @@ namespace Typedown.Core.ViewModels
                         var filePicker = new FileSavePicker();
                         filePicker.SetOwnerWindow(AppViewModel.MainWindow);
                         filePicker.FileTypeChoices.Add("Markdown Files", FileTypeHelper.Markdown.ToList());
-                        filePicker.SuggestedFileName = FileName ?? "untitled";
+                        // A document not saved yet is offered under its first level-one heading (TitleFileName), the
+                        // host's copy of the text being at most a moment behind the screen; one saved before, its own name.
+                        filePicker.SuggestedFileName = FileName ?? TitleFileName.Suggest(EditorViewModel.Markdown) ?? "untitled";
                         var file = await FilePickersExtensions.ShowAsync(() => filePicker.PickSaveFileAsync());
                         return file?.Path;
                     },

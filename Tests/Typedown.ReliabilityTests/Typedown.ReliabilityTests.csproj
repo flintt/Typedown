@@ -57,6 +57,8 @@
     <Compile Include="../../Dev/Typedown.Core/Enums/MarkdownFileIcon.cs" Link="Production/MarkdownFileIcon.cs" />
     <!-- A start as administrator: handed to Explorer to start unelevated, or a notice (a reader's PC, 2026-12-21). -->
     <Compile Include="../../Dev/Typedown.Core/Utilities/ElevatedStart.cs" Link="Production/ElevatedStart.cs" />
+    <!-- A new document saved under its first level-one heading (the user's wish of 2026-12-21). -->
+    <Compile Include="../../Dev/Typedown.Core/Utilities/TitleFileName.cs" Link="Production/TitleFileName.cs" />
     <!-- LegacyEf: the EF Core model and migration earlier versions open the database with (the app reads and writes it
          through StorageDb now), to show a database goes from one to the other and back. -->
   </ItemGroup>
