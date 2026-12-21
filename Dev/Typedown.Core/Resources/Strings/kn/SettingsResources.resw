@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>ಆವೃತ್ತಿಯನ್ನು ನಕಲಿಸಿ</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown ಫೈಲ್ ಐಕಾನ್</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>ಫೈಲ್ ಎಕ್ಸ್‌ಪ್ಲೋರರ್‌ನಲ್ಲಿ .md ಫೈಲ್‌ಗಳ ಐಕಾನ್. ಈ ಆ್ಯಪ್ .md ಫೈಲ್‌ಗಳನ್ನು ಡೀಫಾಲ್ಟ್ ಆಗಿ ತೆರೆಯುವಾಗ ಮಾತ್ರ ಇದು ಕಾಣುತ್ತದೆ.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown ಡಾಕ್ಯುಮೆಂಟ್</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>ಆ್ಯಪ್ ಐಕಾನ್</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>ಕಸ್ಟಮ್…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>ಈ ಫೈಲ್ ಅನ್ನು ಐಕಾನ್ ಆಗಿ ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ. .ico ಫೈಲ್ ಅಥವಾ .png ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows ನಲ್ಲಿ Markdown ಫೈಲ್‌ಗಳು</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>ಈ ಪ್ರತಿಯನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿಲ್ಲ. Markdown ಫೈಲ್‌ಗಳ “ಇದರೊಂದಿಗೆ ತೆರೆಯಿರಿ”ಯಲ್ಲಿ ಇರಲು ಮತ್ತು ಮೇಲಿನ ಐಕಾನ್ ತೋರಿಸಲು ನಿಮ್ಮ Windows ಖಾತೆಗೆ ಇದನ್ನು ನೋಂದಾಯಿಸಿ; ಈ ಪ್ರತಿಯನ್ನು ಅಳಿಸುವ ಮೊದಲು ಇದನ್ನು ತೆಗೆದುಹಾಕಿ.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows ನಲ್ಲಿ ನೋಂದಾಯಿಸಿ</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows ನಿಂದ ತೆಗೆದುಹಾಕಿ</value>
+  </data>
 </root>

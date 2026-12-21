@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>आवृत्ती कॉपी करा</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown फाइल चिन्ह</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>फाइल एक्सप्लोररमधील .md फाइलींचे चिन्ह. हे अ‍ॅप .md फाइल्स डीफॉल्टने उघडत असतानाच ते दिसते.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown दस्तऐवज</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>अ‍ॅपचे चिन्ह</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>सानुकूल…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>ही फाइल चिन्ह म्हणून वापरता येत नाही. .ico फाइल किंवा .png चित्र निवडा.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows मधील Markdown फाइल्स</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>ही प्रत इन्स्टॉल केलेली नाही. Markdown फाइल्ससाठी “याने उघडा” मध्ये दिसण्यासाठी आणि वरील चिन्ह दाखवण्यासाठी ती तुमच्या Windows खात्यासाठी नोंदवा; ही प्रत हटवण्यापूर्वी ती काढून टाका.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows मध्ये नोंदवा</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows मधून काढा</value>
+  </data>
 </root>

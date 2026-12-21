@@ -842,6 +842,14 @@
       ]
     },
     {
+      "reason": "system: the Markdown file icon writes the user's file types in the Windows registry (and a portable copy registers itself there); only the person at the settings page does that, not a program",
+      "windows": [
+        "MarkdownFileIcon",
+        "MarkdownFileIconPath",
+        "MarkdownFileTypeRegistered"
+      ]
+    },
+    {
       "reason": "security: shows the person what a program changed; a program must not be able to hide its own edits",
       "windows": [
         "HighlightAutomationChanges"

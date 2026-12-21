@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Копировать версию</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Значок файлов Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Значок файлов .md в проводнике. Он виден, только пока это приложение открывает файлы .md по умолчанию.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Документ Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Значок приложения</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Свой…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Этот файл нельзя использовать как значок. Выберите файл .ico или изображение .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Файлы Markdown в Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Эта копия не установлена. Зарегистрируйте её для своей учётной записи Windows, чтобы она была в списке «Открыть с помощью» для файлов Markdown и показывала значок выше; удалите регистрацию, прежде чем удалить эту копию.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Зарегистрировать в Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Удалить из Windows</value>
+  </data>
 </root>

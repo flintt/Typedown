@@ -15,8 +15,9 @@ if ($found) {
     throw "Refusing to package an automation test host build. Found:`n  $list"
 }
 # The licence and the third-party notices travel with the program (Settings > About > Open Source Software reads
-# ThirdPartyNotices.txt beside the exe): a folder without them is not packaged.
-$missing = @('LICENSE.txt', 'ThirdPartyNotices.txt') | Where-Object { -not (Test-Path (Join-Path $Path $_)) }
+# ThirdPartyNotices.txt beside the exe): a folder without them is not packaged. Nor one without the Markdown file icon,
+# which the installer gives .md files (Typedown.iss, DefaultIcon) and the portable copy registers.
+$missing = @('LICENSE.txt', 'ThirdPartyNotices.txt', 'Assets\MarkdownFile.ico') | Where-Object { -not (Test-Path (Join-Path $Path $_)) }
 if ($missing) { throw "Refusing to package: no $($missing -join ', ') in '$Path'" }
 # Files of the old XAML Islands build, or of WebView2's WinForms/WPF package, in a WinUI 3 build: a publish folder the
 # old build had written to before kept them, and its Microsoft.Web.WebView2.Core.dll (1.0.1661, a .NET wrapper) took the

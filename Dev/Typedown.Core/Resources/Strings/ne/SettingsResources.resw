@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>संस्करण प्रतिलिपि गर्नुहोस्</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown फाइल आइकन</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>फाइल एक्सप्लोररमा .md फाइलहरूको आइकन। यो एपले .md फाइलहरू पूर्वनिर्धारित रूपमा खोल्दा मात्र यो देखिन्छ।</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown कागजात</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>एपको आइकन</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>अनुकूल…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>यो फाइललाई आइकनको रूपमा प्रयोग गर्न सकिँदैन। .ico फाइल वा .png चित्र छान्नुहोस्।</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows मा Markdown फाइलहरू</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>यो प्रति स्थापना गरिएको छैन। Markdown फाइलहरूको “यसबाट खोल्नुहोस्” मा देखिन र माथिको आइकन देखाउन यसलाई आफ्नो Windows खातामा दर्ता गर्नुहोस्; यो प्रति मेटाउनुअघि यसलाई हटाउनुहोस्।</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows मा दर्ता गर्नुहोस्</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows बाट हटाउनुहोस्</value>
+  </data>
 </root>

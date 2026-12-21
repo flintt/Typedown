@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Kopijuoti versiją</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown failų piktograma</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>.md failų piktograma Failų naršyklėje. Ji matoma tik tol, kol ši programa pagal numatytuosius parametrus atidaro .md failus.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown dokumentas</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Programos piktograma</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Pasirinktinė…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Šio failo negalima naudoti kaip piktogramos. Pasirinkite .ico failą arba .png paveikslėlį.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown failai sistemoje Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Ši kopija neįdiegta. Užregistruokite ją savo Windows paskyroje, kad ji būtų Markdown failų sąraše „Atidaryti naudojant“ ir rodytų aukščiau esančią piktogramą; pašalinkite ją prieš ištrindami šią kopiją.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Registruoti sistemoje Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Pašalinti iš Windows</value>
+  </data>
 </root>

@@ -78,7 +78,10 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 ; Typora does), so the extensions went to the administrator's own HKCU and the file type to HKLM (2026-11-04, W10).
 ; The app's file type: its name, icon and how it opens a file. Always written: "Open with" and Default apps need it.
 Root: HKA; Subkey: "Software\Classes\{#MyAppAssocKey}"; ValueType: string; ValueName: ""; ValueData: "{#MyAppAssocName}"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\{#MyAppAssocKey}\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExeName},0"
+; Its icon: the Markdown document icon shipped beside the app (Dev/Typedown/Assets/MarkdownFile.ico), as the Store's
+; package has it; until 1.4.6 the app's own icon ({#MyAppExeName},0), which a reader took for the app itself (todo 78).
+; Settings > General > Markdown file icon writes the user's choice over it in their own classes (HKCU, below).
+Root: HKA; Subkey: "Software\Classes\{#MyAppAssocKey}\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\Assets\MarkdownFile.ico"
 Root: HKA; Subkey: "Software\Classes\{#MyAppAssocKey}\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
 ; Offered in "Open with" for each Markdown extension and for .txt / .text (upstream #3), whether or not it is the
 ; default. A key made here goes again on uninstall when nothing else is left in it.
@@ -128,6 +131,12 @@ Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueNa
 ; has put there since.
 Root: HKA; Subkey: "Software\Classes\.md"; ValueType: string; ValueName: ""; ValueData: "{#MyAppAssocKey}"; Tasks: assocmd
 Root: HKA; Subkey: "Software\Classes\.markdown"; ValueType: string; ValueName: ""; ValueData: "{#MyAppAssocKey}"; Tasks: assocmd
+; What the app writes in the user's own classes goes on uninstall: the icon chosen in Settings > General > Markdown file
+; icon (the file type's name and DefaultIcon over the machine's), or a portable copy's whole file type of the same name
+; registered before this install (its "Open with" entries go in UninstallUserOpenWith). Nothing made here at install.
+; Only the HKCU the uninstall runs as: the administrator's own when another account was used to elevate. Other users'
+; values stay - a name and an icon of a file type nothing opens any more, harmless - until the app is installed again.
+Root: HKCU; Subkey: "Software\Classes\{#MyAppAssocKey}"; Flags: uninsdeletekey dontcreatekey
 
 [UninstallDelete]
 ; The secrets this install kept (cloud storage passwords, Phone reading's keys: SecretStore, sealed for the Windows

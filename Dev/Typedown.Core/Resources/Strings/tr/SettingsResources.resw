@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Sürümü kopyala</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown dosya simgesi</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Dosya Gezgini’nde .md dosyalarının simgesi. Yalnızca bu uygulama .md dosyalarını varsayılan olarak açtığı sürece görünür.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown belgesi</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Uygulama simgesi</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Özel…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Bu dosya simge olarak kullanılamaz. Bir .ico dosyası veya .png resmi seçin.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows’ta Markdown dosyaları</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Bu kopya yüklü değil. Markdown dosyaları için “Birlikte aç” listesinde yer alması ve yukarıdaki simgeyi göstermesi için Windows hesabınıza kaydedin; bu kopyayı silmeden önce kaldırın.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows’a kaydet</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows’tan kaldır</value>
+  </data>
 </root>

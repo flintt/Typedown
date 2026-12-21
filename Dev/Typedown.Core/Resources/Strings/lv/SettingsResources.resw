@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Kopēt versiju</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown failu ikona</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>.md failu ikona failu pārlūkā. Tā redzama tikai tad, kad šī lietotne pēc noklusējuma atver .md failus.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown dokuments</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Lietotnes ikona</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Pielāgota…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Šo failu nevar izmantot kā ikonu. Izvēlieties .ico failu vai .png attēlu.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown faili sistēmā Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Šī kopija nav instalēta. Reģistrējiet to savam Windows kontam, lai tā būtu Markdown failu sarakstā “Atvērt ar” un rādītu iepriekš redzamo ikonu; noņemiet to, pirms dzēšat šo kopiju.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Reģistrēt sistēmā Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Noņemt no Windows</value>
+  </data>
 </root>

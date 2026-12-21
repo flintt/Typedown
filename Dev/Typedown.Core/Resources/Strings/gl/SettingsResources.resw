@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Copiar a versión</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Icona dos ficheiros Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>A icona dos ficheiros .md no Explorador de ficheiros. Só se ve mentres esta aplicación abre os ficheiros .md de forma predeterminada.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Documento Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Icona da aplicación</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Personalizada…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Este ficheiro non se pode usar como icona. Escolla un ficheiro .ico ou unha imaxe .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Ficheiros Markdown en Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Esta copia non está instalada. Rexístrea na súa conta de Windows para que apareza en «Abrir con» para os ficheiros Markdown e amose a icona de enriba; quítea antes de eliminar esta copia.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Rexistrar en Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Quitar de Windows</value>
+  </data>
 </root>

@@ -577,6 +577,30 @@ namespace Typedown.Services.Automation
                     return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject();
                 });
             }));
+            // The Markdown file icon (Settings > General, FileTypeIcon): the classes root it writes under instead of the
+            // user's ("Software\<root>\Classes" under HKCU; "" back to none, when nothing is written at all), the mode it
+            // takes the copy for ("installed", "portable", "store"; "" found as usual), the file Custom... is given in
+            // place of the picker's ("" the picker), and with check true the start's check run now (a custom file gone).
+            methods.Add(new MethodDescriptor("test.fileIcon.setup", null, "test.fileIcon.setup/1", (c, ct) =>
+            {
+                var p = c.Params;
+                if (p.OptionalString("classesRoot") is { } root) Core.Services.FileTypeIcon.ClassesRootOverride = root == "" ? null : root;
+                if (p.OptionalString("mode") is { } mode)
+                    Core.Services.FileTypeIcon.ModeOverride = mode == "" ? null : System.Enum.Parse<Core.Utilities.FileTypeMode>(mode, ignoreCase: true);
+                if (p.OptionalString("pick") is { } pick) Core.Services.FileTypeIcon.PickOverride = pick == "" ? null : pick;
+                var check = p.OptionalBoolean("check", false);
+                return Core.Services.AutomationWindows.Registry.OnWindowAsync(p.RequiredString("windowId"), app =>
+                {
+                    if (check) Core.Services.FileTypeIcon.CheckAtStart(app.SettingsViewModel);
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject
+                    {
+                        ["mode"] = Core.Services.FileTypeIcon.Mode.ToString(),
+                        ["progId"] = Core.Utilities.FileTypeKeys.ProgId(Core.Config.AppName),
+                        ["appFolder"] = System.AppContext.BaseDirectory.TrimEnd('\\', '/'),
+                        ["exe"] = System.Environment.ProcessPath,
+                    };
+                });
+            }));
             // Reads a property of a window's settings view model by name.
             methods.Add(new MethodDescriptor("test.settings.get", null, "test.settings.get/1", (c, ct) =>
             {

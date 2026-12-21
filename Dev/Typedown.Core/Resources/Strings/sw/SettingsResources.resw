@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Nakili toleo</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Aikoni ya faili za Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Aikoni ya faili za .md katika File Explorer. Inaonekana tu wakati programu hii inafungua faili za .md kwa chaguomsingi.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Hati ya Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Aikoni ya programu</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Maalum…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Faili hii haiwezi kutumika kama aikoni. Chagua faili ya .ico au picha ya .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Faili za Markdown katika Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Nakala hii haijasakinishwa. Isajili kwa akaunti yako ya Windows ili iwe kwenye “Fungua kwa” kwa faili za Markdown na ionyeshe aikoni iliyo hapo juu; iondoe kabla ya kufuta nakala hii.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Sajili kwenye Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Ondoa kwenye Windows</value>
+  </data>
 </root>

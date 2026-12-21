@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Kopírovať verziu</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Ikona súborov Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Ikona súborov .md v Prieskumníkovi. Zobrazí sa len vtedy, keď táto aplikácia predvolene otvára súbory .md.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Dokument Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Ikona aplikácie</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Vlastná…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Tento súbor nemožno použiť ako ikonu. Vyberte súbor .ico alebo obrázok .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Súbory Markdown vo Windowse</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Táto kópia nie je nainštalovaná. Zaregistrujte ju pre svoje konto Windows, aby bola v ponuke „Otvoriť pomocou“ pre súbory Markdown a zobrazovala ikonu vyššie; pred odstránením tejto kópie ju odoberte.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Zaregistrovať vo Windowse</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Odobrať z Windowsu</value>
+  </data>
 </root>

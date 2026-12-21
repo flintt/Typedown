@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>సంస్కరణను కాపీ చేయండి</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown ఫైల్ చిహ్నం</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>ఫైల్ ఎక్స్‌ప్లోరర్‌లో .md ఫైళ్ల చిహ్నం. ఈ యాప్ .md ఫైళ్లను డిఫాల్ట్‌గా తెరుస్తున్నంత వరకే ఇది కనిపిస్తుంది.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown పత్రం</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>యాప్ చిహ్నం</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>అనుకూలం…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>ఈ ఫైల్‌ను చిహ్నంగా ఉపయోగించలేరు. .ico ఫైల్ లేదా .png చిత్రాన్ని ఎంచుకోండి.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows‌లో Markdown ఫైళ్లు</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>ఈ కాపీ ఇన్‌స్టాల్ చేయబడలేదు. Markdown ఫైళ్ల కోసం “దీనితో తెరువు”లో ఉండటానికి, పై చిహ్నాన్ని చూపడానికి దీన్ని మీ Windows ఖాతాకు నమోదు చేయండి; ఈ కాపీని తొలగించే ముందు దీన్ని తీసివేయండి.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows‌లో నమోదు చేయి</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows నుండి తీసివేయి</value>
+  </data>
 </root>

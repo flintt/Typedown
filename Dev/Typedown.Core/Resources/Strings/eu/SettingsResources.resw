@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Kopiatu bertsioa</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown fitxategien ikonoa</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>.md fitxategien ikonoa Fitxategi-arakatzailean. Aplikazio honek .md fitxategiak lehenespenez irekitzen dituen bitartean bakarrik ikusten da.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown dokumentua</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Aplikazioaren ikonoa</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Pertsonalizatua…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Fitxategi hau ezin da ikono gisa erabili. Aukeratu .ico fitxategi bat edo .png irudi bat.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown fitxategiak Windows-en</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Kopia hau ez dago instalatuta. Erregistratu zure Windows kontuan, Markdown fitxategien «Ireki honekin» zerrendan ager dadin eta goiko ikonoa erakuts dezan; kendu kopia hau ezabatu aurretik.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Erregistratu Windows-en</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Kendu Windows-etik</value>
+  </data>
 </root>

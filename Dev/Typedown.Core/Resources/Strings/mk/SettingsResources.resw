@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Копирај ја верзијата</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Икона на Markdown датотеки</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Иконата на .md датотеките во File Explorer. Се гледа само додека оваа апликација стандардно ги отвора .md датотеките.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown документ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Икона на апликацијата</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Приспособена…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Оваа датотека не може да се користи како икона. Изберете .ico датотека или .png слика.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown датотеки во Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Оваа копија не е инсталирана. Регистрирајте ја за вашата сметка на Windows за да биде во „Отвори со“ за Markdown датотеки и да ја прикажува иконата погоре; отстранете ја пред да ја избришете оваа копија.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Регистрирај во Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Отстрани од Windows</value>
+  </data>
 </root>

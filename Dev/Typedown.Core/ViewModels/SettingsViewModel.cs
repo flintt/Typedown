@@ -448,6 +448,16 @@ namespace Typedown.Core.ViewModels
         /// <summary>Settings > General > On startup: a new tab (Ctrl+N, the + button) shows the home page too. Off: it is for writing at once.</summary>
         public bool ShowHomeOnNewTab { get => GetSettingValue(false); set => SetSettingValue(value); }
         public bool AppCompactMode { get => GetSettingValue(false); set => SetSettingValue(value); }
+        /// <summary>
+        /// Settings > General > Markdown file icon (todo 78): the icon Explorer shows .md files with - the Markdown document
+        /// icon, the app's, or the user's own (<see cref="MarkdownFileIconPath"/>). Written for Explorer by
+        /// Services.FileTypeIcon; not offered in the Store's package.
+        /// </summary>
+        public MarkdownFileIcon MarkdownFileIcon { get => GetSettingValue(MarkdownFileIcon.Markdown); set => SetSettingValue(value); }
+        /// <summary>The custom icon: an icon file the app made or copied into its data folder (FileTypeIcon.ImportAsync); "" for none.</summary>
+        public string MarkdownFileIconPath { get => GetSettingValue(""); set => SetSettingValue(value); }
+        /// <summary>A portable copy registered the file type for the user (choosing an icon, or Register); Remove from Windows turns it off.</summary>
+        public bool MarkdownFileTypeRegistered { get => GetSettingValue(false); set => SetSettingValue(value); }
         public InsertImageAction InsertClipboardImageAction { get => GetSettingValue(InsertImageAction.None); set => SetSettingValue(value); }
         public string InsertClipboardImageCopyPath { get => GetSettingValue("./images"); set => SetSettingValue(value); }
         public int? InsertClipboardImageUseUploadConfigId { get => GetSettingValue<int?>(null); set => SetSettingValue(value); }
@@ -694,7 +704,11 @@ namespace Typedown.Core.ViewModels
             var result = await dialog.ShowAsync(ServiceProvider.GetService<AppViewModel>().XamlRoot);
             if (result != ContentDialogResult.Primary)
                 return;
+            // What a portable copy registered stays registered (Remove from Windows takes it away): the icon back to the default.
+            var registered = MarkdownFileTypeRegistered;
             settingsStore.Reset(this);
+            if (registered) MarkdownFileTypeRegistered = true;
+            FileTypeIcon.Apply(MarkdownFileIcon.Markdown, null, registered);
             foreach (var name in SettingsScope.WindowLocalNames)
                 windowLocalValues[name] = null;
             foreach (var item in GetType().GetProperties().Where(x => x.GetSetMethod() != null).Select(x => x.Name))

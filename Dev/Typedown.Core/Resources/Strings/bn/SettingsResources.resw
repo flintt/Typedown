@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>সংস্করণ কপি করুন</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown ফাইলের আইকন</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>ফাইল এক্সপ্লোরারে .md ফাইলের আইকন। এই অ্যাপ ডিফল্টভাবে .md ফাইল খুললেই কেবল এটি দেখা যায়।</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown নথি</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>অ্যাপের আইকন</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>কাস্টম…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>এই ফাইলটি আইকন হিসেবে ব্যবহার করা যায় না। একটি .ico ফাইল বা .png ছবি বেছে নিন।</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows-এ Markdown ফাইল</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>এই কপিটি ইনস্টল করা নেই। Markdown ফাইলের “এর মাধ্যমে খুলুন”-এ রাখতে ও উপরের আইকন দেখাতে আপনার Windows অ্যাকাউন্টে এটি নিবন্ধন করুন; এই কপি মুছে ফেলার আগে এটি সরান।</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows-এ নিবন্ধন করুন</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows থেকে সরান</value>
+  </data>
 </root>

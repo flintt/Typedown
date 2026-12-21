@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Kopyahin ang bersyon</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Icon ng mga Markdown file</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Ang icon ng mga .md file sa File Explorer. Makikita lang ito habang binubuksan ng app na ito ang mga .md file bilang default.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown na dokumento</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Icon ng app</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Custom…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Hindi magagamit na icon ang file na ito. Pumili ng .ico file o .png na larawan.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Mga Markdown file sa Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Hindi naka-install ang kopyang ito. I-register ito sa iyong Windows account para lumabas ito sa “Open with” para sa mga Markdown file at ipakita ang icon sa itaas; alisin ito bago mo burahin ang kopyang ito.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>I-register sa Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Alisin sa Windows</value>
+  </data>
 </root>

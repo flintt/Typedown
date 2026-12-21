@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>ورژن کاپی کریں</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown فائل آئیکن</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>فائل ایکسپلورر میں .md فائلوں کا آئیکن۔ یہ صرف اس وقت دکھائی دیتا ہے جب یہ ایپ .md فائلیں بطور ڈیفالٹ کھولتی ہو۔</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown دستاویز</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>ایپ آئیکن</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>حسب ضرورت…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>یہ فائل آئیکن کے طور پر استعمال نہیں ہو سکتی۔ کوئی .ico فائل یا .png تصویر منتخب کریں۔</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows میں Markdown فائلیں</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>یہ نقل انسٹال نہیں ہے۔ Markdown فائلوں کے لیے “اس کے ساتھ کھولیں” میں آنے اور اوپر والا آئیکن دکھانے کے لیے اسے اپنے Windows اکاؤنٹ کے لیے رجسٹر کریں؛ یہ نقل حذف کرنے سے پہلے اسے ہٹا دیں۔</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows میں رجسٹر کریں</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows سے ہٹائیں</value>
+  </data>
 </root>

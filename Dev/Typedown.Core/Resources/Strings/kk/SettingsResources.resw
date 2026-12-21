@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Нұсқаны көшіру</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown файлдарының белгішесі</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>File Explorer-дегі .md файлдарының белгішесі. Ол осы қолданба .md файлдарын әдепкі бойынша ашқанда ғана көрінеді.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown құжаты</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Қолданба белгішесі</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Реттелетін…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Бұл файлды белгіше ретінде пайдалану мүмкін емес. .ico файлын немесе .png суретін таңдаңыз.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows жүйесіндегі Markdown файлдары</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Бұл көшірме орнатылмаған. Markdown файлдары үшін «Басқасымен ашу» тізімінде болып, жоғарыдағы белгішені көрсетуі үшін оны Windows тіркелгіңізге тіркеңіз; бұл көшірмені жоймас бұрын оны алып тастаңыз.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows жүйесінде тіркеу</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows жүйесінен алып тастау</value>
+  </data>
 </root>

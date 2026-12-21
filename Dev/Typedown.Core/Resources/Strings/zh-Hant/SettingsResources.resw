@@ -1190,4 +1190,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>複製版本號</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown 檔案圖示</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>檔案總管中 .md 檔案的圖示。只有 .md 檔案預設以本應用程式開啟時才看得到。</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown 文件</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>應用程式圖示</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>自訂…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>這個檔案不能用作圖示。請選擇 .ico 檔案或 .png 圖片。</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows 中的 Markdown 檔案</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>這份程式沒有安裝。登記到你的 Windows 帳戶後，Markdown 檔案的「開啟檔案」裡會有它，並顯示上面的圖示；刪除這份程式前請先移除。</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>登記到 Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>從 Windows 移除</value>
+  </data>
 </root>

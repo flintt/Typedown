@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Cóipeáil an leagan</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Deilbhín comhad Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Deilbhín na gcomhad .md in File Explorer. Ní fheictear é ach fad is a osclaíonn an aip seo comhaid .md de réir réamhshocraithe.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Doiciméad Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Deilbhín na haipe</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Saincheaptha…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Ní féidir an comhad seo a úsáid mar dheilbhín. Roghnaigh comhad .ico nó pictiúr .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Comhaid Markdown in Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Níl an chóip seo suiteáilte. Cláraigh í do do chuntas Windows ionas go mbeidh sí in “Oscail le” do chomhaid Markdown agus go dtaispeánfaidh sí an deilbhín thuas; bain í sula scriosann tú an chóip seo.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Cláraigh le Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Bain de Windows</value>
+  </data>
 </root>

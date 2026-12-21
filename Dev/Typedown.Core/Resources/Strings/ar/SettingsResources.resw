@@ -1167,4 +1167,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>نسخ الإصدار</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>أيقونة ملفات Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>أيقونة ملفات .md في مستكشف الملفات. تظهر فقط عندما يكون هذا التطبيق هو الذي يفتح ملفات .md افتراضيًا.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>مستند Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>أيقونة التطبيق</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>مخصص…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>لا يمكن استخدام هذا الملف كأيقونة. اختر ملف .ico أو صورة .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>ملفات Markdown في Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>هذه النسخة غير مثبتة. سجّلها لحسابك في Windows لتظهر في «فتح باستخدام» لملفات Markdown ولعرض الأيقونة أعلاه؛ أزلها قبل حذف هذه النسخة.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>التسجيل في Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>الإزالة من Windows</value>
+  </data>
 </root>

@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Kopiraj verziju</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Ikona Markdown datoteka</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Ikona .md datoteka u Istraživaču datoteka. Vidi se samo dok ova aplikacija podrazumevano otvara .md datoteke.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown dokument</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Ikona aplikacije</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Prilagođeno…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Ova datoteka ne može da se koristi kao ikona. Izaberite .ico datoteku ili .png sliku.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown datoteke u Windows-u</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Ova kopija nije instalirana. Registrujte je za svoj Windows nalog da bi bila u „Otvori pomoću“ za Markdown datoteke i prikazivala ikonu iznad; uklonite je pre nego što izbrišete ovu kopiju.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Registruj u Windows-u</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Ukloni iz Windows-a</value>
+  </data>
 </root>

@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>ସଂସ୍କରଣ କପି କରନ୍ତୁ</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown ଫାଇଲ ଆଇକନ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>ଫାଇଲ ଏକ୍ସପ୍ଲୋରରରେ .md ଫାଇଲର ଆଇକନ। ଏହି ଆପ .md ଫାଇଲକୁ ଡିଫଲ୍ଟ ଭାବେ ଖୋଲୁଥିବା ବେଳେ ହିଁ ଏହା ଦେଖାଯାଏ।</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown ଡକ୍ୟୁମେଣ୍ଟ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>ଆପ ଆଇକନ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>କଷ୍ଟମ…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>ଏହି ଫାଇଲକୁ ଆଇକନ ଭାବେ ବ୍ୟବହାର କରିହେବ ନାହିଁ। ଏକ .ico ଫାଇଲ କିମ୍ବା .png ଛବି ବାଛନ୍ତୁ।</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows ରେ Markdown ଫାଇଲ</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>ଏହି କପି ଇନଷ୍ଟଲ ହୋଇନାହିଁ। Markdown ଫାଇଲର “ଏଥିରେ ଖୋଲନ୍ତୁ”ରେ ରହିବା ଓ ଉପରର ଆଇକନ ଦେଖାଇବା ପାଇଁ ଏହାକୁ ଆପଣଙ୍କ Windows ଆକାଉଣ୍ଟରେ ପଞ୍ଜିକୃତ କରନ୍ତୁ; ଏହି କପି ଡିଲିଟ କରିବା ପୂର୍ବରୁ ଏହାକୁ ହଟାନ୍ତୁ।</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows ରେ ପଞ୍ଜିକୃତ କରନ୍ତୁ</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows ରୁ ହଟାନ୍ତୁ</value>
+  </data>
 </root>

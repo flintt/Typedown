@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Versie kopiëren</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Pictogram van Markdown-bestanden</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Het pictogram van .md-bestanden in Verkenner. Het is alleen te zien zolang deze app .md-bestanden standaard opent.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown-document</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>App-pictogram</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Aangepast…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Dit bestand kan niet als pictogram worden gebruikt. Kies een .ico-bestand of een .png-afbeelding.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown-bestanden in Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Deze kopie is niet geïnstalleerd. Registreer haar voor uw Windows-account zodat ze bij ‘Openen met’ voor Markdown-bestanden staat en het pictogram hierboven toont; verwijder haar voordat u deze kopie wist.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Registreren bij Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Verwijderen uit Windows</value>
+  </data>
 </root>

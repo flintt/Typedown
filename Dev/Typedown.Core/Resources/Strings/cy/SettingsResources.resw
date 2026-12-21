@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Copïo’r fersiwn</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Eicon ffeiliau Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Eicon ffeiliau .md yn File Explorer. Dim ond tra bo’r ap hwn yn agor ffeiliau .md yn ddiofyn y mae i’w weld.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Dogfen Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Eicon yr ap</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Personol…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Does dim modd defnyddio’r ffeil hon fel eicon. Dewiswch ffeil .ico neu lun .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Ffeiliau Markdown yn Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Dyw’r copi hwn ddim wedi’i osod. Cofrestrwch ef ar gyfer eich cyfrif Windows er mwyn iddo fod yn “Agor gyda” ar gyfer ffeiliau Markdown a dangos yr eicon uchod; tynnwch ef cyn dileu’r copi hwn.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Cofrestru gyda Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Tynnu o Windows</value>
+  </data>
 </root>

@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Αντιγραφή έκδοσης</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Εικονίδιο αρχείων Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Το εικονίδιο των αρχείων .md στην Εξερεύνηση αρχείων. Φαίνεται μόνο όσο αυτή η εφαρμογή ανοίγει τα αρχεία .md από προεπιλογή.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Έγγραφο Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Εικονίδιο εφαρμογής</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Προσαρμοσμένο…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Αυτό το αρχείο δεν μπορεί να χρησιμοποιηθεί ως εικονίδιο. Επιλέξτε ένα αρχείο .ico ή μια εικόνα .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Αρχεία Markdown στα Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Αυτό το αντίγραφο δεν είναι εγκατεστημένο. Καταχωρίστε το για τον λογαριασμό σας στα Windows ώστε να εμφανίζεται στο «Άνοιγμα με» για αρχεία Markdown και να δείχνει το παραπάνω εικονίδιο· αφαιρέστε το πριν διαγράψετε αυτό το αντίγραφο.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Καταχώριση στα Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Αφαίρεση από τα Windows</value>
+  </data>
 </root>

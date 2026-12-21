@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>ሕታም ቅዳሕ</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>ምልክት ፋይላት Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>ምልክት ፋይላት .md ኣብ File Explorer። እዚ ኣፕ ፋይላት .md ብነባሪ ክሳብ ዝኸፍት ጥራይ እዩ ዝረአ።</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>ሰነድ Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>ምልክት ኣፕ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>ብሕታዊ…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>እዚ ፋይል ከም ምልክት ክጥቀመሉ ኣይከኣልን። ፋይል .ico ወይ ስእሊ .png ምረጹ።</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>ፋይላት Markdown ኣብ Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>እዚ ቅዳሕ ኣይተተኽለን። ንፋይላት Markdown ኣብ “ክፈት ብ” ክህሉን ነቲ ኣብ ላዕሊ ዘሎ ምልክት ከርእን ን Windows ሕሳብኩም ኣመዝግብዎ፤ ነዚ ቅዳሕ ቅድሚ ምድምሳስኩም ኣውጽእዎ።</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>ኣብ Windows ኣመዝግብ</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>ካብ Windows ኣውጽእ</value>
+  </data>
 </root>

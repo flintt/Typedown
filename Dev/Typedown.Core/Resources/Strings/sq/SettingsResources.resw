@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Kopjo versionin</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Ikona e skedarëve Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Ikona e skedarëve .md në Eksploruesin e skedarëve. Shfaqet vetëm për sa kohë ky aplikacion i hap skedarët .md si parazgjedhje.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Dokument Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Ikona e aplikacionit</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>E personalizuar…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Ky skedar nuk mund të përdoret si ikonë. Zgjidhni një skedar .ico ose një figurë .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Skedarët Markdown në Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Kjo kopje nuk është e instaluar. Regjistrojeni për llogarinë tuaj të Windows që të jetë te “Hap me” për skedarët Markdown dhe të shfaqë ikonën më sipër; hiqeni para se ta fshini këtë kopje.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Regjistro në Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Hiq nga Windows</value>
+  </data>
 </root>

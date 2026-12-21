@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Պատճենել տարբերակը</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown ֆայլերի պատկերակ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>.md ֆայլերի պատկերակը File Explorer-ում։ Այն երևում է միայն այն ժամանակ, երբ այս հավելվածը լռելյայն բացում է .md ֆայլերը։</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown փաստաթուղթ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Հավելվածի պատկերակ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Անհատական…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Այս ֆայլը չի կարող օգտագործվել որպես պատկերակ։ Ընտրեք .ico ֆայլ կամ .png պատկեր։</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown ֆայլերը Windows-ում</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Այս պատճենը տեղադրված չէ։ Գրանցեք այն ձեր Windows հաշվի համար, որպեսզի Markdown ֆայլերի «Բացել հետևյալով» ցանկում լինի և ցույց տա վերևի պատկերակը․ հեռացրեք այն մինչև այս պատճենը ջնջելը։</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Գրանցել Windows-ում</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Հեռացնել Windows-ից</value>
+  </data>
 </root>

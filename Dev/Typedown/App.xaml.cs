@@ -139,6 +139,9 @@ namespace Typedown
             _ = Core.Services.UpdateCheck.CheckAutomaticallyAsync(window.AppViewModel);
             // The first start after an update offers what is new in it (a card; Settings > About can turn it off).
             _ = Core.Services.WhatsNew.CheckAtStartAsync(window.AppViewModel);
+            // The Markdown file icon (Settings > General): a custom icon file gone goes back to the default, a portable copy
+            // moved registers itself from where it is now.
+            Core.Services.FileTypeIcon.CheckAtStart(window.AppViewModel.SettingsViewModel);
         }
 
         private static async void ListenPipe(DispatcherQueue dispatcher)

@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>ვერსიის კოპირება</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown ფაილების ხატულა</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>.md ფაილების ხატულა File Explorer-ში. ჩანს მხოლოდ მაშინ, როცა ეს აპი ნაგულისხმევად ხსნის .md ფაილებს.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown დოკუმენტი</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>აპის ხატულა</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>მორგებული…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>ამ ფაილის ხატულად გამოყენება შეუძლებელია. აირჩიეთ .ico ფაილი ან .png სურათი.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown ფაილები Windows-ში</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>ეს ასლი დაინსტალირებული არ არის. დაარეგისტრირეთ ის თქვენი Windows ანგარიშისთვის, რომ Markdown ფაილების „გახსნა აპით“ სიაში იყოს და ზემოთ მოცემულ ხატულას აჩვენებდეს; ამ ასლის წაშლამდე მოაშორეთ.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows-ში რეგისტრაცია</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows-იდან მოშორება</value>
+  </data>
 </root>

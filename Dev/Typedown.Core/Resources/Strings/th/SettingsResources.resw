@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>คัดลอกเวอร์ชัน</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>ไอคอนไฟล์ Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>ไอคอนของไฟล์ .md ใน File Explorer จะเห็นเฉพาะเมื่อแอปนี้เป็นแอปเริ่มต้นสำหรับเปิดไฟล์ .md</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>เอกสาร Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>ไอคอนแอป</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>กำหนดเอง…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>ไม่สามารถใช้ไฟล์นี้เป็นไอคอนได้ เลือกไฟล์ .ico หรือรูปภาพ .png</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>ไฟล์ Markdown ใน Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>สำเนานี้ไม่ได้ติดตั้งไว้ ลงทะเบียนสำหรับบัญชี Windows ของคุณเพื่อให้อยู่ใน “เปิดด้วย” สำหรับไฟล์ Markdown และแสดงไอคอนด้านบน นำออกก่อนลบสำเนานี้</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>ลงทะเบียนกับ Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>นำออกจาก Windows</value>
+  </data>
 </root>

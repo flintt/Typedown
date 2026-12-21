@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>ចម្លងកំណែ</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>រូបតំណាងឯកសារ Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>រូបតំណាងរបស់ឯកសារ .md នៅក្នុង File Explorer។ វាបង្ហាញតែនៅពេលកម្មវិធីនេះបើកឯកសារ .md តាមលំនាំដើមប៉ុណ្ណោះ។</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>ឯកសារ Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>រូបតំណាងកម្មវិធី</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>ផ្ទាល់ខ្លួន…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>មិនអាចប្រើឯកសារនេះជារូបតំណាងបានទេ។ សូមជ្រើសឯកសារ .ico ឬរូបភាព .png។</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>ឯកសារ Markdown ក្នុង Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>ច្បាប់ចម្លងនេះមិនបានដំឡើងទេ។ ចុះឈ្មោះវាសម្រាប់គណនី Windows របស់អ្នក ដើម្បីឲ្យវាមាននៅក្នុង “បើកជាមួយ” សម្រាប់ឯកសារ Markdown និងបង្ហាញរូបតំណាងខាងលើ; ដកវាចេញមុនពេលលុបច្បាប់ចម្លងនេះ។</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>ចុះឈ្មោះក្នុង Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>ដកចេញពី Windows</value>
+  </data>
 </root>

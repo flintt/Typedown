@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Verzió másolása</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown-fájlok ikonja</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>A .md fájlok ikonja a Fájlkezelőben. Csak akkor látszik, ha ez az alkalmazás nyitja meg alapértelmezés szerint a .md fájlokat.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown-dokumentum</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Az alkalmazás ikonja</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Egyéni…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Ez a fájl nem használható ikonként. Válasszon egy .ico fájlt vagy egy .png képet.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown-fájlok a Windowsban</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Ez a példány nincs telepítve. Regisztrálja a Windows-fiókjához, hogy szerepeljen a Markdown-fájlok „Társítás” menüjében, és a fenti ikont mutassa; távolítsa el, mielőtt törli ezt a példányt.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Regisztrálás a Windowsban</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Eltávolítás a Windowsból</value>
+  </data>
 </root>

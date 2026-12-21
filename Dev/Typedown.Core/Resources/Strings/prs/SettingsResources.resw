@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>کاپی نسخه</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>آیکن فایل‌های Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>آیکن فایل‌های .md در File Explorer. تنها زمانی دیده می‌شود که این برنامه فایل‌های .md را به‌طور پیش‌فرض باز کند.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>سند Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>آیکن برنامه</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>دلخواه…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>این فایل را نمی‌توان به‌حیث آیکن به کار برد. یک فایل .ico یا تصویر .png انتخاب کنید.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>فایل‌های Markdown در Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>این نسخه نصب نشده است. آن را برای حساب Windows خود ثبت کنید تا در «باز کردن با» برای فایل‌های Markdown باشد و آیکن بالا را نشان دهد؛ پیش از حذف این نسخه آن را بردارید.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>ثبت در Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>حذف از Windows</value>
+  </data>
 </root>

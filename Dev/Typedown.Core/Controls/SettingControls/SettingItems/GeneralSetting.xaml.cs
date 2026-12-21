@@ -1,5 +1,6 @@
 ﻿using System;
 using Typedown.Core.Enums;
+using Typedown.Core.Services;
 using Typedown.Core.Utilities;
 using Typedown.Core.ViewModels;
 using Windows.Globalization;
@@ -30,8 +31,119 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems
             return action == FolderStartupAction.OpenFolder;
         }
 
+        /// <summary>The Markdown file icon is offered: not in the Store's package (FileTypeIcon.Available).</summary>
+        public static bool FileIconAvailable => FileTypeIcon.Available;
+
+        /// <summary>A copy run from a folder: the row that registers the file type for the user and takes it away.</summary>
+        public static bool FileIconPortable => FileTypeIcon.IsPortable;
+
+        public static Visibility CustomIconVisibility(MarkdownFileIcon icon) => icon == MarkdownFileIcon.Custom ? Visibility.Visible : Visibility.Collapsed;
+
+        public static Visibility Visible(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
+
+        public static Visibility Collapsed(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
+
+        // The box shows the setting; a choice made in it is applied by OnFileIconChanged (Custom... asks for a file first,
+        // and goes back to what it was when none is given), never by a two-way binding.
+        private bool showingFileIcon;
+
+        private void ShowFileIcon()
+        {
+            if (Settings == null || fileIconBox == null) return;
+            showingFileIcon = true;
+            try { fileIconBox.SelectedItem = Settings.MarkdownFileIcon; }
+            finally { showingFileIcon = false; }
+        }
+
+        private ComboBox fileIconBox;
+
+        private void OnFileIconBoxLoaded(object sender, RoutedEventArgs e)
+        {
+            fileIconBox = sender as ComboBox;
+            ShowFileIcon();
+            // Changed elsewhere too: another window, the start's check (a custom file gone), Restore defaults.
+            if (Settings != null && watchedSettings == null)
+            {
+                watchedSettings = Settings;
+                watchedSettings.PropertyChanged += OnSettingChanged;
+            }
+        }
+
+        private SettingsViewModel watchedSettings;
+
+        private void OnSettingChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(SettingsViewModel.MarkdownFileIcon)) DispatcherQueue.TryEnqueue(ShowFileIcon);
+        }
+
+        private async void OnFileIconChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (showingFileIcon || Settings == null || (sender as ComboBox)?.SelectedItem is not MarkdownFileIcon choice || choice == Settings.MarkdownFileIcon) return;
+            if (choice == MarkdownFileIcon.Custom)
+            {
+                if (!await PickCustomIconAsync()) { ShowFileIcon(); return; }
+            }
+            else Settings.MarkdownFileIcon = choice;
+            ApplyFileIcon(register: true);
+        }
+
+        private async void OnBrowseFileIcon(object sender, RoutedEventArgs e)
+        {
+            if (await PickCustomIconAsync()) ApplyFileIcon(register: true);
+        }
+
+        // An .ico or .png picked (a test's own file in the test host), made into the app's own icon file: the setting
+        // then names it. Not usable: the reader is told, nothing changes.
+        private async System.Threading.Tasks.Task<bool> PickCustomIconAsync()
+        {
+            var path = FileTypeIcon.PickOverride;
+            if (path == null)
+            {
+                var picker = new Windows.Storage.Pickers.FileOpenPicker();
+                picker.FileTypeFilter.Add(".ico");
+                picker.FileTypeFilter.Add(".png");
+                picker.SetOwnerWindow(ViewModel.MainWindow);
+                path = (await FilePickersExtensions.ShowAsync(() => picker.PickSingleFileAsync()))?.Path;
+            }
+            if (string.IsNullOrEmpty(path)) return false;
+            var icon = await FileTypeIcon.ImportAsync(path);
+            if (icon == null)
+            {
+                await AppContentDialog.Create(Locale.GetString("Error"), Locale.GetString("General.MarkdownFileIcon.Unusable"), Locale.GetString("Ok")).ShowAsync(ViewModel.XamlRoot);
+                return false;
+            }
+            Settings.MarkdownFileIconPath = icon;
+            Settings.MarkdownFileIcon = MarkdownFileIcon.Custom;
+            return true;
+        }
+
+        // The setting written for Explorer: a portable copy registers the file type with it. A custom file not usable
+        // (gone since it was picked) goes back to the Markdown icon.
+        private void ApplyFileIcon(bool register)
+        {
+            if (FileTypeIcon.IsPortable && register) Settings.MarkdownFileTypeRegistered = true;
+            var registered = Settings.MarkdownFileTypeRegistered;
+            if (!FileTypeIcon.Apply(Settings.MarkdownFileIcon, Settings.MarkdownFileIconPath, registered))
+            {
+                Settings.MarkdownFileIcon = MarkdownFileIcon.Markdown;
+                Settings.MarkdownFileIconPath = "";
+                FileTypeIcon.Apply(MarkdownFileIcon.Markdown, null, registered);
+            }
+            ShowFileIcon();
+        }
+
+        private void OnRegisterFileType(object sender, RoutedEventArgs e) => ApplyFileIcon(register: true);
+
+        private void OnUnregisterFileType(object sender, RoutedEventArgs e)
+        {
+            FileTypeIcon.Unregister();
+            Settings.MarkdownFileTypeRegistered = false;
+        }
+
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
+            if (watchedSettings != null) watchedSettings.PropertyChanged -= OnSettingChanged;
+            watchedSettings = null;
             Bindings?.StopTracking();
         }
     }

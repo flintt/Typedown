@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Kopisha inguqulo</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Isithonjana samafayela e-Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Isithonjana samafayela e-.md ku-File Explorer. Sibonakala kuphela uma le app ivula amafayela e-.md ngokuzenzakalelayo.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Idokhumenti ye-Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Isithonjana se-app</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Okwangokwakho…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Leli fayela alikwazi ukusetshenziswa njengesithonjana. Khetha ifayela le-.ico noma isithombe se-.png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Amafayela e-Markdown ku-Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Le khophi ayifakiwe. Yibhalise e-akhawuntini yakho ye-Windows ukuze ibe ku-“Vula nge” kumafayela e-Markdown futhi ibonise isithonjana esingenhla; yisuse ngaphambi kokuthi ususe le khophi.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Bhalisa ku-Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Susa ku-Windows</value>
+  </data>
 </root>

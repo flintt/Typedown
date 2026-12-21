@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>버전 복사</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown 파일 아이콘</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>파일 탐색기에서 .md 파일의 아이콘입니다. 이 앱이 .md 파일의 기본 앱일 때만 보입니다.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown 문서</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>앱 아이콘</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>사용자 지정…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>이 파일은 아이콘으로 쓸 수 없습니다. .ico 파일이나 .png 그림을 선택하세요.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows의 Markdown 파일</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>이 사본은 설치되지 않았습니다. Windows 계정에 등록하면 Markdown 파일의 “연결 프로그램”에 나타나고 위의 아이콘이 표시됩니다. 이 사본을 삭제하기 전에 등록을 제거하세요.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows에 등록</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows에서 제거</value>
+  </data>
 </root>

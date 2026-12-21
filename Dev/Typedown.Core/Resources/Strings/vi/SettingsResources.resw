@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Sao chép phiên bản</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Biểu tượng tệp Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Biểu tượng của tệp .md trong File Explorer. Chỉ hiện khi ứng dụng này mở tệp .md theo mặc định.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Tài liệu Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Biểu tượng ứng dụng</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Tùy chỉnh…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Không thể dùng tệp này làm biểu tượng. Hãy chọn tệp .ico hoặc ảnh .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Tệp Markdown trong Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Bản sao này chưa được cài đặt. Đăng ký nó cho tài khoản Windows của bạn để nó có trong “Mở bằng” cho tệp Markdown và hiện biểu tượng ở trên; hãy gỡ bỏ trước khi xóa bản sao này.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Đăng ký với Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Gỡ khỏi Windows</value>
+  </data>
 </root>

@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Kopiuj wersję</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Ikona plików Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Ikona plików .md w Eksploratorze plików. Jest widoczna tylko wtedy, gdy ta aplikacja domyślnie otwiera pliki .md.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Dokument Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Ikona aplikacji</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Niestandardowa…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Tego pliku nie można użyć jako ikony. Wybierz plik .ico lub obraz .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Pliki Markdown w systemie Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Ta kopia nie jest zainstalowana. Zarejestruj ją dla swojego konta Windows, aby była na liście „Otwórz za pomocą” dla plików Markdown i pokazywała ikonę powyżej; usuń ją, zanim skasujesz tę kopię.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Zarejestruj w systemie Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Usuń z systemu Windows</value>
+  </data>
 </root>

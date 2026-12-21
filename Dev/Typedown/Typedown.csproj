@@ -164,6 +164,9 @@
 	<ItemGroup>
 		<Content Include="Assets\*.png" />
 		<Content Include="Assets\logo.ico" CopyToOutputDirectory="PreserveNewest" />
+		<!-- The Markdown document icon (16-256, from Markdown.png): the installer's DefaultIcon of .md files, and the default of
+		     Settings > General > Markdown file icon (Services.FileTypeIcon) for the installed and the portable copy alike. -->
+		<Content Include="Assets\MarkdownFile.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
 		<None Update="MicrosoftEdgeWebview2Setup.exe" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 

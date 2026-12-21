@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Tāruatia te putanga</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Ata o ngā kōnae Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Te ata o ngā kōnae .md i te Kaitūhura Kōnae. Ka kitea anake i te wā e huakina ana ngā kōnae .md e tēnei taupānga hei taunoa.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Tuhinga Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Ata o te taupānga</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Ritenga…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Kāore e taea tēnei kōnae te whakamahi hei ata. Kōwhiria he kōnae .ico, he pikitia .png rānei.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Ngā kōnae Markdown i Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Kāore tēnei kape i tāutaina. Rēhitatia mō tō pūkete Windows kia puta ai i te “Huaki mā” mō ngā kōnae Markdown, ā, kia whakaatu i te ata i runga; tangohia i mua i tō muku i tēnei kape.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Rēhita ki Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Tango i Windows</value>
+  </data>
 </root>

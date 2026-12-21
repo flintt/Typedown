@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>ਸੰਸਕਰਣ ਕਾਪੀ ਕਰੋ</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown ਫ਼ਾਈਲ ਆਈਕਨ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>ਫ਼ਾਈਲ ਐਕਸਪਲੋਰਰ ਵਿੱਚ .md ਫ਼ਾਈਲਾਂ ਦਾ ਆਈਕਨ। ਇਹ ਸਿਰਫ਼ ਉਦੋਂ ਦਿਸਦਾ ਹੈ ਜਦੋਂ ਇਹ ਐਪ .md ਫ਼ਾਈਲਾਂ ਨੂੰ ਪੂਰਵ-ਨਿਰਧਾਰਤ ਤੌਰ ’ਤੇ ਖੋਲ੍ਹਦੀ ਹੈ।</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown ਦਸਤਾਵੇਜ਼</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>ਐਪ ਆਈਕਨ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>ਕਸਟਮ…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>ਇਹ ਫ਼ਾਈਲ ਆਈਕਨ ਵਜੋਂ ਵਰਤੀ ਨਹੀਂ ਜਾ ਸਕਦੀ। ਕੋਈ .ico ਫ਼ਾਈਲ ਜਾਂ .png ਤਸਵੀਰ ਚੁਣੋ।</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows ਵਿੱਚ Markdown ਫ਼ਾਈਲਾਂ</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>ਇਹ ਕਾਪੀ ਸਥਾਪਤ ਨਹੀਂ ਹੈ। Markdown ਫ਼ਾਈਲਾਂ ਲਈ “ਇਸ ਨਾਲ ਖੋਲ੍ਹੋ” ਵਿੱਚ ਆਉਣ ਅਤੇ ਉੱਪਰਲਾ ਆਈਕਨ ਦਿਖਾਉਣ ਲਈ ਇਸ ਨੂੰ ਆਪਣੇ Windows ਖਾਤੇ ਲਈ ਰਜਿਸਟਰ ਕਰੋ; ਇਹ ਕਾਪੀ ਮਿਟਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਨੂੰ ਹਟਾਓ।</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows ਵਿੱਚ ਰਜਿਸਟਰ ਕਰੋ</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows ਤੋਂ ਹਟਾਓ</value>
+  </data>
 </root>

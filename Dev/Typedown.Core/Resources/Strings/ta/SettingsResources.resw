@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>பதிப்பை நகலெடு</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown கோப்பு ஐகான்</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>File Explorer-இல் .md கோப்புகளின் ஐகான். இந்தப் பயன்பாடு .md கோப்புகளை இயல்பாகத் திறக்கும்போது மட்டுமே இது தெரியும்.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown ஆவணம்</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>பயன்பாட்டு ஐகான்</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>தனிப்பயன்…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>இந்தக் கோப்பை ஐகானாகப் பயன்படுத்த முடியாது. ஒரு .ico கோப்பு அல்லது .png படத்தைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows-இல் Markdown கோப்புகள்</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>இந்த நகல் நிறுவப்படவில்லை. Markdown கோப்புகளுக்கான “இதில் திற” பட்டியலில் இருக்கவும் மேலே உள்ள ஐகானைக் காட்டவும் உங்கள் Windows கணக்கில் இதைப் பதிவுசெய்யவும்; இந்த நகலை நீக்கும் முன் இதை அகற்றவும்.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows-இல் பதிவுசெய்</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows-இலிருந்து அகற்று</value>
+  </data>
 </root>

@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Kopeeri versioon</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdowni failide ikoon</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>.md-failide ikoon File Exploreris. See on nähtav ainult siis, kui see rakendus avab .md-failid vaikimisi.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdowni dokument</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Rakenduse ikoon</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Kohandatud…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Seda faili ei saa ikoonina kasutada. Valige .ico-fail või .png-pilt.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdowni failid Windowsis</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>See koopia pole installitud. Registreerige see oma Windowsi kontole, et see oleks Markdowni failide puhul menüüs „Ava rakendusega“ ja näitaks ülaltoodud ikooni; eemaldage see enne selle koopia kustutamist.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Registreeri Windowsis</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Eemalda Windowsist</value>
+  </data>
 </root>

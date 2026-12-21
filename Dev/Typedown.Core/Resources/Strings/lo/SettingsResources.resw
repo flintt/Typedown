@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>ສຳເນົາເວີຊັນ</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>ໄອຄອນໄຟລ໌ Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>ໄອຄອນຂອງໄຟລ໌ .md ໃນ File Explorer. ມັນຈະສະແດງສະເພາະເມື່ອແອັບນີ້ເປີດໄຟລ໌ .md ເປັນຄ່າເລີ່ມຕົ້ນເທົ່ານັ້ນ.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>ເອກະສານ Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>ໄອຄອນແອັບ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>ກຳນົດເອງ…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>ບໍ່ສາມາດໃຊ້ໄຟລ໌ນີ້ເປັນໄອຄອນໄດ້. ກະລຸນາເລືອກໄຟລ໌ .ico ຫຼື ຮູບ .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>ໄຟລ໌ Markdown ໃນ Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>ສຳເນົານີ້ບໍ່ໄດ້ຕິດຕັ້ງ. ລົງທະບຽນມັນສຳລັບບັນຊີ Windows ຂອງທ່ານ ເພື່ອໃຫ້ມັນຢູ່ໃນ “ເປີດດ້ວຍ” ສຳລັບໄຟລ໌ Markdown ແລະ ສະແດງໄອຄອນຂ້າງເທິງ; ເອົາມັນອອກກ່ອນລຶບສຳເນົານີ້.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>ລົງທະບຽນກັບ Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>ເອົາອອກຈາກ Windows</value>
+  </data>
 </root>

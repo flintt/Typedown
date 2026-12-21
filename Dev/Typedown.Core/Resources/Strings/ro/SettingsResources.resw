@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Copiază versiunea</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Pictograma fișierelor Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Pictograma fișierelor .md în Explorer. Se vede doar cât timp această aplicație deschide implicit fișierele .md.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Document Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Pictograma aplicației</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Personalizată…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Acest fișier nu poate fi folosit ca pictogramă. Alegeți un fișier .ico sau o imagine .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Fișiere Markdown în Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Această copie nu este instalată. Înregistrați-o pentru contul dvs. Windows ca să apară în „Deschidere cu” pentru fișierele Markdown și să afișeze pictograma de mai sus; eliminați-o înainte de a șterge această copie.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Înregistrare în Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Eliminare din Windows</value>
+  </data>
 </root>

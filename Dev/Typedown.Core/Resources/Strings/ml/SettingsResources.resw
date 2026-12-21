@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>പതിപ്പ് പകർത്തുക</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown ഫയൽ ഐക്കൺ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>ഫയൽ എക്സ്പ്ലോററിലെ .md ഫയലുകളുടെ ഐക്കൺ. ഈ ആപ്പ് .md ഫയലുകൾ ഡിഫോൾട്ടായി തുറക്കുമ്പോൾ മാത്രമേ ഇത് കാണൂ.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown ഡോക്യുമെന്റ്</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>ആപ്പ് ഐക്കൺ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>ഇഷ്ടാനുസൃതം…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>ഈ ഫയൽ ഐക്കണായി ഉപയോഗിക്കാനാവില്ല. ഒരു .ico ഫയലോ .png ചിത്രമോ തിരഞ്ഞെടുക്കുക.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows-ലെ Markdown ഫയലുകൾ</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>ഈ പകർപ്പ് ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല. Markdown ഫയലുകളുടെ “ഇതുപയോഗിച്ച് തുറക്കുക” എന്നതിൽ വരാനും മുകളിലെ ഐക്കൺ കാണിക്കാനും ഇത് നിങ്ങളുടെ Windows അക്കൗണ്ടിൽ രജിസ്റ്റർ ചെയ്യുക; ഈ പകർപ്പ് ഇല്ലാതാക്കുന്നതിന് മുമ്പ് ഇത് നീക്കം ചെയ്യുക.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Windows-ൽ രജിസ്റ്റർ ചെയ്യുക</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Windows-ൽ നിന്ന് നീക്കം ചെയ്യുക</value>
+  </data>
 </root>

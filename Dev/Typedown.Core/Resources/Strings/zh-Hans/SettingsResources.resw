@@ -1198,4 +1198,44 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>复制版本号</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown 文件图标</value>
+    <comment>设置 → 常规 → Markdown 文件图标（标题）</comment>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>资源管理器里 .md 文件的图标。只有 .md 文件默认用本应用打开时才看得到。</value>
+    <comment>设置 → 常规 → Markdown 文件图标（说明：只有 .md 默认用本应用打开时才看得到）</comment>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown 文档</value>
+    <comment>Markdown 文件图标的选项：Markdown 文档图标（默认）</comment>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>应用图标</value>
+    <comment>Markdown 文件图标的选项：应用自己的图标</comment>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>自定义…</value>
+    <comment>Markdown 文件图标的选项：自定义（选 .ico 或 .png 文件）</comment>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>这个文件不能用作图标。请选择 .ico 文件或 .png 图片。</value>
+    <comment>选的文件不能用作图标时的提示</comment>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Windows 中的 Markdown 文件</value>
+    <comment>设置 → 常规：便携版把 Markdown 文件类型登记到 Windows（标题）</comment>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>这份程序没有安装。登记到你的 Windows 账户后，Markdown 文件的“打开方式”里会有它，并显示上面的图标；删除这份程序前请先去掉。</value>
+    <comment>设置 → 常规：便携版登记文件类型（说明）</comment>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>登记到 Windows</value>
+    <comment>按钮：为当前用户登记文件类型</comment>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>从 Windows 去掉</value>
+    <comment>按钮：去掉登记的文件类型</comment>
+  </data>
 </root>

@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Kopioi versio</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Markdown-tiedostojen kuvake</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>.md-tiedostojen kuvake Resurssienhallinnassa. Se näkyy vain, kun tämä sovellus avaa .md-tiedostot oletuksena.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown-asiakirja</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Sovelluksen kuvake</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Mukautettu…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Tätä tiedostoa ei voi käyttää kuvakkeena. Valitse .ico-tiedosto tai .png-kuva.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown-tiedostot Windowsissa</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Tätä kopiota ei ole asennettu. Rekisteröi se Windows-tilillesi, jotta se on Markdown-tiedostojen ”Avaa sovelluksessa” -valikossa ja näyttää yllä olevan kuvakkeen; poista se ennen kuin poistat tämän kopion.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Rekisteröi Windowsiin</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Poista Windowsista</value>
+  </data>
 </root>

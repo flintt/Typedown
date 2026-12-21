@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>ሥሪቱን ቅዳ</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>የMarkdown ፋይል አዶ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>በፋይል አሳሽ ውስጥ የ.md ፋይሎች አዶ። ይህ መተግበሪያ .md ፋይሎችን በነባሪ ሲከፍት ብቻ ይታያል።</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown ሰነድ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>የመተግበሪያ አዶ</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>ብጁ…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>ይህ ፋይል እንደ አዶ ሊያገለግል አይችልም። .ico ፋይል ወይም .png ምስል ይምረጡ።</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown ፋይሎች በWindows ውስጥ</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>ይህ ቅጂ አልተጫነም። ለMarkdown ፋይሎች በ“ክፈት በ” ውስጥ እንዲገኝ እና ከላይ ያለውን አዶ እንዲያሳይ ለWindows መለያዎ ያስመዝግቡት፤ ይህን ቅጂ ከመሰረዝዎ በፊት ያስወግዱት።</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>በWindows ያስመዝግቡ</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>ከWindows ያስወግዱ</value>
+  </data>
 </root>

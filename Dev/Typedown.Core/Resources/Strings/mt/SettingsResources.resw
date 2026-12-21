@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Ikkopja l-verżjoni</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Ikona tal-fajls Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>L-ikona tal-fajls .md fil-File Explorer. Tidher biss sakemm din l-app tiftaħ il-fajls .md b’mod awtomatiku.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Dokument Markdown</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Ikona tal-app</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Personalizzata…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Dan il-fajl ma jistax jintuża bħala ikona. Agħżel fajl .ico jew stampa .png.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Fajls Markdown fil-Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Din il-kopja mhix installata. Irreġistraha għall-kont tiegħek tal-Windows biex tkun f’“Iftaħ b’” għall-fajls Markdown u turi l-ikona ta’ hawn fuq; neħħiha qabel ma tħassar din il-kopja.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Irreġistra fil-Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Neħħi mill-Windows</value>
+  </data>
 </root>

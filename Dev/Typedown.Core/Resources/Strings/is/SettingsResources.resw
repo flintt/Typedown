@@ -1161,4 +1161,34 @@
   <data name="About.CopyVersion" xml:space="preserve">
     <value>Afrita útgáfu</value>
   </data>
+  <data name="General.MarkdownFileIcon.Title" xml:space="preserve">
+    <value>Tákn Markdown-skráa</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Description" xml:space="preserve">
+    <value>Tákn .md-skráa í File Explorer. Það sést aðeins á meðan þetta forrit opnar .md-skrár sjálfgefið.</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Markdown" xml:space="preserve">
+    <value>Markdown-skjal</value>
+  </data>
+  <data name="General.MarkdownFileIcon.App" xml:space="preserve">
+    <value>Tákn forritsins</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Custom" xml:space="preserve">
+    <value>Sérsniðið…</value>
+  </data>
+  <data name="General.MarkdownFileIcon.Unusable" xml:space="preserve">
+    <value>Ekki er hægt að nota þessa skrá sem tákn. Veldu .ico-skrá eða .png-mynd.</value>
+  </data>
+  <data name="General.MarkdownFileType.Title" xml:space="preserve">
+    <value>Markdown-skrár í Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Description" xml:space="preserve">
+    <value>Þetta eintak er ekki uppsett. Skráðu það fyrir Windows-aðganginn þinn svo það sé í „Opna með“ fyrir Markdown-skrár og sýni táknið hér fyrir ofan; fjarlægðu það áður en þú eyðir þessu eintaki.</value>
+  </data>
+  <data name="General.MarkdownFileType.Register" xml:space="preserve">
+    <value>Skrá í Windows</value>
+  </data>
+  <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
+    <value>Fjarlægja úr Windows</value>
+  </data>
 </root>
