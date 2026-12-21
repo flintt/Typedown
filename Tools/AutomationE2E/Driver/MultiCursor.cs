@@ -107,20 +107,24 @@ internal static partial class Program
             await Reset();
             var top = await At(2, 0);
             var bottom = await At(4, 0);
-            await Eval("(() => { window.__mu01 = []; for (const t of ['keydown', 'keyup', 'mousedown', 'mouseup']) document.addEventListener(t, e => window.__mu01.push(t + (e.altKey ? '+alt' : '') + (e.key ? ':' + e.key : '')), true); return true })()");
+            await Eval("(() => { window.__mu01 = []; for (const t of ['keydown', 'keyup', 'mousedown', 'mouseup', 'mousemove']) document.addEventListener(t, e => window.__mu01.push(t + (e.altKey ? '+alt' : '') + (e.key ? ':' + e.key : '')), true); return true })()");
             await Activate(window);
-            SetCursorPos(top.X, top.Y);
+            // Moved as a mouse moves (absolute moves sent as input; SetCursorPos made no mousemove the page heard: job 1335).
+            int screenW = GetSystemMetrics(0), screenH = GetSystemMetrics(1);
+            void MoveTo(int x, int y) => Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dx = x * 65535 / (screenW - 1), dy = y * 65535 / (screenH - 1), dwFlags = 0x0001 | 0x8000 } } });
+            foreach (var dx in new[] { -6, -3, 0 }) { MoveTo(top.X + dx, top.Y); await Task.Delay(40); }
             await Task.Delay(100);
             Send(Key(Alt, false));
             await Task.Delay(60);
             Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } });
-            for (var k = 1; k <= 10; k++) { SetCursorPos(top.X, top.Y + (bottom.Y - top.Y) * k / 10); await Task.Delay(40); }
+            for (var k = 1; k <= 12; k++) { MoveTo(top.X + 2, top.Y + (bottom.Y - top.Y) * k / 12); await Task.Delay(40); }
+            await Task.Delay(150);
             Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
             await Task.Delay(60);
             Send(Key(Alt, true));
             await Task.Delay(400);
             (n, _) = await State();
-            notes.Add($"Alt+drag: {n} cursors; the page heard: {(string?)await Eval("(window.__mu01 || []).join(' ')")}");
+            notes.Add($"Alt+drag: {n} cursors; the page heard: {(string?)await Eval("(window.__mu01 || []).filter((e, i, a) => !(e.startsWith('mousemove') && a[i - 1] === e)).join(' ')")}");
             Check(n == 3, $"Alt+drag over three lines: three cursors ({n})");
             TypeText("Z");
             await Task.Delay(600);
