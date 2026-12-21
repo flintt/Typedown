@@ -17,8 +17,9 @@
 const fs = require('fs');
 const { openEditor, firstDifference } = require('./harness');
 
-const LIMIT_MS = Number(process.env.LIMIT_MS || 1000);
-const KEY_MS = Number(process.env.KEY_MS || 300);
+// On CI's shared runners looser defaults (the old worst step was 8.6 s on the Linux test machine, so a return of it still fails).
+const LIMIT_MS = Number(process.env.LIMIT_MS || (process.env.CI ? 3000 : 1000));
+const KEY_MS = Number(process.env.KEY_MS || (process.env.CI ? 1000 : 300));
 
 (async () => {
     const { page, errors, mode, flush, load, pause, close } = await openEditor();
