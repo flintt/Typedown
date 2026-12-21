@@ -25,8 +25,17 @@ internal static partial class Program
                 var window = await WindowOf(windowId, c);
                 await c.Call("document.focus", new { documentId = id });
                 await Task.Delay(1200);
-                AutomationElement? Picker() => AutomationElement.RootElement.FindAll(TreeScope.Children, new PropertyCondition(AutomationElement.ProcessIdProperty, hostPid))
-                    .Cast<AutomationElement>().FirstOrDefault(w => w.Current.ClassName == "#32770" && new IntPtr(w.Current.NativeWindowHandle) != window);
+                // The picker: the window in front, a common dialog (#32770) of the app's - owned by the main window, UI
+                // Automation shows it under that window, not among the desktop's (job 1332 looked there and missed it).
+                AutomationElement? Picker()
+                {
+                    var front = GetForegroundWindow();
+                    if (front == IntPtr.Zero || front == window) return null;
+                    var kind = new System.Text.StringBuilder(64);
+                    GetClassName(front, kind, 64);
+                    GetWindowThreadProcessId(front, out var pid);
+                    return kind.ToString() == "#32770" && pid == (uint)hostPid ? AutomationElement.FromHandle(front) : null;
+                }
                 Chord("Ctrl+S");
                 AutomationElement? picker = null;
                 await Eventually(() => Task.FromResult((picker = Picker()) != null), 8000);
@@ -53,6 +62,16 @@ internal static partial class Program
         }
         finally
         {
+            // A picker left open would hold every case after this one (MU01 in job 1332).
+            for (var i = 0; i < 3; i++)
+            {
+                var front = GetForegroundWindow();
+                var kind = new System.Text.StringBuilder(64);
+                GetClassName(front, kind, 64);
+                if (kind.ToString() != "#32770") break;
+                Chord("Esc");
+                await Task.Delay(500);
+            }
             foreach (var d in made) try { await c.Call("document.close", new { documentId = d, discard = true }); } catch { }
         }
     }
