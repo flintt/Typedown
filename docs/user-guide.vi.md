@@ -64,7 +64,7 @@ Các tệp văn bản thuần (`.txt`, `.text`, `.log`, và các tệp cấu hì
 
 **Thông báo ở lần sửa trực quan đầu tiên**: một số cách viết sẽ bị viết lại khi sửa trong trình soạn thảo trực quan (HTML thô, một số dạng danh sách hoặc bảng). Lần đầu tiên bạn sửa trực quan một tài liệu như vậy, một thẻ thông báo ở góc dưới bên phải cho biết những gì có thể bị viết lại; muốn giữ nguyên, hãy sửa ở chế độ mã nguồn. **Không hiển thị lại cho tài liệu này** trên thẻ thông báo tắt nó cho tài liệu đó; tắt **Thông báo khi lần chỉnh sửa đầu tiên ở chế độ trực quan có thể viết lại nội dung** trong cài đặt sẽ tắt cho mọi tài liệu.
 
-**Sửa nhiều chỗ cùng lúc (chế độ mã nguồn)**: Ctrl+nhấp thêm một con trỏ tại chỗ nhấp; giữ Alt và kéo lên hoặc xuống đặt một con trỏ trên mỗi dòng kéo qua; Ctrl+D chọn từ tại con trỏ, mỗi lần nhấn tiếp theo thêm lần xuất hiện kế tiếp của từ đó. Những gì bạn gõ hoặc xóa sau đó diễn ra ở tất cả các chỗ; một lần Ctrl+Z hoàn tác tất cả, Esc trở về một con trỏ. Chỉnh sửa trực quan không có nhiều con trỏ; để đổi một từ ở mọi chỗ, hãy dùng Tìm và thay thế (Ctrl+H).
+**Sửa nhiều chỗ cùng lúc (chế độ mã nguồn)**: Ctrl+nhấp thêm một con trỏ tại chỗ nhấp; giữ Alt và kéo lên hoặc xuống đặt một con trỏ trên mỗi dòng kéo qua; Ctrl+D chọn từ tại con trỏ, mỗi lần nhấn tiếp theo thêm lần xuất hiện kế tiếp của từ đó. Những gì bạn gõ hoặc xóa sau đó diễn ra ở tất cả các chỗ; một lần Ctrl+Z hoàn tác tất cả, Esc trở về một con trỏ. Chỉnh sửa trực quan không có nhiều con trỏ; để đổi một từ ở mọi chỗ, hãy dùng Tìm và thay thế (Ctrl+H). Alt+↑/↓ di chuyển dòng chứa con trỏ (hoặc các dòng đã chọn) lên hoặc xuống một dòng, còn Shift+Alt+↑/↓ sao chép chúng lên trên hoặc xuống dưới.
 
 F11 bật/tắt toàn màn hình.
 

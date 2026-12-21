@@ -64,7 +64,7 @@ Plain text files (`.txt`, `.text`, `.log`, and config and data files: `.ini`, `.
 
 **The notice at your first visual edit**: some ways of writing are rewritten when edited in the visual editor (raw HTML, some list or table forms). The first time you edit such a document visually, a card at the bottom right says what may be rewritten; to keep it as it is, edit in source mode. **Don't show again for this document** on the card stops it for that document; turning off **Notify when the first edit in visual mode may rewrite content** in the settings stops it for all.
 
-**Editing several places at once (source mode)**: Ctrl+click adds a cursor where you click; Alt+drag up or down puts a cursor on each line dragged over; Ctrl+D selects the word at the cursor, and each press after that adds the next occurrence of it. What you then type or delete happens at every one of them, one Ctrl+Z undoes it all, and Esc goes back to one cursor. Visual editing has no multiple cursors; to change a word throughout, use Find and Replace (Ctrl+H).
+**Editing several places at once (source mode)**: Ctrl+click adds a cursor where you click; Alt+drag up or down puts a cursor on each line dragged over; Ctrl+D selects the word at the cursor, and each press after that adds the next occurrence of it. What you then type or delete happens at every one of them, one Ctrl+Z undoes it all, and Esc goes back to one cursor. Visual editing has no multiple cursors; to change a word throughout, use Find and Replace (Ctrl+H). Alt+↑/↓ moves the line at the cursor (or the selected lines) up or down by one, and Shift+Alt+↑/↓ copies them above or below.
 
 F11 toggles full screen.
 

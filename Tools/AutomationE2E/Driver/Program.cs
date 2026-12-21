@@ -249,7 +249,7 @@ internal static partial class Program
             await Case("XM03 Open Recent's entry menu has the menus' background in the app's light, dark and black themes, the system's, and dark with a custom theme", XM03);
             await Case("SA02 Save As onto a file open in another tab is refused with a dialog: that file keeps its text, the document saved keeps its path, the file is open once", SA02);
             await Case("SA03 a document not saved yet is offered under its first level-one heading in the save picker; with none, untitled", SA03);
-            await Case("MU01 several cursors in source mode: Ctrl+click adds one, Alt+drag a column, Ctrl+D the next same word; typing goes into each; Esc leaves one; one undo takes the edit back", MU01);
+            await Case("MU01 several cursors in source mode: Ctrl+click adds one, Alt+drag a column, Ctrl+D the next same word; typing goes into each; Esc leaves one; one undo takes the edit back; Alt+Up/Down moves the line, Shift+Alt+Down copies it", MU01);
             await Case("TD01 a tab dragged past the last with a real mouse and let go looks as the other tab not shown does, and as it did before the drag; the tab shown dragged to the start still looks as the tab shown, the others as they did; dragged again at once it moves; a new tab after goes beside the others with the + after it", TD01);
             await Case("TD02 a tab dragged out of the strip and let go over the document, the status bar or the title bar opens no dialog and keeps the tabs", TD02);
             await Case("TD03 tabs put in close together (eight files opened one after another, as a session is put back) have their looks set fewer times than tabs put in, not twice for each; no tab's states logged while they are as set", TD03);

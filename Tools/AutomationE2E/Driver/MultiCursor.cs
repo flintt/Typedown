@@ -7,7 +7,8 @@ using Newtonsoft.Json.Linq;
 /// MU01 (the user, 2026-12-21: editing several places at once): source mode with a real mouse and keyboard. Ctrl+click
 /// adds a cursor, and a letter typed goes in at each; Esc leaves one cursor; one Ctrl+Z takes the whole edit back.
 /// Ctrl+D selects the word at the cursor, then its next occurrence each time, and a word typed replaces each. Alt+drag
-/// makes a column of cursors (Alt let go, no menu taken the keys). Each step's text read back from the document.
+/// makes a column of cursors (Alt let go, no menu taken the keys). Alt+Up/Down moves the line, Shift+Alt+Down copies it
+/// (F12). Each step's text read back from the document.
 /// </summary>
 internal static partial class Program
 {
@@ -130,6 +131,32 @@ internal static partial class Program
             await Task.Delay(600);
             (_, text) = await State();
             Check(text == "# MU01\n\nZalpha one\nZalpha two\nZalpha three\nbeta\n", "Z typed at the start of each line (Alt let go took no keys): " + text.Replace("\n", "|"));
+
+            // Lines moved and copied (F12, a store review): Alt+Down moves the line under the cursor one down, Alt+Up
+            // back; Shift+Alt+Down copies it below; one Ctrl+Z takes the copy back. Real keys: the window's menu keys
+            // must not take Alt.
+            await Reset();
+            await Eval($"{Cm}.focus(); {Cm}.setCursor({{ line: 2, ch: 3 }})");
+            await Task.Delay(300);
+            Chord("Alt+Down");
+            await Task.Delay(500);
+            (n, text) = await State();
+            Check(text == "# MU01\n\nalpha two\nalpha one\nalpha three\nbeta\n", "Alt+Down moves the line one down: " + text.Replace("\n", "|"));
+            Chord("Alt+Up");
+            await Task.Delay(500);
+            (n, text) = await State();
+            Check(text == Start, "Alt+Up moves it back: " + text.Replace("\n", "|"));
+            Chord("Shift+Alt+Down");
+            await Task.Delay(500);
+            (n, text) = await State();
+            Check(text == "# MU01\n\nalpha one\nalpha one\nalpha two\nalpha three\nbeta\n", "Shift+Alt+Down copies the line below: " + text.Replace("\n", "|"));
+            var line = (int?)await Eval($"{Cm}.getCursor().line");
+            Check(line == 3, $"the cursor on the copy (line {line})");
+            Check(await Eventually(async () => (await Saved()) == text, 4000), "the document has the copy (the host's copy)");
+            Chord("Ctrl+Z");
+            await Task.Delay(800);
+            (n, text) = await State();
+            Check(text == Start, "one Ctrl+Z takes the copy back: " + text.Replace("\n", "|"));
         }
         finally
         {

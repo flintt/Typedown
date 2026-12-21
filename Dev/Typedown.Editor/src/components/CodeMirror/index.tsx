@@ -43,16 +43,66 @@ const codeMirrorKey = (binding: any) => {
     return (binding.shift ? 'Shift-' : '') + (binding.ctrl ? 'Ctrl-' : '') + (binding.alt ? 'Alt-' : '') + name
 }
 
+// Shift+Alt+Up/Down (F12), as VS Code: every selection's whole lines copied, the selections then on the copy below
+// (down) or still on the upper one (up). Overlapping or touching selections share their lines; a selection ending at
+// the start of a line leaves that line out. One operation: one change for the host's undo.
+export function copyLines(cm: any, down: boolean) {
+    const sels = cm.listSelections().map((r: any) => {
+        const from = r.from(), to = r.to()
+        const last = to.line > from.line && to.ch === 0 ? to.line - 1 : to.line
+        return { anchor: r.anchor, head: r.head, first: from.line, last }
+    })
+    const blocks: { first: number, last: number }[] = []
+    for (const s of [...sels].sort((a: any, b: any) => a.first - b.first)) {
+        const b = blocks[blocks.length - 1]
+        if (b && s.first <= b.last + 1) b.last = Math.max(b.last, s.last)
+        else blocks.push({ first: s.first, last: s.last })
+    }
+    const size = (b: { first: number, last: number }) => b.last - b.first + 1
+    cm.operation(() => {
+        for (let i = blocks.length - 1; i >= 0; i--) {
+            const b = blocks[i]
+            const lines: string[] = []
+            for (let l = b.first; l <= b.last; l++) lines.push(cm.getLine(l))
+            if (down) cm.replaceRange(lines.join('\n') + '\n', { line: b.first, ch: 0 })
+            else if (b.last === cm.lastLine()) cm.replaceRange('\n' + lines.join('\n'), { line: b.last, ch: cm.getLine(b.last).length })
+            else cm.replaceRange(lines.join('\n') + '\n', { line: b.last + 1, ch: 0 })
+        }
+        const shift = (line: number) => {
+            let n = 0
+            for (const b of blocks) {
+                if (b.last < line) n += size(b)
+                else if (b.first <= line) { if (down) n += size(b); break }
+            }
+            return n
+        }
+        cm.setSelections(sels.map((s: any) => ({
+            anchor: { line: s.anchor.line + shift(s.anchor.line), ch: s.anchor.ch },
+            head: { line: s.head.line + shift(s.head.line), ch: s.head.ch },
+        })))
+        cm.scrollIntoView(null)
+    })
+}
+
 // CodeMirror's own history is not the document's: the undo and redo shortcuts as set ask the host for its undo and
 // redo, and Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z given away from them do nothing (not CodeMirror's history either).
 const historyKeys = (options: any) => {
     const ask = (redo: boolean) => () => transport.postMessage('HistoryRequested', { redo })
     const nothing = () => {}
-    const keys: Record<string, string | (() => void)> = { 'Ctrl-Z': nothing, 'Ctrl-Y': nothing, 'Shift-Ctrl-Z': nothing }
+    const keys: Record<string, string | ((cm: any) => void)> = { 'Ctrl-Z': nothing, 'Ctrl-Y': nothing, 'Shift-Ctrl-Z': nothing }
     // Several places edited at once (the user, 2026-12-21): Ctrl+click adds a cursor and Alt+drag a column (CodeMirror's
     // own); Ctrl+D selects the word at the cursor, then its next occurrence each time (CodeMirror's default Ctrl-D,
     // deleting the line, is not this app's); Esc goes back to one cursor.
     keys['Ctrl-D'] = 'selectNextOccurrence'
+    // Lines moved and copied (a store review, F12): Alt+Up/Down moves the line (or the selected lines, every cursor's)
+    // one up or down, Shift+Alt+Up/Down copies them above or below (sublime's commands, as VS Code). Review mode's own
+    // Alt+Up/Down (next, previous revision) is taken first, on the window, while revisions are shown.
+    // A selection on the first line: nothing moves (sublime's command put the cursors one line up even so, the one on
+    // the first line clipped to its start). The key kept here either way.
+    keys['Alt-Up'] = (cm: any) => { if (!cm.listSelections().some((r: any) => r.from().line === cm.firstLine())) cm.execCommand('swapLineUp') }
+    keys['Alt-Down'] = (cm: any) => { cm.execCommand('swapLineDown') }
+    keys['Shift-Alt-Up'] = (cm: any) => copyLines(cm, false)
+    keys['Shift-Alt-Down'] = (cm: any) => copyLines(cm, true)
     const undo = codeMirrorKey(keyBinding(options, 'undo'))
     const redo = codeMirrorKey(keyBinding(options, 'redo'))
     if (redo === 'Ctrl-Y') keys['Shift-Ctrl-Z'] = ask(true)

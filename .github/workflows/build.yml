@@ -214,6 +214,7 @@ jobs:
           node hide-done-select-perf-check.js
           node undo-steady-check.js
           node undo-render-check.js
+          node move-lines-check.js
           node triple-click-marks-check.js
           node heading-click-check.js
           node fold-check.js
