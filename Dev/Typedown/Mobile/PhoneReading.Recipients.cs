@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
@@ -107,8 +107,24 @@ namespace Typedown.Mobile
         private static string NamesOf(IEnumerable<string> devices) => string.Join(", ", devices.Select(DisplayName));
 
         /// <summary>The phones this PC knows (the state's) and whether a document can go to some of them only - with what
-        /// to say when it cannot.</summary>
-        private sealed record PhoneChoice(List<string> Phones, bool Possible, string Why);
+        /// to say when it cannot, or when some of them cannot be left out. <paramref name="Always"/>: the phones that take
+        /// every document whatever is chosen (own storage: a phone that does not read "to", §4.6) - shown ticked and greyed,
+        /// and put in every list of chosen phones (it takes the document anyway; listed, its reading counts like the others').
+        /// Before, one such phone took the choice away from all of them (the user, 2026-12-21: a Xiaomi phone on an old
+        /// version greyed the two that could).</summary>
+        private sealed record PhoneChoice(List<string> Phones, bool Possible, string Why, IReadOnlySet<string> Always)
+        {
+            /// <summary>The chosen phones with the ones that cannot be left out; empty (every phone) when that is all of
+            /// them, or when none was chosen to begin with.</summary>
+            public IReadOnlyList<string> WithAlways(IReadOnlyList<string> chosen)
+            {
+                if (chosen is not { Count: > 0 }) return chosen;
+                var all = chosen.Union(Always).ToList();
+                return Phones.All(all.Contains) ? new List<string>() : all;
+            }
+        }
+
+        private static readonly IReadOnlySet<string> NoPhones = new HashSet<string>();
 
         private static PhoneChoice ChoiceNow()
         {
@@ -119,11 +135,14 @@ namespace Typedown.Mobile
             if (Str(state?["t"]) is "webdav" or "s3")
             {
                 // Own storage: every phone must skip what is not for it, or the ones that do not take it anyway (§4.6).
+                // A choice while one phone at least reads "to"; the others take every document.
                 var old = phones.Where(d => !Says(records?[d]?["features"])).ToList();
-                return new PhoneChoice(phones, old.Count == 0, old.Count == 0 ? null : string.Format(F("pickOwnOld"), NamesOf(old)));
+                if (old.Count == 0) return new PhoneChoice(phones, true, null, NoPhones);
+                if (old.Count < phones.Count) return new PhoneChoice(phones, true, string.Format(F("pickOwnSome"), NamesOf(old)), old.ToHashSet());
+                return new PhoneChoice(phones, false, string.Format(F("pickOwnOld"), NamesOf(old)), NoPhones);
             }
             var relayDoes = Says(state?["features"]);
-            return new PhoneChoice(phones, relayDoes, relayDoes ? null : F("pickRelayNo"));
+            return new PhoneChoice(phones, relayDoes, relayDoes ? null : F("pickRelayNo"), NoPhones);
         }
 
         /// <summary>Whether "Send to chosen phones…" is offered: two phones at least.</summary>
@@ -156,7 +175,8 @@ namespace Typedown.Mobile
                 boxes.Clear();
                 foreach (var d in choice.Phones)
                 {
-                    var box = new CheckBox { Content = DisplayName(d), IsChecked = !choice.Possible || !unticked.Contains(d), IsEnabled = choice.Possible };
+                    var always = choice.Always.Contains(d);
+                    var box = new CheckBox { Content = DisplayName(d), IsChecked = !choice.Possible || always || !unticked.Contains(d), IsEnabled = choice.Possible && !always };
                     AutomationProperties.SetAutomationId(box, "PhonePick-" + d);
                     void Follow()
                     {

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -359,14 +359,26 @@ internal static partial class Program
             await PhoneRowText(window, beta, t => t.Contains("PR49 Beta"));
             await CloseDialogs(window, Set);
 
-            // Beta's record says nothing of "to" (a phone before 0.9.19): no choice; the dialog names it.
+            // Beta's record says nothing of "to" (a phone before 0.9.19): it takes every document - ticked and greyed, named
+            // under the list - and Alpha can still be chosen (before 2026-12-21 one such phone greyed them all).
+            var listed = await c.Call("phone.list", new { refresh = false });
+            notes.Add("phone.list with an older phone: canChoose " + listed["canChoose"] + ", chooseNote " + listed["chooseNote"]);
+            Check((bool?)listed["canChoose"] == true && ((string?)listed["chooseNote"] ?? "").Contains("PR49 Beta"), "phone.list: a choice, and the note names the older phone");
             await Set("phone.pick");
             var why = "";
             await Eventually(() => Task.FromResult((why = FindIn(window, "PhonePickWhy")?.Current.Name ?? "").Contains("PR49 Beta")), 20000, 300);
             notes.Add("with an older phone: " + why);
-            notes.Add("shot, no choice with an older phone: " + Screenshot("PR49-3-no-choice"));
-            Check(why.Contains("PR49 Beta") && !why.Contains("PR49 Alpha"), "the dialog names the phone to update: " + why);
-            Check(!(await WaitFor(window, "PhonePick-" + beta, 5000)).Current.IsEnabled, "the ticks cannot be changed");
+            notes.Add("shot, an older phone among them: " + Screenshot("PR49-3-older-phone"));
+            Check(why.Contains("PR49 Beta") && !why.Contains("PR49 Alpha"), "the dialog names the phone that takes every document: " + why);
+            var betaBox = await WaitFor(window, "PhonePick-" + beta, 5000);
+            Check(!betaBox.Current.IsEnabled && ((TogglePattern)betaBox.GetCurrentPattern(TogglePattern.Pattern)).Current.ToggleState == ToggleState.On, "the older phone: ticked, and it cannot be unticked");
+            var alphaBox = await WaitFor(window, "PhonePick-" + alpha, 5000);
+            Check(alphaBox.Current.IsEnabled, "the phone that reads \"to\" can be chosen");
+            await Click(window, alphaBox);
+            // Found afresh each time: the list is filled again when the phones have been listed behind it (the ticks kept).
+            ToggleState AlphaState() { try { return FindIn(window, "PhonePick-" + alpha) is { } e ? ((TogglePattern)e.GetCurrentPattern(TogglePattern.Pattern)).Current.ToggleState : ToggleState.Indeterminate; } catch (ElementNotAvailableException) { return ToggleState.Indeterminate; } }
+            Check(await Eventually(() => Task.FromResult(AlphaState() == ToggleState.Off), 5000, 200), "Alpha unticked");
+            Check((await WaitFor(window, "PhonePickSend", 5000)).Current.IsEnabled, "Alpha unticked: Send still offered (Beta is ticked)");
             await Set("phone.closeDialog");
             await Task.Delay(800);
 

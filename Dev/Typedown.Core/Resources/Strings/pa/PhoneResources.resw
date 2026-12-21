@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0} ਨੇ “{1}” ਫ਼ੋਨ 'ਤੇ ਭੇਜਿਆ। ਇਸ ਨੂੰ ਲੈਣ ਲਈ ਫ਼ੋਨ 'ਤੇ ਹੇਠਾਂ ਖਿੱਚੋ।</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0} ਨੂੰ ਅਜੇ ਛੱਡਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ: ਜਦ ਤੱਕ ਇਸ 'ਤੇ Typeleaf Markdown 0.9.19 ਜਾਂ ਬਾਅਦ ਵਾਲੇ ਸੰਸਕਰਣ 'ਤੇ ਅੱਪਡੇਟ ਨਹੀਂ ਹੁੰਦਾ, ਇਸਨੂੰ ਹਰ ਦਸਤਾਵੇਜ਼ ਮਿਲਦਾ ਹੈ। ਬਾਕੀ ਫ਼ੋਨ ਚੁਣੇ ਜਾ ਸਕਦੇ ਹਨ।</value>
+  </data>
 </root>

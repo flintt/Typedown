@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0} hat „{1}“ an das Handy gesendet. Ziehen Sie auf dem Handy nach unten, um es abzurufen.</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0} kann noch nicht ausgelassen werden: Es erhält jedes Dokument, bis Typeleaf Markdown darauf auf 0.9.19 oder neuer aktualisiert ist. Die anderen Handys können ausgewählt werden.</value>
+  </data>
 </root>

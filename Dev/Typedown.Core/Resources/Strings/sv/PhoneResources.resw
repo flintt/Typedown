@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0} skickade ”{1}” till telefonen. Dra nedåt på telefonen för att hämta det.</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0} kan inte väljas bort än: den får alla dokument tills Typeleaf Markdown på den har uppdaterats till 0.9.19 eller senare. De andra telefonerna kan väljas.</value>
+  </data>
 </root>

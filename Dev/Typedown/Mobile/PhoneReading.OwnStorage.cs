@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
@@ -332,7 +332,10 @@ namespace Typedown.Mobile
                 // "to" only while every phone listed NOW reads it (§4.6): one that joined since, or whose record does not
                 // open, would take the document anyway (V2-a, V2-b) - so no choice then, said as the dialog says it.
                 await NotePhones(app, inbox, await DevicesOf(inbox));
-                if (ChoiceNow() is { Possible: false } no) throw new ChoiceUnavailableException(no.Why);
+                var now = ChoiceNow();
+                if (!now.Possible) throw new ChoiceUnavailableException(now.Why);
+                // A phone that does not read "to" (one that joined since, or was not updated) takes it anyway: listed too.
+                to = now.WithAlways(to);
             }
             try { await store.Upload(objectId, blob, DateTimeOffset.UtcNow, to); }
             catch (Exception)

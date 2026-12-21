@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0} نے “{1}” فون پر بھیج دیا۔ وصول کرنے کے لیے فون پر نیچے کی طرف کھینچیں۔</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0} کو ابھی چھوڑا نہیں جا سکتا: جب تک اس پر Typeleaf Markdown کو 0.9.19 یا بعد کے ورژن پر اپ ڈیٹ نہیں کیا جاتا، اسے ہر دستاویز ملتی ہے۔ باقی فونز منتخب کیے جا سکتے ہیں۔</value>
+  </data>
 </root>

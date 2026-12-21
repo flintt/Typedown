@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0} je poslal »{1}« v telefon. V telefonu povlecite navzdol, da ga prejmete.</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0} še ni mogoče izpustiti: prejme vsak dokument, dokler Typeleaf Markdown v njem ni posodobljen na različico 0.9.19 ali novejšo. Druge telefone lahko izberete.</value>
+  </data>
 </root>

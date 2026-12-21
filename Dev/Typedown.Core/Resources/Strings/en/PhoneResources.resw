@@ -625,6 +625,9 @@
   <data name="pickOwnOld" xml:space="preserve">
     <value>To send to chosen phones only, first update Typeleaf Markdown to 0.9.19 or later on: {0}. Until then the document goes to all phones.</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0} cannot be left out yet: it gets every document until Typeleaf Markdown on it is updated to 0.9.19 or later. The other phones can be chosen.</value>
+  </data>
   <data name="recipientsIgnored" xml:space="preserve">
     <value>The relay did not take the choice of phones, so nothing was sent (it would have gone to every phone). Send to phone sends to all of them.</value>
   </data>

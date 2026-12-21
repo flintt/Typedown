@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0} bagħat “{1}” lill-mowbajl. Iġbed 'l isfel fuq il-mowbajl biex tirċevih.</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0} għadu ma jistax jitħalla barra: jirċievi kull dokument sakemm Typeleaf Markdown fuqu jiġi aġġornat għal 0.9.19 jew aktar ġdid. Il-mowbajls l-oħra jistgħu jintgħażlu.</value>
+  </data>
 </root>

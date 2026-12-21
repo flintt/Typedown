@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0}이(가) “{1}”을(를) 휴대폰으로 보냈습니다. 휴대폰에서 아래로 당겨 새로 고치면 받을 수 있습니다.</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0}은(는) 아직 제외할 수 없습니다: 해당 휴대폰의 Typeleaf Markdown을 0.9.19 이상으로 업데이트할 때까지 모든 문서를 받습니다. 다른 휴대폰은 선택할 수 있습니다.</value>
+  </data>
 </root>

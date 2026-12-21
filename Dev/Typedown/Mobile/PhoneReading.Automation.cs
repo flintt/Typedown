@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -91,7 +91,8 @@ namespace Typedown.Mobile
             }
             var choice = ChoiceNow();
             result.CanChoose = choice.Possible;
-            result.ChooseNote = choice.Possible ? null : choice.Why;
+            // Also when a choice is possible but some phones take every document (they are named).
+            result.ChooseNote = choice.Why;
             return result;
         }
 

@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0} enviou «{1}» para o telemóvel. Deslize para baixo no telemóvel para o receber.</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0} ainda não pode ficar de fora: recebe todos os documentos até que o Typeleaf Markdown nele seja atualizado para a versão 0.9.19 ou posterior. Os outros telemóveis podem ser escolhidos.</value>
+  </data>
 </root>

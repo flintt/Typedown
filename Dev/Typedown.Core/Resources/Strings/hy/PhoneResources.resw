@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0}-ն ուղարկեց «{1}»-ը հեռախոսին։ Հեռախոսում քաշեք ներքև՝ ստանալու համար։</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0}-ը դեռ հնարավոր չէ բաց թողնել. այն ստանում է յուրաքանչյուր փաստաթուղթ, մինչև դրա վրա Typeleaf Markdown-ը թարմացվի 0.9.19 կամ ավելի նոր տարբերակի։ Մյուս հեռախոսները կարելի է ընտրել։</value>
+  </data>
 </root>

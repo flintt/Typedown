@@ -367,7 +367,7 @@ MVP 为每个方法定义服务端超时，并在连接断开时取消尚未开�
 | `phone.list` | 查询 | 配对的手机和“发送到手机”的状态（`phone.read`） |
 | `phone.send` | 命令 | 把一篇文档发送到配对的手机（`phone.send`） |
 
-`phone.list { refresh? }` 返回 `{ enabled, setUp, transport, canChoose, chooseNote?, fresh, phones: [{ phoneId, name, lastSeen, added }] }`。`enabled` 是“设置 > 导出 > 发送到手机”；`setUp` 表示发送不需要先问用户（同意过中转，或选了自己的存储）；`transport` 是 `relay`、`webdav`、`s3` 或 `null`；`canChoose` 表示能只发给其中几部（中转和每部手机的 App 都支持）。`refresh` 默认 `true`：向中转或存储重新列一次手机（一次网络请求，20 秒为限，失败时返回本机记得的列表、`fresh: false`）；开关关着或还没设置时不发任何网络请求。`lastSeen` 只有中转知道，自有存储上是 `null`。
+`phone.list { refresh? }` 返回 `{ enabled, setUp, transport, canChoose, chooseNote?, fresh, phones: [{ phoneId, name, lastSeen, added }] }`。`enabled` 是“设置 > 导出 > 发送到手机”；`setUp` 表示发送不需要先问用户（同意过中转，或选了自己的存储）；`transport` 是 `relay`、`webdav`、`s3` 或 `null`；`canChoose` 表示能只发给其中几部（中转支持；自有存储上至少一部手机的 App 支持）；`chooseNote` 在不能选时说原因，能选但有手机的 App 太旧时说哪几部总会收到（发给选定的手机时它们也被算进去）。`refresh` 默认 `true`：向中转或存储重新列一次手机（一次网络请求，20 秒为限，失败时返回本机记得的列表、`fresh: false`）；开关关着或还没设置时不发任何网络请求。`lastSeen` 只有中转知道，自有存储上是 `null`。
 
 `phone.send { documentId | path, phones? }` 和“文件 > 导出 > 发送到手机”走同一条路：文档在屏幕外渲染（用户正在看的标签不切换），图片打包、按中转的单篇上限缩小，端到端加密后交给中转或用户自己的存储，手机下次刷新时取走。`documentId` 发送打开的文档的当前正文（未保存的修改也算，`unsaved` 说明）；`path` 是 Markdown 或文本文件的绝对路径，不打开它（已在某个标签里打开时取编辑器里的正文）。`phones` 按 `phoneId` 或名字（不分大小写）选手机，省略时发给全部；列出了全部手机等于省略。成功返回 `{ status: "sent", title, bytes, transport, unsaved, allPhones, to, notReached, picturesMadeSmaller, picturesLeftOut, documentId? , path? }`：`sent` 表示文档已在收件箱里等手机来取，不表示手机已经收到；`notReached` 是选中但已不在收件箱里的手机（其余照发）。同一时间只发一篇：界面正在发送时，调用等它结束（最多 3 分钟，之后 `phone_send_failed`、`reason: busy`）。
 

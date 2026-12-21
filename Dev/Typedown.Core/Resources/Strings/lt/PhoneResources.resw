@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0} išsiuntė „{1}“ į telefoną. Telefone patraukite žemyn, kad gautumėte.</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0} kol kas negalima praleisti: jis gauna kiekvieną dokumentą, kol jame „Typeleaf Markdown“ nebus atnaujinta į 0.9.19 ar naujesnę versiją. Kitus telefonus galima pasirinkti.</value>
+  </data>
 </root>

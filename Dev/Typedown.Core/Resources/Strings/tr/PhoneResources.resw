@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0}, “{1}” belgesini telefona gönderdi. Almak için telefonda aşağı çekin.</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>{0} henüz dışarıda bırakılamaz: üzerindeki Typeleaf Markdown 0.9.19 veya üstüne güncellenene kadar her belgeyi alır. Diğer telefonlar seçilebilir.</value>
+  </data>
 </root>

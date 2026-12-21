@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>{0} ส่ง “{1}” ไปยังโทรศัพท์แล้ว ดึงหน้าจอลงบนโทรศัพท์เพื่อรับ</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>ยังไม่สามารถไม่เลือก {0} ได้: เครื่องนี้จะได้รับเอกสารทุกฉบับจนกว่า Typeleaf Markdown บนเครื่องจะอัปเดตเป็น 0.9.19 ขึ้นไป โทรศัพท์เครื่องอื่นเลือกได้ตามปกติ</value>
+  </data>
 </root>

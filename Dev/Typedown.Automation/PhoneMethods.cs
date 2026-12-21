@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -106,7 +106,8 @@ namespace Typedown.Automation
                     ["fresh"] = state.Fresh,
                     ["phones"] = new JArray(state.Phones.Select(Phone)),
                 };
-                if (!state.CanChoose && state.ChooseNote != null) result["chooseNote"] = state.ChooseNote;
+                // Why there is no choice, or which phones take every document whatever is chosen.
+                if (state.ChooseNote != null) result["chooseNote"] = state.ChooseNote;
                 return result;
             }));
             table.Add(new MethodDescriptor("phone.send", Scopes.PhoneSend, "phone.send/1", async (c, ct) =>

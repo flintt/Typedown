@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -467,7 +467,8 @@ namespace Typedown.Mobile
                 phonesPanel.Children.Add(new TextBlock { Text = F("batchToWhich") });
                 foreach (var d in choice.Phones)
                 {
-                    var box = new CheckBox { Content = DisplayName(d), IsChecked = !choice.Possible || last is not { Count: > 0 } || last.Contains(d), IsEnabled = choice.Possible };
+                    var always = choice.Always.Contains(d);
+                    var box = new CheckBox { Content = DisplayName(d), IsChecked = !choice.Possible || always || last is not { Count: > 0 } || last.Contains(d), IsEnabled = choice.Possible && !always };
                     AutomationProperties.SetAutomationId(box, "PhoneBatchPhone-" + d);
                     box.Checked += (_, _) => ShowSend();
                     box.Unchecked += (_, _) => ShowSend();

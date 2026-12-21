@@ -774,4 +774,7 @@
   <data name="automationSent" xml:space="preserve">
     <value>Kua tukua e {0} te “{1}” ki te waea. Tōia whakararo i te waea kia riro mai.</value>
   </data>
+  <data name="pickOwnSome" xml:space="preserve">
+    <value>Kāore anō kia taea te waiho a {0}: ka whiwhi ia i ia tuhinga kia whakahoutia rā anō a Typeleaf Markdown ki runga ki te 0.9.19, ki tētahi putanga hou ake rānei. Ka taea te tīpako i ētahi atu waea.</value>
+  </data>
 </root>
