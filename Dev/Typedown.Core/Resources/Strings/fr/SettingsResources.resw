@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Retirer de Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Exposant et indice</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^texte^ s'affiche en exposant et ~texte~ en indice, dans l'éditeur et dans les exportations ; ~~texte~~ reste barré, et le fichier n'est pas modifié.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Éditeur Markdown par défaut</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Choisissez cette application pour les fichiers .md dans Paramètres Windows &gt; Applications &gt; Applications par défaut.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Ouvrir les applications par défaut</value>
+  </data>
 </root>

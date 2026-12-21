@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows ನಿಂದ ತೆಗೆದುಹಾಕಿ</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>ಸೂಪರ್‌ಸ್ಕ್ರಿಪ್ಟ್ ಮತ್ತು ಸಬ್‌ಸ್ಕ್ರಿಪ್ಟ್</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^ಪಠ್ಯ^ ಸೂಪರ್‌ಸ್ಕ್ರಿಪ್ಟ್ ಆಗಿ ಮತ್ತು ~ಪಠ್ಯ~ ಸಬ್‌ಸ್ಕ್ರಿಪ್ಟ್ ಆಗಿ ಕಾಣಿಸುತ್ತದೆ, ಸಂಪಾದಕದಲ್ಲಿ ಮತ್ತು ರಫ್ತುಗಳಲ್ಲಿ; ~~ಪಠ್ಯ~~ ಹೊಡೆದ ಗೆರೆಯಾಗಿಯೇ ಉಳಿಯುತ್ತದೆ, ಮತ್ತು ಫೈಲ್ ಬದಲಾಗುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>ಡೀಫಾಲ್ಟ್ Markdown ಸಂಪಾದಕ</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows ಸೆಟ್ಟಿಂಗ್‌ಗಳು &gt; ಆ್ಯಪ್‌ಗಳು &gt; ಡೀಫಾಲ್ಟ್ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ .md ಫೈಲ್‌ಗಳಿಗೆ ಈ ಆ್ಯಪ್ ಆಯ್ಕೆಮಾಡಿ.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>ಡೀಫಾಲ್ಟ್ ಆ್ಯಪ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</value>
+  </data>
 </root>

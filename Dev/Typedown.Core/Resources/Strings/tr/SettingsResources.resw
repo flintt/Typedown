@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows’tan kaldır</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Üst simge ve alt simge</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^metin^ üst simge, ~metin~ alt simge olarak gösterilir; düzenleyicide ve dışa aktarmalarda; ~~metin~~ üstü çizili kalır ve dosya değişmez.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Varsayılan Markdown düzenleyicisi</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows Ayarları &gt; Uygulamalar &gt; Varsayılan uygulamalar bölümünde .md dosyaları için bu uygulamayı seçin.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Varsayılan uygulamaları aç</value>
+  </data>
 </root>

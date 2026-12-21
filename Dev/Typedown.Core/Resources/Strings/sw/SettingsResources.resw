@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Ondoa kwenye Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Herufi za juu na za chini</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^maandishi^ huonyeshwa kama herufi za juu na ~maandishi~ kama herufi za chini, kwenye kihariri na katika uhamishaji; ~~maandishi~~ hubaki yamekatwa mstari, na faili haibadilishwi.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Kihariri chaguomsingi cha Markdown</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Chagua programu hii kwa faili za .md katika Mipangilio ya Windows &gt; Programu &gt; Programu chaguomsingi.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Fungua Programu chaguomsingi</value>
+  </data>
 </root>

@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Bain de Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Forscript agus foscript</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>Taispeántar ^téacs^ mar fhorscript agus ~téacs~ mar fhoscript, san eagarthóir agus in easpórtálacha; fanann ~~téacs~~ trasnaithe amach, agus ní athraítear an comhad.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Eagarthóir Markdown réamhshocraithe</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Roghnaigh an aip seo do chomhaid .md i Socruithe Windows &gt; Aipeanna &gt; Aipeanna réamhshocraithe.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Oscail Aipeanna réamhshocraithe</value>
+  </data>
 </root>

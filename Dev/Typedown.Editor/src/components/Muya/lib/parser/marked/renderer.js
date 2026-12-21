@@ -41,7 +41,8 @@ Renderer.prototype.emoji = function (text, emoji) {
 
 Renderer.prototype.script = function (content, marker) {
   const tagName = marker === '^' ? 'sup' : 'sub'
-  return `<${tagName}>${content}</${tagName}>`
+  // As text, as the editor shows it (^<b>^ is "<b>" raised, not a tag).
+  return `<${tagName}>${escape(content)}</${tagName}>`
 }
 
 Renderer.prototype.footnoteIdentifier = function (identifier, { footnoteId, footnoteIdentifierId, order }) {

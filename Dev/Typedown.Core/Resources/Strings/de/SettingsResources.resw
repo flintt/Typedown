@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Aus Windows entfernen</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Hoch- und Tiefstellung</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^Text^ wird hochgestellt und ~Text~ tiefgestellt angezeigt, im Editor und in Exporten; ~~Text~~ bleibt durchgestrichen, und die Datei wird nicht verändert.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Standard-Markdown-Editor</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Wählen Sie diese App für .md-Dateien unter Windows-Einstellungen &gt; Apps &gt; Standard-Apps.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Standard-Apps öffnen</value>
+  </data>
 </root>

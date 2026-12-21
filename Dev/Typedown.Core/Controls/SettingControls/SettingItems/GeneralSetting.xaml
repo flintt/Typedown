@@ -193,6 +193,14 @@
                 <Button MinWidth="120" AutomationProperties.AutomationId="MarkdownFileTypeUnregister" Content="{u:LocaleString Key=General.MarkdownFileType.Unregister}" Click="OnUnregisterFileType" Visibility="{x:Bind local:GeneralSetting.Visible(Settings.MarkdownFileTypeRegistered), Mode=OneWay}"/>
             </StackPanel>
         </controls:NormalSettingItem>
+        <!-- Windows' Default apps settings, to make this app open .md files (todo F23): the Store's package cannot make
+             itself the default, Windows asks the reader. -->
+        <controls:NormalSettingItem Title="{u:LocaleString Key=General.DefaultApp.Title}" Description="{u:LocaleString Key=General.DefaultApp.Description}">
+            <controls:NormalSettingItem.Icon>
+                <FontIcon Glyph="&#xe7ac;"/>
+            </controls:NormalSettingItem.Icon>
+            <Button MinWidth="120" AutomationProperties.AutomationId="OpenDefaultApps" Content="{u:LocaleString Key=General.DefaultApp.Button}" Click="OnOpenDefaultApps"/>
+        </controls:NormalSettingItem>
         <controls:NormalSettingItem Title="{u:LocaleString Key=General.Language.Title}" Description="{u:LocaleString Key=General.Language.Description}" HorizontalActionAlignment="Stretch">
             <controls:NormalSettingItem.Icon>
                 <FontIcon Glyph="&#xf2b7;"/>

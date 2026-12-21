@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows से निकालें</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>सुपरस्क्रिप्ट और सबस्क्रिप्ट</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^पाठ^ सुपरस्क्रिप्ट और ~पाठ~ सबस्क्रिप्ट के रूप में दिखता है, एडिटर में और एक्सपोर्ट में; ~~पाठ~~ कटा हुआ ही रहता है, और फ़ाइल नहीं बदलती।</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>डिफ़ॉल्ट Markdown एडिटर</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows सेटिंग्स &gt; ऐप्स &gt; डिफ़ॉल्ट ऐप्स में .md फ़ाइलों के लिए यह ऐप चुनें।</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>डिफ़ॉल्ट ऐप्स खोलें</value>
+  </data>
 </root>

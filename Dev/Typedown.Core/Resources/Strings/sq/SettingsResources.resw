@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Hiq nga Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Mbishkrim dhe nënshkrim</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^tekst^ shfaqet si mbishkrim dhe ~tekst~ si nënshkrim, në redaktues dhe në eksportime; ~~tekst~~ mbetet i vijëzuar, dhe skedari nuk ndryshohet.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Redaktuesi i parazgjedhur i Markdown</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Zgjidhni këtë aplikacion për skedarët .md te Cilësimet e Windows &gt; Aplikacionet &gt; Aplikacionet e parazgjedhura.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Hap aplikacionet e parazgjedhura</value>
+  </data>
 </root>

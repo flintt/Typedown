@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Odebrat z Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Horní a dolní index</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^text^ se zobrazí jako horní index a ~text~ jako dolní index, v editoru i při exportu; ~~text~~ zůstává přeškrtnutý a soubor se nemění.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Výchozí editor Markdownu</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Zvolte tuto aplikaci pro soubory .md v Nastavení Windows &gt; Aplikace &gt; Výchozí aplikace.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Otevřít výchozí aplikace</value>
+  </data>
 </root>

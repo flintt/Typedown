@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Отстрани од Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Горен и долен индекс</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^текст^ се прикажува како горен индекс, а ~текст~ како долен, во уредувачот и при извоз; ~~текст~~ останува прецртан, а датотеката не се менува.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Стандарден уредувач за Markdown</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Изберете ја оваа апликација за датотеките .md во Поставки на Windows &gt; Апликации &gt; Стандардни апликации.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Отвори стандардни апликации</value>
+  </data>
 </root>

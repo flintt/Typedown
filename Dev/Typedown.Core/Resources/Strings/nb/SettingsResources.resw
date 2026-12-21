@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Fjern fra Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Hevet og senket skrift</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^tekst^ vises som hevet skrift og ~tekst~ som senket skrift, i redigeringsprogrammet og ved eksport; ~~tekst~~ forblir gjennomstreket, og filen endres ikke.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Standard Markdown-redigeringsprogram</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Velg denne appen for .md-filer i Windows-innstillinger &gt; Apper &gt; Standardapper.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Åpne Standardapper</value>
+  </data>
 </root>

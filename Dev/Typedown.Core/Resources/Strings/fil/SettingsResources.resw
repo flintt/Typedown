@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Alisin sa Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Superscript at subscript</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>Ipinapakita ang ^teksto^ bilang superscript at ang ~teksto~ bilang subscript, sa editor at sa mga export; nananatiling strikethrough ang ~~teksto~~, at hindi binabago ang file.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Default na Markdown editor</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Piliin ang app na ito para sa mga .md file sa Windows Settings &gt; Apps &gt; Default apps.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Buksan ang Default apps</value>
+  </data>
 </root>

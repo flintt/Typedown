@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Eemalda Windowsist</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Üla- ja alaindeks</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^tekst^ kuvatakse ülaindeksina ja ~tekst~ alaindeksina, redaktoris ja eksportides; ~~tekst~~ jääb läbikriipsutatuks ning fail ei muutu.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Markdowni vaikeredaktor</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Valige see rakendus .md-failide jaoks jaotises Windowsi sätted &gt; Rakendused &gt; Vaikerakendused.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Ava vaikerakendused</value>
+  </data>
 </root>

@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Alih keluar daripada Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Superskrip dan subskrip</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^teks^ dipaparkan sebagai superskrip dan ~teks~ sebagai subskrip, dalam editor dan dalam eksport; ~~teks~~ kekal dipotong, dan fail tidak diubah.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Editor Markdown lalai</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Pilih aplikasi ini untuk fail .md dalam Tetapan Windows &gt; Aplikasi &gt; Aplikasi lalai.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Buka Aplikasi lalai</value>
+  </data>
 </root>

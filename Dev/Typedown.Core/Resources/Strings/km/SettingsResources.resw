@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>ដកចេញពី Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>អក្សរលើ និងអក្សរក្រោម</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^អត្ថបទ^ បង្ហាញជាអក្សរលើ ហើយ ~អត្ថបទ~ ជាអក្សរក្រោម ក្នុងកម្មវិធីកែសម្រួល និងការនាំចេញ; ~~អត្ថបទ~~ នៅតែមានបន្ទាត់ឆូត ហើយឯកសារមិនត្រូវបានផ្លាស់ប្តូរទេ។</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>កម្មវិធីកែ Markdown លំនាំដើម</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>ជ្រើសរើសកម្មវិធីនេះសម្រាប់ឯកសារ .md ក្នុង ការកំណត់ Windows &gt; កម្មវិធី &gt; កម្មវិធីលំនាំដើម។</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>បើកកម្មវិធីលំនាំដើម</value>
+  </data>
 </root>

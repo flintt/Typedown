@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows থেকে সরান</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>সুপারস্ক্রিপ্ট ও সাবস্ক্রিপ্ট</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^লেখা^ সুপারস্ক্রিপ্ট ও ~লেখা~ সাবস্ক্রিপ্ট হিসেবে দেখায়, এডিটরে ও এক্সপোর্টে; ~~লেখা~~ কাটা দাগই থাকে, আর ফাইল বদলায় না।</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>ডিফল্ট Markdown এডিটর</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows সেটিংস &gt; অ্যাপ &gt; ডিফল্ট অ্যাপে .md ফাইলের জন্য এই অ্যাপটি বেছে নিন।</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>ডিফল্ট অ্যাপ খুলুন</value>
+  </data>
 </root>

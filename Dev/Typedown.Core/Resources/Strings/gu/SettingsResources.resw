@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows માંથી દૂર કરો</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>સુપરસ્ક્રિપ્ટ અને સબસ્ક્રિપ્ટ</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^લખાણ^ સુપરસ્ક્રિપ્ટ તરીકે અને ~લખાણ~ સબસ્ક્રિપ્ટ તરીકે દેખાય છે, એડિટરમાં અને નિકાસમાં; ~~લખાણ~~ છેકેલું જ રહે છે, અને ફાઇલ બદલાતી નથી.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>ડિફૉલ્ટ Markdown એડિટર</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows સેટિંગ્સ &gt; ઍપ્સ &gt; ડિફૉલ્ટ ઍપ્સમાં .md ફાઇલો માટે આ ઍપ પસંદ કરો.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>ડિફૉલ્ટ ઍપ્સ ખોલો</value>
+  </data>
 </root>

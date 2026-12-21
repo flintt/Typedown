@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows から削除</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>上付き文字と下付き文字</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^テキスト^ を上付き、~テキスト~ を下付きで表示します（エディターとエクスポートの両方）。~~テキスト~~ は取り消し線のままで、ファイルは変更されません。</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>既定の Markdown エディター</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows の設定 &gt; アプリ &gt; 既定のアプリ で、.md ファイルにこのアプリを選択します。</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>既定のアプリを開く</value>
+  </data>
 </root>

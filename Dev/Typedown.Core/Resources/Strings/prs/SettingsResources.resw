@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>حذف از Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>بالانویس و زیرنویس</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^متن^ به شکل بالانویس و ~متن~ به شکل زیرنویس نمایش داده می‌شود، در ویرایشگر و در صادرات؛ ~~متن~~ خط‌خورده باقی می‌ماند و فایل تغییر نمی‌کند.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>ویرایشگر پیش‌فرض Markdown</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>در تنظیمات Windows &gt; برنامه‌ها &gt; برنامه‌های پیش‌فرض، این برنامه را برای فایل‌های ‎.md انتخاب کنید.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>باز کردن برنامه‌های پیش‌فرض</value>
+  </data>
 </root>

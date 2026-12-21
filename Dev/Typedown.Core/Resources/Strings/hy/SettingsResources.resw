@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Հեռացնել Windows-ից</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Վերին և ստորին ինդեքս</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^տեքստ^-ը ցուցադրվում է որպես վերին ինդեքս, իսկ ~տեքստ~-ը՝ ստորին, խմբագրիչում և արտահանումներում. ~~տեքստ~~-ը մնում է ջնջված, և ֆայլը չի փոխվում։</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Լռելյայն Markdown խմբագրիչ</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Ընտրեք այս հավելվածը .md ֆայլերի համար Windows-ի Կարգավորումներ &gt; Հավելվածներ &gt; Լռելյայն հավելվածներ բաժնում։</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Բացել լռելյայն հավելվածները</value>
+  </data>
 </root>

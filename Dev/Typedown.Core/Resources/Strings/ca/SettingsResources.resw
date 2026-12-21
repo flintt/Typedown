@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Treu del Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Superíndex i subíndex</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^text^ es mostra com a superíndex i ~text~ com a subíndex, a l'editor i a les exportacions; ~~text~~ continua sent ratllat, i el fitxer no es modifica.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Editor de Markdown per defecte</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Trieu aquesta aplicació per als fitxers .md a Configuració del Windows &gt; Aplicacions &gt; Aplicacions per defecte.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Obre les aplicacions per defecte</value>
+  </data>
 </root>

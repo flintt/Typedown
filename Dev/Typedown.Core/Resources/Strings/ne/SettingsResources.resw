@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows बाट हटाउनुहोस्</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>सुपरस्क्रिप्ट र सबस्क्रिप्ट</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^पाठ^ सुपरस्क्रिप्ट र ~पाठ~ सबस्क्रिप्टका रूपमा देखिन्छ, सम्पादकमा र निर्यातमा; ~~पाठ~~ काटिएकै रहन्छ, र फाइल परिवर्तन हुँदैन।</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>पूर्वनिर्धारित Markdown सम्पादक</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows सेटिङ &gt; एपहरू &gt; पूर्वनिर्धारित एपहरूमा .md फाइलका लागि यो एप छान्नुहोस्।</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>पूर्वनिर्धारित एपहरू खोल्नुहोस्</value>
+  </data>
 </root>

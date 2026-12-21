@@ -296,7 +296,9 @@ const copyCutCtrl = ContentState => {
 
     let htmlData = wrapper.innerHTML
     const textData = this.htmlToMarkdown(htmlData)
-    htmlData = svgImagesAsPng(absoluteImageUrls(marked(textData, { details: this.muya.options.detailsBlocks !== false })))
+    // ^2^ and ~2~ as the editor shows them (Settings > Editor > Superscript and subscript), as Copy as HTML and the
+    // exports have them: read without the setting they came out as text here.
+    htmlData = svgImagesAsPng(absoluteImageUrls(marked(textData, { details: this.muya.options.detailsBlocks !== false, superSubScript: !!this.muya.options.superSubScript })))
     // What the selection reads as, without Markdown (services/plainText).
     const plainText = selectionToPlainText()
 

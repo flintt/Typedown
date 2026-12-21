@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Fjarlægja úr Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Háletur og lágletur</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^texti^ birtist sem háletur og ~texti~ sem lágletur, í ritlinum og í útflutningi; ~~texti~~ er áfram yfirstrikaður og skránni er ekki breytt.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Sjálfgefinn Markdown-ritill</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Veldu þetta forrit fyrir .md-skrár í Windows-stillingum &gt; Forrit &gt; Sjálfgefin forrit.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Opna sjálfgefin forrit</value>
+  </data>
 </root>

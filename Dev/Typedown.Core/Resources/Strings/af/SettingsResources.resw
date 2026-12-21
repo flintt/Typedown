@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Verwyder uit Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Boskrif en onderskrif</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^teks^ word as boskrif en ~teks~ as onderskrif gewys, in die redigeerder en in uitvoere; ~~teks~~ bly deurgehaal, en die lêer word nie verander nie.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Verstek-Markdown-redigeerder</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Kies hierdie app vir .md-lêers in Windows-instellings &gt; Programme &gt; Verstekprogramme.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Maak Verstekprogramme oop</value>
+  </data>
 </root>

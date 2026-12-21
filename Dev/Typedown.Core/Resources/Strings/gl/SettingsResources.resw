@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Quitar de Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Superíndice e subíndice</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^texto^ móstrase como superíndice e ~texto~ como subíndice, no editor e nas exportacións; ~~texto~~ segue riscado, e o ficheiro non se modifica.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Editor de Markdown predeterminado</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Escolla esta aplicación para os ficheiros .md en Configuración de Windows &gt; Aplicacións &gt; Aplicacións predeterminadas.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Abrir aplicacións predeterminadas</value>
+  </data>
 </root>

@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Poista Windowsista</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Yläindeksi ja alaindeksi</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^teksti^ näytetään yläindeksinä ja ~teksti~ alaindeksinä, editorissa ja vienneissä; ~~teksti~~ pysyy yliviivattuna, eikä tiedosto muutu.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Oletus-Markdown-editori</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Valitse tämä sovellus .md-tiedostoille kohdassa Windowsin asetukset &gt; Sovellukset &gt; Oletussovellukset.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Avaa oletussovellukset</value>
+  </data>
 </root>

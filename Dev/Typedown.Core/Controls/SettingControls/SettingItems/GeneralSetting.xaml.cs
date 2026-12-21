@@ -140,6 +140,43 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems
             Settings.MarkdownFileTypeRegistered = false;
         }
 
+        /// <summary>
+        /// Windows' Default apps settings, where the reader picks this app for .md files: the Store's package cannot set
+        /// itself as the default (Windows asks the reader), and has no installer to do it (todo F23). A packaged copy asks
+        /// for its own page there by its AUMID (registeredAUMID, Windows 11 22H2 and later; an older Windows ignores it and
+        /// shows the list); when that is refused, or for a copy not packaged, the list itself.
+        /// </summary>
+        public static async System.Threading.Tasks.Task<bool> OpenDefaultAppsAsync()
+        {
+            const string list = "ms-settings:defaultapps";
+            string own = null;
+            try
+            {
+                if (Config.IsPackaged)
+                {
+                    var entries = await Windows.ApplicationModel.Package.Current.GetAppListEntriesAsync();
+                    var aumid = entries.Count > 0 ? entries[0].AppUserModelId : null;
+                    if (!string.IsNullOrEmpty(aumid)) own = list + "?registeredAUMID=" + Uri.EscapeDataString(aumid);
+                }
+            }
+            catch (Exception ex) { Log.Debug($"default apps: the package's AUMID not read ({ex.Message})"); }
+            foreach (var uri in own != null ? new[] { own, list } : new[] { list })
+            {
+                try
+                {
+                    if (await Windows.System.Launcher.LaunchUriAsync(new Uri(uri)))
+                    {
+                        Log.Debug($"default apps: opened {uri}");
+                        return true;
+                    }
+                }
+                catch (Exception ex) { Log.Debug($"default apps: {uri} not opened ({ex.Message})"); }
+            }
+            return false;
+        }
+
+        private async void OnOpenDefaultApps(object sender, RoutedEventArgs e) => await OpenDefaultAppsAsync();
+
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
             if (watchedSettings != null) watchedSettings.PropertyChanged -= OnSettingChanged;

@@ -237,6 +237,8 @@ InlineLexer.prototype.output = function (src) {
         const content = cap[2]
         const marker = cap[1]
         out += this.renderer.script(content, marker)
+        // On to the next token: falling through, the text rule took a ~ right after (^2^~i~ lost its subscript).
+        continue
       }
     }
 

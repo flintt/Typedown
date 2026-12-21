@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Noņemt no Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Augšraksts un apakšraksts</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^teksts^ tiek rādīts kā augšraksts un ~teksts~ kā apakšraksts, redaktorā un eksportā; ~~teksts~~ paliek pārsvītrots, un fails netiek mainīts.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Noklusējuma Markdown redaktors</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Izvēlieties šo programmu .md failiem sadaļā Windows iestatījumi &gt; Programmas &gt; Noklusējuma programmas.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Atvērt noklusējuma programmas</value>
+  </data>
 </root>

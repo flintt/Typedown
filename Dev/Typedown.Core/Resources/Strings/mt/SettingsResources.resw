@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Neħħi mill-Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Superskritt u subskritt</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^test^ jidher bħala superskritt u ~test~ bħala subskritt, fl-editur u fl-esportazzjonijiet; ~~test~~ jibqa' maqtugħ, u l-fajl ma jinbidilx.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Editur Markdown awtomatiku</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Agħżel din l-app għall-fajls .md f'Settings tal-Windows &gt; Apps &gt; Default apps.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Iftaħ Default apps</value>
+  </data>
 </root>

@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>הסרה מ-Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>כתב עילי וכתב תחתי</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^טקסט^ מוצג ככתב עילי ו־~טקסט~ ככתב תחתי, בעורך ובייצוא; ~~טקסט~~ נשאר עם קו חוצה, והקובץ אינו משתנה.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>עורך Markdown ברירת מחדל</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>בחרו באפליקציה זו עבור קובצי ‎.md בהגדרות Windows &gt; אפליקציות &gt; אפליקציות ברירת מחדל.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>פתיחת אפליקציות ברירת מחדל</value>
+  </data>
 </root>

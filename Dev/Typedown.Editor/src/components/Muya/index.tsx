@@ -595,6 +595,7 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             codeBlockLineNumbers: JSON.stringify(!!o?.codeBlockLineNumbers),
             listIndentation: JSON.stringify(o?.listIndentation ?? null),
             bracketMath: JSON.stringify(!!o?.bracketMath),
+            superSubScript: JSON.stringify(!!o?.superSubScript),
             detailsBlocks: JSON.stringify(o?.detailsBlocks !== false),
             readOnly: JSON.stringify(!!o?.readOnly)
         };
@@ -789,6 +790,13 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             shownRef.current = null
         })
     }, [editor, props.options?.bracketMath])
+
+    useEffect(() => {
+        // Settings > Editor > Superscript and subscript: ^text^ and ~text~ are inline tokens only (no block changes), so
+        // the document is drawn again with its tokens read afresh (render's clearCache empties the tokens kept by text).
+        const on = !!props.options?.superSubScript
+        applyOnce(editor, 'superSubScript', on, () => editor?.setOptions({ superSubScript: on }, true))
+    }, [editor, props.options?.superSubScript])
 
     useEffect(() => {
         // Settings > Editor > Details blocks: <details> with its summary and the Markdown in it as one block, or as before

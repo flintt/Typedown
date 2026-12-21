@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows سے ہٹائیں</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>بالائی اور زیریں تحریر</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^متن^ بالائی تحریر اور ~متن~ زیریں تحریر کے طور پر دکھائی دیتا ہے، ایڈیٹر میں اور ایکسپورٹ میں؛ ~~متن~~ کٹا ہوا ہی رہتا ہے، اور فائل تبدیل نہیں ہوتی۔</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>ڈیفالٹ Markdown ایڈیٹر</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows کی ترتیبات &gt; ایپس &gt; ڈیفالٹ ایپس میں ‎.md فائلوں کے لیے یہ ایپ منتخب کریں۔</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>ڈیفالٹ ایپس کھولیں</value>
+  </data>
 </root>

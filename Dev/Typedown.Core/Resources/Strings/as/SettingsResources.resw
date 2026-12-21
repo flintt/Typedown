@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows-ৰ পৰা আঁতৰাওক</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>উৰ্ধ্বলিপি আৰু নিম্নলিপি</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^পাঠ^ উৰ্ধ্বলিপি আৰু ~পাঠ~ নিম্নলিপি হিচাপে দেখুওৱা হয়, সম্পাদক আৰু ৰপ্তানিত; ~~পাঠ~~ কটা চিহ্নিত হৈয়ে থাকে, আৰু ফাইলটো সলনি নহয়।</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>অবিকল্পিত Markdown সম্পাদক</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows ছেটিংছ &gt; এপ্‌ছ &gt; অবিকল্পিত এপ্‌ছত .md ফাইলৰ বাবে এই এপ্‌টো বাছক।</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>অবিকল্পিত এপ্‌ছ খোলক</value>
+  </data>
 </root>

@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Tynnu o Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Uwchysgrif ac isysgrif</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>Mae ^testun^ yn ymddangos fel uwchysgrif a ~testun~ fel isysgrif, yn y golygydd ac wrth allforio; mae ~~testun~~ yn aros wedi'i groesi allan, ac nid yw'r ffeil yn newid.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Golygydd Markdown rhagosodedig</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Dewiswch yr ap hwn ar gyfer ffeiliau .md yng Ngosodiadau Windows &gt; Apiau &gt; Apiau rhagosodedig.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Agor Apiau rhagosodedig</value>
+  </data>
 </root>

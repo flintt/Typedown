@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows నుండి తీసివేయి</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>సూపర్‌స్క్రిప్ట్ మరియు సబ్‌స్క్రిప్ట్</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^వచనం^ సూపర్‌స్క్రిప్ట్‌గా, ~వచనం~ సబ్‌స్క్రిప్ట్‌గా కనిపిస్తాయి, ఎడిటర్‌లో మరియు ఎగుమతుల్లో; ~~వచనం~~ కొట్టివేతగానే ఉంటుంది, ఫైల్ మారదు.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>డిఫాల్ట్ Markdown ఎడిటర్</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows సెట్టింగ్‌లు &gt; యాప్‌లు &gt; డిఫాల్ట్ యాప్‌లలో .md ఫైల్‌ల కోసం ఈ యాప్‌ను ఎంచుకోండి.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>డిఫాల్ట్ యాప్‌లను తెరవండి</value>
+  </data>
 </root>

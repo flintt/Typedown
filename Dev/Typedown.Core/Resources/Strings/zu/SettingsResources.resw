@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Susa ku-Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Umbhalo ophezulu nophansi</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>I-^umbhalo^ iboniswa njengombhalo ophezulu kanti i-~umbhalo~ njengombhalo ophansi, kusihleli nasekuthunyelweni; i-~~umbhalo~~ ihlala inomugqa ophambanayo, futhi ifayela alishintshwa.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Isihleli se-Markdown esizenzakalelayo</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Khetha lolu hlelo lokusebenza lwamafayela e-.md ku-Izilungiselelo ze-Windows &gt; Izinhlelo zokusebenza &gt; Izinhlelo zokusebenza ezizenzakalelayo.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Vula izinhlelo zokusebenza ezizenzakalelayo</value>
+  </data>
 </root>

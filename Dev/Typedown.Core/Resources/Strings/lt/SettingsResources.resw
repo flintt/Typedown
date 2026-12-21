@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Pašalinti iš Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Viršutinis ir apatinis indeksas</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^tekstas^ rodomas kaip viršutinis indeksas, o ~tekstas~ – kaip apatinis, rengyklėje ir eksportuojant; ~~tekstas~~ lieka perbrauktas, o failas nekeičiamas.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Numatytoji „Markdown“ rengyklė</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Pasirinkite šią programą .md failams „Windows“ parametrai &gt; Programos &gt; Numatytosios programos.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Atidaryti numatytąsias programas</value>
+  </data>
 </root>

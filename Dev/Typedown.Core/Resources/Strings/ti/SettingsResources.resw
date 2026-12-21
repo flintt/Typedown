@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>ካብ Windows ኣውጽእ</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>ላዕለዋይን ታሕተዋይን ጽሑፍ</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^ጽሑፍ^ ከም ላዕለዋይ ጽሑፍ፡ ~ጽሑፍ~ ድማ ከም ታሕተዋይ ጽሑፍ ይርአ፡ ኣብ ኣርታዒን ኣብ ዝወጽእ ፋይላትን፤ ~~ጽሑፍ~~ ተሰሪዙ ይተርፍ፡ ፋይሉ ድማ ኣይቀየርን።</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>ነባሪ ናይ Markdown ኣርታዒ</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>ኣብ ቅጥዕታት Windows &gt; ኣፕታት &gt; ነባሪ ኣፕታት ነዚ ኣፕ ንፋይላት .md ምረጽዎ።</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>ነባሪ ኣፕታት ክፈት</value>
+  </data>
 </root>

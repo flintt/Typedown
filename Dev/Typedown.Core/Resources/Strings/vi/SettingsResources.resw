@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Gỡ khỏi Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Chỉ số trên và chỉ số dưới</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^chữ^ hiển thị dạng chỉ số trên và ~chữ~ dạng chỉ số dưới, trong trình soạn thảo và khi xuất; ~~chữ~~ vẫn là gạch ngang, và tệp không bị thay đổi.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Trình soạn thảo Markdown mặc định</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Chọn ứng dụng này cho tệp .md trong Cài đặt Windows &gt; Ứng dụng &gt; Ứng dụng mặc định.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Mở Ứng dụng mặc định</value>
+  </data>
 </root>

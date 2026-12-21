@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows-இலிருந்து அகற்று</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>மேலெழுத்து மற்றும் கீழெழுத்து</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^உரை^ மேலெழுத்தாகவும் ~உரை~ கீழெழுத்தாகவும் காட்டப்படும், எடிட்டரிலும் ஏற்றுமதிகளிலும்; ~~உரை~~ அடித்த கோடாகவே இருக்கும், கோப்பு மாற்றப்படாது.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>இயல்புநிலை Markdown எடிட்டர்</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows அமைப்புகள் &gt; பயன்பாடுகள் &gt; இயல்புநிலை பயன்பாடுகளில் .md கோப்புகளுக்கு இந்தப் பயன்பாட்டைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>இயல்புநிலை பயன்பாடுகளைத் திற</value>
+  </data>
 </root>

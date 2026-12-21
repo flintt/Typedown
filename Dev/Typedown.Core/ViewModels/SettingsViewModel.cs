@@ -152,6 +152,12 @@ namespace Typedown.Core.ViewModels
         /// CommonMark. Asked for by the user, 2026-11-14 (formulas pasted with these delimiters showed as text).
         /// </summary>
         public bool BracketMath { get => GetSettingValue(false); set => SetSettingValue(value); }
+        /// <summary>
+        /// ^text^ as superscript and ~text~ as subscript (a single ~; ~~text~~ stays strikethrough), in the editor and in
+        /// every export and copy - the text is not changed, only how it is shown. Off by default: a lone ~ or ^ is common in
+        /// plain text (1~6, x^2 in prose), and the document reads as CommonMark has it. A Store review (todo F07).
+        /// </summary>
+        public bool SuperSubScript { get => GetSettingValue(false); set => SetSettingValue(value); }
 
         /// <summary>
         /// View > Hide done items in reading mode: list items and paragraphs struck through whole, and ticked tasks, folded
@@ -540,6 +546,7 @@ namespace Typedown.Core.ViewModels
             "ShowBlankLines",
             "JoinSoftBreaks",
             "BracketMath",
+            "SuperSubScript",
             "HideDone",
             "DetailsBlocks",
             "CodeBlockLineNumbers",

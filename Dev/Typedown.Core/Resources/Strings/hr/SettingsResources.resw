@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Ukloni iz sustava Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Eksponent i indeks</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^tekst^ prikazuje se kao eksponent, a ~tekst~ kao indeks, u uređivaču i pri izvozu; ~~tekst~~ ostaje precrtan, a datoteka se ne mijenja.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Zadani uređivač Markdowna</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Odaberite ovu aplikaciju za .md datoteke u Postavkama sustava Windows &gt; Aplikacije &gt; Zadane aplikacije.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Otvori zadane aplikacije</value>
+  </data>
 </root>

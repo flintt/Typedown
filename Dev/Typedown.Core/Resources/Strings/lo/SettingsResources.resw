@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>ເອົາອອກຈາກ Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>ຕົວຫຍໍ້ເທິງ ແລະ ຕົວຫຍໍ້ລຸ່ມ</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^ຂໍ້ຄວາມ^ ສະແດງເປັນຕົວຫຍໍ້ເທິງ ແລະ ~ຂໍ້ຄວາມ~ ເປັນຕົວຫຍໍ້ລຸ່ມ ໃນຕົວແກ້ໄຂ ແລະ ໃນການສົ່ງອອກ; ~~ຂໍ້ຄວາມ~~ ຍັງເປັນຂີດຂ້າ ແລະ ໄຟລ໌ບໍ່ຖືກປ່ຽນແປງ.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>ຕົວແກ້ໄຂ Markdown ເລີ່ມຕົ້ນ</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>ເລືອກແອັບນີ້ສຳລັບໄຟລ໌ .md ໃນ ການຕັ້ງຄ່າ Windows &gt; ແອັບ &gt; ແອັບເລີ່ມຕົ້ນ.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>ເປີດແອັບເລີ່ມຕົ້ນ</value>
+  </data>
 </root>

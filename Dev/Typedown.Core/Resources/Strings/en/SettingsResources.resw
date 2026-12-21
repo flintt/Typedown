@@ -833,6 +833,14 @@
     <value>\( \) and \[ \] as formula delimiters</value>
     <comment>编辑器/把 \( \) 和 \[ \] 当作公式</comment>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Superscript and subscript</value>
+    <comment>编辑器/上标和下标（^上标^、~下标~）</comment>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^text^ shows as superscript and ~text~ as subscript, in the editor and in exports; ~~text~~ stays strikethrough, and the file is not changed.</value>
+    <comment>编辑器/^文字^ 显示为上标、~文字~ 显示为下标，编辑器和导出都一样；~~文字~~ 仍是删除线，文件内容不变</comment>
+  </data>
   <data name="Editor.JoinSoftBreaks.Description" xml:space="preserve">
     <value>On: a single line break in a paragraph shows as a space in reading mode and in every export, as Markdown has it (no space between Chinese or Japanese characters). Off (the default): it stays a line break, as while editing. To keep a break either way, end the line with two spaces or a backslash</value>
     <comment>编辑器/合并段内换行说明：开启后段落中的单个换行在阅读模式和所有导出中显示为空格（中日文字符之间不加空格）；关闭（默认）时保留为换行，与编辑时一致；要始终保留换行，在行尾加两个空格或反斜杠</comment>
@@ -1273,5 +1281,17 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Remove from Windows</value>
     <comment>按钮：去掉登记的文件类型</comment>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Default Markdown editor</value>
+    <comment>设置 → 常规：设为默认 Markdown 编辑器（标题）</comment>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Choose this app for .md files in Windows Settings > Apps > Default apps.</value>
+    <comment>设置 → 常规：在 Windows 设置 → 应用 → 默认应用里把本应用选为 .md 文件的默认程序（说明）</comment>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Open Default apps</value>
+    <comment>按钮：打开 Windows 的默认应用设置</comment>
   </data>
 </root>

@@ -385,6 +385,7 @@ namespace Typedown.Core.ViewModels
                 Settings.ShowBlankLines,
                 Settings.JoinSoftBreaks,
                 Settings.BracketMath,
+                Settings.SuperSubScript,
                 Settings.HideDone,
                 HideDoneLabel = Locale.GetString("HideDoneRun"),
                 Settings.DetailsBlocks,

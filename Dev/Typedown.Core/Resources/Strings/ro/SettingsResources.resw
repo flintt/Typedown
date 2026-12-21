@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Eliminare din Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Exponent și indice</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^text^ apare ca exponent și ~text~ ca indice, în editor și în exporturi; ~~text~~ rămâne tăiat, iar fișierul nu se modifică.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Editor Markdown implicit</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Alegeți această aplicație pentru fișierele .md în Setări Windows &gt; Aplicații &gt; Aplicații implicite.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Deschide Aplicații implicite</value>
+  </data>
 </root>

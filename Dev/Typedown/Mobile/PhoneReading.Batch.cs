@@ -151,7 +151,7 @@ namespace Typedown.Mobile
             // What the page's render reads of the settings, named as the page names them.
             var options = new
             {
-                settings.BracketMath, settings.DetailsBlocks, settings.ShowBlankLines, settings.JoinSoftBreaks,
+                settings.BracketMath, settings.SuperSubScript, settings.DetailsBlocks, settings.ShowBlankLines, settings.JoinSoftBreaks,
                 settings.TableColumnWidths, settings.RenderPlantUml, settings.PlantUmlServer, settings.MermaidRenderer,
             };
             var limit = TimeSpan.FromSeconds(60);

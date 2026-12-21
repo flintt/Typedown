@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Hapus dari Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Superskrip dan subskrip</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^teks^ ditampilkan sebagai superskrip dan ~teks~ sebagai subskrip, di editor dan di ekspor; ~~teks~~ tetap dicoret, dan file tidak diubah.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Editor Markdown default</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Pilih aplikasi ini untuk file .md di Pengaturan Windows &gt; Aplikasi &gt; Aplikasi default.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Buka Aplikasi default</value>
+  </data>
 </root>

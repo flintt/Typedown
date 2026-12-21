@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows-ൽ നിന്ന് നീക്കം ചെയ്യുക</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>സൂപ്പർസ്ക്രിപ്റ്റും സബ്‌സ്ക്രിപ്റ്റും</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^ടെക്സ്റ്റ്^ സൂപ്പർസ്ക്രിപ്റ്റായും ~ടെക്സ്റ്റ്~ സബ്‌സ്ക്രിപ്റ്റായും കാണിക്കുന്നു, എഡിറ്ററിലും എക്സ്പോർട്ടുകളിലും; ~~ടെക്സ്റ്റ്~~ വെട്ടിയതായിത്തന്നെ തുടരും, ഫയൽ മാറുന്നില്ല.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>ഡിഫോൾട്ട് Markdown എഡിറ്റർ</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows ക്രമീകരണങ്ങൾ &gt; ആപ്പുകൾ &gt; ഡിഫോൾട്ട് ആപ്പുകളിൽ .md ഫയലുകൾക്കായി ഈ ആപ്പ് തിരഞ്ഞെടുക്കുക.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>ഡിഫോൾട്ട് ആപ്പുകൾ തുറക്കുക</value>
+  </data>
 </root>

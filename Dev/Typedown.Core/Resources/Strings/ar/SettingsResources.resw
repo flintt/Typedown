@@ -1197,4 +1197,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>الإزالة من Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>النص المرتفع والنص المنخفض</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>يظهر ^نص^ مرتفعًا و~نص~ منخفضًا، في المحرر وفي التصدير؛ ويبقى ~~نص~~ مشطوبًا، ولا يتغير الملف.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>محرر Markdown الافتراضي</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>اختر هذا التطبيق لملفات ‎.md في إعدادات Windows &gt; التطبيقات &gt; التطبيقات الافتراضية.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>فتح التطبيقات الافتراضية</value>
+  </data>
 </root>

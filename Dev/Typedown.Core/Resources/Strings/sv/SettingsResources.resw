@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Ta bort från Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Upphöjd och nedsänkt text</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^text^ visas upphöjd och ~text~ nedsänkt, i redigeraren och vid export; ~~text~~ förblir genomstruken, och filen ändras inte.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Standardredigerare för Markdown</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Välj den här appen för .md-filer i Windows-inställningar &gt; Appar &gt; Standardappar.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Öppna Standardappar</value>
+  </data>
 </root>

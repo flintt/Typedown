@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Удалить из Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Верхний и нижний индекс</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^текст^ показывается верхним индексом, а ~текст~ — нижним, в редакторе и при экспорте; ~~текст~~ остаётся зачёркнутым, а файл не меняется.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Редактор Markdown по умолчанию</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Выберите это приложение для файлов .md в разделе Параметры Windows &gt; Приложения &gt; Приложения по умолчанию.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Открыть приложения по умолчанию</value>
+  </data>
 </root>

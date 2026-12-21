@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Tango i Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Tuhi-runga me te tuhi-raro</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>Ka whakaaturia te ^kuputuhi^ hei tuhi-runga, te ~kuputuhi~ hei tuhi-raro, i te ētita me ngā kaweake; ka noho rārangi-whakawhiti tonu te ~~kuputuhi~~, ā, kāore te kōnae e panonitia.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Ētita Markdown taunoa</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Kōwhiria tēnei taupānga mō ngā kōnae .md i Ngā Tautuhinga Windows &gt; Ngā Taupānga &gt; Ngā taupānga taunoa.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Huakina ngā taupānga taunoa</value>
+  </data>
 </root>

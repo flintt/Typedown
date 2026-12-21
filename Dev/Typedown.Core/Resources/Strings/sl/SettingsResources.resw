@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Odstrani iz sistema Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Nadpisano in podpisano</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^besedilo^ je prikazano nadpisano in ~besedilo~ podpisano, v urejevalniku in pri izvozu; ~~besedilo~~ ostane prečrtano, datoteka pa se ne spremeni.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Privzeti urejevalnik Markdown</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>To aplikacijo izberite za datoteke .md v Nastavitvah sistema Windows &gt; Aplikacije &gt; Privzete aplikacije.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Odpri privzete aplikacije</value>
+  </data>
 </root>

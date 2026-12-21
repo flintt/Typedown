@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Remover do Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Sobrescrito e subscrito</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^texto^ aparece como sobrescrito e ~texto~ como subscrito, no editor e nas exportações; ~~texto~~ continua tachado, e o arquivo não é alterado.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Editor de Markdown padrão</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Escolha este aplicativo para arquivos .md em Configurações do Windows &gt; Aplicativos &gt; Aplicativos padrão.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Abrir Aplicativos padrão</value>
+  </data>
 </root>

@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>นำออกจาก Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>ตัวยกและตัวห้อย</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^ข้อความ^ แสดงเป็นตัวยก และ ~ข้อความ~ แสดงเป็นตัวห้อย ทั้งในตัวแก้ไขและการส่งออก ส่วน ~~ข้อความ~~ ยังคงเป็นขีดทับ และไฟล์จะไม่ถูกเปลี่ยน</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>ตัวแก้ไข Markdown เริ่มต้น</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>เลือกแอปนี้สำหรับไฟล์ .md ใน การตั้งค่า Windows &gt; แอป &gt; แอปเริ่มต้น</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>เปิดแอปเริ่มต้น</value>
+  </data>
 </root>

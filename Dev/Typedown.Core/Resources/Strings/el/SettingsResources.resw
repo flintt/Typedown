@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Αφαίρεση από τα Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Εκθέτης και δείκτης</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>Το ^κείμενο^ εμφανίζεται ως εκθέτης και το ~κείμενο~ ως δείκτης, στον επεξεργαστή και στις εξαγωγές· το ~~κείμενο~~ μένει διαγραμμένο και το αρχείο δεν αλλάζει.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Προεπιλεγμένος επεξεργαστής Markdown</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Επιλέξτε αυτή την εφαρμογή για αρχεία .md στις Ρυθμίσεις των Windows &gt; Εφαρμογές &gt; Προεπιλεγμένες εφαρμογές.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Άνοιγμα προεπιλεγμένων εφαρμογών</value>
+  </data>
 </root>

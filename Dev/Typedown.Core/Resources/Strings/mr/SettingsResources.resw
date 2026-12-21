@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Windows मधून काढा</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>सुपरस्क्रिप्ट आणि सबस्क्रिप्ट</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^मजकूर^ सुपरस्क्रिप्ट आणि ~मजकूर~ सबस्क्रिप्ट म्हणून दिसतो, संपादकात आणि निर्यातीत; ~~मजकूर~~ खोडलेलाच राहतो, आणि फाइल बदलत नाही.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>डीफॉल्ट Markdown संपादक</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Windows सेटिंग्ज &gt; ॲप्स &gt; डीफॉल्ट ॲप्स मध्ये .md फाइलसाठी हे ॲप निवडा.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>डीफॉल्ट ॲप्स उघडा</value>
+  </data>
 </root>

@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Kendu Windows-etik</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Goi-indizea eta azpi-indizea</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^testua^ goi-indize gisa eta ~testua~ azpi-indize gisa erakusten dira, editorean eta esportazioetan; ~~testua~~ marratuta geratzen da, eta fitxategia ez da aldatzen.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Markdown editore lehenetsia</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Aukeratu aplikazio hau .md fitxategietarako Windows-en ezarpenak &gt; Aplikazioak &gt; Aplikazio lehenetsiak atalean.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Ireki aplikazio lehenetsiak</value>
+  </data>
 </root>

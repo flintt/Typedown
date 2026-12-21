@@ -1191,4 +1191,19 @@
   <data name="General.MarkdownFileType.Unregister" xml:space="preserve">
     <value>Rimuovi da Windows</value>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>Apice e pedice</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^testo^ viene mostrato in apice e ~testo~ in pedice, nell'editor e nelle esportazioni; ~~testo~~ resta barrato, e il file non viene modificato.</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>Editor Markdown predefinito</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>Scegli questa app per i file .md in Impostazioni di Windows &gt; App &gt; App predefinite.</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>Apri App predefinite</value>
+  </data>
 </root>

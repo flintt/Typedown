@@ -99,6 +99,11 @@ Other checks (all take `STATICS=<dir>` or default to the built editor):
   the editor and in the HTML the exports render, and the text handed back keeps its delimiters; an escaped backslash
   before `(` stays text. Off, they are escaped brackets and only `$`/`$$` are formulas. Turning it on or off with the
   document shown takes it in again, its text unchanged.
+- `supsub-check.js` — the "Superscript and subscript" setting (Settings > Editor, `superSubScript`, off by default;
+  todo F07). With it, `^text^` is raised and `~text~` lowered in the visual editor, in the HTML the exports render and
+  in a copy's HTML (the copy's Markdown keeps the marks as written); `~~text~~` is strikethrough and a lone `~` (`1~6`)
+  stays text either way; source mode shows the text as it is. Turning it on or off with the document shown draws it
+  again, its text unchanged. Before the change a copy's HTML had them as text.
 - `new-from-clipboard-check.js` — File > New from Clipboard's paste (`Paste` with `intoNew`) fills the new document in
   reading mode as in editing (text as it is, a web page's HTML as Markdown); reading mode takes no other paste. Before,
   the new tab stayed empty in reading mode.

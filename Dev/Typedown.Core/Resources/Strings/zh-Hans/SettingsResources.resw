@@ -1238,4 +1238,19 @@
     <value>从 Windows 去掉</value>
     <comment>按钮：去掉登记的文件类型</comment>
   </data>
+  <data name="Editor.SuperSubScript.Title" xml:space="preserve">
+    <value>上标和下标</value>
+  </data>
+  <data name="Editor.SuperSubScript.Description" xml:space="preserve">
+    <value>^文字^ 显示为上标，~文字~ 显示为下标，编辑器和导出中都一样；~~文字~~ 仍是删除线，文件内容不变。</value>
+  </data>
+  <data name="General.DefaultApp.Title" xml:space="preserve">
+    <value>默认 Markdown 编辑器</value>
+  </data>
+  <data name="General.DefaultApp.Description" xml:space="preserve">
+    <value>在 Windows 设置 &gt; 应用 &gt; 默认应用 中，把本应用选为 .md 文件的默认程序。</value>
+  </data>
+  <data name="General.DefaultApp.Button" xml:space="preserve">
+    <value>打开默认应用</value>
+  </data>
 </root>
