@@ -2,75 +2,57 @@
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.Extensions.DependencyInjection;
 using Typedown.Core.Interfaces;
 using Typedown.Core.Utilities;
+using Typedown.Core.ViewModels;
 
 namespace Typedown.Services
 {
     internal class FileOperation : IFileOperation
     {
-        public bool Delete(StringCollection files)
+        private readonly IServiceProvider serviceProvider;
+
+        public FileOperation(IServiceProvider serviceProvider) => this.serviceProvider = serviceProvider;
+
+        // The window Windows' questions (a file of the same name, deleting for good) belong to: they open in front of it.
+        // None, they could open behind it, the window waiting on one it did not show (B11).
+        private IntPtr Owner => serviceProvider.GetService<AppViewModel>()?.MainWindow ?? IntPtr.Zero;
+
+        private bool Run(PInvoke.FileFuncFlags func, IEnumerable<string> from, string to, IntPtr owner)
         {
-            var pFrom = "";
-            foreach (var file in files)
-            {
-                pFrom += file + "\0";
-            }
             var shf = new PInvoke.SHFILEOPSTRUCT
             {
-                wFunc = PInvoke.FileFuncFlags.FO_DELETE,
+                hwnd = owner,
+                wFunc = func,
                 fFlags = PInvoke.FILEOP_FLAGS.FOF_ALLOWUNDO,
-                pFrom = pFrom
+                pFrom = ShellFileJob.PathList(from),
+                pTo = to == null ? null : to + "\0",
             };
-            return PInvoke.SHFileOperation(ref shf) == 0;
+            var result = PInvoke.SHFileOperation(ref shf);
+            Log.Debug($"file operation: {func} of {from.Count()} item(s){(to == null ? "" : " to " + to)}: 0x{result:X}");
+            return result == 0;
         }
 
-        public bool Copy(StringCollection files, string to)
+        // Off the window's thread (its questions still the window's): a move of a large folder, or a question open, does
+        // not hold the window.
+        private Task<bool> RunAsync(PInvoke.FileFuncFlags func, StringCollection from, string to)
         {
-            var pFrom = "";
-            foreach (var file in files)
-            {
-                pFrom += file + "\0";
-            }
-            var shf = new PInvoke.SHFILEOPSTRUCT
-            {
-                wFunc = PInvoke.FileFuncFlags.FO_COPY,
-                fFlags = PInvoke.FILEOP_FLAGS.FOF_ALLOWUNDO,
-                pFrom = pFrom,
-                pTo = to + "\0"
-            };
-            return PInvoke.SHFileOperation(ref shf) == 0;
+            var owner = Owner;
+            var paths = from.Cast<string>().ToList();
+            return ShellFileJob.RunAsync(() => Run(func, paths, to, owner));
         }
 
-        public bool Move(StringCollection files, string to)
-        {
-            var pFrom = "";
-            foreach (var file in files)
-            {
-                pFrom += file + "\0";
-            }
-            var shf = new PInvoke.SHFILEOPSTRUCT
-            {
-                wFunc = PInvoke.FileFuncFlags.FO_MOVE,
-                fFlags = PInvoke.FILEOP_FLAGS.FOF_ALLOWUNDO,
-                pFrom = pFrom,
-                pTo = to + "\0"
-            };
-            return PInvoke.SHFileOperation(ref shf) == 0;
-        }
+        public Task<bool> DeleteAsync(StringCollection files) => RunAsync(PInvoke.FileFuncFlags.FO_DELETE, files, null);
 
-        public bool Rename(string from, string to)
-        {
-            var shf = new PInvoke.SHFILEOPSTRUCT
-            {
-                wFunc = PInvoke.FileFuncFlags.FO_RENAME,
-                fFlags = PInvoke.FILEOP_FLAGS.FOF_ALLOWUNDO,
-                pFrom = from + "\0",
-                pTo = to + "\0"
-            };
-            return PInvoke.SHFileOperation(ref shf) == 0;
-        }
+        public Task<bool> CopyAsync(StringCollection files, string to) => RunAsync(PInvoke.FileFuncFlags.FO_COPY, files, to);
+
+        public Task<bool> MoveAsync(StringCollection files, string to) => RunAsync(PInvoke.FileFuncFlags.FO_MOVE, files, to);
+
+        // A rename stays on the window's thread (its callers want the answer at once; it is quick), its question the window's.
+        public bool Rename(string from, string to) => Run(PInvoke.FileFuncFlags.FO_RENAME, new[] { from }, to, Owner);
 
         public async Task CutToClipboardAsync(StringCollection files)
         {
@@ -138,11 +120,11 @@ namespace Typedown.Services
 
                 if (view.RequestedOperation.HasFlag(global::Windows.ApplicationModel.DataTransfer.DataPackageOperation.Move))
                 {
-                    Move(files, to);
+                    await MoveAsync(files, to);
                 }
                 else
                 {
-                    Copy(files, to);
+                    await CopyAsync(files, to);
                 }
             }
         }

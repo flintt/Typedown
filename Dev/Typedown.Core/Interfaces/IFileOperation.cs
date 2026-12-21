@@ -5,11 +5,12 @@ namespace Typedown.Core.Interfaces
 {
     public interface IFileOperation
     {
-        bool Delete(StringCollection files);
+        // Off the window's thread, Windows' questions owned by the window (B11): await them.
+        Task<bool> DeleteAsync(StringCollection files);
 
-        bool Copy(StringCollection files, string to);
+        Task<bool> CopyAsync(StringCollection files, string to);
 
-        bool Move(StringCollection files, string to);
+        Task<bool> MoveAsync(StringCollection files, string to);
 
         bool Rename(string from, string to);
 

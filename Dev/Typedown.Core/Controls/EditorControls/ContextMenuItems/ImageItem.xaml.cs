@@ -260,7 +260,7 @@ namespace Typedown.Core.Controls.EditorControls.ContextMenuItems
             }
         }
 
-        private void OnDeleteImageFileClick(object sender, RoutedEventArgs e)
+        private async void OnDeleteImageFileClick(object sender, RoutedEventArgs e)
         {
             if (ReadOnly) return;
             try
@@ -268,7 +268,8 @@ namespace Typedown.Core.Controls.EditorControls.ContextMenuItems
                 if (UriHelper.TryGetLocalPath(ImageSrc, out var path))
                 {
                     path = ViewModel.GetImageAbsolutePath(path);
-                    if (FileOperation.Delete(new StringCollection() { path }))
+                    // Off the window's thread, a question of Windows' in front of the window (B11).
+                    if (await FileOperation.DeleteAsync(new StringCollection() { path }))
                     {
                         ViewModel.EditorViewModel.DeleteSelectionCommand.Execute(null);
                     }

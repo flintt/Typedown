@@ -1085,11 +1085,15 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             var item = GetExplorerItemFromMenuFlyoutItem(sender);
             if (item?.FullPath == null) return;
             if (item.IsRemote) { _ = RemoteDelete(item); return; }
-            var deleted = FileOperation.Delete(new StringCollection() { item.FullPath });
-            // Its folder read again: the row was left to the folder's watcher, and an open document's stayed (FN03).
-            var parent = WorkFolderExplorerItem?.Find(Path.GetDirectoryName(item.FullPath));
-            Log.Debug($"tree: deleted {item.Name}: {(deleted ? "done" : "not done")}; its folder {(parent != null ? "read again" : "not shown")}");
-            parent?.Refresh();
+            // Off the window's thread, a question of Windows' (too large for the Recycle Bin) in front of the window (B11).
+            Try("delete", async () =>
+            {
+                var deleted = await FileOperation.DeleteAsync(new StringCollection() { item.FullPath });
+                // Its folder read again: the row was left to the folder's watcher, and an open document's stayed (FN03).
+                var parent = WorkFolderExplorerItem?.Find(Path.GetDirectoryName(item.FullPath));
+                Log.Debug($"tree: deleted {item.Name}: {(deleted ? "done" : "not done")}; its folder {(parent != null ? "read again" : "not shown")}");
+                parent?.Refresh();
+            });
         }
 
         private async void RenameFile(ExplorerItem item)
@@ -1490,14 +1494,15 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     Log.Debug($"side bar: {into.Count} item(s) dropped on folder '{target.Name}': moved there");
                     var collection = new StringCollection();
                     into.ForEach(x => collection.Add(x.Path));
-                    page.FileOperation.Move(collection, target.FullPath);
-                    // Each one moved (gone from where it was, there under its name): said, as a rename.
-                    foreach (var moved in collection)
-                    {
-                        var to = Path.Combine(target.FullPath, Path.GetFileName(moved.TrimEnd('\\', '/')));
-                        if (!File.Exists(moved) && !Directory.Exists(moved) && (File.Exists(to) || Directory.Exists(to)))
-                            EditionHooks.ReportPathRenamed(moved, to);
-                    }
+                    // Off the window's thread, Windows' question (a file of the same name there) owned by the window and in
+                    // front of it: on the window's thread with no owner it could open behind, and the window hung (B11).
+                    var done = await page.FileOperation.MoveAsync(collection, target.FullPath);
+                    // Each one moved (gone from where it was, there under its name): said, as a rename. One skipped at the
+                    // question is not.
+                    var moved = ShellFileJob.Moved(collection.Cast<string>(), target.FullPath, x => File.Exists(x) || Directory.Exists(x));
+                    Log.Debug($"side bar: the move into '{target.Name}' {(done ? "done" : "not done (cancelled or failed)")}: {moved.Count} of {collection.Count} moved");
+                    foreach (var (was, now) in moved)
+                        EditionHooks.ReportPathRenamed(was, now);
                 }
             }
             catch (Exception ex)
