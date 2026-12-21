@@ -24,6 +24,8 @@ import type { Revision } from 'services/review';
 require('codemirror/mode/markdown/markdown');
 require('codemirror/addon/scroll/scrollpastend');
 require('codemirror/keymap/vim');
+// Its commands only (the keymap itself is not used): selectNextOccurrence for Ctrl+D (historyKeys).
+require('codemirror/keymap/sublime');
 require('codemirror/addon/dialog/dialog.css');
 
 // Vim keys (services/vim): :w saves, :q closes the tab, :wq and :x do both - through the application, which asks
@@ -46,7 +48,11 @@ const codeMirrorKey = (binding: any) => {
 const historyKeys = (options: any) => {
     const ask = (redo: boolean) => () => transport.postMessage('HistoryRequested', { redo })
     const nothing = () => {}
-    const keys: Record<string, () => void> = { 'Ctrl-Z': nothing, 'Ctrl-Y': nothing, 'Shift-Ctrl-Z': nothing }
+    const keys: Record<string, string | (() => void)> = { 'Ctrl-Z': nothing, 'Ctrl-Y': nothing, 'Shift-Ctrl-Z': nothing }
+    // Several places edited at once (the user, 2026-12-21): Ctrl+click adds a cursor and Alt+drag a column (CodeMirror's
+    // own); Ctrl+D selects the word at the cursor, then its next occurrence each time (CodeMirror's default Ctrl-D,
+    // deleting the line, is not this app's); Esc goes back to one cursor.
+    keys['Ctrl-D'] = 'selectNextOccurrence'
     const undo = codeMirrorKey(keyBinding(options, 'undo'))
     const redo = codeMirrorKey(keyBinding(options, 'redo'))
     if (redo === 'Ctrl-Y') keys['Shift-Ctrl-Z'] = ask(true)
