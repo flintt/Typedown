@@ -253,7 +253,7 @@ Clic droit sur une image → **Image** :
 
 En mode lecture, seuls **Enregistrer l'image sous** et **Ouvrir l'emplacement de l'image** sont disponibles ; les éléments qui modifient le document ou les fichiers ne le sont pas.
 
-Un clic sur une image affiche une barre d’outils flottante : Modifier, Inline / Aligner à gauche / Centrer / Aligner à droite, Zoom (25 %–200 %) et Supprimer. L’alignement et le zoom écrivent l’image sous forme de balise `<img>`.
+Un clic sur une image affiche une barre d’outils flottante : Modifier, Inline / Aligner à gauche / Centrer / Aligner à droite, Zoom (25 %–200 %) et Supprimer. L’alignement et le zoom écrivent l’image sous forme de balise `<img>`. Une image sélectionnée peut aussi être redimensionnée librement en faisant glisser le petit carré de son coin inférieur droit (ses proportions sont conservées, et c’est écrit comme le même zoom).
 
 ---
 

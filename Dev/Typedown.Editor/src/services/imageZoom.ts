@@ -17,3 +17,21 @@ export function screenZoomStyle(style: string | undefined, pixelRatio: number): 
 }
 
 export const screenPixelRatio = () => (typeof window !== 'undefined' && window.devicePixelRatio) || 1
+
+// A picture resized by dragging its corner (B22) is written as the toolbar's steps are: `zoom:N%` in its style, of the
+// screen's pixels as above. N is whole.
+
+/** The zoom, in whole percent of the file's, that draws a picture `width` CSS pixels wide when `baseWidth` (its own
+ *  width, or its width attribute) is drawn at zoom 1 on a screen of that pixel ratio. At least 1. */
+export function resizedZoomPercent(width: number, baseWidth: number, pixelRatio: number): number {
+    const ratio = pixelRatio > 0 ? pixelRatio : 1
+    return Math.max(1, Math.round(width * ratio / baseWidth * 100))
+}
+
+/** The style with its zoom set to `percent`% - other entries as they are, the zoom last - written as the image
+ *  toolbar's zoom steps write it (ImageToolbar.ZoomClick): entries joined by ";" and a ";" at the end. */
+export function styleWithZoom(style: string | undefined, percent: number): string {
+    const rest = (style || '').split(';').filter(x => x.trim() !== '' && !/^\s*zoom\s*:/i.test(x))
+    rest.push(`zoom:${percent}%`)
+    return `${rest.join(';')};`
+}

@@ -253,7 +253,7 @@ Kliknij obraz prawym przyciskiem → **Obraz**:
 
 W trybie czytania dostępne są tylko **Zapisz obraz jako** i **Otwórz lokalizację obrazu**; pozycji zmieniających dokument lub pliki nie ma.
 
-Kliknięcie obrazu pokazuje pływający pasek narzędzi: Edytuj, W tekście / Wyrównaj do lewej / Wyśrodkuj / Wyrównaj do prawej, Powiększenie (25%–200%) i Usuń. Wyrównanie i powiększenie zapisują obraz jako znacznik `<img>`.
+Kliknięcie obrazu pokazuje pływający pasek narzędzi: Edytuj, W tekście / Wyrównaj do lewej / Wyśrodkuj / Wyrównaj do prawej, Powiększenie (25%–200%) i Usuń. Wyrównanie i powiększenie zapisują obraz jako znacznik `<img>`. Po zaznaczeniu obrazu można też przeciągnąć mały kwadrat w prawym dolnym rogu, aby swobodnie zmienić rozmiar (proporcje zostają zachowane, zapis jest taki sam jak powiększenie).
 
 ---
 

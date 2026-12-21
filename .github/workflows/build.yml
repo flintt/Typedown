@@ -219,6 +219,7 @@ jobs:
           node fold-check.js
           node block-buttons-check.js
           node image-zoom-check.js
+          node image-resize-check.js
           node table-widths-check.js
           node data-uri-html-check.js
           node paste-lines-check.js

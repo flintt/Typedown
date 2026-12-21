@@ -1342,6 +1342,32 @@ body.show-markdown-marks:not(.read-only) #ag-editor-id .ag-header-tight-space {
   filter: brightness(80%);
 }
 
+/* The selected picture's resize handle, at its lower right corner (eventHandler/imageResize, B22). Drawn on the selected
+   picture; the class can be taken off without drawing it again, so hidden without it. */
+.ag-image-resize-handle {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 2px;
+  background: var(--themeColor);
+  box-shadow: 0 0 2px rgba(0, 0, 0, .5);
+  cursor: nwse-resize;
+  z-index: 2;
+  touch-action: none;
+  user-select: none;
+}
+.ag-inline-image:not(.ag-inline-image-selected) .ag-image-resize-handle {
+  display: none;
+}
+body.ag-image-resizing,
+body.ag-image-resizing * {
+  cursor: nwse-resize !important;
+}
+
 .ag-inline-image.ag-image-uploading .ag-image-container img {
   opacity: .3;
 }

@@ -253,7 +253,7 @@ Right-click a picture → **Image**:
 
 In reading mode only **Save Image As** and **Open Image Location** are available; the items that change the document or files are not.
 
-Clicking a picture shows a floating toolbar: Edit, Inline / Align Left / Center / Align Right, Zoom (25%–200%) and Delete. Alignment and zoom write the picture as an `<img>` tag.
+Clicking a picture shows a floating toolbar: Edit, Inline / Align Left / Center / Align Right, Zoom (25%–200%) and Delete. Alignment and zoom write the picture as an `<img>` tag. With a picture selected, you can also drag the small square at its lower right corner to resize it freely (it keeps its proportions and is written as the same zoom).
 
 ---
 

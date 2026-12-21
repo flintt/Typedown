@@ -253,7 +253,7 @@ Klik kanan gambar → **Gambar**:
 
 Di mode baca hanya **Simpan Gambar Sebagai** dan **Buka Lokasi Gambar** yang tersedia; item yang mengubah dokumen atau file tidak tersedia.
 
-Mengklik gambar menampilkan bilah alat mengambang: Edit, Inline / Rata Kiri / Rata Tengah / Rata Kanan, Zoom (25%–200%), dan Hapus. Perataan dan zoom menulis gambar sebagai tag `<img>`.
+Mengklik gambar menampilkan bilah alat mengambang: Edit, Inline / Rata Kiri / Rata Tengah / Rata Kanan, Zoom (25%–200%), dan Hapus. Perataan dan zoom menulis gambar sebagai tag `<img>`. Saat gambar dipilih, Anda juga dapat menyeret kotak kecil di sudut kanan bawahnya untuk mengubah ukurannya dengan bebas (proporsinya tetap dan ditulis sebagai zoom yang sama).
 
 ---
 

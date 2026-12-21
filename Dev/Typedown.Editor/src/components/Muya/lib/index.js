@@ -6,6 +6,7 @@ import Keyboard from './eventHandler/keyboard'
 import DragDrop from './eventHandler/dragDrop'
 import ListDrag from './eventHandler/listDrag'
 import Resize from './eventHandler/resize'
+import ImageResize from './eventHandler/imageResize'
 import ClickEvent from './eventHandler/clickEvent'
 import { CLASS_OR_ID, MUYA_DEFAULT_OPTION } from './config'
 import { wordCount } from './utils'
@@ -47,6 +48,7 @@ class Muya {
     this.dragdrop = new DragDrop(this)
     this.listDrag = new ListDrag(this)
     this.resize = new Resize(this)
+    this.imageResize = new ImageResize(this)
     this.mouseEvent = new MouseEvent(this)
     this.init()
   }

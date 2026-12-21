@@ -253,7 +253,7 @@ Fai clic con il tasto destro su un'immagine → **Immagine**:
 
 In modalità lettura sono disponibili solo **Salva immagine come** e **Apri posizione immagine**; le voci che modificano il documento o i file non lo sono.
 
-Un clic su un'immagine mostra una barra degli strumenti mobile: Modifica, Inline / Allinea a sinistra / Centra / Allinea a destra, Zoom (25%–200%) ed Elimina. L'allineamento e lo zoom scrivono l'immagine come tag `<img>`.
+Un clic su un'immagine mostra una barra degli strumenti mobile: Modifica, Inline / Allinea a sinistra / Centra / Allinea a destra, Zoom (25%–200%) ed Elimina. L'allineamento e lo zoom scrivono l'immagine come tag `<img>`. Con un'immagine selezionata puoi anche trascinare il quadratino nell'angolo in basso a destra per ridimensionarla liberamente (mantiene le proporzioni e viene scritta come lo stesso zoom).
 
 ---
 

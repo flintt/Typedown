@@ -253,7 +253,7 @@ Bấm chuột phải vào hình ảnh → **Ảnh**:
 
 Ở chế độ đọc chỉ có **Lưu ảnh dưới dạng** và **Mở vị trí ảnh**; các mục làm thay đổi tài liệu hoặc tệp thì không có.
 
-Bấm vào hình ảnh sẽ hiện một thanh công cụ nổi: Chỉnh sửa, Nội tuyến / Căn trái / Căn giữa / Căn phải, Thu phóng (25%–200%) và Xóa. Căn chỉnh và thu phóng sẽ ghi hình ảnh thành thẻ `<img>`.
+Bấm vào hình ảnh sẽ hiện một thanh công cụ nổi: Chỉnh sửa, Nội tuyến / Căn trái / Căn giữa / Căn phải, Thu phóng (25%–200%) và Xóa. Căn chỉnh và thu phóng sẽ ghi hình ảnh thành thẻ `<img>`. Khi đã chọn hình ảnh, bạn cũng có thể kéo ô vuông nhỏ ở góc dưới bên phải để tự do đổi kích thước (giữ nguyên tỉ lệ và được ghi thành cùng kiểu thu phóng).
 
 ---
 

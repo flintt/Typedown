@@ -253,7 +253,7 @@ Klik met de rechtermuisknop op een afbeelding → **Afbeelding**:
 
 In de leesmodus zijn alleen **Afbeelding opslaan als** en **Afbeeldingslocatie openen** beschikbaar; de items die het document of bestanden wijzigen niet.
 
-Klik je op een afbeelding, dan verschijnt een zwevende werkbalk: Bewerken, Inline / Links uitlijnen / Centreren / Rechts uitlijnen, In-/uitzoomen (25%–200%) en Verwijderen. Uitlijnen en zoomen schrijven de afbeelding als `<img>`-tag.
+Klik je op een afbeelding, dan verschijnt een zwevende werkbalk: Bewerken, Inline / Links uitlijnen / Centreren / Rechts uitlijnen, In-/uitzoomen (25%–200%) en Verwijderen. Uitlijnen en zoomen schrijven de afbeelding als `<img>`-tag. Met een geselecteerde afbeelding kun je ook het kleine vierkantje rechtsonder slepen om het formaat vrij aan te passen (de verhoudingen blijven gelijk; het wordt als dezelfde zoom geschreven).
 
 ---
 

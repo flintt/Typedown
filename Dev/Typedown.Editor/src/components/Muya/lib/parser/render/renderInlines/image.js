@@ -130,6 +130,13 @@ export default function image(h, cursor, block, token, outerClass) {
       return h('img', data)
     }
     
+    // The selected picture's resize handle (eventHandler/imageResize, B22); shown only while it is selected (the
+    // class is taken off without drawing it again).
+    const isSelected = wrapperSelector.includes(`.${CLASS_OR_ID.AG_INLINE_IMAGE_SELECTED}`)
+    const resizeHandle = isSelected && !this.muya.options.readOnly
+      ? [h('span.ag-image-resize-handle', { attrs: { contenteditable: 'false' } })]
+      : []
+
     return isSuccess
       ? [
         h(wrapperSelector, data, [
@@ -137,7 +144,8 @@ export default function image(h, cursor, block, token, outerClass) {
           renderImageContainer(
             // An image description has inline elements as its contents.
             // When an image is rendered to HTML, this is standardly used as the image’s alt attribute.
-            renderImage()
+            renderImage(),
+            ...resizeHandle
           )
         ])
       ]

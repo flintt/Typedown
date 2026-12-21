@@ -253,7 +253,7 @@ Clique com o botão direito numa imagem → **Imagem**:
 
 No modo de leitura, só estão disponíveis **Guardar imagem como** e **Abrir localização da imagem**; os itens que alteram o documento ou os ficheiros não.
 
-Clicar numa imagem mostra uma barra de ferramentas flutuante: Editar, Inline / Alinhar à esquerda / Centrar / Alinhar à direita, Zoom (25%–200%) e Eliminar. O alinhamento e o zoom escrevem a imagem como uma etiqueta `<img>`.
+Clicar numa imagem mostra uma barra de ferramentas flutuante: Editar, Inline / Alinhar à esquerda / Centrar / Alinhar à direita, Zoom (25%–200%) e Eliminar. O alinhamento e o zoom escrevem a imagem como uma etiqueta `<img>`. Com uma imagem selecionada, também pode arrastar o pequeno quadrado no canto inferior direito para a redimensionar livremente (mantém as proporções e é escrita como o mesmo zoom).
 
 ---
 

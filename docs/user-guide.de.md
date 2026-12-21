@@ -253,7 +253,7 @@ Rechtsklick auf ein Bild → **Bild**:
 
 Im Lesemodus stehen nur **Bild speichern unter** und **Bildspeicherort öffnen** zur Verfügung; die Einträge, die das Dokument oder Dateien ändern, nicht.
 
-Ein Klick auf ein Bild zeigt eine schwebende Werkzeugleiste: Bearbeiten, Inline / Links ausrichten / Zentrieren / Rechts ausrichten, Zoomen (25 %–200 %) und Löschen. Ausrichtung und Zoom schreiben das Bild als `<img>`-Tag.
+Ein Klick auf ein Bild zeigt eine schwebende Werkzeugleiste: Bearbeiten, Inline / Links ausrichten / Zentrieren / Rechts ausrichten, Zoomen (25 %–200 %) und Löschen. Ausrichtung und Zoom schreiben das Bild als `<img>`-Tag. Bei ausgewähltem Bild können Sie auch das kleine Quadrat an der unteren rechten Ecke ziehen, um die Größe frei zu ändern (das Seitenverhältnis bleibt, geschrieben wird derselbe Zoom).
 
 ---
 

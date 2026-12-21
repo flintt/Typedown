@@ -253,7 +253,7 @@ Bir resme sağ tıklayın → **Resim**:
 
 Okuma modunda yalnızca **Resmi farklı kaydet** ve **Resim konumunu aç** kullanılabilir; belgeyi ya da dosyaları değiştiren öğeler kullanılamaz.
 
-Bir resme tıklamak kayan bir araç çubuğu gösterir: Düzenle, Satır içi / Sola hizala / Ortala / Sağa hizala, Yakınlaştır (%25–%200) ve Sil. Hizalama ve yakınlaştırma resmi bir `<img>` etiketi olarak yazar.
+Bir resme tıklamak kayan bir araç çubuğu gösterir: Düzenle, Satır içi / Sola hizala / Ortala / Sağa hizala, Yakınlaştır (%25–%200) ve Sil. Hizalama ve yakınlaştırma resmi bir `<img>` etiketi olarak yazar. Bir resim seçiliyken sağ alt köşesindeki küçük kareyi sürükleyerek boyutunu serbestçe de değiştirebilirsiniz (oranları korunur ve aynı yakınlaştırma olarak yazılır).
 
 ---
 

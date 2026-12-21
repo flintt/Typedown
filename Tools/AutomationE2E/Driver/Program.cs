@@ -325,6 +325,7 @@ internal static partial class Program
             await Case("CB03 Ctrl+C while another program holds the clipboard open (OpenClipboard fails, 0x800401D0): held longer than a moment, no error dialog is shown; let go, the copy lands in the background and nothing is asked", CB03);
             await Case("CB04 the clipboard held past the whole retry of five seconds: the copy is given up on and said in the window's card, no dialog; let go afterwards, nothing lands and the document is as it was", CB04);
             await Case("IM01 the showcase's checkerboard, after View > Source mode and back, is drawn and not failed when clicked", IM01);
+            await Case("IM03 a picture resized by dragging the handle at its lower right corner with the real mouse (B22): the handle shows on the clicked picture, the document says style=\"zoom:N%;\" with N the width drawn over its own, in proportion; one Ctrl+Z gives the document back", IM03);
             await Case("MS01 a caret clicked into the middle of a long document, after View > Source mode and back, is on the same line and at the same height in the window", MS01);
             await Case("CP01 Copy pasted into Word: pictures at absolute file:/// addresses, a name and an alt text with brackets, an SVG sized in pt, a JPEG", CP01);
             await Case("TH03 the side pane marks what is chosen (the bar under Files/Outline, the outline's and the folder tree's row pill) in a custom theme's accent, and in the system accent again without one", TH03);
