@@ -79,7 +79,7 @@ namespace Typedown.ReliabilityTests
                 var b = Path.Combine(dir, "b b.md");
                 File.WriteAllText(a, "#");
                 File.WriteAllText(b, "#");
-                CollectionAssert.AreEqual(new[] { a, b }, FilesOf(new[] { "app.exe", a, b }, File.Exists).ToArray());
+                CollectionAssert.AreEqual(new[] { a }, FilesOf(new[] { "app.exe", a, b }, File.Exists).ToArray(), "the first only: a start opens the first file");
                 Assert.AreEqual(0, FilesOf(new[] { "app.exe" }, File.Exists).Count, "nothing to open");
                 Assert.IsNull(FilesOf(new[] { "app.exe", a, "--new" }, File.Exists), "a switch");
                 Assert.IsNull(FilesOf(new[] { "app.exe", dir }, File.Exists), "a folder");

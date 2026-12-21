@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -118,7 +118,7 @@ namespace Typedown.Core.Utilities
 
         /// <summary>
         /// The files a start carries, from its command line (the program's own path first, the test host's arguments
-        /// taken off): every argument after the first, as full paths, when each one names a file there is; null when any
+        /// taken off): the first argument after the program's path, as a full path (the only file a start opens), when each one names a file there is; null when any
         /// is something else (a switch, a folder, a file gone) - such a start is not handed over.
         /// </summary>
         public static IReadOnlyList<string> FilesOf(string[] commandLine, Func<string, bool> fileExists)
@@ -134,7 +134,9 @@ namespace Typedown.Core.Utilities
                 if (!fileExists(full)) return null;
                 files.Add(full);
             }
-            return files;
+            // The first only: a start opens the first file it is given (the others are not opened), and one file handed
+            // over cannot half succeed - several, a failure after the first opened that one twice.
+            return files.Count > 1 ? files.Take(1).ToList() : files;
         }
 
         /// <summary>
