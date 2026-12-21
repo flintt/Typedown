@@ -107,6 +107,7 @@ internal static partial class Program
             await Reset();
             var top = await At(2, 0);
             var bottom = await At(4, 0);
+            await Eval("(() => { window.__mu01 = []; for (const t of ['keydown', 'keyup', 'mousedown', 'mouseup']) document.addEventListener(t, e => window.__mu01.push(t + (e.altKey ? '+alt' : '') + (e.key ? ':' + e.key : '')), true); return true })()");
             await Activate(window);
             SetCursorPos(top.X, top.Y);
             await Task.Delay(100);
@@ -119,7 +120,7 @@ internal static partial class Program
             Send(Key(Alt, true));
             await Task.Delay(400);
             (n, _) = await State();
-            notes.Add($"Alt+drag: {n} cursors");
+            notes.Add($"Alt+drag: {n} cursors; the page heard: {(string?)await Eval("(window.__mu01 || []).join(' ')")}");
             Check(n == 3, $"Alt+drag over three lines: three cursors ({n})");
             TypeText("Z");
             await Task.Delay(600);

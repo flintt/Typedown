@@ -34,11 +34,15 @@ internal static partial class Program
                     var kind = new System.Text.StringBuilder(64);
                     GetClassName(front, kind, 64);
                     GetWindowThreadProcessId(front, out var pid);
-                    return kind.ToString() == "#32770" && pid == (uint)hostPid ? AutomationElement.FromHandle(front) : null;
+                    seen.Add($"{kind} pid {pid}{(pid == (uint)hostPid ? " (the app)" : "")}");
+                    // Any process: the picker of a packaged app may be shown by another (job 1333 found none in the app's).
+                    return kind.ToString() == "#32770" ? AutomationElement.FromHandle(front) : null;
                 }
+                var seen = new HashSet<string>();
                 Chord("Ctrl+S");
                 AutomationElement? picker = null;
                 await Eventually(() => Task.FromResult((picker = Picker()) != null), 8000);
+                notes.Add("windows in front after Ctrl+S: " + string.Join(", ", seen));
                 if (picker == null) throw new CaseFailed("no save picker came up for Ctrl+S");
                 await Task.Delay(600);
                 // The file name box: the common dialog's edit 1001 (inside its combo box).
