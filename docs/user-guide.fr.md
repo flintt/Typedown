@@ -63,6 +63,8 @@ Dans les fichiers texte brut (`.txt`, `.text`, `.log`, et les fichiers de config
 
 **L’avis lors de votre première modification visuelle** : certaines façons d’écrire sont réécrites quand on les modifie dans l’éditeur visuel (HTML brut, certaines formes de listes ou de tableaux). La première fois que vous modifiez un tel document en mode visuel, une carte en bas à droite indique ce qui peut être réécrit ; pour le garder tel quel, modifiez-le en mode source. **Ne plus afficher pour ce document** sur la carte la désactive pour ce document ; désactiver **Avertir quand la première modification en mode visuel peut réécrire du contenu** dans les paramètres la désactive pour tous.
 
+**Modifier plusieurs endroits à la fois (mode source)** : Ctrl+clic ajoute un curseur à l’endroit cliqué ; Alt+glisser vers le haut ou le bas place un curseur sur chaque ligne parcourue ; Ctrl+D sélectionne le mot sous le curseur, et chaque nouvel appui ajoute son occurrence suivante. Ce que vous tapez ou effacez ensuite s’applique partout ; un seul Ctrl+Z annule le tout, et Échap revient à un seul curseur. L’édition visuelle n’a pas de curseurs multiples ; pour changer un mot partout, utilisez Rechercher et remplacer (Ctrl+H).
+
 F11 active ou désactive le plein écran.
 
 Dans **Paramètres → Éditeur**, quelques paramètres changent ce que vous voyez :

@@ -63,6 +63,8 @@ Nei file di testo semplice (`.txt`, `.text`, `.log` e file di configurazione e d
 
 **L'avviso alla prima modifica visuale**: alcune forme di scrittura vengono riscritte quando le modifichi nell'editor visuale (HTML grezzo, alcune forme di elenchi o tabelle). La prima volta che modifichi visualmente un documento del genere, una scheda in basso a destra indica cosa potrebbe essere riscritto; per lasciarlo com'è, modificalo in modalità sorgente. **Non mostrare più per questo documento** nella scheda lo disattiva per quel documento; disattivando **Avvisa quando la prima modifica in modalità visuale può riscrivere il contenuto** nelle impostazioni lo disattivi per tutti.
 
+**Modificare più punti insieme (modalità sorgente)**: Ctrl+clic aggiunge un cursore dove clicchi; Alt+trascina in su o in giù mette un cursore su ogni riga attraversata; Ctrl+D seleziona la parola al cursore e ogni pressione successiva aggiunge la sua occorrenza seguente. Quello che poi digiti o cancelli avviene in tutti i punti; un solo Ctrl+Z annulla tutto ed Esc torna a un solo cursore. La modifica visuale non ha cursori multipli; per cambiare una parola ovunque usa Trova e sostituisci (Ctrl+H).
+
 F11 attiva e disattiva lo schermo intero.
 
 In **Impostazioni → Editor**, alcune impostazioni cambiano ciò che vedi:

@@ -63,6 +63,8 @@ In platte-tekstbestanden (`.txt`, `.text`, `.log`, en configuratie- en gegevensb
 
 **De melding bij je eerste visuele bewerking**: sommige schrijfwijzen worden herschreven als je ze in de visuele editor bewerkt (ruwe HTML, sommige vormen van lijsten of tabellen). De eerste keer dat je zo'n document visueel bewerkt, meldt een kaart rechtsonder wat er herschreven kan worden; wil je het houden zoals het is, bewerk het dan in de broncodemodus. **Niet meer weergeven voor dit document** op de kaart zet de melding uit voor dat document; als je **Melden wanneer de eerste bewerking in de visuele modus inhoud kan herschrijven** in de instellingen uitzet, geldt dat voor alle documenten.
 
+**Meerdere plekken tegelijk bewerken (bronmodus)**: Ctrl+klik voegt een cursor toe waar je klikt; Alt+slepen omhoog of omlaag zet een cursor op elke regel waar je overheen sleept; Ctrl+D selecteert het woord bij de cursor en elke volgende druk voegt het volgende voorkomen toe. Wat je daarna typt of verwijdert, gebeurt op al die plekken; één Ctrl+Z maakt alles ongedaan en Esc gaat terug naar één cursor. Visueel bewerken heeft geen meerdere cursors; om een woord overal te veranderen gebruik je Zoeken en vervangen (Ctrl+H).
+
 F11 schakelt volledig scherm in en uit.
 
 Onder **Instellingen → Editor** veranderen een paar instellingen wat je ziet:

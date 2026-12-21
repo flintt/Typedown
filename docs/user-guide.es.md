@@ -63,6 +63,8 @@ En los archivos de texto sin formato (`.txt`, `.text`, `.log`, y los de configur
 
 **El aviso en tu primera edición visual**: algunas formas de escribir se reescriben al editarse en el editor visual (HTML sin procesar, algunas formas de listas o tablas). La primera vez que editas un documento así en modo visual, una tarjeta en la parte inferior derecha indica qué puede reescribirse; para conservarlo tal cual, edítalo en el modo de código fuente. **No volver a mostrar para este documento** en la tarjeta lo desactiva para ese documento; desactivar **Avisar cuando la primera edición en modo visual pueda reescribir contenido** en la configuración lo desactiva para todos.
 
+**Editar varios sitios a la vez (modo código fuente)**: Ctrl+clic añade un cursor donde haces clic; Alt+arrastrar hacia arriba o abajo pone un cursor en cada línea recorrida; Ctrl+D selecciona la palabra del cursor y cada pulsación siguiente añade su siguiente aparición. Lo que escribas o borres después ocurre en todos ellos; un solo Ctrl+Z lo deshace todo y Esc vuelve a un solo cursor. La edición visual no tiene varios cursores; para cambiar una palabra en todo el texto, usa Buscar y reemplazar (Ctrl+H).
+
 F11 activa y desactiva la pantalla completa.
 
 En **Configuración → Editor**, algunas opciones cambian lo que ves:

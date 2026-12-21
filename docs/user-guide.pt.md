@@ -63,6 +63,8 @@ Nos ficheiros de texto simples (`.txt`, `.text`, `.log`, e ficheiros de configur
 
 **O aviso na primeira edição visual**: algumas formas de escrever são reescritas quando editadas no editor visual (HTML em bruto, algumas formas de listas ou tabelas). Da primeira vez que edita visualmente um documento destes, um cartão no canto inferior direito diz o que pode ser reescrito; para o manter como está, edite no modo de código-fonte. **Não mostrar novamente para este documento** no cartão desativa-o para esse documento; desativar **Avisar quando a primeira edição no modo visual puder reescrever conteúdo** nas definições desativa-o para todos.
 
+**Editar vários sítios ao mesmo tempo (modo de código-fonte)**: Ctrl+clique acrescenta um cursor onde clica; Alt+arrastar para cima ou para baixo põe um cursor em cada linha percorrida; Ctrl+D seleciona a palavra do cursor e cada toque seguinte acrescenta a ocorrência seguinte. O que escrever ou apagar depois acontece em todos; um só Ctrl+Z desfaz tudo e Esc volta a um só cursor. A edição visual não tem vários cursores; para mudar uma palavra em todo o texto, use Localizar e substituir (Ctrl+H).
+
 F11 ativa e desativa o ecrã inteiro.
 
 Em **Definições → Editor**, algumas definições alteram o que vê:
