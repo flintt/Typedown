@@ -81,7 +81,9 @@ function initLoadLanguage(Prism) {
         // A language whose grammar does not load leaves its block unhighlighted, and the others go on: the promise
         // for it was never settled, and everything waiting on Promise.all waited for good.
         try {
-          await import('prismjs/components/prism-' + lang)
+          // Each grammar once: without the exclude the pattern matched prism-x.js and prism-x.min.js both, and with
+          // maxChunks 1 both went into main.js (P7).
+          await import(/* webpackExclude: /\.min\.js$/ */ 'prismjs/components/prism-' + lang)
           defer.resolve({
             lang,
             status: 'loaded'
