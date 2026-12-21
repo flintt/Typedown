@@ -4,19 +4,19 @@ using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 
 /// <summary>
-/// MC01 (the user, 2026-12-21: editing several places at once): source mode with a real mouse and keyboard. Ctrl+click
+/// MU01 (the user, 2026-12-21: editing several places at once): source mode with a real mouse and keyboard. Ctrl+click
 /// adds a cursor, and a letter typed goes in at each; Esc leaves one cursor; one Ctrl+Z takes the whole edit back.
 /// Ctrl+D selects the word at the cursor, then its next occurrence each time, and a word typed replaces each. Alt+drag
 /// makes a column of cursors (Alt let go, no menu taken the keys). Each step's text read back from the document.
 /// </summary>
 internal static partial class Program
 {
-    private static async Task MC01(List<string> notes)
+    private static async Task MU01(List<string> notes)
     {
-        const string Start = "# MC01\n\nalpha one\nalpha two\nalpha three\nbeta\n";
+        const string Start = "# MU01\n\nalpha one\nalpha two\nalpha three\nbeta\n";
         var run = Guid.NewGuid().ToString("N").Substring(0, 8);
-        var file = Fixture($"mc01-{run}.md", Start);
-        using var c = await Session("e2e MC01");
+        var file = Fixture($"mu01-{run}.md", Start);
+        using var c = await Session("e2e MU01");
         var id = await Open(c, file);
         var windowId = await WindowIdOf(c, id);
         var window = await WindowOf(windowId, c);
@@ -69,7 +69,7 @@ internal static partial class Program
             TypeText("X");
             await Task.Delay(600);
             var (_, text) = await State();
-            Check(text == "# MC01\n\nalpha oneX\nalpha twoX\nalpha threeX\nbeta\n", "X typed at each cursor: " + text.Replace("\n", "|"));
+            Check(text == "# MU01\n\nalpha oneX\nalpha twoX\nalpha threeX\nbeta\n", "X typed at each cursor: " + text.Replace("\n", "|"));
             Chord("Esc");
             await Task.Delay(300);
             (n, _) = await State();
@@ -100,7 +100,7 @@ internal static partial class Program
             TypeText("gamma");
             await Task.Delay(600);
             (_, text) = await State();
-            Check(text == "# MC01\n\ngamma one\ngamma two\ngamma three\nbeta\n", "gamma typed over each alpha: " + text.Replace("\n", "|"));
+            Check(text == "# MU01\n\ngamma one\ngamma two\ngamma three\nbeta\n", "gamma typed over each alpha: " + text.Replace("\n", "|"));
             Check(text.Contains("beta"), "Ctrl+D deletes no line (CodeMirror's own Ctrl+D)");
 
             // Alt+drag: a column from the start of line 2 down to line 4; "Z" typed at each.
@@ -124,7 +124,7 @@ internal static partial class Program
             TypeText("Z");
             await Task.Delay(600);
             (_, text) = await State();
-            Check(text == "# MC01\n\nZalpha one\nZalpha two\nZalpha three\nbeta\n", "Z typed at the start of each line (Alt let go took no keys): " + text.Replace("\n", "|"));
+            Check(text == "# MU01\n\nZalpha one\nZalpha two\nZalpha three\nbeta\n", "Z typed at the start of each line (Alt let go took no keys): " + text.Replace("\n", "|"));
         }
         finally
         {
