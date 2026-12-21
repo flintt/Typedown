@@ -80,9 +80,37 @@ export function mapLeaves(markdown: string, leaves: Leaf[]): LeafMap {
     return { pieces, lengths, texts, order, paths }
 }
 
+// The pieces are in Markdown order: where to start looking for those about an offset is found by halving, not by walking
+// them all from the first (the performance review's P14: each of 300 revisions walked every piece of a 100,000-character
+// document, at every key).
+const longest = new WeakMap<Piece[], number>()
+
+/** The first piece starting at `md` or after. */
+function pieceFrom(pieces: Piece[], md: number): number {
+    let lo = 0, hi = pieces.length
+    while (lo < hi) {
+        const mid = (lo + hi) >> 1
+        if (pieces[mid].md < md) lo = mid + 1
+        else hi = mid
+    }
+    return lo
+}
+
+/** Where to start for the pieces that reach `offset` or past it: none before this one does (as long as the longest piece). */
+function pieceReaching(pieces: Piece[], offset: number): number {
+    let max = longest.get(pieces)
+    if (max === undefined) {
+        max = 0
+        for (const p of pieces) max = Math.max(max, p.length)
+        longest.set(pieces, max)
+    }
+    return pieceFrom(pieces, offset - max)
+}
+
 /** The leaf place of a Markdown offset: in a line of a leaf (its end too), or else the start of the next one. */
 export function leafPointOf(map: LeafMap, offset: number): { key: string, offset: number } | null {
-    for (const p of map.pieces) {
+    for (let i = pieceReaching(map.pieces, offset); i < map.pieces.length; i++) {
+        const p = map.pieces[i]
         if (offset < p.md) return { key: p.key, offset: p.at }
         if (offset <= p.md + p.length) return { key: p.key, offset: p.at + offset - p.md }
     }
@@ -288,6 +316,15 @@ export function ghostsOf(map: LeafMap, revisions: Revision[], current: string): 
  */
 export function leafMarks(map: LeafMap, revisions: Revision[], current: string): Map<string, LeafMarks> {
     const all = new Map<string, LeafMarks>()
+    // Each leaf's characters among the pieces, summed once (not for each revision).
+    let totals: Map<string, number> | null = null
+    const leafTotal = (key: string) => {
+        if (!totals) {
+            totals = new Map()
+            for (const p of map.pieces) totals.set(p.key, (totals.get(p.key) ?? 0) + p.length)
+        }
+        return totals.get(key) ?? 0
+    }
     const tag = (key: string, source: string) => {
         const m = marksOf(all, key)
         if (source && !m.sources.includes(source)) m.sources.push(source)
@@ -300,7 +337,8 @@ export function leafMarks(map: LeafMap, revisions: Revision[], current: string):
             const partner = revisions.find(x => x.group === r.group && x !== r)
             if (!partner) continue
             const from = r.kind === 'insert' ? r.curEnd : r.curStart, to = partner.curStart
-            for (const p of map.pieces) {
+            for (let i = pieceReaching(map.pieces, from); i < map.pieces.length && map.pieces[i].md < to; i++) {
+                const p = map.pieces[i]
                 const a = Math.max(from, p.md), b = Math.min(to, p.md + p.length)
                 if (a >= b) continue
                 marksOf(all, p.key).segments.push({ start: p.at + a - p.md, end: p.at + b - p.md, rid: r.id, inserted: true, source: r.source, format: r.kind === 'insert' ? 'added' : 'removed' })
@@ -312,7 +350,8 @@ export function leafMarks(map: LeafMap, revisions: Revision[], current: string):
         const covered = new Map<string, number>()
         let firstInsert: { key: string, start: number } | null = null
         if (r.curEnd > r.curStart) {
-            for (const p of map.pieces) {
+            for (let i = pieceReaching(map.pieces, r.curStart); i < map.pieces.length && map.pieces[i].md < r.curEnd; i++) {
+                const p = map.pieces[i]
                 const from = Math.max(r.curStart, p.md), to = Math.min(r.curEnd, p.md + p.length)
                 if (from >= to) continue
                 const seg: Segment = { start: p.at + from - p.md, end: p.at + to - p.md, rid: r.id, inserted: true, source: r.source }
@@ -323,7 +362,7 @@ export function leafMarks(map: LeafMap, revisions: Revision[], current: string):
             }
             // A leaf all of whose text is inserted is a new paragraph: the bar.
             for (const [key, n] of covered) {
-                const total = map.pieces.filter(p => p.key === key).reduce((s, p) => s + p.length, 0)
+                const total = leafTotal(key)
                 if (n === total && total > 0) marksOf(all, key).whole = r.id
             }
         }
@@ -335,7 +374,7 @@ export function leafMarks(map: LeafMap, revisions: Revision[], current: string):
         }
         // A line break and marks put in (an item split in two): the new block's leaf marked at its left.
         if (!r.oldText && isBreakAndMarks(r.newText)) {
-            const next = map.pieces.find(p => p.md >= r.curEnd)
+            const next = map.pieces[pieceFrom(map.pieces, r.curEnd)]
             if (next) { const m = marksOf(all, next.key); m.split = m.split ?? r.id; tag(next.key, r.source) }
             continue
         }

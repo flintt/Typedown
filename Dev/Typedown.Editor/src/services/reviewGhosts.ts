@@ -98,6 +98,9 @@ export function tagLayer(root: HTMLElement) {
         const room = textLeft - Math.max(0, base.left)
         const dot = room < 100
         let lastTop = -Infinity
+        // Every place read first, the tags put in after, all at once: a tag put in between two reads made the next read
+        // lay the page out again - 300 revisions' tags took 70 ms a key (the performance review's P14).
+        const places: { name: string, top: number }[] = []
         for (const el of Array.from(root.querySelectorAll<HTMLElement>('.ag-review-tagged[data-review-source], .ag-review-ghost[data-review-source]'))) {
             const name = el.getAttribute('data-review-source') ?? ''
             const r = el.getBoundingClientRect()
@@ -106,6 +109,10 @@ export function tagLayer(root: HTMLElement) {
             // One a line: two blocks on one line (a table's cells) get one tag.
             if (Math.abs(top - lastTop) < 4) continue
             lastTop = top
+            places.push({ name, top })
+        }
+        const tags = document.createDocumentFragment()
+        for (const { name, top } of places) {
             const tag = document.createElement('div')
             tag.className = dot ? 'td-review-tag td-review-tag-dot' : 'td-review-tag'
             tag.textContent = dot ? '' : name
@@ -115,8 +122,9 @@ export function tagLayer(root: HTMLElement) {
             // as a list's bullet).
             if (dot) tag.style.left = `${Math.round(Math.max(0, -base.left) + 4)}px`
             else tag.style.right = `${Math.round(base.right - textLeft + 12)}px`
-            layer.append(tag)
+            tags.append(tag)
         }
+        layer.append(tags)
     }
     const later = () => { if (on && !frame) frame = requestAnimationFrame(place) }
     const observer = new MutationObserver(later)

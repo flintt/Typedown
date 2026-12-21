@@ -383,13 +383,16 @@ function diffByLines(baseline: string, current: string): Hunk[] {
 function pairedHunks(aGroup: string[], bGroup: string[], aText: string, bText: string, aFrom: number, bFrom: number) {
     const hunks: Hunk[] = []
     let pairs = 0, whole = 0
-    const steps = aGroup.length * bGroup.length <= 40000 ? pairLines(aGroup, bGroup) : null
-    if (!steps) {
+    if (aGroup.length * bGroup.length > 40000) {
         wordHunks(hunks, aText, bText, aFrom, bFrom)
         return { hunks, pairs, whole, unpaired: true }
     }
+    // Each line cut into words once, for pairing and then for comparing the pair (P14: cut again for each pair).
+    const aTokens = aGroup.map(tokenize), bTokens = bGroup.map(tokenize)
+    const steps = pairLines(aTokens, bTokens)
     aGroup = [...aGroup]
     bGroup = [...bGroup]
+    let ai = 0, bi = 0
     let a = aFrom, b = bFrom
     let run: Hunk | null = null
     const flush = () => { if (run) hunks.push(run); run = null }
@@ -398,18 +401,20 @@ function pairedHunks(aGroup: string[], bGroup: string[], aText: string, bText: s
             pairs++
             flush()
             const aLine = aGroup.shift()!, bLine = bGroup.shift()!
-            wordHunks(hunks, aLine, bLine, a, b)
+            wordHunks(hunks, aLine, bLine, a, b, undefined, aTokens[ai++], bTokens[bi++])
             a += aLine.length
             b += bLine.length
         } else if (step === 'del') {
             whole++
             const aLine = aGroup.shift()!
+            ai++
             if (run && run.curStart === run.curEnd) run.baseEnd += aLine.length
             else { flush(); run = { baseStart: a, baseEnd: a + aLine.length, curStart: b, curEnd: b } }
             a += aLine.length
         } else {
             whole++
             const bLine = bGroup.shift()!
+            bi++
             if (run && run.baseStart === run.baseEnd) run.curEnd += bLine.length
             else { flush(); run = { baseStart: a, baseEnd: a, curStart: b, curEnd: b + bLine.length } }
             b += bLine.length
@@ -420,8 +425,8 @@ function pairedHunks(aGroup: string[], bGroup: string[], aText: string, bText: s
 }
 
 // The words of two texts compared, the hunks at their offsets.
-function wordHunks(hunks: Hunk[], aText: string, bText: string, aFrom: number, bFrom: number, maxCost = 2000) {
-    const aTokens = tokenize(aText), bTokens = tokenize(bText)
+function wordHunks(hunks: Hunk[], aText: string, bText: string, aFrom: number, bFrom: number, maxCost = 2000,
+    aTokens = tokenize(aText), bTokens = tokenize(bText)) {
     const aPos = positions(aTokens), bPos = positions(bTokens)
     const ops = diffSequences(aTokens, bTokens, maxCost)
     // Words changed only a space or a mark apart are looked at together as well ("# review" to "eview": the "# r" gone,
@@ -494,7 +499,7 @@ export function commonEnds(a: string, b: string): [number, number] {
 }
 
 // A line's words (not spaces), for similarity.
-const wordsOf = (s: string) => tokenize(s).filter(t => /\S/.test(t))
+const wordsOf = (tokens: string[]) => tokens.filter(t => /\S/.test(t))
 
 // How alike two lines are, 0 to 1: the share of their words (not spaces) they have in common. Two blank lines are alike.
 function similarity(x: string[], y: string[]): number {
@@ -514,7 +519,7 @@ function similarity(x: string[], y: string[]): number {
  * The lines of two runs paired in order (each pair alike enough), the others added or deleted: the cheapest way, a pair
  * costing how unlike its lines are and a line on its own costing one.
  */
-function pairLines(a: string[], b: string[]): ('pair' | 'del' | 'ins')[] {
+function pairLines(a: string[][], b: string[][]): ('pair' | 'del' | 'ins')[] {
     const n = a.length, m = b.length
     const cost = new Float64Array((n + 1) * (m + 1))
     const at = (i: number, j: number) => i * (m + 1) + j
@@ -888,16 +893,36 @@ export function countRevisions(revisions: Revision[]) {
 }
 
 /** A revision as the host keeps it, with the line it is on and that line's start for the record. */
-export function storedOf(r: Revision, current: string): StoredRevision {
+export function storedOf(r: Revision, current: string, line = lineOf(current, r.curStart)): StoredRevision {
     const lineStart = current.lastIndexOf('\n', r.curStart - 1) + 1
     const lineEnd = current.indexOf('\n', r.curStart)
-    let line = 1
-    for (let i = current.indexOf('\n'); i >= 0 && i < r.curStart; i = current.indexOf('\n', i + 1)) line++
     return {
         id: r.id, kind: r.kind, baseStart: r.baseStart, baseEnd: r.baseEnd, curStart: r.curStart, curEnd: r.curEnd, oldText: r.oldText, newText: r.newText,
         source: r.source, session: r.session, ...(r.op ? { op: r.op } : {}), time: r.time, line, ...(r.group ? { group: r.group, format: r.format } : {}),
         block: current.slice(lineStart, lineEnd < 0 ? current.length : lineEnd).slice(0, 60),
     }
+}
+
+/** The line (from 1) an offset of a text is on. */
+function lineOf(text: string, offset: number): number {
+    let line = 1
+    for (let i = text.indexOf('\n'); i >= 0 && i < offset; i = text.indexOf('\n', i + 1)) line++
+    return line
+}
+
+/**
+ * The revisions as the host keeps them (storedOf), their lines counted in one pass through the text - not each from the
+ * start (the performance review's P14: 300 revisions read a 100,000-character text 300 times for each report).
+ */
+export function storedAll(revisions: Revision[], current: string): StoredRevision[] {
+    const order = revisions.map((r, i) => i).sort((a, b) => revisions[a].curStart - revisions[b].curStart)
+    const lines = new Array<number>(revisions.length)
+    let line = 1, at = current.indexOf('\n')
+    for (const i of order) {
+        while (at >= 0 && at < revisions[i].curStart) { line++; at = current.indexOf('\n', at + 1) }
+        lines[i] = line
+    }
+    return revisions.map((r, i) => storedOf(r, current, lines[i]))
 }
 
 /** The revision at a place in the document (the caret's): one whose text holds it, or a deletion right there. */

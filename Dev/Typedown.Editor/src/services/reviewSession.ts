@@ -7,7 +7,7 @@ import transport from './transport'
 import { diffPaths } from './review'
 import {
     acceptAll, acceptInto, changedRegion, groupFormats, isFormatMark, onlyWriting, countRevisions, nextRevision, rejectAll, rejectFrom, Revision, revisionAt,
-    RevisionSource, shiftAfterAccept, StoredRevision, storedOf, structureChange, trackRevisions, YOU,
+    RevisionSource, shiftAfterAccept, StoredRevision, storedAll, structureChange, trackRevisions, YOU,
 } from './review'
 import { renumberedAt } from './orderedLists'
 import { isBreakAndMarks } from './reviewMap'
@@ -295,7 +295,7 @@ export function reportNow() {
     transport.postMessage('ReviewState', {
         loadId: host.loadId(),
         baseline: state.baselineChanged ? state.baseline : undefined,
-        revisions: state.revisions.map(r => storedOf(r, text)),
+        revisions: storedAll(state.revisions, text),
         inserted: counts.inserted,
         deleted: counts.deleted,
         sources: counts.sources,

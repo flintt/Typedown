@@ -137,7 +137,9 @@ class Muya {
   // Turning the whole document back into Markdown, working out where the caret lands in it and rebuilding the
   // outline costs tens of milliseconds on a large document, and none of it is needed between two keystrokes.
   // While typing it runs at most every 250 ms; whoever needs the text right now (a save, an export, leaving
-  // the editor) calls flushContentChange first.
+  // the editor) calls flushContentChange first. The 250 ms are counted from the end of the last report, not its
+  // start: a report that took longer (review mode with 300 revisions: the report, then the revisions worked out
+  // again and drawn) made every key the next report's, 30 reports for 30 keys (the performance review's P14).
   dispatchChangeContentChangeThrottled = () => {
     const THROTTLE_ABOVE = 50000
     const INTERVAL = 250
@@ -146,26 +148,29 @@ class Muya {
       this.dispatchChangeContentChange()
       return
     }
-    const now = Date.now()
-    const since = now - (this.lastContentChangeAt || 0)
+    const since = Date.now() - (this.lastContentChangeAt || 0)
     clearTimeout(this.contentChangeTimer)
     if (since >= INTERVAL) {
-      this.lastContentChangeAt = now
-      this.dispatchChangeContentChange()
+      this.dispatchChangeContentChangeTimed()
       return
     }
     this.contentChangeDue = true
-    this.contentChangeTimer = setTimeout(() => {
-      this.lastContentChangeAt = Date.now()
+    this.contentChangeTimer = setTimeout(this.dispatchChangeContentChangeTimed, INTERVAL - since)
+  }
+
+  // A report, its end the time the next throttled one is counted from.
+  dispatchChangeContentChangeTimed = () => {
+    try {
       this.dispatchChangeContentChange()
-    }, INTERVAL - since)
+    } finally {
+      this.lastContentChangeAt = Date.now()
+    }
   }
 
   /// Runs the pending report now, so the text the host holds is the text on screen.
   flushContentChange = () => {
     clearTimeout(this.contentChangeTimer)
-    this.lastContentChangeAt = Date.now()
-    this.dispatchChangeContentChange()
+    this.dispatchChangeContentChangeTimed()
   }
 
   /// Runs the pending report now if there is one. With none pending the last report is the text on screen already

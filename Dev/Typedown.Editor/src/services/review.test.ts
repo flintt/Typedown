@@ -1,6 +1,6 @@
 import {
     acceptAll, acceptInto, changedRegion, countRevisions, diffSequences, diffTexts, nextRevision, rejectAll, rejectFrom,
-    groupFormats, onlyWriting, REVISION_PAUSE_MS, Revision, revisionAt, shiftAfterAccept, storedOf, tokenize, trackRevisions, YOU,
+    groupFormats, onlyWriting, REVISION_PAUSE_MS, Revision, revisionAt, shiftAfterAccept, storedAll, storedOf, tokenize, trackRevisions, YOU,
 } from './review';
 
 const apply = (a: string[], b: string[]) => {
@@ -180,6 +180,17 @@ test('revisions stored and read back are matched by their place in the baseline'
     expect(stored[1].block).toBe('y?')
     const again = trackRevisions(baseline, current, stored, { source: YOU, time: 99 })
     expect(again.map(r => [r.id, r.source])).toEqual(revs.map(r => [r.id, 'Bot']))
+})
+
+test('the revisions stored all at once have the lines each has alone, in any order', () => {
+    const baseline = Array.from({ length: 40 }, (_, i) => `Line ${i} plain`).join('\n') + '\n'
+    const current = Array.from({ length: 40 }, (_, i) => i % 3 ? `Line ${i} plain` : `Line ${i} changed`).join('\n') + '\n'
+    const revs = trackRevisions(baseline, current, [], { from: 0, to: current.length, ...program('Bot') })
+    expect(revs.length).toBeGreaterThan(10)
+    const shuffled = [...revs].reverse()
+    expect(storedAll(shuffled, current)).toEqual(shuffled.map(r => storedOf(r, current)))
+    expect(storedAll(shuffled, current).map(s => s.line)).toEqual(shuffled.map(r => current.slice(0, r.curStart).split('\n').length))
+    expect(storedAll([], current)).toEqual([])
 })
 
 test('the revision at the caret, the next and the previous', () => {
