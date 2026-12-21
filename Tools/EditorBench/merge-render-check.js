@@ -14,7 +14,9 @@ const { firstDifference, openEditor } = require('./harness');
 
 const args = process.argv.slice(2);
 // ms to two frames after the key (the two frames themselves about 20), on the Linux test machine: before 90-100, after 31-38.
-const BUDGET = 70;
+// On CI's shared runners only a gross slowdown fails (the structural checks above are what catch a whole redraw
+// coming back); the Linux test machine and local runs keep the tight budget.
+const BUDGET = process.env.CI ? 300 : 70;
 const PAD_BEFORE = 'Pad one.\n\nPad two.\n\nPad three.\n\n';
 const PAD_AFTER = '\n\nTail one.\n\nTail two.\n\nTail three.\n';
 
