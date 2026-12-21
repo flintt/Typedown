@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ບໍ່, ຂອບໃຈ</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} ກຳລັງເຮັດວຽກໃນຖານະຜູ້ເບິ່ງແຍງລະບົບ, ສະນັ້ນ Windows ບໍ່ອະນຸຍາດໃຫ້ລາກໄຟລ໌ ຫຼື ລາຍການໃນມັນ.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

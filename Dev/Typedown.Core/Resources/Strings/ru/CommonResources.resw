@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Нет, спасибо</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} запущен от имени администратора, поэтому Windows не позволяет перетаскивать в нём файлы и элементы.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

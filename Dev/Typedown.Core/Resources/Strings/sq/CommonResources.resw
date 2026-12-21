@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Jo, faleminderit</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} po ekzekutohet si administrator, prandaj Windows nuk lejon të tërhiqen skedarë ose elemente në të.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

@@ -1856,7 +1856,7 @@
     <value>No thanks</value>
     <comment>升级后首次打开的卡片/不用了</comment>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} is running as administrator, so Windows does not let you drag files or items in it.</value>
     <comment>以管理员身份运行时启动后的提示/{0} 是应用名；后面接 ElevatedNotice.Started 或 .System</comment>
   </data>

@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ទេ អរគុណ</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} កំពុងដំណើរការជាអ្នកគ្រប់គ្រង ដូច្នេះ Windows មិនអនុញ្ញាតឱ្យអូសឯកសារ ឬធាតុនៅក្នុងវាទេ។</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

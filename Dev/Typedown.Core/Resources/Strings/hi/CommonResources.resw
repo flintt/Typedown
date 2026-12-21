@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>नहीं, धन्यवाद</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} व्यवस्थापक के रूप में चल रहा है, इसलिए Windows इसमें फ़ाइलें या आइटम खींचने नहीं देता।</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

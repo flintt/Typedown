@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ಬೇಡ, ಧನ್ಯವಾದಗಳು</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} ನಿರ್ವಾಹಕರಾಗಿ ಚಾಲನೆಯಲ್ಲಿದೆ, ಆದ್ದರಿಂದ Windows ಇದರಲ್ಲಿ ಫೈಲ್‌ಗಳು ಅಥವಾ ಐಟಂಗಳನ್ನು ಎಳೆಯಲು ಬಿಡುವುದಿಲ್ಲ.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

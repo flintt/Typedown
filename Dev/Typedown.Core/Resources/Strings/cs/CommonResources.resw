@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Ne, děkuji</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} běží jako správce, a proto v něm Windows nedovolí přetahovat soubory ani položky.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

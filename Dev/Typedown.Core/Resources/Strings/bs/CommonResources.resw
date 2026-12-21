@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Ne, hvala</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} radi kao administrator, pa Windows u njemu ne dozvoljava povlačenje datoteka ni stavki.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

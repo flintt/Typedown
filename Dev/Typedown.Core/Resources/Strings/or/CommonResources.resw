@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ନା, ଧନ୍ୟବାଦ</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} ପ୍ରଶାସକ ଭାବରେ ଚାଲୁଛି, ତେଣୁ Windows ଏଥିରେ ଫାଇଲ କିମ୍ବା ଆଇଟମ ଟାଣିବାକୁ ଦିଏ ନାହିଁ।</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

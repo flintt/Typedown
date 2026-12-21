@@ -111,7 +111,7 @@ namespace Typedown.Utilities
         }
 
         public static string NoticeText(ElevatedStart.Token own) =>
-            string.Format(Locale.GetString("ElevatedNotice") ?? "{0} is running as administrator.", Config.AppName)
+            string.Format(Locale.GetString("ElevatedNotice.Running") ?? "{0} is running as administrator.", Config.AppName)
             + " " + string.Format(Locale.GetString(ElevatedStart.ReasonKey(ElevatedStart.ReasonOf(own))) ?? "", Config.AppName);
 
         /// <summary>What the start knows: the files it carries (each with whether this app opens its type) and the shell's elevation.</summary>

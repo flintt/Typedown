@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>არა, გმადლობთ</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} ადმინისტრატორის სახით მუშაობს, ამიტომ Windows არ გაძლევთ მასში ფაილების ან ელემენტების გადათრევის საშუალებას.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>نخیر، تشکر</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} با دسترسی مدیر اجرا می‌شود، به همین خاطر Windows اجازه نمی‌دهد در آن فایل یا مورد را بکشید.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

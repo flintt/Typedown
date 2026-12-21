@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Не, благодарам</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} работи како администратор, па Windows не дозволува влечење датотеки или ставки во него.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

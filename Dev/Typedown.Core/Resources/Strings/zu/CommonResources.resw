@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Cha, ngiyabonga</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>I-{0} isebenza njengomlawuli, ngakho i-Windows ayikuvumeli ukuhudula amafayela noma izinto kuyo.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

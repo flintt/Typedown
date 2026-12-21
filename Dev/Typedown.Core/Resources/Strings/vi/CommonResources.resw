@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Không, cảm ơn</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} đang chạy với quyền quản trị viên, nên Windows không cho phép kéo tệp hoặc mục trong đó.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Ní raibh maith agat</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>Tá {0} ag rith mar riarthóir, mar sin ní ligeann Windows duit comhaid ná míreanna a tharraingt ann.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

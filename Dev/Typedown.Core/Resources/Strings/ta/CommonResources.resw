@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>வேண்டாம், நன்றி</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} நிர்வாகியாக இயங்குகிறது, அதனால் Windows இதில் கோப்புகளையோ உருப்படிகளையோ இழுக்க அனுமதிக்காது.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

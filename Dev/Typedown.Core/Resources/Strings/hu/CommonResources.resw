@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Köszönöm, nem</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>A(z) {0} rendszergazdaként fut, ezért a Windows nem engedi, hogy fájlokat vagy elemeket húzzon benne.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

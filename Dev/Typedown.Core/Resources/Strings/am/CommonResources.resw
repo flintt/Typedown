@@ -1691,7 +1691,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>አይ፣ አመሰግናለሁ</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} እንደ አስተዳዳሪ እየሠራ ነው፤ ስለዚህ Windows በውስጡ ፋይሎችን ወይም ንጥሎችን እንዲጎትቱ አይፈቅድም።</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

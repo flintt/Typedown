@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Ei, aitäh</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} töötab administraatorina, seega Windows ei luba selles faile ega üksusi lohistada.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

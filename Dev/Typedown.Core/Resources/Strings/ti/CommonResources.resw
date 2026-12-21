@@ -1691,7 +1691,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ኣይፋል፣ የቐንየለይ</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} ከም ኣመሓዳሪ ይሰርሕ ስለ ዘሎ፡ Windows ኣብኡ ፋይላት ወይ ኣቕሑ ክትጐትቱ ኣየፍቅድን።</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

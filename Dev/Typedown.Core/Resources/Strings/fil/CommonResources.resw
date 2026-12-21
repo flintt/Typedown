@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Huwag na, salamat</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>Tumatakbo ang {0} bilang administrator, kaya hindi ka pinapayagan ng Windows na mag-drag ng mga file o item dito.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

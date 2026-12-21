@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Όχι, ευχαριστώ</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>Το {0} εκτελείται ως διαχειριστής, γι' αυτό τα Windows δεν επιτρέπουν τη μεταφορά αρχείων ή στοιχείων σε αυτό.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

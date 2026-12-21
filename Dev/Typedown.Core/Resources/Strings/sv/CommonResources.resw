@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Nej tack</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} körs som administratör, så Windows låter dig inte dra filer eller objekt i det.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

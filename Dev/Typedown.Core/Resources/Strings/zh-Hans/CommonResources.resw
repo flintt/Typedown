@@ -1708,7 +1708,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>不用了</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} 正以管理员身份运行，Windows 因此不允许在其中拖动文件或条目。</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

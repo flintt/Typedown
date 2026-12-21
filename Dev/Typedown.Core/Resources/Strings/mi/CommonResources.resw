@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Kāo, kia ora</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>Kei te rere a {0} hei kaiwhakahaere, nā reira kāore a Windows e tuku kia tōia ngā kōnae, ngā tūemi rānei ki roto.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

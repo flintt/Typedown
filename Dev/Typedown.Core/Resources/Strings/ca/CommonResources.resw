@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>No, gràcies</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} s'executa com a administrador, per això Windows no permet arrossegar-hi fitxers ni elements.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

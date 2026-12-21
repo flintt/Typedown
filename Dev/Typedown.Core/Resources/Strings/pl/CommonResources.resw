@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Nie, dziękuję</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} działa jako administrator, więc system Windows nie pozwala przeciągać w nim plików ani elementów.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Ei kiitos</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} on käynnissä järjestelmänvalvojana, joten Windows ei salli tiedostojen tai kohteiden vetämistä siinä.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

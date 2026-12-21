@@ -1634,7 +1634,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Não, obrigado</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>O {0} está a ser executado como administrador, por isso o Windows não permite arrastar ficheiros ou itens nele.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

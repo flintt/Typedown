@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Tidak, terima kasih</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} sedang berjalan sebagai pentadbir, jadi Windows tidak membenarkan anda menyeret fail atau item di dalamnya.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

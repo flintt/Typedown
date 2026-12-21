@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Dim diolch</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>Mae {0} yn rhedeg fel gweinyddwr, felly nid yw Windows yn gadael i chi lusgo ffeiliau nac eitemau ynddo.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

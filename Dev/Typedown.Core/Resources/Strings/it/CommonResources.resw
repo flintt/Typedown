@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>No, grazie</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} è in esecuzione come amministratore, quindi Windows non consente di trascinarvi file o elementi.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

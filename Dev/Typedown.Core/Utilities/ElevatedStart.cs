@@ -113,7 +113,7 @@ namespace Typedown.Core.Utilities
 
         public static Reason ReasonOf(Token token) => CanStartUnelevated(token) ? Reason.Started : Reason.System;
 
-        /// <summary>The common text (Resources) that says what to do, after ElevatedNotice.</summary>
+        /// <summary>The common text (Resources) that says what to do, after ElevatedNotice.Running.</summary>
         public static string ReasonKey(Reason reason) => reason == Reason.Started ? "ElevatedNotice.Started" : "ElevatedNotice.System";
 
         /// <summary>

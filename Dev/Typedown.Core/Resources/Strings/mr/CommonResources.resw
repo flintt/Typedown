@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>नको, धन्यवाद</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} प्रशासक म्हणून चालू आहे, त्यामुळे Windows त्यात फाइल्स किंवा आयटम ओढू देत नाही.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

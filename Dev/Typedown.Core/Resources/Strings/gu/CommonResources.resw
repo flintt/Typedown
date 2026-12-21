@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ના, આભાર</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} વ્યવસ્થાપક તરીકે ચાલી રહ્યું છે, તેથી Windows તેમાં ફાઇલો અથવા આઇટમ ખેંચવા દેતું નથી.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>না, ধন্যবাদ</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} প্রশাসক হিসেবে চলছে, তাই Windows এতে ফাইল বা আইটেম টেনে আনতে দেয় না।</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

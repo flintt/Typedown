@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>괜찮습니다</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0}이(가) 관리자 권한으로 실행 중이어서 Windows가 파일이나 항목을 끌어 놓지 못하게 합니다.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

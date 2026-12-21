@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>নালাগে, ধন্যবাদ</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} প্ৰশাসক হিচাপে চলি আছে, সেয়েহে Windows-এ ইয়াত ফাইল বা বস্তু টানিবলৈ নিদিয়ে।</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">

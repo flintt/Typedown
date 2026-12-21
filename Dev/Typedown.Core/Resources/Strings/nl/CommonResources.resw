@@ -1692,7 +1692,7 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Nee, bedankt</value>
   </data>
-  <data name="ElevatedNotice" xml:space="preserve">
+  <data name="ElevatedNotice.Running" xml:space="preserve">
     <value>{0} wordt uitgevoerd als administrator, dus Windows staat niet toe dat je er bestanden of items in sleept.</value>
   </data>
   <data name="ElevatedNotice.Started" xml:space="preserve">
