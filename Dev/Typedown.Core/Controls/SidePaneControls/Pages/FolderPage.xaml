@@ -122,6 +122,8 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Button x:Name="FolderUpButton" AutomationProperties.AutomationId="FolderUpButton" Width="32" Height="28" Style="{ThemeResource EllipsisIconButtonStyle}"
                     Click="OnFolderUpClick" ToolTipService.ToolTip="{u:LocaleString Key=FolderPane.Up}" AutomationProperties.Name="{u:LocaleString Key=FolderPane.Up}"
@@ -162,6 +164,18 @@
                     ToolTipService.ToolTip="{u:LocaleString Key=FolderPane.RevealCurrentFile}"
                     Visibility="{x:Bind local:FolderPage.RevealVisibility(FileViewModel.ShownPath, WorkFolderExplorerItem.FullPath), Mode=OneWay}">
                 <FontIcon FontSize="12" Glyph="&#xe8b7;"/>
+            </Button>
+            <!-- New file and new folder in the folder shown (the user, 2026-12-22, 87): the tree's free space, the other way in,
+                 is gone once the list fills the pane. Local and remote roots alike. -->
+            <Button Grid.Column="4" Tag="Root" Width="32" Height="28" Style="{ThemeResource EllipsisIconButtonStyle}" Click="OnNewFileClick"
+                    AutomationProperties.AutomationId="FolderRootNewFile" AutomationProperties.Name="{u:LocaleString Key=NewFile}"
+                    ToolTipService.ToolTip="{u:LocaleString Key=NewFile}">
+                <FontIcon FontSize="12" Glyph="&#xe8a5;"/>
+            </Button>
+            <Button Grid.Column="5" Tag="Root" Width="32" Height="28" Style="{ThemeResource EllipsisIconButtonStyle}" Click="OnNewFolderClick"
+                    AutomationProperties.AutomationId="FolderRootNewFolder" AutomationProperties.Name="{u:LocaleString Key=NewFolder}"
+                    ToolTipService.ToolTip="{u:LocaleString Key=NewFolder}">
+                <FontIcon FontSize="12" Glyph="&#xe8f4;"/>
             </Button>
         </Grid>
         <!-- A remote tree whose server cannot be reached: since when the list is shown, and a retry (a click). -->

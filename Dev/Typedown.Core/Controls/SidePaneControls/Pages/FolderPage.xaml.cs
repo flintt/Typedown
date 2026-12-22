@@ -40,6 +40,28 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             InitializeComponent();
             // A favourite's double click, also where its item took the taps (the list's own event did not always come).
             FavoritesList.AddHandler(DoubleTappedEvent, new Microsoft.UI.Xaml.Input.DoubleTappedEventHandler(OnFavoriteDoubleTapped), true);
+            TreeView.Loaded += (_, _) => KeepFreeSpaceUnderTree();
+        }
+
+        // Free space under the last row, inside the scrolling (the user, 2026-12-22, 87): a long list filled the pane to
+        // its end and left nowhere for a right-click on the folder itself. TreeView passes no Padding to its list, so the
+        // list in its template ("ListControl") is given it.
+        private void KeepFreeSpaceUnderTree()
+        {
+            var list = FindListControl(TreeView);
+            if (list != null) list.Padding = new Thickness(list.Padding.Left, list.Padding.Top, list.Padding.Right, 56);
+            Log.Debug($"tree: free space under the rows {(list != null ? "kept" : "not set (no list in the template)")}");
+        }
+
+        private static ListViewBase FindListControl(DependencyObject root)
+        {
+            for (var i = 0; i < Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(root, i);
+                if (child is ListViewBase { Name: "ListControl" } list) return list;
+                if (FindListControl(child) is { } found) return found;
+            }
+            return null;
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
@@ -931,6 +953,8 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         private ExplorerItem GetExplorerItemFromMenuFlyoutItem(object menuFlyoutItem)
         {
+            // The buttons beside the folder's name (Tag "Root", 87): the folder shown.
+            if (menuFlyoutItem is Button { Tag: "Root" }) return WorkFolderExplorerItem;
             return (menuFlyoutItem as MenuFlyoutItem).DataContext as ExplorerItem;
         }
 
