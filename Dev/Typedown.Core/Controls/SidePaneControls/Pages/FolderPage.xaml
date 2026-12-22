@@ -220,11 +220,8 @@
             </ListView>
         </StackPanel>
         </StackPanel>
-        <!-- Its automation id: the tests' rows looked for inside it (a row's name looked for in the whole window found
-             the New Folder button beside the folder's name first, RT28 job 1356). -->
         <muxc:TreeView 
             x:Name="TreeView"
-            AutomationProperties.AutomationId="TreeView"
             Grid.Row="1"
             CanReorderItems="False"
             CanDragItems="False"
