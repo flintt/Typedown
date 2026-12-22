@@ -243,19 +243,42 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             return Find(root);
         }
 
-        private Task RemoteNewFile(ExplorerItem folder) => RemoteOp(folder, "new file", async cts =>
+        private async Task RemoteNewFile(ExplorerItem folder)
         {
-            var made = await RemoteLocations.Ops.NewFileAsync(folder.Remote.Location.Id, folder.RemotePath, "Untitled.md", Array.Empty<byte>(), cts.Token);
-            Log.Debug($"remote tree: new file {made}");
-            folder.IsExpanded = true;
-        }, folder);
+            string made = null;
+            await RemoteOp(folder, "new file", async cts =>
+            {
+                made = await RemoteLocations.Ops.NewFileAsync(folder.Remote.Location.Id, folder.RemotePath, "Untitled.md", Array.Empty<byte>(), cts.Token);
+                Log.Debug($"remote tree: new file {made}");
+                folder.IsExpanded = true;
+            }, folder);
+            if (made != null) await RenameMadeRow(folder, made);
+        }
 
-        private Task RemoteNewFolder(ExplorerItem folder) => RemoteOp(folder, "new folder", async cts =>
+        private async Task RemoteNewFolder(ExplorerItem folder)
         {
-            var made = await RemoteLocations.Ops.NewFolderAsync(folder.Remote.Location.Id, folder.RemotePath, "New Folder", cts.Token);
-            Log.Debug($"remote tree: new folder {made}");
-            folder.IsExpanded = true;
-        }, folder);
+            string made = null;
+            await RemoteOp(folder, "new folder", async cts =>
+            {
+                made = await RemoteLocations.Ops.NewFolderAsync(folder.Remote.Location.Id, folder.RemotePath, "New Folder", cts.Token);
+                Log.Debug($"remote tree: new folder {made}");
+                folder.IsExpanded = true;
+            }, folder);
+            if (made != null) await RenameMadeRow(folder, made);
+        }
+
+        /// <summary>The row of a file or folder just made (the user, a reader's PC 2026-12-22: in a long folder it went in among
+        /// the others unseen): once listed, brought into view and its name to type, as on this PC.</summary>
+        private async Task RenameMadeRow(ExplorerItem folder, string made)
+        {
+            var want = RemotePaths.Make(folder.Remote.Location.Id, made);
+            ExplorerItem row = null;
+            for (var wait = 0; wait < 100 && (row = folder.Children.FirstOrDefault(c => c.FullPath == want)) == null; wait++) await Task.Delay(100);
+            if (row == null) { Log.Debug($"remote tree: {made} made, its row not shown"); return; }
+            if (TreeView.ContainerFromItem(row) is UIElement shown) shown.StartBringIntoView();
+            await Task.Delay(100);
+            RenameFile(row);
+        }
 
         /// <summary>A remote row renamed to <paramref name="name"/> (never over one there; an open document follows).</summary>
         private Task RemoteRename(ExplorerItem item, string name)

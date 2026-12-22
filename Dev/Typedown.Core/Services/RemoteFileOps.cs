@@ -60,6 +60,9 @@ namespace Typedown.Core.Services
             for (var i = 1; i < 100; i++)
             {
                 var candidate = RemotePaths.Join(folder, i == 1 ? name : $"{name} ({i})", true);
+                // Asked first: a server may answer 201 to MKCOL on a folder that is there (Jianguoyun, a reader's PC 2026-12-22:
+                // "New Folder" made five times, nothing new), so its "made" does not say the name was free.
+                if (await s.Run(RequestUse.Interactive, (c, t) => c.Stat(candidate, t), ct) != null) continue;
                 if (await s.Run(RequestUse.Interactive, (c, t) => c.MakeFolder(candidate, t), ct)) return candidate;
             }
             throw new RemoteExistsException(RemotePaths.Join(folder, name, true));

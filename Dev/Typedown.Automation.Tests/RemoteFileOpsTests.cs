@@ -49,9 +49,12 @@ namespace Typedown.Automation.Tests
                 return Task.FromResult(new StorageWriteResult(StorageWrite.Written, new StorageVersion("\"" + gen + "\"", null, data.Length)));
             }
 
+            /// <summary>MKCOL on a folder that is there answered "made" (Jianguoyun does).</summary>
+            public bool MadeEvenWhenThere;
+
             public override Task<bool> MakeFolder(string folder, CancellationToken ct = default)
             {
-                if (Items.ContainsKey(folder)) return Task.FromResult(false);
+                if (Items.ContainsKey(folder)) return Task.FromResult(MadeEvenWhenThere);
                 Items[folder] = [];
                 return Task.FromResult(true);
             }
@@ -125,6 +128,18 @@ namespace Typedown.Automation.Tests
             Assert.Equal("# new", a.Text("notes/Untitled (2).md"));
             Assert.Equal("notes/New Folder/", await ops.NewFolderAsync("a", "notes/", "New Folder", CancellationToken.None));
             Assert.Equal("notes/New Folder (2)/", await ops.NewFolderAsync("a", "notes/", "New Folder", CancellationToken.None));
+        }
+
+        [Fact]
+        public async Task ANewFolderIsNotOneThereOnAServerThatSaysMadeForIt()
+        {
+            // a reader's PC 2026-12-22 (Jianguoyun): MKCOL /doc/New Folder/ -> 201 five times, the folder there all along.
+            var (ops, _, a, _) = Make();
+            a.MadeEvenWhenThere = true;
+            a.Write("doc/New Folder/n.md", "n");
+            Assert.Equal("doc/New Folder (2)/", await ops.NewFolderAsync("a", "doc/", "New Folder", CancellationToken.None));
+            Assert.Equal("doc/New Folder (3)/", await ops.NewFolderAsync("a", "doc/", "New Folder", CancellationToken.None));
+            Assert.Equal("n", a.Text("doc/New Folder/n.md"));
         }
 
         [Fact]
