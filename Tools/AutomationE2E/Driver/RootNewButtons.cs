@@ -22,6 +22,20 @@ internal static partial class Program
         var id = await Open(c, Fixture($"ft20-{run}.md", "# FT20\n"));
         var windowId = await WindowIdOf(c, id);
         var window = await WindowOf(windowId, c);
+        // The new row's name is being edited (a text box in the row): Enter once the box has the keyboard keeps the name.
+        // An Esc sent before that went nowhere and the row stayed a text box (job 1352).
+        async Task EndRename(string name)
+        {
+            var editing = await Eventually(() =>
+            {
+                var f = AutomationElement.FocusedElement;
+                return Task.FromResult(f != null && f.Current.ControlType == ControlType.Edit);
+            }, 5000);
+            notes.Add($"{name}: its name box {(editing ? "had the keyboard" : "never had the keyboard")}");
+            Chord("Enter");
+            await Task.Delay(400);
+        }
+
         try
         {
             Check((bool)(await c.Call("test.folder.open", new { windowId, path = top }))["opened"]!, "the folder opens in the tree");
@@ -33,15 +47,13 @@ internal static partial class Program
             // New folder: made at the root, its name being edited; Esc keeps "New Folder".
             await Click(window, await WaitFor(window, "FolderRootNewFolder"));
             Check(await Eventually(() => Task.FromResult(Directory.Exists(Path.Combine(top, "New Folder"))), 5000), "the New folder button makes \"New Folder\" in the folder shown");
-            await Task.Delay(500);
-            Chord("Esc");
+            await EndRename("New Folder");
             Check(await Eventually(() => Task.FromResult(TreeRow(window, "New Folder") != null), 5000), "its row is in the tree, at the root");
 
             // New file: the same, "Untitled.md".
             await Click(window, await WaitFor(window, "FolderRootNewFile"));
             Check(await Eventually(() => Task.FromResult(File.Exists(Path.Combine(top, "Untitled.md"))), 5000), "the New file button makes \"Untitled.md\" in the folder shown");
-            await Task.Delay(500);
-            Chord("Esc");
+            await EndRename("Untitled.md");
             Check(await Eventually(() => Task.FromResult(TreeRow(window, "Untitled.md") != null), 5000), "its row is in the tree");
 
             // Scrolled to the end: free space under the last row, its right-click the folder's menu.
