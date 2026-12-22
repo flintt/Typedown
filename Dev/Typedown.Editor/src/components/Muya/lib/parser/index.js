@@ -49,8 +49,18 @@ const matchHtmlTag = (src, disableHtml) => {
   return match
 }
 
+// Characters no inline rule starts with: ASCII letters and digits, and the CJK scripts' letters and punctuation (the
+// full-width forms included) - none of them is white space, a mark (* _ ` ! [ : ~ = < \\ $ ^ &), or a character the
+// html_escape rule takes (escapeCharacter.js: Latin-1, Greek, arrows, maths, typographic marks - none here).
+const isPlainCode = c => (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) ||
+  (c >= 0x3001 && c <= 0x30ff) || (c >= 0x3400 && c <= 0x4dbf) || (c >= 0x4e00 && c <= 0x9fff) ||
+  (c >= 0xac00 && c <= 0xd7a3) || (c >= 0xff01 && c <= 0xff5e)
+
 const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, options) => {
   const originSrc = src
+  const startPos = pos
+  // Where the next "@" is in originSrc (from pos - startPos), -1 when there is none; see auto link extension.
+  let atAhead = originSrc.indexOf('@')
   const tokens = []
   let pending = ''
   let pendingStartPos = pos
@@ -126,6 +136,19 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
   }
 
   while (src.length) {
+    // A run of letters no rule starts with, taken at once as text (what the end of the loop does a character at a
+    // time, after every rule below was tried on it - 1.5 us a character, a line of 3000 "s" 5 ms a tokenize, a reader's PC).
+    // Its first character not where an auto link extension may start: after it, inside the run, none can.
+    if (isPlainCode(src.charCodeAt(0)) && !(top && (pos === 0 || /[* _~(]{1}/.test(originSrc[pos - startPos - 1])) &&
+      (atAhead >= 0 || src[0] === 'w' || src[0] === 'h'))) {
+      let run = 1
+      while (run < src.length && isPlainCode(src.charCodeAt(run))) run++
+      if (!pending) pendingStartPos = pos
+      pending += src.substring(0, run)
+      src = src.substring(run)
+      pos += run
+      continue
+    }
     // \( ... \) (Settings > Editor): before the backslash, which would take \( for a bracket. An inline formula like
     // $ ... $, its markers \( and \) (the same length, as the renderer takes them).
     if (bracketMath) {
@@ -422,9 +445,16 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
       continue
     }
 
-    // auto link extension
-    const autoLinkExtTo = inlineRules.auto_link_extension.exec(src)
-    if (autoLinkExtTo && top && (pos === 0 || /[* _~(]{1}/.test(originSrc[pos - 1]))) {
+    // auto link extension. Tried only where one may start (the tests on the position first), and the address
+    // part only with an "@" still ahead: its run of address characters before the "@" is scanned to the end at
+    // every position, so a long word without one ("ssss…", 3000 characters) cost the line's length squared per
+    // tokenize - 50 ms a key in a long paragraph (a reader's PC).
+    if (atAhead >= 0 && atAhead < pos - startPos) atAhead = originSrc.indexOf('@', pos - startPos)
+    const autoLinkExtTo = top && (pos === 0 || /[* _~(]{1}/.test(originSrc[pos - startPos - 1])) &&
+      (atAhead >= 0 || src[0] === 'w' || src[0] === 'h')
+      ? inlineRules.auto_link_extension.exec(src)
+      : null
+    if (autoLinkExtTo) {
       pushPending()
       tokens.push({
         type: 'auto_link_extension',
@@ -621,6 +651,27 @@ export const tokenizer = (src, {
     postTokenizer(tokens)
   }
 
+  return tokens
+}
+
+// The tokens of a text for the callers that only read them (checkNeedRender, checkNotSameToken,
+// checkCursorInTokenType, the formats reported at the caret): one key in a paragraph tokenized its text five times
+// over (and the text before the key once more), 3 ms each for a line of 3000 characters (a reader's PC). The last few
+// results are kept by the text and what changes them - whether the block rules apply, the options read, and the
+// reference labels where the text has a "[" (none apply without one). Never written into: the same objects are
+// given to every caller; a caller that changes tokens or asks for highlights uses tokenizer.
+const SHARED_KEEP = 4
+const sharedTokens = []
+export const tokenizeShared = (src, { hasBeginRules = true, labels = new Map(), options = {} } = {}) => {
+  const { disableHtml, superSubScript, footnote, bracketMath } = options
+  const labelKey = src.includes('[') && labels.size ? [...labels.keys()].join('\n') : ''
+  const key = `${hasBeginRules ? 1 : 0}${disableHtml ? 1 : 0}${superSubScript ? 1 : 0}${footnote ? 1 : 0}${bracketMath ? 1 : 0}${labelKey.length}:${labelKey}`
+  for (const entry of sharedTokens) {
+    if (entry.src === src && entry.key === key) return entry.tokens
+  }
+  const tokens = tokenizer(src, { hasBeginRules, labels, options })
+  sharedTokens.unshift({ src, key, tokens })
+  if (sharedTokens.length > SHARED_KEEP) sharedTokens.pop()
   return tokens
 }
 

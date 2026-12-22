@@ -1,5 +1,5 @@
 import selection from '../selection'
-import { tokenizer } from '../parser/'
+import { tokenizer, tokenizeShared } from '../parser/'
 import { FORMAT_MARKER_MAP, FORMAT_TYPES } from '../config'
 import { getImageInfo } from '../utils/getImageInfo'
 
@@ -190,13 +190,15 @@ const formatCtrl = ContentState => {
     }
   }
 
-  // `pending`: the formats kept for the caret count too (what the host's buttons show).
-  ContentState.prototype.selectionFormats = function ({ start, end } = selection.getCursorRange(), { pending = false } = {}) {
+  // `pending`: the formats kept for the caret count too (what the host's buttons show). `shared`: for a caller that
+  // only reads what it is given (the formats reported after every key): the tokens tokenizeShared keeps, not a parse
+  // of the block's text of its own.
+  ContentState.prototype.selectionFormats = function ({ start, end } = selection.getCursorRange(), { pending = false, shared = false } = {}) {
     if (!start || !end) {
       return { formats: [], tokens: [], neighbors: [] }
     }
     if (pending) {
-      const result = this.selectionFormats({ start, end })
+      const result = this.selectionFormats({ start, end }, { shared })
       const kept = this.pendingFormatsAt({ start, end })
       if (kept) {
         for (const type of kept.types) {
@@ -212,7 +214,7 @@ const formatCtrl = ContentState => {
     let tokens = []
     if (start.key === end.key) {
       const { text } = startBlock
-      tokens = tokenizer(text, {
+      tokens = (shared ? tokenizeShared : tokenizer)(text, {
         options: this.muya.options
       })
       // The format pressed, the visible letters' (and so the one a press takes off, format below); the neighbours,

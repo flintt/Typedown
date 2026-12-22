@@ -1,4 +1,4 @@
-import { tokenizer } from '../parser/'
+import { tokenizeShared } from '../parser/'
 import { conflict } from '../utils'
 
 const INLINE_UPDATE_FRAGMENTS = [
@@ -30,7 +30,7 @@ const updateCtrl = ContentState => {
     const endOffset = cEnd ? cEnd.offset : focus.offset
     const NO_NEED_TOKEN_REG = /text|hard_line_break|soft_line_break/
 
-    for (const token of tokenizer(startBlock.text, {
+    for (const token of tokenizeShared(startBlock.text, {
       labels,
       options: this.muya.options
     })) {
@@ -43,7 +43,7 @@ const updateCtrl = ContentState => {
         return true
       }
     }
-    for (const token of tokenizer(endBlock.text, {
+    for (const token of tokenizeShared(endBlock.text, {
       labels,
       options: this.muya.options
     })) {

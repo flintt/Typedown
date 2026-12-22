@@ -1,7 +1,7 @@
 import selection from '../selection'
 import { getTextContent } from '../selection/dom'
 import { beginRules } from '../parser/rules'
-import { tokenizer } from '../parser/'
+import { tokenizeShared } from '../parser/'
 import { CLASS_OR_ID } from '../config'
 
 // Name of the innermost HTML tag that is still open at the end of `text`, or null.
@@ -64,7 +64,7 @@ const inputCtrl = ContentState => {
       return false
     }
 
-    const tokens = tokenizer(text, {
+    const tokens = tokenizeShared(text, {
       hasBeginRules: false,
       options: this.muya.options
     })
@@ -76,10 +76,10 @@ const inputCtrl = ContentState => {
       return false
     }
 
-    const oldTokens = tokenizer(oldText, {
+    const oldTokens = tokenizeShared(oldText, {
       options: this.muya.options
     })
-    const tokens = tokenizer(text, {
+    const tokens = tokenizeShared(text, {
       options: this.muya.options
     })
 

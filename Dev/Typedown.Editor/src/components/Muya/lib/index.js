@@ -126,11 +126,16 @@ class Muya {
   // the editor) calls flushContentChange first. The 250 ms are counted from the end of the last report, not its
   // start: a report that took longer (review mode with 300 revisions: the report, then the revisions worked out
   // again and drawn) made every key the next report's, 30 reports for 30 keys (the performance review's P14).
+  // Throttled too when the last report took 10 ms or more, whatever the length: a document of 40,000 characters
+  // (a reader's PC's, 1157 lines, a list item of 3000 letters) took 18 ms to report, with the key's own work over 33 ms
+  // a key - a held key (auto-repeat every 33 ms) outran the page and the host's messages (a save, a tab switch)
+  // waited behind the keys for minutes.
   dispatchChangeContentChangeThrottled = () => {
     const THROTTLE_ABOVE = 50000
+    const THROTTLE_COST = 10
     const INTERVAL = 250
     const length = this.markdown ? this.markdown.length : 0
-    if (length < THROTTLE_ABOVE) {
+    if (length < THROTTLE_ABOVE && !(this.lastContentChangeCost >= THROTTLE_COST)) {
       this.dispatchChangeContentChange()
       return
     }
@@ -169,6 +174,7 @@ class Muya {
   dispatchChangeContentChange = () => {
     // Whether a throttled report is still to come (the page keeps no document whose last report is not its state).
     this.contentChangeDue = false
+    const began = performance.now()
     try {
       const { markdown, cursor } = this.getMarkdownAndCursor()
       const wordCount = this.getWordCountThrottled(markdown)
@@ -177,6 +183,9 @@ class Muya {
       this.eventCenter.dispatch('contentChange', { markdown, wordCount, cursor, toc })
     } catch (err) {
       console.log(err)
+    } finally {
+      // What the report cost, the listeners' work included (the host's text kept, keptSource): see the throttle.
+      this.lastContentChangeCost = performance.now() - began
     }
   }
 
@@ -229,7 +238,7 @@ class Muya {
 
   dispatchSelectionFormats = () => {
     // With the formats a press at the caret alone keeps for the text typed next.
-    const { formats } = this.contentState.selectionFormats(selection.getCursorRange(), { pending: true })
+    const { formats } = this.contentState.selectionFormats(selection.getCursorRange(), { pending: true, shared: true })
     this.eventCenter.dispatch('selectionFormats', formats)
   }
 
