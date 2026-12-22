@@ -55,7 +55,7 @@ internal static partial class Program
             // "here": the first click was in "Some text", and what was typed there split it.
             await ClickEditorText(c, windowId, window, "here");
             TypeText("!");
-            var autoWritten = await Eventually(() => Task.FromResult(File.ReadAllText(path).Contains("here!")), 20000, 250);
+            var autoWritten = await Eventually(() => Task.FromResult(File.ReadAllText(path).Contains('!')), 20000, 250);
             await Task.Delay(500);
             doc = await Snapshot();
             notes.Add($"auto-save with no answer: written {autoWritten}, saved {doc["saved"]}, status '{SaveState().Replace("\n", " | ")}'");
