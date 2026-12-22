@@ -275,7 +275,10 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             ExplorerItem row = null;
             for (var wait = 0; wait < 100 && (row = folder.Children.FirstOrDefault(c => c.FullPath == want)) == null; wait++) await Task.Delay(100);
             if (row == null) { Log.Debug($"remote tree: {made} made, its row not shown"); return; }
-            if (TreeView.ContainerFromItem(row) is UIElement shown) shown.StartBringIntoView();
+            // A row out of view has no container yet (the list makes rows near what is shown: RT29, Untitled.md after 60
+            // files): MakeRow scrolls the list to it.
+            if (await MakeRow(row) is { } shown) shown.StartBringIntoView();
+            else Log.Debug($"remote tree: {made} made, its row not made");
             await Task.Delay(100);
             RenameFile(row);
         }
