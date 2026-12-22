@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Automation;
+using Newtonsoft.Json.Linq;
 
 internal static partial class Program
 {
@@ -28,6 +29,8 @@ internal static partial class Program
             var e = Deep.First(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.AutomationIdProperty, "StatusBarSaveState"));
             return e?.Current.HelpText ?? "";
         }
+        // The host's state without a flush (the page is not answering one): "latest" would wait for the page.
+        Task<JToken> Snapshot() => c.Call("document.get", new { documentId = id, consistency = "snapshot" });
         try
         {
             await c.Call("window.setView", new { windowId, statusBar = true, mode = "visual" });
@@ -42,7 +45,7 @@ internal static partial class Program
             var written = await Eventually(() => Task.FromResult(File.ReadAllText(path).Contains(" typed")), 20000, 250);
             Check(written, "Ctrl+S, the page not answering: the text it last reported is written");
             await Task.Delay(500);
-            var doc = await Get(c, id);
+            var doc = await Snapshot();
             notes.Add($"Ctrl+S with no answer: saved {doc["saved"]}, status '{SaveState().Replace("\n", " | ")}'");
             Check(!(bool)doc["saved"]!, "and the document is still unsaved");
             Check(SaveState().Contains("not responding"), "and the status bar says why");
@@ -54,7 +57,7 @@ internal static partial class Program
             TypeText("!");
             var autoWritten = await Eventually(() => Task.FromResult(File.ReadAllText(path).Contains("here!")), 20000, 250);
             await Task.Delay(500);
-            doc = await Get(c, id);
+            doc = await Snapshot();
             notes.Add($"auto-save with no answer: written {autoWritten}, saved {doc["saved"]}, status '{SaveState().Replace("\n", " | ")}'");
             Check(autoWritten, "auto-save, the page not answering: the text it last reported is written");
             Check(!(bool)doc["saved"]!, "and the document is still unsaved");
