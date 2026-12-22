@@ -6,7 +6,9 @@
 //  - at the first or last block, or under the front matter, nothing moves and the host is told nothing;
 //  - the caret where it was in the moved text, and in the window; the exported Markdown exact; one report to the host
 //    for each move, told as the reader's edit (one undo step for the host's history; E2E MB01 does the Ctrl+Z);
-//  - review mode with the revisions shown: Alt+Up/Down still go to the revisions, nothing moves.
+//  - review mode with the revisions shown: Alt+Up/Down still go to the revisions, nothing moves;
+//  - the view stays put: the moved block moves on the screen by no more than the place it goes to, in every frame, with
+//    Hide Done Items' folds around it, in a long numbered list, at a long paragraph, the key held (the user's PC).
 const { openEditor } = require('./harness');
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -161,6 +163,98 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const longText = await flush();
     check(inView, 'the caret stays in the window over 40 moves down');
     check(longText.split('\n\n')[42] === 'paragraph 3', 'paragraph 3 now 43rd', longText.split('\n\n').slice(40, 44));
+
+    // The view stays put (the user's PC, trial 1.4.6.11: "可视模式下 alt 上下移动会导致跳动"): with Hide Done Items on,
+    // in a long numbered list with runs of done items folded, Alt+Up jumped the page 3,300 px and the item went off the
+    // screen - the caret was measured while the list just drawn again had every done item showing. Each press: the moved
+    // block's top moves on the screen by no more than the distance to the place it goes to (the block it passes and the
+    // folds before it, as they were drawn), in every frame on the way too (no flash elsewhere), the page scrolls no more
+    // than that, and the caret stays in the window.
+    console.log('the view stays put');
+    const settings = o => page.evaluate(o => window.__deliver('SettingsChanged', o), o);
+    const items = Array.from({ length: 160 }, (_, i) => {
+      const n = i + 1;
+      const text = n === 120 ? 'item 120 the moved one ' + 'word '.repeat(60) : n % 7 === 3 ? `item ${n} ` + 'long '.repeat(40) : `item ${n}`;
+      return `${n}. ${n % 5 >= 2 && n !== 120 && n < 150 ? `~~${text.trim()}~~` : text.trim()}`;
+    });
+    const longParas = Array.from({ length: 30 }, (_, i) => `para ${i + 1} ` + 'text '.repeat(i % 3 === 0 ? 90 : 12)).join('\n\n');
+    const longDoc = '# Long\n\n' + items.join('\n') + '\n\n' + longParas + '\n';
+    // One press measured: the moved block (the caret's unit) and where it goes as drawn before the press.
+    const steady = async (label, key, presses) => {
+      let worst = null;
+      for (let i = 0; i < presses; i++) {
+        const before = await page.evaluate(down => {
+          const cs = window.__typedownMuya.contentState;
+          const unit = cs.blockMoveUnit(cs.getBlock(cs.cursor.start.key));
+          const sibs = unit.parent ? cs.getParent(unit).children : cs.blocks;
+          let j = sibs.indexOf(unit);
+          const el = document.getElementById(unit.key).getBoundingClientRect();
+          let t = null;
+          for (j += down ? 1 : -1; j >= 0 && j < sibs.length; j += down ? 1 : -1) {
+            const e = document.getElementById(sibs[j].key);
+            if (!e.closest('.td-done')) { t = e.getBoundingClientRect(); break }
+          }
+          const reach = t ? Math.max(Math.abs(el.top - t.top), Math.abs(el.bottom - t.bottom)) : 0;
+          window.__frames = [];
+          const sample = () => { const u = document.getElementById(unit.key); window.__frames.push(u ? u.getBoundingClientRect().top : null); if (window.__frames.length < 20) requestAnimationFrame(sample) };
+          requestAnimationFrame(sample);
+          return { key: unit.key, top: el.top, y: document.scrollingElement.scrollTop, reach };
+        }, key === 'ArrowDown');
+        await page.keyboard.down('Alt'); await page.keyboard.press(key); await page.keyboard.up('Alt');
+        await sleep(400);
+        const after = await page.evaluate(k => {
+          const s = getSelection(); const r = s.rangeCount ? s.getRangeAt(0).getBoundingClientRect() : null;
+          return { top: document.getElementById(k).getBoundingClientRect().top, y: document.scrollingElement.scrollTop, frames: window.__frames, caret: r && r.top >= 0 && r.bottom <= innerHeight, folds: document.querySelectorAll('.td-done-first').length };
+        }, before.key);
+        const limit = before.reach + 4;
+        const offFrame = after.frames.find(t => t === null || Math.abs(t - before.top) > limit);
+        const bad = Math.abs(after.top - before.top) > limit || Math.abs(after.y - before.y) > limit || offFrame !== undefined || !after.caret;
+        if (bad && !worst) worst = { press: i + 1, before, after: { ...after, frames: after.frames.map(Math.round) }, limit };
+      }
+      check(!worst, label, worst);
+    };
+    // The caret at the end of the block holding `text`, that block in the middle of the window.
+    const caretEnd = async text => {
+      const key = await leafKey(text);
+      await page.evaluate(key => {
+        const cs = window.__typedownMuya.contentState;
+        document.getElementById(key).scrollIntoView({ block: 'center' });
+        document.querySelector('#ag-editor-id').focus();
+        const p = { key, offset: cs.getBlock(key).text.length };
+        cs.cursor = { start: p, end: p, anchor: p, focus: p };
+        cs.setCursor();
+      }, key);
+      await sleep(300);
+    };
+    for (const hide of [true, false]) {
+      await settings({ hideDone: hide, hideDoneLabel: '{0} hidden · Show' });
+      await load(longDoc);
+      await sleep(800);
+      const folds = await page.evaluate(() => document.querySelectorAll('.td-done-first').length);
+      if (hide) check(folds >= 20, 'hide done: the runs folded', folds);
+      const on = hide ? 'hide done on' : 'hide done off';
+      await caretEnd('item 120 the moved one');
+      await steady(`${on}: a numbered item Alt+Up past the folds, 12 presses`, 'ArrowUp', 12);
+      await steady(`${on}: and Alt+Down back, 12 presses`, 'ArrowDown', 12);
+      await caretEnd('para 10 ');
+      await steady(`${on}: a long paragraph Alt+Down, 8 presses`, 'ArrowDown', 8);
+      await steady(`${on}: and Alt+Up, 8 presses`, 'ArrowUp', 8);
+      // Held down (the key's own repeat): the presses quick, then where it stopped measured as above.
+      await caretEnd('item 120 the moved one');
+      const y0 = await page.evaluate(() => document.scrollingElement.scrollTop);
+      await page.keyboard.down('Alt');
+      for (let i = 0; i < 25; i++) { await page.keyboard.press('ArrowUp'); await sleep(30) }
+      await page.keyboard.up('Alt');
+      await sleep(400);
+      const held = await page.evaluate(() => { const s = getSelection(); const r = s.getRangeAt(0).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, h: innerHeight, y: document.scrollingElement.scrollTop } });
+      check(held.top >= 0 && held.bottom <= held.h, `${on}: Alt+Up held 25 times, the caret in the window`, held);
+      const heldText = await flush();
+      const order = heldText.split('\n').filter(l => /^\d+\. /.test(l));
+      check(order.length === 160 && heldText.includes('item 120 the moved one'), `${on}: the list whole after the held key`, order.length);
+      check(Math.abs(held.y - y0) < 3000, `${on}: the page scrolled only as the item went up`, { y0, y: held.y });
+      await steady(`${on}: after the held key, Alt+Down 3 presses`, 'ArrowDown', 3);
+    }
+    await settings({ hideDone: false });
 
     // Review mode with revisions shown: Alt+Down is next revision, nothing moves.
     console.log('review mode');

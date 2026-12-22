@@ -51,16 +51,27 @@ const blockMoveCtrl = ContentState => {
     }
   }
 
-  // The caret's ends to the top again after the page was drawn, and kept in the window.
+  // The caret kept in the window after the page was drawn, the page scrolled no more than that takes: the moved block goes
+  // one place up or down on the screen, as the reader's eye follows it. Measured once Hide Done Items has folded its runs
+  // again (services/hideDone.ts, a MutationObserver: its turn comes in a microtask queued as the blocks were drawn, before
+  // this one): the list drawn again had every done item in it showing till then, the caret thousands of pixels further
+  // down, and the page was scrolled there - Alt+Up in a long list with done items folded jumped 3,300 px and the moved
+  // item went off the screen (the user's PC, trial 1.4.6.11). And only as far as the window's edge (less a margin),
+  // not to a third of the window, which moved the page under a block that had stayed in view.
   ContentState.prototype.blockMoveShow = function () {
-    const sel = window.getSelection()
-    const rect = sel && sel.rangeCount ? sel.getRangeAt(0).getBoundingClientRect() : null
-    if (!rect || (rect.top === 0 && rect.bottom === 0)) {
-      const element = document.getElementById(this.cursor.start.key)
-      element && element.scrollIntoView({ block: 'nearest' })
-      return
-    }
-    if (rect.top < 0 || rect.bottom > window.innerHeight) window.scrollBy(0, rect.top - window.innerHeight / 3)
+    const key = this.cursor && this.cursor.start && this.cursor.start.key
+    queueMicrotask(() => {
+      const sel = window.getSelection()
+      const rect = sel && sel.rangeCount ? sel.getRangeAt(0).getBoundingClientRect() : null
+      if (!rect || (rect.top === 0 && rect.bottom === 0)) {
+        const element = key && document.getElementById(key)
+        element && element.scrollIntoView({ block: 'nearest' })
+        return
+      }
+      const margin = Math.min(48, window.innerHeight / 6)
+      if (rect.top < margin) window.scrollBy(0, rect.top - margin)
+      else if (rect.bottom > window.innerHeight - margin) window.scrollBy(0, rect.bottom - window.innerHeight + margin)
+    })
   }
 
   /**
