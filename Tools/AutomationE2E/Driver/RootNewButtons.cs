@@ -57,7 +57,11 @@ internal static partial class Program
             Check(await Eventually(() => Task.FromResult(TreeRow(window, "Untitled.md") != null), 5000), "its row is in the tree");
 
             // Scrolled to the end: free space under the last row, its right-click the folder's menu.
-            var tree = FindIn(window, "TreeView") ?? throw new CaseFailed("no tree");
+            // The files tree (no automation id of its own): the Tree holding the rows, not the favourites' list.
+            var tree = Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Tree)).Cast<AutomationElement>()
+                .FirstOrDefault(t => t.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.NameProperty, "file-00.md")) != null
+                    || t.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TreeItem)) != null)
+                ?? throw new CaseFailed("no tree");
             var scroller = Deep.All(tree, Condition.TrueCondition).Cast<AutomationElement>().Prepend(tree)
                 .FirstOrDefault(e => e.TryGetCurrentPattern(ScrollPattern.Pattern, out var p) && ((ScrollPattern)p).Current.VerticallyScrollable);
             Check(scroller != null, "the 62 rows fill the pane (the list scrolls)");
