@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>କେବଳ ଚୟନ ମଧ୍ୟରେ</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>ସମ୍ପାଦକ ପ୍ରତିକ୍ରିୟା ଦେଉନାହିଁ: ଶେଷରେ ଦେଖାଯାଇଥିବା ପାଠ ସଞ୍ଚୟ କରାଗଲା, କିନ୍ତୁ ଶେଷରେ ଟାଇପ୍ କରାଯାଇଥିବା କି' ଗୁଡ଼ିକ ନଥାଇପାରେ, ତେଣୁ ଡକ୍ୟୁମେଣ୍ଟ ଏବେ ବି ସଞ୍ଚୟ ହୋଇନାହିଁ।</value>
+  </data>
 </root>

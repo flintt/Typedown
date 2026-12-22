@@ -1048,7 +1048,8 @@ namespace Typedown.Core.ViewModels
                 // it must still be the one shown, at this path; its tab given another document since is noticed too.
                 bool Gone() => disposables.IsDisposed || FilePath != path || !op.Shown;
                 // What we write must be what is on screen (FlushForSaveAsync, as Save As has it).
-                if (!await FlushForSaveAsync(alert, Gone, path)) return false;
+                var lastReported = false;
+                if (!await FlushForSaveAsync(alert, Gone, path, () => lastReported = true)) return false;
                 // The flush awaited, and a tab switch does not take this lock: if the active document changed
                 // under us the live buffer now belongs to another document, and writing it to this path would
                 // put one document's text into another. Check the tab reference too — two untitled tabs share a
@@ -1118,7 +1119,10 @@ namespace Typedown.Core.ViewModels
                 // Written. Marked saved only in the document it was written from, still shown: the path alone took another
                 // tab's document for it, when that tab had been given this path's file again meanwhile.
                 if (result && !Gone())
-                    CommitWritten(path, hash, path, null);
+                {
+                    CommitWritten(path, hash, path, null, unconfirmed: lastReported);
+                    if (lastReported) SayWrittenLastReported(path, alert);
+                }
                 // A remote document's working copy written: its upload asked for, in the background (by hand: at once).
                 if (result) NoteRemoteSaved(path, byHand: alert);
                 // The file rewritten as UTF-8 with the reader's consent: what its undecodable bytes were is gone for good.
@@ -1205,13 +1209,23 @@ namespace Typedown.Core.ViewModels
         /// was marked saved with the last words typed missing (R03, A09); a save by hand says so, an automatic one says it in
         /// the status bar and is tried again with the next change.
         /// </summary>
-        private async Task<bool> FlushForSaveAsync(bool byHand, Func<bool> gone, string target)
+        private async Task<bool> FlushForSaveAsync(bool byHand, Func<bool> gone, string target, Action lastReported = null)
         {
             var flushed = await EditorViewModel.FlushContentAsync(keepSource: byHand);
             if (!flushed && byHand && !gone())
                 flushed = await EditorViewModel.FlushContentAsync(timeoutMs: 8000, keepSource: true);
             if (gone()) return false;
             if (flushed) return true;
+            // A save in place (`lastReported` given): the text the page last reported is written all the same, the document
+            // left unsaved (SayWrittenLastReported). A page busy for minutes - a key held down in a long paragraph, typed
+            // faster than the page took it (a reader's PC 2026-12-22, 1.4.6.11) - kept everything typed for minutes off the disk,
+            // every save and auto-save refused, when the host had all of it but the last keys.
+            if (lastReported != null && EditorViewModel.Markdown != null)
+            {
+                Log.Debug($"save: the editor did not hand over its text (load {EditorViewModel.LoadId}); the text it last reported ({EditorViewModel.Markdown.Length} chars) is written, the document left unsaved");
+                lastReported();
+                return true;
+            }
             Log.Debug($"save: the editor did not hand over its text (load {EditorViewModel.LoadId}); {target} not written");
             var reason = new TimeoutException("the editor did not hand over its latest text in time; nothing was written").Message;
             if (byHand)
@@ -1223,17 +1237,28 @@ namespace Typedown.Core.ViewModels
             return false;
         }
 
+        // A save in place that wrote the page's last reported text (FlushForSaveAsync): said in the status bar, and by hand
+        // in the list of file notices too; the document stays unsaved.
+        private void SayWrittenLastReported(string path, bool byHand)
+        {
+            var text = Locale.GetString("SaveState.WrittenLastReported") ?? "The editor is not responding: the text it last showed was saved; the last keys typed may be missing, so the document stays unsaved.";
+            EditorViewModel.AutoSaveHeldBack = text;
+            if (byHand) NoteFileLine("savedLastReported", Path.GetFileName(path ?? "") ?? "", text);
+        }
+
         /// <summary>
         /// A file written for the document shown, put in its state (the modularity audit's M02): its hash, the disk's, saved
         /// if nothing was typed since the text was taken (CurrentHash tracks the live buffer; no O(n) compare per save), the
         /// crash backup of <paramref name="backupPath"/> gone then, and the file among the recent ones.
         /// </summary>
-        private void CommitWritten(string path, ulong hash, string backupPath, string documentId)
+        private void CommitWritten(string path, ulong hash, string backupPath, string documentId, bool unconfirmed = false)
         {
             NoteWritten(path, hash);
             EditorViewModel.FileHash = hash;
             DiskHash = hash;
-            EditorViewModel.Saved = EditorViewModel.CurrentHash == hash;
+            // `unconfirmed`: the page's last reported text, the screen maybe ahead of it - not saved, its crash backup kept;
+            // the page's next report (a change) saves it again.
+            EditorViewModel.Saved = !unconfirmed && EditorViewModel.CurrentHash == hash;
             if (EditorViewModel.Saved)
             {
                 AutoBackup.DeleteBackup(backupPath, documentId);

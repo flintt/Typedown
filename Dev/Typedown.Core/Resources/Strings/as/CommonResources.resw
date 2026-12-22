@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>কেৱল বাছনিৰ ভিতৰত</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>সম্পাদকে সঁহাৰি দিয়া নাই: শেষত দেখুওৱা পাঠ সাঁচি থোৱা হ'ল, কিন্তু শেষত টাইপ কৰা কী-বোৰ নাথাকিব পাৰে, সেয়েহে নথিখন এতিয়াও সাঁচি থোৱা হোৱা নাই।</value>
+  </data>
 </root>

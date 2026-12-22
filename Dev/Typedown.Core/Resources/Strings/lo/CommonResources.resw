@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>ສະເພາະໃນສ່ວນທີ່ເລືອກ</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>ຕົວແກ້ໄຂບໍ່ຕອບສະໜອງ: ບັນທຶກຂໍ້ຄວາມທີ່ສະແດງຫຼ້າສຸດແລ້ວ ແຕ່ປຸ່ມທີ່ພິມຫຼ້າສຸດອາດຈະຂາດໄປ ເອກະສານຈຶ່ງຍັງບໍ່ໄດ້ບັນທຶກ.</value>
+  </data>
 </root>

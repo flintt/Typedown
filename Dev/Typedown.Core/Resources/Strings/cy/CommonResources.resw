@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Yn y dewis yn unig</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Nid yw'r golygydd yn ymateb: cadwyd y testun a ddangosodd ddiwethaf, ond efallai fod y bysellau olaf a deipiwyd ar goll, felly mae'r ddogfen yn dal heb ei chadw.</value>
+  </data>
 </root>

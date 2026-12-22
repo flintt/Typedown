@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Yalnızca seçimde</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Düzenleyici yanıt vermiyor: son gösterdiği metin kaydedildi, ancak son yazılan tuşlar eksik olabilir; bu nedenle belge kaydedilmemiş olarak kalıyor.</value>
+  </data>
 </root>

@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>ફક્ત પસંદગીમાં</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>સંપાદક પ્રતિસાદ આપતું નથી: છેલ્લે દર્શાવેલ લખાણ સાચવવામાં આવ્યું, પરંતુ છેલ્લે ટાઇપ કરેલી કી ખૂટતી હોઈ શકે, તેથી દસ્તાવેજ હજુ સાચવાયો નથી.</value>
+  </data>
 </root>

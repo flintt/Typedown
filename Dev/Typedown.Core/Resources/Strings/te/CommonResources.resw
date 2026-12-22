@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>ఎంపికలో మాత్రమే</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>ఎడిటర్ స్పందించడం లేదు: చివరిగా చూపిన వచనం సేవ్ చేయబడింది, కానీ చివరిగా టైప్ చేసిన కీలు లేకపోవచ్చు, అందుకే పత్రం ఇంకా సేవ్ చేయనిదిగానే ఉంది.</value>
+  </data>
 </root>

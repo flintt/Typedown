@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Ainult valikus</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Redaktor ei vasta: viimati kuvatud tekst salvestati, kuid viimati sisestatud märgid võivad puududa, seega jääb dokument salvestamata.</value>
+  </data>
 </root>

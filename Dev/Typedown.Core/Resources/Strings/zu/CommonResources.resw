@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Kokukhethiwe kuphela</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Isihleli asiphenduli: umbhalo esigcine ukuwubonisa ulondoloziwe, kodwa izinkinobho zokugcina ezithayiphiwe zingase zingabikho, ngakho idokhumenti isengalondoloziwe.</value>
+  </data>
 </root>

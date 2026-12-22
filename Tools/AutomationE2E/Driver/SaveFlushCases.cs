@@ -8,16 +8,17 @@ using System.Windows.Automation;
 internal static partial class Program
 {
     /// <summary>
-    /// SA01 (R03): a save whose page does not hand over its text in time writes nothing. The host's copy can be older than
-    /// what is on screen, and its hash as old: written, the file was marked saved with the last words typed missing.
-    /// With the page's flush answers dropped (test.editor.dropFlush): Ctrl+S says the save failed and the file is as it
-    /// was; auto-save holds it back and the status bar says why; answered again, Ctrl+S writes what was typed.
+    /// SA01 (R03, a reader's PC 2026-12-22): a save in place whose page does not hand over its text in time writes the text the page
+    /// last reported and leaves the document unsaved - the screen may be ahead of it (R03: written and marked saved, the
+    /// last words typed were missing), and refusing kept a busy page's minutes of typing off the disk (a key held down in a
+    /// long paragraph, the page behind the keys: every save refused). With the page's flush answers dropped
+    /// (test.editor.dropFlush): Ctrl+S writes what was typed, the document still unsaved, the status bar saying why;
+    /// auto-save the same; answered again, Ctrl+S saves it.
     /// </summary>
     private static async Task SA01(List<string> notes)
     {
         using var c = await Session("e2e SA01");
         var path = Fixture("sa01.md", "# SA01\n\nSome text here.\n");
-        var before = File.ReadAllText(path);
         var id = await Open(c, path);
         var windowId = await WindowIdOf(c, id);
         var window = await WindowOf(windowId, c);
@@ -36,23 +37,28 @@ internal static partial class Program
             await Task.Delay(800);
             await c.Call("test.editor.dropFlush", new { drop = true });
 
-            // Saved by hand: the save failed, said so, nothing written.
+            // Saved by hand: what the page last reported written, the document still unsaved, said why.
             Chord("Ctrl+S");
-            var (title, content) = await PressDialogButton(c, windowId, DialogButton.Close, timeoutMs: 20000);
-            notes.Add($"Ctrl+S with no answer: dialog '{title}': {content}");
-            Check((content ?? "").Contains("did not hand over"), "Ctrl+S, the page not answering: the save says it failed");
-            Check(File.ReadAllText(path) == before, "and the file is as it was");
+            var written = await Eventually(() => Task.FromResult(File.ReadAllText(path).Contains(" typed")), 20000, 250);
+            Check(written, "Ctrl+S, the page not answering: the text it last reported is written");
+            await Task.Delay(500);
+            var doc = await Get(c, id);
+            notes.Add($"Ctrl+S with no answer: saved {doc["saved"]}, status '{SaveState().Replace("\n", " | ")}'");
+            Check(!(bool)doc["saved"]!, "and the document is still unsaved");
+            Check(SaveState().Contains("not responding"), "and the status bar says why");
 
-            // Auto-save: held back, the status bar says why, nothing written.
+            // Auto-save: the same.
             await c.Call("test.settings.set", new { windowId, name = "AutoSave", value = true });
             // "here": the first click was in "Some text", and what was typed there split it.
             await ClickEditorText(c, windowId, window, "here");
             TypeText("!");
-            await Task.Delay(9000);
-            var state = SaveState();
-            notes.Add($"auto-save with no answer: '{state.Replace("\n", " | ")}'");
-            Check(state.Contains("did not hand over"), "auto-save, the page not answering: the status bar says why it did not save");
-            Check(File.ReadAllText(path) == before, "and the file is as it was");
+            var autoWritten = await Eventually(() => Task.FromResult(File.ReadAllText(path).Contains("here!")), 20000, 250);
+            await Task.Delay(500);
+            doc = await Get(c, id);
+            notes.Add($"auto-save with no answer: written {autoWritten}, saved {doc["saved"]}, status '{SaveState().Replace("\n", " | ")}'");
+            Check(autoWritten, "auto-save, the page not answering: the text it last reported is written");
+            Check(!(bool)doc["saved"]!, "and the document is still unsaved");
+            Check(SaveState().Contains("not responding"), "and the status bar says why");
 
             // Answered again: Ctrl+S writes what is on screen.
             await c.Call("test.editor.dropFlush", new { drop = false });
@@ -63,6 +69,8 @@ internal static partial class Program
             var after = File.ReadAllText(path);
             notes.Add("saved: " + after.Replace("\n", "\\n"));
             Check(after.Contains(" typed") && after.Contains('!'), "answered again, Ctrl+S writes what was typed");
+            await Eventually(async () => (bool)(await Get(c, id))["saved"]!, 5000, 200);
+            Check((bool)(await Get(c, id))["saved"]!, "and the document is saved");
         }
         finally
         {

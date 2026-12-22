@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Chỉ trong vùng chọn</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Trình soạn thảo không phản hồi: đã lưu văn bản hiển thị gần nhất, nhưng có thể thiếu các phím gõ cuối cùng, nên tài liệu vẫn ở trạng thái chưa lưu.</value>
+  </data>
 </root>

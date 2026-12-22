@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Csak a kijelölésben</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>A szerkesztő nem válaszol: a legutóbb megjelenített szöveg mentve lett, de az utoljára beírt karakterek hiányozhatnak, ezért a dokumentum mentetlen marad.</value>
+  </data>
 </root>

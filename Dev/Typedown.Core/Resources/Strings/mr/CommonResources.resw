@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>फक्त निवडीमध्ये</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>संपादक प्रतिसाद देत नाही: शेवटी दाखवलेला मजकूर जतन केला, पण शेवटी टाइप केलेल्या कळा राहून गेल्या असू शकतात, म्हणून दस्तऐवज अजूनही जतन न केलेला आहे.</value>
+  </data>
 </root>

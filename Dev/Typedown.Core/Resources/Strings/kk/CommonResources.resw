@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Тек таңдалғанда</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Өңдегіш жауап бермей тұр: соңғы көрсетілген мәтін сақталды, бірақ соңғы терілген пернелер жетіспеуі мүмкін, сондықтан құжат әлі сақталмаған күйде.</value>
+  </data>
 </root>

@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Només a la selecció</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>L’editor no respon: s’ha desat l’últim text que mostrava, però poden faltar les últimes tecles escrites, de manera que el document continua sense desar.</value>
+  </data>
 </root>

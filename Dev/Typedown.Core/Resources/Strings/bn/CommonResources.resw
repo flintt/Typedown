@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>শুধু নির্বাচনের মধ্যে</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>সম্পাদক সাড়া দিচ্ছে না: সর্বশেষ দেখানো লেখা সংরক্ষণ করা হয়েছে, তবে শেষ টাইপ করা কী-গুলো বাদ পড়তে পারে, তাই নথিটি এখনও অসংরক্ষিত।</value>
+  </data>
 </root>

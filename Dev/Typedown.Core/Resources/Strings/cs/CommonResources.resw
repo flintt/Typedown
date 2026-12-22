@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Pouze ve výběru</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Editor nereaguje: byl uložen naposledy zobrazený text, ale mohou chybět naposledy napsané znaky, proto dokument zůstává neuložený.</value>
+  </data>
 </root>

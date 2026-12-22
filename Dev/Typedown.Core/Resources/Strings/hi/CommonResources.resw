@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>केवल चयन में</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>संपादक प्रतिक्रिया नहीं दे रहा है: उसका अंतिम दिखाया गया पाठ सहेज लिया गया, लेकिन अंतिम टाइप की गई कुंजियाँ छूट सकती हैं, इसलिए दस्तावेज़ अभी भी असहेजा है।</value>
+  </data>
 </root>

@@ -1703,4 +1703,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>በምርጫው ውስጥ ብቻ</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>አርታኢው ምላሽ እየሰጠ አይደለም፦ በመጨረሻ ያሳየው ጽሑፍ ተቀምጧል፣ ነገር ግን በመጨረሻ የተተየቡ ቁልፎች ላይኖሩ ይችላሉ፣ ስለዚህ ሰነዱ አሁንም አልተቀመጠም።</value>
+  </data>
 </root>

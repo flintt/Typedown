@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>ਸਿਰਫ਼ ਚੋਣ ਵਿੱਚ</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>ਸੰਪਾਦਕ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ: ਆਖਰੀ ਵਾਰ ਦਿਖਾਇਆ ਗਿਆ ਪਾਠ ਸੰਭਾਲ ਲਿਆ ਗਿਆ, ਪਰ ਆਖਰੀ ਟਾਈਪ ਕੀਤੀਆਂ ਕੁੰਜੀਆਂ ਗੁੰਮ ਹੋ ਸਕਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਦਸਤਾਵੇਜ਼ ਹਾਲੇ ਵੀ ਅਣਸੰਭਾਲਿਆ ਹੈ।</value>
+  </data>
 </root>

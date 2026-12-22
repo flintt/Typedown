@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Doar în selecție</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Editorul nu răspunde: a fost salvat ultimul text afișat, dar ultimele taste apăsate pot lipsi, așa că documentul rămâne nesalvat.</value>
+  </data>
 </root>

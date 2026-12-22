@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Vetëm në përzgjedhje</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Redaktuesi nuk përgjigjet: teksti i shfaqur së fundi u ruajt, por tastet e fundit të shtypura mund të mungojnë, ndaj dokumenti mbetet i paruajtur.</value>
+  </data>
 </root>

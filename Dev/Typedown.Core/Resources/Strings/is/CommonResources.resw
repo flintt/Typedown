@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Aðeins í vali</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Ritillinn svarar ekki: textinn sem hann sýndi síðast var vistaður, en síðustu innslættina gæti vantað, svo skjalið er enn óvistað.</value>
+  </data>
 </root>

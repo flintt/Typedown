@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Alleen in selectie</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>De editor reageert niet: de laatst getoonde tekst is opgeslagen, maar de laatst getypte toetsen kunnen ontbreken, dus het document blijft niet-opgeslagen.</value>
+  </data>
 </root>

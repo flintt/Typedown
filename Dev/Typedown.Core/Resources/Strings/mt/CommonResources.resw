@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Fl-għażla biss</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>L-editur mhux qed iwieġeb: it-test li wera l-aħħar ġie ssejvjat, iżda l-aħħar tasti ttajpjati jistgħu jkunu neqsin, għalhekk id-dokument għadu mhux issejvjat.</value>
+  </data>
 </root>

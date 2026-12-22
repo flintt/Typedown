@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Tik pažymėtoje srityje</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Redaktorius nereaguoja: išsaugotas paskutinis rodytas tekstas, bet gali trūkti paskutinių įvestų klavišų, todėl dokumentas lieka neišsaugotas.</value>
+  </data>
 </root>

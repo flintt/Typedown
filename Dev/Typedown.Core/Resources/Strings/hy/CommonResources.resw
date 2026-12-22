@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Միայն ընտրվածում</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Խմբագրիչը չի արձագանքում. վերջին ցուցադրված տեքստը պահպանվել է, բայց վերջին մուտքագրված ստեղները կարող են բացակայել, ուստի փաստաթուղթը դեռ պահպանված չէ։</value>
+  </data>
 </root>

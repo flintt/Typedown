@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Kun i markeringen</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Editoren svarer ikke: den sidst viste tekst blev gemt, men de sidst indtastede tegn kan mangle, så dokumentet er stadig ikke gemt.</value>
+  </data>
 </root>

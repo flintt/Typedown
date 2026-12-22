@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>I te kōwhiringa anake</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Kāore te ētita e urupare ana: kua tiakina te kuputuhi i whakaaturia whakamutunga, engari tērā pea kei te ngaro ngā pātuhi whakamutunga i patohia, nō reira kāore anō te tuhinga kia tiakina.</value>
+  </data>
 </root>

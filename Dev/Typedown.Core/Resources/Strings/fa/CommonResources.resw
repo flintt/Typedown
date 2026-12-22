@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>فقط در انتخاب</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>ویرایشگر پاسخ نمی‌دهد: آخرین متنی که نشان داده بود ذخیره شد، اما ممکن است آخرین کلیدهای تایپ‌شده در آن نباشند؛ بنابراین سند همچنان ذخیره‌نشده است.</value>
+  </data>
 </root>

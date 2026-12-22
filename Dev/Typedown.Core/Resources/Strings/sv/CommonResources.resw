@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Endast i markeringen</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Redigeraren svarar inte: den senast visade texten sparades, men de senast skrivna tecknen kan saknas, så dokumentet är fortfarande osparat.</value>
+  </data>
 </root>

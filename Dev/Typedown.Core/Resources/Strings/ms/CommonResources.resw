@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Dalam pilihan sahaja</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Editor tidak bertindak balas: teks yang terakhir dipaparkan telah disimpan, tetapi kekunci terakhir yang ditaip mungkin tiada, jadi dokumen masih belum disimpan.</value>
+  </data>
 </root>

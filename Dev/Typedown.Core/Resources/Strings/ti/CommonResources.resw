@@ -1703,4 +1703,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>ኣብቲ ምርጫ ጥራይ</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>እቲ ኣርታዒ መልሲ ኣይህብን ዘሎ፦ ኣብ መወዳእታ ዘርኣዮ ጽሑፍ ተዓቂቡ፣ ግን እቶም ኣብ መወዳእታ ዝተጠውቑ መፍትሕ ክጎድሉ ይኽእሉ፣ ስለዚ እቲ ሰነድ ገና ኣይተዓቀበን።</value>
+  </data>
 </root>

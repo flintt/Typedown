@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>في التحديد فقط</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>المحرر لا يستجيب: تم حفظ آخر نص عرضه، لكن قد تكون آخر المفاتيح المكتوبة مفقودة، لذا يبقى المستند غير محفوظ.</value>
+  </data>
 </root>

@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Samo u izboru</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Uređivač ne reaguje: sačuvan je poslednji prikazani tekst, ali poslednji uneti znakovi možda nedostaju, pa dokument ostaje nesačuvan.</value>
+  </data>
 </root>

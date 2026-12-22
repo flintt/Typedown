@@ -1203,6 +1203,10 @@
     <value>Writing the file failed: {0}</value>
     <comment>自动保存暂停原因：写入失败，{0} 为错误信息</comment>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>The editor is not responding: the text it last showed was saved, but the last keys typed may be missing, so the document is still unsaved.</value>
+    <comment>编辑器无响应时保存了它最后报告的内容；文档仍标为未保存</comment>
+  </data>
   <data name="Stats.SelectedOfTotal" xml:space="preserve">
     <value>{0} of {1} {2} selected</value>
     <comment>状态栏字数：有选区时显示“已选 {0} / 共 {1} {2}”，{0} 选中数，{1} 总数，{2} 单位（字符/词）</comment>

@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>მხოლოდ მონიშნულში</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>რედაქტორი არ პასუხობს: ბოლოს ნაჩვენები ტექსტი შენახულია, მაგრამ ბოლოს აკრეფილი კლავიშები შეიძლება აკლდეს, ამიტომ დოკუმენტი კვლავ შეუნახავია.</value>
+  </data>
 </root>

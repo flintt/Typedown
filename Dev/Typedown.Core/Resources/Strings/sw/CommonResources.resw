@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Katika uteuzi pekee</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Kihariri hakijibu: maandishi kilichoonyesha mwisho yamehifadhiwa, lakini vitufe vya mwisho vilivyoandikwa huenda havipo, kwa hiyo hati bado haijahifadhiwa.</value>
+  </data>
 </root>

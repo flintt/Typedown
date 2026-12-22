@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>בבחירה בלבד</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>העורך אינו מגיב: הטקסט האחרון שהוצג נשמר, אך ייתכן שחסרות ההקשות האחרונות, ולכן המסמך נשאר לא שמור.</value>
+  </data>
 </root>

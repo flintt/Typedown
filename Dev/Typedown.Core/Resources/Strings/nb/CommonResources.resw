@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Bare i merket område</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Redigeringsprogrammet svarer ikke: teksten som sist ble vist, er lagret, men de siste tastetrykkene kan mangle, så dokumentet er fortsatt ikke lagret.</value>
+  </data>
 </root>

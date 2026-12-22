@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Tylko w zaznaczeniu</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Edytor nie odpowiada: zapisano ostatnio wyświetlony tekst, ale może brakować ostatnio wpisanych znaków, więc dokument pozostaje niezapisany.</value>
+  </data>
 </root>

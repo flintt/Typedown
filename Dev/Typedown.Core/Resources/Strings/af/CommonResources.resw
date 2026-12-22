@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Slegs in seleksie</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Die redigeerder reageer nie: die teks wat dit laaste gewys het, is gestoor, maar die laaste sleutels wat getik is, ontbreek dalk, dus bly die dokument ongestoor.</value>
+  </data>
 </root>

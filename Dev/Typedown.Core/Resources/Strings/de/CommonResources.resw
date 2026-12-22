@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Nur in Auswahl</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Der Editor reagiert nicht: Der zuletzt angezeigte Text wurde gespeichert, die zuletzt getippten Zeichen fehlen aber möglicherweise, daher bleibt das Dokument ungespeichert.</value>
+  </data>
 </root>

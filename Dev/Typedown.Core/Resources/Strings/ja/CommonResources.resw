@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>選択範囲内のみ</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>エディターが応答しません。最後に表示されていた内容を保存しましたが、最後に入力したキーが含まれていない可能性があるため、ドキュメントは未保存のままです。</value>
+  </data>
 </root>

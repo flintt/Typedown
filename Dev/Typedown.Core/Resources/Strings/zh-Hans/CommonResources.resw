@@ -1720,4 +1720,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>仅在选区内</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>编辑器没有响应：已保存它最后显示的内容，但最后几次按键可能不在其中，文档仍标为未保存。</value>
+  </data>
 </root>

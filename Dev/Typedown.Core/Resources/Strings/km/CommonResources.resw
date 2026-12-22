@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>តែក្នុងជម្រើសប៉ុណ្ណោះ</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>កម្មវិធីកែសម្រួលមិនឆ្លើយតប៖ អត្ថបទដែលបានបង្ហាញចុងក្រោយត្រូវបានរក្សាទុក ប៉ុន្តែគ្រាប់ចុចដែលបានវាយចុងក្រោយអាចបាត់ ដូច្នេះឯកសារនៅតែមិនទាន់រក្សាទុក។</value>
+  </data>
 </root>

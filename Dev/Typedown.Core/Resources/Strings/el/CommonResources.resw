@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Μόνο στην επιλογή</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Ο επεξεργαστής δεν αποκρίνεται: αποθηκεύτηκε το κείμενο που εμφάνισε τελευταίο, αλλά μπορεί να λείπουν τα τελευταία πλήκτρα που πατήθηκαν, γι’ αυτό το έγγραφο παραμένει μη αποθηκευμένο.</value>
+  </data>
 </root>

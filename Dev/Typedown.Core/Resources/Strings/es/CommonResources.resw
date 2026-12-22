@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Solo en la selección</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>El editor no responde: se guardó el último texto que mostró, pero pueden faltar las últimas teclas escritas, así que el documento sigue sin guardar.</value>
+  </data>
 </root>

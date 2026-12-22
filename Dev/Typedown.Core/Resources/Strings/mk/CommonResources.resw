@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Само во изборот</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Уредникот не реагира: зачуван е последниот прикажан текст, но последните внесени знаци можеби недостасуваат, па документот останува незачуван.</value>
+  </data>
 </root>

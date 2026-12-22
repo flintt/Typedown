@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>തിരഞ്ഞെടുപ്പിൽ മാത്രം</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>എഡിറ്റർ പ്രതികരിക്കുന്നില്ല: അവസാനം കാണിച്ച വാചകം സംരക്ഷിച്ചു, എന്നാൽ അവസാനം ടൈപ്പ് ചെയ്ത കീകൾ ഇല്ലാതിരിക്കാം, അതിനാൽ പ്രമാണം ഇപ്പോഴും സംരക്ഷിക്കാത്തതായി തുടരുന്നു.</value>
+  </data>
 </root>

@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Tikai atlasē</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Redaktors nereaģē: pēdējais parādītais teksts tika saglabāts, bet pēdējie ievadītie taustiņi var trūkt, tāpēc dokuments joprojām nav saglabāts.</value>
+  </data>
 </root>

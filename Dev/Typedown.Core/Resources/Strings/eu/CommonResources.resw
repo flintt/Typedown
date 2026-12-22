@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Hautapenean soilik</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Editoreak ez du erantzuten: azken aldiz erakutsitako testua gorde da, baina idatzitako azken teklak falta litezke; beraz, dokumentua gorde gabe dago oraindik.</value>
+  </data>
 </root>

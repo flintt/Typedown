@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Samo v izboru</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Urejevalnik se ne odziva: shranjeno je bilo nazadnje prikazano besedilo, vendar morda manjkajo nazadnje vtipkani znaki, zato dokument ostaja neshranjen.</value>
+  </data>
 </root>

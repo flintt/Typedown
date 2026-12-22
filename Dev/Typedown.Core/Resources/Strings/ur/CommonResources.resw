@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>صرف انتخاب میں</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>ایڈیٹر جواب نہیں دے رہا: آخری دکھایا گیا متن محفوظ کر دیا گیا، لیکن آخری ٹائپ کی گئی کلیدیں شاید شامل نہ ہوں، اس لیے دستاویز غیر محفوظ ہی رہے گی۔</value>
+  </data>
 </root>

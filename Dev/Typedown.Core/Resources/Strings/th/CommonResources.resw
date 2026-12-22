@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>เฉพาะในส่วนที่เลือก</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>ตัวแก้ไขไม่ตอบสนอง: บันทึกข้อความที่แสดงล่าสุดแล้ว แต่ปุ่มที่พิมพ์ล่าสุดอาจหายไป เอกสารจึงยังอยู่ในสถานะยังไม่บันทึก</value>
+  </data>
 </root>

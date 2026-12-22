@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>ಆಯ್ಕೆಯಲ್ಲಿ ಮಾತ್ರ</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>ಸಂಪಾದಕ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿಲ್ಲ: ಕೊನೆಯದಾಗಿ ತೋರಿಸಿದ ಪಠ್ಯವನ್ನು ಉಳಿಸಲಾಗಿದೆ, ಆದರೆ ಕೊನೆಯದಾಗಿ ಟೈಪ್ ಮಾಡಿದ ಕೀಗಳು ಇಲ್ಲದಿರಬಹುದು, ಆದ್ದರಿಂದ ದಾಖಲೆ ಇನ್ನೂ ಉಳಿಸದೆಯೇ ಇದೆ.</value>
+  </data>
 </root>

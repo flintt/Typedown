@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>Лише у виділеному</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>Редактор не відповідає: збережено останній показаний ним текст, але останні введені символи можуть бути відсутні, тому документ лишається незбереженим.</value>
+  </data>
 </root>

@@ -1704,4 +1704,7 @@
   <data name="FindInSelection" xml:space="preserve">
     <value>चयनमा मात्र</value>
   </data>
+  <data name="SaveState.WrittenLastReported" xml:space="preserve">
+    <value>सम्पादकले प्रतिक्रिया दिइरहेको छैन: अन्तिम पटक देखाइएको पाठ सुरक्षित गरियो, तर अन्तिम टाइप गरिएका कुञ्जीहरू छुटेका हुन सक्छन्, त्यसैले कागजात अझै सुरक्षित नगरिएको छ।</value>
+  </data>
 </root>
