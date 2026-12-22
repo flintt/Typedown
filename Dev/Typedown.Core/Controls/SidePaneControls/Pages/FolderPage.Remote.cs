@@ -220,8 +220,18 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             finally
             {
                 row.IsBusy = false;
-                foreach (var folder in relist.Where(f => f != null).Distinct()) folder.RefreshRemote();
+                foreach (var folder in relist.Where(f => f != null).Distinct()) RelistChanged(folder);
             }
+        }
+
+        /// <summary>A remote folder whose content the app changed: listed again now when open, else when next opened (a
+        /// closed folder's listing is not trusted any more: RemoteSession.MarkStale).</summary>
+        private static void RelistChanged(ExplorerItem folder)
+        {
+            if (!folder.IsRemote) return;
+            folder.Remote.MarkStale(folder.RemotePath);
+            if (folder.IsExpanded) folder.RefreshRemote();
+            else Log.Debug($"remote tree: {folder.Remote.Location.Id}/{folder.RemotePath} changed while closed: listed when opened");
         }
 
         /// <summary>The row of the folder a remote row is in (the root for its top level), or null when not shown.</summary>
@@ -256,13 +266,29 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             return RemoteOp(item, "rename", async cts => await RemoteLocations.Ops.MoveAsync(item.Remote.Location.Id, item.RemotePath, to, cts.Token), RemoteParentRow(item) ?? WorkFolderExplorerItem);
         }
 
-        /// <summary>A remote row moved into a folder of the same location (a drop).</summary>
+        /// <summary>
+        /// A remote row moved into a folder of the same location (a drop). Nothing when it is in that folder already. The
+        /// folder it went into is opened, so it is seen there: listed then (a closed folder was not listed again after the
+        /// move and showed its old listing - the moved folder seemed lost: the user's 88, a reader's PC 09:01:52).
+        /// </summary>
         private Task RemoteMoveInto(ExplorerItem item, ExplorerItem folder)
         {
-            var name = RemotePaths.NameOf(item.RemotePath);
-            var to = RemotePaths.Join(folder.RemotePath, name, item.Type == ExplorerItem.ExplorerItemType.Folder);
-            if (to == item.RemotePath) return Task.CompletedTask;
-            return RemoteOp(item, "move", async cts => await RemoteLocations.Ops.MoveAsync(item.Remote.Location.Id, item.RemotePath, to, cts.Token), RemoteParentRow(item) ?? WorkFolderExplorerItem, folder);
+            var to = RemotePaths.MoveInto(item.RemotePath, folder.RemotePath);
+            if (to == null)
+            {
+                Log.Debug($"remote tree: {item.RemotePath} is in {(folder.RemotePath.Length == 0 ? "the root" : folder.RemotePath)} already (or would go into itself): nothing moved");
+                return Task.CompletedTask;
+            }
+            var from = RemoteParentRow(item) ?? WorkFolderExplorerItem;
+            // A closed folder is opened once the move is made (the listings known marked by MoveAsync: opening lists it,
+            // once); an open one is listed again after it as the folder it came from is.
+            var closed = !folder.IsExpanded && folder != WorkFolderExplorerItem;
+            return RemoteOp(item, "move", async cts =>
+            {
+                await RemoteLocations.Ops.MoveAsync(item.Remote.Location.Id, item.RemotePath, to, cts.Token);
+                Log.Debug($"remote tree: moved {item.RemotePath} to {to}");
+                if (closed) folder.IsExpanded = true;
+            }, from, closed ? null : folder);
         }
 
         /// <summary>A remote file or folder deleted on the server, asked first ("not to the Recycle Bin"); the cached copy

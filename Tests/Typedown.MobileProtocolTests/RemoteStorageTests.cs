@@ -188,6 +188,23 @@ public sealed class RemoteStorageTests
         StringAssert.EndsWith(fake.Seen[0].Headers.GetValues("Destination").Single(), "/new/");
     }
 
+    /// <summary>The user's 88: a MOVE in the log says where it went (the destination's path under the address, never the
+    /// user name, the password or the full address).</summary>
+    [TestMethod]
+    public async Task AMoveInTheLogSaysWhereItWent()
+    {
+        var fake = new Fake(_ => new HttpResponseMessage(HttpStatusCode.Created));
+        var dav = StorageClient.Create(Client(fake), Dav(folder: "doc/"));
+        var lines = new List<string>();
+        var was = StorageClient.Trace;
+        StorageClient.Trace = lines.Add;
+        try { Assert.IsTrue(await dav.RenameFolder("license/New Folder", "iperf/New Folder")); }
+        finally { StorageClient.Trace = was; }
+        var move = lines.Single(l => l.Contains(" MOVE "));
+        StringAssert.Contains(move, "MOVE /doc/license/New Folder/ to /doc/iperf/New Folder/ -> 201");
+        Assert.IsFalse(move.Contains("https://") || move.Contains("u:p") || move.Contains("@"), move);
+    }
+
     [TestMethod]
     public async Task RedirectsAreFollowedOnlyForReadsOnTheSameHost()
     {

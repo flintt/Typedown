@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Typedown.Core.Services;
+using Typedown.Core.Utilities;
 using Typedown.Storage;
 using Xunit;
 
@@ -78,12 +79,28 @@ namespace Typedown.Automation.Tests
                 return Task.CompletedTask;
             }
 
-            public override Task<IReadOnlyList<StorageEntry>> List(string folder, CancellationToken ct = default) => throw new NotSupportedException();
+            /// <summary>A folder's own level: its files, and its folders (a "name/" marker or anything under one).</summary>
+            public override Task<IReadOnlyList<StorageEntry>> List(string folder, CancellationToken ct = default)
+            {
+                var entries = new Dictionary<string, StorageEntry>(StringComparer.Ordinal);
+                foreach (var (k, d) in Items)
+                {
+                    if (!k.StartsWith(folder, StringComparison.Ordinal) || k.Length == folder.Length) continue;
+                    var rest = k[folder.Length..];
+                    var cut = rest.IndexOf('/');
+                    if (cut < 0) entries[rest] = new StorageEntry(rest, d.Length, null, false);
+                    else entries[rest[..cut]] = new StorageEntry(rest[..cut], 0, null, true);
+                }
+                return Task.FromResult<IReadOnlyList<StorageEntry>>(entries.Values.ToList());
+            }
             public override Task<byte[]> Get(string path, CancellationToken ct = default) => throw new NotSupportedException();
             public override Task Put(string path, byte[] data, CancellationToken ct = default) => throw new NotSupportedException();
             public override Task Move(string from, string to, CancellationToken ct = default) => throw new NotSupportedException();
             public override Task<bool> CreateFolder(string folder, CancellationToken ct = default) => throw new NotSupportedException();
         }
+
+        // The session of location "a" of the last Make (its listings known).
+        private RemoteSession sessionA = null!;
 
         private (RemoteFileOps Ops, RemoteDocuments Docs, Server A, Server B) Make()
         {
@@ -91,7 +108,7 @@ namespace Typedown.Automation.Tests
             var a = new Server();
             var b = new Server();
             RemoteSession Session(string id, Server s) => new(new RemoteLocationEntry(id, id, new StorageLocation("c-" + id, "", "")), _ => Task.FromResult(((StorageClient)s, id)));
-            var sa = Session("a", a);
+            var sa = sessionA = Session("a", a);
             var sb = Session("b", b);
             RemoteSession Of(string id) => id == "a" ? sa : id == "b" ? sb : null;
             var docs = new RemoteDocuments(Path.Combine(root, "RemoteCache"), Of);
@@ -136,6 +153,68 @@ namespace Typedown.Automation.Tests
             Assert.Equal("y/", await ops.MoveAsync("a", "x/", "y/", CancellationToken.None));
             Assert.Equal(new RemoteIdentity("a", "y/c.md"), docs.IdentityOf(moves[^1].Item2));
             await Assert.ThrowsAsync<InvalidOperationException>(() => ops.MoveAsync("a", "y/", "y/z/", CancellationToken.None));
+        }
+
+        /// <summary>
+        /// The user's 88 (a reader's PC, a Jianguoyun folder): a folder dragged from iperf to license and back, three times. Each
+        /// move goes to the folder dropped on, under the folder's own name, from where it is now; dropped on the folder it
+        /// is in, nothing moves; it is always in exactly one place with what is in it. The listings known follow at once,
+        /// and both folders - closed ones too - are listed again when next opened (a closed iperf kept its empty listing
+        /// and the folder moved back into it seemed gone).
+        /// </summary>
+        [Fact]
+        public async Task AFolderMovedBackAndForthIsAlwaysSomewhereAndTheListingsFollow()
+        {
+            var (ops, _, a, _) = Make();
+            var s = sessionA;
+            a.Write("iperf/iperf3.exe", "x");
+            a.Items["iperf/New Folder/"] = [];
+            a.Write("iperf/New Folder/n.md", "n");
+            a.Items["license/"] = [];
+            a.Write("license/l.md", "l");
+            foreach (var f in new[] { "", "iperf/", "license/", "iperf/New Folder/" }) await s.List(f, RequestUse.Interactive, CancellationToken.None);
+            var at = "iperf/New Folder/";
+            for (var round = 0; round < 3; round++)
+            {
+                foreach (var target in new[] { "license/", "iperf/" })
+                {
+                    var parent = RemotePaths.ParentOf(at)!;
+                    Assert.Null(RemotePaths.MoveInto(at, parent));
+                    var to = RemotePaths.MoveInto(at, target);
+                    Assert.Equal(target + "New Folder/", to);
+                    Assert.Equal(to, await ops.MoveAsync("a", at, to!, CancellationToken.None));
+                    Assert.Equal("n", a.Text(to + "n.md"));
+                    Assert.DoesNotContain(a.Items.Keys, k => k.StartsWith(at, StringComparison.Ordinal));
+                    Assert.Single(a.Items.Keys, k => k.EndsWith("/New Folder/n.md", StringComparison.Ordinal));
+                    // The listings known say where it is now, and both folders are to be listed again.
+                    Assert.Contains(s.Cached(target)!.Entries, e => e.Name == "New Folder" && e.IsFolder);
+                    Assert.DoesNotContain(s.Cached(parent)!.Entries, e => e.Name == "New Folder");
+                    Assert.True(s.IsStale(target), "the folder it went into is listed again when opened");
+                    Assert.True(s.IsStale(parent), "the folder it left is listed again when opened");
+                    Assert.True(s.IsStale(to), "the moved folder's own level is listed again where it is now");
+                    // Listed (the tree opens the folder it went into): what the server has, and fresh again.
+                    var listed = await s.List(target, RequestUse.Interactive, CancellationToken.None);
+                    Assert.Contains(listed.Entries, e => e.Name == "New Folder");
+                    Assert.False(s.IsStale(target));
+                    at = to!;
+                }
+            }
+            Assert.Equal("iperf/New Folder/", at);
+            Assert.Equal("l", a.Text("license/l.md"));
+            Assert.Equal("x", a.Text("iperf/iperf3.exe"));
+        }
+
+        [Fact]
+        public void WhereADropMovesTo()
+        {
+            Assert.Equal("license/New Folder/", RemotePaths.MoveInto("iperf/New Folder/", "license/"));
+            Assert.Equal("New Folder/", RemotePaths.MoveInto("iperf/New Folder/", ""));
+            Assert.Equal("b/a.md", RemotePaths.MoveInto("a.md", "b/"));
+            Assert.Null(RemotePaths.MoveInto("iperf/New Folder/", "iperf/"));
+            Assert.Null(RemotePaths.MoveInto("a.md", ""));
+            Assert.Null(RemotePaths.MoveInto("x/", "x/"));
+            Assert.Null(RemotePaths.MoveInto("x/", "x/y/"));
+            Assert.Equal("xy/x/", RemotePaths.MoveInto("x/", "xy/"));
         }
 
         [Fact]

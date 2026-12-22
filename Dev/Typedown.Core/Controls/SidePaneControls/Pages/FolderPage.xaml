@@ -68,7 +68,8 @@
              kept the file's template - no arrow, a folder that looked like a file and would not open (E2E FT04, FT03).
              What differs (the icon, the menu's entries) follows the row's item. A file has no children, so no arrow. -->
         <DataTemplate x:Key="ExplorerItemTemplate" x:DataType="models:ExplorerItem">
-            <muxc:TreeViewItem ItemsSource="{Binding Children}" IsExpanded="{Binding IsExpanded, Mode=TwoWay}"
+            <!-- A row of its own kind: it is not left lit when something is let go on it (DropTargetTreeViewItem, the user's 88). -->
+            <cc:DropTargetTreeViewItem ItemsSource="{Binding Children}" IsExpanded="{Binding IsExpanded, Mode=TwoWay}"
                                IsSelected="{Binding IsSelected, Mode=TwoWay}" BorderThickness="1" Margin="-1"
                                ContextFlyout="{StaticResource ItemContextFlyout}"
                                Loaded="{x:Bind local:FolderPage.OnTreeViewItemLoaded}"
@@ -89,7 +90,7 @@
                               Visibility="{x:Bind local:FolderPage.IsVisible(Warning), Mode=OneWay}"
                               ToolTipService.ToolTip="{x:Bind Warning, Mode=OneWay}" AutomationProperties.Name="{x:Bind Warning, Mode=OneWay}"/>
                 </Grid>
-            </muxc:TreeViewItem>
+            </cc:DropTargetTreeViewItem>
         </DataTemplate>
 
         <!-- Every file menu's core, in its order (Services.FileEntryActions); a folder opens as the root, as a click does. -->

@@ -1334,6 +1334,9 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 var item = page.GetExplorerItemFromTreeViewItem(sender);
                 if (item == null) return;
                 if (item.IsNotice) { args.Cancel = true; return; }
+                // A remote row an operation is still on (dimmed: a move, a rename) is not dragged: its path is the one it
+                // had before, and a second move would start from there (the user's 88).
+                if (item.IsBusy) { args.Cancel = true; Log.Debug($"side bar: a drag of {item.Name} not started: an operation on it is going"); return; }
                 // A drag is not a click (pressedPath): none of its releases opens anything, nor opens or closes a folder.
                 page.pressedPath = null;
                 page.pressedFolder = null;
@@ -1415,7 +1418,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 {
                     // A remote folder takes a remote row of its location (a move) and files from this PC (a copy); a
                     // folder dragged is not taken by itself or a folder inside it.
-                    e.AcceptedOperation = target.Type != ExplorerItem.ExplorerItemType.Folder ? DataPackageOperation.None
+                    e.AcceptedOperation = target.Type != ExplorerItem.ExplorerItemType.Folder || target.IsBusy ? DataPackageOperation.None
                         : e.DataView.Contains(RemoteDragFormat) ? (IntoItself(page.remoteDragged, target) ? DataPackageOperation.None : DataPackageOperation.Move)
                         : e.DataView.Contains(StandardDataFormats.StorageItems) ? DataPackageOperation.Copy : DataPackageOperation.None;
                     return;
@@ -1455,16 +1458,16 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 var target = page.GetExplorerItemFromTreeViewItem(sender);
                 if (target?.IsRemote == true)
                 {
-                    if (target.Type != ExplorerItem.ExplorerItemType.Folder) return;
+                    if (target.Type != ExplorerItem.ExplorerItemType.Folder || target.IsBusy) return;
                     EditionHooks.SetSideBarDrag(null, null);
                     if (e.DataView.Contains(RemoteDragFormat))
                     {
                         var path = await e.DataView.GetDataAsync(RemoteDragFormat) as string;
                         var source = path == null ? null : page.WorkFolderExplorerItem?.Find(path);
-                        if (source is { IsRemote: true } && source.Remote.Location.Id == target.Remote.Location.Id && !IntoItself(source, target))
+                        if (source is { IsRemote: true, IsBusy: false } && source.Remote.Location.Id == target.Remote.Location.Id && !IntoItself(source, target))
                         {
                             e.AcceptedOperation = DataPackageOperation.Move;
-                            Log.Debug($"side bar: remote {source.Name} dropped on remote folder '{target.Name}': moved there");
+                            Log.Debug($"side bar: remote {source.Name} ({source.RemotePath}) dropped on remote folder '{target.Name}' ({target.RemotePath}): moved there");
                             await page.RemoteMoveInto(source, target);
                         }
                         return;

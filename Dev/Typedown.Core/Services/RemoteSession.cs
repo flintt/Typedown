@@ -266,12 +266,31 @@ namespace Typedown.Core.Services
         /// <summary>Whether the folder is to be listed again: never listed, or longer ago than <see cref="FreshFor"/>.</summary>
         public bool IsStale(string folder)
         {
-            lock (gate) if (fromLastRun.Contains(Norm(folder))) return true;
+            lock (gate) if (fromLastRun.Contains(Norm(folder)) || changedHere.Contains(Norm(folder))) return true;
             return Cached(folder) is not { } l || time.GetUtcNow() - l.ListedAt > FreshFor;
         }
 
         // The folders whose listing came from the last run's file and has not been asked again.
         private readonly HashSet<string> fromLastRun = new(StringComparer.Ordinal);
+
+        // The folders the app changed itself (a move, a rename, a new folder) since they were last listed: their listing is
+        // kept (shown at once) but asked again when next opened, however recent it is - a folder closed when something was
+        // moved into it showed its old listing (empty) when opened, for two minutes (the user's 88: a folder dragged back
+        // into its first folder seemed gone, and a refresh did not reach the closed folder).
+        private readonly HashSet<string> changedHere = new(StringComparer.Ordinal);
+
+        /// <summary>The folder's listing is not to be trusted any more (the app changed what is in it): listed again when next
+        /// opened. With <paramref name="under"/>, every folder known below it too (a folder moved away or back).</summary>
+        public void MarkStale(string folder, bool under = false)
+        {
+            if (folder == null) return;
+            var f = Norm(folder);
+            lock (gate)
+            {
+                changedHere.Add(f);
+                if (under) foreach (var known in listings.Keys) if (known.StartsWith(f, StringComparison.Ordinal)) changedHere.Add(known);
+            }
+        }
 
         private static string Norm(string folder) => StorageConnection.NormalizeFolder(folder);
 
@@ -284,7 +303,7 @@ namespace Typedown.Core.Services
             var f = Norm(folder);
             var page = await Run(use, (c, t) => c.ListPage(f, null, PageSize, false, t), ct);
             var listing = Filtered(page.Entries, page.Next);
-            lock (gate) { listings[f] = listing; fromLastRun.Remove(f); }
+            lock (gate) { listings[f] = listing; fromLastRun.Remove(f); changedHere.Remove(f); }
             LastListed = listing.ListedAt;
             _ = Task.Run(SaveListings);
             return listing;

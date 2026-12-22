@@ -57,6 +57,21 @@ namespace Typedown.Core.Utilities
         public static string Join(string folder, string name, bool isFolder) =>
             (folder ?? "") + name + (isFolder ? "/" : "");
 
+        /// <summary>
+        /// Where an entry dropped on <paramref name="folder"/> goes: the folder's path and the entry's own name ("b/a/" for
+        /// "x/a/" into "b/"); null when it is in that folder already (nothing to move), or when a folder would go into
+        /// itself or a folder inside it. Both paths are under the same location; a folder's ends in "/".
+        /// </summary>
+        public static string MoveInto(string path, string folder)
+        {
+            if (string.IsNullOrEmpty(path) || folder == null) return null;
+            var isFolder = path.EndsWith('/');
+            var to = Join(folder, NameOf(path), isFolder);
+            if (to == path || ParentOf(path) == folder) return null;
+            if (isFolder && folder.StartsWith(path, StringComparison.Ordinal)) return null;
+            return to;
+        }
+
         /// <summary>The folders above a remote folder, nearest first, up to the location's own folder ("" last).</summary>
         public static System.Collections.Generic.IReadOnlyList<string> Ancestors(string relative)
         {

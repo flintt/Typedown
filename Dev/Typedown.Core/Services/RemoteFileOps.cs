@@ -81,6 +81,18 @@ namespace Typedown.Core.Services
             var done = folder ? await s.Run(RequestUse.Interactive, (c, t) => c.RenameFolder(from, to, 200, t), ct)
                 : await s.Run(RequestUse.Interactive, (c, t) => c.Rename(from, to, t), ct);
             if (!done) throw new RemoteExistsException(to);
+            // The listings known follow at once (a folder shown from them has it where it is now), and the folders on both
+            // sides - and every folder known under the old and the new place - are asked again when next opened: one
+            // closed at the move showed its old listing, the moved folder not in it (the user's 88).
+            var (fromParent, toParent) = (RemotePaths.ParentOf(from) ?? "", RemotePaths.ParentOf(to) ?? "");
+            var (fromName, toName) = (RemotePaths.NameOf(from), RemotePaths.NameOf(to));
+            StorageEntry moved = null;
+            s.Edit(fromParent, e => { moved = e.FirstOrDefault(x => x.Name == fromName); return e.Where(x => x.Name != fromName).ToList(); });
+            var entry = moved is null ? new StorageEntry(toName, 0, null, folder) : moved with { Name = toName };
+            s.Edit(toParent, e => e.Where(x => x.Name != toName).Append(entry).ToList());
+            s.MarkStale(fromParent);
+            s.MarkStale(toParent);
+            if (folder) { s.MarkStale(from, under: true); s.MarkStale(to, under: true); }
             documents.Renamed(locationId, from, to, s.Location.Location.ConnectionId);
             return to;
         }

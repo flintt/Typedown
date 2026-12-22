@@ -578,10 +578,17 @@ public abstract class StorageClient
         if (Trace is not { } trace) return;
         try
         {
-            var path = Uri.UnescapeDataString(request.RequestUri?.AbsolutePath ?? "");
             var root = Uri.TryCreate(Connection.Url, UriKind.Absolute, out var u) ? Uri.UnescapeDataString(u.AbsolutePath) : "/";
-            if (root.Length > 1 && path.StartsWith(root, StringComparison.Ordinal)) path = path[root.Length..];
-            trace($"storage: {request.RequestUri?.Host}:{request.RequestUri?.Port} {request.Method} /{path.TrimStart('/')} -> {outcome} in {ms} ms{(note != null ? " (" + note + ")" : "")}");
+            string Under(Uri? address)
+            {
+                var p = Uri.UnescapeDataString(address?.AbsolutePath ?? "");
+                if (root.Length > 1 && p.StartsWith(root, StringComparison.Ordinal)) p = p[root.Length..];
+                return "/" + p.TrimStart('/');
+            }
+            // A MOVE's or COPY's destination, its path only (the user's 88: where a moved folder went was not in the log).
+            var to = request.Headers.TryGetValues("Destination", out var d) && d.FirstOrDefault() is { } dest && Uri.TryCreate(dest, UriKind.Absolute, out var du)
+                ? " to " + Under(du) : "";
+            trace($"storage: {request.RequestUri?.Host}:{request.RequestUri?.Port} {request.Method} {Under(request.RequestUri)}{to} -> {outcome} in {ms} ms{(note != null ? " (" + note + ")" : "")}");
         }
         catch (Exception) { }
     }
