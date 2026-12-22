@@ -681,7 +681,10 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         // (ContentState.renderSearch).
         const passive = new Set(['LoadFile', 'SetMarkdown', 'HoldInput', 'ReleaseInput', 'ThemeChanged', 'SettingsChanged', 'LanguageChanged',
             'OnScroll', 'RestoreScroll', 'FlushContent', 'QueryNormalization', 'QueryEditorStyle', 'AwaitPresentation', 'QuerySelectionMarkdown',
-            'Search', 'Find', 'SearchOpenChange', 'FindActivate', 'FindResultsOpen'])
+            'Search', 'Find', 'SearchOpenChange', 'FindActivate', 'FindResultsOpen',
+            // The find bar's "In selection only" range taken or let go (it reads the selection, draws nothing of the text):
+            // not on this list, the bar opening drew all the rest at once, the search behind it (LT01 job 1382 on the Windows test PC: 2.3 s).
+            'SearchScope'])
         const hook = (name: string) => { if (muya.renderPending && !passive.has(name) && !name.startsWith('invoke_')) muya.completeRender() }
         beforeHostMessage.add(hook)
         return () => {
@@ -1347,7 +1350,7 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         let over = false
         let told = false
         // Anything the host asks for but these may move the page itself (the outline's jump, its scroll bar dragged).
-        const quiet = new Set(['FlushContent', 'QueryNormalization', 'QueryEditorStyle', 'AwaitPresentation', 'QuerySelectionMarkdown', 'Find', 'Search', 'FindActivate', 'FindResultsOpen'])
+        const quiet = new Set(['FlushContent', 'QueryNormalization', 'QueryEditorStyle', 'AwaitPresentation', 'QuerySelectionMarkdown', 'Find', 'Search', 'FindActivate', 'FindResultsOpen', 'SearchScope'])
         const hostMessage = (name: string) => { if (!quiet.has(name) && !name.startsWith('invoke_')) stop() }
         const stop = () => {
             over = true
