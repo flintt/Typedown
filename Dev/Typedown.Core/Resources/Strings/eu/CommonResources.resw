@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Hemen Windows-ek programa guztiak administratzaile gisa exekutatzen ditu: aktibatu Erabiltzaile-kontuen kontrola, berrabiarazi ordenagailua eta hasi saioa zure kontuarekin, ez integratutako Administrator kontuarekin.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Hautapenean soilik</value>
+  </data>
 </root>

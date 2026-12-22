@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Aquí Windows ejecuta todos los programas como administrador: activa el Control de cuentas de usuario, reinicia el equipo e inicia sesión con tu propia cuenta en lugar de la cuenta Administrador integrada.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Solo en la selección</value>
+  </data>
 </root>

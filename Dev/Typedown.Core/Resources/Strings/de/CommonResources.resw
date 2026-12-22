@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows führt hier jedes Programm als Administrator aus: Schalten Sie die Benutzerkontensteuerung ein, starten Sie den PC neu und melden Sie sich mit Ihrem eigenen Konto an statt mit dem integrierten Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Nur in Auswahl</value>
+  </data>
 </root>

@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>અહીં Windows દરેક પ્રોગ્રામને વ્યવસ્થાપક તરીકે ચલાવે છે: વપરાશકર્તા એકાઉન્ટ નિયંત્રણ ચાલુ કરો, PC ફરી શરૂ કરો અને બિલ્ટ-ઇન Administratorને બદલે તમારા પોતાના એકાઉન્ટથી સાઇન ઇન કરો.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>ફક્ત પસંદગીમાં</value>
+  </data>
 </root>

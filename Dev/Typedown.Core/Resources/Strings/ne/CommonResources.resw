@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>यहाँ Windows ले हरेक प्रोग्राम प्रशासकको रूपमा चलाउँछ: प्रयोगकर्ता खाता नियन्त्रण खोल्नुहोस्, PC पुनः सुरु गर्नुहोस्, र भित्री Administrator को सट्टा आफ्नै खाताबाट साइन इन गर्नुहोस्।</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>चयनमा मात्र</value>
+  </data>
 </root>

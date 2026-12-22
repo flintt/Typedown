@@ -94,6 +94,8 @@ const historyKeys = (options: any) => {
     // own); Ctrl+D selects the word at the cursor, then its next occurrence each time (CodeMirror's default Ctrl-D,
     // deleting the line, is not this app's); Esc goes back to one cursor.
     keys['Ctrl-D'] = 'selectNextOccurrence'
+    // Ctrl+Shift+D: the one added last let go and the next one taken instead (VS Code's Ctrl+K Ctrl+D; Ctrl+K is a link here).
+    keys['Shift-Ctrl-D'] = 'skipAndSelectNextOccurrence'
     // Lines moved and copied (a store review, F12): Alt+Up/Down moves the line (or the selected lines, every cursor's)
     // one up or down, Shift+Alt+Up/Down copies them above or below (sublime's commands, as VS Code). Review mode's own
     // Alt+Up/Down (next, previous revision) is taken first, on the window, while revisions are shown.
@@ -241,6 +243,35 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
         })
     }, [editor])
 
+    // The find bar's "In selection only" (FloatViewModel.SearchInSelection): the range searched in, a mark that moves with
+    // the text as it is edited (drawn with a faint background), and the selection the bar was last opened on - the range
+    // the toggle takes when the selection now is only the match the bar selected.
+    const scopeRef = useRef<any>(null)
+    const openedOnRef = useRef<{ from: number, to: number } | null>(null)
+    // The range as indexes in the text; null without one. A range whose text has all gone is let go, and the bar told.
+    const scopeBounds = useCallback((): { from: number, to: number } | null => {
+        const mark = scopeRef.current
+        if (!mark || !editor) return null
+        const at = mark.find()
+        if (!at) {
+            scopeRef.current = null
+            transport.postMessage('SearchScopeState', { on: false })
+            return null
+        }
+        return { from: editor.indexFromPos(at.from), to: editor.indexFromPos(at.to) }
+    }, [editor])
+    const setScope = useCallback((range: { from: number, to: number } | null) => {
+        scopeRef.current?.clear()
+        scopeRef.current = range && range.to > range.from && editor
+            ? editor.markText(editor.posFromIndex(range.from), editor.posFromIndex(range.to), { className: 'tl-find-scope', inclusiveLeft: false, inclusiveRight: false })
+            : null
+    }, [editor])
+    // The matches inside the range (all of them without one).
+    const inScope = useCallback(<T extends { index: number, match: string }>(matches: T[]): T[] => {
+        const range = scopeBounds()
+        return range ? matches.filter(m => m.index >= range.from && m.index + m.match.length <= range.to) : matches
+    }, [scopeBounds])
+
     // The last search: its matches are found again with it after an edit while the results list is open.
     const lastSearchRef = useRef<{ value: string, opt: any } | null>(null)
     // Which query is the one asked for now (services/searchSession: the same rule as the visual editor's).
@@ -276,7 +307,7 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             const { anchor, head } = opt.selection;
             startIndex = Math.min(editor.indexFromPos(anchor), editor.indexFromPos(head))
         }
-        const matchs = matchString(editor.getValue(), value, opt)
+        const matchs = inScope(matchString(editor.getValue(), value, opt))
         for (matchIndexRef.current = 0;
             matchIndexRef.current < matchs.length && matchs[matchIndexRef.current].index < startIndex;
             matchIndexRef.current++
@@ -293,7 +324,7 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             subMatches
         })))
         noteFindChange()
-    }, [editor, setMatchSelection, scrollToElementIfInvisible])
+    }, [editor, setMatchSelection, scrollToElementIfInvisible, inScope])
     searchAgainRef.current = search
 
     const find = useCallback(({ action }) => {
@@ -325,7 +356,10 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
         // The text edited since the search: a regular expression is tried on it again first, and this replace does
         // nothing until it came through (services/common trySearch).
         trySearch(last.value, last.opt, () => [text], () => searchAgainRef.current(last))
-        const matchs = matchString(text, last.value, last.opt)
+        // In selection only: the matches inside the range, and only the range's text replaced (the range then put back
+        // over the text it holds now, longer or shorter) - one change either way, one step of the host's undo.
+        const range = scopeBounds()
+        const matchs = inScope(matchString(text, last.value, last.opt))
         if (!matchs.length) return
         let chosen = matchs
         if (opt.isSingle) {
@@ -348,12 +382,18 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             pos = m.index + m.match.length
         }
         out += text.substring(pos)
-        editor.replaceRange(out, editor.posFromIndex(0), editor.posFromIndex(text.length))
+        if (range) {
+            const grown = out.length - text.length
+            editor.replaceRange(out.slice(range.from, range.to + grown), editor.posFromIndex(range.from), editor.posFromIndex(range.to))
+            setScope({ from: range.from, to: range.to + grown })
+        } else {
+            editor.replaceRange(out, editor.posFromIndex(0), editor.posFromIndex(text.length))
+        }
         // On from just after the (last) replaced text, the marks and the count found again.
         const caret = editor.posFromIndex(lastEnd)
         editor.setSelection(caret, caret)
         search({ value: last.value, opt: { ...last.opt, selection: { anchor: caret, head: caret } } })
-    }, [editor, search])
+    }, [editor, search, scopeBounds, inScope, setScope])
 
     useEffect(() => transport.addListener<{ text: string }>('Paste', ({ text }) => {
         editor?.replaceSelection(text)
@@ -702,8 +742,37 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
         })
     }, [props.searchOpen, relativeScroll])
 
+    // In selection only, on or off (FloatViewModel.SearchInSelection). `fresh`: the bar was just opened - the selection now
+    // is the reader's (the range taken if on, kept for the toggle otherwise). On: the selection, unless it is only the
+    // match the bar selected, else the one the bar was opened on; none: the bar is told it is off. The host searches again.
+    useEffect(() => transport.addListener<{ on: boolean, fresh?: boolean }>('SearchScope', ({ on, fresh }) => {
+        if (!editor) return
+        const from = editor.indexFromPos(editor.getCursor('from')), to = editor.indexFromPos(editor.getCursor('to'))
+        const selected = to > from ? { from, to } : null
+        if (fresh) openedOnRef.current = selected
+        let range: { from: number, to: number } | null = null
+        if (on) {
+            const chosen = matchsRef.current[matchIndexRef.current]
+            const isMatch = !!selected && !!chosen && chosen.index === from && chosen.index + chosen.match.length === to
+            range = selected && !isMatch ? selected : openedOnRef.current
+            if (range && range.to > editor.getValue().length) range = null
+        }
+        setScope(range)
+        transport.postMessage('SearchScopeState', { on: !!range })
+    }), [editor, setScope]);
+
+    // The range let go with this editor (source mode left, a plain text tab): the bar is told.
+    useEffect(() => () => {
+        if (scopeRef.current) {
+            scopeRef.current = null
+            transport.postMessage('SearchScopeState', { on: false })
+        }
+    }, [editor]);
+
     useEffect(() => transport.addListener<{ open: number }>('SearchOpenChange', ({ open }) => {
         if (open == 0) {
+            setScope(null)
+            openedOnRef.current = null
             matchsRef.current.forEach(({ marker }) => marker.clear())
             matchsRef.current = []
             lastSearchRef.current = null
@@ -711,7 +780,7 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             props.onSearchArgChange(undefined)
             noteFindChange()
         }
-    }), [editor, props, relativeScroll]);
+    }), [editor, props, relativeScroll, setScope]);
 
     // The find bar's results list (services/findResults): a preview of each match from its line of the text, without the
     // line's own marks; an entry chosen there selected, as a step to it would.
@@ -783,7 +852,7 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             const now = editor.getValue()
             // The edited text tried again first (a regular expression; services/common trySearch).
             trySearch(last.value, last.opt, () => [now], refresh)
-            const found = matchString(now, last.value, last.opt)
+            const found = inScope(matchString(now, last.value, last.opt))
             let index = found.findIndex(({ index, match }) => index === was && match === chosen?.match)
             if (index < 0) index = found.findIndex(({ index }) => index >= caret)
             if (index < 0) index = 0
@@ -805,7 +874,7 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
         }
         editor.on('changes', onChanges)
         return () => { clearTimeout(timer); editor.off('changes', onChanges) }
-    }, [editor])
+    }, [editor, inScope])
 
     useEffect(() => transport.addListener<{ value: string, opt: any }>('Search', (arg) => {
         props.onSearchArgChange(arg)

@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows laat elke program hier as administrateur loop: skakel Gebruikersrekeningbeheer aan, herbegin die rekenaar en meld aan met jou eie rekening in plaas van die ingeboude Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Slegs in seleksie</value>
+  </data>
 </root>

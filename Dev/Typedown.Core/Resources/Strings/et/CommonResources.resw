@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows käitab siin kõiki programme administraatorina: lülitage sisse kasutajakonto kontroll, taaskäivitage arvuti ja logige sisse oma kontoga, mitte sisseehitatud Administratori kontoga.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Ainult valikus</value>
+  </data>
 </root>

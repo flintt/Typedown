@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>येथे Windows प्रत्येक प्रोग्राम प्रशासक म्हणून चालवते: वापरकर्ता खाते नियंत्रण चालू करा, PC रीस्टार्ट करा आणि अंगभूत Administrator ऐवजी तुमच्या स्वतःच्या खात्याने साइन इन करा.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>फक्त निवडीमध्ये</value>
+  </data>
 </root>

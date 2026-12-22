@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Di sini Windows menjalankan setiap program sebagai pentadbir: hidupkan Kawalan Akaun Pengguna, mulakan semula PC dan daftar masuk dengan akaun anda sendiri, bukan Administrator terbina dalam.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Dalam pilihan sahaja</value>
+  </data>
 </root>

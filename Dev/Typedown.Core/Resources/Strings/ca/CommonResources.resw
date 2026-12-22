@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Aquí Windows executa tots els programes com a administrador: activeu el Control de comptes d'usuari, reinicieu l'ordinador i inicieu la sessió amb el vostre compte en lloc de l'Administrador integrat.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Només a la selecció</value>
+  </data>
 </root>

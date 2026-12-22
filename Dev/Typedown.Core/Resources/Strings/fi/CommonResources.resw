@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows suorittaa täällä kaikki ohjelmat järjestelmänvalvojana: ota Käyttäjätilien valvonta käyttöön, käynnistä tietokone uudelleen ja kirjaudu omalla tililläsi sisäänrakennetun Administrator-tilin sijaan.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Vain valinnassa</value>
+  </data>
 </root>

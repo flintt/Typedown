@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Qui Windows esegue ogni programma come amministratore: attiva il Controllo dell'account utente, riavvia il PC e accedi con il tuo account invece che con l'Administrator predefinito.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Solo nella selezione</value>
+  </data>
 </root>

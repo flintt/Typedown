@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>ఇక్కడ Windows ప్రతి ప్రోగ్రామ్‌ను నిర్వాహకుడిగా నడుపుతుంది: వినియోగదారు ఖాతా నియంత్రణను ఆన్ చేసి, PCని పునఃప్రారంభించి, అంతర్నిర్మిత Administrator బదులు మీ స్వంత ఖాతాతో సైన్ ఇన్ చేయండి.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>ఎంపికలో మాత్రమే</value>
+  </data>
 </root>

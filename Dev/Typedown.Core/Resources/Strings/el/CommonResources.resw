@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Εδώ τα Windows εκτελούν κάθε πρόγραμμα ως διαχειριστή: ενεργοποιήστε τον Έλεγχο λογαριασμού χρήστη, επανεκκινήστε τον υπολογιστή και συνδεθείτε με τον δικό σας λογαριασμό αντί για τον ενσωματωμένο Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Μόνο στην επιλογή</value>
+  </data>
 </root>

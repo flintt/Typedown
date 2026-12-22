@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Lapha i-Windows isebenzisa zonke izinhlelo njengomlawuli: vula Ukulawula I-akhawunti Yomsebenzisi, qala kabusha i-PC, bese ungena nge-akhawunti yakho esikhundleni se-Administrator eyakhelwe ngaphakathi.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Kokukhethiwe kuphela</value>
+  </data>
 </root>

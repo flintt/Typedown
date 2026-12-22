@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>ഇവിടെ Windows എല്ലാ പ്രോഗ്രാമുകളും അഡ്മിനിസ്ട്രേറ്ററായി പ്രവർത്തിപ്പിക്കുന്നു: ഉപയോക്തൃ അക്കൗണ്ട് നിയന്ത്രണം ഓണാക്കുക, PC പുനരാരംഭിക്കുക, ബിൽറ്റ്-ഇൻ Administrator-ന് പകരം നിങ്ങളുടെ സ്വന്തം അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്യുക.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>തിരഞ്ഞെടുപ്പിൽ മാത്രം</value>
+  </data>
 </root>

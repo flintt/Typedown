@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Hapa Windows huendesha kila programu kama msimamizi: washa Udhibiti wa Akaunti ya Mtumiaji, anzisha upya Kompyuta, na uingie kwa akaunti yako badala ya Administrator iliyojengewa ndani.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Katika uteuzi pekee</value>
+  </data>
 </root>

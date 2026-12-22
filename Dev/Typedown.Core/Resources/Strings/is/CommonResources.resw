@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows keyrir hér öll forrit sem kerfisstjóri: kveiktu á stjórnun notandareikninga, endurræstu tölvuna og skráðu þig inn með eigin reikningi í stað innbyggða Administrator-reikningsins.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Aðeins í vali</value>
+  </data>
 </root>

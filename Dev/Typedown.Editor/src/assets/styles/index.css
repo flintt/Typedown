@@ -312,6 +312,21 @@ body.read-only.td-table-widths #ag-editor-id th::after {
   border-radius: 1px;
 }
 
+/* The find bar's "In selection only": the range searched in, a faint background under the text (source mode: a mark;
+   the visual editor: a highlight over the page's ranges, services/pageHighlights). */
+.tl-find-scope {
+  background: color-mix(in srgb, var(--selectionColor) 35%, transparent);
+}
+
+::highlight(tl-find-scope) {
+  background-color: color-mix(in srgb, var(--selectionColor) 35%, transparent);
+}
+
+/* Ctrl+D in the visual editor: the other places selected with the one the caret is in (components/Muya/multiSelect). */
+::highlight(tl-multi-select) {
+  background-color: var(--selectionColor);
+}
+
 .ag-hide::selection {
   background: none;
   color: transparent;

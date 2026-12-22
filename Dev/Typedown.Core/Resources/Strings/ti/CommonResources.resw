@@ -1700,4 +1700,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>ኣብዚ Windows ነፍሲ ወከፍ ፕሮግራም ከም ኣመሓዳሪ የካይድ፦ ቁጽጽር ሕሳብ ተጠቃሚ ኣብርህ፡ ኮምፒተር ዳግማይ ጀምር፡ ኣብ ክንዲ እቲ ዝተሃንጸ Administrator ብናትካ ሕሳብ እቶ።</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>ኣብቲ ምርጫ ጥራይ</value>
+  </data>
 </root>

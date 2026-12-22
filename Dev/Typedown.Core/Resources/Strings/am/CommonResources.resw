@@ -1700,4 +1700,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>እዚህ Windows እያንዳንዱን ፕሮግራም እንደ አስተዳዳሪ ያሂዳል፦ የተጠቃሚ መለያ ቁጥጥርን ያብሩ፣ ፒሲውን ዳግም ያስጀምሩ፣ እና ከተሠራው Administrator ይልቅ በራስዎ መለያ ይግቡ።</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>በምርጫው ውስጥ ብቻ</value>
+  </data>
 </root>

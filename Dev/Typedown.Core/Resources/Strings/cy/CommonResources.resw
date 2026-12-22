@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Mae Windows yn rhedeg pob rhaglen fel gweinyddwr yma: trowch Reoli Cyfrif Defnyddiwr ymlaen, ailgychwynnwch y PC a mewngofnodwch gyda'ch cyfrif eich hun yn lle'r Administrator adeiledig.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Yn y dewis yn unig</value>
+  </data>
 </root>

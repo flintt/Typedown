@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>இங்கே Windows ஒவ்வொரு நிரலையும் நிர்வாகியாக இயக்குகிறது: பயனர் கணக்குக் கட்டுப்பாட்டை இயக்கி, PC-ஐ மீண்டும் தொடங்கி, உள்ளமைந்த Administrator-க்குப் பதிலாக உங்கள் சொந்தக் கணக்கில் உள்நுழையுங்கள்.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>தேர்வில் மட்டும்</value>
+  </data>
 </root>

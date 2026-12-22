@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>اینجا Windows همهٔ برنامه‌ها را با دسترسی سرپرست اجرا می‌کند: کنترل حساب کاربری را روشن کنید، رایانه را دوباره راه‌اندازی کنید و به‌جای Administrator داخلی با حساب خودتان وارد شوید.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>فقط در انتخاب</value>
+  </data>
 </root>

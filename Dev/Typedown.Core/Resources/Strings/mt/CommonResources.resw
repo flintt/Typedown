@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Hawn Windows iħaddem kull programm bħala amministratur: ixgħel il-Kontroll tal-Kont tal-Utent, erġa' ibda l-PC u idħol bil-kont tiegħek minflok l-Administrator integrat.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Fl-għażla biss</value>
+  </data>
 </root>

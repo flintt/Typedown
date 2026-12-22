@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Тут Windows запускає всі програми від імені адміністратора: увімкніть службу захисту облікових записів, перезавантажте ПК і ввійдіть під власним обліковим записом, а не вбудованим Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Лише у виділеному</value>
+  </data>
 </root>

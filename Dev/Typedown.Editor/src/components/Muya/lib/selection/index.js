@@ -428,76 +428,82 @@ class Selection {
     return startNode
   }
 
-  setCursorRange (cursorRange) {
-    const { anchor, focus } = cursorRange
-    const anchorParagraph = document.querySelector(`#${anchor.key}`)
-    const focusParagraph = document.querySelector(`#${focus.key}`)
-    const getNodeAndOffset = (node, offset) => {
-      if (node.nodeType === 3) {
-        return {
-          node,
-          offset
-        }
+  /**
+   * A place in a block's text (its offset as the model counts it) as a node and an offset on the page: where the caret
+   * goes, and where the find bar's range and Ctrl+D's places are drawn from (services/pageHighlights).
+   */
+  nodeAndOffset (node, offset) {
+    if (node.nodeType === 3) {
+      return {
+        node,
+        offset
+      }
+    }
+
+    const childNodes = node.childNodes
+    const len = childNodes.length
+    let i
+    let count = 0
+    for (i = 0; i < len; i++) {
+      const child = childNodes[i]
+      const textContent = getTextContent(child, [CLASS_OR_ID.AG_MATH_RENDER, CLASS_OR_ID.AG_RUBY_RENDER])
+      const textLength = textContent.length
+      if (child.classList && child.classList.contains(CLASS_OR_ID.AG_FRONT_ICON)) {
+        continue
       }
 
-      const childNodes = node.childNodes
-      const len = childNodes.length
-      let i
-      let count = 0
-      for (i = 0; i < len; i++) {
-        const child = childNodes[i]
-        const textContent = getTextContent(child, [CLASS_OR_ID.AG_MATH_RENDER, CLASS_OR_ID.AG_RUBY_RENDER])
-        const textLength = textContent.length
-        if (child.classList && child.classList.contains(CLASS_OR_ID.AG_FRONT_ICON)) {
-          continue
-        }
+      // Fix #1460 - put the cursor at the next text node or element if it can be put at the last of /^\n$/ or the next text node/element.
+      if (/^\n$/.test(textContent) && i !== len - 1 ? count + textLength > offset : count + textLength >= offset) {
+        if (
+          child.classList && child.classList.contains('ag-inline-image')
+        ) {
+          const imageContainer = child.querySelector('.ag-image-container')
+          const hasImg = imageContainer.querySelector('img')
 
-        // Fix #1460 - put the cursor at the next text node or element if it can be put at the last of /^\n$/ or the next text node/element.
-        if (/^\n$/.test(textContent) && i !== len - 1 ? count + textLength > offset : count + textLength >= offset) {
-          if (
-            child.classList && child.classList.contains('ag-inline-image')
-          ) {
-            const imageContainer = child.querySelector('.ag-image-container')
-            const hasImg = imageContainer.querySelector('img')
-
-            if (!hasImg) {
-              return {
-                node: child,
-                offset: 0
-              }
+          if (!hasImg) {
+            return {
+              node: child,
+              offset: 0
             }
-            if (count + textLength === offset) {
-              if (child.nextElementSibling) {
-                return {
-                  node: child.nextElementSibling,
-                  offset: 0
-                }
-              } else {
-                return {
-                  node: imageContainer,
-                  offset: 1
-                }
-              }
-            } else if (count === offset && count === 0) {
+          }
+          if (count + textLength === offset) {
+            if (child.nextElementSibling) {
               return {
-                node: imageContainer,
+                node: child.nextElementSibling,
                 offset: 0
               }
             } else {
               return {
-                node: child,
-                offset: 0
+                node: imageContainer,
+                offset: 1
               }
             }
+          } else if (count === offset && count === 0) {
+            return {
+              node: imageContainer,
+              offset: 0
+            }
           } else {
-            return getNodeAndOffset(child, offset - count)
+            return {
+              node: child,
+              offset: 0
+            }
           }
         } else {
-          count += textLength
+          return this.nodeAndOffset(child, offset - count)
         }
+      } else {
+        count += textLength
       }
-      return { node, offset }
     }
+    return { node, offset }
+  }
+
+  setCursorRange (cursorRange) {
+    const { anchor, focus } = cursorRange
+    const anchorParagraph = document.querySelector(`#${anchor.key}`)
+    const focusParagraph = document.querySelector(`#${focus.key}`)
+    const getNodeAndOffset = (node, offset) => this.nodeAndOffset(node, offset)
 
     let { node: anchorNode, offset: anchorOffset } = getNodeAndOffset(anchorParagraph, anchor.offset)
     let { node: focusNode, offset: focusOffset } = getNodeAndOffset(focusParagraph, focus.offset)

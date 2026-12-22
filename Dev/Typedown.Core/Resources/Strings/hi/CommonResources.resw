@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>यहाँ Windows हर प्रोग्राम को व्यवस्थापक के रूप में चलाता है: उपयोगकर्ता खाता नियंत्रण चालू करें, PC को पुनः प्रारंभ करें, और अंतर्निहित Administrator के बजाय अपने खाते से साइन इन करें।</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>केवल चयन में</value>
+  </data>
 </root>

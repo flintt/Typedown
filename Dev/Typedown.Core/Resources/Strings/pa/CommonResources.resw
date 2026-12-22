@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>ਇੱਥੇ Windows ਹਰ ਪ੍ਰੋਗਰਾਮ ਨੂੰ ਪ੍ਰਬੰਧਕ ਵਜੋਂ ਚਲਾਉਂਦਾ ਹੈ: ਉਪਭੋਗਤਾ ਖਾਤਾ ਨਿਯੰਤਰਣ ਚਾਲੂ ਕਰੋ, PC ਮੁੜ-ਚਾਲੂ ਕਰੋ, ਅਤੇ ਬਿਲਟ-ਇਨ Administrator ਦੀ ਥਾਂ ਆਪਣੇ ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਚੋਣ ਵਿੱਚ</value>
+  </data>
 </root>

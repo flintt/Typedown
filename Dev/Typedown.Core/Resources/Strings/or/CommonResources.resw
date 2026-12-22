@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>ଏଠାରେ Windows ପ୍ରତ୍ୟେକ ପ୍ରୋଗ୍ରାମକୁ ପ୍ରଶାସକ ଭାବରେ ଚଲାଏ: ଉପଯୋଗକର୍ତ୍ତା ଆକାଉଣ୍ଟ ନିୟନ୍ତ୍ରଣ ଚାଲୁ କରନ୍ତୁ, PC ପୁନଃଆରମ୍ଭ କରନ୍ତୁ, ଏବଂ ବିଲ୍ଟ-ଇନ Administrator ବଦଳରେ ନିଜ ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରନ୍ତୁ।</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>କେବଳ ଚୟନ ମଧ୍ୟରେ</value>
+  </data>
 </root>

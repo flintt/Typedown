@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Itt a Windows minden programot rendszergazdaként futtat: kapcsolja be a Felhasználói fiókok felügyeletét, indítsa újra a számítógépet, és a beépített Administrator helyett a saját fiókjával jelentkezzen be.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Csak a kijelölésben</value>
+  </data>
 </root>

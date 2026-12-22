@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows тука ги извршува сите програми како администратор: вклучете ја Контролата на кориснички сметки, рестартирајте го компјутерот и најавете се со своја сметка наместо со вградениот Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Само во изборот</value>
+  </data>
 </root>

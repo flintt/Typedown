@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows tu spúšťa všetky programy ako správca: zapnite Kontrolu používateľských kont, reštartujte počítač a prihláste sa vlastným kontom namiesto vstavaného konta Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Iba vo výbere</value>
+  </data>
 </root>

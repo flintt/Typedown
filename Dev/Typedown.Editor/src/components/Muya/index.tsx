@@ -93,6 +93,7 @@ import { leadLength, lineOf, lineOffset, registerMarksView, removeMarkAt } from 
 import { marksLayer } from 'services/marksLayer'
 import { wordingOf } from 'services/review'
 import { trySearch } from 'services/common'
+import { setHighlight, Span } from 'services/pageHighlights'
 
 interface IMuyaEditor {
     markdown: string
@@ -1478,10 +1479,61 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         })
     }, [props.searchOpen, relativeScroll])
 
+    // The find bar's "In selection only" (FloatViewModel.SearchInSelection; ContentState.setFindScope). `fresh`: the bar was
+    // just opened - the selection now is the reader's (the range taken if on, kept for the toggle otherwise). On: the
+    // selection, unless it is only the match the bar selected, else the one the bar was opened on; none: the bar is told it
+    // is off. The range drawn with a faint background (services/pageHighlights); the host searches again.
+    const openedOnRef = useRef<Span | null>(null)
+    const drawScope = useCallback(() => {
+        const contentState = (editor as any)?.contentState
+        setHighlight('tl-find-scope', contentState?.findScope ? () => {
+            // Its ends moved with any edit since (the reader typing, a replace).
+            const scope = contentState.adjustFindScope()
+            return scope ? [{ start: scope.start, end: scope.end }] : null
+        } : null)
+    }, [editor])
+    useEffect(() => transport.addListener<{ on: boolean, fresh?: boolean }>('SearchScope', ({ on, fresh }) => {
+        if (!editor) return
+        const contentState = (editor as any).contentState
+        const { start, end } = contentState.cursor || {}
+        const selected: Span | null = start && end && !(start.key === end.key && start.offset === end.offset)
+            ? { start: { key: start.key, offset: start.offset }, end: { key: end.key, offset: end.offset } } : null
+        if (fresh) openedOnRef.current = selected
+        let range: Span | null = null
+        if (on) {
+            const { matches, index } = contentState.searchMatches
+            const chosen = matches[index]
+            const isMatch = !!selected && !!chosen && selected.start.key === chosen.key && selected.end.key === chosen.key
+                && selected.start.offset === chosen.start && selected.end.offset === chosen.end
+            range = selected && !isMatch ? selected : openedOnRef.current
+        }
+        const held = contentState.setFindScope(range)
+        drawScope()
+        transport.postMessage('SearchScopeState', { on: held })
+    }), [editor, drawScope]);
+    // The range gone with the text it was in (ContentState.adjustFindScope), or with this editor: the bar is told.
+    useEffect(() => {
+        if (!editor) return
+        const lost = () => { drawScope(); transport.postMessage('SearchScopeState', { on: false }) }
+        editor.on('find-scope-lost', lost)
+        return () => {
+            editor.off('find-scope-lost', lost)
+            const contentState = (editor as any).contentState
+            if (contentState?.findScope) {
+                contentState.setFindScope(null)
+                setHighlight('tl-find-scope', null)
+                transport.postMessage('SearchScopeState', { on: false })
+            }
+        }
+    }, [editor, drawScope]);
+
     useEffect(() => transport.addListener<{ open: number }>('SearchOpenChange', ({ open }) => {
         runPendingSearch()
         if (open == 0 && editor) {
             const { contentState } = editor as any;
+            contentState.setFindScope(null)
+            openedOnRef.current = null
+            drawScope()
             const before = contentState.searchKeys();
             contentState.setCursorToHighlight();
             contentState.searchMatches.matches = [];
@@ -1494,7 +1546,7 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             // Back from the search with the keyboard in the page: the editor has it, not the body.
             if (document.hasFocus()) restoreEditorFocus(editor, loadHoldingRef.current)
         }
-    }), [editor, props, relativeScroll, runPendingSearch]);
+    }), [editor, props, relativeScroll, runPendingSearch, drawScope]);
 
     useEffect(() => transport.addListener<Record<string, unknown>>('SettingsChanged', (newOptions) => {
         for (const name in newOptions) {

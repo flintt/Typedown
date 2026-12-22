@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>ที่นี่ Windows เรียกใช้ทุกโปรแกรมในฐานะผู้ดูแลระบบ: เปิดการควบคุมบัญชีผู้ใช้ รีสตาร์ทพีซี และลงชื่อเข้าใช้ด้วยบัญชีของคุณเองแทน Administrator ที่มีอยู่ภายใน</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>เฉพาะในส่วนที่เลือก</value>
+  </data>
 </root>

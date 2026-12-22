@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows zde spouští všechny programy jako správce: zapněte Řízení uživatelských účtů, restartujte počítač a přihlaste se vlastním účtem místo vestavěného účtu Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Pouze ve výběru</value>
+  </data>
 </root>

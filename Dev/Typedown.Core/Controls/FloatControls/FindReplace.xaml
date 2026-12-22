@@ -89,6 +89,7 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <TextBox PlaceholderText="{u:LocaleString Key=Find}" x:Name="TextBoxSearch" KeyDown="OnTextBoxSearchKeyDown" Text="{x:Bind ViewModel.EditorViewModel.SearchValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                     <!-- Where the bar is among the matches ("3 of 85"), as the page reports it (FindState). -->
@@ -100,13 +101,19 @@
                     <Button Grid.Column="3" Width="32" Height="32" Style="{ThemeResource EllipsisIconButtonStyle}" Command="{x:Bind ViewModel.EditorViewModel.FindCommand}" CommandParameter="prev" controls:ToolTip.TextResource="FindPrevious">
                         <FontIcon FontSize="14" Glyph="&#xE74A;"/>
                     </Button>
+                    <!-- In selection only: the matches inside the range taken when it came on (FloatViewModel.SearchInSelection). -->
+                    <ToggleButton Grid.Column="4" Width="32" Height="32" Padding="0" x:Name="InSelectionButton" AutomationProperties.AutomationId="FindInSelection"
+                                  AutomationProperties.Name="{u:LocaleString Key=FindInSelection}" controls:ToolTip.TextResource="FindInSelection"
+                                  IsChecked="{x:Bind Float.SearchInSelection, Mode=TwoWay}">
+                        <FontIcon FontSize="14" Glyph="&#xE8B3;"/>
+                    </ToggleButton>
                     <!-- Every match in a list in the side pane ("Search in document"). -->
-                    <Button Grid.Column="4" Width="32" Height="32" x:Name="ShowAllResultsButton" AutomationProperties.AutomationId="FindShowAllResults"
+                    <Button Grid.Column="5" Width="32" Height="32" x:Name="ShowAllResultsButton" AutomationProperties.AutomationId="FindShowAllResults"
                             AutomationProperties.Name="{u:LocaleString Key=FindResults.ShowAll}"
                             Style="{ThemeResource EllipsisIconButtonStyle}" Click="OnShowAllResultsClick" controls:ToolTip.TextResource="FindResults.ShowAll">
                         <FontIcon FontSize="14" Glyph="&#xE8FD;"/>
                     </Button>
-                    <Button Grid.Column="5" Width="32" Height="32" Style="{ThemeResource EllipsisIconButtonStyle}" controls:ToolTip.TextResource="MoreOptions">
+                    <Button Grid.Column="6" Width="32" Height="32" Style="{ThemeResource EllipsisIconButtonStyle}" controls:ToolTip.TextResource="MoreOptions">
                         <FontIcon FontSize="14" Glyph="&#xE9E9;"/>
                         <Button.Flyout>
                             <MenuFlyout Placement="Top">
@@ -116,7 +123,7 @@
                             </MenuFlyout>
                         </Button.Flyout>
                     </Button>
-                    <Button Grid.Column="6" Width="32" Height="32" Style="{ThemeResource EllipsisIconButtonStyle}" Click="OnCloseButtonClick" controls:ToolTip.TextResource="Close">
+                    <Button Grid.Column="7" Width="32" Height="32" Style="{ThemeResource EllipsisIconButtonStyle}" Click="OnCloseButtonClick" controls:ToolTip.TextResource="Close">
                         <FontIcon FontSize="14" Glyph="&#xf78a;"/>
                     </Button>
                 </Grid>

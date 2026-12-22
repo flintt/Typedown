@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Čia Windows visas programas vykdo administratoriaus teisėmis: įjunkite vartotojo abonemento valdymą, paleiskite kompiuterį iš naujo ir prisijunkite savo paskyra, o ne integruota Administrator paskyra.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Tik pažymėtoje srityje</value>
+  </data>
 </root>

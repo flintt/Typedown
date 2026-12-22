@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Тук Windows изпълнява всяка програма като администратор: включете Управлението на потребителските акаунти, рестартирайте компютъра и влезте със своя акаунт вместо с вградения Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Само в селекцията</value>
+  </data>
 </root>

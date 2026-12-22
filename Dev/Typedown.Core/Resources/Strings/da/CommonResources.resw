@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows kører her alle programmer som administrator: Slå Brugerkontokontrol til, genstart pc'en, og log på med din egen konto i stedet for den indbyggede Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Kun i markeringen</value>
+  </data>
 </root>

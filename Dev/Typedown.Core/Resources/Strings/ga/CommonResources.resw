@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Ritheann Windows gach ríomhchlár mar riarthóir anseo: cas air Rialú Cuntais Úsáideora, atosaigh an ríomhaire agus sínigh isteach le do chuntas féin seachas an Administrator ionsuite.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Sa roghnú amháin</value>
+  </data>
 </root>

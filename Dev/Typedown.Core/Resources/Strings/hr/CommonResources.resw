@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows ovdje pokreće sve programe kao administrator: uključite Kontrolu korisničkog računa, ponovno pokrenite računalo i prijavite se vlastitim računom umjesto ugrađenog računa Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Samo u odabiru</value>
+  </data>
 </root>

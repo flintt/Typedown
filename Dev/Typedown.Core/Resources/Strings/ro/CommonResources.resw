@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Aici Windows rulează orice program ca administrator: activați Controlul contului de utilizator, reporniți PC-ul și conectați-vă cu propriul cont în locul contului Administrator încorporat.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Doar în selecție</value>
+  </data>
 </root>

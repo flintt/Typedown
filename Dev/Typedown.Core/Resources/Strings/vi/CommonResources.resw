@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Ở đây Windows chạy mọi chương trình với quyền quản trị viên: hãy bật Kiểm soát Tài khoản Người dùng, khởi động lại máy tính và đăng nhập bằng tài khoản của bạn thay vì tài khoản Administrator tích hợp sẵn.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Chỉ trong vùng chọn</value>
+  </data>
 </root>

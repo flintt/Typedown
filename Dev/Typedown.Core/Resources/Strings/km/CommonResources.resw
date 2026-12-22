@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>នៅទីនេះ Windows ដំណើរការគ្រប់កម្មវិធីជាអ្នកគ្រប់គ្រង៖ បើកការត្រួតពិនិត្យគណនីអ្នកប្រើ ចាប់ផ្ដើមកុំព្យូទ័រឡើងវិញ ហើយចូលដោយប្រើគណនីផ្ទាល់ខ្លួនរបស់អ្នក ជំនួសឱ្យ Administrator ដែលមានស្រាប់។</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>តែក្នុងជម្រើសប៉ុណ្ណោះ</value>
+  </data>
 </root>

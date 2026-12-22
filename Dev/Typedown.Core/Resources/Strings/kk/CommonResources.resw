@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Мұнда Windows барлық бағдарламаны әкімші ретінде іске қосады: Пайдаланушы тіркелгісін басқаруды қосып, компьютерді қайта іске қосыңыз және кірістірілген Administrator орнына өз тіркелгіңізбен кіріңіз.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Тек таңдалғанда</value>
+  </data>
 </root>

@@ -21,6 +21,25 @@ namespace Typedown.Core.ViewModels
 
         public FindReplaceDialogState FindReplaceDialogOpen { get; set; }
 
+        /// <summary>
+        /// The find bar's "In selection only" (the user, 2026-12-22: edit several places, the range kept in hand): the
+        /// matches counted, stepped through and replaced are those inside the range the page took when it came on - the
+        /// selection then, drawn with a faint background. On by itself when the bar opens on a selection of more than
+        /// one line or of <see cref="LongSelection"/> characters or more (as VS Code's), off when the bar closes. The page
+        /// says whether it holds a range (SearchScopeState): with nothing selected it does not come on.
+        /// </summary>
+        public bool SearchInSelection { get; set; }
+
+        /// <summary>A selection at least this long opens the find bar with "In selection only" on.</summary>
+        public const int LongSelection = 80;
+
+        /// <summary>Whether a selection of this text opens the find bar with "In selection only" on.</summary>
+        public static bool OpensInSelection(string text) =>
+            !string.IsNullOrEmpty(text) && (text.TrimEnd('\n', '\r').Contains('\n') || text.Length >= LongSelection);
+
+        // Set while the host itself changes SearchInSelection (the bar opened or closed, the page's word): no message for it.
+        private bool scopeFromHost;
+
         public Command<FindReplaceDialogState> SearchCommand { get; } = new();
 
         /// <summary>
@@ -54,6 +73,8 @@ namespace Typedown.Core.ViewModels
             Subscribe("OpenImageToolbar", OnOpenImageToolbar);
             Subscribe("OpenToolTip", OnOpenToolTip);
             this.WhenPropertyChanged(nameof(FindReplaceDialogOpen)).Subscribe(_ => OnFindReplaceDialogOpenChange(FindReplaceDialogOpen));
+            this.WhenPropertyChanged(nameof(SearchInSelection)).Subscribe(_ => OnSearchInSelectionChange());
+            Subscribe("SearchScopeState", OnSearchScopeState);
             SearchCommand.OnExecute.Subscribe(Search);
             ReplaceOneCommand.OnExecute.Subscribe(_ => Replace(true));
             ReplaceAllCommand.OnExecute.Subscribe(_ => Replace(false));
@@ -81,11 +102,54 @@ namespace Typedown.Core.ViewModels
         public void Search(FindReplaceDialogState open)
         {
             FindReplaceDialogOpen = open;
-            var text = ViewModel.EditorViewModel.SelectionText;
-            ViewModel.EditorViewModel.SearchValue = text;
-            if (!string.IsNullOrEmpty(text))
-                ViewModel.EditorViewModel.OnSearch();
+            var editor = ViewModel.EditorViewModel;
+            var text = editor.SelectionText;
+            // A selection of several lines, or a long one, is the range to search in, not the words to search for: the
+            // bar keeps the words it had. The page takes the selection as the range before the search moves it (fresh:
+            // the selection now is the reader's, whatever the bar later selects).
+            var scope = OpensInSelection(text);
+            SetSearchInSelection(scope);
+            MarkdownEditor?.PostMessage("SearchScope", new { on = scope, fresh = true });
+            if (!scope)
+            {
+                editor.SearchValue = text;
+                if (!string.IsNullOrEmpty(text))
+                    editor.OnSearch();
+            }
+            else if (!string.IsNullOrEmpty(editor.SearchValue))
+                editor.OnSearch();
             FocusSearchRequested?.Invoke();
+        }
+
+        private void SetSearchInSelection(bool on)
+        {
+            scopeFromHost = true;
+            try
+            {
+                SearchInSelection = on;
+            }
+            finally
+            {
+                scopeFromHost = false;
+            }
+        }
+
+        // The reader turned it on or off in the bar: the page takes the range (the selection, else the one the bar was
+        // opened on) or lets it go, and searches again.
+        private void OnSearchInSelectionChange()
+        {
+            if (scopeFromHost) return;
+            MarkdownEditor?.PostMessage("SearchScope", new { on = SearchInSelection, fresh = false });
+            if (!string.IsNullOrEmpty(ViewModel.EditorViewModel.SearchValue))
+                ViewModel.EditorViewModel.OnSearch();
+        }
+
+        // The page's word: whether it holds a range (none to take, or the range gone with the text it was in).
+        private void OnSearchScopeState(JToken args)
+        {
+            var on = args?["on"]?.Value<bool>() == true;
+            if (on != SearchInSelection) Log.Debug($"find: in selection {(on ? "on" : "off")} (the page)");
+            SetSearchInSelection(on);
         }
 
         private void Replace(bool single)
@@ -101,6 +165,9 @@ namespace Typedown.Core.ViewModels
         public void OnFindReplaceDialogOpenChange(FindReplaceDialogState open)
         {
             MarkdownEditor?.PostMessage("SearchOpenChange", new { open = (int)open });
+            // The range goes with the bar (the page lets it go as the bar closes).
+            if (open == FindReplaceDialogState.None)
+                SetSearchInSelection(false);
             // The results list is the bar's search: it closes with the bar, the side pane back as it was.
             if (open == FindReplaceDialogState.None)
                 ServiceProvider.GetService<UIViewModel>()?.CloseFindResults();

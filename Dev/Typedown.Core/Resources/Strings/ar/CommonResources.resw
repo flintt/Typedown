@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>يشغّل Windows هنا كل البرامج كمسؤول: شغّل التحكم في حساب المستخدم، وأعد تشغيل الكمبيوتر، وسجّل الدخول بحسابك الخاص بدلاً من حساب Administrator المضمّن.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>في التحديد فقط</value>
+  </data>
 </root>

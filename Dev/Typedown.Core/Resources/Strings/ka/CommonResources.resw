@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>აქ Windows ყველა პროგრამას ადმინისტრატორის სახით უშვებს: ჩართეთ მომხმარებლის ანგარიშის კონტროლი, გადატვირთეთ კომპიუტერი და შედით საკუთარი ანგარიშით ჩაშენებული Administrator-ის ნაცვლად.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>მხოლოდ მონიშნულში</value>
+  </data>
 </root>

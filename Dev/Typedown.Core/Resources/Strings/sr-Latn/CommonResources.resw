@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows ovde pokreće sve programe kao administrator: uključite Kontrolu korisničkog naloga, ponovo pokrenite računar i prijavite se svojim nalogom umesto ugrađenog naloga Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Samo u izboru</value>
+  </data>
 </root>

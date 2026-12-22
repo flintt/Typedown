@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Di sini Windows menjalankan setiap program sebagai administrator: aktifkan Kontrol Akun Pengguna, mulai ulang PC, dan masuk dengan akun Anda sendiri, bukan Administrator bawaan.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Hanya dalam pilihan</value>
+  </data>
 </root>

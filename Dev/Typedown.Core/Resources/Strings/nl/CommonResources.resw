@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows voert hier elk programma uit als administrator: zet Gebruikersaccountbeheer aan, start de pc opnieuw op en meld je aan met je eigen account in plaats van de ingebouwde Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Alleen in selectie</value>
+  </data>
 </root>

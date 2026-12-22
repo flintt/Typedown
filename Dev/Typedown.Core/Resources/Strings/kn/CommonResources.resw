@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>ಇಲ್ಲಿ Windows ಪ್ರತಿಯೊಂದು ಪ್ರೋಗ್ರಾಂ ಅನ್ನು ನಿರ್ವಾಹಕರಾಗಿ ಚಲಾಯಿಸುತ್ತದೆ: ಬಳಕೆದಾರ ಖಾತೆ ನಿಯಂತ್ರಣವನ್ನು ಆನ್ ಮಾಡಿ, PC ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಅಂತರ್ನಿರ್ಮಿತ Administrator ಬದಲು ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>ಆಯ್ಕೆಯಲ್ಲಿ ಮಾತ್ರ</value>
+  </data>
 </root>

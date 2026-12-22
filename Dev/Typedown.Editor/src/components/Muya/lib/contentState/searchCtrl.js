@@ -60,6 +60,70 @@ const searchCtrl = ContentState => {
     }
   }
 
+  /**
+   * The find bar's "In selection only" (FloatViewModel.SearchInSelection): the range searched in, from a place in one
+   * leaf block's text to a place in another's (`{ start: { key, offset }, end: { key, offset } }`, in document order), or
+   * null. Block keys and offsets, as the matches and the caret are: the range may run over several blocks (paragraphs,
+   * list items, table cells), and each match is found in one block's text. Each end keeps its block's text as it was, so
+   * that an edit there since (a replace, the reader typing) moves the end with the text (adjustFindScope).
+   */
+  ContentState.prototype.setFindScope = function (range) {
+    if (!range || !this.getBlock(range.start.key) || !this.getBlock(range.end.key)) {
+      this.findScope = null
+      return false
+    }
+    const textOf = key => {
+      const block = this.getBlock(key)
+      return typeof block.text === 'string' ? block.text : ''
+    }
+    this.findScope = {
+      start: { key: range.start.key, offset: range.start.offset },
+      end: { key: range.end.key, offset: range.end.offset },
+      startText: textOf(range.start.key),
+      endText: textOf(range.end.key)
+    }
+    return true
+  }
+
+  /**
+   * The range's ends moved with the edits made in their blocks since (the text before the edit and after compared: an end
+   * before what changed stays, one after it moves by as much as the text grew or shrank, one inside it goes to the end of
+   * what came in). A block of an end gone (joined with another, the document replaced): the range is let go, and
+   * 'find-scope-lost' told. Returns the range, or null.
+   */
+  ContentState.prototype.adjustFindScope = function () {
+    const scope = this.findScope
+    if (!scope) return null
+    const startBlock = this.getBlock(scope.start.key)
+    const endBlock = this.getBlock(scope.end.key)
+    if (!startBlock || !endBlock || typeof startBlock.text !== 'string' || typeof endBlock.text !== 'string') {
+      this.findScope = null
+      this.muya.eventCenter.dispatch('find-scope-lost')
+      return null
+    }
+    const move = (offset, before, after) => {
+      if (before === after) return offset
+      let p = 0
+      const most = Math.min(before.length, after.length)
+      while (p < most && before.charCodeAt(p) === after.charCodeAt(p)) p++
+      let q = 0
+      while (q < most - p && before.charCodeAt(before.length - 1 - q) === after.charCodeAt(after.length - 1 - q)) q++
+      if (offset <= p) return offset
+      if (offset >= before.length - q) return offset + after.length - before.length
+      return after.length - q
+    }
+    scope.start.offset = move(scope.start.offset, scope.startText, startBlock.text)
+    scope.end.offset = move(scope.end.offset, scope.endText, endBlock.text)
+    scope.startText = startBlock.text
+    scope.endText = endBlock.text
+    if (scope.start.key === scope.end.key && scope.end.offset <= scope.start.offset) {
+      this.findScope = null
+      this.muya.eventCenter.dispatch('find-scope-lost')
+      return null
+    }
+    return scope
+  }
+
   ContentState.prototype.setCursorToHighlight = function () {
     const { matches, index } = this.searchMatches
     const match = matches[index]
@@ -98,6 +162,10 @@ const searchCtrl = ContentState => {
   ContentState.prototype.collectMatches = function (value, options) {
     const matches = []
     const { selection } = options
+    // In selection only: the blocks before the range's first and after its last are passed over, and in those two only
+    // the matches inside it are taken.
+    const scope = this.adjustFindScope()
+    let phase = scope ? 0 : 1
     let overCursor = false
     let firstMatchAfterCursor = null
     // A regular expression on texts not tried yet (edited since the search: a replace, the results list found again)
@@ -117,8 +185,13 @@ const searchCtrl = ContentState => {
         // reading through it must not throw, or the whole search — and a replace that ends with one — is lost.
         if (selection?.start?.key == key)
           overCursor = true
-        if (text && typeof text === 'string') {
-          const strMatches = matchString(text, value, options)
+        const first = scope && key === scope.start.key
+        const last = scope && key === scope.end.key
+        if (first) phase = 1
+        if (text && typeof text === 'string' && phase === 1) {
+          let strMatches = matchString(text, value, options)
+          if (first) strMatches = strMatches.filter(({ index }) => index >= scope.start.offset)
+          if (last) strMatches = strMatches.filter(({ index, match }) => index + match.length <= scope.end.offset)
           if (overCursor == true && !firstMatchAfterCursor) {
             firstMatchAfterCursor = strMatches
               .filter(({ index }) => index >= (selection?.start?.offset ?? 0) || key != selection?.start?.key)
@@ -134,6 +207,7 @@ const searchCtrl = ContentState => {
             }
           }))
         }
+        if (last) phase = 2
         if (block.children.length) {
           travel(block.children)
         }

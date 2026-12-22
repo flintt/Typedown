@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Windows burada her programı yönetici olarak çalıştırıyor: Kullanıcı Hesabı Denetimi'ni açın, bilgisayarı yeniden başlatın ve yerleşik Administrator yerine kendi hesabınızla oturum açın.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Yalnızca seçimde</value>
+  </data>
 </root>

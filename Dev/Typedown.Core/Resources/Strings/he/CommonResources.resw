@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>כאן Windows מפעיל כל תוכנית כמנהל מערכת: הפעל את בקרת חשבון משתמש, הפעל מחדש את המחשב והיכנס עם החשבון שלך במקום חשבון Administrator המובנה.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>בבחירה בלבד</value>
+  </data>
 </root>

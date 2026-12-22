@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>یہاں Windows ہر پروگرام کو ایڈمنسٹریٹر کے طور پر چلاتا ہے: صارف اکاؤنٹ کنٹرول آن کریں، PC دوبارہ شروع کریں، اور بلٹ اِن Administrator کے بجائے اپنے اکاؤنٹ سے سائن اِن کریں۔</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>صرف انتخاب میں</value>
+  </data>
 </root>

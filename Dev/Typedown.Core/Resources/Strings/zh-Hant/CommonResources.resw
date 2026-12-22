@@ -1715,4 +1715,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>這台電腦上 Windows 讓所有程式都以系統管理員身分執行：請開啟「使用者帳戶控制」並重新啟動電腦，並以你自己的帳戶登入，而不是內建的 Administrator。</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>僅在選取範圍內</value>
+  </data>
 </root>

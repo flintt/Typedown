@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Dito, pinapatakbo ng Windows ang bawat program bilang administrator: i-on ang User Account Control, i-restart ang PC, at mag-sign in gamit ang sarili mong account sa halip na ang built-in na Administrator.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Sa napili lamang</value>
+  </data>
 </root>

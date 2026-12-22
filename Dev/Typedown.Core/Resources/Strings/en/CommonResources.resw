@@ -921,6 +921,10 @@
     <value>Website</value>
     <comment>网站</comment>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>In selection only</value>
+    <comment>编辑/查找和替换/仅在选区内：只在打开时选中的范围里查找和替换</comment>
+  </data>
   <data name="WholeWord" xml:space="preserve">
     <value>Whole Word</value>
     <comment>编辑/查找和替换/选项/全字匹配</comment>

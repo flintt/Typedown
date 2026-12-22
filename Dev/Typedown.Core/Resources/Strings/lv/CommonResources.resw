@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>Šeit Windows visas programmas palaiž kā administrators: ieslēdziet lietotāja konta kontroli, restartējiet datoru un pierakstieties ar savu kontu, nevis iebūvēto Administrator kontu.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>Tikai atlasē</value>
+  </data>
 </root>

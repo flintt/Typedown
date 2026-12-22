@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>이 PC에서는 Windows가 모든 프로그램을 관리자 권한으로 실행합니다: 사용자 계정 컨트롤을 켜고 PC를 다시 시작한 다음, 기본 제공 Administrator가 아닌 본인 계정으로 로그인하세요.</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>선택 영역에서만</value>
+  </data>
 </root>

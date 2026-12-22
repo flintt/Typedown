@@ -1701,4 +1701,7 @@
   <data name="ElevatedNotice.System" xml:space="preserve">
     <value>এখানে Windows প্রতিটি প্রোগ্রাম প্রশাসক হিসেবে চালায়: ব্যবহারকারী অ্যাকাউন্ট নিয়ন্ত্রণ চালু করুন, PC পুনরায় চালু করুন এবং অন্তর্নির্মিত Administrator-এর বদলে নিজের অ্যাকাউন্টে সাইন ইন করুন।</value>
   </data>
+  <data name="FindInSelection" xml:space="preserve">
+    <value>শুধু নির্বাচনের মধ্যে</value>
+  </data>
 </root>
