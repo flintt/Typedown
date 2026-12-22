@@ -89,9 +89,11 @@ internal static partial class Program
     private const string Mv02Start = @"(() => {
         const item = () => { const n = getSelection().anchorNode; const e = n && (n.nodeType === 1 ? n : n.parentElement); return e && e.closest('li') };
         const li = item();
-        if (!li) return JSON.stringify({ none: true });
+        if (!li || !li.id) return JSON.stringify({ none: true });
+        // By its id: the list is drawn anew by the move, the item a new element with the same id.
+        const id = li.id;
         window.__mv02 = { frames: [], on: true };
-        const tick = () => { const s = window.__mv02; if (!s.on) return; s.frames.push(li && li.isConnected ? Math.round(li.getBoundingClientRect().top) : null); requestAnimationFrame(tick); };
+        const tick = () => { const s = window.__mv02; if (!s.on) return; const e = document.getElementById(id); s.frames.push(e ? Math.round(e.getBoundingClientRect().top) : null); requestAnimationFrame(tick); };
         requestAnimationFrame(tick);
         // Where it goes: the next item shown (not folded) up or down, the distance to it as drawn now.
         const reach = down => { const sibs = [...li.parentElement.children]; let j = sibs.indexOf(li); for (j += down ? 1 : -1; j >= 0 && j < sibs.length; j += down ? 1 : -1) { if (!sibs[j].closest('.td-done')) { const a = li.getBoundingClientRect(), b = sibs[j].getBoundingClientRect(); return Math.round(Math.max(Math.abs(a.top - b.top), Math.abs(a.bottom - b.bottom))) } } return 0 };
