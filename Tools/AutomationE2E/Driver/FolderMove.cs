@@ -165,6 +165,12 @@ internal static partial class Program
             await OpenFolder("iperf");
             await TreeWhen(c, windowId, t => ((JArray)t["rows"]!).Any(r => Under(r, $"iperf/{moving}/")), "New Folder shown in iperf");
 
+            {
+                var tree = FindIn(window, "TreeView");
+                var found = TreeRow(window, moving);
+                var b = found?.Current.BoundingRectangle;
+                notes.Add($"the row of {moving}: tree by id {(tree != null ? "found" : "NOT found")}; found {found?.Current.ControlType.ProgrammaticName} id '{found?.Current.AutomationId}' at {b}; its tree item {TreeItemOf(found!).Current.ControlType.ProgrammaticName} at {TreeItemOf(found!).Current.BoundingRectangle}");
+            }
             // Let go on the folder it is in: nothing moves, no MOVE is sent.
             var moves = await ProxyCount("MOVE");
             await Task.Delay(800);
