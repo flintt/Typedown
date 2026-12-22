@@ -1542,6 +1542,28 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
     }, [editor]);
     useEffect(() => { multiRef.current?.end() }, [props.contentVersion]);
 
+    // Alt+Up/Down moves the caret's block, Shift+Alt+Up/Down copies it (ContentState.moveBlocks, copyBlocks), as source
+    // mode does with lines (F12). Review mode's Alt+Up/Down (next, previous revision) is taken first, on the window, while
+    // the revisions are shown. The key is the editor's even where nothing moves (the first block): the caret stays.
+    useEffect(() => {
+        if (!editor) return
+        const onKey = (e: KeyboardEvent) => {
+            if (!e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return
+            if (e.isComposing || optionsRef.current?.readOnly) return
+            const container = editor.container as HTMLElement
+            if (!container || !(e.target instanceof Node) || !container.contains(e.target)) return
+            e.preventDefault()
+            e.stopPropagation()
+            const contentState = (editor as any).contentState
+            try {
+                if (e.shiftKey) contentState.copyBlocks(e.key === 'ArrowDown')
+                else contentState.moveBlocks(e.key === 'ArrowDown')
+            } catch (err) { console.log(err) }
+        }
+        document.addEventListener('keydown', onKey, true)
+        return () => document.removeEventListener('keydown', onKey, true)
+    }, [editor]);
+
     useEffect(() => transport.addListener<{ open: number }>('SearchOpenChange', ({ open }) => {
         runPendingSearch()
         if (open == 0 && editor) {

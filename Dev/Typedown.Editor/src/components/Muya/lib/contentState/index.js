@@ -28,6 +28,7 @@ import imageCtrl from './imageCtrl'
 import dragDropCtrl from './dragDropCtrl'
 import listDragCtrl from './listDragCtrl'
 import sectionMoveCtrl from './sectionMoveCtrl'
+import blockMoveCtrl from './blockMoveCtrl'
 import hideDoneCtrl from './hideDoneCtrl'
 import footnoteCtrl from './footnoteCtrl'
 import detailsCtrl from './detailsCtrl'
@@ -61,6 +62,7 @@ const prototypes = [
   dragDropCtrl,
   listDragCtrl,
   sectionMoveCtrl,
+  blockMoveCtrl,
   hideDoneCtrl,
   footnoteCtrl,
   detailsCtrl,
