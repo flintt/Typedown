@@ -68,6 +68,9 @@ class Muya {
     eventCenter.attachDOMEvent(container, 'blur', () => {
       eventCenter.dispatch('blur')
     })
+    // A key held down (the keyboard's auto-repeat): see dispatchChangeContentChangeThrottled.
+    eventCenter.attachDOMEvent(container, 'keydown', e => { this.keyRepeatAt = e.repeat ? Date.now() : 0 }, true)
+    eventCenter.attachDOMEvent(container, 'keyup', () => { this.keyRepeatAt = 0 }, true)
   }
 
   mutationObserver() {
@@ -130,23 +133,50 @@ class Muya {
   // (a reader's PC's, 1157 lines, a list item of 3000 letters) took 18 ms to report, with the key's own work over 33 ms
   // a key - a held key (auto-repeat every 33 ms) outran the page and the host's messages (a save, a tab switch)
   // waited behind the keys for minutes.
+  //
+  // While a key is held down (auto-repeat), a throttled report waits for it to be let go (HELD_QUIET after the last
+  // repeat), at most HELD_MAX: every 250 ms a report of 60-100 ms on a slower PC (a reader's PC, 1.4.6.12) held the letters back,
+  // three at a time, four times a second - the held key ran in jerks. One kind of edit while a key is held (the same
+  // letter, or Backspace), so the host's undo steps are as they were; a save or a tab switch flushes as ever.
   dispatchChangeContentChangeThrottled = () => {
     const THROTTLE_ABOVE = 50000
     const THROTTLE_COST = 10
     const INTERVAL = 250
+    const HELD_QUIET = 150
+    const HELD_MAX = 2000
     const length = this.markdown ? this.markdown.length : 0
     if (length < THROTTLE_ABOVE && !(this.lastContentChangeCost >= THROTTLE_COST)) {
       this.dispatchChangeContentChange()
       return
     }
-    const since = Date.now() - (this.lastContentChangeAt || 0)
+    const now = Date.now()
+    const since = now - (this.lastContentChangeAt || 0)
     clearTimeout(this.contentChangeTimer)
+    if (!this.contentChangeDue) this.contentChangeDueSince = now
+    const held = this.keyRepeatAt && now - this.keyRepeatAt < HELD_QUIET
+    if (held && now - this.contentChangeDueSince < HELD_MAX) {
+      this.contentChangeDue = true
+      this.contentChangeTimer = setTimeout(this.dispatchChangeContentChangeHeld, HELD_QUIET)
+      return
+    }
     if (since >= INTERVAL) {
       this.dispatchChangeContentChangeTimed()
       return
     }
     this.contentChangeDue = true
     this.contentChangeTimer = setTimeout(this.dispatchChangeContentChangeTimed, INTERVAL - since)
+  }
+
+  // The report a held key put off: put off again while the key repeats (no edit came since, but the key is still down
+  // - the caret at a boundary, say), up to HELD_MAX from the first edit it holds.
+  dispatchChangeContentChangeHeld = () => {
+    if (!this.contentChangeDue) return
+    const now = Date.now()
+    if (this.keyRepeatAt && now - this.keyRepeatAt < 150 && now - this.contentChangeDueSince < 2000) {
+      this.contentChangeTimer = setTimeout(this.dispatchChangeContentChangeHeld, 150)
+      return
+    }
+    this.dispatchChangeContentChangeTimed()
   }
 
   // A report, its end the time the next throttled one is counted from.

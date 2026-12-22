@@ -209,12 +209,27 @@ export function editedRegion(source: string[], base: string[], current: string[]
     const toCurrent = alignment(base, current)
     // The base lines' own source lines, in order, by fenceKey; blank lines only to blank lines.
     const toSource = new Int32Array(base.length).fill(-1)
+    // Whether a source line is written by a base line at or after b: by the last base line of each key (and of each key a
+    // quotation's line has without its "> "), not by comparing it with every base line after b - that was the cube of the
+    // lines for a stretch the source writes its own way (ordered items indented "   89.", every line of it): a first key
+    // in such a document took 0.8 s, 3 s on a slower PC (2026-12-22, held-key-smooth-check).
+    const baseKeys = base.map(fenceKey)
+    const sourceKeys = source.map(fenceKey)
+    const lastAt = new Map<string, number>()
+    const lastQuotedAt = new Map<string, number>()
+    for (let b = 0; b < base.length; b++) {
+        lastAt.set(baseKeys[b], b)
+        if (/^( {0,3}> ?)+/.test(base[b])) lastQuotedAt.set(fenceKey(base[b].replace(/^( {0,3}> ?)+/, '')), b)
+    }
+    const writtenFrom = (x: number, b: number) => (lastAt.get(sourceKeys[x]) ?? -1) >= b
+        || (!/^ {0,3}>/.test(source[x]) && source[x].trim() !== '' && (lastQuotedAt.get(sourceKeys[x]) ?? -1) >= b)
+    const same = (x: number, b: number) => sourceKeys[x] === baseKeys[b] || sameLine(source[x], base[b])
     let from = 0
     for (let b = 0; b < base.length; b++) {
         for (let x = from; x < source.length; x++) {
-            if (sameLine(source[x], base[b])) { toSource[b] = x; from = x + 1; break }
+            if (same(x, b)) { toSource[b] = x; from = x + 1; break }
             // Only past lines the source has that the base does not (a line of the source's own): no further.
-            if (source[x].trim() && base.slice(b).some(l => sameLine(source[x], l))) break
+            if (source[x].trim() && writtenFrom(x, b)) break
         }
     }
     // A blank line is Muya's own only against a source with writing in it and no blank line (a lazy line after a
