@@ -48,7 +48,9 @@ internal static partial class Program
     /// </summary>
     private static AutomationElement? TreeRow(IntPtr window, string name)
     {
-        var tree = FindIn(window, "TreeView");
+        // The side bar's file tree: WinUI's TreeView shows no automation id, so it is found as the window's tree (the
+        // folder's name row has buttons named New file / New folder, 87, which a search of the whole window met first).
+        var tree = FindIn(window, "TreeView") ?? Deep.First(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Tree));
         if (tree == null)
         {
             // No automation id on the tree: any row of that name not inside the favourites list.
@@ -70,7 +72,7 @@ internal static partial class Program
     /// no text (a closed folder's placeholder) left out.</summary>
     private static List<string> ScreenRowTexts(IntPtr window)
     {
-        var scope = FindIn(window, "TreeView") ?? AutomationElement.FromHandle(window);
+        var scope = FindIn(window, "TreeView") ?? Deep.First(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Tree)) ?? AutomationElement.FromHandle(window);
         var texts = new List<string>();
         foreach (AutomationElement row in Deep.All(scope, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TreeItem)))
         {
