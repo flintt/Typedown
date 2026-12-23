@@ -490,7 +490,8 @@ public abstract class StorageClient
         return await Redirected(request, response, ct, l);
     }
 
-    /// <summary>Whether a 3xx may be followed once by this client (WebDAV: the same host, a read, http to https or 307/308;
+    /// <summary>Whether a 3xx may be followed once by this client (WebDAV: a read, http to https on the same host or a 307/308
+    /// to the same scheme, host and port;
     /// S3's signature names the host and path, so never).</summary>
     protected virtual bool FollowsRedirects => false;
 
@@ -498,8 +499,8 @@ public abstract class StorageClient
 
     /// <summary>
     /// A redirect the remote files' client sees (it does not follow them itself: docs/remote-tree-design.md §4.1): a read
-    /// sent once more to the same host when it only moved from http to https or said 307/308, the credentials never to
-    /// another host; anything else <see cref="StorageError.Redirected"/> naming where it pointed. Clients that let
+    /// sent once more to the same host when it only moved from http to https, or to the same origin when it said 307/308,
+    /// the credentials never to another host, port or scheme; anything else <see cref="StorageError.Redirected"/> naming where it pointed. Clients that let
     /// HttpClient follow redirects never get here with one.
     /// </summary>
     async Task<HttpResponseMessage> Redirected(HttpRequestMessage request, HttpResponseMessage response, CancellationToken ct, TimeSpan limit)
@@ -508,9 +509,14 @@ public abstract class StorageClient
         if (status is not (301 or 302 or 303 or 307 or 308) || response.Headers.Location is not { } location || request.RequestUri is not { } from) return response;
         var to = location.IsAbsoluteUri ? location : new Uri(from, location);
         var sameHost = string.Equals(to.Host, from.Host, StringComparison.OrdinalIgnoreCase);
-        var upgrade = from.Scheme == "http" && to.Scheme == "https" && to.PathAndQuery == from.PathAndQuery;
+        // The same origin (scheme, host and port), or the same host moving from http to https at the same path: the
+        // credentials already went to it in the clear, and now go over TLS checked against the same name. Anything else
+        // - another port, https to http (the audit of 2026-12-23, L15: https://nas/dav/ to http://nas:8080/ sent the
+        // password in the clear) - is not followed, so no request, and no Authorization, goes there.
+        var sameOrigin = sameHost && to.Scheme == from.Scheme && to.Port == from.Port;
+        var upgrade = sameHost && from.Scheme == "http" && to.Scheme == "https" && to.PathAndQuery == from.PathAndQuery;
         var path = Uri.UnescapeDataString(from.AbsolutePath);
-        if (FollowsRedirects && sameHost && reads.Contains(request.Method.Method) && (upgrade || status is 307 or 308))
+        if (FollowsRedirects && PlainHttp.Allowed(to) && reads.Contains(request.Method.Method) && (upgrade || (sameOrigin && status is 307 or 308)))
         {
             response.Dispose();
             using var again = await StorageHttp.CopyOf(request);

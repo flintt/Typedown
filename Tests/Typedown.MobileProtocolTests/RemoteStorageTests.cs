@@ -230,6 +230,32 @@ public sealed class RemoteStorageTests
         Assert.AreEqual(1, fake.Seen.Count);
     }
 
+    /// <summary>The audit of 2026-12-23, L15: a 307/308 is followed only to the same scheme, host and port; https to
+    /// http on another port of the same host (the password in the clear) and https to another port are not sent.</summary>
+    [TestMethod]
+    public async Task RedirectsToAnotherPortOrSchemeOfTheSameHostAreNotFollowed()
+    {
+        var fake = new Fake(r =>
+        {
+            var u = r.RequestUri!;
+            if (u.Scheme == "https" && u.Port == 443 && u.AbsolutePath.EndsWith("plain.md")) return new HttpResponseMessage(HttpStatusCode.TemporaryRedirect) { Headers = { Location = new Uri("http://nas:8080" + u.PathAndQuery) } };
+            if (u.Scheme == "https" && u.Port == 443 && u.AbsolutePath.EndsWith("port.md")) return new HttpResponseMessage(HttpStatusCode.PermanentRedirect) { Headers = { Location = new Uri("https://nas:8443" + u.PathAndQuery) } };
+            if (u.Scheme == "https" && u.Port == 443 && u.AbsolutePath.EndsWith("moved.md")) return new HttpResponseMessage(HttpStatusCode.TemporaryRedirect) { Headers = { Location = new Uri("/dav/other.md", UriKind.Relative) } };
+            if (u.Port != 443) throw new InvalidOperationException("sent to another origin: " + u);
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent("ok"u8.ToArray()) };
+        });
+        var dav = StorageClient.Create(Client(fake), Dav(host: "nas", folder: ""));
+        var e = await Assert.ThrowsExceptionAsync<StorageException>(() => dav.GetFile("plain.md"));
+        Assert.AreEqual(StorageError.Redirected, e.Kind);
+        Assert.AreEqual("http://nas:8080", e.Detail);
+        e = await Assert.ThrowsExceptionAsync<StorageException>(() => dav.GetFile("port.md"));
+        Assert.AreEqual(StorageError.Redirected, e.Kind);
+        Assert.IsFalse(fake.Seen.Any(r => r.RequestUri!.Port != 443), "nothing went to another port or scheme");
+        Assert.AreEqual("ok", Encoding.UTF8.GetString((await dav.GetFile("moved.md"))!.Data), "a 307 on the same origin: followed");
+        Assert.IsNotNull(fake.Seen[^1].Headers.Authorization);
+        Assert.AreEqual("/dav/other.md", fake.Seen[^1].RequestUri!.AbsolutePath);
+    }
+
     [TestMethod]
     public async Task EachRequestHasItsOwnLimitAndTheCallersCancel()
     {
