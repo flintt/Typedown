@@ -61,13 +61,25 @@ namespace Typedown.Core.Utilities
         /// file in the user's folder takes the place of a bundled one with the same name, which is how a bundled
         /// theme is edited — copy it over, change it, and it keeps its place in the list.
         /// </summary>
-        public static IReadOnlyList<CustomTheme> List()
+        public static IReadOnlyList<CustomTheme> List() =>
+            ListWithText().Select(x => x.Theme).OrderBy(x => x.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+
+        // Each file read and parsed once, again when it changed (FileParseCache): every look-up read them all.
+        private static readonly FileParseCache<CustomTheme> files = new(Parse, "themes.fileRead")
         {
-            var themes = new Dictionary<string, CustomTheme>(StringComparer.OrdinalIgnoreCase);
+            Failed = (path, ex) => Log.Debug($"theme {System.IO.Path.GetFileName(path)}: {ex.Message}"),
+        };
+
+        /// <summary>The theme files are read again at the next look-up (View > Theme's Reload).</summary>
+        public static void Forget() => files.Clear();
+
+        private static IEnumerable<(CustomTheme Theme, string Text)> ListWithText()
+        {
+            var themes = new Dictionary<string, (CustomTheme, string)>(StringComparer.OrdinalIgnoreCase);
             Collect(BundledFolder, themes);
             foreach (var folder in AddedFolders) Collect(folder, themes);
             Collect(Folder, themes);
-            return themes.Values.OrderBy(x => x.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+            return themes.Values;
         }
 
         private static readonly List<string> addedFolders = new();
@@ -103,24 +115,12 @@ namespace Typedown.Core.Utilities
             Changed?.Invoke();
         }
 
-        private static void Collect(string folder, Dictionary<string, CustomTheme> themes)
+        private static void Collect(string folder, Dictionary<string, (CustomTheme, string)> themes)
         {
             try
             {
-                if (!Directory.Exists(folder)) return;
-                foreach (var path in Directory.EnumerateFiles(folder, "*.css").OrderBy(x => x))
-                {
-                    try
-                    {
-                        WorkCount.Add("themes.fileRead");
-                        var theme = Parse(path, File.ReadAllText(path));
-                        themes[theme.Id] = theme;
-                    }
-                    catch (Exception ex)
-                    {
-                        Log.Debug($"theme {System.IO.Path.GetFileName(path)}: {ex.Message}");
-                    }
-                }
+                foreach (var (theme, text) in files.Collect(folder, "*.css"))
+                    themes[theme.Id] = (theme, text);
             }
             catch (Exception ex)
             {
@@ -141,17 +141,11 @@ namespace Typedown.Core.Utilities
         /// <summary>The CSS to hand the editor, empty when the theme is gone.</summary>
         public static string Read(string id)
         {
-            var theme = Find(id);
-            if (theme == null) return string.Empty;
-            try
-            {
-                return File.ReadAllText(theme.Path);
-            }
-            catch (Exception ex)
-            {
-                Log.Debug($"read theme {id}: {ex.Message}");
-                return string.Empty;
-            }
+            if (string.IsNullOrEmpty(id)) return string.Empty;
+            // The text read with the theme (and read again only when the file changed).
+            foreach (var (theme, text) in ListWithText())
+                if (theme.Id == id) return text;
+            return string.Empty;
         }
 
         /// <summary>

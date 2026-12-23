@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <IsPackable>false</IsPackable>
@@ -59,6 +59,9 @@
     <Compile Include="../../Dev/Typedown.Core/Services/DocumentArrival.cs" Link="Production/DocumentArrival.cs" />
     <!-- The Markdown file icon's icon files and registry values (todo 78). -->
     <Compile Include="../../Dev/Typedown.Core/Utilities/IconFile.cs" Link="Production/IconFile.cs" />
+    <!-- The theme files read once and again only when changed (the audit of 2026-12-23, P24), and its counts. -->
+    <Compile Include="../../Dev/Typedown.Core/Utilities/FileParseCache.cs" Link="Production/FileParseCache.cs" />
+    <Compile Include="../../Dev/Typedown.Core/Utilities/WorkCount.cs" Link="Production/WorkCount.cs" />
     <Compile Include="../../Dev/Typedown.Core/Enums/MarkdownFileIcon.cs" Link="Production/MarkdownFileIcon.cs" />
     <!-- A start as administrator: handed to Explorer to start unelevated, or a notice (a reader's PC, 2026-12-21). -->
     <Compile Include="../../Dev/Typedown.Core/Utilities/ElevatedStart.cs" Link="Production/ElevatedStart.cs" />
