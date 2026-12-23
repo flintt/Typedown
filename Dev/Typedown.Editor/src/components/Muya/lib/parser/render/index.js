@@ -1,5 +1,6 @@
 import loadRenderer from '../../renderers'
 import { CLASS_OR_ID } from '../../config'
+import { dropScriptLinks } from '../../utils/diagramSanitize'
 import { conflict, mixins, camelToSnake, loadImage } from '../../utils'
 import { patch, toVNode, toHTML, h } from './snabbdom'
 import { beginRules } from '../rules'
@@ -423,6 +424,7 @@ class StateRender {
             }
           }
           if (lastErr) throw lastErr
+          dropScriptLinks(target)
         } else if (functionType === 'plantuml') {
           target.innerHTML = ''
           if (this.muya.options.renderPlantUml) {
@@ -433,6 +435,7 @@ class StateRender {
           }
         } else if (functionType === 'vega-lite') {
           await this.diagramTimeout(render(key, JSON.parse(code), options))
+          dropScriptLinks(target)
         }
       } catch (err) {
         console.log(`diagram: a ${functionType} diagram could not be drawn`, err)

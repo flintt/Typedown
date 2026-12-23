@@ -1,5 +1,5 @@
 import '../config' // first: utils and config import each other
-import { sanitizeDiagrams, sanitizeDiagramMarkup } from './diagramSanitize'
+import { sanitizeDiagrams, sanitizeDiagramMarkup, dropScriptLinks } from './diagramSanitize'
 
 // Audit 2026-12-23 M8 / L18: what the diagram renderers drew goes through DOMPurify, and the drawing stays whole.
 describe('sanitizeDiagrams', () => {
@@ -51,5 +51,18 @@ describe('sanitizeDiagrams', () => {
       '<foreignObject><img src="x" onerror="alert(4)"><iframe src="javascript:alert(5)"></iframe></foreignObject></svg>')
     expect(out).not.toMatch(/onload|onerror|script|iframe|javascript/i)
     expect(out).toContain('<image href="x">')
+  })
+})
+
+describe('dropScriptLinks', () => {
+  it('takes javascript: links off a drawing in place and keeps the rest', () => {
+    const root = document.createElement('div')
+    root.innerHTML = '<svg xmlns:xlink="http://www.w3.org/1999/xlink"><a xlink:href=" JavaScript:alert(1)"><rect></rect></a>' +
+      '<a href="vbscript:x"><text>v</text></a><a xlink:href="https://example.com/a"><text>ok</text></a><use xlink:href="#m"></use></svg>'
+    const rect = root.querySelector('rect')
+    dropScriptLinks(root)
+    expect([...root.querySelectorAll('a')].map(a => a.getAttribute('xlink:href') || a.getAttribute('href'))).toEqual([null, null, 'https://example.com/a'])
+    expect(root.querySelector('use').getAttribute('xlink:href')).toBe('#m')
+    expect(root.querySelector('rect')).toBe(rect)
   })
 })
