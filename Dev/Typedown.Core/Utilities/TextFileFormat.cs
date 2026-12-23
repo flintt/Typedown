@@ -51,10 +51,12 @@ namespace Typedown.Core.Utilities
         /// <summary>
         /// Reads a file and returns its text with every line ending turned into "\n" — the editor only ever sees
         /// that — along with the shape to write back. A file with no byte order mark is read in the encoding it is
-        /// found to be in (<see cref="GuessEncoding"/>).
+        /// found to be in (<see cref="GuessEncoding"/>). Read and decoded on the thread pool, never on the caller's thread:
+        /// the bytes were read asynchronously, but the decoding (about five passes over the text, a charset guess more for
+        /// a file that is not UTF-8) came back to it - the window's, at every save (the audit of 2026-12-23, P3).
         /// </summary>
-        public static async Task<(string Text, TextFileFormat Format)> ReadAsync(string path, Encoding encodingWithoutMark = null) =>
-            Read(await File.ReadAllBytesAsync(path), encodingWithoutMark);
+        public static Task<(string Text, TextFileFormat Format)> ReadAsync(string path, Encoding encodingWithoutMark = null) =>
+            Task.Run(async () => Read(await File.ReadAllBytesAsync(path).ConfigureAwait(false), encodingWithoutMark));
 
         /// <summary>
         /// <see cref="ReadAsync"/> on bytes already read. <paramref name="ansiCodePage"/>: the system's legacy code page

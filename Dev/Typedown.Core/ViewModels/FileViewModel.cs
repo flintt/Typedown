@@ -884,9 +884,15 @@ namespace Typedown.Core.ViewModels
             if (DiskHash == 0 || !File.Exists(path)) return null;
             try
             {
-                // In the encoding the reader chose, if they did: the guess would see another text and call it a change.
-                var (text, format) = await TextFileFormat.ReadAsync(path, FileFormat?.EncodingForRereading);
-                return DiskConflict.ChangedSinceKnown(Common.SimpleHash(text), DiskHash, EditorViewModel.FileHash, toWrite) ? (text, format) : null;
+                // In the encoding the reader chose, if they did: the guess would see another text and call it a change. Read,
+                // decoded and hashed off the window's thread, at every save (the audit of 2026-12-23, P3).
+                var encoding = FileFormat?.EncodingForRereading;
+                var (text, format, read) = await Task.Run(async () =>
+                {
+                    var (t, f) = await TextFileFormat.ReadAsync(path, encoding).ConfigureAwait(false);
+                    return (t, f, Common.SimpleHash(t));
+                });
+                return DiskConflict.ChangedSinceKnown(read, DiskHash, EditorViewModel.FileHash, toWrite) ? (text, format) : null;
             }
             catch (Exception ex)
             {
