@@ -15,6 +15,9 @@ using Newtonsoft.Json.Linq;
 /// the click did nothing).
 /// LK03: a link to a file that is not there says so; a link to a program or a script asks first - Cancel runs nothing,
 /// Open hands it over; a link to a folder opens it.
+/// LK04 (the audit of 2026-12-23, M2): a web link opens at once; a link of another kind (tel:) shows its whole address
+/// and asks first - Cancel hands nothing over, Open hands it over; and the page asking for a link to be opened with no
+/// click or key just before (a script in the page) is asked about too, not opened.
 /// The test host opens nothing: what would have opened is kept (test.links.opened).
 /// </summary>
 internal static partial class Program
@@ -212,6 +215,72 @@ internal static partial class Program
             await ClickLink(c, windowId, "The folder", ctrl: false);
             var shown = await OpenedSince(c, before);
             Check(shown.Count == 1 && string.Equals(shown[0].TrimEnd('\\'), folder, StringComparison.OrdinalIgnoreCase), $"a link to a folder opens it (got {string.Join(", ", shown)})");
+        }
+        finally
+        {
+            try { await c.Call("test.dialogs.dismiss"); } catch { }
+            await c.Call("window.setView", new { windowId, mode = "visual" });
+        }
+    }
+
+    private static async Task LK04(List<string> notes)
+    {
+        using var c = await Session("e2e LK04");
+        const string web = "https://lk04.invalid/page", phone = "tel:+15550104", unasked = "https://lk04-noclick.invalid/";
+        var markdown = $"# LK04\n\n[Web link]({web})\n\n[Phone link]({phone})\n\nlast line\n";
+        var id = await Open(c, Fixture("lk04.md", markdown));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<JToken?> Dialog(int ms = 3000)
+        {
+            JToken? seen = null;
+            await Eventually(async () => { try { seen = await c.Call("test.dialog.press", new { windowId, button = "none" }); return true; } catch { return false; } }, ms, 100);
+            return seen;
+        }
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "reading" });
+            await Task.Delay(800);
+            await Activate(window);
+
+            // A web link: no question, handed over once.
+            var before = (await LinksOpened(c)).Count;
+            await ClickLink(c, windowId, "Web link", ctrl: false);
+            var got = await OpenedSince(c, before);
+            notes.Add($"web: {string.Join(" | ", got)}");
+            Check(got.Count == 1 && got[0] == web, $"a click on a web link hands it over at once (got {string.Join(", ", got)})");
+            Check(await Dialog(500) == null, "with no question");
+
+            // Another kind of address: asked about, with the whole address shown.
+            for (var round = 0; round < 2; round++)
+            {
+                var open = round == 1;
+                before = (await LinksOpened(c)).Count;
+                await ClickLink(c, windowId, "Phone link", ctrl: false);
+                var asked = await Dialog();
+                notes.Add($"tel ({(open ? "Open" : "Cancel")}): {asked?.ToString(Newtonsoft.Json.Formatting.None) ?? "no dialog"}; handed over: {string.Join(" | ", (await LinksOpened(c)).Skip(before))}");
+                Check(asked != null, "a tel: link asks first");
+                Check(((string?)asked!["content"] ?? "").Contains(phone), "the question shows the whole address");
+                Check((string?)asked["defaultButton"] == "close", $"Cancel is the default (default: {asked["defaultButton"]})");
+                Check((await LinksOpened(c)).Count == before, "nothing is handed over while it asks");
+                await c.Call("test.dialog.press", new { windowId, button = open ? "primary" : "close" });
+                got = await OpenedSince(c, before, open ? 3000 : 1000);
+                if (open)
+                    Check(got.Count == 1 && got[0] == phone, $"Open hands it over (got {string.Join(", ", got)})");
+                else
+                    Check(got.Count == 0, $"Cancel hands nothing over (got {string.Join(", ", got)})");
+            }
+
+            // The page asking with no click or key before it: a web address, which a click opens at once, is asked about.
+            await Task.Delay(3000);
+            before = (await LinksOpened(c)).Count;
+            await c.Call("test.editor.eval", new { windowId, script = "window.chrome.webview.postMessage(JSON.stringify({type:'invoke',id:'lk04-noclick',name:'OpenNewWindow',args:'" + unasked + "'})), true" });
+            var noClick = await Dialog();
+            notes.Add($"no click: {noClick?.ToString(Newtonsoft.Json.Formatting.None) ?? "no dialog"}; handed over: {string.Join(" | ", (await LinksOpened(c)).Skip(before))}");
+            Check((await LinksOpened(c)).Count == before, "a link the page asks for with no click or key is not handed over");
+            Check(noClick != null && ((string?)noClick["content"] ?? "").Contains(unasked), "it is asked about, with its address");
+            if (noClick != null) await c.Call("test.dialog.press", new { windowId, button = "close" });
+            Check((await OpenedSince(c, before, 800)).Count == 0, "and Cancel hands nothing over");
         }
         finally
         {
