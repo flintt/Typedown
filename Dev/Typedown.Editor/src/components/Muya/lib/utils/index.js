@@ -322,9 +322,11 @@ export const unescapeHTML = str =>
     }[tag] || tag)
   )
 
+// Shows a closed <style>, <script> or <title> of an html block as text. Any case: <STYLE> is the same element
+// (audit 2026-12-23 M7); an unclosed one is removed by the sanitizer (PREVIEW_DOMPURIFY_CONFIG forbids style).
 export const escapeInBlockHtml = html => {
   return html
-    .replace(/(<(style|script|title)[^<>]*>)([\s\S]*?)(<\/\2>)/g, (m, p1, p2, p3, p4) => {
+    .replace(/(<(style|script|title)(?:\s[^<>]*)?>)([\s\S]*?)(<\/\2\s*>)/gi, (m, p1, p2, p3, p4) => {
       return `${escapeHTML(p1)}${p3}${escapeHTML(p4)}`
     })
 }

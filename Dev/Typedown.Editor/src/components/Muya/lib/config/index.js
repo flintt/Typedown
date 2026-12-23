@@ -223,9 +223,11 @@ export const LINE_BREAK = '\n'
 
 export const PREVIEW_DOMPURIFY_CONFIG = Object.freeze({
   // do not forbit `class` because `code` element use class to present language
-  // 'style' stays allowed: an html block that carries its own CSS is the point of writing raw html in a
-  // document, and DOMPurify still strips scripts, event handlers and javascript: urls from it.
+  // The style attribute stays allowed: an html block that carries its own CSS is the point of writing raw html in a
+  // document, and DOMPurify still strips scripts, event handlers and javascript: urls from it. The <style> element
+  // does not: it would restyle the whole editor page (audit 2026-12-23 M7).
   FORBID_ATTR: ['contenteditable'],
+  FORBID_TAGS: ['style'],
   ALLOW_DATA_ATTR: false,
   USE_PROFILES: {
     html: true,
