@@ -231,11 +231,11 @@ public class DocumentArrivalTests
             ("private async void SaveFileTimerTick(", "the save timer"),
             ("public async Task<bool> AutoSaveFile()", "auto-save"),
             ("private async Task<bool> AutoBackupFile()", "the backup"),
-            ("private async Task<bool> Save(bool alert = true)", "a save"),
+            ("private async Task<bool> Save(bool alert = true, bool automatic = false)", "a save"),
         })
             StringAssert.Contains(WithoutComments(Body(source, signature)), "arrival.Pending", what);
         // The save looks before SaveCore, the backup before it writes or deletes one.
-        var save = WithoutComments(Body(source, "private async Task<bool> Save(bool alert = true)"));
+        var save = WithoutComments(Body(source, "private async Task<bool> Save(bool alert = true, bool automatic = false)"));
         Assert.IsTrue(At(save, "arrival.Pending", "Save") < At(save, "await SaveCore(", "Save"));
         var backup = WithoutComments(Body(source, "private async Task<bool> AutoBackupFile()"));
         Assert.IsTrue(At(backup, "arrival.Pending", "AutoBackupFile") < At(backup, "AutoBackup.Backup(", "AutoBackupFile"));
