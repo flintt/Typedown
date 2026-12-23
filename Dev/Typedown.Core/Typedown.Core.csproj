@@ -50,7 +50,8 @@
     <PackageReference Include="System.Reactive" Version="6.0.1" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Images\logo.ico" />
+    <!-- Published too: About and the title bar load it by ms-appx:///Typedown.Core/Images/logo.ico, and the installer is packed from the publish folder (the exe showed no icon there; the MSIX had it). -->
+    <Content Include="Images\logo.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Remove="Properties\Typedown.Core.rd.xml" />
   </ItemGroup>
 </Project>
