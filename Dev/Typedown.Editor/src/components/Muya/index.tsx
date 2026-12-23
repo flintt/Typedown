@@ -196,6 +196,17 @@ const KEEP_SOURCE_UP_TO = 150000
 // Past that length, kept only when the host asks for it - a save the reader made, a close (FlushContent's keepSource):
 // once, then, not at every change.
 let keepSourceAnyLength = false
+// Keeping the source is put off while the reader types (the audit's P2, 2026-12-23): each report merged and read the
+// whole document back on the key's own time - at 140,000 characters 40 ms more a report, a key now and then waiting
+// 170 ms (headless Chrome). Once that took MERGE_DEFER_COST or more, a report waits for typing to pause MERGE_QUIET (at
+// most MERGE_MAX from the first report it holds) and goes then, with the merge (keep-source-typing-check): the host still
+// only ever hears the document as it will be written. Whatever needs the host's text now runs it first: a flush (a save, a
+// tab change, a mode switch, an export, every FlushContent), Ctrl or the Command key going down (the host's own
+// shortcuts - an undo works on the text it holds), a Ctrl+D caret. A text the host puts in (an undo, a load, an
+// automation edit) drops it: the host's text replaces the one it was about.
+const MERGE_DEFER_COST = 20
+const MERGE_QUIET = 300
+const MERGE_MAX = 1000
 const sourceLines = new WeakMap<object, { source: string[], base: string[], toSource: Int32Array }>()
 const sourceKept = { kept: 0, fellBack: 0, last: '' };
 (window as any).__typedownSourceKept = sourceKept
@@ -379,6 +390,29 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
     const [editor, setEditor] = useState<Muya>();
     const [marginTop, setMarginTop] = useState(0);
     const markdownRef = useRef('');
+    // A report put off while the reader types (MERGE_DEFER_COST): its arguments, its timers, what the last merge took (for
+    // the document loaded then), and whether a report is to go at once (a flush).
+    const deferredRef = useRef<{ args: any, quiet: any, max: any } | null>(null)
+    const mergeCostRef = useRef<{ imported: object | null, ms: number }>({ imported: null, ms: 0 })
+    const reportNowRef = useRef(false)
+    const reportRef = useRef<(args: any) => void>(() => {})
+    const runDeferred = useCallback(() => {
+        const deferred = deferredRef.current
+        if (!deferred) return
+        deferredRef.current = null
+        clearTimeout(deferred.quiet)
+        clearTimeout(deferred.max)
+        reportRef.current(deferred.args)
+    }, [])
+    const dropDeferred = useCallback(() => {
+        const deferred = deferredRef.current
+        if (!deferred) return
+        deferredRef.current = null
+        clearTimeout(deferred.quiet)
+        clearTimeout(deferred.max)
+    }, [])
+    // For page checks: whether a report is waiting.
+    ;(window as any).__typedownReportDeferred = () => !!deferredRef.current
     // Import/export normalizes Markdown. Keep the original text while the document
     // still exports to its initial value, including after an undo back to that value.
     const importedRef = useRef<{ source: string, normalized: string }>();
@@ -1804,14 +1838,50 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
 
     // Ctrl+D's selection told to the host as a caret (multiSelect.ts): of the text the host holds, as with a change.
     useEffect(() => editor?.on('multi-select-caret', () => {
+        runDeferred()
         const { markdown, cursor } = (editor as any).getMarkdownAndCursor()
         const text = markdownRef.current ?? markdown
         onCursorChange(text === markdown ? cursor : cursorIn(markdown, text, cursor))
-    }), [editor, onCursorChange])
+    }), [editor, onCursorChange, runDeferred])
 
-    useEffect(() => editor?.on('contentChange', ({ markdown, wordCount, cursor, toc: { toc, cur } }: any) => {
+    useEffect(() => {
+        if (!editor) return
+        // Ctrl or Command down: the host's shortcuts work on the text it holds (MERGE_DEFER_COST).
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Control' || e.key === 'Meta' || e.ctrlKey || e.metaKey) runDeferred() }
+        window.addEventListener('keydown', onKey, true)
+        const off = editor.on('contentChange', (args: any) => {
+            const imported = importedRef.current
+            const merges = !!imported && args.markdown !== imported.normalized
+            const cost = mergeCostRef.current.imported === imported ? mergeCostRef.current.ms : 0
+            if (merges && !reportNowRef.current && cost >= MERGE_DEFER_COST) {
+                const deferred = deferredRef.current ?? { args, quiet: 0, max: setTimeout(runDeferred, MERGE_MAX) }
+                deferred.args = args
+                clearTimeout(deferred.quiet)
+                deferred.quiet = setTimeout(runDeferred, MERGE_QUIET)
+                deferredRef.current = deferred
+                return
+            }
+            dropDeferred()
+            reportRef.current(args)
+        })
+        return () => {
+            window.removeEventListener('keydown', onKey, true)
+            if (typeof off === 'function') off()
+            runDeferred()
+        }
+    }, [editor, runDeferred, dropDeferred])
+
+    reportRef.current = ({ markdown, wordCount, cursor, toc: { toc, cur } }: any) => {
         const imported = importedRef.current
-        const text = !imported ? markdown : markdown === imported.normalized ? imported.source : keptSource(editor, imported, markdown)
+        let text = markdown
+        if (imported) {
+            if (markdown === imported.normalized) text = imported.source
+            else {
+                const began = performance.now()
+                text = keptSource(editor, imported, markdown)
+                mergeCostRef.current = { imported, ms: performance.now() - began }
+            }
+        }
         markdownRef.current = text;
         markLongDocument()
         const shown = shownRef.current
@@ -1828,7 +1898,7 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
 
         // StateChange 必须在 onMarkdownChange、onCursorChange 之后发送，否则会导致编辑器内容/光标不同步
         onStateChange({ wordCount, toc, cur })
-    }), [editor, markLongDocument, onMarkdownChange, onCursorChange, onStateChange])
+    }
 
     useEffect(() => {
         if (!editor || !props.flushRef) return
@@ -1839,23 +1909,30 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         // save keeps it: handed over as Muya writes it, source mode took that and the compact tables and the blank lines
         // after headings it had not edited were gone for good (the audit's E04); a full flush otherwise, as before.
         const flush = (opts?: { ifPending?: boolean, keepSource?: boolean, modeSwitch?: boolean }) => {
-            const imported = importedRef.current
-            if ((opts?.keepSource || opts?.modeSwitch) && imported && imported.source.length > KEEP_SOURCE_UP_TO && markdownRef.current !== imported.source) {
-                keepSourceAnyLength = true
-                try {
-                    editor.flushContentChange()
-                } finally {
-                    keepSourceAnyLength = false
+            // A report put off while typing (MERGE_DEFER_COST) goes now, with Muya's own: both are what the host waits for.
+            reportNowRef.current = true
+            try {
+                const imported = importedRef.current
+                if ((opts?.keepSource || opts?.modeSwitch) && imported && imported.source.length > KEEP_SOURCE_UP_TO && markdownRef.current !== imported.source) {
+                    keepSourceAnyLength = true
+                    try {
+                        editor.flushContentChange()
+                    } finally {
+                        keepSourceAnyLength = false
+                    }
+                    return
                 }
-                return
+                return opts?.ifPending || opts?.keepSource ? (editor as any).flushPendingContentChange() : editor.flushContentChange()
+            } finally {
+                runDeferred()
+                reportNowRef.current = false
             }
-            return opts?.ifPending || opts?.keepSource ? (editor as any).flushPendingContentChange() : editor.flushContentChange()
         }
         props.flushRef.current = flush
         return () => {
             if (props.flushRef?.current === flush) props.flushRef.current = null
         }
-    }, [editor, props.flushRef])
+    }, [editor, props.flushRef, runDeferred])
 
     // Review mode's marks (services/reviewSession.ts): the revisions' places in the Markdown found in the leaf blocks,
     // drawn with the blocks; the caret's place in the Markdown by the same map.
@@ -2380,6 +2457,8 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         // (setMarkdownInPlace says why), a new document as before.
         // Where the reader is: the lines on the screen and their heights in the window, the first of them still there after
         // the change put back at its height.
+        // The host's text replaces the document: a report put off for the text before it is not sent (MERGE_DEFER_COST).
+        dropDeferred()
         const onScreen = fromHistory && !local ? linesOnScreen() : []
         if (fromHistory && !local && !props.options?.readOnly && editor.setMarkdownInPlace(props.markdown, cursorRef.current)) {
             // Done items folded at once in the blocks drawn again (Hide Done Items' observer would come after this task):
