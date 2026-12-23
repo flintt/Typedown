@@ -307,5 +307,60 @@ namespace Typedown.ReliabilityTests
             h.ClearHistory();
             Assert.AreEqual(0, h.HeldChars);
         }
+
+        // The audit's P24 (2026-12-23): each tab's history was capped (100 steps, 32M characters) but not a window's tabs
+        // together; three tabs of a document of a million characters held 96M characters (192 MB). Now a window's tabs
+        // share 64M characters: the oldest steps of the window go first, each tab keeps the step it is on, and the tab
+        // just edited keeps its most recent undo step. On a thread of its own: the budget is per window thread.
+        [TestMethod]
+        public void AWindowsTabsTogetherKeepToABudgetAndTheTabEditedKeepsItsLastUndo()
+        {
+            Exception failed = null;
+            var thread = new System.Threading.Thread(() =>
+            {
+                try { WindowBudget(); }
+                catch (Exception ex) { failed = ex; }
+            }, 64 * 1024 * 1024);
+            thread.Start();
+            thread.Join();
+            if (failed != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failed).Throw();
+        }
+
+        private static void WindowBudget()
+        {
+            const int size = 1_000_000;
+            string Text(string tab, int n) => new string((char)('a' + n % 26), size) + tab + n;
+            var tabs = new[] { "A", "B", "C" };
+            var histories = new System.Collections.Generic.Dictionary<string, ContentHistory>();
+            foreach (var tab in tabs)
+            {
+                var h = histories[tab] = new ContentHistory();
+                h.InitHistory(Text(tab, 0));
+                // 40 steps of a million characters: each tab alone is held to 32M by its own cap.
+                for (var n = 1; n <= 40; n++)
+                {
+                    h.ContentChange(Text(tab, n), ContentHistory.EditKind.Other);
+                    h.CursorChange(Caret(0, n));
+                }
+            }
+            long held = 0;
+            foreach (var h in histories.Values) held += h.HeldChars;
+            Assert.IsTrue(held <= ContentHistory.WindowMaxChars, $"the window's tabs hold {held} chars together, over {ContentHistory.WindowMaxChars}");
+            // The last tab edited: its most recent undo step is there and right.
+            Assert.AreEqual(Text("C", 39), histories["C"].Undo()?.Text, "C's last undo");
+            Assert.AreEqual(Text("C", 40), histories["C"].Redo()?.Text, "C's redo");
+            // The oldest went first: A (edited first) has kept fewer steps than C, and every tab is still on its own text.
+            int Steps(ContentHistory h) { var n = 0; while (h.Undo() != null) n++; for (var r = 0; r < n; r++) h.Redo(); return n; }
+            var a = Steps(histories["A"]);
+            var c = Steps(histories["C"]);
+            Assert.IsTrue(a < c, $"A kept {a} undo steps, C {c}: the oldest steps go first");
+            Assert.IsTrue(c >= 1, "C keeps its most recent undo step");
+            foreach (var tab in tabs)
+            {
+                var h = histories[tab];
+                h.ContentChange(Text(tab, 40), ContentHistory.EditKind.Other);
+                Assert.IsFalse(h.IsPending, $"{tab}: the text it is on is still its current step (the same text is no change)");
+            }
+        }
     }
 }

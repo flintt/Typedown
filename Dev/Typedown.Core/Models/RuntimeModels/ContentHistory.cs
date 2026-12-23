@@ -22,6 +22,9 @@ namespace Typedown.Core.Models
 
         public CursorState Cursor { get; set; } = null;
 
+        /// <summary>When the step was kept, across all the histories (the window's budget drops the oldest first).</summary>
+        internal long Stamp { get; set; }
+
         /// <summary>The characters this step holds of its own (a shared picture's are counted once, by the pool).</summary>
         internal long OwnChars { get; private set; }
 
@@ -124,6 +127,17 @@ namespace Typedown.Core.Models
         const long maxTotalChars = 32L * 1024 * 1024;
         long totalChars = 0;
         readonly List<HistoryModel> histories = new();
+
+        // All the tabs of a window together (the audit's P24, 2026-12-23): each tab's history was capped (deep, maxTotalChars)
+        // but not their sum, and ten tabs of a large document held up to ten times 64 MB. A window's tabs share a budget;
+        // past it the oldest steps of the window go first, whichever tab they are in, and the history just committed keeps
+        // its most recent undo step. Every step a tab is on (its current text) stays - it is what the next change is
+        // compared with. Per window, not per process: each window has a thread of its own (App.LaunchNewApplication), and
+        // the histories are not made to be touched from another thread; [ThreadStatic] is the window here.
+        internal static long WindowMaxChars = 64L * 1024 * 1024;
+        static long nextStamp;
+        [ThreadStatic] static List<WeakReference<ContentHistory>> windowHistories;
+        int ownerThread;
         readonly EmbeddedPictures pictures = new();
 
         /// <summary>The characters the history holds, each embedded picture once (the tests read it).</summary>
@@ -233,6 +247,7 @@ namespace Typedown.Core.Models
                     Forget(histories[i]);
                 histories.RemoveRange(index + 1, histories.Count - (index + 1));
                 pending.Keep(pictures);
+                pending.Stamp = ++nextStamp;
                 histories.Add(pending);
                 totalChars += pending.OwnChars;
                 index++;
@@ -246,11 +261,54 @@ namespace Typedown.Core.Models
                 ResetPendingKind();
                 Redoable = false;
                 Undoable = index > 0;
+                KeepWindowBudget();
             }
             catch (Exception ex)
             {
                 Trace.WriteLine(ex.Message);
             }
+        }
+
+        /// <summary>
+        /// The window's tabs over <see cref="WindowMaxChars"/> together: the oldest undo step of the window dropped until they
+        /// are not, or nothing more may go (each tab's current step, and this one's most recent undo step, stay).
+        /// </summary>
+        private void KeepWindowBudget()
+        {
+            var thread = Environment.CurrentManagedThreadId;
+            windowHistories ??= new();
+            if (ownerThread != thread)
+            {
+                ownerThread = thread;
+                windowHistories.Add(new WeakReference<ContentHistory>(this));
+            }
+            var live = new List<ContentHistory>(windowHistories.Count);
+            windowHistories.RemoveAll(w => !w.TryGetTarget(out var h) || h.ownerThread != thread);
+            foreach (var w in windowHistories) if (w.TryGetTarget(out var h)) live.Add(h);
+            long held = 0;
+            foreach (var h in live) held += h.HeldChars;
+            while (held > WindowMaxChars)
+            {
+                ContentHistory oldest = null;
+                foreach (var h in live)
+                {
+                    // Steps before the one the tab is on can go; here the one before it too stays (Ctrl+Z right after).
+                    if (h.index < (h == this ? 2 : 1)) continue;
+                    if (oldest == null || h.histories[0].Stamp < oldest.histories[0].Stamp) oldest = h;
+                }
+                if (oldest == null) break;
+                var before = oldest.HeldChars;
+                oldest.DropOldest();
+                held -= before - oldest.HeldChars;
+            }
+        }
+
+        private void DropOldest()
+        {
+            Forget(histories[0]);
+            histories.RemoveAt(0);
+            index--;
+            StateChange();
         }
 
         private void Forget(HistoryModel step)
