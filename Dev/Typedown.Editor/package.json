@@ -31,7 +31,7 @@
     "codemirror": "^5.65.1",
     "d3-dsv": "^3.0.1",
     "domino": "^2.1.6",
-    "dompurify": "3.4.16",
+    "dompurify": "3.4.18",
     "element-resize-detector": "^1.2.4",
     "events": "^3.3.0",
     "execall": "^3.0.0",
