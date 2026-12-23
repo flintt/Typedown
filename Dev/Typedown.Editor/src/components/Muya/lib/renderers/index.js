@@ -1,3 +1,9 @@
+import { sanitizeDiagramMarkup } from '../utils/diagramSanitize'
+
+// public/lazy-mermaid.js sanitizes Pele's drawing with this before it goes into the page (audit 2026-12-23 L18): Pele's
+// own escaping is not audited, and that script is not part of the bundle.
+window.__typedownSanitizeDiagram = sanitizeDiagramMarkup
+
 const rendererCache = new Map()
 
 // Wait for a global injected by a <script> tag to become available.

@@ -63,8 +63,12 @@
             // As Mermaid's securityLevel: strict: no link in a diagram is followed.
             links: false
         });
+        // Pele's markup through the editor's DOMPurify (renderers/index.js) before it is parsed (audit 2026-12-23 L18):
+        // a drawing that cannot be sanitized is not drawn.
+        var clean = window.__typedownSanitizeDiagram;
+        if (typeof clean !== 'function') throw new Error('the diagram sanitizer is not loaded');
         var holder = document.createElement('div');
-        holder.innerHTML = result.svg;
+        holder.innerHTML = clean(result.svg);
         var svg = holder.firstElementChild;
         if (!svg || svg.localName !== 'svg') throw new Error('Pele drew no SVG');
         // The editor gives a diagram's SVG width: 100%; Mermaid caps it at the drawing's own width, Pele only at the
