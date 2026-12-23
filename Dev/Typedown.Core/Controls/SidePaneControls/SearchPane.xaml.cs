@@ -70,22 +70,23 @@ namespace Typedown.Core.Controls
         /// startup. (Only the restored folder was searched while there was one, so a document opened from elsewhere, with
         /// the tree on its folder, found nothing beside it.)
         /// </summary>
-        private (string[] Roots, string ShownFrom) SearchRoots
+        /// <remarks>Whether the folders are there is asked off the window's thread, and given up on after a while
+        /// (PathProbe): asked on it at every key, before the pause that waits for the typing to end, a folder on a share
+        /// that had gone held the typing (the audit of 2026-12-23, P20).</remarks>
+        private async Task<(string[] Roots, string ShownFrom)> SearchRootsAsync()
         {
-            get
-            {
-                var file = ViewModel?.FileViewModel;
-                if (file == null) return (null, null);
-                WorkCount.Add("ui.existsCheck", 2);
-                var documentFolder = string.IsNullOrEmpty(file.FilePath) ? null : Path.GetDirectoryName(file.FilePath);
-                var tree = file.FolderTreeRoot;
-                if (string.IsNullOrEmpty(tree))
-                    tree = file.WorkFolderIsExplicit ? file.WorkFolder : documentFolder ?? file.WorkFolder;
-                if (string.IsNullOrEmpty(tree) || !Directory.Exists(tree)) tree = null;
-                if (documentFolder != null && !Directory.Exists(documentFolder)) documentFolder = null;
-                var roots = new[] { documentFolder, tree }.Where(r => r != null).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-                return roots.Length == 0 ? (null, null) : (roots, tree ?? documentFolder);
-            }
+            var file = ViewModel?.FileViewModel;
+            if (file == null) return (null, null);
+            var documentFolder = string.IsNullOrEmpty(file.FilePath) ? null : Path.GetDirectoryName(file.FilePath);
+            var tree = file.FolderTreeRoot;
+            if (string.IsNullOrEmpty(tree))
+                tree = file.WorkFolderIsExplicit ? file.WorkFolder : documentFolder ?? file.WorkFolder;
+            if (string.IsNullOrEmpty(tree)) tree = null;
+            var missing = await PathProbe.MissingAsync(new[] { tree, documentFolder }.Where(r => r != null));
+            if (tree != null && missing.Contains(tree)) tree = null;
+            if (documentFolder != null && missing.Contains(documentFolder)) documentFolder = null;
+            var roots = new[] { documentFolder, tree }.Where(r => r != null).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+            return roots.Length == 0 ? (null, null) : (roots, tree ?? documentFolder);
         }
 
         private async void OnSearchTextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
@@ -116,17 +117,18 @@ namespace Typedown.Core.Controls
                 catch (Exception ex) { Status = ex.Message; }
                 return;
             }
-            var (roots, shownFrom) = SearchRoots;
-            if (roots == null)
-            {
-                HasQuery = false;
-                Status = Locale.GetString("FolderPane.NoFolderOpen");
-                return;
-            }
             var cts = searchCts = new CancellationTokenSource();
             try
             {
                 await Task.Delay(300, cts.Token); // debounce typing
+                var (roots, shownFrom) = await SearchRootsAsync();
+                if (cts.IsCancellationRequested) return;
+                if (roots == null)
+                {
+                    HasQuery = false;
+                    Status = Locale.GetString("FolderPane.NoFolderOpen");
+                    return;
+                }
                 Status = Locale.GetString("FolderSearch.Searching");
                 // Both report on this thread, in the order the search made them: a hit before the pass that found it ends.
                 var hits = new Progress<FolderSearchHit>(hit => { if (!cts.IsCancellationRequested) Show(hit); });

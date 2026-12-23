@@ -528,14 +528,15 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         public static Visibility IsVisible(string path) => string.IsNullOrEmpty(path) ? Visibility.Collapsed : Visibility.Visible;
 
+        /// <remarks>Whether the folder is there is what its listing found (a folder not there fails it): this is evaluated
+        /// on the window's thread each time the rows change, and looked at the disk each time, a share that had gone holding
+        /// the window (the audit of 2026-12-23, P20).</remarks>
         public static string GetStatusText(string path, int childCount, Exception exception)
         {
+            if (exception is DirectoryNotFoundException) return Locale.GetString("FolderPane.NotFound");
             if (exception != null) return exception.Message;
             if (string.IsNullOrEmpty(path)) return Locale.GetString("FolderPane.NoFolderOpen");
             // A remote level says its own state in its rows (loading, could not list); the note under the root says the rest.
-            if (RemotePaths.IsRemote(path)) return childCount == 0 ? Locale.GetString("FolderPane.NoMarkdownFiles") : "";
-            WorkCount.Add("ui.existsCheck");
-            if (!Directory.Exists(path)) return Locale.GetString("FolderPane.NotFound");
             return childCount == 0 ? Locale.GetString("FolderPane.NoMarkdownFiles") : "";
         }
 

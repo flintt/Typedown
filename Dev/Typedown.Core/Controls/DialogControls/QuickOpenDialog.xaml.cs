@@ -49,15 +49,15 @@ namespace Typedown.Core.Controls
             return content.picked;
         }
 
-        // The folder whose files are offered: the side pane's tree, else the folder opened, else the document's own.
-        private static string FolderOf(FileViewModel file) =>
+        // The folders whose files may be offered, in order: the side pane's tree, else the folder opened, else the document's own.
+        private static List<string> FoldersOf(FileViewModel file) =>
             new[] { file?.FolderTreeRoot, file?.WorkFolder, string.IsNullOrEmpty(file?.FilePath) ? null : Path.GetDirectoryName(file.FilePath) }
-                .FirstOrDefault(f => !string.IsNullOrEmpty(f) && Directory.Exists(f));
+                .Where(f => !string.IsNullOrEmpty(f)).ToList();
 
         private async Task FillAsync(AppViewModel viewModel)
         {
             var file = viewModel.FileViewModel;
-            var root = FolderOf(file);
+            var folders = FoldersOf(file);
             var recent = file?.AccessHistory?.FileRecentlyOpened?.ToList() ?? new List<string>();
             // The favourite files, wherever they are (the user's list, 57, 2026-12-03: they were offered only as the
             // folder's files, and not first). Read off the UI thread if no window has read them yet.
@@ -71,11 +71,15 @@ namespace Typedown.Core.Controls
             var favorite = new HashSet<string>(favorites.Select(RecentPaths.Normalize), StringComparer.OrdinalIgnoreCase);
             var recentSet = new HashSet<string>(recent.Select(RecentPaths.Normalize), StringComparer.OrdinalIgnoreCase);
             var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            WorkCount.Add("ui.existsCheck", 3 + favorites.Count + recent.Count);
+            // Whether the folders and files are there, asked off the window's thread and given up on after a while
+            // (PathProbe: what does not answer counts as there). Asked on it, a favourite on a share that had gone held the
+            // window before the box came up (the audit of 2026-12-23, P20).
+            var missing = await PathProbe.MissingAsync(folders.Concat(favorites).Concat(recent));
+            var root = folders.FirstOrDefault(f => !missing.Contains(f));
             QuickOpenCandidate Make(string p) => Candidate(p, root, recentSet.Contains(RecentPaths.Normalize(p)), favorite.Contains(RecentPaths.Normalize(p)));
             // The favourites and the files opened lately first, at once; the folder's when it has been walked (off the UI thread).
             // A remote one is kept as its remote path (opened from its working copy, or downloaded).
-            Add(favorites.Concat(recent).Where(p => known.Add(RecentPaths.Normalize(p)) && (RemotePaths.IsRemote(p) || File.Exists(p))).Select(Make));
+            Add(favorites.Concat(recent).Where(p => known.Add(RecentPaths.Normalize(p)) && (RemotePaths.IsRemote(p) || !missing.Contains(p))).Select(Make));
             Refresh();
             // The side bar on a remote folder (docs/remote-tree-design.md §8): its files from the levels already listed -
             // nothing asked of the server for this.
@@ -86,12 +90,21 @@ namespace Typedown.Core.Controls
                 Refresh();
                 return;
             }
-            List<string> folder;
-            try { folder = await Task.Run(() => QuickOpen.Files(root, listing.Token)); }
+            // The folder walked and its files made into candidates off the window's thread (up to 20,000 of them).
+            List<QuickOpenCandidate> more;
+            int count;
+            try
+            {
+                (more, count) = await Task.Run(() =>
+                {
+                    var folder = QuickOpen.Files(root, listing.Token);
+                    return (folder.Where(p => known.Add(RecentPaths.Normalize(p))).Select(Make).ToList(), folder.Count);
+                });
+            }
             catch (OperationCanceledException) { return; }
-            Add(folder.Where(p => known.Add(RecentPaths.Normalize(p))).Select(Make));
-            if (folder.Count >= QuickOpen.MaxFiles) Log.Debug($"quick open: {root} has more than {QuickOpen.MaxFiles} files; the first are offered");
-            Refresh();
+            Add(more);
+            if (count >= QuickOpen.MaxFiles) Log.Debug($"quick open: {root} has more than {QuickOpen.MaxFiles} files; the first are offered");
+            OnQueryChanged(this, null);
         }
 
         private void Add(IEnumerable<QuickOpenCandidate> more) => candidates.AddRange(more);
@@ -112,15 +125,47 @@ namespace Typedown.Core.Controls
             return new QuickOpenCandidate(appPath, RemotePaths.NameOf(rel), inside.Replace("/", " / "), recent, favorite);
         }
 
-        private void Refresh()
+        private void Refresh() => Show(QuickOpen.Rank(QueryBox.Text, candidates), QueryBox.Text);
+
+        // The query whose ranking is shown.
+        private string shownQuery;
+
+        private void Show(List<QuickOpenCandidate> found, string query)
         {
-            var found = QuickOpen.Rank(QueryBox.Text, candidates);
+            shownQuery = query;
             Results.ItemsSource = found;
             if (found.Count > 0) Results.SelectedIndex = 0;
             StatusText.Text = found.Count == 0 ? Locale.GetString("QuickOpenBox.None") : "";
         }
 
-        private void OnQueryChanged(object sender, TextChangedEventArgs e) => Refresh();
+        // The ranking asked for by the latest key: a moment after the typing pauses, off the window's thread. Each key
+        // ranked up to 20,000 files on it, and fast typing waited for each (the audit of 2026-12-23, P24).
+        private CancellationTokenSource ranking;
+
+        private async void OnQueryChanged(object sender, TextChangedEventArgs e)
+        {
+            ranking?.Cancel();
+            var cts = ranking = new CancellationTokenSource();
+            var query = QueryBox.Text;
+            // The list as it is now (it grows on this thread while the folder is walked).
+            var snapshot = candidates.ToArray();
+            try
+            {
+                await Task.Delay(snapshot.Length > 2000 ? 80 : 0, cts.Token);
+                var found = await Task.Run(() => QuickOpen.Rank(query, snapshot), cts.Token);
+                if (!cts.IsCancellationRequested) Show(found, query);
+            }
+            catch (OperationCanceledException) { }
+        }
+
+        /// <summary>Enter typed before the ranking of the latest key was shown: ranked now, so what is opened is what was typed.</summary>
+        private void RankNowIfBehind()
+        {
+            if (shownQuery == QueryBox.Text) return;
+            ranking?.Cancel();
+            Refresh();
+            Log.Debug("quick open: Enter before the list had caught up; ranked at once");
+        }
 
         private void OnQueryKeyDown(object sender, KeyRoutedEventArgs e)
         {
@@ -138,6 +183,7 @@ namespace Typedown.Core.Controls
                     e.Handled = true;
                     break;
                 case VirtualKey.Enter:
+                    RankNowIfBehind();
                     Pick(Results.SelectedItem as QuickOpenCandidate);
                     e.Handled = true;
                     break;
