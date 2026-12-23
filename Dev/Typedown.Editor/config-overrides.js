@@ -25,11 +25,12 @@ module.exports = function override(config, env) {
                 snapsvg: path.join(__dirname, './src/assets/libs/snap.svg-min.js')
             },
         },
+        // No LimitChunkCountPlugin({ maxChunks: 1 }) any more: it put every import() into main.js - all of Prism's
+        // languages, Vega, flowchart.js and the sequence diagrams, 4.0 MB parsed at every start for what most documents
+        // never draw (the audit's P9, 2026-12-23). It was there for webpack's Mermaid under file://; Mermaid is its own
+        // script (lazy-mermaid.js) and the page is https://editor.invalid/ now, where script-src 'self' takes the chunks.
         plugins: [
             ...config.plugins,
-            new webpack.optimize.LimitChunkCountPlugin({
-                maxChunks: 1
-            }),
             new webpack.ProvidePlugin({
                 process: 'process/browser.js',
             }),
