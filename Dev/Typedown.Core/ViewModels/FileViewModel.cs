@@ -256,7 +256,7 @@ namespace Typedown.Core.ViewModels
                 if (reloadDialogOpened || saveConflictOpen || arrival.Pending)
                     return false;
                 if (SettingsViewModel.AutoSave && EditorViewModel.FileLoaded && (EditorViewModel.FileHash != EditorViewModel.CurrentHash) && FilePath != null)
-                    return await Save(false);
+                    return await Save(false, automatic: true);
                 return FilePath != null;
             }
             catch
@@ -688,7 +688,7 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public TextFileFormat FileFormat { get; set; } = TextFileFormat.Default;
 
-        private async Task<bool> WriteAllText(string path, string text, bool alert = true)
+        private async Task<bool> WriteAllText(string path, string text, bool alert = true, bool automatic = false)
         {
             try
             {
@@ -725,7 +725,7 @@ namespace Typedown.Core.ViewModels
                 var bytes = await Task.Run(() => format.GetBytes(text));
                 await SafeFile.WriteAllBytesAtomicAsync(path, bytes);
                 IgnoreOwnFileWrite();
-                EditionHooks.ReportDocumentOnDisk(path, text, written: true, manual: alert, window: AppViewModel);
+                EditionHooks.ReportDocumentOnDisk(path, text, written: true, manual: alert, window: AppViewModel, automatic: automatic);
                 EditorViewModel.AutoSaveHeldBack = null;
                 return true;
             }
@@ -838,7 +838,9 @@ namespace Typedown.Core.ViewModels
         /// <summary>What File > Save does (Vim's :wq waits for it before closing the tab).</summary>
         public Task<bool> SaveAsync() => Save();
 
-        private async Task<bool> Save(bool alert = true)
+        // `automatic`: the automatic save's (the timer's, and the one as a window closes), as an edition's version history
+        // spaces them (EditionHooks.DocumentOnDisk); a save by the API is asked for, as one by hand is.
+        private async Task<bool> Save(bool alert = true, bool automatic = false)
         {
             var path = FilePath;
             // The document asked to be saved, not only its path: two untitled ones have the same (no) path.
@@ -855,7 +857,7 @@ namespace Typedown.Core.ViewModels
                     Log.Debug("save: asked while another document was on its way into the editor; nothing written");
                     return false;
                 }
-                return await SaveCore(alert, op);
+                return await SaveCore(alert, op, automatic);
             }
             finally
             {
@@ -1040,7 +1042,7 @@ namespace Typedown.Core.ViewModels
         }
 
         // `op`: the document the save was asked for, taken before the save waited for the lock (Save).
-        private async Task<bool> SaveCore(bool alert, DocumentOperation op)
+        private async Task<bool> SaveCore(bool alert, DocumentOperation op, bool automatic = false)
         {
             LastSaveRefusal = null;
             if (FilePath == null)
@@ -1122,7 +1124,7 @@ namespace Typedown.Core.ViewModels
                     markdown = EditorViewModel.Markdown;
                     hash = Common.SimpleHash(markdown);
                 }
-                var result = await WriteAllText(path, markdown, alert);
+                var result = await WriteAllText(path, markdown, alert, automatic);
                 // Written. Marked saved only in the document it was written from, still shown: the path alone took another
                 // tab's document for it, when that tab had been given this path's file again meanwhile.
                 if (result && !Gone())

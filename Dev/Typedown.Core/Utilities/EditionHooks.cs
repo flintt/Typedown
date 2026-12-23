@@ -471,11 +471,11 @@ namespace Typedown.Core.Utilities
         /// </summary>
         public static event Action<DocumentOnDiskReport> DocumentOnDisk;
 
-        internal static void ReportDocumentOnDisk(string path, string text, bool written, bool manual = false, AppViewModel window = null)
+        internal static void ReportDocumentOnDisk(string path, string text, bool written, bool manual = false, AppViewModel window = null, bool automatic = false)
         {
             try
             {
-                DocumentOnDisk?.Invoke(new DocumentOnDiskReport { Path = path, Text = text, Written = written, Manual = manual, Window = window });
+                DocumentOnDisk?.Invoke(new DocumentOnDiskReport { Path = path, Text = text, Written = written, Manual = manual, Window = window, Automatic = automatic });
             }
             catch (Exception ex)
             {
@@ -714,6 +714,12 @@ namespace Typedown.Core.Utilities
 
         /// <summary>Written by the reader's own save (Save, Save As, Ctrl+S), not an automatic one.</summary>
         public bool Manual { get; set; }
+
+        /// <summary>
+        /// Written by the automatic save (every few seconds while typing, and as a window closes) - not by hand, nor asked
+        /// for by the API or another decision (neither of which is <see cref="Manual"/>).
+        /// </summary>
+        public bool Automatic { get; set; }
 
         /// <summary>The window the document is in, when known.</summary>
         public AppViewModel Window { get; set; }
