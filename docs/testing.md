@@ -1,4 +1,4 @@
-# 测试
+﻿# 测试
 
 Typedown 的测试分几层，越往下越接近真实使用，也越慢、越依赖环境。改动落在哪一层，就至少跑那一层；发布前按 [Windows 真机验证](windows-verification.md) 走一遍。
 
@@ -503,6 +503,16 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | MN03 | minimized, written to, restored without activation: the editor's web view gets its size back |
 | MN04 | F11 in and out of full screen, then minimized and brought back as a person does: the window works |
 | MN05 | F11 in and out of full screen, minimized, then a file opened from Explorer: the window comes back working |
+| HU01 | a launch with a file while the running instance's window thread is held 13 s, then three at once: no second instance, each launch ends by itself, the files open in the running one (audit 2026-12-23 P6) |
+| HU02 | the app's keyboard hook while its window thread is held 3 s: a letter typed is not held back by it, and Ctrl+Shift+O after works without the window activated again (audit 2026-12-23 P7) |
+| HU03 | 1500 files made in the folder the tree shows, then deleted: the rows follow, nothing looked for on disk on the window's thread (audit 2026-12-23 P8) |
+| HU04 | the side pane's Files and Outline switched three times: the folder is not listed again, a file made meanwhile is in the tree (audit 2026-12-23 P19) |
+| HU05 | 40 letters typed: the status bar laid out about once a key at most (audit 2026-12-23 P24) |
+| HU06 | a custom theme chosen and a window opened and closed read no theme file again; a theme file added is listed at once (audit 2026-12-23 P24) |
+| HU07 | six web pictures from a server that never answers and a picture on disk: the one on disk drawn within 8 s (audit 2026-12-23 P24) |
+| HU08 | Quick Open with a favourite on a computer that does not answer comes at once; a name typed fast among 20,000 files does not hold the window's thread; the folder search looks at no folder on it (audit 2026-12-23 P20, P24) |
+| HU09 | three windows opened and closed start no watchdog thread of their own (audit 2026-12-23 P14) |
+| HU10 | the folder search leaves an online-only file unread and does not walk a junction to the folder above (audit 2026-12-23 P10) |
 | DP01 | the window is per-monitor DPI aware (not stretched, so not blurred, on a scaled screen) |
 | DR01 | files dragged from Explorer onto the editor: a Markdown file opens, a picture goes into the document |
 | DS01 | one file dragged from Explorer: Open and Send to phone areas show during the drag; on the main area it opens, on the strip a card comes first, Send sends it without opening it |

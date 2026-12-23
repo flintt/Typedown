@@ -534,6 +534,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             if (string.IsNullOrEmpty(path)) return Locale.GetString("FolderPane.NoFolderOpen");
             // A remote level says its own state in its rows (loading, could not list); the note under the root says the rest.
             if (RemotePaths.IsRemote(path)) return childCount == 0 ? Locale.GetString("FolderPane.NoMarkdownFiles") : "";
+            WorkCount.Add("ui.existsCheck");
             if (!Directory.Exists(path)) return Locale.GetString("FolderPane.NotFound");
             return childCount == 0 ? Locale.GetString("FolderPane.NoMarkdownFiles") : "";
         }

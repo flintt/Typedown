@@ -197,6 +197,7 @@ namespace Typedown.Core.Models
                         }
                         (files, watchError) = await Task.Run(() =>
                         {
+                            WorkCount.Add("explorer.listing");
                             var listed = new DirectoryInfo(path).EnumerateFileSystemInfos()
                                 .Where(info => filter(info.Attributes, info.Name)).ToList();
                             // Started after the listing, as before: a folder that is not there fails as the listing.
@@ -471,7 +472,11 @@ namespace Typedown.Core.Models
         // and a file deleted meanwhile came back into the tree - deleting to the Recycle Bin changes its attributes first,
         // and that event's row was added after the deletion's had been taken out (an open document deleted from the
         // tree stayed in it: the user, 2026-11-15; FN03).
-        private static bool IsThere(string path) => File.Exists(path) || Directory.Exists(path);
+        private static bool IsThere(string path)
+        {
+            WorkCount.Add("explorer.uiDiskCheck");
+            return File.Exists(path) || Directory.Exists(path);
+        }
 
         // A file a save writes first and renames ("." name ".tmp", Utilities' atomic save), or the name the file saved has
         // for an instant while the system's replace puts the new content in its place (name "~RF" hex ".TMP"): no row, and

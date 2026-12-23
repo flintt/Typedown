@@ -477,6 +477,7 @@ namespace Typedown.Core.Controls
         private void LayOutItems()
         {
             if (Settings == null || RootGrid == null) return;
+            WorkCount.Add("statusBar.layout");
             squeezed.Clear();
             var editionNames = editionItems?.Select(x => x.Item.Id).ToArray() ?? new string[0];
             foreach (var item in ItemNames.Concat(editionNames))

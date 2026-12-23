@@ -112,6 +112,7 @@ namespace Typedown.Core.Utilities
                 {
                     try
                     {
+                        WorkCount.Add("themes.fileRead");
                         var theme = Parse(path, File.ReadAllText(path));
                         themes[theme.Id] = theme;
                     }

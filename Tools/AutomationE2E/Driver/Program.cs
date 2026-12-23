@@ -482,6 +482,16 @@ internal static partial class Program
             await Case("QO01 File > Quick Open by Ctrl+P in the editor: letters of a name in order find files in the side pane folder's subfolders (not a hidden folder's), Down then Enter opens the second, Esc opens nothing", QO01);
             await Case("QO02 Quick Open with favourite files: \"plan\" lists a favourite deeper down ahead of plan.md itself; nothing typed lists the favourites ahead of the file opened lately; Enter opens the favourite", QO02);
             await Case("PS02 with View > Show files and outline together on, the side pane shows the files above and the outline below: the bar between them dragged moves the line, a title clicked folds its block and opens it, both kept with the pane closed and opened; a plain text without headings folds the outline by itself", PS02);
+            await Case("HU01 a launch with a file while the running instance's window thread is held 13 s, then three at once: no second instance, each launch ends by itself, the files open in the running one (audit 2026-12-23 P6)", HU01);
+            await Case("HU02 the app's keyboard hook while its window thread is held 3 s: a letter typed is not held back by it, and Ctrl+Shift+O after works without the window activated again (audit 2026-12-23 P7)", HU02);
+            await Case("HU03 1500 files made in the folder the tree shows, then deleted: the rows follow, nothing looked for on disk on the window's thread (audit 2026-12-23 P8)", HU03);
+            await Case("HU04 the side pane's Files and Outline switched three times: the folder is not listed again, a file made meanwhile is in the tree (audit 2026-12-23 P19)", HU04);
+            await Case("HU05 40 letters typed: the status bar laid out about once a key at most (audit 2026-12-23 P24)", HU05);
+            await Case("HU06 a custom theme chosen and a window opened and closed read no theme file again; a theme file added is listed at once (audit 2026-12-23 P24)", HU06);
+            await Case("HU07 six web pictures from a server that never answers and a picture on disk: the one on disk drawn within 8 s (audit 2026-12-23 P24)", HU07);
+            await Case("HU08 Quick Open with a favourite on a computer that does not answer comes at once; a name typed fast among 20,000 files does not hold the window's thread; the folder search looks at no folder on it (audit 2026-12-23 P20, P24)", HU08);
+            await Case("HU09 three windows opened and closed start no watchdog thread of their own (audit 2026-12-23 P14)", HU09);
+            await Case("HU10 the folder search leaves an online-only file unread and does not walk a junction to the folder above (audit 2026-12-23 P10)", HU10);
             // An edition's own cases (Edition.<name>.cs beside this file, in the edition's repository); none here.
             var editionCases = new List<(string Name, Func<List<string>, Task> Run)>();
             EditionCases(editionCases);

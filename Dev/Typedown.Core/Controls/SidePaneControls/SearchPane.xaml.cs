@@ -76,6 +76,7 @@ namespace Typedown.Core.Controls
             {
                 var file = ViewModel?.FileViewModel;
                 if (file == null) return (null, null);
+                WorkCount.Add("ui.existsCheck", 2);
                 var documentFolder = string.IsNullOrEmpty(file.FilePath) ? null : Path.GetDirectoryName(file.FilePath);
                 var tree = file.FolderTreeRoot;
                 if (string.IsNullOrEmpty(tree))

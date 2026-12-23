@@ -71,6 +71,7 @@ namespace Typedown.Core.Controls
             var favorite = new HashSet<string>(favorites.Select(RecentPaths.Normalize), StringComparer.OrdinalIgnoreCase);
             var recentSet = new HashSet<string>(recent.Select(RecentPaths.Normalize), StringComparer.OrdinalIgnoreCase);
             var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            WorkCount.Add("ui.existsCheck", 3 + favorites.Count + recent.Count);
             QuickOpenCandidate Make(string p) => Candidate(p, root, recentSet.Contains(RecentPaths.Normalize(p)), favorite.Contains(RecentPaths.Normalize(p)));
             // The favourites and the files opened lately first, at once; the folder's when it has been walked (off the UI thread).
             // A remote one is kept as its remote path (opened from its working copy, or downloaded).

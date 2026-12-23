@@ -676,6 +676,14 @@ namespace Typedown.Services.Automation
                     return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["blocked"] = ms };
                 });
             }));
+            // The work counted so far (Core.Utilities.WorkCount), read off the window's thread: it answers while that thread
+            // is held (test.ui.block). The cases measure by the difference before and after what they do.
+            methods.Add(new MethodDescriptor("test.work.counts", null, "test.work.counts/1", (c, ct) =>
+            {
+                var counts = new Newtonsoft.Json.Linq.JObject();
+                foreach (var pair in Core.Utilities.WorkCount.All()) counts[pair.Key] = pair.Value;
+                return System.Threading.Tasks.Task.FromResult((Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["counts"] = counts, ["pid"] = System.Environment.ProcessId });
+            }));
             // The image upload configurations as stored, and the saved connections (Settings > Cloud storage) without
             // their secrets - whether each has one in the locker, and when asked, whether it is the one given; "move" first
             // moves the S3 uploads' own fields over to saved connections as the first start does; "remove" forgets the
@@ -1465,6 +1473,9 @@ namespace Typedown.Services.Automation
                     return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject
                     {
                         ["root"] = page?.WorkFolderExplorerItem?.FullPath,
+                        // The root's rows as shown (the watcher's changes in, HU03), and whether that tree is the one shown before.
+                        ["rowCount"] = page?.WorkFolderExplorerItem?.Children.Count,
+                        ["treeId"] = page?.WorkFolderExplorerItem == null ? null : System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(page.WorkFolderExplorerItem),
                         ["workFolder"] = app.FileViewModel.WorkFolder,
                         ["explicit"] = app.FileViewModel.WorkFolderIsExplicit,
                         ["paneOpen"] = app.SettingsViewModel.SidePaneOpen,

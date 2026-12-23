@@ -15,6 +15,7 @@ namespace Typedown.Core.Utilities
         public static void Watch(DispatcherQueue queue, string name)
         {
             if (queue == null) return;
+            WorkCount.Add("uiWatchdog.threads");
             var thread = new Thread(() => Run(queue, name)) { IsBackground = true, Name = "UI watchdog " + name, Priority = ThreadPriority.AboveNormal };
             thread.Start();
         }
