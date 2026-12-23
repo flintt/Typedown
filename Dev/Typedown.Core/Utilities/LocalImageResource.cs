@@ -25,6 +25,19 @@ namespace Typedown.Core.Utilities
                     81920, FileOptions.Asynchronous | FileOptions.SequentialScan);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (input.Length > MaxBytes) return null;
+                // Read straight into an array of the file's size: through a growing MemoryStream and ToArray every
+                // picture was copied two or three times over (the audit's P16, 2026-12-23). A file that changes size
+                // while it is read is read again the old way.
+                var exact = new byte[input.Length];
+                var read = 0;
+                while (read < exact.Length)
+                {
+                    var n = await input.ReadAsync(exact, read, exact.Length - read, cancellationToken);
+                    if (n == 0) break;
+                    read += n;
+                }
+                if (read == exact.Length && await input.ReadAsync(new byte[1], 0, 1, cancellationToken) == 0) return exact;
+                input.Position = 0;
                 using var output = new MemoryStream();
                 var buffer = new byte[81920];
                 int count;

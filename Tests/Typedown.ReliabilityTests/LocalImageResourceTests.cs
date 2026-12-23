@@ -27,6 +27,30 @@ namespace Typedown.ReliabilityTests
             finally { File.Delete(path); }
         }
 
+        // A picture read into one array of its size (the audit's P16, 2026-12-23): through a growing MemoryStream and
+        // ToArray an 8 MB picture allocated about three times its size.
+        [TestMethod]
+        public async Task LocalReadsAllocateAboutTheFileOnce()
+        {
+            var path = Path.GetTempFileName();
+            try
+            {
+                var bytes = new byte[8 * 1024 * 1024 + 123];
+                new Random(1223).NextBytes(bytes);
+                await File.WriteAllBytesAsync(path, bytes);
+                CollectionAssert.AreEqual(bytes, await LocalImageResource.ReadAsync(path, default));
+                await File.WriteAllBytesAsync(path, Array.Empty<byte>());
+                Assert.AreEqual(0, (await LocalImageResource.ReadAsync(path, default)).Length);
+                await File.WriteAllBytesAsync(path, bytes);
+                var before = GC.GetTotalAllocatedBytes(true);
+                var read = await LocalImageResource.ReadAsync(path, default);
+                var allocated = GC.GetTotalAllocatedBytes(true) - before;
+                Assert.AreEqual(bytes.Length, read.Length);
+                Assert.IsTrue(allocated < bytes.Length * 1.5, $"allocated {allocated} bytes to read {bytes.Length}");
+            }
+            finally { File.Delete(path); }
+        }
+
         [DataTestMethod]
         [DataRow(@"C:\notes\a + b#1.png", "image/png")]
         [DataRow(@"D:\图\流程 图.svg", "image/svg+xml")]

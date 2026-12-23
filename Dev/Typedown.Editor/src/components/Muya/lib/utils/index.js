@@ -159,7 +159,9 @@ export const loadImage = async (url, detectContentType = false) => {
       resolve({
         url,
         width: image.width,
-        height: image.height
+        height: image.height,
+        // The picture loaded, for a caller to put on the page as it is (loadImageAsync): not asked for and decoded again.
+        image
       })
     }
     image.onerror = err => {

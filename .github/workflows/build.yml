@@ -239,6 +239,7 @@ jobs:
           node find-code-check.js
           node merge-render-check.js
           node image-retry-check.js
+          node image-requests-check.js
           node review-matrix.js --quick
           node blank-jump-check.js
           node jt04-drift-check.js

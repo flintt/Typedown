@@ -28,19 +28,17 @@ export default function loadImageAsync (imageInfo, attrs, className, imageClass)
     // request asked first refused shields.io badges ("image/svg+xml;charset=utf-8"), servers that answer HEAD with
     // 403 (signed storage links), BMPs and pictures sent as application/octet-stream - all drawn fine by the browser
     // (todo #18, remote-image-check.js). A page or a missing file still fails to load as a picture.
-    loadImage(src)
-      .then(({ url, width, height }) => {
+    // A local picture (and one the host fetches) with a ?msec= key, so that one loaded again after invalidateImageCache
+    // is its file as it is now. The picture loaded is the one put on the page: a second <img> with the key was asked of
+    // the host (no-store) and decoded again, every picture twice (the audit's P16, 2026-12-23).
+    const dispMsec = Date.now()
+    const touchMsec = dispMsec
+    const fresh = /^file:\/\//.test(src) || hostedImageSource(src)
+    loadImage(fresh ? src + (src.includes('?') ? '&' : '?') + 'msec=' + dispMsec : src)
+      .then(({ url, width, height, image }) => {
         const imageText = document.querySelector(`#${id}`)
-        const img = document.createElement('img')
-        if (hostedImageSource(src)) img.crossOrigin = 'anonymous'
-        let dispMsec = Date.now()
-        let touchMsec = dispMsec
-        if (/^file:\/\//.test(src) || hostedImageSource(src)) {
-          domsrc = url + (url.includes('?') ? '&' : '?') + 'msec=' + dispMsec
-        } else {
-          domsrc = url
-        }
-        img.src = domsrc
+        const img = image
+        domsrc = url
         if (attrs.alt) img.alt = attrs.alt.replace(/[`*{}[\]()#+\-.!_>~:|<>$]/g, '')
         if (attrs.title) img.setAttribute('title', attrs.title)
         // Its zoom as drawn on this screen, as image.js draws it (services/imageZoom): with the file's zoom as it is, a
