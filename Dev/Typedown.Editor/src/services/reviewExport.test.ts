@@ -60,6 +60,23 @@ test('paragraphs deleted together are a deleted paragraph each, in their order',
     expect([...body.querySelectorAll('p')].map(x => x.textContent!.trim())).toEqual(['One.', 'A gone.', 'B gone.', 'C gone.', 'Three.'])
 })
 
+test('revisions inside fenced code: no marks in the code (it goes as it is now); a code block put in whole is still marked', () => {
+    const doc = (lines: string[]) => 'Intro.\n\n```js\n' + lines.join('\n') + '\n```\n\nOutro.\n'
+    const current = doc(['const total = items.size;', 'added();'])
+    const revs = revisionsOf(doc(['const total = items.length;', 'gone();']), current)
+    expect(revs.length).toBeGreaterThan(0)
+    expect(markedMarkdown(current, revs)).toBe(current)
+    // In a quotation and with ~~~ too; the paragraph after it still marked.
+    const quoted = (c: string, after: string) => '> ~~~\n> ' + c + '\n> ~~~\n\n' + after + '\n'
+    const now = quoted('new code', 'After, changed.')
+    const qrevs = revisionsOf(quoted('old code', 'After.'), now)
+    const marked = markedMarkdown(now, qrevs)
+    expect(marked.slice(0, marked.indexOf('After'))).toBe(now.slice(0, now.indexOf('After')))
+    expect(marked).toMatch(/[\ue000-\ue005]/)
+    const whole = revisionsOf('Intro.\n\nOutro.\n', doc(['x();']))
+    expect(markedMarkdown(doc(['x();']), whole)).not.toBe(doc(['x();']))
+})
+
 test('no revisions: the text as it is', () => {
     expect(markedMarkdown('a\n', [])).toBe('a\n')
 })

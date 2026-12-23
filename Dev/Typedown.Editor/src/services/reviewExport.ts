@@ -199,6 +199,28 @@ function deletedLines(old: string, tag: string, rows: boolean): string | null {
 }
 
 /**
+ * The stretches of a text inside fenced code: from the line after the opening fence to the start of the closing one.
+ * Marks there were highlighted with the code (a revision's number came out as a digit of the code in Word: "items.6size")
+ * and a line put in marked the whole block as new; the code goes as it is now, as it always did (markRendered).
+ */
+function codeStretches(text: string): [number, number][] {
+    const out: [number, number][] = []
+    let open: { mark: string, from: number } | null = null
+    for (let at = 0; at <= text.length;) {
+        const end = text.indexOf('\n', at) < 0 ? text.length : text.indexOf('\n', at)
+        const line = text.slice(at, end)
+        const f = /^[ \t]*(?:>[ \t]?)*[ \t]*(`{3,}|~{3,})/.exec(line)
+        if (f && !open) open = { mark: f[1], from: end + 1 }
+        else if (f && open && f[1][0] === open.mark[0] && f[1].length >= open.mark.length && !line.slice(f[0].length).trim()) { out.push([open.from, at]); open = null }
+        at = end + 1
+    }
+    if (open) out.push([open.from, text.length])
+    return out
+}
+
+const FENCE_IN = /^[ \t>]*(?:`{3,}|~{3,})/m
+
+/**
  * The text with the marks in: each revision by its index in `revisions`. A whole-line insertion or deletion is marked as
  * paragraphs (a mark at the end of each of its paragraphs' first line); the rest in the line; in a table, in the cells.
  * `only`: the revisions marked (by their index), the others left out - the text there as it is now (markedForExport).
@@ -206,7 +228,10 @@ function deletedLines(old: string, tag: string, rows: boolean): string | null {
 export function markedMarkdown(text: string, revisions: Revision[], options: { only?: Set<number> } = {}): string {
     // A format's marks (Ctrl+B's **) are left as they are: marks around them would break the format. The text goes to
     // Word formatted as it is now (Word's own format revisions are for later).
-    const sorted = revisions.map((r, i) => ({ r, i })).filter(({ r, i }) => !r.format && !inBlockMarks(text, r) && (!options.only || options.only.has(i))).sort((a, b) => b.r.curStart - a.r.curStart || b.r.curEnd - a.r.curEnd || b.r.baseStart - a.r.baseStart)
+    // Nor in fenced code (codeStretches): the code as it is now.
+    const code = codeStretches(text)
+    const inCode = (r: Revision) => !FENCE_IN.test(r.oldText) && !FENCE_IN.test(r.newText) && code.some(([a, b]) => r.curStart >= a && r.curEnd <= b)
+    const sorted = revisions.map((r, i) => ({ r, i })).filter(({ r, i }) => !r.format && !inBlockMarks(text, r) && !inCode(r) && (!options.only || options.only.has(i))).sort((a, b) => b.r.curStart - a.r.curStart || b.r.curEnd - a.r.curEnd || b.r.baseStart - a.r.baseStart)
     // (Blocks deleted together, a deletion each at one place: the later in the baseline put in first, so they read in order.)
     const table = tableLines(text)
     let out = text
