@@ -147,14 +147,36 @@ namespace Typedown
             Core.Services.FileTypeIcon.CheckAtStart(window.AppViewModel.SettingsViewModel);
         }
 
+        /// <summary>
+        /// The pipe a second launch hands its command line over: named after the instance, the user's SID and the session
+        /// (pipe names are machine-wide; the mutex is per session), made with an ACL for the current user only and as the
+        /// name's first instance (Services.Automation.SecurePipeListener). It had the default ACL and one name for the
+        /// machine: a second user's instance could never make it, and any local account could take the name first and be
+        /// sent the paths of the documents another user opened (the audit of 2026-12-23, L9).
+        /// </summary>
+        private static string InstancePipeName(string sid) =>
+            $"{Config.InstanceName}.{sid}.{System.Diagnostics.Process.GetCurrentProcess().SessionId}.PiPe";
+
         private static async void ListenPipe(DispatcherQueue dispatcher)
         {
+            Services.Automation.SecurePipeListener listener;
+            try
+            {
+                var sid = Services.Automation.SecurePipeListener.CurrentUserSid();
+                listener = new Services.Automation.SecurePipeListener(InstancePipeName(sid), sid);
+            }
+            catch (Exception ex)
+            {
+                Log.Debug($"single instance: no pipe for other launches ({ex.Message})");
+                return;
+            }
+            var refused = false;
             while (true)
             {
                 try
                 {
-                    using var server = new NamedPipeServerStream(Config.InstanceName + ".PiPe", PipeDirection.InOut);
-                    await server.WaitForConnectionAsync();
+                    using var server = await listener.AcceptAsync(CancellationToken.None);
+                    refused = false;
                     using var reader = new StreamReader(server);
                     using var writer = new StreamWriter(server);
                     var args = (await reader.ReadLineAsync()).Split("\0");
@@ -177,8 +199,11 @@ namespace Typedown
                     await writer.WriteLineAsync(handle.ToString());
                     await writer.FlushAsync();
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
+                    // Taken by another process (it is not answered as if it were us): said once, tried again each second.
+                    if (!refused) Log.Debug($"single instance: the pipe could not be made ({ex.GetType().Name}: {ex.Message})");
+                    refused = true;
                     await Task.Delay(1000);
                 }
             }
@@ -191,8 +216,14 @@ namespace Typedown
             // launch waiting invisibly, which reads as "clicked the icon and no window came".
             try
             {
-                using var client = new NamedPipeClientStream(".", Config.InstanceName + ".PiPe", PipeDirection.InOut);
+                var sid = Services.Automation.SecurePipeListener.CurrentUserSid();
+                using var client = new NamedPipeClientStream(".", InstancePipeName(sid), PipeDirection.InOut);
                 client.Connect(3000);
+                // Sent only to a pipe the user's own process made (owned by the user's SID, or by the token's default
+                // owner - Administrators when both ends are elevated), as typedownctl checks the automation pipe.
+                var owner = Typedown.Automation.WindowsUser.ObjectOwnerSid(client.SafePipeHandle);
+                if (!string.Equals(owner, sid, StringComparison.OrdinalIgnoreCase) && !string.Equals(owner, Typedown.Automation.WindowsUser.CurrentOwnerSid(), StringComparison.OrdinalIgnoreCase))
+                    throw new UnauthorizedAccessException("the instance pipe is not the user's own");
                 using var reader = new StreamReader(client);
                 using var writer = new StreamWriter(client);
                 writer.WriteLine(string.Join("\0", Config.StripHostArguments(Environment.GetCommandLineArgs())));
