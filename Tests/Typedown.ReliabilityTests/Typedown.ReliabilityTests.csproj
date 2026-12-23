@@ -65,6 +65,8 @@
     <Compile Include="../../Dev/Typedown.Core/Utilities/TitleFileName.cs" Link="Production/TitleFileName.cs" />
     <!-- The Shell's file operations off the window's thread (B11, a store review). -->
     <Compile Include="../../Dev/Typedown.Core/Utilities/ShellFileJob.cs" Link="Production/ShellFileJob.cs" />
+    <!-- The temporary files with a document's or a script's content a crash left, swept at start (audit L13). -->
+    <Compile Include="../../Dev/Typedown.Core/Utilities/TempFiles.cs" Link="Production/TempFiles.cs" />
     <!-- LegacyEf: the EF Core model and migration earlier versions open the database with (the app reads and writes it
          through StorageDb now), to show a database goes from one to the other and back. -->
   </ItemGroup>

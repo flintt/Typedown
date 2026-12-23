@@ -231,13 +231,14 @@ namespace Typedown.Core.Utilities
         /// <summary>
         /// A temporary file of ours, in our own data folder rather than the user's %TEMP%: printing wrote the
         /// page there and, under some accounts, got "access to the path is denied" for its trouble (a Store
-        /// review, non-administrator account). Falls back to %TEMP% only if our folder cannot be used.
+        /// review, non-administrator account). Falls back to %TEMP% only if our folder cannot be used. Deleted after use;
+        /// what a crash left is deleted at the next start (<see cref="SweepTempFiles"/>).
         /// </summary>
         public static string GetTempFileName(string extension)
         {
             try
             {
-                var folder = Path.Combine(Config.GetLocalFolderPath(), "temp");
+                var folder = TempFolder;
                 Directory.CreateDirectory(folder);
                 return Path.Combine(folder, Guid.NewGuid() + extension);
             }
@@ -246,6 +247,20 @@ namespace Typedown.Core.Utilities
                 return Path.Combine(Path.GetTempPath(), Guid.NewGuid() + extension);
             }
         }
+
+        private static string TempFolder => Path.Combine(Config.GetLocalFolderPath(), "temp");
+
+        /// <summary>The temporary files a crash left with a document's or a script's content, older than a day, deleted
+        /// (the audit of 2026-12-23, L13). Off the window's thread; never throws.</summary>
+        public static void SweepTempFiles() => System.Threading.Tasks.Task.Run(() =>
+        {
+            try
+            {
+                var removed = TempFiles.Sweep(TempFolder, Path.GetTempPath(), DateTime.UtcNow, TempFiles.MaxAge);
+                if (removed > 0) Log.Debug($"temp: {removed} left-over temporary file(s) deleted");
+            }
+            catch (Exception ex) { Log.Debug($"temp: sweep failed: {ex.Message}"); }
+        });
 
         public static HtmlImgTag MatchHtmlImg(string html)
         {

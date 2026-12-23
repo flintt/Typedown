@@ -131,6 +131,8 @@ namespace Typedown
             // The runtime installed just now: the install window waited for the main window.
             WebViewInstallWindow.CloseKept();
             ListenPipe(window.DispatcherQueue);
+            // Print and PDF pages, upload scripts a crash left behind (older than a day).
+            Core.Utilities.Common.SweepTempFiles();
             // Local automation: nothing listens until the setting is turned on (docs/automation-api-spec.md, 5.1).
             Services.Automation.AutomationService.Initialize();
             // New from Clipboard from other programs: registered only when Settings > General has it on.
