@@ -328,6 +328,76 @@ namespace Typedown.ReliabilityTests
             Assert.AreEqual("replacement\n", await File.ReadAllTextAsync(recovery[0]));
         }
 
+        // A save whose replace keeps failing (the file read-only, held by another program, a sync client's lock) while
+        // the folder is writable: each failure kept its finished temp as the recovery copy, and the automatic save tried
+        // every five seconds - a new full-size hidden file each time, about 12 a minute (the audit of 2026-12-23, P1).
+        // Only the newest is kept: each holds the document as it was saved, the newer ones all it had and more.
+        [TestMethod]
+        public async Task RepeatedFailedReplacesKeepOneRecoveryCopy()
+        {
+            using var directory = new TestDirectory();
+            var path = directory.File("document.md");
+            // A name the replace cannot take on any system: a folder is there. (On Windows a locked file does the same:
+            // LockedWindowsTargetKeepsOneRecoveryCopy.)
+            Directory.CreateDirectory(path);
+            File.WriteAllText(Path.Combine(path, "inside.txt"), "x");
+
+            for (var i = 1; i <= 3; i++)
+            {
+                await AssertAtomicWriteFailure(() => SafeFile.WriteAllTextAtomicAsync(path, $"save {i}\n"));
+                // The automatic save's next try comes seconds later.
+                foreach (var temp in Directory.GetFiles(directory.Path, ".document.md.*.tmp"))
+                    File.SetLastWriteTimeUtc(temp, DateTime.UtcNow.AddSeconds(-10));
+            }
+
+            var kept = Directory.GetFiles(directory.Path, ".document.md.*.tmp");
+            Assert.AreEqual(1, kept.Length, "one recovery copy, not one per failed save");
+            Assert.AreEqual("save 3\n", await File.ReadAllTextAsync(kept[0]), "the newest kept");
+            Assert.AreEqual("x", File.ReadAllText(Path.Combine(path, "inside.txt")), "what had the name left as it was");
+        }
+
+        // The same with the file there and held open without sharing (Windows): the original whole, one recovery copy.
+        [TestMethod]
+        public async Task LockedWindowsTargetKeepsOneRecoveryCopy()
+        {
+            if (!OperatingSystem.IsWindows())
+                Assert.Inconclusive("Windows sharing locks are required for this assertion.");
+
+            using var directory = new TestDirectory();
+            var path = directory.File("locked.md");
+            await File.WriteAllTextAsync(path, "original\n");
+
+            using (new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                for (var i = 1; i <= 3; i++)
+                {
+                    await AssertAtomicWriteFailure(() => SafeFile.WriteAllTextAtomicAsync(path, $"save {i}\n"));
+                    foreach (var temp in Directory.GetFiles(directory.Path, ".locked.md.*.tmp"))
+                        File.SetLastWriteTimeUtc(temp, DateTime.UtcNow.AddSeconds(-10));
+                }
+
+            Assert.AreEqual("original\n", await File.ReadAllTextAsync(path));
+            var kept = Directory.GetFiles(directory.Path, ".locked.md.*.tmp");
+            Assert.AreEqual(1, kept.Length, "one recovery copy, not one per failed save");
+            Assert.AreEqual("save 3\n", await File.ReadAllTextAsync(kept[0]));
+        }
+
+        // A save of the same file going on in another window at the same moment has its temp beside the file too, written
+        // just now: not taken for an older recovery copy.
+        [TestMethod]
+        public async Task AFailedReplaceLeavesAnotherSavesFreshTempAlone()
+        {
+            using var directory = new TestDirectory();
+            var path = directory.File("document.md");
+            Directory.CreateDirectory(path);
+            var fresh = directory.File(".document.md.0123456789abcdef.tmp");
+            await File.WriteAllTextAsync(fresh, "another save, under way\n");
+
+            await AssertAtomicWriteFailure(() => SafeFile.WriteAllTextAtomicAsync(path, "mine\n"));
+
+            Assert.IsTrue(File.Exists(fresh), "a temp written in the last seconds is not an old recovery copy");
+            Assert.AreEqual(2, Directory.GetFiles(directory.Path, ".document.md.*.tmp").Length);
+        }
+
         [TestMethod]
         public async Task BackupCanBeReadOverwrittenAndDeleted()
         {

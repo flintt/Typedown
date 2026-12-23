@@ -224,6 +224,7 @@ namespace Typedown.Core.Utilities
             var tempPath = Path.Combine(string.IsNullOrEmpty(directory) ? "." : directory, $".{Path.GetFileName(path)}.{Guid.NewGuid():N}.tmp");
             RemoveStaleTemps(directory, path);
             var keepTemp = false;
+            var started = DateTime.UtcNow;
             // The rename below makes the temp file the target, attributes and all: remember the target's own.
             FileAttributes? previous = null;
             try { if (File.Exists(path)) previous = File.GetAttributes(path); } catch { }
@@ -290,6 +291,7 @@ namespace Typedown.Core.Utilities
                     // leave a partial file — keep the original intact and the finished temp file as a recovery
                     // copy, and report the failure to the caller so it can prompt or retry.
                     keepTemp = true;
+                    RemoveOlderRecoveryCopies(path, tempPath, started);
                     throw;
                 }
                 RestoreAttributes(path, previous);
@@ -302,6 +304,29 @@ namespace Typedown.Core.Utilities
                     try { if (File.Exists(tempPath)) File.Delete(tempPath); } catch { }
                 }
             }
+        }
+
+        /// <summary>
+        /// A failed replace's recovery copy kept (<paramref name="kept"/>): the ones earlier failed saves of the file kept
+        /// go. The automatic save tries every few seconds, and a file it could not replace (read-only, held by another
+        /// program, a sync client's lock) with its folder writable left a new full-size hidden copy each time - about 12 a
+        /// minute, 1.4 GB in an hour for a 2 MB document (the audit of 2026-12-23, P1). Each held the document as it was
+        /// saved, the newer all the older had and more: the newest alone is the copy to be found. Only while something has
+        /// the file's name (a temp beside a name that is free may be the only copy of a save cut off part way: see
+        /// RemoveStaleTemps), and not one written since a moment before this save began (another save of the same file,
+        /// from another window, under way).
+        /// </summary>
+        private static void RemoveOlderRecoveryCopies(string path, string kept, DateTime started)
+        {
+            try
+            {
+                if (!File.Exists(path) && !Directory.Exists(path)) return;
+                foreach (var older in Leftovers(path).Temps)
+                    if (!string.Equals(older.FullName, System.IO.Path.GetFullPath(kept), StringComparison.OrdinalIgnoreCase)
+                        && older.LastWriteTimeUtc < started - TimeSpan.FromSeconds(2))
+                        try { older.Delete(); } catch { }
+            }
+            catch { }
         }
 
         /// <summary>
