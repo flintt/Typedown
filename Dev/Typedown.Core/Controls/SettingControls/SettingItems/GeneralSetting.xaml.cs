@@ -47,11 +47,20 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems
         // and goes back to what it was when none is given), never by a two-way binding.
         private bool showingFileIcon;
 
+        // Only when the box shows another choice, and by index: the setting's value is a new box each time, and set as
+        // the SelectedItem again from inside the box's own SelectionChanged (a choice applied, ApplyFileIcon) the box
+        // kept that box, which matched no item of its list, so UI Automation read the selection as the enum's own name
+        // ("App" for "App icon": E2E SC01).
         private void ShowFileIcon()
         {
             if (Settings == null || fileIconBox == null) return;
+            var icons = Typedown.Core.Enums.Enumerable.MarkdownFileIcons;
+            var index = icons.Count - 1;
+            while (index >= 0 && icons[index] != Settings.MarkdownFileIcon) index--;
+            if (fileIconBox.SelectedIndex == index) return;
+            Log.Debug($"file icon: the box shows {Settings.MarkdownFileIcon} (was {fileIconBox.SelectedItem})");
             showingFileIcon = true;
-            try { fileIconBox.SelectedItem = Settings.MarkdownFileIcon; }
+            try { fileIconBox.SelectedIndex = index; }
             finally { showingFileIcon = false; }
         }
 
@@ -79,6 +88,7 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems
         private async void OnFileIconChanged(object sender, SelectionChangedEventArgs e)
         {
             if (showingFileIcon || Settings == null || (sender as ComboBox)?.SelectedItem is not MarkdownFileIcon choice || choice == Settings.MarkdownFileIcon) return;
+            Log.Debug($"file icon: {choice} chosen in the box (the setting {Settings.MarkdownFileIcon})");
             if (choice == MarkdownFileIcon.Custom)
             {
                 if (!await PickCustomIconAsync()) { ShowFileIcon(); return; }
