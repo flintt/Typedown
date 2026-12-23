@@ -1,4 +1,5 @@
 import loadRenderer from '../../renderers'
+import TokenCache from './tokenCache'
 import { CLASS_OR_ID } from '../../config'
 import { dropScriptLinks } from '../../utils/diagramSanitize'
 import { conflict, mixins, camelToSnake, loadImage } from '../../utils'
@@ -93,7 +94,8 @@ class StateRender {
     this.mermaidRenderRequestId = 0
     this.mermaidRenderQueue = Promise.resolve()
     this.diagramCache = new Map()
-    this.tokenCache = new Map()
+    // Bounded by characters (tokenCache.js).
+    this.tokenCache = new TokenCache()
     this.labels = new Map()
     this.urlMap = new Map()
     this.renderingTable = null

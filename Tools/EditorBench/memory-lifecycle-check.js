@@ -3,7 +3,8 @@
 // - visual and source mode switched back and forth on a long document with no footnotes: one footnote tool and one of
 //   each floating tool on the page, and the JS heap after a GC not growing round after round (each switch left a
 //   footnote tool and about 4.7 MB behind, fixed in 34a8341e);
-// - 25 documents with 20 formulas each, then one with none: no formula kept (500 were, 10.9 MB of a 22.6 MB heap).
+// - 25 documents with 20 formulas each, then one with none: no formula kept (500 were, 10.9 MB of a 22.6 MB heap);
+// - 20 long documents: the tokens kept within their bound (the audit's P4).
 // Documents kept for their tab coming back are dropped before each measure, as they are a bounded cache of their own.
 //
 //   node memory-lifecycle-check.js
@@ -64,6 +65,29 @@ const GROWTH_MAX = 2.5e6;
     console.log(`  formulas kept: ${before} with the last formula document shown, ${after} after one with none; heap ${(mathHeap / 1e6).toFixed(1)} MB`);
     check(before > 0 && before <= 40, 'with a formula document shown, its own formulas are kept', before);
     check(after === 0, 'none kept once a document with no formulas is shown', after);
+
+    // Tokens (the audit's P4, 2026-12-23): the leaf texts' tokens were kept for every document opened in the window, and
+    // the audit thought typing at a long paragraph's end added the whole paragraph at every key (measured, it does not:
+    // 20 keys at the end of a 20,000-character paragraph left the cache as it was). 20 documents of about 190,000 characters each, every one drawn whole:
+    // the texts the cache holds stay within its 2,000,000 characters (StateRender.tokenCache, tokenCache.js).
+    const tokenChars = () => page.evaluate(() => {
+      const cache = window.__typedownMuya.contentState.stateRender.tokenCache;
+      let n = 0;
+      for (const text of (cache.map || cache).keys()) n += text.length;
+      return n;
+    });
+    const drawn = async () => {
+      for (let i = 0; i < 200 && await page.evaluate(() => !!window.__typedownMuya.contentState.stateRender.progressive); i++) await pause(100);
+    };
+    const tokenDoc = d => Array.from({ length: 1700 }, (_, i) => `Paragraph ${d}-${i}: words with **bold**, *emphasis* and a [link](https://example.com/${d}/${i}) to make tokens of.\n`).join('\n');
+    for (let d = 0; d < 20; d++) {
+      await load(tokenDoc(d));
+      await drawn();
+    }
+    const afterDocs = await tokenChars();
+    const docsHeap = await heap();
+    console.log(`  tokens kept: ${afterDocs} characters after 20 documents of ${tokenDoc(0).length} (heap ${(docsHeap / 1e6).toFixed(1)} MB)`);
+    check(afterDocs <= 2000000, 'the token cache holds at most 2,000,000 characters after 20 long documents', afterDocs);
     if (errors.length) failures.push(`page errors: ${errors.slice(0, 3).join(' | ')}`);
   } finally {
     await close();
