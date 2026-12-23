@@ -178,5 +178,37 @@ namespace Typedown.Automation.Tests
                 }
             });
         }
+
+        // The audit's P15 (2026-12-23): a report of a long document cost the host several copies of the text each time -
+        // the change put in with two Substrings and a concatenation, and the arguments read with a buffer that doubled as
+        // the text's one string filled it. One letter typed into a document of a million characters allocated about 18 MB
+        // (36 bytes a character) here; now the new text, the text read out and the reader's pooled buffers.
+        [Fact]
+        public void AReportOfALongDocumentAllocatesAboutTheTextTwice()
+        {
+            var sb = new System.Text.StringBuilder();
+            while (sb.Length < 1_000_000) sb.Append("Some words of a paragraph, \"quoted\" and \\ escaped. ");
+            var doc = sb.ToString();
+            var texts = new Dictionary<string, string>();
+            var json = JsonConvert.SerializeObject(new { text = doc, edit = new { kind = "insert", inserted = "x" } }, EditorMessages.Settings);
+            Assert.True(EditorMessages.Apply(texts, new EditorMessages.EditorMessage { Name = "MarkdownChange", Args = json }, out _));
+            var at = json.IndexOf(" words", json.Length / 2, StringComparison.Ordinal) + 1;
+            void Report(int r, out string text)
+            {
+                var msg = EditorMessages.Read(JsonConvert.SerializeObject(new { type = "diffmsg", name = "MarkdownChange", args = "x", diff = true, start = at, end = at }, EditorMessages.Settings));
+                Assert.True(EditorMessages.Apply(texts, msg, out var full));
+                text = EditorMessages.ParseArgs(full)["text"].ToString();
+            }
+            Report(0, out _);
+            var before = GC.GetAllocatedBytesForCurrentThread();
+            const int reports = 10;
+            string last = null;
+            for (var r = 1; r <= reports; r++) Report(r, out last);
+            var each = (GC.GetAllocatedBytesForCurrentThread() - before) / reports;
+            Assert.Equal(doc.Length + reports + 1, last.Length);
+            Assert.Equal(doc.Substring(0, 50), last.Substring(0, 50));
+            // The JSON text is a little longer than the document (its escapes): two copies of it are about 4.2 MB.
+            Assert.True(each < 6L * doc.Length, $"a report allocated {each:N0} bytes for a document of {doc.Length:N0} characters");
+        }
     }
 }

@@ -35,6 +35,33 @@ namespace Typedown.Automation
             return token;
         }
 
-        private static JsonTextReader Reader(string json) => new(new StringReader(json)) { DateParseHandling = DateParseHandling.None };
+        // The reader's buffers from a pool: a string value is read into a buffer that doubles as it fills, and the editor
+        // page's report of a long document (its whole text one string) made a run of large objects each time - about
+        // two thirds of what reading such a report allocated (the audit's P15, 2026-12-23).
+        private static JsonTextReader Reader(string json) => new(new StringReader(json)) { DateParseHandling = DateParseHandling.None, ArrayPool = CharPool.Instance };
+
+        // Netstandard 2.0 has no ArrayPool (System.Buffers is a package): the reader's two buffers kept for the thread's
+        // next read (the read text, and the JSON as it is read - both grow to a long string's length), each up to
+        // KeptChars; a longer one is let go.
+        private sealed class CharPool : IArrayPool<char>
+        {
+            public static readonly CharPool Instance = new();
+            private const int KeptChars = 4 * 1024 * 1024;
+            [System.ThreadStatic] private static char[]? first, second;
+
+            public char[] Rent(int minimumLength)
+            {
+                if (first != null && first.Length >= minimumLength) { var a = first; first = null; return a; }
+                if (second != null && second.Length >= minimumLength) { var a = second; second = null; return a; }
+                return new char[minimumLength];
+            }
+
+            public void Return(char[] array)
+            {
+                if (array.Length > KeptChars) return;
+                if (first == null || (second != null && first.Length < second.Length && first.Length < array.Length)) first = array;
+                else if (second == null || second.Length < array.Length) second = array;
+            }
+        }
     }
 }

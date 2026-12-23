@@ -1,3 +1,4 @@
+using System;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json.Serialization;
@@ -66,7 +67,9 @@ namespace Typedown.Core.Services
                 text = null;
                 return false;
             }
-            text = texts[msg.Name] = baseText.Substring(0, msg.Start) + args + baseText.Substring(msg.End);
+            // One new string: Substring + args + Substring made two more copies of the text first, each a large object
+            // for a long document, at every report (the audit's P15).
+            text = texts[msg.Name] = string.Concat(baseText.AsSpan(0, msg.Start), args.AsSpan(), baseText.AsSpan(msg.End));
             return true;
         }
     }
