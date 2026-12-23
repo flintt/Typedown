@@ -268,6 +268,44 @@ internal static partial class Program
         }
     }
 
+    /// <summary>
+    /// HU12 (P7): a key the app registers but then does not take (Ctrl+A, taken only when the editor has the focus),
+    /// pressed in the folder search's box while the window's thread is held: the hook keeps it from the page while the
+    /// thread does not answer, and must send it again when nothing takes it - it was lost. The box's text all selected by
+    /// it, a letter typed after replaces it.
+    /// </summary>
+    private static async Task HU12(List<string> notes)
+    {
+        using var c = await Session("e2e HU12");
+        using var blocker = await Session("e2e HU12 block");
+        var id = await Open(c, Fixture("hu12.md", "# HU12\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        try
+        {
+            await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } });
+            await OpenFolderSearch(window);
+            TypeText("abc");
+            await Task.Delay(800);
+            var block = blocker.Call("test.ui.block", new { windowId, ms = 3000 });
+            await Task.Delay(500);
+            Chord("Ctrl+A");
+            await block.WaitAsync(TimeSpan.FromSeconds(20));
+            await Task.Delay(1000);
+            TypeText("z");
+            await Task.Delay(1000);
+            var box = FindIn(window, "SearchTextBox");
+            var text = box != null && box.TryGetCurrentPattern(ValuePattern.Pattern, out var v) ? ((ValuePattern)v).Current.Value : "(no box)";
+            notes.Add($"the box after Ctrl+A while the thread was held, then z: '{text}'");
+            Check(text == "z", $"Ctrl+A pressed while the window's thread was held reaches the box when nothing in the app takes it ('{text}'; 'abcz' is the key lost)");
+        }
+        finally
+        {
+            try { Chord("Esc"); } catch { }
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
+
     private static async Task<int> RowCount(Client c, string windowId) => (int?)(await FolderState(c, windowId))["rowCount"] ?? -1;
 
     /// <summary>

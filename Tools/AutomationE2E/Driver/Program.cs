@@ -492,6 +492,7 @@ internal static partial class Program
             await Case("HU08 Quick Open with a favourite on a computer that does not answer comes at once; a name typed fast among 20,000 files does not hold the window's thread; the folder search looks at no folder on it (audit 2026-12-23 P20, P24)", HU08);
             await Case("HU09 three windows opened and closed start no watchdog thread of their own (audit 2026-12-23 P14)", HU09);
             await Case("HU10 the folder search leaves an online-only file unread and does not walk a junction to the folder above (audit 2026-12-23 P10)", HU10);
+            await Case("HU12 Ctrl+A in the folder search's box while the window's thread is held: the key the app registers and then does not take reaches the box (audit 2026-12-23 P7)", HU12);
             // An edition's own cases (Edition.<name>.cs beside this file, in the edition's repository); none here.
             var editionCases = new List<(string Name, Func<List<string>, Task> Run)>();
             EditionCases(editionCases);

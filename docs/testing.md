@@ -513,6 +513,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | HU08 | Quick Open with a favourite on a computer that does not answer comes at once; a name typed fast among 20,000 files does not hold the window's thread; the folder search looks at no folder on it (audit 2026-12-23 P20, P24) |
 | HU09 | three windows opened and closed start no watchdog thread of their own (audit 2026-12-23 P14) |
 | HU10 | the folder search leaves an online-only file unread and does not walk a junction to the folder above (audit 2026-12-23 P10) |
+| HU12 | Ctrl+A in the folder search's box while the window's thread is held: the key the app registers and then does not take reaches the box (audit 2026-12-23 P7) |
 | DP01 | the window is per-monitor DPI aware (not stretched, so not blurred, on a scaled screen) |
 | DR01 | files dragged from Explorer onto the editor: a Markdown file opens, a picture goes into the document |
 | DS01 | one file dragged from Explorer: Open and Send to phone areas show during the drag; on the main area it opens, on the strip a card comes first, Send sends it without opening it |
