@@ -388,6 +388,101 @@ internal static partial class Program
         }
     }
 
+
+    // Audit 2026-12-23 M9: every look at the file on disk (a tab switched back to, the check before a save) took the disk's
+    // format before anything was decided - a line ending change not saved yet was undone, and the encoding chosen with
+    // Reopen with encoding gave way to the guess, which a save then wrote.
+    private static async Task SB10(List<string> notes)
+    {
+        System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+        using var c = await Session("e2e SB10");
+        var lf = Fixture("sb10-lf.md", "# SB10\n\nline one\nline two\n");
+        var gbk = Path.Combine(fixtures, "sb10-gbk.md");
+        // "# 中文标题\n\n内容\n" in GBK, no mark: read as UTF-8 it is lost (SB05).
+        File.WriteAllBytes(gbk, new byte[] { 0x23, 0x20, 0xD6, 0xD0, 0xCE, 0xC4, 0xB1, 0xEA, 0xCC, 0xE2, 0x0A, 0x0A, 0xC4, 0xDA, 0xC8, 0xDD, 0x0A });
+        var other = Fixture("sb10-other.md", "# other\n");
+        var id = await Open(c, lf);
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        var hidden = (string?)(await c.Call("test.settings.get", new { windowId, name = "StatusBarHiddenItems" }))["value"];
+        AutomationElement Find(string automationId) =>
+            Deep.First(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.AutomationIdProperty, automationId))
+            ?? throw new CaseFailed($"no {automationId}");
+        async Task<JToken?> Asked()
+        {
+            try { return await c.Call("test.dialog.press", new { windowId, button = "none" }); } catch (JsonRpcRemoteException) { return null; }
+        }
+        var otherId = (string?)null;
+        var gbkId = (string?)null;
+        try
+        {
+            await c.Call("window.setView", new { windowId, statusBar = true, mode = "visual", bounds = new { x = 20, y = 20, width = 1400, height = 800 } });
+            await c.Call("test.settings.set", new { windowId, name = "StatusBarHiddenItems", value = "" });
+            await Task.Delay(1200);
+
+            // 1. CRLF chosen, not saved; away to another tab and back; the save writes CRLF.
+            await Click(window, Find("StatusBarFileFormat"));
+            await Task.Delay(700);
+            await ClickInPopup(window, Find("LineEndingCRLF"));
+            await Task.Delay(800);
+            Check(BarText(window, "StatusBarFileFormat").Contains("CRLF"), "CRLF chosen");
+            otherId = await Open(c, other);
+            await Task.Delay(1200);
+            await c.Call("document.focus", new { documentId = id });
+            await Task.Delay(1500);
+            var back = BarText(window, "StatusBarFileFormat");
+            notes.Add($"line ending after switching back: '{back}'");
+            Check(back.Contains("CRLF"), $"back on the tab, the line ending not saved yet is still CRLF ({back})");
+            await c.Call("document.save", new { documentId = id });
+            await Task.Delay(800);
+            var saved = System.Text.Encoding.ASCII.GetString(File.ReadAllBytes(lf));
+            notes.Add($"saved: {saved.Split("\r\n").Length - 1} CRLF");
+            Check(saved.Contains("line one\r\nline two\r\n"), "the save wrote CRLF");
+
+            // 2. Reopened as GB18030; away and back; edited and saved: the file is still GB18030, nothing asked.
+            gbkId = await Open(c, gbk);
+            await Task.Delay(1500);
+            await Click(window, Find("StatusBarFileFormat"));
+            await Task.Delay(700);
+            await ClickInPopup(window, Find("ReopenWithEncoding"));
+            await Task.Delay(700);
+            await ClickInPopup(window, Find("Reopen-gb18030"));
+            await Task.Delay(2000);
+            Check(((string?)(await Get(c, gbkId))["text"] ?? "").Contains("中文标题"), "read again as GB18030, the text is the Chinese");
+            await c.Call("document.focus", new { documentId = otherId });
+            await Task.Delay(1200);
+            await c.Call("document.focus", new { documentId = gbkId });
+            await Task.Delay(2000);
+            var asked = await Asked();
+            notes.Add($"after switching back: {(asked == null ? "nothing asked" : $"asked '{asked["title"]}' / '{asked["content"]}'")}");
+            Check(asked == null, "switching back asks nothing (the file was not changed)");
+            var encoding = BarText(window, "StatusBarFileFormat");
+            notes.Add($"encoding after switching back: '{encoding}'");
+            Check(encoding.Contains("GB18030"), $"the status bar still says GB18030 ({encoding})");
+            var text = (string?)(await Get(c, gbkId))["text"] ?? "";
+            await c.Call("document.replace", new { documentId = gbkId, baseRevision = await Revision(c, gbkId), text = text + "\n更多\n" });
+            await Task.Delay(800);
+            JToken? refusal = null;
+            try { await c.Call("document.save", new { documentId = gbkId }); }
+            catch (JsonRpcRemoteException e) { refusal = e.ErrorData; }
+            notes.Add($"document.save: {refusal?.ToString(Newtonsoft.Json.Formatting.None) ?? "saved"}");
+            Check(refusal == null, "the save is not refused");
+            await Task.Delay(800);
+            var bytes = File.ReadAllBytes(gbk);
+            var gb = System.Text.Encoding.GetEncoding("gb18030").GetString(bytes);
+            notes.Add($"on disk: {bytes.Length} bytes, as GB18030 '{gb.Replace("\n", "\\n")}'");
+            Check(bytes.Take(10).SequenceEqual(new byte[] { 0x23, 0x20, 0xD6, 0xD0, 0xCE, 0xC4, 0xB1, 0xEA, 0xCC, 0xE2 }) && gb.Contains("更多"),
+                "the file was written in GB18030, the new text too");
+        }
+        finally
+        {
+            try { Send(Key(0x1B, false), Key(0x1B, true)); } catch { }
+            try { await c.Call("test.dialogs.dismiss"); } catch { }
+            try { await c.Call("test.settings.set", new { windowId, name = "StatusBarHiddenItems", value = hidden }); } catch { }
+            foreach (var d in new[] { gbkId, otherId, id })
+                if (d != null) try { await c.Call("document.close", new { documentId = d, discard = true }); } catch { }
+        }
+    }
     // The heading the caret is under, and a click on it opens the outline.
     private static async Task SB06(List<string> notes)
     {

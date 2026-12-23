@@ -884,7 +884,8 @@ namespace Typedown.Core.ViewModels
             if (DiskHash == 0 || !File.Exists(path)) return null;
             try
             {
-                var (text, format) = await TextFileFormat.ReadAsync(path);
+                // In the encoding the reader chose, if they did: the guess would see another text and call it a change.
+                var (text, format) = await TextFileFormat.ReadAsync(path, FileFormat?.EncodingForRereading);
                 return DiskConflict.ChangedSinceKnown(Common.SimpleHash(text), DiskHash, EditorViewModel.FileHash, toWrite) ? (text, format) : null;
             }
             catch (Exception ex)
@@ -2399,6 +2400,8 @@ namespace Typedown.Core.ViewModels
             string text = null;
             TextFileFormat format = null;
             ulong diskHash = 0;
+            // The encoding the reader chose for this file (Reopen with encoding), read in again; else guessed.
+            var reread = FileFormat?.EncodingForRereading;
             for (var i = 0; i < 10; i++)
             {
                 if (disposables.IsDisposed || FilePath != path || !op.Shown)
@@ -2421,7 +2424,7 @@ namespace Typedown.Core.ViewModels
                     // after the switch (OL05, 3000 headings, W10 job 183, 2026-11-05).
                     var (reloaded, hash) = await Task.Run(async () =>
                     {
-                        var read = await TextFileFormat.ReadAsync(path);
+                        var read = await TextFileFormat.ReadAsync(path, reread);
                         return (read, Common.SimpleHash(read.Text));
                     });
                     diskHash = hash;
@@ -2443,7 +2446,9 @@ namespace Typedown.Core.ViewModels
             }
             if (text == null || disposables.IsDisposed || FilePath != path || !op.Shown)
                 return;
-            FileFormat = format;
+            // The disk's format is taken only with the disk's text (each ApplyDiskText below, or the same text found
+            // there): taken here, before anything was decided, it undid a line ending or UTF-8 change not saved yet, and a
+            // guessed encoding replaced the reader's choice and was saved in (audit 2026-12-23 M9).
 
             if (diskHash == EditorViewModel.FileHash || diskHash == DiskHash)
             {
@@ -2453,6 +2458,7 @@ namespace Typedown.Core.ViewModels
             Log.Debug($"external change: '{Path.GetFileName(path)}' holds another version ({(EditorViewModel.Saved ? "nothing" : "changes")} unsaved here)");
             if (diskHash == EditorViewModel.CurrentHash)
             {
+                FileFormat = format;
                 EditorViewModel.FileHash = diskHash;
                 EditorViewModel.Saved = true;
                 return;
@@ -2467,6 +2473,7 @@ namespace Typedown.Core.ViewModels
             // reloaded with no question, as it always has; one with changes of the reader's own is still asked about.
             if (EditorViewModel.Saved && !SettingsViewModel.AskBeforeReload && putBack == null)
             {
+                FileFormat = format;
                 ApplyDiskText(text);
                 return;
             }
@@ -2487,6 +2494,7 @@ namespace Typedown.Core.ViewModels
                         return;
                 }
                 EditionHooks.ReportDocumentOnDisk(path, text, written: false);
+                FileFormat = format;
                 ApplyDiskText(text, keepHistory: true);
                 // Decided by the setting, with no question: the list is the only place that says so, and where theirs went.
                 NoteFileDecision("reloaded", path, "FileNotice.ReloadedOverMine", "Reloaded the version on disk over your changes; Ctrl+Z brings them back.", copied, copyFailed: mine != null && copied == null);
@@ -2526,6 +2534,7 @@ namespace Typedown.Core.ViewModels
                         return;
                     EditionHooks.ReportDocumentOnDisk(path, text, written: false);
                     // Put back: the newer text one Ctrl+Z away too.
+                    FileFormat = format;
                     ApplyDiskText(text, keepHistory: unsaved || putBack != null);
                     // What was chosen, in the list (the dialog is gone): the reader's changes kept as a copy and one undo back.
                     if (putBack != null)

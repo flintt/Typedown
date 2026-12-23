@@ -27,12 +27,25 @@ namespace Typedown.Core.Utilities
         /// <summary>"\n", "\r\n" or "\r"; the one the file used most, and what a save writes back.</summary>
         public string LineEnding { get; }
 
-        private TextFileFormat(Encoding encoding, bool hasByteOrderMark, string lineEnding, bool lossyDecode = false)
+        /// <summary>
+        /// True when the reader chose <see cref="Encoding"/> for a file with no byte order mark (the status bar's
+        /// "Reopen with encoding"), not the guess: every later read of the file - on a change on disk, before a save -
+        /// reads it in that encoding again (<see cref="EncodingForRereading"/>), or the guess came back and the file
+        /// was saved in it (audit 2026-12-23 M9).
+        /// </summary>
+        public bool EncodingChosen { get; }
+
+        /// <summary>The encoding a file read in this shape is read in again (<see cref="ReadAsync"/>'s second
+        /// argument): the reader's choice, or null to guess as the first read did.</summary>
+        public Encoding EncodingForRereading => EncodingChosen ? Encoding : null;
+
+        private TextFileFormat(Encoding encoding, bool hasByteOrderMark, string lineEnding, bool lossyDecode = false, bool encodingChosen = false)
         {
             Encoding = encoding;
             HasByteOrderMark = hasByteOrderMark;
             LineEnding = lineEnding;
             LossyDecode = lossyDecode;
+            EncodingChosen = encodingChosen;
         }
 
         /// <summary>
@@ -53,7 +66,8 @@ namespace Typedown.Core.Utilities
             // The reader's choice for a file with no byte order mark (the status bar's encoding menu): GBK, Big5...
             if (bomLength == 0) encoding = encodingWithoutMark ?? GuessEncoding(bytes, ansiCodePage ?? CultureInfo.CurrentCulture.TextInfo.ANSICodePage);
             var text = encoding.GetString(bytes, bomLength, bytes.Length - bomLength);
-            var format = new TextFileFormat(encoding, bomLength > 0, DetectLineEnding(text), !RoundTrips(encoding, bytes, bomLength, text));
+            var format = new TextFileFormat(encoding, bomLength > 0, DetectLineEnding(text), !RoundTrips(encoding, bytes, bomLength, text),
+                encodingChosen: bomLength == 0 && encodingWithoutMark != null);
             return (Normalize(text), format);
         }
 
@@ -208,7 +222,7 @@ namespace Typedown.Core.Utilities
         public string LineEndingLabel => LineEnding == "\r\n" ? "CRLF" : LineEnding == "\r" ? "CR" : "LF";
 
         /// <summary>This shape written with another line ending.</summary>
-        public TextFileFormat WithLineEnding(string lineEnding) => new(Encoding, HasByteOrderMark, lineEnding, LossyDecode);
+        public TextFileFormat WithLineEnding(string lineEnding) => new(Encoding, HasByteOrderMark, lineEnding, LossyDecode, EncodingChosen);
 
         /// <summary>
         /// This shape turned into UTF-8 (no mark), the line ending kept: what the reader asked for, so the text as shown

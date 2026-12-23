@@ -150,6 +150,32 @@ public class TextFileFormatTests
     }
 
     [Fact]
+    public void The_readers_choice_is_kept_for_every_later_read_of_the_file()
+    {
+        // Audit 2026-12-23 M9: after "Reopen with encoding > Big5" the next read of the file (a change on disk, the check
+        // before a save) guessed again, and the guess (GBK on a Chinese Windows) was what the file got saved in.
+        var text = "# 標題\n\n這是繁體中文。\n";
+        var bytes = Encoding.GetEncoding("big5").GetBytes(text);
+        var (_, chosen) = TextFileFormat.Read(bytes, TextFileFormat.EncodingByName("big5"), ansiCodePage: 936);
+        Assert.True(chosen.EncodingChosen);
+        Assert.NotNull(chosen.EncodingForRereading);
+        var (again, rereadFormat) = TextFileFormat.Read(bytes, chosen.EncodingForRereading, ansiCodePage: 936);
+        Assert.Equal(text, again);
+        Assert.Equal("BIG5", rereadFormat.EncodingLabel);
+        Assert.True(rereadFormat.EncodingChosen);
+        // A line ending changed keeps the choice; turned into UTF-8 it is no longer a choice of the file's encoding.
+        Assert.True(chosen.WithLineEnding("\r\n").EncodingChosen);
+        Assert.False(chosen.AsUtf8().EncodingChosen);
+        // A guess is not a choice: read again, it is guessed again.
+        var (_, guessed) = TextFileFormat.Read(bytes, ansiCodePage: 936);
+        Assert.False(guessed.EncodingChosen);
+        Assert.Null(guessed.EncodingForRereading);
+        // A byte order mark decides by itself: nothing chosen.
+        var marked = new byte[] { 0xEF, 0xBB, 0xBF }.Concat(Encoding.UTF8.GetBytes(text)).ToArray();
+        Assert.False(TextFileFormat.Read(marked, TextFileFormat.EncodingByName("big5")).Format.EncodingChosen);
+    }
+
+    [Fact]
     public void Every_encoding_offered_to_reopen_with_is_there()
     {
         foreach (var name in TextFileFormat.ReopenEncodings) Assert.NotNull(TextFileFormat.EncodingByName(name));
