@@ -515,7 +515,11 @@ namespace Typedown.Controls
         }
 
         private bool released;
-        private static readonly SemaphoreSlim imageReads = new(4);
+        // Four reads at a time of each kind: pictures on disk and pictures from the web wait apart. One semaphore for both let
+        // four web pictures from a server that does not answer hold every place for their 30 s, and the pictures on disk
+        // waited behind them and gave up (the audit of 2026-12-23, P24).
+        private static readonly SemaphoreSlim localImageReads = new(4);
+        private static readonly SemaphoreSlim webImageReads = new(4);
         private CancellationTokenSource imageReadLifetime;
 
         /// <summary>
@@ -664,6 +668,7 @@ namespace Typedown.Controls
             var deferral = args.GetDeferral();
             var view = sender as CoreWebView2 ?? CoreWebView2;
             var entered = false;
+            SemaphoreSlim gate = null;
             try
             {
                 if (!IsEditorPage(view?.Source) || args.Request.Method != "GET" || args.ResourceContext != CoreWebView2WebResourceContext.Image)
@@ -673,12 +678,14 @@ namespace Typedown.Controls
                 }
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(imageReadLifetime.Token);
                 timeout.CancelAfter(TimeSpan.FromSeconds(30));
-                await imageReads.WaitAsync(timeout.Token);
-                entered = true;
                 MemoryStream stream;
                 string contentType;
                 var requestUri = new Uri(args.Request.Uri);
-                if (WebViewPagePolicy.Matches(requestUri.GetLeftPart(UriPartial.Path), HttpImageResource.Endpoint))
+                var web = WebViewPagePolicy.Matches(requestUri.GetLeftPart(UriPartial.Path), HttpImageResource.Endpoint);
+                gate = web ? webImageReads : localImageReads;
+                await gate.WaitAsync(timeout.Token);
+                entered = true;
+                if (web)
                 {
                     var addresses = System.Web.HttpUtility.ParseQueryString(requestUri.Query).GetValues("src");
                     var image = addresses?.Length == 1 ? await HttpImageResource.ReadAsync(addresses[0], cancellationToken: timeout.Token) : null;
@@ -713,7 +720,7 @@ namespace Typedown.Controls
             }
             finally
             {
-                if (entered) imageReads.Release();
+                if (entered) gate?.Release();
                 try { deferral.Complete(); } catch { }
             }
         }
