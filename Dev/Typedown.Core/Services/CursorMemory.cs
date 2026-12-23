@@ -31,7 +31,16 @@ namespace Typedown.Core.Services
         private static Dictionary<string, Entry> entries;
         private static bool dirty;
 
-        private static string StorePath => Path.Combine(Config.GetLocalFolderPath(), "cursors.json");
+        private static string storeFolder;
+
+        /// <summary>For the tests: where cursors.json is (null: the app's local folder); set, what was loaded is forgotten.</summary>
+        internal static string StoreFolder
+        {
+            get => storeFolder;
+            set { lock (sync) { storeFolder = value; entries = null; dirty = false; } }
+        }
+
+        private static string StorePath => Path.Combine(storeFolder ?? Config.GetLocalFolderPath(), "cursors.json");
 
         private static void EnsureLoaded()
         {
@@ -105,27 +114,40 @@ namespace Typedown.Core.Services
             }
         }
 
-        /// <summary>Writes pending changes to disk; cheap no-op when nothing changed.</summary>
+        // One write at a time, in the order the snapshots were taken: the save timer's (on the thread pool) and the
+        // window's close could write together, the older snapshot last.
+        private static readonly object writing = new();
+
+        /// <summary>
+        /// Writes pending changes to disk; cheap no-op when nothing changed. A write that fails leaves them pending for
+        /// the next flush and says so in the log: they were marked written before the write and the failure swallowed,
+        /// lost until the next caret move (the audit of 2026-12-23, P24; R09).
+        /// </summary>
         public static void Flush()
         {
-            Dictionary<string, Entry> snapshot;
-            lock (sync)
+            lock (writing)
             {
-                if (!dirty || entries == null) return;
-                if (entries.Count > MaxEntries)
-                    foreach (var key in entries.OrderBy(x => x.Value.Time).Take(entries.Count - MaxEntries).Select(x => x.Key).ToList())
-                        entries.Remove(key);
-                snapshot = new(entries);
-                dirty = false;
-            }
-            try
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(StorePath));
-                Typedown.Core.Utilities.SafeFile.WriteAllTextAtomic(StorePath, JsonConvert.SerializeObject(snapshot));
-            }
-            catch
-            {
-                // best effort
+                Dictionary<string, Entry> snapshot;
+                lock (sync)
+                {
+                    if (!dirty || entries == null) return;
+                    if (entries.Count > MaxEntries)
+                        foreach (var key in entries.OrderBy(x => x.Value.Time).Take(entries.Count - MaxEntries).Select(x => x.Key).ToList())
+                            entries.Remove(key);
+                    snapshot = new(entries);
+                    // Cleared now, set again by a change made while this is written (and by a failure below).
+                    dirty = false;
+                }
+                try
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(StorePath));
+                    Typedown.Core.Utilities.SafeFile.WriteAllTextAtomic(StorePath, JsonConvert.SerializeObject(snapshot));
+                }
+                catch (Exception ex)
+                {
+                    lock (sync) dirty = true;
+                    Typedown.Core.Utilities.Log.Debug($"cursor places: not written, tried again with the next flush: {ex.GetType().Name}: {ex.Message}");
+                }
             }
         }
 
