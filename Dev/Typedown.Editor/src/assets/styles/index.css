@@ -87,11 +87,11 @@ mark::after {
 .plain-prose .plain-md-block { text-indent: 0; letter-spacing: normal; }
 
 /* A Markdown block in a plain text file laid out as prose (components/CodeMirror/markdownBlocks): drawn as Markdown,
-   in the theme's colours; a click shows its lines. */
+   in the theme's colours; a click shows its lines. No bar at its left (the user, 2026-12-23): beside a quote's own bar
+   inside the block it read as the same bar twice - the tinted ground alone tells the block from the text around it. */
 .plain-prose .plain-md-block {
   padding: 4px 12px;
   margin: 2px 0;
-  border-left: 3px solid var(--themeColor);
   border-radius: 4px;
   background: var(--editorColor04);
   color: var(--editorColor);
