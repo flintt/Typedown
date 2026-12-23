@@ -1754,6 +1754,13 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public bool SessionRestorePending { get; private set; }
 
+        /// <summary>
+        /// The start's documents are in (LoadStartUpMarkdown done: the session's tabs, the untitled ones kept, a question
+        /// about recovering them answered). Until then the save timer writes no session: written over the blank tab the
+        /// window starts with, or before the untitled ones came back, a crash then lost the session (P13).
+        /// </summary>
+        public bool StartupDocumentsIn { get; private set; }
+
         public async Task LoadStartUpMarkdown()
         {
             var path = CommandLine.GetOpenFilePath(AppViewModel.CommandLineArgs);
@@ -1777,6 +1784,8 @@ namespace Typedown.Core.ViewModels
                     StartupTiming.Reached("opened file read, the session to come behind it");
                     Home?.ShowIfWanted();
                     sessionLoading = RestoreSessionBehindOpenedAsync();
+                    // The rest behind it: SessionRestorePending says when it is in.
+                    StartupDocumentsIn = true;
                     return;
                 }
             }
@@ -1808,6 +1817,7 @@ namespace Typedown.Core.ViewModels
             Home?.ShowIfWanted();
             await RecoverUntitledBackupsAsync();
             RestoreSessionTabs(session);
+            StartupDocumentsIn = true;
         }
 
         /// <summary>

@@ -485,11 +485,12 @@ namespace Typedown.Core.ViewModels
         /// The session written while the window is open, when it changed (the save timer's): the tabs and the one shown, as
         /// <see cref="SaveSession"/> writes them at the close - which was the only time they were, and a shutdown, a crash
         /// or the app ended from outside brought back the tabs of the close before (the audit of 2026-12-23, P13). Not while
-        /// the last session is still coming back, nor while the host says no (another window open, this one closing).
+        /// the start's documents are coming in or the last session is still coming back behind them, nor while the host
+        /// says no (another window open, this one closing).
         /// </summary>
         public void SaveSessionIfChanged()
         {
-            if (FileViewModel.SessionRestorePending || !SessionMemory.MayWriteWhileOpen()) return;
+            if (!FileViewModel.StartupDocumentsIn || FileViewModel.SessionRestorePending || !SessionMemory.MayWriteWhileOpen()) return;
             var (kept, active, activeId, order) = SessionNow(null);
             if (SessionMemory.SaveIfChanged(kept, active, activeId, order))
                 Log.Debug($"session: written while open ({kept.Count} file(s), {order.Count} tab(s))");
