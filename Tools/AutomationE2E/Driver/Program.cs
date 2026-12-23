@@ -183,6 +183,7 @@ internal static partial class Program
             await Case("PU01 PlantUML is not drawn by default (nothing goes to plantuml.com, the block says so); turned on it is, by the server set if one is, off again it is not", PU01);
             await Case("RV01 reveal: \"change\" scrolls a change off screen into view, the caret where it was; \"document\" leaves the page", RV01);
             await Case("IU01 File > Upload local images (PowerShell): each file uploaded once, every use replaced in one undo step, web, missing and code left alone", IU01);
+            await Case("IU11 File > Upload local images sends only pictures: a key file the document names, as it is or renamed .png, stays where it is and is named in the result; a picture outside the document's folder is listed before the upload", IU11);
             await Case("IU03 a window that has not used the upload service yet finds the configuration at once (it said none until the database was read)", IU03);
             await Case("IU02 File > Upload local images to an S3 bucket (rclone serve s3): signed PUT, the object reads back, a wrong secret changes nothing, the secret is not stored in plain text", IU02);
             await Case("IU04 pictures saved and uploaded under the right names: a pasted screenshot goes up as image.png, a second different picture of the same name is copied as \"name (2)\" and the document says so, a new upload configuration starts enabled", IU04);
@@ -2226,6 +2227,56 @@ internal static partial class Program
         notes.Add("again: " + again.ToString(Formatting.None));
         Check((int)again["Uploaded"]! == 3 && (int)again["Reused"]! == 3, "run again on the restored text, every address comes from the history");
         Check(File.ReadAllLines(log).Length == 2, "and the upload script is not called again");
+        await c.Call("document.undo", new { documentId = id, baseRevision = await Revision(c, id), reveal = "document" });
+    }
+
+    // Audit 2026-12-23 M4: a received document naming ![](C:/Users/me/.ssh/id_rsa) had that file uploaded to the image
+    // host (often a public bucket), its address written back. Only pictures (by name and content) go up now; the rest are
+    // named in the result, and the pictures from outside the document's folder are what the first dialog lists.
+    private const string IU11Text = "# IU11\n\n![ok](pics/ok.png)\n\n![key](pics/id_rsa)\n\n![disguised](pics/key.png)\n\n" +
+        "![svg](pics/text.svg)\n\n![far](../iu11-far.png)\n";
+
+    private static async Task IU11(List<string> notes)
+    {
+        using var c = await Session("e2e IU11");
+        var root = Path.Combine(fixtures, "iu11");
+        if (Directory.Exists(root)) Directory.Delete(root, true);
+        var folder = Path.Combine(root, "doc");
+        Directory.CreateDirectory(Path.Combine(folder, "pics"));
+        var doc = Path.Combine(folder, "iu11.md");
+        File.WriteAllText(doc, IU11Text, new UTF8Encoding(false));
+        File.WriteAllBytes(Path.Combine(folder, "pics", "ok.png"), Png(11));
+        var key = "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQ\n-----END OPENSSH PRIVATE KEY-----\n";
+        File.WriteAllText(Path.Combine(folder, "pics", "id_rsa"), key);
+        File.WriteAllText(Path.Combine(folder, "pics", "key.png"), key);
+        File.WriteAllText(Path.Combine(folder, "pics", "text.svg"), "<html><body>not a drawing</body></html>");
+        var far = Path.Combine(root, "iu11-far.png");
+        File.WriteAllBytes(far, Png(12));
+        var log = Path.Combine(root, "uploads.log");
+        var id = await Open(c, doc);
+        var windowId = await WindowIdOf(c, id);
+        var script = "function Upload-Image([string]$path) {\n" +
+            $"  Add-Content -LiteralPath '{log}' -Value $path\n" +
+            "  'https://img.test/' + [IO.Path]::GetFileName($path)\n}\n";
+        await c.Call("test.images.configure", new { windowId, method = "powershell", config = new { script } });
+
+        var result = await c.Call("test.images.uploadAll", new { windowId });
+        notes.Add("result: " + result.ToString(Formatting.None));
+        var uploads = File.Exists(log) ? File.ReadAllLines(log) : new string[0];
+        notes.Add("script calls: " + string.Join(" | ", uploads));
+        Check(uploads.Length == 2 && uploads.Any(u => u.EndsWith("ok.png")) && uploads.Any(u => u.EndsWith("iu11-far.png")),
+            $"only the two pictures went to the upload script ({uploads.Length} calls)");
+        Check(!uploads.Any(u => u.EndsWith("id_rsa") || u.EndsWith("key.png") || u.EndsWith("text.svg")), "the key file, renamed or not, and the page called .svg were not uploaded");
+        Check((int)result["Files"]! == 5 && (int)result["Uploaded"]! == 2 && (int?)result["NotPictures"] == 3, "five files named, two uploaded, three not pictures");
+        var failed = result["Failures"]!.Select(f => (string)f["Address"]!).OrderBy(a => a, StringComparer.Ordinal).ToList();
+        Check(failed.SequenceEqual(new[] { "pics/id_rsa", "pics/key.png", "pics/text.svg" }), "the result names each file left out: " + string.Join(", ", failed));
+        var outside = result["Outside"]?.Select(o => (string)o!).ToList() ?? new List<string>();
+        Check(outside.Count == 1 && string.Equals(Path.GetFullPath(outside[0]), Path.GetFullPath(far), StringComparison.OrdinalIgnoreCase),
+            "the picture from outside the document's folder is the one listed before the upload: " + string.Join(", ", outside));
+        var text = (string)(await Get(c, id))["text"]!;
+        notes.Add("text: " + JsonConvert.SerializeObject(text));
+        Check(text == IU11Text.Replace("](pics/ok.png)", "](https://img.test/ok.png)").Replace("](../iu11-far.png)", "](https://img.test/iu11-far.png)"),
+            "the pictures have their web addresses; the files that are not pictures keep their paths");
         await c.Call("document.undo", new { documentId = id, baseRevision = await Revision(c, id), reveal = "document" });
     }
 
