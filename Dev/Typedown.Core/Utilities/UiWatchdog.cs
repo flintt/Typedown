@@ -12,12 +12,26 @@ namespace Typedown.Core.Utilities
     /// </summary>
     public static class UiWatchdog
     {
+        // The queues watched already, with the thread each runs on when it was asked from there. The main windows share one
+        // thread and its queue, which lives as long as the process: a watch for each window opened never ended (the loop
+        // ends only when the queue refuses work), and each one woke every second and put a callback of its own on that
+        // thread (the audit of 2026-12-23, P14).
+        private static readonly System.Collections.Generic.List<(System.WeakReference<DispatcherQueue> Queue, int Thread)> watched = new();
+
         public static void Watch(DispatcherQueue queue, string name)
         {
             if (queue == null) return;
+            var thread = queue.HasThreadAccess ? Environment.CurrentManagedThreadId : -1;
+            lock (watched)
+            {
+                watched.RemoveAll(w => !w.Queue.TryGetTarget(out _));
+                foreach (var w in watched)
+                    if ((thread != -1 && w.Thread == thread) || (w.Queue.TryGetTarget(out var q) && ReferenceEquals(q, queue))) return;
+                watched.Add((new System.WeakReference<DispatcherQueue>(queue), thread));
+            }
             WorkCount.Add("uiWatchdog.threads");
-            var thread = new Thread(() => Run(queue, name)) { IsBackground = true, Name = "UI watchdog " + name, Priority = ThreadPriority.AboveNormal };
-            thread.Start();
+            var watcher = new Thread(() => Run(queue, name)) { IsBackground = true, Name = "UI watchdog " + name, Priority = ThreadPriority.AboveNormal };
+            watcher.Start();
         }
 
         /// <summary>

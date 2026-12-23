@@ -94,7 +94,7 @@ namespace Typedown.Windows
             Handle = WinRT.Interop.WindowNative.GetWindowHandle(this);
             allWindows.Add(this);
             // Its thread watched, in every build: a block of 2 s or more is logged (locally only) with what came before it.
-            UiWatchdog.Watch(DispatcherQueue, "window " + allWindows.Count);
+            UiWatchdog.Watch(DispatcherQueue, "windows'");
             TrySetPrimaryLanguage();
             StartupTiming.Reached("window language");
             // Applied again whenever the setting changes: the windows and dialogs opened after it then come up
