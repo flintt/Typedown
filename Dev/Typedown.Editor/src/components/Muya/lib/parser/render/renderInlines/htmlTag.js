@@ -1,6 +1,6 @@
 import { CLASS_OR_ID, BLOCK_TYPE6, RAW_HTML_ID_PREFIX } from '../../../config'
 import { snakeToCamel } from '../../../utils'
-import sanitize, { isValidAttribute, withoutAppClasses } from '../../../utils/dompurify'
+import sanitize, { isValidAttribute, withoutAppClasses, prefixIdReferences } from '../../../utils/dompurify'
 
 export default function htmlTag (h, cursor, block, token, outerClass) {
   const { tag, openTag, closeTag, children, attrs } = token
@@ -68,10 +68,11 @@ export default function htmlTag (h, cursor, block, token, outerClass) {
         }
 
         // The id and name prefixed, the editor's own class names left out, as in an HTML block (audit 2026-12-23 L21:
-        // config RAW_HTML_PREVIEW_DOMPURIFY_CONFIG). The id goes in as an attribute, not into the selector, where a
+        // config RAW_HTML_PREVIEW_DOMPURIFY_CONFIG), and the references to ids (for, aria-describedby, url(#x) in a style)
+        // prefixed with them (utils/dompurify.js prefixIdReferences). The id goes in as an attribute, not into the selector, where a
         // "." or "#" in it was read as more class names.
         if (attrs.id) {
-          data.attrs.id = RAW_HTML_ID_PREFIX + attrs.id
+          data.attrs.id = attrs.id.startsWith(RAW_HTML_ID_PREFIX) ? attrs.id : RAW_HTML_ID_PREFIX + attrs.id
         }
         if (attrs.class && /\S/.test(attrs.class)) {
           for (const className of withoutAppClasses(attrs.class).split(' ')) {
@@ -83,7 +84,9 @@ export default function htmlTag (h, cursor, block, token, outerClass) {
           if (attr !== 'id' && attr !== 'class') {
             const attrData = attrs[attr]
             if (isValidAttribute(tag, attr, attrData)) {
-              data.attrs[attr] = attr.toLowerCase() === 'name' ? RAW_HTML_ID_PREFIX + attrData : attrData
+              data.attrs[attr] = attr.toLowerCase() === 'name'
+                ? (String(attrData).startsWith(RAW_HTML_ID_PREFIX) ? attrData : RAW_HTML_ID_PREFIX + attrData)
+                : prefixIdReferences(tag, attr, attrData)
             }
           }
         }

@@ -80,8 +80,14 @@ const { documents, benign, scanPage } = require('./xss-corpus');
 
     // The exported page says it runs no script (audit 2026-12-23 M8), unless the user's extra head brings one.
     await load('text\n');
-    if (/<meta http-equiv="Content-Security-Policy" content="script-src 'none'">/.test(await exportHtml())) pass('export: the page forbids scripts');
-    else fail('export: the page has no script-src \'none\' policy');
+    // And no <base>, form submission or plugin (audit review 2026-12-23 4.3).
+    const policy = (/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/.exec(await exportHtml()) || [])[1] || '';
+    const directives = policy.split(';').map(d => d.trim());
+    if (directives.includes("script-src 'none'")) pass('export: the page forbids scripts');
+    else fail(`export: the page has no script-src 'none' policy (${policy})`);
+    const others = ["object-src 'none'", "base-uri 'none'", "form-action 'none'"].filter(d => !directives.includes(d));
+    if (!others.length) pass('export: the page takes no <base>, sends no form, loads no plugin');
+    else fail(`export: the page's policy lacks ${others.join(', ')} (${policy})`);
 
     // Harmless HTML is in the export.
     for (const [what, markdown, selector, text] of benign) {

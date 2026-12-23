@@ -22,7 +22,40 @@ export const patch = init([
 ])
 
 export const h = sh
-export const toVNode = sToVNode
+
+// An inline SVG in a document's raw HTML lost what its gradients, clip paths, filters and text spans held (audit review
+// 2026-12-23 4.2, found with the id references): snabbdom-to-html writes an SVG element that is not in its short list
+// of containers as <x />, its children left out - a <linearGradient>'s <stop>s, a <clipPath>'s shapes, a <filter>'s
+// primitives, a <tspan>'s text, a shape's <title> - and toVNode names every element in lower case, so an element
+// made from it (patch) was <lineargradient>, which SVG does not know. Any SVG element may hold children: all of them
+// are written with their children and a closing tag (an SVG element may be closed either way), and an SVG element's
+// vnode keeps its name's case.
+const SVG_ELEMENTS = [
+  'a', 'altGlyph', 'altGlyphDef', 'altGlyphItem', 'animate', 'animateColor', 'animateMotion', 'animateTransform',
+  'circle', 'clipPath', 'cursor', 'defs', 'desc', 'ellipse', 'feBlend', 'feColorMatrix', 'feComponentTransfer',
+  'feComposite', 'feConvolveMatrix', 'feDiffuseLighting', 'feDisplacementMap', 'feDistantLight', 'feDropShadow',
+  'feFlood', 'feFuncA', 'feFuncB', 'feFuncG', 'feFuncR', 'feGaussianBlur', 'feImage', 'feMerge', 'feMergeNode',
+  'feMorphology', 'feOffset', 'fePointLight', 'feSpecularLighting', 'feSpotLight', 'feTile', 'feTurbulence', 'filter',
+  'font', 'foreignObject', 'g', 'glyph', 'glyphRef', 'hkern', 'image', 'line', 'linearGradient', 'marker', 'mask',
+  'metadata', 'mpath', 'path', 'pattern', 'polygon', 'polyline', 'radialGradient', 'rect', 'set', 'stop', 'switch',
+  'symbol', 'text', 'textPath', 'title', 'tref', 'tspan', 'use', 'view', 'vkern'
+]
+const svgContainers = require('snabbdom-to-html/elements').CONTAINER
+for (const name of SVG_ELEMENTS) {
+  svgContainers[name] = true
+  svgContainers[name.toLowerCase()] = true
+}
+const SVG_NS = 'http://www.w3.org/2000/svg'
+const keepSvgCase = vnode => {
+  const elm = vnode && vnode.elm
+  if (vnode && vnode.sel && elm && elm.namespaceURI === SVG_NS) {
+    const name = elm.tagName
+    if (name !== name.toLowerCase() && vnode.sel.startsWith(name.toLowerCase())) vnode.sel = name + vnode.sel.slice(name.length)
+  }
+  if (vnode && vnode.children) vnode.children.forEach(keepSvgCase)
+  return vnode
+}
+export const toVNode = (node, domApi) => keepSvgCase(sToVNode(node, domApi))
 
 export const toHTML = require('snabbdom-to-html') // helper function for convert vnode to HTML string
 // HTML is read in a document of its own, which runs and loads nothing: put into an element of the page, even one not

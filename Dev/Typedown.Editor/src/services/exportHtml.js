@@ -475,8 +475,19 @@ class ExportHtml {
     const { title, extraCss, extraHead, extraBody } = options
     // Nothing in an exported page runs script (audit 2026-12-23 M8), unless the user's own extra head or body for
     // exports (Settings > Export > HTML) brings a script: that is theirs, and the policy would stop it.
+    // Nor does it take a <base> that turns its relative addresses elsewhere, send a form anywhere, or load a plugin
+    // (audit review 2026-12-23 4.3): what the document's HTML holds, a <form action="https://..."> or a <base>, is
+    // inert - the user's own extra head or body for exports keeps a <base> or a form of its own.
     const userScripts = /<script/i.test(`${extraHead ?? ''}${extraBody ?? ''}`)
-    const csp = userScripts ? '' : `<meta http-equiv="Content-Security-Policy" content="script-src 'none'">\n  `
+    const userBase = /<base[\s>/]/i.test(`${extraHead ?? ''}${extraBody ?? ''}`)
+    const userForm = /<form[\s>/]/i.test(`${extraHead ?? ''}${extraBody ?? ''}`)
+    const policy = [
+      userScripts ? '' : "script-src 'none'",
+      "object-src 'none'",
+      userBase ? '' : "base-uri 'none'",
+      userForm ? '' : "form-action 'none'"
+    ].filter(Boolean).join('; ')
+    const csp = `<meta http-equiv="Content-Security-Policy" content="${policy}">\n  `
     return `<!DOCTYPE html>
 <html>
 <head>

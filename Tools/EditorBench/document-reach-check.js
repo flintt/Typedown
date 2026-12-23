@@ -4,7 +4,9 @@
 //   usermeta.embedOptions do not turn the actions menu on;
 // - raw HTML's id and name became properties of window (<a id="__typedownProgressiveNoPause"> set a test switch the
 //   page reads) and its class names were the editor's own (<span class="ag-code-copy">); a link to a raw HTML
-//   anchor (#target, <a name="legacy">) still lands on it.
+//   anchor (#target, <a name="legacy">) still lands on it. The references to those ids took the prefix too (audit review
+//   2026-12-23 4.2): an inline SVG's gradient and clip path, a <label for> are drawn and work in the editor as in the
+//   export (before, the editor drew the gradient's fallback and no clip; the export, unprefixed, drew both).
 // STATICS=<dir> or the built editor; CHROME=<chrome>.
 const assert = require('assert/strict');
 const puppeteer = require('puppeteer-core');
@@ -42,9 +44,11 @@ async function openEditor(browser, markdown, readOnly) {
       const message = JSON.parse(raw);
       window.__marks[message.name] = true;
       if (message.name === 'OpenNewWindow') window.__opened.push(message.args);
+      if (message.name === 'ExportCallback') window.__export = message.args;
       if (message.name === 'UnhandledException') window.__unhandled = message.args;
       if (message.type === 'invoke') setTimeout(() => deliver(message.id, { code: 0, data: message.name in replies ? replies[message.name] : null }), 0);
     } } };
+    window.__deliver = deliver;
   }, settings);
   await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: 'load' });
   await page.waitForFunction(() => window.__marks.FileLoaded, { timeout: 30000 });
@@ -52,6 +56,48 @@ async function openEditor(browser, markdown, readOnly) {
 }
 
 const chart = data => '```vega-lite\n' + JSON.stringify({ data, mark: 'bar', encoding: { x: { field: 'a', type: 'nominal' }, y: { field: 'b', type: 'quantitative' } } }) + '\n```\n';
+
+// The colour on screen at a point of the page, read from a screenshot drawn into a canvas of the page.
+async function colourAt(page, x, y) {
+  const png = await page.screenshot({ clip: { x, y, width: 1, height: 1 }, encoding: 'base64' });
+  return page.evaluate(async data => {
+    const image = new Image();
+    image.src = 'data:image/png;base64,' + data;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, 0, 0);
+    const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+    return { r, g, b };
+  }, png);
+}
+
+// An inline SVG whose rectangle is painted by a gradient (green; red is the fallback drawn when the gradient is not
+// found) and clipped to its left half, and a label for a field: where each is, what is drawn and what is hit.
+const ID_REFERENCES = 'Before the references.\n\n<div><svg width="200" height="60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gg">' +
+  '<stop offset="0" stop-color="#00c000"/><stop offset="1" stop-color="#00c000"/></linearGradient>' +
+  '<clipPath id="cc"><rect width="100" height="60"/></clipPath></defs>' +
+  '<rect class="idref-paint" width="200" height="60" fill="url(#gg) #ff0000" clip-path="url(#cc)"/></svg></div>\n\n' +
+  '<div><label class="idref-label" for="field">Field</label> <input class="idref-field" id="field"></div>\n\nAfter the references.\n';
+async function idReferences(page, scope) {
+  const at = await page.evaluate(scope => {
+    const rect = document.querySelector(`${scope} .idref-paint`);
+    if (!rect) return null;
+    rect.scrollIntoView({ block: 'center' });
+    const box = rect.getBoundingClientRect();
+    const label = document.querySelector(`${scope} .idref-label`);
+    const field = document.querySelector(`${scope} .idref-field`);
+    return { left: Math.round(box.left + 50), right: Math.round(box.left + 150), y: Math.round(box.top + 30), labelled: !!label && label.control === field && !!field };
+  }, scope);
+  if (!at) return null;
+  await new Promise(resolve => setTimeout(resolve, 150));
+  const paint = await colourAt(page, at.left, at.y);
+  // Hit where it is drawn (the clip path holds its shape) and not beyond the clip.
+  const clipped = await page.evaluate((left, right, y) => !!document.elementFromPoint(left, y)?.classList.contains('idref-paint') &&
+    !document.elementFromPoint(right, y)?.classList.contains('idref-paint'), at.left, at.right, at.y);
+  return { green: paint.g > 150 && paint.r < 80, paint, clipped, labelled: at.labelled };
+}
 
 let failures = 0;
 const check = (ok, message) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${message}`); if (!ok) failures++; };
@@ -134,6 +180,33 @@ const check = (ok, message) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${message}
       }
       const opened = await page.evaluate(() => window.__opened.length);
       check(opened === 0, `L21 ${mode}: no anchor sent to the host to open (${opened})`);
+      await page.close();
+    }
+
+    // The references to raw HTML's ids, in the editor and in the export.
+    for (const readOnly of [true, false]) {
+      const mode = readOnly ? 'reading' : 'editing';
+      const page = await openEditor(browser, ID_REFERENCES, readOnly);
+      await new Promise(resolve => setTimeout(resolve, 800));
+      const seen = await idReferences(page, '#ag-editor-id');
+      check(seen && seen.green, `L21 ${mode}: the inline SVG's gradient paints its rectangle (${JSON.stringify(seen && seen.paint)})`);
+      check(seen && seen.clipped, `L21 ${mode}: its clip path cuts the rectangle's right half away and keeps its left`);
+      check(seen && seen.labelled, `L21 ${mode}: the label is its field's label`);
+      if (readOnly) {
+        await page.evaluate(() => { window.__export = null; window.__deliver('Export', { type: 'html', context: 1, basePath: '/tmp', title: 'refs', options: {} }); });
+        await page.waitForFunction(() => window.__export, { timeout: 60000 });
+        const exported = await page.evaluate(() => window.__export);
+        const reader = await browser.newPage();
+        await reader.setViewport({ width: 1000, height: 600 });
+        await reader.setContent(exported.html || '', { waitUntil: 'load' });
+        const there = await idReferences(reader, 'body');
+        check(there && there.green && there.clipped && there.labelled, `L21 export: the same gradient, clip path and label work in the exported page (${JSON.stringify(there)})`);
+        const policy = await reader.evaluate(() => document.querySelector('meta[http-equiv="Content-Security-Policy" i]')?.content || '');
+        for (const directive of ["script-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"]) {
+          check(policy.split(';').some(d => d.trim() === directive), `M8 export: the page's policy has ${directive} (${policy})`);
+        }
+        await reader.close();
+      }
       await page.close();
     }
   } finally {
