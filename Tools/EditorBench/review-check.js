@@ -261,8 +261,14 @@ const sha = text => crypto.createHash('sha256').update(text, 'utf8').digest('hex
             'code: the code\'s text on the page is the document\'s (the deleted words not in it)', textPre.text);
         const copied = await page.evaluate(() => {
             const code = document.querySelectorAll('#ag-editor-id pre .ag-code-content')[0];
+            // From its first character to its last, as a drag or Shift+arrows leave it: in text nodes (Muya reads an end
+            // in the element itself, selectNodeContents', as a character offset - before and after this change alike).
+            const nodes = [];
+            const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+            for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
             const range = document.createRange();
-            range.selectNodeContents(code);
+            range.setStart(nodes[0], 0);
+            range.setEnd(nodes[nodes.length - 1], nodes[nodes.length - 1].data.length);
             const sel = getSelection();
             sel.removeAllRanges();
             sel.addRange(range);
@@ -271,10 +277,11 @@ const sha = text => crypto.createHash('sha256').update(text, 'utf8').digest('hex
             return new Promise(resolve => setTimeout(() => {
                 const data = new DataTransfer();
                 code.dispatchEvent(new ClipboardEvent('copy', { clipboardData: data, bubbles: true, cancelable: true }));
-                resolve({ text: data.getData('text/plain'), html: data.getData('text/html'), native: sel.toString() });
+                const muya = window.__typedownMuya.contentState.getClipBoardData();
+                resolve({ text: data.getData('text/plain'), html: data.getData('text/html'), native: sel.toString(), muya: muya.text, muyaHtml: muya.html });
             }, 150));
         });
-        check(!/while now|desktop|Overall/.test(copied.text + copied.html + copied.native) && /Support replied/.test(copied.text || copied.native),
+        check(!/while now|desktop|Overall/.test(copied.text + copied.html + copied.native + copied.muya + copied.muyaHtml) && copied.muya.replace(/\n$/, '') === postNow.join('\n') && /Support replied/.test(copied.text || copied.native),
             'code: a copy of the code has nothing of the deleted words', copied);
         // A Word export with the revisions: the code as it is now, as before (revisions are not split out in code).
         await page.evaluate(() => { delete window.__last.RenderedXhtml; window.__deliver('RenderXhtml', { token: 79, revisions: true }) });
