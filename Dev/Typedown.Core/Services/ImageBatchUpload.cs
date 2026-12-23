@@ -168,7 +168,8 @@ namespace Typedown.Core.Services
             {
                 if (candidate == null || !UriHelper.TryGetLocalPath(candidate, out var path)) continue;
                 var full = app.GetImageAbsolutePath(path);
-                if (full != null && File.Exists(full)) return full;
+                // Even File.Exists on another computer's share signs in to it: only the document's own host's.
+                if (full != null && NetworkPath.MayOpenFor(full, app.FileViewModel.FilePath) && File.Exists(full)) return full;
             }
             return null;
         }

@@ -105,3 +105,13 @@ test('a PNG gets its resolution: a pHYs chunk right after the header, with a val
   expect(view.getUint32(50)).toBe(0x8fe5f165) // zlib.crc32(b"pHYs" + data), computed apart
   expect(String.fromCharCode(...out.subarray(58, 62))).toBe('IDAT')
 })
+
+test('a protocol-relative //host/path is a web address, never sent to the host as a network path', () => {
+  window.localImageEndpoint = 'https://editor.invalid/__local_image'
+  expect(localImageUrl('//attacker.example/s/a.png', 'C:\\notes')).toBeNull()
+  expect(localImageUrl('//attacker/s/a.png', '\\\\nas\\docs')).toBeNull()
+  // A backslash network path, and a document's relative pictures on a share, still go to the host, which decides.
+  const source = (value, base) => new URL(localImageUrl(value, base)).searchParams.get('src')
+  expect(source('\\\\nas\\docs\\a.png', 'C:\\notes')).toBe('\\\\nas\\docs\\a.png')
+  expect(source('images/a.png', '\\\\nas\\docs')).toBe('//nas/docs/images/a.png')
+})

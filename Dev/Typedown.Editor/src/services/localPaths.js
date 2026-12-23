@@ -36,6 +36,9 @@ export const localImageUrl = (src, basePath = window.basePath) => {
     } catch { return null }
   } else {
     if (!/^[a-z]:[\\/]/i.test(src) && /^[a-z][a-z0-9+.-]*:/i.test(src)) return null
+    // //host/path is a web address without its scheme (https in this page), as a browser reads it, not \\host\path:
+    // a network path here makes Windows sign in to that host (the host reads only the document's own host's shares).
+    if (/^\/\/[^/]/.test(src)) return null
     local = src.split('?')[0]
     try { local = decodeURIComponent(local) } catch { /* a literal percent sign in a filename */ }
   }

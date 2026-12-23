@@ -37,8 +37,10 @@ namespace Typedown.Core.Utilities
             }, cancellationToken);
         }
 
+        /// <param name="documentPath">The document the page shows: a picture on a network share is read only from the
+        /// host that document is on (<see cref="NetworkPath.MayOpenFor"/>).</param>
         public static bool TryResolve(string address, string endpoint, string method, bool imageRequest,
-            out string path, out string contentType)
+            string documentPath, out string path, out string contentType)
         {
             path = null;
             contentType = null;
@@ -65,6 +67,7 @@ namespace Typedown.Core.Utilities
                     windows.StartsWith(@"\\.\", StringComparison.Ordinal) || windows.StartsWith(@"\??\", StringComparison.Ordinal) ||
                     windows.IndexOf(':', windows.Length > 1 && windows[1] == ':' ? 2 : 0) >= 0) return false;
                 var full = Path.GetFullPath(local);
+                if (!NetworkPath.MayOpenFor(full, documentPath)) return false;
                 contentType = Path.GetExtension(full).ToLowerInvariant() switch
                 {
                     ".png" => "image/png",

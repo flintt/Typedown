@@ -1521,6 +1521,8 @@ namespace Typedown.Mobile
                     else if (documentPath is { Length: > 0 } && Path.GetDirectoryName(documentPath) is { } folder)
                         path = Path.GetFullPath(Path.Combine(folder, Uri.UnescapeDataString(src.Split('#', '?')[0]).Replace('/', Path.DirectorySeparatorChar)));
                     else continue;
+                    // A picture on another computer's share is left out: opening it signs in to that computer.
+                    if (!NetworkPath.MayOpenFor(path, documentPath)) { skipped++; img.SetAttributeValue("src", null); continue; }
                     if (!byPath.TryGetValue(path, out var inPackage))
                     {
                         var info = new FileInfo(path);

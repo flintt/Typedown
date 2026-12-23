@@ -688,8 +688,13 @@ namespace Typedown.Controls
                 }
                 else
                 {
-                    if (!LocalImageResource.TryResolve(args.Request.Uri, LocalImageEndpoint, args.Request.Method, true, out var path, out contentType))
-                    { args.Response = view.Environment.CreateWebResourceResponse(null, 403, "Forbidden", null); return; }
+                    if (!LocalImageResource.TryResolve(args.Request.Uri, LocalImageEndpoint, args.Request.Method, true,
+                            AppViewModel.FileViewModel.FilePath, out var path, out contentType))
+                    {
+                        if (NetworkPath.HostOf(System.Web.HttpUtility.ParseQueryString(requestUri.Query).Get("src")) is { } host)
+                            Core.Utilities.Log.Debug($"image on another computer not read: {host} (the document is not on it)");
+                        args.Response = view.Environment.CreateWebResourceResponse(null, 403, "Forbidden", null); return;
+                    }
                     var bytes = await LocalImageResource.ReadAsync(path, timeout.Token);
                     if (bytes == null) { args.Response = view.Environment.CreateWebResourceResponse(null, 413, "Image too large", null); return; }
                     stream = new MemoryStream(bytes);
