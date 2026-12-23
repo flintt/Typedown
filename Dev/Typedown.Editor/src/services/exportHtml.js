@@ -14,6 +14,7 @@ import katexCss from '!!raw-loader!katex/dist/katex.css'
 import footerHeaderCss from '!!raw-loader!../assets/styles/headerFooterStyle.css'
 import { EXPORT_DOMPURIFY_CONFIG } from '../components/Muya/lib/config'
 import { sanitize, unescapeHTML, escapeHTML } from '../components/Muya/lib/utils'
+import { sanitizeDiagrams } from '../components/Muya/lib/utils/diagramSanitize'
 import { validEmoji } from '../components/Muya/lib/ui/emojis'
 import { alias } from '../components/Muya/lib/prism/loadLanguage'
 
@@ -431,6 +432,9 @@ class ExportHtml {
     try {
       await this.renderMermaid()
       await this.renderDiagram()
+      // The diagrams are drawn after the document was sanitized: what the renderers wrote goes through it too
+      // (audit 2026-12-23 M8: flowchart.js made a node's javascript: link a live <a>).
+      sanitizeDiagrams(exportContainer)
       result = exportContainer.innerHTML
     } finally {
       exportContainer.remove()
@@ -468,11 +472,15 @@ class ExportHtml {
 
     // `extraCss` may changed in the mean time.
     const { title, extraCss, extraHead, extraBody } = options
+    // Nothing in an exported page runs script (audit 2026-12-23 M8), unless the user's own extra head or body for
+    // exports (Settings > Export > HTML) brings a script: that is theirs, and the policy would stop it.
+    const userScripts = /<script/i.test(`${extraHead ?? ''}${extraBody ?? ''}`)
+    const csp = userScripts ? '' : `<meta http-equiv="Content-Security-Policy" content="script-src 'none'">\n  `
     return `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  ${csp}  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${sanitize(title, EXPORT_DOMPURIFY_CONFIG, true)}</title>
   <style>
   ${githubMarkdownCss}

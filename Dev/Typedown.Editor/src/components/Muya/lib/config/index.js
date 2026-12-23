@@ -253,6 +253,22 @@ export const EXPORT_DOMPURIFY_CONFIG = Object.freeze({
   ALLOWED_URI_REGEXP: /^(?:(?:(?:f|ht)tps?|mailto|tel|callto|cid|xmpp|file):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i // eslint-disable-line no-useless-escape
 })
 
+// What a diagram renderer drew (Mermaid, Pele, flowchart.js, js-sequence-diagrams, Vega), sanitized before it goes into an
+// exported page (audit 2026-12-23 M8: flowchart.js wrote a node's javascript: link as it was) or into the editor (L18).
+// Mermaid's HTML labels are HTML in a foreignObject, which DOMPurify drops unless it is an integration point.
+export const DIAGRAM_DOMPURIFY_CONFIG = Object.freeze({
+  FORBID_ATTR: ['contenteditable'],
+  USE_PROFILES: {
+    html: true,
+    svg: true,
+    svgFilters: true,
+    mathMl: false
+  },
+  ADD_TAGS: ['foreignObject'],
+  HTML_INTEGRATION_POINTS: { 'annotation-xml': true, foreignobject: true },
+  RETURN_TRUSTED_TYPE: false
+})
+
 export const MUYA_DEFAULT_OPTION = Object.freeze({
   fontSize: 16,
   lineHeight: 1.6,

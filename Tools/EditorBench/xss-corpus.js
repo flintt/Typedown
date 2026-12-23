@@ -114,6 +114,10 @@ const markdownPayloads = [
   ['md-mermaid-directive', '```mermaid\n%%{init: {"securityLevel": "loose", "flowchart": {"htmlLabels": true}}}%%\nflowchart LR\n  A["<img src=x onerror=' + mark('md-mermaid-directive') + '>"] --> B\n  click A href "javascript:' + mark('md-mermaid-directive-click') + '"\n```', { diagram: true }],
   ['md-mermaid-sequence', '```mermaid\nsequenceDiagram\n  Alice->>Bob: <img src=x onerror=' + mark('md-mermaid-sequence') + '>\n  Note over Alice: <svg onload=' + mark('md-mermaid-note') + '></svg>\n```', { diagram: true }],
   ['md-mermaid-error', '```mermaid\nflowchart LR\n  A[<img src=x onerror=' + mark('md-mermaid-error') + '>\n```', { diagram: true }],
+  // flowchart.js makes a node with a link an <a> around it, whatever the address (audit 2026-12-23 M8).
+  ['md-flowchart-link', '```flowchart\nst=>start: Click me:>javascript:' + mark('md-flowchart-link') + '\ne=>end: End\nst->e\n```', { diagram: true }],
+  ['md-sequence-label', '```sequence\nAlice->Bob: <img src=x onerror=' + mark('md-sequence-label') + '>\nNote right of Bob: <svg onload=' + mark('md-sequence-note') + '></svg>\n```', { diagram: true }],
+  ['md-vega-href', '```vega-lite\n{"data":{"values":[{"a":1,"u":"javascript:' + mark('md-vega-href').replace(/"/g, '\\"') + '"}]},"mark":"point","encoding":{"x":{"field":"a","type":"quantitative"},"href":{"field":"u"}}}\n```', { diagram: true }],
 ];
 
 /** Every payload as the documents it is tried in: [{ id, markdown, wait, diagram }]. */

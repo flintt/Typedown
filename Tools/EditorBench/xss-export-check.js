@@ -78,6 +78,11 @@ const { documents, benign, scanPage } = require('./xss-corpus');
     if (inEditor.length) fail(`export: script from the document ran in the editor while exporting: ${[...new Set(inEditor)].join(', ')}`);
     else pass('export: nothing ran in the editor while exporting');
 
+    // The exported page says it runs no script (audit 2026-12-23 M8), unless the user's extra head brings one.
+    await load('text\n');
+    if (/<meta http-equiv="Content-Security-Policy" content="script-src 'none'">/.test(await exportHtml())) pass('export: the page forbids scripts');
+    else fail('export: the page has no script-src \'none\' policy');
+
     // Harmless HTML is in the export.
     for (const [what, markdown, selector, text] of benign) {
       await load(markdown + '\nlast paragraph\n');
