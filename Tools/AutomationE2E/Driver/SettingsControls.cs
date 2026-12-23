@@ -142,6 +142,20 @@ internal static partial class Program
         var window = await WindowOf(windowId, c);
         var problems = new List<string>();
         var restore = new List<(string Page, int Index, string Item)>();
+        // General's Markdown file icon: "Custom…" asks for a file, and a person picks one. The test host is given it in
+        // place of Windows' open dialog (test.fileIcon.setup), as MF01 does: the dialog shown instead (jobs 1433, 1436)
+        // stayed open over the window for the rest of the case - its file name and file type lists were taken for the
+        // next pages' - and the host ended (0xc0000409) when the case left the settings with it still open. Nothing is
+        // written for Explorer: the test host writes only under a test's root, and none is given.
+        var iconFolder = System.IO.Path.Combine(fixtures, "sc01");
+        System.IO.Directory.CreateDirectory(iconFolder);
+        var iconPicture = System.IO.Path.Combine(iconFolder, "sc01-icon.png");
+        using (var picture = new System.Drawing.Bitmap(64, 64))
+        {
+            using (var g = System.Drawing.Graphics.FromImage(picture)) g.FillEllipse(System.Drawing.Brushes.SteelBlue, 4, 4, 56, 56);
+            picture.Save(iconPicture, System.Drawing.Imaging.ImageFormat.Png);
+        }
+        await c.Call("test.fileIcon.setup", new { windowId, pick = iconPicture });
         // The list's choices as it shows them: opened, read, closed.
         List<AutomationElement> Choices(AutomationElement box)
         {
@@ -215,6 +229,7 @@ internal static partial class Program
                 try { await c.Call("test.dialogs.dismiss"); } catch { }
                 try { await c.Call("test.window.navigate", new { windowId, route = "Main" }); } catch { }
                 try { await c.Call("document.close", new { documentId = id }); } catch { }
+                try { await c.Call("test.fileIcon.setup", new { windowId, pick = "" }); } catch { }
             }
         }
     }
