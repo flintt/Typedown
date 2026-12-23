@@ -341,6 +341,8 @@ internal static partial class Program
             Chord("End");
             for (var i = 0; i < 3; i++) Chord("Left");
             await Task.Delay(500);
+            // Another program's window come to the front meanwhile (job 1492: the keys went to it): the case says so.
+            Check(GetForegroundWindow() == window, $"the app in front before its thread is held ({GetForegroundWindow()} is)");
             notes.Add($"before the hold: caret {await Caret()}, in front {(GetForegroundWindow() == window ? "the app" : GetForegroundWindow().ToString())}");
             var logFrom = DebugLogLength();
 
@@ -353,12 +355,15 @@ internal static partial class Program
             await block.WaitAsync(TimeSpan.FromSeconds(20));
             var first = "";
             await Eventually(async () => !(first = await Text()).Contains("abcdef"), 4000, 200);
-            notes.Add($"Delete, Left, X with the caret after abc, the thread held: {first.Replace("\n", "\\n")}; caret now {await Caret()}");
+            notes.Add($"Delete, Left, X with the caret after abc, the thread held: {first.Replace("\n", "\\n")}; caret now {await Caret()}; the page has {(string?)(await c.Call("test.editor.eval", new { windowId, script = "JSON.stringify(document.querySelector('#ag-editor-id')?.innerText ?? null)" }))["result"]}");
             if (!first.Contains("abXcef"))
             {
+                // Read again later: the host may take the page's report late.
+                await Task.Delay(3000);
+                notes.Add($"3 s later the document is {(await Text()).Replace("\n", "\\n")}");
                 notes.Add("shot: " + Screenshot("HU13-first"));
                 // What the host did with the page's reports meanwhile.
-                foreach (var line in DebugLogSince(logFrom).TakeLast(80)) notes.Add("log: " + (line.Length > 240 ? line[..240] : line));
+                foreach (var line in DebugLogSince(logFrom).TakeLast(120)) notes.Add("log: " + (line.Length > 240 ? line[..240] : line));
             }
             if (!typedWhileHeld) failures.Add("the keys were typed after the window's thread was free");
             if (!first.Contains("abXcef")) failures.Add($"Delete, Left and X reach the document in that order: abXcef ('{first.Replace("\n", "\\n")}'; 'abXdef' is Delete run after the others)");
