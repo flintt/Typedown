@@ -407,4 +407,75 @@ internal static partial class Program
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }
+
+    // Audit review 2026-12-23 4.2 (L21's regression in trial 1.4.6.16): raw HTML's ids took the prefix "user-content-"
+    // and the references to them did not - an inline SVG's gradient drew its fallback, its clip path cut nothing, a
+    // <label for> labelled nothing; and before that, the editor dropped a gradient's stops and a clip path's shape (the
+    // vnode serializer). The export, which prefixes neither, drew them all.
+    private static async Task IR01(List<string> notes)
+    {
+        using var c = await Session("e2e IR01");
+        const string text = "# IR01\n\nBefore the drawing.\n\n"
+            + "<div><svg width=\"200\" height=\"60\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gg\">"
+            + "<stop offset=\"0\" stop-color=\"#00c000\"/><stop offset=\"1\" stop-color=\"#00c000\"/></linearGradient>"
+            + "<clipPath id=\"cc\"><rect width=\"100\" height=\"60\"/></clipPath></defs>"
+            + "<rect class=\"ir01-paint\" width=\"200\" height=\"60\" fill=\"url(#gg) #ff0000\" clip-path=\"url(#cc)\"/></svg></div>\n\n"
+            + "<div><label class=\"ir01-label\" for=\"field\">Field</label> <input class=\"ir01-field\" id=\"field\"></div>\n\n"
+            + "Inline <label class=\"ir01-inline\" for=\"field\">label</label> in a paragraph.\n\nThe last paragraph.\n";
+        var id = await Open(c, Fixture("ir01.md", text));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<string> Eval(string script) => (await c.Call("test.editor.eval", new { windowId, script }))["result"]?.ToString() ?? "";
+        async Task Look(string mode)
+        {
+            await Activate(window);
+            await Eval("(() => { const r = document.querySelector('#ag-editor-id .ir01-paint'); if (r) r.scrollIntoView({ block: 'center' }); return 1; })()");
+            await Task.Delay(800);
+            var markup = await Eval("(() => { const r = document.querySelector('#ag-editor-id .ir01-paint'); const s = r && r.closest('svg'); return s ? s.outerHTML : 'none'; })()");
+            notes.Add($"{mode}: the drawing in the page: {markup}");
+            // The gradient's colour on screen at the middle of the rectangle's left half (green; the fallback is red).
+            var at = await PagePointOnScreen(c, windowId, "(() => { const r = document.querySelector('#ag-editor-id .ir01-paint').getBoundingClientRect(); return { x: Math.round(r.left + 50), y: Math.round(r.top + 30) }; })()");
+            using var shot = new System.Drawing.Bitmap(5, 5);
+            using (var g = System.Drawing.Graphics.FromImage(shot)) g.CopyFromScreen(at.x - 2, at.y - 2, 0, 0, new System.Drawing.Size(5, 5));
+            var p = shot.GetPixel(2, 2);
+            notes.Add($"{mode}: on screen at the rectangle's left half: rgb({p.R},{p.G},{p.B})");
+            Check(p.G > 140 && p.R < 90 && p.B < 90, $"{mode}: the inline SVG's gradient paints its rectangle green on screen (rgb {p.R},{p.G},{p.B}; red is its fallback, white nothing)");
+            var hits = await Eval("(() => { const r = document.querySelector('#ag-editor-id .ir01-paint').getBoundingClientRect(); const hit = x => !!document.elementFromPoint(x, r.top + 30)?.classList.contains('ir01-paint'); return hit(r.left + 50) + ' ' + hit(r.left + 150); })()");
+            Check(hits == "true false", $"{mode}: the clip path keeps the rectangle's left half and cuts its right half (hit left, right: {hits})");
+            var labels = await Eval("(() => { const f = document.querySelector('#ag-editor-id .ir01-field'); const l = document.querySelector('#ag-editor-id .ir01-label'); const i = document.querySelector('#ag-editor-id .ir01-inline'); return !!f + ' ' + (!!l && l.control === f) + ' ' + (!!i && i.control === f); })()");
+            Check(labels == "true true true", $"{mode}: the labels (in an HTML block and in a paragraph) are the field's (field, block label, inline label: {labels})");
+        }
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "visual" });
+            await Eventually(async () => (await Eval("document.querySelector('#ag-editor-id')?.textContent || ''")).Contains("The last paragraph."), 10000);
+            await Look("editing");
+            await c.Call("window.setView", new { windowId, mode = "reading" });
+            await Task.Delay(1500);
+            await Look("reading");
+            await c.Call("window.setView", new { windowId, mode = "visual" });
+            await Task.Delay(1000);
+
+            // The export: ids and references as written, and its policy (audit review 4.3).
+            var file = Path.Combine(testRoot, "ir01-export.html");
+            if (File.Exists(file)) File.Delete(file);
+            await c.Call("test.export.run", new { windowId, type = "html", path = file });
+            for (var i = 0; i < 75 && !File.Exists(file); i++) await Task.Delay(200);
+            await Task.Delay(500);
+            if (!File.Exists(file)) throw new CaseFailed("the HTML export was not written");
+            var html = File.ReadAllText(file);
+            Check(html.Contains("id=\"gg\"") && html.Contains("url(#gg)") && html.Contains("for=\"field\"") && !html.Contains("user-content-"), "the export keeps the ids and their references as written");
+            var policy = System.Text.RegularExpressions.Regex.Match(html, "<meta http-equiv=\"Content-Security-Policy\" content=\"([^\"]*)\">").Groups[1].Value;
+            notes.Add("the export's policy: " + policy);
+            var directives = policy.Split(';').Select(d => d.Trim()).ToList();
+            foreach (var d in new[] { "script-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'" })
+                Check(directives.Contains(d), $"the export's policy has {d}");
+            try { File.Delete(file); } catch { }
+        }
+        finally
+        {
+            try { await c.Call("window.setView", new { windowId, mode = "visual" }); } catch { }
+            try { await c.Call("document.close", new { documentId = id }); } catch { }
+        }
+    }
 }
