@@ -112,6 +112,9 @@ internal static partial class Program
             await Click(window, await WaitFor(window, "PhoneUseCode", 10000));
             Check(await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "code", 10000, 300), "the pairing code instead");
             await Click(window, await WaitFor(window, "PhoneUseQr", 15000));
+            // The click taken first: asked before it, the mode was still "code" and ShowQr looked for Add phone, hidden
+            // while a code is up (jobs 1447, 1449).
+            await Eventually(async () => await EditionGet(c, windowId, "phone.mode") == "qr", 10000, 300);
             var third = await ShowQr(second);
             var status = await Redeem(second);
             Soft(status != 200, "a new QR code shown: the one before is refused: " + status);
