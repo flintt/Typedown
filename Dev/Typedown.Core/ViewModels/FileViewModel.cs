@@ -1557,9 +1557,11 @@ namespace Typedown.Core.ViewModels
         /// switched to. Every file was read first, one after another, and the page waited for them all: a blank window
         /// for seconds with long documents among the tabs (E2E SR01). Returns false when nothing was restored.
         /// </summary>
-        private async Task<bool> RestoreSession()
+        private async Task<bool> RestoreSession(SessionMemory.Session session)
         {
-            var session = SessionMemory.Load();
+            // The session the start already loaded (LoadStartUpMarkdown): loading it again looked for every file again,
+            // up to SessionMemory.LookBudget each time on the window's thread, a session file on a share gone (audit
+            // 2026-12-23 P12; todo P10a's "Load() once").
             // The session's files whose save was cut off part way, put back as the session was looked at (SessionMemory).
             foreach (var recovered in SessionMemory.TakeRecovered())
                 await NoteSaveRecovered(recovered);
@@ -1751,7 +1753,7 @@ namespace Typedown.Core.ViewModels
                             await LoadFile(lastFile, true);
                         break;
                     case Enums.FileStartupAction.RestoreSession:
-                        if (!await RestoreSession())
+                        if (!await RestoreSession(session))
                             await NewFileFun(false);
                         break;
                     default:
