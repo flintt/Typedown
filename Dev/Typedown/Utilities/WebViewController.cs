@@ -50,6 +50,7 @@ namespace Typedown.Utilities
                 StartupTiming.Reached("web view added");
                 await WebView.EnsureCoreWebView2Async(environment);
                 StartupTiming.Reached("web view ready");
+                if (WebView.CoreWebView2 is { } core) Harden(core);
                 // Its windows are there now: whoever puts their own drop targets on a window's children does it again.
                 try { Made?.Invoke(this); } catch (Exception ex) { Log.Debug($"webview: told of the new web view: {ex.Message}"); }
                 return WebView.CoreWebView2 != null;
@@ -107,7 +108,35 @@ namespace Typedown.Utilities
         public static async Task<CoreWebView2Controller> CreateOffscreenController(nint parent)
         {
             var environment = await EnsureCreateEnvironment();
-            return await environment.CreateCoreWebView2ControllerAsync(CoreWebView2ControllerWindowReference.CreateFromWindowHandle((ulong)parent));
+            var controller = await environment.CreateCoreWebView2ControllerAsync(CoreWebView2ControllerWindowReference.CreateFromWindowHandle((ulong)parent));
+            Harden(controller.CoreWebView2);
+            return controller;
+        }
+
+        /// <summary>
+        /// What a page's script could ask of the browser that none of ours ever does (the audit of 2026-12-23, L12): a
+        /// permission (camera, microphone, location, notifications, reading the clipboard...) is denied without the
+        /// browser's prompt, and a download is cancelled without the browser's download bar - exports and printing go
+        /// through the host, never a download. Each is written to the debug log.
+        /// </summary>
+        public static void Harden(CoreWebView2 core)
+        {
+            if (core == null) return;
+            core.PermissionRequested += (_, e) =>
+            {
+                e.State = CoreWebView2PermissionState.Deny;
+                Log.Debug($"webview: permission {e.PermissionKind} denied");
+            };
+            try
+            {
+                core.DownloadStarting += (_, e) =>
+                {
+                    e.Cancel = true;
+                    e.Handled = true;
+                    Log.Debug($"webview: a download cancelled ({e.DownloadOperation?.MimeType})");
+                };
+            }
+            catch (Exception ex) { Log.Debug($"webview: no download hook: {ex.Message}"); }
         }
 
         public void EnsureFocus()

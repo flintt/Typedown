@@ -294,6 +294,21 @@ internal static partial class Program
             await c.Call("test.export.run", new { windowId, type = "html", path = second });
             Check(await Eventually(() => Task.FromResult(File.Exists(second) && new FileInfo(second).Length > 0), 20000), "the next export is written");
             Check(Disk(second).Contains("The exported paragraph."), "with the document in it");
+            // 6. What a script in the page could ask of the browser (the audit of 2026-12-23, L12): a permission is
+            // denied without the browser's prompt (before: the prompt, and the answer waited for it), a download is
+            // cancelled (before: the file in Downloads and the browser's download bar).
+            var downloads = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+            var dropped = "xp01-dropped-" + Guid.NewGuid().ToString("N")[..8] + ".txt";
+            await Eval("(() => { window.__xp01Geo = 'asked'; navigator.geolocation.getCurrentPosition(() => window.__xp01Geo = 'given', e => window.__xp01Geo = 'refused ' + e.code); return 1; })()");
+            JToken? geo = null;
+            await Eventually(async () => (string?)(geo = await Eval("window.__xp01Geo")) != "asked", 5000, 200);
+            notes.Add("a location asked for by the page: " + geo);
+            Check((string?)geo == "refused 1", "a permission the page asks for is denied at once, without a prompt: " + geo);
+            await Eval($"(() => {{ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['written by the page'], {{ type: 'text/plain' }})); a.download = {JsonConvert.SerializeObject(dropped)}; document.body.appendChild(a); a.click(); a.remove(); return 1; }})()");
+            await Task.Delay(3000);
+            var landed = Directory.Exists(downloads) && Directory.GetFiles(downloads, Path.GetFileNameWithoutExtension(dropped) + "*").Length > 0;
+            foreach (var f in Directory.Exists(downloads) ? Directory.GetFiles(downloads, Path.GetFileNameWithoutExtension(dropped) + "*") : Array.Empty<string>()) try { File.Delete(f); } catch { }
+            Check(!landed, "a download the page starts is cancelled: nothing in " + downloads);
         }
         finally
         {
