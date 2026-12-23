@@ -18,10 +18,21 @@ namespace Typedown.Services
     {
         private const int TimeoutMs = 60000;
 
+        /// <summary>
+        /// The line that calls the person's function: the parameters (file paths) are never written into the script's text
+        /// but read from environment variables. Quoted into it, a file name could end the string: PowerShell takes the
+        /// typographic quotes ‘ ’ ‚ ‛ as single quotes too, legal in Windows file names, so "x’;Start-Process calc;#.png"
+        /// ran calc (audit 2026-12-23 M6).
+        /// </summary>
+        public static string CallLine(string command, int parameterCount) =>
+            command + string.Concat(Enumerable.Range(0, parameterCount).Select(i => " $env:" + ArgumentVariable(i)));
+
+        public static string ArgumentVariable(int index) => "TYPEDOWN_SCRIPT_ARG" + index;
+
         public IEnumerable<string> Invoke(string script, string command, params string[] parameters)
         {
             var file = Path.Combine(Path.GetTempPath(), $"upload-script-{Guid.NewGuid():N}.ps1");
-            var call = command + " " + string.Join(" ", parameters.Select(p => "'" + p.Replace("'", "''") + "'"));
+            var call = CallLine(command, parameters.Length);
             // UTF-8 out, and a BOM in: Windows PowerShell 5.1 reads a script without one in the ANSI code page.
             File.WriteAllText(file, "[Console]::OutputEncoding = [Text.Encoding]::UTF8\r\n" + script + "\r\n" + call + "\r\n", new UTF8Encoding(true));
             try
@@ -35,6 +46,7 @@ namespace Typedown.Services
                     StandardOutputEncoding = Encoding.UTF8,
                     StandardErrorEncoding = Encoding.UTF8,
                 };
+                for (var i = 0; i < parameters.Length; i++) start.Environment[ArgumentVariable(i)] = parameters[i] ?? "";
                 using var process = Process.Start(start) ?? throw new InvalidOperationException("powershell.exe did not start.");
                 var output = process.StandardOutput.ReadToEndAsync();
                 var error = process.StandardError.ReadToEndAsync();
