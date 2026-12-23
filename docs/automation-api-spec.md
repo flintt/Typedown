@@ -431,6 +431,7 @@ JSON-RPC 的 `error.code` 必须是整数。除 `-32602` 等标准错误外，v1
 | `-32032` | `request_cancelled` | 操作在提交前被取消 |
 | `-32033` | `phone_not_found` | `phone.send` 的 `phones` 里有不认识或重名的手机；`data.phones` 列出全部 |
 | `-32034` | `phone_send_failed` | 文档没有发出；`data.reason` 说明类别，`data.said` 是界面的原话（3.4a） |
+| `-32035` | `remote_image_refused` | `document.replace`、`document.replaceText`、`document.create`：写入会加入文档原先没有的网络图片地址（Markdown 图片、引用式图片、HTML 的 `src`/`srcset`/`poster` 等、样式里的 `url()`、Vega 块里的地址），编辑器一显示就会加载；“设置 > 常规 > 允许 AI 和自动化添加网络图片”关着（默认）时拒绝，什么都没写。`data.urls` 列出这些地址（就是调用方自己写的）。文档里原有的地址可以保留、挪动；`data:` 和本地、相对路径不算（v1 新增，审计 2026-12-23 M10） |
 
 错误的 `data` 可以包含当前 `revision`、状态是否已应用、各呈现目标、实际匹配数、允许范围、规范化元数据或可重试标志，但不能包含正文、凭据或内部异常堆栈。`normalization_unclassified` 必须返回 hash、原因和分类器版本，供程序决定是否以 `allowUnknown` 重新发起一次基于当前 revision 的新操作。`presentation_timeout` 必须说明状态是否已经应用；客户端应重新读取 revision 和 hash，MVP 不提供按旧 `operationId` 查询结果的缓存接口。
 

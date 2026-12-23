@@ -1029,6 +1029,14 @@
     <value>Briefly highlights the text a connected program changed, so you can see what moved.</value>
     <comment>通用/高亮程序所做的更改说明</comment>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Allow AI and automation to add pictures from the internet</value>
+    <comment>通用/允许 AI 和自动化添加网络图片</comment>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>When off, a program's edit that adds a picture from the internet is refused: such a picture loads as soon as it is shown, before you can review the edit.</value>
+    <comment>通用/允许 AI 和自动化添加网络图片说明</comment>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Draw PlantUML diagrams</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

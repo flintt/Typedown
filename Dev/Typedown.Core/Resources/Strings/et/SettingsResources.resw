@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Tõstab korraks esile teksti, mida ühendatud programm muutis, et näeksite, mis muutus.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Luba tehisintellektil ja automatiseerimisel lisada pilte internetist</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Kui see on väljas, lükatakse tagasi programmi muudatus, mis lisab pildi internetist: selline pilt laaditakse kohe kuvamisel, enne kui jõuate muudatuse üle vaadata.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Joonista PlantUML-diagramme</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

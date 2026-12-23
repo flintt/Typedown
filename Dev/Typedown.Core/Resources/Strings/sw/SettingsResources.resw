@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Huangazia kwa muda mfupi maandishi yaliyobadilishwa na programu iliyounganishwa, ili uone kilichobadilika.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Ruhusu AI na otomatiki kuongeza picha kutoka mtandaoni</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Ikiwa imezimwa, uhariri wa programu unaoongeza picha kutoka mtandaoni unakataliwa: picha kama hiyo hupakiwa mara inapoonyeshwa, kabla hujaweza kukagua uhariri.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Chora michoro ya PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

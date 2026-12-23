@@ -4373,6 +4373,36 @@ internal static partial class Program
         Check((bool)stale["isError"]! && (string?)stale["structuredContent"]?["error"]?["data"]?["kind"] == "revision_conflict", "a stale revision is a revision_conflict");
         Check(((string?)stale["structuredContent"]?["next"] ?? "").Contains("typedown_read_document"), "the conflict tells the agent to read again");
         Check((string)(await Get(driver, a))["text"]! == written, "the stale write changed nothing");
+
+        // Pictures from the internet (audit 2026-12-23 M10): a write adding one is refused - the editor would load it at
+        // once - unless the person turned on Settings > General > Allow AI and automation to add pictures from the internet.
+        var windowId = await WindowIdOf(driver, a);
+        await driver.Call("test.settings.set", new { windowId, name = "AllowAutomationRemoteImages", value = false });
+        try
+        {
+            var at = (long)(await Get(driver, a))["revision"]!;
+            var picture = "![](https://example.invalid/x.png?d=quick%20red%20fox)";
+            var refused = await mcp.Tool("typedown_replace_text", new { documentId = a, baseRevision = at, find = "The quick red fox.", replacement = "The quick red fox.\n\n" + picture, allowFormattingChanges = true });
+            notes.Add("remote picture, setting off: " + refused["content"]?[0]?["text"]);
+            Check((bool)refused["isError"]! && (string?)refused["structuredContent"]?["error"]?["data"]?["kind"] == "remote_image_refused"
+                && ((string?)refused["structuredContent"]?["next"] ?? "").Contains("Settings > General"), "a write adding a picture from the internet is refused, saying the person can allow it");
+            Check((string)(await Get(driver, a))["text"]! == written, "the refused write changed nothing");
+            var viaApi = await driver.ErrorKind("document.replace", new { documentId = a, baseRevision = at, text = written + "\n<img src=\"//example.invalid/y.png\">\n", normalizationPolicy = "allowUnknown" });
+            Check(viaApi == "remote_image_refused", $"so is one through the automation API ({viaApi ?? "accepted"})");
+
+            await driver.Call("test.settings.set", new { windowId, name = "AllowAutomationRemoteImages", value = true });
+            var allowed = await mcp.Tool("typedown_replace_text", new { documentId = a, baseRevision = at, find = "The quick red fox.", replacement = "The quick red fox.\n\n" + picture, allowFormattingChanges = true });
+            Check(!(bool)allowed["isError"]!, "with the setting on the same write goes through: " + allowed["content"]?[0]?["text"]);
+            var withPicture = (string)(await Get(driver, a))["text"]!;
+            Check(withPicture.Contains(picture), "the picture is in the text");
+
+            // Off again: a picture already in the document may stay and move.
+            await driver.Call("test.settings.set", new { windowId, name = "AllowAutomationRemoteImages", value = false });
+            var now = (long)(await Get(driver, a))["revision"]!;
+            var moved = await mcp.Tool("typedown_replace_document", new { documentId = a, baseRevision = now, text = "# MC01\n\n" + picture + "\n\nThe quick red fox.\n", allowFormattingChanges = true });
+            Check(!(bool)moved["isError"]!, "a picture the document already had can be moved with the setting off: " + moved["content"]?[0]?["text"]);
+        }
+        finally { try { await driver.Call("test.settings.set", new { windowId, name = "AllowAutomationRemoteImages", value = false }); } catch { } }
         Check(mcp.CloseAndWait(), "typedownctl mcp exits when its input closes");
     }
 

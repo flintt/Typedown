@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>ಸಂಪರ್ಕಿತ ಪ್ರೋಗ್ರಾಂ ಬದಲಾಯಿಸಿದ ಪಠ್ಯವನ್ನು ಸ್ವಲ್ಪ ಸಮಯ ಹೈಲೈಟ್ ಮಾಡುತ್ತದೆ, ಇದರಿಂದ ಏನು ಬದಲಾಗಿದೆ ಎಂದು ನೀವು ನೋಡಬಹುದು.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>AI ಮತ್ತು ಸ್ವಯಂಚಾಲನಕ್ಕೆ ಇಂಟರ್ನೆಟ್‌ನಿಂದ ಚಿತ್ರಗಳನ್ನು ಸೇರಿಸಲು ಅನುಮತಿಸಿ</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>ಆಫ್ ಆಗಿದ್ದಾಗ, ಇಂಟರ್ನೆಟ್‌ನಿಂದ ಚಿತ್ರ ಸೇರಿಸುವ ಪ್ರೋಗ್ರಾಂನ ಸಂಪಾದನೆಯನ್ನು ನಿರಾಕರಿಸಲಾಗುತ್ತದೆ: ಅಂತಹ ಚಿತ್ರ ತೋರಿಸಿದ ತಕ್ಷಣ ಲೋಡ್ ಆಗುತ್ತದೆ, ನೀವು ಸಂಪಾದನೆಯನ್ನು ಪರಿಶೀಲಿಸುವ ಮೊದಲೇ.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML ರೇಖಾಚಿತ್ರಗಳನ್ನು ಬಿಡಿಸಿ</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

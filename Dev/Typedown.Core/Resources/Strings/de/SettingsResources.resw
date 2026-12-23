@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Hebt den von einem verbundenen Programm geänderten Text kurz hervor, damit Sie sehen, was sich geändert hat.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>KI und Automatisierung erlauben, Bilder aus dem Internet einzufügen</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Wenn aus, wird die Bearbeitung eines Programms abgelehnt, die ein Bild aus dem Internet einfügt: Ein solches Bild wird sofort beim Anzeigen geladen, bevor Sie die Bearbeitung prüfen können.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML-Diagramme zeichnen</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

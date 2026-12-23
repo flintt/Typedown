@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Kratko ističe tekst koji je promijenio povezani program kako biste vidjeli šta se promijenilo.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Dozvoli AI-ju i automatizaciji dodavanje slika s interneta</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Kad je isključeno, uređivanje programa koje dodaje sliku s interneta se odbija: takva slika se učita čim se prikaže, prije nego što stignete pregledati uređivanje.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Crtaj PlantUML dijagrame</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

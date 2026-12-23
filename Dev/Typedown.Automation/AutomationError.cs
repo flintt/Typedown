@@ -39,6 +39,12 @@ namespace Typedown.Automation
         phone_not_found = -32033,
         /// <summary>phone.send: the document was not sent; <c>data.reason</c> says why (spec 3.5).</summary>
         phone_send_failed = -32034,
+        /// <summary>
+        /// document.replace, replaceText, create: the write would add a picture from the internet the document did not
+        /// have (<c>data.urls</c>); the editor would load it at once. Only the person allows it: Settings > General >
+        /// Allow AI and automation to add pictures from the internet (audit 2026-12-23 M10). Nothing was written.
+        /// </summary>
+        remote_image_refused = -32035,
         message_too_large = -32030,
         busy = -32031,
         request_cancelled = -32032,

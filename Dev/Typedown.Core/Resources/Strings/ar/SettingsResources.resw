@@ -866,6 +866,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>يميّز لفترة وجيزة النص الذي غيّره برنامج متصل، لترى ما الذي تغيّر.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>السماح للذكاء الاصطناعي والأتمتة بإضافة صور من الإنترنت</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>عند الإيقاف، يُرفض تعديل البرنامج الذي يضيف صورة من الإنترنت: إذ تُحمَّل هذه الصورة فور عرضها، قبل أن تتمكن من مراجعة التعديل.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>رسم مخططات PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

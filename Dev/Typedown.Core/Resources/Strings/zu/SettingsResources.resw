@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Igqamisa isikhashana umbhalo oshintshwe uhlelo oluxhunyiwe, ukuze ubone ukuthi yini eshintshile.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Vumela i-AI nokuzenzakalela ukuthi kungeze izithombe ezivela ku-inthanethi</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Uma kuvaliwe, ukuhlela kohlelo okwengeza isithombe esivela ku-inthanethi kuyenqatshwa: isithombe esinjalo silayisha ngokushesha lapho siboniswa, ngaphambi kokuthi ubuyekeze ukuhlela.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Dweba imidwebo ye-PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

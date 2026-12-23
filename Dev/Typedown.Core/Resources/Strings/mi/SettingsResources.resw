@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Ka miramira poto i te kuputuhi i panonitia e tētahi hōtaka hono, kia kite ai koe i te mea i panoni.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Tukua te AI me te aunoa kia tāpiri pikitia mai i te ipurangi</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Ina whakawetohia, ka whakakāhoretia te whakatika a tētahi papatono e tāpiri ana i tētahi pikitia mai i te ipurangi: ka uta tonu taua pikitia ina whakaaturia, i mua i tō arotake i te whakatika.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Tuhia ngā hoahoa PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Panandaliang hina-highlight ang tekstong binago ng nakakonektang program, para makita mo kung ano ang nagbago.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Payagan ang AI at automation na magdagdag ng mga larawan mula sa internet</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Kapag naka-off, tinatanggihan ang edit ng isang program na nagdadagdag ng larawan mula sa internet: naglo-load agad ang ganitong larawan pagkalabas nito, bago mo pa masuri ang edit.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Iguhit ang mga PlantUML diagram</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

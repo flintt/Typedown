@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Bağlı bir programın değiştirdiği metni kısa süre vurgular, böylece neyin değiştiğini görebilirsiniz.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Yapay zekanın ve otomasyonun internetten resim eklemesine izin ver</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Kapalıyken, internetten resim ekleyen bir program düzenlemesi reddedilir: böyle bir resim gösterilir gösterilmez yüklenir, siz düzenlemeyi gözden geçiremeden.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML diyagramlarını çiz</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

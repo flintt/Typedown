@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Resalta brevemente o texto que cambiou un programa conectado, para que vexas que se modificou.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Permitir que a IA e a automatización engadan imaxes de Internet</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Se está desactivado, rexéitase a edición dun programa que engade unha imaxe de Internet: esa imaxe cárgase en canto se mostra, antes de que poida revisar a edición.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Debuxar diagramas PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

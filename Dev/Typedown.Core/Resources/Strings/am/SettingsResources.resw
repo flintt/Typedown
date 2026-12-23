@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>የተገናኘ ፕሮግራም የቀየረውን ጽሑፍ ለአጭር ጊዜ ያደምቃል፣ ምን እንደተቀየረ እንዲያዩ።</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>ኤአይ እና አውቶሜሽን ከበይነመረብ ሥዕሎችን እንዲያክሉ ፍቀድ</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>ሲጠፋ፣ ከበይነመረብ ሥዕል የሚያክል የፕሮግራም አርትዖት ውድቅ ይደረጋል፦ እንዲህ ያለ ሥዕል እንደታየ ወዲያው ይጫናል፣ አርትዖቱን ከመገምገምዎ በፊት።</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML ንድፎችን ሳል</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

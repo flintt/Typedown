@@ -424,6 +424,11 @@ namespace Typedown.Core.ViewModels
         /// (docs/automation-api-spec.md). Off by default; turning it off closes the endpoint and every connection.
         /// </summary>
         public bool AllowLocalAutomation { get => GetSettingValue(false); set => SetSettingValue(value); }
+        /// <summary>
+        /// Lets automation writes (MCP, typedownctl, scripts) add pictures from the internet, which the editor loads as soon
+        /// as the text is shown. Off by default: such a write is refused (remote_image_refused; audit 2026-12-23 M10).
+        /// </summary>
+        public bool AllowAutomationRemoteImages { get => GetSettingValue(false); set => SetSettingValue(value); }
         /// <summary>Editor pages briefly highlight what an automation write changed.</summary>
         public bool HighlightAutomationChanges { get => GetSettingValue(true); set => SetSettingValue(value); }
         /// <summary>

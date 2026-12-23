@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Aibhsíonn sé go hachomair an téacs a d'athraigh ríomhchlár ceangailte, ionas go bhfeicfidh tú cad a d'athraigh.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Ceadaigh don IS agus don uathoibriú pictiúir ón idirlíon a chur leis</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Nuair atá sé múchta, diúltaítear d'eagarthóireacht ríomhchláir a chuireann pictiúr ón idirlíon leis: lódáiltear pictiúr mar sin a luaithe a thaispeántar é, sula mbíonn deis agat an eagarthóireacht a athbhreithniú.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Tarraing léaráidí PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

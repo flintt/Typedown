@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>متنی را که یک برنامهٔ وصل‌شده تغییر داده برای مدت کوتاهی برجسته می‌سازد تا ببینید چه چیزی تغییر کرده است.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>اجازه به هوش مصنوعی و خودکارسازی برای افزودن تصویر از انترنت</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>وقتی خاموش است، ویرایش برنامه‌ای که تصویری از انترنت اضافه می‌کند رد می‌شود: چنین تصویری به محض نمایش بارگیری می‌شود، پیش از آنکه بتوانید ویرایش را بازبینی کنید.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>رسم نمودارهای PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

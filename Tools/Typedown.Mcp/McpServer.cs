@@ -115,6 +115,7 @@ namespace Typedown.Mcp
             "or spacing, no words lost); a write is refused then unless you pass allowFormattingChanges: true, which is fine when " +
             "only formatting may change. When the person is watching, pass scrollToChange so they see where the text changed. " +
             "typedown_send_to_phone sends a document to the person's own paired phones (typedown_list_phones); use it only when they ask, and do not retry a send that was refused. " +
+            $"A write that adds a picture from the internet (an image address the document did not already have) is refused unless the person allowed it in {Brand.Name}'s settings (remote_image_refused); pictures already in the document can stay or move. " +
             DataNotInstructions;
 
         /// <summary>
@@ -653,6 +654,8 @@ namespace Typedown.Mcp
                 $"Two edits change the same text ({data?["editIndex"]} and an earlier one). Nothing was written. Merge them into one edit, or choose finds that do not overlap.",
             "match_count_mismatch" =>
                 $"find occurs {data?["actualCount"] ?? "a different number of"} time(s), not {data?["expectedCount"] ?? "as expected"}. Nothing was written. Read the document again and choose a find that occurs exactly as often as you mean to replace; do not retry with the old text.",
+            "remote_image_refused" =>
+                $"Nothing was written: the edit adds pictures from the internet ({string.Join(", ", (data?["urls"] as JArray)?.Select(u => (string?)u).Take(3) ?? Array.Empty<string>())}), which {Brand.Name} would load as soon as they are shown. Writing them is off; only the person can allow it (Settings > General > Allow AI and automation to add pictures from the internet). Write the edit without those pictures (a link is fine), or ask the person to allow them; do not try other spellings of the address.",
             "normalization_unclassified" =>
                 $"Nothing was written: {Brand.Name} cannot show that its visual editor keeps this text's exact formatting. If formatting changes on the person's first visual edit are acceptable, repeat the edit with allowFormattingChanges: true (reading the document first if you are unsure it is still at baseRevision).",
             "content_not_roundtrippable" =>

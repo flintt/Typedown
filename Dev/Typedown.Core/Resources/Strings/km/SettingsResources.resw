@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>បន្លិចមួយរយៈខ្លីនូវអត្ថបទដែលកម្មវិធីដែលបានភ្ជាប់បានផ្លាស់ប្ដូរ ដើម្បីឱ្យអ្នកឃើញអ្វីដែលបានផ្លាស់ប្ដូរ។</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>អនុញ្ញាតឱ្យ AI និងស្វ័យប្រវត្តិកម្មបន្ថែមរូបភាពពីអ៊ីនធឺណិត</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>នៅពេលបិទ ការកែសម្រួលរបស់កម្មវិធីដែលបន្ថែមរូបភាពពីអ៊ីនធឺណិតនឹងត្រូវបដិសេធ៖ រូបភាពបែបនេះផ្ទុកភ្លាមៗពេលបង្ហាញ មុនពេលអ្នកអាចពិនិត្យការកែសម្រួល។</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>គូរដ្យាក្រាម PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Evidențiază pentru scurt timp textul modificat de un program conectat, ca să vedeți ce s-a schimbat.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Permite AI-ului și automatizării să adauge imagini de pe internet</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Când este dezactivat, o editare a unui program care adaugă o imagine de pe internet este refuzată: o astfel de imagine se încarcă imediat ce este afișată, înainte să puteți verifica editarea.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Desenează diagrame PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

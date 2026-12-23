@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>कनेक्ट केलेल्या प्रोग्रामने बदललेला मजकूर थोड्या वेळासाठी हायलाइट करते, जेणेकरून काय बदलले ते तुम्हाला दिसेल.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>AI आणि स्वयंचलनाला इंटरनेटवरील चित्रे जोडू द्या</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>बंद असताना, इंटरनेटवरील चित्र जोडणारे प्रोग्रामचे संपादन नाकारले जाते: असे चित्र दिसताच लोड होते, तुम्ही संपादनाचे पुनरावलोकन करण्यापूर्वीच.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML आकृत्या काढा</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

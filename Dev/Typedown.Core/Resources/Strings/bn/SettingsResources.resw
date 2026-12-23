@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>সংযুক্ত কোনো প্রোগ্রাম যে লেখা বদলেছে তা কিছুক্ষণের জন্য হাইলাইট করে, যাতে আপনি দেখতে পান কী বদলেছে।</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>AI ও স্বয়ংক্রিয়তাকে ইন্টারনেট থেকে ছবি যোগ করতে দিন</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>বন্ধ থাকলে, ইন্টারনেট থেকে ছবি যোগ করে এমন কোনো প্রোগ্রামের সম্পাদনা প্রত্যাখ্যান করা হয়: এমন ছবি দেখানোর সঙ্গে সঙ্গেই লোড হয়, আপনি সম্পাদনাটি পর্যালোচনা করার আগেই।</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML ডায়াগ্রাম আঁকুন</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

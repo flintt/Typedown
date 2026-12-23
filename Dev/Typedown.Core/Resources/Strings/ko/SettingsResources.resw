@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>연결된 프로그램이 변경한 텍스트를 잠시 강조하여 무엇이 바뀌었는지 볼 수 있게 합니다.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>AI 및 자동화가 인터넷 이미지를 추가하도록 허용</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>끄면 인터넷 이미지를 추가하는 프로그램의 편집이 거부됩니다. 그런 이미지는 표시되는 즉시 로드되어 편집을 검토하기 전에 불러와지기 때문입니다.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML 다이어그램 그리기</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

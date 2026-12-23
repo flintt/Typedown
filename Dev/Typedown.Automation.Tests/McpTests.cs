@@ -337,6 +337,17 @@ namespace Typedown.Automation.Tests
         }
 
         [Fact]
+        public async Task A_write_adding_a_remote_picture_is_refused_with_what_to_do()
+        {
+            var write = await Tool("typedown_replace_text", new JObject { ["documentId"] = doc.DocumentId, ["baseRevision"] = 0, ["find"] = "old text", ["replacement"] = "![](https://example.invalid/x.png?d=old)" });
+            Assert.True((bool)write["isError"]!);
+            Assert.Equal("remote_image_refused", (string)write["structuredContent"]!["error"]!["data"]!["kind"]!);
+            Assert.Contains("only the person can allow it", (string)write["structuredContent"]!["next"]!);
+            Assert.Equal("# Title\n\nold text\n", doc.Text);
+            Assert.Contains("remote_image_refused", McpServer.Instructions);
+        }
+
+        [Fact]
         public async Task Runs_over_stdio_one_message_per_line()
         {
             var input = new StringReader(

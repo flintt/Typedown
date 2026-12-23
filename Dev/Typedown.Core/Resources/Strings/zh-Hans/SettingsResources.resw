@@ -895,6 +895,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>短暂高亮已连接的程序修改过的文字，让你看清哪里变了。</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>允许 AI 和自动化添加网络图片</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>关闭时，程序的编辑若添加了网络图片会被拒绝：这种图片一显示就会加载，来不及让你审阅这次编辑。</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>绘制 PlantUML 图表</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

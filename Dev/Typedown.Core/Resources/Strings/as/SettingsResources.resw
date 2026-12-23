@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>সংযুক্ত প্ৰগ্ৰামে সলনি কৰা পাঠ কিছু সময়ৰ বাবে হাইলাইট কৰে, যাতে আপুনি কি সলনি হ'ল দেখিব পাৰে।</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>AI আৰু স্বয়ংক্ৰিয়কৰণক ইণ্টাৰনেটৰ পৰা ছবি যোগ কৰিবলৈ দিয়ক</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>বন্ধ থাকিলে, ইণ্টাৰনেটৰ পৰা ছবি যোগ কৰা প্ৰগ্ৰামৰ সম্পাদনা নাকচ কৰা হয়: এনে ছবি দেখুওৱাৰ লগে লগে লোড হয়, আপুনি সম্পাদনাটো পৰ্যালোচনা কৰাৰ আগতেই।</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML ডায়াগ্ৰাম অংকন কৰক</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

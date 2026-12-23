@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Krátce zvýrazní text změněný připojeným programem, abyste viděli, co se změnilo.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Povolit AI a automatizaci přidávat obrázky z internetu</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Když je vypnuto, úprava programu, která přidává obrázek z internetu, je odmítnuta: takový obrázek se načte hned při zobrazení, dřív než úpravu stihnete zkontrolovat.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Kreslit diagramy PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

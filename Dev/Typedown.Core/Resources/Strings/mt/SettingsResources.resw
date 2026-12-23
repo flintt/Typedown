@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Jenfasizza għal ftit żmien it-test li biddel programm konness, biex tara x'inbidel.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Ippermetti lill-IA u lill-awtomazzjoni jżidu stampi mill-internet</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Meta jkun mitfi, editjar minn programm li jżid stampa mill-internet jiġi rrifjutat: stampa bħal din titgħabba hekk kif tidher, qabel ma tkun tista' tirrevedi l-editjar.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Iddisinja d-dijagrammi PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

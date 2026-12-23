@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Markeert kort de tekst die een verbonden programma heeft gewijzigd, zodat je ziet wat er is veranderd.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>AI en automatisering toestaan afbeeldingen van internet toe te voegen</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Als dit uit staat, wordt een bewerking van een programma die een afbeelding van internet toevoegt geweigerd: zo'n afbeelding wordt meteen geladen zodra ze wordt getoond, voordat u de bewerking kunt controleren.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML-diagrammen tekenen</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

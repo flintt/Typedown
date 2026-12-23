@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Rövid ideig kiemeli a csatlakozott program által módosított szöveget, hogy lássa, mi változott.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>MI és automatizálás engedélyezése internetes képek hozzáadására</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Kikapcsolva elutasításra kerül egy program olyan szerkesztése, amely internetes képet ad hozzá: az ilyen kép azonnal betöltődik, amint megjelenik, még mielőtt átnézhetné a szerkesztést.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML-diagramok rajzolása</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

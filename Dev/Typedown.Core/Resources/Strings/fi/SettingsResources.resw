@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Korostaa hetken tekstiä, jota yhdistetty ohjelma muutti, jotta näet, mikä muuttui.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Salli tekoälyn ja automaation lisätä kuvia internetistä</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Kun tämä on pois päältä, ohjelman muokkaus, joka lisää kuvan internetistä, hylätään: tällainen kuva latautuu heti näkyviin tullessaan, ennen kuin ehdit tarkistaa muokkauksen.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Piirrä PlantUML-kaaviot</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

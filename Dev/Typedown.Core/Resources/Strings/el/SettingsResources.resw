@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Επισημαίνει για λίγο το κείμενο που άλλαξε ένα συνδεδεμένο πρόγραμμα, ώστε να βλέπετε τι άλλαξε.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Να επιτρέπεται στην ΤΝ και στον αυτοματισμό η προσθήκη εικόνων από το διαδίκτυο</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Όταν είναι απενεργοποιημένο, η επεξεργασία ενός προγράμματος που προσθέτει εικόνα από το διαδίκτυο απορρίπτεται: μια τέτοια εικόνα φορτώνεται μόλις εμφανιστεί, πριν προλάβετε να ελέγξετε την επεξεργασία.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Σχεδίαση διαγραμμάτων PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

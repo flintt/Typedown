@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Қосылған бағдарлама өзгерткен мәтінді қысқа уақытқа ерекшелейді, не өзгергенін көре аласыз.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>ЖИ мен автоматтандыруға интернеттен сурет қосуға рұқсат ету</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Өшірулі болса, интернеттен сурет қосатын бағдарлама өңдеуі қабылданбайды: мұндай сурет көрсетілген бойда жүктеледі, сіз өңдеуді қарап шыққанға дейін.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML диаграммаларын салу</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

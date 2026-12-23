@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>जडित प्रोग्रामले परिवर्तन गरेको पाठलाई छोटो समयका लागि हाइलाइट गर्छ, ताकि के परिवर्तन भयो भनेर देख्न सक्नुहुन्छ।</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>AI र स्वचालनलाई इन्टरनेटबाट चित्रहरू थप्न दिनुहोस्</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>बन्द हुँदा, इन्टरनेटबाट चित्र थप्ने प्रोग्रामको सम्पादन अस्वीकार गरिन्छ: यस्तो चित्र देखिनेबित्तिकै लोड हुन्छ, तपाईंले सम्पादन समीक्षा गर्नुअघि नै।</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML रेखाचित्रहरू कोर्नुहोस्</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

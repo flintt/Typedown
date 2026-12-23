@@ -1036,6 +1036,7 @@
         "request_cancelled": -32032,
         "phone_not_found": -32033,
         "phone_send_failed": -32034,
+        "remote_image_refused": -32035,
         "parse_error": -32700,
         "invalid_request": -32600,
         "internal_error": -32603
@@ -1079,6 +1080,7 @@
                 "phone_setup_required",
                 "presentation_timeout",
                 "read_only",
+                "remote_image_refused",
                 "request_cancelled",
                 "revision_conflict",
                 "save_failed",
@@ -1671,6 +1673,26 @@
             "properties": {
               "code": {
                 "const": -32027
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "kind": {
+                    "const": "remote_image_refused"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "const": -32035
               }
             }
           }

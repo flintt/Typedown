@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Ненадолго выделяет текст, изменённый подключённой программой, чтобы было видно, что поменялось.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Разрешить ИИ и автоматизации добавлять изображения из интернета</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Если выключено, правка программы, добавляющая изображение из интернета, отклоняется: такое изображение загружается сразу при показе, до того как вы сможете проверить правку.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Рисовать диаграммы PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

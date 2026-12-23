@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Tô sáng trong giây lát phần văn bản mà một chương trình đã kết nối thay đổi, để bạn thấy chỗ nào đã thay đổi.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Cho phép AI và tự động hóa thêm hình ảnh từ Internet</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Khi tắt, chỉnh sửa của một chương trình thêm hình ảnh từ Internet sẽ bị từ chối: hình ảnh như vậy tải ngay khi được hiển thị, trước khi bạn kịp xem lại chỉnh sửa.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Vẽ sơ đồ PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

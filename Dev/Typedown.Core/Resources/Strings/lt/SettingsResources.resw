@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Trumpam paryškina tekstą, kurį pakeitė prijungta programa, kad matytumėte, kas pasikeitė.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Leisti DI ir automatizavimui pridėti paveikslėlių iš interneto</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Kai išjungta, programos pakeitimas, pridedantis paveikslėlį iš interneto, atmetamas: toks paveikslėlis įkeliamas vos parodytas, dar prieš jums peržiūrint pakeitimą.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Piešti PlantUML diagramas</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

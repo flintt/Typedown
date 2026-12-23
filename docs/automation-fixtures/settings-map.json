@@ -856,6 +856,12 @@
       ]
     },
     {
+      "reason": "security: whether a program's writes may add pictures from the internet, which load at once (audit 2026-12-23 M10); only the person decides",
+      "windows": [
+        "AllowAutomationRemoteImages"
+      ]
+    },
+    {
       "reason": "layout: whether the folder pane's favourites group is folded, and which status bar items the person turned off; details of the window, not preferences worth a program's change",
       "windows": [
         "FavoritesExpanded",

@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Menyerlahkan seketika teks yang diubah oleh program yang disambungkan, supaya anda dapat melihat apa yang berubah.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Benarkan AI dan automasi menambah gambar dari internet</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Apabila dimatikan, suntingan program yang menambah gambar dari internet ditolak: gambar sedemikian dimuatkan sebaik sahaja dipaparkan, sebelum anda sempat menyemak suntingan.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Lukis rajah PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

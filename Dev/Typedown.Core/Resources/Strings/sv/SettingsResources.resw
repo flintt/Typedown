@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Markerar kort texten som ett anslutet program har ändrat, så att du ser vad som ändrats.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Tillåt AI och automatisering att lägga till bilder från internet</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>När det är av nekas ett programs ändring som lägger till en bild från internet: en sådan bild laddas så fort den visas, innan du hinner granska ändringen.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Rita PlantUML-diagram</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

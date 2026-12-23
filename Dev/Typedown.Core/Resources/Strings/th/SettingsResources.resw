@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>ไฮไลต์ข้อความที่โปรแกรมที่เชื่อมต่อเปลี่ยนแปลงชั่วครู่ เพื่อให้คุณเห็นว่ามีอะไรเปลี่ยนไป</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>อนุญาตให้ AI และระบบอัตโนมัติเพิ่มรูปภาพจากอินเทอร์เน็ต</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>เมื่อปิด การแก้ไขของโปรแกรมที่เพิ่มรูปภาพจากอินเทอร์เน็ตจะถูกปฏิเสธ เพราะรูปภาพดังกล่าวจะโหลดทันทีที่แสดง ก่อนที่คุณจะตรวจทานการแก้ไขได้</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>วาดแผนภาพ PlantUML</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

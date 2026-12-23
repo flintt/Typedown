@@ -18,6 +18,8 @@ namespace Typedown.Services.Automation
     public static class AutomationService
     {
         public const string SettingName = "AllowLocalAutomation";
+        /// <summary>Settings > General: whether automation writes may add pictures from the internet (audit M10).</summary>
+        public const string RemoteImagesSettingName = "AllowAutomationRemoteImages";
         private const int NoticeMs = 4000;
 
         private static AutomationServer server;
@@ -50,7 +52,7 @@ namespace Typedown.Services.Automation
                 () => new SecurePipeListener(name, sid),
                 () =>
                 {
-                    var methods = DocumentMethods.AddTo(new MethodTable(buildType), host, info.InstanceId, OnWrite);
+                    var methods = DocumentMethods.AddTo(new MethodTable(buildType), host, info.InstanceId, OnWrite, () => settings?.Get(RemoteImagesSettingName, false) == true);
                     SettingsMethods.AddTo(methods, settingsHost, catalog);
                     ViewMethods.AddTo(methods, host);
 #if !NO_SEND_TO_PHONE

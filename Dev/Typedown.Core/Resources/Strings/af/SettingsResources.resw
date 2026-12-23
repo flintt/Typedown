@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Merk kortliks die teks wat 'n gekoppelde program verander het, sodat jy kan sien wat verander het.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Laat KI en outomatisering toe om prente van die internet by te voeg</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Wanneer dit af is, word 'n program se wysiging wat 'n prent van die internet byvoeg, geweier: so 'n prent laai sodra dit gewys word, voordat jy die wysiging kan nagaan.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Teken PlantUML-diagramme</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

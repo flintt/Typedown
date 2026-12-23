@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Uz brīdi izceļ tekstu, ko mainīja pievienota programma, lai jūs redzētu, kas mainījies.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Atļaut MI un automatizācijai pievienot attēlus no interneta</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Ja izslēgts, programmas labojums, kas pievieno attēlu no interneta, tiek noraidīts: šāds attēls ielādējas, tiklīdz tiek parādīts, pirms jūs varat pārskatīt labojumu.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Zīmēt PlantUML diagrammas</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

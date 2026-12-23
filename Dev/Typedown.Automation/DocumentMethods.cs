@@ -14,8 +14,23 @@ namespace Typedown.Automation
     {
         /// <param name="onWrite">Called after each successful write with the client's display name and the document, so the
         /// application can show briefly who changed what (section 5.1).</param>
-        public static MethodTable AddTo(MethodTable table, IAutomationHost host, string instanceId, Action<string, string>? onWrite = null)
+        /// <param name="allowRemoteImages">Whether the person allows writes to add pictures from the internet (Settings >
+        /// General); asked at each write. Null or false: such a write is refused (<see cref="RemoteImages"/>).</param>
+        public static MethodTable AddTo(MethodTable table, IAutomationHost host, string instanceId, Action<string, string>? onWrite = null, Func<bool>? allowRemoteImages = null)
         {
+            // A write may not add a picture from the internet the document did not have, unless the person allows it: the
+            // editor loads it as soon as the text is shown, before the person can reject the edit (audit 2026-12-23 M10).
+            void CheckRemoteImages(string before, string after)
+            {
+                var added = RemoteImages.Added(before, after);
+                if (added.Count == 0 || allowRemoteImages?.Invoke() == true) return;
+                throw new AutomationException(AutomationErrorKind.remote_image_refused,
+                    $"The write adds {added.Count} picture(s) from the internet ({string.Join(", ", added.Take(3).Select(u => u.Length > 120 ? u.Substring(0, 120) + "..." : u))}{(added.Count > 3 ? ", ..." : "")}), " +
+                    "which the editor would load at once. Writing them is off: the person can allow it in Settings > General > " +
+                    "Allow AI and automation to add pictures from the internet. Nothing was written.",
+                    new System.Collections.Generic.Dictionary<string, object?> { ["urls"] = added.Take(20).ToArray() });
+            }
+
             table.Add(new MethodDescriptor("app.getState", Scopes.AppRead, "app.getState/1", async (c, ct) =>
             {
                 var windows = await host.ListWindowsAsync(ct).ConfigureAwait(false);
@@ -79,6 +94,7 @@ namespace Typedown.Automation
                 var p = c.Params;
                 var text = p.OptionalString("text");
                 if (text != null) DocumentText.Validate("text", text);
+                if (text != null) CheckRemoteImages("", text);
                 var allowUnknown = PolicyAllowsUnknown(p);
                 var reveal = RevealOf(c, p);
                 var info = await host.CreateDocumentAsync(p.OptionalString("windowId", allowEmpty: false), reveal, ct).ConfigureAwait(false);
@@ -161,7 +177,12 @@ namespace Typedown.Automation
                 var request = new EditRequest
                 {
                     BaseRevision = p.RequiredInteger("baseRevision"),
-                    Edit = edit,
+                    Edit = current =>
+                    {
+                        var next = edit(current);
+                        CheckRemoteImages(current, next);
+                        return next;
+                    },
                     AllowUnknown = PolicyAllowsUnknown(p),
                     Save = p.OptionalBoolean("save", false),
                     Source = SourceOf(c),

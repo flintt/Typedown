@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>Konektatutako programa batek aldatutako testua une batez nabarmentzen du, zer aldatu den ikus dezazun.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Baimendu AAri eta automatizazioari Interneteko irudiak gehitzea</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Desaktibatuta badago, Interneteko irudi bat gehitzen duen programa baten edizioa baztertu egiten da: irudi hori bistaratu bezain laster kargatzen da, edizioa berrikusi aurretik.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Marraztu PlantUML diagramak</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

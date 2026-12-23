@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>કનેક્ટેડ પ્રોગ્રામે બદલેલું લખાણ થોડા સમય માટે હાઇલાઇટ કરે છે, જેથી તમે જોઈ શકો કે શું બદલાયું.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>AI અને સ્વચાલનને ઇન્ટરનેટ પરથી ચિત્રો ઉમેરવા દો</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>બંધ હોય ત્યારે, ઇન્ટરનેટ પરથી ચિત્ર ઉમેરતું પ્રોગ્રામનું સંપાદન નકારવામાં આવે છે: આવું ચિત્ર દેખાતાં જ લોડ થાય છે, તમે સંપાદનની સમીક્ષા કરો તે પહેલાં.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>PlantUML આકૃતિઓ દોરો</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>

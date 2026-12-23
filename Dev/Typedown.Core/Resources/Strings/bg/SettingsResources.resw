@@ -860,6 +860,12 @@
   <data name="General.HighlightAutomationChanges.Description" xml:space="preserve">
     <value>За кратко откроява текста, променен от свързана програма, за да видите какво се е променило.</value>
   </data>
+  <data name="General.AutomationRemoteImages.Title" xml:space="preserve">
+    <value>Разрешаване на ИИ и автоматизацията да добавят изображения от интернет</value>
+  </data>
+  <data name="General.AutomationRemoteImages.Description" xml:space="preserve">
+    <value>Когато е изключено, редакция на програма, която добавя изображение от интернет, се отхвърля: такова изображение се зарежда веднага щом се покаже, преди да сте прегледали редакцията.</value>
+  </data>
   <data name="Editor.RenderPlantUml.Title" xml:space="preserve">
     <value>Рисуване на PlantUML диаграми</value>
     <comment>编辑器/绘制 PlantUML 图表</comment>
