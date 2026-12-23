@@ -62,6 +62,8 @@
     <!-- The theme files read once and again only when changed (the audit of 2026-12-23, P24), and its counts. -->
     <Compile Include="../../Dev/Typedown.Core/Utilities/FileParseCache.cs" Link="Production/FileParseCache.cs" />
     <Compile Include="../../Dev/Typedown.Core/Utilities/WorkCount.cs" Link="Production/WorkCount.cs" />
+    <!-- A folder's watcher events gathered and looked at on disk together, off the window's thread (P8). -->
+    <Compile Include="../../Dev/Typedown.Core/Utilities/FolderChangeBatch.cs" Link="Production/FolderChangeBatch.cs" />
     <Compile Include="../../Dev/Typedown.Core/Enums/MarkdownFileIcon.cs" Link="Production/MarkdownFileIcon.cs" />
     <!-- A start as administrator: handed to Explorer to start unelevated, or a notice (a reader's PC, 2026-12-21). -->
     <Compile Include="../../Dev/Typedown.Core/Utilities/ElevatedStart.cs" Link="Production/ElevatedStart.cs" />

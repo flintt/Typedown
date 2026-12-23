@@ -323,33 +323,6 @@ namespace Typedown.Core.Models
             return new(ViewModel) { queue = queue, knownType = type, FullPath = Path.Combine(FullPath, name), Comparer = Comparer, IsWatching = IsExpanded };
         }
 
-        private bool ContainsChildren(string name)
-        {
-            return Children.Any(x => x.Name == name);
-        }
-
-        private static async Task<FileAttributes?> GetFileAttributes(string path, int timeout = 1000)
-        {
-            var interval = 100;
-            var count = timeout / interval;
-            for (var i = 0; i < count; i++)
-            {
-                try
-                {
-                    return File.GetAttributes(path);
-                }
-                catch (FileNotFoundException)
-                {
-                    await Task.Delay(interval);
-                }
-                catch
-                {
-                    return null;
-                }
-            }
-            return null;
-        }
-
         // What the watcher saw before the rows of the listing it was started with were shown: applied after them, in order
         // (each checks the disk again), rather than to rows about to be replaced. Null once they are shown.
         private List<Action> pendingEvents;
@@ -373,43 +346,38 @@ namespace Typedown.Core.Models
                 if (pendingEvents != null) pendingEvents.Add(apply);
                 else apply();
             });
-            watcher.Created += async (s, e) =>
+            // The names reported, gathered for 150 ms and looked at on disk together off this thread, then put right in the
+            // rows at once (FolderChangeBatch: each event was a look at the disk and a walk of the rows on the window's
+            // thread, the audit of 2026-12-23, P8).
+            var folder = FullPath;
+            var batch = new FolderChangeBatch(TimeSpan.FromMilliseconds(150), names =>
+            {
+                var now = new List<(string Name, FileAttributes? Attributes)>(names.Count);
+                foreach (var name in names) now.Add((name, FolderChangeBatch.AttributesOf(folder, name)));
+                Apply(() => ApplyChanges(now));
+            });
+            watchBatch?.Stop();
+            watchBatch = batch;
+            watcher.Created += (s, e) =>
             {
                 if (e?.Name == null || IsSaveTemporary(e.Name)) return;
-                var attr = await GetFileAttributes(e.FullPath);
-                if (attr?.HasFlag(FileAttributes.Directory) == true) Log.Debug($"folder pane: folder '{e.Name}' came into '{watcher.Path}' (shown: {fileSystemWatcher == watcher}, rows waiting: {pendingEvents != null})");
-                if (!attr.HasValue) return;
-                if (!attr.Value.HasFlag(FileAttributes.Directory)) { Apply(() => OnFileCreated(e, attr.Value)); return; }
-                // A folder that came in, followed to its row (FT03: the watcher saw it and no row came, 2026-12-17).
-                var queued = dispatcherQueue?.TryEnqueueSafe(() =>
-                {
-                    try
-                    {
-                        if (disposed || fileSystemWatcher != watcher) { Log.Debug($"folder pane: '{e.Name}' not shown: the item {(disposed ? "was disposed" : "has another watcher")}"); return; }
-                        if (pendingEvents != null) { pendingEvents.Add(() => OnFileCreated(e, attr.Value)); Log.Debug($"folder pane: '{e.Name}' waits for the rows"); return; }
-                        OnFileCreated(e, attr.Value);
-                        Log.Debug($"folder pane: '{e.Name}' {(Children.Any(x => x.Name == e.Name) ? "shown" : "not shown")} ({Children.Count} rows, there {IsThere(e.FullPath)})");
-                    }
-                    catch (Exception ex) { Log.Debug($"folder pane: '{e.Name}' failed: {ex.GetType().Name}: {ex.Message}"); throw; }
-                });
-                if (queued != true) Log.Debug($"folder pane: '{e.Name}' not queued (a queue: {dispatcherQueue != null})");
+                batch.Add(e.Name);
             };
-            watcher.Renamed += async (s, e) =>
+            watcher.Renamed += (s, e) =>
             {
                 if (e?.Name == null || IsSaveTemporary(e.Name)) return;
-                var attr = await GetFileAttributes(e.FullPath);
-                if (attr.HasValue) Apply(() => OnFileRenamed(e, attr.Value));
+                batch.Add(e.OldName);
+                batch.Add(e.Name);
             };
-            watcher.Changed += async (s, e) =>
+            watcher.Changed += (s, e) =>
             {
                 if (e?.Name == null || IsSaveTemporary(e.Name)) return;
-                var attr = await GetFileAttributes(e.FullPath);
-                if (attr.HasValue) Apply(() => OnFileChanged(e, attr.Value));
+                batch.Add(e.Name);
             };
             watcher.Deleted += (s, e) =>
             {
                 if (e?.Name == null) return;
-                Apply(() => OnFileDeleted(e));
+                batch.Add(e.Name);
             };
             // Events lost (the buffer overflowed: many files at once) or the watcher stopped (a network folder gone and
             // back): the folder read again and watched anew, what changed meanwhile shown (R06).
@@ -463,56 +431,52 @@ namespace Typedown.Core.Models
 
         private void StopWatchFolder()
         {
+            watchBatch?.Stop();
+            watchBatch = null;
             fileSystemWatcher?.Dispose();
             fileSystemWatcher = null;
             pendingEvents = null;
         }
 
-        // Whether the entry is there now, on the UI thread, where the row is added: its attributes were read a moment before,
-        // and a file deleted meanwhile came back into the tree - deleting to the Recycle Bin changes its attributes first,
-        // and that event's row was added after the deletion's had been taken out (an open document deleted from the
-        // tree stayed in it: the user, 2026-11-15; FN03).
-        private static bool IsThere(string path)
-        {
-            WorkCount.Add("explorer.uiDiskCheck");
-            return File.Exists(path) || Directory.Exists(path);
-        }
-
         // A file a save writes first and renames ("." name ".tmp", Utilities' atomic save), or the name the file saved has
         // for an instant while the system's replace puts the new content in its place (name "~RF" hex ".TMP"): no row, and
-        // no wait on its attributes, gone by the time they are read (a FileNotFoundException logged every 100 ms). The
-        // file renamed to that name keeps its row; it has its own name back at once.
+        // no look at its attributes, gone by the time they are read. The file renamed to that name keeps its row; it has its
+        // own name back at once.
         private static bool IsSaveTemporary(string name) => name != null && name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) &&
             (name.StartsWith('.') || name.Contains("~RF", StringComparison.Ordinal));
 
-        private void OnFileCreated(FileSystemEventArgs e, FileAttributes attr)
-        {
-            if (!IsThere(e.FullPath)) { RemoveChildren(e.Name); return; }
-            if (Filter(attr, e.Name) && !Children.Any(x => x.Name == e.Name))
-                AddChild(e.Name);
-        }
+        // The watcher's batch of names gathered (its own while it is this item's).
+        private FolderChangeBatch watchBatch;
 
-        private void OnFileRenamed(RenamedEventArgs e, FileAttributes attr)
+        /// <summary>
+        /// The names a batch looked at, put right in the rows: what is there now and wanted gets a row, what is not comes
+        /// out. Each name's state was read a moment before, off this thread; a change after that is in the next batch (a
+        /// file deleted while its attributes changed - deleting to the Recycle Bin does that - is out again then: FN03).
+        /// </summary>
+        private void ApplyChanges(List<(string Name, FileAttributes? Attributes)> now)
         {
-            RemoveChildren(e.OldName);
-            OnFileCreated(e, attr);
-        }
-
-        [SuppressPropertyChangedWarnings]
-        private void OnFileChanged(FileSystemEventArgs e, FileAttributes attr)
-        {
-            if (!IsThere(e.FullPath)) { RemoveChildren(e.Name); return; }
-            var test = Filter(attr, e.Name);
-            var contains = ContainsChildren(e.Name);
-            if (test && !contains)
-                AddChild(e.Name);
-            else if (!test && contains)
-                RemoveChildren(e.Name);
-        }
-
-        private void OnFileDeleted(FileSystemEventArgs e)
-        {
-            RemoveChildren(e.Name);
+            var rows = new HashSet<string>(Children.Where(x => !x.IsNotice).Select(x => x.Name), StringComparer.Ordinal);
+            var changes = FolderChangeBatch.Decide(now, rows.Contains, Filter);
+            var added = new List<ExplorerItem>();
+            foreach (var change in changes)
+            {
+                if (change.Add) added.Add(CreateChild(change.Name, change.IsFolder ? ExplorerItemType.Folder : ExplorerItemType.File));
+                else RemoveChildren(change.Name);
+            }
+            if (added.Count > 0)
+            {
+                // In order, in one walk of the rows.
+                added.Sort(Comparer);
+                var i = 0;
+                foreach (var item in added)
+                {
+                    while (i < Children.Count && Comparer.Compare(item, Children[i]) >= 0) i++;
+                    Children.Insert(i++, item);
+                }
+            }
+            foreach (var change in changes.Where(c => c.Add && c.IsFolder))
+                Log.Debug($"folder pane: folder '{change.Name}' came into '{FullPath}' and is shown ({Children.Count} rows)");
+            if (changes.Count > 0) WorkCount.Add("explorer.batchApplied");
         }
 
         public void Dispose()
