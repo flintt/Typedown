@@ -501,7 +501,7 @@ ct   = AES-256-GCM(key, nonce, 内层, AAD = "TLP2:L:" ‖ 外层的前 35 字�
 | `PUT /devices/me/record` | 任何设备 | 上传自己的设备记录（4.5）；正文是加密对象，带 `Content-Length`、`X-Content-SHA256`（与上传对象相同）；回答 `{"sha256","size","updated"}` |
 | `GET /devices/<设备>/record` | 任何设备 | 取某台设备的记录；没有则 404 `not_found` |
 | `GET /devices` | 电脑 | 照旧，每台设备多一个可选的 `"record":{"sha256","size","updated"}` |
-| `PUT /objects/<编号>` | 任何设备 | 照旧，可加请求头 `X-Recipients`；回答（完成标记）里带 `to` |
+| `PUT /objects/<编号>` | 电脑 | 照旧，可加请求头 `X-Recipients`；回答（完成标记）里带 `to`。手机的令牌回 403 `forbidden`（2026-12-23 审计 L5：手机到电脑的方向还没有，等它做了再放开） |
 | `GET /objects` | 任何设备 | 照旧；手机只列得到没有名单或名单里有自己的对象；电脑列得到全部，标记里带 `to` |
 | `POST /acks` | 手机 | 批量确认，正文 `{"ids":[…]}` |
 
