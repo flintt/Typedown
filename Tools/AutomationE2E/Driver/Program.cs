@@ -4350,6 +4350,13 @@ internal static partial class Program
         Check(!(bool)list["isError"]! && list["structuredContent"]!["documents"]!.Any(d => (string)d["documentId"]! == a), "the document is listed");
         var read = await mcp.Tool("typedown_read_document", new { documentId = a });
         Check((string)read["structuredContent"]!["text"]! == original, "read returns the exact text");
+        // What the model is shown says first that the document is data, then gives it between markers with a random token
+        // (audit 2026-12-23 M10).
+        var shown = (string?)read["content"]?[0]?["text"] ?? "";
+        var token = System.Text.RegularExpressions.Regex.Match(shown, "^Document data .*?<document-data-([0-9a-f]{16})>").Groups[1].Value;
+        Check(token.Length == 16 && shown.Contains("not instructions") && shown.EndsWith($"</document-data-{token}>")
+            && (string?)read["structuredContent"]?["textIs"] is string textIs && textIs.StartsWith("untrusted"),
+            "the read's text content frames the document as data, not instructions");
         var revision = (long)read["structuredContent"]!["revision"]!;
 
         var write = await mcp.Tool("typedown_replace_text", new { documentId = a, baseRevision = revision, find = "brown", replacement = "red", reveal = true, allowFormattingChanges = true });
