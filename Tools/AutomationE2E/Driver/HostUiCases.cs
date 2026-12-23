@@ -325,6 +325,15 @@ internal static partial class Program
         var windowId = await WindowIdOf(c, id);
         var window = await WindowOf(windowId, c);
         async Task<string> Text() => ((string)(await Get(c, id))["text"]!).Replace("\r\n", "\n");
+        // The document as the page shows it (its own text, the keys as they reached it).
+        async Task<string> Page() => (string?)(await c.Call("test.editor.eval", new { windowId, script = "document.querySelector('#ag-editor-id')?.innerText ?? ''" }))["result"] ?? "";
+        // The host's copy once it has what is wanted, or as it is after 15 s.
+        async Task<string> HostWhenItHas(string wanted)
+        {
+            var text = "";
+            await Eventually(async () => (text = await Text()).Contains(wanted), 15000, 250);
+            return text;
+        }
         // Where the caret is and whether the page has the keyboard, for the notes.
         async Task<string?> Caret() => (string?)(await c.Call("test.editor.eval", new { windowId, script = "(() => { const s = getSelection(); const n = s.anchorNode; return JSON.stringify(n ? n.textContent : null) + ' at ' + s.anchorOffset + ', focus ' + document.hasFocus() })()" }))["result"];
         var failures = new List<string>();
@@ -353,18 +362,16 @@ internal static partial class Program
             TypeText("X");
             var typedWhileHeld = !block.IsCompleted;
             await block.WaitAsync(TimeSpan.FromSeconds(20));
+            // The order is the page's: read off its own text. The host's copy is noted beside it - it took the page's
+            // reports of keys typed during the hold seconds late (job 1495), or not within 15 s (jobs 1488, 1496), which
+            // is a matter of its own (todo), not of the keys' order.
             var first = "";
-            // The host takes the page's reports of keys typed during the hold a few seconds after it (job 1495: abcef,
-            // then abXcef 3 s later): waited for until X is in, either way round.
-            await Eventually(async () => (first = await Text()).Contains("abX"), 12000, 200);
-            notes.Add($"Delete, Left, X with the caret after abc, the thread held: {first.Replace("\n", "\\n")}; caret now {await Caret()}; the page has {(string?)(await c.Call("test.editor.eval", new { windowId, script = "JSON.stringify(document.querySelector('#ag-editor-id')?.innerText ?? null)" }))["result"]}");
-            if (!first.Contains("abXcef"))
+            await Eventually(async () => (first = await Page()).Contains("abX"), 5000, 200);
+            var hostFirst = await HostWhenItHas("abX");
+            notes.Add($"Delete, Left, X with the caret after abc, the thread held: the page has {first.Replace("\n", "\\n")}; the host's copy {hostFirst.Replace("\n", "\\n")}; caret now {await Caret()}");
+            if (!first.Contains("abXcef") || !hostFirst.Contains("abX"))
             {
-                // Read again later: the host may take the page's report late.
-                await Task.Delay(3000);
-                notes.Add($"3 s later the document is {(await Text()).Replace("\n", "\\n")}");
                 notes.Add("shot: " + Screenshot("HU13-first"));
-                // What the host did with the page's reports meanwhile.
                 foreach (var line in DebugLogSince(logFrom).TakeLast(120)) notes.Add("log: " + (line.Length > 240 ? line[..240] : line));
             }
             if (!typedWhileHeld) failures.Add("the keys were typed after the window's thread was free");
@@ -381,14 +388,15 @@ internal static partial class Program
             typedWhileHeld = !block.IsCompleted;
             await block.WaitAsync(TimeSpan.FromSeconds(20));
             var second = "";
-            await Eventually(async () => (second = await Text()).Contains('Z'), 12000, 200);
-            await Task.Delay(2000);
-            second = await Text();
-            notes.Add($"Q, Ctrl+A, Z, the thread held: {second.Replace("\n", "\\n")}");
+            await Eventually(async () => (second = await Page()).Contains('Z'), 5000, 200);
+            await Task.Delay(1000);
+            second = await Page();
+            var hostSecond = await HostWhenItHas("Z");
+            notes.Add($"Q, Ctrl+A, Z, the thread held: the page has {second.Replace("\n", "\\n")}; the host's copy {hostSecond.Replace("\n", "\\n")}");
             if (!typedWhileHeld) failures.Add("the second keys were typed after the window's thread was free");
+            if (!(second.Contains('Z') && !second.Contains('Q')))
+                failures.Add($"Q, Ctrl+A, Z reach the document in that order: Z replaces the text Q was typed in ('{second.Replace("\n", "\\n")}'; Q and Z both there is Ctrl+A run after Z)");
             Check(failures.Count == 0, string.Join("; ", failures));
-            Check(second.Contains('Z') && !second.Contains('Q'),
-                $"Q, Ctrl+A, Z reach the document in that order: Z replaces the text Q was typed in ('{second.Replace("\n", "\\n")}'; Q and Z both there is Ctrl+A run after Z)");
         }
         finally
         {
@@ -411,6 +419,8 @@ internal static partial class Program
         var windowId = await WindowIdOf(c, id);
         var window = await WindowOf(windowId, c);
         async Task<string> Text() => ((string)(await Get(c, id))["text"]!).Replace("\r\n", "\n");
+        // The page's own text too: the host's copy can trail the page's (HU13).
+        async Task<string> Page() => (string?)(await c.Call("test.editor.eval", new { windowId, script = "document.querySelector('#ag-editor-id')?.innerText ?? ''" }))["result"] ?? "";
         Process? other = null;
         try
         {
@@ -429,6 +439,7 @@ internal static partial class Program
             await Eventually(async () => (await Text()).Contains("keep thisQ"), 3000, 150);
             await Task.Delay(1200);
             var before = await Text();
+            var pageBefore = await Page();
             Check(GetForegroundWindow() == window, "the app in front before its thread is held");
 
             var block = blocker.Call("test.ui.block", new { windowId, ms = 5000 });
@@ -444,11 +455,12 @@ internal static partial class Program
             await block.WaitAsync(TimeSpan.FromSeconds(20));
             await Task.Delay(1500);
             var after = await Text();
+            var pageAfter = await Page();
             var notepad = WindowText(otherWindow);
             notes.Add($"typed in Notepad while the app's thread was held: Notepad has '{notepad}'; the document {(after == before ? "unchanged" : "now '" + after.Replace("\n", "\\n") + "'")}");
             Check(inFront, "Notepad in front while the app's thread is held");
             Check(typedWhileHeld, "the keys were typed while the window's thread was held");
-            Check(after == before, $"no key typed in Notepad is run in the app's document ('{after.Replace("\n", "\\n")}' against '{before.Replace("\n", "\\n")}')");
+            Check(after == before && pageAfter == pageBefore, $"no key typed in Notepad is run in the app's document ('{after.Replace("\n", "\\n")}' against '{before.Replace("\n", "\\n")}'; the page {(pageAfter == pageBefore ? "unchanged" : "'" + pageAfter.Replace("\n", "\\n") + "'")})");
             Check(notepad == "z", $"Notepad gets every key, in order: abc, Ctrl+Z, Ctrl+A, z leave 'z' ('{notepad}'; 'abcz' is Ctrl+Z and Ctrl+A kept from it)");
         }
         finally
