@@ -65,7 +65,7 @@
     <!-- A folder's watcher events gathered and looked at on disk together, off the window's thread (P8). -->
     <Compile Include="../../Dev/Typedown.Core/Utilities/FolderChangeBatch.cs" Link="Production/FolderChangeBatch.cs" />
     <!-- A key kept from the page and then taken by nothing, sent again with the modifiers it had (P7). -->
-    <Compile Include="../../Dev/Typedown.Core/Utilities/KeyResend.cs" Link="Production/KeyResend.cs" />
+    <Compile Include="../../Dev/Typedown.Core/Utilities/KeyAsk.cs" Link="Production/KeyAsk.cs" />
     <Compile Include="../../Dev/Typedown.Core/Enums/MarkdownFileIcon.cs" Link="Production/MarkdownFileIcon.cs" />
     <!-- A start as administrator: handed to Explorer to start unelevated, or a notice (a reader's PC, 2026-12-21). -->
     <Compile Include="../../Dev/Typedown.Core/Utilities/ElevatedStart.cs" Link="Production/ElevatedStart.cs" />

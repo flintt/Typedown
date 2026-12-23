@@ -935,6 +935,13 @@ namespace Typedown.Core.Utilities
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool GetLastInputInfo(ref LASTINPUTINFO plii);
 
+        /// <summary>Whether the window in front (the one the keyboard goes to) is one of this process's.</summary>
+        public static bool ForegroundIsThisProcess()
+        {
+            var front = GetForegroundWindow();
+            return front != 0 && GetWindowThreadProcessId(front, out var pid) != 0 && pid == (uint)Environment.ProcessId;
+        }
+
         /// <summary>
         /// Whether a key or the mouse was used within <paramref name="within"/>, while a window of this app is in front: a
         /// click or a key of the user's, not a script of the page asking on its own (the audit of 2026-12-23, M2). The
@@ -942,8 +949,7 @@ namespace Typedown.Core.Utilities
         /// </summary>
         public static bool UserInputRecently(TimeSpan within)
         {
-            var front = GetForegroundWindow();
-            if (front == 0 || GetWindowThreadProcessId(front, out var pid) == 0 || pid != (uint)Environment.ProcessId) return false;
+            if (!ForegroundIsThisProcess()) return false;
             var info = new LASTINPUTINFO { cbSize = (uint)Marshal.SizeOf<LASTINPUTINFO>() };
             if (!GetLastInputInfo(ref info)) return false;
             var elapsed = unchecked((uint)Environment.TickCount - info.dwTime);

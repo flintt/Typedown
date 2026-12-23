@@ -118,7 +118,6 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
                 if (menu.Items[1] is MenuFlyoutItem old) recentEntries.Remove(old);
                 menu.Items.RemoveAt(1);
             }
-            WatchRecentKeys();
             var made = new List<MenuFlyoutItem>();
             for (var i = paths.Count - 1; i >= 0; i--)
             {
@@ -228,7 +227,9 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
         // Delete and Esc for the list and the entry's menu, from the window's keyboard hook: the entry's menu is a window of
         // its own, which the keyboard does not always reach (XM02: Delete went nowhere, and an Esc left it open over the
         // next click on File). Delete takes out the entry whose menu is open, else the entry highlighted; Esc closes the
-        // entry's menu alone. Other keys, and these with no list open, are left alone.
+        // entry's menu alone. Other keys, and these with no list open, are left alone. Registered only while the File menu
+        // or an entry's menu is open: registered, a bare Delete or Esc typed in the document waited for the window's thread
+        // each time (the review of 2026-12-23, 5.2).
         private void WatchRecentKeys()
         {
             if (recentKeys != null) return;
@@ -262,6 +263,17 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
                 keys.Register(new(Windows.System.VirtualKeyModifiers.None, Windows.System.VirtualKey.Delete), onKey),
                 keys.Register(new(Windows.System.VirtualKeyModifiers.None, Windows.System.VirtualKey.Escape), onKey));
         }
+
+        // The File menu closed (its Open Recent item unloaded with it) and no entry's menu open: the two keys go back to
+        // the document untouched.
+        private void UnwatchRecentKeysIfClosed()
+        {
+            if (OpenRecentSubMenu.IsLoaded || entryMenuOpen) return;
+            recentKeys?.Dispose();
+            recentKeys = null;
+        }
+
+        private void OnOpenRecentSubMenuUnloaded(object sender, RoutedEventArgs e) => UnwatchRecentKeysIfClosed();
 
         private void ShowEntryMenu(MenuFlyoutItem item, Windows.Foundation.Point at, List<MenuFlyoutItemBase> items, Action removeThis)
         {
@@ -297,6 +309,7 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
                 entryMenuOpen = false;
                 entryPopup = null;
                 removeEntryShown = null;
+                UnwatchRecentKeysIfClosed();
             };
             WatchRecentKeys();
             entryMenuOpen = true;
@@ -375,6 +388,7 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
 
         private void OnOpenRecentSubMenuLoaded(object sender, RoutedEventArgs e)
         {
+            WatchRecentKeys();
             // The folders' submenu opening rebuilds only its own entries: the open menu around it is left as it is.
             _ = sender == OpenRecentFoldersSubMenu ? UpdateOpenRecentItem(files: false) : UpdateOpenRecentItem();
         }

@@ -21,7 +21,7 @@
     <MenuFlyoutItem x:Name="QuickOpenItem" AutomationProperties.AutomationId="QuickOpenItem" Text="{u:LocaleString Key=QuickOpen}" Command="{x:Bind File.QuickOpenCommand}"/>
     <!-- The recent files (name and folder; the path in the tooltip), then the recent folders in a submenu of their own.
          Each list is cleared by its own entry; a right-click or Delete on an entry takes that one out. -->
-    <MenuFlyoutSubItem x:Name="OpenRecentSubMenu" AutomationProperties.AutomationId="OpenRecentSubMenu" Text="{u:LocaleString Key=OpenRecent}" Loaded="OnOpenRecentSubMenuLoaded">
+    <MenuFlyoutSubItem x:Name="OpenRecentSubMenu" AutomationProperties.AutomationId="OpenRecentSubMenu" Text="{u:LocaleString Key=OpenRecent}" Loaded="OnOpenRecentSubMenuLoaded" Unloaded="OnOpenRecentSubMenuUnloaded">
         <MenuFlyoutItem x:Name="NoRecentFilesItem" Text="{u:LocaleString Key=NoRecentFiles}" IsEnabled="False"/>
         <MenuFlyoutSeparator/>
         <MenuFlyoutSubItem x:Name="OpenRecentFoldersSubMenu" AutomationProperties.AutomationId="OpenRecentFoldersSubMenu" Text="{u:LocaleString Key=Recent.Folders}" Loaded="OnOpenRecentSubMenuLoaded">
