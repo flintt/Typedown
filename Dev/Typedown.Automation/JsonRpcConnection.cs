@@ -63,6 +63,15 @@ namespace Typedown.Automation
         /// <summary>Requests from the peer that may run at once; beyond this they are answered with <c>busy</c>.</summary>
         public const int MaxConcurrentRequests = 32;
 
+        /// <summary>
+        /// A peer that keeps going over the limits is closed (docs/automation-api-spec.md 5.3): more than
+        /// <see cref="MaxRefusals"/> messages refused in <see cref="RefusalWindowMs"/> - not JSON, not JSON-RPC, too
+        /// large, or <c>busy</c> (too many at once, too many writes).
+        /// </summary>
+        public const int MaxRefusals = 100, RefusalWindowMs = 10_000;
+
+        private readonly Queue<long> refusals = new();
+
         private readonly MessageFraming framing;
         private readonly IJsonRpcHandler handler;
         private readonly CancellationTokenSource lifetime = new();
@@ -237,13 +246,33 @@ namespace Typedown.Automation
             return data;
         }
 
-        private Task SendErrorAsync(JToken? id, int code, string message, JObject data) =>
-            SendAsync(new JObject
+        private Task SendErrorAsync(JToken? id, int code, string message, JObject data)
+        {
+            if (code is ParseError or InvalidRequest || code == (int)AutomationErrorKind.busy || code == (int)AutomationErrorKind.message_too_large)
+                Refused();
+            return SendAsync(new JObject
             {
                 ["jsonrpc"] = "2.0",
                 ["id"] = id ?? JValue.CreateNull(),
                 ["error"] = new JObject { ["code"] = code, ["message"] = message, ["data"] = data },
             });
+        }
+
+        /// <summary>A message refused: the connection is closed (after this answer) once there were too many lately.</summary>
+        private void Refused()
+        {
+            var now = System.Diagnostics.Stopwatch.GetTimestamp() * 1000 / System.Diagnostics.Stopwatch.Frequency;
+            bool over;
+            lock (refusals)
+            {
+                refusals.Enqueue(now);
+                while (refusals.Count > 0 && now - refusals.Peek() > RefusalWindowMs) refusals.Dequeue();
+                over = refusals.Count > MaxRefusals;
+            }
+            if (over) closing = true;
+        }
+
+        private volatile bool closing;
 
         private async Task SendAsync(JObject message)
         {
@@ -251,6 +280,7 @@ namespace Typedown.Automation
             try
             {
                 await framing.WriteAsync(new UTF8Encoding(false).GetBytes(message.ToString(Formatting.None)), lifetime.Token).ConfigureAwait(false);
+                if (closing) Shutdown();
             }
             catch (Exception e) when (e is IOException || e is ObjectDisposedException || e is OperationCanceledException)
             {

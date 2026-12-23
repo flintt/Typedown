@@ -94,6 +94,33 @@ namespace Typedown.Automation.Tests
             finally { await server.StopAsync(); }
         }
 
+        /// <summary>The audit of 2026-12-23, L14: a connection that never sends system.initialize is closed after the
+        /// server's time, so idle ones cannot hold every place; one that did stays.</summary>
+        [Fact]
+        public async Task A_connection_that_never_initializes_is_closed_after_the_time()
+        {
+            var name = "td-test-" + Guid.NewGuid().ToString("N");
+            var (server, _, _, _) = Build(name, max: 2);
+            server.InitializeTimeout = TimeSpan.FromMilliseconds(500);
+            server.Start();
+            try
+            {
+                var idle = await ConnectAsync(name);
+                var greeted = await ConnectAsync(name);
+                Assert.Equal(1, (int)(await CallAsync(greeted.framing, greeted.pipe, 1, "system.initialize", Harness.InitParams()))["result"]!["apiVersion"]!);
+                var frame = await idle.framing.ReadAsync().WaitAsync(TimeSpan.FromSeconds(10));
+                Assert.Equal(FrameStatus.EndOfStream, frame.Status);
+                await WaitUntil(() => server.Activity.ConnectionCount == 1);
+                await Task.Delay(700);
+                Assert.Equal(1, server.Activity.ConnectionCount);
+                Assert.NotNull((await CallAsync(greeted.framing, greeted.pipe, 2, "system.ping"))["result"]);
+                var third = await ConnectAsync(name);
+                await WaitUntil(() => server.Activity.ConnectionCount == 2);
+                foreach (var p in new[] { idle.pipe, greeted.pipe, third.pipe }) p.Dispose();
+            }
+            finally { await server.StopAsync(); }
+        }
+
         [Fact]
         public async Task Connections_beyond_the_limit_are_closed()
         {

@@ -50,6 +50,12 @@ namespace Typedown.Automation
             this.maxConnections = maxConnections;
         }
 
+        /// <summary>
+        /// A connection that has not completed <c>system.initialize</c> by then is closed (docs/automation-api-spec.md 5.3):
+        /// connections that never introduce themselves held the <see cref="DefaultMaxConnections"/> places for good.
+        /// </summary>
+        public TimeSpan InitializeTimeout { get; set; } = TimeSpan.FromSeconds(10);
+
         /// <summary>Raised on the thread that noticed the change; handlers marshal to their UI themselves.</summary>
         public event Action<AutomationActivity>? ActivityChanged;
 
@@ -161,12 +167,20 @@ namespace Typedown.Automation
             session.Initialized += () => Notify();
             lock (gate) connections.Add((connection, session, stream));
             Notify();
+            using var introduced = CancellationTokenSource.CreateLinkedTokenSource(token);
+            _ = Task.Delay(InitializeTimeout, introduced.Token).ContinueWith(t =>
+            {
+                if (t.IsCanceled || session.IsInitialized) return;
+                connection.Dispose();
+                try { stream.Dispose(); } catch { }
+            }, TaskScheduler.Default);
             try
             {
                 await connection.RunAsync(token).ConfigureAwait(false);
             }
             finally
             {
+                introduced.Cancel();
                 lock (gate) connections.RemoveAll(c => ReferenceEquals(c.connection, connection));
                 connection.Dispose();
                 try { stream.Dispose(); } catch { }

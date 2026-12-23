@@ -152,6 +152,36 @@ namespace Typedown.Automation
 
         public bool IsInitialized { get; private set; }
 
+        /// <summary>
+        /// Writes a connection may make (docs/automation-api-spec.md 5.3): <see cref="WritesPerSecond"/> a second, after a
+        /// burst of <see cref="WriteBurst"/>; beyond that a write is answered <c>busy</c> (<c>reason: "writeRate"</c>,
+        /// <c>retryAfterMs</c>) and nothing is done. A write is a method that needs a scope that changes something.
+        /// </summary>
+        public const int WritesPerSecond = 20, WriteBurst = 40;
+
+        private static readonly HashSet<string> writeScopes = new(StringComparer.Ordinal)
+            { Scopes.DocumentWrite, Scopes.DocumentSave, Scopes.SettingsWrite, Scopes.WindowView, Scopes.WindowFocus, Scopes.PhoneSend };
+
+        /// <summary>The clock writes are counted by, in milliseconds (the tests set it).</summary>
+        public Func<long> Milliseconds { get; set; } = () => System.Diagnostics.Stopwatch.GetTimestamp() * 1000 / System.Diagnostics.Stopwatch.Frequency;
+
+        private double writeTokens = WriteBurst;
+        private long? writeTokensAt;
+
+        /// <summary>One write taken from the allowance, or the milliseconds until there is one.</summary>
+        private bool TakeWrite(out int retryAfterMs)
+        {
+            lock (gate)
+            {
+                var now = Milliseconds();
+                if (writeTokensAt is long then) writeTokens = Math.Min(WriteBurst, writeTokens + (now - then) * WritesPerSecond / 1000.0);
+                writeTokensAt = now;
+                if (writeTokens >= 1) { writeTokens -= 1; retryAfterMs = 0; return true; }
+                retryAfterMs = (int)Math.Ceiling((1 - writeTokens) * 1000 / WritesPerSecond);
+                return false;
+            }
+        }
+
         /// <summary>Raised once initialize succeeded (the client's name is known from then on).</summary>
         public event Action? Initialized;
         public string? ClientSessionId { get; private set; }
@@ -178,6 +208,9 @@ namespace Typedown.Automation
             if (method.Scope != null && !HasScope(method.Scope))
                 throw new AutomationException(AutomationErrorKind.scope_required, $"'{method.Name}' needs the '{method.Scope}' scope.",
                     new Dictionary<string, object?> { ["scope"] = method.Scope });
+            if (method.Scope != null && writeScopes.Contains(method.Scope) && !TakeWrite(out var wait))
+                throw new AutomationException(AutomationErrorKind.busy, $"Too many writes on this connection: at most {WritesPerSecond} a second.",
+                    new Dictionary<string, object?> { ["reason"] = "writeRate", ["retryAfterMs"] = wait });
             return await method.Handler(new MethodContext(this, request), cancellationToken).ConfigureAwait(false);
         }
 

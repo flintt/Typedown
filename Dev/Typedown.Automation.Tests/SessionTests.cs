@@ -71,6 +71,47 @@ namespace Typedown.Automation.Tests
         private static string Kind(JObject reply) => (string)reply["error"]!["data"]!["kind"]!;
         private static int Code(JObject reply) => (int)reply["error"]!["code"]!;
 
+        /// <summary>The audit of 2026-12-23, L14 (spec 5.3): writes a second per connection are limited - a burst, then
+        /// so many a second; beyond that busy (writeRate, retryAfterMs) and nothing done; reads are not counted.</summary>
+        [Fact]
+        public async Task Writes_beyond_the_rate_are_busy_and_reads_are_not_counted()
+        {
+            var writes = 0;
+            var methods = Harness.StandardMethods().Add(new MethodDescriptor("document.insertText", Scopes.DocumentWrite, "document.insertText/1", (_, _) => { Interlocked.Increment(ref writes); return Task.FromResult<JToken?>(new JObject()); }));
+            await using var h = new Harness(methods);
+            long now = 1_000;
+            h.Session.Milliseconds = () => now;
+            await h.InitializeAsync(Scopes.DocumentRead, Scopes.DocumentWrite);
+            for (var i = 0; i < AutomationSession.WriteBurst; i++)
+                Assert.NotNull((await h.CallAsync("document.insertText"))["result"]);
+            var refused = await h.CallAsync("document.insertText");
+            Assert.Equal((int)AutomationErrorKind.busy, Code(refused));
+            Assert.Equal("writeRate", (string)refused["error"]!["data"]!["reason"]!);
+            Assert.Equal(1000 / AutomationSession.WritesPerSecond, (int)refused["error"]!["data"]!["retryAfterMs"]!);
+            Assert.Equal(AutomationSession.WriteBurst, writes);
+            Assert.NotNull((await h.CallAsync("document.get", new JObject { ["documentId"] = "d" }))["result"]);
+            now += 1000;
+            for (var i = 0; i < AutomationSession.WritesPerSecond; i++)
+                Assert.NotNull((await h.CallAsync("document.insertText"))["result"]);
+            Assert.Equal((int)AutomationErrorKind.busy, Code(await h.CallAsync("document.insertText")));
+        }
+
+        /// <summary>The audit of 2026-12-23, L14 (spec 5.3): a peer that keeps sending what is refused is closed.</summary>
+        [Fact]
+        public async Task A_peer_that_keeps_going_over_the_limits_is_closed()
+        {
+            await using var h = new Harness();
+            for (var i = 0; i < JsonRpcConnection.MaxRefusals; i++)
+            {
+                await h.SendRawAsync("not json");
+                Assert.Equal(JsonRpcConnection.ParseError, Code(await TestPipes.ReadMessageAsync(h.ClientFraming)));
+            }
+            await h.SendRawAsync("not json");
+            Assert.Equal(JsonRpcConnection.ParseError, Code(await TestPipes.ReadMessageAsync(h.ClientFraming)));
+            await h.Running.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.True(h.Server.Lifetime.IsCancellationRequested);
+        }
+
         [Fact]
         public async Task Initialize_reports_the_build_scopes_and_methods()
         {
