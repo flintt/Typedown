@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Na {0} je novější verze tohoto souboru.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Nejde o soubor obrázku, proto nebyl nahrán.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Tyto obrázky nejsou ve složce dokumentu. Nahrají se také:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Nahrát</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>„{0}“ není soubor obrázku, proto na něj příkazy pro obrázky nepůsobí.</value>
+  </data>
 </root>

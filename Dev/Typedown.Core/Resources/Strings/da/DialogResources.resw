@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Der er en nyere version af denne fil på {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Ikke en billedfil, så den blev ikke uploadet.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Disse billeder ligger ikke i dokumentets mappe. De bliver også uploadet:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” er ikke en billedfil, så billedkommandoer virker ikke på den.</value>
+  </data>
 </root>

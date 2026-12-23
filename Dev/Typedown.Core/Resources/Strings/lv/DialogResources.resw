@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Vietnē {0} ir jaunāka šī faila versija.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Tas nav attēla fails, tāpēc tas netika augšupielādēts.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Šie attēli nav dokumenta mapē. Tie arī tiks augšupielādēti:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Augšupielādēt</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” nav attēla fails, tāpēc attēlu komandas uz to neattiecas.</value>
+  </data>
 </root>

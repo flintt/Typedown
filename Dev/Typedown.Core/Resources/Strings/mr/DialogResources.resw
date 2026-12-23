@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>{0} वर या फाइलची नवीन आवृत्ती आहे.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>ही प्रतिमा फाइल नाही, म्हणून अपलोड केली नाही.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>या प्रतिमा दस्तऐवजाच्या फोल्डरमध्ये नाहीत. त्याही अपलोड केल्या जातील:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>अपलोड करा</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” ही प्रतिमा फाइल नाही, म्हणून प्रतिमा आदेश तिच्यावर काम करत नाहीत.</value>
+  </data>
 </root>

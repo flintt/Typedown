@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>{0} ରେ ଏହି ଫାଇଲର ଏକ ନୂଆ ସଂସ୍କରଣ ଅଛି।</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>ଏହା ଚିତ୍ର ଫାଇଲ ନୁହେଁ, ତେଣୁ ଅପଲୋଡ୍ ହୋଇନାହିଁ।</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>ଏହି ଚିତ୍ରଗୁଡ଼ିକ ଦଲିଲର ଫୋଲ୍ଡରରେ ନାହିଁ। ଏଗୁଡ଼ିକ ମଧ୍ୟ ଅପଲୋଡ୍ ହେବ:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>ଅପଲୋଡ୍</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” ଚିତ୍ର ଫାଇଲ ନୁହେଁ, ତେଣୁ ଚିତ୍ର ନିର୍ଦ୍ଦେଶ ଏହା ଉପରେ କାମ କରେ ନାହିଁ।</value>
+  </data>
 </root>

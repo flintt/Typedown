@@ -208,13 +208,32 @@ namespace Typedown.Core.Services
         /// The file's address under this configuration: the one it got before (same content, configuration unchanged),
         /// or a new upload. Test upload does not come here: it always uploads.
         /// </summary>
-        public Task<(string url, bool reused)> UploadRemembered(ImageUploadConfig config, string filePath) =>
-            History.UploadAsync(UploadHistory.Scope(config.Method.ToString(), config.Config), filePath,
+        public Task<(string url, bool reused)> UploadRemembered(ImageUploadConfig config, string filePath)
+        {
+            EnsurePicture(filePath);
+            return History.UploadAsync(UploadHistory.Scope(config.Method.ToString(), config.Config), filePath,
                 () => config.LoadUploadConfig().Upload(serviceProvider, filePath));
+        }
 
         public async Task<string> Upload(ImageUploadConfig config, string filePath)
         {
+            EnsurePicture(filePath);
             return await config.LoadUploadConfig().Upload(serviceProvider, filePath);
+        }
+
+        /// <summary>
+        /// Every upload of a file comes here: only a picture goes up (audit 2026-12-23 M4). A document names its pictures
+        /// by path, and one received from someone else may name any file on this computer.
+        /// </summary>
+        public static void EnsurePicture(string filePath)
+        {
+            switch (ImageFile.Check(filePath))
+            {
+                case ImageFile.Verdict.Missing:
+                    throw new System.IO.FileNotFoundException(Locale.GetDialogString("UploadImages.FileNotFound"), filePath);
+                case ImageFile.Verdict.NotImage:
+                    throw new System.IO.InvalidDataException(string.Format(Locale.GetDialogString("Image.NotAPictureFile"), System.IO.Path.GetFileName(filePath)));
+            }
         }
     }
 }

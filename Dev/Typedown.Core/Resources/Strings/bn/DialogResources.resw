@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>{0}-এ এই ফাইলের একটি নতুন সংস্করণ আছে।</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>এটি ছবির ফাইল নয়, তাই আপলোড করা হয়নি।</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>এই ছবিগুলো নথির ফোল্ডারে নেই। এগুলোও আপলোড করা হবে:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>আপলোড</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” ছবির ফাইল নয়, তাই ছবির কমান্ড এতে কাজ করে না।</value>
+  </data>
 </root>

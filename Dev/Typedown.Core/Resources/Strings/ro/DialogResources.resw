@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Pe {0} există o versiune mai nouă a acestui fișier.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Nu este un fișier imagine, așa că nu a fost încărcat.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Aceste imagini nu sunt în folderul documentului. Vor fi încărcate și ele:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Încarcă</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>„{0}” nu este un fișier imagine, așa că comenzile pentru imagini nu acționează asupra lui.</value>
+  </data>
 </root>

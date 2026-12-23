@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>இந்தக் கோப்பின் புதிய பதிப்பு {0} இல் உள்ளது.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>இது பட கோப்பு அல்ல, எனவே பதிவேற்றப்படவில்லை.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>இந்தப் படங்கள் ஆவணத்தின் கோப்புறையில் இல்லை. இவையும் பதிவேற்றப்படும்:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>பதிவேற்று</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” பட கோப்பு அல்ல, எனவே பட கட்டளைகள் அதில் செயல்படாது.</value>
+  </data>
 </root>

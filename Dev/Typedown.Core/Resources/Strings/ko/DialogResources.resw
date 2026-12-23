@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>{0}에 이 파일의 최신 버전이 있습니다.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>이미지 파일이 아니므로 업로드하지 않았습니다.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>다음 이미지는 문서 폴더 밖에 있습니다. 이 이미지들도 업로드됩니다:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>업로드</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}”은(는) 이미지 파일이 아니므로 이미지 명령이 적용되지 않습니다.</value>
+  </data>
 </root>

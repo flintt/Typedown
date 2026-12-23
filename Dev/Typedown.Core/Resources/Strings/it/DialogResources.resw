@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Su {0} c'è una versione più recente di questo file.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Non è un file immagine, quindi non è stato caricato.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Queste immagini non sono nella cartella del documento. Verranno caricate anche loro:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Carica</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>«{0}» non è un file immagine, quindi i comandi per le immagini non agiscono su di esso.</value>
+  </data>
 </root>

@@ -366,6 +366,21 @@
   <data name="UploadImages.Reused" xml:space="preserve">
     <value>{0} of them had been uploaded before with this configuration, so their earlier addresses were used.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Not an image file, so it was not uploaded.</value>
+    <comment>Audit M4: a file the document names that is not a picture (by name or content) is left out of Upload local images</comment>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>These images are not in the document's folder. They will be uploaded too:</value>
+    <comment>Audit M4: above the list of picture files outside the document's folder, before uploading</comment>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” is not an image file, so image commands do not act on it.</value>
+    <comment>Audit M4: the picture menu's copy, move, upload, delete on a file that is not a picture; {0} the file name</comment>
+  </data>
   <data name="LossySaveTitle" xml:space="preserve">
     <value>Save as UTF-8?</value>
     <comment>手动保存编码没能准确读出的文件时的提问标题（R07）</comment>

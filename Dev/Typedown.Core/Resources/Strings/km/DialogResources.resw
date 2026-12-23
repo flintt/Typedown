@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>មានកំណែថ្មីជាងនៃឯកសារនេះនៅលើ {0}។</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>មិនមែនជាឯកសាររូបភាពទេ ដូច្នេះមិនបានផ្ទុកឡើងទេ។</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>រូបភាពទាំងនេះមិននៅក្នុងថតឯកសារទេ។ ពួកវាក៏នឹងត្រូវផ្ទុកឡើងដែរ៖</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>ផ្ទុកឡើង</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” មិនមែនជាឯកសាររូបភាពទេ ដូច្នេះពាក្យបញ្ជារូបភាពមិនធ្វើការលើវាទេ។</value>
+  </data>
 </root>

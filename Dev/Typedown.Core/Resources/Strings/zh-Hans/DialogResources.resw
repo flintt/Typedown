@@ -536,4 +536,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>{0} 上有这个文件的新版本。</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>不是图片文件，未上传。</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>下列图片不在文档所在的文件夹里，也会被上传：</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}”不是图片文件，图片命令不会处理它。</value>
+  </data>
 </root>

@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Terdapat versi lebih baharu fail ini di {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Bukan fail imej, jadi ia tidak dimuat naik.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Imej ini tiada dalam folder dokumen. Imej ini juga akan dimuat naik:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Muat naik</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” bukan fail imej, jadi arahan imej tidak bertindak padanya.</value>
+  </data>
 </root>

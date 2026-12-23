@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>มีไฟล์นี้เวอร์ชันใหม่กว่าอยู่บน {0}</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>ไม่ใช่ไฟล์รูปภาพ จึงไม่ได้อัปโหลด</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>รูปภาพเหล่านี้ไม่ได้อยู่ในโฟลเดอร์ของเอกสาร และจะถูกอัปโหลดด้วย:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>อัปโหลด</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” ไม่ใช่ไฟล์รูปภาพ คำสั่งรูปภาพจึงไม่ทำงานกับไฟล์นี้</value>
+  </data>
 </root>

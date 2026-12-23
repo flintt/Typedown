@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>نسخهٔ جدیدتری از این فایل روی {0} هست.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>فایل تصویر نیست، بنابراین بارگذاری نشد.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>این تصاویر در پوشه سند نیستند. آن‌ها هم بارگذاری می‌شوند:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>بارگذاری</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>«{0}» فایل تصویر نیست، بنابراین فرمان‌های تصویر روی آن کار نمی‌کنند.</value>
+  </data>
 </root>

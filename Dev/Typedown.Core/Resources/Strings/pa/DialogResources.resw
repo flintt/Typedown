@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>{0} 'ਤੇ ਇਸ ਫ਼ਾਈਲ ਦਾ ਨਵਾਂ ਸੰਸਕਰਣ ਹੈ।</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>ਇਹ ਚਿੱਤਰ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਅੱਪਲੋਡ ਨਹੀਂ ਕੀਤੀ ਗਈ।</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>ਇਹ ਚਿੱਤਰ ਦਸਤਾਵੇਜ਼ ਦੇ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਹਨ। ਇਹ ਵੀ ਅੱਪਲੋਡ ਕੀਤੇ ਜਾਣਗੇ:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>ਅੱਪਲੋਡ ਕਰੋ</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” ਚਿੱਤਰ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਚਿੱਤਰ ਕਮਾਂਡਾਂ ਇਸ ਉੱਤੇ ਕੰਮ ਨਹੀਂ ਕਰਦੀਆਂ।</value>
+  </data>
 </root>

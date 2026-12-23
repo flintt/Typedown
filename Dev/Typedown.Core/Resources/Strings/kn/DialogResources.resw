@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>ಈ ಫೈಲ್‌ನ ಹೊಸ ಆವೃತ್ತಿ {0} ನಲ್ಲಿ ಇದೆ.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>ಇದು ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ, ಆದ್ದರಿಂದ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಿಲ್ಲ.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>ಈ ಚಿತ್ರಗಳು ದಾಖಲೆಯ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಇಲ್ಲ. ಇವುಗಳನ್ನೂ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುವುದು:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>ಅಪ್‌ಲೋಡ್</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” ಚಿತ್ರ ಫೈಲ್ ಅಲ್ಲ, ಆದ್ದರಿಂದ ಚಿತ್ರ ಆದೇಶಗಳು ಅದರ ಮೇಲೆ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ.</value>
+  </data>
 </root>

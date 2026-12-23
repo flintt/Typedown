@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>May mas bagong bersyon ng file na ito sa {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Hindi ito image file, kaya hindi ito na-upload.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Wala sa folder ng dokumento ang mga larawang ito. Ia-upload din sila:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>I-upload</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>Hindi image file ang “{0}”, kaya hindi ito ginagalaw ng mga command para sa larawan.</value>
+  </data>
 </root>

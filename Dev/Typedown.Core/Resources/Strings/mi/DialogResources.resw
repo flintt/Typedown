@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>He putanga hou ake o tēnei kōnae kei {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Ehara i te kōnae atahanga, nō reira kāore i tukuake.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Kāore ēnei atahanga i te kōpaki o te tuhinga. Ka tukuake hoki:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Tukuake</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>Ehara a “{0}” i te kōnae atahanga, nō reira kāore ngā tono atahanga e mahi ki runga.</value>
+  </data>
 </root>

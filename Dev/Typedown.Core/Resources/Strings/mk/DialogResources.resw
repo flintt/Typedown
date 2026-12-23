@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>На {0} има понова верзија на оваа датотека.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Не е датотека со слика, па не е поставена.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Овие слики не се во папката на документот. И тие ќе бидат поставени:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Постави</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>„{0}“ не е датотека со слика, па командите за слики не дејствуваат врз неа.</value>
+  </data>
 </root>

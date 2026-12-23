@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>На {0} есть более новая версия этого файла.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Это не файл изображения, поэтому он не загружен.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Эти изображения находятся вне папки документа. Они тоже будут загружены:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Загрузить</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>«{0}» — не файл изображения, поэтому команды для изображений на него не действуют.</value>
+  </data>
 </root>

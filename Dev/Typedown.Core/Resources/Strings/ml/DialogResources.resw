@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>ഈ ഫയലിന്റെ പുതിയ പതിപ്പ് {0}-ൽ ഉണ്ട്.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>ഇത് ചിത്ര ഫയലല്ല, അതിനാൽ അപ്‌ലോഡ് ചെയ്തില്ല.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>ഈ ചിത്രങ്ങൾ പ്രമാണത്തിന്റെ ഫോൾഡറിലില്ല. ഇവയും അപ്‌ലോഡ് ചെയ്യും:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>അപ്‌ലോഡ്</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” ചിത്ര ഫയലല്ല, അതിനാൽ ചിത്ര കമാൻഡുകൾ അതിൽ പ്രവർത്തിക്കില്ല.</value>
+  </data>
 </root>

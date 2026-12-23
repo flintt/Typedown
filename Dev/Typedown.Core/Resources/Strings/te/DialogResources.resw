@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>ఈ ఫైల్ యొక్క కొత్త వెర్షన్ {0}లో ఉంది.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>ఇది చిత్ర ఫైల్ కాదు, కాబట్టి అప్‌లోడ్ చేయలేదు.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>ఈ చిత్రాలు పత్రం ఫోల్డర్‌లో లేవు. ఇవి కూడా అప్‌లోడ్ అవుతాయి:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>అప్‌లోడ్ చేయి</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” చిత్ర ఫైల్ కాదు, కాబట్టి చిత్ర ఆదేశాలు దానిపై పనిచేయవు.</value>
+  </data>
 </root>

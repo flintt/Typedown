@@ -1544,6 +1544,14 @@ namespace Typedown.Mobile
                         var info = new FileInfo(path);
                         // Past the budget a picture is left out (and counted), not the whole document refused by the relay.
                         if (!info.Exists || info.Length > maxPicture || total + info.Length > budget) { skipped++; img.SetAttributeValue("src", null); continue; }
+                        // Only a picture goes into the package: a document may name any file (audit 2026-12-23 M4).
+                        if (!ImageFile.IsImage(path))
+                        {
+                            Log.Debug($"phone reading: not a picture, left out: {info.Name}");
+                            skipped++;
+                            img.SetAttributeValue("src", null);
+                            continue;
+                        }
                         var ext = info.Extension.ToLowerInvariant();
                         inPackage = $"assets/{resources.Count + 1}{ext}";
                         var bytes = File.ReadAllBytes(path);

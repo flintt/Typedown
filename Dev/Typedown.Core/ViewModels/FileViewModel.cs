@@ -1297,18 +1297,21 @@ namespace Typedown.Core.ViewModels
                     return;
                 }
                 // Local pictures are files on this computer: the note's readers would not see them.
-                var localImages = await new ImageBatchUpload(AppViewModel).LocalImagesOfActiveDocumentAsync();
+                var batch = new ImageBatchUpload(AppViewModel);
+                var localImages = await batch.LocalImagesOfActiveDocumentAsync();
                 if (localImages.Count > 0)
                 {
+                    // The pictures from outside the document's folder named, not only counted (audit 2026-12-23 M4).
                     var upload = await AppContentDialog.Create(
                         Locale.GetDialogString("HedgeDocShare.ResultTitle"),
-                        string.Format(Locale.GetDialogString("UploadImages.HedgeDocPrompt"), localImages.Count),
+                        WithFilesOutside(string.Format(Locale.GetDialogString("UploadImages.HedgeDocPrompt"), localImages.Count),
+                            batch.FilesOutsideDocumentFolder(localImages)),
                         Locale.GetString("Cancel"),
                         Locale.GetDialogString("UploadImages.UploadFirst"),
                         Locale.GetDialogString("UploadImages.ShareAnyway")).ShowAsync(AppViewModel.XamlRoot);
                     if (upload == Microsoft.UI.Xaml.Controls.ContentDialogResult.None)
                         return;
-                    if (upload == Microsoft.UI.Xaml.Controls.ContentDialogResult.Primary && !await UploadLocalImages())
+                    if (upload == Microsoft.UI.Xaml.Controls.ContentDialogResult.Primary && !await UploadLocalImages(outsideShown: true))
                         return;
                 }
                 await EditorViewModel.FlushContentAsync(keepSource: true);
@@ -1349,15 +1352,18 @@ namespace Typedown.Core.ViewModels
 
         /// <summary>
         /// File > Upload local images, with a progress dialog that can cancel and a dialog with the result. False when
-        /// nothing was uploaded because there is no configuration or the user cancelled.
+        /// nothing was uploaded because there is no configuration or the user cancelled. Pictures from outside the
+        /// document's folder are named and asked about first (a received document may name any file on this computer;
+        /// audit 2026-12-23 M4), unless the caller has just shown them (<paramref name="outsideShown"/>).
         /// </summary>
-        private async Task<bool> UploadLocalImages()
+        private async Task<bool> UploadLocalImages(bool outsideShown = false)
         {
             try
             {
                 var title = Locale.GetDialogString("UploadImages.Title");
                 var batch = new ImageBatchUpload(AppViewModel);
-                if ((await batch.LocalImagesOfActiveDocumentAsync()).Count == 0)
+                var images = await batch.LocalImagesOfActiveDocumentAsync();
+                if (images.Count == 0)
                 {
                     await AppContentDialog.Create(title, Locale.GetDialogString("UploadImages.None"), Locale.GetString("Ok")).ShowAsync(AppViewModel.XamlRoot);
                     return true;
@@ -1368,6 +1374,13 @@ namespace Typedown.Core.ViewModels
                     if (open == Microsoft.UI.Xaml.Controls.ContentDialogResult.Primary)
                         AppViewModel.NavigateCommand.Execute("Settings/Image");
                     return false;
+                }
+                if (!outsideShown && batch.FilesOutsideDocumentFolder(images) is { Count: > 0 } outside)
+                {
+                    var go = await AppContentDialog.Create(title, WithFilesOutside(null, outside), Locale.GetString("Cancel"),
+                        Locale.GetDialogString("UploadImages.Upload")).ShowAsync(AppViewModel.XamlRoot);
+                    if (go != Microsoft.UI.Xaml.Controls.ContentDialogResult.Primary)
+                        return false;
                 }
 
                 var status = new TextBlock { Text = string.Format(Locale.GetDialogString("UploadImages.Progress"), 1, "…"), TextWrapping = TextWrapping.Wrap };
@@ -1430,6 +1443,24 @@ namespace Typedown.Core.ViewModels
                 await AppContentDialog.Create(Locale.GetString("Error"), ex.Message, Locale.GetString("Ok")).ShowAsync(AppViewModel.XamlRoot);
                 return false;
             }
+        }
+
+        /// <summary>
+        /// A question about uploading a document's pictures, with the picture files from outside its folder listed by full
+        /// path under it (none: the question alone).
+        /// </summary>
+        private static object WithFilesOutside(string question, IReadOnlyList<string> outside)
+        {
+            if (outside.Count == 0) return question;
+            var panel = new StackPanel { Spacing = 8 };
+            if (!string.IsNullOrEmpty(question)) panel.Children.Add(new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap });
+            panel.Children.Add(new TextBlock { Text = Locale.GetDialogString("UploadImages.Outside"), TextWrapping = TextWrapping.Wrap });
+            panel.Children.Add(new ScrollViewer
+            {
+                MaxHeight = 200,
+                Content = new TextBlock { Text = string.Join("\n", outside), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
+            });
+            return panel;
         }
 
         // The page could not make the export's HTML (a renderer failed): said here, with its reason.

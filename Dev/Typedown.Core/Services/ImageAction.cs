@@ -30,6 +30,26 @@ namespace Typedown.Core.Services
             ServiceProvider = serviceProvider;
         }
 
+        /// <summary>
+        /// Whether a local picture's address that came from elsewhere - the clipboard's HTML, not a file the user picked or
+        /// dropped - names a file the picture actions may copy, upload or embed: a picture by name and content (audit
+        /// 2026-12-23 M4), not on another computer's share (H1). A copied web page's &lt;img src="C:\...\id_rsa"&gt; was
+        /// uploaded with Settings > Image > Insert local image set to upload.
+        /// </summary>
+        public bool MayActOn(string src)
+        {
+            if (!UriHelper.TryGetLocalPath(src, out var path)) return false;
+            try
+            {
+                var full = AppViewModel.GetImageAbsolutePath(path);
+                return full != null && NetworkPath.MayOpenFor(full, FileViewModel?.FilePath) && ImageFile.IsImage(full);
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+            {
+                return false;
+            }
+        }
+
         public async Task<string> DoLocalFileAction(string src)
         {
             try

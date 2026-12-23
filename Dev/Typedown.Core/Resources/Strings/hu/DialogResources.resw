@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>A fájl újabb verziója megtalálható itt: {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Nem képfájl, ezért nem lett feltöltve.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Ezek a képek nem a dokumentum mappájában vannak. Ezeket is feltölti:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Feltöltés</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>„{0}” nem képfájl, ezért a képparancsok nem hatnak rá.</value>
+  </data>
 </root>

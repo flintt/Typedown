@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Kuna toleo jipya zaidi la faili hii kwenye {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Si faili ya picha, kwa hiyo haikupakiwa.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Picha hizi haziko kwenye folda ya hati. Nazo zitapakiwa:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Pakia</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” si faili ya picha, kwa hiyo amri za picha hazifanyi kazi juu yake.</value>
+  </data>
 </root>

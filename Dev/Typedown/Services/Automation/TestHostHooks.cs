@@ -1393,12 +1393,16 @@ namespace Typedown.Services.Automation
                         popup.IsOpen = false;
                     }
                 })));
-            // File > Upload local images on the window's active document, without its dialogs; returns the result.
+            // File > Upload local images on the window's active document, without its dialogs; returns the result, and as
+            // Outside the picture files its first dialog would list (outside the document's folder).
             methods.Add(new MethodDescriptor("test.images.uploadAll", null, "test.images.uploadAll/1", async (c, ct) =>
                 await await Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), async app =>
                 {
-                    var result = await new Core.Services.ImageBatchUpload(app).RunAsync(null, ct);
-                    return (Newtonsoft.Json.Linq.JToken?)Newtonsoft.Json.Linq.JObject.FromObject(result);
+                    var batch = new Core.Services.ImageBatchUpload(app);
+                    var outside = batch.FilesOutsideDocumentFolder(await batch.LocalImagesOfActiveDocumentAsync());
+                    var result = Newtonsoft.Json.Linq.JObject.FromObject(await batch.RunAsync(null, ct));
+                    result["Outside"] = new Newtonsoft.Json.Linq.JArray(outside);
+                    return (Newtonsoft.Json.Linq.JToken?)result;
                 })));
             AddHomeMethods(methods);
         }

@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Fitxategi honen bertsio berriago bat dago {0}(e)n.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Ez da irudi-fitxategia, beraz ez da igo.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Irudi hauek ez daude dokumentuaren karpetan. Haiek ere igoko dira:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Igo</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>«{0}» ez da irudi-fitxategia, beraz irudi-komandoek ez dute haren gainean jarduten.</value>
+  </data>
 </root>

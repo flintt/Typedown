@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>{0}-ზე ამ ფაილის უფრო ახალი ვერსიაა.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>ეს არ არის სურათის ფაილი, ამიტომ არ აიტვირთა.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>ეს სურათები დოკუმენტის საქაღალდეში არ არის. ისინიც აიტვირთება:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>ატვირთვა</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>„{0}“ არ არის სურათის ფაილი, ამიტომ სურათის ბრძანებები მასზე არ მოქმედებს.</value>
+  </data>
 </root>

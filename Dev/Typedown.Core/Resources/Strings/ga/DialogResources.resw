@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Tá leagan níos nuaí den chomhad seo ar {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Ní comhad íomhá é, mar sin níor uaslódáladh é.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Níl na híomhánna seo i bhfillteán an doiciméid. Uaslódálfar iad freisin:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Uaslódáil</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>Ní comhad íomhá é “{0}”, mar sin ní oibríonn orduithe íomhá air.</value>
+  </data>
 </root>

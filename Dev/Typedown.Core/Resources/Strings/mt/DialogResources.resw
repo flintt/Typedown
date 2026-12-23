@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Hemm verżjoni aktar ġdida ta' dan il-fajl fuq {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Mhuwiex fajl ta' immaġni, għalhekk ma ttellax.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Dawn l-immaġini mhumiex fil-folder tad-dokument. Se jittellgħu wkoll:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Tella'</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” mhuwiex fajl ta' immaġni, għalhekk il-kmandi tal-immaġni ma jaħdmux fuqu.</value>
+  </data>
 </root>

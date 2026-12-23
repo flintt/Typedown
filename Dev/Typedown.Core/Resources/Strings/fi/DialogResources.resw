@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Tästä tiedostosta on uudempi versio kohteessa {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Ei kuvatiedosto, joten sitä ei ladattu.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Nämä kuvat eivät ole asiakirjan kansiossa. Myös ne ladataan:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Lataa</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>”{0}” ei ole kuvatiedosto, joten kuvakomennot eivät toimi siihen.</value>
+  </data>
 </root>

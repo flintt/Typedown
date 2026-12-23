@@ -17,6 +17,10 @@ namespace Typedown.Core.Services
     /// upload configuration chosen in Settings > Image (each file once, however often the text uses it), and the
     /// document's addresses of the uploaded ones change to their web addresses in one edit, one undo step. What could
     /// not be uploaded keeps its address and is reported. Shows nothing itself; the caller shows progress and result.
+    /// Only pictures go up (<see cref="ImageFile"/>): a document may name any file, and a received one naming a key or a
+    /// password file had it uploaded to a public bucket (audit 2026-12-23 M4). Any other file keeps its address and is
+    /// listed as not a picture; the caller shows the pictures outside the document's folder before anything goes up
+    /// (<see cref="FilesOutsideDocumentFolder"/>).
     /// </summary>
     public sealed class ImageBatchUpload
     {
@@ -35,6 +39,8 @@ namespace Typedown.Core.Services
             public int Reused { get; set; }
             /// <summary>References whose address changed in the document.</summary>
             public int Replaced { get; set; }
+            /// <summary>Files the document names that are not pictures (by name or content): not uploaded, in Failures too.</summary>
+            public int NotPictures { get; set; }
             public bool NoConfig { get; set; }
             public bool Cancelled { get; set; }
             public List<Failure> Failures { get; } = new();
@@ -60,6 +66,14 @@ namespace Typedown.Core.Services
                     result[reference.Address] = Resolve(reference.Address);
             return result;
         }
+
+        /// <summary>
+        /// Of the local images, the picture files that lie outside the active document's folder (all of them for a document
+        /// never saved), each once: the ones a user may not expect a document to take with it.
+        /// </summary>
+        public List<string> FilesOutsideDocumentFolder(Dictionary<string, string> images) =>
+            ImageFile.OutsideFolderOf(images.Values.Where(f => f != null).Distinct(StringComparer.OrdinalIgnoreCase).Where(ImageFile.IsImage),
+                app.FileViewModel.FilePath);
 
         /// <summary>The local images of the active document, from the editor's latest text.</summary>
         public async Task<Dictionary<string, string>> LocalImagesOfActiveDocumentAsync()
@@ -89,6 +103,15 @@ namespace Typedown.Core.Services
 
             foreach (var missing in images.Where(i => i.Value == null))
                 result.Failures.Add(new Failure { Address = missing.Key, Reason = Locale.GetDialogString("UploadImages.FileNotFound") });
+            // Only pictures: every other file the text names stays where it is, named in the result.
+            foreach (var file in files.Where(f => !ImageFile.IsImage(f)).ToList())
+            {
+                files.Remove(file);
+                result.NotPictures++;
+                Log.Debug($"upload images: not a picture, not uploaded: {Path.GetFileName(file)}");
+                foreach (var address in images.Where(x => string.Equals(x.Value, file, StringComparison.OrdinalIgnoreCase)).Select(x => x.Key))
+                    result.Failures.Add(new Failure { Address = address, Reason = Locale.GetDialogString("UploadImages.NotAPicture") });
+            }
 
             var uploaded = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             for (var i = 0; i < files.Count; i++)

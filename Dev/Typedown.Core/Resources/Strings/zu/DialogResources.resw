@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Kukhona inguqulo entsha yaleli fayela ku-{0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Akulona ifayela lesithombe, ngakho alilayishwanga.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Lezi zithombe azikho kufolda yedokhumenti. Nazo zizolayishwa:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Layisha</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” akulona ifayela lesithombe, ngakho imiyalo yezithombe ayisebenzi kulo.</value>
+  </data>
 </root>

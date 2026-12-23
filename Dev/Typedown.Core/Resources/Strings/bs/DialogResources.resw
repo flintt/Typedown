@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Novija verzija ove datoteke nalazi se na {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Nije slikovna datoteka, pa nije otpremljena.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Ove slike nisu u folderu dokumenta. I one će biti otpremljene:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Otpremi</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>„{0}“ nije slikovna datoteka, pa komande za slike ne djeluju na nju.</value>
+  </data>
 </root>

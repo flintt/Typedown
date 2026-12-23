@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Hai unha versión máis recente deste ficheiro en {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Non é un ficheiro de imaxe, así que non se subiu.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Estas imaxes non están no cartafol do documento. Tamén se subirán:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Subir</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>«{0}» non é un ficheiro de imaxe, así que as ordes de imaxe non actúan sobre el.</value>
+  </data>
 </root>

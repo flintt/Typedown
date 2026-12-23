@@ -133,20 +133,17 @@ namespace Typedown.Core.Controls.EditorControls.ContextMenuItems
             if (ReadOnly) return;
             try
             {
-                byte[] bytes = await GetImageBytes();
-                if (bytes == null)
+                // The file itself moved, and only a picture's (audit 2026-12-23 M4): it was copied and the original
+                // deleted for good, whatever file the document named.
+                var source = PictureFile();
+                if (source == null)
                     return;
-                var file = await PickImageSavePath(bytes);
+                var file = await PickImageSavePath(await File.ReadAllBytesAsync(source));
                 if (file == null)
                     return;
-                await File.WriteAllBytesAsync(file, bytes);
-                file = ImageAction.ConvertImagePath(file);
-                ReplaceImage(new(file, ImageAlt, ImageTitle));
-                if (UriHelper.TryGetLocalPath(ImageSrc, out var path))
-                {
-                    path = ViewModel.GetImageAbsolutePath(path);
-                    File.Delete(path);
-                }
+                if (!string.Equals(Path.GetFullPath(file), Path.GetFullPath(source), StringComparison.OrdinalIgnoreCase))
+                    await Task.Run(() => File.Move(source, file, overwrite: true));
+                ReplaceImage(new(ImageAction.ConvertImagePath(file), ImageAlt, ImageTitle));
             }
             catch (Exception ex)
             {
@@ -224,9 +221,8 @@ namespace Typedown.Core.Controls.EditorControls.ContextMenuItems
             if (ReadOnly) return;
             try
             {
-                if (UriHelper.TryGetLocalPath(ImageSrc, out var path))
+                if (PictureFile() is { } path)
                 {
-                    path = ViewModel.GetImageAbsolutePath(path);
                     var uri = await ImageUpload.Upload(config, path);
                     ReplaceImage(new(uri, ImageAlt, ImageTitle));
                 }
@@ -265,9 +261,9 @@ namespace Typedown.Core.Controls.EditorControls.ContextMenuItems
             if (ReadOnly) return;
             try
             {
-                if (UriHelper.TryGetLocalPath(ImageSrc, out var path))
+                // Only a picture's file goes to the Recycle Bin: not a folder, a wildcard or any other file the document names.
+                if (PictureFile() is { } path)
                 {
-                    path = ViewModel.GetImageAbsolutePath(path);
                     // Off the window's thread, a question of Windows' in front of the window (B11).
                     if (await FileOperation.DeleteAsync(new StringCollection() { path }))
                     {
@@ -319,12 +315,26 @@ namespace Typedown.Core.Controls.EditorControls.ContextMenuItems
             {
                 return await ImageAction.GetWebImage(new(ImageSrc));
             }
-            else if (UriHelper.TryGetLocalPath(ImageSrc, out var path))
+            else if (PictureFile() is { } path)
             {
-                path = ViewModel.GetImageAbsolutePath(path);
                 return await File.ReadAllBytesAsync(path);
             }
             return null;
+        }
+
+        /// <summary>
+        /// The file of the picture, when it is one on this computer, for a command to read, upload, move or delete: only a
+        /// picture by its name and its content (a document may name any file - audit 2026-12-23 M4), and not on another
+        /// computer's share (opening that signs in to it - H1). Throws why not; null for a picture that is no file.
+        /// </summary>
+        private string PictureFile()
+        {
+            if (!UriHelper.TryGetLocalPath(ImageSrc, out var path)) return null;
+            path = ViewModel.GetImageAbsolutePath(path);
+            if (!NetworkPath.MayOpenFor(path, ViewModel.FileViewModel.FilePath))
+                throw new FileNotFoundException(Locale.GetDialogString("UploadImages.FileNotFound"), path);
+            ImageUpload.EnsurePicture(path);
+            return path;
         }
     }
 }

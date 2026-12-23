@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Ada versi lebih baru dari file ini di {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Bukan file gambar, jadi tidak diunggah.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Gambar-gambar ini tidak ada di folder dokumen. Gambar ini juga akan diunggah:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Unggah</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” bukan file gambar, jadi perintah gambar tidak berlaku padanya.</value>
+  </data>
 </root>

@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Υπάρχει νεότερη έκδοση αυτού του αρχείου στο {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Δεν είναι αρχείο εικόνας, οπότε δεν ανέβηκε.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Αυτές οι εικόνες δεν βρίσκονται στον φάκελο του εγγράφου. Θα ανέβουν κι αυτές:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Μεταφόρτωση</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>Το «{0}» δεν είναι αρχείο εικόνας, οπότε οι εντολές εικόνας δεν ενεργούν σε αυτό.</value>
+  </data>
 </root>

@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>توجد نسخة أحدث من هذا الملف على {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>ليس ملف صورة، لذا لم يُرفع.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>هذه الصور ليست في مجلد المستند. سترفع أيضًا:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>رفع</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” ليس ملف صورة، لذا لا تعمل أوامر الصور عليه.</value>
+  </data>
 </root>

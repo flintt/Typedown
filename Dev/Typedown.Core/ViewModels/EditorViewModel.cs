@@ -1858,7 +1858,9 @@ namespace Typedown.Core.ViewModels
                         {
                             img.Src = await ServiceProvider.GetService<ImageAction>().DoWebFileAction(img.Src);
                         }
-                        else if (UriHelper.TryGetLocalPath(img.Src, out _))
+                        // A file the clipboard names is copied, uploaded or embedded only when it is a picture (audit
+                        // 2026-12-23 M4); any other address goes in as it is, nothing read.
+                        else if (UriHelper.TryGetLocalPath(img.Src, out _) && ServiceProvider.GetService<ImageAction>().MayActOn(img.Src))
                         {
                             img.Src = await ServiceProvider.GetService<ImageAction>().DoLocalFileAction(img.Src);
                             img.Src = img.Src.Replace('\\', '/');

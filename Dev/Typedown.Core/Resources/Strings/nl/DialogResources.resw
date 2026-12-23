@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Er staat een nieuwere versie van dit bestand op {0}.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>Geen afbeeldingsbestand, dus niet geüpload.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Deze afbeeldingen staan niet in de map van het document. Ze worden ook geüpload:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Uploaden</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>‘{0}’ is geen afbeeldingsbestand, dus afbeeldingsopdrachten werken er niet op.</value>
+  </data>
 </root>

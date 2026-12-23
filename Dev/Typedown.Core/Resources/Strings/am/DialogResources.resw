@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>የዚህ ፋይል አዲስ ስሪት በ{0} ላይ አለ።</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>የምስል ፋይል አይደለም፣ ስለዚህ አልተሰቀለም።</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>እነዚህ ምስሎች በሰነዱ አቃፊ ውስጥ አይደሉም። እነሱም ይሰቀላሉ፦</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>ስቀል</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>“{0}” የምስል ፋይል አይደለም፣ ስለዚህ የምስል ትዕዛዞች በእሱ ላይ አይሰሩም።</value>
+  </data>
 </root>

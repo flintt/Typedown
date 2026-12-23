@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>יש ב-{0} גרסה חדשה יותר של קובץ זה.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>זה לא קובץ תמונה, ולכן לא הועלה.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>התמונות האלה אינן בתיקיית המסמך. גם הן יועלו:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>העלה</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>‏“{0}” אינו קובץ תמונה, ולכן פקודות התמונה אינן פועלות עליו.</value>
+  </data>
 </root>

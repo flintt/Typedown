@@ -531,4 +531,16 @@
   <data name="RemoteDoc.NewerOnServer" xml:space="preserve">
     <value>Na {0} jest nowsza wersja tego pliku.</value>
   </data>
+  <data name="UploadImages.NotAPicture" xml:space="preserve">
+    <value>To nie jest plik obrazu, więc nie został przesłany.</value>
+  </data>
+  <data name="UploadImages.Outside" xml:space="preserve">
+    <value>Te obrazy nie są w folderze dokumentu. Też zostaną przesłane:</value>
+  </data>
+  <data name="UploadImages.Upload" xml:space="preserve">
+    <value>Prześlij</value>
+  </data>
+  <data name="Image.NotAPictureFile" xml:space="preserve">
+    <value>„{0}” nie jest plikiem obrazu, więc polecenia obrazów na niego nie działają.</value>
+  </data>
 </root>
