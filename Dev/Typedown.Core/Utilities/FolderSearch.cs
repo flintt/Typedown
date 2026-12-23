@@ -65,8 +65,12 @@ namespace Typedown.Core.Utilities
         public override string ToString() => RelativePath ?? Name ?? "";
     }
 
-    /// <summary>The counts at the end of a pass (or of the whole search).</summary>
-    public sealed record FolderSearchSummary(int Names, bool NamesAtCap, int Contents, bool ContentsAtCap, int FilesRead);
+    /// <summary>
+    /// The counts at the end of a pass (or of the whole search). <see cref="OnlineOnly"/>: files whose content is not on
+    /// this PC (a cloud folder's online-only files), not read; <see cref="FilesAtCap"/>: more files than
+    /// <see cref="FolderSearch.MaxFilesRead"/>, the rest not read.
+    /// </summary>
+    public sealed record FolderSearchSummary(int Names, bool NamesAtCap, int Contents, bool ContentsAtCap, int FilesRead, int OnlineOnly = 0, bool FilesAtCap = false);
 
     /// <summary>
     /// The side pane's search through a folder, in two passes. The first reads only the directory listings and
@@ -90,6 +94,11 @@ namespace Typedown.Core.Utilities
 
         public long MaxFileBytes { get; init; } = DefaultMaxFileBytes;
 
+        public const int DefaultMaxFilesRead = 20000;
+
+        /// <summary>The files whose contents are read at most, in the order met.</summary>
+        public int MaxFilesRead { get; init; } = DefaultMaxFilesRead;
+
         /// <summary>
         /// Searches <paramref name="root"/> for <paramref name="query"/>. <paramref name="namesDone"/> is told the
         /// first pass's counts before the second starts. Throws <see cref="OperationCanceledException"/> when cancelled.
@@ -109,6 +118,7 @@ namespace Typedown.Core.Utilities
             var listed = new Dictionary<string, string>(StringComparer.Ordinal); // a listed file's path -> its relative path
             var toRead = new List<(string Path, string Name, string Relative)>();
             var names = 0;
+            var onlineOnly = 0;
 
             // Pass 1: the listings, breadth first (the nearer a name is to the root, the earlier), each folder's entries by name.
             var pending = new Queue<(string Dir, string Root)>();
@@ -135,7 +145,12 @@ namespace Typedown.Core.Utilities
                     if (!Included(entry)) continue;
                     var isFolder = entry is DirectoryInfo;
                     var relative = Relative(root, shownFrom, entry.FullName);
-                    if (isFolder) pending.Enqueue((entry.FullName, root));
+                    // A link to a folder (a junction, a symbolic link) is not followed: one to a folder above was walked
+                    // again and again down to the longest path there can be.
+                    if (isFolder) { if (!IsLink(entry)) pending.Enqueue((entry.FullName, root)); }
+                    // A file whose content is not on this PC (a cloud folder's online-only file) is not read: reading it
+                    // fetches the whole file from the cloud, for each search.
+                    else if (IsOnlineOnly(entry.Attributes)) onlineOnly++;
                     else if (((FileInfo)entry).Length <= MaxFileBytes) toRead.Add((entry.FullName, entry.Name, relative));
                     if (names >= NameCap || entry.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0) continue;
                     names++;
@@ -145,14 +160,14 @@ namespace Typedown.Core.Utilities
                 }
             }
             var namesAtCap = names >= NameCap;
-            namesDone?.Invoke(new FolderSearchSummary(names, namesAtCap, 0, false, 0));
+            namesDone?.Invoke(new FolderSearchSummary(names, namesAtCap, 0, false, 0, onlineOnly));
 
             // Pass 2: the contents, in the order the files were met.
             var contents = 0;
             var read = 0;
             foreach (var (path, name, inRoot) in toRead)
             {
-                if (contents >= ContentCap) break;
+                if (contents >= ContentCap || read >= MaxFilesRead) break;
                 token.ThrowIfCancellationRequested();
                 read++;
                 var snippet = FindLine(path, query, token);
@@ -166,7 +181,22 @@ namespace Typedown.Core.Utilities
                 contents++;
                 report(new FolderSearchHit { Kind = FolderSearchHitKind.Content, FullPath = path, Name = name, RelativePath = inRoot }.WithSnippet(snippet));
             }
-            return new FolderSearchSummary(names, namesAtCap, contents, contents >= ContentCap, read);
+            return new FolderSearchSummary(names, namesAtCap, contents, contents >= ContentCap, read, onlineOnly, toRead.Count > read && read >= MaxFilesRead);
+        }
+
+        // FILE_ATTRIBUTE_RECALL_ON_OPEN and FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS (not in FileAttributes): the cloud files'
+        // placeholders whose data is elsewhere; Offline is the older mark of the same.
+        private const FileAttributes RecallOnOpen = (FileAttributes)0x00040000, RecallOnDataAccess = (FileAttributes)0x00400000;
+
+        /// <summary>A file whose content is not on this PC: reading it fetches it (OneDrive's online-only files, offline files).</summary>
+        internal static bool IsOnlineOnly(FileAttributes attributes) => (attributes & (FileAttributes.Offline | RecallOnOpen | RecallOnDataAccess)) != 0;
+
+        /// <summary>A folder that is a link to another (a junction, a symbolic link) - not a cloud folder's placeholder, also a reparse point.</summary>
+        private static bool IsLink(FileSystemInfo entry)
+        {
+            if (!entry.Attributes.HasFlag(FileAttributes.ReparsePoint)) return false;
+            try { return entry.LinkTarget != null; }
+            catch (Exception) { return true; }
         }
 
         /// <summary>What the search looks at: no hidden or system entry, no dot folder or node_modules; files the editor opens.</summary>
@@ -183,14 +213,27 @@ namespace Typedown.Core.Utilities
             try
             {
                 foreach (var text in Readings(File.ReadAllBytes(path)))
-                    foreach (var line in text.Split('\n'))
+                {
+                    token.ThrowIfCancellationRequested();
+                    // Looked for in the whole text first: most files have it nowhere, and were split into lines for nothing.
+                    var at = text.IndexOf(query, StringComparison.OrdinalIgnoreCase);
+                    while (at >= 0)
                     {
                         token.ThrowIfCancellationRequested();
+                        var lineStart = at == 0 ? 0 : text.LastIndexOf('\n', at - 1) + 1;
+                        var lineEnd = text.IndexOf('\n', at);
+                        var line = text.Substring(lineStart, (lineEnd < 0 ? text.Length : lineEnd) - lineStart);
                         var index = IndexOutsidePictures(line, query);
-                        if (index < 0) continue;
-                        var start = Math.Max(0, index - 40);
-                        return (start > 0 ? "…" : "") + line.Substring(start, Math.Min(line.Length - start, 120)).Trim();
+                        if (index >= 0)
+                        {
+                            var start = Math.Max(0, index - 40);
+                            return (start > 0 ? "…" : "") + line.Substring(start, Math.Min(line.Length - start, 120)).Trim();
+                        }
+                        // Only inside a picture on this line: the next line on.
+                        if (lineEnd < 0) break;
+                        at = text.IndexOf(query, lineEnd + 1, StringComparison.OrdinalIgnoreCase);
                     }
+                }
             }
             catch (OperationCanceledException) { throw; }
             catch (Exception) { }

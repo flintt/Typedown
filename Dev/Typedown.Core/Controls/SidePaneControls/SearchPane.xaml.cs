@@ -138,6 +138,8 @@ namespace Typedown.Core.Controls
                 var search = new FolderSearch();
                 var summary = await Task.Run(() => search.Run(roots, query, ((IProgress<FolderSearchHit>)hits).Report, cts.Token, ((IProgress<FolderSearchSummary>)namesDone).Report, shownFrom), cts.Token);
                 if (cts.IsCancellationRequested) return;
+                if (summary.OnlineOnly > 0 || summary.FilesAtCap)
+                    Log.Debug($"folder search: {summary.OnlineOnly} online-only files not read (their content is in the cloud){(summary.FilesAtCap ? $", stopped after {summary.FilesRead} files" : "")}");
                 Status = string.Format(Locale.GetString("FolderSearch.Summary"),
                     Count(summary.Names, summary.NamesAtCap), Count(summary.Contents, summary.ContentsAtCap), summary.FilesRead);
             }

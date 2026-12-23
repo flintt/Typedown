@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -284,6 +284,61 @@ namespace Typedown.Automation.Tests
 
             Assert.Equal(new[] { "gbk.md" }, Run("产品发布").Hits.Where(h => h.Kind == FolderSearchHitKind.Content).Select(Slashed));
             Assert.Empty(Run("东京").Hits.Where(h => h.Kind == FolderSearchHitKind.Content));
+        }
+
+        // The audit of 2026-12-23, P10: a link to a folder above was walked again and again down to the longest path there
+        // can be, each time reading every file again.
+        [Fact]
+        public void A_link_to_a_folder_above_is_not_followed()
+        {
+            Write("top.md", "kumquat at the top\n");
+            Write("sub/deeper.md", "kumquat deeper\n");
+            Directory.CreateSymbolicLink(Path.Combine(root, "sub", "up"), root);
+
+            var (hits, summary) = Run("kumquat");
+
+            Assert.Equal(new[] { "sub/deeper.md", "top.md" }, hits.Where(h => h.Kind == FolderSearchHitKind.Content).Select(Slashed).OrderBy(x => x));
+            Assert.Equal(2, summary.FilesRead);
+        }
+
+        // P10: an online-only file (its content in the cloud) is not read - reading it fetches it - and is counted.
+        [Fact]
+        public void Online_only_files_are_left_unread()
+        {
+            Assert.True(FolderSearch.IsOnlineOnly(FileAttributes.Offline));
+            Assert.True(FolderSearch.IsOnlineOnly((FileAttributes)0x00400000 | FileAttributes.Archive), "recall on data access: OneDrive's online-only file");
+            Assert.True(FolderSearch.IsOnlineOnly((FileAttributes)0x00040000), "recall on open");
+            Assert.False(FolderSearch.IsOnlineOnly(FileAttributes.Archive | FileAttributes.ReparsePoint), "a file kept on this PC (also a reparse point in a cloud folder)");
+            Assert.False(FolderSearch.IsOnlineOnly(FileAttributes.Normal));
+        }
+
+        // P10: the text looked through whole before it is split; the line found is the first outside a picture's data.
+        [Fact]
+        public void The_line_found_is_the_first_with_the_query_outside_a_picture()
+        {
+            Write("pic.md", "intro\n![x](data:image/png;base64,AAAAkumquatAAAA)\nsecond line\nthe KUMQUAT is here\nand kumquat again\n");
+            Write("last.md", "no newline at the end kumquat");
+            Write("first.md", "kumquat first\nmore");
+
+            var (hits, _) = Run("kumquat");
+
+            var byName = hits.Where(h => h.Kind == FolderSearchHitKind.Content).ToDictionary(h => h.Name, h => h.Snippet);
+            Assert.Equal("the KUMQUAT is here", byName["pic.md"]);
+            Assert.Equal("no newline at the end kumquat", byName["last.md"]);
+            Assert.Equal("kumquat first", byName["first.md"]);
+        }
+
+        // P10: no more files read than MaxFilesRead, and the summary says so.
+        [Fact]
+        public void Files_read_stop_at_the_limit()
+        {
+            for (var i = 0; i < 12; i++) Write($"f{i:00}.md", "nothing\n");
+            var (_, summary) = Run("kumquat", new FolderSearch { MaxFilesRead = 5 });
+            Assert.Equal(5, summary.FilesRead);
+            Assert.True(summary.FilesAtCap);
+            var (_, all) = Run("kumquat");
+            Assert.Equal(12, all.FilesRead);
+            Assert.False(all.FilesAtCap);
         }
     }
 }
