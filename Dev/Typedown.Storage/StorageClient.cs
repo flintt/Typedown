@@ -48,11 +48,29 @@ public sealed record StorageConnection
         return u;
     }
 
-    public StorageConnection Normalized() => this with
+    /// <remarks>A user name and password written into the address (https://user:pass@host/) are taken out of it - into
+    /// User and Secret when those are empty, else dropped: the address goes into storage-connections.json and the log
+    /// as it is, the secret only into the sealed secrets (the audit of 2026-12-23, L16).</remarks>
+    public StorageConnection Normalized()
     {
-        Url = NormalizeUrl(Url, Kind), Folder = NormalizeFolder(Folder), User = User.Trim(), Bucket = Bucket.Trim(),
-        Region = Region.Trim(),
-    };
+        var (url, user, password) = WithoutUserInfo(NormalizeUrl(Url, Kind));
+        return this with
+        {
+            Url = url, Folder = NormalizeFolder(Folder), User = User.Trim().Length > 0 ? User.Trim() : user,
+            Secret = Secret.Length > 0 ? Secret : password, Bucket = Bucket.Trim(), Region = Region.Trim(),
+        };
+    }
+
+    /// <summary>The address without a user name and password in it, and those (unescaped; "" when there were none).</summary>
+    public static (string Url, string User, string Password) WithoutUserInfo(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.UserInfo.Length == 0) return (url, "", "");
+        var colon = uri.UserInfo.IndexOf(':');
+        var user = Uri.UnescapeDataString(colon < 0 ? uri.UserInfo : uri.UserInfo[..colon]);
+        var password = colon < 0 ? "" : Uri.UnescapeDataString(uri.UserInfo[(colon + 1)..]);
+        var at = url.IndexOf('@', url.IndexOf("://", StringComparison.Ordinal) + 3);
+        return (url[..(url.IndexOf("://", StringComparison.Ordinal) + 3)] + url[(at + 1)..], user, password);
+    }
 
     /// <summary>Where it points, for the reader: the WebDAV folder's address, or s3://bucket/prefix at the endpoint.</summary>
     public string Describe() => Kind == StorageKind.WebDav

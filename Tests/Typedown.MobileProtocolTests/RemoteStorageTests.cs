@@ -230,6 +230,22 @@ public sealed class RemoteStorageTests
         Assert.AreEqual(1, fake.Seen.Count);
     }
 
+    /// <summary>The audit of 2026-12-23, L16: a user name and password written into the address go into User and
+    /// Secret (when those are empty), never stay in the address that is saved as it is and logged.</summary>
+    [TestMethod]
+    public void AUserAndPasswordInTheAddressAreTakenOutOfIt()
+    {
+        var c = new StorageConnection { Kind = StorageKind.WebDav, Url = "https://me%40home:p%3Ass@nas.example:5006/dav" }.Normalized();
+        Assert.AreEqual("https://nas.example:5006/dav/", c.Url);
+        Assert.AreEqual("me@home", c.User);
+        Assert.AreEqual("p:ss", c.Secret);
+        Assert.IsFalse(c.ToJson().ToString().Contains("p:ss") || c.ToJson().ToString().Contains("p%3Ass"), c.ToJson().ToString());
+        var kept = new StorageConnection { Kind = StorageKind.WebDav, Url = "nas.example/dav/", User = "u", Secret = "s" }.Normalized();
+        Assert.AreEqual(("https://nas.example/dav/", "u", "s"), (kept.Url, kept.User, kept.Secret));
+        var given = new StorageConnection { Kind = StorageKind.S3, Url = "http://ak:sk@192.168.1.5:9000/", User = "AK", Secret = "SK" }.Normalized();
+        Assert.AreEqual(("http://192.168.1.5:9000", "AK", "SK"), (given.Url, given.User, given.Secret), "the fields' own win");
+    }
+
     /// <summary>The audit of 2026-12-23, L15: a 307/308 is followed only to the same scheme, host and port; https to
     /// http on another port of the same host (the password in the clear) and https to another port are not sent.</summary>
     [TestMethod]
