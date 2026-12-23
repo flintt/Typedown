@@ -275,4 +275,10 @@
 		</ItemGroup>
 		<Message Importance="high" Text="$(BrandCliName): @(_CliNew->Count()) file(s) put in the MSIX" />
 	</Target>
+	<!-- The exe installer is packed from the publish folder, and publish puts a referenced project's content without the
+	     project's folder (Images\logo.ico), while About and the title bar load ms-appx:///Typedown.Core/Images/logo.ico,
+	     where the build output and the MSIX have it: the exe showed no icon there. Copied to that path after publish. -->
+	<Target Name="PublishCoreLogo" AfterTargets="Publish">
+		<Copy SourceFiles="..\Typedown.Core\Images\logo.ico" DestinationFolder="$(PublishDir)Typedown.Core\Images" SkipUnchangedFiles="true" />
+	</Target>
 </Project>
