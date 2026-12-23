@@ -25,6 +25,7 @@ namespace Typedown.Services.Automation
         private static JsonSettingsStore settings;
         private static readonly object gate = new();
         private static Task applying = Task.CompletedTask;
+        private static bool withheldLogged;
 
         public static void Initialize()
         {
@@ -82,6 +83,13 @@ namespace Typedown.Services.Automation
         {
             // The test host exists to be driven: its endpoint is always on (and only it has test.* methods).
             var on = Config.IsAutomationTestHost || settings.Get(SettingName, false);
+            // Started as administrator with User Account Control on: no endpoint, whatever the setting (audit L11).
+            if (on && !ElevatedStart.AutomationMayListen(Typedown.Utilities.ElevatedLaunch.ReadToken(), Config.IsAutomationTestHost))
+            {
+                if (!withheldLogged) Log.Debug("automation: not listening - running as administrator (an unelevated program could have used this process to write files only administrators may)");
+                withheldLogged = true;
+                on = false;
+            }
             lock (gate)
                 applying = applying.ContinueWith(async _ =>
                 {

@@ -72,6 +72,15 @@ namespace Typedown.Core.Utilities
         public static bool CanStartUnelevated(Token token) =>
             token.Elevated == true && token.Type == TypeFull && token.EnableLua != 0 && !token.BuiltInAdministrator;
 
+        /// <summary>
+        /// Whether the automation endpoint may listen (the audit of 2026-12-23, L11): not in a split token's elevated half
+        /// (User Account Control on) - the pipe's ACL names the user, so every unelevated program of the user could have
+        /// opened and saved, through this process, files only administrators may write. With everything elevated (User
+        /// Account Control off, the built-in Administrator) there is no lower program to fear; the test host is always
+        /// driven.
+        /// </summary>
+        public static bool AutomationMayListen(Token token, bool testHost) => testHost || !CanStartUnelevated(token);
+
         public static Choice Decide(Facts facts)
         {
             if (facts == null || !IsElevated(facts.Token)) return Choice.None;

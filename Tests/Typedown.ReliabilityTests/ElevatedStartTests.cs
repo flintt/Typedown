@@ -119,5 +119,18 @@ namespace Typedown.ReliabilityTests
             Assert.AreEqual("ElevatedNotice.System", ReasonKey(Reason.System));
             Assert.AreEqual("token full, elevated, EnableLUA 1", Describe(Started));
         }
+
+        /// <summary>The audit of 2026-12-23, L11: no automation endpoint in a split token's elevated half; with everything
+        /// elevated, not elevated, a token not read, or the test host, it listens as the setting says.</summary>
+        [TestMethod]
+        public void AutomationDoesNotListenStartedAsAdministrator()
+        {
+            Assert.IsFalse(AutomationMayListen(Started, testHost: false));
+            Assert.IsTrue(AutomationMayListen(Normal, testHost: false));
+            Assert.IsTrue(AutomationMayListen(new Token(null, null, null, false), testHost: false), "a token not read");
+            Assert.IsTrue(AutomationMayListen(new Token(true, TypeDefault, 0, false), testHost: false), "User Account Control off: everything is elevated");
+            Assert.IsTrue(AutomationMayListen(new Token(true, TypeDefault, 1, true), testHost: false), "the built-in Administrator");
+            Assert.IsTrue(AutomationMayListen(Started, testHost: true), "the test host is always driven");
+        }
     }
 }
