@@ -507,7 +507,7 @@ powershell -ExecutionPolicy Bypass -File Tools\AutomationE2E\start-interactive.p
 | HU02 | the app's keyboard hook while its window thread is held 3 s: a letter typed is not held back by it, and Ctrl+Shift+O after works without the window activated again (audit 2026-12-23 P7) |
 | HU03 | 1500 files made in the folder the tree shows, then deleted: the rows follow, nothing looked for on disk on the window's thread (audit 2026-12-23 P8) |
 | HU04 | the side pane's Files and Outline switched three times: the folder is not listed again, a file made meanwhile is in the tree (audit 2026-12-23 P19) |
-| HU05 | 40 letters typed: the status bar laid out about once a key at most (audit 2026-12-23 P24) |
+| HU05 | 40 letters typed: the status bar laid out less than once a key (audit 2026-12-23 P24) |
 | HU06 | a custom theme chosen and a window opened and closed read no theme file again; a theme file added is listed at once (audit 2026-12-23 P24) |
 | HU07 | six web pictures from a server that never answers and a picture on disk: the one on disk drawn within 8 s (audit 2026-12-23 P24) |
 | HU08 | Quick Open with a favourite on a computer that does not answer comes at once; a name typed fast among 20,000 files does not hold the window's thread; the folder search looks at no folder on it (audit 2026-12-23 P20, P24) |

@@ -388,7 +388,8 @@ internal static partial class Program
             await Task.Delay(800);
             var layouts = Delta(before, await WorkCounts(c), "statusBar.layout");
             notes.Add($"40 letters typed: the status bar laid out {layouts} times");
-            Check(layouts <= 48, $"the status bar is laid out about once a key at most ({layouts} for 40)");
+            // Before one layout was queued at a time, 40 letters laid it out 48 times on a test PC; 24 after.
+            Check(layouts <= 36, $"the status bar is laid out less than once a key ({layouts} for 40)");
         }
         finally
         {
