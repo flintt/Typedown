@@ -256,6 +256,48 @@ public sealed class RemoteStorageTests
         Assert.AreEqual("/dav/other.md", fake.Seen[^1].RequestUri!.AbsolutePath);
     }
 
+    /// <summary>The audit of 2026-12-23, L17: an answer is read into memory only up to the client's limit - a file, a
+    /// listing, a server sending without end - and said as TooLarge; the app's clients have one (256 MB, files 512 MB).</summary>
+    [TestMethod]
+    public async Task AnAnswerLargerThanTheClientTakesIsTooLarge()
+    {
+        Assert.AreEqual(StorageHttp.MaxResponseBytes, StorageHttp.Create(TimeSpan.FromSeconds(5)).MaxResponseContentBufferSize);
+        Assert.AreEqual(StorageHttp.MaxFileBytes, StorageHttp.CreateForFiles().MaxResponseContentBufferSize);
+        // A server that says nothing of the length and sends without end (chunked), against the real client.
+        var listener = new System.Net.Sockets.TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        long sent = 0;
+        var serving = Task.Run(async () =>
+        {
+            for (var n = 0; n < 2; n++)
+            {
+                using var socket = await listener.AcceptSocketAsync();
+                using var stream = new System.Net.Sockets.NetworkStream(socket);
+                var buffer = new byte[4096];
+                var head = "";
+                while (!head.Contains("\r\n\r\n")) { var r = await stream.ReadAsync(buffer); if (r == 0) break; head += Encoding.ASCII.GetString(buffer, 0, r); }
+                try
+                {
+                    await stream.WriteAsync(Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nContent-Type: text/markdown\r\nTransfer-Encoding: chunked\r\n\r\n"));
+                    var chunk = Encoding.ASCII.GetBytes("10000\r\n" + new string('x', 0x10000) + "\r\n");
+                    for (var i = 0; i < 1000; i++) { await stream.WriteAsync(chunk); Interlocked.Add(ref sent, 0x10000); }
+                }
+                catch (Exception) { }
+            }
+        });
+        try
+        {
+            using var http = StorageHttp.Create(TimeSpan.FromSeconds(30), null, null, 1024 * 1024);
+            var dav = StorageClient.Create(http, new StorageConnection { Kind = StorageKind.WebDav, Url = $"http://127.0.0.1:{port}/dav/", User = "u", Secret = "p" });
+            var e = await Assert.ThrowsExceptionAsync<StorageException>(() => dav.GetFile("big.md"));
+            Assert.AreEqual(StorageError.TooLarge, e.Kind, e.ToString());
+            Assert.AreEqual("answer", e.Detail);
+            Assert.IsTrue(Interlocked.Read(ref sent) < 64L * 1024 * 1024, "stopped reading: " + sent);
+        }
+        finally { listener.Stop(); }
+    }
+
     [TestMethod]
     public async Task EachRequestHasItsOwnLimitAndTheCallersCancel()
     {

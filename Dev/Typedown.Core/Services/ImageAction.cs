@@ -236,8 +236,10 @@ namespace Typedown.Core.Services
             }
         }
 
+        // At most the size a web picture the page shows may be (HttpImageResource.MaxBytes): a server sending without end
+        // was read into memory up to 2 GB (the audit of 2026-12-23, L17).
         private static readonly System.Net.Http.HttpClient web = Typedown.Storage.StorageHttp.Create(TimeSpan.FromSeconds(30), null,
-            h => h.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate);
+            h => h.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate, Utilities.HttpImageResource.MaxBytes);
 
         /// <summary>
         /// A picture on the web, fetched as a browser would, with a browser's user agent. Hotlink protection differs from
@@ -259,7 +261,13 @@ namespace Typedown.Core.Services
                 request.Headers.TryAddWithoutValidation("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 Edg/124.0");
                 request.Headers.TryAddWithoutValidation("Accept", "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8");
                 if (referrer != null) request.Headers.Referrer = referrer;
-                using var response = await web.SendAsync(request).ConfigureAwait(false);
+                System.Net.Http.HttpResponseMessage answer;
+                try { answer = await web.SendAsync(request).ConfigureAwait(false); }
+                catch (System.Net.Http.HttpRequestException e) when (e.HttpRequestError == System.Net.Http.HttpRequestError.ConfigurationLimitExceeded)
+                {
+                    throw new InvalidDataException($"larger than {Utilities.HttpImageResource.MaxBytes / (1024 * 1024)} MB", e);
+                }
+                using var response = answer;
                 if (response.StatusCode == HttpStatusCode.Forbidden || response.StatusCode == HttpStatusCode.Unauthorized)
                 {
                     refused = new InvalidDataException($"HTTP {(int)response.StatusCode} {response.ReasonPhrase}");

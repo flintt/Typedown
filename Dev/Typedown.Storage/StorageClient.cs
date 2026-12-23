@@ -640,6 +640,11 @@ public abstract class StorageClient
         {
             throw StorageException.NoAnswer(server, clock.Elapsed, ex);
         }
+        // An answer larger than the client takes (StorageHttp.MaxResponseBytes, MaxFileBytes): not read further.
+        catch (HttpRequestException ex) when (ex.HttpRequestError == HttpRequestError.ConfigurationLimitExceeded)
+        {
+            throw new StorageException(StorageError.TooLarge, $"{request.Method} {Uri.UnescapeDataString(request.RequestUri?.AbsolutePath ?? "")}: the answer from {server} is larger than {Http.MaxResponseContentBufferSize / (1024 * 1024)} MB", 0, "answer", ex) { Server = server };
+        }
         catch (HttpRequestException ex) when (Find<AuthenticationException>(ex) != null)
         {
             // Detail: what was wrong with it (StorageHttp): "chain" (no intermediate certificate sent), "name", ...
@@ -745,7 +750,10 @@ public static class StorageHttp
     /// <remarks>The app's one HTTP configuration (the user, 2026-12-04): storage, the relay, the uploaders, the update
     /// check, HedgeDoc and web pictures all make their clients here; <paramref name="configure"/> adds a client's own
     /// (no redirects, cookies, decompression).</remarks>
-    public static HttpClient Create(TimeSpan timeout, TimeSpan? connectTimeout = null, Action<SocketsHttpHandler>? configure = null)
+    /// <remarks>An answer larger than <paramref name="maxResponseBytes"/> (<see cref="MaxResponseBytes"/> when not given)
+    /// is not read further: every answer is read whole into memory, and the default limit (2 GB) let a server - or a web
+    /// picture's - send without end (the audit of 2026-12-23, L17). Storage says it as <see cref="StorageError.TooLarge"/>.</remarks>
+    public static HttpClient Create(TimeSpan timeout, TimeSpan? connectTimeout = null, Action<SocketsHttpHandler>? configure = null, long maxResponseBytes = MaxResponseBytes)
     {
         var handler = new SocketsHttpHandler
         {
@@ -766,8 +774,16 @@ public static class StorageHttp
                 : "untrusted";
             return false;
         };
-        return new HttpClient(handler) { Timeout = timeout };
+        return new HttpClient(handler) { Timeout = timeout, MaxResponseContentBufferSize = maxResponseBytes };
     }
+
+    /// <summary>The most an answer may be, by default: listings, the relay's and the inbox's objects, uploaders' and
+    /// HedgeDoc's answers are far smaller.</summary>
+    public const long MaxResponseBytes = 256L * 1024 * 1024;
+
+    /// <summary>The most a remote file may be (opened, downloaded or copied whole in memory): 25 times the size above
+    /// which opening one is asked first (RemoteDocuments.LargeFile, 20 MB).</summary>
+    public const long MaxFileBytes = 512L * 1024 * 1024;
 
     /// <summary>
     /// The client for remote documents (docs/remote-tree-design.md §4): no redirects followed by HttpClient (the storage
@@ -779,7 +795,7 @@ public static class StorageHttp
     {
         h.AllowAutoRedirect = false;
         h.AutomaticDecompression = DecompressionMethods.None;
-    });
+    }, MaxFileBytes);
 
     static readonly HashSet<string> idempotent = new(StringComparer.OrdinalIgnoreCase) { "GET", "HEAD", "PROPFIND", "MKCOL", "DELETE", "PUT", "OPTIONS" };
 
