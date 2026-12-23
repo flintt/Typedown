@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -425,8 +425,10 @@ internal static partial class Program
             notes.Add($"a theme chosen, a window opened and closed: {reads} theme files read");
             Directory.CreateDirectory(folder);
             File.WriteAllText(added, "/*\nname: HU06 added\nbase: light\naccent: #123456\n*/\n");
+            // The menu is built again by its "Reload themes" (it does not watch the folder): the file added is read then.
+            await c.Call("test.theme.menu", new { windowId, reload = true });
             var listed = await Eventually(async () => ((JArray)(await c.Call("test.theme.menu", new { windowId }))["entries"]!).Any(e => e.ToString().Contains("HU06 added")), 5000);
-            Check(listed, "a theme file added is in the View menu's themes");
+            Check(listed, "a theme file added is in the View menu's themes after Reload themes");
             Check(reads <= 2, $"choosing a theme and opening a window do not read every theme file again ({reads} read)");
         }
         finally
@@ -555,8 +557,7 @@ internal static partial class Program
             await Escape();
             // The side pane's search typed into: no folder looked for on the window's thread.
             await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } });
-            await Click(window, await WaitFor(window, "SearchButton"));
-            await Task.Delay(800);
+            await OpenFolderSearch(window);
             var before = await WorkCounts(c);
             foreach (var ch in "note-39") { TypeText(ch.ToString()); await Task.Delay(60); }
             await Task.Delay(3000);
@@ -571,6 +572,22 @@ internal static partial class Program
             try { Chord("Esc"); } catch { }
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
+    }
+
+    /// <summary>
+    /// The side pane's folder search, its box focused and emptied: the pane may still be open from a case before (its
+    /// button is hidden then).
+    /// </summary>
+    private static async Task OpenFolderSearch(IntPtr window)
+    {
+        if (FindIn(window, "SearchTextBox") == null) await Click(window, await WaitFor(window, "SearchButton"));
+        var box = await WaitFor(window, "SearchTextBox");
+        await Eventually(async () => { await Task.CompletedTask; var r = box.Current.BoundingRectangle; return !r.IsEmpty && r.Width > 0; }, 5000);
+        await Click(window, box);
+        await Task.Delay(300);
+        Keys(("ctrl", (ushort)0x41));
+        Keys((ushort)0x2E); // Delete
+        await Task.Delay(800);
     }
 
     /// <summary>HU09 (P14): three windows opened and closed: no watching thread more for each (one for the windows' shared thread).</summary>
@@ -620,8 +637,7 @@ internal static partial class Program
         {
             Check((bool)(await c.Call("test.folder.open", new { windowId, path = root }))["opened"]!, "the fixture folder opens as the root");
             await c.Call("window.setView", new { windowId, sidePane = new { open = true, page = "files" } });
-            await Click(window, await WaitFor(window, "SearchButton"));
-            await Task.Delay(800);
+            await OpenFolderSearch(window);
             var lastRead = File.GetLastAccessTimeUtc(cloud);
             TypeText("kumquat");
             List<string> contents = new();
