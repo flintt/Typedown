@@ -35,21 +35,18 @@ namespace Typedown
 
         public static void Launch()
         {
-            try
+            bool first;
+            try { first = mutex.WaitOne(TimeSpan.Zero, true); }
+            // The instance that held it ended without letting go (it crashed): it is this one's now.
+            catch (AbandonedMutexException) { first = true; }
+            if (first)
             {
-                if (mutex.WaitOne(TimeSpan.Zero, true))
-                {
-                    LaunchNewApplication();
-                }
-                else
-                {
-                    OpenNewWindow();
-                }
+                ListenPipe();
+                LaunchNewApplication();
             }
-            catch (AbandonedMutexException)
+            else
             {
-                mutex.ReleaseMutex();
-                Launch();
+                OpenNewWindow();
             }
         }
 
@@ -130,7 +127,8 @@ namespace Typedown
             Utilities.ElevatedLaunch.ShowNoticeAtStart(window.AppViewModel);
             // The runtime installed just now: the install window waited for the main window.
             WebViewInstallWindow.CloseKept();
-            ListenPipe(window.DispatcherQueue);
+            // Launches handed over before now (the pipe listens from the start) open their windows from here.
+            windowsQueue.TrySetResult(window.DispatcherQueue);
             // Print and PDF pages, upload scripts a crash left behind (older than a day).
             Core.Utilities.Common.SweepTempFiles();
             // Local automation: nothing listens until the setting is turned on (docs/automation-api-spec.md, 5.1).
@@ -159,7 +157,21 @@ namespace Typedown
         private static string InstancePipeName(string sid) =>
             $"{Config.InstanceName}.{sid}.{System.Diagnostics.Process.GetCurrentProcess().SessionId}.PiPe";
 
-        private static async void ListenPipe(DispatcherQueue dispatcher)
+        /// <summary>The windows' thread's queue, once the first window is open: what other launches handed over waits for it.</summary>
+        private static readonly TaskCompletionSource<DispatcherQueue> windowsQueue = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        /// <summary>The first line of the answer to a launch handed over: its command line taken, its window to come.</summary>
+        private const string Taken = "taken";
+
+        /// <summary>
+        /// The pipe other launches hand their command line over, listened on from the moment this process holds the
+        /// mutex, on the thread pool: it used to be made only once the first window was up and to be served on the windows'
+        /// thread, one launch at a time, so a launch while this one was starting or busy (a file opened from Explorer twice,
+        /// several files at once) waited out its 3 s or 10 s and started a whole second instance of its own (the audit of
+        /// 2026-12-23, P6). Each launch is answered at once that its command line is taken; its window is opened on the
+        /// windows' thread when that thread gets to it, and its handle sent after.
+        /// </summary>
+        private static void ListenPipe()
         {
             Services.Automation.SecurePipeListener listener;
             try
@@ -172,77 +184,173 @@ namespace Typedown
                 Log.Debug($"single instance: no pipe for other launches ({ex.Message})");
                 return;
             }
-            var refused = false;
-            while (true)
+            _ = Task.Run(async () =>
             {
-                try
+                var refused = false;
+                while (true)
                 {
-                    using var server = await listener.AcceptAsync(CancellationToken.None);
-                    refused = false;
-                    using var reader = new StreamReader(server);
-                    using var writer = new StreamWriter(server);
-                    var args = (await reader.ReadLineAsync()).Split("\0");
-                    Log.Debug($"another launch handed its arguments to this process: {string.Join(" ", args.Skip(1))}");
-                    IntPtr handle;
                     try
                     {
-                        handle = await dispatcher.RunIdleAsync(() => Utilities.Common.OpenNewWindow(args));
+                        var server = await listener.AcceptAsync(CancellationToken.None).ConfigureAwait(false);
+                        refused = false;
+                        _ = ServeLaunch(server);
                     }
                     catch (Exception ex)
                     {
-                        // A process that cannot open a window any more (its files replaced under it by an
-                        // installer, say) must not keep the mutex: the launch that asked falls back to starting
-                        // afresh, and this one goes.
+                        // Taken by another process (it is not answered as if it were us): said once, tried again each second.
+                        if (!refused) Log.Debug($"single instance: the pipe could not be made ({ex.GetType().Name}: {ex.Message})");
+                        refused = true;
+                        await Task.Delay(1000).ConfigureAwait(false);
+                    }
+                }
+            });
+        }
+
+        private static async Task ServeLaunch(Stream server)
+        {
+            try
+            {
+                using (server)
+                {
+                    using var reader = new StreamReader(server);
+                    using var writer = new StreamWriter(server);
+                    var line = await reader.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+                    if (line == null) return;
+                    var args = line.Split("\0");
+                    Log.Debug($"another launch handed its arguments to this process: {string.Join(" ", args.Skip(1))}");
+                    await writer.WriteLineAsync(Taken).ConfigureAwait(false);
+                    await writer.FlushAsync().ConfigureAwait(false);
+                    var dispatcher = await windowsQueue.Task.ConfigureAwait(false);
+                    IntPtr handle;
+                    try
+                    {
+                        handle = await dispatcher.RunIdleAsync(() => Utilities.Common.OpenNewWindow(args)).ConfigureAwait(false);
+                    }
+                    catch (Exception ex)
+                    {
+                        // A process that cannot open a window any more (its files replaced under it by an installer, say)
+                        // must not keep the mutex: the launch that asked starts afresh, and this one goes.
                         Log.Debug($"could not open a window for another launch, exiting: {ex}");
                         try { await writer.WriteLineAsync("0"); await writer.FlushAsync(); } catch { }
                         Environment.Exit(1);
                         return;
                     }
-                    await writer.WriteLineAsync(handle.ToString());
-                    await writer.FlushAsync();
+                    await writer.WriteLineAsync(handle.ToString()).ConfigureAwait(false);
+                    await writer.FlushAsync().ConfigureAwait(false);
                 }
-                catch (Exception ex)
-                {
-                    // Taken by another process (it is not answered as if it were us): said once, tried again each second.
-                    if (!refused) Log.Debug($"single instance: the pipe could not be made ({ex.GetType().Name}: {ex.Message})");
-                    refused = true;
-                    await Task.Delay(1000);
-                }
+            }
+            catch (Exception ex)
+            {
+                // The launch gone before its window's handle was sent (it waits a minute): its window opened all the same.
+                Log.Debug($"single instance: a launch handed over was not answered to the end ({ex.GetType().Name})");
             }
         }
 
+        [System.Runtime.InteropServices.DllImport("user32.dll", ExactSpelling = true)]
+        private static extern bool AllowSetForegroundWindow(int processId);
+
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", ExactSpelling = true, SetLastError = true)]
+        private static extern bool GetNamedPipeServerProcessId(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, out int processId);
+
+        /// <summary>
+        /// Another process holds the mutex: the command line handed to it. While it holds it, a pipe that is not there yet
+        /// or a hand-over cut short is tried again (for up to half a minute): a second full instance is started only when
+        /// the pipe never answers (taken by something else), so a file opened while the running one starts or is busy is
+        /// not opened in a second instance of its own. Once the running one said it took the command line, this launch
+        /// waits for the window's handle (up to a minute, to bring it to the front) and ends; the file opens there either way.
+        /// The mutex let go meanwhile (that process ended): this launch becomes the first.
+        /// </summary>
         internal static void OpenNewWindow()
         {
-            // Another process holds the mutex: ask it for a window. Bounded waits throughout — a process that
-            // holds the mutex but answers nothing (headless, hung, its files replaced) used to leave this
-            // launch waiting invisibly, which reads as "clicked the icon and no window came".
+            var sid = "";
+            try { sid = Services.Automation.SecurePipeListener.CurrentUserSid(); }
+            catch (Exception ex) { Log.Debug($"single instance: no user SID ({ex.Message}); starting afresh"); LaunchNewApplication(); return; }
+            var line = string.Join("\0", Config.StripHostArguments(Environment.GetCommandLineArgs()));
+            var until = DateTime.UtcNow + TimeSpan.FromSeconds(30);
+            var attempt = 0;
+            while (true)
+            {
+                attempt++;
+                // Not done: not answered, cut short, or the running one could not open a window and is ending (its mutex
+                // is waited for below).
+                if (HandOver(sid, line) == HandOverResult.Done) return;
+                bool first;
+                try { first = mutex.WaitOne(TimeSpan.FromMilliseconds(500), true); }
+                catch (AbandonedMutexException) { first = true; }
+                if (first)
+                {
+                    Log.Debug($"single instance: the running instance ended; this launch is the first now (attempt {attempt})");
+                    ListenPipe();
+                    LaunchNewApplication();
+                    return;
+                }
+                if (DateTime.UtcNow > until) break;
+            }
+            Log.Debug("single instance: the running instance did not take the command line in 30 s; starting afresh");
+            LaunchNewApplication();
+        }
+
+        private enum HandOverResult { Done, Failed, NoAnswer }
+
+        private static HandOverResult HandOver(string sid, string line)
+        {
             try
             {
-                var sid = Services.Automation.SecurePipeListener.CurrentUserSid();
                 using var client = new NamedPipeClientStream(".", InstancePipeName(sid), PipeDirection.InOut);
-                client.Connect(3000);
+                client.Connect(2000);
                 // Sent only to a pipe the user's own process made (owned by the user's SID, or by the token's default
                 // owner - Administrators when both ends are elevated), as typedownctl checks the automation pipe.
                 var owner = Typedown.Automation.WindowsUser.ObjectOwnerSid(client.SafePipeHandle);
                 if (!string.Equals(owner, sid, StringComparison.OrdinalIgnoreCase) && !string.Equals(owner, Typedown.Automation.WindowsUser.CurrentOwnerSid(), StringComparison.OrdinalIgnoreCase))
                     throw new UnauthorizedAccessException("the instance pipe is not the user's own");
+                // The running one may bring its window to the front (this launch has the right to, from the click).
+                if (GetNamedPipeServerProcessId(client.SafePipeHandle, out var serverPid)) AllowSetForegroundWindow(serverPid);
                 using var reader = new StreamReader(client);
                 using var writer = new StreamWriter(client);
-                writer.WriteLine(string.Join("\0", Config.StripHostArguments(Environment.GetCommandLineArgs())));
+                writer.WriteLine(line);
                 writer.Flush();
-                var reply = reader.ReadLineAsync();
-                if (reply.Wait(TimeSpan.FromSeconds(10)) && long.TryParse(reply.Result, out var handle) && handle != 0)
+                var first = reader.ReadLineAsync();
+                if (!first.Wait(TimeSpan.FromSeconds(10)) || first.Result == null)
+                {
+                    Log.Debug("single instance: the running instance did not answer; trying again");
+                    return HandOverResult.NoAnswer;
+                }
+                var reply = first.Result;
+                if (reply == Taken)
+                {
+                    var handleLine = reader.ReadLineAsync();
+                    if (!handleLine.Wait(TimeSpan.FromSeconds(60)))
+                    {
+                        Log.Debug("single instance: the running instance took the command line and has not opened its window in a minute; leaving it to");
+                        return HandOverResult.Done;
+                    }
+                    if (handleLine.Result == null)
+                    {
+                        // Cut short: that process ended before it opened the window. Handed over again (or this launch is the first).
+                        Log.Debug("single instance: the running instance went before it opened the window; trying again");
+                        return HandOverResult.NoAnswer;
+                    }
+                    reply = handleLine.Result;
+                }
+                // An older version answers with the handle alone.
+                if (long.TryParse(reply, out var handle) && handle != 0)
                 {
                     PInvoke.SetForegroundWindow((nint)handle);
-                    return;
+                    return HandOverResult.Done;
                 }
-                Log.Debug("the running instance did not produce a window in time; starting afresh");
+                Log.Debug("single instance: the running instance could not open a window");
+                return HandOverResult.Failed;
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                Log.Debug($"single instance: {ex.Message}");
+                return HandOverResult.NoAnswer;
             }
             catch (Exception ex)
             {
-                Log.Debug($"could not hand over to the running instance ({ex.GetType().Name}); starting afresh");
+                Log.Debug($"single instance: could not hand over to the running instance ({ex.GetType().Name}); trying again");
+                return HandOverResult.NoAnswer;
             }
-            LaunchNewApplication();
         }
     }
 }
