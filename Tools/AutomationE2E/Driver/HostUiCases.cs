@@ -342,6 +342,7 @@ internal static partial class Program
             for (var i = 0; i < 3; i++) Chord("Left");
             await Task.Delay(500);
             notes.Add($"before the hold: caret {await Caret()}, in front {(GetForegroundWindow() == window ? "the app" : GetForegroundWindow().ToString())}");
+            var logFrom = DebugLogLength();
 
             var block = blocker.Call("test.ui.block", new { windowId, ms = 3000 });
             await Task.Delay(500);
@@ -353,7 +354,12 @@ internal static partial class Program
             var first = "";
             await Eventually(async () => !(first = await Text()).Contains("abcdef"), 4000, 200);
             notes.Add($"Delete, Left, X with the caret after abc, the thread held: {first.Replace("\n", "\\n")}; caret now {await Caret()}");
-            if (!first.Contains("abXcef")) notes.Add("shot: " + Screenshot("HU13-first"));
+            if (!first.Contains("abXcef"))
+            {
+                notes.Add("shot: " + Screenshot("HU13-first"));
+                // What the host did with the page's reports meanwhile.
+                foreach (var line in DebugLogSince(logFrom).TakeLast(80)) notes.Add("log: " + (line.Length > 240 ? line[..240] : line));
+            }
             if (!typedWhileHeld) failures.Add("the keys were typed after the window's thread was free");
             if (!first.Contains("abXcef")) failures.Add($"Delete, Left and X reach the document in that order: abXcef ('{first.Replace("\n", "\\n")}'; 'abXdef' is Delete run after the others)");
             await ClickEditorText(c, windowId, window, first.Contains("abXcef") ? "abXcef" : "ab");
