@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>Kua uru mai a {0}, ā, ka taea e ia te pānui i āu ka tukuna. Ki te kore nāu i tāpiri, tangohia i “Pānui ki te waea”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Kua kore e mahi te waehere o mua (i hē te patopato, i whakamahia rānei e tētahi atu). Patohia tēnei waehere hou ki te waea.</value>
+  </data>
 </root>

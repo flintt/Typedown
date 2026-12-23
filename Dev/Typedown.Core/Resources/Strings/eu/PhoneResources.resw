@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} batu da eta bidaltzen duzuna irakur dezake. Zuk gehitu ez baduzu, ken ezazu «Telefonoan irakurtzea» atalean.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Aurreko kodeak ez du gehiago funtzionatzen (gaizki idatzi da, edo beste norbaitek erabili du). Idatzi kode berri hau telefonoan.</value>
+  </data>
 </root>

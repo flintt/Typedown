@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} telah menyertai dan boleh membaca apa yang anda hantar. Jika anda tidak menambahnya, alih keluar dalam “Bacaan telefon”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Kod sebelumnya tidak lagi berfungsi (tersalah taip, atau digunakan oleh orang lain). Taipkan kod baharu ini pada telefon.</value>
+  </data>
 </root>

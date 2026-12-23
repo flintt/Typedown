@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} הצטרף ויכול לקרוא את מה שאתה שולח. אם לא הוספת אותו, הסר אותו ב"קריאה בטלפון".</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>הקוד הקודם כבר לא תקף (הוקלד בטעות, או שמישהו אחר השתמש בו). הקלידו בטלפון את הקוד החדש הזה.</value>
+  </data>
 </root>

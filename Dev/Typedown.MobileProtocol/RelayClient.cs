@@ -22,6 +22,11 @@ public sealed class RelayException(HttpStatusCode status, string code, JsonObjec
 /// failed to redeem it (too many phones, say), which the PC cannot see.</summary>
 public sealed class PhoneNotJoinedException() : Exception("no phone joined in time");
 
+/// <summary>A pairing code spent before any phone could use it (audit L1): what came in the slot was not the phone that
+/// has the code - a pA that is no point, a cA that does not match (a wrong code, or anyone who wrote into the slot), or no
+/// cA in time after a pA. The slot is closed; the PC shows a new code.</summary>
+public sealed class PairingCodeSpoiledException(string message) : Exception(message);
+
 /// <param name="Record">Its device record as the relay lists it (protocol §9.1, the second revision): its SHA-256, size and
 /// when it was written; null when it has none, or from a relay that keeps none.</param>
 public sealed record RelayDevice(string Device, string Kind, string Added, string Seen, bool Revoked, RelayRecordInfo? Record = null);
@@ -407,6 +412,14 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
 /// </summary>
 public static class RelayPairing
 {
+    /// <summary>
+    /// How long cA may take after pA (audit L1). Anyone may write the slot's pA once (the relay cannot tell who has the
+    /// code); one who has not the code never writes a cA that matches, and waiting the code's 10 minutes for it left the
+    /// user with a code the phone could not use (its pA refused, 409). The phone writes cA as soon as it reads pB - it
+    /// looks every 2 seconds, and gives the whole handshake 3 minutes - so a minute is for a slow network too.
+    /// </summary>
+    public static readonly TimeSpan ConfirmationWait = TimeSpan.FromMinutes(1);
+
     /// <summary>A new code with its slot opened; null if none was free after a few tries.</summary>
     public static async Task<string?> NewCodeAsync(RelayClient relay, string inbox, string token, CancellationToken ct = default)
     {
@@ -419,9 +432,10 @@ public static class RelayPairing
     }
 
     /// <summary>Runs the PC's side to the end; the bundle's JSON from <paramref name="bundle"/> (given a fresh registration code).
-    /// Returns when the phone has redeemed that code (or the time is up: throws).</summary>
+    /// Returns when the phone has redeemed that code (or the time is up: throws).
+    /// Throws <see cref="PairingCodeSpoiledException"/> when the slot held what the phone with the code would not write.</summary>
     public static async Task RunPcAsync(RelayClient relay, string inbox, string token, string code, Func<string, JsonObject> bundle,
-        CancellationToken ct = default)
+        CancellationToken ct = default, TimeSpan? confirmationWait = null)
     {
         var (slot, secret) = PairingCode.Parse(code);
         var until = DateTimeOffset.Now.AddMinutes(10);
@@ -429,10 +443,19 @@ public static class RelayPairing
         {
             var spake = new Spake2(Spake2.Role.B, PairingCode.W(slot, secret), Spake2.PhoneId, Spake2.PcId, PairingCode.Aad(slot));
             var pA = await relay.WaitSlot(slot, "a", until, ct);
+            Spake2Keys keys;
+            try { keys = spake.Finish(pA); }
+            catch (ProtocolRejectedException e) { throw new PairingCodeSpoiledException(e.Message); }
             await relay.PutSlot(slot, "b", spake.Message, token, ct);
-            var keys = spake.Finish(pA);
-            var cA = await relay.WaitSlot(slot, "ca", until, ct);
-            if (!spake.CheckPeer(keys, cA)) throw new ProtocolRejectedException("wrong pairing code");
+            var confirmBy = DateTimeOffset.Now + (confirmationWait ?? ConfirmationWait);
+            byte[] cA;
+            if (confirmBy >= until) cA = await relay.WaitSlot(slot, "ca", until, ct);
+            else
+            {
+                try { cA = await relay.WaitSlot(slot, "ca", confirmBy, ct); }
+                catch (ProtocolRejectedException) { throw new PairingCodeSpoiledException("no confirmation in time"); }
+            }
+            if (!spake.CheckPeer(keys, cA)) throw new PairingCodeSpoiledException("wrong pairing code");
             await relay.PutSlot(slot, "cb", spake.MyConfirmation(keys), token, ct);
             var (registration, _) = await relay.NewCode(inbox, token, ct);
             // The phones in the inbox now, by id: a new one is a phone not among them. Not a count - a phone removed and

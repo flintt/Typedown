@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} është bashkuar dhe mund të lexojë atë që dërgoni. Nëse nuk e keni shtuar ju, hiqeni te “Leximi në telefon”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Kodi i mëparshëm nuk funksionon më (u shtyp gabim, ose e përdori dikush tjetër). Shtypni këtë kod të ri në telefon.</value>
+  </data>
 </root>

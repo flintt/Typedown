@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} csatlakozott, és olvashatja, amit küld. Ha nem Ön adta hozzá, távolítsa el itt: „Olvasás telefonon”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Az előző kód már nem működik (elírták, vagy valaki más használta). Írja be ezt az új kódot a telefonon.</value>
+  </data>
 </root>

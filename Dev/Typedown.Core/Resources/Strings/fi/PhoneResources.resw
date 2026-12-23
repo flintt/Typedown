@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} on liittynyt ja voi lukea, mitä lähetät. Jos et lisännyt sitä, poista se kohdassa ”Lukeminen puhelimella”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Edellinen koodi ei enää toimi (kirjoitettu väärin tai joku muu käytti sen). Kirjoita tämä uusi koodi puhelimeen.</value>
+  </data>
 </root>

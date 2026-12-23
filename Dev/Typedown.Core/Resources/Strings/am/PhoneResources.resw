@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} ተቀላቅሏል፤ የሚልኩትን ማንበብ ይችላል። እርስዎ ካላከሉት በ“በስልክ ማንበብ” ውስጥ ያስወግዱት።</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>የቀድሞው ኮድ ከእንግዲህ አይሰራም (በስህተት ተተይቧል፣ ወይም ሌላ ሰው ተጠቅሞበታል)። ይህን አዲስ ኮድ በስልኩ ላይ ይተይቡ።</value>
+  </data>
 </root>

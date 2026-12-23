@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} ir pievienojies un var lasīt to, ko sūtāt. Ja to nepievienojāt jūs, noņemiet to sadaļā “Lasīšana tālrunī”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Iepriekšējais kods vairs nedarbojas (ievadīts nepareizi vai to izmantoja kāds cits). Ievadiet tālrunī šo jauno kodu.</value>
+  </data>
 </root>

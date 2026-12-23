@@ -10,7 +10,9 @@ using Newtonsoft.Json.Linq;
 /// as a PC was not listed in Phone reading (the dialog took the phones only), so it could not be removed. Now, on the
 /// staging relay: the dialog closed, the code it showed is void; a new code shown (the pairing code, then the QR code
 /// again), the one before is void; a device that joined as a PC is listed as an unknown computer, a notice says it
-/// joined, and Remove (real click) takes it off the list and cuts it off on the relay (401).
+/// joined, and Remove (real click) takes it off the list and cuts it off on the relay (401). Audit L1 (option c): a pairing
+/// code whose slot someone else wrote first is replaced by a new one at once, said so, and a phone pairs with the new one;
+/// three replaced in a dialog, the fourth is said as a failure.
 /// Every part is checked and said even when one before failed (the unknown computer first), so a run of the build before shows all three.
 /// </summary>
 internal static partial class Program
@@ -115,6 +117,63 @@ internal static partial class Program
             Soft(status != 200, "a new QR code shown: the one before is refused: " + status);
             // The code shown now still works for the phone that reads it (no device joins by it here: put away below).
             Soft(third != second && third.Length > 0, "a new code on the screen: " + third);
+            await CloseDialogs(window, set);
+        });
+
+        await Part("a spoiled pairing code", async () =>
+        {
+            // 4. Audit L1 (the user, 2026-12-23: option c): someone without the code writes into its slot first. The PC
+            // shows a new code at once, says why, and a phone pairs with the new one; after three such codes in one
+            // dialog, the failure is said as before (New code offered), not a fourth.
+            async Task<string> CodeShown(string not)
+            {
+                var code = "";
+                await Eventually(() => Task.FromResult((code = FindIn(window, "PhonePairingCode")?.Current.Name ?? "").Length == 9 && code != not), 20000, 300);
+                return code;
+            }
+            async Task Spoil(string code)
+            {
+                await set("phone.spoilCode", new JObject { ["code"] = code }.ToString());
+                Check(await Result() == "written", "something written into the slot of " + code);
+            }
+            await OpenPhoneDialog(window);
+            await PhoneRowText(window, phones[0], t => t.Contains("PR57 Pixel"));
+            await Click(window, await WaitFor(window, "PhoneAdd", 10000));
+            await Click(window, await WaitFor(window, "PhoneUseCode", 15000));
+            var code = await CodeShown("");
+            Check(code.Length == 9, "a pairing code: " + code);
+            await Spoil(code);
+            var replaced = await CodeShown(code);
+            var said = "";
+            await Eventually(() => Task.FromResult((said = PhoneStatusText(window)).Contains("Type this new code") || said.Contains("输入这个新码")), 5000, 300);
+            notes.Add($"spoiled {code}, shown {replaced}: \"{said}\"");
+            notes.Add("shot, the code replaced: " + Screenshot("PR57-4-replaced"));
+            Soft(replaced.Length == 9 && replaced != code, "a new code in place of the spoiled one: " + replaced);
+            Soft(said.Contains("Type this new code") || said.Contains("输入这个新码"), "it says the code before no longer works and to type the new one: \"" + said + "\"");
+            Soft(LogLines("pairing code spoiled").Count > 0, "the log says the code was spoiled");
+            await set("phone.joinByCode", new JObject { ["code"] = replaced, ["name"] = "PR57 Code" }.ToString());
+            var joined = await Result();
+            Check(joined.Length == 26, "a phone pairs with the new code: " + joined);
+            phones.Add(joined);
+            Soft((await PhoneRowText(window, joined, t => t.Contains("PR57 Code"), 30000)).Contains("PR57 Code"), "the phone paired with the new code is listed");
+
+            // Two more replaced in this dialog, then the fourth spoiled code is said, not replaced.
+            await Click(window, await WaitFor(window, "PhoneAdd", 10000));
+            await Click(window, await WaitFor(window, "PhoneUseCode", 15000));
+            var shown = await CodeShown("");
+            for (var i = 2; i <= 3; i++)
+            {
+                await Spoil(shown);
+                var next = await CodeShown(shown);
+                Soft(next.Length == 9 && next != shown, $"replaced again ({i} of 3): {next}");
+                shown = next;
+            }
+            await Spoil(shown);
+            Soft(await Eventually(() => Task.FromResult(FindIn(window, "PhoneNewCode") != null), 20000, 300), "the fourth: New code offered");
+            await Eventually(() => Task.FromResult((said = PhoneStatusText(window)).Contains("Get a new code") || said.Contains("请换一个新码")), 5000, 300);
+            notes.Add("the fourth: \"" + said + "\"");
+            Soft((FindIn(window, "PhonePairingCode")?.Current.Name ?? "") == shown, "the fourth spoiled code is not replaced");
+            Soft(said.Contains("Get a new code") || said.Contains("请换一个新码"), "the failure said as before: \"" + said + "\"");
             await CloseDialogs(window, set);
         });
 

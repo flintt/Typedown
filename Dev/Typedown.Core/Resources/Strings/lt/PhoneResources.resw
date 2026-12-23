@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} prisijungė ir gali skaityti, ką siunčiate. Jei jo nepridėjote, pašalinkite jį skiltyje „Skaitymas telefone“.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Ankstesnis kodas nebetinka (įvestas klaidingai arba jį panaudojo kažkas kitas). Įveskite šį naują kodą telefone.</value>
+  </data>
 </root>

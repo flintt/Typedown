@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} hefur bæst við og getur lesið það sem þú sendir. Ef þú bættir henni ekki við skaltu fjarlægja hana í „Lestur í síma“.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Fyrri kóðinn virkar ekki lengur (rangt sleginn inn, eða einhver annar notaði hann). Sláðu þennan nýja kóða inn í símann.</value>
+  </data>
 </root>

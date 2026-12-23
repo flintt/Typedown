@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} 已加入，能读到你发送的文档。如果不是你添加的，请在“手机阅读”里移除它。</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>上一个配对码已失效（输错了，或被别人先用了）。请在手机上输入这个新码。</value>
+  </data>
 </root>

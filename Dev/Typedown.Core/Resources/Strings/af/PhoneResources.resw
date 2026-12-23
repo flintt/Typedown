@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} het aangesluit en kan lees wat jy stuur. As jy dit nie bygevoeg het nie, verwyder dit in “Lees op foon”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Die vorige kode werk nie meer nie (verkeerd ingetik, of deur iemand anders gebruik). Tik hierdie nuwe kode op die foon in.</value>
+  </data>
 </root>

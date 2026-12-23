@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} liitus ja saab lugeda, mida saadate. Kui te seda ei lisanud, eemaldage see jaotises „Telefonis lugemine“.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Eelmine kood enam ei tööta (sisestati valesti või keegi teine kasutas seda). Sisestage telefonis see uus kood.</value>
+  </data>
 </root>

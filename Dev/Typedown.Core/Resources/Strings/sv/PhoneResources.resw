@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} har anslutit och kan läsa det du skickar. Om du inte har lagt till den tar du bort den under ”Läsning på telefonen”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Den förra koden fungerar inte längre (felskriven, eller använd av någon annan). Skriv in den här nya koden i telefonen.</value>
+  </data>
 </root>

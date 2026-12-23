@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} যোগ দিছে আৰু আপুনি পঠোৱা সকলো পঢ়িব পাৰে। আপুনি যোগ কৰা নাই যদি, “ফোনত পঢ়া”ত ইয়াক আঁতৰাওক।</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>আগৰ ক'ডটোৱে আৰু কাম নকৰে (ভুলকৈ টাইপ কৰা হৈছিল, বা আন কোনোবাই ব্যৱহাৰ কৰিলে)। ফোনত এই নতুন ক'ডটো টাইপ কৰক।</value>
+  </data>
 </root>

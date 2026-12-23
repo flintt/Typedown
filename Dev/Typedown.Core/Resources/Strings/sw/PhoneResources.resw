@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} imejiunga na inaweza kusoma unachotuma. Ikiwa hukuiongeza, iondoe katika “Kusoma kwenye simu”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Msimbo uliotangulia haufanyi kazi tena (uliandikwa vibaya, au ulitumiwa na mtu mwingine). Andika msimbo huu mpya kwenye simu.</value>
+  </data>
 </root>

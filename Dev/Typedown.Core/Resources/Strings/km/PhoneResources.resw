@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} បានចូលរួម ហើយអាចអានអ្វីដែលអ្នកផ្ញើ។ បើអ្នកមិនបានបន្ថែមវាទេ សូមលុបវាចេញនៅក្នុង “អានលើទូរសព្ទ”។</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>លេខកូដមុនលែងដំណើរការហើយ (វាយខុស ឬមាននរណាម្នាក់ផ្សេងបានប្រើ)។ សូមវាយលេខកូដថ្មីនេះនៅលើទូរសព្ទ។</value>
+  </data>
 </root>

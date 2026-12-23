@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} が追加され、送信した内容を読めます。追加した覚えがなければ「スマートフォンで読む」で削除してください。</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>前のコードは使えなくなりました（入力ミス、または他の人が使用）。この新しいコードをスマートフォンに入力してください。</value>
+  </data>
 </root>

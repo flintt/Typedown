@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} telah bergabung dan dapat membaca yang Anda kirim. Jika Anda tidak menambahkannya, hapus di “Membaca di ponsel”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Kode sebelumnya tidak berlaku lagi (salah ketik, atau dipakai orang lain). Ketik kode baru ini di ponsel.</value>
+  </data>
 </root>

@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} ingħaqad u jista’ jaqra dak li tibgħat. Jekk ma żidtux int, neħħih f’“Qari fuq il-mowbajl”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Il-kodiċi ta' qabel ma għadux jaħdem (ittajpjat ħażin, jew użah xi ħadd ieħor). Ittajpja dan il-kodiċi l-ġdid fuq it-telefon.</value>
+  </data>
 </root>

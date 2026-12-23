@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>انضم {0} ويمكنه قراءة ما ترسله. إذا لم تضفه أنت، فأزله من "القراءة على الهاتف".</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>لم يعد الرمز السابق صالحًا (كُتب بشكل خاطئ، أو استخدمه شخص آخر). اكتب هذا الرمز الجديد على الهاتف.</value>
+  </data>
 </root>

@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} ተጸንቢሩ ዘለኹሞ ዝሰደድኩሞ ከንብብ ይኽእል። ንስኹም እንተዘይወሲኽኩምዎ ኣብ “ብተሌፎን ምንባብ” ኣልግስዎ።</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>እቲ ዝሓለፈ ኮድ ደጊሙ ኣይሰርሕን (ብጌጋ ተጻሒፉ፡ ወይ ካልእ ሰብ ተጠቒሙሉ)። ነዚ ሓድሽ ኮድ ኣብቲ ስልኪ ጽሓፍዎ።</value>
+  </data>
 </root>

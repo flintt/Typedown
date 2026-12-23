@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} đã tham gia và có thể đọc những gì bạn gửi. Nếu bạn không thêm nó, hãy xóa nó trong “Đọc trên điện thoại”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Mã trước đó không còn dùng được (gõ sai, hoặc đã bị người khác dùng). Hãy nhập mã mới này trên điện thoại.</value>
+  </data>
 </root>

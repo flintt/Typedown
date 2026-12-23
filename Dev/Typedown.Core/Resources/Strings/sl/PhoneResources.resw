@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} se je pridružil in lahko bere, kar pošiljate. Če ga niste dodali vi, ga odstranite v »Branje v telefonu«.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Prejšnja koda ne deluje več (napačno vnesena ali jo je uporabil nekdo drug). V telefon vnesite to novo kodo.</value>
+  </data>
 </root>

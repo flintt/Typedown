@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} si è aggiunto e può leggere ciò che invii. Se non l’hai aggiunto tu, rimuovilo in «Lettura sul telefono».</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Il codice precedente non funziona più (digitato male, o usato da qualcun altro). Digita questo nuovo codice sul telefono.</value>
+  </data>
 </root>

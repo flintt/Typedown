@@ -159,6 +159,10 @@ namespace Typedown.Mobile
             else if (name == "phone.redeemCode") _ = TestRun(() => RedeemCodeAsync(value));
             // A device joins as a PC, by a code asked for a PC: its id in phone.testPhone (PR57).
             else if (name == "phone.joinAsPc") _ = TestRun(JoinAsPcAsync);
+            // Someone without the code writes into the slot of the pairing code shown (JSON {"code"}): "written" (PR58).
+            else if (name == "phone.spoilCode") _ = TestRun(() => SpoilCodeAsync(value));
+            // A test phone pairs by the pairing code shown (JSON {"code","name"}): its device id (PR58).
+            else if (name == "phone.joinByCode") _ = TestRun(() => JoinByCodeAsync(value));
             // What the relay answers a test phone listing an inbox, by status (JSON {"url","inbox","device"}; PR55).
             else if (name == "phone.statusIn") _ = TestRun(() => StatusInAsync(value));
             // Start over as the dialog's (own storage) or the problem's offer (the relay) does it: "started" once done (PR55).

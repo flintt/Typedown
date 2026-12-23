@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} s-a alăturat și poate citi ce trimiteți. Dacă nu l-ați adăugat dvs., eliminați-l din „Citire pe telefon”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Codul anterior nu mai funcționează (a fost tastat greșit sau l-a folosit altcineva). Tastați acest cod nou pe telefon.</value>
+  </data>
 </root>

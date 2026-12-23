@@ -59,7 +59,42 @@ namespace Typedown.Mobile
         private static async Task<string> JoinShownAsync(string json)
         {
             var o = (string.IsNullOrEmpty(json) ? null : JsonNode.Parse(json) as JsonObject) ?? new JsonObject();
-            var qr = lastRelayQr ?? throw new InvalidOperationException("no relay QR code shown");
+            return await JoinByPayloadAsync(lastRelayQr ?? throw new InvalidOperationException("no relay QR code shown"), o);
+        }
+
+        /// <summary>Someone without the code writes into a pairing code's slot first (JSON {"code"}, the code as shown): 65
+        /// bytes that are no point, as anyone may (audit L1, PR58). "written", or the relay's refusal.</summary>
+        private static async Task<string> SpoilCodeAsync(string json)
+        {
+            var o = JsonNode.Parse(json) as JsonObject ?? throw new InvalidOperationException("not a JSON object");
+            var (slot, _) = PairingCode.Parse(Str(o["code"]));
+            var inbox = await EnsureInboxAsync();
+            await new RelayClient(http, new Uri(inbox.Url)).PutSlot(slot, "a", new byte[65], null);
+            return "written";
+        }
+
+        /// <summary>A test phone pairs by the 8-letter code (JSON {"code","name"}), as the app does (protocol §8.3): the
+        /// handshake, the key bundle opened, its registration code redeemed, its record uploaded with the name. Its device
+        /// id (PR58).</summary>
+        private static async Task<string> JoinByCodeAsync(string json)
+        {
+            var o = JsonNode.Parse(json) as JsonObject ?? throw new InvalidOperationException("not a JSON object");
+            var (slot, secret) = PairingCode.Parse(Str(o["code"]));
+            var inbox = await EnsureInboxAsync();
+            var relay = new RelayClient(http, new Uri(inbox.Url));
+            var phone = new Spake2(Spake2.Role.A, PairingCode.W(slot, secret), Spake2.PhoneId, Spake2.PcId, PairingCode.Aad(slot));
+            var until = DateTimeOffset.Now.AddMinutes(3);
+            await relay.PutSlot(slot, "a", phone.Message, null);
+            var keys = phone.Finish(await relay.WaitSlot(slot, "b", until));
+            await relay.PutSlot(slot, "ca", phone.MyConfirmation(keys), null);
+            if (!phone.CheckPeer(keys, await relay.WaitSlot(slot, "cb", until))) throw new InvalidOperationException("the PC's confirmation does not match");
+            return await JoinByPayloadAsync(KeyBundle.Open(keys.Ke, slot, await relay.WaitSlot(slot, "k", until)), new JsonObject { ["name"] = Str(o["name"]) });
+        }
+
+        /// <summary>A test phone joins by a relay QR code's payload (or a pairing code's bundle, the same), its record
+        /// uploaded when <paramref name="o"/> names it. Its device id.</summary>
+        private static async Task<string> JoinByPayloadAsync(JsonObject qr, JsonObject o)
+        {
             var device = Str(o["device"]) ?? Ids.ToText(Ids.New());
             var body = new JsonObject { ["code"] = Str(qr["code"]), ["device"] = device, ["kind"] = "phone" };
             using var content = new System.Net.Http.StringContent(body.ToJsonString(), System.Text.Encoding.UTF8, "application/json");

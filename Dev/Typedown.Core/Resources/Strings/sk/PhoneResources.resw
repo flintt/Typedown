@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} sa pripojil a môže čítať, čo posielate. Ak ste ho nepridali, odstráňte ho v „Čítanie v telefóne“.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Predchádzajúci kód už nefunguje (bol zadaný nesprávne alebo ho použil niekto iný). Zadajte do telefónu tento nový kód.</value>
+  </data>
 </root>

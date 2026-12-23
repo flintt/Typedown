@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0}이(가) 추가되어 보내는 내용을 읽을 수 있습니다. 직접 추가하지 않았다면 “휴대폰에서 읽기”에서 제거하세요.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>이전 코드는 더 이상 사용할 수 없습니다(잘못 입력했거나 다른 사람이 사용함). 휴대폰에 이 새 코드를 입력하세요.</value>
+  </data>
 </root>

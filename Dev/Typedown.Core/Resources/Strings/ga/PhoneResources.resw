@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>Tá {0} tar éis páirt a ghlacadh agus is féidir leis an méid a sheolann tú a léamh. Mura tusa a chuir leis é, bain é in “Léamh ar an bhfón”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Ní oibríonn an cód roimhe seo a thuilleadh (clóscríobhadh mícheart é, nó d'úsáid duine eile é). Clóscríobh an cód nua seo ar an bhfón.</value>
+  </data>
 </root>

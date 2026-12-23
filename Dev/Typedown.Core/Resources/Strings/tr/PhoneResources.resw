@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} katıldı ve gönderdiklerinizi okuyabilir. Siz eklemediyseniz “Telefonda okuma” içinde kaldırın.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Önceki kod artık çalışmıyor (yanlış yazıldı veya başka biri kullandı). Bu yeni kodu telefona yazın.</value>
+  </data>
 </root>

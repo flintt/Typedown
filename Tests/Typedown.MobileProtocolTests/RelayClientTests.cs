@@ -224,6 +224,57 @@ public class RelayClientTests
     }
 
     [TestMethod]
+    public async Task ACodeSpoiledInItsSlotIsSaidSoAndItsSlotClosed()
+    {
+        // Audit L1: anyone may write a slot's pA once. Not a point, a point without the code's cA, a cA that does not
+        // match: each spends the code, said as spoiled (the dialog shows a new one), the slot closed. With no cA at all
+        // the PC waited the code's 10 minutes, the phone that has the code refused at its pA (409).
+        async Task<Exception> Spoiled(Func<RelayClient, string, Task> intruder)
+        {
+            var fake = new FakeRelay();
+            var relay = new RelayClient(fake.Http(), new Uri("https://relay.test/"));
+            var code = (await RelayPairing.NewCodeAsync(relay, "inbox", "token"))!;
+            var pcSide = RelayPairing.RunPcAsync(relay, "inbox", "token", code, _ => new JsonObject(), default, TimeSpan.FromSeconds(3));
+            await intruder(relay, code[..3]);
+            var failed = await Assert.ThrowsExceptionAsync<PairingCodeSpoiledException>(() => pcSide.WaitAsync(TimeSpan.FromSeconds(20)));
+            Assert.IsFalse(fake.SlotOpen, "the slot is closed");
+            return failed;
+        }
+        await Spoiled((relay, slot) => relay.PutSlot(slot, "a", new byte[65], null));
+        var someone = new Spake2(Spake2.Role.A, PairingCode.W("AAA", "BBBBB"), Spake2.PhoneId, Spake2.PcId, PairingCode.Aad("AAA"));
+        Assert.AreEqual("no confirmation in time", (await Spoiled((relay, slot) => relay.PutSlot(slot, "a", someone.Message, null))).Message);
+        Assert.AreEqual("wrong pairing code", (await Spoiled(async (relay, slot) =>
+        {
+            var guess = new Spake2(Spake2.Role.A, PairingCode.W(slot, "BBBBB"), Spake2.PhoneId, Spake2.PcId, PairingCode.Aad(slot));
+            await relay.PutSlot(slot, "a", guess.Message, null);
+            var keys = guess.Finish(await relay.WaitSlot(slot, "b", DateTimeOffset.Now.AddSeconds(20)));
+            await relay.PutSlot(slot, "ca", guess.MyConfirmation(keys), null);
+        })).Message);
+    }
+
+    [TestMethod]
+    public async Task APhoneSlowToConfirmWithinTheWaitIsAdded()
+    {
+        // Audit L1's wait for cA cuts off no phone that has the code and answers within it.
+        var fake = new FakeRelay();
+        fake.Devices.Add(("pc", "pc", false));
+        var relay = new RelayClient(fake.Http(), new Uri("https://relay.test/"));
+        var code = (await RelayPairing.NewCodeAsync(relay, "inbox", "token"))!;
+        var pcSide = RelayPairing.RunPcAsync(relay, "inbox", "token", code, registration => new JsonObject { ["code"] = registration }, default, TimeSpan.FromSeconds(8));
+        var (slot, secret) = PairingCode.Parse(code);
+        var phone = new Spake2(Spake2.Role.A, PairingCode.W(slot, secret), Spake2.PhoneId, Spake2.PcId, PairingCode.Aad(slot));
+        var until = DateTimeOffset.Now.AddMinutes(1);
+        await relay.PutSlot(slot, "a", phone.Message, null);
+        var keys = phone.Finish(await relay.WaitSlot(slot, "b", until));
+        await Task.Delay(TimeSpan.FromSeconds(4));
+        await relay.PutSlot(slot, "ca", phone.MyConfirmation(keys), null);
+        Assert.IsTrue(phone.CheckPeer(keys, await relay.WaitSlot(slot, "cb", until)));
+        lock (fake.Devices) fake.Devices.Add(("phone-new", "phone", false));
+        await pcSide.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.IsFalse(fake.SlotOpen, "the slot is closed");
+    }
+
+    [TestMethod]
     public async Task CodesAreVoidedAndAskedForAKind()
     {
         // Audit M1: DELETE …/codes with the PC's token, the number voided; POST …/codes with {"kind"} only when asked

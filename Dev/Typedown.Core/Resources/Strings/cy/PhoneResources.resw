@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>Mae {0} wedi ymuno a gall ddarllen yr hyn rydych chi’n ei anfon. Os nad chi a’i hychwanegodd, tynnwch ef yn “Darllen ar y ffôn”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Nid yw'r cod blaenorol yn gweithio mwyach (wedi'i deipio'n anghywir, neu wedi'i ddefnyddio gan rywun arall). Teipiwch y cod newydd hwn ar y ffôn.</value>
+  </data>
 </root>

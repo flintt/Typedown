@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} ໄດ້ເຂົ້າຮ່ວມ ແລະ ສາມາດອ່ານສິ່ງທີ່ທ່ານສົ່ງໄດ້. ຖ້າທ່ານບໍ່ໄດ້ເພີ່ມມັນ, ໃຫ້ລຶບອອກໃນ “ອ່ານໃນໂທລະສັບ”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>ລະຫັດກ່ອນໜ້ານີ້ໃຊ້ບໍ່ໄດ້ອີກແລ້ວ (ພິມຜິດ ຫຼື ມີຄົນອື່ນໃຊ້ແລ້ວ). ກະລຸນາພິມລະຫັດໃໝ່ນີ້ໃນໂທລະສັບ.</value>
+  </data>
 </root>

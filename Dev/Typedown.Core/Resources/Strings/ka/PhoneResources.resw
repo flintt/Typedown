@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} შემოუერთდა და შეუძლია წაიკითხოს, რასაც აგზავნით. თუ თქვენ არ დაგიმატებიათ, წაშალეთ „ტელეფონით კითხვა“-ში.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>წინა კოდი აღარ მუშაობს (არასწორად აიკრიფა, ან სხვამ გამოიყენა). ტელეფონში აკრიფეთ ეს ახალი კოდი.</value>
+  </data>
 </root>

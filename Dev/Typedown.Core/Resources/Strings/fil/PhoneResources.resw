@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>Sumali ang {0} at nababasa nito ang ipinapadala mo. Kung hindi mo ito idinagdag, alisin ito sa “Pagbasa sa telepono”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Hindi na gumagana ang naunang code (mali ang pagkaka-type, o ginamit na ng iba). I-type ang bagong code na ito sa telepono.</value>
+  </data>
 </root>

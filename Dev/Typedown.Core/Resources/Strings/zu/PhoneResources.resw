@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>I-{0} ijoyinile futhi ingafunda lokho okuthumelayo. Uma ungayengezanga, yisuse ku-“Ukufunda efonini”.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>Ikhodi yangaphambilini ayisasebenzi (ithayiphwe kabi, noma isetshenziswe omunye umuntu). Thayipha le khodi entsha ocingweni.</value>
+  </data>
 </root>

@@ -37,6 +37,9 @@ namespace Typedown.Mobile
     {
         private enum AddMode { Idle, Qr, Code }
 
+        /// <summary>Pairing codes shown in place of a spoiled one, in one dialog, before the failure is said (audit L1).</summary>
+        private const int MaxCodesReplaced = 3;
+
         /// <summary>The pairing QR code's largest side in the dialog (layout units, about 6-7 cm on a common screen);
         /// smaller when the view leaves less, never growing with the window beyond it.</summary>
         private const double QrMaxSide = 240;
@@ -674,17 +677,24 @@ namespace Typedown.Mobile
                 else _ = ShowRelayQrAsync();
             }
 
-            // No camera, or one that cannot read the screen: the 8-letter code instead (R20, protocol §8.3).
-            async Task StartCodeAsync()
+            // Codes put in place of a spoiled one in this dialog (audit L1): a few, then the failure is said as before (and New
+            // code is there) - someone who keeps writing into the slots is not answered with codes for ever.
+            var codesReplaced = 0;
+
+            // No camera, or one that cannot read the screen: the 8-letter code instead (R20, protocol §8.3). replaced: shown
+            // in place of a code spoiled in its slot, said so.
+            async Task StartCodeAsync(bool replaced = false)
             {
                 var ct = NewRun();
                 Quiet();
+                if (replaced) Say(F("codeReplaced"), InfoBarSeverity.Informational);
                 SetMode(AddMode.Code, "code");
                 codeText.Text = "";
                 codeText.Opacity = 1;
                 newCode.Visibility = Visibility.Collapsed;
                 codeRing.Visibility = Visibility.Visible;
                 codeRing.IsActive = true;
+                var again = false;
                 Interlocked.Increment(ref watchers);
                 try
                 {
@@ -715,7 +725,15 @@ namespace Typedown.Mobile
                     await AddedAsync(joined);
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested) { }
-                catch (Exception ex) when (ex is ProtocolRejectedException or RelayException { Code: "gone" } or PhoneNotJoinedException)
+                catch (PairingCodeSpoiledException ex) when (codesReplaced < MaxCodesReplaced)
+                {
+                    // Someone wrote into the code's slot (or the phone's code was typed wrong): the code is spent, its slot
+                    // closed. A new one at once, rather than a dead code the phone would be refused with.
+                    codesReplaced++;
+                    Log.Debug($"phone reading: pairing code spoiled ({ex.Message}), a new one shown ({codesReplaced} of {MaxCodesReplaced})");
+                    again = true;
+                }
+                catch (Exception ex) when (ex is ProtocolRejectedException or PairingCodeSpoiledException or RelayException { Code: "gone" } or PhoneNotJoinedException)
                 {
                     // A failed check spends the code; a slot gone is the code's time up.
                     codeRing.IsActive = false;
@@ -734,6 +752,7 @@ namespace Typedown.Mobile
                     ShowProblem(ex);
                 }
                 finally { Interlocked.Decrement(ref watchers); }
+                if (again && !ct.IsCancellationRequested) await StartCodeAsync(replaced: true);
             }
 
             async Task StartOverNowAsync()

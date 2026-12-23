@@ -786,4 +786,7 @@
   <data name="otherPcJoined" xml:space="preserve">
     <value>{0} చేరింది, మీరు పంపేది చదవగలదు. మీరు దీన్ని జోడించకపోతే “ఫోన్‌లో చదవడం”లో తీసివేయండి.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>మునుపటి కోడ్ ఇక పని చేయదు (తప్పుగా టైప్ చేశారు, లేదా వేరొకరు ఉపయోగించారు). ఫోన్‌లో ఈ కొత్త కోడ్‌ను టైప్ చేయండి.</value>
+  </data>
 </root>

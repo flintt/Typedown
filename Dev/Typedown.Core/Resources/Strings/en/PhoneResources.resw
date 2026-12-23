@@ -208,6 +208,10 @@
   <data name="codeExpired" xml:space="preserve">
     <value>The code has expired. Get a new code and try again.</value>
   </data>
+  <data name="codeReplaced" xml:space="preserve">
+    <value>The previous code no longer works (typed wrong, or used by someone else). Type this new code on the phone.</value>
+    <comment>配对码被占用或核对失败后电脑自动换了新码（审计 L1）</comment>
+  </data>
   <data name="serviceFull" xml:space="preserve">
     <value>The relay is full for now. Try again later.</value>
   </data>
