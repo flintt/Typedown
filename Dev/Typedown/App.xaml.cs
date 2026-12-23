@@ -256,7 +256,8 @@ namespace Typedown
         /// Another process holds the mutex: the command line handed to it. While it holds it, a pipe that is not there yet
         /// or a hand-over cut short is tried again (for up to half a minute): a second full instance is started only when
         /// the pipe never answers (taken by something else), so a file opened while the running one starts or is busy is
-        /// not opened in a second instance of its own. Once the running one said it took the command line, this launch
+        /// not opened in a second instance of its own (a pipe that is not the user's own is not sent anything, and this launch
+        /// starts its own at once, as before). Once the running one said it took the command line, this launch
         /// waits for the window's handle (up to a minute, to bring it to the front) and ends; the file opens there either way.
         /// The mutex let go meanwhile (that process ended): this launch becomes the first.
         /// </summary>
@@ -273,7 +274,11 @@ namespace Typedown
                 attempt++;
                 // Not done: not answered, cut short, or the running one could not open a window and is ending (its mutex
                 // is waited for below).
-                if (HandOver(sid, line) == HandOverResult.Done) return;
+                var result = HandOver(sid, line);
+                if (result == HandOverResult.Done) return;
+                // Not the user's own pipe (an elevated instance's, owned by Administrators; or something that took the name):
+                // nothing is sent to it, and this launch starts its own at once, as before (the audit's L9).
+                if (result == HandOverResult.NotOurs) { LaunchNewApplication(); return; }
                 bool first;
                 try { first = mutex.WaitOne(TimeSpan.FromMilliseconds(500), true); }
                 catch (AbandonedMutexException) { first = true; }
@@ -290,7 +295,7 @@ namespace Typedown
             LaunchNewApplication();
         }
 
-        private enum HandOverResult { Done, Failed, NoAnswer }
+        private enum HandOverResult { Done, Failed, NoAnswer, NotOurs }
 
         private static HandOverResult HandOver(string sid, string line)
         {
@@ -343,8 +348,8 @@ namespace Typedown
             }
             catch (UnauthorizedAccessException ex)
             {
-                Log.Debug($"single instance: {ex.Message}");
-                return HandOverResult.NoAnswer;
+                Log.Debug($"single instance: {ex.Message}; starting afresh");
+                return HandOverResult.NotOurs;
             }
             catch (Exception ex)
             {
