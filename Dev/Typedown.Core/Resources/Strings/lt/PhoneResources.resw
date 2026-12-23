@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0} kol kas negalima praleisti: jis gauna kiekvieną dokumentą, kol jame „Typeleaf Markdown“ nebus atnaujinta į 0.9.19 ar naujesnę versiją. Kitus telefonus galima pasirinkti.</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>Nežinomas kompiuteris</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (ne šis kompiuteris), paskutinį kartą matytas {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0} prisijungė ir gali skaityti, ką siunčiate. Jei jo nepridėjote, pašalinkite jį skiltyje „Skaitymas telefone“.</value>
+  </data>
 </root>

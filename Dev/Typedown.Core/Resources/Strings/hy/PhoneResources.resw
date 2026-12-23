@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0}-ը դեռ հնարավոր չէ բաց թողնել. այն ստանում է յուրաքանչյուր փաստաթուղթ, մինչև դրա վրա Typeleaf Markdown-ը թարմացվի 0.9.19 կամ ավելի նոր տարբերակի։ Մյուս հեռախոսները կարելի է ընտրել։</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>Անհայտ համակարգիչ</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (ոչ այս համակարգիչը), վերջին անգամ տեսել է {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0}-ը միացել է և կարող է կարդալ այն, ինչ ուղարկում եք։ Եթե դուք այն չեք ավելացրել, հեռացրեք այն «Ընթերցում հեռախոսով»-ում։</value>
+  </data>
 </root>

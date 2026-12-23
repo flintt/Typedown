@@ -471,11 +471,14 @@ namespace Typedown.Mobile
                 var listed = await DevicesOf(inbox, ct);
                 var phones = listed.Where(d => d.Kind == "phone" && !d.Revoked).ToList();
                 phoneCount = phones.Count;
+                // On the relay every device of the inbox but this PC (audit M1): one that joined as a PC was not listed,
+                // and could not be removed. Own storage lists its phones as before (no code there redeems as a PC).
+                var shown = inbox.Own == null ? InboxDevices.Listed(listed, inbox.PcDevice) : phones;
                 listedPhones = phones.Select(p => p.Device).ToHashSet();
                 // "No phone added yet" never over a list of phones (the real check's BUG2): the document goes once the
                 // dialog is closed (SendAsync sends when the inbox has a phone).
                 if (sendAfterText != null) sendAfterText.Visibility = phoneCount > 0 ? Visibility.Collapsed : Visibility.Visible;
-                FillPhones(app, inbox, phones, phoneList, phonesHeading, removeOwnHint, KeyChanged, ShowProblem,
+                FillPhones(app, inbox, shown, phoneList, phonesHeading, removeOwnHint, KeyChanged, ShowProblem,
                     name => Say(string.Format(F("phoneRemoved"), name), InfoBarSeverity.Success));
                 phonesHeading.Visibility = Visibility.Visible;
                 DoneLoading();
@@ -489,9 +492,9 @@ namespace Typedown.Mobile
             void KeyChanged(Inbox changed, string device)
             {
                 inbox = changed;
-                listedPhones?.Remove(device);
+                // Another PC removed: the phones' count stays.
+                if (listedPhones?.Remove(device) == true) phoneCount = Math.Max(0, phoneCount - 1);
                 removedHere.Add(device);
-                phoneCount = Math.Max(0, phoneCount - 1);
                 phonesHeading.Text = phoneCount == 0 ? F("noPhones") : string.Format(F("phones"), phoneCount);
             }
 
@@ -583,7 +586,25 @@ namespace Typedown.Mobile
                 finally { Interlocked.Decrement(ref watchers); }
             }
 
-            // The relay's QR code: a new one-time code, at once.
+            // A relay registration code shown in this dialog (a QR code's, or the one a pairing code hands the phone).
+            var codesShown = false;
+            // The relay's codes not yet redeemed made void (audit M1): one shown on the screen could otherwise be redeemed
+            // for its 10 minutes by whoever saw it, after the QR code was replaced or the dialog closed. Before a new code
+            // and when the dialog closes. Best effort and quiet: a relay from before (404/405), the network - one line in
+            // the log, and the code expires as before.
+            static async Task VoidCodesAsync(Inbox at, string why)
+            {
+                if (at == null || at.Own != null) return;
+                try
+                {
+                    using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(8));
+                    var n = await new RelayClient(http, new Uri(at.Url)).DeleteCodes(at.Id, at.Token, limit.Token);
+                    Log.Debug($"phone reading: {n} registration code(s) voided ({why})");
+                }
+                catch (Exception ex) { Log.WriteLocal("PhoneReading", $"registration codes not voided ({why}): {ex.Message}"); }
+            }
+
+            // The relay's QR code: a new one-time code, at once (the ones shown before made void first).
             async Task ShowRelayQrAsync()
             {
                 var ct = NewRun();
@@ -595,6 +616,9 @@ namespace Typedown.Mobile
                 {
                     inbox = await EnsureInboxAsync();
                     var relay = new RelayClient(http, new Uri(inbox.Url));
+                    await VoidCodesAsync(inbox, "a new QR code");
+                    if (ct.IsCancellationRequested) return;
+                    codesShown = true;
                     var (code, _) = await relay.NewCode(inbox.Id, inbox.Token, ct);
                     if (ct.IsCancellationRequested) return;
                     // The compact form for the default relay (a sparser QR code, protocol §7.1); the JSON one otherwise.
@@ -672,6 +696,9 @@ namespace Typedown.Mobile
                     else
                     {
                         var relay = new RelayClient(http, new Uri(inbox.Url));
+                        // A QR code's code shown before goes; the phone gets a registration code of its own once paired.
+                        await VoidCodesAsync(inbox, "a pairing code");
+                        codesShown = true;
                         var code = await RelayPairing.NewCodeAsync(relay, inbox.Id, inbox.Token, ct)
                             ?? throw new RelayException(System.Net.HttpStatusCode.Conflict, "busy", null);
                         Show(code);
@@ -819,6 +846,8 @@ namespace Typedown.Mobile
                 qrTimer.Stop();
                 CloseLarge();
                 closing.Cancel();
+                // Not waited for: the dialog is gone at once.
+                if (codesShown) _ = VoidCodesAsync(inbox, "the dialog closed");
 #if AUTOMATION_TEST_HOST
                 dialogMode = "";
 #endif
@@ -840,8 +869,9 @@ namespace Typedown.Mobile
             TextBlock removeOwnHint, Action<Inbox, string> keyChanged, Action<Exception> problem, Action<string> removed)
         {
             list.Children.Clear();
-            heading.Text = phones.Count == 0 ? F("noPhones") : string.Format(F("phones"), phones.Count);
-            removeOwnHint.Visibility = inbox.Own != null && phones.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            var phoneCount = phones.Count(d => d.Kind == "phone");
+            heading.Text = phoneCount == 0 ? F("noPhones") : string.Format(F("phones"), phoneCount);
+            removeOwnHint.Visibility = inbox.Own != null && phoneCount > 0 ? Visibility.Visible : Visibility.Collapsed;
             var buttons = new List<Control>();
             foreach (var p in phones)
             {
@@ -863,6 +893,9 @@ namespace Typedown.Mobile
                 AutomationProperties.SetName(rename, F("renamePhone"));
                 ToolTipService.SetToolTip(rename, F("renamePhone"));
                 Grid.SetColumn(rename, 1);
+                // Another PC (audit M1): said as one this PC does not know, its id's start shown; removed, not renamed.
+                var otherPc = p.Kind != "phone";
+                if (otherPc) rename.Visibility = Visibility.Collapsed;
                 row.Children.Add(rename);
                 var remove = new Button { Content = F("remove"), VerticalAlignment = VerticalAlignment.Center };
                 AutomationProperties.SetAutomationId(remove, "PhoneRemove-" + p.Device);
@@ -905,7 +938,7 @@ namespace Typedown.Mobile
                     try
                     {
                         // Said by the name it had (the name given here goes with it).
-                        var name = DisplayName(p.Device);
+                        var name = otherPc ? OtherPcName(p.Device) : DisplayName(p.Device);
                         keyChanged(await RemovePhoneAsync(p.Device), p.Device);
                         SetLocalName(inbox, p.Device, null);
                         list.Children.Remove(row);
@@ -924,6 +957,7 @@ namespace Typedown.Mobile
         /// added (own storage) or last seen (the relay).</summary>
         private static string PhoneLine(Inbox inbox, RelayDevice p)
         {
+            if (p.Kind != "phone") return string.Format(F("otherPc"), OtherPcName(p.Device), Local(p.Seen));
             if (inbox.Own != null) return string.Format(F("ownPhone"), DisplayName(p.Device), Local(p.Added));
             var text = string.Format(F("phoneSeen"), DisplayName(p.Device), Local(p.Seen));
             // Silent for a month: perhaps reset or uninstalled (a phone whose data was cleared tells nobody).
@@ -931,6 +965,10 @@ namespace Typedown.Mobile
             if (silentDays >= 30) text += "\n" + string.Format(F("phoneSilent"), silentDays);
             return text;
         }
+
+        /// <summary>Another PC of the inbox, by the start of its id ("Unknown computer 7F3A"): never by a name it gave itself,
+        /// which could pass it for this one or a phone.</summary>
+        private static string OtherPcName(string device) => DeviceRecord.DisplayName(null, device, F("unknownPcWord"));
 
         /// <summary>A phone's name: the one given here, else its own (its device record, protocol §4.5), else "Phone XXXX".</summary>
         private static string DisplayName(string device) => LocalName(device) ?? PhoneName(device);

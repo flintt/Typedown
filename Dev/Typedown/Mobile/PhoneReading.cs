@@ -625,7 +625,8 @@ namespace Typedown.Mobile
         /// </summary>
         private static async Task NotePhones(AppViewModel app, Inbox inbox, IEnumerable<RelayDevice> devices)
         {
-            var now = ActivePhones(devices);
+            var list = devices.ToList();
+            var now = ActivePhones(list);
             // The phones known before, from the state in memory (a window's thread waits on no file and no lock); the new
             // list written on the thread pool.
             var state = ReadStateQuietly();
@@ -633,12 +634,22 @@ namespace Typedown.Mobile
             var gone = (state["phones"] as JsonArray)?.Select(Str).Where(d => d != null && !now.Contains(d)).ToList();
             // Said by their names, taken before their records' entries go with them.
             var names = gone is { Count: > 0 } ? NamesOf(gone) : null;
+            // Other PCs in the inbox (audit M1), from a whole list of the relay's only (a send's answer names the phones
+            // alone). No app joins as a PC, so one not there at the last look is one this PC did not add: said once.
+            var others = inbox.Own == null && InboxDevices.IsWhole(list, inbox.PcDevice) ? InboxDevices.OtherPcs(list, inbox.PcDevice) : null;
+            var newOthers = others?.Where(d => (state["otherPcs"] as JsonArray)?.Any(k => Str(k) == d) != true).ToList();
             await UpdateStateAsync(inbox.Id, s =>
             {
                 s["phones"] = new JsonArray(now.Select(d => (JsonNode)d).ToArray());
                 if (s["records"] is JsonObject records)
                     foreach (var old in records.Select(p => p.Key).Where(d => !now.Contains(d)).ToList()) records.Remove(old);
+                if (others != null) s["otherPcs"] = new JsonArray(others.Select(d => (JsonNode)d).ToArray());
             }, "known phones");
+            if (newOthers is { Count: > 0 })
+            {
+                app?.UIViewModel?.ShowNotice(new Notice { Key = "other-pc", AutomationId = "OtherPcNotice", Text = string.Format(F("otherPcJoined"), string.Join(", ", newOthers.Select(OtherPcName))), Timeout = TimeSpan.FromSeconds(30), InHistory = true });
+                Log.Debug($"phone reading: {newOthers.Count} unknown computer(s) in the inbox: {string.Join(", ", newOthers)}");
+            }
             if (gone is not { Count: > 0 }) return;
             app.UIViewModel.ShowNotice(new Notice { Key = "phone-gone", AutomationId = "PhoneGoneNotice", Text = string.Format(F("phoneGoneNamed"), names), Timeout = TimeSpan.FromSeconds(12), InHistory = true });
             Log.Debug($"phone reading: {gone.Count} phone(s) removed this PC on the phone");

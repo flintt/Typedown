@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0}은(는) 아직 제외할 수 없습니다: 해당 휴대폰의 Typeleaf Markdown을 0.9.19 이상으로 업데이트할 때까지 모든 문서를 받습니다. 다른 휴대폰은 선택할 수 있습니다.</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>알 수 없는 컴퓨터</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0}(이 PC 아님), 마지막 확인 {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0}이(가) 추가되어 보내는 내용을 읽을 수 있습니다. 직접 추가하지 않았다면 “휴대폰에서 읽기”에서 제거하세요.</value>
+  </data>
 </root>

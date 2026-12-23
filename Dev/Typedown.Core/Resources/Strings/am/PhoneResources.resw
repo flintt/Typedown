@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0} ገና ሊተው አይችልም፦ በእሱ ላይ ያለው Typeleaf Markdown ወደ 0.9.19 ወይም ከዚያ በኋላ እስኪዘመን ድረስ እያንዳንዱን ሰነድ ይቀበላል። ሌሎቹን ስልኮች መምረጥ ይቻላል።</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>ያልታወቀ ኮምፒውተር</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (ይህ ኮምፒውተር አይደለም)፣ ለመጨረሻ ጊዜ የታየው {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0} ተቀላቅሏል፤ የሚልኩትን ማንበብ ይችላል። እርስዎ ካላከሉት በ“በስልክ ማንበብ” ውስጥ ያስወግዱት።</value>
+  </data>
 </root>

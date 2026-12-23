@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0} все още не може да бъде пропуснат: получава всеки документ, докато Typeleaf Markdown на него не бъде обновен до 0.9.19 или по-нова версия. Другите телефони могат да бъдат избрани.</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>Непознат компютър</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (не този компютър), последно видян {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0} се присъедини и може да чете това, което изпращате. Ако не сте го добавили, премахнете го в „Четене на телефона“.</value>
+  </data>
 </root>

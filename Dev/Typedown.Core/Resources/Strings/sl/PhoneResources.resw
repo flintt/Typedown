@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0} še ni mogoče izpustiti: prejme vsak dokument, dokler Typeleaf Markdown v njem ni posodobljen na različico 0.9.19 ali novejšo. Druge telefone lahko izberete.</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>Neznan računalnik</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (ni ta računalnik), nazadnje viden {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0} se je pridružil in lahko bere, kar pošiljate. Če ga niste dodali vi, ga odstranite v »Branje v telefonu«.</value>
+  </data>
 </root>

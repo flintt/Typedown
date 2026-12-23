@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0} encara no es pot deixar fora: rep tots els documents fins que s'actualitzi Typeleaf Markdown a la versió 0.9.19 o posterior. Els altres telèfons es poden triar.</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>Ordinador desconegut</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (no és aquest ordinador), vist per última vegada {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0} s’hi ha afegit i pot llegir el que envieu. Si no l’heu afegit vosaltres, suprimiu-lo a «Lectura al telèfon».</value>
+  </data>
 </root>

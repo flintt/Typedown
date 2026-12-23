@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0} کو ابھی چھوڑا نہیں جا سکتا: جب تک اس پر Typeleaf Markdown کو 0.9.19 یا بعد کے ورژن پر اپ ڈیٹ نہیں کیا جاتا، اسے ہر دستاویز ملتی ہے۔ باقی فونز منتخب کیے جا سکتے ہیں۔</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>نامعلوم کمپیوٹر</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (یہ PC نہیں)، آخری بار دیکھا گیا {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0} شامل ہو گیا ہے اور آپ جو بھیجتے ہیں وہ پڑھ سکتا ہے۔ اگر آپ نے اسے شامل نہیں کیا تو “فون پر پڑھیں” میں اسے ہٹا دیں۔</value>
+  </data>
 </root>

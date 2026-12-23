@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0} را هنوز نمی‌توان کنار گذاشت: تا وقتی Typeleaf Markdown روی آن به نسخهٔ 0.9.19 یا بالاتر به‌روز نشود، هر سندی را دریافت می‌کند. تلفن‌های دیگر را می‌توان انتخاب کرد.</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>رایانهٔ ناشناس</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (این رایانه نیست)، آخرین بار دیده شده {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0} اضافه شده و می‌تواند آنچه می‌فرستید را بخواند. اگر شما آن را اضافه نکرده‌اید، آن را در «خواندن در تلفن» حذف کنید.</value>
+  </data>
 </root>

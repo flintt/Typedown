@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>Ni ellir gadael {0} allan eto: mae'n cael pob dogfen nes i Typeleaf Markdown arno gael ei ddiweddaru i 0.9.19 neu'n hwyrach. Gellir dewis y ffonau eraill.</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>Cyfrifiadur anhysbys</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (nid y cyfrifiadur hwn), gwelwyd ddiwethaf {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>Mae {0} wedi ymuno a gall ddarllen yr hyn rydych chi’n ei anfon. Os nad chi a’i hychwanegodd, tynnwch ef yn “Darllen ar y ffôn”.</value>
+  </data>
 </root>

@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>Chưa thể bỏ chọn {0}: điện thoại này nhận mọi tài liệu cho đến khi Typeleaf Markdown trên đó được cập nhật lên 0.9.19 trở lên. Có thể chọn các điện thoại khác.</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>Máy tính không xác định</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (không phải PC này), thấy lần cuối {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0} đã tham gia và có thể đọc những gì bạn gửi. Nếu bạn không thêm nó, hãy xóa nó trong “Đọc trên điện thoại”.</value>
+  </data>
 </root>

@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0}-ის გამორიცხვა ჯერ შეუძლებელია: ის ყველა დოკუმენტს იღებს, სანამ მასზე Typeleaf Markdown არ განახლდება 0.9.19 ან უფრო ახალ ვერსიამდე. სხვა ტელეფონების არჩევა შესაძლებელია.</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>უცნობი კომპიუტერი</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (არა ეს კომპიუტერი), ბოლოს ნანახი {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0} შემოუერთდა და შეუძლია წაიკითხოს, რასაც აგზავნით. თუ თქვენ არ დაგიმატებიათ, წაშალეთ „ტელეფონით კითხვა“-ში.</value>
+  </data>
 </root>

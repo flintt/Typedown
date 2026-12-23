@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0} ainda não pode ficar de fora: recebe todos os documentos até que o Typeleaf Markdown nele seja atualizado para a versão 0.9.19 ou posterior. Os outros telemóveis podem ser escolhidos.</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>Computador desconhecido</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (não é este PC), visto pela última vez {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0} entrou e pode ler o que você envia. Se não foi você que o adicionou, remova-o em “Leitura no telemóvel”.</value>
+  </data>
 </root>

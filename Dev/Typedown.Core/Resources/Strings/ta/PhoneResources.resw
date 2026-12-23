@@ -777,4 +777,13 @@
   <data name="pickOwnSome" xml:space="preserve">
     <value>{0}-ஐ இன்னும் தவிர்க்க முடியாது: அதில் Typeleaf Markdown 0.9.19 அல்லது அதற்குப் பிந்தைய பதிப்புக்குப் புதுப்பிக்கப்படும் வரை ஒவ்வொரு ஆவணமும் அதற்குச் செல்லும். மற்ற ஃபோன்களைத் தேர்ந்தெடுக்கலாம்.</value>
   </data>
+  <data name="unknownPcWord" xml:space="preserve">
+    <value>அறியப்படாத கணினி</value>
+  </data>
+  <data name="otherPc" xml:space="preserve">
+    <value>{0} (இந்த PC அல்ல), கடைசியாகக் கண்டது {1}</value>
+  </data>
+  <data name="otherPcJoined" xml:space="preserve">
+    <value>{0} சேர்ந்துள்ளது, நீங்கள் அனுப்புவதைப் படிக்க முடியும். நீங்கள் சேர்க்கவில்லை என்றால் “ஃபோனில் படித்தல்” இல் அகற்றவும்.</value>
+  </data>
 </root>
