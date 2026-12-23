@@ -287,8 +287,10 @@ const copyCutCtrl = ContentState => {
         case 'sequence':
         case 'plantuml':
         case 'vega-lite':
+          // The source escaped, as a code block's is (audit 2026-12-23 L19): written as HTML, its <br> and
+          // <img onerror=...> became elements.
           pre = document.createElement('pre')
-          pre.innerHTML = `<code class="language-${functionType}">${value}</code>`
+          pre.innerHTML = `<code class="language-${functionType}">${escapeHTML(value)}</code>`
           mb.replaceWith(pre)
           break
       }
