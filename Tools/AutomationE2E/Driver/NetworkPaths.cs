@@ -17,8 +17,8 @@ using Typedown.Automation;
 /// log says it refused them.
 /// LK05: a link to another computer is not looked for before the question: it asks (Cancel the default); Cancel hands
 /// nothing over, Open hands the path over.
-/// SB11: a save that waits on the disk while another tab (untitled, LF) comes in writes nothing - it wrote this file in the
-/// other tab's line endings; back on its tab, the save writes the file's own CRLF and asks nothing.
+/// SB11: a save that waits on the disk while another tab (untitled: CRLF on Windows) comes in writes nothing - it wrote
+/// this LF file in the other tab's line endings; back on its tab, the save writes the file's own LF and asks nothing.
 /// </summary>
 internal static partial class Program
 {
@@ -125,10 +125,12 @@ internal static partial class Program
     {
         using var c = await Session("e2e SB11");
         using var other = await Session("e2e SB11 tabs");
-        var crlf = Path.Combine(fixtures, "sb11-crlf.md");
-        File.WriteAllBytes(crlf, Encoding.ASCII.GetBytes("# SB11\r\n\r\nline one\r\nline two\r\n"));
-        static int BareLf(byte[] bytes) => bytes.Where((b, i) => b == (byte)'\n' && (i == 0 || bytes[i - 1] != (byte)'\r')).Count();
-        var id = await Open(c, crlf);
+        // LF: a new untitled document is CRLF on Windows (TextFileFormat.Default), so the two differ.
+        var lf = Path.Combine(fixtures, "sb11-lf.md");
+        var original = Encoding.ASCII.GetBytes("# SB11\n\nline one\nline two\n");
+        File.WriteAllBytes(lf, original);
+        static int Cr(byte[] bytes) => bytes.Count(b => b == (byte)'\r');
+        var id = await Open(c, lf);
         var windowId = await WindowIdOf(c, id);
         string? blank = null;
         try
@@ -152,11 +154,12 @@ internal static partial class Program
             catch (JsonRpcRemoteException e) { outcome = "refused: " + (e.ErrorData?.ToString(Newtonsoft.Json.Formatting.None) ?? e.Message); }
             await c.Call("test.save.holdDiskCompare", new { ms = 0 });
             await Task.Delay(800);
-            var bytes = File.ReadAllBytes(crlf);
-            notes.Add($"the save with the untitled tab come in: {outcome}; on disk {bytes.Length} bytes, {BareLf(bytes)} bare LF");
-            Check(BareLf(bytes) == 0, "the file was not written in the untitled tab's line endings (LF)");
+            var bytes = File.ReadAllBytes(lf);
+            notes.Add($"the save with the untitled tab come in: {outcome}; on disk {bytes.Length} bytes (was {original.Length}), {Cr(bytes)} CR");
+            Check(Cr(bytes) == 0, "the file was not written in the untitled tab's line endings (CRLF)");
+            Check(bytes.SequenceEqual(original), "nothing was written while another tab was shown");
 
-            // Back on the file's tab: its own save writes CRLF, the new line too, and asks nothing about a change on disk.
+            // Back on the file's tab: its own save writes LF, the new line too, and asks nothing about a change on disk.
             await c.Call("document.focus", new { documentId = id });
             await Task.Delay(1500);
             JToken? asked = null;
@@ -164,10 +167,10 @@ internal static partial class Program
             Check(asked == null, $"back on the tab, nothing is asked ({asked?.ToString(Newtonsoft.Json.Formatting.None)})");
             await c.Call("document.save", new { documentId = id });
             await Task.Delay(800);
-            bytes = File.ReadAllBytes(crlf);
+            bytes = File.ReadAllBytes(lf);
             var disk = Encoding.ASCII.GetString(bytes);
-            notes.Add($"saved on its own tab: {bytes.Length} bytes, {BareLf(bytes)} bare LF");
-            Check(disk.Contains("line two\r\nline three\r\n") && BareLf(bytes) == 0, "the save on its own tab writes CRLF, the new line too");
+            notes.Add($"saved on its own tab: {bytes.Length} bytes, {Cr(bytes)} CR");
+            Check(disk.Contains("line two\nline three\n") && Cr(bytes) == 0, "the save on its own tab writes LF, the new line too");
         }
         finally
         {
