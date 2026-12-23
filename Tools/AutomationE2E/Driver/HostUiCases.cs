@@ -325,6 +325,9 @@ internal static partial class Program
         var windowId = await WindowIdOf(c, id);
         var window = await WindowOf(windowId, c);
         async Task<string> Text() => ((string)(await Get(c, id))["text"]!).Replace("\r\n", "\n");
+        // Where the caret is and whether the page has the keyboard, for the notes.
+        async Task<string?> Caret() => (string?)(await c.Call("test.editor.eval", new { windowId, script = "(() => { const s = getSelection(); const n = s.anchorNode; return JSON.stringify(n ? n.textContent : null) + ' at ' + s.anchorOffset + ', focus ' + document.hasFocus() })()" }))["result"];
+        var failures = new List<string>();
         try
         {
             await c.Call("window.setView", new { windowId, mode = "visual", sidePane = new { open = false } });
@@ -338,6 +341,7 @@ internal static partial class Program
             Chord("End");
             for (var i = 0; i < 3; i++) Chord("Left");
             await Task.Delay(500);
+            notes.Add($"before the hold: caret {await Caret()}, in front {(GetForegroundWindow() == window ? "the app" : GetForegroundWindow().ToString())}");
 
             var block = blocker.Call("test.ui.block", new { windowId, ms = 3000 });
             await Task.Delay(500);
@@ -348,9 +352,12 @@ internal static partial class Program
             await block.WaitAsync(TimeSpan.FromSeconds(20));
             var first = "";
             await Eventually(async () => !(first = await Text()).Contains("abcdef"), 4000, 200);
-            notes.Add($"Delete, Left, X with the caret after abc, the thread held: {first.Replace("\n", "\\n")}");
-            Check(typedWhileHeld, "the keys were typed while the window's thread was held");
-            Check(first.Contains("abXcef"), $"Delete, Left and X reach the document in that order: abXcef ('{first.Replace("\n", "\\n")}'; 'abXdef' is Delete run after the others)");
+            notes.Add($"Delete, Left, X with the caret after abc, the thread held: {first.Replace("\n", "\\n")}; caret now {await Caret()}");
+            if (!first.Contains("abXcef")) notes.Add("shot: " + Screenshot("HU13-first"));
+            if (!typedWhileHeld) failures.Add("the keys were typed after the window's thread was free");
+            if (!first.Contains("abXcef")) failures.Add($"Delete, Left and X reach the document in that order: abXcef ('{first.Replace("\n", "\\n")}'; 'abXdef' is Delete run after the others)");
+            await ClickEditorText(c, windowId, window, first.Contains("abXcef") ? "abXcef" : "ab");
+            Chord("End");
 
             await Task.Delay(800);
             block = blocker.Call("test.ui.block", new { windowId, ms = 3000 });
@@ -361,11 +368,12 @@ internal static partial class Program
             typedWhileHeld = !block.IsCompleted;
             await block.WaitAsync(TimeSpan.FromSeconds(20));
             var second = "";
-            await Eventually(async () => !(second = await Text()).Contains("abXcef"), 4000, 200);
+            await Eventually(async () => (second = await Text()).Contains('Z'), 4000, 200);
             await Task.Delay(1000);
             second = await Text();
             notes.Add($"Q, Ctrl+A, Z, the thread held: {second.Replace("\n", "\\n")}");
-            Check(typedWhileHeld, "the second keys were typed while the window's thread was held");
+            if (!typedWhileHeld) failures.Add("the second keys were typed after the window's thread was free");
+            Check(failures.Count == 0, string.Join("; ", failures));
             Check(second.Contains('Z') && !second.Contains('Q'),
                 $"Q, Ctrl+A, Z reach the document in that order: Z replaces the text Q was typed in ('{second.Replace("\n", "\\n")}'; Q and Z both there is Ctrl+A run after Z)");
         }
