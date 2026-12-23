@@ -144,7 +144,7 @@ namespace Typedown.Core.Services
         {
             var s = Session(locationId);
             var file = await s.Run(RequestUse.Interactive, (c, t) => c.GetFile(path, 0, t), ct) ?? throw new StorageException(StorageError.NotFound, "not on the server", 404);
-            var target = Path.Combine(localFolder, RemotePaths.NameOf(path));
+            var target = DownloadTarget(localFolder, path);
             if (File.Exists(target))
             {
                 switch (collision)
@@ -162,6 +162,25 @@ namespace Typedown.Core.Services
             var temp = target + ".download";
             await File.WriteAllBytesAsync(temp, file.Data, ct);
             File.Move(temp, target, overwrite: true);
+            return target;
+        }
+
+        /// <summary>
+        /// Where a download copy of a remote file goes: its name in the folder chosen, never anywhere else. A server's name
+        /// is not trusted (audit 2026-12-23 M5): a WebDAV name with %5C becomes "\\", and an S3 key may hold "\\" and ":" -
+        /// "a\\..\\..\\x.md" or "C:\\Users\\Public\\x.txt" combined as they were left the folder. A name Windows would not take
+        /// as one name gets the working copies' escaping (<see cref="RemoteDocuments.SafeName"/>); a plain one, "%" and all,
+        /// stays as it is.
+        /// </summary>
+        public static string DownloadTarget(string localFolder, string path)
+        {
+            var name = RemotePaths.NameOf(path);
+            var plain = name.Replace("%", "");
+            if (plain.Length == 0 || RemoteDocuments.SafeName(plain) != plain) name = RemoteDocuments.SafeName(name);
+            var folder = Path.GetFullPath(localFolder).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            var target = Path.GetFullPath(Path.Combine(folder, name));
+            if (!target.StartsWith(folder, StringComparison.OrdinalIgnoreCase) || target.Length == folder.Length)
+                throw new StorageException(StorageError.NotFound, $"a name that is not one: {name}", 0);
             return target;
         }
 

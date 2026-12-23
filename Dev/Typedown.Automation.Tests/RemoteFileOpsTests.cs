@@ -271,5 +271,27 @@ namespace Typedown.Automation.Tests
             Assert.Equal("# changed", b.Text("there/doc.md"));
             Assert.Equal("# changed", a.Text("in/doc.md"));
         }
+
+        [Fact]
+        public async Task ADownloadCopyStaysInTheFolderWhateverTheServerNamesIt()
+        {
+            // Audit 2026-12-23 M5: a WebDAV name with %5C turns into "\\", and an S3 key may hold "\\" and ":" - the name was
+            // combined with the folder as it came, and the server's bytes landed outside the folder chosen.
+            var (ops, _, a, _) = Make();
+            var down = Path.Combine(root, "down");
+            var outside = Path.Combine(root, "escaped.md");
+            foreach (var hostile in new[] { @"in/..\..\escaped.md", @"in/C:\Users\Public\x.md", "in/..", "in/con.md" })
+            {
+                a.Write(hostile, "# from the server");
+                var target = await ops.DownloadAsync("a", hostile, down, RemoteCollision.KeepBoth, CancellationToken.None);
+                Assert.NotNull(target);
+                Assert.Equal(Path.GetFullPath(down), Path.GetDirectoryName(Path.GetFullPath(target)));
+                Assert.Equal("# from the server", File.ReadAllText(target));
+            }
+            Assert.False(File.Exists(outside));
+            // A plain name, "%" and all, stays as it is.
+            a.Write("in/50% off.md", "x");
+            Assert.EndsWith("50% off.md", await ops.DownloadAsync("a", "in/50% off.md", down, RemoteCollision.Ask, CancellationToken.None));
+        }
     }
 }
