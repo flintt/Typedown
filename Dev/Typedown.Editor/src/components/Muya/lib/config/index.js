@@ -255,7 +255,9 @@ export const EXPORT_DOMPURIFY_CONFIG = Object.freeze({
 
 // What a diagram renderer drew (Mermaid, Pele, flowchart.js, js-sequence-diagrams, Vega), sanitized before it goes into an
 // exported page (audit 2026-12-23 M8: flowchart.js wrote a node's javascript: link as it was) or into the editor (L18).
-// Mermaid's HTML labels are HTML in a foreignObject, which DOMPurify drops unless it is an integration point.
+// Mermaid's HTML labels are HTML in a foreignObject, which DOMPurify drops unless it is an integration point; Raphael
+// (flowchart.js, sequence) draws its arrowheads with <use>, kept for a reference into the drawing only
+// (utils/diagramSanitize.js).
 export const DIAGRAM_DOMPURIFY_CONFIG = Object.freeze({
   FORBID_ATTR: ['contenteditable'],
   USE_PROFILES: {
@@ -264,7 +266,7 @@ export const DIAGRAM_DOMPURIFY_CONFIG = Object.freeze({
     svgFilters: true,
     mathMl: false
   },
-  ADD_TAGS: ['foreignObject'],
+  ADD_TAGS: ['foreignObject', 'use'],
   HTML_INTEGRATION_POINTS: { 'annotation-xml': true, foreignobject: true },
   RETURN_TRUSTED_TYPE: false
 })

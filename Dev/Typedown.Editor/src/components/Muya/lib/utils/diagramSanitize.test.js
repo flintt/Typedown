@@ -18,11 +18,15 @@ describe('sanitizeDiagrams', () => {
     const node = draw('flowchart',
       '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="50">' +
       '<defs style="-webkit-tap-highlight-color: rgba(0, 0, 0, 0);"></defs>' +
+      '<marker id="m"><use xlink:href="#raphael-marker-block" fill="black"></use></marker>' +
+      '<use href="https://example.com/x.svg#a"></use><use xlink:href="data:image/svg+xml,x#a"></use>' +
       '<a xlink:href="javascript:alert(1)" xlink:show="new"><rect x="0" y="0" width="80" height="30"></rect></a>' +
       '<a xlink:href="https://example.com/a"><text>Start</text></a></svg>', 'Flowchart: st=>start')
     const hrefs = [...node.querySelectorAll('a')].map(a => a.getAttribute('xlink:href'))
     expect(hrefs).toEqual([null, 'https://example.com/a'])
     expect(node.querySelector('rect')).not.toBeNull()
+    // Raphael's arrowhead, a <use> of a path in the drawing, stays; one that points elsewhere goes.
+    expect([...node.querySelectorAll('use')].map(u => u.getAttribute('xlink:href') || u.getAttribute('href'))).toEqual(['#raphael-marker-block'])
     expect(node.textContent).toBe('Start')
     // The container, with the source a picture of it names, stays as it was.
     expect(node.dataset.diagramSource).toBe('Flowchart: st=>start')
