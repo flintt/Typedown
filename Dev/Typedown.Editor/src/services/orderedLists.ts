@@ -8,7 +8,7 @@
 // The delimiter ("." or ")") and the first number are the document's either way.
 
 /** An ordered list's item: its line, where its number is in that line, the number. */
-interface Item {
+export interface Item {
     line: number
     from: number
     to: number
@@ -63,6 +63,39 @@ export function orderedLists(lines: string[]): Item[][] {
     return lists
 }
 
+/** Whether a line is an ordered list's item (in a quotation too). */
+export const isOrderedItem = (line: string) => ITEM.test(body(line))
+/** Whether a line is a list's item of either kind (in a quotation too). */
+export const isListItem = (line: string) => ITEM.test(body(line)) || BULLET.test(body(line))
+
+/**
+ * For each line, whether orderedLists is inside a fenced code block as it comes to that line (1) - its own reading of
+ * fences, which a part of the lines read on their own must start and end outside of to number its lists as the whole
+ * does (keptSource.ts).
+ */
+export function fenceStates(lines: string[]): Uint8Array {
+    const states = new Uint8Array(lines.length)
+    let fence: string | null = null
+    for (let i = 0; i < lines.length; i++) {
+        if (fence) states[i] = 1
+        const f = FENCE.exec(body(lines[i]))
+        if (fence) { if (f && f[1][0] === fence[0] && f[1].length >= fence.length) fence = null; continue }
+        if (f) fence = f[1]
+    }
+    return states
+}
+
+/** Whether orderedLists is left inside a fenced code block after the lines (read from outside one). */
+export const endsInFence = (lines: string[]) => {
+    let fence: string | null = null
+    for (const line of lines) {
+        const f = FENCE.exec(body(line))
+        if (fence) { if (f && f[1][0] === fence[0] && f[1].length >= fence.length) fence = null; continue }
+        if (f) fence = f[1]
+    }
+    return fence !== null
+}
+
 export type NumberingStyle = 'on' | 'same' | 'own'
 
 /** How a list numbers its items: on from its first, all one number, or its own way. */
@@ -79,8 +112,7 @@ const withNumber = (line: string, item: Item, n: number) => line.slice(0, item.f
  * The lines with each ordered list numbered as the source's list numbers it: `origins[i]` is the source line the
  * output's line i is (-1: a line Muya wrote, new or edited). A list with none of the source's lines in it is left as it is.
  */
-export function numberedAsSource(lines: string[], origins: number[], source: string[]): string[] {
-    const sourceLists = orderedLists(source)
+export function numberedAsSource(lines: string[], origins: number[], source: string[], sourceLists: Item[][] = orderedLists(source)): string[] {
     const listOfSourceLine = new Map<number, Item[]>()
     for (const list of sourceLists) for (const item of list) listOfSourceLine.set(item.line, list)
     const out = [...lines]

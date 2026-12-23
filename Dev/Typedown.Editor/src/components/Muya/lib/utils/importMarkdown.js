@@ -19,7 +19,8 @@ const languageLoaded = new Set()
 
 const importRegister = ContentState => {
   // turn markdown to blocks
-  ContentState.prototype.markdownToState = function (markdown) {
+  // blockStarts: an array to be given where each top-level block of the text starts (Lexer, options.blockStarts).
+  ContentState.prototype.markdownToState = function (markdown, blockStarts) {
     // mock a root block...
     const rootState = {
       key: null,
@@ -45,7 +46,8 @@ const importRegister = ContentState => {
       isGitlabCompatibilityEnabled,
       superSubScript,
       bracketMath,
-      details: !!detailsBlocks
+      details: !!detailsBlocks,
+      blockStarts
     }).lex(markdown)
 
     let token

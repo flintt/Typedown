@@ -25,37 +25,51 @@ export function splitLines(text: string): string[] {
 }
 
 /** Pairs of equal lines [a index, b index], increasing in both: a patience diff, with LCS for small leftovers. */
-export function matchLines(a: string[], b: string[]): Array<[number, number]> {
+export function matchLines(a: string[], b: string[], top?: TopLevel): Array<[number, number]> {
     const pairs: Array<[number, number]> = []
-    const recurse = (a0: number, a1: number, b0: number, b1: number) => {
-        // Equal lines at both ends first.
-        while (a0 < a1 && b0 < b1 && a[a0] === b[b0]) pairs.push([a0++, b0++])
-        const tail: Array<[number, number]> = []
-        while (a0 < a1 && b0 < b1 && a[a1 - 1] === b[b1 - 1]) tail.push([--a1, --b1])
-        if (a0 < a1 && b0 < b1) {
-            const anchors = uniqueAnchors(a, a0, a1, b, b0, b1)
-            if (anchors.length) {
-                let pa = a0, pb = b0
-                for (const [ia, ib] of anchors) {
-                    recurse(pa, ia, pb, ib)
-                    pairs.push([ia, ib])
-                    pa = ia + 1
-                    pb = ib + 1
-                }
-                recurse(pa, a1, pb, b1)
-            } else if ((a1 - a0) * (b1 - b0) <= 250000) {
-                lcs(a, a0, a1, b, b0, b1, pairs)
-            }
-            // Larger and with no line unique to both: left unmatched, which the merge reads as changed.
-        }
-        for (let i = tail.length - 1; i >= 0; i--) pairs.push(tail[i])
-    }
-    recurse(0, a.length, 0, b.length)
+    matchRange(a, b, 0, a.length, 0, b.length, pairs, top)
     return pairs
 }
 
-// Lines found exactly once on each side, in an order increasing on both (the longest such sequence).
-function uniqueAnchors(a: string[], a0: number, a1: number, b: string[], b0: number, b1: number): Array<[number, number]> {
+/**
+ * What matchLines did at its outermost step (for a matching kept up to date by parts, lineMatcher.ts): the stretch left
+ * after the equal lines at both ends were taken ([a0, a1) of a, [b0, b1) of b), the lines unique to both in it
+ * (`candidates`) and the anchors taken of them (null: none looked for - nothing left on one side, or none found).
+ */
+export interface TopLevel { a0: number, a1: number, b0: number, b1: number, candidates: number, anchors: Array<[number, number]> | null }
+
+/** matchLines of a[a0, a1) and b[b0, b1), its pairs added to `pairs` in order. */
+export function matchRange(a: string[], b: string[], a0: number, a1: number, b0: number, b1: number, pairs: Array<[number, number]>, top?: TopLevel) {
+    // Equal lines at both ends first.
+    while (a0 < a1 && b0 < b1 && a[a0] === b[b0]) pairs.push([a0++, b0++])
+    const tail: Array<[number, number]> = []
+    while (a0 < a1 && b0 < b1 && a[a1 - 1] === b[b1 - 1]) tail.push([--a1, --b1])
+    if (top) Object.assign(top, { a0, a1, b0, b1, candidates: 0, anchors: null })
+    if (a0 < a1 && b0 < b1) {
+        const found = { candidates: 0 }
+        const anchors = uniqueAnchors(a, a0, a1, b, b0, b1, found)
+        if (top) top.candidates = found.candidates
+        if (anchors.length) {
+            if (top) top.anchors = anchors
+            let pa = a0, pb = b0
+            for (const [ia, ib] of anchors) {
+                matchRange(a, b, pa, ia, pb, ib, pairs)
+                pairs.push([ia, ib])
+                pa = ia + 1
+                pb = ib + 1
+            }
+            matchRange(a, b, pa, a1, pb, b1, pairs)
+        } else if ((a1 - a0) * (b1 - b0) <= 250000) {
+            lcs(a, a0, a1, b, b0, b1, pairs)
+        }
+        // Larger and with no line unique to both: left unmatched, which the merge reads as changed.
+    }
+    for (let i = tail.length - 1; i >= 0; i--) pairs.push(tail[i])
+}
+
+// Lines found exactly once on each side, in an order increasing on both (the longest such sequence). `found.candidates`:
+// how many lines were unique to both, before the longest increasing sequence of them was taken.
+function uniqueAnchors(a: string[], a0: number, a1: number, b: string[], b0: number, b1: number, found?: { candidates: number }): Array<[number, number]> {
     const count = new Map<string, { a: number, b: number, ia: number, ib: number }>()
     for (let i = a0; i < a1; i++) {
         const e = count.get(a[i])
@@ -68,6 +82,7 @@ function uniqueAnchors(a: string[], a0: number, a1: number, b: string[], b0: num
     }
     const candidates: Array<[number, number]> = []
     count.forEach(e => { if (e.a === 1 && e.b === 1) candidates.push([e.ia, e.ib]) })
+    if (found) found.candidates = candidates.length
     candidates.sort((x, y) => x[0] - y[0])
     // Longest increasing subsequence on the b index.
     const tails: number[] = []
@@ -106,8 +121,16 @@ function lcs(a: string[], a0: number, a1: number, b: string[], b0: number, b1: n
  * item is matched whatever its number (Muya numbers a list on; the document's numbers are put back, orderedLists.ts).
  */
 export function alignment(base: string[], other: string[]): Int32Array {
+    return alignmentOf(base.map(masked), other.map(masked))
+}
+
+/** A line as alignment compares it: an ordered item's number masked. */
+export const masked = (line: string) => numbersMasked(line, false)
+
+/** alignment of lines already masked (masked). */
+export function alignmentOf(base: string[], other: string[], top?: TopLevel): Int32Array {
     const map = new Int32Array(base.length).fill(-1)
-    for (const [ib, io] of matchLines(base.map(l => numbersMasked(l, false)), other.map(l => numbersMasked(l, false)))) map[ib] = io
+    for (const [ib, io] of matchLines(base, other, top)) map[ib] = io
     return map
 }
 
@@ -122,30 +145,56 @@ const same = (x: string[], x0: number, x1: number, y: string[], y0: number, y1: 
  * the current export's where it did. `toSource` is alignment(base lines, source lines), the same for every edit of a
  * load. Null when nothing of the source could be kept (the result would be `current` itself).
  */
-export function mergeSource(source: string[], base: string[], current: string[], toSource: Int32Array, numbers = true): string | null {
-    const toCurrent = alignment(base, current)
+export function mergeSource(source: string[], base: string[], current: string[], toSource: Int32Array, numbers = true, toCurrent?: Int32Array, trace?: MergeTrace): string | null {
+    toCurrent = toCurrent ?? alignment(base, current)
     const out: string[] = []
     // The source line each line out is (-1: one Muya wrote): an ordered list numbered as the source's list is.
     const origins: number[] = []
+    const kept = mergeWalk(source, base, current, toSource, toCurrent, 0, 0, 0, base.length, source.length, current.length, out, origins, trace)
+    if (!numbers) return kept ? out.join('') : null
+    const numberedLines = numberedAsSource(out, origins, source)
+    if (trace) trace.lines = numberedLines
+    const numbered = numberedLines.join('')
+    return kept || numbered !== current.join('') ? numbered : null
+}
+
+/**
+ * Where the merge went (for a later merge of one part of the document, keptSource.ts): `outAt[i]` the index out the
+ * base's line i was written at where it was matched on both sides (-1: elsewhere), `keptAt[i]` whether the step from
+ * base line i kept something of the source's own writing (index base.length: the step at the end); `lines` the lines
+ * out, numbered as the source numbers its lists.
+ */
+export interface MergeTrace { outAt: Int32Array, keptAt: Uint8Array, lines?: string[] }
+
+/**
+ * mergeSource's walk from base line i, source line j, current line k (lines matched on all three, or the starts) to
+ * iEnd, jEnd, kEnd (the same, or the ends): the lines out added to `out` and `origins`, whether something of the source's
+ * own writing was kept. The walk passes every base line matched on both sides as it is there (toSource and toCurrent
+ * both increase), so a walk of a part between two such lines writes what the whole walk writes there.
+ */
+export function mergeWalk(source: string[], base: string[], current: string[], toSource: Int32Array, toCurrent: Int32Array,
+    i: number, j: number, k: number, iEnd: number, jEnd: number, kEnd: number, out: string[], origins: number[], trace?: MergeTrace, outBase = 0): boolean {
     let kept = false
-    let i = 0, j = 0, k = 0
-    while (i < base.length || j < source.length || k < current.length) {
+    while (i < iEnd || j < jEnd || k < kEnd) {
         if (i < base.length && toSource[i] === j && toCurrent[i] === k) {
-            if (current[k] !== source[j]) kept = true
+            if (trace) trace.outAt[i] = outBase + out.length
+            if (current[k] !== source[j]) { kept = true; if (trace) trace.keptAt[i] = 1 }
             out.push(source[j])
             origins.push(j)
             i++; j++; k++
             continue
         }
+        const at = i
         // The next line of the base matched on both sides, past where each side is.
         let ni = i
         while (ni < base.length && !(toSource[ni] >= j && toCurrent[ni] >= k)) ni++
         const nj = ni < base.length ? toSource[ni] : source.length
         const nk = ni < base.length ? toCurrent[ni] : current.length
+        let keptHere = false
         if (same(current, k, nk, base, i, ni)) {
             // Not edited: the source as it was.
             for (let x = j; x < nj; x++) { out.push(source[x]); origins.push(x) }
-            if (nj > j || ni > i) kept = kept || !same(source, j, nj, base, i, ni)
+            if (nj > j || ni > i) keptHere = !same(source, j, nj, base, i, ni)
         } else {
             // Edited: as Muya writes it now - but the lines of it the edit did not change as the source has them where
             // the source's line is that line written its own way (a ~~~ fence; editing the code inside turned it into
@@ -154,13 +203,12 @@ export function mergeSource(source: string[], base: string[], current: string[],
             const region = editedRegion(source.slice(j, nj), base.slice(i, ni), current.slice(k, nk))
             out.push(...region.lines)
             origins.push(...region.origins.map(o => o < 0 ? -1 : o + j))
-            kept = kept || region.kept
+            keptHere = region.kept
         }
+        if (keptHere) { kept = true; if (trace) trace.keptAt[at] = 1 }
         i = ni; j = nj; k = nk
     }
-    if (!numbers) return kept ? out.join('') : null
-    const numbered = numberedAsSource(out, origins, source).join('')
-    return kept || numbered !== current.join('') ? numbered : null
+    return kept
 }
 
 // A line as far as the edit is concerned: a code fence of either mark and any length the same, and a list item's marker

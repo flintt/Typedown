@@ -282,10 +282,13 @@ class Muya {
     return new ExportMarkdown(blocks, listIndentation, isGitlabCompatibilityEnabled, { alignTableColumns: tableAlignColumns !== false, tableColumnWidths: !!this.options.tableColumnWidths }).generate();
   }
 
-  /** A text as the editor writes it back: read into a model of its own and exported, the document shown untouched. */
-  normalizeMarkdown(markdown) {
+  /**
+   * A text as the editor writes it back: read into a model of its own and exported, the document shown untouched.
+   * `blockStarts`: an array given each top-level block's first line and token type ({ line, type }) as read.
+   */
+  normalizeMarkdown(markdown, blockStarts) {
     if (!this.contentState) return markdown
-    const blocks = this.contentState.markdownToState(markdown)
+    const blocks = this.contentState.markdownToState(markdown, blockStarts)
     const { isGitlabCompatibilityEnabled, listIndentation } = this.contentState
     const { tableAlignColumns } = this.options
     return new ExportMarkdown(blocks, listIndentation, isGitlabCompatibilityEnabled, { alignTableColumns: tableAlignColumns !== false, tableColumnWidths: !!this.options.tableColumnWidths }).generate()

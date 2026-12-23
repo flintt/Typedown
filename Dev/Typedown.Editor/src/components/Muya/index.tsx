@@ -72,7 +72,8 @@ import FrontMenu from 'components/Muya/lib/ui/frontMenu'
 import FormatPicker from 'components/Muya/lib/ui/formatPicker'
 import { createApplicationMenuState } from "services/menuState";
 import { classifierVersion, classifyNormalization, extractProtectedPayload } from "services/normalization";
-import { alignment, cursorIn, mergeKeepingNotes, mergeSource, splitLines } from "services/sourceMerge";
+import { cursorIn } from "services/sourceMerge";
+import { cursorInKept, forgetLocalState, keepSourceTesting, keptSource as keepSourceOf, keptSourceLocal, sourceKept, withSourceEnd } from "services/keptSource";
 import { highlightExternalChange, scrollTargetForChange } from "services/externalChange";
 import { setVimState } from "services/vim";
 import { createReadingKeys } from "services/vimReading";
@@ -190,89 +191,55 @@ const MOVING_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 
 
 // The reader's own text kept where they did not edit (services/sourceMerge): one edit made the whole of Muya's export
 // the document, and a version history or a diff showed nearly every line changed. Used only when Muya reads the result
-// back as exactly what it would have written (normalizeMarkdown), else its export as before. Up to this length: reading
-// back a document of 300,000 characters takes about 200 ms, too long for every change while typing.
-const KEEP_SOURCE_UP_TO = 150000
+// back as exactly what it would have written (normalizeMarkdown), else its export as before. Worked out for the part of
+// the document a change touched where it can (services/keptSource, the user's 2026-12-23 request): 1-3 ms a change at
+// 140,000 or 300,000 characters (headless Chrome), where the whole way - merging and reading back the whole document -
+// took 37 and 78 ms. The whole way is still taken for the first change after a load (there is nothing to start from)
+// and for a change the local way refuses (a table's, an HTML block's, ...): at 300,000 characters 70 ms, 145 with the
+// load's own alignment; at 600,000 some 240 ms, two seconds the first time. Up to this length, then, the source is kept
+// at every change, the whole way put off while typing (MERGE_DEFER_COST); past it the export is given while typing
+// (it was 150,000 before the local way).
+const KEEP_SOURCE_UP_TO = 300000
 // Past that length, kept only when the host asks for it - a save the reader made, a close (FlushContent's keepSource):
 // once, then, not at every change.
 let keepSourceAnyLength = false
-// Keeping the source is put off while the reader types (the audit's P2, 2026-12-23): each report merged and read the
-// whole document back on the key's own time - at 140,000 characters 40 ms more a report, a key now and then waiting
-// 170 ms (headless Chrome). Once that took MERGE_DEFER_COST or more, a report waits for typing to pause MERGE_QUIET (at
-// most MERGE_MAX from the first report it holds) and goes then, with the merge (keep-source-typing-check): the host still
-// only ever hears the document as it will be written. Whatever needs the host's text now runs it first: a flush (a save, a
-// tab change, a mode switch, an export, every FlushContent), Ctrl or the Command key going down (the host's own
-// shortcuts - an undo works on the text it holds), a Ctrl+D caret. A text the host puts in (an undo, a load, an
+// Keeping the source the whole way is put off while the reader types (the audit's P2, 2026-12-23): each report merged and
+// read the whole document back on the key's own time - at 140,000 characters 40 ms more a report, a key now and then
+// waiting 170 ms (headless Chrome). A change the local way works out goes at once; one it cannot waits for typing to
+// pause MERGE_QUIET (at most MERGE_MAX from the first report it holds) and goes then, with the merge
+// (keep-source-typing-check), once the whole way took MERGE_DEFER_COST or more for the document - or, the first time,
+// where the document is past MERGE_DEFER_LENGTH (at 100,000 characters the first whole way takes some 60 ms). The host
+// still only ever hears the document as it will be written. Whatever needs the host's text now runs it first: a flush
+// (a save, a tab change, a mode switch, an export, every FlushContent), Ctrl or the Command key going down (the host's
+// own shortcuts - an undo works on the text it holds), a Ctrl+D caret. A text the host puts in (an undo, a load, an
 // automation edit) drops it: the host's text replaces the one it was about.
 const MERGE_DEFER_COST = 20
+const MERGE_DEFER_LENGTH = 100000
 const MERGE_QUIET = 300
 const MERGE_MAX = 1000
-const sourceLines = new WeakMap<object, { source: string[], base: string[], toSource: Int32Array }>()
-const sourceKept = { kept: 0, fellBack: 0, last: '' };
-(window as any).__typedownSourceKept = sourceKept
+;(window as any).__typedownSourceKept = sourceKept
 
-function keptSource(muya: any, imported: { source: string, normalized: string }, markdown: string): string {
-    if (imported.source === imported.normalized) return withSourceEnd(muya, imported.source, markdown, markdown)
-    if ((imported.source.length > KEEP_SOURCE_UP_TO && !keepSourceAnyLength) || !muya?.normalizeMarkdown) return markdown
-    let lines = sourceLines.get(imported)
-    if (!lines) {
-        const source = splitLines(imported.source), base = splitLines(imported.normalized)
-        lines = { source, base, toSource: alignment(base, source) }
-        sourceLines.set(imported, lines)
-    }
-    let merged: string | null
-    // Whether a text reads back as the export: the same merged text was asked about three times on the way that keeps the
-    // source, a whole parse each (8 keys in a 149,000-character document: 24 parses, ~62 ms a key - the audit's P02).
-    let askedText: string | null = null, askedAnswer = false
-    const readsBack = (text: string) => {
-        if (text !== askedText) {
-            askedText = text
-            askedAnswer = muya.normalizeMarkdown(text) === markdown
-        }
-        return askedAnswer
-    }
-    try {
-        const current = splitLines(markdown)
-        merged = mergeSource(lines.source, lines.base, current, lines.toSource)
-        // A list numbered the document's way that does not read back the same (its first number changed): as Muya
-        // numbers it, the rest of the source still kept.
-        if (merged != null && !readsBack(merged)) {
-            const plain = mergeSource(lines.source, lines.base, current, lines.toSource, false)
-            if (plain != null && readsBack(plain)) merged = plain
-        }
-        // Footnote definitions where the source has them: Muya writes them all at the end, and the merge could not keep
-        // one an edit was next to (or of) - it came out moved, the paragraph after it before it.
-        if (merged == null || !readsBack(merged)) {
-            const kept = mergeKeepingNotes(lines.source, lines.base, current)
-            if (kept != null && readsBack(kept)) merged = kept
-        }
-        if (merged == null) return withSourceEnd(muya, imported.source, markdown, markdown)
-        if (!readsBack(merged)) {
-            sourceKept.fellBack++
-            sourceKept.last = 'fell back: the merge did not read back as the export'
-            return markdown
-        }
-    } catch (e) {
-        sourceKept.fellBack++
-        sourceKept.last = 'fell back: ' + (e as Error).message
-        return markdown
-    }
-    sourceKept.kept++
-    sourceKept.last = 'kept'
-    return withSourceEnd(muya, imported.source, merged, markdown)
+const normalizeWith = (muya: any) => (text: string, blockStarts?: any[]) => muya.normalizeMarkdown(text, blockStarts)
+const keepsSource = (muya: any, imported: { source: string, normalized: string }) =>
+    !((imported.source.length > KEEP_SOURCE_UP_TO && !keepSourceAnyLength) || !muya?.normalizeMarkdown)
+
+// `local`: from the last change's where it can (a one-off text, an automation edit's verdict, has none to start from).
+function keptSource(muya: any, imported: { source: string, normalized: string }, markdown: string, local = true): string {
+    if (imported.source === imported.normalized) return withSourceEnd(normalizeWith(muya), imported.source, markdown, markdown)
+    if (!keepsSource(muya, imported)) return markdown
+    return keepSourceOf(normalizeWith(muya), imported, markdown, local)
 }
 
-// The document's end as the source has it: Muya writes a line break at the end of every document, and one written
-// without (the user's file) got one at the first edit. Only where it reads back the same.
-function withSourceEnd(muya: any, source: string, text: string, markdown: string): string {
-    if (source.endsWith('\n') || !text.endsWith('\n')) return text
-    const trimmed = text.replace(/\n$/, '')
-    try {
-        return muya.normalizeMarkdown(trimmed) === markdown ? trimmed : text
-    } catch {
-        return text
-    }
-}
+// For page checks (keep-source-local-check): a text worked out the local way where it can (`local`) or the whole way only,
+// and the caret, for a load of their own.
+Object.assign(window, { __typedownKeepSourceLab: {
+    run: (imported: { source: string, normalized: string }, markdown: string, local: boolean) =>
+        keepSourceOf(normalizeWith((window as any).__typedownMuya), imported, markdown, local),
+    cursor: (imported: { source: string, normalized: string }, markdown: string, text: string, cursor: any) => cursorInKept(imported, markdown, text, cursor),
+    cursorWhole: (markdown: string, text: string, cursor: any) => cursorIn(markdown, text, cursor),
+    forget: forgetLocalState,
+    testing: keepSourceTesting,
+} })
 
 /**
  * What writing an automation edit back from the visual editor would change: the text before the edit merged with Muya's
@@ -291,7 +258,7 @@ function classifyWriting(source: string, normalized: string) {
 }
 
 function editNormalization(muya: any, before: { source: string, normalized: string }, requested: string, exported: string) {
-    const merged = keptSource(muya, before, exported)
+    const merged = keptSource(muya, before, exported, false)
     if (merged === requested) return { pendingNormalization: 'none' as const, classifierVersion, reasons: [] as string[], normalized: merged, changes: [] }
     const a = requested.split('\n'), b = merged.split('\n')
     let head = 0
@@ -395,7 +362,7 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
     const deferredRef = useRef<{ args: any, quiet: any, max: any } | null>(null)
     const mergeCostRef = useRef<{ imported: object | null, ms: number }>({ imported: null, ms: 0 })
     const reportNowRef = useRef(false)
-    const reportRef = useRef<(args: any) => void>(() => {})
+    const reportRef = useRef<(args: any, worked?: string) => void>(() => {})
     const runDeferred = useCallback(() => {
         const deferred = deferredRef.current
         if (!deferred) return
@@ -1857,8 +1824,18 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         const off = editor.on('contentChange', (args: any) => {
             const imported = importedRef.current
             const merges = !!imported && args.markdown !== imported.normalized
-            const cost = mergeCostRef.current.imported === imported ? mergeCostRef.current.ms : 0
+            const keeps = !!imported && imported.source !== imported.normalized && keepsSource(editor, imported)
+            const cost = mergeCostRef.current.imported === imported ? mergeCostRef.current.ms
+                : keeps && imported.source.length > MERGE_DEFER_LENGTH ? MERGE_DEFER_COST : 0
             if (merges && !reportNowRef.current && cost >= MERGE_DEFER_COST) {
+                // Worked out the local way (services/keptSource): it goes now, and a report put off for an earlier
+                // change with it. Only a change the whole way is needed for waits.
+                const local = keeps ? keptSourceLocal(normalizeWith(editor), imported, args.markdown) : null
+                if (local != null) {
+                    dropDeferred()
+                    reportRef.current(args, local)
+                    return
+                }
                 const deferred = deferredRef.current ?? { args, quiet: 0, max: setTimeout(runDeferred, MERGE_MAX) }
                 deferred.args = args
                 clearTimeout(deferred.quiet)
@@ -1876,15 +1853,19 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         }
     }, [editor, runDeferred, dropDeferred])
 
-    reportRef.current = ({ markdown, wordCount, cursor, toc: { toc, cur } }: any) => {
+    // `worked`: the text the local way gave for this report already (the contentChange handler).
+    reportRef.current = ({ markdown, wordCount, cursor, toc: { toc, cur } }: any, worked?: string) => {
         const imported = importedRef.current
         let text = markdown
         if (imported) {
             if (markdown === imported.normalized) text = imported.source
+            else if (worked != null) text = worked
             else {
                 const began = performance.now()
+                const localBefore = sourceKept.local
                 text = keptSource(editor, imported, markdown)
-                mergeCostRef.current = { imported, ms: performance.now() - began }
+                // What the whole way takes, for putting it off (MERGE_DEFER_COST); the local way's few ms are not it.
+                if (sourceKept.local === localBefore) mergeCostRef.current = { imported, ms: performance.now() - began }
             }
         }
         markdownRef.current = text;
@@ -1899,7 +1880,7 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         // The caret as a line and column of the text the host holds (the source, where it was kept), not of Muya's
         // export: the host puts it back by that text's lines (a reload, an automation edit).
         onMarkdownChange(text)
-        onCursorChange(text === markdown ? cursor : cursorIn(markdown, text, cursor))
+        onCursorChange(text === markdown ? cursor : cursorInKept(imported, markdown, text, cursor))
 
         // StateChange 必须在 onMarkdownChange、onCursorChange 之后发送，否则会导致编辑器内容/光标不同步
         onStateChange({ wordCount, toc, cur })

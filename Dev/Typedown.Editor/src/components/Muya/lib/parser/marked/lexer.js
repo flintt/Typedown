@@ -213,6 +213,15 @@ Lexer.prototype.token = function (src, top, container) {
   // 移除首行缩进
   src = src.replace(/^ +$/gm, '')
   const tokensAtStart = this.tokens.length
+  // Where each block of the text starts, for the caller that asked (options.blockStarts, the document's own lines kept
+  // by a local merge - services/keptSource.ts): the line of each step of the outermost loop, and the type of the
+  // token it began with. Lines, not offsets: the text read here has its structural tabs expanded and lines of spaces
+  // emptied, the lines the same.
+  const starts = top && this.options.blockStarts && !this.recordingStarts ? this.options.blockStarts : null
+  const startOffsets = starts ? [] : null
+  const startTokens = starts ? [] : null
+  const whole = src
+  if (starts) this.recordingStarts = true
 
   let loose
   let cap
@@ -317,6 +326,7 @@ Lexer.prototype.token = function (src, top, container) {
     if (cap) src = src.substring(cap[0].length)
     if (cap || carried) newlineRun(carried + (cap ? cap[0].length : 0), !src)
     stepIndex = this.tokens.length
+    if (starts && src) { startOffsets.push(whole.length - src.length); startTokens.push(stepIndex) }
 
     // code
     // An indented code block cannot interrupt a paragraph.
@@ -998,6 +1008,17 @@ Lexer.prototype.token = function (src, top, container) {
   const carried = settleStep()
   if (carried) newlineRun(carried, true)
   if (pendingBefore && this.tokens[pendingBefore.index]) this.tokens[pendingBefore.index].blankLinesBefore = pendingBefore.n
+  if (starts) {
+    this.recordingStarts = false
+    let line = 0
+    let at = 0
+    startOffsets.forEach((offset, k) => {
+      for (let nl = whole.indexOf('\n', at); nl >= 0 && nl < offset; nl = whole.indexOf('\n', nl + 1)) line++
+      at = offset
+      const token = this.tokens[startTokens[k]]
+      starts.push({ line, type: token ? token.type : '' })
+    })
+  }
 }
 
 function indentCodeCompensation(raw, text) {

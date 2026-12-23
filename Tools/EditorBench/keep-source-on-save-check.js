@@ -1,7 +1,8 @@
-// A document past 150,000 characters, edited in one place: while typing the host gets the editor's own export (the
-// whole document in the editor's way of writing it - keeping the reader's source reads the result back, a fifth of a
-// second at 300,000 characters, too much for every change); asked with keepSource (a save the reader made, a close) it
-// gets the reader's own text with only the edit in it. Before, the save wrote the whole document reformatted.
+// A document past KEEP_SOURCE_UP_TO (300,000 characters; 150,000 before the local way), edited in one place: while
+// typing the host gets the editor's own export (the whole document in the editor's way of writing it - keeping the
+// reader's source can need the whole document read back, a fifth of a second and more past this length, too much for
+// every change); asked with keepSource (a save the reader made, a close) it gets the reader's own text with only the
+// edit in it. Before, the save wrote the whole document reformatted.
 //
 //   node keep-source-on-save-check.js
 const fs = require('fs');
