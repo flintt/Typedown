@@ -5,7 +5,9 @@ using System.IO;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Data.Sqlite;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Typedown.Core.Services;
 using Typedown.Core.Utilities;
 
 namespace Typedown.ReliabilityTests;
@@ -136,5 +138,63 @@ public class WindowThreadTests
         held = (window.Busy - before).TotalMilliseconds / reads;
         Console.WriteLine($"{sb.Length:N0} characters, GBK: the window's thread held {held:0.0} ms a read ({total.Elapsed.TotalMilliseconds / reads:0.0} ms a read in all)");
         Assert.IsTrue(held < 10, $"held {held:0.0} ms a read (GBK)");
+    }
+}
+
+/// <summary>
+/// The recent files noted at every save, automatic ones too (AccessHistory.RecordFileHistory, StorageDb.RecordAsync): a
+/// write transaction and a query. Microsoft.Data.Sqlite's async methods complete synchronously, so all of it ran on the
+/// window's thread, and a database another process had locked held the window for as long (the audit of 2026-12-23, P5).
+/// </summary>
+[TestClass]
+public class StorageDbThreadTests
+{
+    [TestMethod]
+    public void NotingARecentFileHardlyHoldsTheWindowsThread()
+    {
+        using var directory = new TestDirectory();
+        var db = new StorageDb(directory.File("Storage.db"));
+        using var window = new WindowThread();
+        // The schema made first (that part was off the thread already).
+        window.Run(async () => (await db.LatestAsync(StorageDb.Recent.Files, 15)).Count);
+
+        const int saves = 20;
+        var before = window.Busy;
+        var total = Stopwatch.StartNew();
+        for (var i = 0; i < saves; i++)
+            window.Run(async () =>
+            {
+                await db.RecordAsync(StorageDb.Recent.Files, $@"C:\docs\{i % 3}.md", DateTime.Now, 100);
+                return (await db.LatestAsync(StorageDb.Recent.Files, 15)).Count;
+            });
+        var held = (window.Busy - before).TotalMilliseconds / saves;
+
+        Console.WriteLine($"a recent file noted: the window's thread held {held:0.00} ms ({total.Elapsed.TotalMilliseconds / saves:0.00} ms in all)");
+        CollectionAssert.AreEqual(new[] { @"C:\docs\1.md", @"C:\docs\0.md", @"C:\docs\2.md" }, window.Run(() => db.LatestAsync(StorageDb.Recent.Files, 15)), "recorded as before, the latest first");
+        Assert.IsTrue(held < 0.5, $"held {held:0.00} ms a save");
+    }
+
+    [TestMethod]
+    public void ADatabaseLockedByAnotherProcessDoesNotHoldTheWindowsThread()
+    {
+        using var directory = new TestDirectory();
+        var path = directory.File("Storage.db");
+        var db = new StorageDb(path);
+        using var window = new WindowThread();
+        window.Run(async () => (await db.LatestAsync(StorageDb.Recent.Files, 15)).Count);
+
+        // Another copy of the app writing (or a backup program reading it): its lock let go after half a second.
+        using var other = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path }.ToString());
+        other.Open();
+        using (var begin = other.CreateCommand()) { begin.CommandText = "BEGIN EXCLUSIVE"; begin.ExecuteNonQuery(); }
+        _ = Task.Delay(500).ContinueWith(_ => { using var end = other.CreateCommand(); end.CommandText = "COMMIT"; end.ExecuteNonQuery(); });
+
+        var before = window.Busy;
+        window.Run(async () => { await db.RecordAsync(StorageDb.Recent.Files, @"C:\docs\a.md", DateTime.Now, 100); return 0; });
+        var held = (window.Busy - before).TotalMilliseconds;
+
+        Console.WriteLine($"the database locked for 500 ms: the window's thread held {held:0} ms");
+        Assert.IsTrue(held < 50, $"held {held:0} ms");
+        CollectionAssert.AreEqual(new[] { @"C:\docs\a.md" }, window.Run(() => db.LatestAsync(StorageDb.Recent.Files, 15)), "written once the lock was let go");
     }
 }

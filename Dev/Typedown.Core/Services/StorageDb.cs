@@ -97,24 +97,32 @@ INSERT OR IGNORE INTO ""__EFMigrationsHistory"" (""MigrationId"", ""ProductVersi
             transaction.Commit();
         }
 
+        // Microsoft.Data.Sqlite's async methods complete synchronously: what each of these does runs on the thread pool,
+        // not on the caller's - the window's, which noted the recent file at every save, automatic ones too, and waited
+        // as long as another process held the database locked (the audit of 2026-12-23, P5). The caller's await comes back
+        // to its own thread as before.
+        private static Task<T> OffThread<T>(Func<Task<T>> work) => Task.Run(work);
+
+        private static Task OffThread(Func<Task> work) => Task.Run(work);
+
         /// <summary>A statement run; the rows it changed.</summary>
-        public async Task<int> ExecuteAsync(string sql, params (string name, object value)[] parameters)
+        public Task<int> ExecuteAsync(string sql, params (string name, object value)[] parameters) => OffThread(async () =>
         {
             using var connection = await OpenAsync();
             using var command = Command(connection, sql, parameters);
             return await command.ExecuteNonQueryAsync();
-        }
+        });
 
         /// <summary>A row inserted; its new Id (the table's AUTOINCREMENT key).</summary>
-        public async Task<int> InsertAsync(string sql, params (string name, object value)[] parameters)
+        public Task<int> InsertAsync(string sql, params (string name, object value)[] parameters) => OffThread(async () =>
         {
             using var connection = await OpenAsync();
             using var command = Command(connection, sql + "; SELECT last_insert_rowid();", parameters);
             return Convert.ToInt32(await command.ExecuteScalarAsync());
-        }
+        });
 
         /// <summary>The rows of a query, each made into a <typeparamref name="T"/>.</summary>
-        public async Task<List<T>> QueryAsync<T>(string sql, Func<SqliteDataReader, T> read, params (string name, object value)[] parameters)
+        public Task<List<T>> QueryAsync<T>(string sql, Func<SqliteDataReader, T> read, params (string name, object value)[] parameters) => OffThread(async () =>
         {
             var rows = new List<T>();
             using var connection = await OpenAsync();
@@ -122,7 +130,7 @@ INSERT OR IGNORE INTO ""__EFMigrationsHistory"" (""MigrationId"", ""ProductVersi
             using var reader = await command.ExecuteReaderAsync();
             while (await reader.ReadAsync()) rows.Add(read(reader));
             return rows;
-        }
+        });
 
         private static SqliteCommand Command(SqliteConnection connection, string sql, (string name, object value)[] parameters)
         {
@@ -146,7 +154,7 @@ INSERT OR IGNORE INTO ""__EFMigrationsHistory"" (""MigrationId"", ""ProductVersi
         /// A path opened now: its row's time moved on, or a row for it - one row per path, not one per opening (the
         /// table grew without bound, and the latest rows were many of one file) - and only the latest <paramref name="keep"/> rows kept.
         /// </summary>
-        public async Task RecordAsync(Recent recent, string path, DateTime time, int keep)
+        public Task RecordAsync(Recent recent, string path, DateTime time, int keep) => OffThread(async () =>
         {
             var (table, column) = Of(recent);
             using var connection = await OpenAsync();
@@ -168,7 +176,7 @@ INSERT OR IGNORE INTO ""__EFMigrationsHistory"" (""MigrationId"", ""ProductVersi
                 await trim.ExecuteNonQueryAsync();
             }
             transaction.Commit();
-        }
+        });
 
         /// <summary>A path taken off its list.</summary>
         public Task RemoveAsync(Recent recent, string path)
