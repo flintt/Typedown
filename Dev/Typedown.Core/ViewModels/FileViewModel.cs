@@ -1493,7 +1493,8 @@ namespace Typedown.Core.ViewModels
             try
             {
                 // As an export's answer: only for a print this window asked the page for (Print), once.
-                if (TakePendingExport(args)?.IsPrint != true)
+                var print = TakePendingExport(args);
+                if (print?.IsPrint != true)
                 {
                     Log.Debug("print: an answer from the page for no print this window asked for; refused");
                     return false;
@@ -1502,7 +1503,8 @@ namespace Typedown.Core.ViewModels
                 if (args["html"]?.Type != JTokenType.String) return false;
                 var html = (string)args["html"];
                 var fileExport = ServiceProvider.GetService<IFileExport>();
-                await fileExport.Print(Path.GetDirectoryName(FilePath), html, FileName);
+                // The document it was asked for: the preview reads pictures from that document's computer only.
+                await fileExport.Print(Path.GetDirectoryName(print.DocumentPath ?? ""), html, FileName);
                 return true;
             }
             catch (Exception ex)
@@ -1535,7 +1537,7 @@ namespace Typedown.Core.ViewModels
                 if (args["html"]?.Type != JTokenType.String) return false;
                 var html = (string)args["html"];
                 var config = await ServiceProvider.GetService<IFileExport>().GetExportConfig(export.ConfigId);
-                await config.LoadExportConfig().Export(ServiceProvider, html, export.FilePath);
+                await config.LoadExportConfig().Export(ServiceProvider, html, export.FilePath, export.DocumentPath);
                 Exported(export.FilePath);
                 return true;
             }
@@ -2159,7 +2161,7 @@ namespace Typedown.Core.ViewModels
                 type = "export",
                 title = Path.GetFileNameWithoutExtension(filePath),
                 // The page gives this back with the HTML; the file and the format wait here under it.
-                context = new { ticket = pendingExports.Add(config.Id, filePath) },
+                context = new { ticket = pendingExports.Add(config.Id, filePath, FilePath) },
                 basePath,
                 // A PDF or a picture folds nothing: every <details> block in it open. An HTML file keeps them as written.
                 openDetails = config.Type == Enums.ExportType.PDF || config.Type == Enums.ExportType.Image,
@@ -2185,7 +2187,7 @@ namespace Typedown.Core.ViewModels
             MarkdownEditor?.PostMessage("Export", new
             {
                 type = "print",
-                context = new { ticket = pendingExports.AddPrint() },
+                context = new { ticket = pendingExports.AddPrint(FilePath) },
                 basePath = ImageBasePath,
                 title = FileName ?? "untitled"
             });

@@ -28,7 +28,7 @@ namespace Typedown.Core.Models.ExportConfigModels
 
         public string Author { get; set; } = string.Empty;
 
-        public override async Task Export(IServiceProvider serviceProvider, string html, string filePath)
+        public override async Task Export(IServiceProvider serviceProvider, string html, string filePath, string documentPath = null)
         {
             var converter = serviceProvider.GetService<IFileConverter>();
             var settings = new PdfPrintSettings()
@@ -38,7 +38,8 @@ namespace Typedown.Core.Models.ExportConfigModels
                 Margin = new(Margins.Left.GetValue(Units.Inch), Margins.Top.GetValue(Units.Inch), Margins.Right.GetValue(Units.Inch), Margins.Bottom.GetValue(Units.Inch)),
                 ShouldPrintHeaderAndFooter = ShouldPrintHeaderAndFooter,
                 Header = Header,
-                Footer = Footer
+                Footer = Footer,
+                DocumentPath = documentPath,
             };
             var pdf = await converter.HtmlToPdf(html, settings);
             await File.WriteAllBytesAsync(filePath, pdf.ToArray());

@@ -12,6 +12,7 @@ namespace Typedown.Core.Models.ExportConfigModels
 
         public string ScriptAfter { get; } = string.Empty;
 
-        public virtual Task Export(IServiceProvider serviceProvider, string html, string filePath) => null;
+        /// <param name="documentPath">The document exported (null when not saved): what the export may read from a network share.</param>
+        public virtual Task Export(IServiceProvider serviceProvider, string html, string filePath, string documentPath = null) => null;
     }
 }

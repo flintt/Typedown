@@ -115,7 +115,8 @@ namespace Typedown.Services
 
         public Task Print(string basePath, string html, string documentName = null)
         {
-            var preview = new PrintPreviewControl(html, documentName);
+            // basePath: the document's folder, whose computer the preview may read pictures from (null: none on a share).
+            var preview = new PrintPreviewControl(html, documentName, string.IsNullOrEmpty(basePath) ? null : basePath);
             // The preview leaves with the print dialog; its close button stays for a dialog that never came.
             preview.PrintDismissed += () => { if (ViewModel.UIViewModel.PrintPreviewContent == preview) ViewModel.UIViewModel.ClosePrintPreview(); };
             preview.PrintFailed += async message =>

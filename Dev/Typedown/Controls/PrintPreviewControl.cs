@@ -35,10 +35,14 @@ namespace Typedown.Controls
         /// <summary>Printing could not start, or the web view behind the preview died; the message says which.</summary>
         public event Action<string> PrintFailed;
 
-        public PrintPreviewControl(string html, string documentName)
+        // Where the document is (its folder will do): pictures on a share are loaded only from that computer.
+        private readonly string documentPlace;
+
+        public PrintPreviewControl(string html, string documentName, string documentPlace = null)
         {
             this.html = html;
             this.documentName = documentName;
+            this.documentPlace = documentPlace;
             Content = new Grid { Background = new SolidColorBrush(Colors.White) };
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
@@ -68,6 +72,7 @@ namespace Typedown.Controls
                 coreWebView2.NavigationStarting += (_, args) =>
                     args.Cancel = !WebViewPagePolicy.Matches(args.Uri, previewAddress);
                 coreWebView2.NewWindowRequested += (_, args) => args.Handled = true;
+                Typedown.Services.FileConverter.KeepFilesOf(coreWebView2, documentPlace, tempFile);
                 coreWebView2.Settings.AreDefaultContextMenusEnabled = false;
                 coreWebView2.Settings.AreDevToolsEnabled = false;
                 coreWebView2.Settings.IsStatusBarEnabled = false;

@@ -11,7 +11,7 @@ namespace Typedown.Services
 {
     public class FileConverter : IFileConverter
     {
-        public async Task<MemoryStream> HtmlToPdf(string html, CoreWebView2PrintSettings settings = null)
+        public async Task<MemoryStream> HtmlToPdf(string html, CoreWebView2PrintSettings settings = null, string documentPath = null)
         {
             var tmpWindow = PInvoke.CreateWindowEx(0, "Static", null, 0, 0, 0, 0, 0, 0, 0, 0, 0);
             var tmpFile = Core.Utilities.Common.GetTempFileName(".html");
@@ -25,6 +25,7 @@ namespace Typedown.Services
                     // A navigation refused below completes too: set once.
                     coreWebView2.NavigationCompleted += (s, e) => loadedTaskSource.TrySetResult(true);
                     KeepOn(coreWebView2, tmpFile);
+                    KeepFilesOf(coreWebView2, documentPath, tmpFile);
                     File.WriteAllText(tmpFile, html);
                     coreWebView2.Navigate(tmpFile);
                     await loadedTaskSource.Task;
@@ -75,7 +76,7 @@ namespace Typedown.Services
             webView2settings.ShouldPrintHeaderAndFooter = settings.ShouldPrintHeaderAndFooter;
             webView2settings.HeaderTitle = settings.Header;
             webView2settings.FooterUri = settings.Footer;
-            return await HtmlToPdf(html, webView2settings);
+            return await HtmlToPdf(html, webView2settings, settings.DocumentPath);
         }
 
         private static string Esc(string text) => System.Net.WebUtility.HtmlEncode(text ?? string.Empty);
@@ -93,6 +94,7 @@ namespace Typedown.Services
                     var loaded = new TaskCompletionSource<bool>();
                     coreWebView2.NavigationCompleted += (s, e) => loaded.TrySetResult(true);
                     KeepOn(coreWebView2, tmpFile);
+                    KeepFilesOf(coreWebView2, settings.DocumentPath, tmpFile);
                     File.WriteAllText(tmpFile, html);
                     coreWebView2.Navigate(tmpFile);
                     await loaded.Task;
@@ -160,6 +162,35 @@ namespace Typedown.Services
             var address = new Uri(file).AbsoluteUri;
             web.NavigationStarting += (_, e) => e.Cancel = !Core.Utilities.WebViewPagePolicy.Matches(e.Uri, address);
             web.NewWindowRequested += (_, e) => e.Handled = true;
+        }
+
+        /// <summary>
+        /// A page made of a document's export (the PDF's here, the print preview's) is a file:/// page: //host/a.png in the
+        /// document - Markdown or raw HTML - comes to file://host/a.png in it, and loading that signs in to the host with
+        /// the reader's account. Its file: requests are held to the editor's rule: a network path only on the computer
+        /// the document is on (NetworkPath.MayLoadAddressFor; the audit review of 2026-12-23, 2.1 (3)). The page's own file
+        /// is let through wherever the temporary folder is.
+        /// </summary>
+        internal static void KeepFilesOf(CoreWebView2 web, string documentPath, string pageFile)
+        {
+            var page = new Uri(pageFile).AbsoluteUri;
+            web.AddWebResourceRequestedFilter("file:*", CoreWebView2WebResourceContext.All);
+            web.WebResourceRequested += (sender, e) =>
+            {
+                string address = null;
+                try
+                {
+                    address = e.Request.Uri;
+                    if (WebViewPagePolicy.Matches(address, page) || NetworkPath.MayLoadAddressFor(address, documentPath)) return;
+                    Log.Debug($"export page: a file on another computer not loaded: {LogText.Address(address)}");
+                    e.Response = ((CoreWebView2)sender).Environment.CreateWebResourceResponse(null, 403, "Forbidden", "");
+                }
+                catch (Exception ex)
+                {
+                    Log.Debug($"export page: a file request not weighed ({ex.GetType().Name}); refused");
+                    try { e.Response = ((CoreWebView2)sender).Environment.CreateWebResourceResponse(null, 403, "Forbidden", ""); } catch { }
+                }
+            };
         }
     }
 }

@@ -19,5 +19,8 @@ namespace Typedown.Core.Models
         public string Header { get; set; } = string.Empty;
 
         public string Footer { get; set; } = string.Empty;
+
+        /// <summary>The document exported: a picture on a network share is loaded only from the computer it is on.</summary>
+        public string DocumentPath { get; set; }
     }
 }

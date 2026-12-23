@@ -15,8 +15,11 @@ namespace Typedown.Core.Services
     /// </summary>
     public sealed class PendingExports
     {
-        /// <summary>An export waiting for the page's HTML; a print (the HTML shown in the print preview) has no file.</summary>
-        public sealed record Export(int ConfigId, string FilePath)
+        /// <summary>
+        /// An export waiting for the page's HTML; a print (the HTML shown in the print preview) has no file. DocumentPath:
+        /// the document it was asked for (null when not saved), whose computer the export may read pictures from.
+        /// </summary>
+        public sealed record Export(int ConfigId, string FilePath, string DocumentPath = null)
         {
             public bool IsPrint => FilePath == null;
         }
@@ -29,14 +32,14 @@ namespace Typedown.Core.Services
         public int Count { get { lock (pending) return pending.Count; } }
 
         /// <summary>A new export's ticket: 128 random bits, for this export alone.</summary>
-        public string Add(int configId, string filePath)
+        public string Add(int configId, string filePath, string documentPath = null)
         {
             if (string.IsNullOrEmpty(filePath)) throw new ArgumentException("an export needs its file", nameof(filePath));
-            return Add(new Export(configId, filePath));
+            return Add(new Export(configId, filePath, documentPath));
         }
 
         /// <summary>A print's ticket: the page's HTML for it goes to the print preview, to no file.</summary>
-        public string AddPrint() => Add(new Export(0, null));
+        public string AddPrint(string documentPath = null) => Add(new Export(0, null, documentPath));
 
         private string Add(Export export)
         {

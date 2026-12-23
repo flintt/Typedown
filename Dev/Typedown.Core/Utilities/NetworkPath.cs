@@ -48,6 +48,24 @@ namespace Typedown.Core.Utilities
             return own != null && string.Equals(host, own, StringComparison.OrdinalIgnoreCase);
         }
 
+        /// <summary>
+        /// Whether a page the app renders a document's export in (the PDF's, the print preview's: file:/// pages) may load
+        /// a file: address: as <see cref="MayOpenFor"/> has it for the path the address names. //host/a.png in the document
+        /// comes to file://host/a.png there, and loading it signs in to that host (the audit review of 2026-12-23, 2.1 (3)).
+        /// An address of another scheme is not this rule's (true); a file: address that cannot be read, or that hides a
+        /// separator encoded (%5C, %2F), is refused.
+        /// </summary>
+        public static bool MayLoadAddressFor(string address, string documentPath)
+        {
+            var text = address?.Trim();
+            if (string.IsNullOrEmpty(text) || !text.StartsWith("file:", StringComparison.OrdinalIgnoreCase)) return true;
+            if (text.IndexOf("%5c", StringComparison.OrdinalIgnoreCase) >= 0 || text.IndexOf("%2f", StringComparison.OrdinalIgnoreCase) >= 0) return false;
+            if (!Uri.TryCreate(text, UriKind.Absolute, out var uri) || !uri.IsFile) return false;
+            // file://localhost/C:/... is file:///C:/... to the browser: no host is reached.
+            if (string.Equals(uri.Host, "localhost", StringComparison.OrdinalIgnoreCase)) return true;
+            return MayOpenFor(uri.LocalPath, documentPath);
+        }
+
         /// <summary>A path in Windows' device namespace: \\.\, \\?\ or \??\ at its start (either slash, as Windows reads it).</summary>
         public static bool IsDevicePath(string path)
         {

@@ -58,5 +58,25 @@ namespace Typedown.ReliabilityTests
         [DataRow(@"\\?\UNC\attacker\s\a.png", @"\\nas\docs\n.md", false)]
         public void DevicePaths(string path, string document, bool allowed) =>
             Assert.AreEqual(allowed, NetworkPath.MayOpenFor(path, document), path);
+
+        /// <summary>
+        /// Audit review 2026-12-23, 2.1 (3): the page a PDF is printed from (and the print preview) is a file:/// page, so
+        /// //host/a.png in the document (Markdown or raw HTML) came to file://host/a.png and was loaded from that host. Its
+        /// file: requests are weighed as the editor's pictures are; anything else (the web, data:) is not this rule's.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow("file://attacker/s/a.png", @"C:\notes\n.md", false)]
+        [DataRow("file:////attacker/s/a.png", @"C:\notes\n.md", false)]
+        [DataRow("FILE://attacker/s/a.png", null, false)]
+        [DataRow("file:///%5C%5Cattacker/s/a.png", @"C:\notes\n.md", false)]
+        [DataRow("file://attacker@SSL@443/s/a.png", @"\\attacker\docs\n.md", false)]
+        [DataRow("file://nas/docs/a.png", @"\\NAS\docs\n.md", true)]
+        [DataRow("file:///C:/notes/a.png", @"C:\notes\n.md", true)]
+        [DataRow("file:///C:/Users/x/AppData/Local/Temp/tmp1.html", null, true)]
+        [DataRow("https://example.com/a.png", @"C:\notes\n.md", true)]
+        [DataRow("data:image/png;base64,AAAA", null, true)]
+        [DataRow("file:", null, false)]
+        public void MayLoadAddressFor(string address, string document, bool allowed) =>
+            Assert.AreEqual(allowed, NetworkPath.MayLoadAddressFor(address, document), address);
     }
 }

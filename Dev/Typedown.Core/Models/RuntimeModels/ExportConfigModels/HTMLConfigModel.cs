@@ -10,7 +10,7 @@ namespace Typedown.Core.Models.ExportConfigModels
 
         public string ExtraBody { get; set; } = "";
 
-        public override async Task Export(IServiceProvider serviceProvider, string html, string filePath)
+        public override async Task Export(IServiceProvider serviceProvider, string html, string filePath, string documentPath = null)
         {
             await File.WriteAllTextAsync(filePath, html);
         }
