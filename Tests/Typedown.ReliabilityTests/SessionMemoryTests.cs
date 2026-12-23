@@ -35,6 +35,48 @@ public class SessionMemoryTests
         try { Directory.Delete(dir, true); } catch { }
     }
 
+    // Written while the window is open (the save timer's, every five seconds): when the tabs or the one shown change, and
+    // only then; it was written only as the window closed, and a shutdown or a crash brought back the tabs of the close
+    // before (the audit of 2026-12-23, P13).
+    [TestMethod]
+    public void TheSessionIsWrittenWhenItChangesAndOnlyThen()
+    {
+        var a = Path.Combine(dir, "a.md");
+        var b = Path.Combine(dir, "b.md");
+        File.WriteAllText(a, "a");
+        File.WriteAllText(b, "b");
+        var file = Path.Combine(dir, "session.json");
+
+        Assert.IsTrue(SessionMemory.SaveIfChanged(new[] { a }, 0), "the first tab: written");
+        var first = File.GetLastWriteTimeUtc(file);
+        File.Delete(file);
+        Assert.IsFalse(SessionMemory.SaveIfChanged(new[] { a }, 0), "the same tabs: not written again");
+        Assert.IsFalse(File.Exists(file));
+        Assert.IsTrue(SessionMemory.SaveIfChanged(new[] { a, b }, 1), "a tab opened: written");
+        Assert.IsTrue(SessionMemory.SaveIfChanged(new[] { a, b }, 0), "another one shown: written");
+
+        var session = SessionMemory.Load();
+        CollectionAssert.AreEqual(new[] { a, b }, session.Files);
+        Assert.AreEqual(0, session.ActiveIndex);
+        // The window's close writes it whatever it was; the timer's next one, the same, does not.
+        SessionMemory.Save(new[] { b }, 0);
+        Assert.IsFalse(SessionMemory.SaveIfChanged(new[] { b }, 0));
+        CollectionAssert.AreEqual(new[] { b }, SessionMemory.Load().Files);
+    }
+
+    [TestMethod]
+    public void AFailedWriteIsTriedAgainByTheNextTick()
+    {
+        var a = Path.Combine(dir, "a.md");
+        File.WriteAllText(a, "a");
+        var file = Path.Combine(dir, "session.json");
+        Directory.CreateDirectory(file);
+        Assert.IsFalse(SessionMemory.SaveIfChanged(new[] { a }, 0), "not written: something has its name");
+        Directory.Delete(file);
+        Assert.IsTrue(SessionMemory.SaveIfChanged(new[] { a }, 0), "written by the next tick");
+        CollectionAssert.AreEqual(new[] { a }, SessionMemory.Load().Files);
+    }
+
     [TestMethod]
     public void AFileNotAnsweringDoesNotHoldTheStartAndStaysInTheSession()
     {

@@ -170,6 +170,13 @@ internal static partial class Program
                 ending.WaitForExit(10000);
             }
         }
+        return await StartHostAgain(notes, label, open, shownText);
+    }
+
+    // The host started again after its process ended (closed, or killed: SR05), as the reader starts it: up with a window and
+    // its active document; `open` and `shownText` as CloseAllAndStart's.
+    private static async Task<Client> StartHostAgain(List<string> notes, string label, string? open = null, string? shownText = null)
+    {
         File.Delete(Path.Combine(testRoot, "automation-endpoint.txt"));
         var clock = System.Diagnostics.Stopwatch.StartNew();
         var started = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(hostExe, $"--automation-test-root \"{testRoot}\"" + (open != null ? $" \"{open}\"" : "")) { UseShellExecute = true })!;

@@ -477,6 +477,26 @@ namespace Typedown.Core.ViewModels
                 Log.Debug("session: not written, the last one is still being brought back behind the opened document");
                 return;
             }
+            var (kept, active, activeId, order) = SessionNow(shown);
+            SessionMemory.Save(kept, active, activeId, order);
+        }
+
+        /// <summary>
+        /// The session written while the window is open, when it changed (the save timer's): the tabs and the one shown, as
+        /// <see cref="SaveSession"/> writes them at the close - which was the only time they were, and a shutdown, a crash
+        /// or the app ended from outside brought back the tabs of the close before (the audit of 2026-12-23, P13). Not while
+        /// the last session is still coming back, nor while the host says no (another window open, this one closing).
+        /// </summary>
+        public void SaveSessionIfChanged()
+        {
+            if (FileViewModel.SessionRestorePending || !SessionMemory.MayWriteWhileOpen()) return;
+            var (kept, active, activeId, order) = SessionNow(null);
+            if (SessionMemory.SaveIfChanged(kept, active, activeId, order))
+                Log.Debug($"session: written while open ({kept.Count} file(s), {order.Count} tab(s))");
+        }
+
+        private (List<string> Files, int Active, string ActiveDocumentId, List<string> Order) SessionNow(DocumentTab shown)
+        {
             var files = Tabs.Select(t => t == ActiveTab ? FileViewModel.FilePath : t.FilePath).ToList();
             var shownTab = shown != null && Tabs.Contains(shown) ? shown : ActiveTab;
             var activeIndex = Tabs.IndexOf(shownTab);
@@ -485,7 +505,7 @@ namespace Typedown.Core.ViewModels
             // An untitled document has no place in the file list: it is named by its document id, which its backup keeps
             // (the first file came back active instead, or the last untitled one recovered).
             var order = Tabs.Select((t, i) => SessionMemory.OrderKey(files[i], t.DocumentId)).ToList();
-            SessionMemory.Save(kept, Math.Max(0, kept.IndexOf(activePath)), string.IsNullOrEmpty(activePath) ? shownTab?.DocumentId : null, order);
+            return (kept, Math.Max(0, kept.IndexOf(activePath)), string.IsNullOrEmpty(activePath) ? shownTab?.DocumentId : null, order);
         }
 
         public void Dispose()

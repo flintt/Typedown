@@ -78,6 +78,13 @@ namespace Typedown.Windows
         static MainWindow()
         {
             WindowChrome.WindowHandleOf = element => GetWindow(element)?.Handle ?? 0;
+            // The session written while open (the save timer's) only with one window, not closing: it is the tabs of the
+            // last window closed, and two windows would each write their own (SessionMemory.MayWriteWhileOpen).
+            Core.Services.SessionMemory.MayWriteWhileOpen = () =>
+            {
+                var open = allWindows.Where(w => !w.IsGoingAway).ToList();
+                return open.Count == 1 && !open[0].isClosing;
+            };
         }
 
         public MainWindow()
@@ -155,6 +162,42 @@ namespace Typedown.Windows
             }
             Activate();
             if (Config.WindowsBuild < 22000) KeepTopEdgeInClientArea();
+            WatchEndSession();
+        }
+
+        // ---- Windows signing out or shutting down ----
+
+        private SubclassProc endSessionProc;
+
+        /// <summary>
+        /// Windows signing out, shutting down or restarting (WM_QUERYENDSESSION, then WM_ENDSESSION; an installer's Restart
+        /// Manager too): the session and the caret places written now. Nothing handled it, and the process was ended with
+        /// the session of the last close - the tabs opened since not brought back (the audit of 2026-12-23, P13). Unsaved
+        /// documents' backups are the save timer's, every few seconds, as before.
+        /// </summary>
+        private void WatchEndSession()
+        {
+            if (endSessionProc != null || Handle == 0) return;
+            endSessionProc = (hwnd, msg, wParam, lParam, id, data) =>
+            {
+                if (msg == 0x0011 /* WM_QUERYENDSESSION */ || msg == 0x0016 /* WM_ENDSESSION */ && wParam != 0)
+                    WriteForEndSession(msg == 0x0011 ? "WM_QUERYENDSESSION" : "WM_ENDSESSION", (long)lParam);
+                return DefSubclassProc(hwnd, msg, wParam, lParam);
+            };
+            SetWindowSubclass(Handle, endSessionProc, 2, 0);
+        }
+
+        private void WriteForEndSession(string message, long reason)
+        {
+            try
+            {
+                // The window the reader was in writes the session (as the last one closed would): each window is told.
+                var writer = LastActive != null && !LastActive.IsGoingAway ? LastActive : allWindows.FirstOrDefault(w => !w.IsGoingAway);
+                if (writer == this) AppViewModel?.TabsViewModel?.SaveSession();
+                Core.Services.CursorMemory.Flush();
+                Log.Debug($"windows session ending ({message}, reason 0x{reason:x}): {(writer == this ? "the session and the caret places written" : "the caret places written")}");
+            }
+            catch (Exception ex) { Log.WriteLocal("EndSession", ex.ToString()); }
         }
 
         private void SetCloaked(bool cloaked)

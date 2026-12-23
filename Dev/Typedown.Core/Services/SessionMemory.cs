@@ -35,7 +35,13 @@ namespace Typedown.Core.Services
         }
 
         /// <summary>For the tests: where session.json is (null: the app's local folder), and how a file is looked for.</summary>
-        internal static string StoreFolder { get; set; }
+        internal static string StoreFolder
+        {
+            get => storeFolder;
+            set { lock (writing) { storeFolder = value; lastWritten = null; } }
+        }
+
+        private static string storeFolder;
         internal static Func<string, bool> FileExists { get; set; } = File.Exists;
 
         private static string StorePath => Path.Combine(StoreFolder ?? Config.GetLocalFolderPath(), "session.json");
@@ -136,16 +142,48 @@ namespace Typedown.Core.Services
                 .Select(x => x.Index).ToList();
         }
 
-        public static void Save(IEnumerable<string> files, int activeIndex, string activeDocumentId = null, List<string> order = null)
+        public static void Save(IEnumerable<string> files, int activeIndex, string activeDocumentId = null, List<string> order = null) =>
+            Write(files, activeIndex, activeDocumentId, order, onlyIfChanged: false);
+
+        /// <summary>
+        /// The session written while the window is open (the save timer's), when it is not what was last written: it was
+        /// written only as the window closed, and a shutdown, a crash or the app ended from outside brought back the tabs of
+        /// the close before (the audit of 2026-12-23, P13). True when it was written.
+        /// </summary>
+        public static bool SaveIfChanged(IEnumerable<string> files, int activeIndex, string activeDocumentId = null, List<string> order = null) =>
+            Write(files, activeIndex, activeDocumentId, order, onlyIfChanged: true);
+
+        /// <summary>
+        /// Whether the session may be written while the window is open (<see cref="SaveIfChanged"/>): the host says - with
+        /// one window open. It is the tabs of the last window closed; with two, each writing its own every few seconds, the
+        /// one written last would be whichever changed last.
+        /// </summary>
+        public static Func<bool> MayWriteWhileOpen { get; set; } = () => true;
+
+        // The session last written (its time left out), and one write at a time.
+        private static string lastWritten;
+        private static readonly object writing = new();
+
+        private static bool Write(IEnumerable<string> files, int activeIndex, string activeDocumentId, List<string> order, bool onlyIfChanged)
         {
             try
             {
-                var list = files.Where(f => !string.IsNullOrEmpty(f)).ToList();
-                Directory.CreateDirectory(Path.GetDirectoryName(StorePath));
-                Typedown.Core.Utilities.SafeFile.WriteAllTextAtomic(StorePath, JsonConvert.SerializeObject(new Session { Files = list, ActiveIndex = Math.Max(0, activeIndex), ActiveDocumentId = activeDocumentId, Order = order, Time = DateTime.UtcNow }));
+                var session = new Session { Files = files.Where(f => !string.IsNullOrEmpty(f)).ToList(), ActiveIndex = Math.Max(0, activeIndex), ActiveDocumentId = activeDocumentId, Order = order };
+                var key = JsonConvert.SerializeObject(session);
+                lock (writing)
+                {
+                    if (onlyIfChanged && key == lastWritten) return false;
+                    session.Time = DateTime.UtcNow;
+                    Directory.CreateDirectory(Path.GetDirectoryName(StorePath));
+                    Typedown.Core.Utilities.SafeFile.WriteAllTextAtomic(StorePath, JsonConvert.SerializeObject(session));
+                    lastWritten = key;
+                    return true;
+                }
             }
-            catch
+            catch (Exception ex)
             {
+                Log.Debug($"session: not written: {ex.GetType().Name}: {ex.Message}");
+                return false;
             }
         }
     }

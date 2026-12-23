@@ -221,6 +221,9 @@ namespace Typedown.Core.ViewModels
                     await BackupDirtyBackgroundTabsAsync();
                     return;
                 }
+                // The tabs and the one shown, written when they changed: a shutdown or a crash brings them back (P13).
+                try { TabsViewModel?.SaveSessionIfChanged(); }
+                catch (Exception ex) { Log.Debug($"session: {ex.Message}"); }
                 if (SettingsViewModel.AutoSave)
                 {
                     EditorViewModel.AutoSavedSucc = await AutoSaveFile();
