@@ -13,6 +13,20 @@ namespace Typedown.MobileProtocolTests;
 public class RelayTests
 {
     [TestMethod]
+    public void LimitsPastTheirEndAreNotKnown()
+    {
+        // A degraded inbox's or a trial's allowance ends at "until": past it the PC must not fit a document to the old one
+        // (review 2026-12-23: 1 MB kept after the relay's own allowance was back).
+        var now = new DateTimeOffset(2026, 12, 24, 0, 0, 0, TimeSpan.Zero);
+        var degraded = new RelayLimits("free", 1 << 20, 1 << 20, 1, 5, now);
+        Assert.IsNull(degraded.Current(now), "at its end");
+        Assert.IsNull(degraded.Current(now.AddSeconds(1)), "after it");
+        Assert.AreSame(degraded, degraded.Current(now.AddSeconds(-1)), "before it");
+        var open = new RelayLimits("free", 2 << 20, 5 << 20, 3, 20, null);
+        Assert.AreSame(open, open.Current(now.AddYears(5)), "no end: always known");
+    }
+
+    [TestMethod]
     public async Task SendToAPhoneThroughTheRelay()
     {
         if (Environment.GetEnvironmentVariable("TYPELEAF_RELAY_E2E") != "1") { Assert.Inconclusive("set TYPELEAF_RELAY_E2E=1"); return; }

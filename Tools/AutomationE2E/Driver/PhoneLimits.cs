@@ -209,6 +209,22 @@ internal static partial class Program
                 && message.Contains("fewer or smaller pictures"), "the message says the document's size and the relay's limit: " + message);
             Check(FindIn(window, "PhoneSentNoticeText")?.Current.Name.Contains("too large") != true, "nothing was sent");
             await c.Call("test.dialog.press", new { windowId, button = "close" });
+
+            // The same limits past their end (a degraded inbox's or a trial's, review 2026-12-23): not known any more, so
+            // nothing fitted to them or refused by them - the relay's own allowance takes the document as it is.
+            await Set("phone.limits", new JObject
+            {
+                ["tier"] = "test", ["document_bytes"] = 40 * 1024, ["stored_bytes"] = 50L * 1024 * 1024, ["days"] = 2, ["per_day"] = 30,
+                ["until"] = DateTimeOffset.UtcNow.AddMinutes(-1).ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", System.Globalization.CultureInfo.InvariantCulture),
+            }.ToString());
+            await Task.Delay(500);
+            await Click(window, await WaitFor(window, "SendToPhoneStatus", 10000));
+            var lateText = "";
+            var lateSent = await Eventually(() => Task.FromResult((lateText = FindIn(window, "PhoneSentNoticeText")?.Current.Name ?? "").Contains("PR45 too large")), 90000, 300);
+            string? lateMessage = null;
+            try { lateMessage = (string?)(await c.Call("test.dialog.press", new { windowId, button = "none" }))["content"]; } catch (Exception) { }
+            notes.Add($"limits past their end: the notice \"{lateText}\", a message \"{lateMessage}\"");
+            Check(lateSent && string.IsNullOrEmpty(lateMessage), "limits past their end: the document sent, not refused by them");
         }
         finally
         {

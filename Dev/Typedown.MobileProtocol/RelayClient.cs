@@ -64,6 +64,11 @@ public sealed record RelayLimits(string Tier, long DocumentBytes, long StoredByt
         return new RelayLimits(tier, document, stored, (int)days, (int)perDay, until);
     }
 
+    /// <summary>These limits as still known at <paramref name="now"/>: null once their end has passed (a trial's or a
+    /// degraded inbox's allowance ends and the relay's own takes over then; until it is told again, the PC does not know
+    /// it and fits nothing to the old one - review 2026-12-23).</summary>
+    public RelayLimits? Current(DateTimeOffset now) => Until is { } until && until <= now ? null : this;
+
     /// <summary>As the relay says them (its "limits" object): kept in the PC's state, read back by <see cref="From"/>
     /// (given an object with this under "limits").</summary>
     public JsonObject ToJson()

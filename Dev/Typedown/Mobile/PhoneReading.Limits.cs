@@ -167,13 +167,15 @@ namespace Typedown.Mobile
             RelayUri;
 
         /// <summary>The relay inbox's limits as last told (the state, in memory on a window's thread); null on own storage,
-        /// or from a relay that has not said them.</summary>
+        /// from a relay that has not said them, or past the end they were told with.</summary>
         private static RelayLimits KnownLimits()
         {
 #if AUTOMATION_TEST_HOST
-            if (testLimits != null) return testLimits;
+            if (testLimits != null) return testLimits.Current(DateTimeOffset.Now);
 #endif
-            return StateLimits(ReadStateQuietly());
+            // Past their end (a trial's or a degraded inbox's), not known any more: nothing fitted to them, nothing refused
+            // by them before the relay is asked; its answer tells the new ones (NoteLimits).
+            return StateLimits(ReadStateQuietly())?.Current(DateTimeOffset.Now);
         }
 
         private static RelayLimits StateLimits(JsonObject state) =>
