@@ -310,6 +310,148 @@ internal static partial class Program
         }
     }
 
+    /// <summary>
+    /// HU13 (the review of 2026-12-23, 5.2: order): keys typed into the document while the window's thread is held reach
+    /// it in the order typed, a shortcut among them too. Delete, Left and a letter: Delete takes out the letter after the
+    /// caret first (the File menu opened and closed before: Delete was then registered for the recent list for good, kept
+    /// back by the hook and sent again after the keys typed since, and took out another letter). Then a letter, Ctrl+A and
+    /// a letter: the last letter replaces the whole text (Ctrl+A was kept back and run after it, and nothing was replaced).
+    /// </summary>
+    private static async Task HU13(List<string> notes)
+    {
+        using var c = await Session("e2e HU13");
+        using var blocker = await Session("e2e HU13 block");
+        var id = await Open(c, Fixture("hu13.md", "# HU13\n\nabcdef\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<string> Text() => ((string)(await Get(c, id))["text"]!).Replace("\r\n", "\n");
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "visual", sidePane = new { open = false } });
+            await WaitUntilDrawn(c, windowId, id, "abcdef");
+            // The File menu with its recent list opened and closed, as a reader does now and then.
+            await FileMenuByClick(window);
+            await Task.Delay(600);
+            await CloseMenus();
+            await ClickEditorText(c, windowId, window, "abcdef");
+            await Task.Delay(300);
+            Chord("End");
+            for (var i = 0; i < 3; i++) Chord("Left");
+            await Task.Delay(500);
+
+            var block = blocker.Call("test.ui.block", new { windowId, ms = 3000 });
+            await Task.Delay(500);
+            Chord("Delete");
+            Chord("Left");
+            TypeText("X");
+            var typedWhileHeld = !block.IsCompleted;
+            await block.WaitAsync(TimeSpan.FromSeconds(20));
+            var first = "";
+            await Eventually(async () => !(first = await Text()).Contains("abcdef"), 4000, 200);
+            notes.Add($"Delete, Left, X with the caret after abc, the thread held: {first.Replace("\n", "\\n")}");
+            Check(typedWhileHeld, "the keys were typed while the window's thread was held");
+            Check(first.Contains("abXcef"), $"Delete, Left and X reach the document in that order: abXcef ('{first.Replace("\n", "\\n")}'; 'abXdef' is Delete run after the others)");
+
+            await Task.Delay(800);
+            block = blocker.Call("test.ui.block", new { windowId, ms = 3000 });
+            await Task.Delay(500);
+            TypeText("Q");
+            Chord("Ctrl+A");
+            TypeText("Z");
+            typedWhileHeld = !block.IsCompleted;
+            await block.WaitAsync(TimeSpan.FromSeconds(20));
+            var second = "";
+            await Eventually(async () => !(second = await Text()).Contains("abXcef"), 4000, 200);
+            await Task.Delay(1000);
+            second = await Text();
+            notes.Add($"Q, Ctrl+A, Z, the thread held: {second.Replace("\n", "\\n")}");
+            Check(typedWhileHeld, "the second keys were typed while the window's thread was held");
+            Check(second.Contains('Z') && !second.Contains('Q'),
+                $"Q, Ctrl+A, Z reach the document in that order: Z replaces the text Q was typed in ('{second.Replace("\n", "\\n")}'; Q and Z both there is Ctrl+A run after Z)");
+        }
+        finally
+        {
+            try { await CloseMenus(); } catch { }
+            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+        }
+    }
+
+    /// <summary>
+    /// HU14 (the review of 2026-12-23, 5.2: another program): the window's thread held, the user goes to another program
+    /// (Notepad) and types there, shortcuts of this app among the keys: they all reach that program, in order, and none is
+    /// run in this app when its thread is free (its keyboard hook, which its thread takes away as the window is left, is
+    /// still in while the thread is held). Ctrl+Z and Ctrl+A were kept from Notepad and run in the document behind it.
+    /// </summary>
+    private static async Task HU14(List<string> notes)
+    {
+        using var c = await Session("e2e HU14");
+        using var blocker = await Session("e2e HU14 block");
+        var id = await Open(c, Fixture("hu14.md", "# HU14\n\nkeep this\n"));
+        var windowId = await WindowIdOf(c, id);
+        var window = await WindowOf(windowId, c);
+        async Task<string> Text() => ((string)(await Get(c, id))["text"]!).Replace("\r\n", "\n");
+        Process? other = null;
+        try
+        {
+            await c.Call("window.setView", new { windowId, mode = "visual", sidePane = new { open = false }, bounds = new { x = 40, y = 40, width = 1000, height = 700 } });
+            await WaitUntilDrawn(c, windowId, id, "keep this");
+            other = Process.Start(new ProcessStartInfo("notepad.exe") { UseShellExecute = true })!;
+            var otherWindow = IntPtr.Zero;
+            await Eventually(() => { other.Refresh(); otherWindow = other.MainWindowHandle; return Task.FromResult(otherWindow != IntPtr.Zero); }, 10000, 200);
+            Check(otherWindow != IntPtr.Zero, "Notepad is open");
+            MlMoveWindow(otherWindow, 700, 300, 500, 400, true);
+            await Task.Delay(800);
+            // Back to the app, a letter typed in the document: something its Ctrl+Z would take back.
+            await ClickEditorText(c, windowId, window, "keep this");
+            Chord("End");
+            TypeText("Q");
+            await Eventually(async () => (await Text()).Contains("keep thisQ"), 3000, 150);
+            await Task.Delay(1200);
+            var before = await Text();
+            Check(GetForegroundWindow() == window, "the app in front before its thread is held");
+
+            var block = blocker.Call("test.ui.block", new { windowId, ms = 5000 });
+            await Task.Delay(400);
+            await Activate(otherWindow);
+            var inFront = GetForegroundWindow() == otherWindow;
+            await Task.Delay(300);
+            TypeText("abc");
+            Chord("Ctrl+Z");
+            Chord("Ctrl+A");
+            TypeText("z");
+            var typedWhileHeld = !block.IsCompleted;
+            await block.WaitAsync(TimeSpan.FromSeconds(20));
+            await Task.Delay(1500);
+            var after = await Text();
+            var notepad = WindowText(otherWindow);
+            notes.Add($"typed in Notepad while the app's thread was held: Notepad has '{notepad}'; the document {(after == before ? "unchanged" : "now '" + after.Replace("\n", "\\n") + "'")}");
+            Check(inFront, "Notepad in front while the app's thread is held");
+            Check(typedWhileHeld, "the keys were typed while the window's thread was held");
+            Check(after == before, $"no key typed in Notepad is run in the app's document ('{after.Replace("\n", "\\n")}' against '{before.Replace("\n", "\\n")}')");
+            Check(notepad == "z", $"Notepad gets every key, in order: abc, Ctrl+Z, Ctrl+A, z leave 'z' ('{notepad}'; 'abcz' is Ctrl+Z and Ctrl+A kept from it)");
+        }
+        finally
+        {
+            try { other?.Kill(); other?.WaitForExit(3000); } catch { }
+            try { await Activate(window); } catch { }
+            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+        }
+    }
+
+    /// <summary>The text of another program's window (Notepad's, old or new): its edit field's value or its document's text.</summary>
+    private static string? WindowText(IntPtr window)
+    {
+        var root = AutomationElement.FromHandle(window);
+        foreach (var type in new[] { ControlType.Document, ControlType.Edit })
+        {
+            var e = root.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, type));
+            if (e == null) continue;
+            if (e.TryGetCurrentPattern(TextPattern.Pattern, out var t)) return ((TextPattern)t).DocumentRange.GetText(-1).TrimEnd('\r', '\n');
+            if (e.TryGetCurrentPattern(ValuePattern.Pattern, out var v)) return ((ValuePattern)v).Current.Value.TrimEnd('\r', '\n');
+        }
+        return null;
+    }
+
     private static async Task<int> RowCount(Client c, string windowId) => (int?)(await FolderState(c, windowId))["rowCount"] ?? -1;
 
     /// <summary>
