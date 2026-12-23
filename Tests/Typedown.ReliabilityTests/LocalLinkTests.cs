@@ -97,6 +97,34 @@ namespace Typedown.ReliabilityTests
             Assert.AreEqual(LocalLink.Kind.Missing, LocalLink.Resolve(new Uri(Path.Combine(folder, "nope.pdf")).AbsoluteUri, folder).Kind);
         }
 
+        /// <summary>
+        /// Audit review 2026-12-23, 2.1 (2): a path on another computer was looked for (File.Exists) before the question -
+        /// the handshake with that computer made before the reader said anything. Now it is not looked at: OtherComputer,
+        /// and the click asks first. Every way of writing one, a device path to the network redirector too. (Missing, as it
+        /// was, means it was looked for.)
+        /// </summary>
+        [TestMethod]
+        public void APathOnAnotherComputerIsNotLookedFor()
+        {
+            foreach (var link in new[] { @"\\attacker\s\x.pdf", "//attacker/s/x.pdf", "file://attacker/s/x.pdf", "file:////attacker/s/x.pdf",
+                @"\\?\UNC\attacker\s\x.pdf", @"\\.\UNC\attacker\s\x.pdf", @"\\.\GLOBALROOT\Device\Mup\attacker\s\x.pdf", @"\??\UNC\attacker\s\x.pdf",
+                "%5C%5Cattacker%5Cs%5Cx.pdf", @"\\attacker@SSL@443\s\x.md#part" })
+            {
+                foreach (var document in new[] { folder, @"\\nas\docs", null })
+                    Assert.AreEqual(LocalLink.Kind.OtherComputer, LocalLink.Resolve(link, document).Kind, $"{link} from {document ?? "an unsaved document"}");
+            }
+        }
+
+        [TestMethod]
+        public void APathOnTheDocumentsOwnComputerIsLookedFor()
+        {
+            // The document is on \\nas: its neighbours there are looked for (and not found here), not asked about.
+            foreach (var link in new[] { @"\\nas\docs\x.pdf", "//NAS/docs/x.pdf", @"\\?\UNC\nas\docs\x.pdf", "x.pdf" })
+                Assert.AreNotEqual(LocalLink.Kind.OtherComputer, LocalLink.Resolve(link, @"\\nas\docs").Kind, link);
+            // A drive's own path written long is a local path.
+            Assert.AreNotEqual(LocalLink.Kind.OtherComputer, LocalLink.Resolve(@"\\?\C:\notes\x.pdf", folder).Kind);
+        }
+
         [TestMethod]
         public void ARelativeDestinationWithoutADocumentFolderIsMissing()
         {

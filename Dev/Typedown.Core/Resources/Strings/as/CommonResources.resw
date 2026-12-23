@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>পৃষ্ঠাখনে ক্লিক বা কী টিপা নোহোৱাকৈ ইয়াক খুলিবলৈ ক'লে।</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>আন এটা কম্পিউটাৰত থকা ছবি (দেখুওৱা নহয়)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>ই আন এটা কম্পিউটাৰত আছে। খুলিলে আপোনাৰ Windows ছাইন-ইনেৰে সেই কম্পিউটাৰৰ সৈতে সংযোগ হ’ব।</value>
+  </data>
 </root>

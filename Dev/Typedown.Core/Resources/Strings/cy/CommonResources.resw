@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>Gofynnodd y dudalen i'w agor heb glic na gwasgu bysell.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Llun ar gyfrifiadur arall (heb ei ddangos)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Mae ar gyfrifiadur arall. Mae ei agor yn cysylltu â’r cyfrifiadur hwnnw gyda’ch mewngofnod Windows.</value>
+  </data>
 </root>

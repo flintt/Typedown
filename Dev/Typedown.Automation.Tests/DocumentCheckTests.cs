@@ -42,6 +42,53 @@ namespace Typedown.Automation.Tests
             Assert.Empty(problems);
         }
 
+        /// <summary>
+        /// Audit review 2026-12-23, 2.1 (1): the check (and every export, which runs it first) looked for a picture or a
+        /// linked file on another computer - File.Exists on \\attacker\s\a.png signs in to it. Not looked at now, however
+        /// written: a picture there is named as one the editor does not show (it reads pictures only from the document's
+        /// own computer), a link is left alone (it is not opened without a question).
+        /// </summary>
+        [Fact]
+        public void Nothing_on_another_computer_is_looked_for()
+        {
+            var looked = new List<string>();
+            bool Exists(string path) { looked.Add(path); return false; }
+            var markdown = string.Join("\n", new[]
+            {
+                @"![a](\\attacker\s\a.png)",
+                @"<img src=""\\attacker\s\b.png"">",
+                @"![c](file://attacker/s/c.png)",
+                @"![d](file:////attacker/s/d.png)",
+                // A "?" ends the path (a query) unless it is written encoded.
+                @"![e](\\%3F\UNC\attacker\s\e.png)",
+                @"![f](\\.\GLOBALROOT\Device\Mup\attacker\s\f.png)",
+                @"![g](%5C%5Cattacker%5Cs%5Cg.png)",
+                @"![h](\%3F%3F\UNC\attacker\s\h.png)",
+                @"[l](\\attacker\s\l.pdf) [m](file://attacker/s/m.pdf)",
+                "",
+                @"[def]: \\attacker\s\def.pdf",
+            });
+            foreach (var folder in new[] { Folder, @"\\nas\docs", null })
+            {
+                looked.Clear();
+                var problems = DocumentCheck.Run(markdown, folder, folder, null, Exists);
+                Assert.DoesNotContain(looked, p => p.Contains("attacker"));
+                Assert.Equal(new[] { "a.png", "b.png", "c.png", "d.png", "e.png", "f.png", "g.png", "h.png" },
+                    problems.Select(p => p.Target[^5..]));
+                Assert.All(problems, p => Assert.Equal(DocumentProblemKind.ImageOnOtherComputer, p.Kind));
+            }
+        }
+
+        [Fact]
+        public void A_document_on_a_share_has_its_neighbours_there_looked_for()
+        {
+            var looked = new List<string>();
+            var problems = DocumentCheck.Run(@"![a](\\nas\docs\a.png) ![b](//NAS/docs/b.png) [c](\\?\UNC\nas\docs\c.pdf)", @"\\nas\docs", @"\\nas\docs", null,
+                path => { looked.Add(path); return false; });
+            Assert.Equal(new[] { DocumentProblemKind.MissingImage, DocumentProblemKind.MissingFile }, problems.Select(p => p.Kind));
+            Assert.Equal(2, looked.Count);
+        }
+
         [Fact]
         public void An_untitled_document_has_only_its_headings_looked_at()
         {

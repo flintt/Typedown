@@ -1712,4 +1712,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>እቲ ገጽ ብዘይ ጠውቕ ወይ ምጽቃጥ መፍትሕ ክኽፈት ሓቲቱ።</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>ስእሊ ኣብ ካልእ ኮምፒተር እዩ (ኣይርአን)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>ኣብ ካልእ ኮምፒተር እዩ። ምኽፋቱ ብናይ Windows ምእታውኩም ምስቲ ኮምፒተር የራኽብ።</value>
+  </data>
 </root>

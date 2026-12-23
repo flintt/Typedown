@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>Orriak klik edo teklarik gabe irekitzeko eskatu du.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Beste ordenagailu bateko irudia (ez da erakusten)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Beste ordenagailu batean dago. Irekitzean ordenagailu horretara konektatzen da zure Windows saio-hasierarekin.</value>
+  </data>
 </root>

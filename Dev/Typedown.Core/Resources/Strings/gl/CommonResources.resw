@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>A páxina pediu abrilo sen un clic nin unha tecla.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Imaxe noutro ordenador (non se mostra)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Está noutro ordenador. Ao abrilo conéctase a ese ordenador co teu inicio de sesión de Windows.</value>
+  </data>
 </root>

@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>Síðan bað um að opna það án smells eða lyklaborðsinnsláttar.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Mynd á annarri tölvu (ekki sýnd)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Það er á annarri tölvu. Ef það er opnað tengist það þeirri tölvu með Windows-innskráningu þinni.</value>
+  </data>
 </root>

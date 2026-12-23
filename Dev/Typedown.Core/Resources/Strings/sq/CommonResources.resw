@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>Faqja kërkoi ta hapë pa një klikim ose shtypje tasti.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Figurë në një kompjuter tjetër (nuk shfaqet)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Është në një kompjuter tjetër. Hapja e tij lidhet me atë kompjuter me hyrjen tuaj në Windows.</value>
+  </data>
 </root>

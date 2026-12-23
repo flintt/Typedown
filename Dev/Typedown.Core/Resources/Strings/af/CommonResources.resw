@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>Die bladsy het gevra om dit oop te maak sonder 'n klik of sleuteldruk.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Prent op 'n ander rekenaar (nie gewys nie)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Dit is op 'n ander rekenaar. As jy dit oopmaak, koppel dit aan daardie rekenaar met jou Windows-aanmelding.</value>
+  </data>
 </root>

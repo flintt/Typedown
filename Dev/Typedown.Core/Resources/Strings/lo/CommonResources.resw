@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>ໜ້ານີ້ຂໍໃຫ້ເປີດມັນໂດຍບໍ່ມີການຄລິກ ຫຼື ກົດປຸ່ມ.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>ຮູບຢູ່ໃນຄອມພິວເຕີອື່ນ (ບໍ່ສະແດງ)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>ມັນຢູ່ໃນຄອມພິວເຕີອື່ນ. ການເປີດມັນຈະເຊື່ອມຕໍ່ກັບຄອມພິວເຕີນັ້ນດ້ວຍການເຂົ້າສູ່ລະບົບ Windows ຂອງທ່ານ.</value>
+  </data>
 </root>

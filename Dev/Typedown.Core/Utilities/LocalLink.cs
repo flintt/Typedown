@@ -23,6 +23,11 @@ namespace Typedown.Core.Utilities
             Folder,
             /// <summary>A local path with nothing there; Path is where it was looked for (or the path as written, with no folder to look in).</summary>
             Missing,
+            /// <summary>
+            /// A path on another computer than the document's (a network path, NetworkPath.MayOpenFor): not looked at -
+            /// looking signs in to that computer - and opened only when the reader says so. Path is the path as resolved.
+            /// </summary>
+            OtherComputer,
         }
 
         public readonly record struct Target(Kind Kind, string Path);
@@ -44,14 +49,28 @@ namespace Typedown.Core.Utilities
             {
                 // Uri decodes the path and leaves any ?query and #fragment out of LocalPath.
                 if (!Uri.TryCreate(link, UriKind.Absolute, out var uri) || !uri.IsFile) return new(Kind.Missing, link);
-                return Find(new[] { uri.LocalPath }, null) ?? new(Kind.Missing, uri.LocalPath);
+                return Elsewhere(new[] { uri.LocalPath }, documentFolder) ?? Find(new[] { uri.LocalPath }, null) ?? new(Kind.Missing, uri.LocalPath);
             }
             // A scheme of more than one letter (C: is a drive): a web address, mailto:, an app's own protocol.
             if (scheme.IsMatch(link)) return new(Kind.NotLocal, null);
             var end = link.IndexOfAny(new[] { '?', '#' });
             var decoded = Uri.UnescapeDataString(end < 0 ? link : link[..end]);
             var candidates = decoded == link ? new[] { link } : new[] { decoded, link };
-            return Find(candidates, documentFolder) ?? new(Kind.Missing, FullPath(decoded, documentFolder) ?? decoded);
+            return Elsewhere(candidates, documentFolder) ?? Find(candidates, documentFolder) ?? new(Kind.Missing, FullPath(decoded, documentFolder) ?? decoded);
+        }
+
+        // Any way of reading the link that leads to another computer than the document's: nothing is looked for, before
+        // the reader is asked - File.Exists on \\host\share\x is already the sign-in to that host (the audit review of
+        // 2026-12-23, 2.1 (2)). Weighed as written and as resolved against the document's folder.
+        private static Target? Elsewhere(IEnumerable<string> candidates, string documentFolder)
+        {
+            foreach (var candidate in candidates)
+            {
+                var full = FullPath(candidate, documentFolder);
+                if (!NetworkPath.MayOpenFor(candidate, documentFolder) || (full != null && !NetworkPath.MayOpenFor(full, documentFolder)))
+                    return new(Kind.OtherComputer, full ?? candidate);
+            }
+            return null;
         }
 
         private static Target? Find(IEnumerable<string> candidates, string documentFolder)

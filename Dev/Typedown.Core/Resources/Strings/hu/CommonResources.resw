@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>Az oldal kattintás vagy billentyűleütés nélkül kérte a megnyitását.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Kép egy másik számítógépen (nem jelenik meg)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Egy másik számítógépen van. Megnyitásakor a Windows-bejelentkezésével csatlakozik ahhoz a számítógéphez.</value>
+  </data>
 </root>

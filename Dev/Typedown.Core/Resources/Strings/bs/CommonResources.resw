@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>Stranica je zatražila da se otvori bez klika ili pritiska tipke.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Slika na drugom računaru (ne prikazuje se)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Nalazi se na drugom računaru. Otvaranje se povezuje s tim računarom pomoću vaše Windows prijave.</value>
+  </data>
 </root>

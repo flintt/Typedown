@@ -817,6 +817,16 @@ namespace Typedown.Controls
                         Log.Debug($"editor: a link's file is not there: {Core.Utilities.LogText.Address(target.Path)}");
                         await AppContentDialog.Create(Locale.GetString("DocumentCheck.MissingFile"), target.Path, Locale.GetDialogString("Ok")).ShowAsync(XamlRoot);
                         return;
+                    // On another computer than the document's: not looked at (that alone signs in to it), asked about first
+                    // (the audit review of 2026-12-23, 2.1 (2)); a program there asks once more, as it would here.
+                    case LocalLink.Kind.OtherComputer:
+                        Log.Debug($"editor: a link to another computer: {Core.Utilities.LogText.Address(target.Path)}");
+                        if (!unasked && !await AskToOpen(TitleText(target.Path), Locale.GetString("LinkOtherComputer.Content"), target.Path)) return;
+                        if (FileTypeHelper.IsMarkdownFile(target.Path)) { Utilities.Common.OpenNewWindow(new[] { target.Path }); return; }
+                        if (LocalLink.IsProgramOrScript(target.Path) &&
+                            !await AskToOpen(System.IO.Path.GetFileName(target.Path), Locale.GetString("LinkRunsProgram.Content"), target.Path)) return;
+                        Core.Utilities.Common.OpenUrl(target.Path);
+                        return;
                     case LocalLink.Kind.File when FileTypeHelper.IsMarkdownFile(target.Path):
                         Utilities.Common.OpenNewWindow(new[] { target.Path });
                         return;

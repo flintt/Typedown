@@ -71,6 +71,7 @@ namespace Typedown.Core.Controls
                 DocumentProblemKind.MissingImage => new() { Problem = problem, Title = Locale.GetString("DocumentCheck.MissingImage"), Detail = where + problem.Target },
                 DocumentProblemKind.MissingFile => new() { Problem = problem, Title = Locale.GetString("DocumentCheck.MissingFile"), Detail = where + problem.Target },
                 DocumentProblemKind.MissingHeading => new() { Problem = problem, Title = Locale.GetString("DocumentCheck.MissingHeading"), Detail = where + problem.Target },
+                DocumentProblemKind.ImageOnOtherComputer => new() { Problem = problem, Title = Locale.GetString("DocumentCheck.ImageOnOtherComputer"), Detail = where + problem.Target },
                 _ => new()
                 {
                     Problem = problem,

@@ -1729,4 +1729,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>页面在没有点击或按键的情况下要求打开它。</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>图片在另一台电脑上（不显示）</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>它在另一台电脑上。打开它会用你的 Windows 登录信息连接那台电脑。</value>
+  </data>
 </root>

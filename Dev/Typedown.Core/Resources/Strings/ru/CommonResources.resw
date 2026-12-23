@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>Страница попросила открыть его без щелчка или нажатия клавиши.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Изображение на другом компьютере (не показывается)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Он находится на другом компьютере. При открытии выполняется подключение к этому компьютеру с вашими учётными данными Windows.</value>
+  </data>
 </root>

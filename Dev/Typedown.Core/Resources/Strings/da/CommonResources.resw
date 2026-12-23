@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>Siden bad om at åbne det uden et klik eller tastetryk.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Billede på en anden computer (vises ikke)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Den ligger på en anden computer. Når du åbner den, oprettes der forbindelse til den computer med dit Windows-login.</value>
+  </data>
 </root>

@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>Trang đã yêu cầu mở nó mà không có cú nhấp hay phím bấm nào.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Ảnh trên máy tính khác (không hiển thị)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Nó nằm trên một máy tính khác. Mở nó sẽ kết nối tới máy tính đó bằng thông tin đăng nhập Windows của bạn.</value>
+  </data>
 </root>

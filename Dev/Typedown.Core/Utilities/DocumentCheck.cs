@@ -16,6 +16,11 @@ namespace Typedown.Core.Utilities
         MissingHeading,
         /// <summary>A formula or diagram the editor could not draw (the page says which).</summary>
         NotDrawn,
+        /// <summary>
+        /// A picture on another computer than the document's (a network path): not looked for - that alone signs in to the
+        /// computer - and not shown, nor put in a PDF or Word export (NetworkPath.MayOpenFor).
+        /// </summary>
+        ImageOnOtherComputer,
     }
 
     /// <summary>One problem: what it is, its line (1-based; 0 when not known), what it points at, and the text to find it by.</summary>
@@ -76,11 +81,19 @@ namespace Typedown.Core.Utilities
             }
             return problems;
 
+            // A path on another computer than the document's is not looked for: File.Exists on \\host\share\x signs in to
+            // that host with the reader's account (the audit review of 2026-12-23, 2.1 (1); every export runs this check
+            // first). Weighed as written and as resolved: a relative path may land on a share through the picture folder.
+            bool Elsewhere(string path, string full) =>
+                !NetworkPath.MayOpenFor(path, documentFolder) || (full != null && !NetworkPath.MayOpenFor(full, documentFolder));
+
             void CheckPicture(string target, int line, string found)
             {
                 if (!IsLocal(target, out var path) || path.StartsWith("#")) return;
                 var full = Resolve(imageFolder, path);
-                if (full != null && !exists(full)) problems.Add(new(DocumentProblemKind.MissingImage, line, target, found));
+                // Not shown in the editor, nor put in a PDF or Word: said, not looked for.
+                if (Elsewhere(path, full)) problems.Add(new(DocumentProblemKind.ImageOnOtherComputer, line, target, found));
+                else if (full != null && !exists(full)) problems.Add(new(DocumentProblemKind.MissingImage, line, target, found));
             }
 
             void CheckLink(string target, int line, string found)
@@ -94,6 +107,8 @@ namespace Typedown.Core.Utilities
                     return;
                 }
                 var full = Resolve(documentFolder, path);
+                // A link elsewhere is left as it is: a click on it asks first (LocalLink.Kind.OtherComputer).
+                if (Elsewhere(path, full)) return;
                 if (full != null && !exists(full)) problems.Add(new(DocumentProblemKind.MissingFile, line, target, found));
             }
         }

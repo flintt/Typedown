@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>I tono te whārangi kia huakina me te kore pāwhiri, pēhi pātuhi rānei.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>He pikitia kei tētahi atu rorohiko (kāore e whakaaturia)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Kei tētahi atu rorohiko. Mā te huaki ka tūhono ki taua rorohiko mā tō takiuru Windows.</value>
+  </data>
 </root>

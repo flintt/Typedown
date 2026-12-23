@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>କ୍ଲିକ୍ କିମ୍ବା କି ଦବାଇବା ବିନା ପୃଷ୍ଠା ଏହାକୁ ଖୋଲିବାକୁ କହିଲା।</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>ଅନ୍ୟ କମ୍ପ୍ୟୁଟରରେ ଥିବା ଛବି (ଦେଖାଯାଏ ନାହିଁ)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>ଏହା ଅନ୍ୟ ଏକ କମ୍ପ୍ୟୁଟରରେ ଅଛି। ଖୋଲିଲେ ଆପଣଙ୍କ Windows ସାଇନ୍-ଇନ୍ ସହ ସେହି କମ୍ପ୍ୟୁଟର ସହ ସଂଯୋଗ ହେବ।</value>
+  </data>
 </root>

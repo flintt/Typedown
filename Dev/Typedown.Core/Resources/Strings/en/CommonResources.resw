@@ -1565,6 +1565,10 @@
   <data name="DocumentCheck.MissingFile" xml:space="preserve">
     <value>Linked file not found</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Picture on another computer (not shown)</value>
+    <comment>检查文档的一行：图片路径在另一台电脑上（网络路径，不是文档所在的那台），编辑器不读它、不显示，导出 PDF/Word 也不带；下一行是行号和路径</comment>
+  </data>
   <data name="LinkRunsProgram.Title" xml:space="preserve">
     <value>Open {0}?</value>
     <comment>A link in the document leads to a program or a script; {0} is its file name</comment>
@@ -1580,6 +1584,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>The page asked to open it without a click or key press.</value>
     <comment>页面在用户没有点击或按键时要求打开链接（可能是页面里的脚本）：标题 "Open {0}?" 下面、地址上面的一句；按钮 Open 和 Cancel</comment>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>It is on another computer. Opening it connects to that computer with your Windows sign-in.</value>
+    <comment>链接指向另一台电脑上的文件（网络路径，不是文档所在的那台）：标题 "Open {0}?" 下面、完整路径上面的一句；按钮 Open 和 Cancel</comment>
   </data>
   <data name="DocumentCheck.MissingHeading" xml:space="preserve">
     <value>No heading with this anchor</value>

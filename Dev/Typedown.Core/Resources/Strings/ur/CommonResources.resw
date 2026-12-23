@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>صفحے نے کلک یا کلید دبائے بغیر اسے کھولنے کو کہا۔</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>دوسرے کمپیوٹر پر تصویر (دکھائی نہیں جاتی)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>یہ دوسرے کمپیوٹر پر ہے۔ اسے کھولنے سے آپ کے Windows سائن اِن کے ساتھ اس کمپیوٹر سے کنکشن ہوتا ہے۔</value>
+  </data>
 </root>

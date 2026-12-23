@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>ಕ್ಲಿಕ್ ಅಥವಾ ಕೀ ಒತ್ತದೆ ಪುಟ ಇದನ್ನು ತೆರೆಯಲು ಕೇಳಿತು.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>ಬೇರೆ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಚಿತ್ರ (ತೋರಿಸಲಾಗುವುದಿಲ್ಲ)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>ಇದು ಬೇರೆ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿದೆ. ತೆರೆದರೆ ನಿಮ್ಮ Windows ಸೈನ್-ಇನ್ ಬಳಸಿ ಆ ಕಂಪ್ಯೂಟರ್‌ಗೆ ಸಂಪರ್ಕಿಸುತ್ತದೆ.</value>
+  </data>
 </root>

@@ -1727,4 +1727,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>頁面在沒有點擊或按鍵的情況下要求開啟它。</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>圖片在另一台電腦上（不顯示）</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>它在另一台電腦上。開啟它會用你的 Windows 登入資訊連線到那台電腦。</value>
+  </data>
 </root>

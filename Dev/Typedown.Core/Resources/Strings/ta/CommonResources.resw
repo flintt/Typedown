@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>கிளிக் அல்லது விசை அழுத்தம் இல்லாமல் பக்கம் இதைத் திறக்கக் கேட்டது.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>வேறொரு கணினியில் உள்ள படம் (காட்டப்படாது)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>இது வேறொரு கணினியில் உள்ளது. திறந்தால் உங்கள் Windows உள்நுழைவைக் கொண்டு அந்தக் கணினியுடன் இணைக்கும்.</value>
+  </data>
 </root>

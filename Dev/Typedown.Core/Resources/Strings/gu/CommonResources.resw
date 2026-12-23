@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>પેજે ક્લિક કે કી દબાવ્યા વિના તેને ખોલવાનું કહ્યું.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>બીજા કમ્પ્યુટર પરની છબી (બતાવાતી નથી)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>તે બીજા કમ્પ્યુટર પર છે. તેને ખોલવાથી તમારા Windows સાઇન-ઇન વડે તે કમ્પ્યુટર સાથે જોડાણ થાય છે.</value>
+  </data>
 </root>

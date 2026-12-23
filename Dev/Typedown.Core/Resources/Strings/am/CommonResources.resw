@@ -1712,4 +1712,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>ገጹ ያለ ጠቅታ ወይም ቁልፍ መጫን እንዲከፈት ጠይቋል።</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>ምስሉ በሌላ ኮምፒውተር ላይ ነው (አይታይም)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>በሌላ ኮምፒውተር ላይ ነው። መክፈቱ በWindows መግቢያዎ ከዚያ ኮምፒውተር ጋር ያገናኛል።</value>
+  </data>
 </root>

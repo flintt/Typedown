@@ -1655,4 +1655,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>A página pediu para abri-lo sem um clique ou tecla.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>Imagem noutro computador (não mostrada)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>Está noutro computador. Abri-lo liga-se a esse computador com o seu início de sessão do Windows.</value>
+  </data>
 </root>

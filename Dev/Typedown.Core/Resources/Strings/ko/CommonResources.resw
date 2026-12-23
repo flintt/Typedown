@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>클릭이나 키 입력 없이 페이지가 열기를 요청했습니다.</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>다른 컴퓨터에 있는 이미지(표시 안 됨)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>다른 컴퓨터에 있습니다. 열면 Windows 로그인 정보로 그 컴퓨터에 연결됩니다.</value>
+  </data>
 </root>

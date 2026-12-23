@@ -1713,4 +1713,10 @@
   <data name="LinkWithoutInput.Content" xml:space="preserve">
     <value>หน้าเว็บขอให้เปิดโดยไม่มีการคลิกหรือกดแป้น</value>
   </data>
+  <data name="DocumentCheck.ImageOnOtherComputer" xml:space="preserve">
+    <value>รูปภาพอยู่บนคอมพิวเตอร์เครื่องอื่น (ไม่แสดง)</value>
+  </data>
+  <data name="LinkOtherComputer.Content" xml:space="preserve">
+    <value>สิ่งนี้อยู่บนคอมพิวเตอร์เครื่องอื่น การเปิดจะเชื่อมต่อกับคอมพิวเตอร์เครื่องนั้นด้วยการลงชื่อเข้าใช้ Windows ของคุณ</value>
+  </data>
 </root>
