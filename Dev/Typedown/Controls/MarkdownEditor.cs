@@ -776,6 +776,8 @@ namespace Typedown.Controls
         /// there says so, where nothing happened (from flintt/Typedown#8; the audit of 2026-12-23, M2). The page asking
         /// with no click or key of the user's just before (a script in it) is asked about first, whatever the link.
         /// </summary>
+        private bool askingUnasked;
+
         private async void OpenLink(string uri)
         {
             try
@@ -788,7 +790,11 @@ namespace Typedown.Controls
                 if (unasked)
                 {
                     Log.Debug($"editor: a link asked for with no click or key just before: {Core.Utilities.LogText.Address(target.Path ?? uri)}");
-                    if (!await AskToOpen(TitleText(target.Path ?? uri), Locale.GetString("LinkWithoutInput.Content"), target.Path ?? uri)) return;
+                    // One such question at a time: a script asking again and again does not pile them up.
+                    if (askingUnasked) return;
+                    askingUnasked = true;
+                    try { if (!await AskToOpen(TitleText(target.Path ?? uri), Locale.GetString("LinkWithoutInput.Content"), target.Path ?? uri)) return; }
+                    finally { askingUnasked = false; }
                 }
                 switch (target.Kind)
                 {
