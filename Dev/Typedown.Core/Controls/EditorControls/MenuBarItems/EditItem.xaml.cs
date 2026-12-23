@@ -40,29 +40,29 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
             // clipboard bypass the document's history (or select the whole page). Both the keys these commands have
             // now (Settings) and the ones they had before (a key given to another does nothing in the page, rather
             // than the browser's own undo); the commands themselves answer their keys as registered below.
-            disposables.Add(acc.RegisterGlobal((s, e) =>
+            // Each key registered for itself, not one handler for every key: the keyboard hook asks the window's thread
+            // only about keys something is registered for (the audit of 2026-12-23, P7).
+            var keys = new HashSet<Models.ShortcutKey>(new Models.ShortcutKey[]
             {
-                handledKey ??= new HashSet<Models.ShortcutKey>(new Models.ShortcutKey[]
+                new(Mod.Control, Key.Z),
+                new(Mod.Control, Key.Y),
+                new(Mod.Control, Key.X),
+                new(Mod.Control, Key.C),
+                new(Mod.Control, Key.V),
+                new(Mod.Control, Key.A),
+                Settings?.ShortcutUndo,
+                Settings?.ShortcutRedo,
+                Settings?.ShortcutCut,
+                Settings?.ShortcutCopy,
+                Settings?.ShortcutPaste,
+                Settings?.ShortcutSelectAll,
+            }.Where(k => k != null && k.Key != Key.None));
+            foreach (var key in keys)
+                disposables.Add(acc.Register(key, (s, e) =>
                 {
-                    new(Mod.Control, Key.Z),
-                    new(Mod.Control, Key.Y),
-                    new(Mod.Control, Key.X),
-                    new(Mod.Control, Key.C),
-                    new(Mod.Control, Key.V),
-                    new(Mod.Control, Key.A),
-                    Settings?.ShortcutUndo,
-                    Settings?.ShortcutRedo,
-                    Settings?.ShortcutCut,
-                    Settings?.ShortcutCopy,
-                    Settings?.ShortcutPaste,
-                    Settings?.ShortcutSelectAll,
-                }.Where(k => k != null && k.Key != Key.None));
-                if (handledKey.Contains(new(e.Modifiers, e.Key)) && !VimWants(e))
-                {
-                    if (EditorHasFocus())
+                    if (!VimWants(e) && EditorHasFocus())
                         e.Handled = true;
-                }
-            }));
+                }));
         }
 
         protected override void OnRegisterShortcut()

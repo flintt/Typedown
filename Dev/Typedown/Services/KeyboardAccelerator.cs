@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
 using System.Runtime.InteropServices;
@@ -16,13 +17,27 @@ namespace Typedown.Services
         public static DependencyProperty IsEnableProperty { get; } = DependencyProperty.Register(nameof(IsEnable), typeof(bool), typeof(KeyboardAccelerator), new(false, OnPropertyChanged));
         public bool IsEnable { get => (bool)GetValue(IsEnableProperty); set => SetValue(IsEnableProperty, value); }
 
-        private PInvoke.HookProc hookProc;
+        // The keyboard hook lives on a thread of its own, which does nothing else: on the window's thread, Windows waited
+        // for it at every key typed anywhere on the PC while that thread was busy (a large paste, a layout, a dialog being
+        // built), and took the hook away when it did not answer within its timeout (LowLevelHooksTimeout), after which no
+        // shortcut worked until the window was activated again (the audit of 2026-12-23, P7). A key nothing is registered
+        // for passes at once, on that thread; one that something is registered for is asked of the window's thread, which
+        // runs the handlers as before, and answered within AnswerWithin whatever that thread is doing.
+        private HookThread hook;
 
-        private IntPtr hHook = IntPtr.Zero;
+        private Microsoft.UI.Dispatching.DispatcherQueue ui;
 
+        // Kept and called on the window's thread only.
         private readonly Dictionary<ShortcutKey, HashSet<EventHandler<KeyEventArgs>>> registeredDictionary = new();
 
         private readonly HashSet<EventHandler<KeyEventArgs>> globalRegistered = new();
+
+        // What the hook's thread reads to know whether to ask: the keys with a handler, and whether any handler wants all.
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<ShortcutKey, int> registeredCounts = new();
+        private volatile int globalCount;
+
+        /// <summary>How long a key waits for the window's thread to say whether it is a shortcut.</summary>
+        internal static readonly TimeSpan AnswerWithin = TimeSpan.FromMilliseconds(200);
 
         private static void OnPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
@@ -36,55 +51,98 @@ namespace Typedown.Services
 
         private void Start()
         {
-            if (hHook == IntPtr.Zero)
-            {
-                hookProc ??= new(HookProc);
-                var hInstance = PInvoke.LoadLibrary("User32");
-                hHook = PInvoke.SetWindowsHookEx(PInvoke.HookType.WH_KEYBOARD_LL, hookProc, hInstance, 0);
-            }
+            ui ??= DispatcherQueue;
+            hook ??= new HookThread(this);
         }
 
         private void Stop()
         {
-            if (hHook != IntPtr.Zero)
-            {
-                PInvoke.UnhookWindowsHookEx(hHook);
-                hHook = IntPtr.Zero;
-                // Keys let go while unhooked are never seen going up: none is taken for held when hooked again.
-                keysDown.Clear();
-            }
+            // Keys let go while unhooked are never seen going up: a new hook (its own count) takes none for held.
+            hook?.Stop();
+            hook = null;
         }
 
-        private nint HookProc(int code, nint wParam, nint lParam)
+        /// <summary>The hook's thread: its own message loop, the hook set and taken away on it.</summary>
+        private sealed class HookThread
         {
-            if (code >= 0)
+            private readonly KeyboardAccelerator owner;
+            private readonly PInvoke.HookProc proc;
+            private readonly System.Threading.ManualResetEventSlim started = new();
+            private nint hHook;
+            private uint threadId;
+            private volatile bool stopping;
+
+            // The keys pressed and not let go yet, by the hook's own count (key down, key up).
+            private readonly HashSet<uint> keysDown = new();
+
+            public HookThread(KeyboardAccelerator owner)
             {
-                var msg = (PInvoke.WindowMessage)wParam;
-                if (msg == PInvoke.WindowMessage.WM_KEYDOWN || msg == PInvoke.WindowMessage.WM_SYSKEYDOWN)
-                {
-                    var args = (PInvoke.KBDLLHOOKSTRUCT)Marshal.PtrToStructure(lParam, typeof(PInvoke.KBDLLHOOKSTRUCT));
-                    // A key already down is the system repeating it while it is held: said so, for the shortcuts that
-                    // must run once per press (the settings' toggle, which held went in and out until the app fell over).
-                    // Its own count is checked with the system's: a key up can pass while this thread is busy (the
-                    // settings laid out for 0.6 s on w10) and the hook is skipped for it; the key then stayed "down" here
-                    // and the next press was taken for a repeat - Ctrl+, did not close the settings (2026-10-28, NT01).
-                    // The system's state does not have this key down yet when the hook sees it: down there, it was down
-                    // before, held; up there, its key up was missed and this is a new press.
-                    var repeat = !keysDown.Add(args.vkCode) && (PInvoke.GetAsyncKeyState((int)args.vkCode) & 0x8000) != 0;
-                    if (OnKeyBoardEvent(args, repeat)) return 1;
-                }
-                else if (msg == PInvoke.WindowMessage.WM_KEYUP || msg == PInvoke.WindowMessage.WM_SYSKEYUP)
-                {
-                    var args = (PInvoke.KBDLLHOOKSTRUCT)Marshal.PtrToStructure(lParam, typeof(PInvoke.KBDLLHOOKSTRUCT));
-                    keysDown.Remove(args.vkCode);
-                }
+                this.owner = owner;
+                proc = Proc;
+                var thread = new System.Threading.Thread(Run) { IsBackground = true, Name = "keyboard hook", Priority = System.Threading.ThreadPriority.AboveNormal };
+                thread.Start();
+                started.Wait(2000);
             }
-            return PInvoke.CallNextHookEx(hHook, code, wParam, lParam);
+
+            private void Run()
+            {
+                threadId = PInvoke.GetCurrentThreadId();
+                // The thread's message queue made before anyone posts to it (the quit below).
+                PInvoke.PeekMessage(out _, IntPtr.Zero, 0, 0, 0);
+                hHook = PInvoke.SetWindowsHookEx(PInvoke.HookType.WH_KEYBOARD_LL, proc, PInvoke.LoadLibrary("User32"), 0);
+                if (hHook == 0) Core.Utilities.Log.Debug("keys: the keyboard hook was not set");
+                started.Set();
+                // The hook is called from inside GetMessage; WM_QUIT (Stop) ends the loop.
+                while (!stopping && PInvoke.GetMessage(out _, IntPtr.Zero, 0, 0)) { }
+                if (hHook != 0) PInvoke.UnhookWindowsHookEx(hHook);
+                hHook = 0;
+            }
+
+            public void Stop()
+            {
+                stopping = true;
+                if (threadId != 0) PInvoke.PostThreadMessage(threadId, 0x0012 /* WM_QUIT */, IntPtr.Zero, IntPtr.Zero);
+            }
+
+            private nint Proc(int code, nint wParam, nint lParam)
+            {
+                if (code >= 0)
+                {
+                    var msg = (PInvoke.WindowMessage)wParam;
+                    if (msg == PInvoke.WindowMessage.WM_KEYDOWN || msg == PInvoke.WindowMessage.WM_SYSKEYDOWN)
+                    {
+                        var args = (PInvoke.KBDLLHOOKSTRUCT)Marshal.PtrToStructure(lParam, typeof(PInvoke.KBDLLHOOKSTRUCT));
+                        // A key already down is the system repeating it while it is held: said so, for the shortcuts that
+                        // must run once per press (the settings' toggle, which held went in and out until the app fell over).
+                        // Its own count is checked with the system's: a key up can pass unseen (the hook taken away a moment)
+                        // and the key then stayed "down" here and the next press was taken for a repeat - Ctrl+, did not
+                        // close the settings (2026-10-28, NT01). The system's state does not have this key down yet when the
+                        // hook sees it: down there, it was down before, held; up there, its key up was missed and this is a
+                        // new press.
+                        var repeat = !keysDown.Add(args.vkCode) && (PInvoke.GetAsyncKeyState((int)args.vkCode) & 0x8000) != 0;
+                        if (owner.OnKeyBoardEvent(args, repeat)) return 1;
+                    }
+                    else if (msg == PInvoke.WindowMessage.WM_KEYUP || msg == PInvoke.WindowMessage.WM_SYSKEYUP)
+                    {
+                        var args = (PInvoke.KBDLLHOOKSTRUCT)Marshal.PtrToStructure(lParam, typeof(PInvoke.KBDLLHOOKSTRUCT));
+                        keysDown.Remove(args.vkCode);
+                    }
+                }
+                return PInvoke.CallNextHookEx(hHook, code, wParam, lParam);
+            }
         }
 
-        // The keys pressed and not let go yet, by the hook's own count (key down, key up).
-        private readonly System.Collections.Generic.HashSet<uint> keysDown = new();
+        /// <summary>A key asked of the window's thread: its handlers run there, the hook's thread waits for the answer.</summary>
+        private sealed class Ask
+        {
+            public const int Waiting = 0, Running = 1, Late = 2, Dropped = 3;
+            public int State;
+            public readonly KeyEventArgs Args;
+            public readonly System.Threading.ManualResetEventSlim Done = new();
+            public Ask(KeyEventArgs args) => Args = args;
+        }
 
+        // On the hook's thread.
         private bool OnKeyBoardEvent(PInvoke.KBDLLHOOKSTRUCT args, bool repeat)
         {
             var key = (VirtualKey)args.vkCode;
@@ -92,15 +150,45 @@ namespace Typedown.Services
             // key at all, and an outline drag opened File > Open Folder's picker (the user's 32, 2026-11-21).
             if (key == VirtualKey.None) return false;
             var modifiers = GetVirtualKeyModifiers();
-            var eventArgs = new KeyEventArgs(key, modifiers) { IsRepeat = repeat };
-            foreach (var action in globalRegistered)
-                action(this, eventArgs);
-            if (registeredDictionary.TryGetValue(new(modifiers, key), out var actions))
-                foreach (var action in actions)
+            var registered = registeredCounts.TryGetValue(new(modifiers, key), out var count) && count > 0;
+            // Nothing asks for this key (most typing): on at once, the window's thread not asked.
+            if (!registered && globalCount == 0) return false;
+            var ask = new Ask(new KeyEventArgs(key, modifiers) { IsRepeat = repeat });
+            if (ui == null || !ui.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.High, () => Answer(ask, args.flags))) return false;
+            if (ask.Done.Wait(AnswerWithin)) return ask.Args.Handled;
+            // The window's thread did not answer in time. A key registered as a shortcut is kept from the page and its
+            // handlers run when the thread is free (a shortcut pressed during a long paste still works, and never reaches
+            // the page as well); a key only the handlers for every key look at goes on, and they do not see it.
+            var to = registered ? Ask.Late : Ask.Dropped;
+            var was = System.Threading.Interlocked.CompareExchange(ref ask.State, to, Ask.Waiting);
+            if (was == Ask.Waiting)
+            {
+                Core.Utilities.Log.Debug($"keys: {modifiers}+{key}: the window's thread did not answer within {AnswerWithin.TotalMilliseconds} ms; {(registered ? "kept from the page, its shortcut run when the thread is free" : "let through")}");
+                return registered;
+            }
+            // Its handlers are running now: their answer waited for a moment more, as far as the hook can wait.
+            if (ask.Done.Wait(AnswerWithin)) return ask.Args.Handled;
+            return registered;
+        }
+
+        // On the window's thread.
+        private void Answer(Ask ask, PInvoke.KBDLLHOOKSTRUCTFlags flags)
+        {
+            var was = System.Threading.Interlocked.CompareExchange(ref ask.State, Ask.Running, Ask.Waiting);
+            if (was == Ask.Dropped) return;
+            var eventArgs = ask.Args;
+            try
+            {
+                foreach (var action in globalRegistered.ToArray())
                     action(this, eventArgs);
+                if (registeredDictionary.TryGetValue(new(eventArgs.Modifiers, eventArgs.Key), out var actions))
+                    foreach (var action in actions.ToArray())
+                        action(this, eventArgs);
+            }
+            finally { ask.Done.Set(); }
             // A key taken as a shortcut never reaches the page: said in the log, so one taken by mistake can be found.
-            if (eventArgs.Handled) Core.Utilities.Log.Debug($"keys: {modifiers}+{key} taken as a shortcut ({args.flags})");
-            return eventArgs.Handled;
+            if (eventArgs.Handled) Core.Utilities.Log.Debug($"keys: {eventArgs.Modifiers}+{eventArgs.Key} taken as a shortcut ({flags}){(was == Ask.Late ? ", late" : "")}");
+            else if (was == Ask.Late) Core.Utilities.Log.Debug($"keys: {eventArgs.Modifiers}+{eventArgs.Key} kept from the page while the window's thread was busy, and then taken by nothing");
         }
 
         // The modifiers as the system has them when this key arrives (GetIsKeyDownNow). Read as this thread had them
@@ -127,10 +215,15 @@ namespace Typedown.Services
             // A shortcut stored as no key (Modifiers 0, Key 0 - one cleared in the settings, as the user's on hp) is none.
             if (key == null || key.Key == VirtualKey.None || handler == null)
                 return Disposable.Empty;
-            if (!registeredDictionary.ContainsKey(key))
-                registeredDictionary.Add(key, new());
-            registeredDictionary[key].Add(handler);
-            return Disposable.Create(() => registeredDictionary[key].Remove(handler));
+            if (!registeredDictionary.TryGetValue(key, out var handlers))
+                registeredDictionary.Add(key, handlers = new());
+            handlers.Add(handler);
+            registeredCounts[key] = handlers.Count;
+            return Disposable.Create(() =>
+            {
+                handlers.Remove(handler);
+                registeredCounts[key] = handlers.Count;
+            });
         }
 
         public IDisposable RegisterGlobal(EventHandler<KeyEventArgs> handler)
@@ -138,7 +231,12 @@ namespace Typedown.Services
             if (handler == null)
                 return Disposable.Empty;
             globalRegistered.Add(handler);
-            return Disposable.Create(() => globalRegistered.Remove(handler));
+            globalCount = globalRegistered.Count;
+            return Disposable.Create(() =>
+            {
+                globalRegistered.Remove(handler);
+                globalCount = globalRegistered.Count;
+            });
         }
 
         public IObservable<KeyEventArgs> GetObservable()

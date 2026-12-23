@@ -234,11 +234,12 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
             if (recentKeys != null) return;
             var keys = this.GetService<IKeyboardAccelerator>();
             if (keys == null) return;
-            recentKeys = keys.RegisterGlobal((s, e) =>
+            // The two keys registered for themselves: the hook asks the window's thread only about keys something is
+            // registered for (the audit of 2026-12-23, P7).
+            EventHandler<KeyEventArgs> onKey = (s, e) =>
             {
                 if (e.Modifiers != Windows.System.VirtualKeyModifiers.None) return;
                 if (e.Key != Windows.System.VirtualKey.Delete && e.Key != Windows.System.VirtualKey.Escape) return;
-                // Plain fields, kept on the window's thread: the hook may call from another.
                 var popup = entryPopup;
                 var open = popup != null && entryMenuOpen;
                 if (e.Key == Windows.System.VirtualKey.Escape)
@@ -256,7 +257,10 @@ namespace Typedown.Core.Controls.EditorControls.MenuBarItems
                     if (open) popup.IsOpen = false;
                     remove();
                 });
-            });
+            };
+            recentKeys = new System.Reactive.Disposables.CompositeDisposable(
+                keys.Register(new(Windows.System.VirtualKeyModifiers.None, Windows.System.VirtualKey.Delete), onKey),
+                keys.Register(new(Windows.System.VirtualKeyModifiers.None, Windows.System.VirtualKey.Escape), onKey));
         }
 
         private void ShowEntryMenu(MenuFlyoutItem item, Windows.Foundation.Point at, List<MenuFlyoutItemBase> items, Action removeThis)
