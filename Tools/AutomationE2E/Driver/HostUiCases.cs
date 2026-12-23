@@ -354,7 +354,9 @@ internal static partial class Program
             var typedWhileHeld = !block.IsCompleted;
             await block.WaitAsync(TimeSpan.FromSeconds(20));
             var first = "";
-            await Eventually(async () => !(first = await Text()).Contains("abcdef"), 4000, 200);
+            // The host takes the page's reports of keys typed during the hold a few seconds after it (job 1495: abcef,
+            // then abXcef 3 s later): waited for until X is in, either way round.
+            await Eventually(async () => (first = await Text()).Contains("abX"), 12000, 200);
             notes.Add($"Delete, Left, X with the caret after abc, the thread held: {first.Replace("\n", "\\n")}; caret now {await Caret()}; the page has {(string?)(await c.Call("test.editor.eval", new { windowId, script = "JSON.stringify(document.querySelector('#ag-editor-id')?.innerText ?? null)" }))["result"]}");
             if (!first.Contains("abXcef"))
             {
@@ -379,8 +381,8 @@ internal static partial class Program
             typedWhileHeld = !block.IsCompleted;
             await block.WaitAsync(TimeSpan.FromSeconds(20));
             var second = "";
-            await Eventually(async () => (second = await Text()).Contains('Z'), 4000, 200);
-            await Task.Delay(1000);
+            await Eventually(async () => (second = await Text()).Contains('Z'), 12000, 200);
+            await Task.Delay(2000);
             second = await Text();
             notes.Add($"Q, Ctrl+A, Z, the thread held: {second.Replace("\n", "\\n")}");
             if (!typedWhileHeld) failures.Add("the second keys were typed after the window's thread was free");
