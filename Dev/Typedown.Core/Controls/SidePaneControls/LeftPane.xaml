@@ -56,11 +56,15 @@
                 <muxc:NavigationViewItem Content="{u:LocaleString Key=Outline}" Tag="Toc" Name="Toc"/>
             </muxc:NavigationView.MenuItems>
         </muxc:NavigationView>
-        <Frame Margin="0,50,0,0" x:Load="{x:Bind IsTabbed, Mode=OneWay}" Visibility="{x:Bind local:LeftPane.PageVisibility(IsSearchPaneOpen, IsFindResultsOpen), Mode=OneWay}" x:Name="Frame">
-            <Frame.Clip>
-                <RectangleGeometry x:Name="FrameClip"/>
-            </Frame.Clip>
-        </Frame>
+        <!-- The two tabs' pages: the outline navigated to in the frame, the files a page of its own kept while the outline
+             is shown (OnSelectionChanged), so its tree is not made again each time. -->
+        <Grid Margin="0,50,0,0" x:Load="{x:Bind IsTabbed, Mode=OneWay}" Visibility="{x:Bind local:LeftPane.PageVisibility(IsSearchPaneOpen, IsFindResultsOpen), Mode=OneWay}" x:Name="TabPages">
+            <Frame x:Name="Frame">
+                <Frame.Clip>
+                    <RectangleGeometry x:Name="FrameClip"/>
+                </Frame.Clip>
+            </Frame>
+        </Grid>
         <!-- Files above, the outline below, a bar between them to drag; each folds to its title row. The id is the one the
              tests measure the pane by (it was the Files/Outline tabs' NavigationView). -->
         <local:AutomationGrid

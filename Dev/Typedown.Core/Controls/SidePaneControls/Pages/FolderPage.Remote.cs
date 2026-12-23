@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -158,7 +158,8 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         // marked it handled (a tree row, a button).
         private void OnRootKeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
         {
-            if (e.Key != global::Windows.System.VirtualKey.F5 || WorkFolderExplorerItem?.IsRemote != true || !IsLoaded) return;
+            // Not while the page is kept hidden behind the outline (LeftPane's tabs).
+            if (e.Key != global::Windows.System.VirtualKey.F5 || WorkFolderExplorerItem?.IsRemote != true || !IsLoaded || Visibility != Visibility.Visible) return;
             Log.Debug("remote tree: F5");
             e.Handled = true;
             RefreshRemoteTree();

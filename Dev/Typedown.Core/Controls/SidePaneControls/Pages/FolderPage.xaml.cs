@@ -89,7 +89,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
             if (this.GetService<IWindowService>() is { } windows)
                 disposables.Add(windows.WindowIsActivedChanged.Subscribe(handle =>
                 {
-                    if (handle != 0 && handle == windows.GetWindow(this)) DispatcherQueue?.TryEnqueueSafe(() => WorkFolderExplorerItem?.RefreshRemote(staleOnly: true));
+                    if (handle != 0 && handle == windows.GetWindow(this) && Visibility == Visibility.Visible) DispatcherQueue?.TryEnqueueSafe(() => WorkFolderExplorerItem?.RefreshRemote(staleOnly: true));
                 }));
             disposables.Add(FileViewModel.WhenPropertyChanged(nameof(FileViewModel.FilePath)).Subscribe(_ =>
             {

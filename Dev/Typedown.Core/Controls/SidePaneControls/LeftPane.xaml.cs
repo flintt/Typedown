@@ -131,13 +131,34 @@ namespace Typedown.Core.Controls
             NavigationView.SelectedItem = NavigationView.MenuItems[index];
         }
 
+        // The files' page of the tabs, made the first time they are shown and kept (hidden) while the outline is: navigated
+        // to in the frame, it was made anew each time, and its tree with it - every watcher let go on the way out, the
+        // folder and every folder opened in it listed again on the way back (the audit of 2026-12-23, P19).
+        private SidePanelControls.Pages.FolderPage tabFilesPage;
+
         private void OnSelectionChanged(muxc.NavigationView sender, muxc.NavigationViewSelectionChangedEventArgs args)
         {
             var pageName = (args.SelectedItem as muxc.NavigationViewItem)?.Tag as string;
-            System.Type pageType = pageName == "Toc" ? typeof(SidePanelControls.Pages.TocPage) : typeof(SidePanelControls.Pages.FolderPage);
-            var animation = Settings.AnimationEnable && Frame.SourcePageType != null;
-            var transition = animation ? args.RecommendedNavigationTransitionInfo : new SuppressNavigationTransitionInfo();
-            Frame.Navigate(pageType, null, transition);
+            if (TabPages == null || Frame == null) return;
+            if (pageName == "Toc")
+            {
+                if (tabFilesPage != null) tabFilesPage.Visibility = Visibility.Collapsed;
+                Frame.Visibility = Visibility.Visible;
+                var animation = Settings.AnimationEnable && Frame.Content != null;
+                var transition = animation ? args.RecommendedNavigationTransitionInfo : new SuppressNavigationTransitionInfo();
+                Frame.Navigate(typeof(SidePanelControls.Pages.TocPage), null, transition);
+                return;
+            }
+            // The outline's page let go (it follows the document while it is there).
+            Frame.Content = null;
+            Frame.BackStack.Clear();
+            Frame.Visibility = Visibility.Collapsed;
+            if (tabFilesPage == null || !TabPages.Children.Contains(tabFilesPage))
+            {
+                tabFilesPage = new SidePanelControls.Pages.FolderPage();
+                TabPages.Children.Add(tabFilesPage);
+            }
+            tabFilesPage.Visibility = Visibility.Visible;
         }
 
         private void OnSizeChanged(object sender, SizeChangedEventArgs e)
