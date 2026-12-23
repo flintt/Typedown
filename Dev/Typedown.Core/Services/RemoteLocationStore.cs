@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json.Nodes;
+using Typedown.Core.Utilities;
 using Typedown.Storage;
 
 namespace Typedown.Core.Services
@@ -68,9 +69,10 @@ namespace Typedown.Core.Services
         {
             Directory.CreateDirectory(Path.GetDirectoryName(file)!);
             var o = new JsonObject { ["v"] = 1, ["locations"] = new JsonArray(items.Select(e => (JsonNode)e.ToJson()).ToArray()) };
-            var temp = file + ".tmp";
-            File.WriteAllText(temp, o.ToJsonString());
-            File.Move(temp, file, overwrite: true);
+            // Through SafeFile: flushed to disk before it takes the file's place, a temp of its own (two copies of the app
+            // writing at once collided on one temp name, and a power cut could leave the file empty: the audit of
+            // 2026-12-23, P22).
+            SafeFile.WriteAllTextAtomic(file, o.ToJsonString());
         }
 
         public IReadOnlyList<RemoteLocationEntry> All

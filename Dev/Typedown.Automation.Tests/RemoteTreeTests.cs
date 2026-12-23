@@ -83,6 +83,33 @@ namespace Typedown.Automation.Tests
             Case(new[] { "a.md", "b.md" }, Array.Empty<string>());
         }
 
+        // Two copies of the app (two processes) changing the list at once: both wrote one temp name and moved it over the
+        // file, and one failed (an IOException out of Add) - the file not flushed to disk either, a power cut could leave it
+        // empty (the audit of 2026-12-23, P22). Through SafeFile: each write whole, its own temp.
+        [Fact]
+        public async Task TwoProcessesChangingTheListAtOnceDoNotFail()
+        {
+            var dir = Path.Combine(Path.GetTempPath(), "rt-" + Guid.NewGuid().ToString("N"));
+            var file = Path.Combine(dir, "remote-locations.json");
+            try
+            {
+                var one = new RemoteLocationStore(file);
+                var two = new RemoteLocationStore(file);
+                _ = one.All;
+                _ = two.All;
+                await Task.WhenAll(
+                    Task.Run(() => { for (var i = 0; i < 100; i++) one.Add($"one {i}", new StorageLocation("c1", "", $"a{i}")); }),
+                    Task.Run(() => { for (var i = 0; i < 100; i++) two.Add($"two {i}", new StorageLocation("c2", "", $"b{i}")); }));
+                // The last write is whole: one store's list (each keeps its own in memory, as before).
+                Assert.Equal(100, new RemoteLocationStore(file).All.Count);
+                Assert.Empty(Directory.GetFiles(dir, "*.tmp"));
+            }
+            finally
+            {
+                try { Directory.Delete(dir, true); } catch { }
+            }
+        }
+
         [Fact]
         public void LocationsAreKeptAndTheSamePlaceIsOneEntry()
         {

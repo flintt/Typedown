@@ -106,9 +106,10 @@ namespace Typedown.Core.Utilities
                     if (!change(o)) return false;
                     o["v"] = 1;
                     Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
-                    var temp = FilePath + ".tmp";
-                    File.WriteAllText(temp, o.ToJsonString());
-                    File.Move(temp, FilePath, overwrite: true);
+                    // Through SafeFile: flushed to disk before it takes the file's place - moved over it unflushed, a power
+                    // cut could leave it empty, read as no secrets, and the next change wrote only its own (the audit of
+                    // 2026-12-23, P22).
+                    SafeFile.WriteAllTextAtomic(FilePath, o.ToJsonString());
                     return true;
                 }
                 finally

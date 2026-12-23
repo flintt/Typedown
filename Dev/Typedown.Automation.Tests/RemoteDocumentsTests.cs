@@ -465,5 +465,30 @@ namespace Typedown.Automation.Tests
             Assert.True(File.Exists(open));
             Assert.True(File.Exists(waiting));
         }
+
+        // The records (remote-documents.json) written from several threads at once - the uploads end on the thread pool,
+        // saves come from the window: each wrote its own snapshot to one temp name, outside any lock, and moved it over
+        // the file without flushing it to disk. Two at once collided on the temp, and the older snapshot could land last,
+        // a document's waiting upload forgotten at the next start (the audit of 2026-12-23, P22). One write at a time
+        // now, each with the state as it is when its turn comes, through SafeFile.
+        [Fact]
+        public async Task RecordsWrittenFromManyThreadsAtOnceKeepEveryDocument()
+        {
+            var (docs, _, _, _) = Make();
+            var failures = new System.Collections.Concurrent.ConcurrentBag<string>();
+            docs.Trace = line => { if (line.Contains("not written")) failures.Add(line); };
+            var ids = Enumerable.Range(0, 200).Select(i => new RemoteIdentity("loc", $"many/{i}.md")).ToList();
+
+            // Eight threads at once, as the uploads' and the window's could be.
+            await Task.WhenAll(Enumerable.Range(0, 8).Select(t => Task.Run(() =>
+            {
+                for (var i = t; i < ids.Count; i += 8) docs.Adopt(ids[i], "conn");
+            })));
+
+            Assert.Empty(failures);
+            var again = new RemoteDocuments(Path.Combine(root, "RemoteCache"), _ => null);
+            Assert.All(ids, id => Assert.NotNull(again.WorkingCopyOf(id)));
+            Assert.Empty(Directory.GetFiles(Path.Combine(root, "RemoteCache"), "*.tmp"));
+        }
     }
 }

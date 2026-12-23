@@ -151,29 +151,40 @@ namespace Typedown.Core.Services
             }
         }
 
+        // One write of the records at a time, each with the state as it is when its turn comes (see Save).
+        private readonly object saving = new();
+
+        /// <summary>
+        /// The records written: one write at a time, the state taken when its turn comes, so the last one written has every
+        /// change made before it - each wrote its own snapshot to one temp name outside any lock, two at once collided, and
+        /// an older snapshot could land last, a waiting upload forgotten at the next start. Through SafeFile, flushed to disk
+        /// before it takes the file's place: a power cut could leave the file empty, and the next start began with no
+        /// records (the audit of 2026-12-23, P22).
+        /// </summary>
         private void Save()
         {
-            JsonObject o;
-            lock (gate)
+            lock (saving)
             {
-                o = new JsonObject
+                JsonObject o;
+                lock (gate)
                 {
-                    ["v"] = 1,
-                    ["documents"] = new JsonArray(docs.Values.Select(d => (JsonNode)new JsonObject
+                    o = new JsonObject
                     {
-                        ["location"] = d.Id.LocationId, ["path"] = d.Id.Path, ["copy"] = d.WorkingCopy, ["base"] = d.Base?.ToJson(),
-                        ["baseHash"] = d.BaseHash, ["pending"] = d.Pending, ["opened"] = d.LastOpened.ToUnixTimeMilliseconds(),
-                    }).ToArray()),
-                };
+                        ["v"] = 1,
+                        ["documents"] = new JsonArray(docs.Values.Select(d => (JsonNode)new JsonObject
+                        {
+                            ["location"] = d.Id.LocationId, ["path"] = d.Id.Path, ["copy"] = d.WorkingCopy, ["base"] = d.Base?.ToJson(),
+                            ["baseHash"] = d.BaseHash, ["pending"] = d.Pending, ["opened"] = d.LastOpened.ToUnixTimeMilliseconds(),
+                        }).ToArray()),
+                    };
+                }
+                try
+                {
+                    Directory.CreateDirectory(cacheRoot);
+                    SafeFile.WriteAllTextAtomic(recordsFile, o.ToJsonString());
+                }
+                catch (Exception ex) { Trace?.Invoke($"remote documents: the records not written: {ex.GetType().Name}: {ex.Message}"); }
             }
-            try
-            {
-                Directory.CreateDirectory(cacheRoot);
-                var temp = recordsFile + ".tmp";
-                File.WriteAllText(temp, o.ToJsonString());
-                File.Move(temp, recordsFile, overwrite: true);
-            }
-            catch (Exception ex) { Trace?.Invoke($"remote documents: the records not written: {ex.GetType().Name}: {ex.Message}"); }
         }
 
         // ------------------------------------------------------------------------------------------- working copies
