@@ -109,6 +109,9 @@ namespace Typedown.Services
                 if (code >= 0)
                 {
                     var msg = (PInvoke.WindowMessage)wParam;
+                    var mine = ((PInvoke.KBDLLHOOKSTRUCT)Marshal.PtrToStructure(lParam, typeof(PInvoke.KBDLLHOOKSTRUCT))).dwExtraInfo == (nuint)Core.Utilities.KeyResend.Mark;
+                    // A key this app sent again (KeyResend): on, untouched and uncounted.
+                    if (mine) return PInvoke.CallNextHookEx(hHook, code, wParam, lParam);
                     if (msg == PInvoke.WindowMessage.WM_KEYDOWN || msg == PInvoke.WindowMessage.WM_SYSKEYDOWN)
                     {
                         var args = (PInvoke.KBDLLHOOKSTRUCT)Marshal.PtrToStructure(lParam, typeof(PInvoke.KBDLLHOOKSTRUCT));
@@ -138,8 +141,9 @@ namespace Typedown.Services
             public const int Waiting = 0, Running = 1, Late = 2, Dropped = 3;
             public int State;
             public readonly KeyEventArgs Args;
+            public readonly PInvoke.KBDLLHOOKSTRUCT Raw;
             public readonly System.Threading.ManualResetEventSlim Done = new();
-            public Ask(KeyEventArgs args) => Args = args;
+            public Ask(KeyEventArgs args, PInvoke.KBDLLHOOKSTRUCT raw) { Args = args; Raw = raw; }
         }
 
         // On the hook's thread.
@@ -153,12 +157,13 @@ namespace Typedown.Services
             var registered = registeredCounts.TryGetValue(new(modifiers, key), out var count) && count > 0;
             // Nothing asks for this key (most typing): on at once, the window's thread not asked.
             if (!registered && globalCount == 0) return false;
-            var ask = new Ask(new KeyEventArgs(key, modifiers) { IsRepeat = repeat });
-            if (ui == null || !ui.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.High, () => Answer(ask, args.flags))) return false;
+            var ask = new Ask(new KeyEventArgs(key, modifiers) { IsRepeat = repeat }, args);
+            if (ui == null || !ui.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.High, () => Answer(ask))) return false;
             if (ask.Done.Wait(AnswerWithin)) return ask.Args.Handled;
             // The window's thread did not answer in time. A key registered as a shortcut is kept from the page and its
             // handlers run when the thread is free (a shortcut pressed during a long paste still works, and never reaches
-            // the page as well); a key only the handlers for every key look at goes on, and they do not see it.
+            // the page as well), and sent again if nothing takes it then (Answer, SendAgain): no key is lost. A key only
+            // the handlers for every key look at goes on, and they do not see it.
             var to = registered ? Ask.Late : Ask.Dropped;
             var was = System.Threading.Interlocked.CompareExchange(ref ask.State, to, Ask.Waiting);
             if (was == Ask.Waiting)
@@ -172,7 +177,7 @@ namespace Typedown.Services
         }
 
         // On the window's thread.
-        private void Answer(Ask ask, PInvoke.KBDLLHOOKSTRUCTFlags flags)
+        private void Answer(Ask ask)
         {
             var was = System.Threading.Interlocked.CompareExchange(ref ask.State, Ask.Running, Ask.Waiting);
             if (was == Ask.Dropped) return;
@@ -187,9 +192,58 @@ namespace Typedown.Services
             }
             finally { ask.Done.Set(); }
             // A key taken as a shortcut never reaches the page: said in the log, so one taken by mistake can be found.
-            if (eventArgs.Handled) Core.Utilities.Log.Debug($"keys: {eventArgs.Modifiers}+{eventArgs.Key} taken as a shortcut ({flags}){(was == Ask.Late ? ", late" : "")}");
-            else if (was == Ask.Late) Core.Utilities.Log.Debug($"keys: {eventArgs.Modifiers}+{eventArgs.Key} kept from the page while the window's thread was busy, and then taken by nothing");
+            if (eventArgs.Handled) Core.Utilities.Log.Debug($"keys: {eventArgs.Modifiers}+{eventArgs.Key} taken as a shortcut ({ask.Raw.flags}){(was == Ask.Late ? ", late" : "")}");
+            else if (was == Ask.Late)
+            {
+                // Kept from the page while the thread was busy and then taken by nothing (Ctrl+C with the focus outside
+                // the editor): sent again, as it was pressed, so it is not lost.
+                var sent = SendAgain(ask.Raw, eventArgs.Modifiers);
+                Core.Utilities.Log.Debug($"keys: {eventArgs.Modifiers}+{eventArgs.Key} kept from the page while the window's thread was busy and taken by nothing: sent again ({sent} events)");
+            }
         }
+
+        /// <summary>
+        /// The key sent again with the modifiers it was pressed with (KeyResend.Plan: those let go since pressed around it,
+        /// those pressed since let go around it, each as it was after), marked so the hook lets it through.
+        /// </summary>
+        private static uint SendAgain(PInvoke.KBDLLHOOKSTRUCT raw, VirtualKeyModifiers modifiers)
+        {
+            var now = VirtualKeyModifiers.None;
+            if (PInvoke.GetIsKeyDownNow(VirtualKey.Control)) now |= VirtualKeyModifiers.Control;
+            if (PInvoke.GetIsKeyDownNow(VirtualKey.Menu)) now |= VirtualKeyModifiers.Menu;
+            if (PInvoke.GetIsKeyDownNow(VirtualKey.Shift)) now |= VirtualKeyModifiers.Shift;
+            if (PInvoke.GetIsKeyDownNow(VirtualKey.LeftWindows) || PInvoke.GetIsKeyDownNow(VirtualKey.RightWindows)) now |= VirtualKeyModifiers.Windows;
+            var plan = Core.Utilities.KeyResend.Plan((int)modifiers, (int)now, (ushort)raw.vkCode);
+            var inputs = new INPUT[plan.Count];
+            for (var i = 0; i < plan.Count; i++)
+            {
+                var (vk, up) = plan[i];
+                var isKey = vk == raw.vkCode;
+                uint flags = up ? KEYEVENTF_KEYUP : 0;
+                // The key's own scan code and extended flag (Delete, the arrows, the right Ctrl); the modifiers by key alone.
+                if (isKey && (((uint)raw.flags) & 0x01) != 0) flags |= KEYEVENTF_EXTENDEDKEY;
+                if (vk == 0x5B) flags |= KEYEVENTF_EXTENDEDKEY;
+                inputs[i] = new INPUT { type = INPUT_KEYBOARD, u = new InputUnion { ki = new KEYBDINPUT { wVk = vk, wScan = isKey ? (ushort)raw.scanCode : (ushort)0, dwFlags = flags, dwExtraInfo = (nuint)Core.Utilities.KeyResend.Mark } } };
+            }
+            return SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>());
+        }
+
+        private const uint INPUT_KEYBOARD = 1, KEYEVENTF_EXTENDEDKEY = 0x1, KEYEVENTF_KEYUP = 0x2;
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct KEYBDINPUT { public ushort wVk; public ushort wScan; public uint dwFlags; public uint time; public nuint dwExtraInfo; }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MOUSEINPUT { public int dx; public int dy; public uint mouseData; public uint dwFlags; public uint time; public nuint dwExtraInfo; }
+
+        [StructLayout(LayoutKind.Explicit)]
+        private struct InputUnion { [FieldOffset(0)] public MOUSEINPUT mi; [FieldOffset(0)] public KEYBDINPUT ki; }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct INPUT { public uint type; public InputUnion u; }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern uint SendInput(uint count, INPUT[] inputs, int size);
 
         // The modifiers as the system has them when this key arrives (GetIsKeyDownNow). Read as this thread had them
         // (GetKeyState), Ctrl was not down yet whenever the web view's thread had not read its press before Z came: Ctrl
