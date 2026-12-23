@@ -55,4 +55,9 @@ foreach ($binary in $binaries) {
         }
     }
 }
+# The WebView2 bootstrapper: the one the installer takes from the repository and any copy in the folder, Microsoft's and
+# unchanged (assert-webview2-signed.ps1, audit 2026-12-23 L24).
+& (Join-Path $PSScriptRoot 'assert-webview2-signed.ps1')
+Get-ChildItem $Path -Recurse -File -Filter MicrosoftEdgeWebview2Setup.exe -ErrorAction SilentlyContinue |
+    ForEach-Object { & (Join-Path $PSScriptRoot 'assert-webview2-signed.ps1') -File $_.FullName }
 Write-Host "assert-application-build: $Path is an application build ($($binaries.Count) Typedown binaries scanned)"

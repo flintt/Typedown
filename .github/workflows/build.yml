@@ -23,7 +23,9 @@ jobs:
     if: github.event_name != 'push' || github.ref_type == 'tag' || vars.BUILD_ON_PUSH != 'false' || contains(github.event.head_commit.message, '[ci]')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       # A key a language does not have falls back to English, so a gap is invisible until someone sees one
       # English line in the middle of their own language. This is what makes it fail before that.
       - run: python3 Tools/Translations/check.py --strict
@@ -33,7 +35,9 @@ jobs:
     if: github.event_name != 'push' || github.ref_type == 'tag' || vars.BUILD_ON_PUSH != 'false' || contains(github.event.head_commit.message, '[ci]')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       # The product's names come from the brand files only (Tools/Branding/check-brand.py).
       - run: python3 Tools/Branding/check-brand.py
       # The case, test.* method and editor check lists of docs/testing.md come from the code (Tools/Docs/testing-index.py).
@@ -49,8 +53,10 @@ jobs:
     if: github.event_name != 'push' || github.ref_type == 'tag' || vars.BUILD_ON_PUSH != 'false' || contains(github.event.head_commit.message, '[ci]')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
           dotnet-version: '10.0.x'
       # The protocol, the CLI, MCP and the plain-.NET rules of Typedown.Core linked in (the outline's mark, the home
@@ -62,9 +68,11 @@ jobs:
     if: github.event_name != 'push' || github.ref_type == 'tag' || vars.BUILD_ON_PUSH != 'false' || contains(github.event.head_commit.message, '[ci]')
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
           dotnet-version: '10.0.x'
 
@@ -73,7 +81,7 @@ jobs:
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: reliability-test-results
           path: Tests/Typedown.ReliabilityTests/TestResults/reliability.trx
@@ -89,9 +97,11 @@ jobs:
     if: (github.event_name != 'push' || github.ref_type == 'tag' || vars.BUILD_ON_PUSH != 'false' || contains(github.event.head_commit.message, '[ci]')) && (github.ref_type == 'tag' || (!startsWith(github.event.head_commit.message, 'Version ') && !contains(github.event.head_commit.message, '[skip app build]')))
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '20'
           cache: yarn
@@ -134,6 +144,7 @@ jobs:
           node mermaid-edit-check.js
           node mermaid-typed-check.js
           node security-check.js
+          node document-reach-check.js
           node xss-open-check.js
           node xss-paste-check.js
           node xss-export-check.js
@@ -232,7 +243,7 @@ jobs:
           node blank-jump-check.js
           node jt04-drift-check.js
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: editor-statics
           path: Dev/Typedown/Resources/Statics/
@@ -251,14 +262,16 @@ jobs:
       Configuration: Release
       Platform: ${{ matrix.platform }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: editor-statics
           path: Dev/Typedown/Resources/Statics/
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
           dotnet-version: '10.0.x'
 
@@ -270,6 +283,12 @@ jobs:
           "version=$v" >> $env:GITHUB_OUTPUT
           "arch=$('${{ matrix.platform }}'.ToLower())" >> $env:GITHUB_OUTPUT
           Write-Host "Version: $v"
+
+      # The WebView2 bootstrapper the installer runs elevated is a binary kept in the repository: Microsoft's valid
+      # Authenticode signature, or no build (audit 2026-12-23 L24). assert-application-build.ps1 checks it again.
+      - name: Check the WebView2 bootstrapper's signature
+        shell: pwsh
+        run: ./Tools/Installer/assert-webview2-signed.ps1
 
       - name: Validate release versions
         if: startsWith(github.ref, 'refs/tags/v')
@@ -308,6 +327,10 @@ jobs:
 
       # Uses the repo's signing certificate (secrets TYPEDOWN_PFX_BASE64 / TYPEDOWN_PFX_PASSWORD) when present,
       # otherwise a throwaway self-signed one. The subject must match Package.appxmanifest's Publisher.
+      # The password is not a step output nor written into a step's script (audit 2026-12-23 L23): the job's environment
+      # (SIGN_PFX_PASSWORD) gives it to MSBuild; signtool signs with the certificate in the user's store by its
+      # thumbprint, no password. The repository's certificate signs with a timestamp (RFC 3161), so its signatures outlive it; the
+      # throwaway one without (no outside server for a test build).
       - name: Prepare signing certificate
         id: cert
         shell: pwsh
@@ -322,6 +345,10 @@ jobs:
             $password = $env:PFX_PASSWORD
             $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($pfx, $password)
             [IO.File]::WriteAllBytes($cer, $cert.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert))
+            $secure = if ($password) { @{ Password = (ConvertTo-SecureString $password -Force -AsPlainText) } } else { @{} }
+            $cert = Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My @secure | Where-Object HasPrivateKey | Select-Object -First 1
+            if (-not $cert) { throw "the signing certificate has no private key" }
+            "SIGN_TIMESTAMP=http://timestamp.digicert.com" >> $env:GITHUB_ENV
             Write-Host "Using repository signing certificate: $($cert.Subject)"
           } else {
             $publisher = ([xml](Get-Content Dev/Typedown/Package.appxmanifest)).Package.Identity.Publisher
@@ -333,9 +360,11 @@ jobs:
             Export-Certificate -Cert $cert -FilePath $cer | Out-Null
             Write-Host "No TYPEDOWN_PFX_BASE64 secret; using a throwaway self-signed certificate"
           }
+          if ($password) { Write-Host "::add-mask::$password" }
           "pfx=$pfx" >> $env:GITHUB_OUTPUT
           "cer=$cer" >> $env:GITHUB_OUTPUT
-          "password=$password" >> $env:GITHUB_OUTPUT
+          "SIGN_PFX_PASSWORD=$password" >> $env:GITHUB_ENV
+          "SIGN_THUMBPRINT=$($cert.Thumbprint)" >> $env:GITHUB_ENV
 
       # Whether this edition makes a Store upload too (Branding.props).
       - name: Brand
@@ -360,7 +389,8 @@ jobs:
           -p:UapAppxPackageBuildMode=SideloadOnly
           -p:AppxPackageSigningEnabled=true
           -p:PackageCertificateKeyFile=${{ steps.cert.outputs.pfx }}
-          -p:PackageCertificatePassword=${{ steps.cert.outputs.password }}
+          "-p:PackageCertificatePassword=$env:SIGN_PFX_PASSWORD"
+          "-p:AppxPackageSigningTimestampServerUrl=$env:SIGN_TIMESTAMP" -p:AppxPackageSigningTimestampDigestAlgorithm=SHA256
           -p:AppxPackageDir=${{ github.workspace }}\AppxPackages\
 
       # The Microsoft Store upload: the same package, unsigned (the Store signs it), as .msixupload. Without a symbol
@@ -391,7 +421,7 @@ jobs:
           Rename-Item $upload.FullName ("{0}_{1}_{2}.msixupload" -f "${{ steps.brand.outputs.name }}", "${{ steps.ver.outputs.version }}", "${{ steps.ver.outputs.arch }}")
           Get-ChildItem StoreUpload -Filter *.msixupload | ForEach-Object { "$($_.Name)  $($_.Length) bytes" }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: steps.brand.outputs.store == 'true' && steps.build.outcome == 'success'
         with:
           name: store-upload-${{ env.Platform }}
@@ -432,7 +462,9 @@ jobs:
         shell: pwsh
         run: |
           $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\signtool.exe"
-          & $signtool sign /fd SHA256 /f "${{ steps.cert.outputs.pfx }}" /p "${{ steps.cert.outputs.password }}" "${{ steps.pub.outputs.dir }}\${{ steps.pub.outputs.exe }}"
+          $ts = if ($env:SIGN_TIMESTAMP) { @('/tr', $env:SIGN_TIMESTAMP, '/td', 'SHA256') } else { @() }
+          & $signtool sign /fd SHA256 /sha1 $env:SIGN_THUMBPRINT @ts "${{ steps.pub.outputs.dir }}\${{ steps.pub.outputs.exe }}"
+          if ($LASTEXITCODE -ne 0) { throw "signtool failed on the app's exe" }
 
       - name: Build installer (Inno Setup) and portable zip
         shell: pwsh
@@ -457,7 +489,9 @@ jobs:
           & $iscc /DMyAppVersion=$ver /DMyArch=$arch Tools/Installer/Typedown.iss
           $setup = Get-ChildItem Tools/Installer/Output/*.exe | Select-Object -First 1
           $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\signtool.exe"
-          & $signtool sign /fd SHA256 /f "${{ steps.cert.outputs.pfx }}" /p "${{ steps.cert.outputs.password }}" $setup.FullName
+          $ts = if ($env:SIGN_TIMESTAMP) { @('/tr', $env:SIGN_TIMESTAMP, '/td', 'SHA256') } else { @() }
+          & $signtool sign /fd SHA256 /sha1 $env:SIGN_THUMBPRINT @ts $setup.FullName
+          if ($LASTEXITCODE -ne 0) { throw "signtool failed on $($setup.Name)" }
           Copy-Item $setup.FullName out
           Copy-Item $setup.FullName out-installer
 
@@ -473,7 +507,7 @@ jobs:
           Get-ChildItem out
 
       # Small artifact for everyday testing: just the installer.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Typedown-installer-${{ steps.ver.outputs.arch }}
           path: out-installer/
@@ -481,7 +515,7 @@ jobs:
           retention-days: 1
 
       # Full set (installer, MSIX, certificate, portable zip) only on release tags; feeds the release job.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: startsWith(github.ref, 'refs/tags/')
         with:
           name: Typedown-${{ steps.ver.outputs.arch }}
@@ -498,23 +532,24 @@ jobs:
       contents: write
     steps:
       # Only for the edition's names (Branding.props).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
           sparse-checkout: Branding.props
           sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: Typedown-x64
           merge-multiple: true
           path: dist
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: Typedown-arm64
           merge-multiple: true
           path: dist
       # The Microsoft Store uploads (an edition that is in the Store only): in the release, beside the other files,
       # instead of only in the run's artifacts.
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         continue-on-error: true # an edition that is not in the Store has none
         with:
           pattern: store-upload-*
@@ -555,7 +590,7 @@ jobs:
           | `@NAME@-portable-x64-v*.zip` / `-arm64-` | Portable build – unzip and run `@EXE@.exe`. |
           | `@NAME@_*_x64.msix` / `_ARM64.msix` | MSIX packages for sideloading. |
           | `@NAME@-guide-zh-CN.md` | User guide (Simplified Chinese): files, modes, shortcuts, pictures and picture upload, themes, export. Also in the app folder as `docs\user-guide.md`. |
-          | `@NAME@-signing-certificate.cer` | Self-signed certificate used to sign the above. To install the MSIX, first import this into **Local Machine → Trusted People** (or Trusted Root). The .exe/.zip run without it (SmartScreen may warn). |
+          | `@NAME@-signing-certificate.cer` | Self-signed certificate used to sign the above. To install the MSIX, first import this into **Local Machine → Trusted People** (not Trusted Root: a root certificate would let whoever holds its key vouch for any website or program). The .exe/.zip run without it (SmartScreen may warn). |
           MD
           if compgen -G "dist/*.msixupload" >/dev/null; then
             echo '| `*_x64.msixupload` / `*_arm64.msixupload` | Microsoft Store upload (unsigned, with symbols): submit both in Partner Center. |' >> notes.md
