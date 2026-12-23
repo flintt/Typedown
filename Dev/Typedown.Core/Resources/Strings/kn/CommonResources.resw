@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>ಸಂಪಾದಕ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿಲ್ಲ: ಕೊನೆಯದಾಗಿ ತೋರಿಸಿದ ಪಠ್ಯವನ್ನು ಉಳಿಸಲಾಗಿದೆ, ಆದರೆ ಕೊನೆಯದಾಗಿ ಟೈಪ್ ಮಾಡಿದ ಕೀಗಳು ಇಲ್ಲದಿರಬಹುದು, ಆದ್ದರಿಂದ ದಾಖಲೆ ಇನ್ನೂ ಉಳಿಸದೆಯೇ ಇದೆ.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>ಇದನ್ನು ಈ ಕಂಪ್ಯೂಟರ್‌ನ ಬೇರೆ ಪ್ರೋಗ್ರಾಂ ತೆರೆಯುತ್ತದೆ.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>ಕ್ಲಿಕ್ ಅಥವಾ ಕೀ ಒತ್ತದೆ ಪುಟ ಇದನ್ನು ತೆರೆಯಲು ಕೇಳಿತು.</value>
+  </data>
 </root>

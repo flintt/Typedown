@@ -1723,4 +1723,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>编辑器没有响应：已保存它最后显示的内容，但最后几次按键可能不在其中，文档仍标为未保存。</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>它将由这台电脑上的其他程序打开。</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>页面在没有点击或按键的情况下要求打开它。</value>
+  </data>
 </root>

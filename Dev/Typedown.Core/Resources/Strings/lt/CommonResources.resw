@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Redaktorius nereaguoja: išsaugotas paskutinis rodytas tekstas, bet gali trūkti paskutinių įvestų klavišų, todėl dokumentas lieka neišsaugotas.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Jį atidarys kita šio kompiuterio programa.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Puslapis paprašė jį atidaryti be spustelėjimo ar klavišo paspaudimo.</value>
+  </data>
 </root>

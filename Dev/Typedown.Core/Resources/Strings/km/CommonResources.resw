@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>កម្មវិធីកែសម្រួលមិនឆ្លើយតប៖ អត្ថបទដែលបានបង្ហាញចុងក្រោយត្រូវបានរក្សាទុក ប៉ុន្តែគ្រាប់ចុចដែលបានវាយចុងក្រោយអាចបាត់ ដូច្នេះឯកសារនៅតែមិនទាន់រក្សាទុក។</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>វានឹងត្រូវបានបើកដោយកម្មវិធីផ្សេងនៅលើកុំព្យូទ័រនេះ។</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>ទំព័របានស្នើឱ្យបើកវាដោយគ្មានការចុច ឬការចុចគ្រាប់ចុច។</value>
+  </data>
 </root>

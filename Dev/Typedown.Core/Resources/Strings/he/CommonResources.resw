@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>העורך אינו מגיב: הטקסט האחרון שהוצג נשמר, אך ייתכן שחסרות ההקשות האחרונות, ולכן המסמך נשאר לא שמור.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>הוא ייפתח על ידי תוכנה אחרת במחשב זה.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>הדף ביקש לפתוח אותו ללא לחיצה או הקשה.</value>
+  </data>
 </root>

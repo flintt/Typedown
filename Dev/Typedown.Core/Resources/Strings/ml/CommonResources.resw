@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>എഡിറ്റർ പ്രതികരിക്കുന്നില്ല: അവസാനം കാണിച്ച വാചകം സംരക്ഷിച്ചു, എന്നാൽ അവസാനം ടൈപ്പ് ചെയ്ത കീകൾ ഇല്ലാതിരിക്കാം, അതിനാൽ പ്രമാണം ഇപ്പോഴും സംരക്ഷിക്കാത്തതായി തുടരുന്നു.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>ഈ കമ്പ്യൂട്ടറിലെ മറ്റൊരു പ്രോഗ്രാം ഇത് തുറക്കും.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>ക്ലിക്കോ കീ അമർത്തലോ ഇല്ലാതെ പേജ് ഇത് തുറക്കാൻ ആവശ്യപ്പെട്ടു.</value>
+  </data>
 </root>

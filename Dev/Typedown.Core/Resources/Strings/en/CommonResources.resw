@@ -1573,6 +1573,14 @@
     <value>It is a program or script and will run.</value>
     <comment>Under the title "Open {0}?", above the file's path; buttons Open and Cancel</comment>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>It will be opened by another program on this computer.</value>
+    <comment>链接不是网页或邮件地址（如 tel:、ms-settings:），或是非常见类型的本地文件：标题 "Open {0}?" 下面、完整地址上面的一句；按钮 Open 和 Cancel</comment>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>The page asked to open it without a click or key press.</value>
+    <comment>页面在用户没有点击或按键时要求打开链接（可能是页面里的脚本）：标题 "Open {0}?" 下面、地址上面的一句；按钮 Open 和 Cancel</comment>
+  </data>
   <data name="DocumentCheck.MissingHeading" xml:space="preserve">
     <value>No heading with this anchor</value>
   </data>

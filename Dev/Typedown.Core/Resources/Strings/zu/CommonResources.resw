@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Isihleli asiphenduli: umbhalo esigcine ukuwubonisa ulondoloziwe, kodwa izinkinobho zokugcina ezithayiphiwe zingase zingabikho, ngakho idokhumenti isengalondoloziwe.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Kuzovulwa olunye uhlelo kule khompyutha.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Ikhasi licele ukukuvula ngaphandle kokuchofoza noma ukucindezela inkinobho.</value>
+  </data>
 </root>

@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>ਸੰਪਾਦਕ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ: ਆਖਰੀ ਵਾਰ ਦਿਖਾਇਆ ਗਿਆ ਪਾਠ ਸੰਭਾਲ ਲਿਆ ਗਿਆ, ਪਰ ਆਖਰੀ ਟਾਈਪ ਕੀਤੀਆਂ ਕੁੰਜੀਆਂ ਗੁੰਮ ਹੋ ਸਕਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਦਸਤਾਵੇਜ਼ ਹਾਲੇ ਵੀ ਅਣਸੰਭਾਲਿਆ ਹੈ।</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>ਇਸਨੂੰ ਇਸ ਕੰਪਿਊਟਰ ਦਾ ਕੋਈ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਖੋਲ੍ਹੇਗਾ।</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>ਪੰਨੇ ਨੇ ਬਿਨਾਂ ਕਲਿੱਕ ਜਾਂ ਕੁੰਜੀ ਦਬਾਏ ਇਸਨੂੰ ਖੋਲ੍ਹਣ ਲਈ ਕਿਹਾ।</value>
+  </data>
 </root>

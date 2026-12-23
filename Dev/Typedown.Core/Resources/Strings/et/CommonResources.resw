@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Redaktor ei vasta: viimati kuvatud tekst salvestati, kuid viimati sisestatud märgid võivad puududa, seega jääb dokument salvestamata.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Selle avab selle arvuti mõni teine programm.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Leht palus selle avada ilma klõpsu või klahvivajutuseta.</value>
+  </data>
 </root>

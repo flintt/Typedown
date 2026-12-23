@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Editori ei vastaa: viimeksi näytetty teksti tallennettiin, mutta viimeksi kirjoitetut merkit voivat puuttua, joten asiakirja on yhä tallentamaton.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Sen avaa toinen tämän tietokoneen ohjelma.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Sivu pyysi avaamaan sen ilman napsautusta tai näppäimen painallusta.</value>
+  </data>
 </root>

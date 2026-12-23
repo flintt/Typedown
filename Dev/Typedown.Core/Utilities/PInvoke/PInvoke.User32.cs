@@ -922,6 +922,35 @@ namespace Typedown.Core.Utilities
         public static extern nint GetForegroundWindow();
 
         [DllImport("user32.dll", ExactSpelling = true)]
+        public static extern uint GetWindowThreadProcessId(nint hWnd, out uint lpdwProcessId);
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct LASTINPUTINFO
+        {
+            public uint cbSize;
+            public uint dwTime;
+        }
+
+        [DllImport("user32.dll", ExactSpelling = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool GetLastInputInfo(ref LASTINPUTINFO plii);
+
+        /// <summary>
+        /// Whether a key or the mouse was used within <paramref name="within"/>, while a window of this app is in front: a
+        /// click or a key of the user's, not a script of the page asking on its own (the audit of 2026-12-23, M2). The
+        /// last input is the session's (GetLastInputInfo), injected input (SendInput) included.
+        /// </summary>
+        public static bool UserInputRecently(TimeSpan within)
+        {
+            var front = GetForegroundWindow();
+            if (front == 0 || GetWindowThreadProcessId(front, out var pid) == 0 || pid != (uint)Environment.ProcessId) return false;
+            var info = new LASTINPUTINFO { cbSize = (uint)Marshal.SizeOf<LASTINPUTINFO>() };
+            if (!GetLastInputInfo(ref info)) return false;
+            var elapsed = unchecked((uint)Environment.TickCount - info.dwTime);
+            return elapsed <= within.TotalMilliseconds;
+        }
+
+        [DllImport("user32.dll", ExactSpelling = true)]
         public static extern nint SetFocus(nint hWnd);
 
         [DllImport("user32.dll", ExactSpelling = true)]

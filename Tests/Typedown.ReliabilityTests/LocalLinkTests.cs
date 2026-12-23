@@ -126,5 +126,57 @@ namespace Typedown.ReliabilityTests
             foreach (var name in new[] { "a.md", "a.pdf", "a.txt", "a.docx", "a.png", "exe", "a.exe.txt", "", null })
                 Assert.IsFalse(LocalLink.IsProgramOrScript(name), name ?? "null");
         }
+
+        [TestMethod]
+        public void ADriveLetterWithoutASeparatorIsAPathNotAScheme()
+        {
+            // "c:payload.exe" was a scheme to the regex and went to the shell unchecked (the audit of 2026-12-23, M2 c).
+            foreach (var link in new[] { "c:payload.exe", "C:payload.exe", "d:sub\\x.cmd", "c:" })
+                Assert.AreNotEqual(LocalLink.Kind.NotLocal, LocalLink.Resolve(link, folder).Kind, link);
+        }
+
+        [TestMethod]
+        public void ADriveRelativePathIsFoundFromTheDocumentsFolderOnItsDrive()
+        {
+            if (!OperatingSystem.IsWindows())
+                Assert.Inconclusive("Windows paths are resolved on Windows only.");
+            var tool = Touch("lk tool.cmd");
+            var drive = Path.GetPathRoot(folder)![0];
+            var target = LocalLink.Resolve($"{drive}:lk%20tool.cmd", folder);
+            Assert.AreEqual(LocalLink.Kind.File, target.Kind);
+            Assert.AreEqual(tool, target.Path);
+            Assert.IsTrue(LocalLink.IsProgramOrScript(target.Path));
+        }
+
+        [TestMethod]
+        public void OnlyTheWebAndMailOpenWithoutAQuestion()
+        {
+            foreach (var link in new[] { "https://example.com/a.exe", "http://x", "HTTPS://Example.com/a?b=1#c", "mailto:a@b.c", " https://example.com " })
+                Assert.IsTrue(LocalLink.IsWebAddress(link), link);
+            foreach (var link in new[] { "ms-settings:display", "search-ms:query=x&crumb=location:\\\\attacker\\share", "tel:+15550100", "callto:x",
+                "xmpp:a@b.c", "ftp://example.com/a", "file:///C:/a.exe", "shell:startup", "javascript:alert(1)", "https:example.com", "http:/x",
+                "c:payload.exe", "notes.md", "#heading", "", "  ", null })
+                Assert.IsFalse(LocalLink.IsWebAddress(link), link ?? "null");
+        }
+
+        [TestMethod]
+        public void OnlyHarmlessTypesOfFileOpenWithoutAQuestion()
+        {
+            foreach (var name in new[] { "a.pdf", "A.PNG", "x.jpg", "x.txt", "x.docx", "x.xlsx", "x.mp4", "x.zip", "sub/a b.pdf", "a.pdf. " })
+                Assert.IsTrue(LocalLink.OpensQuietly(name), name);
+            // Asked about: what a page or a viewer can run script in, old Office types that carry macros, a name with no type,
+            // an alternate data stream, and every program.
+            foreach (var name in new[] { "a.html", "a.htm", "a.mht", "a.svg", "a.xml", "a.doc", "a.docm", "a.xlsm", "README", "a.pdf:x", "setup.exe", "x.chm", "", null })
+                Assert.IsFalse(LocalLink.OpensQuietly(name), name ?? "null");
+        }
+
+        [TestMethod]
+        public void WhatRunsMountsOrConnectsIsAProgram()
+        {
+            // The audit of 2026-12-23, M2 b: these opened without a question.
+            foreach (var name in new[] { "help.chm", "x.rdp", "x.wsb", "x.iso", "x.img", "x.vhd", "x.vhdx", "x.library-ms", "x.search-ms",
+                "x.searchConnector-ms", "x.theme", "x.themepack", "x.deskthemepack", "x.xll", "x.xlam" })
+                Assert.IsTrue(LocalLink.IsProgramOrScript(name), name);
+        }
     }
 }

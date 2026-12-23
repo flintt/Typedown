@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>সম্পাদকে সঁহাৰি দিয়া নাই: শেষত দেখুওৱা পাঠ সাঁচি থোৱা হ'ল, কিন্তু শেষত টাইপ কৰা কী-বোৰ নাথাকিব পাৰে, সেয়েহে নথিখন এতিয়াও সাঁচি থোৱা হোৱা নাই।</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>এই কম্পিউটাৰৰ আন এটা প্ৰগ্ৰামে ইয়াক খুলিব।</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>পৃষ্ঠাখনে ক্লিক বা কী টিপা নোহোৱাকৈ ইয়াক খুলিবলৈ ক'লে।</value>
+  </data>
 </root>

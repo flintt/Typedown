@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>L’éditeur ne répond pas : le dernier texte affiché a été enregistré, mais les dernières touches tapées peuvent manquer ; le document reste donc non enregistré.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Il sera ouvert par un autre programme de cet ordinateur.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>La page a demandé à l'ouvrir sans clic ni frappe de touche.</value>
+  </data>
 </root>

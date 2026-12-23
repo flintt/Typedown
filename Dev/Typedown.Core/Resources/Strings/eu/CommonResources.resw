@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Editoreak ez du erantzuten: azken aldiz erakutsitako testua gorde da, baina idatzitako azken teklak falta litezke; beraz, dokumentua gorde gabe dago oraindik.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Ordenagailu honetako beste programa batek irekiko du.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Orriak klik edo teklarik gabe irekitzeko eskatu du.</value>
+  </data>
 </root>

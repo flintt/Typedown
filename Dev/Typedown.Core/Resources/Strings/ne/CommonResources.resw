@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>सम्पादकले प्रतिक्रिया दिइरहेको छैन: अन्तिम पटक देखाइएको पाठ सुरक्षित गरियो, तर अन्तिम टाइप गरिएका कुञ्जीहरू छुटेका हुन सक्छन्, त्यसैले कागजात अझै सुरक्षित नगरिएको छ।</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>यो कम्प्युटरको अर्को प्रोग्रामले यसलाई खोल्नेछ।</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>पृष्ठले क्लिक वा कुञ्जी नथिची यसलाई खोल्न भन्यो।</value>
+  </data>
 </root>

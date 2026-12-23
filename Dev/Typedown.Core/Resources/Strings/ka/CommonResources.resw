@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>რედაქტორი არ პასუხობს: ბოლოს ნაჩვენები ტექსტი შენახულია, მაგრამ ბოლოს აკრეფილი კლავიშები შეიძლება აკლდეს, ამიტომ დოკუმენტი კვლავ შეუნახავია.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>მას ამ კომპიუტერის სხვა პროგრამა გახსნის.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>გვერდმა მისი გახსნა მოითხოვა დაწკაპუნების ან კლავიშის გარეშე.</value>
+  </data>
 </root>

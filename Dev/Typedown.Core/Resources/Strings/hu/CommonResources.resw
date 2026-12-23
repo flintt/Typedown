@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>A szerkesztő nem válaszol: a legutóbb megjelenített szöveg mentve lett, de az utoljára beírt karakterek hiányozhatnak, ezért a dokumentum mentetlen marad.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>A számítógép egy másik programja nyitja meg.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Az oldal kattintás vagy billentyűleütés nélkül kérte a megnyitását.</value>
+  </data>
 </root>

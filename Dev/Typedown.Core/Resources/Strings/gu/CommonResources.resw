@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>સંપાદક પ્રતિસાદ આપતું નથી: છેલ્લે દર્શાવેલ લખાણ સાચવવામાં આવ્યું, પરંતુ છેલ્લે ટાઇપ કરેલી કી ખૂટતી હોઈ શકે, તેથી દસ્તાવેજ હજુ સાચવાયો નથી.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>આ કમ્પ્યુટર પરનો બીજો પ્રોગ્રામ તેને ખોલશે.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>પેજે ક્લિક કે કી દબાવ્યા વિના તેને ખોલવાનું કહ્યું.</value>
+  </data>
 </root>

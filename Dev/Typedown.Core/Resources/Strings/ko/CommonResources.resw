@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>편집기가 응답하지 않습니다. 마지막으로 표시된 내용을 저장했지만 마지막에 입력한 키가 빠졌을 수 있어 문서는 저장되지 않은 상태로 유지됩니다.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>이 컴퓨터의 다른 프로그램으로 열립니다.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>클릭이나 키 입력 없이 페이지가 열기를 요청했습니다.</value>
+  </data>
 </root>

@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Uređivač ne reaguje: sačuvan je poslednji prikazani tekst, ali poslednji uneti znakovi možda nedostaju, pa dokument ostaje nesačuvan.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Otvoriće ga drugi program na ovom računaru.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Stranica je zatražila da se otvori bez klika ili pritiska tastera.</value>
+  </data>
 </root>

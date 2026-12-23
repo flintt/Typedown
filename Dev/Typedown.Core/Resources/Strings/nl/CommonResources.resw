@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>De editor reageert niet: de laatst getoonde tekst is opgeslagen, maar de laatst getypte toetsen kunnen ontbreken, dus het document blijft niet-opgeslagen.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Het wordt geopend door een ander programma op deze computer.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>De pagina vroeg om het te openen zonder klik of toetsaanslag.</value>
+  </data>
 </root>

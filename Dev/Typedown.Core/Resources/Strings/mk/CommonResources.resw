@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Уредникот не реагира: зачуван е последниот прикажан текст, но последните внесени знаци можеби недостасуваат, па документот останува незачуван.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Ќе го отвори друга програма на овој компјутер.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Страницата побара да се отвори без кликнување или притискање копче.</value>
+  </data>
 </root>

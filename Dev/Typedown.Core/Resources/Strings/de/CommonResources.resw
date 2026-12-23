@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Der Editor reagiert nicht: Der zuletzt angezeigte Text wurde gespeichert, die zuletzt getippten Zeichen fehlen aber möglicherweise, daher bleibt das Dokument ungespeichert.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Es wird von einem anderen Programm auf diesem Computer geöffnet.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Die Seite wollte es ohne Klick oder Tastendruck öffnen.</value>
+  </data>
 </root>

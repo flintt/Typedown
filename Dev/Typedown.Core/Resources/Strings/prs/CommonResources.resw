@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>ویرایشگر پاسخ نمی‌دهد: آخرین متنی که نشان داده بود ذخیره شد، اما ممکن است آخرین کلیدهای تایپ‌شده در آن نباشند؛ بنابراین سند هنوز ذخیره‌نشده است.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>با برنامهٔ دیگری در این کمپیوتر باز می‌شود.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>صفحه بدون کلیک یا فشار دادن کلید خواست آن را باز کند.</value>
+  </data>
 </root>

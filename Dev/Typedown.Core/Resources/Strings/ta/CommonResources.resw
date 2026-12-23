@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>திருத்தி பதிலளிக்கவில்லை: கடைசியாகக் காட்டிய உரை சேமிக்கப்பட்டது, ஆனால் கடைசியாகத் தட்டச்சு செய்த விசைகள் விடுபட்டிருக்கலாம், எனவே ஆவணம் இன்னும் சேமிக்கப்படாததாகவே உள்ளது.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>இதை இந்தக் கணினியிலுள்ள வேறொரு நிரல் திறக்கும்.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>கிளிக் அல்லது விசை அழுத்தம் இல்லாமல் பக்கம் இதைத் திறக்கக் கேட்டது.</value>
+  </data>
 </root>

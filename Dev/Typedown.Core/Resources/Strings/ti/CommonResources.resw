@@ -1706,4 +1706,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>እቲ ኣርታዒ መልሲ ኣይህብን ዘሎ፦ ኣብ መወዳእታ ዘርኣዮ ጽሑፍ ተዓቂቡ፣ ግን እቶም ኣብ መወዳእታ ዝተጠውቑ መፍትሕ ክጎድሉ ይኽእሉ፣ ስለዚ እቲ ሰነድ ገና ኣይተዓቀበን።</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>ብኻልእ ፕሮግራም ናይዚ ኮምፒተር ክኽፈት እዩ።</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>እቲ ገጽ ብዘይ ጠውቕ ወይ ምጽቃጥ መፍትሕ ክኽፈት ሓቲቱ።</value>
+  </data>
 </root>

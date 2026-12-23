@@ -770,18 +770,30 @@ namespace Typedown.Controls
         /// A link followed from the page (Ctrl+click while editing, a click in reading mode or raw HTML, the menu's Open
         /// link). A Markdown file opens in the app as one opened from Explorer does: a tab of this window or a window of its
         /// own, as the settings say ("open files in a new tab"), or the tab it is open in already (the New Window command
-        /// always makes a window, and a link went through it). Any other file opens in the program Windows has for it, a
-        /// folder in Explorer; a program or a script asks first, Cancel the default; a file that is not there says so,
-        /// where nothing happened (from flintt/Typedown#8).
+        /// always makes a window, and a link went through it). A folder opens in Explorer, a file of a harmless type
+        /// (LocalLink.QuietExtensions) in the program Windows has for it; a program or a script asks first, and so does any
+        /// other file and any address but the web's and mail's (shown whole) - Cancel the default; a file that is not
+        /// there says so, where nothing happened (from flintt/Typedown#8; the audit of 2026-12-23, M2). The page asking
+        /// with no click or key of the user's just before (a script in it) is asked about first, whatever the link.
         /// </summary>
         private async void OpenLink(string uri)
         {
             try
             {
+                uri = uri?.Trim();
+                if (string.IsNullOrEmpty(uri) || uri.StartsWith("#")) return;
+                // A click's message can wait behind a busy window thread: two seconds, and late is asked, not lost.
+                var unasked = !PInvoke.UserInputRecently(TimeSpan.FromSeconds(2));
                 var target = LocalLink.Resolve(uri, System.IO.Path.GetDirectoryName(AppViewModel.FileViewModel.FilePath ?? ""));
+                if (unasked)
+                {
+                    Log.Debug($"editor: a link asked for with no click or key just before: {Core.Utilities.LogText.Address(target.Path ?? uri)}");
+                    if (!await AskToOpen(TitleText(target.Path ?? uri), Locale.GetString("LinkWithoutInput.Content"), target.Path ?? uri)) return;
+                }
                 switch (target.Kind)
                 {
                     case LocalLink.Kind.NotLocal:
+                        if (!unasked && !LocalLink.IsWebAddress(uri) && !await AskToOpen(TitleText(uri), Locale.GetString("LinkOtherProgram.Content"), uri)) return;
                         Core.Utilities.Common.OpenUrl(uri);
                         return;
                     // Not there, but a save of it cut off part way left it beside its name: opened, it is put back (the open does).
@@ -796,10 +808,11 @@ namespace Typedown.Controls
                         Utilities.Common.OpenNewWindow(new[] { target.Path });
                         return;
                     case LocalLink.Kind.File when LocalLink.IsProgramOrScript(target.Path):
-                        var ask = AppContentDialog.Create(string.Format(Locale.GetString("LinkRunsProgram.Title"), System.IO.Path.GetFileName(target.Path)),
-                            Locale.GetString("LinkRunsProgram.Content") + "\n" + target.Path, Locale.GetString("Cancel"), Locale.GetString("Open"));
-                        ask.DefaultButton = ContentDialogButton.Close;
-                        if (await ask.ShowAsync(XamlRoot) != ContentDialogResult.Primary) return;
+                        if (!await AskToOpen(System.IO.Path.GetFileName(target.Path), Locale.GetString("LinkRunsProgram.Content"), target.Path)) return;
+                        Core.Utilities.Common.OpenUrl(target.Path);
+                        return;
+                    case LocalLink.Kind.File when !unasked && !LocalLink.OpensQuietly(target.Path):
+                        if (!await AskToOpen(System.IO.Path.GetFileName(target.Path), Locale.GetString("LinkOtherProgram.Content"), target.Path)) return;
                         Core.Utilities.Common.OpenUrl(target.Path);
                         return;
                     default:
@@ -811,6 +824,21 @@ namespace Typedown.Controls
             {
                 await AppContentDialog.Create(Locale.GetString("Error"), ex.Message, Locale.GetDialogString("Ok")).ShowAsync(XamlRoot);
             }
+        }
+
+        /// <summary>"Open {name}?", why and where it leads under it; Cancel the default. True for Open.</summary>
+        private async System.Threading.Tasks.Task<bool> AskToOpen(string name, string why, string place)
+        {
+            var ask = AppContentDialog.Create(string.Format(Locale.GetString("LinkRunsProgram.Title"), name), why + "\n" + place, Locale.GetString("Cancel"), Locale.GetString("Open"));
+            ask.DefaultButton = ContentDialogButton.Close;
+            return await ask.ShowAsync(XamlRoot) == ContentDialogResult.Primary;
+        }
+
+        /// <summary>An address or a path short enough for a dialog's title (the whole of it is under the title).</summary>
+        private static string TitleText(string link)
+        {
+            var name = link.Contains("://") || !link.Contains('\\') ? link : System.IO.Path.GetFileName(link);
+            return name.Length <= 60 ? name : name[..57] + "...";
         }
 
         public void Dispose()

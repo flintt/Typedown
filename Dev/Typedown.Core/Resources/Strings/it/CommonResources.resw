@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>L’editor non risponde: è stato salvato l’ultimo testo mostrato, ma gli ultimi tasti digitati potrebbero mancare, quindi il documento resta non salvato.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Verrà aperto da un altro programma di questo computer.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>La pagina ha chiesto di aprirlo senza un clic o la pressione di un tasto.</value>
+  </data>
 </root>

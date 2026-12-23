@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>El editor no responde: se guardó el último texto que mostró, pero pueden faltar las últimas teclas escritas, así que el documento sigue sin guardar.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Lo abrirá otro programa de este equipo.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>La página pidió abrirlo sin un clic ni una pulsación de tecla.</value>
+  </data>
 </root>

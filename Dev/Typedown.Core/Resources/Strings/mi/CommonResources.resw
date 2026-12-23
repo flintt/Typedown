@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Kāore te ētita e urupare ana: kua tiakina te kuputuhi i whakaaturia whakamutunga, engari tērā pea kei te ngaro ngā pātuhi whakamutunga i patohia, nō reira kāore anō te tuhinga kia tiakina.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Ka huakina e tētahi atu hōtaka i tēnei rorohiko.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>I tono te whārangi kia huakina me te kore pāwhiri, pēhi pātuhi rānei.</value>
+  </data>
 </root>

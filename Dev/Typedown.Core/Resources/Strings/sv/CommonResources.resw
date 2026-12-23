@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Redigeraren svarar inte: den senast visade texten sparades, men de senast skrivna tecknen kan saknas, så dokumentet är fortfarande osparat.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Det öppnas av ett annat program på den här datorn.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Sidan bad om att öppna det utan klick eller tangenttryckning.</value>
+  </data>
 </root>

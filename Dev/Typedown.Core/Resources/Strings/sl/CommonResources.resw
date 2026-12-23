@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Urejevalnik se ne odziva: shranjeno je bilo nazadnje prikazano besedilo, vendar morda manjkajo nazadnje vtipkani znaki, zato dokument ostaja neshranjen.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Odprl ga bo drug program v tem računalniku.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Stran je zahtevala odpiranje brez klika ali pritiska tipke.</value>
+  </data>
 </root>

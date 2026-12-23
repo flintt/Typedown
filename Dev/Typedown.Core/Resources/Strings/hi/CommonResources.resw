@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>संपादक प्रतिक्रिया नहीं दे रहा है: उसका अंतिम दिखाया गया पाठ सहेज लिया गया, लेकिन अंतिम टाइप की गई कुंजियाँ छूट सकती हैं, इसलिए दस्तावेज़ अभी भी असहेजा है।</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>इसे इस कंप्यूटर का कोई दूसरा प्रोग्राम खोलेगा।</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>पेज ने बिना क्लिक या कुंजी दबाए इसे खोलने को कहा।</value>
+  </data>
 </root>

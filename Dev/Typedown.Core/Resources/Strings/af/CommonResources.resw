@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Die redigeerder reageer nie: die teks wat dit laaste gewys het, is gestoor, maar die laaste sleutels wat getik is, ontbreek dalk, dus bly die dokument ongestoor.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Dit sal deur 'n ander program op hierdie rekenaar oopgemaak word.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Die bladsy het gevra om dit oop te maak sonder 'n klik of sleuteldruk.</value>
+  </data>
 </root>

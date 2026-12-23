@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Редакторът не отговаря: запазен е последно показаният текст, но последно въведените знаци може да липсват, затова документът остава незапазен.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Ще бъде отворено от друга програма на този компютър.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Страницата поиска да го отвори без щракване или натискане на клавиш.</value>
+  </data>
 </root>

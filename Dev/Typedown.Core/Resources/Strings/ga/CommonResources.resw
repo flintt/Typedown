@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Níl an t-eagarthóir ag freagairt: sábháladh an téacs a thaispeáin sé go deireanach, ach d’fhéadfadh na heochracha deireanacha a clóscríobhadh a bheith in easnamh, mar sin fanann an doiciméad gan sábháil.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Osclóidh ríomhchlár eile ar an ríomhaire seo é.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>D'iarr an leathanach é a oscailt gan cliceáil ná brú eochrach.</value>
+  </data>
 </root>

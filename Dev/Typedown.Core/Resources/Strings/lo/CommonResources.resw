@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>ຕົວແກ້ໄຂບໍ່ຕອບສະໜອງ: ບັນທຶກຂໍ້ຄວາມທີ່ສະແດງຫຼ້າສຸດແລ້ວ ແຕ່ປຸ່ມທີ່ພິມຫຼ້າສຸດອາດຈະຂາດໄປ ເອກະສານຈຶ່ງຍັງບໍ່ໄດ້ບັນທຶກ.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>ມັນຈະຖືກເປີດໂດຍໂປຣແກຣມອື່ນໃນຄອມພິວເຕີນີ້.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>ໜ້ານີ້ຂໍໃຫ້ເປີດມັນໂດຍບໍ່ມີການຄລິກ ຫຼື ກົດປຸ່ມ.</value>
+  </data>
 </root>

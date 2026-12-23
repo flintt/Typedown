@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Hindi tumutugon ang editor: na-save ang huling tekstong ipinakita nito, pero maaaring kulang ang mga huling key na tinype, kaya hindi pa rin naka-save ang dokumento.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Bubuksan ito ng ibang program sa computer na ito.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Hiniling ng page na buksan ito nang walang click o pindot ng key.</value>
+  </data>
 </root>

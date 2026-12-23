@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>সম্পাদক সাড়া দিচ্ছে না: সর্বশেষ দেখানো লেখা সংরক্ষণ করা হয়েছে, তবে শেষ টাইপ করা কী-গুলো বাদ পড়তে পারে, তাই নথিটি এখনও অসংরক্ষিত।</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>এটি এই কম্পিউটারের অন্য একটি প্রোগ্রামে খুলবে।</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>পৃষ্ঠাটি ক্লিক বা কী চাপ ছাড়াই এটি খুলতে চেয়েছে।</value>
+  </data>
 </root>

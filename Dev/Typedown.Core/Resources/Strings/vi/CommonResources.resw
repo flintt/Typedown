@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>Trình soạn thảo không phản hồi: đã lưu văn bản hiển thị gần nhất, nhưng có thể thiếu các phím gõ cuối cùng, nên tài liệu vẫn ở trạng thái chưa lưu.</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>Một chương trình khác trên máy tính này sẽ mở nó.</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>Trang đã yêu cầu mở nó mà không có cú nhấp hay phím bấm nào.</value>
+  </data>
 </root>

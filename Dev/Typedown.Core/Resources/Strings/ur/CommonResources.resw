@@ -1707,4 +1707,10 @@
   <data name="SaveState.WrittenLastReported" xml:space="preserve">
     <value>ایڈیٹر جواب نہیں دے رہا: آخری دکھایا گیا متن محفوظ کر دیا گیا، لیکن آخری ٹائپ کی گئی کلیدیں شاید شامل نہ ہوں، اس لیے دستاویز غیر محفوظ ہی رہے گی۔</value>
   </data>
+  <data name="LinkOtherProgram.Content" xml:space="preserve">
+    <value>اسے اس کمپیوٹر کا کوئی دوسرا پروگرام کھولے گا۔</value>
+  </data>
+  <data name="LinkWithoutInput.Content" xml:space="preserve">
+    <value>صفحے نے کلک یا کلید دبائے بغیر اسے کھولنے کو کہا۔</value>
+  </data>
 </root>
