@@ -467,8 +467,20 @@ namespace Typedown.Core.Controls
 
         private void OnBarSizeChanged(object sender, SizeChangedEventArgs e) => LayOutItems();
 
-        // After the bindings have put the new text in.
-        private void LayOutItemsSoon() => DispatcherQueue?.TryEnqueueSafe(LayOutItems);
+        // After the bindings have put the new text in. Once for all that changed meanwhile: a report of the page changes the
+        // content, the selection and the save state together, and each asked for a layout of its own, every one measuring
+        // the whole bar (the audit of 2026-12-23, P24).
+        private bool layoutQueued;
+
+        private void LayOutItemsSoon()
+        {
+            if (layoutQueued) return;
+            layoutQueued = DispatcherQueue?.TryEnqueueSafe(() =>
+            {
+                layoutQueued = false;
+                LayOutItems();
+            }) == true;
+        }
 
         /// <summary>
         /// Every item the reader chose, then, while the two sides do not fit, the next of <see cref="SqueezeOrder"/>
