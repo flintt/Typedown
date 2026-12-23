@@ -36,6 +36,44 @@ const searchCtrl = ContentState => {
     }
   }
 
+  // Every match replaced: what replaceOne for each match in turn gives, a block's text built once. replaceOne put the
+  // whole text together again for each match and moved every match after it in the block: a block with m matches cost
+  // m times its length and m squared (a 1 MB code block with 50,000 matches about 38 s; the audit's P23, 2026-12-23).
+  // Taken a run at a time - the matches one after another in one block, as replaceOne moves them (a later run of the
+  // same block, which it does not move, is built from the text the run before left, as it was). Each match's start and
+  // end end up where replaceOne leaves them. A run whose matches overlap or go back goes through replaceOne as before.
+  ContentState.prototype.replaceAll = function (matches, valueFor) {
+    let i = 0
+    while (i < matches.length) {
+      const block = this.getBlock(matches[i].key)
+      let j = i + 1
+      while (j < matches.length && this.getBlock(matches[j].key) === block) j++
+      let ordered = true
+      for (let k = i + 1; k < j && ordered; k++) ordered = matches[k].start >= matches[k - 1].end && matches[k].end >= matches[k].start
+      if (!ordered || matches[i].start > matches[i].end) {
+        for (let k = i; k < j; k++) this.replaceOne(matches, k, valueFor(matches[k]))
+      } else {
+        const { text } = block
+        const parts = []
+        let at = 0
+        let moved = 0
+        for (let k = i; k < j; k++) {
+          const match = matches[k]
+          const value = valueFor(match)
+          parts.push(text.substring(at, match.start), value)
+          at = match.end
+          const { start, end } = match
+          match.start += moved
+          match.end += moved
+          moved += value.length - (end - start)
+        }
+        parts.push(text.substring(at))
+        block.text = parts.join('')
+      }
+      i = j
+    }
+  }
+
   ContentState.prototype.replace = function (replaceValue, opt = { isSingle: true }) {
     // The host and Muya's own options call it searchIsRegexp: read as isRegexp it was never set, and $1, $2 went in as
     // they are (the audit's E06). Each match takes its own groups - Replace All gave every match the current one's.
@@ -51,9 +89,7 @@ const searchCtrl = ContentState => {
         this.replaceOne(matches, index, valueFor(matches[index]))
       } else {
         // replace all
-        for (let i = 0; i < matches.length; i++) {
-          this.replaceOne(matches, i, valueFor(matches[i]))
-        }
+        this.replaceAll(matches, valueFor)
       }
       const highlightIndex = index < matches.length - 1 ? index : index - 1
       this.search(value, { ...searchOptions, highlightIndex: isSingle ? highlightIndex : -1 })
