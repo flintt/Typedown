@@ -35,8 +35,69 @@ const correctUrl = token => {
   }
 }
 
-const matchHtmlTag = (src, disableHtml) => {
-  const match = inlineRules.html_tag.exec(src)
+// How each rule of marks around text begins: its marks and a character that is not white space (as the rules say).
+const MARKS_OPEN = { strong: /^(?:\*\*|__)(?=\S)/, em: /^[*_](?=\S)/, del: /^~~(?=\S)/, mark: /^==(?=\S)/ }
+
+// The rules that search the rest of a text for their closing (audit 2026-12-23, H4): strong, em, del and mark for
+// their closing marks, html_tag for "-->" after "<!--" and for "</name>" after a <name> open tag. Where there was none,
+// every later opening of the same kind searched to the end again: "**a " or "<b>" a few thousand times took the text's
+// length squared ("**a " 4000 times 0.8 s). There is none for a later one either - a closing that would close it would
+// close this one: it comes after the later one's first character of text (after its open tag: no "<" inside an open
+// tag), and what the rule asks of the characters before it does not depend on where the text starts. So for one text,
+// searched from places that only go forward, what found nothing is remembered (by rule and marks, or by "<!--" or the
+// tag's name, case and all as \3 is) from where it did, and not searched for again.
+//   marks(name, src, at): execOutsideCode(rules[name], src, rules.inline_code), src the text from `at` on.
+//   html(src, at): rules.html_tag.exec(src) - the same groups.
+export const closings = rules => {
+  const noClose = new Map()
+  const marks = (name, src, at) => {
+    const open = MARKS_OPEN[name].exec(src)
+    if (!open) return null
+    const key = name + open[0]
+    if (noClose.get(key) <= at) return null
+    const to = rules[name].exec(src)
+    if (!to) {
+      if (!noClose.has(key)) noClose.set(key, at)
+      return null
+    }
+    return execOutsideCode(rules[name], src, rules.inline_code, to)
+  }
+  return { marks, html: (src, at) => execHtmlTag(src, at, noClose) }
+}
+
+const HTML_OPEN_TAG = /^<([a-zA-Z][a-zA-Z\d-]*)(?![a-zA-Z\d-])[^\n<>]*>/
+const execHtmlTag = (src, at, noClose) => {
+  const found = (whole, openTag, tag, content, closeTag) => {
+    const match = [whole, whole, openTag, tag, content, closeTag]
+    match.index = 0
+    match.input = src
+    return match
+  }
+  if (src.startsWith('<!--')) {
+    if (noClose.get('<!--') <= at) return null
+    const end = src.indexOf('-->', 4)
+    if (end < 0) {
+      if (!noClose.has('<!--')) noClose.set('<!--', at)
+      return null
+    }
+    return found(src.substring(0, end + 3))
+  }
+  const open = HTML_OPEN_TAG.exec(src)
+  if (!open) return null
+  const tag = open[1]
+  const key = '<' + tag
+  if (!(noClose.get(key) <= at)) {
+    const close = new RegExp(`</${tag} *>`, 'g')
+    close.lastIndex = open[0].length
+    const to = close.exec(src)
+    if (to) return found(src.substring(0, to.index + to[0].length), open[0], tag, src.substring(open[0].length, to.index), to[0])
+    if (!noClose.has(key)) noClose.set(key, at)
+  }
+  return found(open[0], open[0], tag)
+}
+
+const matchHtmlTag = (src, disableHtml, closing, at) => {
+  const match = closing.html(src, at)
   if (!match) {
     return null
   }
@@ -65,6 +126,9 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
   let pending = ''
   let pendingStartPos = pos
   const { disableHtml, superSubScript, footnote, bracketMath } = options
+  // What the rules of marks around text and the html tags found no closing for: see closings.
+  const closing = closings(inlineRules)
+  const execMarks = name => closing.marks(name, src, pos - startPos)
   const pushPending = () => {
     if (pending) {
       tokens.push({
@@ -197,9 +261,13 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
     const emRules = ['strong', 'em']
     let inChunk
     for (const rule of emRules) {
-      const to = execOutsideCode(inlineRules[rule], src, inlineRules.inline_code)
+      const to = execMarks(rule)
       if (to && isLengthEven(to[3])) {
-        const isValid = validateEmphasize(src, to[0].length, to[1], pending, validateRules)
+        // (The text not yet taken into a token, from originSrc - the same characters as `pending`, which is built by
+        // adding to it: reading its last characters made V8 flatten it, the whole of it, at every mark that matched -
+        // "__a " repeated, 64000 times 9 s. A part of originSrc is read in place.)
+        const before = pending && originSrc.substring(pendingStartPos - startPos, pos - startPos)
+        const isValid = validateEmphasize(src, to[0].length, to[1], before, validateRules)
         if (isValid) {
           inChunk = true
           pushPending()
@@ -228,7 +296,7 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
     // strong | em | emoji | inline_code | del | mark | inline_math
     const chunks = ['inline_code', 'del', 'mark', 'emoji', 'inline_math']
     for (const rule of chunks) {
-      const to = rule === 'del' || rule === 'mark' ? execOutsideCode(inlineRules[rule], src, inlineRules.inline_code) : inlineRules[rule].exec(src)
+      const to = rule === 'del' || rule === 'mark' ? execMarks(rule) : inlineRules[rule].exec(src)
       if (to && isLengthEven(to[3])) {
         if (rule === 'emoji' && !lowerPriority(src, to[0].length, validateRules)) break
         inChunk = true
@@ -497,7 +565,7 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
     }
 
     // html-tag
-    const htmlTo = matchHtmlTag(src, disableHtml)
+    const htmlTo = matchHtmlTag(src, disableHtml, closing, pos - startPos)
     let attrs
     // handle comment
     if (htmlTo && htmlTo[1] && !htmlTo[3]) {

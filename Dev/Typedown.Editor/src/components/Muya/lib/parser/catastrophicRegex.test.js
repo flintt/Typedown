@@ -1,6 +1,7 @@
 import '../config' // first: config and utils import each other, and config needs utils done
-import { tokenizer } from './index'
+import { tokenizer, closings } from './index'
 import { beginRules, inlineRules } from './rules'
+import { execOutsideCode } from './utils'
 
 // The 2026-12-23 audit's H4: rules whose backtracking on a line of a few thousand characters froze the page (html_tag,
 // reference_definition) or made it quadratic (image, link, reference_link, reference_image). Rewritten to fail in
@@ -95,4 +96,40 @@ test.each(Object.keys(plans))('%s gives the same groups as before on every short
     check(s)
   }
   expect(differ.slice(0, 5)).toEqual([])
+})
+
+// H4 (d) and the html tag's closing: strong, em, del and mark searched the rest of the text for their closing marks from
+// every opening that had none, html_tag for "</name>" after every unclosed <name> and for "-->" after every "<!--". Before
+// (node 22, dev/1.4.7 1d383f458): "**a " 16000 times 13 s a tokenize, "*a " and "~~a " 3-4 s; with html drawn as text,
+// "<b>a " 48000 times about 15 s. After: about 50 ms for the marks, under 200 ms for the tags (closings in index.js). The
+// limits leave room for a busy machine (the whole suite runs in parallel).
+const unclosed = [
+  ['**a ', 16000, 600], ['__a ', 16000, 600], ['*a ', 16000, 600], ['_a ', 16000, 600], ['~~a ', 16000, 600], ['==a ', 16000, 600],
+  ['<b>a ', 48000, 1000], ['<b>', 48000, 1000], ['<!--a ', 36000, 1000]
+]
+test.each(unclosed)('"%s" repeated %i times, never closed, tokenizes in linear time', (unit, n, limit) => {
+  const text = unit.repeat(n)
+  // (HTML drawn as text: the tags' DOMParser, not what is measured here, takes the time otherwise in jsdom.)
+  expect(slowest(() => tokenizer(text, { options: { disableHtml: true } }))).toBeLessThan(limit)
+})
+
+// The same answers as the rules themselves, from every place of random texts in turn (as the tokenizer asks: forward).
+test('closings give what the rules give, at every place of random texts', () => {
+  const pieces = ['**', '*', '__', '_', '~~', '==', '`', '<b>', '</b>', '<B>', '</b >', '<i x="1">', '</i>', '<!--', '-->', '<b\nc>', '\\', 'a', ' ', '\n', '[x](u)', '!']
+  let seed = 1223
+  const rnd = k => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % k }
+  const differ = []
+  for (let i = 0; i < 20000 && differ.length < 5; i++) {
+    let s = ''
+    for (let j = 1 + rnd(14); j > 0; j--) s += pieces[rnd(pieces.length)]
+    const closing = closings(inlineRules)
+    for (let at = 0; at < s.length; at++) {
+      const src = s.substring(at)
+      for (const name of ['strong', 'em', 'del', 'mark']) {
+        if (JSON.stringify(closing.marks(name, src, at)) !== JSON.stringify(execOutsideCode(inlineRules[name], src, inlineRules.inline_code))) differ.push([name, s, at])
+      }
+      if (JSON.stringify(groups(closing.html(src, at))) !== JSON.stringify(groups(inlineRules.html_tag.exec(src)))) differ.push(['html_tag', s, at])
+    }
+  }
+  expect(differ).toEqual([])
 })

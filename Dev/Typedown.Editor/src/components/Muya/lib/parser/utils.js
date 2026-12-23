@@ -71,10 +71,10 @@ const maskCodeSpans = (src, codeRule) => {
  * A rule of marks around text (strong, em, del, mark) matched at the start of src, closed outside any code span: a
  * code span binds tighter than the marks around it (GFM). The rule alone closes at the first closing marks, in a code
  * span too: "~~a `~~` b~~" struck "a `" and left "` b~~" as text, and a whole paragraph struck through from the menu
- * fell apart so when it held "~~" in code. Groups 1-3 (marks, text, backslashes) as the rule gives them.
+ * fell apart so when it held "~~" in code. Groups 1-3 (marks, text, backslashes) as the rule gives them. `to`: the rule's
+ * match on src when the caller has it.
  */
-export const execOutsideCode = (rule, src, codeRule) => {
-  const to = rule.exec(src)
+export const execOutsideCode = (rule, src, codeRule, to = rule.exec(src)) => {
   if (!to || !to[2].includes('`')) return to
   const masked = maskCodeSpans(src, codeRule)
   if (masked === src) return to
