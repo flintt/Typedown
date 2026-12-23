@@ -124,6 +124,12 @@ namespace Typedown.Services.Automation
                 })));
             // The editor page's answers to a flush dropped (drop: true) or taken again (false): a page that does not hand over
             // its text in time, which a save must not take for saved (R03, SV10).
+            // A slow disk: every save waits ms (0: none) after reading the file to compare, before it writes (SB11).
+            methods.Add(new MethodDescriptor("test.save.holdDiskCompare", null, "test.save.holdDiskCompare/1", (c, ct) =>
+            {
+                Core.ViewModels.FileViewModel.TestHoldDiskCompareMs = (int)(c.Params.OptionalInteger("ms", 0, 60000) ?? 0);
+                return System.Threading.Tasks.Task.FromResult((Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["ms"] = Core.ViewModels.FileViewModel.TestHoldDiskCompareMs });
+            }));
             methods.Add(new MethodDescriptor("test.editor.dropFlush", null, "test.editor.dropFlush/1", (c, ct) =>
             {
                 Core.ViewModels.EditorViewModel.TestDropFlushAnswers = c.Params.OptionalBoolean("drop", true);

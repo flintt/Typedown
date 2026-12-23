@@ -897,6 +897,7 @@ namespace Typedown.Core.ViewModels
                     var (t, f) = await TextFileFormat.ReadAsync(path, encoding).ConfigureAwait(false);
                     return (t, f, Common.SimpleHash(t));
                 });
+                if (TestHoldDiskCompareMs > 0 && Config.IsAutomationTestHost) await Task.Delay(TestHoldDiskCompareMs);
                 return DiskConflict.ChangedSinceKnown(read, DiskHash, EditorViewModel.FileHash, toWrite) ? (text, format) : null;
             }
             catch (Exception ex)
@@ -905,6 +906,9 @@ namespace Typedown.Core.ViewModels
                 return null;
             }
         }
+
+        /// <summary>The test host's stand-in for a slow disk: every save waits this long after reading the file to compare (SB11).</summary>
+        public static int TestHoldDiskCompareMs { get; set; }
 
         /// <summary>
         /// A file that is not there, put back from what a save of it cut off part way left beside it (SafeFile.
