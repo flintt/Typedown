@@ -31,6 +31,26 @@ export interface LeafMap {
     lengths: Map<string, number>
     texts: Map<string, string>
     order: string[]
+    /** The code blocks' leaves (fenced, indented, front matter; not a diagram's or a formula's) and their stretch. */
+    codes: CodeSpan[]
+}
+
+/**
+ * A code block's leaf and the stretch of the Markdown inside it: from the start of the line after its opening fence to
+ * the start of its closing fence (an indented block's from its first line to after its last). Revisions in it are drawn
+ * in its text, word by word (the user, 2026-12-23: a post in a ```text block, 37 of 75 changes in it, each wanted on its
+ * own), never as blocks between the top-level ones.
+ */
+export interface CodeSpan {
+    key: string
+    from: number
+    to: number
+    /** Its pieces: map.pieces[first..last]. */
+    first: number
+    last: number
+    indented: boolean
+    /** What its lines start with in the Markdown and not in its text: a list item's indent, a quotation's "> ". */
+    prefix: string
 }
 
 // Between two leaves' lines: spaces, quotation and list markers, numbers, table pipes and the alignment row, heading
@@ -77,7 +97,128 @@ export function mapLeaves(markdown: string, leaves: Leaf[]): LeafMap {
         }
     }
     pieces.sort((a, b) => a.md - b.md)
-    return { pieces, lengths, texts, order, paths }
+    return { pieces, lengths, texts, order, paths, codes: codeSpans(markdown, pieces, paths) }
+}
+
+// The code blocks whose text is drawn as text (Prism's, or plain): a leaf in a <code> in a <pre> of these. A diagram's,
+// a formula's, an HTML block's code is drawn whole, and nothing of review goes in it (the user, 2026-11-07).
+const CODE_BLOCKS = new Set(['fencecode', 'indentcode', 'frontmatter'])
+const FENCE_LINE = /^[ \t>]*(?:`{3,}|~{3,}|---[ \t]*$|\.\.\.[ \t]*$)/
+const FENCE_IN = /^[ \t>]*(?:`{3,}|~{3,})/m
+
+function codeSpans(markdown: string, pieces: Piece[], paths: Map<string, PathEntry[]>): CodeSpan[] {
+    const spans: CodeSpan[] = []
+    const lineAt = (start: number) => markdown.slice(start, (markdown.indexOf('\n', start) + 1 || markdown.length + 1) - 1)
+    for (let i = 0; i < pieces.length; i++) {
+        const key = pieces[i].key
+        const path = paths.get(key)
+        const pre = path && path.length >= 2 && path[path.length - 1].type === 'code' ? path[path.length - 2] : null
+        if (!pre || pre.type !== 'pre' || !CODE_BLOCKS.has(pre.functionType ?? '')) continue
+        let last = i
+        while (last + 1 < pieces.length && pieces[last + 1].key === key) last++
+        const indented = pre.functionType === 'indentcode'
+        // Back over blank lines to the opening fence; on over them to the closing one.
+        let from = markdown.lastIndexOf('\n', pieces[i].md - 1) + 1
+        let up = from
+        while (up > 0) {
+            const prev = markdown.lastIndexOf('\n', up - 2) + 1
+            const line = lineAt(prev)
+            if (FENCE_LINE.test(line)) { from = up; break }
+            if (line.trim()) break
+            up = prev
+        }
+        const end = pieces[last].md + pieces[last].length
+        let to = (markdown.indexOf('\n', end) + 1) || markdown.length
+        if (!indented) {
+            for (let at = to; at < markdown.length;) {
+                const line = lineAt(at)
+                if (FENCE_LINE.test(line)) { to = at; break }
+                if (line.trim()) break
+                at += line.length + 1
+            }
+        }
+        // (A leaf's line starts at its piece: what is before it on its line is the container's.)
+        const prefix = markdown.slice(markdown.lastIndexOf('\n', pieces[i].md - 1) + 1, pieces[i].md)
+        spans.push({ key, from, to, first: i, last, indented, prefix })
+        i = last
+    }
+    return spans
+}
+
+const indentedLines = (text: string) => text.split('\n').every(l => !l.trim() || /^(?: {4}|\t)/.test(l))
+
+/** The code block a revision is inside (its text in the block's, both before and after), or null. */
+export function codeSpanOf(map: LeafMap, r: Revision): CodeSpan | null {
+    const codes = map.codes
+    if (!codes || !codes.length) return null
+    let lo = 0, hi = codes.length
+    while (lo < hi) {
+        const mid = (lo + hi) >> 1
+        if (codes[mid].from <= r.curStart) lo = mid + 1
+        else hi = mid
+    }
+    const s = codes[lo - 1]
+    if (!s || r.curEnd > s.to || FENCE_IN.test(r.oldText) || FENCE_IN.test(r.newText)) return null
+    // An indented block's edge: only lines of code (indented) were taken or put there - not a paragraph before or after it.
+    if (s.indented) {
+        const pieces = map.pieces
+        if ((r.curStart < pieces[s.first].md || r.curEnd > pieces[s.last].md + pieces[s.last].length) && !(indentedLines(r.oldText) && indentedLines(r.newText))) return null
+    }
+    return s
+}
+
+/** The place in a code block's leaf of a Markdown offset in its stretch, past its end where the stretch goes on. */
+function codeOffset(map: LeafMap, s: CodeSpan, md: number, current: string): number {
+    const pieces = map.pieces
+    let lo = s.first, hi = s.last + 1
+    while (lo < hi) {
+        const mid = (lo + hi) >> 1
+        if (pieces[mid].md <= md) lo = mid + 1
+        else hi = mid
+    }
+    const lines = (a: number, b: number) => { let n = 0; for (let i = current.indexOf('\n', a); i >= 0 && i < b; i = current.indexOf('\n', i + 1)) n++; return n }
+    if (lo === s.first) return Math.max(0, pieces[s.first].at - lines(md, pieces[s.first].md))
+    const p = pieces[lo - 1]
+    if (md <= p.md + p.length) return p.at + md - p.md
+    return p.at + p.length + lines(p.md + p.length, md)
+}
+
+// Deleted code shown as it was (its line breaks, so whole lines show as lines), without what its lines start with in the
+// Markdown only (a list's indent, a quotation's "> "); only breaks and spaces, the breaks as ↵ (a line break shown would
+// look like nothing taken).
+const shownInCode = (text: string, prefix: string, atLineStart: boolean) => {
+    if (!/\S/.test(text)) return text.replace(/\n/g, '↵')
+    if (!prefix) return text
+    const bare = prefix.replace(/[ \t]+$/, '')
+    const strip = (line: string) => line.startsWith(prefix) ? line.slice(prefix.length) : line.trim() === '' && line.startsWith(bare) ? '' : line
+    return text.split('\n').map((line, i) => i > 0 || atLineStart ? strip(line) : line).join('\n')
+}
+
+/** A revision inside a code block, in its leaf's marks: the inserted run, the deleted text before it or where it was. */
+function codeMarksOf(all: Map<string, LeafMarks>, map: LeafMap, s: CodeSpan, r: Revision, current: string) {
+    const m = marksOf(all, s.key)
+    m.code = true
+    if (r.source && !m.sources.includes(r.source)) m.sources.push(r.source)
+    const length = map.lengths.get(s.key) ?? 0
+    const a = codeOffset(map, s, r.curStart, current)
+    let inserted: Segment | null = null
+    if (r.curEnd > r.curStart) {
+        const start = Math.min(a, length), end = Math.min(codeOffset(map, s, r.curEnd, current), length)
+        if (end > start) {
+            inserted = { start, end, rid: r.id, inserted: true, source: r.source }
+            // Only line breaks (a line split): a ↵ shows where.
+            if (!/\S/.test(r.newText) && r.newText.includes('\n')) inserted.lineBreak = true
+            m.segments.push(inserted)
+            if (start === 0 && end === length) m.whole = r.id
+        }
+    }
+    if (!r.oldText || !length) return
+    const old = shownInCode(r.oldText, s.prefix, r.curStart === 0 || current[r.curStart - 1] === '\n')
+    if (inserted) { inserted.deletedBefore = old; return }
+    if (a < length) { m.segments.push({ start: a, end: a + 1, rid: r.id, inserted: false, deletedBefore: old, source: r.source }); return }
+    // At the end (its last lines taken): after its last character, on lines of their own.
+    const shown = a > length && /\S/.test(r.oldText) ? '\n'.repeat(a - length) + old.replace(/\n$/, '') : old
+    m.segments.push({ start: length - 1, end: length, rid: r.id, inserted: false, deletedAfter: shown, source: r.source })
 }
 
 // The pieces are in Markdown order: where to start looking for those about an offset is found by halving, not by walking
@@ -143,6 +284,8 @@ export interface Segment {
     source: string
     /** The words a format was put on ('added') or taken off ('removed'): drawn on them, the marks being hidden. */
     format?: 'added' | 'removed'
+    /** In code: line breaks alone put in, a ↵ shown before them. */
+    lineBreak?: boolean
 }
 
 export interface LeafMarks {
@@ -159,6 +302,8 @@ export interface LeafMarks {
     structure?: string
     /** A new block split off before it (Enter in the middle of an item): that revision's id. */
     split?: string
+    /** A code block's leaf whose revisions are drawn in its text (codeMarksOf), not as a bar beside it. */
+    code?: boolean
 }
 
 const marksOf = (all: Map<string, LeafMarks>, key: string) => {
@@ -248,6 +393,8 @@ export function ghostsOf(map: LeafMap, revisions: Revision[], current: string): 
     const lineOf = (md: number) => current.slice(current.lastIndexOf('\n', md - 1) + 1, (current.indexOf('\n', md) + 1 || current.length + 1) - 1)
     for (const r of revisions) {
         if (!r.oldText || r.curEnd !== r.curStart || !isWholeLines(r, current)) continue
+        // Lines of code taken out: in the code, where they were (leafMarks).
+        if (codeSpanOf(map, r)) continue
         const g = ghostKind(r.oldText)
         const next = map.pieces.find(p => p.md >= r.curStart)
         const prev = [...map.pieces].reverse().find(p => p.md + p.length <= r.curStart)
@@ -330,6 +477,9 @@ export function leafMarks(map: LeafMap, revisions: Revision[], current: string):
         if (source && !m.sources.includes(source)) m.sources.push(source)
     }
     for (const r of revisions) {
+        // In a code block: in its text, as it is written (a format's marks too: they show in code).
+        const code = codeSpanOf(map, r)
+        if (code) { codeMarksOf(all, map, code, r, current); continue }
         // A format put on or taken off (its two marks, one group): drawn on the words between the marks - the marks
         // themselves are hidden in the visual editor, and a mark drawn on them was not seen (the user, 2026-11-07).
         if (r.group && r.format) {

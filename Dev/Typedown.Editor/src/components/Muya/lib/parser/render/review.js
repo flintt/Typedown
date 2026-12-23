@@ -11,6 +11,7 @@ import { h } from './snabbdom'
 /** The class of a review run, for the selector (and the emoji and backslash runs, which take only a class). */
 export const reviewClassOf = segment => {
   let selector = segment.format ? `ag-review-format.ag-review-format-${segment.format}` : segment.inserted ? 'ag-review-ins' : 'ag-review-mark'
+  if (segment.lineBreak) selector += '.ag-review-ins-break'
   if (segment.source) selector += '.ag-review-ext'
   if (segment.deletedBefore) selector += '.ag-review-del-before'
   if (segment.deletedAfter) selector += '.ag-review-del-after'
@@ -45,11 +46,14 @@ export const reviewStrips = (marks, where, isCode) => {
 }
 
 /**
- * The leaf's own marks on its selector and attributes. Code is not split into runs (its highlighting redraws it): a bar,
- * and its deleted blocks one strip in a pseudo-element (an element in the code would be highlighted over).
+ * The leaf's own marks on its selector and attributes. A diagram's or a formula's code is not split into runs (it is
+ * drawn whole): a bar; a code block's are in its text (`inlineCode`, renderLeafBlock), the bar only when it is all new,
+ * as a paragraph's. Code's deleted blocks are one strip in a pseudo-element (an element in the code would be
+ * highlighted over).
  */
-export const reviewBlockMarks = (selector, data, marks, isCode) => {
-  if (marks.whole || (isCode && marks.segments.length)) selector += '.ag-review-whole'
+export const reviewBlockMarks = (selector, data, marks, isCode, inlineCode = false) => {
+  const barred = isCode && !inlineCode && marks.segments.length
+  if (marks.whole || barred) selector += '.ag-review-whole'
   const above = isCode ? marks.deletedAbove || [] : []
   if (above.length) {
     selector += '.ag-review-del-above'
@@ -69,7 +73,7 @@ export const reviewBlockMarks = (selector, data, marks, isCode) => {
   // What its marks say changed (a task ticked, an item indented) and a block split off: a bar of their own at its left.
   if (marks.structure) selector += '.ag-review-structure'
   if (marks.split) selector += '.ag-review-split'
-  const own = marks.whole || marks.structure || marks.split || (isCode && marks.segments.length ? marks.segments[0].rid : null)
+  const own = marks.whole || marks.structure || marks.split || (barred ? marks.segments[0].rid : null)
   if (own) data.attrs['data-rid'] = own
   return selector
 }

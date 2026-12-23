@@ -207,6 +207,216 @@ const sha = text => crypto.createHash('sha256').update(text, 'utf8').digest('hex
         r = await review();
         check(r.revisions.length === 2 && r.revisions.map(x => x.id).join() === [strips[0].rid, strips[2].rid].join(), 'the other two are still their own deletions', r.revisions);
 
+        // Code blocks (the user, 2026-12-23: a Reddit post kept in a ```text block, 37 of 75 changes in it, could only be
+        // seen as one bar): each revision in the code marked word by word as in a paragraph - put in green, taken out struck
+        // through where it was (a line taken out on a line of its own), in pseudo-elements, never in the text, a copy, the
+        // Muya model or the Word export; each with its own buttons and keys; Prism's colours kept; typing in the code keeps
+        // the marks, the caret and the text right. Diagrams are still drawn whole (a bar).
+        const post = ['I have been using this app for a while now.', 'The sync works great on my phone.', 'But the desktop version is slow.', 'Overall I recommend it.'];
+        const postNew = ['I have been using this app for two months.', 'The sync works great on my phone.', 'Support replied within a day.', 'All in all I recommend it.'];
+        const js = ['const total = items.length;', 'console.log(total);'];
+        const jsNew = ['const total = items.size;', 'console.log(total);'];
+        const codeDoc = (p, j) => '# Post\n\nIntro paragraph.\n\n```text\n' + p.join('\n') + '\n```\n\n```js\n' + j.join('\n') + '\n```\n\nOutro.\n';
+        const codeBase = codeDoc(post, js);
+        // (The desktop line taken out, the support line put in after the first, words changed in two lines and in the js.)
+        const postNow = [postNew[0], postNew[2], postNew[1], postNew[3]];
+        const codeNow = codeDoc(postNow, jsNew);
+        await loadInReview(codeBase);
+        await apply(codeNow, { name: 'Bot', session: 's2' });
+        r = await review();
+        const codeView = () => page.evaluate(() => {
+            const pres = [...document.querySelectorAll('#ag-editor-id pre')];
+            const at = (pre, sel) => [...pre.querySelectorAll(sel)];
+            return pres.map(pre => ({
+                lang: pre.querySelector('code')?.className || '',
+                text: pre.querySelector('.ag-code-content')?.textContent ?? pre.textContent,
+                ins: at(pre, '.ag-review-ins').map(e => e.textContent),
+                del: at(pre, '[data-del-before], [data-del-after]').map(e => e.getAttribute('data-del-before') ?? e.getAttribute('data-del-after')),
+                shown: at(pre, '[data-del-before], [data-del-after]').map(e => getComputedStyle(e, e.hasAttribute('data-del-before') ? '::before' : '::after').content),
+                rids: [...new Set(at(pre, '[data-rid]').map(e => e.getAttribute('data-rid')))],
+                bar: !!pre.querySelector('.ag-review-whole'),
+                tokens: at(pre, '.token').length,
+                tag: pre.querySelector('.ag-review-tagged')?.getAttribute('data-review-source') ?? null,
+            }));
+        });
+        let views = await codeView();
+        const [textPre, jsPre] = views;
+        const codeRids = r.revisions.map(x => x.id);
+        check(r.revisions.length >= 4 && r.revisions.every(x => x.source === 'Bot'), 'code: the program\'s changes in the two code blocks are revisions', r.revisions.map(x => [x.oldText, x.newText]));
+        // (Word by word as the comparison has it, the same as in source mode: "a while now" → "two months" may be two runs.)
+        const joined = list => list.join(' ').replace(/\s+/g, ' ');
+        check(textPre && /two/.test(joined(textPre.ins)) && /months/.test(joined(textPre.ins)) && textPre.ins.some(t => t.includes('Support replied within a day.')) && /All/.test(joined(textPre.ins)),
+            'code: what was put in is marked word by word in the ```text block', textPre);
+        check(textPre && /while now/.test(joined(textPre.del)) && /desktop version is slow\./.test(joined(textPre.del)) && textPre.del.some(t => /slow\.\n/.test(t)) && /Over/.test(joined(textPre.del)),
+            'code: what was taken out is shown where it was, a line taken out as a line', textPre && textPre.del);
+        check(textPre && textPre.shown.some(c => c.includes('desktop version')), 'code: the deleted line is drawn (its pseudo-element)', textPre && textPre.shown);
+        check(jsPre && jsPre.tokens > 0 && jsPre.ins.some(t => t.includes('size')) && jsPre.del.some(t => t.includes('length')), 'code: in a ```js block too, Prism\'s colours kept', jsPre);
+        check(views.every(v => !v.bar), 'code: no bar beside a code block whose revisions are marked in it', views.map(v => v.bar));
+        check(await page.evaluate(() => document.querySelectorAll('#ag-editor-id .ag-review-ghost').length) === 0, 'code: no line of code drawn as a block outside the code');
+        check(codeRids.every(id => views.some(v => v.rids.includes(id))), 'code: every revision has its own mark in the code', { codeRids, views: views.map(v => v.rids) });
+        check(textPre && textPre.tag === 'Bot', 'code: the program\'s tag beside the code block', textPre && textPre.tag);
+        // Nothing of it in the text: the page's, the model's, a copy's.
+        check((await flush()) === codeNow, 'code: the document\'s text has nothing of the marks', await flush());
+        check(textPre.text.replace(/\n$/, '') === postNow.join('\n'),
+            'code: the code\'s text on the page is the document\'s (the deleted words not in it)', textPre.text);
+        const copied = await page.evaluate(() => {
+            const code = document.querySelectorAll('#ag-editor-id pre .ag-code-content')[0];
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const sel = getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            code.closest('[contenteditable]')?.focus();
+            document.dispatchEvent(new Event('selectionchange'));
+            return new Promise(resolve => setTimeout(() => {
+                const data = new DataTransfer();
+                code.dispatchEvent(new ClipboardEvent('copy', { clipboardData: data, bubbles: true, cancelable: true }));
+                resolve({ text: data.getData('text/plain'), html: data.getData('text/html'), native: sel.toString() });
+            }, 150));
+        });
+        check(!/while now|desktop|Overall/.test(copied.text + copied.html + copied.native) && /Support replied/.test(copied.text || copied.native),
+            'code: a copy of the code has nothing of the deleted words', copied);
+        // A Word export with the revisions: the code as it is now, as before (revisions are not split out in code).
+        await page.evaluate(() => { delete window.__last.RenderedXhtml; window.__deliver('RenderXhtml', { token: 79, revisions: true }) });
+        await page.waitForFunction(() => window.__last.RenderedXhtml?.token === 79, { timeout: 30000 });
+        const codeXhtml = await page.evaluate(() => window.__last.RenderedXhtml.xhtml);
+        const pres = codeXhtml.match(/<pre[\s\S]*?<\/pre>/g) || [];
+        check(pres.length === 2 && /two months/.test(pres[0]) && /Support replied/.test(pres[0]) && !/desktop|while now/.test(pres[0]) && !/<(ins|del)\b/.test(pres.join('')) && !/[\ue000-\ue005]/.test(codeXhtml),
+            'code: rendered for Word, the code is the document\'s, no marks in it', pres);
+
+        // Typing in the code (Prism draws it again at each key): the marks stay, the caret and the text right.
+        const caretInCode = (index, after) => page.evaluate(({ index, after }) => {
+            const code = document.querySelectorAll('#ag-editor-id pre .ag-code-content')[index];
+            const at = code.textContent.indexOf(after) + after.length;
+            const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+            let left = at;
+            for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+                if (left <= n.data.length) {
+                    const range = document.createRange();
+                    range.setStart(n, left);
+                    range.collapse(true);
+                    const sel = getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                    code.closest('[contenteditable]')?.focus();
+                    return true;
+                }
+                left -= n.data.length;
+            }
+            return false;
+        }, { index, after });
+        await caretInCode(0, 'within a day.');
+        await pause(200);
+        await page.keyboard.type(' Thanks');
+        await pause(600);
+        const typedText = await flush();
+        check(typedText === codeNow.replace('within a day.', 'within a day. Thanks'), 'code: the letters typed went in at the caret, in order', typedText);
+        views = await codeView();
+        check(views[0].ins.join('|').includes('Thanks') && /desktop version is slow\./.test(joined(views[0].del)) && /months/.test(joined(views[0].ins)) && JSON.stringify(views[0].del) === JSON.stringify(textPre.del),
+            'code: typed in the code, the marks are all still there and the new letters marked', views[0]);
+        const caretAfter = await page.evaluate(() => {
+            const s = getSelection(), code = document.querySelectorAll('#ag-editor-id pre .ag-code-content')[0];
+            const range = document.createRange();
+            range.setStart(code, 0);
+            range.setEnd(s.anchorNode, s.anchorOffset);
+            return { at: range.toString().length, text: code.textContent };
+        });
+        check(caretAfter.at === caretAfter.text.indexOf('day. Thanks') + 'day. Thanks'.length, 'code: the caret is after the letters typed', caretAfter);
+        await page.keyboard.press('Backspace');
+        await page.keyboard.press('Backspace');
+        await pause(500);
+        check((await flush()) === codeNow.replace('within a day.', 'within a day. Than'), 'code: Backspace in a marked line takes the letters before the caret', await flush());
+
+        // Chinese by an IME in a marked run of the code: the composition goes in whole, where the caret was.
+        await caretInCode(0, 'Support replied');
+        const ime = await page.target().createCDPSession();
+        await ime.send('Input.imeSetComposition', { text: 'zhong', selectionStart: 5, selectionEnd: 5 });
+        await pause(150);
+        await ime.send('Input.imeSetComposition', { text: '中文', selectionStart: 2, selectionEnd: 2 });
+        await pause(150);
+        await ime.send('Input.insertText', { text: '中文' });
+        await pause(600);
+        await ime.detach();
+        const imeText = await flush();
+        check(imeText === codeNow.replace('within a day.', 'within a day. Than').replace('Support replied', 'Support replied中文'), 'code: an IME\'s composition in a marked run goes in whole at the caret', imeText);
+        check((await codeView())[0].ins.join('').includes('中文'), 'code: what the IME put in is marked', (await codeView())[0].ins);
+
+        // Each revision on its own: Alt+↓ to it, Alt+Backspace rejects it alone; in the end all rejected, the baseline.
+        const rejectEach = async (sourceMode) => {
+            await loadInReview(codeNow, { baseline: codeBase });
+            if (sourceMode) await mode(true, false);
+            await pause(300);
+            const steps = [];
+            for (let i = 0; i < 12; i++) {
+                const before = await review();
+                if (!before.revisions.length) break;
+                await page.evaluate(() => window.__deliver('ReviewCommand', { command: 'next' }));
+                await pause(250);
+                const forId = await page.evaluate(() => document.getElementById('td-review-actions')?.dataset.for);
+                await page.keyboard.down('Alt');
+                await page.keyboard.press('Backspace');
+                await page.keyboard.up('Alt');
+                await pause(400);
+                const after = await review();
+                steps.push({ forId, gone: before.revisions.filter(x => !after.revisions.some(y => y.id === x.id)).map(x => x.id), left: after.revisions.length, text: await flush() });
+            }
+            if (sourceMode) await mode(false, false);
+            return steps;
+        };
+        const visualSteps = await rejectEach(false);
+        check(visualSteps.length >= 4 && visualSteps.every(s => s.gone.length === 1 && s.gone[0] === s.forId), 'code: each Alt+Backspace rejects the one revision the buttons were for, alone', visualSteps.map(s => [s.forId, s.gone]));
+        check(visualSteps.length && visualSteps[visualSteps.length - 1].text === codeBase, 'code: all rejected one by one, the text is the baseline', visualSteps.map(s => s.text));
+        const sourceSteps = await rejectEach(true);
+        check(JSON.stringify(sourceSteps.map(s => s.text)) === JSON.stringify(visualSteps.map(s => s.text)), 'code: the same steps in source mode give the same texts', { visual: visualSteps.map(s => s.text), source: sourceSteps.map(s => s.text) });
+        // Accept one with Alt+Enter: into the baseline, the others stay.
+        await loadInReview(codeNow, { baseline: codeBase });
+        await page.evaluate(() => window.__deliver('ReviewCommand', { command: 'next' }));
+        await pause(250);
+        const toAccept = await page.evaluate(() => document.getElementById('td-review-actions')?.dataset.for);
+        const countBefore = (await review()).revisions.length;
+        await page.keyboard.down('Alt');
+        await page.keyboard.press('Enter');
+        await page.keyboard.up('Alt');
+        await pause(400);
+        r = await review();
+        check(r.revisions.length === countBefore - 1 && !r.revisions.some(x => x.id === toAccept) && (await flush()) === codeNow, 'code: Alt+Enter accepts the one revision, the text as it was', { toAccept, left: r.revisions.length, countBefore });
+        // The buttons beside a revision in the code: on its line.
+        const placeOf = await page.evaluate(() => {
+            const a = document.getElementById('td-review-actions'), id = a?.dataset.for;
+            const mark = id && document.querySelector(`#ag-editor-id pre [data-rid="${id}"]`);
+            if (!mark || getComputedStyle(a).display === 'none') return null;
+            const m = mark.getBoundingClientRect(), b = a.getBoundingClientRect();
+            return { inCode: true, markTop: m.top, markBottom: m.bottom, top: b.top, bottom: b.bottom };
+        });
+        await page.evaluate(() => window.__deliver('ReviewCommand', { command: 'next' }));
+        await pause(300);
+        const placed2 = await page.evaluate(() => {
+            const a = document.getElementById('td-review-actions'), id = a?.dataset.for;
+            const mark = id && document.querySelector(`#ag-editor-id pre [data-rid="${id}"]`);
+            if (!mark || getComputedStyle(a).display === 'none') return null;
+            const m = mark.getBoundingClientRect(), b = a.getBoundingClientRect();
+            return { markTop: m.top, markBottom: m.bottom, top: b.top, bottom: b.bottom };
+        });
+        check(placed2 && placed2.bottom > placed2.markTop - 4 && placed2.top < placed2.markBottom + 4, 'code: the buttons are beside the revision\'s line in the code', { placeOf, placed2 });
+        // Filtered to another program: nothing marked in the code (these revisions are the reader's: loaded with them).
+        await page.evaluate(() => window.__deliver('ReviewSet', { review: { on: true, filter: 'Nobody' } }));
+        await pause(300);
+        check(await page.evaluate(() => document.querySelectorAll('#ag-editor-id pre .ag-review-ins, #ag-editor-id pre [data-del-before], #ag-editor-id pre [data-del-after]').length) === 0, 'code: filtered to another source, nothing marked in the code');
+        await page.evaluate(() => window.__deliver('ReviewSet', { review: { on: true, filter: '' } }));
+        await pause(300);
+        check(await page.evaluate(() => document.querySelectorAll('#ag-editor-id pre .ag-review-ins').length) > 0, 'code: filtered to their source, marked again');
+        await page.evaluate(() => window.__deliver('ReviewSet', { review: { on: true, filter: null } }));
+        await pause(200);
+        // A diagram's code is still drawn whole: a bar beside it, nothing in its source.
+        const dia = (c) => '# D\n\n```mermaid\n' + c + '\n```\n\nEnd.\n';
+        await loadInReview(dia('graph TD\n  A-->B\n  B-->C'), { baseline: dia('graph TD\n  A-->B') });
+        await pause(800);
+        const diaView = await page.evaluate(() => ({
+            bar: !!document.querySelector('#ag-editor-id figure .ag-review-whole'),
+            inSource: document.querySelectorAll('#ag-editor-id figure pre .ag-review-ins, #ag-editor-id figure pre [data-del-before]').length,
+        }));
+        check(diaView.bar && diaView.inSource === 0, 'code: a diagram is still marked whole (a bar), nothing in its source', diaView);
+
         // Turned on by the host just after it sent a document, before the page took the load in: on for that document.
         await page.evaluate(() => {
             delete window.__last.FileLoaded;

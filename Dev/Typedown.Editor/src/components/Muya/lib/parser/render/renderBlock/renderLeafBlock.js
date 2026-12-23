@@ -107,15 +107,21 @@ export default function renderLeafBlock (parent, block, activeBlocks, matches, u
     functionType,
     editable
   } = block
-  // Review mode's marks of this leaf (StateRender.reviewMarks): its inserted runs go with the search's highlights,
-  // except in code, which its highlighting draws again (the leaf gets a bar instead).
+  // Review mode's marks of this leaf (StateRender.reviewMarks): its inserted runs go with the search's highlights.
   const isCode = functionType === 'codeContent' || functionType === 'languageInput'
+  const ownMarks = this.reviewMarks ? this.reviewMarks.get(key) : null
+  // A code block's text (services/reviewMap.ts marks it `code`): its runs put in Prism's markup (codeMarks), word by word
+  // like a paragraph's (the user, 2026-12-23), not one bar beside the block.
+  const inlineCode = functionType === 'codeContent' && !!ownMarks && !!ownMarks.code
   // Nothing of review in a block drawn whole (a formula, a diagram, HTML): a mark in its source broke the drawing (the
   // user, 2026-11-07); its bar is drawn beside the block (assets/styles/index.css).
-  const drawnWhole = isCode && /^(?:latex|mermaid|flowchart|sequence|plantuml|vega-lite|html)$/.test(lang || '')
-  const ownMarks = this.reviewMarks ? this.reviewMarks.get(key) : null
+  const drawnWhole = isCode && !inlineCode && /^(?:latex|mermaid|flowchart|sequence|plantuml|vega-lite|html)$/.test(lang || '')
   const reviewMarks = ownMarks && drawnWhole ? (ownMarks.whole || ownMarks.segments.length ? { segments: [], sources: [], whole: ownMarks.whole || (ownMarks.segments[0] && ownMarks.segments[0].rid) } : null) : ownMarks
   const highlights = reviewMarks && reviewMarks.segments.length && !isCode ? withReviewLights(searchLights, reviewMarks.segments) : searchLights
+  // (Runs past the text's end left out: the marks are a moment behind the text as it is typed.)
+  const codeLights = inlineCode && reviewMarks.segments.length
+    ? withReviewLights(searchLights, reviewMarks.segments.filter(s => s.end <= (text || '').length))
+    : searchLights
 
   const data = {
     props: {},
@@ -278,7 +284,10 @@ export default function renderLeafBlock (parent, block, activeBlocks, matches, u
       // code block took 11 s to draw, 3000 did not finish in two minutes (the review's P27, find-code-check.js).
       selector += `.language-${transformedLang}`
       // A picture's base64 in a code line (an <img src="data:..."> in a raw HTML block) as a short label.
-      children = trustedHtmlToVNode(foldDataUrisInHtml(codeMarks(prism.highlight(text, grammar, transformedLang), text, searchLights)))
+      children = trustedHtmlToVNode(foldDataUrisInHtml(codeMarks(prism.highlight(text, grammar, transformedLang), text, codeLights)))
+    } else if (codeLights !== searchLights) {
+      // Plain code (```text) with review's runs: its escaped text, the runs put in the same way.
+      children = trustedHtmlToVNode(foldDataUrisInHtml(codeMarks(escapeHTML(text), text, codeLights)))
     } else {
       children = trustedHtmlToVNode(foldDataUrisInHtml(code))
     }
@@ -291,7 +300,7 @@ export default function renderLeafBlock (parent, block, activeBlocks, matches, u
   }
 
   if (reviewMarks) {
-    selector = reviewBlockMarks(selector, data, reviewMarks, isCode)
+    selector = reviewBlockMarks(selector, data, reviewMarks, isCode, inlineCode)
     const above = reviewStrips(reviewMarks, 'above', isCode), below = reviewStrips(reviewMarks, 'below', isCode)
     // (A leaf's children may be its text alone, a string: kept one child, not spread into its characters.)
     const own = Array.isArray(children) ? children : children === '' ? [] : [children]

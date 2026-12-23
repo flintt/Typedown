@@ -61,3 +61,27 @@ test('3000 matches in one block are marked in well under a second', () => {
   expect(Date.now() - t).toBeLessThan(1000)
   expect(dom(out).querySelectorAll('.ag-selection').length).toBe(3000)
 })
+
+test('review runs: a span of the run\'s classes with its id and the deleted text, escaped; the text and tokens kept', () => {
+  const text = 'const total = items.size;\nlog(total);'
+  const at = text.indexOf('size')
+  const lights = [
+    { start: at, end: at + 4, active: false, review: { start: at, end: at + 4, rid: 'r1', inserted: true, source: 'Bot', deletedBefore: 'length"><img src=x onerror=alert(1)>' } },
+    { start: text.indexOf('log'), end: text.indexOf('log') + 1, active: false, review: { rid: 'r2', inserted: false, source: '', deletedBefore: 'gone();\n' } },
+    { start: 0, end: 5, active: true }
+  ].sort((a, b) => a.start - b.start)
+  const div = dom(marked(text, lights))
+  expect(div.textContent).toBe(text)
+  const ins = div.querySelector('.ag-review-ins')
+  expect(ins.classList.contains('ag-review-ext')).toBe(true)
+  expect(ins.classList.contains('ag-review-del-before')).toBe(true)
+  expect(ins.getAttribute('data-rid')).toBe('r1')
+  expect(ins.getAttribute('data-del-before')).toBe('length"><img src=x onerror=alert(1)>')
+  expect(ins.textContent).toBe('size')
+  expect(div.querySelector('img')).toBeNull()
+  const mark = div.querySelector('.ag-review-mark')
+  expect(mark.getAttribute('data-del-before')).toBe('gone();\n')
+  expect(mark.textContent).toBe('l')
+  expect(div.querySelector('.ag-highlight').textContent).toBe('const')
+  expect(div.querySelectorAll('.token').length).toBeGreaterThan(3)
+})

@@ -116,6 +116,57 @@ const { openEditor } = require('./harness');
         check(marked > 0, 'item 75 shows its marks', { marked });
         console.log(`busy a key in a list's item: review off ${listOff} ms, on ${listOn} ms`);
         check(listOn <= listOff * 1.3 + 5, 'in a long list\'s item too, review on keeps the page busy hardly longer', { off: listOff, on: listOn });
+
+        // In a code block of 3000 lines with 300 revisions in it (the user, 2026-12-23: revisions in code marked word by
+        // word, in its highlighted markup, codeMarks): a key in its middle, review on against off. Before the word marks
+        // the block had a bar, and was drawn again at each key as well (its runs moved): the cost is of the same kind.
+        const codeDoc = word => '# Review typing in code\n\nBefore.\n\n```text\n' + lines(3000).map(i => `line ${i} has ${i % 10 === 5 ? word(i) : 'plain'} words in it`).join('\n') + '\n```\n\nAfter.\n';
+        const codeLoad = async (review) => {
+            await page.evaluate(({ text, baseline, review }) => {
+                delete window.__last.FileLoaded;
+                window.__deliver('LoadFile', { text, loadId: review ? 65 : 64, basePath: '/tmp', review: review ? { on: true, baseline, revisions: [], labels: { accept: 'Accept', reject: 'Reject' } } : undefined });
+            }, { text: codeDoc(i => `changed${i}`), baseline: codeDoc(() => 'plain'), review });
+            await page.waitForFunction(id => window.__last.FileLoaded?.loadId === id, { timeout: 60000 }, review ? 65 : 64);
+            await pause(2000);
+        };
+        const caretInCode = async () => {
+            await page.evaluate(() => {
+                const code = document.querySelector('#ag-editor-id pre .ag-code-content');
+                const at = code.textContent.indexOf('line 1500 has') + 'line 1500 has'.length;
+                const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+                let left = at;
+                for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+                    if (left <= n.data.length) {
+                        n.parentElement.scrollIntoView({ block: 'center' });
+                        const range = document.createRange();
+                        range.setStart(n, left);
+                        range.collapse(true);
+                        const sel = getSelection();
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                        code.closest('[contenteditable]')?.focus();
+                        return;
+                    }
+                    left -= n.data.length;
+                }
+            });
+            await pause(300);
+        };
+        await codeLoad(false);
+        await caretInCode();
+        const codeOff = await typeTimed('code block, review off');
+        await codeLoad(true);
+        const codeRevisions = await page.evaluate(() => window.__typedownReview().revisions.length);
+        await caretInCode();
+        const codeOn = await typeTimed('code block, review on');
+        const codeLine = await page.evaluate(() => document.querySelector('#ag-editor-id pre .ag-code-content').textContent.split('\n')[1500]);
+        check(codeLine === 'line 1500 hasabcdefghijklmnopqrst plain words in it', 'the letters went into line 1500 of the code, in order', codeLine);
+        const codeMarked = await page.evaluate(() => document.querySelectorAll('#ag-editor-id pre .ag-review-ins').length);
+        check(codeRevisions >= 300 && codeMarked >= 300, 'the code block shows its revisions word by word', { codeRevisions, codeMarked });
+        console.log(`busy a key in a 3000-line code block: review off ${codeOff} ms, on (${codeRevisions} revisions) ${codeOn} ms`);
+        // (The development machine, 2026-12-23, two runs each: before the word marks off 51.9/50.9, on 63.0/65.5 ms; with them off
+        // 49.0/50.1, on 68.3/68.4 ms.)
+        check(codeOn <= codeOff * 1.6 + 5, 'in a long code block, review on keeps the page busy not much longer than off', { off: codeOff, on: codeOn });
         check(errors.length === 0, 'no page errors', errors);
     } catch (e) {
         check(false, 'ran to the end', String(e && e.stack || e));

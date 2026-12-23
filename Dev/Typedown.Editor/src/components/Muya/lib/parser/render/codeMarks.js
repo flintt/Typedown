@@ -1,10 +1,21 @@
+import { reviewAttrsOf, reviewClassOf } from './review'
+
 // Prism's highlighted HTML of `text` with the search's highlights (`lights`: start, end, active; apart from each other, in
 // order) and the line end (the code's last "\n", as getHighlightHtml marks it) put round the characters they cover: one
 // pass over the HTML, counting text characters (a character reference as one), Prism's own spans closed before a mark
 // opens or closes and opened again after it, so the marks hold the tokens.
+// Review mode's runs (a light with `review`, render/review.js) too: a span of the run's classes, with its revision's id and
+// the deleted text it shows (in pseudo-elements, never in the text).
+const attrValue = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const openTag = l => {
+  if (!l.review) return `<span class="${l.active ? 'ag-highlight' : 'ag-selection'}">`
+  const attrs = reviewAttrsOf(l.review)
+  return `<span class="${reviewClassOf(l.review).split('.').join(' ')}"${Object.keys(attrs).map(k => ` ${k}="${attrValue(attrs[k])}"`).join('')}>`
+}
+
 export const codeMarks = (html, text, lights) => {
-  const ranges = lights.map(l => ({ start: l.start, end: l.end, className: l.active ? 'ag-highlight' : 'ag-selection' }))
-  if (text.endsWith('\n')) ranges.push({ start: text.length - 1, end: text.length, className: 'ag-line-end' })
+  const ranges = lights.map(l => ({ start: l.start, end: l.end, tag: openTag(l) }))
+  if (text.endsWith('\n')) ranges.push({ start: text.length - 1, end: text.length, tag: '<span class="ag-line-end">' })
   const events = []
   for (const r of ranges) {
     if (r.end > r.start) events.push({ at: r.start, open: 1, r }, { at: r.end, open: 0, r })
@@ -21,7 +32,7 @@ export const codeMarks = (html, text, lights) => {
     out += '</span>'.repeat(tokens.length)
     while (e < events.length && events[e].at === pos) {
       const ev = events[e++]
-      out += ev.open ? `<span class="${ev.r.className}">` : '</span>'
+      out += ev.open ? ev.r.tag : '</span>'
     }
     out += tokens.join('')
   }
