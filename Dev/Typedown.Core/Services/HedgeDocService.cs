@@ -28,12 +28,13 @@ namespace Typedown.Core.Services
     /// </summary>
     public static class HedgeDocService
     {
-        public static string NormalizeServer(string server)
+        public static string NormalizeServer(string server) => HedgeDocAddress.NormalizeServer(server);
+
+        /// <summary>An email given for a server that may not have it (plain http off the local network): refused before anything is sent.</summary>
+        private static void CheckPasswordMay(string server, string email)
         {
-            server = server?.Trim() ?? "";
-            if (server.Length == 0) return "";
-            if (!server.Contains("://")) server = "https://" + server;
-            return server.TrimEnd('/');
+            if (!string.IsNullOrWhiteSpace(email) && !HedgeDocAddress.MaySendPassword(server))
+                throw new HttpRequestException($"{server} is plain http: the email and password are sent over it only to a server on the local network. Use https.");
         }
 
         private static HttpClient CreateClient(CookieContainer cookies)
@@ -48,6 +49,7 @@ namespace Typedown.Core.Services
         {
             server = NormalizeServer(server);
             if (server.Length == 0) throw new ArgumentException("HedgeDoc server is not configured.");
+            CheckPasswordMay(server, email);
             var cookies = new CookieContainer();
             using var client = CreateClient(cookies);
             if (!string.IsNullOrWhiteSpace(email))
@@ -98,6 +100,7 @@ namespace Typedown.Core.Services
         {
             server = NormalizeServer(server);
             if (server.Length == 0) throw new ArgumentException("Server address is empty.");
+            CheckPasswordMay(server, email);
             var cookies = new CookieContainer();
             using var client = CreateClient(cookies);
             using var status = await client.GetAsync($"{server}/status");
@@ -122,17 +125,10 @@ namespace Typedown.Core.Services
             return token["name"]?.ToString() ?? email;
         }
 
-        // Relative locations are resolved against the server; absolute ones for the same host take the configured
-        // scheme (a misconfigured serverURL/proxy commonly hands out http:// for an https site).
-        private static string NormalizeLocation(string server, Uri location)
-        {
-            if (!location.IsAbsoluteUri)
-                return $"{server}/{location.ToString().TrimStart('/')}".TrimEnd('/');
-            var serverUri = new Uri(server);
-            if (string.Equals(location.Host, serverUri.Host, StringComparison.OrdinalIgnoreCase) && location.Scheme != serverUri.Scheme)
-                return $"{serverUri.Scheme}://{serverUri.Authority}{location.PathAndQuery}".TrimEnd('/');
-            return location.ToString().TrimEnd('/');
-        }
+        // On the server, or refused (HedgeDocAddress.NormalizeLocation).
+        private static string NormalizeLocation(string server, Uri location) =>
+            HedgeDocAddress.NormalizeLocation(server, location)
+            ?? throw new HttpRequestException($"HedgeDoc answered with an address that is not on {server}: {location}");
 
         private static string ResolveRedirect(string server, HttpResponseMessage response, string action)
         {

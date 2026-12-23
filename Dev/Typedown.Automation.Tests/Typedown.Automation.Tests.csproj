@@ -36,6 +36,8 @@
     <Compile Include="..\Typedown.Core\Utilities\TextFileFormat.cs" Link="Core\TextFileFormat.cs" />
     <Compile Include="..\Typedown.Core\Utilities\GuidePages.cs" Link="Core\GuidePages.cs" />
     <Compile Include="..\Typedown.Core\Services\WhatsNewVersion.cs" Link="Core\WhatsNewVersion.cs" />
+    <!-- The HedgeDoc server's address and the addresses it answers with (the audit of 2026-12-23, M3). -->
+    <Compile Include="..\Typedown.Core\Services\HedgeDocAddress.cs" Link="Core\HedgeDocAddress.cs" />
     <!-- The side bar's remote folders (docs/remote-tree-design.md): names, the list of locations, a location's session. -->
     <Compile Include="..\Typedown.Core\Utilities\RemotePaths.cs" Link="Core\RemotePaths.cs" />
     <Compile Include="..\Typedown.Core\Utilities\CollectionSync.cs" Link="Core\CollectionSync.cs" />

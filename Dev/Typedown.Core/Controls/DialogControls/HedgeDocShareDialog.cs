@@ -36,7 +36,9 @@ namespace Typedown.Core.Controls.DialogControls
             }
             else if (choice == ContentDialogResult.Secondary)
             {
-                Common.OpenUrl(result.ShareUrl);
+                // A web address only: one kept from before this was checked (HedgeDocShareMemory) could be anything.
+                try { Common.OpenWebAddress(result.ShareUrl); }
+                catch (System.Exception ex) { Log.Debug($"HedgeDoc: not opened: {ex.Message}"); }
             }
         }
 

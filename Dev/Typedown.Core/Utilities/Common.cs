@@ -45,11 +45,41 @@ namespace Typedown.Core.Utilities
         /// <summary>The test host's: the place that would have been shown in Explorer is kept, and no Explorer comes up.</summary>
         public static Func<string, bool> OpenFileLocationOverride;
 
+        /// <summary>
+        /// A web or mail address (LocalLink.IsWebAddress) opened in the browser or the mail program; anything else - an
+        /// app's protocol, a file:// address, a path - refused (an address a server handed back, the audit's M3).
+        /// </summary>
+        public static void OpenWebAddress(string url)
+        {
+            if (!LocalLink.IsWebAddress(url)) throw new ArgumentException("Not a web address: " + url);
+            OpenUrl(url.Trim());
+        }
+
+        /// <summary>
+        /// The file or folder chosen in an Explorer window of its folder. Only a place that is there, and with no '"' in
+        /// it: the path was written into Explorer's command line between quotes, so a '"' in it (an image's address in a
+        /// document) ended the path and what followed was taken as more of Explorer's arguments (the audit of 2026-12-23,
+        /// L10). Now one argument of its own; nothing else shows nothing.
+        /// </summary>
         public static void OpenFileLocation(string filePath)
         {
+            if (!CanShowLocation(filePath))
+            {
+                Log.Debug($"not shown in Explorer (not there, or a '\"' in it): {LogText.Address(filePath)}");
+                return;
+            }
             if (OpenFileLocationOverride?.Invoke(filePath) == true) return;
-            Process.Start("explorer.exe", $"/select, \"{filePath}\"");
+            var start = new ProcessStartInfo("explorer.exe") { UseShellExecute = false };
+            start.ArgumentList.Add("/select,");
+            // No separator at the end: in quotes, "C:\a b\" reads as an escaped quote.
+            start.ArgumentList.Add(System.IO.Path.TrimEndingDirectorySeparator(filePath));
+            Process.Start(start);
         }
+
+        /// <summary>Whether <see cref="OpenFileLocation"/> shows this place: a full path to a file or a folder that is there, no '"' in it.</summary>
+        public static bool CanShowLocation(string filePath) =>
+            !string.IsNullOrEmpty(filePath) && !filePath.Contains('"') && System.IO.Path.IsPathFullyQualified(filePath)
+            && (File.Exists(filePath) || Directory.Exists(filePath));
 
         /// <summary>The file opened in the program Windows has for it.</summary>
         public static void OpenFile(string filePath)
