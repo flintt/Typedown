@@ -294,8 +294,12 @@ internal static partial class Program
             await Task.Delay(1000);
             TypeText("z");
             await Task.Delay(1000);
-            var box = FindIn(window, "SearchTextBox");
-            var text = box != null && box.TryGetCurrentPattern(ValuePattern.Pattern, out var v) ? ((ValuePattern)v).Current.Value : "(no box)";
+            // The box as found when the search was opened; its text from it or from the edit field inside it.
+            var box = await WaitFor(window, "SearchTextBox");
+            string? text = null;
+            foreach (var e in new[] { box }.Concat(box.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Edit)).Cast<AutomationElement>()))
+                if (e.TryGetCurrentPattern(ValuePattern.Pattern, out var v)) { text = ((ValuePattern)v).Current.Value; break; }
+            text ??= box.Current.Name;
             notes.Add($"the box after Ctrl+A while the thread was held, then z: '{text}'");
             Check(text == "z", $"Ctrl+A pressed while the window's thread was held reaches the box when nothing in the app takes it ('{text}'; 'abcz' is the key lost)");
         }
