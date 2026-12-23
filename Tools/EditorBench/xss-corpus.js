@@ -149,7 +149,8 @@ const benign = [
   ['details', '<details>\n<summary>More</summary>\n\nHidden text\n\n</details>\n', 'summary', 'More', '.ag-details-summary'],
   ['a style block', '<style>.note-x { color: rgb(1, 2, 3); }</style>\n<p class="note-x">styled</p>\n', 'p.note-x', 'styled'],
   ['inline math', 'Energy $E = mc^2$ here\n', '.katex'],
-  ['a class and an id', 'A <span id="anchor-1" class="one two">target</span>\n', 'span#anchor-1.one.two', 'target'],
+  // The editor shows a raw HTML id with the prefix user-content- (audit 2026-12-23 L21); an export keeps it as written.
+  ['a class and an id', 'A <span id="anchor-1" class="one two">target</span>\n', 'span:is(#anchor-1, #user-content-anchor-1).one.two', 'target'],
 ];
 
 /**

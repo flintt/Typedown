@@ -49,13 +49,16 @@ const loadRenderer = async (name) => {
         // evaluate over file://. The first look-up of window.mermaid is what loads it (public/lazy-mermaid.js).
         rendererCache.set(name, await waitForGlobal('mermaid'))
         break
-      case 'vega-lite':
+      case 'vega-lite': {
         m = await import('vega-embed')
+        const vega = await import('vega')
         // Delimited data read without new Function (vegaFormats.js): the page's Content-Security-Policy.
         // Loaded here with Vega, not at the top: d3-dsv is an ES module the unit tests' loader does not read.
-        ;(await import('./vegaFormats')).useSafeDelimitedFormats((await import('vega')).formats)
-        rendererCache.set(name, m.default)
+        ;(await import('./vegaFormats')).useSafeDelimitedFormats(vega.formats)
+        // The chart's own data only, nothing fetched from a URL (vegaLoader.js, audit 2026-12-23 L20).
+        rendererCache.set(name, (await import('./vegaLoader')).inlineDataEmbed(m.default, vega.loader))
         break
+      }
       default:
         throw new Error(`Unknown diagram name ${name}`)
     }

@@ -17,6 +17,7 @@ import { sanitize, unescapeHTML, escapeHTML } from '../components/Muya/lib/utils
 import { sanitizeDiagrams } from '../components/Muya/lib/utils/diagramSanitize'
 import { validEmoji } from '../components/Muya/lib/ui/emojis'
 import { alias } from '../components/Muya/lib/prism/loadLanguage'
+import { styleText } from './styleText'
 
 const DIAGRAM_TYPE = [
   'mermaid',
@@ -583,8 +584,8 @@ class ExportHtml {
     }
   </style>
   <style>${exportStyle}</style>
-  ${extraCss ? `<style>${extraCss}</style>` : ''}
-  ${this.options?.customCss ? `<style>${this.options.customCss}</style>` : ''}
+  ${extraCss ? `<style>${styleText(extraCss)}</style>` : ''}
+  ${this.options?.customCss ? `<style>${styleText(this.options.customCss)}</style>` : ''}
   ${extraHead ?? ''}
 </head>
 <body>

@@ -72,7 +72,7 @@ const DOC = [
           failed: previews.filter(p => p.classList.contains('ag-math-error')).length,
           inlineMath: !!document.querySelector('.ag-math-render .katex'),
           dataPicture: [...document.querySelectorAll('#ag-editor-id img')].filter(i => i.src.startsWith('data:') && i.complete && i.naturalWidth > 0).length,
-          styledSpan: getComputedStyle(document.querySelector('#ag-editor-id #styled') || document.body).color,
+          styledSpan: getComputedStyle(document.querySelector('#ag-editor-id #user-content-styled') || document.body).color,
           highlighted: !!document.querySelector('#ag-editor-id pre .token'),
           vegaBars: document.querySelectorAll('#ag-editor-id .ag-container-preview svg .mark-rect path').length,
         };

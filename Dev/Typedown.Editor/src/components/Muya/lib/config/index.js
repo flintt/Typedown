@@ -238,6 +238,20 @@ export const PREVIEW_DOMPURIFY_CONFIG = Object.freeze({
   RETURN_TRUSTED_TYPE: false
 })
 
+// A document's raw HTML as the editor shows it (an HTML block, an inline tag, ruby): its id and name attributes carry the
+// prefix "user-content-" (audit 2026-12-23 L21). As written, an element's id became a property of window and of the
+// lookups by id the page makes: <a id="__typedownProgressiveOff"> switched a test setting on, <div id="mermaid"> stood
+// where the diagram library is looked for, an id equal to a block's key took its place. A link to #name still finds it
+// (eventHandler/clickEvent.js scrollToAnchor); exports keep the ids as written (no script runs in them). RAW_HTML: the
+// sanitizer instance that also takes the editor's own class names out (utils/dompurify.js).
+export const RAW_HTML_PREVIEW_DOMPURIFY_CONFIG = Object.freeze({
+  ...PREVIEW_DOMPURIFY_CONFIG,
+  SANITIZE_NAMED_PROPS: true,
+  RAW_HTML: true
+})
+
+export const RAW_HTML_ID_PREFIX = 'user-content-'
+
 export const EXPORT_DOMPURIFY_CONFIG = Object.freeze({
   FORBID_ATTR: ['contenteditable'],
   ALLOW_DATA_ATTR: false,

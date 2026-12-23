@@ -1,6 +1,6 @@
 import { operateClassName } from '../utils/domManipulate'
 import { getImageInfo } from '../utils/getImageInfo'
-import { CLASS_OR_ID } from '../config'
+import { CLASS_OR_ID, RAW_HTML_ID_PREFIX } from '../config'
 import selection from '../selection'
 import { followLink } from 'services/linkActions'
 import Slugger from '../parser/marked/slugger'
@@ -24,7 +24,16 @@ class ClickEvent {
   scrollToAnchor(href) {
     let fragment = href.slice(1)
     try { fragment = decodeURIComponent(fragment) } catch (e) { }
-    let target = fragment ? document.getElementById(fragment) : null
+    // An element of the document's raw HTML, whose id or name is prefixed on the page (config RAW_HTML_ID_PREFIX,
+    // audit 2026-12-23 L21): <a id="x"></a> or <a name="x"></a> and a link to #x.
+    let target = null
+    if (fragment) {
+      const id = RAW_HTML_ID_PREFIX + fragment
+      const editor = document.getElementById(CLASS_OR_ID.AG_EDITOR_ID)
+      target = document.getElementById(id) ||
+        (editor && [...editor.querySelectorAll('[name]')].find(element => element.getAttribute('name') === id)) ||
+        document.getElementById(fragment)
+    }
     if (!target) {
       // Headings carry a block key as id, not a slug, so match the fragment against each heading. Tools and
       // people write the fragment differently — with the dots kept (#1.1-x), dropped (#11-x), or spaces left

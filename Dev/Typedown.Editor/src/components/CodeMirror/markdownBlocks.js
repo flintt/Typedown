@@ -3,7 +3,7 @@
 // only: the file's text is not touched, and the caret going into a block (or a click on it) shows its lines again.
 import marked from '../Muya/lib/parser/marked'
 import { getImageInfo, loadImage, sanitize } from '../Muya/lib/utils'
-import { PREVIEW_DOMPURIFY_CONFIG } from '../Muya/lib/config'
+import { RAW_HTML_PREVIEW_DOMPURIFY_CONFIG } from '../Muya/lib/config'
 import loadRenderer from '../Muya/lib/renderers'
 
 // Mermaid is a stateful global: one diagram drawn at a time, as the visual editor draws them.
@@ -76,7 +76,7 @@ export function findMarkdownBlocks(lines) {
 
 /** The HTML a block's Markdown is drawn as: through the page's own Markdown and its sanitizer, as a preview is. */
 export function markdownBlockHtml(markdown) {
-  return sanitize(marked(markdown), PREVIEW_DOMPURIFY_CONFIG, false)
+  return sanitize(marked(markdown), RAW_HTML_PREVIEW_DOMPURIFY_CONFIG, false)
 }
 
 /**

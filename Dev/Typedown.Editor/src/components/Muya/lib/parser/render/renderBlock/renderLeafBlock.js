@@ -4,7 +4,7 @@ import prism, { loadedLanguages, transformAliasToOrigin } from '../../../prism/'
 // ES module KaTeX (its UMD file in dist/ extends the CommonJS copy, which nothing here renders with).
 import 'katex/contrib/mhchem'
 import { texColors } from '../texColors'
-import { CLASS_OR_ID, DEVICE_MEMORY, PREVIEW_DOMPURIFY_CONFIG, HAS_TEXT_BLOCK_REG } from '../../../config'
+import { CLASS_OR_ID, DEVICE_MEMORY, PREVIEW_DOMPURIFY_CONFIG, RAW_HTML_PREVIEW_DOMPURIFY_CONFIG, HAS_TEXT_BLOCK_REG } from '../../../config'
 import { tokenizer } from '../../'
 import { snakeToCamel, sanitize, escapeHTML, getLongUniqueId, getImageInfo } from '../../../utils'
 import { h, trustedHtmlToVNode } from '../snabbdom'
@@ -167,7 +167,8 @@ export default function renderLeafBlock (parent, block, activeBlocks, matches, u
         Object.assign(data.attrs, { spellcheck: 'false' })
 
         const { disableHtml } = this.muya.options
-        const htmlContent = sanitize(code, PREVIEW_DOMPURIFY_CONFIG, disableHtml)
+        // Ids prefixed, the editor's class names taken out (config RAW_HTML_PREVIEW_DOMPURIFY_CONFIG, audit L21).
+        const htmlContent = sanitize(code, RAW_HTML_PREVIEW_DOMPURIFY_CONFIG, disableHtml)
 
         // handle empty html bock
         if (/^<([a-z][a-z\d]*)[^>]*?>(\s*)<\/\1>$/.test(htmlContent.trim())) {

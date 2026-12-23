@@ -10,7 +10,7 @@ import {
   toVNode as sToVNode
 } from 'snabbdom'
 import runSanitize from '../../utils/dompurify'
-import { PREVIEW_DOMPURIFY_CONFIG } from '../../config'
+import { RAW_HTML_PREVIEW_DOMPURIFY_CONFIG } from '../../config'
 
 export const patch = init([
   classModule,
@@ -39,9 +39,10 @@ const parseInert = html => {
  * HTML as vnodes. The HTML is sanitized here, as raw HTML in a document is everywhere else: the vnodes become elements
  * of the page with every attribute they have, so whatever the document's author wrote (an event handler, a script, a
  * javascript: address) must be gone before. `<ruby>` came through unsanitized and ran its script as the document
- * opened (the 2026-12-07 audit's A2).
+ * opened (the 2026-12-07 audit's A2). Its ids are prefixed and the editor's class names taken out, as in an HTML block
+ * (RAW_HTML_PREVIEW_DOMPURIFY_CONFIG, audit 2026-12-23 L21).
  */
-export const htmlToVNode = html => toVNode(parseInert(runSanitize(html, PREVIEW_DOMPURIFY_CONFIG))).children
+export const htmlToVNode = html => toVNode(parseInert(runSanitize(html, RAW_HTML_PREVIEW_DOMPURIFY_CONFIG))).children
 
 /**
  * The same for HTML the page made itself, which must not be sanitized (KaTeX's output has MathML the sanitizer takes
