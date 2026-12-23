@@ -1,3 +1,4 @@
+import { inlineRules } from './rules'
 // ASCII PUNCTUATION character
 // export const punctuation = ['!', '"', '#', '$', '%', '&', "'", '(', ')', '*', '+', ',', '-', '.', '/', ':', ';', '<', '=', '>', '?', '@', '[', '\\', ']', '^', '_', '`', '{', '|', '}', '~']
 /* eslint-disable no-useless-escape, prefer-regex-literals */
@@ -89,16 +90,23 @@ export const execOutsideCode = (rule, src, codeRule, to = rule.exec(src)) => {
   return found
 }
 
-export const lowerPriority = (src, offset, rules) => {
+// The rules matched by hand (bracketMatch.js) where the caller has the text's matcher: { match, at } - src is that
+// text from `at` on. Only for the rules themselves (marked's rules of the same names are other expressions).
+const BRACKET_RULES = { image: 'image', link: 'link', reference_link: 'referenceLink', reference_image: 'referenceImage' }
+
+export const lowerPriority = (src, offset, rules, brackets = null) => {
   let i
   const ignoreIndex = []
+  const names = Object.keys(rules)
+  const byHand = names.map(rule => brackets && BRACKET_RULES[rule] && rules[rule] === inlineRules[rule] ? BRACKET_RULES[rule] : null)
   for (i = 0; i < offset; i++) {
     if (ignoreIndex.includes(i)) {
       continue
     }
     const text = src.substring(i)
-    for (const rule of Object.keys(rules)) {
-      const to = rules[rule].exec(text)
+    for (let k = 0; k < names.length; k++) {
+      const rule = names[k]
+      const to = byHand[k] ? brackets.match[byHand[k]](brackets.at + i, text) : rules[rule].exec(text)
       if (to && to[0].length <= offset - i) {
         ignoreIndex.push(i + to[0].length - 1)
       }
@@ -221,7 +229,7 @@ const canCloseEmphasis = (src, offset, marker) => {
   return true
 }
 
-export const validateEmphasize = (src, offset, marker, pending, rules) => {
+export const validateEmphasize = (src, offset, marker, pending, rules, brackets = null) => {
   if (!canOpenEmphasis(src, marker, pending)) {
     return false
   }
@@ -246,5 +254,5 @@ export const validateEmphasize = (src, offset, marker, pending, rules) => {
    * and one that does not, the former always wins. Thus, for example, *[foo*](bar) is parsed
    * as *<a href="bar">foo*</a> rather than as <em>[foo</em>](bar).
    */
-  return lowerPriority(src, offset, rules)
+  return lowerPriority(src, offset, rules, brackets)
 }

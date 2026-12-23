@@ -1,6 +1,8 @@
 import { beginRules, inlineRules, inlineExtensionRules } from './rules'
+import * as ruleSets from './rules'
 import { isLengthEven, union } from '../utils'
 import { findClosingBracket } from './marked/utils'
+import { bracketMatcher, bracketOptions } from './bracketMatch'
 import { getAttributes, parseSrcAndTitle, validateEmphasize, lowerPriority, execOutsideCode } from './utils'
 
 // const CAN_NEST_RULES = ['strong', 'em', 'link', 'del', 'a_link', 'reference_link', 'html_tag']
@@ -129,6 +131,15 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
   // What the rules of marks around text and the html tags found no closing for: see closings.
   const closing = closings(inlineRules)
   const execMarks = name => closing.marks(name, src, pos - startPos)
+  // The rules that begin with "[" or "![", matched by hand (bracketMatch.js: the same matches, in time linear in the text;
+  // the rules searched from every "[" to the end of the line or the text). Only for this tokenizer's own rules.
+  // Short texts with the rules themselves (bracketOptions.rulesUpTo).
+  const handMatch = originSrc.length > bracketOptions.rulesUpTo && ['image', 'link', 'reference_link', 'reference_image']
+    .every(rule => inlineRules[rule] === ruleSets.inlineRules[rule])
+  let brackets = null
+  const bracketsOf = () => brackets || (brackets = bracketMatcher(originSrc))
+  const byHand = (rule, name) => handMatch ? bracketsOf()[name](pos - startPos, src) : inlineRules[rule].exec(src)
+  const bracketsHere = () => handMatch ? { match: bracketsOf(), at: pos - startPos } : null
   const pushPending = () => {
     if (pending) {
       tokens.push({
@@ -267,7 +278,7 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
         // adding to it: reading its last characters made V8 flatten it, the whole of it, at every mark that matched -
         // "__a " repeated, 64000 times 9 s. A part of originSrc is read in place.)
         const before = pending && originSrc.substring(pendingStartPos - startPos, pos - startPos)
-        const isValid = validateEmphasize(src, to[0].length, to[1], before, validateRules)
+        const isValid = validateEmphasize(src, to[0].length, to[1], before, validateRules, bracketsHere())
         if (isValid) {
           inChunk = true
           pushPending()
@@ -298,7 +309,7 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
     for (const rule of chunks) {
       const to = rule === 'del' || rule === 'mark' ? execMarks(rule) : inlineRules[rule].exec(src)
       if (to && isLengthEven(to[3])) {
-        if (rule === 'emoji' && !lowerPriority(src, to[0].length, validateRules)) break
+        if (rule === 'emoji' && !lowerPriority(src, to[0].length, validateRules, bracketsHere())) break
         inChunk = true
         pushPending()
         const range = {
@@ -377,7 +388,7 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
       }
     }
     // image
-    const imageTo = inlineRules.image.exec(src)
+    const imageTo = byHand('image', 'image')
     correctUrl(imageTo)
     if (imageTo && isLengthEven(imageTo[3]) && isLengthEven(imageTo[5])) {
       const { src: imageSrc, title } = parseSrcAndTitle(imageTo[4])
@@ -411,7 +422,7 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
       continue
     }
     // link
-    const linkTo = inlineRules.link.exec(src)
+    const linkTo = byHand('link', 'link')
     correctUrl(linkTo)
     if (linkTo && isLengthEven(linkTo[3]) && isLengthEven(linkTo[5])) {
       const { src: href, title } = parseSrcAndTitle(linkTo[4])
@@ -441,7 +452,7 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
       continue
     }
 
-    const rLinkTo = inlineRules.reference_link.exec(src)
+    const rLinkTo = byHand('reference_link', 'referenceLink')
     if (rLinkTo && labels.has((rLinkTo[3] || rLinkTo[1])?.toLowerCase()) && isLengthEven(rLinkTo[2]) && isLengthEven(rLinkTo[4])) {
       pushPending()
       tokens.push({
@@ -467,7 +478,7 @@ const tokenizerFac = (src, beginRules, inlineRules, pos = 0, top, labels, option
       continue
     }
 
-    const rImageTo = inlineRules.reference_image.exec(src)
+    const rImageTo = byHand('reference_image', 'referenceImage')
     if (rImageTo && labels.has((rImageTo[3] || rImageTo[1])?.toLowerCase()) && isLengthEven(rImageTo[2]) && isLengthEven(rImageTo[4])) {
       pushPending()
 

@@ -113,6 +113,27 @@ test.each(unclosed)('"%s" repeated %i times, never closed, tokenizes in linear t
   expect(slowest(() => tokenizer(text, { options: { disableHtml: true } }))).toBeLessThan(limit)
 })
 
+// After H4 the rules that begin with "[" or "![" still searched from every "[" to the end of the line or the text, and
+// image's address part went to the line's end and back at every "](" it passed. Before (jest on the dev box, dev/1.4.7
+// 7dacd8ef7): "[a " 4000 times 0.22 s, "![a " 0.59 s (16000: 3.3 s and 9.1 s), "![a](" 1000 times 1.7 s (cubic); "[a](b) "
+// 16000 times on one line, all closed, about 1 s. Matched by hand since (bracketMatch.js), the same matches.
+const brackets = [
+  ['[a ', 16000, 600], ['![a ', 16000, 600], ['[a](', 16000, 600], ['![a](', 16000, 600], ['![a](b', 16000, 600], ['[a] ', 16000, 600],
+  ['[a](b) ', 16000, 800], ['![a](b) ', 16000, 800], ['[\\', 16000, 600]
+]
+test.each(brackets)('"%s" repeated %i times tokenizes in linear time', (unit, n, limit) => {
+  const text = unit.repeat(n)
+  expect(slowest(() => tokenizer(text, { options: { disableHtml: true } }))).toBeLessThan(limit)
+  // With reference definitions (labels), as in a document that has one.
+  const labels = new Map([['zz', { href: 'u', title: '' }]])
+  expect(slowest(() => tokenizer(text, { labels, options: { disableHtml: true } }))).toBeLessThan(limit)
+})
+
+test('a link inside emphasis that does not close tokenizes in linear time (lowerPriority tries the rules at every place)', () => {
+  const text = '**' + '[a '.repeat(8000) + 'a**'
+  expect(slowest(() => tokenizer(text, { options: { disableHtml: true } }))).toBeLessThan(600)
+})
+
 // The same answers as the rules themselves, from every place of random texts in turn (as the tokenizer asks: forward).
 test('closings give what the rules give, at every place of random texts', () => {
   const pieces = ['**', '*', '__', '_', '~~', '==', '`', '<b>', '</b>', '<B>', '</b >', '<i x="1">', '</i>', '<!--', '-->', '<b\nc>', '\\', 'a', ' ', '\n', '[x](u)', '!']
