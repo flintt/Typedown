@@ -222,4 +222,50 @@ public class RelayClientTests
         await pcSide.WaitAsync(TimeSpan.FromSeconds(10));
         Assert.IsFalse(fake.SlotOpen, "the slot is closed");
     }
+
+    [TestMethod]
+    public async Task CodesAreVoidedAndAskedForAKind()
+    {
+        // Audit M1: DELETE …/codes with the PC's token, the number voided; POST …/codes with {"kind"} only when asked
+        // (no body is a phone's code, as before); a relay from before refuses the DELETE (405), said as a RelayException.
+        var seen = new List<(string Method, string Path, string? Auth, string Body)>();
+        var oldRelay = false;
+        var relay = new RelayClient(new HttpClient(new Handler(async r =>
+        {
+            seen.Add((r.Method.Method, r.RequestUri!.AbsolutePath, r.Headers.Authorization?.ToString(), r.Content == null ? "" : await r.Content.ReadAsStringAsync()));
+            var (status, body) = r.Method == HttpMethod.Delete
+                ? oldRelay ? (HttpStatusCode.MethodNotAllowed, "{\"error\":\"method_not_allowed\"}") : (HttpStatusCode.OK, "{\"deleted\":2}")
+                : (HttpStatusCode.OK, "{\"code\":\"c1\",\"expires\":\"2026-12-23T10:00:00Z\",\"kind\":\"phone\"}");
+            return new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        })), new Uri("https://relay.test/"));
+        var inbox = Ids.ToText(Ids.New());
+        Assert.AreEqual(2, await relay.DeleteCodes(inbox, "t"));
+        Assert.AreEqual(("DELETE", $"/v1/inboxes/{inbox}/codes", "Bearer t", ""), seen[^1]);
+        Assert.AreEqual("c1", (await relay.NewCode(inbox, "t")).Code);
+        Assert.AreEqual("", seen[^1].Body, "no kind asked: no body");
+        await relay.NewCode(inbox, "t", default, "pc");
+        Assert.AreEqual("{\"kind\":\"pc\"}", seen[^1].Body);
+        oldRelay = true;
+        var refused = await Assert.ThrowsExceptionAsync<RelayException>(() => relay.DeleteCodes(inbox, "t"));
+        Assert.AreEqual(HttpStatusCode.MethodNotAllowed, refused.Status);
+    }
+
+    [TestMethod]
+    public void EveryDeviceButThisPcIsListedAndAnotherPcToldApart()
+    {
+        // Audit M1: a device that joined as a PC was not listed (the dialog took the phones only), so it could not be removed.
+        var devices = new[]
+        {
+            new RelayDevice("me", "pc", "", "", false),
+            new RelayDevice("other", "pc", "", "", false),
+            new RelayDevice("p1", "phone", "", "", false),
+            new RelayDevice("gone", "pc", "", "", true),
+            new RelayDevice("p2", "phone", "", "", true),
+        };
+        CollectionAssert.AreEqual(new[] { "p1", "other" }, InboxDevices.Listed(devices, "me").Select(d => d.Device).ToArray());
+        CollectionAssert.AreEquivalent(new[] { "other" }, InboxDevices.OtherPcs(devices, "me").ToArray());
+        Assert.IsTrue(InboxDevices.IsWhole(devices, "me"));
+        // A send's answer names the phones only: it says nothing of other PCs.
+        Assert.IsFalse(InboxDevices.IsWhole(new[] { new RelayDevice("p1", "phone", "", "", false) }, "me"));
+    }
 }

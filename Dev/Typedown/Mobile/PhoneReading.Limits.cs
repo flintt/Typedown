@@ -79,6 +79,33 @@ namespace Typedown.Mobile
             return device;
         }
 
+        /// <summary>A registration code redeemed by a new test device (JSON {"code","kind"}; the code the dialog showed last
+        /// and "phone" by default): {"status", "device"} - 200 with the device now in the inbox, else the relay's refusal
+        /// (PR57: a code shown before the QR code was put away or replaced is void).</summary>
+        private static async Task<string> RedeemCodeAsync(string json)
+        {
+            var o = (string.IsNullOrEmpty(json) ? null : JsonNode.Parse(json) as JsonObject) ?? new JsonObject();
+            var inbox = await EnsureInboxAsync();
+            var device = Ids.ToText(Ids.New());
+            var body = new JsonObject { ["code"] = Str(o["code"]) ?? Str(lastRelayQr?["code"]), ["device"] = device, ["kind"] = Str(o["kind"]) ?? "phone" };
+            using var content = new System.Net.Http.StringContent(body.ToJsonString(), System.Text.Encoding.UTF8, "application/json");
+            using var response = await http.PostAsync(new Uri(new Uri(inbox.Url), $"v1/inboxes/{inbox.Id}/redeem"), content);
+            if (response.IsSuccessStatusCode)
+                testPhoneTokens[device] = Str((JsonNode.Parse(await response.Content.ReadAsStringAsync()) as JsonObject)?["token"]);
+            return new JsonObject { ["status"] = (int)response.StatusCode, ["device"] = device }.ToJsonString();
+        }
+
+        /// <summary>A device joins the inbox as a PC, by a code this PC asks for a PC (the relay's {"kind":"pc"}, audit M1):
+        /// what a code redeemed as a PC by whoever saw it left before the relay checked the kind. Its id (PR57).</summary>
+        private static async Task<string> JoinAsPcAsync()
+        {
+            var inbox = await EnsureInboxAsync();
+            var (code, _) = await new RelayClient(http, new Uri(inbox.Url)).NewCode(inbox.Id, inbox.Token, default, "pc");
+            var answer = JsonNode.Parse(await RedeemCodeAsync(new JsonObject { ["code"] = code, ["kind"] = "pc" }.ToJsonString())) as JsonObject;
+            if ((int?)answer?["status"] != 200) throw new InvalidOperationException("redeem as a PC: " + answer?["status"]);
+            return Str(answer["device"]);
+        }
+
         /// <summary>What the relay answers a test phone listing an inbox (JSON {"url","inbox","device"}): "200", or the
         /// refusal's status (PR55: the inbox a start over left, its phones removed - 401).</summary>
         private static async Task<string> StatusInAsync(string json)

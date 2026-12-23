@@ -195,11 +195,22 @@ public sealed class RelayClient(HttpClient http, Uri baseUri)
         return new RelayOpened(Text(r, "token"), RelayLimits.From(r));
     }
 
-    /// <summary>A one-time registration code for the QR code (R19).</summary>
-    public async Task<(string Code, string Expires)> NewCode(string inbox, string token, CancellationToken ct = default)
+    /// <summary>A one-time registration code for the QR code (R19). <paramref name="kind"/>: the kind of device it is for
+    /// ("phone" or "pc", audit M1; the relay redeems it for that kind only); null sends no body, which the relay takes for
+    /// a phone's code, as every relay before it did.</summary>
+    public async Task<(string Code, string Expires)> NewCode(string inbox, string token, CancellationToken ct = default, string? kind = null)
     {
-        var r = await Send(HttpMethod.Post, Inbox(inbox, "/codes"), token, null, ct);
+        var r = await Send(HttpMethod.Post, Inbox(inbox, "/codes"), token, kind == null ? null : Json(new JsonObject { ["kind"] = kind }), ct);
         return (Text(r, "code"), OptionalText(r, "expires") ?? "");
+    }
+
+    /// <summary>Every registration code of the inbox not yet redeemed made void (DELETE …/codes, audit M1): a QR code put
+    /// away or replaced can no longer be redeemed by whoever saw it. The number voided. A relay from before answers 404
+    /// or 405 (a <see cref="RelayException"/>); the caller takes that as nothing to do.</summary>
+    public async Task<int> DeleteCodes(string inbox, string token, CancellationToken ct = default)
+    {
+        var r = await Send(HttpMethod.Delete, Inbox(inbox, "/codes"), token, null, ct);
+        return r["deleted"] is JsonValue v && v.TryGetValue<int>(out var n) ? n : 0;
     }
 
     /// <summary>Uploads a sealed object; returns its completion marker (with "phones" and "limits": see
@@ -447,4 +458,27 @@ public static class RelayPairing
 
     static HashSet<string> ActivePhones(IEnumerable<RelayDevice> devices) =>
         devices.Where(d => d.Kind == "phone" && !d.Revoked).Select(d => d.Device).ToHashSet();
+}
+
+/// <summary>
+/// The devices of an inbox as the PC shows them (audit M1): every device not revoked but this PC itself - the phones,
+/// and any other PC. No app joins an inbox as a PC yet, so another PC is one this PC did not add (a code redeemed as a
+/// PC by whoever saw it): shown as an unknown computer, to be removed like a phone.
+/// </summary>
+public static class InboxDevices
+{
+    /// <summary>The devices listed: the phones first, then the other PCs, each in the relay's order.</summary>
+    public static List<RelayDevice> Listed(IEnumerable<RelayDevice> devices, string pcDevice)
+    {
+        var active = devices.Where(d => !d.Revoked && d.Device != pcDevice).ToList();
+        return active.Where(d => d.Kind == "phone").Concat(active.Where(d => d.Kind != "phone")).ToList();
+    }
+
+    /// <summary>The devices of the inbox that are neither a phone nor this PC (not revoked), by id.</summary>
+    public static HashSet<string> OtherPcs(IEnumerable<RelayDevice> devices, string pcDevice) =>
+        devices.Where(d => !d.Revoked && d.Kind != "phone" && d.Device != pcDevice).Select(d => d.Device).ToHashSet();
+
+    /// <summary>Whether this list is the inbox's whole list (it has this PC in it), not a send's answer that names the
+    /// phones only: only a whole list says which other PCs there are.</summary>
+    public static bool IsWhole(IEnumerable<RelayDevice> devices, string pcDevice) => devices.Any(d => d.Device == pcDevice);
 }
