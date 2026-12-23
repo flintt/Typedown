@@ -691,8 +691,10 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public TextFileFormat FileFormat { get; set; } = TextFileFormat.Default;
 
-        private async Task<bool> WriteAllText(string path, string text, bool alert = true, bool automatic = false)
+        // `format`: the document's, taken by a caller that waited before the write (SaveCore); this window's otherwise.
+        private async Task<bool> WriteAllText(string path, string text, bool alert = true, bool automatic = false, TextFileFormat format = null)
         {
+            format ??= FileFormat ?? TextFileFormat.Default;
             try
             {
                 // A blank buffer over a file that has content is data loss unless the reader actually deleted the
@@ -716,15 +718,14 @@ namespace Typedown.Core.ViewModels
                 // undecodable bytes became U+FFFD) must not be overwritten by an automatic save: that rewrites it
                 // as UTF-8 and the undecodable bytes are lost for good. The skipped auto-save falls through to a
                 // crash backup, so nothing typed is lost. A save by hand has asked already (AskToOverwriteLossy).
-                if (!alert && (FileFormat?.NeedsConsentToOverwrite(File.Exists(path)) ?? false))
+                if (!alert && format.NeedsConsentToOverwrite(File.Exists(path)))
                 {
-                    Log.Debug($"auto-save skipped: '{path}' was decoded lossily as {(FileFormat?.Encoding?.WebName ?? "utf-8")}; an automatic overwrite would replace its original bytes");
+                    Log.Debug($"auto-save skipped: '{path}' was decoded lossily as {(format.Encoding?.WebName ?? "utf-8")}; an automatic overwrite would replace its original bytes");
                     EditorViewModel.AutoSaveHeldBack = Locale.GetString("SaveState.EncodingHeldBack");
                     return false;
                 }
                 IgnoreOwnFileWrite();
                 // The text encoded off the UI thread too: a long document's bytes held keys typed meanwhile.
-                var format = FileFormat ?? TextFileFormat.Default;
                 var bytes = await Task.Run(() => format.GetBytes(text));
                 await SafeFile.WriteAllBytesAtomicAsync(path, bytes);
                 IgnoreOwnFileWrite();
@@ -890,15 +891,19 @@ namespace Typedown.Core.ViewModels
             try
             {
                 // In the encoding the reader chose, if they did: the guess would see another text and call it a change. Read,
-                // decoded and hashed off the window's thread, at every save (the audit of 2026-12-23, P3).
+                // decoded and hashed off the window's thread, at every save (the audit of 2026-12-23, P3). What this document
+                // knew of the file is taken before the wait: a tab switched to meanwhile has its own (the audit review of
+                // 2026-12-23, 5.1).
                 var encoding = FileFormat?.EncodingForRereading;
+                var known = DiskHash;
+                var loaded = EditorViewModel.FileHash;
                 var (text, format, read) = await Task.Run(async () =>
                 {
                     var (t, f) = await TextFileFormat.ReadAsync(path, encoding).ConfigureAwait(false);
                     return (t, f, Common.SimpleHash(t));
                 });
                 if (TestHoldDiskCompareMs > 0 && Config.IsAutomationTestHost) await Task.Delay(TestHoldDiskCompareMs);
-                return DiskConflict.ChangedSinceKnown(read, DiskHash, EditorViewModel.FileHash, toWrite) ? (text, format) : null;
+                return DiskConflict.ChangedSinceKnown(read, known, loaded, toWrite) ? (text, format) : null;
             }
             catch (Exception ex)
             {
@@ -1088,6 +1093,9 @@ namespace Typedown.Core.ViewModels
                 }
                 var markdown = EditorViewModel.Markdown;
                 var hash = Common.SimpleHash(markdown);
+                // The document's encoding and line endings, taken before the wait below: a tab switched to meanwhile has its
+                // own, and they were written into this file (the audit review of 2026-12-23, 5.1).
+                var format = FileFormat ?? TextFileFormat.Default;
                 // The file as it is now, weighed against what was last read or written: another program's version not seen
                 // (written inside the second after our own save, which the watcher does not look at) is not written over
                 // unasked. A save by hand asks; an automatic one (and the API's) writes nothing and the reader is asked.
@@ -1131,7 +1139,11 @@ namespace Typedown.Core.ViewModels
                     markdown = EditorViewModel.Markdown;
                     hash = Common.SimpleHash(markdown);
                 }
-                var result = await WriteAllText(path, markdown, alert, automatic);
+                // The disk read and weighed, the document asked again whatever the answer was: it found no change, and a tab
+                // switch while it read went straight to the write (the audit review of 2026-12-23, 5.1).
+                if (Gone())
+                    return false;
+                var result = await WriteAllText(path, markdown, alert, automatic, format);
                 // Written. Marked saved only in the document it was written from, still shown: the path alone took another
                 // tab's document for it, when that tab had been given this path's file again meanwhile.
                 if (result && !Gone())
