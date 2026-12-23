@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Buka Aplikasi lalai</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automasi dan MCP tidak tersedia semasa aplikasi ini berjalan sebagai pentadbir.</value>
+  </data>
 </root>

@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>ಡೀಫಾಲ್ಟ್ ಆ್ಯಪ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>ಈ ಆ್ಯಪ್ ನಿರ್ವಾಹಕರಾಗಿ ರನ್ ಆಗುತ್ತಿರುವಾಗ ಸ್ವಯಂಚಾಲನೆ ಮತ್ತು MCP ಲಭ್ಯವಿಲ್ಲ.</value>
+  </data>
 </root>

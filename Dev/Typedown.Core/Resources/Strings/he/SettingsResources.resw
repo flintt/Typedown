@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>פתיחת אפליקציות ברירת מחדל</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>אוטומציה ו-MCP אינם זמינים כל עוד האפליקציה פועלת כמנהל מערכת.</value>
+  </data>
 </root>

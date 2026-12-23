@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Fungua Programu chaguomsingi</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Uendeshaji otomatiki na MCP havipatikani wakati programu hii inaendeshwa kama msimamizi.</value>
+  </data>
 </root>

@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Hap aplikacionet e parazgjedhura</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automatizimi dhe MCP nuk janë të disponueshëm ndërsa ky aplikacion ekzekutohet si administrator.</value>
+  </data>
 </root>

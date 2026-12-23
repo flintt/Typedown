@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Atidaryti numatytąsias programas</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automatizavimas ir MCP nepasiekiami, kol ši programa veikia kaip administratorius.</value>
+  </data>
 </root>

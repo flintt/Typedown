@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Oscail Aipeanna réamhshocraithe</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Níl uathoibriú ná MCP ar fáil fad is atá an aip seo ag rith mar riarthóir.</value>
+  </data>
 </root>

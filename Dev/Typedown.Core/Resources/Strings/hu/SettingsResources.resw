@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Alapértelmezett alkalmazások megnyitása</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Az automatizálás és az MCP nem érhető el, amíg ez az alkalmazás rendszergazdaként fut.</value>
+  </data>
 </root>

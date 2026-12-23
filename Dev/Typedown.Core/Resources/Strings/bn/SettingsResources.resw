@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>ডিফল্ট অ্যাপ খুলুন</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>এই অ্যাপটি প্রশাসক হিসেবে চলার সময় অটোমেশন ও MCP উপলভ্য নয়।</value>
+  </data>
 </root>

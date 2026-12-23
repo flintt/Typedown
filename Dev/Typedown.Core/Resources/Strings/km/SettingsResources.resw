@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>បើកកម្មវិធីលំនាំដើម</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>ស្វ័យប្រវត្តិកម្ម និង MCP មិនអាចប្រើបានទេ ខណៈពេលកម្មវិធីនេះដំណើរការជាអ្នកគ្រប់គ្រង។</value>
+  </data>
 </root>

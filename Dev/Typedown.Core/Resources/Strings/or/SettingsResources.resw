@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>ଡିଫଲ୍ଟ ଆପ୍ସ ଖୋଲନ୍ତୁ</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>ଏହି ଆପ୍ ପ୍ରଶାସକ ଭାବରେ ଚାଲୁଥିବା ବେଳେ ସ୍ୱୟଂଚାଳନ ଏବଂ MCP ଉପଲବ୍ଧ ନାହିଁ।</value>
+  </data>
 </root>

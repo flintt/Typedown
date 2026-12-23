@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Ireki aplikazio lehenetsiak</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automatizazioa eta MCP ez daude erabilgarri aplikazio hau administratzaile gisa exekutatzen den bitartean.</value>
+  </data>
 </root>

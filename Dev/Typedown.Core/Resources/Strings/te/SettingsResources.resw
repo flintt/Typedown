@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>డిఫాల్ట్ యాప్‌లను తెరవండి</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>ఈ యాప్ నిర్వాహకుడిగా నడుస్తున్నప్పుడు ఆటోమేషన్ మరియు MCP అందుబాటులో ఉండవు.</value>
+  </data>
 </root>

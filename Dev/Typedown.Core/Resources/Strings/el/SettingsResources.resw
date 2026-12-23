@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Άνοιγμα προεπιλεγμένων εφαρμογών</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Ο αυτοματισμός και το MCP δεν είναι διαθέσιμα όσο αυτή η εφαρμογή εκτελείται ως διαχειριστής.</value>
+  </data>
 </root>

@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Әдепкі қолданбаларды ашу</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Бұл қолданба әкімші ретінде іске қосылған кезде автоматтандыру мен MCP қолжетімсіз.</value>
+  </data>
 </root>

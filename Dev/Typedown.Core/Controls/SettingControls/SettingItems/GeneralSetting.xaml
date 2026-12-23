@@ -151,7 +151,14 @@
             <controls:NormalSettingItem.Icon>
                 <FontIcon Glyph="&#xe943;"/>
             </controls:NormalSettingItem.Icon>
-            <ToggleSwitch IsOn="{x:Bind Settings.AllowLocalAutomation, Mode=TwoWay}"/>
+            <!-- Running as administrator with User Account Control on, the endpoint does not listen whatever the switch says
+                 (audit L11): said here, the switch left as it is. -->
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock x:Name="LocalAutomationElevatedHint" AutomationProperties.AutomationId="LocalAutomationElevatedHint" Visibility="Collapsed"
+                           Text="{u:LocaleString Key=General.LocalAutomation.Elevated}" TextWrapping="Wrap" MaxWidth="260" FontSize="12"
+                           VerticalAlignment="Center" Foreground="{ThemeResource SystemFillColorCautionBrush}" Loaded="OnAutomationHintLoaded"/>
+                <ToggleSwitch AutomationProperties.AutomationId="AllowLocalAutomation" IsOn="{x:Bind Settings.AllowLocalAutomation, Mode=TwoWay}"/>
+            </StackPanel>
         </controls:NormalSettingItem>
         <controls:NormalSettingItem Title="{u:LocaleString Key=General.AutomationRemoteImages.Title}" Description="{u:LocaleString Key=General.AutomationRemoteImages.Description}">
             <controls:NormalSettingItem.Icon>

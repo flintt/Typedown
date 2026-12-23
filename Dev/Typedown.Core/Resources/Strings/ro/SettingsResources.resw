@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Deschide Aplicații implicite</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automatizarea și MCP nu sunt disponibile cât timp această aplicație rulează ca administrator.</value>
+  </data>
 </root>

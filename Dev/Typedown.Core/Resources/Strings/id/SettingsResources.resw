@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Buka Aplikasi default</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Otomatisasi dan MCP tidak tersedia selama aplikasi ini berjalan sebagai administrator.</value>
+  </data>
 </root>

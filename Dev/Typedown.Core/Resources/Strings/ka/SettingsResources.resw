@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>ნაგულისხმევი აპების გახსნა</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>სანამ ეს აპი ადმინისტრატორის სახით მუშაობს, ავტომატიზაცია და MCP მიუწვდომელია.</value>
+  </data>
 </root>

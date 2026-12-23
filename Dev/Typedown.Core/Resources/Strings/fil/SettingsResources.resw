@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Buksan ang Default apps</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Hindi available ang automation at MCP habang tumatakbo ang app na ito bilang administrator.</value>
+  </data>
 </root>

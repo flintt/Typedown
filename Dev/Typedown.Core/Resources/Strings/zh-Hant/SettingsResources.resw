@@ -1241,4 +1241,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>開啟預設應用程式</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>以系統管理員身分執行時，本機自動化和 MCP 無法使用。</value>
+  </data>
 </root>

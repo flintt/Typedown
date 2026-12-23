@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Iftaħ Default apps</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>L-awtomazzjoni u l-MCP mhumiex disponibbli waqt li din l-app qed taħdem bħala amministratur.</value>
+  </data>
 </root>

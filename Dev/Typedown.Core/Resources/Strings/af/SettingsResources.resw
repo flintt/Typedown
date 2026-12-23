@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Maak Verstekprogramme oop</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Outomatisering en MCP is nie beskikbaar terwyl hierdie app as administrateur loop nie.</value>
+  </data>
 </root>

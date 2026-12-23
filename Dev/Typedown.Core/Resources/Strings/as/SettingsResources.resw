@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>অবিকল্পিত এপ্‌ছ খোলক</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>এই এপটো প্ৰশাসক হিচাপে চলি থকাৰ সময়ত স্বয়ংক্ৰিয়কৰণ আৰু MCP উপলব্ধ নহয়।</value>
+  </data>
 </root>

@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>既定のアプリを開く</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>このアプリを管理者として実行している間は、自動化と MCP を使用できません。</value>
+  </data>
 </root>

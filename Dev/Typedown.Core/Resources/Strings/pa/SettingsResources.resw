@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>ਡਿਫ਼ੌਲਟ ਐਪਾਂ ਖੋਲ੍ਹੋ</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>ਇਹ ਐਪ ਪ੍ਰਸ਼ਾਸਕ ਵਜੋਂ ਚੱਲਦੇ ਸਮੇਂ ਆਟੋਮੇਸ਼ਨ ਅਤੇ MCP ਉਪਲਬਧ ਨਹੀਂ ਹਨ।</value>
+  </data>
 </root>

@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Mở Ứng dụng mặc định</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Tự động hóa và MCP không khả dụng khi ứng dụng này chạy với quyền quản trị viên.</value>
+  </data>
 </root>

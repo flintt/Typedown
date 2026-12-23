@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>باز کردن برنامه‌های پیش‌فرض</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>تا زمانی که این برنامه با دسترسی سرپرست اجرا می‌شود، خودکارسازی و MCP در دسترس نیستند.</value>
+  </data>
 </root>

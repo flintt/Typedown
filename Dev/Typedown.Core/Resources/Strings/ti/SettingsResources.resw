@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>ነባሪ ኣፕታት ክፈት</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>እዚ መተግበሪ ከም ኣመሓዳሪ ክሰርሕ ከሎ፡ ኣውቶሜሽንን MCPን ኣይርከቡን።</value>
+  </data>
 </root>

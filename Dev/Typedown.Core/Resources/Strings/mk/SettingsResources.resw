@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Отвори стандардни апликации</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Автоматизацијата и MCP не се достапни додека оваа апликација работи како администратор.</value>
+  </data>
 </root>

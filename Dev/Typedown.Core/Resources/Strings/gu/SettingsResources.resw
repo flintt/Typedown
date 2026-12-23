@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>ડિફૉલ્ટ ઍપ્સ ખોલો</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>આ એપ એડમિનિસ્ટ્રેટર તરીકે ચાલે ત્યારે ઓટોમેશન અને MCP ઉપલબ્ધ નથી.</value>
+  </data>
 </root>

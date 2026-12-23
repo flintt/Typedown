@@ -39,6 +39,10 @@ namespace Typedown.Core.Controls.SettingControls.SettingItems
 
         public static Visibility CustomIconVisibility(MarkdownFileIcon icon) => icon == MarkdownFileIcon.Custom ? Visibility.Visible : Visibility.Collapsed;
 
+        /// <summary>Beside the automation switch: not available while running as administrator (audit L11), read as the page shows.</summary>
+        private void OnAutomationHintLoaded(object sender, RoutedEventArgs e) =>
+            ((FrameworkElement)sender).Visibility = Visible(ElevatedStart.AutomationWithheld());
+
         public static Visibility Visible(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
 
         public static Visibility Collapsed(bool value) => value ? Visibility.Collapsed : Visibility.Visible;

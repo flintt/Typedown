@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Բացել լռելյայն հավելվածները</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Ավտոմատացումը և MCP-ն հասանելի չեն, քանի դեռ այս հավելվածը աշխատում է որպես ադմինիստրատոր։</value>
+  </data>
 </root>

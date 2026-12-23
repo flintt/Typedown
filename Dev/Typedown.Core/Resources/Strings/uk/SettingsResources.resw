@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Відкрити програми за замовчуванням</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Автоматизація та MCP недоступні, поки цей застосунок працює від імені адміністратора.</value>
+  </data>
 </root>

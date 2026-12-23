@@ -1021,6 +1021,10 @@
     <value>Programs you run on this computer can read and edit open documents. The window title shows when one is connected.</value>
     <comment>通用/允许本机自动化说明</comment>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automation and MCP are not available while this app runs as administrator.</value>
+    <comment>通用/允许本机自动化开关旁的提示：以管理员身份运行（UAC 开着）时自动化端点不监听（审计 L11）</comment>
+  </data>
   <data name="General.HighlightAutomationChanges.Title" xml:space="preserve">
     <value>Highlight changes made by programs</value>
     <comment>通用/高亮程序所做的更改</comment>

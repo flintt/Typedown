@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Opna sjálfgefin forrit</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Sjálfvirkni og MCP eru ekki í boði á meðan þetta forrit keyrir sem stjórnandi.</value>
+  </data>
 </root>

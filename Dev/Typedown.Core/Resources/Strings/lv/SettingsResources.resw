@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Atvērt noklusējuma programmas</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automatizācija un MCP nav pieejami, kamēr šī lietotne darbojas kā administrators.</value>
+  </data>
 </root>

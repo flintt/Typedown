@@ -132,5 +132,18 @@ namespace Typedown.ReliabilityTests
             Assert.IsTrue(AutomationMayListen(new Token(true, TypeDefault, 1, true), testHost: false), "the built-in Administrator");
             Assert.IsTrue(AutomationMayListen(Started, testHost: true), "the test host is always driven");
         }
+
+        /// <summary>The user, 2026-12-23: Settings says so beside the switch when L11 keeps the endpoint closed - for the
+        /// split token's elevated half only, the test host's simulated one too (EL01), never when it listens.</summary>
+        [TestMethod]
+        public void SettingsSaysAutomationIsNotAvailableOnlyWhenItIsWithheld()
+        {
+            Assert.IsTrue(AutomationWithheldFor(Started));
+            Assert.IsTrue(AutomationWithheldFor(FromTestName("full")), "the test host's simulated start as administrator");
+            foreach (var kind in new[] { "uac-off", "not-restarted", "builtin", "false" })
+                Assert.IsFalse(AutomationWithheldFor(FromTestName(kind)), kind);
+            Assert.IsFalse(AutomationWithheldFor(new Token(null, null, null, false)), "a token not read");
+            Assert.IsFalse(AutomationWithheld(), "nothing withheld until the app says so");
+        }
     }
 }

@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>เปิดแอปเริ่มต้น</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>ระบบอัตโนมัติและ MCP ใช้ไม่ได้ขณะที่แอปนี้ทำงานในฐานะผู้ดูแลระบบ</value>
+  </data>
 </root>

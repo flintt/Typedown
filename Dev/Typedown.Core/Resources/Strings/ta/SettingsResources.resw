@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>இயல்புநிலை பயன்பாடுகளைத் திற</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>இந்த ஆப் நிர்வாகியாக இயங்கும்போது தானியக்கமும் MCP-யும் கிடைக்காது.</value>
+  </data>
 </root>

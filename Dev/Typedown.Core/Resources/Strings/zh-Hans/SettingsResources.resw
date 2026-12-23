@@ -1259,4 +1259,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>打开默认应用</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>以管理员身份运行时，本机自动化和 MCP 不可用。</value>
+  </data>
 </root>

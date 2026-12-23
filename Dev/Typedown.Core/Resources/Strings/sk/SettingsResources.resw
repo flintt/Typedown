@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Otvoriť predvolené aplikácie</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automatizácia a MCP nie sú dostupné, kým táto aplikácia beží ako správca.</value>
+  </data>
 </root>

@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Agor Apiau rhagosodedig</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Nid yw awtomeiddio ac MCP ar gael tra bo'r ap hwn yn rhedeg fel gweinyddwr.</value>
+  </data>
 </root>

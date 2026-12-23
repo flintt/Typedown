@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>ເປີດແອັບເລີ່ມຕົ້ນ</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>ການເຮັດວຽກອັດຕະໂນມັດ ແລະ MCP ບໍ່ສາມາດໃຊ້ໄດ້ ໃນຂະນະທີ່ແອັບນີ້ເຮັດວຽກເປັນຜູ້ເບິ່ງແຍງລະບົບ.</value>
+  </data>
 </root>

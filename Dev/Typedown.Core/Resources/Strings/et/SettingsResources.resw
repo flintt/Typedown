@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Ava vaikerakendused</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automatiseerimine ja MCP pole saadaval, kui see rakendus töötab administraatorina.</value>
+  </data>
 </root>

@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Varsayılan uygulamaları aç</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Bu uygulama yönetici olarak çalışırken otomasyon ve MCP kullanılamaz.</value>
+  </data>
 </root>

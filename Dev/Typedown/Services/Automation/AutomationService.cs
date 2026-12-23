@@ -72,6 +72,8 @@ namespace Typedown.Services.Automation
                     try { File.WriteAllText(Path.Combine(Config.AutomationTestRoot, "automation-endpoint-error.txt"), e.ToString()); } catch { }
             };
 
+            // Settings' hint beside the switch (the simulated token of test.elevated.notice included).
+            ElevatedStart.AutomationWithheld = () => ElevatedStart.AutomationWithheldFor(Typedown.Utilities.ElevatedLaunch.Token);
             settings = JsonSettingsStore.Shared(Path.Combine(Config.GetLocalFolderPath(), "Settings.json"));
             settings.Changed += (setting, _) => { if (setting == null || setting == SettingName) Apply(); };
             Apply();

@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>पूर्वनिर्धारित एपहरू खोल्नुहोस्</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>यो एप प्रशासकको रूपमा चलिरहँदा स्वचालन र MCP उपलब्ध छैनन्।</value>
+  </data>
 </root>

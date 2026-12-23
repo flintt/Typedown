@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Standaard-apps openen</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automatisering en MCP zijn niet beschikbaar zolang deze app als administrator draait.</value>
+  </data>
 </root>

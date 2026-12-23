@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Öppna Standardappar</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automatisering och MCP är inte tillgängliga medan den här appen körs som administratör.</value>
+  </data>
 </root>

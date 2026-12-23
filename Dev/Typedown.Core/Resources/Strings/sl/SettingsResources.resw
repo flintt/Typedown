@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Odpri privzete aplikacije</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Avtomatizacija in MCP nista na voljo, dokler ta aplikacija teče kot skrbnik.</value>
+  </data>
 </root>

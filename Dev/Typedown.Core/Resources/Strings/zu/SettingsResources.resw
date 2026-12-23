@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Vula izinhlelo zokusebenza ezizenzakalelayo</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Ukwenza okuzenzakalelayo kanye ne-MCP akutholakali ngesikhathi le-app isebenza njengomlawuli.</value>
+  </data>
 </root>

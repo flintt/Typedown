@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Huakina ngā taupānga taunoa</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Kāore te aunoatanga me te MCP e wātea ana i te wā e rere ana tēnei taupānga hei kaiwhakahaere.</value>
+  </data>
 </root>

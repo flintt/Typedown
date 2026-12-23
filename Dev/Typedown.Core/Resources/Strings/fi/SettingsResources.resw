@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>Avaa oletussovellukset</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>Automaatio ja MCP eivät ole käytettävissä, kun tämä sovellus on käynnissä järjestelmänvalvojana.</value>
+  </data>
 </root>

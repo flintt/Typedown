@@ -81,6 +81,16 @@ namespace Typedown.Core.Utilities
         /// </summary>
         public static bool AutomationMayListen(Token token, bool testHost) => testHost || !CanStartUnelevated(token);
 
+        /// <summary>
+        /// Settings says, beside the automation switch, that automation is not available (the user, 2026-12-23: L11 had no
+        /// word in the interface, the switch on and nothing listening): for this token, outside the test host - the test
+        /// host's endpoint listens whatever its token, but its simulated one (test.elevated.notice) shows the hint.
+        /// </summary>
+        public static bool AutomationWithheldFor(Token token) => !AutomationMayListen(token, testHost: false);
+
+        /// <summary>Whether this process withholds automation for its elevation (the app sets it: the token is read there).</summary>
+        public static Func<bool> AutomationWithheld { get; set; } = () => false;
+
         public static Choice Decide(Facts facts)
         {
             if (facts == null || !IsElevated(facts.Token)) return Choice.None;

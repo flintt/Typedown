@@ -1212,4 +1212,7 @@
   <data name="General.DefaultApp.Button" xml:space="preserve">
     <value>ڈیفالٹ ایپس کھولیں</value>
   </data>
+  <data name="General.LocalAutomation.Elevated" xml:space="preserve">
+    <value>جب تک یہ ایپ منتظم کے طور پر چل رہی ہے، آٹومیشن اور MCP دستیاب نہیں ہیں۔</value>
+  </data>
 </root>
