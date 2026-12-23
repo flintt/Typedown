@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Automation;
 using Newtonsoft.Json.Linq;
+using Typedown.Automation;
 
 /// <summary>
 /// The audit review of 2026-12-23, 2.1 and 5.1. A path on another computer than the document's is not touched before the
