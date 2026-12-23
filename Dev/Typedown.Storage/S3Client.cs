@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
@@ -202,11 +202,52 @@ public sealed class S3Client(HttpClient http, StorageConnection connection) : St
     public override async Task DeleteFolder(string folder, CancellationToken ct = default)
     {
         var f = StorageConnection.NormalizeFolder(folder);
-        foreach (var e in await List(f, ct))
+        var entries = await List(f, ct);
+        foreach (var e in entries.Where(e => e.IsFolder)) await DeleteFolder(f + e.Name + "/", ct);
+        await EachAtOnce(entries.Where(e => !e.IsFolder).ToList(), (e, t) => Delete(f + e.Name, t), ct);
+    }
+
+    /// <summary>
+    /// How many object requests of one folder operation go at once: one each was a request's round trip after another
+    /// (a folder of 200 moved took 600 in a row, the audit of 2026-12-23, P24). One at a time again once the server has
+    /// said it is too busy (its budget turned strict, a 503 or 429 seen): its back-off is not run into four times over.
+    /// </summary>
+    public int FolderParallelism { get; init; } = 4;
+
+    /// <summary>
+    /// <paramref name="work"/> for each item, at most <see cref="FolderParallelism"/> at once. The first failure starts no
+    /// more; those going are waited for, and it is thrown with what was done (<paramref name="done"/>, in the order each ended).
+    /// </summary>
+    async Task EachAtOnce<TItem>(IReadOnlyList<TItem> items, Func<TItem, CancellationToken, Task> work, CancellationToken ct, Action<TItem>? done = null)
+    {
+        var next = 0;
+        Exception? failed = null;
+        var gate = new object();
+        async Task Worker()
         {
-            if (e.IsFolder) await DeleteFolder(f + e.Name + "/", ct);
-            else await Delete(f + e.Name, ct);
+            while (true)
+            {
+                TItem item;
+                lock (gate)
+                {
+                    if (failed != null || next >= items.Count) return;
+                    item = items[next++];
+                }
+                try
+                {
+                    await work(item, ct);
+                    lock (gate) done?.Invoke(item);
+                }
+                catch (Exception e)
+                {
+                    lock (gate) failed ??= e;
+                    return;
+                }
+            }
         }
+        var width = StorageRequestBudget.For(Connection).Strict ? 1 : Math.Max(1, FolderParallelism);
+        await Task.WhenAll(Enumerable.Range(0, Math.Min(width, items.Count)).Select(_ => Task.Run(Worker, CancellationToken.None)));
+        if (failed != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failed).Throw();
     }
 
     public override async Task Move(string from, string to, CancellationToken ct = default)
@@ -370,13 +411,9 @@ public sealed class S3Client(HttpClient http, StorageConnection connection) : St
         try
         {
             if (await Stat(f, ct) is { } marker) { await MoveChecked(f, t, marker.Size, ct); done.Add(f); }
-            foreach (var e in all)
-            {
-                var name = e.IsFolder ? e.Name + "/" : e.Name;
-                // A deep listing has no common prefixes: a folder entry is a marker object.
-                await MoveChecked(f + name, t + name, e.Size, ct);
-                done.Add(f + name);
-            }
+            // A deep listing has no common prefixes: a folder entry is a marker object.
+            static string NameOf(StorageEntry e) => e.IsFolder ? e.Name + "/" : e.Name;
+            await EachAtOnce(all, (e, c) => MoveChecked(f + NameOf(e), t + NameOf(e), e.Size, c), ct, e => done.Add(f + NameOf(e)));
         }
         catch (StorageException e) when (done.Count > 0)
         {

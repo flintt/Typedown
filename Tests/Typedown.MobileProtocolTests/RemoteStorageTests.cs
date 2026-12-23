@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Typedown.Storage;
@@ -448,8 +448,26 @@ public sealed class RemoteStorageTests
     {
         var objects = new Dictionary<string, int> { ["notes/a.md"] = 3, ["notes/b.md"] = 4 };
         for (var i = 0; i < 250; i++) objects[$"notes/big/f{i}.md"] = 1;
-        var fake = new Fake(r =>
-        {
+        var fake = new Fake(r => { lock (objects) return S3Objects(objects, r); });
+        var s3 = StorageClient.Create(Client(fake), S3());
+        Assert.IsFalse(await s3.Rename("a.md", "b.md"), "the target is there");
+        Assert.AreEqual(3, objects["notes/a.md"]);
+        Assert.AreEqual(4, objects["notes/b.md"]);
+        Assert.IsFalse(fake.Seen.Any(r => r.Headers.Contains("x-amz-copy-source")));
+        Assert.IsTrue(await s3.Rename("a.md", "c.md"));
+        Assert.IsFalse(objects.ContainsKey("notes/a.md"));
+        Assert.AreEqual(3, objects["notes/c.md"]);
+        var e = await Assert.ThrowsExceptionAsync<StorageException>(() => s3.RenameFolder("big", "bigger", 200));
+        Assert.AreEqual(StorageError.TooMany, e.Kind);
+        Assert.AreEqual(250, objects.Keys.Count(k => k.StartsWith("notes/big/")), "nothing moved");
+        Assert.IsTrue(await s3.RenameFolder("big", "bigger", 300));
+        Assert.AreEqual(250, objects.Keys.Count(k => k.StartsWith("notes/bigger/")));
+        Assert.AreEqual(0, objects.Keys.Count(k => k.StartsWith("notes/big/")));
+    }
+
+    /// <summary>A bucket of objects (key: size) answering HEAD, a listing, a copy and DELETE; its caller holds the lock.</summary>
+    static HttpResponseMessage S3Objects(Dictionary<string, int> objects, HttpRequestMessage r)
+    {
             var key = Uri.UnescapeDataString(r.RequestUri!.AbsolutePath)["/b/".Length..];
             if (r.Method == HttpMethod.Head)
                 return objects.TryGetValue(key, out var size) ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(new byte[size]) } : new HttpResponseMessage(HttpStatusCode.NotFound);
@@ -467,21 +485,68 @@ public sealed class RemoteStorageTests
             }
             if (r.Method == HttpMethod.Delete) { objects.Remove(key); return new HttpResponseMessage(HttpStatusCode.NoContent); }
             return new HttpResponseMessage(HttpStatusCode.BadRequest);
+    }
+
+    /// <summary>
+    /// The audit of 2026-12-23, P24: a folder's objects moved and deleted a few at a time, not one round trip after
+    /// another (60 objects, 30 ms a request: 180 requests in a row took 5.4 s); one at a time once the server said it was
+    /// busy; a failure part way starts no more and says what was moved.
+    /// </summary>
+    [TestMethod]
+    public async Task S3FolderOperationsSendAFewRequestsAtOnce()
+    {
+        var objects = new Dictionary<string, int>();
+        for (var i = 0; i < 60; i++) objects[$"notes/big/f{i:00}.md"] = 1;
+        var going = 0;
+        var most = 0;
+        var fake = new Fake(async (r, ct) =>
+        {
+            lock (objects) most = Math.Max(most, ++going);
+            await Task.Delay(30, ct);
+            lock (objects) { going--; return S3Objects(objects, r); }
         });
         var s3 = StorageClient.Create(Client(fake), S3());
-        Assert.IsFalse(await s3.Rename("a.md", "b.md"), "the target is there");
-        Assert.AreEqual(3, objects["notes/a.md"]);
-        Assert.AreEqual(4, objects["notes/b.md"]);
-        Assert.IsFalse(fake.Seen.Any(r => r.Headers.Contains("x-amz-copy-source")));
-        Assert.IsTrue(await s3.Rename("a.md", "c.md"));
-        Assert.IsFalse(objects.ContainsKey("notes/a.md"));
-        Assert.AreEqual(3, objects["notes/c.md"]);
-        var e = await Assert.ThrowsExceptionAsync<StorageException>(() => s3.RenameFolder("big", "bigger", 200));
-        Assert.AreEqual(StorageError.TooMany, e.Kind);
-        Assert.AreEqual(250, objects.Keys.Count(k => k.StartsWith("notes/big/")), "nothing moved");
-        Assert.IsTrue(await s3.RenameFolder("big", "bigger", 300));
-        Assert.AreEqual(250, objects.Keys.Count(k => k.StartsWith("notes/bigger/")));
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        Assert.IsTrue(await s3.RenameFolder("big", "bigger", 200));
+        var moved = clock.ElapsedMilliseconds;
+        Assert.AreEqual(60, objects.Keys.Count(k => k.StartsWith("notes/bigger/")));
         Assert.AreEqual(0, objects.Keys.Count(k => k.StartsWith("notes/big/")));
+        clock.Restart();
+        await s3.DeleteFolder("bigger");
+        var deleted = clock.ElapsedMilliseconds;
+        Assert.AreEqual(0, objects.Count);
+        Console.WriteLine($"60 objects at 30 ms a request: moved in {moved} ms, deleted in {deleted} ms, at most {most} requests at once");
+        Assert.IsTrue(most is > 1 and <= 4, $"a few requests at once, at most four: {most}");
+        Assert.IsTrue(moved < 3000, $"moved in {moved} ms (180 requests one after another take 5.4 s)");
+        Assert.IsTrue(deleted < 1200, $"deleted in {deleted} ms (60 one after another take 1.8 s)");
+
+        // The server busy before: one at a time.
+        StorageRequestBudget.For(S3()).Strict = true;
+        for (var i = 0; i < 8; i++) objects[$"notes/small/f{i}.md"] = 1;
+        most = 0;
+        await s3.DeleteFolder("small");
+        Assert.AreEqual(1, most, "one request at a time to a server that said it was busy");
+        StorageRequestBudget.Clear();
+
+        // A failure part way: no more started, what was moved said.
+        for (var i = 0; i < 40; i++) objects[$"notes/part/f{i:00}.md"] = 1;
+        var copies = 0;
+        var failing = new Fake(async (r, ct) =>
+        {
+            await Task.Delay(10, ct);
+            lock (objects)
+            {
+                if (r.Headers.Contains("x-amz-copy-source") && ++copies == 10) return new HttpResponseMessage(HttpStatusCode.Forbidden);
+                return S3Objects(objects, r);
+            }
+        });
+        var s3b = StorageClient.Create(Client(failing), S3());
+        var e = await Assert.ThrowsExceptionAsync<StorageException>(() => s3b.RenameFolder("part", "parts", 200));
+        Assert.AreEqual("partial", e.Detail);
+        var movedNow = objects.Keys.Count(k => k.StartsWith("notes/parts/"));
+        Assert.AreEqual(movedNow, e.Done!.Count, "Done names each object moved");
+        Assert.IsTrue(copies < 20, $"no more started after the failure: {copies} copies asked");
+        Assert.AreEqual(40, movedNow + objects.Keys.Count(k => k.StartsWith("notes/part/")), "nothing lost: each object is in one place or the other");
     }
 
     // ------------------------------------------------------------------------------------------------------- budget
