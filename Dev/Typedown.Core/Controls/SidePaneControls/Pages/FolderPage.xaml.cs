@@ -1215,11 +1215,11 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         private void OnTreeViewItemPointerPressed(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
         {
-            // The row a left press went down on: only its own release can be a click (see pressedPath).
+            // The row a left press went down on: only its own release can be a click (see pressedRow).
             var left = e.GetCurrentPoint(sender as UIElement).Properties.IsLeftButtonPressed;
             if (left)
             {
-                pressedPath = ((sender as FrameworkElement)?.DataContext as ExplorerItem)?.FullPath;
+                pressedRow = (sender as FrameworkElement)?.DataContext as ExplorerItem;
                 pressedFolder = null;
             }
             // A folder's row: its click (the press and the release on it, no drag between) opens or closes it, on the
@@ -1244,7 +1244,16 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
         // drag (its press opened or closed it, and was taken), and the button pressed on a folder and let go over a file
         // opened that file in the current tab (the user's list, 74; E2E FT07). A later click has a press of its own,
         // whether or not the drag's end was heard.
-        private string pressedPath;
+        private ExplorerItem pressedRow;
+
+        /// <summary>
+        /// A release on <paramref name="row"/> ends the press on <paramref name="pressed"/>: the same row, or a row with the
+        /// same path (made again in between). A row that only says something (retry, show more, the password) has no path:
+        /// it is that row or none. Compared by path alone, a release on it was never a click, and a remote level that could
+        /// not be listed was not listed again by its retry (E2E RT04).
+        /// </summary>
+        private static bool SameRow(ExplorerItem pressed, ExplorerItem row) =>
+            pressed != null && row != null && (ReferenceEquals(pressed, row) || (pressed.FullPath != null && pressed.FullPath == row.FullPath));
 
         private async void OnTreeViewItemPointerReleased(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
         {
@@ -1253,11 +1262,11 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 var kind = e.GetCurrentPoint(sender as UIElement).Properties.PointerUpdateKind;
                 if (kind == Microsoft.UI.Input.PointerUpdateKind.LeftButtonReleased)
                 {
-                    var pressed = pressedPath;
+                    var pressed = pressedRow;
                     var folder = pressedFolder;
-                    pressedPath = null;
+                    pressedRow = null;
                     pressedFolder = null;
-                    if (pressed == null || ((sender as FrameworkElement)?.DataContext as ExplorerItem)?.FullPath != pressed)
+                    if (!SameRow(pressed, (sender as FrameworkElement)?.DataContext as ExplorerItem))
                     {
                         // Not a click (a drag's release, or a press that began elsewhere): nothing opens; the tree's
                         // selection goes back to the file shown.
@@ -1363,8 +1372,8 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 // A remote row an operation is still on (dimmed: a move, a rename) is not dragged: its path is the one it
                 // had before, and a second move would start from there (the user's 88).
                 if (item.IsBusy) { args.Cancel = true; Log.Debug($"side bar: a drag of {item.Name} not started: an operation on it is going"); return; }
-                // A drag is not a click (pressedPath): none of its releases opens anything, nor opens or closes a folder.
-                page.pressedPath = null;
+                // A drag is not a click (pressedRow): none of its releases opens anything, nor opens or closes a folder.
+                page.pressedRow = null;
                 page.pressedFolder = null;
                 // A remote row carries its remote path: dropped on a folder of its location it moves there (§3.6).
                 if (item.IsRemote)
@@ -1381,7 +1390,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                     return;
                 }
                 // A drag is not a click: the open a press and release would make (after the double-click time) is called
-                // off, and the release the drag's start brings does not make one (pressedPath). It opened the dragged file a
+                // off, and the release the drag's start brings does not make one (pressedRow). It opened the dragged file a
                 // moment into the drag, which rebuilt the tree under it - the drag died before it reached a folder, and the
                 // side bar flickered.
                 page.pendingSingleClickOpen?.Cancel();
