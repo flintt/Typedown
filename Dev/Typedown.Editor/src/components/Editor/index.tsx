@@ -80,7 +80,13 @@ const Editor: React.FC = () => {
     // replacements (LoadFile/SetMarkdown/ImportFile) bump `contentVersion` to push new text into the editor.
     const markdownRef = useRef<string>();
     // Reporting the text is throttled while typing; this runs it now (see Muya's flushContentChange).
-    const flushRef = useRef<((opts?: { ifPending?: boolean, keepSource?: boolean, modeSwitch?: boolean }) => void) | null>(null);
+    const flushRef = useRef<((opts?: { ifPending?: boolean, keepSource?: boolean, modeSwitch?: boolean, whole?: boolean }) => void) | null>(null);
+    // A report of the editor's text was dropped (a load or text from the host's history on its way, see
+    // onMarkdownChange) with a text the host does not hold: the host may lack what is on screen, and the editor has no
+    // report still due for it - a flush that runs only a report due (ifPending) sent nothing, the reply carried the text
+    // the page last recorded, and a save wrote the text before (the review of 2026-12-24). Until a report has gone
+    // through, a flush reports the whole text (whole).
+    const unreportedRef = useRef(false);
     // Finishes a load whose caret is placed in the next frame (Muya, finishLoadNow) at once.
     const finishLoadRef = useRef<(() => void) | null>(null);
     const cursorRef = useRef<any>();
@@ -156,6 +162,8 @@ const Editor: React.FC = () => {
     }), []);
 
     const OnFileLoaded = useCallback(() => {
+        // Another document: what was not reported of the one before cannot be now (the host flushes before a switch).
+        unreportedRef.current = false
         clearTimeout(fileLoadPending.current?.timer)
         fileLoadPending.current = { armed: false, timer: window.setTimeout(flushFileLoaded, 3000) }
     }, [flushFileLoaded])
@@ -326,6 +334,11 @@ const Editor: React.FC = () => {
                 loadIdRef.current = set.loadId
                 setScrollLoadId(set.loadId)
             }
+            // A report dropped while it came in (typed meanwhile): what the editor holds now goes to the host once this
+            // task is done, compared with the text given - nothing is sent when it is that text.
+            if (unreportedRef.current) setTimeout(() => {
+                if (unreportedRef.current && !pendingSetRef.current && !fileLoadPending.current && !pendingEditRef.current) flushRef.current?.({ whole: true })
+            }, 0)
         }
         if (replyEditApplied()) return
         const pending = fileLoadPending.current
@@ -341,11 +354,19 @@ const Editor: React.FC = () => {
         const pending = fileLoadPending.current
         if (pending) {
             // Before the new text is applied any report still describes the previous document: drop it.
-            if (!pending.armed) return
+            // Each drop with a text the host does not hold is remembered (unreportedRef): the next flush reports whole.
+            if (!pending.armed) {
+                if (markdown !== markdownRef.current) unreportedRef.current = true
+                return
+            }
             // So does one after it, with the very text the page held before the load (and not the text given): the
             // editor going reporting late. It went to the host as the new load's text - a long plain text's whole
             // 488,879 characters under the Markdown file's load number (the audit's E08; the host's retry put it right).
-            if (markdown !== givenTextRef.current && markdown === leftTextRef.current) return
+            if (markdown !== givenTextRef.current && markdown === leftTextRef.current) {
+                unreportedRef.current = true
+                return
+            }
+            unreportedRef.current = false
             markdownRef.current = markdown
             resetUserIntent()
             flushFileLoaded()
@@ -355,7 +376,13 @@ const Editor: React.FC = () => {
         }
         // Host history text on its way into the editor: until it is there, a report (a late one about the text
         // the editor held before) describes content the host has already replaced. Drop it, as for a load.
-        if (pendingSetRef.current) return
+        // Not the page's record of the text either (the text given, which the editor is about to hold). One that is not
+        // the text given is remembered: typed meanwhile, it goes once the text is in (onContentApplied) or at the next
+        // flush.
+        if (pendingSetRef.current) {
+            if (markdown !== markdownRef.current) unreportedRef.current = true
+            return
+        }
         // While an automation edit is being applied the host holds the text it sent; the editor's reports of
         // applying it are not edits and must not advance the host's history or revision.
         if (pendingEditRef.current) {
@@ -364,6 +391,8 @@ const Editor: React.FC = () => {
             syncMarks(markdown)
             return
         }
+        // The editor's text, as the host has it or sent below: nothing left unreported.
+        unreportedRef.current = false
         if (markdownRef.current != markdown) {
             markdownRef.current = markdown
             // The kind of edit for the host's undo steps, taken before the origin (it reads the same armed action).
@@ -520,7 +549,9 @@ const Editor: React.FC = () => {
         // document is not written out again (closing its tab waited seconds for it). Before that, the full report.
         // keepSource (a save the reader asked for, a close): a long document edited is reported once more with their
         // own text kept where they did not edit (Muya's keptSource does that while typing only up to 150,000 chars).
-        flushRef.current?.(fileLoadPending.current ? undefined : { ifPending: true, keepSource: !!keepSource })
+        // A report dropped since the last one went through (unreportedRef): the whole text, the editor's own, reported
+        // first, and that is the text in the reply - with nothing due, the reply was the text the page last recorded.
+        flushRef.current?.(fileLoadPending.current ? undefined : { ifPending: true, keepSource: !!keepSource, whole: unreportedRef.current })
         // The revisions first (a save, a switch away): the host keeps them with the text it is given now.
         reportReview()
         // With the load the text belongs to: a reply about a document no longer shown is told apart (R03).
@@ -717,7 +748,7 @@ const Editor: React.FC = () => {
     useEffect(() => transport.addListener<{ command: string }>('MarksCommand', ({ command }) => marksCommand(command)), []);
     useEffect(() => connectMarksHost({
         text: () => markdownRef.current ?? '',
-        flush: () => { flushRef.current?.({ ifPending: true }) },
+        flush: () => { flushRef.current?.({ ifPending: true, whole: unreportedRef.current }) },
         loadId: () => loadIdRef.current,
         caretLine: () => { const c = cursorRef.current; const line = c?.focus?.line ?? c?.anchor?.line; return typeof line === 'number' ? line : null },
     }), []);
@@ -752,7 +783,7 @@ const Editor: React.FC = () => {
     const [originalHeld, setOriginalHeld] = useState(false)
     useEffect(() => registerOriginalPresenter(baseline => {
         const held = baseline !== null
-        if (held) flushRef.current?.({ ifPending: true })
+        if (held) flushRef.current?.({ ifPending: true, whole: unreportedRef.current })
         setOriginalHeld(held)
         const o = optionsRef.current
         void showOriginal(baseline, {

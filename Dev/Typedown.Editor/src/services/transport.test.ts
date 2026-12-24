@@ -141,3 +141,33 @@ test('a message the host asks to resync goes whole next', () => {
     expect(last.diff).toBe(false);
     expect(JSON.parse(last.args)).toEqual({ words: 3 });
 });
+
+// --- ResyncMessage: the host dropped a change it could not apply ---
+
+const hostSays = (name: string, args: unknown) => messageHandler()({ data: JSON.stringify({ name, args }) });
+
+test('the text is sent again whole at once when the host asks for it (ResyncMessage)', () => {
+    transport.postMessage('MarkdownChange', { text: 'hello' });
+    transport.postMessage('MarkdownChange', { text: 'hello world' });
+    // The host could not apply the last change: it dropped it and its copy, and asks for the text whole.
+    send.mock.calls.pop();
+    send.mockClear();
+    hostSays('ResyncMessage', { name: 'MarkdownChange' });
+    // Sent at once, whole, with no edit after it: the host has the text the page last sent.
+    expect(messages()).toEqual([{ type: 'diffmsg', diff: false, name: 'MarkdownChange', args: JSON.stringify({ text: 'hello world' }) }]);
+    // The next one is a change from that text.
+    transport.postMessage('MarkdownChange', { text: 'hello world!' });
+    expect(messages()[1].diff).toBe(true);
+    expect(reconstruct()).toEqual({ text: 'hello world!' });
+});
+
+test('a resync of all messages sends the text again whole, and other messages only with their next one', () => {
+    transport.postMessage('MarkdownChange', { text: 'abc' });
+    transport.postMessage('OpenURI', { uri: 'x' });
+    send.mockClear();
+    hostSays('ResyncMessage', {});
+    expect(messages().map(m => m.name)).toEqual(['MarkdownChange']);
+    expect(messages()[0].diff).toBe(false);
+    transport.postMessage('OpenURI', { uri: 'y' });
+    expect(messages()[1].diff).toBe(false);
+});

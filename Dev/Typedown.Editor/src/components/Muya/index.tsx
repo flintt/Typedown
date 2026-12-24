@@ -120,7 +120,7 @@ interface IMuyaEditor {
     scrollToChangeRef?: React.MutableRefObject<boolean>
     onMarkdownChange: (markdown: string) => void
     /** The shell puts a function here that reports the current text at once, for saves and exports. */
-    flushRef?: React.MutableRefObject<((opts?: { ifPending?: boolean, keepSource?: boolean, modeSwitch?: boolean }) => void) | null>
+    flushRef?: React.MutableRefObject<((opts?: { ifPending?: boolean, keepSource?: boolean, modeSwitch?: boolean, whole?: boolean }) => void) | null>
     /** Set to what finishes a load whose caret is still to come, now (Muya.finishLoadNow). */
     finishLoadRef?: React.MutableRefObject<(() => void) | null>
     /** Fired once host content has been pushed into the editor (see the FileLoaded handshake in Editor). */
@@ -1913,7 +1913,9 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         // modeSwitch: the visual editor about to give way to source mode - a long edited document's own text kept too, as a
         // save keeps it: handed over as Muya writes it, source mode took that and the compact tables and the blank lines
         // after headings it had not edited were gone for good (the audit's E04); a full flush otherwise, as before.
-        const flush = (opts?: { ifPending?: boolean, keepSource?: boolean, modeSwitch?: boolean }) => {
+        // whole: a full flush whatever else is asked - a report of the page's was dropped, and the host may not hold the
+        // text on screen though no report is due (Editor's unreportedRef).
+        const flush = (opts?: { ifPending?: boolean, keepSource?: boolean, modeSwitch?: boolean, whole?: boolean }) => {
             // A report put off while typing (MERGE_DEFER_COST) goes now, with Muya's own: both are what the host waits for.
             reportNowRef.current = true
             try {
@@ -1927,7 +1929,7 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
                     }
                     return
                 }
-                return opts?.ifPending || opts?.keepSource ? (editor as any).flushPendingContentChange() : editor.flushContentChange()
+                return (opts?.ifPending || opts?.keepSource) && !opts?.whole ? (editor as any).flushPendingContentChange() : editor.flushContentChange()
             } finally {
                 runDeferred()
                 reportNowRef.current = false

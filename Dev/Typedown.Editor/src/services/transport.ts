@@ -107,9 +107,25 @@ const postMessageDiff = (name: string, arg: unknown) => {
 // The host could not apply a change of one of these messages to its own copy (a change from a text it did not have,
 // out of its range): it dropped its copy and asks for the whole of the next one. Without this every later change was
 // made against a text the host never had, and could fit its range and read as another text (R12).
+// The text (MarkdownChange) is sent again whole at once, the last one sent: the host dropped that change, and with no
+// edit after it nothing else would send it - a save wrote the text before it (the review of 2026-12-24). Sent again
+// as it was, it is a change the host never took; a second ResyncMessage (a change sent before the first came) sends
+// it again, which the host takes as no change. Other messages wait for their next one, as before: a command sent
+// again would run twice.
+const resentWhole = new Set(['MarkdownChange']);
 transport.addListener('ResyncMessage', (args: { name?: string }) => {
-  if (args?.name) prevMap.delete(args.name);
-  else prevMap.clear();
+  const names = args?.name ? [args.name] : Array.from(prevMap.keys());
+  for (const name of names) {
+    const last = prevMap.get(name);
+    prevMap.delete(name);
+    if (last === undefined || !resentWhole.has(name)) continue;
+    try {
+      postMessage({ type: "diffmsg", diff: false, name, args: last });
+      prevMap.set(name, last);
+    } catch (err) {
+      console.log(err);
+    }
+  }
 });
 
 export default {
