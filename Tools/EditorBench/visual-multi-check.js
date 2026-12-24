@@ -75,6 +75,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const last = await leafKey('alphabet');
     check(ps.length === 4 && ps[3].key === last && ps[3].start === 9, 'Ctrl+D: not "alphabet" (a whole word), the one after it', ps);
     check(await page.evaluate(() => window.__typedownHighlightCount('tl-multi-select')) === 3, 'three others drawn as selected', await page.evaluate(() => window.__typedownHighlightCount('tl-multi-select')));
+    // The host told the caret too, the last place selected (its line): told only the caret where Ctrl+D began, the host
+    // made the first letter a step of its own (MV01, job 1365 on the Windows test PC).
+    const told = await page.evaluate(() => window.__last.CursorChange?.cursor);
+    check(told?.anchor?.line === 5 && told?.focus?.line === 5 && told.focus.ch - told.anchor.ch === 5, 'the host told the caret: the last place selected', told);
     await recordChanges();
     await page.keyboard.type('gamma', { delay: 30 });
     await sleep(300);
@@ -94,6 +98,22 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await sleep(200);
     const after = await flush();
     check(after.split('gammaX').length === 2, 'typing after Esc goes into one place only', after);
+
+    // Several places in one paragraph, the caret in the last: Backspace empties each, the word typed then goes into each,
+    // the caret where it was (it went back by twice the places before it: the cursor's start and anchor are one object).
+    console.log('one paragraph');
+    await load('one cat two cat three cat\n');
+    await sleep(400);
+    await caretAt('one cat', 5);
+    for (let i = 0; i < 3; i++) await chord(['Control'], 'd');
+    check((await places()).length === 3, 'three places in one paragraph');
+    await page.keyboard.press('Backspace');
+    await sleep(150);
+    check(await flush() === 'one  two  three \n', 'Backspace empties each', await flush());
+    await page.keyboard.type('dog', { delay: 30 });
+    await sleep(200);
+    check(await flush() === 'one dog two dog three dog\n', 'a word typed after it goes into each', await flush());
+    await chord([], 'Escape');
 
     // An input method: the word put together in the place the caret is in, every place given it once done.
     console.log('input method');

@@ -1777,6 +1777,13 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         hold()
     }, [editor])
 
+    // Ctrl+D's selection told to the host as a caret (multiSelect.ts): of the text the host holds, as with a change.
+    useEffect(() => editor?.on('multi-select-caret', () => {
+        const { markdown, cursor } = (editor as any).getMarkdownAndCursor()
+        const text = markdownRef.current ?? markdown
+        onCursorChange(text === markdown ? cursor : cursorIn(markdown, text, cursor))
+    }), [editor, onCursorChange])
+
     useEffect(() => editor?.on('contentChange', ({ markdown, wordCount, cursor, toc: { toc, cur } }: any) => {
         const imported = importedRef.current
         const text = !imported ? markdown : markdown === imported.normalized ? imported.source : keptSource(editor, imported, markdown)

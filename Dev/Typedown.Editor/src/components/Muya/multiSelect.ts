@@ -104,6 +104,10 @@ export function installMultiSelect(muya: any, readOnly: () => boolean): MultiSel
         contentState.cursor = { start, end, anchor: start, focus: end }
         contentState.cursorRender(before, true)
         try { muya.dispatchSelectionChange() } catch (e) { console.log(e) }
+        // The host's caret too (the visual editor tells it only with a change): it heard last of the caret where Ctrl+D
+        // began, and the first letter typed, its caret on another line, was a step of its own - one Ctrl+Z took back all
+        // but that letter (MV01, job 1365 on the Windows test PC). Told the selection, the typing over it is one step, as in source mode.
+        try { muya.eventCenter.dispatch('multi-select-caret') } catch (e) { console.log(e) }
         const element = document.getElementById(place.key)
         const rect = window.getSelection()?.rangeCount ? window.getSelection()!.getRangeAt(0).getBoundingClientRect() : element?.getBoundingClientRect()
         if (rect && (rect.top < 0 || rect.bottom > window.innerHeight)) window.scrollBy(0, rect.top - window.innerHeight / 3)
@@ -198,7 +202,9 @@ export function installMultiSelect(muya: any, readOnly: () => boolean): MultiSel
         }
         if (!changed.length) return draw()
         const cursor = contentState.cursor
-        if (caretShift && cursor) for (const point of [cursor.start, cursor.end, cursor.anchor, cursor.focus]) if (point?.key === p.key) point.offset += caretShift
+        // Each point once: a cursor's start and anchor (end and focus) are often the same object - moved twice, the caret
+        // went back by twice the places before it (Backspace in the third of three places in one paragraph).
+        if (caretShift && cursor) for (const point of new Set([cursor.start, cursor.end, cursor.anchor, cursor.focus])) if (point?.key === p.key) point.offset += caretShift
         const tops = new Set(changed.map((b: any) => contentState.findOutMostBlock(b)))
         contentState.stateRender.redrawNow([...tops])
         const caretBlock = contentState.getBlock(p.key)
@@ -225,7 +231,8 @@ export function installMultiSelect(muya: any, readOnly: () => boolean): MultiSel
     const composing = () => !!muya.keyboard?.isComposed
     const onKeyDown = (e: KeyboardEvent) => {
         if (readOnly() || !inEditor(e.target)) return
-        if ((e.key === 'd' || e.key === 'D' || e.code === 'KeyD') && e.ctrlKey && !e.altKey && !e.metaKey) {
+        // The letter D as typed (as CodeMirror reads Ctrl-D), not the key where D is on a US keyboard.
+        if ((e.key === 'd' || e.key === 'D') && e.ctrlKey && !e.altKey && !e.metaKey) {
             if (e.isComposing) return
             e.preventDefault()
             e.stopPropagation()
