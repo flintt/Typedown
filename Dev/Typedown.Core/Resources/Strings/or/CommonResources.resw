@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>ଏହା ଅନ୍ୟ ଏକ କମ୍ପ୍ୟୁଟରରେ ଅଛି। ଖୋଲିଲେ ଆପଣଙ୍କ Windows ସାଇନ୍-ଇନ୍ ସହ ସେହି କମ୍ପ୍ୟୁଟର ସହ ସଂଯୋଗ ହେବ।</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>ଚୟନରେ ଥିବା ପରିବର୍ତ୍ତନ ଗ୍ରହଣ କରନ୍ତୁ</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>ଚୟନରେ ଥିବା ପରିବର୍ତ୍ତନ ପ୍ରତ୍ୟାଖ୍ୟାନ କରନ୍ତୁ</value>
+  </data>
 </root>

@@ -2,7 +2,7 @@
 // 一个小地方，出现大量删除和新加的内容"). Each cell loads a small document in review (its baseline the text as the host
 // has it - LF, no BOM, as TextFileFormat reads a file), makes one small edit at one place, and judges:
 //   1 nothing edited, nothing revised (after the load);
-//   2 the revisions are this edit: few, and no more marked than the edit's size and a little;
+//   2 the revisions are this edit: few, and no more marked than the edit's size (out to whole words) and a little;
 //   3 (visual mode) each revision's marks are where its text is: an insertion's marked text is its text, a deletion's
 //     mark is on a character that shows (not inside a hidden ** ` [ ...);
 //   4 reject all gives the baseline back byte for byte (and, for the insertion, accept all makes the baseline the text);
@@ -37,6 +37,19 @@ const auto = () => Math.max(1, Math.min(8, require('os').cpus().length - 1));
 const workers = workersArg === 'auto' || (workersArg == null && !quick) ? auto() : Math.max(1, parseInt(workersArg ?? '1', 10) || 1);
 const KNOWN = require('path').join(__dirname, 'review-matrix-known.json');
 const cellKey = row => `${row.doc}|${row.mode}|${row.place}|${row.edit}`;
+// An edit's size as review marks it: out to whole words (the user's 91, 2026-12-24: a letter typed in a word marks the
+// word deleted and the word put in) - the changed region taken out over the letters (not CJK) at its ends, an upper bound.
+const wordSize = (before, after, size) => {
+    if (before === after) return size;
+    let from = 0;
+    while (from < before.length && from < after.length && before[from] === after[from]) from++;
+    let endB = before.length, endA = after.length;
+    while (endB > from && endA > from && before[endB - 1] === after[endA - 1]) { endB--; endA--; }
+    const letter = c => !!c && /[\p{L}\p{N}_]/u.test(c) && !/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]/.test(c);
+    while (from > 0 && letter(before[from - 1])) from--;
+    while (endB < before.length && letter(before[endB])) { endB++; endA++; }
+    return Math.max(size, (endB - from) + (endA - from));
+};
 
 // The documents: their text (as the host hands it to the page) and the places to edit, each a [label, index] - the
 // index in the text the caret goes to. `after(s)`: just after the first s; `before(s)`: just before it.
@@ -289,7 +302,7 @@ else (async () => {
                         row.paths = r.paths;
                         if (after === before && !e.undo) { row.result = 'skip'; row.why.push('the edit changed nothing'); summary.skip++; continue; }
                         if (row.n > e.count || (e.count > 0 && row.n === 0)) fail(row, `${row.n} revisions`);
-                        if (row.marked > e.size + 4) fail(row, `${row.marked} marked for an edit of ${e.size}`);
+                        { const size = wordSize(before, after, e.size); if (row.marked > size + 4) fail(row, `${row.marked} marked for an edit of ${size} (whole words)`); }
                         if (row.result === 'FAIL') row.why.push(JSON.stringify(r.revisions.map(x => [x.oldText, x.newText])).slice(0, 220));
                         // 3: where the marks are.
                         if (visual) for (const p of await marksOk()) fail(row, p);

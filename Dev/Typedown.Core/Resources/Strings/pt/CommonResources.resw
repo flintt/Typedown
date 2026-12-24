@@ -1661,4 +1661,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>Está noutro computador. Abri-lo liga-se a esse computador com o seu início de sessão do Windows.</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Aceitar as alterações na seleção</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Rejeitar as alterações na seleção</value>
+  </data>
 </root>

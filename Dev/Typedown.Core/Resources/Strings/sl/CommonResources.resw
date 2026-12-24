@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>Je v drugem računalniku. Odpiranje vzpostavi povezavo s tem računalnikom z vašo prijavo v Windows.</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Sprejmi spremembe v izboru</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Zavrni spremembe v izboru</value>
+  </data>
 </root>

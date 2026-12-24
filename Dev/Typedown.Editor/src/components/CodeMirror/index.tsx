@@ -514,6 +514,11 @@ const CodeMirrorEditor: React.FC<ICodeMirrorEditor> = (props) => {
             caretOffset() {
                 return editor.indexFromPos(editor.getCursor())
             },
+            selection() {
+                if (!editor.somethingSelected()) return null
+                const from = editor.indexFromPos(editor.getCursor('from')), to = editor.indexFromPos(editor.getCursor('to'))
+                return from === to ? null : { from, to }
+            },
             setCaret(offset) {
                 editor.setCursor(editor.posFromIndex(offset))
                 editor.scrollIntoView(null, editor.getScrollInfo().clientHeight / 3)

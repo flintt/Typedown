@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>Nó nằm trên một máy tính khác. Mở nó sẽ kết nối tới máy tính đó bằng thông tin đăng nhập Windows của bạn.</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Chấp nhận các thay đổi trong vùng chọn</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Từ chối các thay đổi trong vùng chọn</value>
+  </data>
 </root>

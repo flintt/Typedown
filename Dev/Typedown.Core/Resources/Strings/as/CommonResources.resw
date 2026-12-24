@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>ই আন এটা কম্পিউটাৰত আছে। খুলিলে আপোনাৰ Windows ছাইন-ইনেৰে সেই কম্পিউটাৰৰ সৈতে সংযোগ হ’ব।</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>বাছনিত থকা সলনিসমূহ গ্ৰহণ কৰক</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>বাছনিত থকা সলনিসমূহ অগ্ৰাহ্য কৰক</value>
+  </data>
 </root>

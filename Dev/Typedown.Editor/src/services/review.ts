@@ -176,6 +176,41 @@ const splitLines = (text: string) => {
 export function diffTexts(baseline: string, current: string): Hunk[] {
     diffPaths.local = diffPaths.pairs = diffPaths.wholeLines = diffPaths.unpairedGroups = diffPaths.gaveUp = 0
     if (baseline === current) return []
+    return wholeWords(baseline, current, diffParts(baseline, current))
+}
+
+/**
+ * The hunks widened to whole words: an edge inside a word (letters, digits; not CJK) taken out to the word's edge, in
+ * both texts, so a word changed is the word deleted and the word put in - "there" made "this" was "ere" deleted and
+ * "is" added (the user's 91, 2026-12-24). Only where the hunk's own text at that edge is a letter too: two marks put
+ * inside a word ("para**graph**") or a space splitting one stay what they are. Two hunks the widening brings together
+ * inside one word are one. CJK characters are words of their own (no spaces to tell a word by; a run of them up to the
+ * punctuation would mark a whole clause for one character), so "天气" made "天空" is still "气" made "空".
+ */
+export function wholeWords(baseline: string, current: string, hunks: Hunk[]): Hunk[] {
+    const letter = (c: string | undefined) => !!c && WORD_CHAR.test(c) && !CJK_CHAR.test(c)
+    const out: Hunk[] = []
+    for (let i = 0; i < hunks.length; i++) {
+        const h = { ...hunks[i] }
+        const prev = out[out.length - 1]
+        const next = hunks[i + 1]
+        const firstIsLetter = () => (h.baseEnd > h.baseStart && letter(baseline[h.baseStart])) || (h.curEnd > h.curStart && letter(current[h.curStart]))
+        const lastIsLetter = (x: Hunk) => (x.baseEnd > x.baseStart && letter(baseline[x.baseEnd - 1])) || (x.curEnd > x.curStart && letter(current[x.curEnd - 1]))
+        // (Between two hunks the texts are the same: a step back in one is the same step in the other.)
+        const fromB = prev ? prev.baseEnd : 0, fromC = prev ? prev.curEnd : 0
+        while (h.baseStart > fromB && h.curStart > fromC && letter(baseline[h.baseStart - 1]) && firstIsLetter()) { h.baseStart--; h.curStart-- }
+        const toB = next ? next.baseStart : baseline.length, toC = next ? next.curStart : current.length
+        while (h.baseEnd < toB && h.curEnd < toC && letter(baseline[h.baseEnd]) && lastIsLetter(h)) { h.baseEnd++; h.curEnd++ }
+        if (prev && prev.baseEnd === h.baseStart && prev.curEnd === h.curStart && lastIsLetter(prev) && firstIsLetter()) {
+            prev.baseEnd = h.baseEnd
+            prev.curEnd = h.curEnd
+        } else out.push(h)
+    }
+    return out
+}
+
+// diffTexts before the hunks are widened to whole words.
+function diffParts(baseline: string, current: string): Hunk[] {
     // An ordered list's items compared whatever their numbers: an item taken out of 1, 2, 3 (the rest numbered on) is
     // that item deleted, not "第二步 ¶ 3. 第" read across two (the user, 2026-11-07). The numbers that differ are hunks
     // of their own, after (the writing: reviewSession takes them into the baseline).
@@ -928,6 +963,16 @@ export function storedAll(revisions: Revision[], current: string): StoredRevisio
 /** The revision at a place in the document (the caret's): one whose text holds it, or a deletion right there. */
 export function revisionAt(revisions: Revision[], offset: number): Revision | null {
     return revisions.find(r => r.curStart <= offset && offset <= r.curEnd) ?? null
+}
+
+/**
+ * The revisions a selection of the document [from, to) takes in, for accepting or rejecting them together (the user's
+ * 90, 2026-12-24): each with text of its own in it, even in part (taken whole, as Word does), and each deletion at a
+ * place in it or at its edges (a deletion has no width: one at the selection's edge is drawn against what is selected).
+ */
+export function revisionsIn<T extends Hunk>(revisions: T[], from: number, to: number): T[] {
+    if (to < from) [from, to] = [to, from]
+    return revisions.filter(r => r.curEnd > r.curStart ? r.curStart < to && r.curEnd > from : r.curStart >= from && r.curStart <= to)
 }
 
 /** The next revision after the offset (or the previous before it), wrapping round. */

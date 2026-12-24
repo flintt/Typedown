@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>Beste ordenagailu batean dago. Irekitzean ordenagailu horretara konektatzen da zure Windows saio-hasierarekin.</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Onartu hautapeneko aldaketak</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Baztertu hautapeneko aldaketak</value>
+  </data>
 </root>

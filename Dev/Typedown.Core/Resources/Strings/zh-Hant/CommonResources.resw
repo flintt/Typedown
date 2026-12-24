@@ -1733,4 +1733,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>它在另一台電腦上。開啟它會用你的 Windows 登入資訊連線到那台電腦。</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>接受選取範圍內的修訂</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>拒絕選取範圍內的修訂</value>
+  </data>
 </root>

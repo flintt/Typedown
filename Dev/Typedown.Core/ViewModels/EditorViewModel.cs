@@ -64,6 +64,8 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public bool ContextMenuOnRevision { get; set; }
         public bool ContextMenuOnGhost { get; set; }
+        /// <summary>Review mode: the right-click came with text selected that takes in revisions (the menu's Accept and Reject changes in selection).</summary>
+        public bool ContextMenuSelectedRevisions { get; set; }
         /// <summary>
         /// The outline tree. Replaced whole when a different document arrives, updated in place when the
         /// same document changes: the tree control is bound to it, and taking a document's outline apart
@@ -221,6 +223,7 @@ namespace Typedown.Core.ViewModels
                 var review = x.Args?["review"] as JObject;
                 ContextMenuOnRevision = review?["revision"]?.Type == JTokenType.String;
                 ContextMenuOnGhost = review?["ghost"]?.Value<bool>() ?? false;
+                ContextMenuSelectedRevisions = (review?["selection"]?.Type == JTokenType.Integer ? review["selection"].Value<int>() : 0) > 0;
                 Log.Debug($"context menu: right-click {(ContextMenuInTable ? "in" : "not in")} a table{(ContextMenuTableCells > 0 ? $" ({ContextMenuTableCells} cells selected)" : "")}{(ContextMenuLink != null ? ", on a link" : "")}{(ContextMenuInCode ? ", in code" : "")}{(ContextMenuBlock != null ? ", on a " + ContextMenuBlock : "")}");
             });
             EventCenter.GetObservable<EditorEventArgs>("SectionMoved").Subscribe(x => SectionMoved?.Invoke(x.Args?["ok"]?.Value<bool>() ?? false, x.Args?["reason"]?.ToString(), x.Args));

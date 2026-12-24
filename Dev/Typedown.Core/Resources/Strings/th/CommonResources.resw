@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>สิ่งนี้อยู่บนคอมพิวเตอร์เครื่องอื่น การเปิดจะเชื่อมต่อกับคอมพิวเตอร์เครื่องนั้นด้วยการลงชื่อเข้าใช้ Windows ของคุณ</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>ยอมรับการเปลี่ยนแปลงในส่วนที่เลือก</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>ปฏิเสธการเปลี่ยนแปลงในส่วนที่เลือก</value>
+  </data>
 </root>

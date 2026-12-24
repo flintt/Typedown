@@ -1519,6 +1519,14 @@
     <value>Accept All Changes from This Source</value>
     <comment>审阅模式右键点在修订上：接受同一来源（程序、人）的全部修订</comment>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Accept Changes in Selection</value>
+    <comment>审阅模式选中一段文字后右键：接受选区里的全部修订</comment>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Reject Changes in Selection</value>
+    <comment>审阅模式选中一段文字后右键：拒绝选区里的全部修订</comment>
+  </data>
   <data name="Recent.MenuHint" xml:space="preserve">
     <value>Right-click for more; press Delete to remove it from this list</value>
     <comment>“打开最近”里条目的提示：右键看更多操作，按 Delete 从列表中移除</comment>

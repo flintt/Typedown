@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>Es liegt auf einem anderen Computer. Beim Öffnen wird mit Ihrer Windows-Anmeldung eine Verbindung zu diesem Computer hergestellt.</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Änderungen in der Auswahl annehmen</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Änderungen in der Auswahl ablehnen</value>
+  </data>
 </root>

@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>Het staat op een andere computer. Openen maakt verbinding met die computer met uw Windows-aanmelding.</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Wijzigingen in selectie accepteren</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Wijzigingen in selectie weigeren</value>
+  </data>
 </root>

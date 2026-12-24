@@ -424,6 +424,89 @@ const sha = text => crypto.createHash('sha256').update(text, 'utf8').digest('hex
         }));
         check(diaView.bar && diaView.inSource === 0, 'code: a diagram is still marked whole (a bar), nothing in its source', diaView);
 
+        // The user's 91 (2026-12-24): a word changed is the word deleted and the word put in, not "ere" and "is".
+        // The user's 90: all the revisions in a selection accepted or rejected at once - Alt+Enter, Alt+Backspace, and
+        // the context menu's items (the page tells the host how many the selection takes in as the right button goes down).
+        const selBase = '# Sel\n\nOne there here.\n\nTwo words here.\n\nThree last here.\n\nFour end.\n';
+        await loadInReview(selBase);
+        await apply(selBase.replace('there', 'this').replace('words', 'items').replace('last', 'final').replace('end.', 'stop.'), { name: 'Bot', session: 's9' });
+        r = await review();
+        check(r.revisions.length === 4 && JSON.stringify(r.revisions.map(x => [x.oldText, x.newText])) === JSON.stringify([['there', 'this'], ['words', 'items'], ['last', 'final'], ['end', 'stop']]),
+            'a word changed is the whole word deleted and the whole word put in (there → this, not ere → is)', r.revisions.map(x => [x.oldText, x.newText]));
+        const selectParagraphs = async (from, to) => {
+            await page.evaluate(({ from, to }) => {
+                const paras = [...document.querySelectorAll('#ag-editor-id .ag-paragraph-content')];
+                const texts = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const out = []; for (let n = w.nextNode(); n; n = w.nextNode()) if (!n.parentElement.closest('[data-del-before], [data-del-after]')) out.push(n); return out; };
+                const a = texts(paras.find(e => e.textContent.includes(from))), b = texts(paras.find(e => e.textContent.includes(to)));
+                const range = document.createRange();
+                range.setStart(a[0], 0);
+                range.setEnd(b[b.length - 1], b[b.length - 1].data.length);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+                paras[0].closest('[contenteditable]')?.focus();
+            }, { from, to });
+            await pause(200);
+        };
+        // Alt+Enter with the second and third paragraphs selected: their two revisions accepted, the others left.
+        await selectParagraphs('Two', 'Three');
+        await page.keyboard.down('Alt');
+        await page.keyboard.press('Enter');
+        await page.keyboard.up('Alt');
+        await pause(500);
+        r = await review();
+        check(r.revisions.length === 2 && r.revisions.map(x => x.newText).join() === 'this,stop' && r.baseline.includes('Two items here.') && r.baseline.includes('Three final here.') && r.baseline.includes('One there here.'),
+            'Alt+Enter with text selected accepts the revisions in the selection, and only them', { revisions: r.revisions, baseline: r.baseline });
+        check((await flush()) === selBase.replace('there', 'this').replace('words', 'items').replace('last', 'final').replace('end.', 'stop.'), 'accepting changes nothing of the text');
+        // Right-click in the selected last paragraph: one revision in the selection, told to the host; its item rejects it.
+        await selectParagraphs('Four', 'Four');
+        const rightDownIn = async text => {
+            const at = await page.evaluate(text => {
+                const el = [...document.querySelectorAll('#ag-editor-id .ag-paragraph-content')].find(e => e.textContent.includes(text));
+                const b = el.getBoundingClientRect();
+                return { x: b.left + 6, y: b.top + b.height / 2 };
+            }, text);
+            await page.evaluate(() => { delete window.__last.ContextMenuTarget; });
+            await page.mouse.move(at.x, at.y);
+            await page.mouse.down({ button: 'right' });
+            await pause(50);
+            const told = await page.evaluate(() => window.__last.ContextMenuTarget);
+            await page.mouse.up({ button: 'right' });
+            await pause(200);
+            return told;
+        };
+        let told = await rightDownIn('Four');
+        check(told && told.review && told.review.selection === 1, 'a right-click with text selected tells the host how many revisions the selection takes in', told);
+        await page.evaluate(() => window.__deliver('ContextMenuAction', { action: 'reviewRejectSelection' }));
+        await pause(500);
+        r = await review();
+        let selText = await flush();
+        check(r.revisions.length === 1 && r.revisions[0].newText === 'this' && selText.includes('Four end.') && selText.includes('One this here.'), 'Reject changes in selection puts back the selection\'s revisions, and only them', { revisions: r.revisions, selText });
+        // No selection (a caret): none in the selection, the menu's items not offered.
+        await caretAtEndOf('One this here.');
+        told = await rightDownIn('Two');
+        check(told && told.review && told.review.selection === 0, 'a right-click with nothing selected: no revisions in a selection', told);
+        // Source mode: a selection in CodeMirror, Alt+Backspace rejects the revisions in it.
+        await apply((await flush()).replace('Two items', 'Two more items').replace('Three final', 'Three very final'), { name: 'Bot', session: 's9' });
+        await mode(true, false);
+        await pause(400);
+        await page.evaluate(() => {
+            const cm = document.querySelector('.CodeMirror').CodeMirror;
+            const t = cm.getValue(), from = t.indexOf('Two'), to = t.indexOf('Four');
+            cm.focus();
+            cm.setSelection(cm.posFromIndex(from), cm.posFromIndex(to));
+        });
+        await pause(200);
+        await page.keyboard.down('Alt');
+        await page.keyboard.press('Backspace');
+        await page.keyboard.up('Alt');
+        await pause(500);
+        r = await review();
+        selText = await flush();
+        check(r.revisions.length === 1 && r.revisions[0].newText === 'this' && selText.includes('Two items here.') && selText.includes('Three final here.'), 'source mode: Alt+Backspace with text selected rejects the revisions in the selection', { revisions: r.revisions.map(x => [x.oldText, x.newText]), selText });
+        await mode(false, false);
+        await pause(300);
+
         // Turned on by the host just after it sent a document, before the page took the load in: on for that document.
         await page.evaluate(() => {
             delete window.__last.FileLoaded;

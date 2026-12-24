@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>Dit is op 'n ander rekenaar. As jy dit oopmaak, koppel dit aan daardie rekenaar met jou Windows-aanmelding.</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Aanvaar veranderinge in seleksie</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Verwerp veranderinge in seleksie</value>
+  </data>
 </root>

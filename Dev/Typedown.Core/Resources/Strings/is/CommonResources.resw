@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>Það er á annarri tölvu. Ef það er opnað tengist það þeirri tölvu með Windows-innskráningu þinni.</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Samþykkja breytingar í vali</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Hafna breytingum í vali</value>
+  </data>
 </root>

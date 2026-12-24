@@ -86,7 +86,7 @@ import { applyHideDone, isDoneBlock, setHideDone, setHideDoneLoad } from 'servic
 import { visualCaretTop } from 'services/caretTop'
 import { firstLine } from 'services/firstLine'
 import { markStartup } from 'services/startupMarks'
-import { actOnRevision, registerReviewView, reviewActive, reviewAtTarget, reviewHoldsText, reviewLabels, reviewReadingChanged } from 'services/reviewSession'
+import { actOnRevision, actOnRevisions, registerReviewView, reviewActive, reviewAtTarget, reviewHoldsText, reviewLabels, reviewReadingChanged, revisionsSelected } from 'services/reviewSession'
 import { ghostsOf, leafMarks, leafPointOf, LeafMap, mapLeaves, markdownOffsetOf } from 'services/reviewMap'
 import { ghostLayer, tagLayer } from 'services/reviewGhosts'
 import { leadLength, lineOf, lineOffset, registerMarksView, removeMarkAt } from 'services/marks'
@@ -1157,6 +1157,9 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
         if (!editor || !kept) return
         if (action === 'reviewAccept' || action === 'reviewReject' || action === 'reviewAcceptSource') {
             if (kept.review) actOnRevision(kept.review, action === 'reviewAccept' ? 'accept' : action === 'reviewReject' ? 'reject' : 'acceptSource')
+        } else if (action === 'reviewAcceptSelection' || action === 'reviewRejectSelection') {
+            // The revisions that were in the selection as the right button went down (the user's 90).
+            if (kept.reviewSelection?.length) actOnRevisions(kept.reviewSelection, action === 'reviewAcceptSelection' ? 'accept' : 'reject')
         } else if (action === 'copyCode') {
             const pre = kept.pre && document.getElementById(kept.pre)
             if (pre) contentState.copyCodeBlock({ target: pre })
@@ -1231,6 +1234,8 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
                     pre: (target?.closest?.('#ag-editor-id pre[data-role]') as HTMLElement | null)?.id || null,
                     figure: (target?.closest?.('#ag-editor-id figure[data-role]') as HTMLElement | null)?.id || null,
                     review: reviewAtTarget(target)?.revision || null,
+                    // Review mode: the revisions in the selection, taken now (the right-click may move the caret).
+                    reviewSelection: reviewActive() ? revisionsSelected() : [],
                     // Copy table as / Copy selected cells as (services/tableCopy): the table and the cells, taken now -
                     // the right-click moves the caret and with it the text selection.
                     table: target?.closest?.('#ag-editor-id figure[data-role="TABLE"]') ? visualTableTarget(contentState, target) : null,
@@ -1963,6 +1968,12 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             caretOffset() {
                 const caret = muya.reviewCaret()
                 return caret && map ? markdownOffsetOf(map, caret.key, caret.offset) : null
+            },
+            selection() {
+                const range = muya.reviewSelection()
+                if (!range || !map) return null
+                const a = markdownOffsetOf(map, range.start.key, range.start.offset), b = markdownOffsetOf(map, range.end.key, range.end.offset)
+                return a === null || b === null || a === b ? null : { from: Math.min(a, b), to: Math.max(a, b) }
             },
             setCaret(offset) {
                 const point = map ? leafPointOf(map, offset) : null

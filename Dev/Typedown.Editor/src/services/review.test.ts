@@ -1,5 +1,5 @@
 import {
-    acceptAll, acceptInto, changedRegion, countRevisions, diffSequences, diffTexts, nextRevision, rejectAll, rejectFrom,
+    acceptAll, acceptInto, changedRegion, countRevisions, diffSequences, diffTexts, nextRevision, rejectAll, rejectFrom, revisionsIn,
     groupFormats, onlyWriting, REVISION_PAUSE_MS, Revision, revisionAt, shiftAfterAccept, storedAll, storedOf, tokenize, trackRevisions, YOU,
 } from './review';
 
@@ -43,6 +43,28 @@ test('words are tokens; CJK characters one each', () => {
 
 test('a replaced word is one revision, not its letters', () => {
     expect(roundTrip('the cat sat\n', 'the dog sat\n')).toEqual([['cat', 'dog']])
+})
+
+// The user's 91 (2026-12-24): "there" made "this" was shown as "ere" deleted and "is" added. Words whole; CJK characters
+// each a word of their own; marks and spaces put inside a word are not letters and stay as they are.
+test('a word changed is the word deleted and the word put in, never parts of it', () => {
+    expect(roundTrip('Over there now.\n', 'Over this now.\n')).toEqual([['there', 'this']])
+    expect(roundTrip('one paragraph here\n', 'one paragraphs here\n')).toEqual([['paragraph', 'paragraphs']])
+    expect(roundTrip('one paraZgraph here\n', 'one paragraph here\n')).toEqual([['paraZgraph', 'paragraph']])
+    // Two places in one word: one revision.
+    expect(roundTrip('a paragraph\n', 'a pXragrYph\n')).toEqual([['paragraph', 'pXragrYph']])
+    // The words around stay out of it, and so does a digit run's neighbour across a space.
+    expect(roundTrip('gamma delta 2025\n', 'gamma delta 2026\n')).toEqual([['2025', '2026']])
+    // In a line changed among others (compared line by line) as well.
+    expect(roundTrip('# Title\n\nfirst there\nsecond line\nthird\n', '# Title\n\nfirst this\nsecond lines\nthird\n'))
+        .toEqual([['there', 'this'], ['line', 'lines']])
+})
+
+test('CJK characters are words of their own; marks or a space inside a word are not letters', () => {
+    expect(roundTrip('今天天气很好\n', '今天天空很好\n')).toEqual([['气', '空']])
+    expect(roundTrip('a paragraph\n', 'a para**graph**\n')).toEqual([['', '**'], ['', '**']])
+    expect(roundTrip('a paragraph\n', 'a para graph\n')).toEqual([['', ' ']])
+    expect(roundTrip('说there好\n', '说this好\n')).toEqual([['there', 'this']])
 })
 
 test('two words replaced a space apart stay two (each may have another source)', () => {
@@ -350,4 +372,25 @@ test('any two marks of one format around words are one format revision: typed, w
     const apart = trackRevisions('a\nb\n', '*a\nb*\n', [], { source: YOU, time: 1 })
     groupFormats(apart, '*a\nb*\n', null)
     expect(apart.some(r => r.group)).toBe(false)
+})
+
+// The user's 90 (2026-12-24): the revisions in a selection, accepted or rejected together.
+test('the revisions a selection takes in: any with text in it, deletions inside it or at its edges', () => {
+    const baseline = 'One there here.\n\nTwo words here.\n\nThree gone here.\n\nFour end.\n'
+    const current = 'One this here.\n\nTwo items here.\n\nThree here.\n\nFour stop.\n'
+    const revs = trackRevisions(baseline, current, [], { source: YOU, time: 1 })
+    expect(revs.map(r => [r.oldText, r.newText])).toEqual([['there', 'this'], ['words', 'items'], ['gone ', ''], ['end', 'stop']])
+    const texts = (from: number, to: number) => revisionsIn(revs, from, to).map(r => r.oldText || r.newText)
+    const two = current.indexOf('Two'), four = current.indexOf('Four')
+    // The second and third paragraphs: the replacement and the deletion in them, not the ones before and after.
+    expect(texts(two, four)).toEqual(['words', 'gone '])
+    // Part of a revision's text selected: the revision whole.
+    expect(texts(current.indexOf('tems'), current.indexOf('tems') + 2)).toEqual(['words'])
+    // A deletion at the selection's edge is in it; text just touching the edge is not.
+    const gone = current.indexOf('here.', current.indexOf('Three'))
+    expect(texts(gone, gone + 5)).toEqual(['gone '])
+    expect(texts(current.indexOf(' here', two), current.indexOf(' here', two) + 5)).toEqual([])
+    // Given backwards, the same.
+    expect(texts(four, two)).toEqual(['words', 'gone '])
+    expect(revisionsIn(revs, 0, current.length)).toHaveLength(4)
 })

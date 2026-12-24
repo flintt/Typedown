@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>Se află pe alt computer. Deschiderea se conectează la acel computer cu autentificarea dvs. Windows.</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Acceptă modificările din selecție</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Respinge modificările din selecție</value>
+  </data>
 </root>

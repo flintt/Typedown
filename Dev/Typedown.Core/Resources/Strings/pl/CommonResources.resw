@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>Znajduje się na innym komputerze. Otwarcie łączy się z tym komputerem przy użyciu Twojego logowania do systemu Windows.</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Zaakceptuj zmiany w zaznaczeniu</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Odrzuć zmiany w zaznaczeniu</value>
+  </data>
 </root>

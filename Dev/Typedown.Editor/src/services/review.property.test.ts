@@ -38,9 +38,22 @@ function randomEdit(r: () => number, text: string): { text: string, size: number
     return { text: text.slice(0, at) + ins + text.slice(end), size: ins.length + (end - at) }
 }
 
+// An edit's size as review marks it: out to whole words (the user's 91, 2026-12-24: a letter changed marks its word) - the
+// changed region taken out at each end over letters (not CJK), an upper bound.
+const LETTER = /[\p{L}\p{N}_]/u, CJK = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]/
+const wordSize = (before: string, after: string, size: number) => {
+    const r = changedRegion(before, after)
+    if (!r) return size
+    const letter = (c: string | undefined) => !!c && LETTER.test(c) && !CJK.test(c)
+    let from = r.from, oldTo = r.oldTo, to = r.to
+    while (from > 0 && letter(before[from - 1])) from--
+    while (oldTo < before.length && letter(before[oldTo])) { oldTo++; to++ }
+    return Math.max(size, (oldTo - from) + (to - from))
+}
+
 const marked = (revs: { oldText: string, newText: string }[]) => revs.reduce((s, x) => s + x.oldText.length + x.newText.length, 0)
 
-test('one small edit anywhere: revisions no bigger than it; reject all and accept all give back the texts', () => {
+test('one small edit anywhere: revisions no bigger than it (out to whole words); reject all and accept all give back the texts', () => {
     for (let seed = 1; seed <= 400; seed++) {
         const r = rng(seed)
         const baseline = randomDoc(r)
@@ -50,7 +63,8 @@ test('one small edit anywhere: revisions no bigger than it; reject all and accep
         const revs = trackRevisions(baseline, edit.text, [], { ...region, source: YOU, time: 1 })
         const label = `seed ${seed}: ${JSON.stringify(baseline)} -> ${JSON.stringify(edit.text)} gave ${JSON.stringify(revs.map(x => [x.oldText, x.newText]))}`
         // The fewest characters, or (where it reads better: a paragraph deleted whole) two more at most.
-        if (marked(revs) > edit.size + 2) throw new Error(`${marked(revs)} marked for an edit of ${edit.size}; ${label}`)
+        const size = wordSize(baseline, edit.text, edit.size)
+        if (marked(revs) > size + 2) throw new Error(`${marked(revs)} marked for an edit of ${size} (whole words); ${label}`)
         if (rejectAll(edit.text, revs) !== baseline) throw new Error('reject all; ' + label)
         if (acceptAll(baseline, revs) !== edit.text) throw new Error('accept all; ' + label)
     }
@@ -66,7 +80,7 @@ test('edits made one after another: each step bounded, the whole always reversib
         for (let step = 0; step < 5; step++) {
             const edit = randomEdit(r, text)
             if (edit.text === text) continue
-            total += edit.size
+            total += wordSize(text, edit.text, edit.size)
             revs = trackRevisions(baseline, edit.text, revs, { ...changedRegion(text, edit.text)!, source: { name: step % 2 ? 'Bot' : '' }, time: step })
             text = edit.text
             const label = `seed ${seed} step ${step}: ${JSON.stringify(baseline)} -> ${JSON.stringify(text)}`
@@ -96,7 +110,7 @@ test('many revisions: edits one after another, compared only about them, always 
         for (let step = 0; step < 30; step++) {
             const edit = randomEdit(r, text)
             if (edit.text === text) continue
-            total += edit.size
+            total += wordSize(text, edit.text, edit.size)
             revs = trackRevisions(baseline, edit.text, revs, { ...changedRegion(text, edit.text)!, source: YOU, time: step + 1 })
             text = edit.text
             const label = `seed ${seed} step ${step}`

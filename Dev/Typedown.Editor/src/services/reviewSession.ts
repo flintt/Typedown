@@ -6,7 +6,7 @@
 import transport from './transport'
 import { diffPaths } from './review'
 import {
-    acceptAll, acceptInto, changedRegion, groupFormats, isFormatMark, onlyWriting, countRevisions, nextRevision, rejectAll, rejectFrom, Revision, revisionAt,
+    acceptAll, acceptInto, changedRegion, groupFormats, isFormatMark, onlyWriting, countRevisions, nextRevision, rejectAll, rejectFrom, Revision, revisionAt, revisionsIn,
     RevisionSource, shiftAfterAccept, StoredRevision, storedAll, structureChange, trackRevisions, YOU,
 } from './review'
 import { renumberedAt } from './orderedLists'
@@ -51,6 +51,8 @@ export interface ReviewView {
     draw(revisions: Revision[], text: string): void
     clear(): void
     caretOffset(): number | null
+    /** The selection in the Markdown (from before to), or null when there is none, only a caret. */
+    selection?(): { from: number, to: number } | null
     setCaret(offset: number): void
     /** Where a revision is on the screen (its first mark), for its buttons. */
     rectOf(id: string): DOMRect | null
@@ -406,13 +408,36 @@ function showNotice(text: string) {
  * down - its id and its source - and whether the pointer was on a deleted block drawn where it was (a ghost: not the
  * document's text, nothing to edit). Null when review is off.
  */
-export function reviewAtTarget(target: Element | null): { revision: string | null, source: string | null, ghost: boolean } | null {
+export function reviewAtTarget(target: Element | null): { revision: string | null, source: string | null, ghost: boolean, selection: number } | null {
     if (!state.on || !target) return null
     // Reading mode, the final and the original view: no revision for the menu's Accept and Reject (still whether it is a
     // deleted block, which is not text).
     const id = !mayAct(false) ? null : view?.revisionOf(target) ?? null
     const r = byId(id)
-    return { revision: r ? r.id : null, source: r?.source ?? null, ghost: !!target.closest('.ag-review-ghost') }
+    // And how many revisions the selection takes in (the menu's Accept and Reject changes in selection; 0: none).
+    return { revision: r ? r.id : null, source: r?.source ?? null, ghost: !!target.closest('.ag-review-ghost'), selection: revisionsSelected().length }
+}
+
+/**
+ * The revisions shown in the selection (the user's 90, 2026-12-24: accept or reject all the revisions in a selection at
+ * once): null when nothing is selected - or when they may not be acted on now (reading mode, another view).
+ */
+function inSelection(): Revision[] | null {
+    const range = state.on && mayAct(false) ? view?.selection?.() : null
+    return range ? revisionsIn(shown(), range.from, range.to) : null
+}
+
+/** The ids of the revisions in the selection, for the context menu's Accept and Reject changes in selection (none: []). */
+export function revisionsSelected(): string[] {
+    return (inSelection() ?? []).map(r => r.id)
+}
+
+/** The menu's Accept and Reject changes in selection: the revisions that were selected when the right button went down. */
+export function actOnRevisions(ids: string[], how: 'accept' | 'reject') {
+    const list = ids.map(byId).filter((r): r is Revision => !!r)
+    if (!list.length || !mayAct(true)) return
+    if (how === 'accept') accept(list)
+    else reject(list)
 }
 
 /** The menu's Accept this, Reject this, Accept all from this source: on the revision right-clicked. */
@@ -457,8 +482,9 @@ export function command(name: string, source?: string | null) {
     // (said why).
     if (!['accept', 'reject', 'acceptAll', 'rejectAll'].includes(name) || !mayAct(true)) return
     switch (name) {
-        case 'accept': { const r = atCaret(); if (r) accept([r]); return }
-        case 'reject': { const r = atCaret(); if (r) reject([r]); return }
+        // With text selected, all the revisions in it (the user's 90); else the one at the caret.
+        case 'accept': { const all = inSelection(); if (all?.length) accept(all); else { const r = atCaret(); if (r) accept([r]) } return }
+        case 'reject': { const all = inSelection(); if (all?.length) reject(all); else { const r = atCaret(); if (r) reject([r]) } return }
         case 'acceptAll': return accept(of(shown()))
         case 'rejectAll': return reject(of(shown()))
     }

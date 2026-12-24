@@ -279,8 +279,8 @@ namespace Typedown.Core.Controls
         public static Visibility LinkMenuVisibility(bool onLink, bool sourceCode, bool editsOnly) => onLink && !sourceCode && !editsOnly ? Visibility.Visible : Visibility.Collapsed;
 
         /// <summary>The line under the object's items: there when one of them is (flags only: x:Bind calls no function with a null argument).</summary>
-        public static Visibility ObjectGroupVisibility(bool inTable, bool onLink, bool inCode, bool onMath, bool onDiagram, bool onRevision, bool sourceCode) =>
-            inTable || (!sourceCode && (onLink || inCode || onMath || onDiagram || onRevision)) ? Visibility.Visible : Visibility.Collapsed;
+        public static Visibility ObjectGroupVisibility(bool inTable, bool onLink, bool inCode, bool onMath, bool onDiagram, bool onRevision, bool selectedRevisions, bool sourceCode) =>
+            inTable || (!sourceCode && (onLink || inCode || onMath || onDiagram || onRevision || selectedRevisions)) ? Visibility.Visible : Visibility.Collapsed;
 
         /// <summary>Copy table as: right-clicked in a table, in every mode (source mode reports a Markdown table under the click).</summary>
         public static Visibility CopyTableAsVisibility(bool inTable) => inTable ? Visibility.Visible : Visibility.Collapsed;

@@ -1718,4 +1718,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>ኣብ ካልእ ኮምፒተር እዩ። ምኽፋቱ ብናይ Windows ምእታውኩም ምስቲ ኮምፒተር የራኽብ።</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>ኣብቲ ዝተመረጸ ዘሎ ለውጥታት ተቐበል</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>ኣብቲ ዝተመረጸ ዘሎ ለውጥታት ኣይትቐበል</value>
+  </data>
 </root>

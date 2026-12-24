@@ -1719,4 +1719,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>Βρίσκεται σε άλλον υπολογιστή. Το άνοιγμά του συνδέεται σε εκείνον τον υπολογιστή με τη σύνδεσή σας στα Windows.</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>Αποδοχή αλλαγών στην επιλογή</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>Απόρριψη αλλαγών στην επιλογή</value>
+  </data>
 </root>

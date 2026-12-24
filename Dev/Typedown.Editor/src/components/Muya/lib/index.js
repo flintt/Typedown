@@ -1057,6 +1057,24 @@ class Muya {
     return start && start.key ? { key: start.key, offset: start.offset } : null
   }
 
+  /**
+   * The page's selection in the editor as two leaf places (start and end), or null when there is none or it is only a
+   * caret: review mode's accept and reject in a selection (the user's 90, 2026-12-24). Read, never written (reviewCaret).
+   */
+  reviewSelection() {
+    try {
+      const sel = document.getSelection()
+      if (!sel || !sel.rangeCount || sel.isCollapsed || !this.container.contains(sel.anchorNode)) return null
+      const { start, end } = selection.getCursorRange({ fix: false }) || {}
+      if (!start || !end || !start.key || !end.key) return null
+      if (start.key === end.key && start.offset === end.offset) return null
+      return { start: { key: start.key, offset: start.offset }, end: { key: end.key, offset: end.offset } }
+    } catch (err) {
+      console.log(err)
+      return null
+    }
+  }
+
   /** The caret put at a place in a leaf, and its block brought into view (review mode's next and previous). */
   setReviewCaret(key, offset) {
     const { contentState } = this

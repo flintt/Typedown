@@ -1718,4 +1718,10 @@
   <data name="LinkOtherComputer.Content" xml:space="preserve">
     <value>በሌላ ኮምፒውተር ላይ ነው። መክፈቱ በWindows መግቢያዎ ከዚያ ኮምፒውተር ጋር ያገናኛል።</value>
   </data>
+  <data name="ReviewAcceptSelection" xml:space="preserve">
+    <value>በምርጫው ውስጥ ያሉ ለውጦችን ተቀበል</value>
+  </data>
+  <data name="ReviewRejectSelection" xml:space="preserve">
+    <value>በምርጫው ውስጥ ያሉ ለውጦችን አትቀበል</value>
+  </data>
 </root>
