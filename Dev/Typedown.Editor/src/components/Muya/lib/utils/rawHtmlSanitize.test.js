@@ -172,3 +172,39 @@ describe('raw HTML: an inline SVG drawn into the editor keeps its elements', () 
     host.remove()
   })
 })
+
+// The second audit review 2026-12-24: 5.1 (a quadratic url(#id) rule) and 5.2 (an id or class with # or . split again
+// by snabbdom's selector, past the id prefix and the class filter). Through the whole chain: sanitizer, then vnodes,
+// then elements (patch) and HTML (toHTML), as an HTML block is rendered.
+describe('raw HTML: ids and classes through the vnodes', () => {
+  const raw = html => runRaw(html)
+  const runRaw = html => sanitize(html, RAW_HTML_PREVIEW_DOMPURIFY_CONFIG, false)
+  const rendered = html => {
+    const target = document.createElement('div')
+    document.body.appendChild(target)
+    patch(target, h('div', htmlToVNode(raw(html))))
+    const out = document.body.lastElementChild
+    out.remove()
+    return out
+  }
+  test('a # in an id gives no id of the page\'s own, as elements and as HTML', () => {
+    const el = rendered('<div><a id="z#__typedownProgressiveOff"></a><div id="q#ag-editor-id"></div></div>')
+    expect(el.querySelector('[id="__typedownProgressiveOff"]')).toBeNull()
+    expect(el.querySelector('[id="ag-editor-id"]')).toBeNull()
+    expect(el.querySelector('a').getAttribute('id')).toBe('user-content-z#__typedownProgressiveOff')
+    const html = toHTML(h('div', htmlToVNode(raw('<a id="z#__typedownProgressiveOff"></a>'))))
+    expect(html).not.toMatch(/id="__typedownProgressiveOff"/)
+  })
+  test('a . in an id or class puts no editor class on', () => {
+    const el = rendered('<div id="y.ag-hide">a</div><span class="a.ag-code-copy">b</span>')
+    expect(el.querySelector('.ag-hide')).toBeNull()
+    expect(el.querySelector('.ag-code-copy')).toBeNull()
+    expect(el.querySelector('div').getAttribute('id')).toBe('user-content-y.ag-hide')
+  })
+  test('a legitimate id with a dot stays whole, its classes kept', () => {
+    const el = rendered('<div id="g.5" class="note wide">x</div>')
+    const div = el.querySelector('div')
+    expect(div.getAttribute('id')).toBe('user-content-g.5')
+    expect(div.classList.contains('note') && div.classList.contains('wide')).toBe(true)
+  })
+})

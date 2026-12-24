@@ -99,6 +99,11 @@ namespace Typedown.Core.Controls.EditorControls.ContextMenuItems
             {
                 UriHelper.TryGetLocalPath(ImageSrc, out var path);
                 var fullPath = Path.GetFullPath(Path.Combine(ViewModel.FileViewModel.ImageBasePath, path));
+                // Not on another computer's share the document is not on: opening its folder looks the path up there,
+                // which signs in to that computer with the user's Windows account, as the menu's other commands refuse
+                // (PictureFile; the second audit review 2026-12-24, 4.1).
+                if (!NetworkPath.MayOpenFor(fullPath, ViewModel.FileViewModel.FilePath))
+                    throw new FileNotFoundException(Locale.GetDialogString("UploadImages.FileNotFound"), fullPath);
                 Common.OpenFileLocation(fullPath);
             }
             catch (Exception ex)

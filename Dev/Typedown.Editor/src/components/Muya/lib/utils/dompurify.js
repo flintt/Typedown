@@ -27,7 +27,9 @@ const ID_LIST_ATTRS = new Set([
 const URL_REF_ATTRS = new Set([
   'style', 'fill', 'stroke', 'clip-path', 'mask', 'filter', 'marker', 'marker-start', 'marker-mid', 'marker-end', 'cursor'
 ])
-const URL_REF = /(url\(\s*(['"]?)\s*#)([^'")\s]*)/gi
+// One character class between url( and #, not two \s* around an optional quote: those tried every way of splitting a
+// long run of spaces (url( and 60,000 spaces took 5.9 s to open, the second audit review 2026-12-24, 5.1).
+const URL_REF = /(url\([\s'"]*#)([^'")\s]*)/gi
 
 /**
  * An attribute's value with its references to the document's ids prefixed as the ids are: only a reference to an id
@@ -45,7 +47,7 @@ export const prefixIdReferences = (tag, attrName, value) => {
     if (element === 'a' || element === 'area') return value
     return value.replace(/^(\s*#)(.+)$/s, (_, hash, id) => hash + prefixed(id))
   }
-  if (URL_REF_ATTRS.has(name)) return value.replace(URL_REF, (_, head, _quote, id) => head + (id ? prefixed(id) : id))
+  if (URL_REF_ATTRS.has(name)) return value.replace(URL_REF, (_, head, id) => head + (id ? prefixed(id) : id))
   return value
 }
 

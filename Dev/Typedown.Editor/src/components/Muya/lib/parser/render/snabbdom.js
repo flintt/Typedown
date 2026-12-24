@@ -46,6 +46,26 @@ for (const name of SVG_ELEMENTS) {
   svgContainers[name.toLowerCase()] = true
 }
 const SVG_NS = 'http://www.w3.org/2000/svg'
+// An element's id and class kept as attributes, its selector only its name: snabbdom's toVNode writes them into the
+// selector (tag#id.class) and splits that again at every # and ., so an id="z#__typedownProgressiveOff" became the id
+// the page reads as a global, id="y.ag-hide" put the editor's class on, and a legitimate id="g.5" was cut short (the
+// second audit review 2026-12-24, 5.2). An SVG element keeps its name's case (toVNode lowers it: <lineargradient>).
+const plainSelectors = vnode => {
+  const elm = vnode && vnode.elm
+  if (vnode && vnode.sel && elm && elm.nodeType === 1) {
+    vnode.sel = elm.namespaceURI === SVG_NS ? elm.tagName : elm.tagName.toLowerCase()
+    const id = elm.getAttribute('id')
+    const cls = elm.getAttribute('class')
+    if (id !== null || cls !== null) {
+      vnode.data = vnode.data || {}
+      const attrs = (vnode.data.attrs = vnode.data.attrs || {})
+      if (id !== null) attrs.id = id
+      if (cls !== null) attrs.class = cls
+    }
+  }
+  if (vnode && vnode.children) vnode.children.forEach(plainSelectors)
+  return vnode
+}
 const keepSvgCase = vnode => {
   const elm = vnode && vnode.elm
   if (vnode && vnode.sel && elm && elm.namespaceURI === SVG_NS) {
@@ -55,7 +75,10 @@ const keepSvgCase = vnode => {
   if (vnode && vnode.children) vnode.children.forEach(keepSvgCase)
   return vnode
 }
+// The page's own elements read back (render/index.js patches against them) keep snabbdom's selectors, which its own
+// vnodes (h('div#id.class')) are compared with; only HTML made into vnodes (htmlToVNode, trustedHtmlToVNode) has plain ones.
 export const toVNode = (node, domApi) => keepSvgCase(sToVNode(node, domApi))
+const htmlVNodes = wrapper => plainSelectors(sToVNode(wrapper)).children
 
 export const toHTML = require('snabbdom-to-html') // helper function for convert vnode to HTML string
 // HTML is read in a document of its own, which runs and loads nothing: put into an element of the page, even one not
@@ -75,10 +98,10 @@ const parseInert = html => {
  * opened (the 2026-12-07 audit's A2). Its ids are prefixed and the editor's class names taken out, as in an HTML block
  * (RAW_HTML_PREVIEW_DOMPURIFY_CONFIG, audit 2026-12-23 L21).
  */
-export const htmlToVNode = html => toVNode(parseInert(runSanitize(html, RAW_HTML_PREVIEW_DOMPURIFY_CONFIG))).children
+export const htmlToVNode = html => htmlVNodes(parseInert(runSanitize(html, RAW_HTML_PREVIEW_DOMPURIFY_CONFIG)))
 
 /**
  * The same for HTML the page made itself, which must not be sanitized (KaTeX's output has MathML the sanitizer takes
  * out): a renderer's own output, text escaped here, or HTML already sanitized. Never anything a document wrote.
  */
-export const trustedHtmlToVNode = html => toVNode(parseInert(html)).children
+export const trustedHtmlToVNode = html => htmlVNodes(parseInert(html))

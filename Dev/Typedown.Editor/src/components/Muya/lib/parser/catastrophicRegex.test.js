@@ -154,3 +154,18 @@ test('closings give what the rules give, at every place of random texts', () => 
   }
   expect(differ).toEqual([])
 })
+
+// The second audit review 2026-12-24, 5.1: url(#id) in a style was rewritten by a rule with \s* on both sides of an
+// optional quote - quadratic on url( and a long run of spaces (60,000 took 5.9 s to open in Chrome).
+describe('url(#id) rewriting', () => {
+  const { prefixIdReferences } = require('../utils/dompurify')
+  test('linear on url( and spaces', () => {
+    const value = 'url(' + ' '.repeat(40000) + 'x'
+    expect(slowest(() => prefixIdReferences('div', 'style', value))).toBeLessThan(200)
+  })
+  test('the same rewriting as before', () => {
+    expect(prefixIdReferences('rect', 'fill', 'url(#g)')).toBe('url(#user-content-g)')
+    expect(prefixIdReferences('div', 'style', 'fill: url( "#g" ); stroke: url(a.svg#h)')).toBe('fill: url( "#user-content-g" ); stroke: url(a.svg#h)')
+    expect(prefixIdReferences('rect', 'fill', "url('#user-content-g')")).toBe("url('#user-content-g')")
+  })
+})
