@@ -94,6 +94,7 @@ import { marksLayer } from 'services/marksLayer'
 import { wordingOf } from 'services/review'
 import { trySearch } from 'services/common'
 import { setHighlight, Span } from 'services/pageHighlights'
+import { installMultiSelect, MultiSelect } from './multiSelect'
 
 interface IMuyaEditor {
     markdown: string
@@ -1526,6 +1527,20 @@ const MuyaEditor: React.FC<IMuyaEditor> = (props) => {
             }
         }
     }, [editor, drawScope]);
+
+    // Ctrl+D (components/Muya/multiSelect.ts): the places with the same text selected one after another, typing into each.
+    // Ended when the host puts other text in (a load, an undo or a redo).
+    const multiRef = useRef<MultiSelect | null>(null)
+    useEffect(() => {
+        if (!editor) return
+        const multi = installMultiSelect(editor, () => !!optionsRef.current?.readOnly)
+        multiRef.current = multi
+        return () => {
+            multi.dispose()
+            if (multiRef.current === multi) multiRef.current = null
+        }
+    }, [editor]);
+    useEffect(() => { multiRef.current?.end() }, [props.contentVersion]);
 
     useEffect(() => transport.addListener<{ open: number }>('SearchOpenChange', ({ open }) => {
         runPendingSearch()
