@@ -870,7 +870,9 @@ internal static partial class Program
                 else
                     Check(opened.Count == 0, "Cancel opens nothing: " + string.Join(", ", opened));
             }
-            Check(LogLines("a link asked for with no click or key just before").Count >= unasked + 2, "the log says each was asked for with no click or key");
+            // The host's log is written half a second at a time.
+            Check(await Eventually(() => Task.FromResult(LogLines("a link asked for with no click or key just before").Count >= unasked + 2), 3000, 100),
+                "the log says each was asked for with no click or key: " + string.Join(" | ", LogLines("a link asked for with no click or key just before").Skip(unasked).Select(l => l.Trim())));
             Check(await Eval("location.href") == page, "the page is still the editor");
             Check(((string)(await Get(c, id))["text"]!).Replace("\r\n", "\n") == text, "the document is unchanged");
         }
