@@ -83,7 +83,10 @@ const { ensureDoc300k } = require('./gen-doc300k');
     // 2. Random edits of every kind.
     const repo = path.join(__dirname, '../..');
     const documents = sourceFixtures(false).map(([name, text]) => [name, text])
-      .concat([['user-guide.md', fs.readFileSync(path.join(repo, 'docs/user-guide.md'), 'utf8')], ['ops.md', fs.readFileSync(path.join(repo, 'docs/ops.md'), 'utf8')]]);
+      // docs/ops.md is the edition's own (Typedown has none, and the check failed there): read where it is; automation.md
+      // (common) so that Typedown too compares two real documents.
+      .concat(['user-guide.md', 'automation.md', 'ops.md'].filter(name => fs.existsSync(path.join(repo, 'docs', name)))
+        .map(name => [name, fs.readFileSync(path.join(repo, 'docs', name), 'utf8')]));
     let compared = 0, differing = 0, locally = 0;
     let seed = 1;
     for (const [name, text] of documents) {
