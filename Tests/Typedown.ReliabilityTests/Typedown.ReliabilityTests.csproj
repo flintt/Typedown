@@ -57,6 +57,8 @@
     <Compile Include="../../Dev/Typedown.Core/Services/PendingExports.cs" Link="Production/PendingExports.cs" />
     <!-- An open or a new document on its way into the editor: nothing saved or backed up meanwhile (A5). -->
     <Compile Include="../../Dev/Typedown.Core/Services/DocumentArrival.cs" Link="Production/DocumentArrival.cs" />
+    <!-- A window closed keeping its unsaved documents, its page gone or coming back: kept without a question (KU02). -->
+    <Compile Include="../../Dev/Typedown.Core/Services/ClosingText.cs" Link="Production/ClosingText.cs" />
     <!-- The Markdown file icon's icon files and registry values (todo 78). -->
     <Compile Include="../../Dev/Typedown.Core/Utilities/IconFile.cs" Link="Production/IconFile.cs" />
     <!-- The theme files read once and again only when changed (the audit of 2026-12-23, P24), and its counts. -->

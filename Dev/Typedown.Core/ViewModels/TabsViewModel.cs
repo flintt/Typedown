@@ -428,16 +428,26 @@ namespace Typedown.Core.ViewModels
             // Bring the live editor's latest text in before judging what is dirty: an edit made within the report
             // throttle would otherwise still read as saved, and the window would close without asking about it.
             // If the editor did not answer, treat the active document as dirty rather than closing it silently.
-            var flushed = await EditorViewModel.FlushContentAsync(keepSource: true);
-            // Kept instead of asked about (Settings > Keep unsaved changes when closing): every unsaved document backed up
-            // as it is now - and asked about after all when one could not be, or the editor did not answer. With no page to
-            // answer (its process gone: an update of the app ends it first, then closes the window), the host's text is
-            // kept: asking needs the page, a tab not shown could not be asked about, and the window stayed - holding the
-            // update up (hp88, 1.4.2.33, 2026-11-16).
+            bool flushed;
             var keep = ServiceProvider.GetService<SettingsViewModel>().KeepUnsavedOnClose;
-            if (keep && !flushed && EditorViewModel.PageAway) Log.Debug("close: no page to answer; the host's text kept");
-            if (keep && (flushed || EditorViewModel.PageAway) && await FileViewModel.KeepUnsavedAsync())
-                return true;
+            if (keep)
+            {
+                // Kept instead of asked about (Settings > Keep unsaved changes when closing): every unsaved document backed
+                // up as it is now, whatever the page did - its process gone, a new one loading, no answer (ClosingText); asked
+                // about after all only when one could not be backed up. Asked again, the page there is given the time to
+                // take its document in first.
+                var text = await ClosingText.BringInAsync(
+                    () => EditorViewModel.FlushContentAsync(keepSource: true),
+                    () => EditorViewModel.PageAway,
+                    async () => await EditorViewModel.WaitForLoadAsync(3000) && await EditorViewModel.FlushContentAsync(2000, keepSource: true));
+                flushed = ClosingText.FromPage(text);
+                if (text == ClosingText.Source.HostNoPage) Log.Debug("close: no page to answer; the host's text kept");
+                else if (text == ClosingText.Source.HostNoAnswer) Log.Debug("close: the page did not answer, asked twice; the host's text kept");
+                else if (text == ClosingText.Source.PageAgain) Log.Debug("close: the page answered when asked again");
+                if (await FileViewModel.KeepUnsavedAsync())
+                    return true;
+            }
+            else flushed = await EditorViewModel.FlushContentAsync(keepSource: true);
             foreach (var tab in Tabs.ToList())
             {
                 var unknown = tab == ActiveTab && !flushed;
