@@ -368,7 +368,9 @@ else (async () => {
         rows.push(row); flows.push(row);
     };
     const para = docs[0];
-    const typeAt = async (s, text, visual) => { await caretAt(para.text, await flush(), para.text.indexOf(s) + s.length, visual); await pause(80); await page.keyboard.type(text); await pause(350); };
+    // After s as the document is now: an offset in the loaded text was one letter early once a letter went in before it
+    // (paraCgraph read as par|agraph, "parCagraph" - not the editor's).
+    const typeAt = async (s, text, visual) => { const t = await flush(); await caretAt(t, t, t.indexOf(s) + s.length, visual); await pause(80); await page.keyboard.type(text); await pause(350); };
     await flow('edit, then to source mode and back', async row => {
         await mode(false, false); await load(para.text, para.text);
         await typeAt('Middle para', 'Z', true);
@@ -393,7 +395,7 @@ else (async () => {
         await typeAt('Last para', 'B', true);
         const r = await review(); row.n = r.revisions.length;
         // Each the word typed into, whole (the user's 91): "paragraph" made "paraAgraph", one letter more and nothing else.
-        if (r.revisions.length !== 2 || r.revisions.some(x => x.oldText !== 'paragraph' || x.newText.length !== x.oldText.length + 1 || /\s/.test(x.newText))) { row.result = 'FAIL'; row.why.push(JSON.stringify(r.revisions.map(x => [x.oldText, x.newText]))); }
+        if (r.revisions.length !== 2 || r.revisions.map(x => x.newText).sort().join(',') !== 'paraAgraph,paraBgraph' || r.revisions.some(x => x.oldText !== 'paragraph')) { row.result = 'FAIL'; row.why.push(JSON.stringify(r.revisions.map(x => [x.oldText, x.newText]))); }
     });
     await flow('review off and on again', async row => {
         await mode(false, false); await load(para.text, para.text);
@@ -412,7 +414,8 @@ else (async () => {
         await mode(false, false); await load(para.text, para.text);
         await typeAt('First para', 'A', true);
         await typeAt('Last para', 'B', true);
-        await caretAt(para.text, await flush(), para.text.indexOf('Last para') + 'Last para'.length, true);
+        const t = await flush();
+        await caretAt(t, t, t.indexOf('Last para') + 'Last para'.length, true);
         await pause(100);
         await page.evaluate(() => window.__deliver('ReviewCommand', { command: 'reject' }));
         await pause(400);
@@ -421,6 +424,10 @@ else (async () => {
         const texts = r.revisions.map(x => x.newText).sort().join(',');
         // (The words typed into, whole: the user's 91.)
         if (texts !== 'paraAgraph,paraCgraph') { row.result = 'FAIL'; row.why.push(texts); }
+        // And the text itself: A and C where they were typed, B gone.
+        const want = para.text.replace('First para', 'First paraA').replace('Middle para', 'Middle paraC');
+        const got = await flush();
+        if (got.replace(/\n+$/, '') !== want.replace(/\n+$/, '')) { row.result = 'FAIL'; row.why.push('text ' + JSON.stringify(got)); }
     });
     // Two list items (and two paragraphs) written a while apart, the later one typed on at the end of the first: two
     // revisions; rejecting the later leaves the first, accepting the first leaves the later (the user, 2026-11-07).
