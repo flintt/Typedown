@@ -276,13 +276,16 @@ internal static partial class Program
             Check(addButton != null, "the + is there");
             if (addButton != null)
             {
-                List<(string name, System.Windows.Rect r)> AllTabs() => Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TabItem)).Cast<AutomationElement>()
+                // The strip's tabs, whatever other cases left in it, not the side bar's Files and Outline (StripTabs): with the
+                // side bar open its Files item, selected, was taken for the tab shown below, and with the side bar on the right
+                // its Outline, furthest right, for the last tab the + must follow.
+                List<(string name, System.Windows.Rect r)> AllTabs() => StripTabs(window)
                     .Select(t => (name: t.Current.Name, r: t.Current.BoundingRectangle)).Where(t => !t.r.IsEmpty && t.r.Width > 0).OrderBy(t => t.r.Left).ToList();
                 var countBefore = AllTabs().Count;
                 // The tab shown's reach measured again here, on the one shown now: measured at the start, hp's came to 0 px
                 // every run while its new tab, shown, reached 4 px over the one before it as w10's does (its foot; TD01
                 // failed on hp alone, 2026-11-14).
-                var strip = Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TabItem)).Cast<AutomationElement>()
+                var strip = StripTabs(window)
                     .Where(t => !t.Current.BoundingRectangle.IsEmpty && t.Current.BoundingRectangle.Width > 0).OrderBy(t => t.Current.BoundingRectangle.Left).ToList();
                 var selected = strip.FindIndex(t => t.TryGetCurrentPattern(SelectionItemPattern.Pattern, out var p) && ((SelectionItemPattern)p).Current.IsSelected);
                 if (selected >= 0)

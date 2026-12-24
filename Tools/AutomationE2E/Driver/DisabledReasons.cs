@@ -28,12 +28,8 @@ internal static partial class Program
         var hidden = (string?)(await c.Call("test.settings.get", new { windowId, name = "StatusBarHiddenItems" }))["value"] ?? "format";
         await c.Call("test.settings.set", new { windowId, name = "StatusBarHiddenItems", value = "" });
         await c.Call("window.setView", new { windowId, statusBar = true, bounds = new { x = 40, y = 40, width = 1400, height = 800 } });
-        // The strip's tabs only. The side bar's Files and Outline are tab items too (a top NavigationView's items, ids Folder
-        // and Toc), listed before the strip's, and Files is selected: with the side bar left open by an earlier case, Files
-        // was taken for the tab shown and right-clicked, and no tab menu came (every run of the whole suite since 2026-11;
-        // run 467, in Chinese, listed those two first among the tabs).
-        List<AutomationElement> Tabs() => Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TabItem)).Cast<AutomationElement>()
-            .Where(t => t.Current.AutomationId is not ("Folder" or "Toc")).ToList();
+        // The strip's tabs only, not the side bar's Files and Outline (StripTabs).
+        List<AutomationElement> Tabs() => StripTabs(window);
         async Task RightClickTab(Func<AutomationElement, bool> which, string what)
         {
             AutomationElement? tab = null;

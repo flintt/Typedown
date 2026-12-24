@@ -18,7 +18,8 @@ internal static partial class Program
         var windowId = await WindowIdOf(c, b);
         var window = await WindowOf(windowId, c);
         var wrapsBefore = (bool?)(await c.Call("test.settings.get", new { windowId, name = "TabWheelWraps" }))["value"];
-        List<AutomationElement> Tabs() => Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TabItem)).Cast<AutomationElement>().ToList();
+        // The strip's tabs only: with the side bar open its Files item, selected, was the tab shown here (StripTabs).
+        List<AutomationElement> Tabs() => StripTabs(window);
         int Selected(List<AutomationElement> tabs) => tabs.FindIndex(t => t.TryGetCurrentPattern(SelectionItemPattern.Pattern, out var p) && ((SelectionItemPattern)p).Current.IsSelected);
         async Task<int> SelectedAfterWheel(int delta)
         {

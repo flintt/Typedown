@@ -27,6 +27,16 @@ internal static partial class Program
         return Deep.First(AutomationElement.FromHandle(window), condition);
     }
 
+    /// <summary>
+    /// The tab strip's tabs, as UI Automation lists them. The side bar's Files and Outline are tab items too (a top
+    /// NavigationView's items, ids Folder and Toc), listed before the strip's, and Files is selected while the side bar is
+    /// open: taken for the tab shown, it was right-clicked and no tab menu came (XM06, every run of the whole suite since
+    /// 2026-11, the side bar left open by an earlier case; run 467, in Chinese, listed those two first among the tabs).
+    /// </summary>
+    private static List<AutomationElement> StripTabs(IntPtr window) =>
+        Deep.All(AutomationElement.FromHandle(window), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.TabItem))
+            .Where(t => t.Current.AutomationId is not ("Folder" or "Toc")).ToList();
+
     /// <summary>The element once it is there; a failure that says what was waited for when it is not.</summary>
     private static async Task<AutomationElement> WaitFor(IntPtr window, string automationId, int timeoutMs = 5000)
     {
