@@ -37,7 +37,7 @@ internal static partial class Program
                 form = new System.Windows.Forms.Form { Text = "FO01 other window", StartPosition = System.Windows.Forms.FormStartPosition.Manual, Location = new System.Drawing.Point(40, 40), Size = new System.Drawing.Size(300, 200) };
                 form.Shown += (_, _) => { form.Activate(); other.Set(); };
                 System.Windows.Forms.Application.Run(form);
-            });
+            }) { IsBackground = true }; // a window not closed keeps no driver from ending (DragFiles)
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
             other.Wait(5000);

@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
@@ -60,8 +62,12 @@ internal static partial class Program
     /// </summary>
     private static async Task DragFiles(string[] files, (int x, int y)[] path, Func<int, Task>? at)
     {
+        var shown = new TaskCompletionSource<IntPtr>(TaskCreationOptions.RunContinuationsAsynchronously);
         var started = new TaskCompletionSource<bool>();
         var done = new TaskCompletionSource<bool>();
+        System.Windows.Forms.Form? source = null;
+        // In the background: a thread left with its window (pressed elsewhere, the drag never started) kept the driver's
+        // process from ending after the last case - the results written, the run waited on until stopped as gone quiet.
         var thread = new Thread(() =>
         {
             using var form = new System.Windows.Forms.Form
@@ -69,6 +75,7 @@ internal static partial class Program
                 FormBorderStyle = System.Windows.Forms.FormBorderStyle.None, TopMost = true, ShowInTaskbar = false,
                 StartPosition = System.Windows.Forms.FormStartPosition.Manual, Location = new System.Drawing.Point(20, 20), Size = new System.Drawing.Size(60, 60),
             };
+            source = form;
             form.MouseDown += (_, _) =>
             {
                 started.TrySetResult(true);
@@ -77,21 +84,38 @@ internal static partial class Program
                 done.TrySetResult(true);
                 form.Close();
             };
-            form.Shown += (_, _) => form.Activate();
+            form.Shown += (_, _) => { form.Activate(); shown.TrySetResult(form.Handle); };
             System.Windows.Forms.Application.Run(form);
-        });
+        }) { IsBackground = true, Name = "drag source" };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        await Task.Delay(600);
-        SetCursorPos(50, 50);
-        await Task.Delay(100);
-        Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } });
-        if (await Task.WhenAny(started.Task, Task.Delay(3000)) != started.Task) throw new CaseFailed("the drag did not start");
-        await Task.Delay(200);
-        // To the point in steps, a real move each (OLE follows the mouse, not the cursor's position).
-        var from = (x: 50, y: 50);
+        var pressed = false;
+        var dragging = false;
         try
         {
+            // The window on screen first (it was given a fixed 600 ms), and it under the point pressed: put on top again when
+            // another window is there, and that window named when the drag does not start.
+            if (await Task.WhenAny(shown.Task, Task.Delay(10000)) != shown.Task) throw new CaseFailed("the drag did not start: its source window did not show within 10 s");
+            var handle = await shown.Task;
+            await Task.Delay(300);
+            SetCursorPos(50, 50);
+            var under = WindowOverDragSource(50, 50, handle);
+            if (under != null)
+            {
+                // Said in the driver's log too when the drag then starts: which window was found over the source window.
+                Console.Error.WriteLine($"{currentCase}: the drag's source window was under {under}; put on top again");
+                DdSetWindowPos(handle, new IntPtr(-1) /* HWND_TOPMOST */, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010 | 0x0040 /* no size, no move, no activate, show */);
+                await Task.Delay(200);
+                under = WindowOverDragSource(50, 50, handle) is { } still ? still : under + ", put under the source window";
+            }
+            await Task.Delay(100);
+            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } });
+            pressed = true;
+            if (await Task.WhenAny(started.Task, Task.Delay(3000)) != started.Task) throw new CaseFailed("the drag did not start" + (under != null ? $" (at the point pressed: {under})" : ""));
+            dragging = true;
+            await Task.Delay(200);
+            // To the point in steps, a real move each (OLE follows the mouse, not the cursor's position).
+            var from = (x: 50, y: 50);
             for (var p = 0; p < path.Length; p++)
             {
                 var to = path[p];
@@ -108,10 +132,40 @@ internal static partial class Program
         }
         finally
         {
-            // Released whatever a check during the drag said: a button left down would hold the next case's mouse.
-            Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+            // Released whatever a check during the drag said, and when the drag did not start: a button left down would
+            // hold the next case's mouse.
+            if (pressed) Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
+            // Not started: the source window closed, not left on top of the screen where the next drag's is pressed (it took
+            // that press, and the next drag did not start either).
+            if (!dragging)
+            {
+                try { source?.BeginInvoke(new Action(() => source.Close())); } catch (Exception) { }
+                thread.Join(2000);
+            }
         }
         if (await Task.WhenAny(done.Task, Task.Delay(5000)) != done.Task) throw new CaseFailed("the drag did not end");
         thread.Join(2000);
+    }
+
+    [DllImport("user32.dll", EntryPoint = "SetWindowPos")] private static extern bool DdSetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] private static extern int DdGetWindowLong(IntPtr window, int index);
+
+    /// <summary>
+    /// The window at a point of the screen when it is not the drag's source window: its class and process, and whether it
+    /// is always on top as the source window is, or null.
+    /// </summary>
+    private static string? WindowOverDragSource(int x, int y, IntPtr source)
+    {
+        var at = WindowFromPoint(new POINT { X = x, Y = y });
+        var top = GetAncestor(at, 2 /* GA_ROOT */);
+        if (at == source || top == source) return null;
+        if (top == IntPtr.Zero) top = at;
+        var name = new System.Text.StringBuilder(256);
+        GetClassName(top, name, 256);
+        GetWindowThreadProcessId(top, out var pid);
+        string process;
+        try { using var p = Process.GetProcessById((int)pid); process = p.ProcessName; } catch (Exception) { process = "process " + pid; }
+        var onTop = (DdGetWindowLong(top, -20 /* GWL_EXSTYLE */) & 0x8 /* WS_EX_TOPMOST */) != 0;
+        return $"{(name.Length > 0 ? name.ToString() : "no window")} of {process}{(pid == hostPid ? " (the test host)" : "")}, {(onTop ? "always on top" : "not on top")}";
     }
 }
