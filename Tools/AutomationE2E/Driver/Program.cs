@@ -820,19 +820,25 @@ internal static partial class Program
     {
         using var c = await Session("e2e NV01");
         const string text = "# NV01\n\nText that stays.\n\n<p><a href=\"https://example.com/nv01\">a link in raw HTML</a></p>\n";
+        const string address = "https://example.com/nv01-script";
         var id = await Open(c, Fixture("nv01.md", text));
         var windowId = await WindowIdOf(c, id);
         async Task<string> Eval(string script) => (string?)(await c.Call("test.editor.eval", new { windowId, script }))["result"] ?? "";
         await WaitForPage(c, id, t => t.Contains("Text that stays"), "the document");
         var refused = LogLines("navigation away from the editor page refused").Count;
+        var unasked = LogLines("a link asked for with no click or key just before").Count;
         var page = await Eval("location.href");
         try
         {
-            // Sent through test.editor.eval, it counts as the reader's (WebView2 runs the script with a user gesture): the
-            // host opens it as a link - which the test host keeps instead of opening a browser (test.links.opened).
-            async Task<JArray> Opened() => (JArray)(await c.Call("test.links.opened", new { }))["links"]!;
+            // Sent through test.editor.eval, it counts as the reader's to WebView2 (it runs the script with a user gesture),
+            // so the host takes it as a link from the page. With no click or key of the reader's just before (2 s), it is
+            // asked about first, a web address too (the audit of 2026-12-23, M2): Cancel hands nothing over, Open hands it
+            // over - which the test host keeps instead of opening a browser (test.links.opened).
+            async Task<List<string?>> Opened() => ((JArray)(await c.Call("test.links.opened", new { }))["links"]!).Select(x => (string?)x).ToList();
+            // No click or key in the last 2 s, the test window in front or not: asked whatever the previous case did.
+            async Task SendAway() { await Task.Delay(2500); await Eval("setTimeout(() => location.assign('" + address + "'), 0); 'sent'"); }
             var openedBefore = (await Opened()).Count;
-            await Eval("setTimeout(() => location.assign('https://example.com/nv01-script'), 0); 'sent'");
+            await SendAway();
             await Task.Delay(2500);
             string after, shown;
             try
@@ -845,13 +851,32 @@ internal static partial class Program
             Check(after == page, $"the page is still the editor ({after})");
             Check(shown.Contains("Text that stays"), "the document is still on the page");
             Check(LogLines("navigation away from the editor page refused").Count > refused, "the log says a navigation was refused");
-            var opened = (await Opened()).Skip(openedBefore).Select(x => (string?)x).ToList();
-            notes.Add("opened as links: " + string.Join(", ", opened));
-            Check(opened.Contains("https://example.com/nv01-script"), "the address is opened as a link would be (in the browser; kept instead, in a test host)");
+
+            // Asked: Cancel the first time, Open the second (sent again).
+            foreach (var open in new[] { false, true })
+            {
+                if (open) await SendAway();
+                JToken? asked = null;
+                await Eventually(async () => { try { asked = await c.Call("test.dialog.press", new { windowId, button = "none" }); return true; } catch { return false; } }, 5000, 100);
+                var opened = (await Opened()).Skip(openedBefore).ToList();
+                notes.Add($"asked, then {(open ? "Open" : "Cancel")}: {asked?.ToString(Newtonsoft.Json.Formatting.None) ?? "no dialog"}; opened as links: {string.Join(", ", opened)}");
+                Check(asked != null && ((string?)asked["content"] ?? "").Contains(address), "the address is asked about, shown whole (the page asked for it with no click or key just before)");
+                Check((string?)asked!["defaultButton"] == "close", $"Cancel is the default (default: {asked["defaultButton"]})");
+                Check(opened.Count == 0, "nothing is opened while it asks: " + string.Join(", ", opened));
+                await c.Call("test.dialog.press", new { windowId, button = open ? "primary" : "close" });
+                await Eventually(async () => (opened = (await Opened()).Skip(openedBefore).ToList()).Count > 0, open ? 3000 : 1000, 100);
+                if (open)
+                    Check(opened.Count == 1 && opened[0] == address, "Open: the address is opened as a link would be (in the browser; kept instead, in a test host): " + string.Join(", ", opened));
+                else
+                    Check(opened.Count == 0, "Cancel opens nothing: " + string.Join(", ", opened));
+            }
+            Check(LogLines("a link asked for with no click or key just before").Count >= unasked + 2, "the log says each was asked for with no click or key");
+            Check(await Eval("location.href") == page, "the page is still the editor");
             Check(((string)(await Get(c, id))["text"]!).Replace("\r\n", "\n") == text, "the document is unchanged");
         }
         finally
         {
+            try { await c.Call("test.dialogs.dismiss"); } catch { }
             try { await c.Call("document.close", new { documentId = id }); } catch { }
         }
     }
