@@ -60,7 +60,12 @@ if (-not $run -or -not (Test-Path (Join-Path $run.FullName 'done.txt'))) {
     exit 3
 }
 $result = Join-Path $run.FullName 'result.json'
-if (Test-Path $result) { Get-Content $result -Raw -Encoding utf8 } else { Get-Content (Join-Path $run.FullName 'driver.log') -Raw -ErrorAction SilentlyContinue }
+if (Test-Path $result) {
+    $text = Get-Content $result -Raw -Encoding utf8
+    $text
+    # The cases so far only (the driver writes them after each case): it ended part way, and what it said last follows.
+    if ($text -match '"partial":\s*true') { "== the end of driver.log"; Get-Content (Join-Path $run.FullName 'driver.log') -Tail 40 -ErrorAction SilentlyContinue }
+} else { Get-Content (Join-Path $run.FullName 'driver.log') -Raw -ErrorAction SilentlyContinue }
 $exit = [int]((Get-Content (Join-Path $run.FullName 'done.txt')) -replace 'exit=', '')
 Write-Output "artifacts: $($run.FullName)"
 exit $exit
