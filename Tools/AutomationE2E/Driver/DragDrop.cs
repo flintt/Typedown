@@ -103,7 +103,7 @@ internal static partial class Program
             if (under != null)
             {
                 // Said in the driver's log too when the drag then starts: which window was found over the source window.
-                Console.Error.WriteLine($"{currentCase}: the drag's source window was under {under}; put on top again");
+                Console.Error.WriteLine($"{currentCase}: the drag's source window was under {under}; put on top again (the windows there from the top: {WindowsAt(50, 50, handle)})");
                 DdSetWindowPos(handle, new IntPtr(-1) /* HWND_TOPMOST */, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010 | 0x0040 /* no size, no move, no activate, show */);
                 await Task.Delay(200);
                 under = WindowOverDragSource(50, 50, handle) is { } still ? still : under + ", put under the source window";
@@ -111,7 +111,8 @@ internal static partial class Program
             await Task.Delay(100);
             Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } });
             pressed = true;
-            if (await Task.WhenAny(started.Task, Task.Delay(3000)) != started.Task) throw new CaseFailed("the drag did not start" + (under != null ? $" (at the point pressed: {under})" : ""));
+            if (await Task.WhenAny(started.Task, Task.Delay(3000)) != started.Task)
+                throw new CaseFailed("the drag did not start" + (under != null ? $" (at the point pressed: {under}; the windows there from the top: {WindowsAt(50, 50, handle)})" : ""));
             dragging = true;
             await Task.Delay(200);
             // To the point in steps, a real move each (OLE follows the mouse, not the cursor's position).
@@ -149,6 +150,28 @@ internal static partial class Program
 
     [DllImport("user32.dll", EntryPoint = "SetWindowPos")] private static extern bool DdSetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
     [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] private static extern int DdGetWindowLong(IntPtr window, int index);
+
+    /// <summary>
+    /// The windows of the desktop over a point, from the top down to the drag's source window (at most eight): class,
+    /// process, always on top or not, cloaked, disabled, and where - which one is over the source window, and why.
+    /// </summary>
+    private static string WindowsAt(int x, int y, IntPtr source)
+    {
+        var found = new List<string>();
+        EnumWindows((w, _) =>
+        {
+            if (!IsWindowVisible(w) || !GetWindowRect(w, out var r) || x < r.Left || x >= r.Right || y < r.Top || y >= r.Bottom) return true;
+            var name = new System.Text.StringBuilder(256);
+            GetClassName(w, name, 256);
+            GetWindowThreadProcessId(w, out var pid);
+            var who = w == source ? "the source window" : pid == hostPid ? "the test host" : pid == Environment.ProcessId ? "the driver" : "process " + pid;
+            var exStyle = DdGetWindowLong(w, -20 /* GWL_EXSTYLE */);
+            DwmGetWindowAttributeInt(w, 14 /* DWMWA_CLOAKED */, out var cloaked, 4);
+            found.Add($"{name} of {who}{((exStyle & 0x8) != 0 ? ", on top" : "")}{(cloaked != 0 ? ", cloaked" : "")}{(Ft08IsWindowEnabled(w) ? "" : ", disabled")} [{r.Left},{r.Top},{r.Right},{r.Bottom}]");
+            return w != source && found.Count < 8;
+        }, IntPtr.Zero);
+        return string.Join(" | ", found);
+    }
 
     /// <summary>
     /// The window at a point of the screen when it is not the drag's source window: its class and process, and whether it
