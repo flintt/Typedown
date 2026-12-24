@@ -70,6 +70,8 @@ namespace Typedown.Core.Controls
         private void ShowUpdatePanel()
         {
             UpdatePanel.Visibility = Services.UpdateCheck.Available ? Visibility.Visible : Visibility.Collapsed;
+            CheckForUpdatesButton.Visibility = UpdatePanel.Visibility;
+            AutoUpdateCheck.Visibility = UpdatePanel.Visibility;
             var settings = this.GetService<ViewModels.SettingsViewModel>();
             if (settings != null) AutoUpdateCheck.IsChecked = settings.CheckForUpdatesAutomatically;
         }

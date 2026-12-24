@@ -48,19 +48,20 @@
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <!-- What's new (Services.WhatsNew): the release's document. -->
                 <Button x:Name="WhatsNewButton" AutomationProperties.AutomationId="WhatsNewButton" MinWidth="100" Content="{u:LocaleString Key=WhatsNew}" Click="WhatsNewButton_Click"/>
+                <!-- Check for updates (Services.UpdateCheck), with the other buttons: only where the edition has a release
+                     feed and the Store does not update the app. -->
+                <Button x:Name="CheckForUpdatesButton" AutomationProperties.AutomationId="CheckForUpdatesButton" MinWidth="100" Visibility="Collapsed" Content="{u:LocaleString Key=About.CheckForUpdates}" Click="CheckForUpdatesButton_Click"/>
                 <Button MinWidth="100" Name="FeedBackButton" AutomationProperties.AutomationId="FeedBackButton" Content="{u:LocaleString Key=About.SendFeedback}" Click="FeedBackButton_Click"/>
                 <!-- The local logs (debug.log and the error reports), to attach to a report. -->
                 <Button MinWidth="100" Name="OpenLogFolderButton" AutomationProperties.AutomationId="OpenLogFolderButton" Content="{u:LocaleString Key=About.OpenLogFolder}" Click="OpenLogFolderButton_Click"/>
             </StackPanel>
             <!-- Whether the first start after an update offers what's new. -->
             <CheckBox x:Name="ShowWhatsNewCheck" AutomationProperties.AutomationId="ShowWhatsNewCheck" Content="{u:LocaleString Key=About.ShowWhatsNew}" Checked="ShowWhatsNewCheck_Changed" Unchecked="ShowWhatsNewCheck_Changed"/>
+            <CheckBox x:Name="AutoUpdateCheck" AutomationProperties.AutomationId="AutoUpdateCheck" Content="{u:LocaleString Key=About.AutoCheckUpdates}" Checked="AutoUpdateCheck_Changed" Unchecked="AutoUpdateCheck_Changed" Visibility="Collapsed"/>
         </StackPanel>
 
-        <!-- Check for updates (Services.UpdateCheck), on one line: only where the edition has a release feed and the Store
-             does not update the app. -->
+        <!-- What the check for updates found, on one line, under the buttons. -->
         <local:WrapPanel x:Name="UpdatePanel" HorizontalSpacing="12" VerticalSpacing="6" Visibility="Collapsed">
-            <Button x:Name="CheckForUpdatesButton" AutomationProperties.AutomationId="CheckForUpdatesButton" MinWidth="100" Content="{u:LocaleString Key=About.CheckForUpdates}" Click="CheckForUpdatesButton_Click"/>
-            <CheckBox x:Name="AutoUpdateCheck" AutomationProperties.AutomationId="AutoUpdateCheck" Content="{u:LocaleString Key=About.AutoCheckUpdates}" Checked="AutoUpdateCheck_Changed" Unchecked="AutoUpdateCheck_Changed"/>
             <ProgressRing x:Name="UpdateProgress" Width="16" Height="16" Margin="0,8,0,0" IsActive="False" Visibility="Collapsed"/>
             <TextBlock x:Name="UpdateStatus" AutomationProperties.AutomationId="UpdateStatus" Margin="0,6,0,0" TextWrapping="Wrap" MaxWidth="480"/>
             <HyperlinkButton x:Name="UpdatePageLink" AutomationProperties.AutomationId="UpdatePageLink" Content="{u:LocaleString Key=About.OpenReleasePage}" Visibility="Collapsed" Click="UpdatePageLink_Click"/>
