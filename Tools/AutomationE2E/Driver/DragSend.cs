@@ -497,8 +497,14 @@ internal static partial class Program
             notes.Add("no phone: " + said + " / button: " + FindIn(window, "PhoneBatchSend")?.Current.Name);
             notes.Add("shot, no phone: " + Screenshot("DS06-1-nophone"));
             Check(said.Length > 0, "the card says there is no phone yet");
+            var shownBefore = await EditionGet(c, windowId, "phone.relayCode");
             await ClickBatchSend(window);
             await WaitFor(window, "PhoneWhere", 20000);
+            // The dialog's QR code on the screen first, as a phone would find it: showing one voids the relay's codes not
+            // yet redeemed (audit M1), and the test phone's own code, made before it, was voided too (redeem: 401).
+            var shownCode = "";
+            Check(await Eventually(async () => (shownCode = await EditionGet(c, windowId, "phone.relayCode")) != "" && shownCode != shownBefore, 20000, 300),
+                "Phone reading shows its QR code: " + await EditionGet(c, windowId, "phone.mode"));
             await set("phone.addTestPhone", "DS06 phone");
             var phone = "";
             await Eventually(async () => (phone = await EditionGet(c, windowId, "phone.testPhone")) != "", 60000, 300);
