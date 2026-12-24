@@ -1,6 +1,6 @@
 // Delete at the end of a block and Backspace at the start of one, where the two blocks are joined (the performance
-// review's P4): only the blocks around the join are drawn again, not the whole document (100k characters: about half
-// a second a key before).
+// review's P4): only the blocks around the join are drawn again, not the whole document (100k characters of paragraphs
+// on the Linux test machine: 90-100 ms a key to the frame after before, 31-38 after).
 //  - paragraphs, a heading, list items, a quote, a paragraph after a code block and after a table, a thematic break, the
 //    first and the last block of the document: the text as before (the caret where it was: an X typed after the key),
 //    what the page shows the same as the whole document drawn anew, the text reported to the host (MarkdownChange) and
@@ -13,8 +13,8 @@
 const { firstDifference, openEditor } = require('./harness');
 
 const args = process.argv.slice(2);
-// ms to the frame after, on the Linux test machine (before: 556 ms Delete).
-const BUDGET = 150;
+// ms to two frames after the key (the two frames themselves about 20), on the Linux test machine: before 90-100, after 31-38.
+const BUDGET = 70;
 const PAD_BEFORE = 'Pad one.\n\nPad two.\n\nPad three.\n\n';
 const PAD_AFTER = '\n\nTail one.\n\nTail two.\n\nTail three.\n';
 
