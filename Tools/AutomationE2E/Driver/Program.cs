@@ -63,6 +63,8 @@ internal static partial class Program
 
     private static readonly List<JObject> results = new();
     private static string outputDir = ".";
+    private static string outputFile = "";
+    private static DateTime runStarted;
     private static string[]? only;
 
     /// <summary>A picture of the screen next to result.json, for a failure that depends on what is shown.</summary>
@@ -98,9 +100,10 @@ internal static partial class Program
         fixtures = Arg("--fixtures");
         var output = Arg("--out");
         outputDir = Path.GetDirectoryName(Path.GetFullPath(output))!;
+        outputFile = output;
         // Names, or selectors (@quick, @outline, ...: CaseCatalog), or both.
         only = args.Contains("--only") ? CaseCatalog.Expand(Arg("--only").Split(',')) : null;
-        var started = DateTime.UtcNow;
+        var started = runStarted = DateTime.UtcNow;
         var environmentError = (string?)null;
         try
         {
@@ -516,18 +519,50 @@ internal static partial class Program
             environmentError = e.Message;
         }
         var failed = results.Count(r => !(bool)r["passed"]!);
+        var summary = Summary(environmentError, partial: false);
+        WriteResult(summary);
+        Console.WriteLine(summary.ToString(Formatting.Indented));
+        Console.Out.Flush();
+        // Ended here, whatever a case left running: a thread of its own not in the background (a drag's source window never
+        // pressed) kept the process going after Main returned - the results written, the run waited on until stopped as
+        // gone quiet, and none of them taken.
+        Environment.Exit(environmentError != null ? 3 : failed > 0 ? 1 : 0);
+        return 0;
+    }
+
+    /// <summary>
+    /// The run's result as result.json holds it. Partial: written after each case, so a run stopped before its end (the
+    /// driver ended, or held and stopped from outside) leaves the cases it got through, with the run marked unfinished.
+    /// </summary>
+    private static JObject Summary(string? environmentError, bool partial)
+    {
         var summary = new JObject
         {
-            ["started"] = started.ToString("O"),
-            ["seconds"] = Math.Round((DateTime.UtcNow - started).TotalSeconds, 1),
-            ["environmentError"] = environmentError,
+            ["started"] = runStarted.ToString("O"),
+            ["seconds"] = Math.Round((DateTime.UtcNow - runStarted).TotalSeconds, 1),
+            ["environmentError"] = partial ? $"the run did not finish: {results.Count} case(s) done, after {currentCase}" : environmentError,
             ["passed"] = results.Count(r => (bool)r["passed"]!),
-            ["failed"] = failed,
-            ["cases"] = new JArray(results),
+            ["failed"] = results.Count(r => !(bool)r["passed"]!),
         };
-        File.WriteAllText(output, summary.ToString(Formatting.Indented));
-        Console.WriteLine(summary.ToString(Formatting.Indented));
-        return environmentError != null ? 3 : failed > 0 ? 1 : 0;
+        if (partial) summary["partial"] = true;
+        summary["cases"] = new JArray(results);
+        return summary;
+    }
+
+    /// <summary>result.json replaced whole (written beside it, then moved over it): a reader never meets half a file.</summary>
+    private static void WriteResult(JObject summary)
+    {
+        var part = outputFile + ".part";
+        File.WriteAllText(part, summary.ToString(Formatting.Indented));
+        File.Move(part, outputFile, true);
+    }
+
+    /// <summary>The cases so far into result.json after each case; a failure to write it fails no case.</summary>
+    private static void WritePartialResult()
+    {
+        if (outputFile.Length == 0) return;
+        try { WriteResult(Summary(null, partial: true)); }
+        catch (Exception e) { Console.Error.WriteLine($"{currentCase}: the result so far not written: {e.Message.Split('\n')[0]}"); }
     }
 
     /// <summary>Connects, retrying while the endpoint is not there yet (a host that has just started), up to ~30 s.</summary>
@@ -622,6 +657,7 @@ internal static partial class Program
             var ms = watch.ElapsedMilliseconds;
             var footprint = NoteFootprint(before, await TakeFootprint(), notes);
             results.Add(new JObject { ["name"] = name, ["passed"] = true, ["ms"] = ms, ["notes"] = new JArray(notes), ["footprint"] = footprint });
+            WritePartialResult();
         }
         catch (Exception e)
         {
@@ -642,6 +678,7 @@ internal static partial class Program
             var ms = watch.ElapsedMilliseconds;
             var footprint = NoteFootprint(before, await TakeFootprint(), notes);
             results.Add(new JObject { ["name"] = name, ["passed"] = false, ["ms"] = ms, ["error"] = e is CaseFailed ? e.Message : e.ToString(), ["notes"] = new JArray(notes), ["footprint"] = footprint });
+            WritePartialResult();
         }
     }
 
