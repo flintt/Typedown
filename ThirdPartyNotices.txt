@@ -1662,7 +1662,7 @@ Author: Dr.-Ing. Mario Heiderich, Cure53 <mario@cure53.de> (https://cure53.de/)
 Licence text: "Apache License 2.0" at the end of this file.
 
 ================================================================================
-dompurify 3.4.16
+dompurify 3.4.18
 ================================================================================
 Licence: (MPL-2.0 OR Apache-2.0)
 Home: https://github.com/cure53/DOMPurify
