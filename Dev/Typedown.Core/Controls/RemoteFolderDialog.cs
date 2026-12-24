@@ -132,7 +132,8 @@ namespace Typedown.Core.Controls
             var bucket = "";
             var folder = "";
             var nameTyped = false;
-            var settingName = false;
+            // The name last proposed (UpdateName): the box's text is the reader's own only when it is something else.
+            string proposedName = null;
             CancellationTokenSource listing = null;
             CancellationTokenSource probing = null;
             string added = null;
@@ -176,11 +177,13 @@ namespace Typedown.Core.Controls
             void UpdateName()
             {
                 if (nameTyped || chosen == null) return;
-                settingName = true;
-                nameBox.Text = RemoteLocationStore.DefaultName(chosen.Shown, Location());
-                settingName = false;
+                proposedName = RemoteLocationStore.DefaultName(chosen.Shown, Location());
+                nameBox.Text = proposedName;
             }
-            nameBox.TextChanged += (_, _) => { if (!settingName) nameTyped = nameBox.Text.Trim().Length > 0; };
+            // TextChanged comes after the text was set, not in it (WinUI raises it later): a flag set around the setting
+            // was down by then, and the name proposed taken for one typed - it no longer followed the folder (E2E RT01,
+            // the connection's name alone). The text against what was proposed instead.
+            nameBox.TextChanged += (_, _) => { if (nameBox.Text != proposedName) nameTyped = nameBox.Text.Trim().Length > 0; };
             void ShowWhere()
             {
                 var top = chosen == null ? "" : chosen.Connection.Kind == StorageKind.S3 ? (bucket.Length > 0 ? bucket : "?") : chosen.Shown;

@@ -170,8 +170,24 @@ internal static partial class Program
                 Check(await Eventually(async () => (string?)(await c.Call("test.remote.tree", new { windowId }))["dialog"]?["folder"] != before, 3000, 150),
                     $"one click on the row {folder} enters it");
             }
+            // The name proposed follows the folder shown at each step, until typed over (it once stayed at the first one
+            // proposed: WinUI's TextChanged comes after the setting, and the dialog took its own name for one typed).
+            async Task NameFollows(string folder)
+            {
+                var want = name + " · " + folder;
+                string? seen = null;
+                var ok = await Eventually(async () =>
+                {
+                    await Task.CompletedTask;
+                    seen = (string?)((ValuePattern)(await WaitForAnywhere(window, "RemoteFolderName", 5000)).GetCurrentPattern(ValuePattern.Pattern)).Current.Value;
+                    return seen == want;
+                }, 3000, 150);
+                Check(ok, $"the name proposed follows the folder ({folder}): {seen}");
+            }
             await Enter("rt01-" + run);
+            await NameFollows("rt01-" + run);
             await Enter("2026");
+            await NameFollows("2026");
             await Enter("..");
             var tree = await TreeWhen(c, windowId, t => (string?)t["dialog"]?["folder"] == $"rt01-{run}/" && (string?)t["dialog"]?["result"] == "listed", "the dialog shows the run's folder (in, in again, up)");
             var folders = ((JArray)tree["dialog"]!["folders"]!).Select(x => (string)x!).ToList();
