@@ -50,35 +50,47 @@ internal static partial class Program
             return double.PositiveInfinity;
         }
         const string Pending = "String(!!(window.__typedownMuya&&window.__typedownMuya.renderPending))";
-        // Text of the document on screen: a block of the editor with text, inside the window.
-        const string OnScreen = "String(Array.from(document.querySelectorAll('#ag-editor-id > *')).some(b => { const r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && b.textContent.trim().length > 0 }))";
+        // Text of the long document on screen: the editor holding its blocks (the document in front before it has one), and
+        // a block of the editor with text inside the window. Without the first half the heading of the document in front
+        // counted: a first look that reached the page before the long document did said "on screen" at once (140-370 ms,
+        // where it is 400 ms and more once the page has it), the frames below were counted from there, and they took in
+        // the page building the long document - one task, 275-500 ms on a slower PC: over the limit in about one run in
+        // three since the case was written, whatever the editor, and 63-163 ms in the others.
+        const string OnScreen = "String(!!(window.__typedownMuya && window.__typedownMuya.contentState.blocks.length > 50) && Array.from(document.querySelectorAll('#ag-editor-id > *')).some(b => { const r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && b.textContent.trim().length > 0 }))";
         string Shown(string what) => "String(Array.from(document.querySelectorAll('#ag-editor-id > *')).some(b => { const r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && b.textContent.includes(" + Newtonsoft.Json.JsonConvert.SerializeObject(what) + ") }))";
         // The page's frames from now on: the longest gap and how many went over the limit.
         var frames = $"(() => {{ const f = window.__ltFrames = {{ max: 0, over: 0, last: performance.now(), on: true }}; const tick = t => {{ const g = t - f.last; f.last = t; if (g > f.max) f.max = g; if (g > {LtFreezeMs}) f.over++; if (f.on) requestAnimationFrame(tick) }}; requestAnimationFrame(tick); return 'ok' }})()";
         const string FramesDone = "(() => { const f = window.__ltFrames || {}; f.on = false; return JSON.stringify({ max: Math.round(f.max || 0), over: f.over || 0 }) })()";
+        // The page's frames from before the long document is asked for until its text is on screen: the longest gap is the
+        // page building it (parsed and its first part drawn, in one task). Noted, not checked: that time is the first
+        // screen's, under its own limit.
+        const string BuildFrames = "(() => { const f = window.__ltBuild = { max: 0, last: performance.now(), on: true }; const tick = t => { const g = t - f.last; f.last = t; if (g > f.max) f.max = g; if (f.on) requestAnimationFrame(tick) }; requestAnimationFrame(tick); return 'ok' })()";
+        const string BuildDone = "(() => { const f = window.__ltBuild || {}; f.on = false; return String(Math.round(f.max || 0)) })()";
         var lastLine = text.TrimEnd().Split('\n').Last(l => l.Trim().Length > 0).Trim().TrimStart('#', '-', '*', '>', ' ', '|');
         var endText = lastLine.Length > 20 ? lastLine.Substring(0, 20) : lastLine;
 
         // The clock for "opened" starts as the document is asked for, not before the case's own pause: started before it, the
         // first screen counted 500 ms of the case's own waiting and the round trip of document.focus (2026-10-25).
         Stopwatch opened = new();
-        async Task<string> Fresh()
+        async Task<string> Fresh(bool watchBuild = false)
         {
             await c.Call("document.focus", new { documentId = other });
             await Task.Delay(500);
+            if (watchBuild) await Eval(BuildFrames);
             opened.Restart();
             return await Open(c, heavyPath);
         }
         async Task Close(string id) { try { await c.Call("document.close", new { documentId = id }); } catch { } await Task.Delay(1000); }
 
         // 1. Opened and left alone: on screen, drawn whole, and the longest the page stopped drawing frames meanwhile.
-        var heavy = await Fresh();
+        var heavy = await Fresh(watchBuild: true);
         var first = double.IsInfinity(await Until(async () => await Eval(OnScreen) == "true", 10_000)) ? double.PositiveInfinity : opened.Elapsed.TotalMilliseconds;
         await Eval(frames);
+        var build = await Eval(BuildDone);
         var whole = await Until(async () => await Eval(Pending) == "false", 120_000);
         var wholeMs = double.IsInfinity(whole) ? whole : opened.Elapsed.TotalMilliseconds;
         var gaps = await Eval(FramesDone);
-        notes.Add($"opened: text on screen {first:0} ms, drawn whole {(double.IsInfinity(whole) ? "not within 120 s" : $"{wholeMs:0} ms")}; frames meanwhile {gaps}");
+        notes.Add($"opened: text on screen {first:0} ms, drawn whole {(double.IsInfinity(whole) ? "not within 120 s" : $"{wholeMs:0} ms")}; frames meanwhile {gaps}; before its text was on screen (the page building it, not checked) the longest without a frame {build} ms");
         await Close(heavy);
 
         // 2. Opened and Ctrl+End at once: the end of the document on screen.
