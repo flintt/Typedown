@@ -1014,8 +1014,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 }
                 await Task.Yield();
                 item.IsExpanded = true;
-                await Task.Delay(100);
-                RenameFile(item.Children.Where(x => Path.GetFileName(x.FullPath) == fullname).FirstOrDefault());
+                await RenameMadeRow(item, Path.Combine(item.FullPath, fullname));
             }
             catch (Exception ex)
             {
@@ -1062,8 +1061,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 }
                 await Task.Yield();
                 item.IsExpanded = true;
-                await Task.Delay(100);
-                RenameFile(item.Children.Where(x => Path.GetFileName(x.FullPath) == fullname).FirstOrDefault());
+                await RenameMadeRow(item, Path.Combine(item.FullPath, fullname));
             }
             catch (Exception ex)
             {
@@ -1136,6 +1134,26 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 Log.Debug($"tree: deleted {item.Name}: {(deleted ? "done" : "not done")}; its folder {(parent != null ? "read again" : "not shown")}");
                 parent?.Refresh();
             });
+        }
+
+        /// <summary>
+        /// The row of a file or folder just made in <paramref name="folder"/> (<paramref name="fullPath"/>, its row's
+        /// FullPath): once listed, brought into view and its name to type. Waited for, up to 10 s: a folder's watcher
+        /// gathers its events for 150 ms and looks at them off the window's thread, so the row looked for once 100 ms after
+        /// the file was made was not there yet - no name to type, and the Enter meant for it pressed the button again,
+        /// making another (E2E FT20). In a long folder it went in among the others unseen (the user, 2026-12-22): a row out
+        /// of view has no container yet (the list makes rows near what is shown: RT29, Untitled.md after 60 files), and
+        /// MakeRow scrolls the list to it.
+        /// </summary>
+        private async Task RenameMadeRow(ExplorerItem folder, string fullPath)
+        {
+            ExplorerItem row = null;
+            for (var wait = 0; wait < 100 && (row = folder.Children.FirstOrDefault(c => c.FullPath == fullPath)) == null; wait++) await Task.Delay(100);
+            if (row == null) { Log.Debug($"tree: {fullPath} made, its row not shown"); return; }
+            if (await MakeRow(row) is { } shown) shown.StartBringIntoView();
+            else Log.Debug($"tree: {fullPath} made, its row not made");
+            await Task.Delay(100);
+            RenameFile(row);
         }
 
         private async void RenameFile(ExplorerItem item)

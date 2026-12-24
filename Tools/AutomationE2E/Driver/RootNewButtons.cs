@@ -23,7 +23,9 @@ internal static partial class Program
         var windowId = await WindowIdOf(c, id);
         var window = await WindowOf(windowId, c);
         // The new row's name is being edited (a text box in the row): Enter once the box has the keyboard keeps the name.
-        // An Esc sent before that went nowhere and the row stayed a text box (job 1352).
+        // An Esc sent before that went nowhere and the row stayed a text box (job 1352). No box: the row was looked for
+        // once, before the folder's watcher had shown it, and the Enter pressed the button again, making a second one
+        // ("Untitled (2).md"); the case went on and failed later on something else.
         async Task EndRename(string name)
         {
             var editing = await Eventually(() =>
@@ -32,6 +34,7 @@ internal static partial class Program
                 return Task.FromResult(f != null && f.Current.ControlType == ControlType.Edit);
             }, 5000);
             notes.Add($"{name}: its name box {(editing ? "had the keyboard" : "never had the keyboard")}");
+            Check(editing, $"{name}: its name is there to type (a text box in its row, with the keyboard)");
             Chord("Enter");
             await Task.Delay(400);
         }

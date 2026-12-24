@@ -253,7 +253,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 Log.Debug($"remote tree: new file {made}");
                 folder.IsExpanded = true;
             }, folder);
-            if (made != null) await RenameMadeRow(folder, made);
+            if (made != null) await RenameMadeRow(folder, RemotePaths.Make(folder.Remote.Location.Id, made));
         }
 
         private async Task RemoteNewFolder(ExplorerItem folder)
@@ -265,23 +265,7 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
                 Log.Debug($"remote tree: new folder {made}");
                 folder.IsExpanded = true;
             }, folder);
-            if (made != null) await RenameMadeRow(folder, made);
-        }
-
-        /// <summary>The row of a file or folder just made (the user, a reader's PC 2026-12-22: in a long folder it went in among
-        /// the others unseen): once listed, brought into view and its name to type, as on this PC.</summary>
-        private async Task RenameMadeRow(ExplorerItem folder, string made)
-        {
-            var want = RemotePaths.Make(folder.Remote.Location.Id, made);
-            ExplorerItem row = null;
-            for (var wait = 0; wait < 100 && (row = folder.Children.FirstOrDefault(c => c.FullPath == want)) == null; wait++) await Task.Delay(100);
-            if (row == null) { Log.Debug($"remote tree: {made} made, its row not shown"); return; }
-            // A row out of view has no container yet (the list makes rows near what is shown: RT29, Untitled.md after 60
-            // files): MakeRow scrolls the list to it.
-            if (await MakeRow(row) is { } shown) shown.StartBringIntoView();
-            else Log.Debug($"remote tree: {made} made, its row not made");
-            await Task.Delay(100);
-            RenameFile(row);
+            if (made != null) await RenameMadeRow(folder, RemotePaths.Make(folder.Remote.Location.Id, made));
         }
 
         /// <summary>A remote row renamed to <paramref name="name"/> (never over one there; an open document follows).</summary>
