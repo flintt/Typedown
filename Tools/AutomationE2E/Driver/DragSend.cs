@@ -227,6 +227,12 @@ internal static partial class Program
         async Task<JArray> Docs() => (JArray)(await c.Call("document.list", new { windowId }))["documents"]!;
         var shown = (JObject)(await Docs()).First(d => (bool?)d["active"] == true);
         var shownId = (string)shown["documentId"]!;
+        // A new tab is a document without a file that was not there before: an earlier case can leave one of its own in
+        // the window (MK05's untitled document, unsaved, with its marks), and "none without a file" failed before
+        // anything was dragged (job 1563).
+        var untitledBefore = (await Docs()).Where(d => string.IsNullOrEmpty((string?)d["path"])).Select(d => (string)d["documentId"]!).ToHashSet();
+        bool NewTab(JArray docs) => docs.Any(d => string.IsNullOrEmpty((string?)d["path"]) && !untitledBefore.Contains((string)d["documentId"]!));
+        notes.Add($"documents without a file in the window before: {untitledBefore.Count}");
 
         var runs = await BatchRuns(c, windowId);
         await set("phone.fault", "slow:1800");
@@ -240,7 +246,7 @@ internal static partial class Program
         await Click(window, point.x, point.y);
         Chord("Ctrl+End");
         await Task.Delay(200);
-        Check(!(await Docs()).Any(d => string.IsNullOrEmpty((string?)d["path"])), "no new tab comes of it");
+        Check(!NewTab(await Docs()), "no new tab comes of it");
         var progress = new List<string>();
         var actives = new HashSet<string>();
         foreach (var ch in typed)
@@ -257,7 +263,7 @@ internal static partial class Program
         Check(States(done) == string.Join(" ", files.Select(f => Path.GetFileName(f) + ":Sent")), "all three are sent, in order: " + States(done));
         Check(progress.Any(s => s.Contains("/3")) && progress.Select(s => s).Distinct().Count() >= 2, "the status bar counted through the three: " + string.Join(", ", progress));
         Check(actives.Count == 1 && actives.Contains(shownId), "the tab shown never changed while it sent: " + string.Join(", ", actives) + " (shown " + shownId + ")");
-        Check(!(await Docs()).Any(d => string.IsNullOrEmpty((string?)d["path"])), "and typing after the card went into the document, not into a button that had the keyboard (no new tab)");
+        Check(!NewTab(await Docs()), "and typing after the card went into the document, not into a button that had the keyboard (no new tab)");
         Check(!(await Docs()).Any(d => files.Contains((string?)d["path"] ?? "", StringComparer.OrdinalIgnoreCase)), "none of the three was opened in a tab");
         var text = (string?)(await Get(c, shownId))["text"] ?? "";
         Check(text.Contains(typed.Trim()), "every character typed meanwhile is in the document: " + text.Replace("\n", "\\n"));
