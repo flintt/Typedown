@@ -1,12 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Automation;
 
 /// <summary>
 /// UP01: Settings > About > Check for updates, against a release feed the test host is given (test.updates.feed: no
 /// network, and an edition without a feed tested too). Clicked: a newer release says its version with a link to its
-/// page; the same version, up to date; a feed with no version, a failure that says so. The daily check's box clicked
+/// page; the same version, up to date; a site's feed ({"version", "url", "pages"}) the same, its link opening the page in
+/// the interface's language; the release of this build's first three numbers (a trial 1.4.6.N against 1.4.6) up to
+/// date; a feed with no version, a failure that says so. The daily check's box clicked
 /// turns the setting on; made then (test.updates.autoCheck), a newer release leaves the card at the window's bottom right,
 /// and Later takes it away; with the setting off, no card.
 /// </summary>
@@ -56,6 +59,31 @@ internal static partial class Program
             var same = await AskFeed("{\"tag_name\":\"v0.0.1\",\"html_url\":\"https://example.com/releases/v0.0.1\"}", ".");
             notes.Add("older: " + same);
             Check(!same.Contains("0.0.1") && FindIn(window, "UpdatePageLink") == null, $"an older release: up to date, no link ({same})");
+
+            // A site's feed: {"version", "url", "name"} and the download page by language.
+            var pages = new[] { "https://example.com/zh/download", "https://example.com/en/download" };
+            var site = await AskFeed("{\"version\":\"99.2.0\",\"name\":\"Example 99.2.0\",\"url\":\"https://example.com/download\","
+                + "\"pages\":{\"zh\":\"" + pages[0] + "\",\"en\":\"" + pages[1] + "\"}}", "99.2.0");
+            notes.Add("site's feed: " + site);
+            Check(site.Contains("99.2.0") && FindIn(window, "UpdatePageLink") != null, $"a site's feed (version, url): the newer release said with a link ({site})");
+            if (FindIn(window, "UpdatePageLink") is { } pageLink)
+            {
+                await Click(window, pageLink);
+                var opened = "";
+                await Eventually(async () => { opened = ((Newtonsoft.Json.Linq.JArray)(await c.Call("test.links.opened"))["links"]!).Select(x => (string)x!).LastOrDefault(l => l.StartsWith("https://example.com/")) ?? ""; return opened.Length > 0; }, 3000, 200);
+                notes.Add("site's feed opens: " + opened);
+                Check(Array.IndexOf(pages, opened) >= 0, $"its link opens the download page in a language of its pages ({opened})");
+            }
+
+            // This build's first three numbers as the release: a trial (1.4.6.N) is not told to "update" to 1.4.6.
+            var current = System.Text.RegularExpressions.Regex.Match(same, @"\d+\.\d+\.\d+").Value;
+            if (current.Length > 0)
+            {
+                var release = await AskFeed("{\"version\":\"" + current + "\",\"url\":\"https://example.com/download\"}", current);
+                notes.Add($"the release {current}: " + release);
+                Check(FindIn(window, "UpdatePageLink") == null, $"the release of this build's three numbers: up to date, no link ({release})");
+            }
+            else Check(false, $"this build's version in the up-to-date answer ({same})");
 
             var broken = await AskFeed("{\"name\":\"no version here\"}", "version");
             notes.Add("no version: " + broken);

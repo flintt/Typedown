@@ -19,7 +19,8 @@ namespace Typedown.Core.Services
     /// <summary>
     /// Settings > About > Check for updates, and the daily check when Settings has it on: the edition's release feed
     /// (Typedown.Automation.Brand.UpdateFeedUrl - GitHub's latest release, {"tag_name": "v1.4.2", "html_url": ...}, or a
-    /// file of the same shape) against this build's version. Nothing is downloaded or installed: a newer release is said,
+    /// site's file, {"version": "1.4.2", "url": ..., "name": ..., "pages": {"zh": ..., "en": ...}}: the download page in
+    /// the interface's language where it has one) against this build's version. Nothing is downloaded or installed: a newer release is said,
     /// with its page. Not where there is no feed (an edition without one) or the Microsoft Store updates the app.
     /// </summary>
     public static class UpdateCheck
@@ -72,13 +73,28 @@ namespace Typedown.Core.Services
             var m = Regex.Match(tag, @"\d+(\.\d+){1,3}");
             if (!m.Success || !Version.TryParse(m.Value, out var latest))
                 throw new FormatException($"no version in the feed's \"{tag}\"");
-            var page = (string)feed["html_url"] ?? (string)feed["url"] ?? Typedown.Automation.Brand.AboutLinkUrl;
+            var page = PageFor(feed, Locale.ElementLanguage);
             var info = new UpdateInfo(Pad(latest), Pad(CurrentVersion), page, (string)feed["name"] ?? tag);
             Log.Debug($"updates: the feed has {info.Latest}, this build is {info.Current}: {(info.IsNewer ? "newer there" : "up to date")}");
             return info;
         }
 
-        // 1.4.2 and 1.4.2.0 are one version.
+        /// <summary>
+        /// The release's page: from "pages" the one in the interface's language (zh-Hans-CN: "zh"), else its English one;
+        /// without pages, GitHub's html_url or the file's url.
+        /// </summary>
+        public static string PageFor(JObject feed, string language)
+        {
+            if (feed["pages"] is JObject pages)
+            {
+                var primary = (language ?? "").Split('-')[0].ToLowerInvariant();
+                var page = (primary.Length > 0 ? (string)pages[primary] : null) ?? (string)pages["en"];
+                if (!string.IsNullOrEmpty(page)) return page;
+            }
+            return (string)feed["html_url"] ?? (string)feed["url"] ?? Typedown.Automation.Brand.AboutLinkUrl;
+        }
+
+        // 1.4.2 and 1.4.2.0 are one version; a build 1.4.2.7 (a trial's fourth number) is after the release 1.4.2.
         private static Version Pad(Version v) => new(v.Major, v.Minor, Math.Max(v.Build, 0), Math.Max(v.Revision, 0));
 
         private static int automaticStarted;
