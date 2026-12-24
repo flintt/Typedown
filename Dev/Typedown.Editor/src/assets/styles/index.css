@@ -120,10 +120,13 @@ mark::after {
 .plain-prose .plain-md-block pre code { padding: 0; background: none; }
 .plain-prose .plain-md-block blockquote {
   margin: 0.4em 0;
-  padding-left: 0.8em;
+  padding: 0 0 0 0.8em;
   border-left: 3px solid var(--editorColor30);
   color: var(--editorColor80);
 }
+/* The theme draws a quote's bar too (default.css: blockquote::before, for every quote on the page, not only the visual
+   editor's): with this one's border it was two bars side by side, a quote in a quote four (the user, 2026-12-24). */
+.plain-prose .plain-md-block blockquote::before { content: none; }
 .plain-prose .plain-md-block table { border-collapse: collapse; }
 .plain-prose .plain-md-block th, .plain-prose .plain-md-block td { padding: 3px 8px; border: 1px solid var(--editorColor30); }
 .plain-prose .plain-md-block a { color: var(--themeColor); }

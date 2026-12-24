@@ -65,6 +65,19 @@ const { openEditor } = require('./harness');
     await pause(400);
     report((await drawn()).length === 0, 'source mode: no block drawn, the lines as they are', JSON.stringify(await drawn()));
 
+    // A quote in a block has one bar, a quote in it one more: the theme's own bar (blockquote::before, for every quote on
+    // the page) was drawn beside the block's border, two bars a quote (the user, 2026-12-24).
+    await page.evaluate(() => window.__deliver('SettingsChanged', { plainTextProse: true }));
+    await load('plain\n\n```md\n> a quote\n> two lines\n>\n> > in it\n```\n');
+    await page.evaluate(() => { const cm = document.querySelector('.CodeMirror').CodeMirror; cm.focus(); cm.setCursor({ line: 0, ch: 0 }); });
+    await pause(500);
+    const bars = await page.evaluate(() => [...document.querySelectorAll('.plain-md-block blockquote')].map(q => {
+      const before = getComputedStyle(q, '::before');
+      const drawn = before.content !== 'none' && before.content !== 'normal' && before.display !== 'none';
+      return (parseFloat(getComputedStyle(q).borderLeftWidth) > 0 ? 1 : 0) + (drawn ? 1 : 0);
+    }));
+    report(bars.length === 2 && bars.every(n => n === 1), 'a quote in a block: one bar each, the quote in it one more (not the theme\'s beside the border)', JSON.stringify(bars));
+
     // A picture in a block goes through the editor's own loading (relative paths resolved against the file's folder; a
     // data address here, the folder in E2E PT01).
     const pixel = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
