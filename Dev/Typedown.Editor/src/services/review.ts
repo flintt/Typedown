@@ -737,7 +737,17 @@ export function trackRevisions(baseline: string, current: string, previous: Know
     const hunks = diffTextsAround(baseline, current)
     const used = new Set<string>()
     const region = change.from !== undefined && change.to !== undefined ? { from: change.from, to: change.to, oldTo: change.oldTo ?? change.to } : null
-    const places = previous.map(p => ({ p, at: placesOf(p, current, region) }))
+    // Where each known before is now, by where it starts, so a hunk looks only at those that can reach it (each hunk went
+    // over every one: 150 by 150 at each key in a long list's items). Applied in the order of previous, as that loop did.
+    const spans = previous.flatMap((p, order) => placesOf(p, current, region).map(x => ({ p, order, start: x.start, end: x.end }))).sort((a, b) => a.start - b.start)
+    const longest = spans.reduce((m, x) => Math.max(m, x.end - x.start), 0)
+    const spansIn = (from: number, to: number) => {
+        let lo = 0, hi = spans.length
+        while (lo < hi) { const mid = (lo + hi) >> 1; if (spans[mid].start < from - longest) lo = mid + 1; else hi = mid }
+        const hits: typeof spans = []
+        for (let k = lo; k < spans.length && spans[k].start < to; k++) if (spans[k].end > from) hits.push(spans[k])
+        return hits.sort((a, b) => a.order - b.order)
+    }
     const exact = new Map<string, Known>()
     for (const p of previous) exact.set(`${p.baseStart}:${p.baseEnd}:${p.newText}`, p)
     // One automation edit's revisions stay apart from another's of the same client: each is asked about by its own.
@@ -754,12 +764,11 @@ export function trackRevisions(baseline: string, current: string, previous: Know
             return { ...piece, id, kind: kindOf(piece), oldText: oldPart, newText: current.slice(piece.curStart, piece.curEnd), source: source.name, session: source.session, ...(source.op ? { op: source.op } : {}), time, ...keeps }
         }
         // The new text, a character at a time: whose it is - a revision known before, or the change's.
-        if (h.curEnd > h.curStart && (places.some(x => x.at.length) || region)) {
+        if (h.curEnd > h.curStart && (spans.length || region)) {
             const owner: (Known | null)[] = new Array(h.curEnd - h.curStart).fill(null)
             let known = false
-            for (const { p, at } of places)
-                for (const x of at)
-                    for (let i = Math.max(x.start, h.curStart); i < Math.min(x.end, h.curEnd); i++) { owner[i - h.curStart] = p; known = true }
+            for (const x of spansIn(h.curStart, h.curEnd))
+                for (let i = Math.max(x.start, h.curStart); i < Math.min(x.end, h.curEnd); i++) { owner[i - h.curStart] = x.p; known = true }
             // Text the change did not put in and no one is known for: the revision next to it (before, else after).
             const isNew = (i: number) => !!region && i >= region.from && i < region.to
             if (known) for (let i = 0; i < owner.length; i++) if (!owner[i] && !isNew(h.curStart + i)) owner[i] = owner[i - 1] ?? owner.find(o => !!o) ?? null
@@ -985,11 +994,30 @@ export function nextRevision(revisions: Revision[], offset: number, back = false
 
 // ---- the writing, not the words ----
 
+// Asked again at every key of the same lines (each revision's, in absorbWriting and in redraw's structureChange: four
+// times a revision, 150 revisions in a long list's items - 0.7 ms a key of regular expressions, the most of what review
+// mode cost there): kept by the text, a line or a few, bounded.
+const WORDING_CACHED_LENGTH = 1000
+const WORDING_CACHE_SIZE = 4000
+const wordingCache = [new Map<string, string>(), new Map<string, string>()]
+
 /**
  * A text's words without its Markdown writing: block marks (quotation, list markers and their numbers, task boxes,
  * heading marks), fences of either mark, setext underlines, emphasis marks, escapes, spaces at line ends and blank lines.
  */
 export function wordingOf(text: string, structure = true): string {
+    const cache = wordingCache[structure ? 1 : 0]
+    const known = cache.get(text)
+    if (known !== undefined) return known
+    const words = wordingOfLines(text, structure)
+    if (text.length <= WORDING_CACHED_LENGTH) {
+        if (cache.size >= WORDING_CACHE_SIZE) cache.clear()
+        cache.set(text, words)
+    }
+    return words
+}
+
+function wordingOfLines(text: string, structure: boolean): string {
     return text.split('\n').map(line => /^[ \t]*\|?[ \t]*:?-+:?[ \t]*(\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$/.test(line) ? '|-|' : withStructure(line, line
         .replace(/^[ \t]*(?:>[ \t]?)*[ \t]*/, '')
         .replace(/^(?:[*+-]|\d+[.)])[ \t]+/, '')

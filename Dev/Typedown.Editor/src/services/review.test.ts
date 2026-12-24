@@ -1,6 +1,6 @@
 import {
     acceptAll, acceptInto, changedRegion, countRevisions, diffSequences, diffTexts, nextRevision, rejectAll, rejectFrom, revisionsIn,
-    groupFormats, onlyWriting, REVISION_PAUSE_MS, Revision, revisionAt, shiftAfterAccept, storedAll, storedOf, tokenize, trackRevisions, YOU,
+    groupFormats, onlyWriting, REVISION_PAUSE_MS, Revision, revisionAt, shiftAfterAccept, storedAll, storedOf, tokenize, trackRevisions, wordingOf, YOU,
 } from './review';
 
 const apply = (a: string[], b: string[]) => {
@@ -393,4 +393,37 @@ test('the revisions a selection takes in: any with text in it, deletions inside 
     // Given backwards, the same.
     expect(texts(four, two)).toEqual(['words', 'gone '])
     expect(revisionsIn(revs, 0, current.length)).toHaveLength(4)
+})
+
+// A key typed in an item of a long list with a revision in every item (review-typing-perf-check.js): each hunk looks at
+// the revisions known before near it only, and the lines' words are kept by their text - the same revisions as before.
+test('a key in a long list of revisions: every other revision kept as it was, the one typed in grown', () => {
+    const list = (word: (i: number) => string) => Array.from({ length: 150 }, (_, i) => `${i + 1}. Item ${i} has a ${word(i)} word and more text after it`).join('\n') + '\n'
+    const baseline = list(() => 'plain')
+    const current = list(i => `changed${i}`)
+    const revs = trackRevisions(baseline, current, [], { source: YOU, time: 1 })
+    expect(revs).toHaveLength(150)
+    let text = current
+    let now = revs
+    const end = text.indexOf('\n', text.indexOf('Item 75 '))
+    for (const [k, ch] of [...'abc'].entries()) {
+        const at = end + k
+        const next = text.slice(0, at) + ch + text.slice(at)
+        now = trackRevisions(baseline, next, now, { ...changedRegion(text, next)!, ...you(2 + k) })
+        text = next
+    }
+    expect(now).toHaveLength(151)
+    // The 150 before, each with its id and its text; the letters typed at the item's end the word they joined, whole.
+    for (const r of revs) expect(now.find(x => x.id === r.id)?.newText).toBe(r.newText)
+    const typed = now.filter(r => !revs.some(x => x.id === r.id))
+    expect(typed.map(r => [r.oldText, r.newText])).toEqual([['it', 'itabc']])
+})
+
+test('the words of a line without its writing, asked again: the same, with or without what the marks say', () => {
+    for (let k = 0; k < 2; k++) {
+        expect(wordingOf('1. Item **one**')).toBe('#. Item one')
+        expect(wordingOf('1. Item **one**', false)).toBe('Item one')
+        expect(wordingOf('- [x] done')).toBe('•☑ done')
+        expect(wordingOf('- [x] done', false)).toBe('done')
+    }
 })
